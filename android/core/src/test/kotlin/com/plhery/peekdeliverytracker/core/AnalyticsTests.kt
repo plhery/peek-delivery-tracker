@@ -35,6 +35,10 @@ class AnalyticsTests {
     fun sharedCatalogExcludesPollingAndPrivateInputs() {
         val catalog = AnalyticsCatalog.bundled!!
         assertEquals("parcel-rename", catalog.event("/api/packages/private-id?token=secret", "PATCH", null))
+        // A note, or what the emails said kept or removed, is counted by its own events, never as a rename.
+        assertNull(catalog.event("/api/packages/private-id", "PATCH", "{\"note\":\"private words\"}".toByteArray()))
+        assertNull(catalog.event("/api/packages/private-id", "PATCH", "{\"remove_email_note\":true}".toByteArray()))
+        assertNull(catalog.event("/api/packages/private-id", "PATCH", "{\"note\":\"kept\",\"remove_email_note\":true}".toByteArray()))
         assertNull(catalog.event("/api/sync/jobs?ids=private", "GET", null))
         assertNull(catalog.event("/api/push/devices", "POST", "{\"token\":\"secret\"}".toByteArray()))
         assertEquals("friend-invite-accept", catalog.event("/api/friends", "POST", "{\"action\":\"accept_invite\",\"code\":\"secret\"}".toByteArray()))

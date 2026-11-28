@@ -42,10 +42,10 @@ data class AnalyticsCatalog(
     companion object {
         private val packagePath = Regex("^/api/packages/[^/]+$")
 
-        /** A parcel's change that holds its note and not its name. */
+        /** A parcel's change that holds its note, or removes what its emails said, and not its name. */
         private fun noteAlone(body: ByteArray?): Boolean = try {
             val value = body?.let { Json.parseToJsonElement(it.decodeToString()) } as? kotlinx.serialization.json.JsonObject
-            value != null && "note" in value && "label" !in value
+            value != null && ("note" in value || "remove_email_note" in value) && "label" !in value
         } catch (_: Exception) {
             false
         }

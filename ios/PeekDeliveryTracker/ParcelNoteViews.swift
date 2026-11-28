@@ -436,7 +436,7 @@ extension View {
 
 // MARK: - The card
 
-/// The note on the parcel's page: "Your note", its pen, its words and its files.
+/// The note on the parcel's page: "Your note", its pen, what the shop's email said, its words and its files.
 struct ParcelNoteCard: View {
     let text: String
     let files: [PackageFile]
@@ -444,6 +444,12 @@ struct ParcelNoteCard: View {
     let edit: () -> Void
     let open: (PackageFile) -> Void
     var remove: ((PackageFile) -> Void)?
+    /// What the shop's email said, at the top while `changeEmailNote` can keep or remove it: an account's parcels only.
+    var emailNote: EmailNote? = nil
+    /// Keep in my note waits while a deleted note waits for its Undo: its words are not the note's then.
+    var keepsEmailNote = true
+    /// Removes what the email said for good; `true` keeps it in the note first, in the same change.
+    var changeEmailNote: ((_ keep: Bool) async throws -> Void)? = nil
 
     @EnvironmentObject private var localizer: Localizer
 
@@ -467,6 +473,9 @@ struct ParcelNoteCard: View {
                 // The pen keeps its 44 pt target without pushing the title down.
                 .padding(.vertical, -12)
                 .padding(.trailing, -12)
+            }
+            if let emailNote, let changeEmailNote, !emailNote.lines(localizer).isEmpty {
+                EmailNoteBlock(emailNote: emailNote, canKeep: keepsEmailNote, change: changeEmailNote)
             }
             if let words = text.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
                 NoteWords(text: words)
@@ -496,6 +505,107 @@ struct ParcelNoteCard: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("parcel.note")
     }
+}
+
+/// What the shop's email said, read-only under its envelope at the top of the note (the web's `EmailBlock`): a line
+/// each, then Keep in my note, which copies the lines into the note and removes them, and Remove. Either is for good:
+/// later emails don't bring it back. A failure says so and keeps the block. VoiceOver reads it as one group named by
+/// its title.
+struct EmailNoteBlock: View {
+    let emailNote: EmailNote
+    let canKeep: Bool
+    let change: (_ keep: Bool) async throws -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+    @State private var busy = false
+    @State private var failed = false
+
+    static let symbol = "envelope"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: Self.symbol).accessibilityHidden(true)
+                Text(localizer.text("note.email.title"))
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Brand.secondaryText)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(Array(emailNote.lines(localizer).enumerated()), id: \.offset) { _, line in
+                    Text(verbatim: line).frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(Brand.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .textSelection(.enabled)
+            PillFlow(spacing: 18, lineSpacing: 0) {
+                button("note.email.keep", keep: true)
+                    .disabled(busy || !canKeep)
+                    .accessibilityIdentifier("parcel.note.email.keep")
+                button("note.email.remove", keep: false)
+                    .disabled(busy)
+                    .accessibilityIdentifier("parcel.note.email.remove")
+            }
+            if failed {
+                Text(localizer.text("note.email.failed"))
+                    .font(.footnote)
+                    .foregroundStyle(Brand.warning)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.bottom, 8)
+                    .accessibilityIdentifier("parcel.note.email.failed")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 10)
+        .padding(.bottom, 2)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Brand.cream, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(localizer.text("note.email.title"))
+        .accessibilityIdentifier("parcel.note.email")
+    }
+
+    private func button(_ key: String, keep: Bool) -> some View {
+        Button { run(keep: keep) } label: {
+            Text(localizer.text(key))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Brand.ink)
+                .frame(minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .opacityWhenDisabled()
+    }
+
+    private func run(keep: Bool) {
+        guard !busy else { return }
+        busy = true
+        failed = false
+        let action = keep ? "parcel-email-note-keep" : "parcel-email-note-remove"
+        Task {
+            do {
+                try await change(keep)
+                DeliveryAnalytics.shared.action(action, .success)
+            } catch {
+                DeliveryAnalytics.shared.action(action, .error)
+                failed = true
+                AccessibilityNotification.Announcement(localizer.text("note.email.failed")).post()
+            }
+            busy = false
+        }
+    }
+}
+
+private struct OpacityWhenDisabled: ViewModifier {
+    @Environment(\.isEnabled) private var enabled
+    func body(content: Content) -> some View { content.opacity(enabled ? 1 : 0.5) }
+}
+
+private extension View {
+    func opacityWhenDisabled() -> some View { modifier(OpacityWhenDisabled()) }
 }
 
 /// The note's words, its web and e-mail addresses links: four lines at the reader's text size, then More.

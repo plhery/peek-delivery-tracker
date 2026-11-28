@@ -3839,6 +3839,63 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(store.noteFileURL(file.url)?.absoluteString, "https://postcodes.test/api/files/\(fileID.uuidString)?v=full&e=1&s=x")
     }
 
+    /// What a shop's email listed is an account parcel's alone: Remove and Keep in my note go in the parcel's one
+    /// `PATCH`, Keep with the note beside `remove_email_note`, Remove without touching the note, and the row the server
+    /// answers has none left.
+    func testWhatTheEmailSaidGoesInTheParcelsPatchOfAnAccountOnly() async throws {
+        let (store, session, _, _) = try signingIn([], into: AccountRoom(0))
+        defer { session.forceSignOut() }
+        let id = UUID()
+        var row = Parcel(id: id, trackingNumber: "TESTPARCEL1230", label: "Socks", note: "Gift for Sam", carrier: .dhl,
+                         createdAt: "2026-11-26T08:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        row.emailNote = EmailNote(items: [EmailNoteItemsItem(name: "Example wool socks", quantity: 2, variant: "Forest Green")],
+                                  order: "EX-1042")
+        let answer = PostcodeTestURLProtocol.handler
+        let sent = Calls()
+        PostcodeTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            let data = PostcodeTestURLProtocol.body(of: request)
+            switch (request.httpMethod ?? "", path) {
+            case ("GET", "/api/packages"):
+                return (200, (try? JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [row]))) ?? Data())
+            case ("PATCH", "/api/packages/\(id.uuidString)"):
+                sent.add("PATCH \(String(decoding: data, as: UTF8.self))")
+                let body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+                var changed = row
+                changed.emailNote = nil
+                if let note = body?["note"] as? String { changed.note = note }
+                return (200, (try? JSONEncoder.deliveryTracker.encode(changed)) ?? Data())
+            default:
+                return answer?(request) ?? (404, Data())
+            }
+        }
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        await store.load(showSpinner: false)
+        XCTAssertTrue(store.takesEmailNote(row))
+        XCTAssertEqual(store.parcels.first?.emailNote, row.emailNote, "The list's row carries it")
+
+        try await store.removeEmailNote(row, keeping: "Gift for Sam\n\n2 × Example wool socks, Forest Green\nOrder EX-1042")
+        XCTAssertNil(store.parcels.first?.emailNote)
+        XCTAssertEqual(store.parcels.first?.note, "Gift for Sam\n\n2 × Example wool socks, Forest Green\nOrder EX-1042")
+        try await store.removeEmailNote(row, keeping: nil)
+        XCTAssertEqual(store.parcels.first?.note, "Gift for Sam", "Remove leaves the note as it is")
+        XCTAssertEqual(sent.all, [
+            #"PATCH {"note":"Gift for Sam\n\n2 × Example wool socks, Forest Green\nOrder EX-1042","remove_email_note":true}"#,
+            #"PATCH {"remove_email_note":true}"#,
+        ])
+    }
+
+    /// A guest's parcel never shows what an email said, and asks the service nothing about it.
+    func testAGuestsParcelTakesNoEmailNote() async throws {
+        let (store, parcel) = try await guestNoteStore(note: "Door code 4521")
+        var listed = parcel
+        listed.emailNote = EmailNote(items: [EmailNoteItemsItem(name: "Example lamp", quantity: 1)])
+        XCTAssertTrue(store.takesNote(listed))
+        XCTAssertFalse(store.takesEmailNote(listed))
+        try await store.removeEmailNote(listed, keeping: "Door code 4521\n\n1 × Example lamp")
+        XCTAssertEqual(store.parcels.first?.note, "Door code 4521")
+    }
+
     // MARK: - The note's sheet
 
     /// A guest's store with one of this iPhone's own lookups, its files in a folder of the test's.

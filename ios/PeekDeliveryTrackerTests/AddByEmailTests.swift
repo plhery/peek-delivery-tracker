@@ -196,6 +196,20 @@ final class AddByEmailDecodingTests: XCTestCase {
                       "A value the app can't read leaves the switch on rather than fail the page")
     }
 
+    func testAddsWhatTheEmailSaysToTheParcelsNoteUnlessSwitchedOff() throws {
+        let address = #"{"address":"test@in.example.test","createdAt":"2026-11-01T09:00:00Z","usedToday":0,"lastMailAt":null,"lastResult":null,"lastAdded":null,"recent":[],"confirmation":null"#
+        let unsaid = try XCTUnwrap(offer(#"{"inbox":\#(address)},"dailyLimit":50}"#).inbox)
+        XCTAssertNil(unsaid.emailNotes)
+        XCTAssertTrue(unsaid.addsEmailNotes, "A server before the switch says nothing: on")
+        let off = try XCTUnwrap(offer(#"{"inbox":\#(address),"emailNotes":false},"dailyLimit":50}"#).inbox)
+        XCTAssertEqual(off.emailNotes, false)
+        XCTAssertFalse(off.addsEmailNotes)
+        XCTAssertTrue(off.notifies, "Each switch is its own")
+        XCTAssertTrue(try XCTUnwrap(offer(#"{"inbox":\#(address),"emailNotes":true},"dailyLimit":50}"#).inbox).addsEmailNotes)
+        XCTAssertTrue(try XCTUnwrap(offer(#"{"inbox":\#(address),"emailNotes":"no"},"dailyLimit":50}"#).inbox).addsEmailNotes,
+                      "A value the app can't read leaves the switch on rather than fail the page")
+    }
+
     func testListsTheLastFiveEmailsOrTheOneLastEmailOfAnOlderMailbox() {
         let entries = (0..<7).map { AddByEmailEntry(at: "2026-11-1\($0)T08:00:00Z", sender: "Shop \($0)", result: .known, added: 0) }
         var inbox = AddByEmail(address: "test@in.example.test", createdAt: "2026-11-01T09:00:00Z", usedToday: 0, recent: entries)
@@ -267,9 +281,10 @@ final class AddByEmailModelTests: XCTestCase {
     private func client(read: @escaping @MainActor () async throws -> AddByEmailResponse?,
                         open: @escaping @MainActor (Bool) async throws -> AddByEmailResponse = { _ in throw DeliveryAPIError.invalidResponse },
                         close: @escaping @MainActor () async throws -> Void = {},
-                        notify: @escaping @MainActor (Bool) async throws -> AddByEmailResponse = { _ in throw DeliveryAPIError.invalidResponse })
+                        notify: @escaping @MainActor (Bool) async throws -> AddByEmailResponse = { _ in throw DeliveryAPIError.invalidResponse },
+                        emailNotes: @escaping @MainActor (Bool) async throws -> AddByEmailResponse = { _ in throw DeliveryAPIError.invalidResponse })
         -> AddByEmailModel.Client {
-        AddByEmailModel.Client(read: read, open: open, close: close, notify: notify)
+        AddByEmailModel.Client(read: read, open: open, close: close, notify: notify, emailNotes: emailNotes)
     }
 
     func testTheRowShowsOnlyOnceTheServerOffersTheAddress() async {
@@ -430,6 +445,45 @@ final class AddByEmailModelTests: XCTestCase {
         XCTAssertEqual(reads, 2)
     }
 
+    func testSwitchingTheEmailNotesShowsTheAnswerAndAFailureLeavesIt() async throws {
+        nonisolated(unsafe) var asked: [Bool] = []
+        nonisolated(unsafe) var fail = false
+        let on = on
+        let model = AddByEmailModel(client: client(
+            read: { on },
+            emailNotes: { value in
+                if fail { throw DeliveryAPIError.serviceFailed(502) }
+                asked.append(value)
+                var next = on
+                next.inbox?.emailNotes = value
+                return next
+            }
+        ))
+        await model.load()
+        XCTAssertEqual(model.offer?.inbox?.addsEmailNotes, true)
+
+        let switchedOff = await model.setEmailNotes(false)
+        XCTAssertTrue(switchedOff)
+        XCTAssertEqual(asked, [false])
+        XCTAssertEqual(model.offer?.inbox?.addsEmailNotes, false, "The server's answer replaces the address")
+        XCTAssertEqual(model.offer?.inbox?.notifies, true)
+        XCTAssertNil(model.failure)
+
+        fail = true
+        let failed = await model.setEmailNotes(true)
+        XCTAssertFalse(failed)
+        XCTAssertNotNil(model.failure)
+        XCTAssertEqual(model.offer?.inbox?.addsEmailNotes, false, "A failed change leaves the switch as it was")
+        XCTAssertEqual(Localizer().errorMessage(try XCTUnwrap(model.failure), fallback: "inbox.failed"), Localizer().text("inbox.failed"))
+        XCTAssertFalse(model.working)
+
+        fail = false
+        let switchedOn = await model.setEmailNotes(true)
+        XCTAssertTrue(switchedOn)
+        XCTAssertNil(model.failure, "A change that works clears the last failure")
+        XCTAssertEqual(model.offer?.inbox?.addsEmailNotes, true)
+    }
+
     // MARK: - Through the account
 
     func testTheStoreReadsTheAddressThroughTheAccountAndHidesItOn404() async throws {
@@ -455,7 +509,10 @@ final class AddByEmailModelTests: XCTestCase {
             switch method {
             case "GET": return (200, Data(#"{"inbox":null,"dailyLimit":50}"#.utf8))
             case "POST": return (201, Data(address.utf8))
-            case "PATCH": return (200, Data(address.replacingOccurrences(of: #""confirmation":null}"#, with: #""confirmation":null,"notify":false}"#).utf8))
+            case "PATCH":
+                let body = String(decoding: InboxTestURLProtocol.body(of: request), as: UTF8.self)
+                let field = body.contains("emailNotes") ? #""emailNotes":false"# : #""notify":false"#
+                return (200, Data(address.replacingOccurrences(of: #""confirmation":null}"#, with: #""confirmation":null,\#(field)}"#).utf8))
             case "DELETE": return (204, Data())
             default: return (405, Data())
             }
@@ -497,6 +554,12 @@ final class AddByEmailModelTests: XCTestCase {
         XCTAssertEqual(requests.last?.body, #"{"notify":false}"#)
         XCTAssertEqual(requests.last?.authorization, "Bearer access")
         XCTAssertEqual(model.offer?.inbox?.notify, false)
+        let notesOff = await model.setEmailNotes(false)
+        XCTAssertTrue(notesOff)
+        XCTAssertEqual(requests.last?.method, "PATCH")
+        XCTAssertEqual(requests.last?.body, #"{"emailNotes":false}"#)
+        XCTAssertEqual(requests.last?.authorization, "Bearer access")
+        XCTAssertEqual(model.offer?.inbox?.addsEmailNotes, false)
         await model.turnOff()
         XCTAssertEqual(requests.last?.method, "DELETE")
         XCTAssertNil(model.offer?.inbox)

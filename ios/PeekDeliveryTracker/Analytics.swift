@@ -25,9 +25,11 @@ struct AnalyticsCatalog: Decodable {
                   let action = value["action"] as? String else { return nil }
             return friendActions[action]
         }
-        // A note saved or deleted counts as such where it happens, never as a rename.
+        // A note saved or deleted, or what the emails said kept or removed, counts as such where it happens, never as a
+        // rename.
         if method == "PATCH", path.range(of: "^/api/packages/[^/]+$", options: .regularExpression) != nil, let body,
-           let value = try? JSONSerialization.jsonObject(with: body) as? [String: Any], value.keys.contains("note"), value["label"] == nil {
+           let value = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
+           value.keys.contains("note") || value.keys.contains("remove_email_note"), value["label"] == nil {
             return nil
         }
         return operations.first { $0.method == method && path.range(of: $0.path, options: .regularExpression) != nil }?.event

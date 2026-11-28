@@ -1068,6 +1068,11 @@ final class ParcelStore: ObservableObject {
                 let offer = try await api.setAddByEmailNotify(on)
                 try session.checkGeneration(generation)
                 return offer
+            },
+            emailNotes: { [self] on in
+                let offer = try await api.setAddByEmailNotes(on)
+                try session.checkGeneration(generation)
+                return offer
             }
         )
     }
@@ -1122,6 +1127,21 @@ final class ParcelStore: ObservableObject {
         let updated = isDemo ? try demo.setNote(id: parcel.id, note: cleaned)
             : isGuest ? try device.setNote(id: parcel.id, note: cleaned)
             : try await api.setNote(id: parcel.id, note: cleaned)
+        try session.checkGeneration(generation)
+        upsert(updated)
+    }
+
+    /// Whether the parcel's page shows what a shop's email listed about it: an account's parcel only, never a guest's or
+    /// the demo's.
+    func takesEmailNote(_ parcel: Parcel) -> Bool {
+        !isDemo && !isGuest && session.user != nil
+    }
+
+    /// Removes what the emails said about the parcel for good; with `keeping`, saves that as its note in the same change.
+    func removeEmailNote(_ parcel: Parcel, keeping note: String?) async throws {
+        guard takesEmailNote(parcel) else { return }
+        let generation = session.generation
+        let updated = try await api.removeEmailNote(id: parcel.id, keeping: note)
         try session.checkGeneration(generation)
         upsert(updated)
     }

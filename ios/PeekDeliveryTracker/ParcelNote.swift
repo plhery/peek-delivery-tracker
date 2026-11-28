@@ -229,6 +229,57 @@ extension PackageFile {
     var isPDF: Bool { contentType == .applicationPdf }
 }
 
+/// What a shop's email listed about its one parcel (`Parcel.emailNote`): read-only, at the top of the note of an
+/// account's parcel, until its owner keeps it in the note or removes it. Like the note, it is its owner's alone and
+/// stays on the parcel's page.
+extension EmailNote {
+    /// A line each, as the web words them (`emailNoteLines`): "2 × Wool socks, Green", then the order number, the
+    /// pickup code, the days to return and the return code.
+    @MainActor func lines(_ localizer: Localizer) -> [String] {
+        items.map { item in "\(item.quantity) × \(item.name)" + (item.variant?.nonEmpty.map { ", \($0)" } ?? "") }
+            + [
+                order?.nonEmpty.map { localizer.text("note.email.order", ["order": $0]) },
+                pickupCode?.nonEmpty.map { localizer.text("note.email.pickupCode", ["code": $0]) },
+                returnDays.flatMap { $0 > 0 ? localizer.text("note.email.returnDays.many", ["count": $0]) : nil },
+                returnCode?.nonEmpty.map { localizer.text("note.email.returnCode", ["code": $0]) },
+            ].compactMap { $0 }
+    }
+
+    /// The note with these lines under it, for Keep in my note: the note's words without what trails them, a blank
+    /// line, then the lines; the lines alone when the note has no words. Cut to the note's limit (`noteWithEmail`).
+    @MainActor func kept(in note: String, _ localizer: Localizer) -> String {
+        let block = lines(localizer).joined(separator: "\n")
+        let words = note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "" : note.trimmingTrailingWhitespace
+        return ParcelNoteText.clip(words.isEmpty ? block : "\(words)\n\n\(block)")
+    }
+}
+
+private extension String {
+    var trimmingTrailingWhitespace: String {
+        var text = self
+        while text.last?.isWhitespace == true { text.removeLast() }
+        return text
+    }
+}
+
+/// The `PATCH` that removes what the emails said for good, later emails included: with `note`, Keep in my note, which
+/// saves the note in the same change. Without one, the note is left as it is: the key is not sent at all, as null would
+/// delete it.
+struct EmailNoteRemoval: Encodable, Sendable {
+    let note: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case note
+        case removeEmailNote = "remove_email_note"
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        if let note { try container.encode(note, forKey: .note) }
+        try container.encode(true, forKey: .removeEmailNote)
+    }
+}
+
 /// The `PATCH` that changes a parcel's note alone: null deletes it, as blank text does.
 struct NoteChange: Encodable, Sendable {
     let note: String?

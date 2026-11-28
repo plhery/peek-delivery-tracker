@@ -24,7 +24,7 @@ struct AddByEmailOffer: Decodable {
         let value: AddByEmail
 
         private enum Keys: String, CodingKey {
-            case address, createdAt, usedToday, lastMailAt, lastResult, lastAdded, recent, confirmation, notify
+            case address, createdAt, usedToday, lastMailAt, lastResult, lastAdded, recent, confirmation, notify, emailNotes
         }
 
         init(from decoder: any Decoder) throws {
@@ -38,7 +38,8 @@ struct AddByEmailOffer: Decodable {
                 lastAdded: try container.decodeIfPresent(Int.self, forKey: .lastAdded),
                 recent: (try container.decodeIfPresent([Known<AddByEmailEntry>].self, forKey: .recent) ?? []).compactMap(\.value),
                 confirmation: try? container.decodeIfPresent(ForwardingConfirmation.self, forKey: .confirmation),
-                notify: try? container.decodeIfPresent(Bool.self, forKey: .notify)
+                notify: try? container.decodeIfPresent(Bool.self, forKey: .notify),
+                emailNotes: try? container.decodeIfPresent(Bool.self, forKey: .emailNotes)
             )
         }
     }
@@ -64,6 +65,10 @@ extension AddByEmail {
     /// Whether each parcel an email adds is notified: on unless switched off, which a server before the switch doesn't
     /// say.
     var notifies: Bool { notify ?? true }
+
+    /// Whether what an email says goes on its parcel's note: on unless switched off, which a server before the switch
+    /// doesn't say.
+    var addsEmailNotes: Bool { emailNotes ?? true }
 }
 
 extension AddByEmailEntry {
@@ -108,6 +113,8 @@ final class AddByEmailModel: ObservableObject {
         var close: @MainActor () async throws -> Void
         /// Switches the notification of each parcel an email adds on or off.
         var notify: @MainActor (_ on: Bool) async throws -> AddByEmailResponse
+        /// Switches on or off what an email says going on its parcel's note.
+        var emailNotes: @MainActor (_ on: Bool) async throws -> AddByEmailResponse
     }
 
     /// Nil hides the row.
@@ -169,6 +176,11 @@ final class AddByEmailModel: ObservableObject {
     /// Notifies each parcel an email adds, or stops.
     @discardableResult func setNotify(_ on: Bool) async -> Bool {
         await change { try await $0.notify(on) }
+    }
+
+    /// Adds what an email says to its parcel's note, or stops.
+    @discardableResult func setEmailNotes(_ on: Bool) async -> Bool {
+        await change { try await $0.emailNotes(on) }
     }
 
     @discardableResult func turnOff() async -> Bool {

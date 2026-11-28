@@ -640,10 +640,14 @@ struct ParcelDetailView: View {
                 ParcelQuietNote(parcel: parcel, tint: branding.ink)
             }
             // The reader's own note, after what Peek AI, the pickup point and the carrier say.
-            if takesNote(parcel), note.shown(parcel) {
+            // What a shop's email listed shows at its top, even with no note of the reader's: an account's parcels only.
+            let emailNote = takesNote(parcel) && store.takesEmailNote(parcel) ? parcel.emailNote : nil
+            if takesNote(parcel), note.shown(parcel) || emailNote != nil {
                 ParcelNoteCard(text: note.text(of: parcel), files: note.files(of: parcel), fileURL: store.noteFileURL,
                                edit: { openNote(parcel) }, open: { openNoteFile($0, of: parcel) },
-                               remove: { note.removeFile($0, of: parcel, in: store) })
+                               remove: { note.removeFile($0, of: parcel, in: store) },
+                               emailNote: emailNote, keepsEmailNote: !note.hidesText,
+                               changeEmailNote: { keep in try await changeEmailNote(of: parcel, keep: keep) })
             }
             shipmentIdentity(parcel, links: trackingLinks, tint: branding.ink)
             if let details = parcel.carrierData {
@@ -1192,6 +1196,13 @@ struct ParcelDetailView: View {
 
     /// The parcel takes a private note here: a real one, of the account, the demo or this device's own lookups.
     private func takesNote(_ parcel: Parcel) -> Bool { sample == nil && store.takesNote(parcel) }
+
+    /// Removes what the shop's email said for good; kept, its lines go under the note's words in the same change.
+    private func changeEmailNote(of parcel: Parcel, keep: Bool) async throws {
+        let current = store.parcels.first { $0.id == parcel.id } ?? parcel
+        guard let emailNote = current.emailNote else { return }
+        try await store.removeEmailNote(current, keeping: keep ? emailNote.kept(in: note.text(of: current), localizer) : nil)
+    }
 
     /// Opens the note's sheet. A deleted note still waiting for its Undo is deleted now: the sheet starts afresh.
     private func openNote(_ parcel: Parcel) {

@@ -217,6 +217,89 @@ final class ParcelNoteTests: XCTestCase {
         XCTAssertEqual(data["outcome"], "error")
     }
 
+    // MARK: - What the shop's email said
+
+    private let emailNote = EmailNote(
+        items: [
+            EmailNoteItemsItem(name: "Example wool socks", quantity: 2, variant: "Forest Green"),
+            EmailNoteItemsItem(name: "Example mug", quantity: 1, variant: ""),
+        ],
+        order: "EX-1042", pickupCode: "4821", returnDays: 30, returnCode: "RT-77"
+    )
+
+    func testTheParcelsRowCarriesWhatTheEmailSaidAndTheSavedListKeepsIt() throws {
+        let id = UUID()
+        let row = """
+        {"id":"\(id.uuidString)","tracking_number":"TESTNOTE0001","label":"Socks","carrier":"dhl","created_at":"2026-11-01T08:00:00Z",
+         "sync_status":"ok","notifications_muted":false,
+         "email_note":{"items":[{"name":"Example wool socks","quantity":2,"variant":"Forest Green"},{"name":"Example mug","quantity":1}],
+                       "order":"EX-1042","pickup_code":"4821","return_days":30,"return_code":"RT-77"}}
+        """
+        let parcel = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(row.utf8))
+        let note = try XCTUnwrap(parcel.emailNote)
+        XCTAssertEqual(note.items, [EmailNoteItemsItem(name: "Example wool socks", quantity: 2, variant: "Forest Green"),
+                                    EmailNoteItemsItem(name: "Example mug", quantity: 1)])
+        XCTAssertEqual(note.order, "EX-1042")
+        XCTAssertEqual(note.pickupCode, "4821")
+        XCTAssertEqual(note.returnDays, 30)
+        XCTAssertEqual(note.returnCode, "RT-77")
+        XCTAssertFalse(parcel.hasNote, "What the email said is no note of the reader's")
+        let saved = try JSONDecoder.deliveryTracker.decode([Parcel].self, from: JSONEncoder.deliveryTracker.encode([parcel]))
+        XCTAssertEqual(saved.first?.emailNote, note)
+
+        let without = #"{"id":"\#(id.uuidString)","tracking_number":"TESTNOTE0001","label":"Socks","carrier":"dhl","created_at":"2026-11-01T08:00:00Z","sync_status":"ok","notifications_muted":false}"#
+        XCTAssertNil(try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(without.utf8)).emailNote)
+    }
+
+    func testTheEmailsLinesReadAsTheWebWordsThem() {
+        let localizer = Localizer()
+        let previous = localizer.language
+        defer { localizer.language = previous }
+        localizer.language = .en
+        XCTAssertEqual(emailNote.lines(localizer), [
+            "2 × Example wool socks, Forest Green", "1 × Example mug", "Order EX-1042", "Pickup code: 4821", "Return within 30 days",
+            "Return code: RT-77",
+        ])
+        XCTAssertEqual(EmailNote(items: [], returnDays: 1).lines(localizer), ["Return within 1 day"])
+        XCTAssertEqual(EmailNote(items: [], order: "", returnDays: 0).lines(localizer), [])
+        // The days take their language's form: one, few or many.
+        localizer.language = .ru
+        XCTAssertEqual(EmailNote(items: [], returnDays: 21).lines(localizer), ["Вернуть можно в течение 21 дня"])
+        XCTAssertEqual(EmailNote(items: [], returnDays: 5).lines(localizer), ["Вернуть можно в течение 5 дней"])
+        localizer.language = .fr
+        XCTAssertEqual(EmailNote(items: [], pickupCode: "4821").lines(localizer), ["Code de retrait\u{00A0}: 4821"])
+    }
+
+    func testKeepInMyNotePutsTheLinesUnderTheNotesWordsWithinTheLimit() {
+        let localizer = Localizer()
+        let previous = localizer.language
+        defer { localizer.language = previous }
+        localizer.language = .en
+        let lines = "2 × Example wool socks, Forest Green\n1 × Example mug\nOrder EX-1042\nPickup code: 4821\nReturn within 30 days\nReturn code: RT-77"
+        XCTAssertEqual(emailNote.kept(in: "  Gift for Sam \n\n ", localizer), "  Gift for Sam\n\n\(lines)")
+        XCTAssertEqual(emailNote.kept(in: "", localizer), lines)
+        XCTAssertEqual(emailNote.kept(in: " \n", localizer), lines)
+        let long = String(repeating: "a", count: 990)
+        let kept = emailNote.kept(in: long, localizer)
+        XCTAssertEqual(ParcelNoteText.length(kept), ParcelNoteLimits.maxLength)
+        XCTAssertEqual(kept, long + "\n\n2 × Exam")
+    }
+
+    func testRemovingWhatTheEmailSaidLeavesTheNoteUnlessItIsKept() throws {
+        let removing = try JSONSerialization.jsonObject(with: JSONEncoder.deliveryTracker.encode(EmailNoteRemoval(note: nil))) as? [String: Any]
+        XCTAssertEqual(removing?.keys.sorted(), ["remove_email_note"], "No note key: null would delete the note")
+        XCTAssertEqual(removing?["remove_email_note"] as? Bool, true)
+        XCTAssertEqual(String(decoding: try JSONEncoder.deliveryTracker.encode(EmailNoteRemoval(note: "Gift for Sam\n\n1 × Example mug")), as: UTF8.self),
+                       #"{"note":"Gift for Sam\n\n1 × Example mug","remove_email_note":true}"#)
+
+        // Neither is a rename for the counts: each is counted as kept or removed where it happens.
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        let path = "/api/packages/\(UUID().uuidString)"
+        XCTAssertNil(catalog.event(path: path, method: "PATCH", body: try JSONEncoder.deliveryTracker.encode(EmailNoteRemoval(note: nil))))
+        XCTAssertNil(catalog.event(path: path, method: "PATCH", body: try JSONEncoder.deliveryTracker.encode(EmailNoteRemoval(note: "Socks"))))
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["parcel-email-note-keep", "parcel-email-note-remove"]))
+    }
+
     // MARK: - Files
 
     func testAFilesNameKeepsWithin120CharactersAndFollowsItsType() {
@@ -530,6 +613,26 @@ final class ParcelNoteTests: XCTestCase {
                     XCTAssertGreaterThanOrEqual(Double(words.height) / 2, line * 3.5, label)
                     XCTAssertGreaterThanOrEqual(longCard.height, shortCard.height, label)
 
+                    // What the shop's email said, at the top of the card: with the reader's words, alone, and with Keep
+                    // waiting for a deleted note's Undo. As wide as the card, and taller than the words alone.
+                    func emailCard(_ text: String, keeps: Bool = true) -> some View {
+                        ParcelNoteCard(text: text, files: [], fileURL: { _ in nil }, edit: {}, open: { _ in },
+                                       emailNote: emailNote, keepsEmailNote: keeps, changeEmailNote: { _ in })
+                    }
+                    let emailed = try render(emailCard(short), width: width, scheme: scheme, size: size, localizer: localizer,
+                                             name: "note-card-email-\(label)")
+                    let emailOnly = try render(emailCard(""), width: width, scheme: scheme, size: size, localizer: localizer,
+                                               name: "note-card-email-only-\(label)")
+                    let waiting = try render(emailCard(short, keeps: false), width: width, scheme: scheme, size: size, localizer: localizer, name: nil)
+                    let wordsOnly = try render(ParcelNoteCard(text: short, files: [], fileURL: { _ in nil }, edit: {}, open: { _ in }),
+                                               width: width, scheme: scheme, size: size, localizer: localizer, name: nil)
+                    XCTAssertEqual(emailed.width, Int(width) * 2, label)
+                    XCTAssertEqual(emailOnly.width, Int(width) * 2, label)
+                    XCTAssertGreaterThan(emailed.height, wordsOnly.height, label)
+                    XCTAssertGreaterThan(emailed.height, emailOnly.height, label)
+                    XCTAssertEqual(waiting.height, emailed.height, label)
+                    XCTAssertNotEqual(waiting.pixels, emailed.pixels, "Keep shows it waits: \(label)")
+
                     // The name of a card in the list: the mark is drawn after it, in the name's font, and the name is never cut.
                     func name(_ noted: Bool) -> some View {
                         ParcelNoteMark.name("Birthday gift for Léa and Sam", noted: noted, tint: .black)
@@ -587,8 +690,8 @@ final class ParcelNoteTests: XCTestCase {
         XCTAssertNotEqual(clipped.pixels, noted.pixels)
     }
 
-    /// The note and its files stay on the parcel's page: the widgets' snapshot, Siri's and Shortcuts' answers, a Live
-    /// Activity and a shared link carry none of them.
+    /// The note, its files and what the shop's email said stay on the parcel's page: the widgets' snapshot, Siri's and
+    /// Shortcuts' answers, a Live Activity and a shared link carry none of them.
     @MainActor func testTheNoteNeverReachesTheWidgetsSiriALiveActivityOrASharedLink() async throws {
         let localizer = Localizer()
         let previous = localizer.language
@@ -598,12 +701,15 @@ final class ParcelNoteTests: XCTestCase {
         let file = PackageFile(id: UUID(), name: "Doorcode-receipt.pdf", contentType: .applicationPdf, size: 10,
                                createdAt: "2026-11-01T08:00:00Z", url: "/api/files/a", expiresAt: "2026-11-02T10:00:00Z")
         var noted = parcel(label: "Records", note: "Door code 4521", files: [file])
+        noted.emailNote = EmailNote(items: [EmailNoteItemsItem(name: "Example wool socks", quantity: 2, variant: "Forest Green")],
+                                    order: "EX-1042", pickupCode: "4521", returnCode: "RT-77")
         noted.trackingEvents = [TrackingEvent(id: UUID(), packageID: noted.id, stage: .inTransit, description: "In transit",
                                               location: nil, occurredAt: "2026-11-01T18:00:00Z")]
         func carriesNone(_ text: String, _ what: String) {
             XCTAssertFalse(text.contains("4521"), what)
             XCTAssertFalse(text.contains("Doorcode"), what)
             XCTAssertFalse(text.contains("/api/files"), what)
+            for said in ["Example wool socks", "Forest Green", "EX-1042", "RT-77"] { XCTAssertFalse(text.contains(said), what) }
         }
 
         let published = ParcelStore.widgetDeliveries(of: [noted], localizer: localizer, now: now)

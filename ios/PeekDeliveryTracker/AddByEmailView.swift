@@ -1,9 +1,9 @@
 import SwiftUI
 
 /// The forwarding address's page in Settings. Forwarding one email by hand is all it asks: the address to copy, then
-/// what the last emails did, and whether each parcel an email adds is notified (on unless switched off). Having the
-/// mail service forward by itself, with its steps, stays folded away until wanted, or until Gmail's confirmation is
-/// waiting.
+/// what the last emails did, whether each parcel an email adds is notified and whether what the email lists goes on its
+/// parcel's note (each on unless switched off). Having the mail service forward by itself, with its steps, stays folded
+/// away until wanted, or until Gmail's confirmation is waiting.
 struct AddByEmailPage: View {
     @ObservedObject var model: AddByEmailModel
     /// The account's address, which tells the mail service the steps start on.
@@ -19,6 +19,8 @@ struct AddByEmailPage: View {
     @State private var forwarding = false
     /// The notification switch's position while it is saved: nil once the server has answered.
     @State private var notifyChoice: Bool?
+    /// The email notes switch's position while it is saved: nil once the server has answered.
+    @State private var emailNotesChoice: Bool?
 
     var body: some View {
         ScrollView {
@@ -177,6 +179,8 @@ struct AddByEmailPage: View {
             settingsDivider
             notification(inbox)
             settingsDivider
+            emailNotes(inbox)
+            settingsDivider
             Button { Task { await model.turnOff() } } label: {
                 SettingsRow(title: localizer.text("inbox.off"), symbol: "trash")
             }
@@ -203,6 +207,25 @@ struct AddByEmailPage: View {
         .tint(settingsGreen)
         .disabled(model.working || notifyChoice != nil)
         .accessibilityIdentifier("addByEmail.notify")
+    }
+
+    /// What an email says going on its parcel's note, on unless switched off: shown and saved as the notification is.
+    private func emailNotes(_ inbox: AddByEmail) -> some View {
+        Toggle(isOn: Binding(get: { emailNotesChoice ?? inbox.addsEmailNotes }, set: { on in
+            guard emailNotesChoice == nil else { return }
+            emailNotesChoice = on
+            Task {
+                await model.setEmailNotes(on)
+                emailNotesChoice = nil
+            }
+        })) {
+            SettingsRow(title: localizer.text("inbox.emailNotes"), symbol: EmailNoteBlock.symbol, padded: false)
+        }
+        .rowToggle()
+        .padding(15)
+        .tint(settingsGreen)
+        .disabled(model.working || emailNotesChoice != nil)
+        .accessibilityIdentifier("addByEmail.emailNotes")
     }
 
     @ViewBuilder private var renewButtons: some View {

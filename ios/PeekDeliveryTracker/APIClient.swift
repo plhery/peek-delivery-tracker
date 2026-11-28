@@ -305,6 +305,11 @@ final class DeliveryAPIClient {
         try await request("/api/packages/\(id.uuidString)", method: "PATCH", body: NoteChange(note: note))
     }
 
+    /// Removes what the emails said about the parcel for good; with `keeping`, saves that as its note in the same change.
+    func removeEmailNote(id: UUID, keeping note: String?) async throws -> Parcel {
+        try await request("/api/packages/\(id.uuidString)", method: "PATCH", body: EmailNoteRemoval(note: note))
+    }
+
     /// Adds a photo or PDF to the parcel's note: its bytes as they are, its type and name in the headers. A refusal is a
     /// `NoteFileError` that says why, with the server's status.
     func addFile(id: UUID, _ file: PreparedNoteFile) async throws -> AddPackageFileResponse {
@@ -617,6 +622,13 @@ final class DeliveryAPIClient {
     /// address.
     func setAddByEmailNotify(_ notify: Bool) async throws -> AddByEmailResponse {
         let body = try JSONEncoder.deliveryTracker.encode(["notify": notify])
+        return try AddByEmailOffer.decode(try await rawRequest("/api/account/inbox", method: "PATCH", body: body).0)
+    }
+
+    /// Switches on or off what an email says going on its parcel's note. The server answers 404 when the account has no
+    /// address.
+    func setAddByEmailNotes(_ on: Bool) async throws -> AddByEmailResponse {
+        let body = try JSONEncoder.deliveryTracker.encode(["emailNotes": on])
         return try AddByEmailOffer.decode(try await rawRequest("/api/account/inbox", method: "PATCH", body: body).0)
     }
 

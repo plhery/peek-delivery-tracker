@@ -328,6 +328,10 @@
           "confidence": "low"
         },
         {
+          "pattern": "^SH\\d{12}PE$",
+          "confidence": "low"
+        },
+        {
           "pattern": "^R[NS]\\d{10}Y$",
           "confidence": "low"
         },
@@ -61479,7 +61483,8 @@
       ],
       "countries": [
         "SA",
-        "KW"
+        "KW",
+        "AE"
       ],
       "color": "#1f63ac",
       "selectable": true,
@@ -61501,6 +61506,10 @@
       "detectionRules": [
         {
           "pattern": "^CGD\\d{11}$",
+          "confidence": "high"
+        },
+        {
+          "pattern": "^CGG\\d{11}$",
           "confidence": "high"
         }
       ],

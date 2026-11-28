@@ -323,6 +323,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^SH\\d{12}PE$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^R[NS]\\d{10}Y$",
         "confidence": "low"
       },
@@ -61474,7 +61478,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "countries": [
       "SA",
-      "KW"
+      "KW",
+      "AE"
     ],
     "color": "#1f63ac",
     "selectable": true,
@@ -61496,6 +61501,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^CGD\\d{11}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^CGG\\d{11}$",
         "confidence": "high"
       }
     ],

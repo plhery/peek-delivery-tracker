@@ -333,5 +333,9 @@
   { "id": "ptt", "catalog": "ptt", "name": "PTT", "languages": ["en"] },
   { "id": "starintlship", "catalog": "starintlship", "name": "StarinTlship", "languages": ["en", "zh"] },
   { "id": "omgo", "catalog": "omgo", "name": "OMGO", "languages": ["en", "zh"] },
-  { "id": "hainan-airlines-cargo", "catalog": "hainan-airlines-cargo", "name": "Hainan Airlines Cargo", "languages": ["en", "zh"] }
+  { "id": "hainan-airlines-cargo", "catalog": "hainan-airlines-cargo", "name": "Hainan Airlines Cargo", "languages": ["en", "zh"] },
+  { "id": "j-and-t", "catalog": "j-and-t", "name": "J&T Express", "languages": ["en"] },
+  { "id": "deppon", "catalog": "deppon", "name": "Deppon", "languages": ["en", "zh"] },
+  { "id": "postlogistics", "catalog": "postlogistics", "name": "PostLogistics", "languages": ["en", "de"] },
+  { "id": "neighbour-express", "catalog": "neighbour-express", "name": "Neighbour Express", "languages": ["en"] }
 ]

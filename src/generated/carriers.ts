@@ -2688,6 +2688,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Hainan Airlines Cargo tracking: 880 AWB numbers & help",
       "name": "Hainan Airlines Cargo",
       "color": "#cf422f"
+    },
+    {
+      "id": "j-and-t",
+      "catalog": "j-and-t",
+      "slug": "j-and-t-tracking",
+      "title": "J&T Express tracking: Southeast Asia numbers, statuses, help",
+      "name": "J&T Express",
+      "color": "#ff0000"
+    },
+    {
+      "id": "deppon",
+      "catalog": "deppon",
+      "slug": "deppon-tracking",
+      "title": "Deppon Express tracking: DPK numbers, statuses and help",
+      "name": "Deppon",
+      "color": "#004191"
+    },
+    {
+      "id": "postlogistics",
+      "catalog": "postlogistics",
+      "slug": "postlogistics-tracking",
+      "title": "PostLogistics (Swiss Post Cargo) tracking & help",
+      "name": "PostLogistics",
+      "color": "#ffcc00"
+    },
+    {
+      "id": "neighbour-express",
+      "catalog": "neighbour-express",
+      "slug": "neighbour-express-tracking",
+      "title": "Neighbour Express tracking: Canada delivery, returns & help",
+      "name": "Neighbour Express",
+      "color": "#254b8d"
     }
   ],
   "de": [
@@ -5162,6 +5194,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "trans-o-flex Sendungsverfolgung: App, Zustellung & Kontakt",
       "name": "trans-o-flex",
       "color": "#f37e00"
+    },
+    {
+      "id": "postlogistics",
+      "catalog": "postlogistics",
+      "slug": "postlogistics-sendungsverfolgung",
+      "title": "PostLogistics (Swiss Post Cargo) Sendungsverfolgung & Hilfe",
+      "name": "PostLogistics",
+      "color": "#ffcc00"
     }
   ],
   "fr": [
@@ -22706,6 +22746,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "海航货运单号查询：880航空主运单格式、状态与电话",
       "name": "Hainan Airlines Cargo",
       "color": "#cf422f"
+    },
+    {
+      "id": "deppon",
+      "catalog": "deppon",
+      "slug": "debang-kuaidi-danhao-chaxun",
+      "title": "德邦快递单号查询：DPK单号格式、物流状态与95353客服",
+      "name": "Deppon",
+      "color": "#004191"
     }
   ],
   "nl": [

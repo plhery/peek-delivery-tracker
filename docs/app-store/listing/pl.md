@@ -75,6 +75,6 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 • Znajomi: połóż swój paszport obok paszportu znajomego i zobacz znaczki, które oboje macie. Nowy przełącznik „Kraje” decyduje, czy znajomi widzą twoje kraje.
 • Dodaj prywatną notatkę do dowolnej przesyłki, z maksymalnie 5 zdjęciami lub plikami PDF: numer zamówienia, etykieta zwrotna, paragon. Widzisz ją tylko ty, nawet gdy udostępniasz przesyłkę.
 • Wklej link śledzenia ze sklepu, zanim zamówienie zostanie wysłane, a Peek poczeka na przesyłkę.
-• Na ekranie przesyłki „Co się nie zgadza?” zaczyna się teraz od „Przesyłka do mnie nie dotarła” i podpowiada, co zrobić dalej. Menu przesyłki proponuje „Skontaktuj się z obsługą przewoźnika <nazwa>”, gdy przewoźnik ma stronę pomocy.
+• Na ekranie przesyłki „Co się nie zgadza?” zaczyna się teraz od „Przesyłka do mnie nie dotarła” i podpowiada, co zrobić dalej. Menu przesyłki zawiera teraz link do obsługi klienta przewoźnika, jeśli ten ma stronę pomocy.
 • Przesyłki w doręczeniu widać w sekcji „Dostawa dziś”, aktywności na żywo kończą się wraz z trasą doręczeń, a w Peek AI „Dlaczego” wymienia przesyłki, na których się opiera.
 ```

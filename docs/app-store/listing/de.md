@@ -75,6 +75,6 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 • Freunde: Leg deinen Reisepass neben den eines Freundes und sieh, welche Briefmarken ihr beide habt. Ein neuer Schalter „Länder“ legt fest, ob Freunde deine Länder sehen.
 • Füge jedem Paket eine private Notiz hinzu, mit bis zu 5 Fotos oder PDFs: Bestellnummer, Rücksendeetikett, Kaufbeleg. Nur du siehst sie, auch wenn du das Paket teilst.
 • Füge den Tracking-Link eines Shops ein, bevor die Bestellung verschickt ist, und Peek wartet auf das Paket.
-• Auf der Seite eines Pakets beginnt „Was stimmt nicht?“ jetzt mit „Ich habe es nicht erhalten“ und sagt dir, was du als Nächstes tun kannst. Das Menü des Pakets bietet „Kundendienst von <Paketdienst> kontaktieren“ an, wenn der Paketdienst eine Hilfeseite hat.
+• Auf der Seite eines Pakets beginnt „Was stimmt nicht?“ jetzt mit „Ich habe es nicht erhalten“ und sagt dir, was du als Nächstes tun kannst. Das Menü des Pakets verlinkt jetzt auf den Kundendienst des Paketdienstes, wenn dieser eine Hilfeseite hat.
 • Pakete in Zustellung stehen unter „Heute erwartet“, Live-Aktivitäten enden mit der Zustelltour, und bei Peek AI nennt „Warum“ die Pakete, auf denen die Schätzung beruht.
 ```

@@ -77,6 +77,6 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 • Amis : pose ton passeport à côté de celui d’un ami et vois les timbres que vous avez tous les deux. Un nouveau bouton « Pays » permet de choisir si tes amis voient tes pays.
 • Ajoute une note privée à n’importe quel colis, avec jusqu’à 5 photos ou PDF : un numéro de commande, une étiquette de retour, un reçu. Elle n’est visible que par toi, même quand tu partages le colis.
 • Colle le lien de suivi d’une boutique avant que la commande soit expédiée, et Peek attend le colis.
-• Sur la page d’un colis, « Qu’est-ce qui cloche ? » commence désormais par « Je ne l’ai pas reçu » et te dit quoi faire ensuite. Le menu du colis propose « Contacter le service client de <transporteur> » quand le transporteur a une page d’aide.
+• Sur la page d’un colis, « Qu’est-ce qui cloche ? » commence désormais par « Je ne l’ai pas reçu » et te dit quoi faire ensuite. Le menu du colis renvoie désormais vers le service client du transporteur quand celui-ci a une page d’aide.
 • Les colis en livraison apparaissent sous « Livraison prévue aujourd’hui », les activités en direct se terminent avec la tournée de livraison et, dans Peek IA, « Pourquoi » cite les colis sur lesquels il se fonde.
 ```

@@ -75,6 +75,6 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 • Amigos: pon tu pasaporte junto al de un amigo y mira los sellos que tenéis los dos. Un nuevo interruptor «Países» decide si tus amigos ven tus países.
 • Añade una nota privada a cualquier paquete, con hasta 5 fotos o PDF: un número de pedido, una etiqueta de devolución, un recibo. Solo tú puedes verla, aunque compartas el paquete.
 • Pega el enlace de seguimiento de una tienda antes de que se envíe el pedido y Peek esperará el paquete.
-• En la página de un paquete, «¿Qué falla?» ahora empieza por «No lo he recibido» y te dice qué hacer a continuación. El menú del paquete ofrece «Contactar con la atención al cliente de <transportista>» cuando el transportista tiene una página de ayuda.
+• En la página de un paquete, «¿Qué falla?» ahora empieza por «No lo he recibido» y te dice qué hacer a continuación. El menú del paquete ahora enlaza con la atención al cliente del transportista cuando este tiene una página de ayuda.
 • Los paquetes en reparto aparecen en «Entrega prevista hoy», las actividades en directo terminan con la ruta de reparto y, en Peek IA, «Por qué» indica los paquetes en los que se basa.
 ```

@@ -77,6 +77,6 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 • Friends: put your passport beside a friend’s and see the stamps you both have. A new “Countries” switch chooses whether friends see your countries.
 • Add a private note to any parcel, with up to 5 photos or PDFs: an order number, a return label, a receipt. Only you can see it, even when you share the parcel.
 • Paste a shop’s tracking link before the order has shipped, and Peek waits for the parcel.
-• On a parcel’s page, “What’s off?” now starts with “I haven’t received it” and tells you what to do next. The parcel’s menu offers “Contact <carrier> support” when the carrier has a help page.
+• On a parcel’s page, “What’s off?” now starts with “I haven’t received it” and tells you what to do next. The parcel’s menu now links to the carrier’s support when the carrier has a help page.
 • Parcels out for delivery are listed under “Arriving today”, Live Activities end with the delivery round, and Peek AI’s Why names the parcels it goes by.
 ```

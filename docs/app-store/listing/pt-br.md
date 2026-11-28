@@ -75,6 +75,6 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 • Amigos: coloque seu passaporte ao lado do de um amigo e veja os selos que vocês dois têm. Um novo botão “Países” define se seus amigos veem seus países.
 • Adicione uma anotação privada a qualquer encomenda, com até 5 fotos ou PDF: um número de pedido, uma etiqueta de devolução, um recibo. Só você vê, mesmo quando compartilha a encomenda.
 • Cole o link de rastreamento de uma loja antes de o pedido ser enviado, e o Peek aguarda a encomenda.
-• Na página de uma encomenda, “O que está errado?” agora começa com “Não recebi a encomenda” e diz o que fazer em seguida. O menu da encomenda oferece “Falar com o atendimento de <transportadora>” quando a transportadora tem uma página de ajuda.
+• Na página de uma encomenda, “O que está errado?” agora começa com “Não recebi a encomenda” e diz o que fazer em seguida. O menu da encomenda agora tem um link para o atendimento da transportadora quando ela tem uma página de ajuda.
 • As encomendas que saíram para entrega aparecem em “Chegando hoje”, as Atividades ao Vivo terminam junto com a rota de entrega e, no Peek IA, “Por quê” mostra as encomendas em que se baseia.
 ```

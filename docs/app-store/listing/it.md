@@ -75,6 +75,6 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 • Amici: metti il tuo passaporto accanto a quello di un amico e guarda i francobolli che avete entrambi. Un nuovo interruttore «Paesi» decide se gli amici vedono i tuoi paesi.
 • Aggiungi una nota privata a qualsiasi pacco, con fino a 5 foto o PDF: un numero d’ordine, un’etichetta di reso, una ricevuta. La vedi solo tu, anche quando condividi il pacco.
 • Incolla il link di tracciamento di un negozio prima che l’ordine sia spedito, e Peek aspetta il pacco.
-• Nella pagina di un pacco, «Cosa non torna?» ora inizia con «Non l’ho ricevuto» e ti dice cosa fare dopo. Il menu del pacco offre «Contatta l’assistenza di <corriere>» quando il corriere ha una pagina di aiuto.
+• Nella pagina di un pacco, «Cosa non torna?» ora inizia con «Non l’ho ricevuto» e ti dice cosa fare dopo. Se il corriere ha una pagina di aiuto, il menu del pacco ora rimanda alla sua assistenza.
 • I pacchi in consegna compaiono sotto «In arrivo oggi», le Attività Live terminano con il giro di consegne e, in Peek IA, «Perché» indica i pacchi su cui si basa.
 ```

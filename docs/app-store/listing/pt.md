@@ -75,6 +75,6 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 • Amigos: põe o teu passaporte ao lado do de um amigo e vê os selos que ambos têm. Um novo botão «Países» decide se os teus amigos veem os teus países.
 • Adiciona uma nota privada a qualquer encomenda, com até 5 fotos ou PDF: um número de encomenda, uma etiqueta de devolução, um recibo. Só tu a vês, mesmo quando partilhas a encomenda.
 • Cola a ligação de seguimento de uma loja antes de a encomenda ser enviada, e o Peek fica à espera dela.
-• Na página de uma encomenda, «O que está errado?» começa agora com «Não recebi a encomenda» e diz-te o que fazer a seguir. O menu da encomenda mostra «Contactar o apoio ao cliente de <transportadora>» quando a transportadora tem uma página de ajuda.
+• Na página de uma encomenda, «O que está errado?» começa agora com «Não recebi a encomenda» e diz-te o que fazer a seguir. O menu da encomenda tem agora uma ligação para o apoio ao cliente da transportadora quando esta tem uma página de ajuda.
 • As encomendas em distribuição aparecem em «Entrega prevista hoje», as atividades em direto terminam com a ronda de entregas e, no Peek IA, «Porquê» indica as encomendas em que se baseia.
 ```

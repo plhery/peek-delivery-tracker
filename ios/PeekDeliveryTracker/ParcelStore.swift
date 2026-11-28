@@ -2606,7 +2606,8 @@ final class ParcelStore: ObservableObject {
 
     /// The parcels followed on this iPhone before signing in join the account, under the names they had here, and
     /// archived or quiet as they were here (the claim says so), each time the account's list starts: at sign-in, at each launch and as an
-    /// invitation comes or goes. The device lets go of each one the account now has. One the account
+    /// invitation comes or goes. The device lets go of each one the account now has. One whose link the service no
+    /// longer has, as when it expired, stays here no longer updated, with its note and its files. One the account
     /// has no room for stays here, and the list says how many stayed once a sign-in, and again only
     /// when that number changes; a claim cut short says nothing. Tests call it directly: the rest of
     /// a signed-in start asks the system for the notification settings, which a fresh simulator can hold for minutes.
@@ -2624,13 +2625,10 @@ final class ParcelStore: ObservableObject {
                 if let id = result.packageID { device.handOverNoteFiles(linkID: result.id, to: id, account: user.id) }
             }
             // A parcel the account has no room for stays on the device, and so does someone else's that it could not keep.
-            device.release(Set(response.results.filter { result in
-                switch result.outcome {
-                case .kept, .already: true
-                case .quota: false
-                case .unavailable: !device.isViewer(linkID: result.id)
-                }
-            }.map(\.id)))
+            device.release(Set(response.results.filter { $0.outcome == .kept || $0.outcome == .already }.map(\.id)))
+            // One of this iPhone's own whose link is gone, as when it expired, stays too, with its note and its files,
+            // no longer updated, for the reader to delete.
+            device.freeze(Set(response.results.filter { $0.outcome == .unavailable && !device.isViewer(linkID: $0.id) }.map(\.id)))
             full += response.results.count { $0.outcome == .quota }
         }
         if LeftOnDeviceMemory.isNews(full, for: user.id) { leftOnDevice = LeftOnDevice(count: full) }

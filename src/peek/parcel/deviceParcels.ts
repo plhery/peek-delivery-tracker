@@ -3,7 +3,7 @@ import { ParcelAlreadyExistsError, type ParcelRepo } from '../../types';
 import { linkNote } from '../deviceNotes';
 import { claimParcelLinks, forgetParcelLink, readParcelLink } from '../links';
 import { handOverNoteFiles, moveNoteIntoDemo } from '../keptNotes';
-import { forgetRecent, recentFor, type RecentParcel } from '../recents';
+import { forgetRecent, freezeRecent, recentFor, type RecentParcel } from '../recents';
 
 /**
  * "Bring these parcels too?": the other parcels this device followed before
@@ -59,7 +59,8 @@ const CLAIM_BATCH = 20;
 /**
  * How bringing parcels along ended: how many joined the account or were there
  * already, and the ones it refused. `quota`: the account is full; such a parcel
- * stays on the device, to be offered again. `unavailable`: its link is gone.
+ * stays on the device, to be offered again. `unavailable`: its link is gone, as
+ * when it expired; one of the device's own stays on it, no longer updated.
  */
 export interface BroughtAlong {
   brought: number;
@@ -84,6 +85,9 @@ export async function bringAlong(parcels: readonly RecentParcel[], auth: ApiAuth
     for (const result of results) {
       if (result.outcome === 'quota' || result.outcome === 'unavailable') {
         outcome.refused.push({ id: result.id, reason: result.outcome });
+        // One of the device's own keeps its last answer, its note and its files, as a read of its link would leave it.
+        const sent = batch.find((recent) => recent.id === result.id);
+        if (result.outcome === 'unavailable' && sent?.key && recentFor(result.id)?.key === sent.key) freezeRecent(result.id);
         continue;
       }
       await handOverNoteFiles(result.id, result.packageId, auth);
@@ -101,6 +105,7 @@ export async function bringAlongInDemo(parcels: readonly RecentParcel[], repo: P
     const read = await readParcelLink(recent.id, { key: recent.key }).catch(() => recent.snapshot);
     if (read === 'unavailable' || !read.link.canKeep || !read.parcel.trackingNumber) {
       outcome.refused.push({ id: recent.id, reason: 'unavailable' });
+      if (read === 'unavailable' && recent.key && recentFor(recent.id)?.key === recent.key) freezeRecent(recent.id);
       continue;
     }
     try {

@@ -875,10 +875,7 @@ class DeviceParcels(
                     entries = entries.filterIndexed { position, _ -> position != index }
                     keys = keys.setting(entry.linkId, null)
                 } else {
-                    // The service forgot this phone's own lookup, and its notifications with it: its last answer stays.
-                    change(index) { it.copy(frozen = DateParser.isoString(now()), alertToken = null, alertPreset = null) }
-                    keys = keys.setting(entry.linkId, null)
-                    alertsAsked = alertsAsked.setting(entry.linkId, null)
+                    freezeAt(index)
                 }
             } catch (error: Exception) {
                 trouble = error
@@ -888,6 +885,14 @@ class DeviceParcels(
         save()
         (trouble ?: recovery.trouble)?.let { throw it }
         return contacted
+    }
+
+    /** The service forgot this phone's own lookup, and its notifications with it: its last answer stays, no longer updated. */
+    private fun freezeAt(index: Int) {
+        val linkId = entries[index].linkId
+        change(index) { it.copy(frozen = DateParser.isoString(now()), alertToken = null, alertPreset = null) }
+        keys = keys.setting(linkId, null)
+        alertsAsked = alertsAsked.setting(linkId, null)
     }
 
     /** The links `recoverParcels` read again, and the trouble that ended its round. */
@@ -1299,6 +1304,20 @@ class DeviceParcels(
                 for ((linkId, token) in alerts) attempt { client.removeAlert(linkId, removal(token)) }
             }
         }
+    }
+
+    /**
+     * An account found these links of this phone's own gone, as when they expired: each parcel stays here as it was last
+     * shown, with its note and its files, no longer updated ([freezeAt]), until the reader deletes it, as the web keeps
+     * it. A key whose parcel was lost here goes with its link.
+     */
+    fun freeze(linkIds: Set<String>) {
+        if (linkIds.isEmpty()) return
+        for (id in linkIds) {
+            val index = entries.indexOfFirst { it.linkId.equalsCanonically(id) && !it.isViewer }
+            if (index < 0) keys = keys.setting(id, null) else if (!entries[index].isFrozen) freezeAt(index)
+        }
+        save()
     }
 
     // Following a link

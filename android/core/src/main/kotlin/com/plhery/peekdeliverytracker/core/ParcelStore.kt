@@ -2378,9 +2378,10 @@ class ParcelStore(
     /**
      * The parcels followed on this phone before signing in join the account, under the names they had here, and archived
      * or quiet as they were here, each time the account's list starts: at sign-in, at each launch and as an invitation
-     * comes or goes. The device lets go of each one the account now has. One the account has no room for stays here, and
-     * the list says how many stayed once a sign-in, and again only when that number changes; a claim cut short says
-     * nothing.
+     * comes or goes. The device lets go of each one the account now has. One whose link the service no longer has, as
+     * when it expired, stays here no longer updated, with its note and its files. One the account has no room for stays
+     * here, and the list says how many stayed once a sign-in, and again only when that number changes; a claim cut short
+     * says nothing.
      */
     private suspend fun claimDeviceParcels() {
         val user = session.user ?: return
@@ -2404,12 +2405,15 @@ class ParcelStore(
             }
             // A parcel the account has no room for stays on the device, and so does someone else's that it could not keep.
             device.release(
-                response.results.filter { result ->
-                    when (result.outcome) {
-                        ClaimParcelResultOutcome.Kept, ClaimParcelResultOutcome.Already -> true
-                        ClaimParcelResultOutcome.Quota -> false
-                        ClaimParcelResultOutcome.Unavailable -> !device.isViewer(result.id)
-                    }
+                response.results.filter {
+                    it.outcome == ClaimParcelResultOutcome.Kept || it.outcome == ClaimParcelResultOutcome.Already
+                }.map { it.id }.toSet(),
+            )
+            // One of this phone's own whose link is gone, as when it expired, stays too, with its note and its files, no
+            // longer updated, for the reader to delete.
+            device.freeze(
+                response.results.filter {
+                    it.outcome == ClaimParcelResultOutcome.Unavailable && !device.isViewer(it.id)
                 }.map { it.id }.toSet(),
             )
             full += response.results.count { it.outcome == ClaimParcelResultOutcome.Quota }

@@ -2032,10 +2032,10 @@ class DeviceParcelTests {
     }
 
     /**
-     * An account with room for `room` more parcels. Each claim is answered for the links it sends, in their order: kept
-     * while there is room, `quota` once there is none.
+     * An account with room for `room` more parcels. Each claim is answered for the links it sends, in their order:
+     * `unavailable` for an [expired] link, kept while there is room, `quota` once there is none.
      */
-    private class AccountRoom(room: Int) {
+    private class AccountRoom(room: Int, private val expired: Set<String> = emptySet()) {
         private var left = room
         private val sent = mutableListOf<List<String>>()
         private val links = mutableListOf<ClaimParcelLink>()
@@ -2051,7 +2051,9 @@ class DeviceParcelTests {
             links += request.links
             ClaimParcelsResponse(
                 request.links.map { link ->
-                    if (left > 0) {
+                    if (link.id in expired) {
+                        ClaimParcelResult(id = link.id, outcome = ClaimParcelResultOutcome.Unavailable)
+                    } else if (left > 0) {
                         left -= 1
                         ClaimParcelResult(id = link.id, outcome = ClaimParcelResultOutcome.Kept, packageId = UUID.randomUUID())
                     } else {
@@ -2314,6 +2316,57 @@ class DeviceParcelTests {
             again.forget(id)
             assertEquals(emptyList<DeviceNoteFile>(), files.all)
             assertEquals(emptyList<String>(), folder.list()!!.toList())
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
+    /**
+     * As src/peek/parcel/BringAlong.test.tsx: a guest's parcel whose link expired before they signed in stays on the
+     * phone as it was last shown, no longer updated, with its note and its files; the reader deletes it as any other.
+     */
+    @Test
+    fun signingInKeepsAParcelWhoseLinkExpiredHereWithItsNoteAndFilesNoLongerUpdated() = runTest {
+        val folder = java.nio.file.Files.createTempDirectory("note-files").toFile()
+        try {
+            val noteFiles = DeviceNoteFiles(folder)
+            noteFiles.add("22222222222B", NoteFileUpload("%PDF-1.4 receipt".encodeToByteArray(), "Receipt.pdf", PackageFileType.ApplicationPdf))
+            val account = AccountRoom(1, expired = setOf("22222222222B"))
+            val phone = signingIn(
+                listOf("22222222222A", "22222222222B"), account, backgroundScope, notes = mapOf("22222222222B" to "Door code 4512"),
+                noteFiles = noteFiles,
+            )
+            val expiredId = phone.device.parcelId("22222222222B")!!
+            val session = phone.session(backgroundScope)
+            session.showWelcome()
+            val store = phone.store(session, backgroundScope)
+
+            session.verifyCode(email = "test@example.com", code = "123456")
+            store.start()
+            runCurrent()
+
+            assertEquals(listOf(listOf("22222222222A", "22222222222B")), account.claims)
+            // The kept one left the phone; the expired one stays without its key, and isn't offered to the account again.
+            assertNull(phone.device.parcelId("22222222222A"))
+            assertEquals(expiredId, phone.device.parcelId("22222222222B"))
+            assertTrue(phone.device.isFrozen(expiredId))
+            assertEquals(emptyMap<String, String>(), phone.storage.keys)
+            assertEquals(emptyList<ClaimParcelLink>(), phone.device.claims)
+            assertNull(store.leftOnDevice)
+            val kept = phone.device.list().single()
+            assertEquals("Door code 4512", kept.note)
+            assertEquals(listOf("Receipt.pdf"), kept.files?.map { it.name })
+            assertEquals(listOf("Receipt.pdf"), noteFiles.all.map { it.name })
+            phone.store(session, backgroundScope).start()
+            runCurrent()
+            assertEquals(1, account.claims.size)
+
+            // Deleting it forgets it here, files and all, and asks the service nothing: it has nothing left of it.
+            phone.device.forget(expiredId)
+            assertEquals(emptyList<Parcel>(), phone.device.list())
+            assertEquals(emptyList<DeviceNoteFile>(), noteFiles.all)
+            assertEquals(emptyList<String>(), phone.calls.all)
+            session.forceSignOut()
         } finally {
             folder.deleteRecursively()
         }

@@ -2270,12 +2270,16 @@ final class DeviceParcelTests: XCTestCase {
     }
 
     /// An account with room for `room` more parcels. Each claim is answered for the links it sends, in their order:
-    /// kept while there is room, `quota` once there is none.
+    /// `unavailable` for an `expired` link, kept while there is room, `quota` once there is none.
     private final class AccountRoom: @unchecked Sendable {
         private let lock = NSLock()
         private var left: Int
+        private let expired: Set<String>
         private var sent: [[String]] = []
-        init(_ room: Int) { left = room }
+        init(_ room: Int, expired: Set<String> = []) {
+            left = room
+            self.expired = expired
+        }
         var room: Int {
             get { lock.withLock { left } }
             set { lock.withLock { left = newValue } }
@@ -2285,6 +2289,7 @@ final class DeviceParcelTests: XCTestCase {
             lock.withLock {
                 sent.append(request.links.map(\.id))
                 return ClaimParcelsResponse(results: request.links.map { link in
+                    if expired.contains(link.id) { return ClaimParcelResult(id: link.id, outcome: .unavailable) }
                     guard left > 0 else { return ClaimParcelResult(id: link.id, outcome: .quota) }
                     left -= 1
                     return ClaimParcelResult(id: link.id, outcome: .kept, packageID: UUID())
@@ -3717,6 +3722,43 @@ final class DeviceParcelTests: XCTestCase {
         await store.claimDeviceParcels()
         XCTAssertEqual(passed.all, ["Label.pdf"])
         XCTAssertEqual(files.all, [])
+    }
+
+    /// A guest's parcel whose link expired before they signed in stays on this iPhone as it was last shown, no longer
+    /// updated, with its note and its files, as the web keeps it; the reader deletes it as any other.
+    func testSigningInKeepsAParcelWhoseLinkExpiredHereWithItsNoteAndFilesNoLongerUpdated() async throws {
+        let files = noteFiles()
+        let storage = Memory()
+        let calls = Calls()
+        let account = AccountRoom(1, expired: ["22222222222B"])
+        let (store, session, device, _) = try signingIn(["22222222222A", "22222222222B"], into: account, storage: storage, calls: calls,
+                                                        notes: ["22222222222B": "Size 42"], noteFiles: files)
+        defer { session.forceSignOut() }
+        let expiredID = try XCTUnwrap(device.parcelID(linkID: "22222222222B"))
+        _ = try device.addFile(id: expiredID, receipt())
+
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        await store.claimDeviceParcels()
+        XCTAssertEqual(account.claims, [["22222222222A", "22222222222B"]])
+        // The kept one left the iPhone; the expired one stays without its key, and isn't offered to the account again.
+        XCTAssertNil(device.parcelID(linkID: "22222222222A"))
+        XCTAssertEqual(device.parcelID(linkID: "22222222222B"), expiredID)
+        XCTAssertTrue(device.isFrozen(id: expiredID))
+        XCTAssertEqual(storage.keys, [:])
+        XCTAssertEqual(device.claims, [])
+        XCTAssertNil(store.leftOnDevice)
+        let kept = try XCTUnwrap(device.list().first { $0.id == expiredID })
+        XCTAssertEqual(kept.note, "Size 42")
+        XCTAssertEqual(kept.files?.map(\.name), ["Receipt.pdf"])
+        XCTAssertEqual(files.all.map(\.name), ["Receipt.pdf"])
+        await store.claimDeviceParcels()
+        XCTAssertEqual(account.claims.count, 1)
+
+        // Deleting it forgets it here, files and all, and asks the service nothing: it has nothing left of it.
+        await device.forget(id: expiredID)
+        XCTAssertEqual(device.list(), [])
+        XCTAssertEqual(files.all, [])
+        XCTAssertEqual(calls.all, [])
     }
 
     func testAKeptFileWhoseParcelLeftTheAccountIsLetGo() async throws {

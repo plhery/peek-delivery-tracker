@@ -296,7 +296,9 @@ Key server modules:
     the browser's own lookups and the shared parcels whose link lets their viewers keep them,
     and sends twenty to a request. A parcel
     a full account refuses stays on the device, the toast says so, and it is offered again
-    the next time the deliveries open.
+    the next time the deliveries open. One of the device's own whose link expired stays as a
+    copy no longer updated, with its note and files, until the reader deletes it; the apps do
+    the same.
   - The iPhone and Android apps bring their parcels into the account each time the
     account's list starts, at sign-in and at each launch, but not on a refresh. One a full
     account refuses stays on the phone, and the list says how many stayed once a sign-in,

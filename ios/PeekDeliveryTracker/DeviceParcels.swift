@@ -1096,6 +1096,21 @@ final class DeviceParcels {
         }
     }
 
+    /// An account found these links of this iPhone's own gone, as when they expired: each parcel stays here as it was
+    /// last shown, with its note and its files, no longer updated (`freeze`), until the reader deletes it, as the web
+    /// keeps it. A key whose parcel was lost here goes with its link.
+    func freeze(_ linkIDs: Set<String>) {
+        guard !linkIDs.isEmpty else { return }
+        for id in linkIDs {
+            if let index = entries.firstIndex(where: { $0.linkID == id && !$0.isViewer }) {
+                if !entries[index].isFrozen { freeze(at: index) }
+            } else {
+                keys[id] = nil
+            }
+        }
+        save()
+    }
+
     // MARK: - Following a link
 
     /// Keeps the parcel behind a link on this iPhone. With the link's owner key, handed over by

@@ -8,6 +8,7 @@ import { noteLink } from '../deviceNotes';
 import { ParcelLinkError } from '../links';
 import { clearPendingKeep, rememberPendingKeep } from '../pending';
 import * as keptNotes from '../keptNotes';
+import * as noteFiles from '../noteFiles';
 import { archiveRecent, forgetAllRecents, forgetRecent, freezeRecent, MAX_RECENTS, noteParcel, recentFor, rememberParcel, renameParcel, useRecents } from '../recents';
 import { BringAlongInDemo, BringAlongParcels } from './BringAlong';
 import { bringable, BRING_ALONG_STORAGE_KEY, bringAlong, bringAlongInDemo, markOffered, offeredParcels } from './deviceParcels';
@@ -128,9 +129,10 @@ describe('BringAlong', () => {
     expect(screen.getByRole('status')).not.toHaveTextContent('added');
     expect(recentFor(LINK_ID)).not.toBeNull();
     expect(mocks.retryLoad).not.toHaveBeenCalled();
-    // The parcel the account had no room for is offered again; the gone link is not.
+    // The parcel the account had no room for is offered again; the gone link stays, no longer updated, and is not.
     expect(offeredParcels().has(LINK_ID)).toBe(false);
-    expect(offeredParcels().has(OTHER_LINK_ID)).toBe(true);
+    expect(recentFor(OTHER_LINK_ID)).toMatchObject({ key: null, frozen: expect.any(String) });
+    expect(offeredParcels().has(OTHER_LINK_ID)).toBe(false);
   });
 
   it('reloads the deliveries when a later request fails, and offers again only the parcels still on the device', async () => {
@@ -272,6 +274,30 @@ describe('the device’s parcels to bring along', () => {
     expect(recentFor(OTHER_LINK_ID)).not.toBeNull();
   });
 
+  it('keep on the device one of its own whose link expired, no longer updated, with its note and files, for the reader to delete', async () => {
+    noteParcel(OTHER_LINK_ID, 'Door code 4812');
+    shareKeepable();
+    const files = vi.spyOn(noteFiles, 'forgetDeviceNoteFiles');
+    mocks.claim.mockResolvedValue([
+      { id: LINK_ID, outcome: 'kept', packageId: 'p1' }, { id: OTHER_LINK_ID, outcome: 'unavailable' }, { id: SHARED_LINK_ID, outcome: 'unavailable' },
+    ]);
+    expect(await bringAlong([recentFor(LINK_ID)!, recentFor(OTHER_LINK_ID)!, recentFor(SHARED_LINK_ID)!], auth)).toEqual({
+      brought: 1, refused: [{ id: OTHER_LINK_ID, reason: 'unavailable' }, { id: SHARED_LINK_ID, reason: 'unavailable' }],
+    });
+    expect(recentFor(LINK_ID)).toBeNull();
+    expect(recentFor(OTHER_LINK_ID)).toMatchObject({ key: null, frozen: expect.any(String), note: 'Door code 4812' });
+    expect(files).toHaveBeenCalledExactlyOnceWith(LINK_ID);
+    // Someone else's stays as it was.
+    expect(recentFor(SHARED_LINK_ID)).toMatchObject({ key: null, name: 'From a friend' });
+    expect(recentFor(SHARED_LINK_ID)?.frozen).toBeUndefined();
+    // It isn't offered again, and the reader deletes it like any other.
+    expect(bringable([recentFor(OTHER_LINK_ID)!], null)).toEqual([]);
+    forgetRecent(OTHER_LINK_ID);
+    expect(recentFor(OTHER_LINK_ID)).toBeNull();
+    expect(files).toHaveBeenLastCalledWith(OTHER_LINK_ID);
+    files.mockRestore();
+  });
+
   it('keep a shared parcel without a key, as its viewer, and let it leave the device once kept', async () => {
     shareKeepable();
     mocks.claim.mockImplementation(keptAll);
@@ -369,7 +395,7 @@ describe('the device’s parcels to bring along', () => {
     renameParcel(LINK_ID, null);
     mocks.read.mockResolvedValueOnce('unavailable').mockRejectedValueOnce(new Error('unreadable'));
     expect(await bringAlongInDemo([recentFor(LINK_ID)!, recentFor(OTHER_LINK_ID)!], repo)).toEqual({ brought: 1, refused: [{ id: LINK_ID, reason: 'unavailable' }] });
-    expect(recentFor(LINK_ID)).not.toBeNull();
+    expect(recentFor(LINK_ID)).toMatchObject({ key: null, frozen: expect.any(String) });
     expect(recentFor(OTHER_LINK_ID)).toBeNull();
     // The same number again: the demo has it, and the device copy goes all the same.
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: ups(OTHER_LINK_ID) });

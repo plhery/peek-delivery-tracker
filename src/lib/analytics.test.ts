@@ -234,6 +234,8 @@ describe('action mapping shared with native', () => {
     expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"label":"Shoes"}')).toBe('parcel-rename');
     expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"note":"private words"}')).toBeUndefined();
     expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"note":null}')).toBeUndefined();
+    expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"remove_email_note":true}')).toBeUndefined();
+    expect(apiAnalyticsEvent('/api/packages/private-parcel-id', 'PATCH', '{"note":"kept","remove_email_note":true}')).toBeUndefined();
   });
 });
 

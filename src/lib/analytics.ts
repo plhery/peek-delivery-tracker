@@ -200,11 +200,12 @@ export function trackAction(name: string, outcome?: AnalyticsOutcome, spot?: Ana
   enqueue({ screen, mode, name, outcome, ...(spot ? { spot } : {}), ...(reason ? { reason } : {}) });
 }
 
-/** A parcel's change that holds its note and not its name. */
+/** A parcel's change that holds its note, or removes what its emails said, and not its name. */
 function noteAlone(body: unknown): boolean {
   try {
     const value: unknown = typeof body === 'string' ? JSON.parse(body) : body;
-    return Boolean(value) && typeof value === 'object' && Object.hasOwn(value as object, 'note') && !Object.hasOwn(value as object, 'label');
+    if (!value || typeof value !== 'object' || Object.hasOwn(value, 'label')) return false;
+    return Object.hasOwn(value, 'note') || Object.hasOwn(value, 'remove_email_note');
   } catch { return false; }
 }
 
@@ -220,7 +221,8 @@ export function apiAnalyticsEvent(path: string, method = 'GET', body?: unknown):
     } catch { /* Malformed requests are not analytics input. */ }
     return;
   }
-  // A note saved or deleted counts as such where it happens, never as a rename.
+  // A note saved or deleted, or what the emails said kept or removed, counts as such where it happens, never as a
+  // rename.
   if (method === 'PATCH' && /^\/api\/packages\/[^/]+$/.test(pathname) && noteAlone(body)) return;
   return catalog.operations.find((rule) => rule.method === method && new RegExp(rule.path).test(pathname))?.event;
 }

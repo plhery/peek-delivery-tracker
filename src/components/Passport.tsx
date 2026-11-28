@@ -109,8 +109,9 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
       cells[index].querySelector('.passport-ink')?.animate([{ translate: `${x}px ${y}px`, scale: .985 }, { translate: '0 0', scale: 1 }], { duration: 240, delay: impact, easing: SETTLE });
     }
   }, [landingAt]);
+  // Recorded only once the parcels have loaded without an error: a first load that failed shows no number to move from.
   const { scope } = news;
-  const cover = useChangedNumbers(scope, { cover: stats.deliveredCount }, !loading);
+  const cover = useChangedNumbers(scope, { cover: stats.deliveredCount }, !loading && news.loaded);
   const moved = useChangedNumbers(scope, {
     delivered: stats.deliveredCount,
     countries: countries.length,
@@ -118,7 +119,7 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
     best: stats.fastestDelivery?.duration ?? '',
     month: numbers.busiestMonth ? `${numbers.busiestMonth.month} ${numbers.busiestMonth.count}` : '',
     carriers: numbers.topCarrier ? `${numbers.carrierCount} ${numbers.topCarrier.carrier}` : '',
-  }, !loading && page === NUMBERS);
+  }, !loading && news.loaded && page === NUMBERS);
   const earnedLine = (stamp: StampProgress) => stamp.earnedAt === null ? null : t('passport.earnedOn', { date: stampFullDay(stamp.earnedAt, languageTag) });
   const stampDetail = (stamp: StampProgress) => [
     t(STAMP_COPY[stamp.key].explanation),

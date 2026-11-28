@@ -63,6 +63,13 @@ final class PassportNews: ObservableObject {
         }
     }
 
+    /// Whether the parcels have loaded: not loading, without an error, and for an account showing none, once its list was
+    /// read (`listReadAt`); parcels shown come from a read, or a saved one. A first read that failed without an error, the
+    /// server down or the read set aside for a change made meanwhile, notes nothing seen or shown.
+    static func loaded(loading: Bool, error: String?, account: Bool, parcels: [Parcel], listReadAt: Date?) -> Bool {
+        !loading && error == nil && (!account || !parcels.isEmpty || listReadAt != nil)
+    }
+
     /// The parcels, whose they are, and whether their list has loaded: what was earned is new only against a list read
     /// for this scope.
     func update(parcels: [Parcel], scope: String?, loaded: Bool) {

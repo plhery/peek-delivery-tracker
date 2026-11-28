@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.PassportBook
 import com.plhery.peekdeliverytracker.core.PassportData
@@ -52,6 +53,7 @@ import com.plhery.peekdeliverytracker.core.PassportNews
 import com.plhery.peekdeliverytracker.core.PassportSeenRecord
 import com.plhery.peekdeliverytracker.core.StampProgress
 import com.plhery.peekdeliverytracker.core.TrackingLocation
+import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.showsYear
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -155,8 +157,16 @@ class PassportNewsState internal constructor(
 val LocalPassportNews = compositionLocalOf<PassportNewsState?> { null }
 
 /**
+ * Whether the passport's [parcels] have loaded for [session]: not loading, without an error, and for an account showing
+ * none, once its list was read ([listReadAt]); parcels shown come from a read, or a saved one. A first read that failed
+ * without an error, the server down or the read set aside for a change made meanwhile, notes nothing seen or shown.
+ */
+internal fun passportLoaded(loading: Boolean, error: String?, session: AuthenticationState, parcels: List<Parcel>, listReadAt: Instant?): Boolean =
+    !loading && error == null && (session !is AuthenticationState.SignedIn || parcels.isNotEmpty() || listReadAt != null)
+
+/**
  * The passport's news for the account (or guest) in: the seen list kept for it, read again at each write. Once its
- * parcels have loaded without an error, a device's first read records everything the passport holds as seen, and a list
+ * parcels have loaded ([passportLoaded]), a device's first read records everything the passport holds as seen, and a list
  * kept from before countries counted takes every country held now as seen ([PassportNews.catchUp]): neither shows as
  * new. A list that failed to load holds none of them yet, as on the iPhone.
  */
@@ -165,8 +175,9 @@ internal fun rememberPassportNews(source: DeliveriesSource, openPassport: () -> 
     val parcels by source.parcels.collectAsState()
     val loading by source.loading.collectAsState()
     val error by source.errorMessage.collectAsState()
-    val loaded = !loading && error == null
     val session by source.session.collectAsState()
+    val listReadAt by source.listReadAt.collectAsState()
+    val loaded = passportLoaded(loading, error, session, parcels, listReadAt)
     val writes by source.passportSeen.changes.collectAsState()
     val scope = PassportSeenRecord.scope(session)
     val book = remember(parcels) { PassportBook(parcels) }

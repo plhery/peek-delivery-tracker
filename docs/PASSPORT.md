@@ -29,13 +29,15 @@ cases ([`passport-cases.json`](../shared/passport-cases.json)).
   delivered or archived card that earned it, and a dot on the Passport tab. The list of
   seen stamps and countries stays on the device, one per account, one for a guest and, in the
   apps, one for the demo; the first time a passport is read on a device, once its parcels have
-  loaded without an error, everything it holds counts as seen. A list kept before countries
-  counted as news takes the countries it can see then as seen.
-- **Changed numbers.** The device also keeps the numbers as it last showed them. One that
-  changed since moves once when its page is shown: the cover's count rolls, Delivered and
-  Countries count up, the times and the rows cross-fade. One shown for the first time, or
-  unchanged, just stands there. New countries that add a row grow the page before they land,
-  wherever they sort, and the stamps beside and above each give way.
+  loaded without an error, everything it holds counts as seen. An account's have loaded once
+  its list was read: a first read that failed, even with no error shown as when the server is
+  down, notes nothing. A list kept before countries counted as news takes the countries it can
+  see then as seen.
+- **Changed numbers.** The device also keeps the numbers as it last showed them, once the
+  parcels have loaded as above. One that changed since moves once when its page is shown: the
+  cover's count rolls, Delivered and Countries count up, the times and the rows cross-fade. One
+  shown for the first time, or unchanged, just stands there. New countries that add a row grow
+  the page before they land, wherever they sort, and the stamps beside and above each give way.
 - **The year's card.** In December, once a parcel was delivered that year, the passport
   offers "Your <year> in parcels": a 1080×1350 picture made on the device and handed to the
   share sheet or saved. It carries counts, the countries that year's parcels went through

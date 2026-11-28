@@ -16,6 +16,8 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
+import com.plhery.peekdeliverytracker.core.PassportSeenRecord
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.ui.PHONE
@@ -63,10 +65,14 @@ class PassportNewsTest {
     /** One still on its way, first scanned at [at]. */
     private fun onItsWay(index: Int, at: String): Parcel = PassportFixtures.parcel(index, "CH", Instant.parse(at), null, carrier = CarrierId.Dpd)
 
-    /** The reader's deliveries on [parcels], loading while [loading], with the seen list [kept] where one is. */
-    private fun show(parcels: List<Parcel>, loading: Boolean = false, kept: String? = null) {
+    /**
+     * The reader's deliveries on [parcels], loading while [loading], their list [read] from the service, with the seen list
+     * [kept] where one is.
+     */
+    private fun show(parcels: List<Parcel>, loading: Boolean = false, read: Boolean = true, kept: String? = null) {
         source = FakeDeliveries(parcels, reader)
         source.loading.value = loading
+        if (read) source.listReadAt.value = READ_AT
         if (kept != null) source.passportDefaults.set(kept, forKey = SEEN)
         compose.waitsForMaps()
         compose.setContent { RootHost(state = reader, source = source) }
@@ -97,6 +103,9 @@ class PassportNewsTest {
     private fun seen(): String? = source.passportDefaults.string(forKey = SEEN)
 
     private val SEEN get() = "peek-passport-seen:${reader.user.id}"
+
+    /** When the reader's list was read from the service. */
+    private val READ_AT = Instant.parse("2026-09-04T08:00:00Z")
 
     /** The pages TalkBack reaches. */
     private fun pagesReached(): List<Int> = (0 until PassportPage.COUNT).filter { page ->
@@ -234,6 +243,27 @@ class PassportNewsTest {
         settle()
         assertEquals("""["countries:on","country:CH","stamp:express","stamp:first"]""", seen())
         assertEquals(emptyList<UUID>(), lines())
+        assertEquals(listOf("Passport"), passportTab())
+    }
+
+    /**
+     * A first read of the account's list that failed without an error, the server down, shows no parcels and notes
+     * nothing: once the list is read, what it holds counts as seen and the cover's count stands, rather than rolling up
+     * from 0.
+     */
+    @Test
+    fun aFirstReadThatFailedNotesNothingUntilTheListIsRead() {
+        show(emptyList(), read = false)
+        choose("Passport")
+        assertNull(seen())
+        assertNull(source.passportNumbers.shown(PassportSeenRecord.scope(reader)))
+        compose.runOnUiThread {
+            source.parcels.value = listOf(delivered(0, CarrierId.Dhl, "2026-09-03T12:00:00Z"))
+            source.listReadAt.value = READ_AT
+        }
+        settle()
+        assertEquals("""["countries:on","country:CH","stamp:express","stamp:first"]""", seen())
+        assertEquals(mapOf(PassportNumbersRecord.COVER to "1"), source.passportNumbers.shown(PassportSeenRecord.scope(reader)))
         assertEquals(listOf("Passport"), passportTab())
     }
 }

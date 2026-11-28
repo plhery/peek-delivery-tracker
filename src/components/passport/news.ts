@@ -47,6 +47,8 @@ export interface PassportNewsItem { seen: string; parcelId: string | null; stamp
 export interface PassportNews {
   /** Whose passport: an account, or the guest. */
   scope: string;
+  /** Its parcels have loaded without an error: only then does the device note what it has seen and shown. */
+  loaded: boolean;
   book: PassportBook;
   /** Earned and not shown yet, oldest first. */
   unseen: PassportNewsItem[];
@@ -82,6 +84,6 @@ export function usePassportNews(parcels: readonly ParcelWithEvents[], scope: str
     const unseen = seen ? earned.filter((item) => !seen.has(item.seen) && !(before && item.country)) : [];
     const byParcel = new Map<string, PassportNewsItem[]>();
     for (const item of unseen) if (item.parcelId) byParcel.set(item.parcelId, [...(byParcel.get(item.parcelId) ?? []), item]);
-    return { scope, book, unseen, byParcel, markSeen };
-  }, [before, book, earned, markSeen, scope, seen]);
+    return { scope, loaded: !loading, book, unseen, byParcel, markSeen };
+  }, [before, book, earned, loading, markSeen, scope, seen]);
 }

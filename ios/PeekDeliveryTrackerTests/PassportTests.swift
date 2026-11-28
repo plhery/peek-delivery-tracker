@@ -275,6 +275,31 @@ final class PassportTests: XCTestCase {
         XCTAssertEqual(news.show(news.book.coverNumbers), ["cover": .number(2)])
     }
 
+    func testAnAccountsFirstReadThatFailedNotesNothingSoItsCountDoesNotRollUpFromZero() throws {
+        let read = Date(timeIntervalSince1970: 1_790_000_000)
+        let one = [delivered(1, .dhl, "2026-09-03T12:00:00Z")]
+        // An account showing no parcels has loaded once its list was read; parcels shown come from a read or a saved one.
+        XCTAssertFalse(PassportNews.loaded(loading: false, error: nil, account: true, parcels: [], listReadAt: nil))
+        XCTAssertTrue(PassportNews.loaded(loading: false, error: nil, account: true, parcels: [], listReadAt: read))
+        XCTAssertTrue(PassportNews.loaded(loading: false, error: nil, account: true, parcels: one, listReadAt: nil))
+        XCTAssertTrue(PassportNews.loaded(loading: false, error: nil, account: false, parcels: [], listReadAt: nil))
+        XCTAssertFalse(PassportNews.loaded(loading: true, error: nil, account: true, parcels: one, listReadAt: read))
+        XCTAssertFalse(PassportNews.loaded(loading: false, error: "Offline", account: true, parcels: one, listReadAt: read))
+
+        // The first read failed without an error, the server down: nothing is noted.
+        let defaults = try defaults()
+        let news = PassportNews(defaults: defaults)
+        news.update(parcels: [], scope: "test", loaded: PassportNews.loaded(loading: false, error: nil, account: true, parcels: [], listReadAt: nil))
+        XCTAssertEqual(news.show(news.book.coverNumbers), [:])
+        XCTAssertNil(defaults.string(forKey: "peek-passport-numbers:test"))
+        XCTAssertNil(defaults.string(forKey: "peek-passport-seen:test"))
+        // Once it is read, the count stands at its value and what the passport holds counts as seen.
+        news.update(parcels: one, scope: "test", loaded: PassportNews.loaded(loading: false, error: nil, account: true, parcels: one, listReadAt: read))
+        XCTAssertEqual(news.show(news.book.coverNumbers), [:])
+        XCTAssertEqual(defaults.string(forKey: "peek-passport-numbers:test"), #"{"cover":1}"#)
+        XCTAssertTrue(news.unseen.isEmpty)
+    }
+
     func testTheRowsShownLastAreWordedAgainFromWhatWasNoted() throws {
         let utc = try XCTUnwrap(TimeZone(identifier: "UTC"))
         func added(_ id: Int, _ carrier: CarrierID, _ at: String) -> Parcel {

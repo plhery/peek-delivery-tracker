@@ -101,7 +101,8 @@ struct ParcelListView: View {
     /// What the passport's news is read from: the parcels, whose they are, and whether their list has loaded.
     private var newsInput: PassportNewsInput {
         PassportNewsInput(parcels: store.parcels, scope: PassportNews.scope(session.state),
-                          loaded: !store.loading && store.errorMessage == nil)
+                          loaded: PassportNews.loaded(loading: store.loading, error: store.errorMessage, account: session.user != nil,
+                                                      parcels: store.parcels, listReadAt: store.listReadAt))
     }
 
     /// ⌘1, ⌘2 and ⌘3 choose the tabs, as the tab bar does, once nothing stands over them.

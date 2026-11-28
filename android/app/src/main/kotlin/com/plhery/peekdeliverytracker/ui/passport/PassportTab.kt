@@ -219,7 +219,9 @@ internal fun PassportTab(source: DeliveriesSource) {
     val stats = book.stats
     // The numbers as this device last showed them, kept as the seen list is, once the parcels have loaded.
     val sourceLoading by source.loading.collectAsState()
-    val loaded = news?.loading?.not() ?: !sourceLoading
+    val sourceError by source.errorMessage.collectAsState()
+    val listReadAt by source.listReadAt.collectAsState()
+    val loaded = news?.loading?.not() ?: passportLoaded(sourceLoading, sourceError, session, parcels, listReadAt)
     val scope = PassportSeenRecord.scope(session)
     val cover = rememberChangedNumbers(source.passportNumbers, scope, remember(book) { PassportNumbersRecord.cover(book) }, loaded)
     // What was new as the passport opened stays new, and is pressed in, until the reader leaves it; all it holds is

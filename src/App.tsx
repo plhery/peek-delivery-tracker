@@ -146,9 +146,11 @@ export default function App({
     retryLoad,
     resetDemoData,
   } = useParcels();
-  // What the passport earned that this device has not shown: a line on the delivered card and a dot on the tab.
   const shopWaits = useShopWaits(mode, apiAuth, () => void refresh());
-  const passportNews = usePassportNews(parcels, mode === 'api' && apiAuth ? apiAuth.userId : 'guest', loading);
+  // What the passport earned that this device has not shown: a line on the delivered card and a dot on the tab. An
+  // account's passport counts once its list was read without an error, not while a first read that failed shows none.
+  const passportLoaded = !loading && !error && (mode !== 'api' || readAt !== null);
+  const passportNews = usePassportNews(parcels, mode === 'api' && apiAuth ? apiAuth.userId : 'guest', !passportLoaded);
   // What was shared to the installed app, handed to the add sheet it opens.
   const [shared, setShared] = useState<SharedParcel | null>(null);
   const [adding, setAdding] = useState(false);

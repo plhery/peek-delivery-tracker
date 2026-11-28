@@ -76839,6 +76839,247 @@
       },
       "linkRules": [],
       "detectionRules": []
+    },
+    "chengyangex": {
+      "displayName": "Chengyang Express",
+      "aliases": [
+        "程洋快递",
+        "CY Express"
+      ],
+      "countries": [
+        "US",
+        "CN"
+      ],
+      "color": "#0B3A53",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "chengyangex"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.chengyangex.com/",
+      "helpUrl": "https://www.chengyangex.com/Home/Contact"
+    },
+    "flyingparcel": {
+      "displayName": "Flying Parcel",
+      "aliases": [
+        "飞翔快递"
+      ],
+      "countries": [
+        "CA",
+        "CN"
+      ],
+      "color": "#33B391",
+      "selectable": true,
+      "timezone": "America/Vancouver",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "flyingparcel"
+      },
+      "trackingUrlTemplate": "https://flyingparcel.ca/#/queryOrder?orderList={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://flyingparcel.ca/#/queryOrder"
+    },
+    "hlyex": {
+      "displayName": "Haolaiyun",
+      "aliases": [
+        "好来运",
+        "好来运供应链",
+        "广州市好来运供应链有限公司",
+        "HLY"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#C8161D",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hlyex"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.hlyex.com/"
+    },
+    "juyuanwuliu": {
+      "displayName": "Juyuan Logistics",
+      "aliases": [
+        "聚缘物流",
+        "贵州聚缘物流",
+        "贵州聚缘物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1D6FB8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "juyuanwuliu"
+      },
+      "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=qZJ95M%2BX79Zm18r4Z8kW4g%3D%3D&unit={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/Pub/UnitListDetail$",
+          "query": "^(?=(?:.*&)?companyid=qZJ95M[+ ]X79Zm18r4Z8kW4g==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+        },
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/wx/waybillquery/?$",
+          "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=qZJ95M[+ ]X79Zm18r4Z8kW4g==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://wx.lqfast.com/Pub/UnitCheck?CompanyId=qZJ95M%2BX79Zm18r4Z8kW4g%3D%3D"
+    },
+    "qalwl": {
+      "displayName": "Qi'anli Logistics",
+      "aliases": [
+        "启安力物流",
+        "苏州启安力物流",
+        "苏州启安力物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#DB0F31",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "qalwl"
+      },
+      "trackingUrlTemplate": "https://www.qalwl.com/info-7-c.html?order_num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.qalwl.com",
+            "qalwl.com"
+          ],
+          "pathPattern": "^/info-7-c\\.html$",
+          "query": "(?:^|&)order_num=([^&]+)(?=&|$)"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.qalwl.com/info-7-c.html"
+    },
+    "qingewuliu": {
+      "displayName": "Qinge Logistics",
+      "aliases": [
+        "秦歌物流",
+        "甘孜州秦歌物流",
+        "甘孜州秦歌物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#E05C14",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "qingewuliu"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "tcxfx": {
+      "displayName": "Zhengxin Xiaofeixia",
+      "aliases": [
+        "正鑫小飞侠",
+        "Zhengzhou Xiaofeixia"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#45a1d9",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tcxfx"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "yiluyz": {
+      "displayName": "Yilu Yunzhuan",
+      "aliases": [
+        "一路运转"
+      ],
+      "countries": [
+        "US",
+        "CN"
+      ],
+      "color": "#4A3C8B",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yiluyz"
+      },
+      "trackingUrlTemplate": "https://www.16zcn.com/select/?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.16zcn.com",
+            "16zcn.com"
+          ],
+          "pathPattern": "^/select/?$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.16zcn.com/"
+    },
+    "yulongwuliu": {
+      "displayName": "Yulong Logistics",
+      "aliases": [
+        "裕隆物流",
+        "岳阳裕隆物流有限公司",
+        "广东裕隆物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#096dd9",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yulongwuliu"
+      },
+      "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=%2B8w8Ub%2FlhA6yLf1TWLD5DA%3D%3D&unit={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/Pub/UnitListDetail$",
+          "query": "^(?=(?:.*&)?companyid=[+ ]8w8Ub/lhA6yLf1TWLD5DA==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+        },
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/wx/waybillquery/?$",
+          "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=[+ ]8w8Ub/lhA6yLf1TWLD5DA==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=%2B8w8Ub%2FlhA6yLf1TWLD5DA%3D%3D"
     }
   },
   "servers": [
@@ -83423,7 +83664,16 @@
           "szhst56",
           "xmlxswl",
           "xsb56",
-          "xydwl"
+          "xydwl",
+          "chengyangex",
+          "flyingparcel",
+          "hlyex",
+          "juyuanwuliu",
+          "qalwl",
+          "qingewuliu",
+          "tcxfx",
+          "yiluyz",
+          "yulongwuliu"
         ]
       },
       "Stage": {

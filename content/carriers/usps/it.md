@@ -3,7 +3,7 @@ title: Tracciamento USPS: numero, stati e pacchi dagli Stati Uniti
 description: Traccia un pacco USPS dagli Stati Uniti: dove trovare il numero, cosa significano gli stati in inglese, dogana, pacchi smarriti e contatti USPS.
 slug: tracciamento-usps
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 USPS, lo United States Postal Service, è il servizio postale pubblico degli Stati Uniti: raggiunge ogni indirizzo del paese e include gratuitamente il tracciamento (USPS Tracking) nella maggior parte dei servizi nazionali per i pacchi e in molti prodotti internazionali, anche se non in tutti. Puoi inserire il codice in USPS Tracking su usps.com oppure incollarlo nel riquadro qui sopra; negli Stati Uniti si può inviare anche via SMS al `28777`. Il numero te lo fornisce il mittente, di solito nell’e-mail di spedizione del negozio.
@@ -109,7 +109,7 @@ Solo i pacchi Priority Mail Express e le spedizioni Amazon, scrive USPS. Tutto i
 No. USPS può indicare una finestra stimata di 2 ore (*Expected Delivery Window*), non garantita, e precisa di non sapere a che ora il portalettere raggiungerà un singolo indirizzo. Peek mostra il giorno previsto e, se USPS la fornisce, anche la finestra oraria.
 
 :::sources
-- [U.S. Postal Inspection Service: Smishing – Package Tracking Text Scams (in inglese)](https://www.uspis.gov/news/scam-article/smishing/) – SMS inviati solo su richiesta con numero di tracciamento, nessun link nei messaggi reali, segnalazioni a 7726 e spam@uspis.gov
+- [U.S. Postal Inspection Service: Smishing – Package Tracking Text Scams (in inglese)](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – SMS inviati solo su richiesta con numero di tracciamento, nessun link nei messaggi reali, segnalazioni a 7726 e spam@uspis.gov
 - [Commissione europea: EU customs reform (in inglese)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – dazio di 3 € fino a 150 € dal 1° luglio 2026 e commissione di gestione di 2 € dal 1° novembre 2026
 - [Commissione europea: Customs Guidance on EUR 3 customs duty (in inglese)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – applicazione per categoria di articolo e commissione indipendente dal valore
 - [UDSC: Spese di imposizione e tracciabilità dei colli](https://www.bazg.admin.ch/it/costi-imposizione-e-tracciamento-pacchi) – imposizione doganale curata dal trasportatore in Svizzera

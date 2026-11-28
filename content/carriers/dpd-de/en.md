@@ -3,7 +3,7 @@ title: DPD tracking in Germany: what statuses mean and what to do
 description: Track a DPD parcel in Germany: where the 14-digit number is, what DPD's English statuses mean, delivery windows, Pickup parcelshops and who to contact.
 slug: dpd-tracking-germany
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 DPD in Germany is DPD Deutschland GmbH, a parcel carrier in the Geopost network, with 10,000 Pickup parcelshops. Track a parcel on DPD's tracking page with its 14-digit parcel number, adding your postcode for the details, or paste the number in the box above. It's in the shop's shipping confirmation and in DPD's email or SMS.
@@ -116,7 +116,7 @@ DPD tells you the shop's name and address when it leaves your parcel there. Its 
 - [DPD: Live tracking](https://www.dpd.com/de/en/faq/the-driver-is-not-moving-in-the-live-tracking-why/) – the van
 - [DPD: Abstellbedingungen](https://www.dpd.com/wp-content/uploads/sites/59/2026/09/20260923_Abstellbedingungen_DE_final.pdf) – photo, risk
 - [DPD: Zweiter Zustellversuch](https://www.dpd.com/de/de/faq/das-paket-konnte-nicht-zugestellt-werden-gibt-es-einen-zweiten-zustellversuch/) – attempts
-- [DPD: Pickup time](https://www.dpd.com/de/en/faq/how-much-time-do-i-have-to-pick-up-my-parcel-at-the-parcel-shop/) – 7 and 3 days
+- [DPD: Paket abholen](https://www.dpd.com/de/de/support/empfaenger/paket-abholen/) – 7 and 3 days
 - [DPD: Ohne Paketinfokarte abholen](https://www.dpd.com/de/de/faq/kann-ich-mein-paket-ohne-paketinfokarte-abholen/) – photo ID
 - [DPD: AGB DPD CLASSIC](https://www.dpd.com/wp-content/uploads/sites/59/2026/07/AGB-DPD-CLASSIC_06-2026_DE_END.pdf) – terms
 - [DPD: Zusatzleistungen](https://www.dpd.com/wp-content/uploads/sites/59/2025/01/Beforderungsbedingungen-Zusatzleistungen-01-2025_DE_END.pdf) – Saturday

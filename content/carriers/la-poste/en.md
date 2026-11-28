@@ -3,7 +3,7 @@ title: La Poste / Colissimo tracking: numbers and statuses
 description: Track a Colissimo or La Poste parcel: what the tracking number looks like, what the French statuses mean, missed deliveries, pickup points and contacts.
 slug: la-poste-colissimo-tracking
 published: 2026-10-13
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 Colissimo is the parcel service of La Poste, France's national post. Paste a Colissimo or La Poste tracking number, or a laposte.fr tracking link, in the box above to follow the parcel. La Poste's own tracking is on laposte.fr. The number comes from the sender, usually in the shop's shipping email.
@@ -96,7 +96,7 @@ Check the number against the shapes above: one ending FR that starts XU, XR, XT,
 - [Le Médiateur du Groupe La Poste: Foire aux questions](https://mediateur.groupelaposte.com/pages/foire-aux-questions) – free, two-level complaint first, two months, one year
 - [Service-Public.fr: Service consommateur de La Poste](https://lannuaire.service-public.gouv.fr/centres-contact/R11647) – 3631 hours and cost, international customer service, postal address
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 days, extra time, refund, trader responsible for damage, €3 duty collected by the seller or carrier
-- [Douane: Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – €3 per kind of product up to €150, since 1 July 2026
+- [Douane: Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – €3 per kind of product up to €150, since 1 July 2026
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €2 Union handling fee since 1 November 2026
 - [Douane: Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – taxes asked on delivery by the carrier (La Poste named), its own clearance fees
 - [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – La Poste never asks for payment by SMS or email, phishing@laposte.fr, 33700

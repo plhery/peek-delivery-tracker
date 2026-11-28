@@ -3,7 +3,7 @@ title: Rastreamento La Poste / Colissimo: códigos e status
 description: Rastreie encomendas Colissimo ou La Poste: formatos do código de rastreamento, significado dos status em francês, entregas não realizadas, retirada e contato.
 slug: rastreamento-la-poste-colissimo
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 A Colissimo é o serviço de encomendas da La Poste, os correios nacionais da França. Cole um código de rastreamento da Colissimo ou da La Poste, ou um link de rastreamento do laposte.fr, na caixa acima para acompanhar o pacote. O rastreamento oficial da La Poste fica em laposte.fr. O código vem do remetente, geralmente no e-mail de envio da loja.
@@ -96,7 +96,7 @@ Confira o número com os formatos acima: um código terminado em `FR` que começ
 - [Le Médiateur du Groupe La Poste: Foire aux questions](https://mediateur.groupelaposte.com/pages/foire-aux-questions) – mediação gratuita, reclamação em duas etapas antes, dois meses e prazo de um ano
 - [Service-Public.fr: Service consommateur de La Poste](https://lannuaire.service-public.gouv.fr/centres-contact/R11647) – horários e custo do 3631, atendimento internacional e endereço postal
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 dias, prazo extra, reembolso, responsabilidade do vendedor por danos e tarifa de € 3 cobrada pelo vendedor ou transportadora
-- [Douane: Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – € 3 por categoria de produto até € 150 desde 1º de julho de 2026
+- [Douane: Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – € 3 por categoria de produto até € 150 desde 1º de julho de 2026
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – taxa de manuseio da UE de € 2 desde 1º de novembro de 2026
 - [Douane: Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – tributos cobrados na entrega pela transportadora (La Poste citada) e tarifas próprias de desembaraço
 - [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – a La Poste nunca pede pagamento por SMS ou e-mail, phishing@laposte.fr e 33700

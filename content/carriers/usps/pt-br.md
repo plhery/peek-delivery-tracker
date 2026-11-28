@@ -3,7 +3,7 @@ title: Rastreamento USPS: códigos, status, entrega e contato
 description: Rastreie encomendas dos correios dos EUA (USPS): formatos de código, significado dos status em inglês, retirada em agência, extravio e telefone.
 slug: rastreamento-usps
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 O USPS (U.S. Postal Service, serviço postal dos Estados Unidos) entrega em todos os endereços dos EUA, e o rastreamento é gratuito na maioria das modalidades domésticas de encomendas. Você pode digitar o número no USPS Tracking em `usps.com`, enviá-lo por SMS para `28777` (nos EUA) ou colá-lo na caixa acima. O código é enviado pelo remetente, geralmente no e-mail de envio da loja.
@@ -120,7 +120,7 @@ Não. O sistema pode indicar uma janela estimada de 2 horas (sem garantia), mas 
 - [USPS: File a Claim](https://www.usps.com/help/claims.htm) – elegibilidade de seguro, prazos e 13 a 34 caracteres
 - [USPS: Contact Us](https://www.usps.com/help/contact-us.htm) – telefones, horários, formulário e serviço `7-1-1`
 - [USPS: Scams & Scheme Alerts](https://faq.usps.com/articles/Knowledge/Scams-Scheme-Alerts) – golpes comuns e reentrega sem cobrança
-- [U.S. Postal Inspection Service: Smishing](https://www.uspis.gov/news/scam-article/smishing/) – SMS somente sob pedido e encaminhamento para `7726`
+- [U.S. Postal Inspection Service: Smishing](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – SMS somente sob pedido e encaminhamento para `7726`
 - [USPS: Who we are](https://about.usps.com/who/profile/) – cobertura em todos os endereços dos EUA
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – dados lidos do USPS pelo Peek e status de remessas internacionais
 :::

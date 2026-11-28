@@ -3,7 +3,7 @@ title: USPS 美国邮政单号查询：运单格式、英文状态与客服电�
 description: 查询美国邮政（USPS）快递包裹：22/26 位与 US 国际单号规则、常见英文状态含义、二次派送与邮局自提、丢件寻查及客服热线。
 slug: usps-meiguo-youzheng-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 USPS（美国邮政，U.S. Postal Service）覆盖全美每一个收件地址，且大多数美国国内包裹服务均免费附带物流追踪。你可以在 `usps.com` 的 USPS Tracking 输入单号查询、发送单号短信至 `28777`，或直接把运单号粘贴到上方查询框中。运单号由寄件人提供，通常写在商家的发货确认邮件里。
@@ -120,7 +120,7 @@ Peek 通过自建服务器浏览器读取 USPS 网站页面；由于速度较慢
 - [USPS: 提交理赔申请](https://www.usps.com/help/claims.htm) – 投保理赔资格、时限与 13–34 位单号长度
 - [USPS: 联系我们](https://www.usps.com/help/contact-us.htm) – 客服电话、服务时间、表单与 `7-1-1` 中继
 - [USPS: 诈骗与钓鱼警示](https://faq.usps.com/articles/Knowledge/Scams-Scheme-Alerts) – 常见诈骗话术与免费重派声明
-- [U.S. Postal Inspection Service: 短信钓鱼防骗](https://www.uspis.gov/news/scam-article/smishing/) – 仅按需发短信及举报号码 `7726`
+- [U.S. Postal Inspection Service: 短信钓鱼防骗](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – 仅按需发短信及举报号码 `7726`
 - [USPS: 企业概况](https://about.usps.com/who/profile/) – 全美地址覆盖
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 对 USPS 追踪页的解析及国际邮件境外投递/海关状态映射
 :::

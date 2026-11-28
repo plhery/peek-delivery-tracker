@@ -3,7 +3,7 @@ title: DPD 德国物流查询：14 位单号、状态与自提点
 description: 查询德国 DPD 包裹：14 位运单号查找、英文状态中文对照、Predict 两小时派送窗口、Pickup 自提点保管期限与客服电话。
 slug: dpd-tracking-germany
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 德国的 DPD 主体为 DPD Deutschland GmbH，是隶属 Geopost 网络的包裹快递公司，拥有 10,000 个 Pickup 合作包裹点。你可以在 DPD 官方查询页面输入 14 位包裹单号（加上邮编可看完整详情），或直接将单号粘贴到上方输入框中。单号可在商家的发货确认邮件及 DPD 的邮件或短信中找到。
@@ -116,7 +116,7 @@ Peek 最高每 10 分钟检查一次（在 DPD 扫描包裹进入派送中的当
 - [DPD: Live tracking](https://www.dpd.com/de/en/faq/the-driver-is-not-moving-in-the-live-tracking-why/) – 地图车辆实时追踪
 - [DPD: Abstellbedingungen](https://www.dpd.com/wp-content/uploads/sites/59/2026/09/20260923_Abstellbedingungen_DE_final.pdf) – 无接触放置拍照与风险转移
 - [DPD: Zweiter Zustellversuch](https://www.dpd.com/de/de/faq/das-paket-konnte-nicht-zugestellt-werden-gibt-es-einen-zweiten-zustellversuch/) – 派送尝试次数
-- [DPD: Pickup time](https://www.dpd.com/de/en/faq/how-much-time-do-i-have-to-pick-up-my-parcel-at-the-parcel-shop/) – 合作点 7 天与自提柜 3 天保管期
+- [DPD: Paket abholen](https://www.dpd.com/de/de/support/empfaenger/paket-abholen/) – 合作点 7 天与自提柜 3 天保管期
 - [DPD: Ohne Paketinfokarte abholen](https://www.dpd.com/de/de/faq/kann-ich-mein-paket-ohne-paketinfokarte-abholen/) – 取件需带照片身份证件
 - [DPD: Vollmacht](https://www.dpd.com/de/de/support/vollmacht/) – 他人代领授权委托书
 - [DPD: Pickup Paketshop finden](https://www.dpd.com/de/de/pickup-paketshops/paketshop-finden/) – 附近合作包裹点查询

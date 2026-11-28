@@ -3,7 +3,7 @@ title: Suivi USPS : numéro, statuts et colis depuis les États-Unis
 description: Suivre un colis USPS depuis les États-Unis : où trouver le numéro, sens des statuts en anglais, relais postal, douane, colis perdus et contact USPS.
 slug: suivi-usps
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 USPS, l’United States Postal Service, est l’opérateur postal public des États-Unis : il dessert toutes les adresses du pays et inclut le suivi (USPS Tracking) sans supplément sur la plupart de ses services de colis nationaux ainsi que sur de nombreux envois internationaux, mais pas tous. Saisis ton numéro dans USPS Tracking sur usps.com ou colle-le dans le champ ci-dessus ; aux États-Unis, tu peux aussi l’envoyer par SMS au `28777`. C’est l’expéditeur qui te communique ce numéro, le plus souvent dans l’e-mail d’expédition de la boutique.
@@ -109,7 +109,7 @@ Uniquement les envois Priority Mail Express et les colis Amazon, indique USPS. T
 Non. USPS peut indiquer un créneau estimé de 2 heures (*Expected Delivery Window*), non garanti, et précise ne pas savoir à quelle heure exacte le facteur passera à ton adresse. Peek affiche le jour prévu ainsi que ce créneau lorsqu’USPS le fournit.
 
 :::sources
-- [U.S. Postal Inspection Service : Smishing – Package Tracking Text Scams (en anglais)](https://www.uspis.gov/news/scam-article/smishing/) – SMS envoyés uniquement sur demande avec numéro de suivi, jamais de lien, signalement au 7726 et à spam@uspis.gov
+- [U.S. Postal Inspection Service : Smishing – Package Tracking Text Scams (en anglais)](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – SMS envoyés uniquement sur demande avec numéro de suivi, jamais de lien, signalement au 7726 et à spam@uspis.gov
 - [Commission européenne : EU customs reform (en anglais)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – droit de douane de 3 € jusqu’à 150 € depuis le 1er juillet 2026 et frais de traitement de 2 € depuis le 1er novembre 2026
 - [Commission européenne : Customs Guidance on EUR 3 customs duty (en anglais)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – calcul par catégorie d’articles et frais indépendants de la valeur
 - [bpost : Shopping hors UE](https://www.bpost.be/fr/shopping-hors-ue) – TVA et frais de dédouanement en Belgique

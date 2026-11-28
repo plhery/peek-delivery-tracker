@@ -3,7 +3,7 @@ title: Seguimento USPS: número, estados e encomendas dos EUA
 description: Segue uma encomenda USPS vinda dos Estados Unidos: onde está o código, o que significam os estados em inglês, alfândega, extravios e contactos USPS.
 slug: seguimento-usps
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 A USPS, o United States Postal Service, é o serviço postal público dos Estados Unidos: chega a todas as moradas do país e inclui seguimento gratuito (USPS Tracking) na maioria dos seus serviços domésticos de encomendas e em muitos produtos internacionais, embora não em todos. Introduz o código no USPS Tracking em usps.com ou cola-o na caixa acima; nos Estados Unidos também podes enviá-lo por SMS para `28777`. Quem te dá o número é o remetente, normalmente no e-mail de envio da loja.
@@ -109,7 +109,7 @@ Apenas de envios Priority Mail Express e de encomendas Amazon, refere a USPS. Tu
 Não. Pode apresentar uma janela estimada de 2 horas (*Expected Delivery Window*), sem garantia, e a própria USPS refere não saber a que hora o carteiro chega a cada porta. O Peek mostra o dia previsto e, quando a USPS a indica, também essa janela.
 
 :::sources
-- [U.S. Postal Inspection Service: Smishing – Package Tracking Text Scams (em inglês)](https://www.uspis.gov/news/scam-article/smishing/) – SMS apenas mediante pedido com código de seguimento, sem ligações nas mensagens reais, denúncia para 7726 e spam@uspis.gov
+- [U.S. Postal Inspection Service: Smishing – Package Tracking Text Scams (em inglês)](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – SMS apenas mediante pedido com código de seguimento, sem ligações nas mensagens reais, denúncia para 7726 e spam@uspis.gov
 - [Comissão Europeia: EU customs reform (em inglês)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – direito aduaneiro de 3 € até 150 € desde 1 de julho de 2026 e taxa de manuseamento de 2 € desde 1 de novembro de 2026
 - [Comissão Europeia: Customs Guidance on EUR 3 customs duty (em inglês)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – cobrança por categoria de artigo e taxa independente do valor
 - [CTT: Fim da isenção de direitos aduaneiros em compras até 150 € fora da UE](https://www.ctt.pt/particulares/receber/desalfandegar/fim-da-isencao-de-direitos-aduaneiros-em-compras-ate-150-euros-fora-da-uniao-europeia) – desalfandegamento em Portugal de encomendas vindas de fora da UE

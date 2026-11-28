@@ -3,7 +3,7 @@ title: Rastreamento DPD Alemanha: status, janelas e contato
 description: Rastreie encomendas DPD na Alemanha: onde achar o código de 14 dígitos, status em inglês, janelas de entrega, pontos Pickup e canais de contato.
 slug: rastreamento-dpd-alemanha
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 A DPD na Alemanha é a DPD Deutschland GmbH, transportadora de encomendas da rede Geopost, com 10.000 pontos Pickup parcelshop. Rastreie uma encomenda na página oficial da DPD usando o número de 14 dígitos (adicionando seu código postal para ver os detalhes) ou cole o número na caixa acima. Ele aparece na confirmação de envio da loja e no e-mail ou SMS da DPD.
@@ -116,7 +116,7 @@ A DPD informa o nome e o endereço da loja quando deixa sua encomenda lá. O [bu
 - [DPD: Live tracking](https://www.dpd.com/de/en/faq/the-driver-is-not-moving-in-the-live-tracking-why/) – rastreamento do furgão ao vivo
 - [DPD: Abstellbedingungen](https://www.dpd.com/wp-content/uploads/sites/59/2026/09/20260923_Abstellbedingungen_DE_final.pdf) – foto e responsabilidade no depósito sem assinatura
 - [DPD: Zweiter Zustellversuch](https://www.dpd.com/de/de/faq/das-paket-konnte-nicht-zugestellt-werden-gibt-es-einen-zweiten-zustellversuch/) – tentativas de entrega
-- [DPD: Pickup time](https://www.dpd.com/de/en/faq/how-much-time-do-i-have-to-pick-up-my-parcel-at-the-parcel-shop/) – 7 dias no parcelshop e 3 na station
+- [DPD: Paket abholen](https://www.dpd.com/de/de/support/empfaenger/paket-abholen/) – 7 dias no parcelshop e 3 na station
 - [DPD: Ohne Paketinfokarte abholen](https://www.dpd.com/de/de/faq/kann-ich-mein-paket-ohne-paketinfokarte-abholen/) – retirada com documento com foto
 - [DPD: Vollmacht](https://www.dpd.com/de/de/support/vollmacht/) – procuração para retirada por terceiros
 - [DPD: Pickup Paketshop finden](https://www.dpd.com/de/de/pickup-paketshops/paketshop-finden/) – buscador de pontos Pickup

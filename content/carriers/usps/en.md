@@ -3,7 +3,7 @@ title: USPS tracking: numbers, statuses and missed deliveries
 description: Track a USPS parcel: where the tracking number is, what USPS's statuses mean, redelivery and Post Office pickup, lost parcels and how to reach USPS.
 slug: usps-tracking
 published: 2026-10-13
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 USPS, the U.S. Postal Service, delivers to every address in the United States, and tracking comes free with most of its domestic parcel services. Type the number into USPS Tracking on usps.com, text it to 28777 or paste it in the box above. The number comes from the sender, usually in the shop's shipping email.
@@ -122,7 +122,7 @@ No. It may give an expected delivery window of 2 hours, which isn't guaranteed, 
 - [USPS: File a Claim](https://www.usps.com/help/claims.htm) – who may claim, deadlines, 13 to 34 characters
 - [USPS: Contact Us](https://www.usps.com/help/contact-us.htm) – phone numbers, hours, form, relay
 - [USPS: Scams & Scheme Alerts](https://faq.usps.com/articles/Knowledge/Scams-Scheme-Alerts) – common lures, no redelivery fee
-- [U.S. Postal Inspection Service: Smishing](https://www.uspis.gov/news/scam-article/smishing/) – texts only on request, 7726
+- [U.S. Postal Inspection Service: Smishing](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – texts only on request, 7726
 - [USPS: Who we are](https://about.usps.com/who/profile/) – every address
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads from USPS, the attempted-delivery, pickup and import-charges wordings for mail sent abroad
 :::

@@ -3,7 +3,7 @@ title: TNT suivi colis : bon de transport, statuts et livraison
 description: Suivre un colis TNT : le bon de transport à 16 ou 9 chiffres, le sens des statuts, l'avis de passage, le retrait, la douane, les réclamations et le contact.
 slug: tnt-suivi-colis
 published: 2026-10-27
-updated: 2026-11-23
+updated: 2026-11-28
 ---
 
 En France, les services TNT sont proposés par FedEx Express FR. Ton colis porte un numéro de bon de transport : 16 chiffres pour un envoi en France, 9 pour un envoi international (8 ou 9 selon la FAQ de TNT). Suis-le sur le [Suivi colis de tnt.fr](https://www.tnt.fr/public/suivi_colis/recherche/index.do), sur tnt.com, ou colle-le dans le champ ci-dessus.
@@ -137,7 +137,7 @@ Pour un envoi national, le titulaire du compte TNT, en général l'expéditeur. 
 - [TNT France : Nous contacter](https://www.tnt.fr/public/contact/index.do) – FedEx Express FR, formulaire
 - [TNT France : Trouver le bon interlocuteur (janvier 2021)](https://www.tnt.fr/Telechargements/FEDEXTrouverleboninterlocuteur.pdf) – retard, douane, litige, droits et taxes
 - [TNT France : Agences TNT & commerçants partenaires](https://www.tnt.fr/public/geolocalisation/index.do) – agences et commerçants
-- [Douane : Droit de douane forfaitaire de 3 euros (10/07/2026)](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – 3 € par ligne d'article, 150 €, envois entre particuliers
+- [Douane : Droit de douane forfaitaire de 3 euros (10/07/2026)](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € par ligne d'article, 150 €, envois entre particuliers
 - [Douane : IMPORT-EXPORT, quels changements ? (7 septembre 2026)](https://www.douane.gouv.fr/actualites/import-export-quels-changements-sont-attendre-dans-les-prochaines-semaines) – 1er juillet 2026, frais de traitement européens au 1er novembre 2026
 - [Douane : Nos conseils avant d'acheter sur internet](https://www.douane.gouv.fr/fiche/nos-conseils-avant-dacheter-sur-internet) – TVA dès le premier euro, payer puis contester
 - [Douane : Mon colis est bloqué](https://www.douane.gouv.fr/fiche/mon-colis-est-bloque) – « bloqué en douane », faux SMS

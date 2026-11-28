@@ -3,7 +3,7 @@ title: USPS seguimiento: estados, reintento de entrega y envíos
 description: Sigue tu paquete de USPS: dónde está el número, qué significan sus estados en inglés, cómo pedir un reintento de entrega y qué pasa si el envío va a España.
 slug: usps-seguimiento
 published: 2026-10-22
-updated: 2026-11-14
+updated: 2026-11-28
 ---
 
 USPS, el U.S. Postal Service, es el correo de Estados Unidos: llega a todas las direcciones del país, y la mayoría de sus servicios de paquetes nacionales incluyen seguimiento gratis. Para seguir un paquete, escribe el número en USPS Tracking, en usps.com o en su versión en español, es.usps.com; también puedes mandarlo por SMS al 28777 o pegarlo en la casilla de arriba. El número te lo da quien envía, normalmente en el correo de envío de la tienda. Esta página te sirve si vives en Estados Unidos y también si estás en España esperando un paquete que viene de allí.
@@ -138,7 +138,7 @@ No exactamente. A veces da una franja prevista de 2 horas, sin garantía, y USPS
 - [USPS: Presentar un Reclamo a USPS: Internacional](https://es.usps.com/help/international-claims.htm) – solo el remitente de EE. UU. abre la consulta
 - [USPS: Comuníquese con nosotros](https://es.usps.com/help/contact-us.htm) – teléfonos, horarios, formulario, 7-1-1
 - [USPS: Scams & Scheme Alerts](https://faq.usps.com/articles/Knowledge/Scams-Scheme-Alerts) – el reintento no se cobra
-- [U.S. Postal Inspection Service: Smishing](https://www.uspis.gov/news/scam-article/smishing/) – SMS solo si los pides, 7726
+- [U.S. Postal Inspection Service: Smishing](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – SMS solo si los pides, 7726
 - [USPS: Who we are](https://about.usps.com/who/profile/) – llega a todas las direcciones
 - [Correos: Importación en Península y Baleares](https://www.correos.es/es/es/atencion-al-cliente/informacion-aduanera/dua-importacion/importacion-en-peninsula-y-baleares) – trámites para todo envío importado, IVA, tarifa de Correos
 - [Correos: IVA de importación en el comercio electrónico](https://www.correos.es/es/es/atencion-al-cliente/informacion-aduanera/iva-de-importacion-en-el-comercio-electronico) – IVA hasta 150 €, IOSS, cobro antes de la entrega

@@ -3,7 +3,7 @@ title: La Poste / Colissimo : suivi de colis, numéro et statuts
 description: Suivi Colissimo et La Poste : format du numéro d'envoi, signification des statuts, avis de passage et retrait (15 jours), douane et 3631.
 slug: suivi-la-poste-colissimo
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Colissimo est le service de colis de La Poste. Pour suivre ton colis, colle son numéro d'envoi (13 à 15 caractères) ou un lien `laposte.fr` dans le champ ci-dessus, ou consulte `laposte.fr`. Ce numéro vient de l'expéditeur, en général dans l'e-mail d'expédition de la boutique.
@@ -105,11 +105,11 @@ Compare-le aux formes ci-dessus : un numéro en …FR qui commence par XU, XR, X
 - [Aide La Poste : Une question ou un problème avec une livraison en cours](https://aide.laposte.fr/kb/fr/une-question-ou-un-probleme-avec-une-livraison-en-cours-534988) – avis de passage, e-mail ou SMS, 15 jours au bureau de poste, « Modifier ma livraison », « Nous contacter » pour une réclamation
 - [Aide La Poste : Comment gérer une livraison de colis lors de mon absence ?](https://aide.laposte.fr/kb/guide/fr/comment-gerer-une-livraison-de-colis-lors-de-mon-absence-KyN0JHYvSz) – 15 jours calendaires à compter du lendemain de l'avis, numéro et code postal, reprogrammation jusqu'à minuit
 - [La Poste : Récupérez vos courriers et colis après un premier passage du facteur](https://www.laposte.fr/conseils-pratiques/recuperez-vos-courriers-et-colis-apres-un-premier-passage-du-facteur) – nouvelle livraison dès le lendemain ou dans les 6 jours, retrait dès le lendemain au bureau de poste ou chez un relais commerçant, garde de 15 jours au bureau de poste, 14 en relais commerçant, 5 en consigne
-- [Aide La Poste : Mon envoi a été livré abîmé, son contenu détérioré : que faire ?](https://aide.laposte.fr/contenu/mon-envoi-a-ete-livre-abime-son-contenu-deteriore-que-faire) – refus ou observation au facteur, colis à rapporter non ouvert le jour ouvrable suivant, contenu abîmé : contacter l'expéditeur
-- [Aide La Poste : Quelles sont les garanties et indemnisations pour un envoi avec Colissimo ?](https://aide.laposte.fr/contenu/quelles-sont-les-garanties-et-indemnisations-pour-un-envoi-avec-colissimo) – seul l'expéditeur est indemnisé
+- [Aide La Poste : Mon envoi a été livré abîmé, son contenu détérioré : que faire ?](https://aide.laposte.fr/kb/guide/fr/mon-envoi-a-ete-livre-abime-son-contenu-deteriore-que-faire-6yIhKCoPPP) – refus ou observation au facteur, colis à rapporter non ouvert le jour ouvrable suivant, contenu abîmé : contacter l'expéditeur
+- [Aide La Poste : Quelles sont les garanties et indemnisations pour un envoi avec Colissimo ?](https://aide.laposte.fr/kb/guide/fr/quelles-sont-les-garanties-et-indemnisations-pour-un-envoi-avec-colissimo-szK94qo8hI/Steps/5954606,5946756) – seul l'expéditeur est indemnisé
 - [Commission européenne : réforme douanière de l'UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – frais de traitement de l'UE de 2 €, depuis le 1er novembre 2026
 - [Your Europe : Expédition et livraison](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm) – responsabilité du commerçant jusqu'à la réception, 3 € par type de produit perçu par le vendeur ou le transporteur
-- [Douane : Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – 3 € par type de produit jusqu'à 150 €, depuis le 1er juillet 2026
+- [Douane : Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € par type de produit jusqu'à 150 €, depuis le 1er juillet 2026
 - [Douane : Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – taxes demandées à la réception par le transporteur (La Poste citée), ses frais de dédouanement
 - [Yanwen : 燕文法国Colissimo快线 (fiche de la ligne Colissimo, en chinois)](https://www.yw56.com.cn/cn/wishDetail.html?productCode=779&productName=燕文法国Colissimo快线-普货) – pas de retour en Chine, destruction sans demande de nouvelle livraison dans les 14 jours
 - [Cybermalveillance.gouv.fr : L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – La Poste ne demande jamais de payer par SMS ou par mail, phishing@laposte.fr, 33700

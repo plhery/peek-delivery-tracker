@@ -3,7 +3,7 @@ title: Śledzenie przesyłek USPS: numer, statusy i paczki z USA
 description: Śledź paczkę USPS ze Stanów Zjednoczonych: jak wygląda numer śledzenia, co oznaczają statusy po angielsku, cło, reklamacje i kontakt z obsługą USPS.
 slug: sledzenie-usps
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 USPS, czyli United States Postal Service, to publiczna poczta Stanów Zjednoczonych: dociera pod każdy adres w kraju, a śledzenie przesyłek (USPS Tracking) jest wliczone bez dopłaty w większość krajowych usług paczkowych oraz w wiele – choć nie wszystkie – przesyłek międzynarodowych. Wpisz numer w USPS Tracking na usps.com albo wklej go w polu powyżej; na terenie USA można go też wysłać SMS-em na numer `28777`. Numer przekazuje nadawca, najczęściej w wiadomości e-mail ze sklepu o nadaniu paczki.
@@ -109,7 +109,7 @@ Tylko przesyłki Priority Mail Express oraz paczki Amazon – podaje USPS. Wszys
 Nie. USPS może pokazać szacunkowe 2-godzinne okno dostawy (*Expected Delivery Window*), które nie jest gwarantowane, i wprost zaznacza, że nie wie, o której dokładnie listonosz dotrze pod dany adres. Peek wyświetla przewidywany dzień oraz to okno, jeśli USPS je udostępnia.
 
 :::sources
-- [U.S. Postal Inspection Service: Smishing – Package Tracking Text Scams (po angielsku)](https://www.uspis.gov/news/scam-article/smishing/) – SMS-y wyłącznie na życzenie po podaniu numeru śledzenia, brak linków w prawdziwych wiadomościach, zgłaszanie pod 7726 i spam@uspis.gov
+- [U.S. Postal Inspection Service: Smishing – Package Tracking Text Scams (po angielsku)](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – SMS-y wyłącznie na życzenie po podaniu numeru śledzenia, brak linków w prawdziwych wiadomościach, zgłaszanie pod 7726 i spam@uspis.gov
 - [Komisja Europejska: EU customs reform (po angielsku)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € do 150 € od 1 lipca 2026 r. oraz opłata manipulacyjna 2 € od 1 listopada 2026 r.
 - [Komisja Europejska: Customs Guidance on EUR 3 customs duty (po angielsku)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – naliczanie za każdą kategorię towaru niezależnie od wartości przy opłacie 2 €
 - [Poczta Polska: Nowe przepisy Unii Europejskiej – opłata za przesyłki spoza UE](https://media.poczta-polska.pl/releases/nowe-przepisy-unii-europejskiej-tak-dziala-nowa-oplata-za-przesylki-spoza-ue) – opłata 2 € za pozycję towarową od 1 listopada 2026 r. przekazywana KAS

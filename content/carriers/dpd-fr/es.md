@@ -3,7 +3,7 @@ title: Seguimiento DPD France: números, estados y Pickup
 description: Sigue un paquete de DPD France: formatos de número, estados franceses traducidos, servicio Predict, puntos Pickup, ausencias, reclamaciones y contacto.
 slug: seguimiento-dpd-fr
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD France (llamada Exapaq hasta 2015) es la red francesa de paquetería de Geopost, perteneciente al grupo [La Poste](carrier:la-poste). Sigue tu envío en trace.dpd.fr, mediante el enlace del SMS o correo de DPD o pegando el número en el recuadro de arriba. El número aparece en la confirmación de envío de la tienda o en el correo o SMS del propio DPD France.
@@ -111,7 +111,7 @@ Sí: llama al 09 70 80 85 66 en horario de atención o escribe mediante el formu
 - [DPD France: Quand mon colis sera-t-il livré ?](https://www.dpd.com/fr/en/faq/quand-mon-colis-sera-t-il-livre-2/) – horario, 24–48 horas, franja de 3 horas
 - [DPD France: Dois-je répondre au sms ?](https://www.dpd.com/fr/en/faq/dois-je-repondre-au-sms-que-jai-recu-pour-ma-livraison-a-domicile/) – mensajes Predict
 - [DPD France: Comment re-planifier la livraison de mon colis ?](https://www.dpd.com/fr/en/faq/comment-re-planifier-la-livraison-de-mon-colis/) – límite 23:00, aviso, punto Pickup
-- [DPD France: myDPD, my way](https://www.dpd.com/fr/en/mydpd-my-way/) – opciones de entrega
+- [DPD France: myDPD, my way](https://www.dpd.com/fr/en/receiving-parcels/) – opciones de entrega
 - [DPD France: Livraison à domicile DPD Predict](https://www.dpd.com/fr/fr/expedier-des-colis/domicile-predict/) – opciones y app myDPD
 - [DPD France: Pendant combien de temps mon colis est-il gardé en relais Pickup ?](https://www.dpd.com/fr/en/faq/pendant-combien-de-temps-mon-colis-est-il-garde-en-relais-pickup/) – 9 días naturales
 - [DPD France: Retrait en agence](https://www.dpd.com/fr/en/faq/suite-a-une-demande-de-retrait-en-agence-pendant-combien-de-temps-mon-colis-est-il-garde-en-agence-d/) – 6 días laborables

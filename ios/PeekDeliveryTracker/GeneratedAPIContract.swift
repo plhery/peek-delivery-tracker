@@ -2375,6 +2375,17 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let parcel100 = CarrierID(rawValue: "parcel100")
     static let stwles = CarrierID(rawValue: "stwles")
     static let xhongda56 = CarrierID(rawValue: "xhongda56")
+    static let caifengwl = CarrierID(rawValue: "caifengwl")
+    static let gjsguoji = CarrierID(rawValue: "gjsguoji")
+    static let huaxintai = CarrierID(rawValue: "huaxintai")
+    static let kqtwl = CarrierID(rawValue: "kqtwl")
+    static let ks2home = CarrierID(rawValue: "ks2home")
+    static let mengxiangtong = CarrierID(rawValue: "mengxiangtong")
+    static let renyuanwuliu = CarrierID(rawValue: "renyuanwuliu")
+    static let szhst56 = CarrierID(rawValue: "szhst56")
+    static let xmlxswl = CarrierID(rawValue: "xmlxswl")
+    static let xsb56 = CarrierID(rawValue: "xsb56")
+    static let xydwl = CarrierID(rawValue: "xydwl")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -4683,6 +4694,17 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .parcel100,
         .stwles,
         .xhongda56,
+        .caifengwl,
+        .gjsguoji,
+        .huaxintai,
+        .kqtwl,
+        .ks2home,
+        .mengxiangtong,
+        .renyuanwuliu,
+        .szhst56,
+        .xmlxswl,
+        .xsb56,
+        .xydwl,
     ]
 
     init(from decoder: Decoder) throws {

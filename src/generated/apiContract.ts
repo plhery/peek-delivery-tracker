@@ -76518,6 +76518,306 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": []
+  },
+  "caifengwl": {
+    "displayName": "Caifeng Logistics",
+    "aliases": [
+      "彩丰物流",
+      "广东彩丰物流",
+      "彩丰物流集团"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#FF3A3A",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "caifengwl"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "gjsguoji": {
+    "displayName": "GJS Express",
+    "aliases": [
+      "光捷速运",
+      "GJS"
+    ],
+    "countries": [
+      "JP",
+      "CN"
+    ],
+    "color": "#ffd24d",
+    "selectable": true,
+    "timezone": "Asia/Tokyo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "gjsguoji"
+    },
+    "trackingUrlTemplate": "https://h5.guojisuyunjapan.cn/#/pages/public/trackDetail?expressNo={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "h5.guojisuyunjapan.cn"
+        ],
+        "pathPattern": "^/?$",
+        "fragment": "^/pages/public/trackDetail\\?(?:.*&)?expressNo=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.gjsguojisuyu.jp/ctracking.html"
+  },
+  "huaxintai": {
+    "displayName": "Huaxintai Logistics",
+    "aliases": [
+      "华鑫泰物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#fd9a40",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "huaxintai"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "kqtwl": {
+    "displayName": "Kaiqitong Logistics",
+    "aliases": [
+      "凯骐通物流",
+      "深圳市凯骐通物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ff613e",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "kqtwl"
+    },
+    "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=99HDajcB62Q8ilC47SAc0Q%3D%3D&unit={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/Pub/UnitListDetail$",
+        "query": "^(?=(?:.*&)?companyid=99HDajcB62Q8ilC47SAc0Q==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+      },
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/wx/waybillquery/?$",
+        "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=99HDajcB62Q8ilC47SAc0Q==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://wx.lqfast.com/Pub/UnitCheck?CompanyId=99HDajcB62Q8ilC47SAc0Q%3D%3D"
+  },
+  "ks2home": {
+    "displayName": "Ks2Home",
+    "countries": [
+      "DE",
+      "CN"
+    ],
+    "color": "#ff5f13",
+    "selectable": true,
+    "timezone": "Europe/Berlin",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ks2home"
+    },
+    "linkRules": [
+      {
+        "domains": [
+          "www.ks2home.de",
+          "ks2home.de"
+        ],
+        "pathPattern": "^/express/query/?$",
+        "query": "^(?:.*&)?code=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": []
+  },
+  "mengxiangtong": {
+    "displayName": "Mengxiangtong Logistics",
+    "aliases": [
+      "盟翔通物流",
+      "深圳市盟翔通物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1d3a5c",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "mengxiangtong"
+    },
+    "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=shU7Eab0eKhHUXNJPh%2FoYg%3D%3D&unit={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/Pub/UnitListDetail$",
+        "query": "^(?=(?:.*&)?companyid=shU7Eab0eKhHUXNJPh/oYg==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+      },
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/wx/waybillquery/?$",
+        "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=shU7Eab0eKhHUXNJPh/oYg==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://wx.lqfast.com/Pub/UnitCheck?CompanyId=shU7Eab0eKhHUXNJPh%2FoYg%3D%3D"
+  },
+  "renyuanwuliu": {
+    "displayName": "Renyuan Logistics",
+    "aliases": [
+      "任远物流",
+      "深圳市任远物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ff613e",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "renyuanwuliu"
+    },
+    "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=AKVKpwhKcTmYqx3ELFLB2g%3D%3D&unit={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/Pub/UnitListDetail$",
+        "query": "^(?=(?:.*&)?companyid=AKVKpwhKcTmYqx3ELFLB2g==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+      },
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/wx/waybillquery/?$",
+        "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=AKVKpwhKcTmYqx3ELFLB2g==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=AKVKpwhKcTmYqx3ELFLB2g%3D%3D"
+  },
+  "szhst56": {
+    "displayName": "Hongshuntong Logistics",
+    "aliases": [
+      "鸿顺通物流",
+      "深圳市鸿顺通物流服务有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1a82cb",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "szhst56"
+    },
+    "trackingUrlTemplate": "https://www.szhst56.com/tracking.php?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.szhst56.com",
+          "szhst56.com"
+        ],
+        "pathPattern": "^/tracking\\.php$",
+        "query": "^(?:.*&)?s=([A-Za-z0-9]{5,30})(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.szhst56.com/tracking.php"
+  },
+  "xmlxswl": {
+    "displayName": "Longxinshun Logistics",
+    "aliases": [
+      "隆新顺物流",
+      "厦门隆新顺物流",
+      "厦门隆新顺供应链有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#0653B0",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "xmlxswl"
+    },
+    "trackingUrlTemplate": "https://www.1008656.com/index.aspx?id=73320&keyword={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.1008656.com/index.aspx?id=73320"
+  },
+  "xsb56": {
+    "displayName": "Xinshengbang Logistics",
+    "aliases": [
+      "鑫圣邦物流",
+      "深圳鑫圣邦物流",
+      "深圳市鑫圣邦物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#009961",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "xsb56"
+    },
+    "linkRules": [
+      {
+        "domains": [
+          "xsb56.cn",
+          "www.xsb56.cn"
+        ],
+        "path": "^/Tracking_([A-Za-z0-9]{5,30})\\.shtml$"
+      }
+    ],
+    "detectionRules": []
+  },
+  "xydwl": {
+    "displayName": "Xinyuda Logistics",
+    "aliases": [
+      "鑫宇达物流",
+      "深圳市鑫宇达物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ffa626",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "xydwl"
+    },
+    "linkRules": [],
+    "detectionRules": []
   }
 } as const;
 
@@ -78881,7 +79181,18 @@ export const CARRIER_IDS = [
   "huaxia-express",
   "parcel100",
   "stwles",
-  "xhongda56"
+  "xhongda56",
+  "caifengwl",
+  "gjsguoji",
+  "huaxintai",
+  "kqtwl",
+  "ks2home",
+  "mengxiangtong",
+  "renyuanwuliu",
+  "szhst56",
+  "xmlxswl",
+  "xsb56",
+  "xydwl"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

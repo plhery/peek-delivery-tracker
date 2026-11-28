@@ -19714,6 +19714,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffbe0c"
     },
     {
+      "id": "acs-courier",
+      "catalog": "acs-courier",
+      "slug": "otslezhivanie-acs-courier",
+      "title": "Отслеживание ACS Courier: номера, статусы и контакты",
+      "name": "ACS Courier",
+      "color": "#e42229"
+    },
+    {
+      "id": "whistl",
+      "catalog": "whistl",
+      "slug": "otslezhivanie-whistl",
+      "title": "Отслеживание Whistl: кто доставляет посылку и что делать",
+      "name": "Whistl",
+      "color": "#fd4f00"
+    },
+    {
       "id": "ups",
       "catalog": "ups",
       "slug": "ups-otslezhivanie",
@@ -23470,6 +23486,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-tracking",
+      "title": "Urmărire Evri: statusuri, ParcelShop și livrări ratate",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "chronopost",
       "catalog": "chronopost",
       "slug": "chronopost-tracking",
@@ -24006,6 +24030,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "sl": [
     {
+      "id": "quickpac",
+      "catalog": "quickpac",
+      "slug": "quickpac-tracking",
+      "title": "Sledenje Quickpac: 18-mestna številka, statusi in kontakt",
+      "name": "Quickpac",
+      "color": "#ed1c24"
+    },
+    {
       "id": "box-now",
       "catalog": "box-now",
       "slug": "box-now-sledenje-posiljke",
@@ -24228,6 +24260,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження YunExpress: номери YT, статуси та доставка",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-tracking",
+      "title": "Відстеження Cainiao: номери, статуси та контакти",
+      "name": "Cainiao",
+      "color": "#e62e04"
     },
     {
       "id": "gls-de",

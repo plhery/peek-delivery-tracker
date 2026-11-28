@@ -3,7 +3,7 @@ title: Tracciamento An Post: stati, dogana e contatti Irlanda
 description: Traccia un pacco An Post con il codice IE: stati in inglese spiegati, dazi doganali, ritiro all’ufficio postale e come contattare An Post.
 slug: tracciamento-an-post
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 An Post è il servizio postale nazionale dell’Irlanda. Incolla il codice di tracciamento nel riquadro qui sopra oppure cercalo nella [pagina di tracciamento An Post](https://www.anpost.com/Post-Parcels/Track/Search). Il codice arriva dal mittente, di solito nell’e-mail di spedizione del negozio.
@@ -69,7 +69,7 @@ Nella [pagina di contatto](https://www.anpost.com/Help-Support/Contact-Us), An P
 
 ## Tracciare un pacco An Post con Peek
 
-[Peek](/) riconosce subito un codice valido di due lettere, nove cifre e `IE` come An Post. Funzionano anche i link Track History di anpost.com con `item=` o `barcode=`. Se hai solo il riferimento del mittente sull’etichetta, scegli An Post con «Cambia», o con «Cambia corriere» su un pacco già aggiunto, e Peek mostra il numero proprio della spedizione. Non serve alcun CAP.
+[Peek](/) riconosce subito un codice valido di due lettere, nove cifre e `IE` come An Post. Funzionano anche i link Track History di anpost.com con `item=` o `barcode=`. Per un riferimento del mittente formato da `AIE` e otto cifre, Peek interroga automaticamente An Post; se hai un altro riferimento del mittente sull’etichetta, scegli An Post con «Cambia», o con «Cambia corriere» su un pacco già aggiunto, e Peek mostra il numero proprio della spedizione. Non serve alcun CAP.
 
 Le scansioni di An Post non includono fuso orario. Peek le legge sull’ora irlandese; una scansione inoltrata da un partner estero con il nome del luogo usa l’ora di quel luogo, così come le scansioni successive senza luogo. Peek mostra gli orari nel fuso del tuo dispositivo e mantiene i testi inglesi di An Post.
 

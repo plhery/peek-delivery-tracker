@@ -3,7 +3,7 @@ title: An Post tracking: statuses, customs and contact
 description: Track an An Post parcel: what its IE tracking number looks like, what each status means, how customs charges are paid and how to complain to An Post.
 slug: an-post-tracking
 published: 2026-10-11
-updated: 2026-10-28
+updated: 2026-11-29
 ---
 
 An Post is Ireland's national postal service: ComReg, the postal regulator, says it is designated as Ireland's universal postal service provider until 1 August 2029. Paste the tracking number in the box above, or look it up on An Post's own tracking at anpost.com. The number comes from the sender, usually in the shop's shipping email.
@@ -72,7 +72,7 @@ Still unhappy with the final answer? Within 30 calendar days, ask An Post's Cust
 
 ## Tracking An Post parcels with Peek
 
-[Peek](/) recognises a valid number of two letters, nine digits and `IE` as An Post's straight away. An anpost.com Track History link with `item=` or `barcode=` works too. For the sender's reference from the postage label, pick An Post with "Change", or with "Change carrier" on a parcel you've already added: Peek then shows the item's own number. No postcode needed.
+[Peek](/) recognises a valid number of two letters, nine digits and `IE` as An Post's straight away. An anpost.com Track History link with `item=` or `barcode=` works too. For an `AIE` sender reference followed by eight digits, Peek asks An Post automatically; for any other sender's reference from the postage label, pick An Post with "Change", or with "Change carrier" on a parcel you've already added: Peek then shows the item's own number. No postcode needed.
 
 An Post's scans carry no time zone. Peek reads them on Irish time; a scan An Post relays from the delivery partner abroad that names its place goes by that place's clock instead, and so do the placeless scans after it. Peek shows each scan in your device's time zone and lists An Post's own history. Statuses keep An Post's English wording.
 

@@ -3,7 +3,7 @@ title: An Post sekimas: būsenos, muitinė ir kontaktai
 description: Sek An Post (Airijos pašto) siuntą: IE sekimo numerio formatas, būsenų reikšmės, muitinės mokesčių mokėjimas ir kaip pateikti skundą An Post.
 slug: an-post-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 An Post yra Airijos nacionalinis paštas: pašto reguliuotojas ComReg nurodo, kad jis paskirtas Airijos universaliųjų pašto paslaugų teikėju iki 2029 m. rugpjūčio 1 d. Įklijuok sekimo numerį laukelyje aukščiau arba patikrink jį An Post sekimo puslapyje anpost.com. Numerį suteikia siuntėjas, dažniausiai parduotuvės išsiuntimo el. laiške.
@@ -72,7 +72,7 @@ Vis dar nepatenkintas galutiniu atsakymu? Per 30 kalendorinių dienų paprašyk 
 
 ## An Post siuntų sekimas naudojant Peek
 
-[Peek](/) iškart atpažįsta galiojantį dviejų raidžių, devynių skaitmenų ir `IE` numerį kaip priklausantį An Post. Veikia ir anpost.com Track History nuoroda su `item=` arba `barcode=`. Jei turi siuntėjo nuorodą iš pašto etiketės, pasirink An Post per „Change“ arba per „Change carrier“ jau pridėtoje siuntoje: tada Peek parodys pačios siuntos numerį. Pašto kodo nereikia.
+[Peek](/) iškart atpažįsta galiojantį dviejų raidžių, devynių skaitmenų ir `IE` numerį kaip priklausantį An Post. Veikia ir anpost.com Track History nuoroda su `item=` arba `barcode=`. Jei siuntėjo nuoroda prasideda `AIE` ir turi aštuonis skaitmenis, Peek automatiškai patikrina An Post; jei turi kitą siuntėjo nuorodą iš pašto etiketės, pasirink An Post per „Change“ arba per „Change carrier“ jau pridėtoje siuntoje: tada Peek parodys pačios siuntos numerį. Pašto kodo nereikia.
 
 An Post skenavimai neturi laiko juostos. Peek skaito juos Airijos laiku; skenavimas, kurį An Post perduoda iš užsienio pristatymo partnerio ir kuriame nurodyta vietovė, skaitomas pagal tos vietovės laiką, kaip ir po jo einantys skenavimai be vietovės. Peek kiekvieną skenavimą rodo tavo įrenginio laiko juostoje ir pateikia pačios An Post istoriją. Būsenos išlaiko anglišką An Post formuluotę.
 

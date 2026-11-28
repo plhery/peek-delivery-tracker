@@ -3,7 +3,7 @@ title: Seguimento An Post: estados, alfândega e contactos
 description: Segue uma encomenda An Post com código IE: estados em inglês explicados, taxas aduaneiras, levantamento nos correios e como contactar a An Post.
 slug: seguimento-an-post
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 A An Post é o serviço postal nacional da Irlanda. Cola o número de seguimento na caixa acima ou consulta-o na [página de seguimento da An Post](https://www.anpost.com/Post-Parcels/Track/Search). O número é fornecido pelo remetente, geralmente no e-mail de envio da loja.
@@ -69,7 +69,7 @@ Na [página de contacto](https://www.anpost.com/Help-Support/Contact-Us), a An P
 
 ## Seguir encomendas An Post com o Peek
 
-O [Peek](/) reconhece de imediato um número válido de duas letras, nove dígitos e `IE` como An Post. Uma ligação Track History de anpost.com com `item=` ou `barcode=` também funciona. Se tiveres apenas a referência do remetente na etiqueta, escolhe An Post em «Alterar», ou em «Alterar transportadora» numa encomenda já adicionada, e o Peek mostra o número próprio do envio. Não é preciso código postal.
+O [Peek](/) reconhece de imediato um número válido de duas letras, nove dígitos e `IE` como An Post. Uma ligação Track History de anpost.com com `item=` ou `barcode=` também funciona. Para uma referência do remetente composta por `AIE` e oito dígitos, o Peek consulta automaticamente a An Post; se tiveres outra referência do remetente na etiqueta, escolhe An Post em «Alterar», ou em «Alterar transportadora» numa encomenda já adicionada, e o Peek mostra o número próprio do envio. Não é preciso código postal.
 
 Os registos da An Post não trazem fuso horário. O Peek lê-os pela hora irlandesa; um registo retransmitido por um parceiro no estrangeiro que indique local usa a hora desse local, bem como os registos seguintes sem local. O Peek apresenta cada registo no fuso horário do teu dispositivo e mantém os textos em inglês da An Post.
 

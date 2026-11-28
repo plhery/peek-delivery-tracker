@@ -3,7 +3,7 @@ title: Suivi An Post : statuts, douane et contact en Irlande
 description: Suis un colis An Post avec son numéro IE : statuts en anglais traduits, frais de douane, retrait au bureau de poste et comment contacter An Post.
 slug: suivi-an-post
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 An Post est le service postal national d’Irlande. Colle ton numéro de suivi dans le champ ci-dessus ou consulte-le sur la [page de suivi d’An Post](https://www.anpost.com/Post-Parcels/Track/Search). Le numéro vient de l’expéditeur, le plus souvent dans l’e-mail d’expédition de la boutique.
@@ -69,7 +69,7 @@ Sur sa [page de contact](https://www.anpost.com/Help-Support/Contact-Us), An Pos
 
 ## Suivre un colis An Post avec Peek
 
-[Peek](/) reconnaît immédiatement un numéro valide de deux lettres, neuf chiffres et `IE` comme un colis An Post. Un lien Track History d’anpost.com contenant `item=` ou `barcode=` fonctionne également. Si tu n’as que la référence de l’expéditeur figurant sur l’étiquette, sélectionne An Post avec « Changer », ou avec « Changer de transporteur » sur un colis déjà ajouté : Peek affiche alors le numéro propre à l’envoi. Aucun code postal n’est requis.
+[Peek](/) reconnaît immédiatement un numéro valide de deux lettres, neuf chiffres et `IE` comme un colis An Post. Un lien Track History d’anpost.com contenant `item=` ou `barcode=` fonctionne également. Pour une référence d’expéditeur composée de `AIE` suivi de huit chiffres, Peek interroge automatiquement An Post ; si tu n’as qu’une autre référence de l’expéditeur figurant sur l’étiquette, sélectionne An Post avec « Changer », ou avec « Changer de transporteur » sur un colis déjà ajouté : Peek affiche alors le numéro propre à l’envoi. Aucun code postal n’est requis.
 
 Les scans d’An Post ne comportent pas de fuseau horaire. Peek les lit à l’heure d’Irlande ; un scan relayé depuis un partenaire étranger qui mentionne un lieu utilise l’horloge de ce lieu, tout comme les scans sans lieu qui suivent. Peek convertit chaque horodatage dans le fuseau de ton appareil et conserve les libellés anglais d’An Post.
 

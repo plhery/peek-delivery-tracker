@@ -3,7 +3,7 @@ title: An Post Sendungsverfolgung: Status, Zoll und Kontakt
 description: Verfolge dein An Post Paket aus oder nach Irland: IE-Sendungsnummer, englische Status erklärt, Zollgebühren, Abholung in der Filiale und Kontakt.
 slug: an-post-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 An Post ist der nationale Postdienst Irlands. Füge deine Sendungsnummer oben in das Feld ein oder prüfe sie direkt in der [Sendungsverfolgung von An Post](https://www.anpost.com/Post-Parcels/Track/Search). Die Nummer erhältst du vom Absender, meist in der Versandbestätigung des Shops.
@@ -69,7 +69,7 @@ Auf der [Kontaktseite von An Post](https://www.anpost.com/Help-Support/Contact-U
 
 ## An Post Pakete mit Peek verfolgen
 
-[Peek](/) erkennt eine gültige Nummer aus zwei Buchstaben, neun Ziffern und `IE` sofort als An Post. Auch ein Track-History-Link von anpost.com mit `item=` oder `barcode=` funktioniert. Hast du nur die Absenderreferenz vom Versandetikett, wähle An Post über „Ändern“, bei einem schon hinzugefügten Paket über „Paketdienst ändern“: Peek zeigt dann die eigentliche Sendungsnummer. Eine Postleitzahl ist nicht nötig.
+[Peek](/) erkennt eine gültige Nummer aus zwei Buchstaben, neun Ziffern und `IE` sofort als An Post. Auch ein Track-History-Link von anpost.com mit `item=` oder `barcode=` funktioniert. Bei einer Absenderreferenz aus `AIE` und acht Ziffern fragt Peek An Post automatisch ab; hast du eine andere Absenderreferenz vom Versandetikett, wähle An Post über „Ändern“, bei einem schon hinzugefügten Paket über „Paketdienst ändern“: Peek zeigt dann die eigentliche Sendungsnummer. Eine Postleitzahl ist nicht nötig.
 
 Scans von An Post enthalten keine Zeitzone. Peek liest sie in irischer Zeit; trägt ein weitergeleiteter Scan eines Partners im Ausland einen Ortsnamen, nutzt Peek die Uhrzeit dieses Ortes sowie für nachfolgende ortsfreie Scans. In Peek erscheinen alle Zeitstempel in der Zeitzone deines Geräts, die Status behalten den englischen Wortlaut von An Post.
 

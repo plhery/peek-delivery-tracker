@@ -3,7 +3,7 @@ title: Colis Privé pakket volgen: statussen, afhaalpunt en contact
 description: Volg je Colis Privé-pakket in België met het nummer van 12 tekens en je postcode: wat elke status betekent, hoelang een afhaalpunt het bewaart en wie je contacteert.
 slug: colis-prive-pakket-volgen
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 Colis Privé is een Franse pakketbezorger voor webshops. In België en Luxemburg levert Colis Privé BeLux sinds 2021 aan huis en in afhaalpunten. Je volgt je pakket op [colisprive.be](https://colisprive.be/nl/) met het pakketnummer van 12 tekens én de postcode van het leveringsadres, of je plakt ze in het veld hierboven. Colis Privé en Paack gaan voortaan samen verder onder het merk [Paack](carrier:paack), dat vanaf januari 2027 geleidelijk wordt ingevoerd; tot dan blijven levering en tracking zoals ze zijn.
@@ -138,7 +138,7 @@ Colis Privé belooft 24 tot 48 uur in België, Luxemburg en Frankrijk, met lever
 - [Ombudsdienst voor de postsector](https://www.ombudsmanposte.be/nl) – Colis Privé, gratis
 - [Ombudsdienst: Wie kan klacht indienen?](https://www.ombudsmanposte.be/nl/over-ons/onze-werking/wie-kan-klacht-indienen/) – eerst het bedrijf, schriftelijk
 - [Ombudsdienst: Dien een klacht in](https://www.ombudsmanposte.be/nl/klacht-indienen/) – barcodenummer
-- [BIPT: Pakje beschadigd of niet geleverd](https://www.bipt.be/consumenten/faq/mijn-pakje-is-beschadigd-niet-of-te-laat-geleverd-wat-nu) – verkoper, Meldpunt
+- [BIPT: Pakje beschadigd of niet geleverd](https://www.bipt.be/gebruikers/faq/mijn-pakje-is-beschadigd-niet-of-te-laat-geleverd-wat-nu) – verkoper, Meldpunt
 - [FOD Economie: Levering en risico-overdracht](https://economie.fgov.be/nl/themas/verkoop/contracten/levering-en-risico-overdracht) – risico bij de webshop
 - [FOD Financiën: Waar blijft uw pakje?](https://fin.belgium.be/nl/particulieren/internationaal/online-aankopen-buitenland/problemen-pakje/waar-blijft-uw-pakje) – inklaring
 - [FOD Financiën: Extra kosten](https://fin.belgium.be/nl/particulieren/internationaal/online-aankopen-buitenland/problemen-pakje/extra-kosten) – btw, 3 euro

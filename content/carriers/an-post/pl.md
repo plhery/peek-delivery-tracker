@@ -3,7 +3,7 @@ title: Śledzenie An Post: statusy, cło i kontakt w Irlandii
 description: Śledź paczkę An Post po numerze IE: angielskie statusy po polsku, opłaty celne, odbiór na poczcie i jak skontaktować się z An Post.
 slug: sledzenie-an-post
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 An Post to narodowy operator pocztowy Irlandii. Wklej numer śledzenia w pole powyżej albo wpisz go na [stronie śledzenia An Post](https://www.anpost.com/Post-Parcels/Track/Search). Numer pochodzi od nadawcy — zwykle z e-maila sklepu z potwierdzeniem wysyłki.
@@ -69,7 +69,7 @@ Na [stronie kontaktowej An Post](https://www.anpost.com/Help-Support/Contact-Us)
 
 ## Śledzenie przesyłek An Post w Peek
 
-[Peek](/) od razu rozpoznaje poprawny numer złożony z dwóch liter, dziewięciu cyfr i `IE` jako An Post. Działają też linki Track History z anpost.com zawierające `item=` lub `barcode=`. Jeśli masz wyłącznie numer referencyjny nadawcy z etykiety, wybierz An Post przez „Zmień” albo, przy już dodanej paczce, przez „Zmień przewoźnika”, a Peek pokaże właściwy numer przesyłki. Kod pocztowy nie jest potrzebny.
+[Peek](/) od razu rozpoznaje poprawny numer złożony z dwóch liter, dziewięciu cyfr i `IE` jako An Post. Działają też linki Track History z anpost.com zawierające `item=` lub `barcode=`. W przypadku numeru referencyjnego nadawcy złożonego z `AIE` i ośmiu cyfr Peek automatycznie odpytuje An Post; jeśli masz inny numer referencyjny nadawcy z etykiety, wybierz An Post przez „Zmień” albo, przy już dodanej paczce, przez „Zmień przewoźnika”, a Peek pokaże właściwy numer przesyłki. Kod pocztowy nie jest potrzebny.
 
 Skany An Post nie zawierają strefy czasowej. Peek odczytuje je w czasie irlandzkim; skan przekazany od zagranicznego partnera z nazwą miejscowości korzysta z czasu tego miejsca, podobnie jak kolejne skany bez podanej lokalizacji. Peek przelicza godziny na strefę czasową twojego urządzenia i zachowuje angielskie komunikaty An Post.
 

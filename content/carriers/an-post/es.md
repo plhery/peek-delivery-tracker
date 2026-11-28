@@ -3,7 +3,7 @@ title: Seguimiento An Post: estados, aduanas y contacto
 description: Sigue un paquete de An Post en Irlanda con tu número IE: estados en inglés explicados, tasas de aduana, recogida en oficina postal y contacto.
 slug: seguimiento-an-post
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 An Post es el servicio postal nacional de Irlanda. Pega tu número de seguimiento en el recuadro superior o consúltalo en la [página de seguimiento de An Post](https://www.anpost.com/Post-Parcels/Track/Search). El número lo facilita el remitente, normalmente en el correo de envío de la tienda.
@@ -69,7 +69,7 @@ En su [página de contacto](https://www.anpost.com/Help-Support/Contact-Us), An 
 
 ## Seguir un paquete de An Post con Peek
 
-[Peek](/) reconoce al instante un código válido de dos letras, nueve dígitos y `IE` como An Post. También funciona un enlace Track History de anpost.com con `item=` o `barcode=`. Si solo tienes la referencia del remitente de la etiqueta, elige An Post con «Cambiar», o con «Cambiar transportista» en un paquete ya añadido, y Peek mostrará el número propio del envío. No hace falta código postal.
+[Peek](/) reconoce al instante un código válido de dos letras, nueve dígitos y `IE` como An Post. También funciona un enlace Track History de anpost.com con `item=` o `barcode=`. Con una referencia del remitente formada por `AIE` y ocho dígitos, Peek consulta a An Post automáticamente; si tienes otra referencia del remitente de la etiqueta, elige An Post con «Cambiar», o con «Cambiar transportista» en un paquete ya añadido, y Peek mostrará el número propio del envío. No hace falta código postal.
 
 Los escaneos de An Post no llevan zona horaria. Peek los lee en hora irlandesa; si un escaneo retransmitido desde un socio extranjero nombra un lugar, usa la hora de ese lugar, y también para los escaneos posteriores sin lugar. Peek muestra cada marca en la zona horaria de tu dispositivo y mantiene los textos ingleses de An Post.
 

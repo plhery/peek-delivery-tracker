@@ -5,7 +5,7 @@ import { PeekAiPhrase, useParcelPeekAi } from '../../components/PeekAi';
 import { localizedExpectedDay, useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
-import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelStatusLabel } from '../../lib/parcelStatus';
+import { labelDayCarrier, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelStatusLabel } from '../../lib/parcelStatus';
 import { peekAiCardWords } from '../../lib/peekAi';
 import { maskedNumber } from '../links';
 import { shortNumber } from '../lookup/DeviceParcels';
@@ -22,7 +22,7 @@ function OtherParcel({ recent }: { recent: RecentParcel }) {
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stale = frozenOnTheWay(recent);
   const estimate = stale ? null : parcelDeliveryEstimate(parcel);
-  const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
+  const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime, labelDayCarrier(parcel, locale)) : localizedParcelCompletionDate(parcel, languageTag, t);
   const peekAi = useParcelPeekAi(parcel);
   const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
   const number = parcel.trackingNumber ? shortNumber(parcel.trackingNumber, parcel.carrier)

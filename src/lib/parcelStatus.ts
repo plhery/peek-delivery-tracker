@@ -2,7 +2,7 @@ import { localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDeliveryDate, numberToCheck, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents } from '../types';
 import { currentEvent, stageMeta } from './stages';
-import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carriers';
+import { activeTrackingCarrierId, carrierInfo, displayedCarrierId, tracksAutomatically } from './carriers';
 import type { ParcelAttention } from './parcelPriority';
 
 export interface ParcelDisplayStatus {
@@ -237,6 +237,16 @@ export function parcelStatusLabel(parcel: ParcelWithEvents, t: Translate, locale
 export function shownCarrier<T extends { id: CarrierId; name: string }>(parcel: ParcelWithEvents, carrier: T, t: Translate, locale?: string): T {
   const likely = carrier.id === 'unknown' ? likelyCarrier(parcel) : null;
   return likely ? { ...carrier, name: t('link.likely.carrier', { carrier: carrierInfo(likely.carrier, locale).name }) } : carrier;
+}
+
+/**
+ * The carrier's name while it has only the label, whose day a list's line gives as its word ("Planzer says today"), as
+ * such a day often doesn't hold. None once the parcel moves, nor for a carrier not known yet.
+ */
+export function labelDayCarrier(parcel: ParcelWithEvents, locale?: string): string | undefined {
+  const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
+  const carrier = displayedCarrierId(parcel);
+  return (!stage || stage === 'pending' || stage === 'registered') && carrier !== 'unknown' ? carrierInfo(carrier, locale).name : undefined;
 }
 
 /** The actual completion date shown beside a final-state status tag. */

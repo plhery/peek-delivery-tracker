@@ -19,17 +19,27 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('a card’s day', () => {
-  it('says the day is expected, as a bare one reads as the day the parcel came', () => {
+  it('gives a label’s day as the carrier’s word, as a bare one reads as the day the parcel came', () => {
     render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} />);
     const card = screen.getByRole('button', { name: /Winter coat/ });
-    expect(card.querySelector('.parcel-card__top > .parcel-card__eta')).toHaveTextContent(/^expected today$/);
+    expect(card.querySelector('.parcel-card__top > .parcel-card__eta')).toHaveTextContent(/^Planzer says today$/);
+    expect(card).toHaveAccessibleName(/Planzer says today/);
   });
 
   it('follows the stage on Next up', () => {
     render(<ParcelCard parcel={labelOnly} variant="hero" onOpen={vi.fn()} />);
     const summary = screen.getByRole('button', { name: /Winter coat/ }).querySelector('.parcel-card__summary');
-    expect(summary?.querySelector('.parcel-card__eta')).toHaveTextContent(/^expected today$/);
+    expect(summary?.querySelector('.parcel-card__eta')).toHaveTextContent(/^Planzer says today$/);
     expect(summary?.querySelector('.parcel-card__state')).not.toHaveTextContent(/today/);
+  });
+
+  it('says the day is expected again once the parcel moves', () => {
+    const moving = { ...labelOnly, events: [...labelOnly.events,
+      { id: 'scan', parcelId: 'parcel', stage: 'in_transit' as const, description: 'Scan', occurredAt: new Date(2026, 10, 27, 9, 0).toISOString() }] };
+    render(<ParcelCard parcel={moving} onOpen={vi.fn()} />);
+    const card = screen.getByRole('button', { name: /Winter coat/ });
+    expect(card.querySelector('.parcel-card__top > .parcel-card__eta')).toHaveTextContent(/^expected today$/);
+    expect(card).toHaveAccessibleName(/expected: today/);
   });
 
   it('gives the stage alone once the day has passed with no scan', () => {

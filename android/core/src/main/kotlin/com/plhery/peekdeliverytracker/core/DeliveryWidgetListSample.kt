@@ -46,6 +46,8 @@ object DeliveryWidgetListSample {
         Sample("Desk lamp", "Correos", "correos-spain", TrackingStage.Delivered, delivered = Duration.ofHours(20)),
     )
 
+    private val labelOnly = setOf(null, TrackingStage.Pending, TrackingStage.Registered)
+
     /**
      * Where the app's list puts a sample parcel: those held up or waiting for the reader first, then the one due today,
      * the others on their way, then those delivered. The one ready for pickup is its Next up.
@@ -73,7 +75,9 @@ object DeliveryWidgetListSample {
                     fun at(time: LocalTime) = day.atTime(time).atZone(zone).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
                     localizer.deliveryEstimate(at(hours.first), at(hours.second), now)
                 }
-                localizer.text("parcel.expectedDay", mapOf("date" to words))
+                // As the store words it: the day of a parcel the carrier has only the label of is the carrier's word.
+                if (sample.stage in labelOnly) localizer.text("parcel.carrierSaysDay", mapOf("carrier" to sample.carrier, "date" to words))
+                else localizer.text("parcel.expectedDay", mapOf("date" to words))
             }
             val number = index + 1
             DeliveryWidgetParcel(
@@ -89,7 +93,7 @@ object DeliveryWidgetListSample {
                 section = section(sample).rawValue,
                 nextUp = sample.stage == TrackingStage.ReadyForPickup,
                 carrierId = sample.carrierId,
-                dayAlone = (estimate != null && sample.stage !in setOf(null, TrackingStage.Pending, TrackingStage.Registered)
+                dayAlone = (estimate != null && sample.stage !in labelOnly
                     && section(sample) != ParcelSectionKind.Attention).takeIf { it },
             )
         }

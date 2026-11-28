@@ -709,10 +709,16 @@ class Localizer(
 
     /**
      * The estimate as a list's line or a widget gives it, which says it is expected: "expected today". A bare day would
-     * read as the day the parcel came, as a delivered one's does.
+     * read as the day the parcel came, as a delivered one's does. While the carrier has only the label, the day is its
+     * word, as such a day often doesn't hold: "Planzer says today".
      */
-    fun parcelExpectedDay(parcel: Parcel, now: Instant = AppClock.now()): String? =
-        parcelDeliveryEstimate(parcel, now)?.let { text("parcel.expectedDay", mapOf("date" to it)) }
+    fun parcelExpectedDay(parcel: Parcel, now: Instant = AppClock.now()): String? {
+        val date = parcelDeliveryEstimate(parcel, now) ?: return null
+        val labelOnly = parcel.currentStage in setOf(null, TrackingStage.Pending, TrackingStage.Registered)
+        if (!labelOnly || parcel.displayedCarrier == CarrierId.Unknown) return text("parcel.expectedDay", mapOf("date" to date))
+        val carrier = CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName
+        return text("parcel.carrierSaysDay", mapOf("carrier" to carrier, "date" to date))
+    }
 
     /** The estimate the parcel's page gives, with a window of days whole. */
     fun parcelDeliveryWindow(parcel: Parcel, now: Instant = AppClock.now()): String? {

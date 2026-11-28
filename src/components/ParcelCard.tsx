@@ -5,7 +5,7 @@ import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n
 import { estimateDays, numberToCheck } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
-import { awaitedCarrier, localizedParcelCompletionDate, parcelCompletionScan, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel, shownCarrier } from '../lib/parcelStatus';
+import { awaitedCarrier, labelDayCarrier, localizedParcelCompletionDate, parcelCompletionScan, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelStatusLabel, shownCarrier } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { currentEvent } from '../lib/stages';
 import { userErrorMessage } from '../lib/userMessages';
@@ -42,8 +42,11 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const deliveryLabel = deliveryCarrier ? t(deliveryLineKey(parcel, current?.stage), { carrier: carrierInfo(deliveryCarrier, locale).name }) : null;
   const estimate = parcelDeliveryEstimate(parcel);
   const expectedDelivery = estimate ? localizedDeliveryEstimate(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : null;
-  // As the card writes it: "expected today", never a bare day, which reads as the day a delivered parcel came.
-  const expectedDay = expectedDelivery && t('parcel.expectedDay', { date: expectedDelivery });
+  // As the card writes it: "expected today", never a bare day, which reads as the day a delivered parcel came; while the
+  // carrier has only the label, its word: "Planzer says today".
+  const labelCarrier = labelDayCarrier(parcel, locale);
+  const expectedDay = expectedDelivery && (labelCarrier ? t('parcel.carrierSaysDay', { carrier: labelCarrier, date: expectedDelivery })
+    : t('parcel.expectedDay', { date: expectedDelivery }));
   const statusLabel = parcelStatusLabel(parcel, t, locale);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   // The date in full on hovering it, on a desktop.
@@ -116,7 +119,8 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const nameRanges = searchRanges(parcel.label ?? '', useListSearch());
   const noteHit = useNoteMatch(parcel.note, parcel.files?.map((file) => file.name) ?? []);
   const spokenName = noteHit ? `${parcelName}, ${t('note.title')}: ${noteHit.text}` : noted ? `${parcelName}, ${t('note.hasNote')}` : parcelName;
-  const statusAria = expectedDelivery ? t('parcel.ariaExpected', { name: spokenName, status: statusSummary, date: expectedDelivery }) : t('parcel.aria', { name: spokenName, status: statusSummary });
+  const statusAria = expectedDelivery && labelCarrier ? t('parcel.aria', { name: spokenName, status: `${statusSummary} · ${expectedDay}` })
+    : expectedDelivery ? t('parcel.ariaExpected', { name: spokenName, status: statusSummary, date: expectedDelivery }) : t('parcel.aria', { name: spokenName, status: statusSummary });
   const shownName = noted ? <NameWithMark name={parcelName} files={Boolean(parcel.files?.length)} ranges={nameRanges} />
     : <SearchMarked text={parcelName} ranges={nameRanges} />;
   const noteMatch = noteHit && <NoteMatch snippet={noteHit} className="parcel-card__note-match" />;

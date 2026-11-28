@@ -667,7 +667,8 @@ describe('App', () => {
 
     renderApp(repo);
 
-    expect(await screen.findByText('expected tomorrow', { selector: '.parcel-card__eta' }))
+    // No scan yet: the day is the carrier's word.
+    expect(await screen.findByText('Swiss Post says tomorrow', { selector: '.parcel-card__eta' }))
       .toBeInTheDocument();
     const onTheWay = screen.getByRole('region', { name: 'On the way' });
     expect(within(onTheWay).getByRole('button', { name: /Next up: Tomorrow parcel/ })).toBeInTheDocument();

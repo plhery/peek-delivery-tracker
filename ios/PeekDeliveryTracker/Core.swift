@@ -895,9 +895,15 @@ final class Localizer: ObservableObject {
     }
 
     /// The estimate as a list's line or a widget gives it, which says it is expected: "expected today". A bare day
-    /// would read as the day the parcel came, as a delivered one's does.
+    /// would read as the day the parcel came, as a delivered one's does. While the carrier has only the label, the day
+    /// is its word, as such a day often doesn't hold: "Planzer says today".
     func parcelExpectedDay(_ parcel: Parcel, now: Date = Date()) -> String? {
-        parcelDeliveryEstimate(parcel, now: now).map { text("parcel.expectedDay", ["date": $0]) }
+        guard let date = parcelDeliveryEstimate(parcel, now: now) else { return nil }
+        guard [nil, .pending, .registered].contains(parcel.currentStage), parcel.displayedCarrier != .unknown else {
+            return text("parcel.expectedDay", ["date": date])
+        }
+        let carrier = CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: language).displayName
+        return text("parcel.carrierSaysDay", ["carrier": carrier, "date": date])
     }
 
     /// The estimate the parcel's page gives, with a window of days whole.

@@ -154,7 +154,7 @@ class TalkBackScreensTest {
                 "FedEx, Belgian chocolate 🍫, Out for delivery, Peek AI: by 16:00 [button]",
                 "DPD Switzerland, expected tomorrow, Trail weekend kit 🏕️, Received by carrier [button]",
                 "GLS Germany, expected Sat 31 Oct, Moon lamp 🌙, In transit [button]",
-                "An Post, expected Sun 1 Nov, 35mm film rolls 🎞️, Label created [button]",
+                "An Post, An Post says Sun 1 Nov, 35mm film rolls 🎞️, Label created [button]",
                 "Deliveries [tab, selected]",
                 "Passport [tab]",
                 "Friends [tab]",

@@ -141,11 +141,13 @@ class ParcelsWidgetTest {
 
         // Two cells across leave a row's line too little room for its stage and its day. The day it is expected stays,
         // saying so and opening the line, where it fits; else the stage. One not handed over yet keeps its stage: none
-        // shows a bare day, which reads as the day a parcel came.
+        // shows a bare day, which reads as the day a parcel came. Its day is the carrier's word: "Label created · GLS says
+        // Mon 30 Nov".
         fun row(label: String) = sample.parcels.single { it.label == label }
         assertEquals("Expected tomorrow", narrowLine(row("Vintage vinyl records"), sample))
         assertFalse(narrowLine(row("Ceramic pour-over set"), sample).contains("xpected"))
-        assertFalse(narrowLine(row("Terracotta plant pots"), sample).contains("xpected"))
+        assertTrue(row("Terracotta plant pots").listLine.startsWith("Label created · GLS says "))
+        assertFalse(narrowLine(row("Terracotta plant pots"), sample).contains("says"))
     }
 
     /**

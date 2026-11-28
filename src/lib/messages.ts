@@ -258,8 +258,10 @@ export function localizedDeliveryEstimate(from: string | undefined, to: string, 
 
 /**
  * The estimate as a list's line gives it, which says it is expected: "expected today". A bare day would read as the
- * day the parcel came, as a delivered one's does.
+ * day the parcel came, as a delivered one's does. A `carrier` that has only the label gives the day as its word, as
+ * such a day often doesn't hold: "Planzer says today" (`labelDayCarrier`).
  */
-export function localizedExpectedDay(from: string | undefined, to: string, t: Translate, languageTag: string, now = Date.now(), use24HourTime = true): string {
-  return t('parcel.expectedDay', { date: localizedDeliveryEstimate(from, to, t, languageTag, now, use24HourTime) });
+export function localizedExpectedDay(from: string | undefined, to: string, t: Translate, languageTag: string, now = Date.now(), use24HourTime = true, carrier?: string): string {
+  const date = localizedDeliveryEstimate(from, to, t, languageTag, now, use24HourTime);
+  return carrier ? t('parcel.carrierSaysDay', { carrier, date }) : t('parcel.expectedDay', { date });
 }

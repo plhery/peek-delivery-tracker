@@ -122,7 +122,8 @@ parcels it shows (`DeliveryWidgetList.design`), with `k` = 1, 2 or 3 for the sma
   medium one has two columns about as tall as each other (`DeliveryWidgetList.columns`); a large one has a line each
   where the widget is 250 dp wide. A small or medium widget takes smaller type before it gives a row up
   (`DeliveryWidgetList.layouts`), and larger text keeps fewer rows. The type is the iPhone's, in dp. A day it is
-  expected says so ("expected tomorrow"): a bare day reads as the day a parcel came. Where a line doesn't fit, a
+  expected says so ("expected tomorrow"): a bare day reads as the day a parcel came. While the carrier has only the
+  label, the day is its word ("Planzer says tomorrow"), as such a day often doesn't hold. Where a line doesn't fit, a
   parcel the carrier has keeps its day (`dayAlone`); a delivered one, one not handed over yet, whose label's day
   seldom holds, one that needs the reader ("At customs"), or one whose day doesn't fit either keeps its stage, at a smaller size where it must (down to 0.8 of it).
   A stage too long even then takes the widget's shorter words (`widget.stage.*`, which the app publishes as the

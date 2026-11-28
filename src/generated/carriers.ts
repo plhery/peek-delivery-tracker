@@ -19738,6 +19738,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-tracking",
+      "title": "Отслеживание iMile: трек-номера, статусы и доставка",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-otslezhivanie",
@@ -20828,6 +20836,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e4002b"
     },
     {
+      "id": "intelcom",
+      "catalog": "intelcom",
+      "slug": "intelcom-dragonfly-kuaidi-chaxun",
+      "title": "Intelcom / Dragonfly 快递查询：单号、状态与客服",
+      "name": "Intelcom / Dragonfly",
+      "color": "#13a58f"
+    },
+    {
       "id": "canpar",
       "catalog": "canpar",
       "slug": "canpar-tracking",
@@ -21178,6 +21194,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Canada 加拿大快递查询：GFCA 单号、状态与延误",
       "name": "GOFO Canada",
       "color": "#fc4c02"
+    },
+    {
+      "id": "metropolitan-warehouse",
+      "catalog": "metropolitan-warehouse",
+      "slug": "metropolitan-warehouse-wuliu-chaxun",
+      "title": "Metropolitan Warehouse（MWD）家具物流查询与状态说明",
+      "name": "Metropolitan Warehouse & Delivery",
+      "color": "#0062b7"
     },
     {
       "id": "topyou",
@@ -22310,6 +22334,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcd00"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-tracking",
+      "title": "Cainiao tracking: nummers, statussen en klantenservice",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "mondial-relay",
       "catalog": "mondial-relay",
       "slug": "mondial-relay-pakket-volgen",
@@ -22930,6 +22962,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JD Logistics-sporing: JD-numre, statuser og kontakt",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "morning-global",
+      "catalog": "morning-global",
+      "slug": "morning-global-tracking",
+      "title": "Morning Global sporing: BR…MG-numre, statuser og kontakt",
+      "name": "Morning Global",
+      "color": "#050059"
     },
     {
       "id": "xinghe-freight",
@@ -23642,6 +23682,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "el": [
     {
+      "id": "asendia",
+      "catalog": "asendia",
+      "slug": "asendia-tracking",
+      "title": "Εντοπισμός Asendia: καταστάσεις, παράδοση και επικοινωνία",
+      "name": "Asendia",
+      "color": "#005d69"
+    },
+    {
       "id": "box-now",
       "catalog": "box-now",
       "slug": "box-now-entopismos-dematos",
@@ -24084,6 +24132,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Нова пошта відстеження: номер ЕН, статуси, зберігання",
       "name": "Nova Poshta",
       "color": "#e30613"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-tracking",
+      "title": "Відстеження Econt: номер відправлення, статуси й офіси",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "lietuvos-pastas",

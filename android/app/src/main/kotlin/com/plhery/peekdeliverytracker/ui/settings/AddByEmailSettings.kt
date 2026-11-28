@@ -84,6 +84,7 @@ import com.plhery.peekdeliverytracker.core.api.AddByEmailResponse
 import com.plhery.peekdeliverytracker.core.api.ForwardingConfirmation
 import com.plhery.peekdeliverytracker.core.heldNoNumberUnexplained
 import com.plhery.peekdeliverytracker.core.heldNumberInAmazonAccount
+import com.plhery.peekdeliverytracker.core.addsEmailNotes
 import com.plhery.peekdeliverytracker.core.notifies
 import com.plhery.peekdeliverytracker.core.recentEmails
 import com.plhery.peekdeliverytracker.core.resultText
@@ -125,7 +126,8 @@ import kotlin.math.max
  * serves its guides ([guidePages]), then "inbox.start"
  * while the account has no address yet. Forwarding one email by hand is all
  * it asks then: the address to copy or share, and what the last emails did, with what a few of them call for; then
- * whether each parcel an email adds is notified, on unless switched off; having the mail service forward by itself,
+ * whether each parcel an email adds is notified, and whether what an email says goes on its parcel's note, each on
+ * unless switched off; having the mail service forward by itself,
  * with its steps ([ForwardingSteps]), stays folded away until wanted, or until Gmail's confirmation is waiting; last, a
  * new address, which asks first, and the address turned off. What it asks runs in the app's scope ([ADD_BY_EMAIL_PAGE]);
  * while it waits, a spinner stands at the bar's trailing end and nothing on the page, the back or the sheet's close can
@@ -208,6 +210,11 @@ internal fun AddByEmailPage(state: AccountHost, account: UUID, scroll: ScrollSta
                 SettingsToggleRow(
                     inbox.notifies, { on -> run { store.setNotify(account, on) } }, localized("inbox.notify"), ADD_BY_EMAIL_NOTIFY,
                     symbol = "bell", enabled = !working,
+                )
+                SettingsDivider()
+                SettingsToggleRow(
+                    inbox.addsEmailNotes, { on -> run { store.setEmailNotes(account, on) } }, localized("inbox.emailNotes"),
+                    ADD_BY_EMAIL_EMAIL_NOTES, symbol = "envelope", enabled = !working,
                 )
                 SettingsDivider()
                 SettingsButtonRow(localized("inbox.off"), ADD_BY_EMAIL_OFF, { run { store.close(account) } }, symbol = "trash")
@@ -800,6 +807,7 @@ internal const val ADD_BY_EMAIL_ADDRESS = "$ADD_BY_EMAIL_TAG.address"
 internal const val ADD_BY_EMAIL_COPY = "$ADD_BY_EMAIL_TAG.copy"
 internal const val ADD_BY_EMAIL_SHARE = "$ADD_BY_EMAIL_TAG.share"
 internal const val ADD_BY_EMAIL_NOTIFY = "$ADD_BY_EMAIL_TAG.notify"
+internal const val ADD_BY_EMAIL_EMAIL_NOTES = "$ADD_BY_EMAIL_TAG.emailNotes"
 internal const val ADD_BY_EMAIL_AUTOMATIC = "$ADD_BY_EMAIL_TAG.automatic"
 internal const val ADD_BY_EMAIL_RENEW = "$ADD_BY_EMAIL_TAG.renew"
 internal const val ADD_BY_EMAIL_RENEW_CANCEL = "$ADD_BY_EMAIL_RENEW.cancel"

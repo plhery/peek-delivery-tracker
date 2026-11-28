@@ -338,6 +338,23 @@ class FakeDeliveries(
         parcels.value = parcels.value.map { if (it.id == parcel.id) it.copy(note = note) else it }
     }
 
+    /** Each removal of what the emails said, with its parcel's id and the note kept with it, if any. */
+    val emailNotesRemoved = mutableListOf<Pair<UUID, String?>>()
+
+    /** Holds each removal of what the emails said until the test lets it go. */
+    var removingEmailNote: CompletableDeferred<Unit>? = null
+
+    override suspend fun removeEmailNote(parcel: Parcel, note: String?) {
+        removingEmailNote?.await()
+        failure?.let { throw it }
+        if (parcels.value.none { it.id == parcel.id }) throw DeliveryApiError.ParcelMissing()
+        val kept = note?.let(ParcelNotes::saved)
+        emailNotesRemoved += parcel.id to kept
+        parcels.value = parcels.value.map {
+            if (it.id != parcel.id) it else it.copy(emailNote = null, note = if (note != null) kept else it.note)
+        }
+    }
+
     override suspend fun addNoteFile(parcel: Parcel, upload: NoteFileUpload) {
         uploading?.await()
         uploadFailure?.let { throw it }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -99,6 +101,7 @@ import com.plhery.peekdeliverytracker.core.NoteFileError
 import com.plhery.peekdeliverytracker.core.NoteFileProblem
 import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.ParcelNotes
+import com.plhery.peekdeliverytracker.core.api.EmailNote
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.fileLabel
@@ -107,6 +110,8 @@ import com.plhery.peekdeliverytracker.core.fileTitle
 import com.plhery.peekdeliverytracker.core.hasNote
 import com.plhery.peekdeliverytracker.core.hidingNote
 import com.plhery.peekdeliverytracker.core.isPdf
+import com.plhery.peekdeliverytracker.core.keptIn
+import com.plhery.peekdeliverytracker.core.lines
 import com.plhery.peekdeliverytracker.core.megabytes
 import com.plhery.peekdeliverytracker.core.noteFileProblem
 import com.plhery.peekdeliverytracker.core.notePieces
@@ -245,6 +250,45 @@ class ParcelNoteWork(private val undoMillis: Long = ParcelNotes.UNDO_MILLIS) {
 
     internal var toast: NoteToast? by mutableStateOf(null)
         private set
+
+    private val emailBusy = mutableStateMapOf<UUID, Unit>()
+    private val emailFailed = mutableStateMapOf<UUID, Unit>()
+
+    /** Whether Keep in my note or Remove is on its way for the parcel's email block. */
+    internal fun emailNoteBusy(parcelId: UUID): Boolean = parcelId in emailBusy
+
+    /** Whether the last Keep in my note or Remove of the parcel's email block failed. */
+    internal fun emailNoteFailed(parcelId: UUID): Boolean = parcelId in emailFailed
+
+    /** Whether the parcel's deleted note waits for its Undo: its words are not the note's then, and Keep waits too. */
+    internal fun noteDeleting(parcelId: UUID): Boolean = toast?.let { it.kind == NoteToastKind.Note && it.parcelId == parcelId } == true
+
+    /**
+     * The email block's Keep in my note ([keep]), which saves the note with what the emails said under it ([keptIn]) and
+     * removes them in one change, or its Remove. Either is for good: later emails don't bring it back. A failure keeps
+     * the block and says so.
+     */
+    internal fun changeEmailNote(source: DeliveriesSource, parcel: Parcel, keep: Boolean, localizer: Localizer) {
+        val emailNote = parcel.emailNote ?: return
+        if (parcel.id in emailBusy || (keep && noteDeleting(parcel.id))) return
+        val action = if (keep) "parcel-email-note-keep" else "parcel-email-note-remove"
+        val note = if (keep) emailNote.keptIn(shown(parcel).note, localizer) else null
+        emailBusy[parcel.id] = Unit
+        emailFailed.remove(parcel.id)
+        source.scope.launch {
+            try {
+                source.removeEmailNote(parcel, note)
+                source.action(action, DeliveryAnalytics.Outcome.Success)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                source.action(action, DeliveryAnalytics.Outcome.Error)
+                emailFailed[parcel.id] = Unit
+            } finally {
+                emailBusy.remove(parcel.id)
+            }
+        }
+    }
 
     /** The photo shown full screen, from a page's note: its parcel, the file and the page. */
     internal var viewing: NoteViewing? by mutableStateOf(null)
@@ -536,7 +580,9 @@ private const val COUNT_PAUSE = 900L
 internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val work = state.source.notes
     val shown = work.shown(parcel)
-    if (!shown.hasNote) return
+    // What the shop's emails said is an account's alone: never a guest's or the demo's.
+    val emailNote = parcel.emailNote?.takeIf { !state.source.isDemo && !state.source.isGuest }
+    if (!shown.hasNote && emailNote == null) return
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -571,6 +617,7 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
             }
         }
         Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (emailNote != null) EmailNoteBlock(state, parcel, emailNote)
             val text = shown.note?.trim().orEmpty()
             if (text.isNotEmpty()) NoteText(text)
             val files = shown.files.orEmpty()
@@ -595,6 +642,75 @@ internal fun ParcelNoteCard(state: DeliveriesState, parcel: Parcel, pageId: UUID
             }
         }
     }
+}
+
+/**
+ * What the shop's email said (the web's `EmailBlock`), read-only at the top of the note on a filled 12-point card: the
+ * envelope and "From your email" in footnote semibold, a line each in subheadline ([lines]), then Keep in my note and
+ * Remove as text buttons, which wrap at large type, and the failure under them. TalkBack reads the title and the lines
+ * as one, then each button, and hears the failure as it comes.
+ */
+@Composable
+private fun EmailNoteBlock(state: DeliveriesState, parcel: Parcel, emailNote: EmailNote) {
+    val work = state.source.notes
+    val localizer = LocalLocalizer.current
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val busy = work.emailNoteBusy(parcel.id)
+    val lines = remember(emailNote, localizer) { emailNote.lines(localizer) }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .testTag(PARCEL_NOTE_EMAIL)
+            .background(colors.sheetControl, ContinuousRoundedShape(12.dp))
+            .padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 2.dp)
+            .semantics { isTraversalGroup = true },
+    ) {
+        Column(Modifier.semantics(mergeDescendants = true) {}) {
+            val title = type.style(IosTextStyle.Footnote, FontWeight.SemiBold)
+            Row(Modifier.padding(bottom = 4.dp).semantics { heading() }, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                PeekSymbol("envelope", font = title, tint = colors.secondaryText)
+                Text(localizer.text("note.email.title"), color = colors.secondaryText, style = title.sfLines())
+            }
+            for (line in lines) Text(line, color = colors.label, style = type.subheadline.sfLines())
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+            EmailNoteButton(localizer.text("note.email.keep"), PARCEL_NOTE_EMAIL_KEEP, enabled = !busy && !work.noteDeleting(parcel.id)) {
+                work.changeEmailNote(state.source, parcel, keep = true, localizer)
+            }
+            EmailNoteButton(localizer.text("note.email.remove"), PARCEL_NOTE_EMAIL_REMOVE, enabled = !busy) {
+                work.changeEmailNote(state.source, parcel, keep = false, localizer)
+            }
+        }
+        if (work.emailNoteFailed(parcel.id)) {
+            Text(
+                localizer.text("note.email.failed"),
+                Modifier
+                    .padding(bottom = 8.dp)
+                    .testTag(PARCEL_NOTE_EMAIL_FAILED)
+                    .semantics { liveRegion = LiveRegionMode.Assertive },
+                color = colors.warning,
+                style = type.footnote.sfLines(),
+            )
+        }
+    }
+}
+
+/** One of the email block's text buttons, in footnote semibold, at least 40 points tall, dimmed while it can't act. */
+@Composable
+private fun EmailNoteButton(title: String, tag: String, enabled: Boolean, action: () -> Unit) {
+    val colors = PeekTheme.colors
+    Text(
+        title,
+        Modifier
+            .testTag(tag)
+            .heightIn(min = 40.dp)
+            .button(interactionSource = null, indication = PlainPress, enabled = enabled, role = Role.Button, onClick = action)
+            .wrapContentHeight(Alignment.CenterVertically)
+            .padding(vertical = 6.dp),
+        color = if (enabled) colors.ink else colors.ink.copy(alpha = colors.ink.alpha * 0.5f),
+        style = PeekTheme.type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines(),
+    )
 }
 
 /**
@@ -1486,6 +1602,10 @@ private val DEMO_BOX = Color(0xFF8A5A2B)
 internal const val PARCEL_NOTE_CARD = "parcelNote.card"
 internal const val PARCEL_NOTE_EDIT = "parcelNote.edit"
 internal const val PARCEL_NOTE_TEXT = "parcelNote.text"
+internal const val PARCEL_NOTE_EMAIL = "parcelNote.email"
+internal const val PARCEL_NOTE_EMAIL_KEEP = "parcelNote.email.keep"
+internal const val PARCEL_NOTE_EMAIL_REMOVE = "parcelNote.email.remove"
+internal const val PARCEL_NOTE_EMAIL_FAILED = "parcelNote.email.failed"
 internal const val PARCEL_NOTE_MORE = "parcelNote.more"
 internal const val PARCEL_NOTE_FILE = "parcelNote.file"
 internal const val PARCEL_NOTE_SHEET = "parcelNote.sheet"

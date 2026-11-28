@@ -1182,6 +1182,18 @@ class ParcelStore(
     }
 
     /**
+     * Removes what the shop's emails said on one of the account's parcels, for good; with `note`, keeps that as its
+     * note in the same change (Keep in my note), trimmed and cut to 1,000 characters. The demo and a guest have none.
+     */
+    suspend fun removeEmailNote(parcel: Parcel, note: String? = null) {
+        check(!isDemo && !isGuest) { "Only an account's parcels have what their emails said" }
+        val generation = session.generation
+        val updated = api.removeEmailNote(parcel.id, note?.let(ParcelNotes::saved))
+        session.checkGeneration(generation)
+        upsert(updated)
+    }
+
+    /**
      * Adds a photo or PDF to the parcel's note and returns the file as the note lists it. Without an account it stays
      * on this phone. One that can't join says why ([NoteFileError]).
      */

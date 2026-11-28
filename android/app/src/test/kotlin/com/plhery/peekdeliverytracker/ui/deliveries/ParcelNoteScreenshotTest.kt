@@ -10,6 +10,10 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
@@ -24,16 +28,20 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DemoNote
 import com.plhery.peekdeliverytracker.core.NoteFileError
 import com.plhery.peekdeliverytracker.core.NoteFileProblem
 import com.plhery.peekdeliverytracker.core.NoteFileUpload
+import com.plhery.peekdeliverytracker.core.api.EmailNote
+import com.plhery.peekdeliverytracker.core.api.EmailNoteItemsItem
 import com.plhery.peekdeliverytracker.core.api.PackageFileType
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
 import java.io.IOException
+import java.util.UUID
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -45,7 +53,8 @@ import org.robolectric.annotation.GraphicsMode
  * The demo's private note, on the record from Round Midnight Records, with the iPhone's bars: its card in the list with
  * the mark after its name, light and dark and at the largest Android text on a 360-wide phone; the card's menu; its
  * page with the note and its two files; its sheet, an account's and a guest's; the sheet once a file was too big
- * and another waits for a connection; and the list searching a word of the note, its few words under the name.
+ * and another waits for a connection; the list searching a word of the note, its few words under the name; and what a
+ * shop's email said at the top of an account's note.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -238,4 +247,44 @@ class ParcelNoteScreenshotTest {
 
     @Test
     fun theSheetWithAFileTooBigAndOneWaitingForAConnectionInDark() = problems(dark = true)
+
+    /** What a shop's email said on an account's record (synthetic), at the top of its note, over the reader's words. */
+    private val said = EmailNote(
+        items = listOf(EmailNoteItemsItem("Vinyl record, 180 g", 1, "Midnight blue"), EmailNoteItemsItem("Record sleeve", 2)),
+        order = "RM-48213", returnDays = 30,
+    )
+
+    private fun showSaid(dark: Boolean = false, fontScale: Float = 1f) {
+        val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 7), email = "reader@example.com"))
+        show(dark = dark, fontScale = fontScale, session = reader) {
+            parcels.value = parcels.value.map { if (it.trackingNumber == DemoNote.PARCEL) it.copy(emailNote = said) else it }
+        }
+    }
+
+    private fun emailNote(dark: Boolean) {
+        showSaid(dark = dark)
+        openThePage()
+        compose.screenshot("note_page_email_${theme(dark)}")
+    }
+
+    @Test
+    fun thePageWithWhatTheEmailSaidAtTheTopOfTheNote() = emailNote(dark = false)
+
+    @Test
+    fun thePageWithWhatTheEmailSaidAtTheTopOfTheNoteInDark() = emailNote(dark = true)
+
+    /** On a 360-wide phone at Android's largest text, where the lines and the buttons wrap. */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun thePageWithWhatTheEmailSaidAtTheLargestTextOnASmallPhone() {
+        showSaid(fontScale = 2f)
+        openThePage()
+        // Clear of the page's bar: the card's top a little way under it.
+        val page = compose.onAllNodes(hasScrollAction() and hasAnyDescendant(hasTestTag(PARCEL_NOTE_EMAIL))).onLast()
+        val scale = view.resources.displayMetrics.density
+        val top = compose.onNodeWithTag(PARCEL_NOTE_CARD).getBoundsInRoot().top.value
+        page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, (top - 130f) * scale) }
+        settle()
+        compose.screenshot("note_page_email_small_text2")
+    }
 }

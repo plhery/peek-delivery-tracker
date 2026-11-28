@@ -365,6 +365,66 @@ class AddByEmailSettingsTest {
         assertEquals(listOf("read", "notify false"), source.addByEmailClient.requests)
     }
 
+    /**
+     * What an email says going on its parcel's note: a switch right under the notification's, on for an address the
+     * server sends without `emailNotes`, read by TalkBack as one switch, saving the other side; off where switched off.
+     */
+    @Test
+    fun emailNotesAreOnUntilSwitchedOffRightUnderTheNotification() {
+        show { addByEmailClient.offer = offer(mailbox(recent = AddByEmailFixtures.recent)) }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        node(ADD_BY_EMAIL_EMAIL_NOTES).performScrollTo()
+        settle()
+        val top = { tag: String -> node(tag).fetchSemanticsNode().positionInRoot.y }
+        assertTrue(top(ADD_BY_EMAIL_NOTIFY) < top(ADD_BY_EMAIL_EMAIL_NOTES) && top(ADD_BY_EMAIL_EMAIL_NOTES) < top(ADD_BY_EMAIL_OFF))
+        assertEquals(ToggleableState.On, toggled(ADD_BY_EMAIL_EMAIL_NOTES))
+        assertEquals(Role.Switch, node(ADD_BY_EMAIL_EMAIL_NOTES).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Role))
+        val said = node(ADD_BY_EMAIL_EMAIL_NOTES).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.map { it.text }
+        assertEquals(listOf(text("inbox.emailNotes")), said)
+
+        flip(ADD_BY_EMAIL_EMAIL_NOTES)
+        assertEquals(ToggleableState.Off, toggled(ADD_BY_EMAIL_EMAIL_NOTES))
+        assertEquals(false, source.addByEmailClient.offer?.inbox?.emailNotes)
+        // The notification's switch stays as it was.
+        assertEquals(ToggleableState.On, toggled(ADD_BY_EMAIL_NOTIFY))
+        node(ADD_BY_EMAIL_EMAIL_NOTES).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertEquals(ToggleableState.On, toggled(ADD_BY_EMAIL_EMAIL_NOTES))
+        assertEquals(listOf("read", "emailNotes false", "emailNotes true"), source.addByEmailClient.requests)
+    }
+
+    @Test
+    fun anAddressWithEmailNotesSwitchedOffShowsThemOff() {
+        show { addByEmailClient.offer = offer(mailbox(emailNotes = false)) }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        assertEquals(ToggleableState.Off, toggled(ADD_BY_EMAIL_EMAIL_NOTES))
+        assertEquals(ToggleableState.On, toggled(ADD_BY_EMAIL_NOTIFY))
+    }
+
+    /** As the notification's: while it saves neither switch can be flipped, and a failed save leaves it as it was. */
+    @Test
+    fun anEmailNotesSwitchThatFailsToSaveStaysAsItWas() {
+        show {
+            addByEmailClient.offer = offer()
+            addByEmailClient.changing = CompletableDeferred()
+        }
+        tap(SETTINGS_ADD_BY_EMAIL)
+        flip(ADD_BY_EMAIL_EMAIL_NOTES)
+        assertTrue(exists(ADD_BY_EMAIL_WORKING))
+        assertFalse(enabled(ADD_BY_EMAIL_EMAIL_NOTES))
+        assertFalse(enabled(ADD_BY_EMAIL_NOTIFY))
+        assertEquals(ToggleableState.On, toggled(ADD_BY_EMAIL_EMAIL_NOTES))
+
+        source.addByEmailClient.changeFailure = IOException("Offline")
+        compose.runOnUiThread { source.addByEmailClient.changing!!.complete(Unit) }
+        settle()
+        assertFalse(exists(ADD_BY_EMAIL_WORKING))
+        assertEquals(localizer.errorMessage(IOException("Offline"), fallback = "inbox.failed"), words(ADD_BY_EMAIL_ERROR))
+        assertTrue(enabled(ADD_BY_EMAIL_EMAIL_NOTES))
+        assertEquals(ToggleableState.On, toggled(ADD_BY_EMAIL_EMAIL_NOTES))
+        assertEquals(listOf("read", "emailNotes false"), source.addByEmailClient.requests)
+    }
+
     /** The steps stay folded until wanted, or until Gmail's confirmation waits: then they open on Gmail. */
     @Test
     fun gmailsConfirmationOpensTheStepsOnGmail() {

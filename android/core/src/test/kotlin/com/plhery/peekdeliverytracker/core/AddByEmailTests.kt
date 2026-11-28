@@ -138,6 +138,24 @@ class AddByEmailTests {
         assertTrue(refused is DeliveryApiError.Service)
     }
 
+    /** What an email says going on its parcel's note: switched as the web switches it, on unless the server says off. */
+    @Test
+    fun switchingEmailNotesSendsWhatTheWebSendsAndAnAddressWithoutItAddsThem() = runTest {
+        val transport = serving(jsonResponse(200, inbox(extra = """"emailNotes":false""")))
+        val answer = client(transport).setAddByEmailNotes(false)
+        assertFalse(answer.inbox!!.addsEmailNotes)
+        val request = transport.requests.single()
+        assertEquals("PATCH https://peek.example/api/account/inbox", "${request.method} ${request.url}")
+        assertEquals("""{"emailNotes":false}""", request.body?.decodeToString())
+        val on = serving(jsonResponse(200, inbox(extra = """"emailNotes":true""")))
+        assertTrue(client(on).setAddByEmailNotes(true).inbox!!.addsEmailNotes)
+        assertEquals("""{"emailNotes":true}""", on.requests.single().body?.decodeToString())
+
+        val read = client(serving(jsonResponse(200, inbox()))).readAddByEmail()?.inbox
+        assertNull(read?.emailNotes)
+        assertTrue(read!!.addsEmailNotes)
+    }
+
     /** An address the server sends without `notify`, as one from before the switch, is notified. */
     @Test
     fun anAddressWithoutTheSwitchIsNotified() = runTest {
@@ -320,6 +338,13 @@ class AddByEmailTests {
             val inbox = AddByEmail("parcels-synthetic@inbox.peek.example", "2026-10-28T09:00:00.000Z", 0, recent = emptyList(), notify = notify)
             return AddByEmailResponse(inbox = inbox, dailyLimit = 50)
         }
+
+        override suspend fun setEmailNotes(on: Boolean): AddByEmailResponse {
+            calls += "emailNotes $on"
+            failure?.let { throw it }
+            val inbox = AddByEmail("parcels-synthetic@inbox.peek.example", "2026-10-28T09:00:00.000Z", 0, recent = emptyList(), emailNotes = on)
+            return AddByEmailResponse(inbox = inbox, dailyLimit = 50)
+        }
     }
 
     private val reader = UUID(0, 7)
@@ -391,6 +416,20 @@ class AddByEmailTests {
         assertTrue(runCatching { store.setNotify(reader, true) }.exceptionOrNull() is IOException)
         assertEquals(false, store.offer(reader)?.inbox?.notify)
         assertEquals(listOf("notify false", "notify true"), client.calls)
+    }
+
+    @Test
+    fun switchingEmailNotesShowsTheAnswerAndAFailureKeepsWhatWasShown() = runTest {
+        val client = FakeClient()
+        val store = AddByEmailStore(client)
+        store.setEmailNotes(reader, false)
+        assertEquals(false, store.offer(reader)?.inbox?.emailNotes)
+        assertNull(store.offer(other))
+
+        client.failure = IOException("offline")
+        assertTrue(runCatching { store.setEmailNotes(reader, true) }.exceptionOrNull() is IOException)
+        assertEquals(false, store.offer(reader)?.inbox?.emailNotes)
+        assertEquals(listOf("emailNotes false", "emailNotes true"), client.calls)
     }
 
     @Test

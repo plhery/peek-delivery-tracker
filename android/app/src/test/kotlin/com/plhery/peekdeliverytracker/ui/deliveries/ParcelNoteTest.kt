@@ -2,6 +2,7 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -26,6 +27,8 @@ import com.plhery.peekdeliverytracker.core.NoteFileError
 import com.plhery.peekdeliverytracker.core.NoteFileProblem
 import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
+import com.plhery.peekdeliverytracker.core.api.EmailNote
+import com.plhery.peekdeliverytracker.core.api.EmailNoteItemsItem
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.api.PackageFileType
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -48,7 +51,7 @@ import org.robolectric.annotation.GraphicsMode
  * A parcel's private note: its card on the page, its words made links and folded after four lines, the mark on its
  * card in the list; its sheet from the card's menu and the page's pen, saved, left as it was, failed, deleted with its
  * Undo; what is left to type, where a guest's note is kept; files going up, failing with their reason or kept for
- * another try, removed with their Undo, and no more than five.
+ * another try, removed with their Undo, and no more than five; what the shop's email said, kept in the note or removed.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -266,6 +269,166 @@ class ParcelNoteTest {
         tap(menuItemTag(ParcelMenuItem.AddNote))
         settle()
         assertTrue(shows(PARCEL_NOTE_LOCK, "Kept on this device only."))
+    }
+
+    // What the shop's email said.
+
+    private val said = EmailNote(
+        items = listOf(EmailNoteItemsItem("Wool socks", 2, "Green"), EmailNoteItemsItem("Gift card", 1)),
+        order = "SYN-1042", pickupCode = "4471", returnDays = 30,
+    )
+
+    private val saidLines = "2 × Wool socks, Green\n1 × Gift card\nOrder SYN-1042\nPickup code: 4471\nReturn within 30 days"
+
+    private fun showSaid(note: String? = null, guest: Boolean = false, demo: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+        val parcels = DemoCards.parcels().map { if (it.label.startsWith("Birthday gift")) it.copy(note = note, emailNote = said) else it }
+        val state = if (demo) AuthenticationState.Demo else reader
+        source = FakeDeliveries(parcels, state).apply {
+            isGuest = guest
+            prepare()
+        }
+        compose.waitsForMaps()
+        compose.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = state, source = source, reduceMotion = false)
+            }
+        }
+        compose.waitForIdle()
+        openPage()
+        if (exists(PARCEL_NOTE_CARD)) node(PARCEL_NOTE_CARD).performScrollTo()
+    }
+
+    private fun enabled(tag: String): Boolean = !node(tag).fetchSemanticsNode().config.contains(SemanticsProperties.Disabled)
+
+    private fun top(tag: String): Float = node(tag).fetchSemanticsNode().positionInRoot.y
+
+    @Test
+    fun anEmailNoteShowsAtTheTopOfTheCardALineEachEvenWithoutANote() {
+        showSaid()
+        assertTrue(exists(PARCEL_NOTE_CARD))
+        assertTrue(shows(PARCEL_NOTE_CARD, "Your note"))
+        assertTrue(exists(PARCEL_NOTE_EDIT))
+        assertTrue(shows(PARCEL_NOTE_EMAIL, "From your email"))
+        for (line in saidLines.split("\n")) assertTrue(line, shows(PARCEL_NOTE_EMAIL, line))
+        assertTrue(shows(PARCEL_NOTE_EMAIL_KEEP, "Keep in my note"))
+        assertTrue(shows(PARCEL_NOTE_EMAIL_REMOVE, "Remove"))
+        assertFalse(exists(PARCEL_NOTE_TEXT))
+        assertFalse(exists(PARCEL_NOTE_EMAIL_FAILED))
+        // It doesn't make a note of its own: the list's card has no mark.
+        assertNull(noteMarkSymbol(parcel()))
+    }
+
+    @Test
+    fun anEmailNoteStandsAboveTheReadersOwnWords() {
+        showSaid(note = "Door code 1234")
+        assertTrue(top(PARCEL_NOTE_EDIT) < top(PARCEL_NOTE_EMAIL))
+        assertTrue(top(PARCEL_NOTE_EMAIL) < top(PARCEL_NOTE_TEXT))
+    }
+
+    /** TalkBack reads the title and the lines as one, the title as a heading, then each button by its words. */
+    @Test
+    fun talkBackReadsTheBlockAsOneWithItsTitleThenItsButtons() {
+        showSaid()
+        val block = compose.onAllNodes(hasText("From your email", substring = true) and hasAnyAncestor(hasTestTag(PARCEL_NOTE_EMAIL)))
+            .fetchSemanticsNodes().single()
+        val words = block.config.getOrNull(SemanticsProperties.Text)?.map { it.text }.orEmpty()
+        assertEquals(listOf("From your email") + saidLines.split("\n"), words)
+        assertEquals(Role.Button, node(PARCEL_NOTE_EMAIL_KEEP).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Role))
+        assertEquals(Role.Button, node(PARCEL_NOTE_EMAIL_REMOVE).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Role))
+    }
+
+    @Test
+    fun keepPutsTheLinesUnderTheNoteAndRemovesThemInOneChange() {
+        showSaid(note = "Door code 1234  \n")
+        tap(PARCEL_NOTE_EMAIL_KEEP)
+        settle()
+        assertEquals(listOf(gift to "Door code 1234\n\n$saidLines"), source.emailNotesRemoved)
+        assertEquals(emptyList<Any>(), source.notesSaved)
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-email-note-keep"))
+        assertFalse(exists(PARCEL_NOTE_EMAIL))
+        assertTrue(shows(PARCEL_NOTE_TEXT, "Order SYN-1042"))
+    }
+
+    @Test
+    fun keepWithoutANoteMakesTheLinesTheNote() {
+        showSaid()
+        tap(PARCEL_NOTE_EMAIL_KEEP)
+        settle()
+        assertEquals(listOf(gift to saidLines), source.emailNotesRemoved)
+        assertTrue(exists(PARCEL_NOTE_CARD))
+        assertTrue(shows(PARCEL_NOTE_TEXT, "2 × Wool socks, Green"))
+    }
+
+    @Test
+    fun removeTakesTheBlockAwayAndWithNoNoteTheCardGoesToo() {
+        showSaid()
+        tap(PARCEL_NOTE_EMAIL_REMOVE)
+        settle()
+        assertEquals(listOf(gift to null), source.emailNotesRemoved)
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-email-note-remove"))
+        assertNull(parcel().emailNote)
+        assertFalse(exists(PARCEL_NOTE_CARD))
+    }
+
+    @Test
+    fun aFailedChangeSaysSoAndKeepsTheBlock() {
+        showSaid(note = "Door code 1234") { failure = IOException("offline") }
+        tap(PARCEL_NOTE_EMAIL_REMOVE)
+        settle()
+        assertTrue(exists(PARCEL_NOTE_EMAIL))
+        assertTrue(shows(PARCEL_NOTE_EMAIL_FAILED, "Couldn’t change it. Try again."))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Error), outcomes("parcel-email-note-remove"))
+        assertEquals(said, parcel().emailNote)
+        // Another try clears it, and goes through.
+        source.failure = null
+        tap(PARCEL_NOTE_EMAIL_KEEP)
+        settle()
+        assertFalse(exists(PARCEL_NOTE_EMAIL_FAILED))
+        assertFalse(exists(PARCEL_NOTE_EMAIL))
+        assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-email-note-keep"))
+    }
+
+    @Test
+    fun whileAChangeIsOnItsWayNeitherButtonActs() {
+        showSaid { removingEmailNote = CompletableDeferred() }
+        tap(PARCEL_NOTE_EMAIL_REMOVE)
+        assertFalse(enabled(PARCEL_NOTE_EMAIL_KEEP))
+        assertFalse(enabled(PARCEL_NOTE_EMAIL_REMOVE))
+        compose.runOnUiThread { source.removingEmailNote!!.complete(Unit) }
+        settle()
+        assertEquals(listOf(gift to null), source.emailNotesRemoved)
+    }
+
+    /** While the deleted note waits for its Undo its words aren't the note's: Keep waits too, and Remove still acts. */
+    @Test
+    fun keepWaitsWhileADeletedNoteWaitsForItsUndo() {
+        showSaid(note = "Door code 1234")
+        tap(PARCEL_NOTE_EDIT)
+        settle()
+        tap(PARCEL_NOTE_DELETE)
+        settle()
+        assertTrue(toastSays("Note deleted."))
+        assertTrue(exists(PARCEL_NOTE_EMAIL))
+        assertFalse(exists(PARCEL_NOTE_TEXT))
+        assertFalse(enabled(PARCEL_NOTE_EMAIL_KEEP))
+        assertTrue(enabled(PARCEL_NOTE_EMAIL_REMOVE))
+        toast().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertTrue(enabled(PARCEL_NOTE_EMAIL_KEEP))
+    }
+
+    @Test
+    fun aGuestsParcelShowsNoEmailNote() {
+        showSaid(guest = true)
+        assertFalse(exists(PARCEL_NOTE_EMAIL))
+        assertFalse(exists(PARCEL_NOTE_CARD))
+    }
+
+    @Test
+    fun theDemosParcelShowsNoEmailNote() {
+        showSaid(note = "Door code 1234", demo = true)
+        assertTrue(exists(PARCEL_NOTE_CARD))
+        assertFalse(exists(PARCEL_NOTE_EMAIL))
     }
 
     // Deleting.

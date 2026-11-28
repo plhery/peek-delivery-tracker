@@ -305,6 +305,7 @@ class TalkBackScreensTest {
                 "Forward automatically [button]",
                 "Get a new address [button]",
                 "Notify me when an email adds a parcel [switch, on]",
+                "Add what the email says to the parcel’s note [switch, on]",
                 "Turn off [button]",
             ),
         )

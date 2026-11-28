@@ -40,6 +40,9 @@ interface AddByEmailClient {
 
     /** Switches the notification of each parcel an email adds on or off. */
     suspend fun setNotify(notify: Boolean): AddByEmailResponse
+
+    /** Switches what an email says going on its parcel's note on or off. */
+    suspend fun setEmailNotes(on: Boolean): AddByEmailResponse
 }
 
 /** The forwarding address's requests through the app's API client. */
@@ -51,6 +54,8 @@ fun DeliveryApiClient.addByEmailClient(): AddByEmailClient = object : AddByEmail
     override suspend fun close() = closeAddByEmail()
 
     override suspend fun setNotify(notify: Boolean) = setAddByEmailNotify(notify)
+
+    override suspend fun setEmailNotes(on: Boolean) = setAddByEmailNotes(on)
 }
 
 /**
@@ -132,6 +137,10 @@ val AddByEmailEntry.heldNumberInAmazonAccount: Boolean
 val AddByEmail.notifies: Boolean
     get() = notify ?: true
 
+/** Whether what an email says goes on its parcel's note: on unless switched off, as an address from before the switch is. */
+val AddByEmail.addsEmailNotes: Boolean
+    get() = emailNotes ?: true
+
 /** Whether Settings says how many emails were read today: once half the day's allowance is used. */
 val AddByEmailResponse.showsUsage: Boolean
     get() = inbox?.let { it.usedToday * 2 >= dailyLimit } ?: false
@@ -208,6 +217,12 @@ class AddByEmailStore(private val client: AddByEmailClient, private val now: () 
     /** Switches the notification of each parcel an email adds on or off for [account]: the address as the server answers it. */
     suspend fun setNotify(account: UUID, notify: Boolean) {
         val value = changing { client.setNotify(notify) }
+        offerState.value = AddByEmailOffer(account, value)
+    }
+
+    /** Switches what an email says going on its parcel's note on or off for [account]: the address as the server answers it. */
+    suspend fun setEmailNotes(account: UUID, on: Boolean) {
+        val value = changing { client.setEmailNotes(on) }
         offerState.value = AddByEmailOffer(account, value)
     }
 

@@ -1,6 +1,8 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
+import com.plhery.peekdeliverytracker.core.api.EmailNote
+import com.plhery.peekdeliverytracker.core.api.EmailNoteItemsItem
 import com.plhery.peekdeliverytracker.core.api.ErrorResponseCode
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.PackageFile
@@ -52,6 +54,37 @@ class ParcelNoteTests {
         assertNull(ParcelNotes.saved(" \n\t "))
         assertNull(ParcelNotes.saved(null))
         assertEquals(1_000, ParcelNotes.length(ParcelNotes.saved("x".repeat(1_200))!!))
+    }
+
+    private val said = EmailNote(
+        items = listOf(EmailNoteItemsItem("Wool socks", 2, "Green"), EmailNoteItemsItem("Gift card", 1), EmailNoteItemsItem("Mug", 1, "")),
+        order = "SYN-1042", pickupCode = "4471", returnDays = 30, returnCode = "RX-88",
+    )
+
+    /** As src/lib/parcelNote.test.ts: what the emails said, a line each, in the reader's language and plural. */
+    @Test
+    fun anEmailNoteReadsALineEachAsTheWebWritesThem() {
+        assertEquals(
+            listOf("2 × Wool socks, Green", "1 × Gift card", "1 × Mug", "Order SYN-1042", "Pickup code: 4471", "Return within 30 days", "Return code: RX-88"),
+            said.lines(english),
+        )
+        assertEquals(listOf("Return within 1 day"), EmailNote(items = emptyList(), returnDays = 1).lines(english))
+        assertEquals(listOf("Zwrot w ciągu 3 dni"), EmailNote(items = emptyList(), returnDays = 3).lines(Localizer(AppLanguage.Pl)))
+        // Nothing for what it doesn't say, nor for an empty value.
+        assertEquals(listOf<String>(), EmailNote(items = emptyList(), order = "", returnDays = 0).lines(english))
+    }
+
+    /** Keep in my note: the note without its trailing space, a blank line and the lines, cut to the note's limit. */
+    @Test
+    fun keepingAnEmailNotePutsItsLinesUnderTheNote() {
+        val lines = said.lines(english).joinToString("\n")
+        assertEquals("Door code 1234\n\n$lines", said.keptIn("Door code 1234  \n\n", english))
+        assertEquals("  Leave it with the neighbour\n\n$lines", said.keptIn("  Leave it with the neighbour", english))
+        assertEquals(lines, said.keptIn(null, english))
+        assertEquals(lines, said.keptIn(" \n ", english))
+        val long = said.keptIn("a".repeat(990), english)
+        assertEquals(ParcelNotes.MAX_LENGTH, ParcelNotes.length(long))
+        assertEquals("a".repeat(990) + "\n\n2 × Wool", long)
     }
 
     @Test

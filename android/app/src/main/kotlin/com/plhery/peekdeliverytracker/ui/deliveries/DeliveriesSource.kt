@@ -175,6 +175,12 @@ interface DeliveriesSource {
      */
     suspend fun setNote(parcel: Parcel, text: String?)
 
+    /**
+     * `store.removeEmailNote(_:note:)`: removes what the shop's emails said on one of the account's parcels, for good;
+     * with `note`, keeps that as the parcel's note in the same change.
+     */
+    suspend fun removeEmailNote(parcel: Parcel, note: String?)
+
     /** `store.addFile(_:upload:)`: adds a photo or PDF to the parcel's note; one that can't join says why ([NoteFileError]). */
     suspend fun addNoteFile(parcel: Parcel, upload: NoteFileUpload)
 
@@ -588,6 +594,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override suspend fun rename(parcel: Parcel, label: String) = container.parcels.rename(parcel, label)
 
     override suspend fun setNote(parcel: Parcel, text: String?) = container.parcels.setNote(parcel, text)
+
+    override suspend fun removeEmailNote(parcel: Parcel, note: String?) = container.parcels.removeEmailNote(parcel, note)
 
     override suspend fun addNoteFile(parcel: Parcel, upload: NoteFileUpload) {
         container.parcels.addFile(parcel, upload)

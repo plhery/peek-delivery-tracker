@@ -155,6 +155,36 @@ class APIClientTests {
     }
 
     /**
+     * What the shop's emails said comes on the account's parcel row, and goes in one PATCH: Remove alone, or Keep in my
+     * note with the note beside it, as the web sends them.
+     */
+    @Test
+    fun anEmailNoteIsReadFromTheRowAndRemovedWithOrWithoutTheNote() = runTest {
+        val said = ""","email_note":{"items":[{"name":"Wool socks","quantity":2,"variant":"Green"},{"name":"Gift card","quantity":1}],""" +
+            """"order":"SYN-1042","pickup_code":"4471","return_days":30}}"""
+        val row = parcel.trimEnd().removeSuffix("}") + said
+        val read = client(serving(jsonResponse(200, """{"packages":[$row]}""")), TestSession()).listPackages().single().emailNote
+        assertEquals(listOf("Wool socks", "Gift card"), read?.items?.map { it.name })
+        assertEquals(listOf("Green", null), read?.items?.map { it.variant })
+        assertEquals("SYN-1042", read?.order)
+        assertEquals("4471", read?.pickupCode)
+        assertEquals(30, read?.returnDays)
+        assertNull(read?.returnCode)
+        // A row without one has none.
+        assertNull(client(serving(jsonResponse(200, """{"packages":[$parcel]}""")), TestSession()).listPackages().single().emailNote)
+
+        val removing = serving(jsonResponse(200, parcel))
+        client(removing, TestSession()).removeEmailNote(parcelId)
+        val remove = removing.requests.single()
+        assertEquals("PATCH https://peek.example/api/packages/40000000-0000-0000-0000-000000000001", "${remove.method} ${remove.url}")
+        assertEquals("""{"remove_email_note":true}""", remove.body?.decodeToString())
+
+        val keeping = serving(jsonResponse(200, parcel))
+        client(keeping, TestSession()).removeEmailNote(parcelId, "Door code\n\n2 × Wool socks, Green")
+        assertEquals("""{"note":"Door code\n\n2 × Wool socks, Green","remove_email_note":true}""", keeping.requests.single().body?.decodeToString())
+    }
+
+    /**
      * `sendFeedback(id:_:)`, as APIClient.swift makes it (not from the harness): the answer posted as the iPhone encodes
      * it, with the account's token, through `rawRequest`, which reads nothing of what comes back. The route counts
      * nothing; the page counts the answer where it is given. Its errors are the account's other requests'.

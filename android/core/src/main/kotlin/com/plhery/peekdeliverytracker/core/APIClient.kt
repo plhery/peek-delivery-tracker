@@ -461,6 +461,15 @@ class DeliveryApiClient(
     )
 
     /**
+     * Removes what the shop's emails said on the parcel, for good: later emails don't bring it back. With `note`, that
+     * becomes the parcel's note in the same change (Keep in my note).
+     */
+    suspend fun removeEmailNote(id: UUID, note: String? = null): Parcel = request(
+        "/api/packages/${id.uuidString}", Parcel.serializer(), "PATCH",
+        encode(RenamePackageRequest.serializer(), RenamePackageRequest(note = note, removeEmailNote = true)),
+    )
+
+    /**
      * Adds a photo or PDF to the parcel's note: its bytes as they are, its kind as their type and its name in
      * `X-File-Name`, percent-encoded. A refusal says why ([NoteFileError]).
      */
@@ -741,6 +750,11 @@ class DeliveryApiClient(
     /** Switches the notification of each parcel an email adds on or off: the address as it then is. */
     suspend fun setAddByEmailNotify(notify: Boolean): AddByEmailResponse = request(
         ADD_BY_EMAIL, AddByEmailResponseReader, "PATCH", """{"notify":$notify}""".toByteArray(Charsets.UTF_8),
+    )
+
+    /** Switches what an email says going on its parcel's note on or off: the address as it then is. */
+    suspend fun setAddByEmailNotes(on: Boolean): AddByEmailResponse = request(
+        ADD_BY_EMAIL, AddByEmailResponseReader, "PATCH", """{"emailNotes":$on}""".toByteArray(Charsets.UTF_8),
     )
 
     /**

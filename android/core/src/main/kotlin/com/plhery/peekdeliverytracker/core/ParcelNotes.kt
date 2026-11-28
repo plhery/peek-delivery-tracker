@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.EmailNote
 import com.plhery.peekdeliverytracker.core.api.ErrorResponseCode
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.api.PackageFileType
@@ -63,6 +64,28 @@ object ParcelNotes {
 /** A parcel has a note when it has words or at least one file. */
 val Parcel.hasNote: Boolean
     get() = note?.trimmingWhitespacesAndNewlines()?.isNotEmpty() == true || !files.isNullOrEmpty()
+
+/**
+ * What the shop's emails said, a line each, as the web's `emailNoteLines` writes them: "2 × Wool socks, Green", then the
+ * order number, the pickup code, the days to return and the return code.
+ */
+fun EmailNote.lines(localizer: Localizer): List<String> = buildList {
+    for (item in items) add("${item.quantity} × ${item.name}" + (item.variant?.nonEmpty?.let { ", $it" } ?: ""))
+    order?.nonEmpty?.let { add(localizer.text("note.email.order", mapOf("order" to it))) }
+    pickupCode?.nonEmpty?.let { add(localizer.text("note.email.pickupCode", mapOf("code" to it))) }
+    returnDays?.takeIf { it > 0 }?.let { add(localizer.text("note.email.returnDays.many", mapOf("count" to it))) }
+    returnCode?.nonEmpty?.let { add(localizer.text("note.email.returnCode", mapOf("code" to it))) }
+}
+
+/**
+ * The note Keep in my note saves (the web's `noteWithEmail`): `text` without its trailing space, a blank line and what
+ * the emails said, or what they said alone under no words, cut to the note's limit.
+ */
+fun EmailNote.keptIn(text: String?, localizer: Localizer): String {
+    val said = lines(localizer).joinToString("\n")
+    val words = text.orEmpty()
+    return ParcelNotes.clip(if (words.isBlank()) said else words.trimEnd() + "\n\n" + said)
+}
 
 /** The parcel without one of its note's files. */
 fun Parcel.withoutFile(id: UUID): Parcel = copy(files = files?.filter { it.id != id }?.ifEmpty { null })

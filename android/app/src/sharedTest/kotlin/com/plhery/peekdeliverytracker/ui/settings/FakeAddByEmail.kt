@@ -53,6 +53,15 @@ class FakeAddByEmailClient : AddByEmailClient {
         return AddByEmailResponse(inbox = current.copy(notify = notify), dailyLimit = offer?.dailyLimit ?: AddByEmailFixtures.DAILY_LIMIT)
             .also { offer = it }
     }
+
+    override suspend fun setEmailNotes(on: Boolean): AddByEmailResponse {
+        requests += "emailNotes $on"
+        changing?.await()
+        changeFailure?.let { throw it }
+        val current = checkNotNull(offer?.inbox) { "No address to switch" }
+        return AddByEmailResponse(inbox = current.copy(emailNotes = on), dailyLimit = offer?.dailyLimit ?: AddByEmailFixtures.DAILY_LIMIT)
+            .also { offer = it }
+    }
 }
 
 /** Synthetic forwarding addresses and emails, at the tests' fixed moment (2026-10-29 10:11 UTC). */
@@ -67,10 +76,11 @@ object AddByEmailFixtures {
         usedToday: Int = recent.size,
         confirmation: ForwardingConfirmation? = null,
         notify: Boolean? = null,
+        emailNotes: Boolean? = null,
     ) = AddByEmail(
         address = address, createdAt = "2026-10-20T08:00:00.000Z", usedToday = usedToday,
         lastMailAt = recent.firstOrNull()?.at, lastResult = recent.firstOrNull()?.result, lastAdded = recent.firstOrNull()?.added,
-        recent = recent, confirmation = confirmation, notify = notify,
+        recent = recent, confirmation = confirmation, notify = notify, emailNotes = emailNotes,
     )
 
     /** A week of forwarded emails, newest first, one of each kind the page words differently. */

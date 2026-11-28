@@ -2,6 +2,8 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
+import com.plhery.peekdeliverytracker.core.api.EmailNote
+import com.plhery.peekdeliverytracker.core.api.EmailNoteItemsItem
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
@@ -13,6 +15,8 @@ import com.plhery.peekdeliverytracker.core.api.SyncJobResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.SyncSummary
+import com.plhery.peekdeliverytracker.core.api.TrackingEvent
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
@@ -486,6 +490,57 @@ class SessionIsolationTests {
         relaunchedStore.load()
         assertTrue(relaunchedStore.parcels.isEmpty())
         assertTrue(relaunchedStore.usingCachedData)
+    }
+
+    /**
+     * What the shop's emails said on an account's parcel is the owner's alone: the saved list keeps it for the page, the
+     * widget's snapshot and the launcher's Next delivery never carry it, and Keep in my note sends the note and its
+     * removal in one change.
+     */
+    @Test
+    fun anEmailNoteStaysOffTheWidgetAndKeepSendsTheNoteAndItsRemovalInOneChange() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        // Words, not digits alone: a snapshot's times hold any run of digits by chance.
+        val said = EmailNote(items = listOf(EmailNoteItemsItem("Socks BLUEFERN", 2, "Green")), order = "ORDERMAPLE", pickupCode = "PICKUPHERON")
+        val bare = parcel()
+        val parcel = bare.copy(
+            note = "Door code", emailNote = said,
+            trackingEvents = listOf(
+                TrackingEvent(id = UUID.randomUUID(), packageId = bare.id, stage = TrackingStage.InTransit, description = "In transit", occurredAt = "2026-09-08T08:00:00Z"),
+            ),
+        )
+        transport.respond(packageList(parcel))
+        store.load()
+        assertEquals(said, store.parcels.single().emailNote)
+        store.refreshDeliverySurfaces()
+        runCurrent()
+        assertTrue(requireNotNull(DeliveryWidgetSharedStore(defaults).snapshot).parcels.isNotEmpty())
+        val widget = defaults.values.filterKeys { it.startsWith("sdt.deliveryWidget") }
+        assertTrue(widget.isNotEmpty())
+        for ((_, value) in widget) {
+            val text = if (value is ByteArray) value.decodeToString() else value.toString()
+            for (word in listOf("BLUEFERN", "ORDERMAPLE", "PICKUPHERON")) assertFalse(text, text.contains(word))
+        }
+        assertTrue(store.nextDeliveries.none { it.toString().contains("BLUEFERN") })
+
+        transport.offline()
+        val relaunched = store(session, transport)
+        relaunched.load()
+        assertEquals(said, relaunched.parcels.single().emailNote)
+
+        val kept = "Door code\n\n2 × Socks BLUEFERN, Green\nOrder ORDERMAPLE\nPickup code: PICKUPHERON"
+        transport.respond(json(Parcel.serializer(), parcel.copy(note = kept, emailNote = null)))
+        store.removeEmailNote(store.parcels.single(), kept)
+        val request = transport.requests.last()
+        assertEquals("PATCH", request.method)
+        assertEquals("/api/packages/${parcel.id.uuidString}", request.path)
+        assertEquals(JsonPrimitive(kept), body(request)["note"])
+        assertEquals(JsonPrimitive(true), body(request)["remove_email_note"])
+        assertNull(store.parcels.single().emailNote)
+        assertEquals(kept, store.parcels.single().note)
     }
 
     @Test

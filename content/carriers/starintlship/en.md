@@ -1,0 +1,89 @@
+---
+title: StarinTlship tracking: DHHL numbers, shipping lines and help
+description: Track a StarinTlship cross-border parcel from China: DHHL…CN tracking numbers, dedicated small-packet lines, 2 kg weight limits, transit times and support.
+slug: starintlship-tracking
+published: 2026-11-28
+updated: 2026-11-28
+---
+
+Track a StarinTlship cross-border e-commerce parcel shipped from China by pasting its `DHHL…CN` tracking number or `starintlship.top` tracking link into the box above. StarinTlship (`starintlship.top`) provides cross-border small-packet dedicated lines, international postal parcels and express shipping from China to over 200 countries and regions — including the United States, the United Kingdom, Germany, France, Canada and Australia — with final delivery handed over to local postal or express carriers. You can check a shipment on [starintlship.top/waybill-tracking/](https://starintlship.top/waybill-tracking/) or follow it in Peek with automatic updates.
+
+## StarinTlship tracking number: what it looks like
+
+StarinTlship waybills recognised by Peek start with `DHHL`, followed by eight digits and ending in `CN` (14 characters total). With invented digits:
+
+| Input | What it is |
+| --- | --- |
+| `DHHL48291736CN` | `DHHL` + 8 digits + `CN` (14 characters): StarinTlship's standard waybill format. Paste it into Peek, tap "Change" and pick StarinTlship under "Fits this number". |
+| `DHHL4829173CN` | Only seven digits between `DHHL` and `CN`: one digit short of the 14-character format. Check your dispatch email for a missing digit. |
+| `https://starintlship.top/waybill-tracking/?action=track&tracknumbers=DHHL48291736CN` | Full StarinTlship tracking URL: Peek selects StarinTlship straight away and extracts the tracking number automatically. |
+
+Spaces, dashes and lower case don't matter when you paste the number into Peek.
+
+**Where to find it.** The online merchant or Chinese fulfilment warehouse sends the `DHHL…CN` number (or tracking link) after booking the parcel; StarinTlship's About FAQ notes that tracking information usually becomes available within **24–48 hours** after dispatch. If you don't have a number yet, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+
+## Shipping channels, transit times, weight limits and customs
+
+According to StarinTlship's [About](https://starintlship.top/about/), [Special Line Small Packet](https://starintlship.top/service/special-line-small-packet/), [Channel Introduction](https://starintlship.top/channel-introduction/), [Postal Parcel](https://starintlship.top/service/postal-parcel/) and [International Express](https://starintlship.top/service/international-express/) pages:
+
+- **200+ destinations & small-parcel limits:** StarinTlship ships lightweight cross-border e-commerce goods (such as accessories, clothing and electronics parts) to over 200 countries and regions. Typical small-parcel weight limit is **2 kg** per parcel (with some dedicated lines supporting up to 3 kg, and heavier special lines up to 10–30 kg).
+- **Special Line Small Packet channels:** Direct air consolidation from China/Hong Kong with commercial customs clearance and domestic last-mile delivery — mainly covering the **United States** (sorted by ZIP code via New York, Chicago and Los Angeles ports with [USPS](carrier:usps) last-mile delivery), **United Kingdom** (direct to London, [Royal Mail](carrier:royal-mail) / local courier), **Germany** (5–9 working days, up to 30 kg, delivered via [DHL Paket](carrier:dhl)), **France** (5–9 working days, 5–7 working days express, up to 30 kg), **Canada** (10–15 days, 0.05–10 kg, landing at Vancouver and Toronto) and **Australia** (delivered by [Australia Post](carrier:australia-post), including PO Boxes).
+- **Postal Parcel & International Express:** Postal options aggregate [China Post](carrier:china-post) and international EMS (reference time 5–10 days) plus small-packet postal routes (7–10 working days on main lanes, 7–15 working days to Saudi Arabia/Ukraine/Russia, 20 working days to Mexico); express options route through [DHL](carrier:dhl), [UPS](carrier:ups), [FedEx](carrier:fedex) and [TNT](carrier:tnt) (volumetric divisor 5000).
+- **Customs & prohibited goods:** EU dedicated lines use Duty Prepaid (DDP) up to USD 165 declared value, and Canada's DDP line notes the CAD 20 duty threshold (goods over CAD 20 incur GST/duties). Prohibited items include counterfeit/branded infringements, liquids, powders, pure batteries/power banks and dangerous goods. See [parcels held at customs](guide:customs) and [tracking a parcel from China](guide:tracking-from-china).
+
+## StarinTlship parcel not updating, delayed or missing
+
+- **No scans in the first 24–48 hours.** StarinTlship's FAQ advises allowing **24–48 hours after dispatch** for initial tracking records to appear.
+- **Quiet period between China export and destination arrival.** International air consolidation, import customs clearance and handover to the local postal/courier network often create a multi-day gap without scans. See [why tracking stops updating](guide:tracking-not-updating).
+- **Delivered but not received, damaged or lost.** Check safe spots, neighbours and your local post office first; for retail purchases, contact the online seller for a replacement, refund or carrier inquiry. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
+
+## StarinTlship contact and customer service
+
+As read on 28 November 2026, StarinTlship's [Contact](https://starintlship.top/contact/) and [Waybill Tracking](https://starintlship.top/waybill-tracking/) pages list:
+
+- **Online contact form:** [starintlship.top/contact/](https://starintlship.top/contact/) (office hours listed as Monday–Saturday, 08:00–17:00; Sunday closed).
+- **Official tracker:** [starintlship.top/waybill-tracking/](https://starintlship.top/waybill-tracking/).
+- **Listed mailing address:** 11200 Biscayne Blvd Apt 134, Miami, Florida.
+
+For online orders, contact the merchant who shipped your parcel first — cross-border logistics contracts sit between the seller and the carrier.
+
+## Track a StarinTlship parcel with Peek
+
+- **A StarinTlship tracking link:** Paste a `starintlship.top/waybill-tracking/?action=track&tracknumbers=…` link (for example `https://starintlship.top/waybill-tracking/?action=track&tracknumbers=DHHL48291736CN`, invented) into [Peek](/). Peek selects StarinTlship straight away and extracts the tracking number.
+- **A bare `DHHL…CN` tracking number:** Paste your 14-character code (for example `DHHL48291736CN`, invented) into Peek. Peek shows "Checking tracking services…"; tap "Change" and pick StarinTlship under "Fits this number" (or use "Change carrier" on the parcel screen).
+
+Peek tracks StarinTlship through universal tracking providers and maps returned milestones to standard stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"). Tap "Open the StarinTlship website" to open your parcel directly on `starintlship.top/waybill-tracking/`, or "Get help from StarinTlship" to open StarinTlship's contact page.
+
+While no scans have been published yet, Peek shows "Waiting for StarinTlship" and keeps checking; after two days not found, Peek shows "Check the tracking number". Because StarinTlship runs through universal tracking providers, Peek checks hourly (every 3 hours once its newest scan is a day old, and up to every 15 minutes when out for delivery today; without an account, unopened for a day and without alerts, every 6 hours, or daily once the newest scan is over 14 days old). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking StarinTlship." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking StarinTlship."
+
+You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot speed up customs clearance, redirect parcels or issue refunds.
+
+## Questions about StarinTlship tracking
+
+### What is StarinTlship?
+
+StarinTlship (`starintlship.top`) is a cross-border e-commerce shipping service moving small packets, postal parcels and international express orders from China to over 200 countries and regions.
+
+### Why is my `DHHL…CN` tracking number not showing any updates yet?
+
+StarinTlship's FAQ notes that tracking data typically appears **24–48 hours after dispatch**. Make sure all eight digits between `DHHL` and `CN` are entered accurately, and contact the seller if nothing appears after several days.
+
+### Who delivers a StarinTlship parcel in my country?
+
+After international air transit and customs clearance, domestic carriers handle last-mile delivery — such as USPS in the US, Royal Mail in the UK, DHL in Germany and Australia Post in Australia.
+
+### How long does StarinTlship delivery take from China?
+
+Published reference times vary by line and destination: **5–9 working days** for dedicated Germany and France lines (5–7 working days express to France), **10–15 days** for the Canada line, **5–10 days** for international EMS and **7–10 working days** on main postal small-packet routes.
+
+### How do I contact StarinTlship?
+
+Use the contact form at [starintlship.top/contact/](https://starintlship.top/contact/) (listed hours Mon–Sat 08:00–17:00, closed Sunday). If you bought an item from an online store, contact that seller first for missing, delayed or damaged parcels.
+
+:::sources
+- [StarinTlship: Home & About](https://starintlship.top/about/) – cross-border e-commerce shipping to 200+ countries/regions, 2 kg standard small-parcel limit (up to 3 kg on some lines), 24–48h initial tracking window, Mon–Sat 08:00–17:00 hours
+- [StarinTlship: Special Line Small Packet & Channel Introduction](https://starintlship.top/service/special-line-small-packet/) – US (USPS), UK (Royal Mail), Germany (5–9 working days, DHL Paket), France (5–9 working days), Canada (10–15 days), Australia (Australia Post) dedicated lines, DDP & CAD 20 customs rules, prohibited goods
+- [StarinTlship: Postal Parcel & International Express](https://starintlship.top/service/postal-parcel/) – China Post, EMS (5–10 days), postal small packets (7–10 / 7–15 / 20 working days), DHL/UPS/FedEx/TNT express (divisor 5000)
+- [StarinTlship: Waybill Tracking & Contact](https://starintlship.top/contact/) – tracking portal `starintlship.top/waybill-tracking/`, contact form and listed Miami address
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – universal tracking mode (`adapter: "universal"`), `^DHHL\d{8}CN$` low-confidence rule, `starintlship.top/waybill-tracking/?action=track&tracknumbers=` link rule, tracking and help URLs
+:::

@@ -329,5 +329,9 @@
   { "id": "precision-deliveries", "catalog": "precision-deliveries", "name": "Precision Deliveries", "languages": ["en"] },
   { "id": "bh-posta", "catalog": "bh-posta", "name": "BH Pošta", "languages": ["en"] },
   { "id": "jetpak", "catalog": "jetpak", "name": "Jetpak", "languages": ["en", "sv"] },
-  { "id": "atual-cargas", "catalog": "atual-cargas", "name": "Atual Cargas", "languages": ["en", "pt-br"] }
+  { "id": "atual-cargas", "catalog": "atual-cargas", "name": "Atual Cargas", "languages": ["en", "pt-br"] },
+  { "id": "ptt", "catalog": "ptt", "name": "PTT", "languages": ["en"] },
+  { "id": "starintlship", "catalog": "starintlship", "name": "StarinTlship", "languages": ["en", "zh"] },
+  { "id": "omgo", "catalog": "omgo", "name": "OMGO", "languages": ["en", "zh"] },
+  { "id": "hainan-airlines-cargo", "catalog": "hainan-airlines-cargo", "name": "Hainan Airlines Cargo", "languages": ["en", "zh"] }
 ]

@@ -2656,6 +2656,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Atual Cargas tracking: Brazil freight, redelivery & help",
       "name": "Atual Cargas",
       "color": "#0d3b70"
+    },
+    {
+      "id": "ptt",
+      "catalog": "ptt",
+      "slug": "ptt-tracking",
+      "title": "PTT tracking: Turkish Post KP & TR numbers, statuses, help",
+      "name": "PTT",
+      "color": "#00a9ce"
+    },
+    {
+      "id": "starintlship",
+      "catalog": "starintlship",
+      "slug": "starintlship-tracking",
+      "title": "StarinTlship tracking: DHHL numbers, shipping lines and help",
+      "name": "StarinTlship",
+      "color": "#011245"
+    },
+    {
+      "id": "omgo",
+      "catalog": "omgo",
+      "slug": "omgo-tracking",
+      "title": "OMGO Express tracking: OMGO numbers, statuses and help",
+      "name": "OMGO",
+      "color": "#ea7e19"
+    },
+    {
+      "id": "hainan-airlines-cargo",
+      "catalog": "hainan-airlines-cargo",
+      "slug": "hainan-airlines-cargo-tracking",
+      "title": "Hainan Airlines Cargo tracking: 880 AWB numbers & help",
+      "name": "Hainan Airlines Cargo",
+      "color": "#cf422f"
     }
   ],
   "de": [
@@ -22650,6 +22682,30 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UBI Smart Parcel（利通智能包裹）单号查询：AU单号、状态与联系",
       "name": "UBI Smart Parcel",
       "color": "#053c80"
+    },
+    {
+      "id": "starintlship",
+      "catalog": "starintlship",
+      "slug": "starintlship-wuliu-chaxun",
+      "title": "StarinTlship 单号查询：DHHL单号格式、跨境专线与联系",
+      "name": "StarinTlship",
+      "color": "#011245"
+    },
+    {
+      "id": "omgo",
+      "catalog": "omgo",
+      "slug": "omgo-wuliu-chaxun",
+      "title": "OMGO Express 单号查询：17位OMGO单号、状态含义与联系",
+      "name": "OMGO",
+      "color": "#ea7e19"
+    },
+    {
+      "id": "hainan-airlines-cargo",
+      "catalog": "hainan-airlines-cargo",
+      "slug": "haihang-huoyun-yundan-chaxun",
+      "title": "海航货运单号查询：880航空主运单格式、状态与电话",
+      "name": "Hainan Airlines Cargo",
+      "color": "#cf422f"
     }
   ],
   "nl": [

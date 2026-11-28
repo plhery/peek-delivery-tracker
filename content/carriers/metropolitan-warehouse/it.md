@@ -14,7 +14,7 @@ Il [tracker di MWD](https://main.gomwd.com/client/wixtrackorder) ha un solo camp
 
 | Numero | Che cos’è |
 | --- | --- |
-| `584927163048` | Il numero di tracciamento MWD. La pagina dell’ordine lo stampa a gruppi di quattro: `5849 2716 3048`. |
+| `008492716304` | Il numero di tracciamento MWD. La pagina dell’ordine lo stampa a gruppi di quattro: `0084 9271 6304`. |
 | `POMS #`, `Client REF# 1`, `Client REF# 2`, `Carrier PRO #` | Altri riferimenti sulla pagina dell’ordine (di MWD, del negozio o di un corriere partner). Non servono per tracciare. |
 
 Non richiede CAP né numero di telefono, ma utilizza reCAPTCHA e può mostrare un captcha testuale da digitare. Qualsiasi formato diverso da 12 cifre restituisce `Please enter a valid tracking number of 12 digits.`; un codice sconosciuto mostra `Tracking id does not exist.`. Controllalo nell’e-mail del negozio o chiedilo al venditore ([come trovare il numero di tracciamento](guide:find-tracking-number)). MWD fornisce ai rivenditori pagine di tracciamento personalizzate, quindi potresti ricevere un link con il nome del negozio.

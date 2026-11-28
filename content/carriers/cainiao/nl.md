@@ -50,7 +50,7 @@ De `Tracking notice` van Cainiao zegt dat economy-verzending "doesn't include tr
 
 `Undelivered` bij Cainiao dekt niemand thuis, een adres dat de chauffeur niet kon vinden of een bezorging die op jouw verzoek is verzet of uitgesteld; Cainiao raadt aan de vervoerder om een nieuwe bezorging te vragen of het pakket op te halen. `Awaiting Collection` en `First Notification to recipient` betekenen ook dat het voor je klaarligt. Haal het direct op, adviseert Cainiao, "or it might be returned to the sender."
 
-In Spanje, waar Cainiao een eigen netwerk heeft en de contactgegevens van [Ecoscooting](carrier:ecoscooting) als de zijne vermeldt, zegt de FAQ van Ecoscooting dat het binnen 3 werkdagen na een mislukte poging opnieuw bezorgt en pakketten 14 dagen bewaart bij zijn afhaalpunten of pakketkluizen, met verzending van de pincode per e-mail of sms.
+In Spanje, waar Cainiao een eigen netwerk heeft en de contactgegevens van [Ecoscooting](carrier:ecoscooting) als de zijne vermeldt, zegt de FAQ van Ecoscooting dat het binnen 3 werkdagen na een mislukte poging opnieuw probeert te bezorgen en pakketten 14 dagen bewaart bij zijn afhaalpunten of pakketkluizen, met verzending van de pincode per e-mail of sms.
 
 ## Cainiao-tracking werkt niet bij of pakket kwijt
 

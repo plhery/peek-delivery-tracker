@@ -14,7 +14,7 @@ Metropolitan Warehouse & Delivery (MWD) to rodzinna amerykańska firma specjaliz
 
 | Numer | Co to jest |
 | --- | --- |
-| `584927163048` | Numer śledzenia MWD. Na stronie zamówienia widnieje w grupach po cztery: `5849 2716 3048`. |
+| `008492716304` | Numer śledzenia MWD. Na stronie zamówienia widnieje w grupach po cztery: `0084 9271 6304`. |
 | `POMS #`, `Client REF# 1`, `Client REF# 2`, `Carrier PRO #` | Inne numery referencyjne na stronie zamówienia (MWD, sklepu lub przewoźnika partnerskiego). Nie służą do śledzenia. |
 
 System nie wymaga kodu pocztowego ani numeru telefonu, ale korzysta z reCAPTCHA i może poprosić o przepisanie tekstu z obrazka captcha. Wpis inny niż 12 cyfr zwraca `Please enter a valid tracking number of 12 digits.`, a nieznany numer — `Tracking id does not exist.`. Sprawdź kod w e-mailu ze sklepu lub zapytaj sprzedawcę ([jak znaleźć numer przesyłki](guide:find-tracking-number)). MWD udostępnia sklepom strony śledzenia pod ich własną marką, więc sklep może przysłać Ci link w swojej szacie graficznej.

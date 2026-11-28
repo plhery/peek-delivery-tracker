@@ -14,7 +14,7 @@ El [rastreador de MWD](https://main.gomwd.com/client/wixtrackorder) tiene un ún
 
 | Número | Qué es |
 | --- | --- |
-| `584927163048` | El número de seguimiento de MWD. En la ficha del pedido se muestra en grupos de cuatro: `5849 2716 3048`. |
+| `008492716304` | El número de seguimiento de MWD. En la ficha del pedido se muestra en grupos de cuatro: `0084 9271 6304`. |
 | `POMS #`, `Client REF# 1`, `Client REF# 2`, `Carrier PRO #` | Otras referencias de la ficha del pedido (de MWD, de la tienda o de un transportista asociado). No sirven para rastrear. |
 
 No pide código postal ni teléfono, aunque emplea reCAPTCHA y puede pedirte que escribas un captcha de texto. Cualquier valor distinto de 12 cifras devuelve `Please enter a valid tracking number of 12 digits.`, y un código que MWD no tiene devuelve `Tracking id does not exist.`. Compruébalo en el correo de la tienda o pídeselo al vendedor ([cómo encontrar tu número de seguimiento](guide:find-tracking-number)). MWD ofrece páginas de seguimiento con marca blanca, así que la tienda puede enviarte un enlace con su propio nombre.

@@ -14,7 +14,7 @@ Der [MWD-Tracker](https://main.gomwd.com/client/wixtrackorder) hat genau ein Fel
 
 | Nummer | Was sie bedeutet |
 | --- | --- |
-| `584927163048` | Die MWD-Sendungsnummer. Auf der Bestellseite steht sie in Vierergruppen: `5849 2716 3048`. |
+| `008492716304` | Die MWD-Sendungsnummer. Auf der Bestellseite steht sie in Vierergruppen: `0084 9271 6304`. |
 | `POMS #`, `Client REF# 1`, `Client REF# 2`, `Carrier PRO #` | Weitere Referenzen auf der MWD-Bestellseite (intern, vom Shop oder von einem Partnerdienst). Damit lässt sich nicht tracken. |
 
 Der Tracker verlangt weder Postleitzahl noch Telefonnummer, nutzt aber reCAPTCHA und kann zur Eingabe eines Text-Captchas auffordern. Alles andere als 12 Ziffern ergibt `Please enter a valid tracking number of 12 digits.`; eine unbekannte Nummer meldet `Tracking id does not exist.`. Prüfe die Nummer in der Bestell-E-Mail oder frag beim Händler nach ([Sendungsnummer finden](guide:find-tracking-number)). Da MWD auch gebrandete Trackingseiten für Händler anbietet, schickt dein Shop dir eventuell einen Link unter eigenem Namen.

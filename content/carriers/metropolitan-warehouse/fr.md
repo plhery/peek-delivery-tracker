@@ -14,7 +14,7 @@ Le [formulaire de suivi MWD](https://main.gomwd.com/client/wixtrackorder) ne com
 
 | Numéro | Ce que c’est |
 | --- | --- |
-| `584927163048` | Le numéro de suivi MWD. La fiche de commande l’affiche par groupes de quatre chiffres : `5849 2716 3048`. |
+| `008492716304` | Le numéro de suivi MWD. La fiche de commande l’affiche par groupes de quatre chiffres : `0084 9271 6304`. |
 | `POMS #`, `Client REF# 1`, `Client REF# 2`, `Carrier PRO #` | Autres références figurant sur la page de commande (interne MWD, boutique ou transporteur partenaire). Elles ne permettent pas de suivre la livraison. |
 
 Le suivi ne demande ni code postal ni numéro de téléphone, mais il recourt à reCAPTCHA et peut afficher un captcha texte à recopier. Toute saisie autre que 12 chiffres renvoie `Please enter a valid tracking number of 12 digits.`, et un numéro inconnu de MWD affiche `Tracking id does not exist.`. Vérifiez le code dans l’e-mail du magasin ou contactez le vendeur si vous n’en avez reçu aucun ([comment trouver votre numéro de suivi](guide:find-tracking-number)). MWD propose également des pages de suivi en marque blanche aux boutiques ; votre marchand peut donc vous envoyer un lien sous son propre nom.

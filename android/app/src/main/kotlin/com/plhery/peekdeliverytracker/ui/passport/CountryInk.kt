@@ -389,9 +389,10 @@ private fun CountryCell(state: PassportState, country: CountryStamp, drop: Int?,
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            // Not filling the width, which would override the ink's own cap of 124, as on the web and iPhone.
             CountryInk(
                 country.code, country.number, inkDay(country.firstAt, language), ink,
-                Modifier.fillMaxWidth().padding(bottom = 6.dp).graphicsLayer { making.giveWay(this, index) },
+                Modifier.testTag("$PASSPORT_COUNTRY_INK.${country.code}").padding(bottom = 6.dp).graphicsLayer { making.giveWay(this, index) },
             )
             Column(
                 Modifier.graphicsLayer {
@@ -462,4 +463,5 @@ private const val INK_BLEED = 2.4f
 
 /** The test tags of a country on the Countries page (then its code) and of the page without one. */
 const val PASSPORT_COUNTRY = "$PASSPORT.country"
+const val PASSPORT_COUNTRY_INK = "$PASSPORT.countryInk"
 const val PASSPORT_COUNTRIES_EMPTY = "$PASSPORT.countriesEmpty"

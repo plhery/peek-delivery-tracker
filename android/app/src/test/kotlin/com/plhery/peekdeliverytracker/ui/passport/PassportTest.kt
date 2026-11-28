@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.window.layout.FoldingFeature.Orientation
 import androidx.window.layout.FoldingFeature.State
@@ -437,6 +438,17 @@ class PassportTest {
         assertFalse(shows("🇩🇪"))
         // "First scanned in" has gone.
         assertFalse(shows("First scanned in"))
+    }
+
+    /** A country's ink keeps its own size, 124 wide at most, centred in a cell that is wider, as on the web and iPhone. */
+    @Test
+    fun aCountrysInkIsAtMost124WideInAWiderCell() {
+        show(PassportFixtures.fromCountries("DE" to 2, "FR" to 1))
+        val cell = bounds(country("DE"))
+        val ink = bounds("$PASSPORT_COUNTRY_INK.DE")
+        assertTrue("$cell", cell.width > 124.dp)
+        assertEquals(124f, ink.width.value, 0.5f)
+        assertEquals((cell.left + cell.right).value / 2, (ink.left + ink.right).value / 2, 0.5f)
     }
 
     @Test

@@ -10,6 +10,8 @@ const SENT: Record<string, [string, string][]> = {
     ['Drop-off receipt', 'Thank you for dropping it off at Example Shop. Parcel 0000000000'],
     ['You sold an item!', 'You’ve sold an item on Example Market. Print the label for your buyer.'],
     ['Parcel sent', 'You have sent a parcel with Example Post. Tracking 0000000000'],
+    ['Example lamp shipping label – use by 01/01/2027', 'Hi, your shipping label is attached. Tracking code: AB0000000000'],
+    ['Label ready', 'Here’s your prepaid shipping label for Example Market. Drop the parcel off by Friday.'],
   ],
   fr: [
     ['Ton colis est en route', 'Ton colis est en route vers l’acheteur. Numéro de suivi 0000000000'],
@@ -99,6 +101,8 @@ const RECEIVED: [string, string][] = [
   ['Ваш заказ отправлен', 'Продавец отправил ваш заказ. Защита покупателя.'],
   ['您的包裹已发货', '卖家已发货。买家保障。'],
   ['Je pakket is onderweg', 'De verkoper heeft je pakket verzonden. Kopersbescherming.'],
+  // A carrier's email to the recipient once the sender has made the label.
+  ['Shipping label created', 'A shipping label has been created for your package. Tracking number 0000000000'],
 ];
 
 // A buyer's emails that speak of returns: a shop's rules, a parcel going back to its sender, a refund, feedback.

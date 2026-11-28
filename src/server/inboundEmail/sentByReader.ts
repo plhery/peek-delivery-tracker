@@ -4,9 +4,9 @@ import type { Locale } from '../../lib/locale';
 
 /**
  * Whether an email tells its reader of a parcel they sent: a marketplace's or a parcel shop's notice to a seller
- * ("on its way to the buyer", "thanks for dropping off your parcel", "you sold an item"), or a shop's or a carrier's
- * notice of a return the reader sends back ("your return has been received", "here's your return label"). Peek still
- * follows such a parcel, and its name says the reader sent it (`sentName`).
+ * ("on its way to the buyer", "thanks for dropping off your parcel", "you sold an item", "your shipping label is
+ * attached"), or a shop's or a carrier's notice of a return the reader sends back ("your return has been received",
+ * "here's your return label"). Peek still follows such a parcel, and its name says the reader sent it (`sentName`).
  *
  * Only words that speak to the sender count, in the subject and the email's opening, before the footers that explain
  * a marketplace's rules to everyone. A buyer's email speaks of the seller, of "buyer protection" ("Käuferschutz",
@@ -22,6 +22,9 @@ const PHRASES: readonly string[] = [
   String.raw`thanks?\s+(?:you\s+)?for\s+dropping\s+(?:it\s+)?off`,
   String.raw`you(?:'ve|\s+have)?\s+(?:just\s+)?(?:dropped\s+(?:it\s+)?off|sent|shipped|sold)`,
   String.raw`your\s+outgoing\s+(?:parcel|package|shipment)`,
+  // A marketplace's label for the seller to send with: "Your shipping label is attached", "Here's your postage label".
+  String.raw`your\s+(?:shipping|postage|prepaid(?:\s+shipping)?)\s+label\s+(?:is|has\s+been|was)\s+(?:attached|ready|below|created|purchased)`,
+  String.raw`here(?:'s|\s+is)\s+your\s+(?:shipping|postage|prepaid(?:\s+shipping)?)\s+label`,
   // fr
   String.raw`(?:a|vers|chez)\s+(?:l'|ton\s+|votre\s+)acheteu(?:r|se)`,
   String.raw`(?:ton|votre)\s+acheteu(?:r|se)`,

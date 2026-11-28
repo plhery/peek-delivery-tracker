@@ -17,7 +17,7 @@ Las formas que conoce Peek (ejemplos inventados):
 | Forma | Ejemplo | Qué es |
 | --- | --- | --- |
 | `H` y 16 a 19 cifras | `H0000000000000000` | Solo de Hermes. |
-| 14 cifras | `00000000000000` | De Hermes, pero también de [SEUR](carrier:seur), DPD, BRT y otras empresas. |
+| 14 cifras | `74829105736493` | De Hermes, pero también de [SEUR](carrier:seur), DPD, BRT y otras empresas. |
 | `H` y 15 cifras | `H000000000000000` | De Hermes o, a veces, de Evri (Reino Unido). |
 
 ¿Te sale `Zur Anfrage konnte keine Sendung gefunden werden.`? Hermes no encuentra el envío. Revisa el número y espera: el estado aparece, como muy tarde, al día siguiente de que el remitente entregue el paquete (si lo dejó un viernes en una tienda Hermes, el escaneo puede tardar hasta 2 días laborables). A los 30 días, Hermes borra los datos del seguimiento.

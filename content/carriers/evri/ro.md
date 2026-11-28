@@ -15,7 +15,7 @@ Evri îl numește cod de 16 caractere sau număr de 16 cifre, deși propriul să
 | Format (inventat) | Ce este |
 | --- | --- |
 | `H00ABC1234567890` | Codul de bare Evri: `H` (uneori `T`), cinci litere sau cifre, zece cifre. |
-| `1234567890123456` | Șaisprezece cifre: poate fi al Evri; TNT și [DHL eCommerce](carrier:dhl-ecommerce) îl folosesc de asemenea. |
+| `4829173640582917` | Șaisprezece cifre: poate fi al Evri; TNT și [DHL eCommerce](carrier:dhl-ecommerce) îl folosesc de asemenea. |
 | `12340000` | Număr de pe avizul de livrare, care funcționează pe evri.com. |
 
 Un `H` urmat doar de cifre (`H123456789012349`) se potrivește și cu [Hermes în Germania](carrier:hermes-de): orientează-te după curierul indicat de magazin. Coletele internaționale au nevoie de [trackerul internațional al Evri](https://globaleco.app/track/). Nu ai numărul? Vezi [cum găsești numărul de urmărire](guide:find-tracking-number) (în engleză).

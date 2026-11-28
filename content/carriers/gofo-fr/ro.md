@@ -15,7 +15,7 @@ Acestea sunt formatele pe care Peek le încadrează la GOFO France, cu majuscule
 | Format | Exemplu inventat |
 | --- | --- |
 | GFFR și 13 cifre | `GFFR1234567890123` |
-| GFFR și 14 cifre | `GFFR12345678901235` |
+| GFFR și 14 cifre | `GFFR48291736058418` |
 | CIFR și 13 cifre | `CIFR1234567890123` |
 | CIFR și 14 cifre | `CIFR12345678901234` |
 

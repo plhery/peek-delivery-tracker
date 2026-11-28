@@ -15,7 +15,7 @@ Poniższe formaty Peek przypisuje od razu do GOFO France, niezależnie od wielko
 | Format | Zmyślony przykład |
 | --- | --- |
 | `GFFR` i 13 cyfr | `GFFR4829105736492` |
-| `GFFR` i 14 cyfr | `GFFR48291057364928` |
+| `GFFR` i 14 cyfr | `GFFR48291736058418` |
 | `CIFR` i 13 cyfr | `CIFR4829105736492` |
 | `CIFR` i 14 cyfr | `CIFR48291057364928` |
 

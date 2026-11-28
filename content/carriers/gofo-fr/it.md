@@ -15,7 +15,7 @@ Ecco i formati che Peek assegna direttamente a GOFO France, in maiuscolo o in mi
 | Formato | Esempio inventato |
 | --- | --- |
 | `GFFR` e 13 cifre | `GFFR4829105736492` |
-| `GFFR` e 14 cifre | `GFFR48291057364928` |
+| `GFFR` e 14 cifre | `GFFR48291736058418` |
 | `CIFR` e 13 cifre | `CIFR4829105736492` |
 | `CIFR` e 14 cifre | `CIFR48291057364928` |
 

@@ -15,7 +15,7 @@ Evri 称其为 16 位字符代码或 16 位数字，不过它自己的示例里�
 | 单号形态（虚构示例） | 说明 |
 | --- | --- |
 | `H00ABC4829105734` | Evri 条码：`H`（有时为 `T`）、5 位字母或数字，再加 10 位数字。 |
-| `4829105736482917` | 16 位纯数字：可能属于 Evri，TNT 和 [DHL eCommerce](carrier:dhl-ecommerce) 也使用 16 位数字。 |
+| `4829173640582917` | 16 位纯数字：可能属于 Evri，TNT 和 [DHL eCommerce](carrier:dhl-ecommerce) 也使用 16 位数字。 |
 | `48291057` | 通知卡号（calling card number），可在 evri.com 查询。 |
 
 以 `H` 开头后接纯数字的单号（如 `H482910573648293`）也符合[德国 Hermes](carrier:hermes-de) 的格式，请以商家邮件中写明的承运商为准。国际包裹需在 Evri 的[国际查件页面](https://globaleco.app/track/)查询。找不到单号？参考[如何查找快递单号](guide:find-tracking-number)（英文）。

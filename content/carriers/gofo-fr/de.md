@@ -15,7 +15,7 @@ Diese Formate ordnet Peek direkt GOFO France zu – unabhängig von Groß- oder 
 | Format | Erfundenes Beispiel |
 | --- | --- |
 | `GFFR` und 13 Ziffern | `GFFR4829105736492` |
-| `GFFR` und 14 Ziffern | `GFFR48291057364928` |
+| `GFFR` und 14 Ziffern | `GFFR48291736058418` |
 | `CIFR` und 13 Ziffern | `CIFR4829105736492` |
 | `CIFR` und 14 Ziffern | `CIFR48291057364928` |
 

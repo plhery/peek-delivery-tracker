@@ -15,7 +15,7 @@ O formulário da Hermes pede "Deine Sendungsnummer" (seu código de rastreamento
 | Formato (inventado) | O que é |
 | --- | --- |
 | `H4829173605841926` | `H` e 16 a 19 dígitos: exclusivo da Hermes. |
-| `48291736058414` | 14 dígitos: usado por Hermes, [DPD](carrier:dpd-de), BRT, SEUR e outras. |
+| `74829105736493` | 14 dígitos: usado por Hermes, [DPD](carrier:dpd-de), BRT, SEUR e outras. |
 | `H482917360584193` | `H` e 15 dígitos: da Hermes ou um código da Evri, do Reino Unido. |
 
 O código TAN de 4 dígitos que a Hermes envia por e-mail para alguns pacotes é uma senha de entrega, não um código de rastreamento.

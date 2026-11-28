@@ -15,7 +15,7 @@ Estes são os formatos que o Peek atribui diretamente à GOFO France, em maiúsc
 | Formato | Exemplo inventado |
 | --- | --- |
 | `GFFR` e 13 algarismos | `GFFR4829105736492` |
-| `GFFR` e 14 algarismos | `GFFR48291057364928` |
+| `GFFR` e 14 algarismos | `GFFR48291736058418` |
 | `CIFR` e 13 algarismos | `CIFR4829105736492` |
 | `CIFR` e 14 algarismos | `CIFR48291057364928` |
 

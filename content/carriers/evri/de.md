@@ -17,7 +17,7 @@ Evri spricht abwechselnd von einem 16-stelligen Code (*16-character code*) und e
 | `H00AAC0000000008` | 16-stelliger Evri-Barcode (`H` oder seltener `T`, vier Buchstaben/Ziffern, `C` an 6. Stelle, danach 10 Ziffern inklusive Prüfziffer) – typisch für Evri International (etwa `H04G0C…` bei Post-Office-Aufgabe oder `H0595C…` bei Buchung auf evri.com). |
 | `H00AAA0000000006` | 16-stelliger Evri-Barcode mit `A`, `D` oder einem anderen Zeichen an 6. Stelle (z. B. `H00AAB0000000007`), üblich bei Evri UK und von beiden Evri-Diensten genutzt. |
 | `C00HHA0000000000` | `C00HHA` gefolgt von 10 Ziffern: innerbritischer Evri-UK-Code, der unter anderem in `evri.com`-Trackinglinks vorkommt. |
-| `1000000000000007` | 16 Ziffern mit gültiger GS1-Prüfziffer: kommt bei Evri UK vor, ebenso bei [DHL eCommerce](carrier:dhl-ecommerce), Correos Express, [Canada Post](carrier:canada-post) und TNT. |
+| `4829173640582917` | 16 Ziffern mit gültiger GS1-Prüfziffer: kommt bei Evri UK vor, ebenso bei [DHL eCommerce](carrier:dhl-ecommerce), Correos Express, [Canada Post](carrier:canada-post) und TNT. |
 | `12340000` | 8-stellige britische Benachrichtigungskarte (*calling card*), funktioniert nur direkt auf evri.com. |
 
 Ein `H` gefolgt von 15 reinen Ziffern (`H000000000000008`) passt zugleich zum Nummernkreis von [Hermes in Deutschland](carrier:hermes-de) – richte dich danach, welchen Paketdienst der Händler nennt. Auf [globaleco.app/track/](https://globaleco.app/track/) zeigt das Feld `Carrier` nach der Übergabe im Zielland den lokalen Zustellpartner und `Carrier Tracking` dessen eigene Sendungsnummer.

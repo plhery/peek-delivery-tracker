@@ -15,7 +15,7 @@ A Evri chama o código de 16 caracteres ou 16 dígitos, embora seu próprio exem
 | Formato (inventado) | O que é |
 | --- | --- |
 | `H00ABC4829105734` | Código de barras da Evri: `H` (às vezes `T`), cinco letras ou dígitos e dez dígitos. |
-| `4829105736482917` | Dezesseis dígitos: pode ser da Evri; TNT e [DHL eCommerce](carrier:dhl-ecommerce) também usam 16 dígitos. |
+| `4829173640582917` | Dezesseis dígitos: pode ser da Evri; TNT e [DHL eCommerce](carrier:dhl-ecommerce) também usam 16 dígitos. |
 | `48291057` | Número do cartão de aviso (*calling card*), que funciona em evri.com. |
 
 Um `H` seguido apenas de dígitos (`H482910573648293`) também corresponde à [Hermes na Alemanha](carrier:hermes-de): siga a transportadora informada pela loja. Encomendas internacionais usam o [rastreador internacional da Evri](https://globaleco.app/track/). Não encontrou o código? Veja [como encontrar um código de rastreamento](guide:find-tracking-number).

@@ -17,7 +17,7 @@ Diese Formen kennt Peek:
 | Nummer (erfunden) | Was sie ist |
 | --- | --- |
 | `H1234567890123456` | H und 16 bis 19 Ziffern: nur Hermes. |
-| `12345678901231` | 14 Ziffern: Hermes, aber auch [DPD](carrier:dpd-de), BRT, SEUR und andere. |
+| `74829105736493` | 14 Ziffern: Hermes, aber auch [DPD](carrier:dpd-de), BRT, SEUR und andere. |
 | `H123456789012349` | H und 15 Ziffern: Hermes, oder ein Barcode von Evri, dem früheren Hermes UK. |
 
 Die vierstellige TAN, die Hermes bei manchen Paketen per E-Mail schickt, ist ein Code für die Übergabe, keine Sendungsnummer.

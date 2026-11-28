@@ -15,7 +15,7 @@ Hermes's form asks for "Deine Sendungsnummer" (your tracking number), 14 to 20 l
 | Shape (invented) | What it is |
 | --- | --- |
 | `H1234567890123456` | H and 16 to 19 digits: Hermes's alone. |
-| `12345678901231` | 14 digits: Hermes, [DPD](carrier:dpd-de), BRT, SEUR and others use them. |
+| `74829105736493` | 14 digits: Hermes, [DPD](carrier:dpd-de), BRT, SEUR and others use them. |
 | `H123456789012349` | H and 15 digits: Hermes's, or an [Evri](carrier:evri) barcode from the UK. |
 
 The 4-digit TAN Hermes emails for some parcels is a handover code, not a tracking number.

@@ -15,7 +15,7 @@ Hermes 查询页要求输入“Deine Sendungsnummer”（你的运单号），�
 | 单号格式（示例） | 说明 |
 | --- | --- |
 | `H4829173605841926` | `H` 加 16 至 19 位数字：仅限 Hermes 使用。 |
-| `48291736058414` | 14 位数字：Hermes、[DPD](carrier:dpd-de)、BRT、SEUR 等多家快递均会使用。 |
+| `74829105736493` | 14 位数字：Hermes、[DPD](carrier:dpd-de)、BRT、SEUR 等多家快递均会使用。 |
 | `H482917360584193` | `H` 加 15 位数字：可能是 Hermes，也可能是英国 Evri 的条码。 |
 
 Hermes 为部分包裹通过邮件发送的 4 位 TAN 码是签收交接码，并非运单号。

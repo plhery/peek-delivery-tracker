@@ -17,7 +17,7 @@ Evri parle tantôt d'un code à 16 caractères, tantôt d'un numéro à 16 chiff
 | `H00AAC0000000008` | Code-barres Evri à 16 caractères (`H` ou parfois `T`, quatre lettres ou chiffres, `C` en 6e position, puis 10 chiffres avec clé de contrôle), courant sur Evri International (comme `H04G0C…` via Post Office ou `H0595C…` sur evri.com). |
 | `H00AAA0000000006` | Code-barres Evri à 16 caractères avec `A`, `D` ou un autre caractère en 6e position (par ex. `H00AAB0000000007`), utilisé au Royaume-Uni et partagé entre Evri UK et Evri International. |
 | `C00HHA0000000000` | `C00HHA` suivi de 10 chiffres : numéro Evri UK présent notamment dans certains liens de suivi `evri.com`. |
-| `1000000000000007` | 16 chiffres avec clé de contrôle GS1 : utilisé par Evri UK mais aussi par DHL eCommerce, Correos Express, [Postes Canada](carrier:canada-post) ou TNT. |
+| `4829173640582917` | 16 chiffres avec clé de contrôle GS1 : utilisé par Evri UK mais aussi par DHL eCommerce, Correos Express, [Postes Canada](carrier:canada-post) ou TNT. |
 | `12340000` | Numéro d'avis de passage britannique à 8 chiffres (*calling card*), utilisable uniquement sur evri.com. |
 
 Un `H` suivi de 15 chiffres (`H000000000000008`) correspond aussi au format de Hermes en Allemagne : fie-toi au transporteur annoncé par le vendeur. Sur le portail international [globaleco.app/track/](https://globaleco.app/track/), une fois le colis remis au partenaire chargé du dernier kilomètre, le champ `Carrier` nomme ce réseau et `Carrier Tracking` affiche son numéro local (par exemple lorsque [Paack](carrier:paack) assure la livraison).

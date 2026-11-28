@@ -48,6 +48,12 @@ const VARIANT_WORDS = String.raw`colou?r|farbe|couleur|kleur|colore|kolor|färg|
 /** "Colour: Black" or "Size 42", the item's own variant. */
 const VARIANT_LINE = new RegExp(String.raw`^-?\s*(?:${VARIANT_WORDS})\s*[:：]?\s+(.{1,${MOST_VARIANT_LENGTH}})$`, 'iu');
 
+/**
+ * A product's code under its label, with no colon: "STIL 1234X5678", "SKU AB-12345", "Art.-Nr. 123456". One word holding
+ * a digit after a label that names a code, never a size.
+ */
+const PRODUCT_CODE = /^(?:stil|style|sku|ref(?:erence)?\.?|r[eé]f[eé]rence|art(?:ikel)?\.?-?\s?nr\.?|artikelnummer|item\s+(?:no\.?|number)|model(?:l|o)?|mod\.|ean|upc|mpn|codice|c[oó]digo)\s*[:#]?\s*(?=[\p{L}\p{N}.\/-]*\d)[\p{L}\p{N}][\p{L}\p{N}.\/-]{3,24}$/iu;
+
 const PRICE = /(?:[€$£¥₹]|\b(?:eur|usd|gbp|chf|sek|nok|dkk|pln|czk|huf|ron|kr|zł|kč|руб)\b)\s?\d|\d(?:[.,]\d{2})?\s?(?:[€$£¥₹]|\b(?:eur|usd|gbp|chf|sek|nok|dkk|pln|czk|huf|ron|kr|zł|kč|руб)\b)/iu;
 /** "Price: 12,99 €", "Art.-Nr.: 123": a label of a word or two and its value, read as no item. */
 const LABEL_AND_VALUE = /^\p{L}[\p{L}.\-/]{0,14}(?:\s\p{L}[\p{L}.\-/]{0,14})?\s?[:：]\s*\S/u;
@@ -112,6 +118,7 @@ function itemAbove(lines: readonly string[], index: number, bareQuantity: boolea
     }
     blank = 0;
     if (LABELLED_QUANTITY.test(line) || BARE_QUANTITY.test(line)) return null;
+    if (PRODUCT_CODE.test(line)) continue;
     const variant = VARIANT_LINE.exec(line);
     if (variant) {
       const value = clean(variant[1]!, MOST_VARIANT_LENGTH, excluded, true);

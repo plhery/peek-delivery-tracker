@@ -23,12 +23,21 @@ describe('emailNoteOf', () => {
     ['German, bold and upper case', ['*Wollsocken Beispiel Wald*', '*Grün*', '*40CM X 20CM*', '*ART.-NR.: 1234X5678*', '*ANZAHL: 2*', '*12,99 €*']],
     ['Dutch, quoted', ['> Wollen sokken Voorbeeld', '>', '> Aantal: 2', '>']],
     ['Italian', ['Calzini di lana Esempio', 'Prezzo: 12,99 €', 'Quantità: 2']],
+    ['German, a style code with no colon', ['*Wollsocken Beispiel Wald*', '*Grün*', '*40W x 32L*', '*STIL 1234X5678*', '*ANZAHL 2*', '*12,99 €*']],
+    ['English, a style code under "Style"', ['Example wool socks', 'Style AB-12345', 'Qty: 2']],
   ])('reads a labelled quantity under its item in %s', (_language, rows) => {
     const note = emailNoteOf('', lines('Your order', '', '', ...rows));
     expect(note?.items).toHaveLength(1);
     expect(note?.items[0]?.quantity).toBe(2);
     expect(note?.items[0]?.name).toMatch(/socks|chaussettes|wollsocken|sokken|calzini/i);
     expect(note?.items[0]?.name).not.toMatch(/€|EUR|\d{4}/);
+  });
+
+  it('takes a style the email labels in words, never a product code', () => {
+    expect(emailNoteOf('', lines('Example wool socks', 'Style: Slim fit', 'Qty: 1'))?.items)
+      .toEqual([{ name: 'Example wool socks', variant: 'Slim fit', quantity: 1 }]);
+    expect(emailNoteOf('', lines('Example wool socks', 'SKU 1234-5678', 'Size 42', 'Qty: 1'))?.items)
+      .toEqual([{ name: 'Example wool socks', variant: '42', quantity: 1 }]);
   });
 
   it('takes the size and colour the email labels, digits alone too', () => {

@@ -3,7 +3,7 @@ title: Poste Italiane 物流查询：单号、状态与取件指南
 description: 查询 Poste Italiane（意大利邮政）包裹：单号位置与格式、意大利语状态说明、派送未成功处理、Punto Poste 取件点、理赔与海外客服电话。
 slug: poste-italiane-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 Poste Italiane（意大利邮政）总部位于罗马，是意大利的官方邮政机构，负责派送来自意大利本地商店及海外的包裹。你可以在 poste.it 上通过“Cerca Spedizioni”、在 Poste Italiane 官方应用中查询，或直接将单号粘贴到上方输入框中查询。单号印在寄件人收据上；若是网购订单，通常由商家提供。
@@ -116,7 +116,7 @@ Cerca Spedizioni 中的最新一行记录会告诉你状态：`In consegna` 表�
 - [Poste Italiane: Chiamaci](https://www.poste.it/assistenza/chiamaci/) – 客服电话、服务时间与在线助手
 - [Poste Italiane: Contact us](https://www.poste.it/assistenza/scrivici-en) – 客服邮箱与英文联系表单
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – 防范诈骗短信提醒
-- [Poste Italiane: Poste Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – 派送时效说明
+- [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – 派送时效说明
 - [Poste Italiane: Carta dei servizi postali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono 时效、破损处理、理赔与周六派送规则
 - [Poste Italiane: Carta dei servizi postali universali](https://www.media.poste.it/c919f7cf-8236-428e-82fc-f8b2be8428b8/web/carta-servizi-universali) – Poste Delivery Standard 申诉期限
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起货值 150 欧元及以下按类征收 3 欧元临时关税，自 2026 年 11 月 1 日起按类征收 2 欧元欧盟处理费

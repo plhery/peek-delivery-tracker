@@ -3,7 +3,7 @@ title: Poste Italiane tracking: codici 1UW e 3UW, stati e giacenza
 description: Tracking Poste Italiane: codici 1UW e 3UW, ex Pacco Celere 3 (Poste Delivery Express), «disponibile per il ritiro», verifica ritiro e numero verde 803 160.
 slug: poste-italiane-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Poste Italiane è il corriere dei codici 1UW e 3UW, dell'ex Pacco Celere 3 (oggi Poste Delivery Express), delle raccomandate e dei pacchi dall'estero. Cerca il codice spedizione in «Cerca Spedizioni» su poste.it (ex Dove Quando), nell'App Poste Italiane o nel box qui sopra. Il codice è sulla ricevuta o nell'e-mail del venditore; numero verde 803 160 (+39 06 4526 3160 da cellulare).
@@ -141,7 +141,7 @@ Indicativamente 4 giorni lavorativi per Crono, 1-2 per Crono Express e 1-4 oltre
 - [Poste Italiane: Raccomandata](https://www.poste.it/posta-raccomandata/raccomandata) – numero sull'avviso
 - [Poste Italiane: Ritiro Digitale](https://www.poste.it/ritiro-digitale) – ritiro online
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – SMS falsi, antiphishing
-- [Poste Italiane: Poste Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – tempi di consegna
+- [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – tempi di consegna
 - [Poste Italiane: Condizioni Poste Delivery Express](https://www.media.poste.it/d9e41964-551f-4f58-9887-6608322cdf87/web/poste-delivery-express-cgc) – «già paccocelere», stato dal giorno dopo
 - [Poste Italiane: Condizioni Poste Delivery Standard](https://www.media.poste.it/e12354a8-ea52-44ce-a996-e83c184000ca/web/poste-delivery-standard-cgc) – «già pacco ordinario», stato dal giorno dopo
 - [AGCOM: Determina 41/19/DSP](https://www.agcom.it/sites/default/files/migration/determina/Determina%2041-DSP-19.pdf) – Paccocelere 1 e 3, corriere espresso

@@ -3,7 +3,7 @@ title: Suivi colis Royal Mail : numéro, statuts, douane et relais
 description: Suivi de colis Royal Mail en France, Belgique & Suisse : numéros GB, statuts en anglais, relais La Poste, bpost ou La Poste suisse, frais de douane 3 € / 2 €.
 slug: suivi-royal-mail
 published: 2026-11-17
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Royal Mail est l'opérateur postal national du Royaume-Uni (son outil *Track your item* sur `royalmail.com` suit aussi les colis Parcelforce Worldwide). Si tu attends un colis britannique en France, en Belgique ou en Suisse, saisis ton numéro sur `royalmail.com` ou colle-le dans le champ ci-dessus. Cette page traduit les statuts anglais et indique quelle poste locale prend le relais et quels frais de douane s'appliquent.
@@ -139,7 +139,7 @@ En France, Cybermalveillance.gouv.fr rappelle que La Poste ne demande jamais de 
 - [Commission européenne : Guidance on the temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – droit de 3 € par type de produit quel que soit le régime de TVA, déclaration H1 pour origine préférentielle hors IOSS, frais européens non remboursables de 2 € par type de produit
 - [Commission européenne : EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_fr) – réforme douanière de l'UE et suppression de la franchise sous 150 € depuis le 1er juillet 2026
 - [Your Europe : Expédition et livraison](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm) – délai légal de livraison de 30 jours et calcul du droit de 3 € par type de produit
-- [Douane française : Droit de douane forfaitaire de 3 euros et frais de traitement européens](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – droit de 3 € depuis le 1er juillet 2026 et frais de traitement de 2 € par type de produit depuis le 1er novembre 2026
+- [Douane française : Droit de douane forfaitaire de 3 euros et frais de traitement européens](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – droit de 3 € depuis le 1er juillet 2026 et frais de traitement de 2 € par type de produit depuis le 1er novembre 2026
 - [Douane française : Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – TVA dès le premier euro en métropole, règles DOM, Brexit et honoraires des transporteurs
 - [La Poste Groupe : Services-Courrier-Colis](https://www.lapostegroupe.com/fr/services-courrier-colis) – distribution 6 jours sur 7 du courrier et des colis en France
 - [Cybermalveillance.gouv.fr : L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – absence de demande de paiement par SMS ou e-mail chez La Poste, signalement au 33700, Signal Spam et phishing@laposte.fr

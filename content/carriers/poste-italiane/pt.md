@@ -3,7 +3,7 @@ title: Poste Italiane rastreio: códigos 1UW e 3UW e estados
 description: Rastreio Poste Italiane em Portugal (Cerca Spedizioni / Crono / SDA): códigos 1UW, 3UW, 8UW, 5P e IT, estados em italiano, entrega CTT e +39 06 4526 3160.
 slug: poste-italiane-rastreio
 published: 2026-11-17
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 A Poste Italiane é o operador postal público de Itália e entrega também compras em lojas italianas, Vinted ou eBay através das redes Crono e SDA. Segue a encomenda pelo *codice spedizione* (`1UW`, `3UW`, `8UW`, `5P`, `RA` ou código postal `…IT`) em «Cerca Spedizioni» em poste.it, na app Poste Italiane ou na caixa acima — nos envios `…IT` de Itália para Portugal, o operador português (como os CTT) assume a entrega após o centro internacional italiano.
@@ -125,9 +125,9 @@ Liga `+39 06 4526 3160` (segunda a sábado, 8h00–20h00 hora italiana, exceto f
 - [Poste Italiane: Raccomandata](https://www.poste.it/posta-raccomandata/raccomandata) – número no aviso
 - [Poste Italiane: Ritiro Digitale](https://www.poste.it/ritiro-digitale) – levantamento digital
 - [Poste Italiane: Difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – spoofing SMS
-- [Poste Italiane: Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – 1 a 4 dias úteis
-- [Poste Italiane: International Express](https://www.poste.it/prodotti/poste-delivery-international-express.html) – prazos e exceções
-- [Poste Italiane: International Standard](https://www.poste.it/prodotti/poste-delivery-international-standard.html) – prazos
+- [Poste Italiane: Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – 1 a 4 dias úteis
+- [Poste Italiane: International Express](https://www.poste.it/pacchi/poste-delivery-international-express/) – prazos e exceções
+- [Poste Italiane: International Standard](https://www.poste.it/pacchi/poste-delivery-international-standard/) – prazos
 - [Poste Italiane: CGC Express](https://www.media.poste.it/d9e41964-551f-4f58-9887-6608322cdf87/web/poste-delivery-express-cgc) – antigo Paccocelere
 - [Poste Italiane: CGC Standard](https://www.media.poste.it/e12354a8-ea52-44ce-a996-e83c184000ca/web/poste-delivery-standard-cgc) – antigo pacco ordinario
 - [Poste Italiane: Carta non universali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, prazos, sábado

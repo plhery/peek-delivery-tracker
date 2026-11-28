@@ -3,7 +3,7 @@ title: Poste Italiane tracking: numbers, statuses and pickup
 description: Track a Poste Italiane parcel in English: tracking code formats, Italian status translations, missed delivery and Punto Poste pickup, customs fees and phone.
 slug: poste-italiane-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Poste Italiane is Italy's national post, headquartered in Rome, delivering domestic parcels from Italian shops as well as international shipments arriving in Italy. Paste your tracking code ("codice spedizione") in the box above, enter it in "Cerca Spedizioni" on poste.it or check it in the Poste Italiane app — the code appears on the sender's receipt or in the shop's shipping email.
@@ -120,7 +120,7 @@ From abroad or a mobile phone, call +39 06 4526 3160 (Monday to Saturday, 8am to
 - [Poste Italiane: Chiamaci](https://www.poste.it/assistenza/chiamaci/) – phone numbers, hours, chat
 - [Poste Italiane: Contact us](https://www.poste.it/assistenza/scrivici-en) – email, form
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – fake SMS
-- [Poste Italiane: Poste Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – delivery time
+- [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – delivery time
 - [Poste Italiane: Carta dei servizi postali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, damage, claims, Saturday
 - [Poste Italiane: Carta dei servizi postali universali](https://www.media.poste.it/c919f7cf-8236-428e-82fc-f8b2be8428b8/web/carta-servizi-universali) – Standard complaint window
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – temporary €3 duty per kind of product from 1 July 2026, up to €150; €2 handling fee per kind of product from 1 November 2026

@@ -3,7 +3,7 @@ title: Suivi Poste Italiane : codes 1UW et 3UW, statuts et délais
 description: Suivi colis Poste Italiane (Cerca Spedizioni / SDA / Crono) : codes 1UW, 3UW, 8UW, 5P et IT, traduction des statuts italiens, délais et +39 06 4526 3160.
 slug: suivi-poste-italiane
 published: 2026-11-17
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Poste Italiane est l'opérateur postal italien qui achemine aussi les commandes e-commerce (boutiques italiennes, Vinted, eBay) via ses réseaux Crono et SDA. Suis ton colis avec son *codice spedizione* (`1UW`, `3UW`, `8UW`, `5P`, `RA` ou code international en `…IT`) dans « Cerca Spedizioni » sur poste.it, dans l'app Poste Italiane ou ci-dessus — vers la France, la Belgique ou la Suisse, un code postal `…IT` bascule ensuite vers ta poste nationale après le centre d'échange italien.
@@ -125,9 +125,9 @@ Appelle le `+39 06 4526 3160` (lundi–samedi 8 h–20 h, hors fériés italiens
 - [Poste Italiane : Raccomandata](https://www.poste.it/posta-raccomandata/raccomandata) – numéro sur l'avis
 - [Poste Italiane : Ritiro Digitale](https://www.poste.it/ritiro-digitale) – retrait numérique
 - [Poste Italiane : Difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – spoofing SMS
-- [Poste Italiane : Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – 1 à 4 jours ouvrés
-- [Poste Italiane : International Express](https://www.poste.it/prodotti/poste-delivery-international-express.html) – délais et exceptions
-- [Poste Italiane : International Standard](https://www.poste.it/prodotti/poste-delivery-international-standard.html) – délais
+- [Poste Italiane : Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – 1 à 4 jours ouvrés
+- [Poste Italiane : International Express](https://www.poste.it/pacchi/poste-delivery-international-express/) – délais et exceptions
+- [Poste Italiane : International Standard](https://www.poste.it/pacchi/poste-delivery-international-standard/) – délais
 - [Poste Italiane : CGC Express](https://www.media.poste.it/d9e41964-551f-4f58-9887-6608322cdf87/web/poste-delivery-express-cgc) – ex-Paccocelere
 - [Poste Italiane : CGC Standard](https://www.media.poste.it/e12354a8-ea52-44ce-a996-e83c184000ca/web/poste-delivery-standard-cgc) – ex-pacco ordinario
 - [Poste Italiane : Carta non universali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, délais, samedi

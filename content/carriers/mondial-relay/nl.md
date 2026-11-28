@@ -3,7 +3,7 @@ title: Mondial Relay-pakket volgen: Afhaalpunt, status, klachten
 description: Volg uw Mondial Relay-pakket in Nederland of België: wat de statussen betekenen, hoelang het Afhaalpunt het bewaart, wie klaagt en hoe u Mondial Relay bereikt.
 slug: mondial-relay-pakket-volgen
 published: 2026-10-25
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 Mondial Relay is een Franse pakketdienst die pakketten aflevert in Afhaalpunten (winkels in uw buurt), in Pakketautomaten en soms aan huis. U volgt uw pakket op [mondialrelay.nl](https://www.mondialrelay.nl/mijn-mondial-relay-pakket-volgen/) of, in België, op [mondialrelay.be](https://www.mondialrelay.be/nl-be/mijn-mondial-relay-pakje-opvolgen/) met het pakketnummer en de postcode van het afleveradres, of u plakt het nummer in het veld hierboven. Ligt uw pakket klaar, dan krijgt u een e-mail of sms van Mondial Relay.
@@ -152,7 +152,7 @@ Ja, het is een echt bedrijf: MONDIAL RELAY S.A.S.U., met hoofdkantoor in Villene
 - [Mondial Relay: Wettelijke vermeldingen](https://www.mondialrelay.nl/wettelijke-vermeldingen/) – bedrijf, Vianen
 - [Mondial Relay België: Wettelijke vermeldingen](https://www.mondialrelay.be/nl-be/wettelijke-vermeldingen/) – Tubize
 - [InPost: Mondial Relay Nederland maakt plaats voor InPost](https://inpost.nl/) – InPost Group, overgang naar InPost
-- [BIPT: Klachten](https://www.bipt.be/consumenten/vragen-and-klachten/klachten) – Ombudsdienst voor de postsector
+- [BIPT: Klachten](https://www.bipt.be/gebruikers/vragen-and-klachten/klachten) – Ombudsdienst voor de postsector
 - [Douane: Extra kosten bij online bestellingen](https://www.douane.nl/onderwerpen/online-shoppen-en-pakketpost/shoppen-bij-een-buitenlandse-webwinkel/extra-kosten-bij-bestellen/) – € 3, € 2, btw
 - [Douane: Waar is mijn pakket?](https://www.douane.nl/onderwerpen/online-shoppen-en-pakketpost/waar-is-mijn-pakket/) – vervoerder
 - [FOD Financiën: Waar blijft uw pakje?](https://fin.belgium.be/nl/particulieren/internationaal/online-aankopen-buitenland/problemen-pakje/waar-blijft-uw-pakje) – koerierdienst

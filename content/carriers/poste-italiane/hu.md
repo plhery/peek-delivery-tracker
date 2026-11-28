@@ -3,7 +3,7 @@ title: Poste Italiane csomagkövetés: számok, állapotok, átvétel
 description: Kövesse Poste Italiane csomagját: küldeménykódok, olasz állapotok fordítása, sikertelen kézbesítés, Punto Poste, vámkezelés és telefonszám.
 slug: poste-italiane-csomagkovetes
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 A Poste Italiane Olaszország nemzeti postája, római központtal, amely olasz webáruházak belföldi csomagjait és Olaszországba érkező nemzetközi küldeményeket kézbesít. Illessze be a küldeménykódot („codice spedizione”) a fenti mezőbe, adja meg a poste.it „Cerca Spedizioni” felületén vagy ellenőrizze a Poste Italiane alkalmazásban — a kód a feladó bizonylatán vagy a bolt szállítási e-mailjében szerepel.
@@ -120,7 +120,7 @@ Külföldről vagy mobiltelefonról hívja a +39 06 4526 3160 számot (hétfőt�
 - [Poste Italiane: Chiamaci](https://www.poste.it/assistenza/chiamaci/) – telefonszámok, nyitvatartás, chat
 - [Poste Italiane: Contact us](https://www.poste.it/assistenza/scrivici-en) – e-mail, űrlap
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – hamis SMS-ek
-- [Poste Italiane: Poste Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – kézbesítési idő
+- [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – kézbesítési idő
 - [Poste Italiane: Carta dei servizi postali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, kár, reklamáció, szombat
 - [Poste Italiane: Carta dei servizi postali universali](https://www.media.poste.it/c919f7cf-8236-428e-82fc-f8b2be8428b8/web/carta-servizi-universali) – Standard panaszhatáridő
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 2026. július 1-jétől ideiglenes €3 vám termékkategóriánként €150-ig; 2026. november 1-jétől €2 kezelési díj termékkategóriánként

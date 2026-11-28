@@ -3,7 +3,7 @@ title: Poste Italiane pakket volgen: nummers, statussen en afhaal
 description: Volg een Poste Italiane pakket: verzendcodes, Italiaanse statussen vertaald, gemiste bezorging, Punto Poste, inklaring en telefoonnummer.
 slug: poste-italiane-pakket-volgen
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Poste Italiane is de Italiaanse nationale post, gevestigd in Rome, die binnenlandse pakketten van Italiaanse webwinkels bezorgt en internationale zendingen afhandelt die in Italië aankomen. Plak je verzendcode ("codice spedizione") in het zoekvak hierboven, vul hem in bij "Cerca Spedizioni" op poste.it of bekijk hem in de Poste Italiane-app: de code staat op het afgiftebewijs van de afzender of in de verzendbevestiging van de winkel.
@@ -120,7 +120,7 @@ Bel vanuit het buitenland of mobiel naar +39 06 4526 3160 (maandag tot en met za
 - [Poste Italiane: Chiamaci](https://www.poste.it/assistenza/chiamaci/) – telefoonnummers, openingstijden, chat
 - [Poste Italiane: Contact us](https://www.poste.it/assistenza/scrivici-en) – e-mail, formulier
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – valse sms'jes
-- [Poste Italiane: Poste Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – levertijd
+- [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – levertijd
 - [Poste Italiane: Carta dei servizi postali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, schade, klachten, zaterdag
 - [Poste Italiane: Carta dei servizi postali universali](https://www.media.poste.it/c919f7cf-8236-428e-82fc-f8b2be8428b8/web/carta-servizi-universali) – klachttermijn Standard
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – tijdelijk invoerrecht van €3 per productsoort sinds 1 juli 2026 tot €150; €2 afhandelingsvergoeding per productsoort sinds 1 november 2026

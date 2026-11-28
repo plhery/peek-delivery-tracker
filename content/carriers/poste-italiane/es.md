@@ -3,7 +3,7 @@ title: Seguimiento Poste Italiane: códigos 1UW y 3UW y estados
 description: Rastrear un paquete de Poste Italiane en España: cómo es el código de envío (1UW, 3UW, 8UW, 5P), qué significan los estados italianos, plazos y contacto.
 slug: seguimiento-poste-italiane
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 Poste Italiane es el operador postal público de Italia y reparte también, mediante sus redes Crono y SDA, compras en tiendas online italianas, Vinted o eBay. Puedes seguir tu envío en «Cerca Spedizioni» dentro de poste.it (antiguo Dove Quando), en la app Poste Italiane o pegando el código arriba. En envíos de Italia a España, poste.it muestra los pasos hasta el centro de cambio internacional; en códigos postales terminados en `IT`, el reparto pasa después al operador español.
@@ -121,9 +121,9 @@ Al `+39 06 4526 3160` de lunes a sábado de 8:00 a 20:00 (salvo festivos italian
 - [Poste Italiane: Raccomandata](https://www.poste.it/posta-raccomandata/raccomandata) – código en el aviso
 - [Poste Italiane: Ritiro Digitale](https://www.poste.it/ritiro-digitale) – recogida digital
 - [Poste Italiane: Difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – spoofing SMS
-- [Poste Italiane: Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – 1 a 4 días laborables
-- [Poste Italiane: International Express](https://www.poste.it/prodotti/poste-delivery-international-express.html) – plazos y excepciones
-- [Poste Italiane: International Standard](https://www.poste.it/prodotti/poste-delivery-international-standard.html) – plazos
+- [Poste Italiane: Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – 1 a 4 días laborables
+- [Poste Italiane: International Express](https://www.poste.it/pacchi/poste-delivery-international-express/) – plazos y excepciones
+- [Poste Italiane: International Standard](https://www.poste.it/pacchi/poste-delivery-international-standard/) – plazos
 - [Poste Italiane: CGC Express](https://www.media.poste.it/d9e41964-551f-4f58-9887-6608322cdf87/web/poste-delivery-express-cgc) – antiguo Paccocelere
 - [Poste Italiane: CGC Standard](https://www.media.poste.it/e12354a8-ea52-44ce-a996-e83c184000ca/web/poste-delivery-standard-cgc) – antiguo pacco ordinario
 - [Poste Italiane: Carta non universali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, plazos, sábado

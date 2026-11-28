@@ -3,7 +3,7 @@ title: Rastreamento Poste Italiane: códigos, status e retirada
 description: Rastreie encomendas da Poste Italiane: onde achar o código, status em italiano, entregas não realizadas, Punto Poste, reclamações e contato.
 slug: rastreamento-poste-italiane
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-28
 ---
 
 A Poste Italiane é o serviço postal italiano, com sede em Roma, responsável por entregar encomendas de lojas da Itália e do exterior. Você pode rastrear um pacote em "Cerca Spedizioni" no site poste.it, pelo aplicativo da Poste Italiane ou colando o código na caixa acima. O código fica no comprovante do remetente; em compras online, a própria loja envia o número para você.
@@ -116,7 +116,7 @@ Sim: os armários Punto Poste, escolhidos no checkout da loja e abertos com o c�
 - [Poste Italiane: Chiamaci](https://www.poste.it/assistenza/chiamaci/) – telefones, horários e chat
 - [Poste Italiane: Contact us](https://www.poste.it/assistenza/scrivici-en) – e-mail e formulário de contato
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – alerta sobre SMS falsos
-- [Poste Italiane: Poste Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – prazo de entrega
+- [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – prazo de entrega
 - [Poste Italiane: Carta dei servizi postali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, avarias, reclamações e entregas aos sábados
 - [Poste Italiane: Carta dei servizi postali universali](https://www.media.poste.it/c919f7cf-8236-428e-82fc-f8b2be8428b8/web/carta-servizi-universali) – prazo de reclamação do Poste Delivery Standard
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – tarifa fixa temporária de € 3 por categoria de produto até € 150 desde 1º de julho de 2026; taxa de manuseio de € 2 por categoria de produto desde 1º de novembro de 2026

@@ -3,7 +3,7 @@ title: Poste Italiane śledzenie: kody 1UW i 3UW oraz statusy
 description: Śledzenie przesyłki Poste Italiane z Włoch do Polski: jak wygląda numer (1UW, 3UW, 8UW, 5P), co znaczą włoskie statusy, odbiór w Punto Poste i kontakt.
 slug: poste-italiane-sledzenie
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 Poste Italiane to włoski operator pocztowy, który przez sieci Crono i SDA doręcza też zamówienia z włoskich sklepów internetowych, z Vinted czy eBaya. Przesyłkę sprawdzisz w „Cerca Spedizioni” na poste.it (dawniej Dove Quando), w aplikacji Poste Italiane albo wklejając kod powyżej. W drodze z Włoch do Polski poste.it pokazuje etapy do międzynarodowego centrum wymiany; przy numerach pocztowych z końcówką `IT` dalszą obsługę przejmuje operator w Polsce.
@@ -121,9 +121,9 @@ Pod `+39 06 4526 3160`, od poniedziałku do soboty w godz. 8:00–20:00 (poza w�
 - [Poste Italiane: Raccomandata](https://www.poste.it/posta-raccomandata/raccomandata) – numer na awizo
 - [Poste Italiane: Ritiro Digitale](https://www.poste.it/ritiro-digitale) – odbiór cyfrowy
 - [Poste Italiane: Difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – spoofing SMS
-- [Poste Italiane: Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – 1–4 dni robocze
-- [Poste Italiane: International Express](https://www.poste.it/prodotti/poste-delivery-international-express.html) – terminy i wyjątki
-- [Poste Italiane: International Standard](https://www.poste.it/prodotti/poste-delivery-international-standard.html) – terminy
+- [Poste Italiane: Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – 1–4 dni robocze
+- [Poste Italiane: International Express](https://www.poste.it/pacchi/poste-delivery-international-express/) – terminy i wyjątki
+- [Poste Italiane: International Standard](https://www.poste.it/pacchi/poste-delivery-international-standard/) – terminy
 - [Poste Italiane: CGC Express](https://www.media.poste.it/d9e41964-551f-4f58-9887-6608322cdf87/web/poste-delivery-express-cgc) – dawne Paccocelere
 - [Poste Italiane: CGC Standard](https://www.media.poste.it/e12354a8-ea52-44ce-a996-e83c184000ca/web/poste-delivery-standard-cgc) – dawne pacco ordinario
 - [Poste Italiane: Carta non universali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, terminy, sobota

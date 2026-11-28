@@ -3,7 +3,7 @@ title: Poste Italiane Sendungsverfolgung: 1UW, 3UW, Status
 description: Poste Italiane Paket verfolgen: wie Sendungsnummern (auch 1UW, 3UW, 8UW und 5P) aussehen, was die italienischen Status bedeuten, Abholung und Kontakt.
 slug: poste-italiane-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 Poste Italiane ist die staatliche Post Italiens und stellt über ihre Netze Crono und SDA auch Bestellungen aus italienischen Onlineshops, von Vinted oder eBay zu. Deine Sendung verfolgst du unter „Cerca Spedizioni“ auf poste.it (früher Dove Quando), in der App Poste Italiane oder direkt hier, indem du den Code oben einfügst. Bei Paketen aus Italien nach Deutschland, Österreich oder in die Schweiz zeigt poste.it den Weg bis zum internationalen Austauschzentrum; bei Postnummern auf `IT` übernimmt danach die Landespost.
@@ -121,9 +121,9 @@ Unter `+39 06 4526 3160` (Mo–Sa 8:00–20:00 Uhr, außer italienischen Feierta
 - [Poste Italiane: Raccomandata](https://www.poste.it/posta-raccomandata/raccomandata) – Nummer auf der Karte
 - [Poste Italiane: Ritiro Digitale](https://www.poste.it/ritiro-digitale) – digitale Abholung
 - [Poste Italiane: Difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – SMS-Spoofing
-- [Poste Italiane: Poste Delivery Express](https://www.poste.it/prodotti/poste-delivery-express.html) – 1–4 Werktage
-- [Poste Italiane: International Express](https://www.poste.it/prodotti/poste-delivery-international-express.html) – Laufzeiten und Ausnahmen
-- [Poste Italiane: International Standard](https://www.poste.it/prodotti/poste-delivery-international-standard.html) – Laufzeiten
+- [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – 1–4 Werktage
+- [Poste Italiane: International Express](https://www.poste.it/pacchi/poste-delivery-international-express/) – Laufzeiten und Ausnahmen
+- [Poste Italiane: International Standard](https://www.poste.it/pacchi/poste-delivery-international-standard/) – Laufzeiten
 - [Poste Italiane: CGC Express](https://www.media.poste.it/d9e41964-551f-4f58-9887-6608322cdf87/web/poste-delivery-express-cgc) – Paccocelere
 - [Poste Italiane: CGC Standard](https://www.media.poste.it/e12354a8-ea52-44ce-a996-e83c184000ca/web/poste-delivery-standard-cgc) – pacco ordinario
 - [Poste Italiane: Carta servizi non universali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono, Fristen, Samstag

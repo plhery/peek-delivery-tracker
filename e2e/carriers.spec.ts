@@ -81,8 +81,9 @@ test('the carriers’ own page lists every carrier’s page of its language, and
 
 test('a carrier’s page shows its title, the tracker and whose it is not, and names only the languages it is written in', async ({ page, request }) => {
   const pages = await sitemap(request);
-  // A carrier written in some languages and not in others.
-  const carrier = CARRIER_LINKS.en.find(({ id }) => LISTED.some((language) => !CARRIER_LINKS[language].some((link) => link.id === id)))!;
+  // A carrier written in some of the site's languages and not in others, and in no language with pages alone.
+  const carrier = CARRIER_LINKS.en.find(({ id }) => LISTED.some((language) => !CARRIER_LINKS[language].some((link) => link.id === id))
+    && !Object.entries(CARRIER_LINKS).some(([language, links]) => isPageOnlyLanguage(language) && links.some((link) => link.id === id)))!;
   const english = pages.find(({ url }) => pathOf(url) === `/carriers/${carrier.slug}`)!;
   const written = LANGUAGES.filter((language) => hrefLanguage(language) in english.languages);
   expect(written.length).toBeLessThan(LISTED.length);

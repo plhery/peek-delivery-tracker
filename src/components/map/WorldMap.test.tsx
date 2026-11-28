@@ -3,7 +3,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { countryPlace, buildRoute, distanceKm, formatKm, type Place, type Route, type Scan } from './route';
 import { PIP_FRAME, outlineDistance, pipExtents, pipOutlines, type PipMood, type PipSide } from './Pip';
-import { circleOf, targetCamera, WorldMap, type PipPlacing } from './WorldMap';
+import * as errorReports from '../../lib/errorReports';
+import { canvasRatio, circleOf, targetCamera, WorldMap, type PipPlacing } from './WorldMap';
 
 const city = (name: string, country: string, longitude: number, latitude: number): Place => ({
   id: name, name, country, coordinate: [longitude, latitude], precision: 'city',
@@ -779,6 +780,43 @@ describe('WorldMap', () => {
       await waitFor(() => expect(container.querySelector('[data-pip]')).toBeNull());
       await waitFor(() => expect(container.querySelector('[data-pip]')).not.toBeNull());
     });
+  });
+
+  it('gives a map too big for a canvas fewer pixels, and one thinner than a pixel one, instead of failing', async () => {
+    expect(canvasRatio({ width: 400, height: 300 }, 2)).toBe(2);
+    expect(canvasRatio({ width: 400, height: 300 }, 4)).toBe(2.5);
+    expect(canvasRatio({ width: 400, height: 300 }, 0)).toBe(1);
+    vi.stubGlobal('devicePixelRatio', 2.5);
+    const route = buildRoute([scan(kyoto), scan(zurich)]);
+    for (const size of [{ width: 2400, height: 14_000 }, { width: 40_000, height: 300 }, { width: .1, height: 300 }]) {
+      frame = size;
+      calls = [];
+      const { container, unmount } = render(<WorldMap route={route} mode="journey" time={time} />);
+      await waitFor(() => expect(calls).toContain('setTransform'));
+      const canvas = container.querySelector('canvas')!;
+      expect(canvas.width).toBeGreaterThanOrEqual(1);
+      expect(canvas.height).toBeGreaterThanOrEqual(1);
+      expect(Math.max(canvas.width, canvas.height)).toBeLessThanOrEqual(32_767);
+      expect(canvas.width * canvas.height).toBeLessThanOrEqual(16_777_216);
+      unmount();
+    }
+  });
+
+  it('leaves out a map that fails, telling Sentry, and keeps the page around it', async () => {
+    const reported = vi.spyOn(errorReports, 'reportCaughtError').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const failing = new Proxy({}, {
+      get: (_, key) => key === 'setTransform'
+        ? () => { throw new DOMException('CanvasRenderingContext2D.setTransform: Canvas exceeds max size.', 'InvalidStateError'); }
+        : (context as Record<string | symbol, unknown>)[key],
+    });
+    vi.mocked(HTMLCanvasElement.prototype.getContext).mockImplementation(() => failing as unknown as CanvasRenderingContext2D);
+    const route = buildRoute([scan(kyoto), scan(zurich)]);
+    render(<main><h1>Your parcel</h1><WorldMap route={route} mode="journey" time={time} /></main>);
+    await waitFor(() => expect(reported).toHaveBeenCalledOnce());
+    expect(reported.mock.calls[0][0]).toHaveProperty('name', 'InvalidStateError');
+    expect(screen.getByRole('heading', { name: 'Your parcel' })).toBeInTheDocument();
+    expect(screen.queryByRole('img')).toBeNull();
   });
 
   it('waits for a size before drawing', async () => {

@@ -2,13 +2,14 @@
 
 import { useI18n } from '../../i18n';
 import { geoCircle, geoDistance, geoGraticule, geoPath } from 'd3-geo';
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
+import { Component, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { easeInOut, interpolateCamera, projection, subsolarPoint, zoomCamera, type Camera } from './camera';
 import { detailRead, levelStrengths, loadDetail, noDetail, onDetailLoaded, paintDetail, spanKm, tilesInView, type DetailTile } from './detail';
 import { geography, useWorld, type Coordinate } from './geography';
 import { circleOf, dotRadius, layout, mapView, shownOf, targetCamera, type Insets, type Overlay, type PipPlacing, type PipSpot, type Rect, type Shape, type Size } from './layout';
 import { InkPip } from './Pip';
 import { formatKm, type DistanceUnit, type MapMode, type Route } from './route';
+import { reportCaughtError } from '../../lib/errorReports';
 import { springAt, springSettleTime, type Spring } from '../../lib/spring';
 import styles from './map.module.css';
 
@@ -23,7 +24,28 @@ const graticule = geoGraticule().step([30, 30])();
 const LABEL_FONT = '500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
 const NO_TILES: readonly DetailTile[] = [];
 
-export function WorldMap({
+/** The map. One that fails is left out, and said so to Sentry, rather than taking the page around it down. */
+export function WorldMap(props: Parameters<typeof MapView>[0]) {
+  return <MapBoundary><MapView {...props} /></MapBoundary>;
+}
+
+class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: Error) {
+    reportCaughtError(error);
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+function MapView({
   route, mode, shape = 'rect', insets = NO_INSETS, look = 'map', labels = 'all', sites = false, context = true, interactive = false, night = false,
   time, redrawKey = '', recenter = 0, onFreeChange, className = '', style, label, languageTag = 'en', live = true, peek = false, pip = null,
   framing, glide = false, quiet = false, detail = false, covered = null,
@@ -473,11 +495,22 @@ function readPalette(element: HTMLElement): Palette {
 
 const transparent = (color: string) => color === 'transparent' || /^rgba\(.*,\s*0\)$/.test(color) || color.endsWith('/ 0)');
 
+// Under what every browser draws on: 32,767 pixels on a side, and 16.7 million in all on iOS Safari. Firefox throws on a
+// canvas past either, and on one without a single pixel.
+const MAX_CANVAS_SIDE = 16_000;
+const MAX_CANVAS_AREA = 16_000_000;
+
+/** How many canvas pixels the map gives each of its own: the screen's, up to 2.5, fewer on a map too big for a canvas. */
+export function canvasRatio(size: Size, screen: number): number {
+  return Math.min(screen || 1, 2.5, MAX_CANVAS_SIDE / size.width, MAX_CANVAS_SIDE / size.height,
+    Math.sqrt(MAX_CANVAS_AREA / (size.width * size.height)));
+}
+
 function draw(canvas: HTMLCanvasElement, size: Size, camera: Camera, palette: Palette, route: Route, time: Date | null,
   circle: { x: number; y: number; radius: number } | null, tiles: readonly DetailTile[], tiled: boolean) {
-  const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
-  const width = Math.round(size.width * ratio);
-  const height = Math.round(size.height * ratio);
+  const ratio = canvasRatio(size, window.devicePixelRatio);
+  const width = Math.max(1, Math.round(size.width * ratio));
+  const height = Math.max(1, Math.round(size.height * ratio));
   if (canvas.width !== width) canvas.width = width;
   if (canvas.height !== height) canvas.height = height;
   const context = canvas.getContext('2d');

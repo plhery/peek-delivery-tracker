@@ -19802,6 +19802,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-tracking",
+      "title": "Отслеживание HYWL: номера TRK и отметки Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "zto",
       "catalog": "zto",
       "slug": "zto-express-otslezhivanie",
@@ -19904,6 +19912,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание FAN Courier International: AWB и статусы",
       "name": "FAN Courier International",
       "color": "#2daae1"
+    },
+    {
+      "id": "cj-packet",
+      "catalog": "cj-packet",
+      "slug": "cj-packet-tracking",
+      "title": "Отслеживание CJ Packet: номера CJP…YQ, передача и контакты",
+      "name": "CJ Packet",
+      "color": "#ff7700"
     },
     {
       "id": "dobropost",
@@ -22462,12 +22478,28 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-tracking",
+      "title": "JCEX-tracking: JCZ-nummers, statussen en wie bezorgt",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-tracking",
       "title": "China Post-tracking: nummer, statussen en wie bezorgt",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-tracking",
+      "title": "Techlink-tracking: ZHPHD-nummers, statussen en hulp",
+      "name": "Techlink",
+      "color": "#e73547"
     },
     {
       "id": "postnl",
@@ -22876,6 +22908,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#023053"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-tracking",
+      "title": "JD Logistics-sporing: JD-numre, statuser og kontakt",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-sporing",
@@ -23194,6 +23234,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun (MTSCN) csomagkövetés: AMTS szám és státuszok",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-tracking",
+      "title": "JRT nyomkövetés: JRT…MM számok, repülési adatok és DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "js-express",
@@ -23906,6 +23954,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "xinghe-freight",
+      "catalog": "xinghe-freight",
+      "slug": "xinghe-freight-tracking",
+      "title": "Xinghe Freight jälgimine: GZXH…YQ numbrid ja skaneeringud",
+      "name": "Xinghe Freight",
+      "color": "#0e3a6b"
     },
     {
       "id": "dk-logistics-ee",

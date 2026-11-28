@@ -2472,6 +2472,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shipter tracking — H3 Korean export numbers & statuses",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "jetspeed",
+      "catalog": "jetspeed",
+      "slug": "jetspeed-tracking",
+      "title": "JETSPEED tracking: JSD numbers, statuses and contact",
+      "name": "JETSPEED",
+      "color": "#ff6600"
+    },
+    {
+      "id": "takesend",
+      "catalog": "takesend",
+      "slug": "takesend-tracking",
+      "title": "Take Send tracking: TS numbers, statuses and handoffs",
+      "name": "Take Send",
+      "color": "#6638b6"
+    },
+    {
+      "id": "quick-fort",
+      "catalog": "quick-fort",
+      "slug": "quick-fort-tracking",
+      "title": "Quick Fort tracking: QFT numbers, statuses and contact",
+      "name": "Quick Fort",
+      "color": "#0a275f"
+    },
+    {
+      "id": "airmee",
+      "catalog": "airmee",
+      "slug": "airmee-tracking",
+      "title": "Airmee tracking: AM numbers, lockers, delivery and help",
+      "name": "Airmee",
+      "color": "#000000"
     }
   ],
   "de": [
@@ -22362,6 +22394,30 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shipter 物流查询：韩国 H3 出口单号与追踪状态说明",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "jetspeed",
+      "catalog": "jetspeed",
+      "slug": "jetspeed-jiesuda-wuliu-chaxun",
+      "title": "捷速达国际快运（JETSPEED）物流查询：JSD单号与状态",
+      "name": "JETSPEED",
+      "color": "#ff6600"
+    },
+    {
+      "id": "takesend",
+      "catalog": "takesend",
+      "slug": "takesend-taijia-wuliu-chaxun",
+      "title": "泰嘉物流（Take Send）单号查询：TS单号、状态与尾程派送",
+      "name": "Take Send",
+      "color": "#6638b6"
+    },
+    {
+      "id": "quick-fort",
+      "catalog": "quick-fort",
+      "slug": "quick-fort-sufeng-jieyun-wuliu-chaxun",
+      "title": "速丰捷运（Quick Fort）物流查询：QFT单号与中英法状态",
+      "name": "Quick Fort",
+      "color": "#0a275f"
     }
   ],
   "nl": [
@@ -22878,6 +22934,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Spåra paket från Xinghe Freight: GZXH…YQ-nummer och status",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "airmee",
+      "catalog": "airmee",
+      "slug": "airmee-sparning",
+      "title": "Airmee spårning: AM-nummer, paketskåp, tider och hjälp",
+      "name": "Airmee",
+      "color": "#000000"
     }
   ],
   "da": [

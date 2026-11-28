@@ -33,6 +33,7 @@ import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.OnTheWayRecord
+import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
 import com.plhery.peekdeliverytracker.core.PassportSeenRecord
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackMemory
@@ -386,6 +387,12 @@ interface DeliveriesSource {
     val passportSeen: PassportSeenRecord
 
     /**
+     * The passport's numbers as this device last showed them, beside [passportSeen] and with its scopes
+     * ([PassportNumbersRecord]), kept in the app's preferences and never sent: one that changed since moves once.
+     */
+    val passportNumbers: PassportNumbersRecord
+
+    /**
      * The guest's invitation to an account under their parcels, as this visit shows it ([AccountInvitationVisit]): one
      * for the process, over a record kept in the app's preferences and never sent.
      */
@@ -726,6 +733,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val onTheWay = OnTheWayRecord(container.defaults)
 
     override val passportSeen = PassportSeenRecord(container.defaults)
+
+    override val passportNumbers = PassportNumbersRecord(container.defaults)
 
     override val accountInvitation: AccountInvitationVisit get() = container.accountInvitation
 

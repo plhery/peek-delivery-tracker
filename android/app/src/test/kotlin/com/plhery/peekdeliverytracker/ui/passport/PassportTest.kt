@@ -307,11 +307,11 @@ class PassportTest {
     }
 
     /**
-     * A-AN15: a new count shows at once, as `.contentTransition(.numericText())` does outside an animated change, which
-     * is how the count always changes.
+     * A-AN15: a count that changes while the passport shows rolls in once, read as the new one at once, then rests
+     * ([PassportMotionTest] has the roll's frames).
      */
     @Test
-    fun aNewCountShowsAtOnce() {
+    fun aNewCountRollsInOnce() {
         show(PassportFixtures.delivered(11), reduceMotion = false)
         assertEquals("11 Delivered", label(PASSPORT_COVER))
         compose.mainClock.autoAdvance = false
@@ -324,7 +324,15 @@ class PassportTest {
             compose.waitForIdle()
         }
         assertEquals("12 Delivered", label(PASSPORT_COVER))
+        val old = coverDrawing()
+        compose.mainClock.advanceTimeBy(300)
+        compose.waitForIdle()
+        val rolling = coverDrawing()
+        assertFalse("The count rolls", rolling.sameAs(old))
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
         val next = coverDrawing()
+        assertFalse(next.sameAs(rolling))
         compose.mainClock.advanceTimeBy(1_000)
         assertTrue("The count is drawn as it rests", next.sameAs(coverDrawing()))
     }

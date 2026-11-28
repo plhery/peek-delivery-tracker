@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 
 /**
@@ -47,6 +48,73 @@ class PassportSeenRecord(private val defaults: UserDefaults) {
             is AuthenticationState.SignedIn -> state.user.id.toString()
             AuthenticationState.Demo -> "demo"
             else -> "guest"
+        }
+    }
+}
+
+/**
+ * The passport's numbers as this device last showed them, beside the seen list ([PassportSeenRecord]) and with its scopes,
+ * as the web's `peek-passport-numbers:<scope>` keeps them: a JSON object of each number's text by its name, kept in the
+ * app's preferences and never sent. The cover's count ([cover]) is shown as the passport opens with its parcels loaded,
+ * the Numbers page's ([page]) as that page is chosen. One that changed since it was last shown moves to its new value
+ * once; one shown for the first time, or unchanged, just stands there.
+ */
+class PassportNumbersRecord(private val defaults: UserDefaults) {
+    /** The numbers [scope] last showed, by name; null when nothing, or something unreadable, is kept. */
+    fun shown(scope: String): Map<String, String>? {
+        val text = defaults.string(forKey = key(scope)) ?: return null
+        return runCatching { ApiJson.decodeFromString(format, text) }.getOrNull()
+    }
+
+    /**
+     * The [values] that changed since [onScreen] (what shows already), else since [scope] last showed them, each with
+     * the value it had then. One shown for the first time, or unchanged, is not among them.
+     */
+    fun changed(scope: String, values: Map<String, String>, onScreen: Map<String, String>? = null): Map<String, String> {
+        val before = onScreen ?: shown(scope) ?: return emptyMap()
+        return values.mapNotNull { (name, value) -> before[name]?.takeIf { it != value }?.let { name to it } }.toMap()
+    }
+
+    /** [values] are what [scope] shows now: kept over what was kept of them, beside the other numbers. */
+    fun store(scope: String, values: Map<String, String>) {
+        val value = ApiJson.encodeToString(format, shown(scope).orEmpty() + values)
+        if (defaults.string(forKey = key(scope)) == value) return
+        defaults.set(value, forKey = key(scope))
+    }
+
+    companion object {
+        const val COVER = "cover"
+        const val DELIVERED = "delivered"
+        const val COUNTRIES = "countries"
+        const val AVERAGE = "average"
+        const val BEST = "best"
+        const val MONTH = "month"
+        const val CARRIERS = "carriers"
+
+        private val format = MapSerializer(String.serializer(), String.serializer())
+
+        private fun key(scope: String) = "peek-passport-numbers:$scope"
+
+        /** The cover's number: the parcels delivered. */
+        fun cover(book: PassportBook): Map<String, String> = mapOf(COVER to "${book.stats.deliveredCount}")
+
+        /**
+         * The Numbers page's: the parcels delivered and the countries reached, the average and fastest times in seconds,
+         * the busiest month with its parcels ("2026-11 4") and the carriers with the one used most ("3 dhl"), each empty
+         * while there is none.
+         */
+        fun page(book: PassportBook): Map<String, String> {
+            val stats = book.stats
+            val month = book.numbers.busiestMonth
+            val carrier = book.numbers.topCarrier
+            return mapOf(
+                DELIVERED to "${stats.deliveredCount}",
+                COUNTRIES to "${book.countries.size}",
+                AVERAGE to stats.averageDeliveryDuration?.toString().orEmpty(),
+                BEST to stats.fastestDelivery?.duration?.toString().orEmpty(),
+                MONTH to month?.let { "${it.month} ${it.count}" }.orEmpty(),
+                CARRIERS to carrier?.let { "${book.numbers.carrierCount} ${it.carrier}" }.orEmpty(),
+            )
         }
     }
 }

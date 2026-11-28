@@ -33,7 +33,7 @@ import org.junit.Test
 /**
  * The passport's rules as the web, the iPhone and Android replay them (shared/passport-cases.json): each case's parcels
  * as scans, and what its passport holds, compared field by field as the web's `passport.cases.test.ts` does, instants as
- * ISO-8601 with milliseconds. Then the seen list a device keeps, and the news it gives.
+ * ISO-8601 with milliseconds. Then the seen list a device keeps, and the news it gives, and the numbers it last showed.
  */
 class PassportCasesTests {
     private val cases: List<JsonObject> by lazy {
@@ -258,5 +258,70 @@ class PassportCasesTests {
         val after = PassportNews(book, record.seen("guest"))
         assertNull(after.catchUp)
         assertEquals(stamps, after.unseen.map { it.seenKey })
+    }
+
+    /**
+     * The numbers as last shown (`peek-passport-numbers:<scope>`): shown for the first time they stand and are kept; one
+     * that changed since gives the value it had, one unchanged stands, and once shown again after it moved, it stands.
+     * What shows already counts before what was kept; the cover's and the Numbers page's are kept together, and each
+     * scope keeps its own.
+     */
+    @Test
+    fun theNumbersLastShownMoveOnlyWhatChangedSince() {
+        val defaults = MemoryDefaults()
+        val record = PassportNumbersRecord(defaults)
+        val parcels = listOf(newsParcel("a", "dhl", "2026-09-03T12:00:00Z", "AT"), newsParcel("b", "ups", "2026-09-04T12:00:00Z", "AT"))
+        val first = PassportBook(parcels)
+        // The first showing: nothing kept, so nothing moves; the values are kept.
+        assertNull(record.shown("guest"))
+        assertEquals(emptyMap<String, String>(), record.changed("guest", PassportNumbersRecord.cover(first)))
+        record.store("guest", PassportNumbersRecord.cover(first))
+        assertEquals("""{"cover":"2"}""", defaults.string(forKey = "peek-passport-numbers:guest"))
+        // The Numbers page shown for the first time stands too, though the cover's count was kept; both are kept.
+        assertEquals(emptyMap<String, String>(), record.changed("guest", PassportNumbersRecord.page(first)))
+        record.store("guest", PassportNumbersRecord.page(first))
+        val shown = requireNotNull(record.shown("guest"))
+        assertEquals("2", shown["cover"])
+        assertEquals("2", shown["delivered"])
+        assertEquals("1", shown["countries"])
+        assertEquals("14400.0", shown["average"])
+        assertEquals("14400.0", shown["best"])
+        assertEquals("2026-09 2", shown["month"])
+        assertEquals("2 dhl", shown["carriers"])
+
+        // A third delivery, from Japan by a third carrier, as long on its way: the counts and rows changed, the times not.
+        val next = PassportBook(parcels + newsParcel("c", "fedex", "2026-09-05T12:00:00Z", "JP"))
+        assertEquals(mapOf("cover" to "2"), record.changed("guest", PassportNumbersRecord.cover(next)))
+        assertEquals(
+            mapOf("delivered" to "2", "countries" to "1", "month" to "2026-09 2", "carriers" to "2 dhl"),
+            record.changed("guest", PassportNumbersRecord.page(next)),
+        )
+        // Shown, they are kept: the next showing stands.
+        record.store("guest", PassportNumbersRecord.cover(next))
+        record.store("guest", PassportNumbersRecord.page(next))
+        assertEquals(emptyMap<String, String>(), record.changed("guest", PassportNumbersRecord.cover(next)))
+        assertEquals(emptyMap<String, String>(), record.changed("guest", PassportNumbersRecord.page(next)))
+        // What shows already is what a number moves from, before what was kept.
+        assertEquals(mapOf("cover" to "2"), record.changed("guest", PassportNumbersRecord.cover(next), onScreen = PassportNumbersRecord.cover(first)))
+
+        // Each scope keeps its own: the demo's first showing stands.
+        assertNull(record.shown("demo"))
+        assertEquals(emptyMap<String, String>(), record.changed("demo", PassportNumbersRecord.cover(first)))
+        record.store("demo", PassportNumbersRecord.cover(first))
+        assertEquals(mapOf("cover" to "2"), record.changed("demo", PassportNumbersRecord.cover(next)))
+        assertEquals("3", record.shown("guest")?.get("cover"))
+        // An unreadable record counts as none.
+        defaults.set("not json", forKey = "peek-passport-numbers:guest")
+        assertNull(record.shown("guest"))
+        assertEquals(emptyMap<String, String>(), record.changed("guest", PassportNumbersRecord.cover(first)))
+    }
+
+    /** With no delivery timed, no month of two parcels and no real carrier, the times and rows are kept empty. */
+    @Test
+    fun numbersWithNothingToShowAreKeptEmpty() {
+        assertEquals(
+            mapOf("delivered" to "0", "countries" to "0", "average" to "", "best" to "", "month" to "", "carriers" to ""),
+            PassportNumbersRecord.page(PassportBook(emptyList())),
+        )
     }
 }

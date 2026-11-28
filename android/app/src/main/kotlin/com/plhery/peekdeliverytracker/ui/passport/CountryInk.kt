@@ -32,6 +32,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -147,34 +148,41 @@ internal fun Canvas.inkStamp(
 
 /**
  * A new country's ink dropping in among those landing together ([drop] its place): 180 ms after its page shows, then
- * 120 ms more for each before it. The first two drop (scale 1.6, tilt −10° and 14 above, in place by [IMPACT], then
- * resting by 520 ms, the outline bleeding from 2.4 back to 1.7); further ones fade in over 200 ms. Its caption rises 80
- * ms after the impact and its New pill pops 200 ms after it. [time] is the ms since its own start; past [END] it rests.
- * Under Reduce Motion it is there.
+ * 120 ms more for each before it, and [grow] ms more where the page grows first ([CountriesRoom]). The first two drop
+ * (scale 1.6, tilt −10° and 14 above, in place by [IMPACT], then resting by 520 ms, the outline bleeding from 2.4 back
+ * to 1.7); further ones fade in over 200 ms. Its caption rises 80 ms after its own impact and its New pill pops 200 ms
+ * after it. [time] is the ms since its own start; past [END] it rests. Under Reduce Motion it is there.
  */
 @Stable
-internal class InkDrop(val drop: Int?, private val clock: Animatable<Float, *>?) {
-    val delay: Float get() = if (drop == null) 0f else 180f + drop * 120f
+internal class InkDrop(val drop: Int?, private val clock: Animatable<Float, *>?, private val grow: Float = 0f) {
+    val delay: Float get() = if (drop == null) 0f else start(drop, grow)
     val time: Float get() = clock?.value?.minus(delay) ?: SealPress.REST
-    val falls: Boolean get() = drop != null && drop < 2
+    val falls: Boolean get() = drop != null && drop < FALLING
 
     companion object {
         const val IMPACT = 234f
 
         /** The drop (520), the caption (impact + 80 + 300) and the pill (impact + 200 + 200), all done. */
         const val END = 634f
+
+        /** How many of those landing together drop; the others appear. */
+        const val FALLING = 2
+
+        /** When the [drop]th country landing starts, after the page's [grow]: 180 ms on, 120 ms apart. */
+        fun start(drop: Int, grow: Float = 0f): Float = grow + 180f + drop * 120f
     }
 }
 
 /**
  * The clock a new country's ink drops in by: none for a country that isn't new, nor under Reduce Motion. It waits [lead]
- * ms first, the page's turn into view. The first one plays one light impact as it lands.
+ * ms first, the page's turn into view, and [grow] ms more where the page grows first. The first one plays one light
+ * impact as it lands.
  */
 @Composable
-internal fun rememberInkDrop(drop: Int?, lead: Int = 0): InkDrop {
+internal fun rememberInkDrop(drop: Int?, lead: Int = 0, grow: Float = 0f): InkDrop {
     val reduceMotion = PeekTheme.reduceMotion
     val clock = remember(drop, reduceMotion) { if (drop == null || reduceMotion) null else Animatable(0f) }
-    val ink = remember(drop, clock) { InkDrop(drop, clock) }
+    val ink = remember(drop, clock) { InkDrop(drop, clock, grow) }
     var landed by remember { mutableIntStateOf(0) }
     SensoryFeedbackEffect(SensoryFeedback.Impact(SensoryFeedback.Impact.Weight.Light, 0.65), landed)
     if (clock != null) {
@@ -192,6 +200,91 @@ internal fun rememberInkDrop(drop: Int?, lead: Int = 0): InkDrop {
         }
     }
     return ink
+}
+
+/**
+ * How the Countries page makes room for [drops] countries landing together, from [firstNew] (−1 for none), [columns] to a
+ * row. New countries take the highest Nº, so they land at its end: where one of them opens a row, the page grows to its
+ * new height first ([opener] that country), unless they are its very first; and as each of the first two lands, the
+ * stamp before it in its row and the one above it give way ([nudges]), but not a new one.
+ */
+internal fun countriesRoom(firstNew: Int, drops: Int, columns: Int): CountriesRoom {
+    if (firstNew < 0 || drops <= 0 || columns <= 0) return CountriesRoom.NONE
+    val opener = if (firstNew == 0) null else (firstNew until firstNew + drops).firstOrNull { it % columns == 0 }
+    val nudges = (0 until minOf(InkDrop.FALLING, drops)).flatMap { drop ->
+        val index = firstNew + drop
+        listOfNotNull(
+            CountriesRoom.Nudge(index - 1, drop, -GIVE_WAY, 0f).takeIf { index % columns != 0 },
+            CountriesRoom.Nudge(index - columns, drop, 0f, -GIVE_WAY),
+        ).filter { it.index in 0 until firstNew }
+    }
+    return CountriesRoom(opener, nudges)
+}
+
+/** [countriesRoom]: the new country whose row the page grows by, if it grows, and the stamps that give way. */
+internal data class CountriesRoom(val opener: Int?, val nudges: List<Nudge>) {
+    /** The stamp at [index] giving way to the [drop]th country landing: [x] and [y] dp from where it stands. */
+    data class Nudge(val index: Int, val drop: Int, val x: Float, val y: Float)
+
+    /** How long the page grows before the drops: 240 ms, or none. */
+    val grow: Float get() = if (opener != null) GROW else 0f
+
+    companion object {
+        val NONE = CountriesRoom(null, emptyList())
+    }
+}
+
+/**
+ * The Countries page making [room] as its new countries land, by a clock that waits the page's turn: the page grows by
+ * the rows they open, 180 ms on, over 240 ms (`move`); at each of the first two impacts the stamps beside and above jump
+ * 1.5 away at .985 and ease back over 240 ms (`settle`). No clock under Reduce Motion: the page stands at its height and
+ * nothing gives way.
+ */
+@Stable
+internal class MakingRoom(val room: CountriesRoom, private val clock: Animatable<Float, *>?) {
+    /** How far the page has grown to its new height, 0 to 1. */
+    val grown: Float get() = clock?.let { phase(it.value, ROOM_DELAY, GROW, PassportMove) } ?: 1f
+
+    private fun impact(drop: Int) = InkDrop.start(drop, room.grow) + InkDrop.IMPACT
+
+    /** The stamp at [index] giving way in [layer], to the latest of the drops beside or under it that has landed. */
+    fun giveWay(layer: GraphicsLayerScope, index: Int) {
+        val time = clock?.value ?: return
+        val nudge = room.nudges.lastOrNull { it.index == index && time >= impact(it.drop) } ?: return
+        val back = phase(time, impact(nudge.drop), GIVE_BACK, PassportSettle)
+        if (back >= 1f) return
+        with(layer) {
+            translationX = nudge.x.dp.toPx() * (1 - back)
+            translationY = nudge.y.dp.toPx() * (1 - back)
+            scaleX = GIVEN_SCALE + (1 - GIVEN_SCALE) * back
+            scaleY = scaleX
+        }
+    }
+
+    /** The clock run, [lead] ms on: until the page has grown and the second impact's stamps are back, at the latest. */
+    suspend fun play(lead: Int) {
+        val clock = clock ?: return
+        if (lead > 0) delay(lead.toLong())
+        clock.animateTo(END, tween(END.toInt(), easing = LinearEasing))
+    }
+
+    private companion object {
+        val END = InkDrop.start(InkDrop.FALLING - 1, GROW) + InkDrop.IMPACT + GIVE_BACK
+    }
+}
+
+/**
+ * The clock the Countries page makes [room] by: none where nothing grows or gives way, nor under Reduce Motion. It waits
+ * [lead] ms first, the page's turn into view, and plays once for the first country landing ([CountriesRoom] is kept from
+ * then: one landing later drops in the room there is).
+ */
+@Composable
+internal fun rememberMakingRoom(room: CountriesRoom, firstNew: Int, lead: Int): MakingRoom {
+    val reduceMotion = PeekTheme.reduceMotion
+    val moves = !reduceMotion && (room.opener != null || room.nudges.isNotEmpty())
+    val making = remember(firstNew, reduceMotion) { MakingRoom(room, if (moves) Animatable(0f) else null) }
+    LaunchedEffect(making) { making.play(lead) }
+    return making
 }
 
 /**
@@ -245,7 +338,8 @@ internal fun CountryInk(code: String, number: Int?, day: String?, drop: InkDrop?
  * The Countries page: one ink stamp per country in the order they were reached, two to a row, three where the page is
  * [wide] (560 or more, or the book lying open), rows 22 apart and columns 12. Each is a button whose popover says when a
  * parcel first reached it. The ones new since the passport last opened ([dropping], in order) drop in once the page
- * shows, [lead] ms after it is turned to. With no country yet, a dashed ghost of a stamp over what will fill the page.
+ * shows, [lead] ms after it is turned to, the page making room for them first ([countriesRoom]). With no country yet, a
+ * dashed ghost of a stamp over what will fill the page.
  */
 @Composable
 internal fun PassportCountries(state: PassportState, countries: List<CountryStamp>, dropping: List<String>, wide: Boolean, lead: Int) {
@@ -253,10 +347,13 @@ internal fun PassportCountries(state: PassportState, countries: List<CountryStam
         CountriesEmpty()
         return
     }
-    StampGrid(if (wide) 3 else 2, gap = 12.dp, rowGap = 22.dp) {
-        for (country in countries) {
+    val columns = if (wide) 3 else 2
+    val firstNew = countries.indexOfFirst { it.code in dropping }
+    val making = rememberMakingRoom(countriesRoom(firstNew, dropping.size, columns), firstNew, lead)
+    StampGrid(columns, gap = 12.dp, rowGap = 22.dp, grows = making.room.opener?.let { it / columns }, grown = { making.grown }) {
+        countries.forEachIndexed { index, country ->
             androidx.compose.runtime.key(country.code) {
-                CountryCell(state, country, dropping.indexOf(country.code).takeIf { it >= 0 }, lead)
+                CountryCell(state, country, dropping.indexOf(country.code).takeIf { it >= 0 }, lead, index, making)
             }
         }
     }
@@ -265,10 +362,11 @@ internal fun PassportCountries(state: PassportState, countries: List<CountryStam
 /**
  * One country: its ink, then its flag (hidden from TalkBack) and name, then its parcels; read as its name, the day it was
  * first reached and its parcels, and "New" while it is new. [drop] is its place among the inks landing together; its
- * caption rises 80 ms after its ink lands and its New pill pops 200 ms after.
+ * caption rises 80 ms after its own ink lands and its New pill pops 200 ms after. Its ink, the [index]th, gives way as a
+ * new one lands beside or under it ([making]).
  */
 @Composable
-private fun CountryCell(state: PassportState, country: CountryStamp, drop: Int?, lead: Int) {
+private fun CountryCell(state: PassportState, country: CountryStamp, drop: Int?, lead: Int, index: Int, making: MakingRoom) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
@@ -281,7 +379,7 @@ private fun CountryCell(state: PassportState, country: CountryStamp, drop: Int?,
     val parcels = localizer.text("passport.parcels.many", mapOf("count" to country.count))
     val label = listOfNotNull(name, reached, parcels, if (drop != null) localizer.text("passport.new") else null).joinToString(", ")
     val details = "$reached · ${country.label.ifEmpty { localizer.text("common.parcel") }}\n$parcels"
-    val ink = rememberInkDrop(drop, lead)
+    val ink = rememberInkDrop(drop, lead, making.room.grow)
     Box(
         Modifier
             .fillMaxWidth()
@@ -291,7 +389,10 @@ private fun CountryCell(state: PassportState, country: CountryStamp, drop: Int?,
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            CountryInk(country.code, country.number, inkDay(country.firstAt, language), ink, Modifier.fillMaxWidth().padding(bottom = 6.dp))
+            CountryInk(
+                country.code, country.number, inkDay(country.firstAt, language), ink,
+                Modifier.fillMaxWidth().padding(bottom = 6.dp).graphicsLayer { making.giveWay(this, index) },
+            )
             Column(
                 Modifier.graphicsLayer {
                     if (drop != null && ink.time < SealPress.REST) {
@@ -345,6 +446,13 @@ private fun CountriesEmpty() {
         Text(localizer.text("passport.countriesEmpty"), color = colors.secondaryText, style = type.subheadline.sfLines(), textAlign = TextAlign.Center)
     }
 }
+
+/** The page's growth to a new row, 180 ms after it shows; the stamps giving way, how far, how small, and back. */
+private const val ROOM_DELAY = 180f
+private const val GROW = 240f
+private const val GIVE_WAY = 1.5f
+private const val GIVEN_SCALE = 0.985f
+private const val GIVE_BACK = 240f
 
 /** The ink's box, and its outline's width at rest and as it bleeds. */
 internal const val INK_WIDTH = 124f

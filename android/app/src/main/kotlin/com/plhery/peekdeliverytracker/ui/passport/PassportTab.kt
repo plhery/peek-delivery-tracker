@@ -14,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,6 +37,8 @@ import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.PassportSpread
 import com.plhery.peekdeliverytracker.core.PassportBook
 import com.plhery.peekdeliverytracker.core.PassportNews
+import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
+import com.plhery.peekdeliverytracker.core.PassportSeenRecord
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.readFirst
@@ -201,7 +204,9 @@ internal fun newsPage(unseen: List<PassportNews.Item>): Int? = when {
  *
  * The passport opens on the page with news, the countries' first ([newsPage]); else on the page last chosen. What was
  * new as it opened stays new until the reader leaves it, and each page's new stamps or countries press in the first
- * time that page shows, a label's dot marking a page with news not shown yet.
+ * time that page shows, a label's dot marking a page with news not shown yet. A number that changed since this device
+ * last showed it ([PassportNumbersRecord]) moves once: the cover's as the passport opens with its parcels loaded, the
+ * Numbers page's as that page is chosen.
  */
 @Composable
 internal fun PassportTab(source: DeliveriesSource) {
@@ -212,6 +217,11 @@ internal fun PassportTab(source: DeliveriesSource) {
     val news = LocalPassportNews.current
     val book = news?.book ?: remember(parcels) { PassportBook(parcels) }
     val stats = book.stats
+    // The numbers as this device last showed them, kept as the seen list is, once the parcels have loaded.
+    val sourceLoading by source.loading.collectAsState()
+    val loaded = news?.loading?.not() ?: !sourceLoading
+    val scope = PassportSeenRecord.scope(session)
+    val cover = rememberChangedNumbers(source.passportNumbers, scope, remember(book) { PassportNumbersRecord.cover(book) }, loaded)
     // What was new as the passport opened stays new, and is pressed in, until the reader leaves it; all it holds is
     // then marked seen, and the tab's dot and the cards' lines go.
     val opening = remember { news?.takeUnless { it.loading }?.news?.unseen.orEmpty() }
@@ -287,8 +297,8 @@ internal fun PassportTab(source: DeliveriesSource) {
                         arrangement, top = chromeBottom, bottom = bottom, start = start, end = end,
                         Modifier.fillMaxWidth(),
                     ) { inner ->
-                        PassportCover(state, stats)
-                        PassportBookPages(state, book, fresh, shown, open, wide = open || inner >= WIDE_PAGE)
+                        PassportCover(state, stats, cover[PassportNumbersRecord.COVER]?.toIntOrNull())
+                        PassportBookPages(state, book, fresh, shown, open, wide = open || inner >= WIDE_PAGE, scope, loaded)
                     }
                 }
             }.map { it.measure(constraints) }
@@ -322,16 +332,34 @@ private enum class Slot { DemoBar, Pages, Band }
 /**
  * The pages' labels and their track ([PassportPageLabels], [PassportTrack]): the Countries page, the Stamps page and the
  * Numbers page. A page's new countries or stamps ([fresh]) drop or press in once it is [shown], after its turn; its label
- * carries the dot until then. [wide]: the Countries page has room for three to a row.
+ * carries the dot until then. [wide]: the Countries page has room for three to a row. The Numbers page's numbers that
+ * changed since they were last shown in [scope] move once it is chosen with the parcels [loaded], 150 ms after its turn.
  */
 @Composable
-private fun PassportBookPages(state: PassportState, book: PassportBook, fresh: Set<String>, shown: Map<Int, Int>, open: Boolean, wide: Boolean) {
+private fun PassportBookPages(
+    state: PassportState,
+    book: PassportBook,
+    fresh: Set<String>,
+    shown: Map<Int, Int>,
+    open: Boolean,
+    wide: Boolean,
+    scope: String,
+    loaded: Boolean,
+) {
     val localizer = LocalLocalizer.current
     LocalLanguage.current
     val pressed = book.stamps.filter { it.earned && it.seenKey in fresh }.map { it.key }
     val landing = book.countries.filter { it.seenKey in fresh }.map { it.code }
     val countriesLead = shown[PassportPage.COUNTRIES]
     val stampsLead = shown[PassportPage.STAMPS]
+    // The page in view as last composed: the Numbers page chosen since is turned to now, and its numbers wait for the turn.
+    val before = remember { intArrayOf(state.page) }
+    val turned = state.page != before[0] && !PeekTheme.reduceMotion
+    SideEffect { before[0] = state.page }
+    val numbers = rememberChangedNumbers(
+        state.source.passportNumbers, scope, remember(book) { PassportNumbersRecord.page(book) }, loaded && state.page == PassportPage.NUMBERS,
+    )
+    val numbersDelay = remember(numbers) { (if (turned) PAGE_TURN else 0) + NUMBERS_PAUSE }
     val turn = { page: Int -> state.page = page }
     PassportPageLabels(
         localizer.text("passport.pages.label"),
@@ -344,7 +372,7 @@ private fun PassportBookPages(state: PassportState, book: PassportBook, fresh: S
         sheets = listOf(
             { PassportCountries(state, book.countries, if (countriesLead != null) landing else emptyList(), wide, countriesLead ?: 0) },
             { PassportStamps(state, book, if (stampsLead != null) pressed else emptyList(), stampsLead ?: 0) },
-            { PassportNumbers(state, book) },
+            { PassportNumbers(state, book, numbers, numbersDelay) },
         ),
     )
 }

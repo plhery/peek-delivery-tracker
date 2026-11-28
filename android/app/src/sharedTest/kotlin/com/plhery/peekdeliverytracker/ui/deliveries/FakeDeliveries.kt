@@ -27,6 +27,7 @@ import com.plhery.peekdeliverytracker.core.FriendsStore
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.NotificationPreset
 import com.plhery.peekdeliverytracker.core.OnTheWayRecord
+import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
 import com.plhery.peekdeliverytracker.core.PassportSeenRecord
 import com.plhery.peekdeliverytracker.core.NoteFileAddress
 import com.plhery.peekdeliverytracker.core.NoteFileError
@@ -237,6 +238,9 @@ class FakeDeliveries(
 
     /** The stamps the passport has shown on this device ([passportDefaults]). */
     override val passportSeen = PassportSeenRecord(passportDefaults)
+
+    /** The numbers the passport last showed on this device, beside them ([passportDefaults]). */
+    override val passportNumbers = PassportNumbersRecord(passportDefaults)
 
     /** Nothing stands in the way of an ask, unless a test says otherwise. */
     override val reviewSettled = MutableStateFlow(true)

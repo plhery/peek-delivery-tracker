@@ -52,6 +52,7 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.FoundationDurations
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.PassportBook
+import com.plhery.peekdeliverytracker.core.PassportNumbersRecord
 import com.plhery.peekdeliverytracker.core.PassportStatistics
 import com.plhery.peekdeliverytracker.core.StampProgress
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -74,6 +75,7 @@ import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 /**
  * `formattedDuration(_:full:)`: under a minute the passport's own words, else Foundation's days and hours or hours and
@@ -171,11 +173,12 @@ private fun ExplanationBubble(title: String, explanation: String, tag: String) {
 }
 
 /**
- * `passport(_:)`, the cover: the parcels delivered, large, a new count shown at once, over "Delivered", and the parcel
- * seal tilted at its side (none at the accessibility sizes), on the accent; one button whose popover says what counts.
+ * `passport(_:)`, the cover: the parcels delivered, large, over "Delivered", and the parcel seal tilted at its side (none
+ * at the accessibility sizes), on the accent; one button whose popover says what counts. A count that changed since the
+ * cover was last shown, from [from], rolls in once ([RollingCount]); TalkBack reads the new one.
  */
 @Composable
-internal fun PassportCover(state: PassportState, stats: PassportStatistics) {
+internal fun PassportCover(state: PassportState, stats: PassportStatistics, from: Int? = null) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
@@ -205,9 +208,10 @@ internal fun PassportCover(state: PassportState, stats: PassportStatistics) {
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 val size = type.scaled(COUNT_SIZE, IosTextStyle.LargeTitle)
-                // `.contentTransition(.numericText())` rolls only in an animated change, and the count never comes in one.
-                val style = type.tracking(type.fixed(size, FontWeight.SemiBold), -2f).sfLines()
-                Text(number(count, localizer), color = colors.onAccent, style = style)
+                val style = type.tracking(type.fixed(size, FontWeight.SemiBold), -2f).monospacedDigit().sfLines()
+                RollingCount(number(count, localizer), from?.let { number(it, localizer) }) { text, modifier ->
+                    Text(text, modifier, color = colors.onAccent, style = style)
+                }
                 Text(delivered, color = colors.onAccent.copy(alpha = 0.7f), style = type.subheadline.sfLines())
             }
             if (!PeekTheme.dynamicTypeSize.isAccessibilitySize) {
@@ -354,10 +358,18 @@ internal fun NewPill(time: Float, start: Float, modifier: Modifier) {
 
 /**
  * `LazyVGrid` of `columns` flexible columns [gap] apart, rows [rowGap] apart, each item at the top of its row: every
- * column as wide as the others.
+ * column as wide as the others. Growing into its rows from [grows] on, it stands as tall as the rows before them and
+ * [grown] of the way to its full height, what is under its foot still drawn.
  */
 @Composable
-internal fun StampGrid(columns: Int, gap: Dp = 8.dp, rowGap: Dp = 16.dp, content: @Composable () -> Unit) {
+internal fun StampGrid(
+    columns: Int,
+    gap: Dp = 8.dp,
+    rowGap: Dp = 16.dp,
+    grows: Int? = null,
+    grown: () -> Float = { 1f },
+    content: @Composable () -> Unit,
+) {
     Layout(content) { measurables, constraints ->
         val gap = gap.roundToPx()
         val rowGap = rowGap.roundToPx()
@@ -366,7 +378,13 @@ internal fun StampGrid(columns: Int, gap: Dp = 8.dp, rowGap: Dp = 16.dp, content
         val placeables = measurables.map { it.measure(Constraints(minWidth = column, maxWidth = column)) }
         val rows = placeables.chunked(columns)
         val heights = rows.map { row -> row.maxOf { it.height } }
-        val height = heights.sum() + rowGap * max(0, rows.size - 1)
+        val full = heights.sum() + rowGap * max(0, rows.size - 1)
+        val height = if (grows != null && grows in 1 until rows.size) {
+            val before = heights.take(grows).sum() + rowGap * (grows - 1)
+            before + ((full - before) * grown().coerceIn(0f, 1f)).roundToInt()
+        } else {
+            full
+        }
         layout(width, height) {
             var y = 0
             rows.forEachIndexed { index, row ->
@@ -382,9 +400,13 @@ internal fun StampGrid(columns: Int, gap: Dp = 8.dp, rowGap: Dp = 16.dp, content
  * two to a row (one at the accessibility sizes), each time a button whose popover says how it is counted; "Waiting for
  * a complete journey" in place of the times until a delivered parcel has both its first scan and its delivery. Then,
  * between lines, the busiest month (when one month holds two parcels or more) and the carriers used, then the year's card.
+ *
+ * The numbers that changed since the page was last shown ([moved], each with its value then, as [PassportNumbersRecord]
+ * names them) move once, [delay] ms on: the counts count, a time or a row that reads differently cross-fades. TalkBack
+ * reads the new values.
  */
 @Composable
-internal fun PassportNumbers(state: PassportState, book: PassportBook) {
+internal fun PassportNumbers(state: PassportState, book: PassportBook, moved: Map<String, String> = emptyMap(), delay: Float = 0f) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
@@ -396,18 +418,23 @@ internal fun PassportNumbers(state: PassportState, book: PassportBook) {
     Column {
         StampGrid(if (largeText) 1 else 2, gap = 18.dp, rowGap = 20.dp) {
             val delivered = stats.deliveredCount
-            NumberCell(number(delivered, localizer), localizer.text("passport.delivered", mapOf("count" to delivered)), PASSPORT_DELIVERED_COUNT)
+            val counts = localizer.text("passport.delivered", mapOf("count" to delivered))
+            NumberCell(delivered, moved[PassportNumbersRecord.DELIVERED]?.toIntOrNull(), delay, counts, PASSPORT_DELIVERED_COUNT)
             val countries = book.countries.size
-            NumberCell(number(countries, localizer), localizer.text("passport.countriesLabel", mapOf("count" to countries)), PASSPORT_COUNTRIES_COUNT)
+            val reached = localizer.text("passport.countriesLabel", mapOf("count" to countries))
+            NumberCell(countries, moved[PassportNumbersRecord.COUNTRIES]?.toIntOrNull(), delay, reached, PASSPORT_COUNTRIES_COUNT)
             if (average != null && fastest != null) {
                 val timing = localizer.text("passport.timingExplanation")
                 val count = stats.durationSampleCount
                 val journeys = localizer.text(if (count == 1) "passport.timedJourneys.one" else "passport.timedJourneys.many", mapOf("count" to count))
-                TimeCard(state, PassportSelection.AVERAGE, PASSPORT_AVERAGE, localizer.text("passport.average"), average, "$journeys. $timing")
+                TimeCard(
+                    state, PassportSelection.AVERAGE, PASSPORT_AVERAGE, localizer.text("passport.average"), average, "$journeys. $timing",
+                    moved[PassportNumbersRecord.AVERAGE]?.toDoubleOrNull(), delay,
+                )
                 val title = fastest.label.ifEmpty { localizer.text("common.parcel") }
                 TimeCard(
                     state, PassportSelection.PERSONAL_BEST, PASSPORT_PERSONAL_BEST, localizer.text("passport.personalBest"), fastest.duration,
-                    "$title · ${localizer.shortDate(fastest.deliveredAt)}\n\n$timing",
+                    "$title · ${localizer.shortDate(fastest.deliveredAt)}\n\n$timing", moved[PassportNumbersRecord.BEST]?.toDoubleOrNull(), delay,
                 )
             }
         }
@@ -415,18 +442,29 @@ internal fun PassportNumbers(state: PassportState, book: PassportBook) {
             Text(localizer.text("passport.waitingForTimes"), Modifier.padding(top = 16.dp), color = colors.secondaryText, style = PeekTheme.type.footnote.sfLines())
         }
         val month = book.numbers.busiestMonth
-        val carrier = book.numbers.topCarrier?.let { catalog.info(CarrierId(it.carrier), language).displayName }
+        val carrier = book.numbers.topCarrier
+        // A row as it read when last shown, from what was kept ("2026-11 4", "3 dhl"); none from an empty one.
+        fun before(name: String, read: (first: String, rest: String) -> String?): String? =
+            moved[name]?.split(' ', limit = 2)?.takeIf { it.size == 2 }?.let { (first, rest) -> runCatching { read(first, rest) }.getOrNull() }
+        fun monthText(month: String, count: Int) = "${busiestMonth(month, language)} · ${localizer.text("passport.parcels.many", mapOf("count" to count))}"
+        fun carriersText(count: Int, carrier: String): String {
+            val name = catalog.info(CarrierId(carrier), language).displayName
+            return if (count > 1) localizer.text("passport.carriersTop", mapOf("count" to count, "carrier" to name)) else name
+        }
         if (month != null || carrier != null) {
             Column(Modifier.padding(top = 20.dp)) {
                 Hairline(colors.separator)
                 if (month != null) {
-                    val parcels = localizer.text("passport.parcels.many", mapOf("count" to month.count))
-                    NumberRow(localizer.text("passport.busiestMonth"), "${busiestMonth(month.month, language)} · $parcels", PASSPORT_BUSIEST_MONTH)
+                    NumberRow(
+                        localizer.text("passport.busiestMonth"), monthText(month.month, month.count), PASSPORT_BUSIEST_MONTH,
+                        before(PassportNumbersRecord.MONTH) { at, count -> count.toIntOrNull()?.let { monthText(at, it) } }, delay,
+                    )
                 }
                 if (carrier != null) {
-                    val count = book.numbers.carrierCount
-                    val used = if (count > 1) localizer.text("passport.carriersTop", mapOf("count" to count, "carrier" to carrier)) else carrier
-                    NumberRow(localizer.text("passport.carriersUsed"), used, PASSPORT_CARRIERS)
+                    NumberRow(
+                        localizer.text("passport.carriersUsed"), carriersText(book.numbers.carrierCount, carrier.carrier), PASSPORT_CARRIERS,
+                        before(PassportNumbersRecord.CARRIERS) { count, id -> count.toIntOrNull()?.let { carriersText(it, id) } }, delay,
+                    )
                 }
             }
         }
@@ -440,12 +478,18 @@ internal fun busiestMonth(month: String, language: AppLanguage): String =
 
 private val UTC = ZoneId.of("UTC")
 
-/** A number of the Numbers page's: the figure, large, over what it counts; read as both. */
+/**
+ * A number of the Numbers page's: the [count], large, over what it counts; read as both. One that was [from] when last
+ * shown counts to it, [delay] ms on ([rememberCount]), read as the new count throughout.
+ */
 @Composable
-private fun NumberCell(value: String, label: String, tag: String) {
+private fun NumberCell(count: Int, from: Int?, delay: Float, label: String, tag: String) {
+    val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
+    val value = number(count, localizer)
+    val shown = rememberCount(from, count, delay)
     Column(Modifier.testTag(tag).clearAndSetSemantics { contentDescription = "$value $label" }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(value, color = colors.ink, style = numberStyle())
+        Text(if (shown == count) value else number(shown, localizer), color = colors.ink, style = numberStyle())
         Text(label, color = colors.secondaryText, style = PeekTheme.type.caption.sfLines())
     }
 }
@@ -458,23 +502,26 @@ private fun numberStyle() = PeekTheme.type.let { type ->
 
 /**
  * A row of the Numbers page over its line, at least 46 tall: what it counts, and its value at the trailing edge; the
- * value under it at the accessibility sizes. Read as both.
+ * value under it at the accessibility sizes. Read as both. A value that read [from] when last shown cross-fades from it,
+ * [delay] ms on.
  */
 @Composable
-private fun NumberRow(label: String, value: String, tag: String) {
+private fun NumberRow(label: String, value: String, tag: String, from: String? = null, delay: Float = 0f) {
     val colors = PeekTheme.colors
     val style = PeekTheme.type.footnote
     val modifier = Modifier.fillMaxWidth().heightIn(min = 46.dp).testTag(tag).clearAndSetSemantics { contentDescription = "$label, $value" }
     if (PeekTheme.dynamicTypeSize.isAccessibilitySize) {
         Column(modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
             Text(label, color = colors.ink, style = style.sfLines())
-            Text(value, color = colors.secondaryText, style = style.monospacedDigit().sfLines())
+            FadingText(value, from, delay) { text, modifier -> Text(text, modifier, color = colors.secondaryText, style = style.monospacedDigit().sfLines()) }
         }
     } else {
         Row(modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(label, color = colors.ink, style = style.sfLines())
             Spacer(Modifier.width(12.dp))
-            Text(value, Modifier.weight(1f), color = colors.secondaryText, style = style.monospacedDigit().sfLines(), textAlign = TextAlign.End)
+            FadingText(value, from, delay, Modifier.weight(1f)) { text, modifier ->
+                Text(text, modifier, color = colors.secondaryText, style = style.monospacedDigit().sfLines(), textAlign = TextAlign.End)
+            }
         }
     }
     Hairline(colors.separator)
@@ -483,9 +530,19 @@ private fun NumberRow(label: String, value: String, tag: String) {
 /**
  * `timeCard(id:title:duration:explanation:)`: the time as a number of the page's, shrinking to three quarters rather
  * than wrap (but at the accessibility sizes, where it wraps), over what it is, read as both with the time spelled out.
+ * A time that read differently when last shown, [from] seconds, cross-fades from it, [delay] ms on; it never counts.
  */
 @Composable
-private fun TimeCard(state: PassportState, id: String, tag: String, title: String, duration: Double, explanation: String) {
+private fun TimeCard(
+    state: PassportState,
+    id: String,
+    tag: String,
+    title: String,
+    duration: Double,
+    explanation: String,
+    from: Double? = null,
+    delay: Float = 0f,
+) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -506,14 +563,16 @@ private fun TimeCard(state: PassportState, id: String, tag: String, title: Strin
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             val style = numberStyle()
-            if (largeText) {
-                Text(passportDuration(duration, localizer), color = colors.ink, style = style)
-            } else {
-                Text(
-                    passportDuration(duration, localizer), color = colors.ink, style = style, maxLines = 1, softWrap = false,
-                    overflow = TextOverflow.Ellipsis,
-                    autoSize = MinimumScale(style.fontSize, MINIMUM_SCALE),
-                )
+            FadingText(passportDuration(duration, localizer), from?.let { passportDuration(it, localizer) }, delay) { text, modifier ->
+                if (largeText) {
+                    Text(text, modifier, color = colors.ink, style = style)
+                } else {
+                    Text(
+                        text, modifier, color = colors.ink, style = style, maxLines = 1, softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                        autoSize = MinimumScale(style.fontSize, MINIMUM_SCALE),
+                    )
+                }
             }
             Text(title, color = colors.secondaryText, style = type.caption.sfLines())
         }

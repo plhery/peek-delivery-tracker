@@ -4901,6 +4901,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var label: String
     var note: String? = nil
     var files: [PackageFile]? = nil
+    var emailNote: EmailNote? = nil
     var carrier: CarrierID
     var createdAt: String
     var expectedDelivery: String? = nil
@@ -4935,6 +4936,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case label
         case note
         case files
+        case emailNote
         case carrier
         case createdAt
         case expectedDelivery
@@ -4991,6 +4993,14 @@ struct PackageFile: Codable, Equatable, Hashable, Sendable, Identifiable {
     }
 }
 
+struct EmailNote: Codable, Equatable, Hashable, Sendable {
+    var items: [EmailNoteItemsItem]
+    var order: String? = nil
+    var pickupCode: String? = nil
+    var returnDays: Int? = nil
+    var returnCode: String? = nil
+}
+
 enum PackageFileType: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case imageJpeg = "image/jpeg"
     case imagePng = "image/png"
@@ -5044,6 +5054,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
 struct RenamePackageRequest: Codable, Equatable, Hashable, Sendable {
     var label: String? = nil
     var note: String? = nil
+    var removeEmailNote: Bool? = nil
 }
 
 struct ChangePackageCarrierRequest: Codable, Equatable, Hashable, Sendable {
@@ -5853,6 +5864,7 @@ struct AddByEmail: Codable, Equatable, Hashable, Sendable {
     var recent: [AddByEmailEntry]
     var confirmation: ForwardingConfirmation? = nil
     var notify: Bool? = nil
+    var emailNotes: Bool? = nil
 }
 
 struct AddByEmailEntry: Codable, Equatable, Hashable, Sendable {
@@ -6194,6 +6206,12 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+struct EmailNoteItemsItem: Codable, Equatable, Hashable, Sendable {
+    var name: String
+    var quantity: Int
+    var variant: String? = nil
+}
+
 enum ErrorResponseScope: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case daily
 
@@ -6432,6 +6450,7 @@ extension Parcel {
         label = try values.decode(String.self, forKey: .label)
         note = try values.decodeIfPresent(String.self, forKey: .note)
         files = try values.decodeIfPresent([PackageFile].self, forKey: .files)
+        emailNote = try values.decodeIfPresent(EmailNote.self, forKey: .emailNote)
         carrier = try values.decode(CarrierID.self, forKey: .carrier)
         createdAt = try values.decode(String.self, forKey: .createdAt)
         expectedDelivery = try values.decodeIfPresent(String.self, forKey: .expectedDelivery)

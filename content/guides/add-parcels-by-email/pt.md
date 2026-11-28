@@ -4,7 +4,7 @@ description: Reencaminha um e-mail de envio para o teu próprio endereço Peek e
 slug: seguir-encomendas-por-email
 picture: Um envelope sai de uma caixa de entrada e entra numa lista de encomendas num telemóvel, e o Pip, a encomenda com cara, acena do topo da lista.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-28
 ---
 
 Reencaminha o e-mail de envio para o teu próprio endereço de e-mail Peek, e o Peek adiciona a encomenda às tuas entregas. Encontras esse endereço em «Definições» → «Entregas» → «Adicionar encomendas por e-mail», e podes reencaminhar um e-mail à mão ou pôr a tua app de e-mail a reencaminhar sozinha os e-mails de envio.
@@ -20,6 +20,8 @@ Precisas de uma conta Peek: os convidados, que seguem encomendas sem conta, não
 :::
 
 Cada encomenda recebe o nome da loja que enviou o e-mail, arrumado («EXAMPLE® SHOP AG» passa a «Example Shop»), ou, num e-mail de uma transportadora, o da loja para a qual esta diz que a transporta. O Peek marca-a como nova na tua lista e envia uma única notificação, «Adicionada a partir do teu e-mail», com o nome e a transportadora.
+
+Quando o e-mail indica uma das tuas encomendas e nenhuma outra, o Peek põe também o que ele enumera, como os artigos, o número do pedido ou um código de levantamento, no topo da nota dessa encomenda, em «Do teu e-mail», só para ti: «Guardar na minha nota» copia-o para a tua nota, «Remover» tira-o de vez e «Adicionar à nota da encomenda o que o e-mail diz», na mesma página, desliga-o.
 
 ## Posso seguir encomendas automaticamente a partir do meu e-mail?
 

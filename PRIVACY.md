@@ -56,6 +56,12 @@ using Peek involves.
   and Gmail's forwarding confirmation are not kept. When an email names one
   package under two numbers, a marketplace's and the delivering carrier's, both
   numbers are kept with the parcel that follows it until that parcel is deleted.
+  When an email names exactly one of your parcels, the items, order number,
+  pickup or return code and days to return that Peek's rules read in it, never
+  names, addresses, phone numbers, prices or links, are kept with that parcel
+  and shown to you alone, on its page and in your data export, until you remove
+  them or the parcel is deleted; the switch for it in Settings stops this for
+  later emails.
 - When you connect an assistant or make a personal token: its name, the site
   or app it answers to, what you allowed it (to see your parcels, to add
   them, to edit or archive them), when you connected it and when it last used Peek, and

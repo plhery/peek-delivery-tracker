@@ -560,6 +560,19 @@ Key server modules:
     dropped. The address's page switches it off (`PATCH /api/account/inbox`, kept as
     `inbound_mailboxes.notify_added`). A parcel already followed, a delivered email and a
     limit add nothing, so nothing is sent.
+  - A shop's email (not a carrier's, nor one read for its links alone) whose every number is
+    one parcel the account follows also leaves what it lists on that parcel, read by rules
+    with no AI (`inboundEmail/emailNote.ts`): up to eight items with their quantity and
+    variant, a pickup code, a return code and the days to return, and the order number only
+    beside one of these; never a name, address, phone number, email, price, link, tracking
+    number or sentence, 600 characters at most. It joins what earlier emails said and lives
+    in `package_email_notes`, never in the owner's note: the server writes it
+    (`set_package_email_note`), and only while `inbound_mailboxes.email_notes` is on. The
+    owner reads it under their own token, embedded as `email_note` like the note, so it goes
+    in the export and never on links, widgets, emails or notifications. Removing it
+    (`remove_package_email_note`, `remove_email_note` on `PATCH /api/packages/{id}`, with the
+    note itself for Keep in my note) keeps an empty row, so a later email writes nothing. It
+    follows the delivery leg when two legs join, and goes with the parcel.
   - Each email read is kept as it came for 30 days (`private.inbound_mail_kept`), the
     account's newest 100 at most, to learn to read emails better; not one ignored, nor one an allowance or the parcel
     limit stopped, nor one read for its links alone that added no parcel, nor Gmail's request, which holds a code. The scheduled upkeep deletes older ones, and turning

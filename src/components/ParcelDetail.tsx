@@ -104,6 +104,7 @@ export function ParcelDetail({
   onAddNoteFile,
   onRemoveNoteFile,
   onRereadNote,
+  onRemoveEmailNote,
   onExitDemo,
   openingOrigin,
   usedCarriers,
@@ -148,6 +149,8 @@ export function ParcelDetail({
   onRemoveNoteFile?: (parcel: ParcelWithEvents, fileId: string, keepalive: boolean) => Promise<unknown>;
   /** Reads the parcel again, for file addresses that have expired. */
   onRereadNote?: (parcel: ParcelWithEvents) => Promise<unknown>;
+  /** Removes what the emails said; with `note`, keeps it as the parcel's note in the same change. */
+  onRemoveEmailNote?: (parcel: ParcelWithEvents, note?: string) => Promise<unknown>;
 }) {
   const { locale, languageTag, t, use24HourTime, weightUnit } = useI18n();
   const carrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
@@ -288,7 +291,8 @@ export function ParcelDetail({
     addFile: async (file, onProgress, signal) => { await onAddNoteFile(parcel, file.blob, file.name, onProgress, signal); },
     removeFile: async (id, keepalive) => { await onRemoveNoteFile(parcel, id, keepalive); },
     ...(onRereadNote ? { reread: async () => { await onRereadNote(parcel); } } : {}),
-  } : null, [parcel, onSaveNote, onAddNoteFile, onRemoveNoteFile, onRereadNote]);
+    ...(onRemoveEmailNote ? { removeEmailNote: async (note) => { await onRemoveEmailNote(parcel, note); } } : {}),
+  } : null, [parcel, onSaveNote, onAddNoteFile, onRemoveNoteFile, onRereadNote, onRemoveEmailNote]);
   const noteFiles = useMemo(() => noteFilesOf(parcel.files), [parcel.files]);
   // The reader is asked whether the page is right, or who carries a parcel no carrier was found for: not about an
   // archived parcel, not before a first check, and not in the demo, whose parcels are stories.
@@ -757,6 +761,7 @@ export function ParcelDetail({
       {noteStore && <ParcelNote
         text={parcel.note ?? ''}
         files={noteFiles}
+        emailNote={noteStore.removeEmailNote ? parcel.emailNote : undefined}
         store={noteStore}
         name={parcel.label || t('common.parcel')}
         editing={editingNote}

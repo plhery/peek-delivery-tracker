@@ -186,12 +186,19 @@ export function packageNote(value: unknown): string | null {
   return note || null;
 }
 
-/** What a PATCH of a parcel changes: its name, its note (null deletes it), or both. */
-export function packageChanges(payload: JsonObject): { label?: string; note?: string | null } {
-  const changes: { label?: string; note?: string | null } = {};
+/**
+ * What a PATCH of a parcel changes: its name, its note (null deletes it), or both, and `remove_email_note: true` when
+ * the owner removes what the emails said (the owner never writes it).
+ */
+export function packageChanges(payload: JsonObject): { label?: string; note?: string | null; removeEmailNote?: true } {
+  const changes: { label?: string; note?: string | null; removeEmailNote?: true } = {};
   if (payload.label !== undefined) changes.label = packageLabel(payload);
   if (payload.note !== undefined) changes.note = packageNote(payload.note);
-  if (Object.keys(changes).length === 0) throw new HttpError(400, 'Send a label or a note to change');
+  if (payload.remove_email_note !== undefined) {
+    if (typeof payload.remove_email_note !== 'boolean') throw new HttpError(400, 'remove_email_note must be true or false');
+    if (payload.remove_email_note) changes.removeEmailNote = true;
+  }
+  if (Object.keys(changes).length === 0) throw new HttpError(400, 'Send a label, a note or remove_email_note to change');
   return changes;
 }
 

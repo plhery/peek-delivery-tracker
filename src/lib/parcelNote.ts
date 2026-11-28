@@ -1,5 +1,5 @@
 import type { MessageKey, Translate } from './messages';
-import type { Parcel, ParcelFileType } from '../types';
+import type { EmailNote, Parcel, ParcelFileType } from '../types';
 
 /** A note holds up to 1,000 characters, counted as code points, as the server counts them. */
 export const NOTE_MAX_LENGTH = 1_000;
@@ -31,6 +31,23 @@ export function clipNote(text: string): string {
 /** A parcel has a note when it has words or at least one file. */
 export function hasNote(parcel: Pick<Parcel, 'note' | 'files'>): boolean {
   return Boolean(parcel.note?.trim()) || Boolean(parcel.files?.length);
+}
+
+/** What the emails said, a line each: "2 × Wool socks, Green", then the order number, the codes and the days to return. */
+export function emailNoteLines(note: EmailNote, t: Translate): string[] {
+  return [
+    ...note.items.map(({ name, quantity, variant }) => `${quantity} × ${name}${variant ? `, ${variant}` : ''}`),
+    ...(note.order ? [t('note.email.order', { order: note.order })] : []),
+    ...(note.pickupCode ? [t('note.email.pickupCode', { code: note.pickupCode })] : []),
+    ...(note.returnDays ? [t('note.email.returnDays.many', { count: note.returnDays })] : []),
+    ...(note.returnCode ? [t('note.email.returnCode', { code: note.returnCode })] : []),
+  ];
+}
+
+/** The note with what the emails said under it, for Keep in my note, cut to the note's limit. */
+export function noteWithEmail(text: string, note: EmailNote, t: Translate): string {
+  const lines = emailNoteLines(note, t).join('\n');
+  return clipNote(text.trim() ? `${text.trimEnd()}\n\n${lines}` : lines);
 }
 
 /** The parcel without one of its note's files. */

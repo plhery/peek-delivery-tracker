@@ -7,13 +7,15 @@ import ru from '../../shared/locales/ru.json';
 import type { ApiAddByEmail, ApiAddByEmailResponse } from '../generated/apiContract';
 import { I18nProvider } from '../i18n';
 import type { Messages } from '../lib/messages';
-import { closeAddByEmail, openAddByEmail, readAddByEmail, setAddByEmailNotify } from '../lib/addByEmail';
+import { closeAddByEmail, openAddByEmail, readAddByEmail, setAddByEmailNotes, setAddByEmailNotify } from '../lib/addByEmail';
 import { gmailFilter } from '../lib/emailFilter';
 import { AccountMenu } from './AccountMenu';
 import { AddByEmailPage } from './AddByEmail';
 import { servingGuides } from '../test/guidePages';
 
-vi.mock('../lib/addByEmail', () => ({ readAddByEmail: vi.fn(), openAddByEmail: vi.fn(), closeAddByEmail: vi.fn(), setAddByEmailNotify: vi.fn() }));
+vi.mock('../lib/addByEmail', () => ({
+  readAddByEmail: vi.fn(), openAddByEmail: vi.fn(), closeAddByEmail: vi.fn(), setAddByEmailNotify: vi.fn(), setAddByEmailNotes: vi.fn(),
+}));
 vi.mock('./NotificationControl', () => ({ NotificationControl: () => null }));
 
 const apiAuth = { userId: 'user-a', getAccessToken: async () => 'token' };
@@ -76,9 +78,9 @@ describe('adding parcels by email in Settings', () => {
     const { rerender } = render(<AddByEmailPage apiAuth={apiAuth} offer={offer(inbox)} onChange={onChange} />, { wrapper: servingGuides });
     const notify = screen.getByRole('switch', { name: 'Notify me when an email adds a parcel' });
     expect(notify).toHaveAttribute('aria-checked', 'true');
-    // One line, just above "Turn off".
+    // One line, then the note's switch, just above "Turn off".
     expect(notify).not.toHaveAccessibleDescription();
-    expect(notify.nextElementSibling).toBe(screen.getByRole('button', { name: 'Turn off' }));
+    expect(notify.nextElementSibling?.nextElementSibling).toBe(screen.getByRole('button', { name: 'Turn off' }));
     await user.click(notify);
     expect(setAddByEmailNotify).toHaveBeenCalledExactlyOnceWith(apiAuth, false);
     expect(onChange).toHaveBeenCalledWith(offer({ ...inbox, notify: false }));
@@ -86,6 +88,21 @@ describe('adding parcels by email in Settings', () => {
     expect(screen.getByRole('switch', { name: 'Notify me when an email adds a parcel' })).toHaveAttribute('aria-checked', 'false');
     await user.click(screen.getByRole('switch', { name: 'Notify me when an email adds a parcel' }));
     expect(setAddByEmailNotify).toHaveBeenLastCalledWith(apiAuth, true);
+  });
+
+  it('puts what an email says on its parcel\'s note until switched off, on for an address from before the choice', async () => {
+    const onChange = vi.fn();
+    vi.mocked(setAddByEmailNotes).mockResolvedValue(offer({ ...inbox, emailNotes: false }));
+    const user = userEvent.setup();
+    const { rerender } = render(<AddByEmailPage apiAuth={apiAuth} offer={offer(inbox)} onChange={onChange} />, { wrapper: servingGuides });
+    const notes = screen.getByRole('switch', { name: 'Add what the email says to the parcel’s note' });
+    expect(notes).toHaveAttribute('aria-checked', 'true');
+    await user.click(notes);
+    expect(setAddByEmailNotes).toHaveBeenCalledExactlyOnceWith(apiAuth, false);
+    expect(setAddByEmailNotify).not.toHaveBeenCalled();
+    expect(onChange).toHaveBeenCalledWith(offer({ ...inbox, emailNotes: false }));
+    rerender(<AddByEmailPage apiAuth={apiAuth} offer={offer({ ...inbox, emailNotes: false })} onChange={onChange} />);
+    expect(screen.getByRole('switch', { name: 'Add what the email says to the parcel’s note' })).toHaveAttribute('aria-checked', 'false');
   });
 
   it('keeps the switch as it was when saving the choice fails', async () => {

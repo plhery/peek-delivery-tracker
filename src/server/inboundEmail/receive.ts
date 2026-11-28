@@ -9,6 +9,7 @@ import { addParcelsFromText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { carrierNames, carriersOfAddress } from './carrierSender';
 import { deliveredSubject } from './delivered';
+import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
 import { sentByReader, sentName } from './sentByReader';
 import { shopNameOf, shopNamedIn } from './shopName';
@@ -86,6 +87,43 @@ async function announce(service: SupabaseServiceClient, userId: string, addition
   } catch (error) {
     logOperationalEvent('inbound_email_announce_failed', { error_type: errorType(error) }, 'error');
     captureOperationalError(error, { component: 'inbound-email', operation: 'announce' });
+  }
+}
+
+/** The one parcel the email names, or null: each number it read is that parcel, which the account follows. */
+export function onlyParcel(additions: readonly ParcelAddition[]): string | null {
+  const parcels = new Set<string>();
+  for (const addition of additions) {
+    if ((addition.outcome !== 'added' && addition.outcome !== 'known') || !addition.packageId) return null;
+    parcels.add(addition.packageId);
+  }
+  return parcels.size === 1 ? [...parcels][0]! : null;
+}
+
+/**
+ * Puts what a shop's email says about the one parcel it names (emailNoteOf) on that parcel's page, beside what earlier
+ * emails said, unless the owner removed it or turned notes from emails off. Returns whether it wrote one. A failure
+ * leaves the parcel as it was, and is reported.
+ */
+async function noteFromEmail(
+  service: SupabaseServiceClient,
+  userId: string,
+  mail: InboundMail,
+  additions: readonly ParcelAddition[],
+): Promise<boolean> {
+  const packageId = onlyParcel(additions);
+  if (!packageId) return false;
+  const read = emailNoteOf(mail.subject, mail.text, additions.map(({ trackingNumber }) => trackingNumber.toUpperCase().replace(/[\s.\-/]/g, '')));
+  if (!read) return false;
+  try {
+    const stored = await service.packageEmailNote(userId, packageId);
+    if (stored?.removed) return false;
+    const note = mergeEmailNotes(stored ? storedEmailNote(stored.note) : null, read);
+    return await service.setPackageEmailNote(userId, packageId, { ...note });
+  } catch (error) {
+    logOperationalEvent('inbound_email_note_failed', { error_type: errorType(error) }, 'error');
+    captureOperationalError(error, { component: 'inbound-email', operation: 'email_note' });
+    return false;
   }
 }
 
@@ -181,6 +219,8 @@ export async function receiveInboundMail(
     ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks }),
   });
   const named = await nameFollowedParcels(service, userId, additions, name);
+  // A shop's email, read whole: a carrier's counts parcels, not items.
+  const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
   await announce(service, userId, additions);
   const result = mailResult(additions, { named, delivered, waiting });
   if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
@@ -188,10 +228,10 @@ export async function receiveInboundMail(
   if (linksOnly && result === 'none') return ignored('links');
   await service.recordInboundMail(userId, result, added, null, label || mail.sender);
   if (linksOnly ? added > 0 : result !== 'limited' && result !== 'full') await keep(service, userId, raw);
-  return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named);
+  return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named, noted);
 }
 
-function finish(outcome: InboundOutcome, reason?: string, numbers = 0, added = 0, named = 0): InboundOutcome {
-  logOperationalEvent('inbound_email', { outcome, ...(reason ? { reason } : {}), numbers, added, named });
+function finish(outcome: InboundOutcome, reason?: string, numbers = 0, added = 0, named = 0, noted = false): InboundOutcome {
+  logOperationalEvent('inbound_email', { outcome, ...(reason ? { reason } : {}), numbers, added, named, ...(noted ? { noted } : {}) });
   return outcome;
 }

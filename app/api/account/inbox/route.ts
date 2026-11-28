@@ -42,12 +42,22 @@ export const POST = apiRoute(async (context) => {
   return json(shown(settings, await service.openInboundMailbox(userId, newInboxToken(), payload.renew === true)), current ? 200 : 201);
 }, { serviceRequired: true });
 
-/** Switches the notification of each parcel an email adds on or off (`{"notify": false}`). */
+/**
+ * Switches the notification of each parcel an email adds (`{"notify": false}`), or what an email says going on the
+ * parcel's page (`{"emailNotes": false}`), on or off.
+ */
 export const PATCH = apiRoute(async (context) => {
   const settings = openSettings(context);
   const payload = await readJsonObject(context.request);
-  if (typeof payload.notify !== 'boolean') throw new HttpError(400, 'notify must be true or false');
-  const mailbox = await requireService(context).setInboundMailboxNotify(requireUser(context).id, payload.notify);
+  if (payload.notify !== undefined && typeof payload.notify !== 'boolean') throw new HttpError(400, 'notify must be true or false');
+  if (payload.emailNotes !== undefined && typeof payload.emailNotes !== 'boolean') {
+    throw new HttpError(400, 'emailNotes must be true or false');
+  }
+  if (payload.notify === undefined && payload.emailNotes === undefined) throw new HttpError(400, 'Send notify or emailNotes');
+  const service = requireService(context);
+  const userId = requireUser(context).id;
+  let mailbox = typeof payload.notify === 'boolean' ? await service.setInboundMailboxNotify(userId, payload.notify) : null;
+  if (typeof payload.emailNotes === 'boolean') mailbox = await service.setInboundMailboxEmailNotes(userId, payload.emailNotes);
   if (!mailbox) throw new HttpError(404, 'Adding by email is off');
   return json(shown(settings, mailbox));
 }, { serviceRequired: true });

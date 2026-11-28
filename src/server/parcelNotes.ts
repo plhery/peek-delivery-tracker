@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import type { ApiPackageFile, ApiPackageFileType } from '../generated/apiContract';
+import type { ApiEmailNote, ApiPackageFile, ApiPackageFileType } from '../generated/apiContract';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -12,8 +12,11 @@ import { isRecord, type JsonObject } from './types';
  * caches can keep it, and lasts until the next quarter has passed too.
  */
 
-/** What the owner's own reads embed beside a parcel's columns: the note's text and the files' details. */
-export const NOTE_EMBED = 'package_notes(body),package_files(id,name,content_type,size,width,height,created_at)';
+/**
+ * What the owner's own reads embed beside a parcel's columns: the note's text, the files' details, and what the
+ * emails said (migration 20261128190000_email_notes), which the owner's policy hides once removed.
+ */
+export const NOTE_EMBED = 'package_notes(body),package_files(id,name,content_type,size,width,height,created_at),package_email_notes(note)';
 /** What an assistant reads of a parcel's note: its text and the files' names and types. */
 export const ASSISTANT_NOTE_EMBED = 'package_notes(body),package_files(name,content_type,created_at)';
 
@@ -104,20 +107,47 @@ export function servedFile(file: JsonObject, ownerId: string, expires = fileAddr
   };
 }
 
+/** A stored note from emails as the owner is served it: only what has a known shape, or null when nothing does. */
+export function servedEmailNote(value: unknown): ApiEmailNote | null {
+  const stored = Array.isArray(value) ? value[0] : value;
+  const note = isRecord(stored) && isRecord(stored.note) ? stored.note : null;
+  if (!note) return null;
+  const text = (field: unknown, most: number) => (typeof field === 'string' && field.trim() && field.length <= most ? field : null);
+  const items = (Array.isArray(note.items) ? note.items.filter(isRecord) : []).slice(0, 8).flatMap((item) => {
+    const name = text(item.name, 120);
+    const quantity = positive(item.quantity);
+    const variant = text(item.variant, 60);
+    return name && quantity && quantity < 1000 ? [{ name, quantity, ...(variant ? { variant } : {}) }] : [];
+  });
+  const order = text(note.order, 40);
+  const pickupCode = text(note.pickupCode, 20);
+  const returnCode = text(note.returnCode, 20);
+  const returnDays = positive(note.returnDays);
+  const served: ApiEmailNote = {
+    items,
+    ...(order ? { order } : {}),
+    ...(pickupCode ? { pickup_code: pickupCode } : {}),
+    ...(returnDays && returnDays <= 365 ? { return_days: returnDays } : {}),
+    ...(returnCode ? { return_code: returnCode } : {}),
+  };
+  return items.length || served.pickup_code || served.return_days || served.return_code ? served : null;
+}
+
 /**
- * The owner's parcel row with its note (`note`) and files (`files`, oldest first) in place of the embedded rows,
- * each left out when there is none. Without the owner's id (`ownerId`) no address can be signed: the files are left
- * out, the text kept.
+ * The owner's parcel row with its note (`note`), files (`files`, oldest first) and what the emails said
+ * (`email_note`) in place of the embedded rows, each left out when there is none. Without the owner's id (`ownerId`)
+ * no address can be signed: the files are left out, the text kept.
  */
 export function withOwnerNote(row: JsonObject, ownerId: string | null, now = Date.now()): JsonObject {
-  if (!('package_notes' in row) && !('package_files' in row)) return row;
-  const { package_notes: storedNote, package_files: stored, ...parcel } = row;
+  if (!('package_notes' in row) && !('package_files' in row) && !('package_email_notes' in row)) return row;
+  const { package_notes: storedNote, package_files: stored, package_email_notes: storedEmailNote, ...parcel } = row;
   const note = noteText(storedNote);
+  const emailNote = servedEmailNote(storedEmailNote);
   const expires = fileAddressExpiry(now);
   const files = ownerId && UUID.test(ownerId)
     ? storedFiles(stored).flatMap((file) => servedFile(file, ownerId, expires) ?? [])
     : [];
-  return { ...parcel, ...(note ? { note } : {}), ...(files.length ? { files } : {}) };
+  return { ...parcel, ...(note ? { note } : {}), ...(files.length ? { files } : {}), ...(emailNote ? { email_note: emailNote } : {}) };
 }
 
 /** A served parcel as the account export gives it: its note, and its files' names, types, sizes and dates, no addresses. */

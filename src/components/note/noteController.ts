@@ -30,6 +30,8 @@ export interface NoteStore {
   removeFile(id: string, keepalive: boolean): Promise<void>;
   /** Reads the note again for addresses that have expired. */
   reread?(): Promise<void>;
+  /** Removes what the emails said for good; with `note`, saves that as the note in the same change. */
+  removeEmailNote?(note?: string): Promise<void>;
 }
 
 /** A file on its way into the note, or one that did not make it, shown in the sheet's row. */

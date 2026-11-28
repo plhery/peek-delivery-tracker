@@ -4,7 +4,7 @@ import { GUIDE_LINKS } from '../generated/guides';
 import { useGuidePages } from '../guides/GuidePagesContext';
 import { guidePath } from '../guides/paths';
 import { useI18n } from '../i18n';
-import { closeAddByEmail, openAddByEmail, readAddByEmail, setAddByEmailNotify } from '../lib/addByEmail';
+import { closeAddByEmail, openAddByEmail, readAddByEmail, setAddByEmailNotes, setAddByEmailNotify } from '../lib/addByEmail';
 import type { ApiAuth } from '../lib/apiClient';
 import {
   FILTER_LANGUAGES, GMAIL_SETTINGS_LINK, ICLOUD_MAIL_LINK, MAIL_SERVICES, OUTLOOK_RULES_LINK, filterLanguagesFor, gmailFilter,
@@ -244,6 +244,7 @@ export function AddByEmailPage({ apiAuth, email, offer, onChange, onBusy }: {
 
   const recent = inbox ? recentEmails(inbox) : [];
   const notify = inbox?.notify !== false;
+  const emailNotes = inbox?.emailNotes !== false;
   return <>
     <p className="settings-description">{t('inbox.intro')}</p>
     <GuideLink locale={locale}>{t('inbox.guide')}</GuideLink>
@@ -282,6 +283,10 @@ export function AddByEmailPage({ apiAuth, email, offer, onChange, onBusy }: {
         <button className="settings-row add-by-email__notify" type="button" role="switch" aria-checked={notify} aria-busy={working || undefined} disabled={working}
           onClick={() => void run(() => setAddByEmailNotify(apiAuth, !notify))}>
           <Icon name="bell" /><span>{t('inbox.notify')}</span><span className="settings-switch" aria-hidden="true" />
+        </button>
+        <button className="settings-row add-by-email__notify" type="button" role="switch" aria-checked={emailNotes} aria-busy={working || undefined} disabled={working}
+          onClick={() => void run(() => setAddByEmailNotes(apiAuth, !emailNotes))}>
+          <Icon name="mail" /><span>{t('inbox.emailNotes')}</span><span className="settings-switch" aria-hidden="true" />
         </button>
         <button className="settings-row" type="button" disabled={working} onClick={() => void run(async () => { await closeAddByEmail(apiAuth); return { ...offer, inbox: null }; })}><Icon name="trash" />{t('inbox.off')}</button>
       </div>

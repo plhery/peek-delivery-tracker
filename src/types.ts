@@ -161,6 +161,17 @@ export interface Parcel {
   /** The owner's private note, and the photos and PDFs kept with it: never on a shared link. */
   note?: string;
   files?: ParcelFile[];
+  /** What the shop's email said about the parcel, read by Peek's rules: shown apart from the note, to its owner alone. */
+  emailNote?: EmailNote;
+}
+
+/** What a forwarded email said about the one parcel it named: its items, and the codes and days it gave. */
+export interface EmailNote {
+  items: Array<{ name: string; quantity: number; variant?: string }>;
+  order?: string;
+  pickupCode?: string;
+  returnDays?: number;
+  returnCode?: string;
 }
 
 /** Where a scan happened, located on the server from its free-text location. */
@@ -273,6 +284,8 @@ export interface ParcelRepo {
   rename(id: string, label: string): Promise<ParcelWithEvents>;
   /** Saves the parcel's private note; null or blank text deletes it (its files stay). */
   setNote?(id: string, note: string | null, options?: { keepalive?: boolean }): Promise<ParcelWithEvents>;
+  /** Removes what the emails said on the parcel for good; with `note`, saves that as its note in the same change. */
+  removeEmailNote?(id: string, note?: string): Promise<ParcelWithEvents>;
   /** Adds a photo or PDF to the note, telling how many bytes have gone so far. Fails with a `NoteFileError`. */
   addFile?(id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal): Promise<ParcelWithEvents>;
   /** Removes one of the note's files. `keepalive` lets the request outlive the page, as it closes. */

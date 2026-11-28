@@ -5,13 +5,15 @@ import {
 import { createPortal } from 'react-dom';
 import { Icon } from '../Icon';
 import { useI18n, type MessageKey } from '../../i18n';
+import { trackAction } from '../../lib/analytics';
 import { useModalDialog, useSheetDialog } from '../../lib/modal';
 import {
-  clipNote, fileProblemLine, megabytes, NOTE_COUNT_FROM, NOTE_FILE_ACCEPT, NOTE_MAX_LENGTH, noteLength, notePieces, retriable,
+  clipNote, emailNoteLines, fileProblemLine, megabytes, NOTE_COUNT_FROM, NOTE_FILE_ACCEPT, NOTE_MAX_LENGTH, noteLength, notePieces,
+  noteWithEmail, retriable,
 } from '../../lib/parcelNote';
 import { Glyph } from '../../peek/parcel/glyphs';
 import { Toast } from '../../peek/parcel/Toast';
-import type { ParcelFile } from '../../types';
+import type { EmailNote, ParcelFile } from '../../types';
 import { fileTitle, useNoteController, type NoteController, type NoteFile, type NoteStore, type NoteUpload } from './noteController';
 import './ParcelNote.css';
 
@@ -122,9 +124,50 @@ function FileThumb({ file, onPhoto, onPdf, children }: {
   </span>;
 }
 
-/** The note on the parcel's page: "Your note", its pen, its words and its files. */
-function NoteCard({ note, pen, onEdit, onPhoto, onPdf }: {
+/**
+ * What the shop's email said, read-only at the top of the note, with its envelope: Keep in my note copies it into the
+ * note and removes it, Remove removes it. Either is for good: later emails don't bring it back.
+ */
+function EmailBlock({ emailNote, note, store }: { emailNote: EmailNote; note: NoteController; store: NoteStore }) {
+  const { t } = useI18n();
+  const title = useId();
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  // While a deleted note waits for its Undo, its words are not the note's: Keep waits too.
+  const deleting = note.toast?.kind === 'note';
+
+  async function change(keep: boolean) {
+    if (busy || !store.removeEmailNote) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      await store.removeEmailNote(keep ? noteWithEmail(note.text, emailNote, t) : undefined);
+      trackAction(keep ? 'parcel-email-note-keep' : 'parcel-email-note-remove', 'success');
+    } catch {
+      trackAction(keep ? 'parcel-email-note-keep' : 'parcel-email-note-remove', 'error');
+      setFailed(true);
+      setBusy(false);
+    }
+  }
+
+  return <section className="note-email" aria-labelledby={title}>
+    <h3 className="note-email__title" id={title}><Icon name="mail" />{t('note.email.title')}</h3>
+    <ul className="note-email__lines">
+      {emailNoteLines(emailNote, t).map((line, index) => <li key={index}>{line}</li>)}
+    </ul>
+    <div className="note-email__actions">
+      <button type="button" className="text-button" disabled={busy || deleting} onClick={() => void change(true)}>{t('note.email.keep')}</button>
+      <button type="button" className="text-button" disabled={busy} onClick={() => void change(false)}>{t('note.email.remove')}</button>
+    </div>
+    {failed && <p className="note-email__failed" role="alert">{t('note.email.failed')}</p>}
+  </section>;
+}
+
+/** The note on the parcel's page: "Your note", its pen, what the emails said, its words and its files. */
+function NoteCard({ note, emailNote, store, pen, onEdit, onPhoto, onPdf }: {
   note: NoteController;
+  emailNote?: EmailNote;
+  store: NoteStore;
   pen: RefObject<HTMLButtonElement | null>;
   onEdit: () => void;
   onPhoto: (file: NoteFile) => void;
@@ -137,6 +180,7 @@ function NoteCard({ note, pen, onEdit, onPhoto, onPdf }: {
       <h2 className="note-card__title" id={title}>{t('note.title')}</h2>
       <button ref={pen} type="button" className="note-card__pen" aria-label={t('note.edit')} onClick={onEdit}><Glyph name="pencil" /></button>
     </div>
+    {emailNote && <EmailBlock emailNote={emailNote} note={note} store={store} />}
     {note.text.trim() && <NoteText text={note.text} />}
     {note.files.length > 0 && <div className="note-files">
       {note.files.map((file) => <FileThumb key={file.id} file={file} onPhoto={onPhoto} onPdf={onPdf} />)}
@@ -423,9 +467,11 @@ function NoteFileViewer({ file, onClose, onRemove }: { file: NoteFile; onClose: 
  * A parcel's private note, where its page shows it: the card (when there is a note), its sheet, the full view of its
  * photos and the Undo of what was removed. Who keeps it is the store's business: the account, the demo or the browser.
  */
-export function ParcelNote({ text, files, store, name, lock = 'note.private', editing, onEditing, fallbackFocus, onBusy }: {
+export function ParcelNote({ text, files, emailNote, store, name, lock = 'note.private', editing, onEditing, fallbackFocus, onBusy }: {
   text: string;
   files: readonly NoteFile[];
+  /** What the shop's email said, shown at the top of the card while the store can remove it. */
+  emailNote?: EmailNote;
   store: NoteStore;
   /** The parcel's name, over the sheet's title. */
   name: string;
@@ -468,6 +514,7 @@ export function ParcelNote({ text, files, store, name, lock = 'note.private', ed
   }, [editing, fallbackFocus]);
 
   const toast = note.toast;
+  const shownEmailNote = emailNote && store.removeEmailNote ? emailNote : undefined;
 
   const openPhoto = useCallback(async (file: NoteFile) => {
     setViewing(await note.fresh(file));
@@ -486,7 +533,8 @@ export function ParcelNote({ text, files, store, name, lock = 'note.private', ed
   }, [note]);
 
   return <>
-    {note.shown && <NoteCard note={note} pen={pen} onEdit={() => onEditing(true)} onPhoto={(file) => void openPhoto(file)} onPdf={openPdf} />}
+    {(note.shown || shownEmailNote) && <NoteCard note={note} emailNote={shownEmailNote} store={store} pen={pen}
+      onEdit={() => onEditing(true)} onPhoto={(file) => void openPhoto(file)} onPdf={openPdf} />}
     {editing && <NoteSheet
       note={note}
       name={name}

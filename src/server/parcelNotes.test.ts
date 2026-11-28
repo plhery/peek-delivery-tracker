@@ -114,6 +114,18 @@ describe('the owner\'s parcel', () => {
     expect(JSON.stringify(exported)).not.toMatch(/api\/files|thumbnail|expires/);
   });
 
+  it('carries what the emails said, in the shape the apps read, and nothing it does not know', () => {
+    const stored = { note: { items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }, { name: '', quantity: 1 }, { name: 'Example mug', quantity: 0 }], order: 'EX-4821', pickupCode: '4821', returnDays: 30, returnCode: 'R12345', extra: 'x' } };
+    expect(withOwnerNote({ id: 'p', package_email_notes: stored }, owner, NOW)).toEqual({
+      id: 'p',
+      email_note: { items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }], order: 'EX-4821', pickup_code: '4821', return_days: 30, return_code: 'R12345' },
+    });
+    // A removed one keeps no text; an order number alone, or a shape it does not know, is nothing to show.
+    for (const nothing of [null, [], { note: {} }, { note: { items: [], order: 'EX-4821' } }, { note: { returnDays: 900 } }, { note: 'socks' }]) {
+      expect(withOwnerNote({ id: 'p', package_email_notes: nothing }, owner, NOW)).toEqual({ id: 'p' });
+    }
+  });
+
   it('serves no file a stored row does not type as one Peek keeps', () => {
     const file = servedFile({ id: photoId, name: 'Receipt.jpg', content_type: 'image/jpeg', size: 0, created_at: 'never' }, owner, fileAddressExpiry(NOW));
     expect(file).toMatchObject({ size: 1, created_at: '1970-01-01T00:00:00.000Z' });

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useMemo, useRef, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NoteFileError, type PreparedFile } from '../../lib/parcelNote';
+import type { EmailNote } from '../../types';
 import { noteFilesOf, ParcelNote, type NoteFile, type NoteStore } from './ParcelNote';
 
 const photo = (id: string, name = 'Box.jpg', expiresAt?: string): NoteFile => ({
@@ -25,21 +26,25 @@ interface Options {
   saveText?: (text: string | null) => Promise<void>;
   addFile?: (file: PreparedFile) => Promise<void>;
   reread?: () => NoteFile[];
+  emailNote?: EmailNote;
+  removeEmailNote?: (note?: string) => Promise<void>;
 }
 
 /** A parcel's page around the note: its ••• menu, and a store that keeps the note as the account would. */
-function setup({ text = '', files = [], editing = false, saveText, addFile, reread }: Options = {}) {
+function setup({ text = '', files = [], editing = false, saveText, addFile, reread, emailNote, removeEmailNote }: Options = {}) {
   const calls = {
     saveText: vi.fn<(text: string | null, keepalive?: boolean) => void>(),
     addFile: vi.fn<(name: string, size: number) => void>(),
     removeFile: vi.fn<(id: string, keepalive: boolean) => void>(),
     reread: vi.fn(),
+    removeEmailNote: vi.fn<(note?: string) => void>(),
   };
   let added = 0;
   function Page() {
     const [note, setNote] = useState(text);
     const [kept, setKept] = useState(files);
     const [open, setOpen] = useState(editing);
+    const [fromEmail, setFromEmail] = useState(emailNote);
     const menu = useRef<HTMLButtonElement>(null);
     const store = useMemo<NoteStore>(() => ({
       async saveText(next, keepalive) {
@@ -62,11 +67,17 @@ function setup({ text = '', files = [], editing = false, saveText, addFile, rere
         calls.reread();
         if (reread) setKept(reread());
       },
+      async removeEmailNote(next) {
+        calls.removeEmailNote(next);
+        await removeEmailNote?.(next);
+        if (next !== undefined) setNote(next);
+        setFromEmail(undefined);
+      },
     }), []);
     return <>
       <button type="button" ref={menu}>Parcel actions</button>
       <button type="button" onClick={() => setOpen(true)}>Add a note</button>
-      <ParcelNote text={note} files={kept} store={store} name="Kind of Blue" editing={open} onEditing={setOpen} fallbackFocus={menu} />
+      <ParcelNote text={note} files={kept} emailNote={fromEmail} store={store} name="Kind of Blue" editing={open} onEditing={setOpen} fallbackFocus={menu} />
     </>;
   }
   render(<Page />);
@@ -398,5 +409,52 @@ describe("an account's files", () => {
     ]);
     expect(files.map((file) => file.downloadUrl)).toEqual(['/api/files/a?v=full&e=1&s=x&download=1', 'data:application/pdf;base64,AA']);
     expect(files[0].expiresAt).toBe('2026-11-25T11:00:00Z');
+  });
+});
+
+describe('what the shop\'s email said', () => {
+  const emailNote: EmailNote = { items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }], order: 'EX-4821', returnDays: 30 };
+  const block = () => screen.getByRole('region', { name: 'From your email' });
+
+  it('shows at the top of the note, read-only, even with no note of the reader\'s', () => {
+    setup({ emailNote });
+    const card = screen.getByRole('region', { name: 'Your note' });
+    expect(within(card).getByRole('region', { name: 'From your email' })).toBeInTheDocument();
+    expect(within(block()).getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+      '2 × Example wool socks, Forest Green', 'Order EX-4821', 'Return within 30 days',
+    ]);
+    expect(within(block()).queryByRole('textbox')).not.toBeInTheDocument();
+  });
+
+  it('keeps it under the reader\'s words in one change, and is gone', async () => {
+    const user = userEvent.setup();
+    const calls = setup({ text: 'Gift for Sam', emailNote });
+    await user.click(within(block()).getByRole('button', { name: 'Keep in my note' }));
+    expect(calls.removeEmailNote).toHaveBeenCalledExactlyOnceWith('Gift for Sam\n\n2 × Example wool socks, Forest Green\nOrder EX-4821\nReturn within 30 days');
+    expect(calls.saveText).not.toHaveBeenCalled();
+    expect(screen.queryByRole('region', { name: 'From your email' })).not.toBeInTheDocument();
+    expect(screen.getByText(/Gift for Sam/)).toBeInTheDocument();
+  });
+
+  it('removes it alone, and says so when that fails, keeping it', async () => {
+    const user = userEvent.setup();
+    let fail = true;
+    const calls = setup({ text: 'Gift for Sam', emailNote, removeEmailNote: async () => { if (fail) throw new Error('offline'); } });
+    await user.click(within(block()).getByRole('button', { name: 'Remove' }));
+    expect(await within(block()).findByRole('alert')).toHaveTextContent('Couldn’t change it. Try again.');
+    fail = false;
+    await user.click(within(block()).getByRole('button', { name: 'Remove' }));
+    expect(calls.removeEmailNote).toHaveBeenLastCalledWith(undefined);
+    expect(screen.queryByRole('region', { name: 'From your email' })).not.toBeInTheDocument();
+    expect(screen.getByText('Gift for Sam')).toBeInTheDocument();
+  });
+
+  it('is not shown where nothing can remove it', () => {
+    function Bare() {
+      const store = useMemo<NoteStore>(() => ({ saveText: async () => undefined, addFile: async () => undefined, removeFile: async () => undefined }), []);
+      return <ParcelNote text="" files={[]} emailNote={emailNote} store={store} name="Kind of Blue" editing={false} onEditing={() => undefined} />;
+    }
+    render(<Bare />);
+    expect(screen.queryByRole('region', { name: 'Your note' })).not.toBeInTheDocument();
   });
 });

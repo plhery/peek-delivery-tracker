@@ -24,6 +24,7 @@ const fileId = (index: number) => `7b000000-0000-4000-c000-${String(index).padSt
 interface StoredFile { id: string; name: string; content_type: string; size: number; width: number | null; height: number | null; created_at: string }
 let note: string | null;
 let files: StoredFile[];
+let emailNote: { note: JsonObject; removed: boolean } | null;
 let userRequest: MockInstance<SupabaseUserClient['request']>;
 
 /** The account's parcel as PostgREST gives its owner: the columns, with its note and files embedded. */
@@ -34,6 +35,8 @@ function storedParcel(): JsonObject {
     dpd_postcode: null, carrier_data: {}, archived_at: null, notifications_muted: false, tracking_events: [],
     package_notes: note === null ? null : { body: note },
     package_files: files,
+    // Row-level security serves the owner no note from emails they removed.
+    package_email_notes: emailNote && !emailNote.removed ? { note: emailNote.note } : null,
   };
 }
 
@@ -48,6 +51,11 @@ async function database(path: string, options: { method?: string; body?: unknown
   if (url.pathname === '/rest/v1/rpc/set_package_note') {
     if (body.p_package_id !== parcelId) return false;
     note = typeof body.p_body === 'string' ? body.p_body : null;
+    return true;
+  }
+  if (url.pathname === '/rest/v1/rpc/remove_package_email_note') {
+    if (body.p_package_id !== parcelId) return false;
+    emailNote = { note: {}, removed: true };
     return true;
   }
   if (url.pathname === '/rest/v1/rpc/add_package_file') {
@@ -105,6 +113,7 @@ beforeEach(async () => {
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
   note = null;
   files = [];
+  emailNote = null;
   userRequest = vi.spyOn(SupabaseUserClient.prototype, 'request').mockImplementation(database);
   photo ??= await sharp({ create: { width: 800, height: 600, channels: 3, background: { r: 10, g: 120, b: 200 } } }).jpeg().toBuffer();
 });
@@ -149,6 +158,31 @@ describe('PATCH /api/packages/{id}', () => {
     const written = vi.spyOn(SupabaseUserClient.prototype, 'setPackageNote');
     expect((await patch({ note: 'Mine' }, otherParcelId)).status).toBe(404);
     expect(written).not.toHaveBeenCalled();
+    expect((await patch({ remove_email_note: true }, otherParcelId)).status).toBe(404);
+  });
+
+  it('serves what the emails said apart from the note, removes it for good, and keeps it in the note in one change', async () => {
+    emailNote = { note: { items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }], order: 'EX-4821' }, removed: false };
+    note = 'Gift for Sam';
+    vi.spyOn(SupabaseUserClient.prototype, 'updatePackage').mockResolvedValue(undefined);
+    const served = await (await patch({ label: 'Boots' })).json();
+    expect(served).toMatchObject({ note: 'Gift for Sam', email_note: { items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }], order: 'EX-4821' } });
+    expect(served).not.toHaveProperty('package_email_notes');
+
+    const kept = await patch({ note: 'Gift for Sam\n2 × Example wool socks, Forest Green', remove_email_note: true });
+    expect(kept.status).toBe(200);
+    const parcel = await kept.json();
+    expect(parcel.note).toBe('Gift for Sam\n2 × Example wool socks, Forest Green');
+    expect(parcel).not.toHaveProperty('email_note');
+    expect(emailNote).toEqual({ note: {}, removed: true });
+  });
+
+  it('takes only true to remove what the emails said', async () => {
+    for (const body of [{ remove_email_note: 'yes' }, { remove_email_note: 1 }, { remove_email_note: null }]) {
+      expect((await patch(body)).status).toBe(400);
+    }
+    // False changes nothing, and is nothing to change on its own.
+    expect((await patch({ remove_email_note: false })).status).toBe(400);
   });
 });
 
@@ -351,6 +385,7 @@ describe('GET /api/files/{fileId}', () => {
 describe('the account export', () => {
   it('holds each parcel\'s note and its files\' names, types, sizes and dates, without their addresses', async () => {
     note = 'Size 42';
+    emailNote = { note: { items: [], returnDays: 30 }, removed: false };
     files = [{ id: fileId(1), name: 'Receipt.jpg', content_type: 'image/jpeg', size: 1_024, width: 10, height: 10, created_at: '2026-11-25T08:00:00Z' }];
     userRequest.mockImplementation(async (path, options) => {
       const url = new URL(path, 'https://database.example');
@@ -371,6 +406,7 @@ describe('the account export', () => {
     const exported = await response.json();
     expect(exported.packages[0]).toMatchObject({
       note: 'Size 42', files: [{ name: 'Receipt.jpg', content_type: 'image/jpeg', size: 1_024, created_at: '2026-11-25T08:00:00.000Z' }],
+      email_note: { items: [], return_days: 30 },
     });
     expect(JSON.stringify(exported)).not.toMatch(/api\/files|thumbnail_url|package_notes|package_files/);
   });

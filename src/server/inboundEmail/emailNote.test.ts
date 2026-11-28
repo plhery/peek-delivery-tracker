@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest';
+import { emailNoteOf, itemLine, mergeEmailNotes, MOST_EMAIL_NOTE_ITEMS } from './emailNote';
+
+// Layouts as shops print them in an email's plain text, with made-up shops, items and numbers.
+const lines = (...rows: string[]) => rows.join('\n');
+
+describe('emailNoteOf', () => {
+  it('reads a marketplace block: the name, its variant line and "x1" under it', () => {
+    const note = emailNoteOf('Package shipped', lines(
+      'Package details', '.', '.', 'Package contents', '.',
+      'EXAMPLE Wool Walking Socks Thermal...', '39-42EU, Forest Green', 'x2', '.', '.',
+      'EXAMPLE Travel Mug Steel Lid Double...', 'Matte Black', 'x1', '.', '.', 'Order total', '.', '-20%', '£12.99',
+    ));
+    expect(note?.items).toEqual([
+      { name: 'EXAMPLE Wool Walking Socks Thermal…', variant: '39-42EU, Forest Green', quantity: 2 },
+      { name: 'EXAMPLE Travel Mug Steel Lid Double…', variant: 'Matte Black', quantity: 1 },
+    ]);
+  });
+
+  it.each([
+    ['English', ['* Example Shop Wool Socks, Size 39-42 | Forest Green', 'Quantity: 2', '12.99 EUR']],
+    ['French', ['* Chaussettes en laine Example', 'Quantité : 2', '12,99 €']],
+    ['German, bold and upper case', ['*Wollsocken Beispiel Wald*', '*Grün*', '*40CM X 20CM*', '*ART.-NR.: 1234X5678*', '*ANZAHL: 2*', '*12,99 €*']],
+    ['Dutch, quoted', ['> Wollen sokken Voorbeeld', '>', '> Aantal: 2', '>']],
+    ['Italian', ['Calzini di lana Esempio', 'Prezzo: 12,99 €', 'Quantità: 2']],
+  ])('reads a labelled quantity under its item in %s', (_language, rows) => {
+    const note = emailNoteOf('', lines('Your order', '', '', ...rows));
+    expect(note?.items).toHaveLength(1);
+    expect(note?.items[0]?.quantity).toBe(2);
+    expect(note?.items[0]?.name).toMatch(/socks|chaussettes|wollsocken|sokken|calzini/i);
+    expect(note?.items[0]?.name).not.toMatch(/€|EUR|\d{4}/);
+  });
+
+  it('takes the size and colour the email labels, digits alone too', () => {
+    const note = emailNoteOf('', lines('Laufhose Beispiel 7/8', '', 'Artikelnummer: 123.456.789', '', 'Farbe: Schwarz', '', 'Größe: 38', '', 'Preis: 39,99 €', '', 'Menge: 1', 'Zum Artikel »'));
+    expect(note?.items).toEqual([{ name: 'Laufhose Beispiel 7/8', variant: 'Schwarz, 38', quantity: 1 }]);
+  });
+
+  it('reads one line items: "2 × Example tea mug" and "Example tea mug x 2"', () => {
+    expect(emailNoteOf('', '2 × Example tea mug')?.items).toEqual([{ name: 'Example tea mug', quantity: 2 }]);
+    expect(emailNoteOf('', 'Example tea mug x 2')?.items).toEqual([{ name: 'Example tea mug', quantity: 2 }]);
+    // A single word is a table's or a size's: "Total × 1".
+    expect(emailNoteOf('', 'Total × 1')).toBeNull();
+  });
+
+  it('never takes a heading above a gap for the item, nor a long label line', () => {
+    const note = emailNoteOf('', lines('Détails de la commande', '', '', '* Example Brand Model Two: Forest Green', 'Quantité : 1'));
+    expect(note?.items).toEqual([{ name: 'Example Brand Model Two: Forest Green', quantity: 1 }]);
+    expect(emailNoteOf('', lines('Your items', '', '', 'Quantity: 1'))).toBeNull();
+  });
+
+  it('keeps each item to its own lines', () => {
+    const note = emailNoteOf('', lines('> Example lamp E27', '>', '> Menge: 1', '>', '> Example cable 2 m', '>', '> Menge: 3'));
+    expect(note?.items.map(itemLine)).toEqual(['1 × Example lamp E27', '3 × Example cable 2 m']);
+  });
+
+  it('reads a pickup code, a return code and the days to return it, under their labels', () => {
+    expect(emailNoteOf('', 'Your pickup code: 4821')?.pickupCode).toBe('4821');
+    expect(emailNoteOf('', 'Abholcode 4821')?.pickupCode).toBe('4821');
+    expect(emailNoteOf('', 'Code de retrait : AB48')?.pickupCode).toBe('AB48');
+    expect(emailNoteOf('', 'Return code: R12345')?.returnCode).toBe('R12345');
+    expect(emailNoteOf('', 'You can return it within 30 days of delivery.')?.returnDays).toBe(30);
+    expect(emailNoteOf('', 'Vous avez 14 jours pour le retourner.')?.returnDays).toBe(14);
+    expect(emailNoteOf('', '30 Tage Rückgaberecht')?.returnDays).toBe(30);
+    expect(emailNoteOf('', 'Retourneren kan binnen 30 dagen.')?.returnDays).toBe(30);
+    expect(emailNoteOf('', 'Hai 30 giorni per il reso.')?.returnDays).toBe(30);
+  });
+
+  it('takes no promotion code, no word for a code, and nothing from a link', () => {
+    expect(emailNoteOf('', 'Use code: SAVE20 for 20% off your next order')).toBeNull();
+    expect(emailNoteOf('', 'Pickup code: see the app')).toBeNull();
+    expect(emailNoteOf('', 'https://shop.example/track?return=1&days=30 days')).toBeNull();
+    expect(emailNoteOf('', 'Delivery: 3-5 days')).toBeNull();
+  });
+
+  it('adds the order number only beside something else', () => {
+    expect(emailNoteOf('Your order #EX-12345 has shipped', 'Track it on our site.')).toBeNull();
+    expect(emailNoteOf('Your order #EX-12345 has shipped', '2 × Example tea mug')).toEqual({
+      items: [{ name: 'Example tea mug', quantity: 2 }], order: 'EX-12345',
+    });
+  });
+
+  it('never takes a name, an address, a phone number, a price, a link or a tracking number', () => {
+    const note = emailNoteOf('', lines(
+      'Jane Example', 'jane@example.com', 'Quantity: 1', '',
+      'Example tea mug https://shop.example/p/1', 'Quantity: 1', '',
+      '+44 20 7946 0000 Example mug', 'Quantity: 1', '',
+      'Example mug 1Z999AA10123456784', 'Quantity: 1', '',
+      'Example mug 12,99 €', 'Quantity: 1',
+    ), ['1Z999AA10123456784']);
+    expect(note).toBeNull();
+  });
+
+  it('reads no sentence for an item', () => {
+    expect(emailNoteOf('', lines('Thanks for your order. We hope you like it.', 'Quantity: 1'))).toBeNull();
+  });
+
+  it('keeps at most eight items', () => {
+    const many = Array.from({ length: 12 }, (_, at) => `${at + 1} × Example item number ${String.fromCharCode(65 + at)}`);
+    expect(emailNoteOf('', lines(...many))?.items).toHaveLength(MOST_EMAIL_NOTE_ITEMS);
+  });
+});
+
+describe('mergeEmailNotes', () => {
+  it('adds a later email\'s new items and codes to the note, keeping what it had', () => {
+    const merged = mergeEmailNotes(
+      { items: [{ name: 'Example tea mug', quantity: 2 }], order: 'EX-1' },
+      { items: [{ name: 'Example tea mug', quantity: 2 }, { name: 'Example socks', quantity: 1 }], pickupCode: '4821', order: 'EX-2' },
+    );
+    expect(merged).toEqual({
+      items: [{ name: 'Example tea mug', quantity: 2 }, { name: 'Example socks', quantity: 1 }], order: 'EX-1', pickupCode: '4821',
+    });
+  });
+
+  it('starts from the new note when there is none', () => {
+    expect(mergeEmailNotes(null, { items: [], returnDays: 30 })).toEqual({ items: [], returnDays: 30 });
+  });
+});

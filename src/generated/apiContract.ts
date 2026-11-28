@@ -79038,6 +79038,7 @@ export interface ApiPackageRow {
   "label": string;
   "note"?: string;
   "files"?: Array<ApiPackageFile>;
+  "email_note"?: ApiEmailNote;
   "carrier": ApiCarrierId;
   "created_at": string;
   "expected_delivery": string | null;
@@ -79132,6 +79133,18 @@ export interface ApiPackageFile {
   "expires_at": string;
 }
 
+export interface ApiEmailNote {
+  "items": Array<{
+  "name": string;
+  "quantity": number;
+  "variant"?: string;
+}>;
+  "order"?: string;
+  "pickup_code"?: string;
+  "return_days"?: number;
+  "return_code"?: string;
+}
+
 export type ApiPackageFileType = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
 
 export interface ApiAddPackageFileResponse {
@@ -79162,6 +79175,7 @@ export interface ApiCreatePackageRequest {
 export interface ApiRenamePackageRequest {
   "label"?: string;
   "note"?: string | null;
+  "remove_email_note"?: boolean;
 }
 
 export interface ApiChangePackageCarrierRequest {
@@ -79709,6 +79723,7 @@ export interface ApiAddByEmail {
   "recent": Array<ApiAddByEmailEntry>;
   "confirmation": ApiForwardingConfirmation | null;
   "notify"?: boolean;
+  "emailNotes"?: boolean;
 }
 
 export interface ApiAddByEmailEntry {

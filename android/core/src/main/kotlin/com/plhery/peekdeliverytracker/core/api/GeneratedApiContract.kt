@@ -4899,6 +4899,7 @@ data class Parcel(
     val label: String,
     val note: String? = null,
     val files: List<PackageFile>? = null,
+    @SerialName("email_note") val emailNote: EmailNote? = null,
     val carrier: CarrierId,
     @SerialName("created_at") val createdAt: String,
     @SerialName("expected_delivery") val expectedDelivery: String? = null,
@@ -4940,6 +4941,15 @@ data class PackageFile(
     val url: String,
     @SerialName("thumbnail_url") val thumbnailUrl: String? = null,
     @SerialName("expires_at") val expiresAt: String,
+)
+
+@Serializable
+data class EmailNote(
+    val items: List<EmailNoteItemsItem>,
+    val order: String? = null,
+    @SerialName("pickup_code") val pickupCode: String? = null,
+    @SerialName("return_days") val returnDays: Int? = null,
+    @SerialName("return_code") val returnCode: String? = null,
 )
 
 @Serializable
@@ -4988,6 +4998,7 @@ data class CreatePackageRequest(
 data class RenamePackageRequest(
     val label: String? = null,
     val note: String? = null,
+    @SerialName("remove_email_note") val removeEmailNote: Boolean? = null,
 )
 
 @Serializable
@@ -5732,6 +5743,7 @@ data class AddByEmail(
     val recent: List<AddByEmailEntry>,
     val confirmation: ForwardingConfirmation? = null,
     val notify: Boolean? = null,
+    val emailNotes: Boolean? = null,
 )
 
 @Serializable
@@ -6078,6 +6090,13 @@ data class CarrierData(
     @SerialName("destination_country") val destinationCountry: String? = null,
     val routing: CarrierDataRouting? = null,
     @SerialName("return_held") val returnHeld: Boolean? = null,
+)
+
+@Serializable
+data class EmailNoteItemsItem(
+    val name: String,
+    val quantity: Int,
+    val variant: String? = null,
 )
 
 @Serializable

@@ -9,6 +9,7 @@ import type {
   ApiCreatePackageResponse,
   ApiCreatePackageRequest,
   ApiChangePackageCarrierRequest,
+  ApiEmailNote,
   ApiChangePackageCarrierResponse,
   ApiOkResponse,
   ApiPackageFile,
@@ -26,6 +27,7 @@ import type {
 import {
   ParcelAlreadyExistsError,
   RefreshTimeoutError,
+  type EmailNote,
   type NewParcelInput,
   type ParcelCarrierInput,
   type ParcelFile,
@@ -210,6 +212,7 @@ export function toParcel(row: ApiPackageRow): ParcelWithEvents {
     archivedAt: row.archived_at ?? undefined,
     ...(row.note ? { note: row.note } : {}),
     ...(row.files?.length ? { files: row.files.map(toParcelFile) } : {}),
+    ...(row.email_note ? { emailNote: toEmailNote(row.email_note) } : {}),
     newsAt: row.news_at ?? undefined,
     seenAt: row.seen_at ?? undefined,
     notificationsMuted: row.notifications_muted,
@@ -221,6 +224,17 @@ export function toParcel(row: ApiPackageRow): ParcelWithEvents {
       carrier: row.carrier_outage.carrier, since: row.carrier_outage.since,
       ...(row.carrier_outage.tracking_url ? { trackingUrl: row.carrier_outage.tracking_url } : {}),
     } } : {}),
+  };
+}
+
+/** What the emails said about the parcel, as the note shows it. */
+export function toEmailNote(row: ApiEmailNote): EmailNote {
+  return {
+    items: row.items.map(({ name, quantity, variant }) => ({ name, quantity, ...(variant ? { variant } : {}) })),
+    ...(row.order ? { order: row.order } : {}),
+    ...(row.pickup_code ? { pickupCode: row.pickup_code } : {}),
+    ...(row.return_days ? { returnDays: row.return_days } : {}),
+    ...(row.return_code ? { returnCode: row.return_code } : {}),
   };
 }
 
@@ -578,6 +592,12 @@ export function createApiRepo(
         body: JSON.stringify(body),
         ...(options?.keepalive ? { keepalive: true } : {}),
       });
+      return rememberParcel(toParcel(row));
+    },
+
+    async removeEmailNote(id: string, note?: string): Promise<ParcelWithEvents> {
+      const body: ApiRenamePackageRequest = { remove_email_note: true, ...(note === undefined ? {} : { note: note.trim() ? note : null }) };
+      const row = await request<ApiPackageRow>(`/api/packages/${encodeURIComponent(id)}`, auth, { method: 'PATCH', body: JSON.stringify(body) });
       return rememberParcel(toParcel(row));
     },
 

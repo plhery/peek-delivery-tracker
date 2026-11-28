@@ -4,7 +4,7 @@ description: Przekaż e-mail o wysyłce na swój własny adres Peek, a Peek doda
 slug: sledzenie-przesylek-z-e-maila
 picture: Koperta wysuwa się ze skrzynki odbiorczej prosto na listę przesyłek w telefonie, a Pip, paczka z buzią, macha ze szczytu listy.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-28
 ---
 
 Przekaż e-mail o wysyłce na swój własny adres e-mail w Peek, a Peek doda przesyłkę do twoich dostaw. Ten adres znajdziesz w menu „Ustawienia” → „Dostawy” → „Dodawaj przesyłki e-mailem”. Możesz przekazać jeden e-mail ręcznie albo ustawić aplikację pocztową tak, żeby sama przekazywała e-maile o wysyłce.
@@ -20,6 +20,8 @@ Potrzebujesz konta Peek: goście, którzy śledzą przesyłki bez konta, nie dos
 :::
 
 Każda przesyłka dostaje nazwę sklepu, który wysłał e-mail, uporządkowaną („EXAMPLE® SHOP AG” zmienia się w „Example Shop”), a gdy e-mail jest od przewoźnika, nazwę sklepu, dla którego według tego e-maila przewoźnik wiezie paczkę. Peek oznacza przesyłkę na liście jako nową i wysyła jedno powiadomienie, „Dodano z e-maila”, z jej nazwą i przewoźnikiem.
+
+Gdy e-mail wymienia jedną twoją przesyłkę i żadnej innej, Peek wpisuje też to, co wylicza, na przykład produkty, numer zamówienia albo kod odbioru, na górze notatki tej przesyłki, pod „Z twojego e-maila”, widoczne tylko dla ciebie: „Zachowaj w mojej notatce” kopiuje to do twojej notatki, „Usuń” usuwa to na dobre, a „Dodawaj do notatki przesyłki to, co mówi e-mail” na tej samej stronie to wyłącza.
 
 ## Czy mogę automatycznie śledzić przesyłki z e-maila?
 

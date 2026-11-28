@@ -11,6 +11,16 @@
 .note-card__text a { color: var(--tone, var(--blue)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .note-card__more { min-height: 36px; margin: 2px 0 -6px; padding: 0; background: none; color: var(--ink); font-size: 13px; font-weight: 650; }
 
+/* What the shop's email said: read-only, under its envelope, above the reader's own words. */
+.note-email { margin: 6px 8px 10px 0; padding: 10px 12px 2px; border-radius: 12px; background: var(--control); }
+.note-email__title { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: var(--ink-soft); font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.note-email__title svg { flex: 0 0 auto; width: 14px; height: 14px; }
+.note-email__lines { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.note-email__actions { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.note-email__actions .text-button { min-height: 40px; padding: 6px 0; color: var(--ink); font-size: 13px; font-weight: 650; }
+.note-email__actions .text-button:disabled { opacity: .5; }
+.note-email__failed { margin: 0 0 8px; color: var(--orange-text); font-size: 13px; }
+
 .note-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .note-files--sheet { margin: 0; }
 .note-thumb { position: relative; display: block; flex: 0 0 auto; width: 60px; height: 60px; }

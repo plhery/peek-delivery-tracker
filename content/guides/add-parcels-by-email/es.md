@@ -4,7 +4,7 @@ description: Reenvía un correo de envío a tu propia dirección de Peek y Peek 
 slug: seguimiento-paquetes-por-correo
 picture: Un sobre sale de una bandeja de entrada y entra en una lista de paquetes en un móvil, y Pip, el paquete con cara, saluda desde lo alto de la lista.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-28
 ---
 
 Reenvía el correo de envío a tu propia dirección de correo de Peek, y Peek añade el paquete a tus entregas. Esa dirección está en «Ajustes» → «Entregas» → «Añadir paquetes por correo», y puedes reenviar un correo a mano o hacer que tu app de correo reenvíe sola los correos de envío.
@@ -20,6 +20,8 @@ Necesitas una cuenta de Peek: los invitados, que siguen paquetes sin cuenta, no 
 :::
 
 Cada paquete recibe el nombre de la tienda que envió el correo, retocado («EXAMPLE® SHOP AG» pasa a ser «Example Shop») o, si el correo es de un transportista, el de la tienda para la que dice llevarlo. Peek lo marca como nuevo en tu lista y envía una sola notificación, «Añadido desde tu correo», con su nombre y su transportista.
+
+Si el correo nombra uno de tus paquetes y ningún otro, Peek también pone lo que enumera, como los artículos, el número de pedido o un código de recogida, al principio de la nota de ese paquete, bajo «De tu correo», solo para ti: «Guardar en mi nota» lo copia en tu nota, «Quitar» lo retira para siempre y «Añadir a la nota del paquete lo que dice el correo», en la misma página, lo desactiva.
 
 ## ¿Puedo seguir mis paquetes automáticamente desde el correo?
 

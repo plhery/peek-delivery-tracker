@@ -4,7 +4,7 @@ description: Inoltra un'e-mail di spedizione al tuo indirizzo Peek e Peek aggiun
 slug: tracciare-pacchi-dalle-email
 picture: Una busta scivola fuori da una casella di posta in un elenco di pacchi su un telefono, e Pip, il pacco con la faccia, saluta dalla cima dell'elenco.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-28
 ---
 
 Inoltra l'e-mail di spedizione al tuo indirizzo e-mail Peek personale e Peek aggiunge il pacco alle tue consegne. L'indirizzo lo trovi in «Impostazioni» → «Consegne» → «Aggiungi pacchi via e-mail», e puoi inoltrare un'e-mail a mano oppure lasciare che la tua app di posta inoltri da sola le e-mail di spedizione.
@@ -20,6 +20,8 @@ Serve un account Peek: gli ospiti, che seguono i pacchi senza account, non ricev
 :::
 
 Ogni pacco prende il nome del negozio che ha inviato l'e-mail, ripulito («EXAMPLE® SHOP AG» diventa «Example Shop»), oppure, per l'e-mail di un corriere, quello del negozio per cui dice di consegnare. Peek lo segna come nuovo nel tuo elenco e invia una sola notifica, «Aggiunto dalla tua e-mail», con il suo nome e il corriere.
+
+Se l'e-mail nomina uno dei tuoi pacchi e nessun altro, Peek mette anche ciò che elenca, come gli articoli, il numero d'ordine o un codice di ritiro, in cima alla nota di quel pacco, sotto «Dalla tua e-mail», visibile solo a te: «Tieni nella mia nota» lo copia nella tua nota, «Rimuovi» lo toglie per sempre e «Aggiungi alla nota del pacco ciò che dice l’e-mail», nella stessa pagina, lo disattiva.
 
 ## Posso tracciare i pacchi in automatico dalle mie e-mail?
 

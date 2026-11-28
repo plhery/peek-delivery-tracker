@@ -131,6 +131,7 @@ export default function App({
     addParcel,
     renameParcel,
     saveParcelNote,
+    removeEmailNote,
     addParcelFile,
     removeParcelFile,
     changeParcelCarrier,
@@ -838,6 +839,7 @@ export default function App({
           onAddNoteFile={(p, file, name, onProgress, signal) => addParcelFile(p.id, file, name, onProgress, signal)}
           onRemoveNoteFile={(p, fileId, keepalive) => removeParcelFile(p.id, fileId, keepalive ? { keepalive } : undefined)}
           onRereadNote={() => retryLoad()}
+          onRemoveEmailNote={(p, note) => removeEmailNote(p.id, note)}
           onChangeCarrier={(p, input) => changeParcelCarrier(p.id, input)}
           usedCarriers={usedCarriers}
           postcodes={givenPostcodes}

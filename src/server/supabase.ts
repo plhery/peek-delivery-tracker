@@ -185,6 +185,7 @@ function inboundMailbox(value: unknown): InboundMailbox | null {
       ? { code: text(row.confirmation_code), link: text(row.confirmation_link), receivedAt: confirmedAt }
       : null,
     notify: row.notify_added !== false,
+    emailNotes: row.email_notes !== false,
   };
 }
 
@@ -366,6 +367,8 @@ export interface InboundMailbox {
   confirmation: { code: string | null; link: string | null; receivedAt: string } | null;
   /** Whether each parcel an email adds is notified to the account's browsers and phones. */
   notify: boolean;
+  /** Whether what an email says about its parcel (items, a pickup code, a return) goes on the parcel's page. */
+  emailNotes: boolean;
 }
 
 /** `waiting`: the email's shop link named no parcel yet, and the account waits for the shop (shop_waits). */
@@ -1580,6 +1583,31 @@ export class SupabaseServiceClient extends SupabaseClient {
     return inboundMailbox(await this.request('/rest/v1/rpc/set_inbound_mailbox_notify', {
       method: 'POST', body: { p_user_id: userId, p_notify: notify },
     }));
+  }
+
+  /** Switches the notes from emails on or off. Null for an account without an address. */
+  async setInboundMailboxEmailNotes(userId: string, on: boolean): Promise<InboundMailbox | null> {
+    return inboundMailbox(await this.request('/rest/v1/rpc/set_inbound_mailbox_email_notes', {
+      method: 'POST', body: { p_user_id: userId, p_on: on },
+    }));
+  }
+
+  /** What earlier emails said about the account's parcel, or null when none did; `removed` once the owner removed it. */
+  async packageEmailNote(userId: string, packageId: string): Promise<{ note: JsonObject; removed: boolean } | null> {
+    const found = rows(await this.request(
+      `/rest/v1/package_email_notes?package_id=eq.${encodeURIComponent(packageId)}&user_id=eq.${encodeURIComponent(userId)}&select=note,removed`,
+    ))[0];
+    return found && isRecord(found.note) ? { note: found.note, removed: found.removed === true } : null;
+  }
+
+  /**
+   * Writes what the emails said about the account's parcel. False when the parcel isn't the account's, the account
+   * turned notes from emails off, or the owner removed this parcel's.
+   */
+  async setPackageEmailNote(userId: string, packageId: string, note: JsonObject): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/set_package_email_note', {
+      method: 'POST', body: { p_user_id: userId, p_package_id: packageId, p_note: note },
+    }) === true;
   }
 
   /**
@@ -3337,6 +3365,13 @@ export class SupabaseUserClient extends SupabaseClient {
   async setPackageNote(packageId: string, note: string | null): Promise<boolean> {
     return await this.request('/rest/v1/rpc/set_package_note', {
       method: 'POST', body: { p_package_id: packageId, p_body: note },
+    }) === true;
+  }
+
+  /** Removes what the emails said on the owner's parcel, for good. False when the parcel is not the caller's. */
+  async removePackageEmailNote(packageId: string): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/remove_package_email_note', {
+      method: 'POST', body: { p_package_id: packageId },
     }) === true;
   }
 

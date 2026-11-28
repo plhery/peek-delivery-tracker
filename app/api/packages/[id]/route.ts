@@ -18,7 +18,10 @@ interface PackageParameters extends RouteParameters {
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** A new name, a new private note (null or blank deletes it), or both. */
+/**
+ * A new name, a new private note (null or blank deletes it), or both; `remove_email_note: true` removes what the emails
+ * said on it, so that "Keep in my note" is one change.
+ */
 export const PATCH = apiRoute<PackageParameters>(async (context) => {
   const { id } = await context.route.params;
   const requestedId = parseUuid(id, 'package id');
@@ -32,6 +35,7 @@ export const PATCH = apiRoute<PackageParameters>(async (context) => {
   if (changes.note !== undefined && !await client.setPackageNote(packageId, changes.note)) {
     throw new HttpError(404, 'Package not found');
   }
+  if (changes.removeEmailNote && !await client.removePackageEmailNote(packageId)) throw new HttpError(404, 'Package not found');
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new HttpError(404, 'Package not found');
   return json(await servedOwnParcel(client, parcel, clientInputs(context.request)));

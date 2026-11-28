@@ -29,7 +29,7 @@ const none = { params: Promise.resolve({}) };
 const earlier = { at: '2026-11-02T09:00:00.000Z', sender: 'Example Shop', result: 'added' as const, added: 1 };
 const mailbox: InboundMailbox = {
   token, createdAt: '2026-11-03T10:00:00.000Z', usedToday: 2, lastMailAt: null, lastResult: null, lastAdded: null, recent: [earlier], confirmation: null,
-  notify: true,
+  notify: true, emailNotes: true,
 };
 
 beforeEach(() => {
@@ -66,7 +66,7 @@ describe('the account\'s forwarding address', () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue(mailbox);
     const answer = await (await readInbox(signedIn('GET'), none)).json();
     expect(answer).toEqual({
-      inbox: { address: recipient, createdAt: mailbox.createdAt, usedToday: 2, lastMailAt: null, lastResult: null, lastAdded: null, recent: [earlier], confirmation: null, notify: true },
+      inbox: { address: recipient, createdAt: mailbox.createdAt, usedToday: 2, lastMailAt: null, lastResult: null, lastAdded: null, recent: [earlier], confirmation: null, notify: true, emailNotes: true },
       dailyLimit: 30,
     });
     expect(Object.keys(answer.inbox).sort()).toEqual(Object.keys(contract.components.schemas.AddByEmail.properties).sort());
@@ -124,7 +124,7 @@ describe('the account\'s forwarding address', () => {
     vi.spyOn(SupabaseUserClient.prototype, 'getNotificationPreferences').mockResolvedValue({ enabled_stages: [], email_on_delivery: null } as never);
     vi.spyOn(SupabaseUserClient.prototype, 'listDeliveryEmails').mockResolvedValue([]);
     const exported = await (await exportAccount(signedIn('GET'), none)).json();
-    expect(exported.addByEmail).toEqual({ address: recipient, createdAt: mailbox.createdAt, usedToday: 2, lastMailAt: null, lastResult: null, lastAdded: null, recent: [earlier], confirmation: null, notify: true });
+    expect(exported.addByEmail).toEqual({ address: recipient, createdAt: mailbox.createdAt, usedToday: 2, lastMailAt: null, lastResult: null, lastAdded: null, recent: [earlier], confirmation: null, notify: true, emailNotes: true });
   });
 
   it('puts the twin numbers its emails named into the account export, read for this account', async () => {
@@ -160,9 +160,24 @@ describe('the account\'s forwarding address', () => {
     expect(set).toHaveBeenCalledTimes(2);
   });
 
+  it('switches notes from emails on and off, alone or with the notification', async () => {
+    const notes = vi.spyOn(SupabaseServiceClient.prototype, 'setInboundMailboxEmailNotes').mockResolvedValue({ ...mailbox, emailNotes: false });
+    const notify = vi.spyOn(SupabaseServiceClient.prototype, 'setInboundMailboxNotify').mockResolvedValue(mailbox);
+    const answer = await (await notifyInbox(signedIn('PATCH', { emailNotes: false }), none)).json();
+    expect(notes).toHaveBeenCalledExactlyOnceWith(userId, false);
+    expect(notify).not.toHaveBeenCalled();
+    expect(answer).toMatchObject({ inbox: { emailNotes: false } });
+    expect((await notifyInbox(signedIn('PATCH', { emailNotes: 'no' }), none)).status).toBe(400);
+    expect((await notifyInbox(signedIn('PATCH', { notify: true, emailNotes: true }), none)).status).toBe(200);
+    expect(notify).toHaveBeenCalledOnce();
+    expect(notes).toHaveBeenCalledTimes(2);
+  });
+
   it('reads a mailbox from before the choice as notified', async () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue({ token, created_at: mailbox.createdAt, used_today: 0, recent: [] });
-    expect((await (await readInbox(signedIn('GET'), none)).json()).inbox.notify).toBe(true);
+    const inbox = (await (await readInbox(signedIn('GET'), none)).json()).inbox;
+    expect(inbox.notify).toBe(true);
+    expect(inbox.emailNotes).toBe(true);
   });
 
   it('is turned off, even by an account the setting is no longer open to', async () => {
@@ -373,6 +388,9 @@ function account(options: { known?: string[]; allowance?: number; country?: stri
     name: vi.spyOn(service, 'nameUnnamedPackage').mockResolvedValue(false),
     announce: vi.spyOn(service, 'parcelsAddedByEmail').mockResolvedValue(0),
     twin: vi.spyOn(service, 'recordTwinNumbers').mockResolvedValue(true),
+    // What earlier emails said about a parcel: nothing unless a test says otherwise.
+    emailNote: vi.spyOn(service, 'packageEmailNote').mockResolvedValue(null),
+    writeNote: vi.spyOn(service, 'setPackageEmailNote').mockResolvedValue(true),
   };
 }
 
@@ -857,6 +875,49 @@ describe('an email to a forwarding address', () => {
     const large = new Uint8Array(1_048_577);
     expect((await posted(large)).status).toBe(413);
     expect(db.owner).not.toHaveBeenCalled();
+  });
+
+  describe('what a shop\'s email says about the one parcel it names', () => {
+    const order = (number: string) => mail('"Example Shop" <orders@example-shop.com>', 'Your order EX-4821 has shipped', `Tracking: ${number}\n\nExample wool socks\nQuantity: 2`);
+
+    it('goes on that parcel, with the order number beside the items', async () => {
+      const db = account({ known: [UPS] });
+      expect((await posted(order(UPS))).status).toBe(202);
+      expect(db.writeNote).toHaveBeenCalledExactlyOnceWith(userId, `known-${UPS}`, { items: [{ name: 'Example wool socks', quantity: 2 }], order: 'EX-4821' });
+      expect(vi.mocked(console.log).mock.calls.flat().join('\n')).toMatch(/"noted":true/);
+    });
+
+    it('joins what an earlier email said', async () => {
+      const db = account({ known: [UPS] });
+      db.emailNote.mockResolvedValue({ note: { items: [{ name: 'Example tea mug', quantity: 1 }] }, removed: false });
+      await posted(order(UPS));
+      expect(db.writeNote.mock.calls[0]?.[2]).toMatchObject({ items: [{ name: 'Example tea mug', quantity: 1 }, { name: 'Example wool socks', quantity: 2 }] });
+    });
+
+    it('stays off a parcel whose owner removed it', async () => {
+      const db = account({ known: [UPS] });
+      db.emailNote.mockResolvedValue({ note: {}, removed: true });
+      await posted(order(UPS));
+      expect(db.writeNote).not.toHaveBeenCalled();
+    });
+
+    it('is not written when the email names two parcels, or comes from a carrier', async () => {
+      const db = account({ known: [UPS, DHL] });
+      await posted(mail('"Example Shop" <orders@example-shop.com>', 'Shipped', `Tracking: ${UPS} and ${DHL}\n\nExample wool socks\nQuantity: 2`));
+      await posted(mail('DHL <noreply@dhl.com>', 'Your Example Shop shipment is on its way', `Sendungsnummer ${DHL}\n\nExample wool socks\nAnzahl: 2`));
+      expect(db.emailNote).not.toHaveBeenCalled();
+      expect(db.writeNote).not.toHaveBeenCalled();
+    });
+
+    it('leaves the parcel as it was when writing fails, and reports it', async () => {
+      const db = account({ known: [UPS] });
+      const failure = new SupabaseError('database down', 503);
+      db.writeNote.mockRejectedValue(failure);
+      const report = vi.spyOn(monitoring, 'captureOperationalError').mockReturnValue(null);
+      expect((await posted(order(UPS))).status).toBe(202);
+      expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'inbound-email', operation: 'email_note' });
+      expect(db.record).toHaveBeenCalledWith(userId, 'known', 0, null, 'Example Shop');
+    });
   });
 
   it('is not taken when the server takes no email', async () => {

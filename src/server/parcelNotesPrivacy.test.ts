@@ -23,7 +23,8 @@ vi.mock('./email/card', () => ({ deliveryCard: drawn.card }));
 // Synthetic values only. Whatever carries them, a row read for its owner, should never reach anyone else.
 const NOTE = 'Synthetic gate code 4711, behind the bins';
 const FILE_NAME = 'Synthetic receipt.jpg';
-const PRIVATE = /Synthetic gate code|Synthetic receipt|package_notes|package_files|api\/files/;
+const EMAIL_ITEM = 'Synthetic wool socks';
+const PRIVATE = /Synthetic gate code|Synthetic receipt|Synthetic wool socks|package_notes|package_files|package_email_notes|email_note|api\/files/;
 const parcelId = '7b000000-0000-4000-a000-000000000001';
 const fileId = '7b000000-0000-4000-b000-000000000001';
 
@@ -33,6 +34,8 @@ const noted = {
   package_files: [{ id: fileId, name: FILE_NAME, content_type: 'image/jpeg', size: 1_024, width: 800, height: 600, created_at: '2026-11-25T09:00:00Z' }],
   note: NOTE,
   files: [{ id: fileId, name: FILE_NAME, content_type: 'image/jpeg', size: 1_024, url: `/api/files/${fileId}?v=full`, thumbnail_url: `/api/files/${fileId}?v=thumb` }],
+  package_email_notes: { note: { items: [{ name: EMAIL_ITEM, quantity: 2 }], pickupCode: '4821' } },
+  email_note: { items: [{ name: EMAIL_ITEM, quantity: 2 }], pickup_code: '4821' },
 };
 
 const scan = (stage: string, occurred_at: string) => ({
@@ -65,7 +68,7 @@ describe('a parcel\'s private note', () => {
     const sources = (dir: string): string[] => readdirSync(join(root, dir), { withFileTypes: true, recursive: true })
       .filter((entry) => entry.isFile() && /\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name))
       .map((entry) => relative(root, join(entry.parentPath, entry.name)));
-    const naming = /package_notes|package_files|package_file_content|NOTE_EMBED/;
+    const naming = /package_notes|package_files|package_file_content|package_email_notes|NOTE_EMBED/;
     const files = [...sources('src/server'), ...sources('app')].filter((file) => naming.test(readFileSync(join(root, file), 'utf8')));
     expect(files.sort()).toEqual(['src/server/parcelNotes.ts', 'src/server/supabase.ts']);
 
@@ -80,7 +83,8 @@ describe('a parcel\'s private note', () => {
       if (naming.test(line) && !/^\s*(?:\/\*\*|\*|\/\/)/.test(line)) methods.add(current);
     }
     expect([...methods].sort()).toEqual([
-      '(imports)', 'getOwnedPackage', 'listAccountPackages', 'listAddedFromSession', 'packageFile', 'packageFileContent', 'packageSelect',
+      '(imports)', 'getOwnedPackage', 'listAccountPackages', 'listAddedFromSession', 'packageEmailNote', 'packageFile', 'packageFileContent',
+      'packageSelect',
     ]);
 
     // Only an assistant asks the service client for a parcel with its note.

@@ -30,3 +30,8 @@ export async function closeAddByEmail(auth: ApiAuth): Promise<void> {
 export async function setAddByEmailNotify(auth: ApiAuth, notify: boolean): Promise<ApiAddByEmailResponse> {
   return answer(await authenticatedFetch(PATH, auth, { method: 'PATCH', body: JSON.stringify({ notify }) }));
 }
+
+/** Switches on or off what an email says going on its parcel's note. */
+export async function setAddByEmailNotes(auth: ApiAuth, emailNotes: boolean): Promise<ApiAddByEmailResponse> {
+  return answer(await authenticatedFetch(PATH, auth, { method: 'PATCH', body: JSON.stringify({ emailNotes }) }));
+}

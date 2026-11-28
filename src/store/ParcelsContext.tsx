@@ -55,6 +55,8 @@ interface ParcelsState {
   renameParcel: (id: string, label: string) => Promise<ParcelWithEvents>;
   /** Saves a parcel's private note; null or blank text deletes it. */
   saveParcelNote: (id: string, note: string | null, options?: { keepalive?: boolean }) => Promise<ParcelWithEvents>;
+  /** Removes what the emails said on the parcel; with `note`, keeps it as the parcel's note in the same change. */
+  removeEmailNote: (id: string, note?: string) => Promise<ParcelWithEvents>;
   /** Adds a photo or PDF to a parcel's note, telling how many bytes have gone. */
   addParcelFile: (id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal) => Promise<ParcelWithEvents>;
   /** Removes one of a parcel's note's files; `keepalive` as the page goes away. */
@@ -323,6 +325,16 @@ export function ParcelsProvider({
     }
   }, [repo, replaceParcel, rememberNoteError]);
 
+  const removeEmailNote = useCallback(async (id: string, note?: string) => {
+    try {
+      if (!repo.removeEmailNote) throw new Error('Notes from emails are unavailable');
+      return replaceParcel(await repo.removeEmailNote(id, note));
+    } catch (error) {
+      rememberNoteError(error);
+      throw error;
+    }
+  }, [repo, replaceParcel, rememberNoteError]);
+
   const addParcelFile = useCallback(async (id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal) => {
     try {
       if (!repo.addFile) throw new Error('Files are unavailable');
@@ -526,6 +538,7 @@ export function ParcelsProvider({
       addParcel,
       renameParcel,
       saveParcelNote,
+      removeEmailNote,
       addParcelFile,
       removeParcelFile,
       changeParcelCarrier,
@@ -553,6 +566,7 @@ export function ParcelsProvider({
       addParcel,
       renameParcel,
       saveParcelNote,
+      removeEmailNote,
       addParcelFile,
       removeParcelFile,
       changeParcelCarrier,

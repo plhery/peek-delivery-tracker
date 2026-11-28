@@ -80044,14 +80044,15 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": [
-                  "notify"
-                ],
                 "properties": {
                   "notify": {
                     "type": "boolean"
+                  },
+                  "emailNotes": {
+                    "type": "boolean"
                   }
-                }
+                },
+                "minProperties": 1
               }
             }
           }
@@ -83726,6 +83727,10 @@
             },
             "description": "The photos and PDFs on the owner's note, oldest first. Absent when there are none. Up to five are added to a parcel; when its two legs join, it keeps the files of both."
           },
+          "email_note": {
+            "$ref": "#/components/schemas/EmailNote",
+            "description": "What a forwarded email said about the parcel. Absent when none did, once the owner removed it, or for a parcel not the account's own. Served only on the account's own routes, like `note`."
+          },
           "carrier": {
             "$ref": "#/components/schemas/CarrierId"
           },
@@ -84260,6 +84265,68 @@
           }
         }
       },
+      "EmailNote": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "What a forwarded email said about the parcel that its page doesn't show, read by Peek's rules when the email named this parcel alone: the items, a pickup or locker code, the days or a code for a return, and the shop's order number beside them. Read-only: the owner removes it (PATCH `remove_email_note: true`) or turns it off for the account (`emailNotes` on the forwarding address). The item names and the codes are the email's own words; the apps label the rest in their language.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "quantity"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 999
+                },
+                "variant": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60,
+                  "description": "The size or colour as the email gives it."
+                }
+              }
+            }
+          },
+          "order": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The shop's order number."
+          },
+          "pickup_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "return_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Days the shop gives to send it back."
+          },
+          "return_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        }
+      },
       "PackageFileType": {
         "type": "string",
         "enum": [
@@ -84384,9 +84451,13 @@
             ],
             "maxLength": 1000,
             "description": "Up to 1,000 characters (Unicode code points)."
+          },
+          "remove_email_note": {
+            "type": "boolean",
+            "description": "`true` removes what the emails said on the parcel, for good: later emails add none. Sent with `note` to keep it in the owner's note."
           }
         },
-        "description": "A new name, a new note, or both. A null or blank note deletes the note's text."
+        "description": "A new name, a new note, or both. A null or blank note deletes the note's text. `remove_email_note: true` removes what the emails said."
       },
       "ChangePackageCarrierRequest": {
         "type": "object",
@@ -86759,6 +86830,10 @@
           "notify": {
             "type": "boolean",
             "description": "Whether each parcel an email adds is notified to the account's browsers and phones. Missing means on."
+          },
+          "emailNotes": {
+            "type": "boolean",
+            "description": "Whether what an email says about its parcel (items, a pickup code, a return) goes on the parcel's page. Missing means on."
           }
         }
       },

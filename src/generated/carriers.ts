@@ -8472,6 +8472,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "tracciamento-jcex",
+      "title": "Tracciamento JCEX: codici JCZ, stati e chi consegna",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "lingdong",
       "catalog": "lingdong",
       "slug": "tracciamento-lingdong",
@@ -19602,6 +19610,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063b3"
     },
     {
+      "id": "mrw",
+      "catalog": "mrw",
+      "slug": "otslezhivanie-mrw",
+      "title": "Отслеживание MRW: номер, статусы и контакты",
+      "name": "MRW",
+      "color": "#19133b"
+    },
+    {
       "id": "ctt-express",
       "catalog": "ctt-express",
       "slug": "ctt-express-otslezhivanie",
@@ -19728,6 +19744,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание J&T Express в Германии: трек-номер и статусы",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "otslezhivanie-jcex",
+      "title": "Отслеживание JCEX: номера JCZ, статусы и кто доставляет",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "j-and-t-au",
@@ -23202,6 +23226,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "sk": [
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-tracking",
+      "title": "Sledovanie zásielok InPost: čísla, stavy a vyzdvihnutie",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "packeta",
       "catalog": "packeta",
       "slug": "packeta-sledovanie-zasielky",
@@ -23291,6 +23323,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "hu": [
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-tracking",
+      "title": "Cainiao csomagkövetés: számok, státuszok és elérhetőségek",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
     {
       "id": "evri",
       "catalog": "evri-uk",
@@ -23452,6 +23492,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire Amazon Logistics: cod TBA, Locker și contact",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-tracking",
+      "title": "Urmărire GOFO France: numere GFFR, statusuri și contact",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "sameday",
@@ -23898,6 +23946,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje J&T pošiljke u Njemačkoj: JTDE broj i statusi",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-tracking",
+      "title": "TopYou praćenje pošiljki: TYZR brojevi, statusi i dostava",
+      "name": "TopYou",
+      "color": "#045cd7"
     },
     {
       "id": "gzyl",

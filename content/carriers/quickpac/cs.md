@@ -46,7 +46,7 @@ Pokud pole Quickpac zobrazí „Unfortunately, parcel tracking is not available 
 
 ## Doručení Quickpac, zmeškané zásilky a výdejní místa
 
-Quickpac doručuje pouze ve Švýcarsku, ve vybraných oblastech PSČ. Rychlost volí odesílatel: SameDay a Priority+ dorazí tentýž den, Priority následující pracovní den, Economy nejpozději obden. Večerní doručení do 21:00 a sobotní doručení jsou příplatkové služby, které objednává odesílatel, a obchodní podmínky Quickpac uvádějí, že přepravní lhůty jsou pouze orientační a nejsou zaručeny.
+Quickpac doručuje pouze ve Švýcarsku, ve vybraných oblastech PSČ. Rychlost volí odesílatel: SameDay a Priority+ dorazí tentýž den, Priority následující pracovní den, Economy nejpozději druhý pracovní den. Večerní doručení do 21:00 a sobotní doručení jsou příplatkové služby, které objednává odesílatel, a obchodní podmínky Quickpac uvádějí, že přepravní lhůty jsou pouze orientační a nejsou zaručeny.
 
 **U vašich dveří.** Balíky, které se vejdou a smějí být uloženy, se vloží do balíkové přihrádky poštovní schránky bez zvonění. Zásilky na podpis se předávají osobně; pokud zásilku odmítnete, vrátí se odesílateli. Quickpac nemůže doručovat na PickPost, MyPost24, P. O. Box ani poste restante: pošle vám e-mail nebo SMS a ve sledování vyžádá soukromou adresu.
 
@@ -54,7 +54,7 @@ Quickpac doručuje pouze ve Švýcarsku, ve vybraných oblastech PSČ. Rychlost 
 
 **Zmeškané doručení.** Zveřejněny jsou dvě sady pravidel a žádná stránka neuvádí, která platí pro váš balík, řiďte se proto lístkem nebo zprávou, kterou dostanete:
 
-- **Lístek Quickpac „Abholinformationen“** uvádí blízké výdejní místo, připravené od následujícího pracovního dne. Quickpac uvádí, že tam balík čeká 14 dní, poté se vrací odesílateli. Jeho FAQ zmiňuje místa Migros PickMup; řiďte se lístkem. Ukažte kód pro vyzvednutí z lístku nebo ze sledování. Některé balíky jdou do Coop Pick-up, který vás upozorní přes SMS nebo e-mail. Vlastní pravidlo Coop Pick-up vrací objednávky zpět po 7 dnech.
+- **Lístek Quickpac „Abholinformationen“** uvádí blízké výdejní místo, připravené od následujícího pracovního dne. Quickpac uvádí, že tam balík čeká 14 dní, poté se vrací odesílateli. Jeho FAQ zmiňuje místa Migros PickMup; řiďte se lístkem. Ukažte kód pro vyzvednutí z lístku nebo ze sledování. Některé balíky jdou do Coop Pick-up, který vás upozorní přes SMS nebo e-mail. Coop Pick-up podle vlastních pravidel vrací objednávky po 7 dnech.
 - **Doručovací lístek Planzer Paket** obsahuje kód pro jeho portál pro příjemce: zvolte nový den, určete bezpečné místo nebo se podívejte, který Planzer Parcel shop balík drží. Obchod ho obvykle uchovává 7 dní: vezměte si kód pro vyzvednutí a průkaz totožnosti. Některá místa jsou výdejní boxy, některá otevřená nepřetržitě. Odesílatel může některé volby vypnout.
 
 Zásilky předané poště Swiss Post mají další pokus o doručení a poté čekají na poště.
@@ -93,7 +93,7 @@ Zobrazuje stav, historii, očekávané doručení, hmotnost, rozměry, čas doru
 
 Dokud máte zásilku v Peeku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut; v den, kdy je zásilka na doručení (`In delivery`), každé 2 minuty od 6:00 švýcarského času, dokud sledovací web Planzeru odpovídá. Jinak kontroluje každou hodinu. Po 12 hodinách pouze se stavem „Label created“ nebo „Received by carrier“, nebo po dvou dnech bez novinek, kontroluje každou hodinu bez ohledu na to, jak ji sledujete, a každých 6 hodin po sedmi dnech ve stavu „Label created“.
 
-Když je nejnovější skenování čtyři dny staré a zásilka je stále ve stavu „Label created“, „Received by carrier“ nebo „In transit“, Peek ji označí dnem tohoto skenování, například „No tracking update since Mon 12 Oct“. Stránka zásilky pak uvádí „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Quickpac.“ s odkazem „Get help from Quickpac“ na kontaktní stránku Planzer Paket (v němčině). Po třech týdnech bez nového skenování uvádí „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Quickpac.“.
+Když je nejnovější skenování čtyři dny staré a zásilka je stále ve stavu „Label created“, „Received by carrier“ nebo „In transit“, Peek ji označí dnem tohoto skenování, například „No tracking update since Mon 12 Oct“. Stránka zásilky pak uvádí „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Quickpac.“ s odkazem „Get help from Quickpac“ na kontaktní stránku Planzer Paket (v němčině). Po třech týdnech bez nového skenování uvádí „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Quickpac.“
 
 Peek vás může upozornit na „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže kontaktovat Quickpac za vás.
 

@@ -13,9 +13,9 @@ vi.mock('next/headers', () => ({
 vi.mock('next/server', async (original) => ({ ...await original<typeof import('next/server')>(), connection: async () => undefined }));
 
 /**
- * No carrier is written in a language with pages alone yet: the list gains a Finnish page for the first
- * carrier written in English and another language, and its file is this one. It links another carrier,
- * which has no Finnish page, a guide and the tracker.
+ * The list gains a Finnish page, in place of any real ones, for the first carrier written in English and
+ * another of the site's languages and in no language with pages alone, and its file is this one. It links
+ * another carrier, which has no Finnish page, a guide and the tracker.
  */
 const fixture = vi.hoisted(() => ({ id: '', neighbour: '', guide: '' }));
 const page = () => [
@@ -30,7 +30,10 @@ const page = () => [
 vi.mock('../generated/carriers', async (original) => {
   const generated = await original<typeof import('../generated/carriers')>();
   const links = generated.CARRIER_LINKS;
-  const host = links.en.find(({ id }) => Object.entries(links).some(([language, written]) => language !== 'en' && written.some((link) => link.id === id)))!;
+  const sitesOwn = new Set<string>(generated.CARRIER_LOCALES);
+  const languagesOf = (id: string) => Object.entries(links).filter(([, written]) => written.some((link) => link.id === id)).map(([language]) => language);
+  const host = links.en.find(({ id }) => languagesOf(id).some((language) => language !== 'en' && sitesOwn.has(language))
+    && languagesOf(id).every((language) => sitesOwn.has(language)))!;
   fixture.id = host.id;
   fixture.neighbour = links.en.find(({ id }) => id !== host.id)!.id;
   return { ...generated, CARRIER_LINKS: { ...links, fi: [{ ...host, slug: 'lahetysten-seuranta', title: 'Lähetysten seuranta' }] } };

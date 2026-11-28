@@ -30,7 +30,7 @@ De ontvangersomgeving opent in het Frans en kan worden omgeschakeld naar Engels,
 | `En préparation chez l'expéditeur` | `In preparation at the shipper's` | De afzender heeft de zending aangemeld. GEODIS heeft het pakket nog niet. |
 | `En cours d’acheminement` | `In transit` | Het is onderweg door het netwerk van GEODIS. |
 | `Mise en livraison` | `Delivery in progress` | Het is onderweg voor bezorging. |
-| `En cours de livraison` | – | Het is mee op de rit van de chauffeur. |
+| `En cours de livraison` | – | Het zit in de bezorgronde van de chauffeur. |
 | `Expédition livrée` | `Delivered shipment` | Bezorgd, met de datum. |
 | `Livraison effectuée` | – | Bezorgd. |
 

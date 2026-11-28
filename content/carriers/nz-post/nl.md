@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-NZ Post is de staatsbedrijfs-postdienst van Nieuw-Zeeland, en de koeriersdiensten van CourierPost worden op dezelfde manier gevolgd. Je kunt een pakket volgen met de tool [Track a parcel](https://www.nzpost.co.nz/tools/tracking) van NZ Post op nzpost.co.nz, in de [NZ Post-app](https://www.nzpost.co.nz/personal/app) of door het nummer in het vak hierboven te plakken.
+NZ Post is de postdienst van Nieuw-Zeeland, een staatsbedrijf, en de koeriersdiensten van CourierPost worden op dezelfde manier gevolgd. Je kunt een pakket volgen met de tool [Track a parcel](https://www.nzpost.co.nz/tools/tracking) van NZ Post op nzpost.co.nz, in de [NZ Post-app](https://www.nzpost.co.nz/personal/app) of door het nummer in het vak hierboven te plakken.
 
 De app vereist een gratis My NZ Post-account en kan pushmeldingen sturen terwijl het pakket onderweg is; op de website kun je inloggen om e-mailmeldingen in te schakelen. Als een winkel via Courier verzendt en je e-mailadres of mobiele nummer doorgeeft, kun je ook een e-mail of sms ontvangen wanneer het is opgehaald, onderweg is voor bezorging, is bezorgd of gemist.
 
@@ -38,7 +38,7 @@ De site en tracking van NZ Post zijn uitsluitend in het Engels. Dit zijn de stat
 | `Tracking number allocated to parcel` | De afzender heeft een etiket aangemaakt. NZ Post heeft het pakket nog niet gescand. |
 | `Collected from sender` | Een koerier heeft het bij de afzender opgehaald, of het is afgegeven bij een NZ Post-vestiging. |
 | `International arrival` | Een pakket uit het buitenland is in Nieuw-Zeeland aangekomen. |
-| `Held for clearance` | Wacht op een grensinstantie: er kan een MPI-inspectie nodig zijn of er zijn douanekosten. |
+| `Held for clearance` | Wacht op een grensinstantie: mogelijk is er een MPI-inspectie nodig of zijn er douanekosten te betalen. |
 | `MoH - Medsafe assessment` | Aan de grens vastgehouden terwijl Medsafe, de geneesmiddelentoezichthouder van het ministerie van Volksgezondheid, het beoordeelt. |
 | `Presented for border assessment` | Aangeboden aan de grensinstantie voor beoordeling: nog steeds aan de grens vastgehouden. |
 | `Processed at depot` | Gesorteerd op een depot, onderweg naar jou. |
@@ -72,7 +72,7 @@ Vóór de bezorging kun je:
 
 Voor een vertraagd, vermist of beschadigd pakket begint het onderzoeksformulier van NZ Post met je trackingnummer. Als je de ontvanger bent, vraagt NZ Post om het eerst bij de afzender te melden. De termijnen voor binnenlandse pakketten zijn: 21 dagen na verzending bij niet-bezorging, 10 dagen na bezorging bij schade. Wanneer inhoud ontbreekt, duren de onderzoeken van NZ Post tot 10 werkdagen binnen Nieuw-Zeeland en tot 60 werkdagen voor internationale zendingen.
 
-Gemarkeerd als `Delivered` maar er ligt niets? Controleer beschutte plekken, je receptie of balie en de bezorgfoto als die er is, en bevestig het adres bij de afzender. Neem daarna contact op met NZ Post met het nummer, het adres, een beschrijving van het artikel en de gegevens van de afzender. Als NZ Post het niet kan vinden, kan het je vragen bij de afzender om vergoeding te vragen. Meer in [bezorgd maar niet ontvangen (in het Engels)](guide:delivered-not-received).
+Gemarkeerd als `Delivered` maar er ligt niets? Controleer beschutte plekken, je receptie of balie en de bezorgfoto als die er is, en bevestig het adres bij de afzender. Neem daarna contact op met NZ Post met het nummer, het adres, een beschrijving van het artikel en de gegevens van de afzender. Als NZ Post het niet kan vinden, kan het je voor een vergoeding naar de afzender verwijzen. Meer in [bezorgd maar niet ontvangen (in het Engels)](guide:delivered-not-received).
 
 Beschadigd: fotografeer de artikelen, de verpakking en de barcode-etiketten voor het onderzoek naar het beschadigde pakket.
 

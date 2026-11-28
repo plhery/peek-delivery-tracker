@@ -993,7 +993,6 @@
   "menuBar.settings": "设置…",
   "menuBar.quit": "退出 Peek",
   "friends.yourSharing": "你分享的内容",
-  "friends.introSummary": "与好友分享邮票和收件里程碑。",
   "friends.introSideBySide": "把你的护照放在好友的护照旁边。对方能看到你分享的邮票、数字和国家/地区，但看不到你的包裹。",
   "friends.stampCount": "{{count}} 枚邮票",
   "friends.from": "来自",

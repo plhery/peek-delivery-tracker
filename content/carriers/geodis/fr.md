@@ -3,7 +3,7 @@ title: GEODIS suivi : numéro 1G, étapes et livraison
 description: Suivi GEODIS : Espace destinataire (numéro 1G, sans compte) ou Mon espace GEODIS (expéditeurs), étapes du suivi, changer la date et contact destinataire.
 slug: geodis-suivi
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 GEODIS est un groupe de transport français, filiale de la SNCF, dont le réseau de colis et de palettes livre les commandes en ligne partout en France. Si tu attends un colis, passe par l'« Espace destinataire » ([espace-client.geodis.com/services/destinataires](https://espace-client.geodis.com/services/destinataires/)) avec ton numéro de 12 caractères commençant par `1G`, ou colle-le dans la case ci-dessus : aucun compte n'est nécessaire. « Mon espace GEODIS » est réservé aux clients expéditeurs. Ton numéro `1G` vient du magasin ou de l'expéditeur, le plus souvent dans l'e-mail de confirmation ou d'expédition.
@@ -79,7 +79,7 @@ C'est le magasin qui a choisi GEODIS et qui a le contrat avec lui : c'est souven
 
 **Colis endommagé ou incomplet.** Vérifie la marchandise devant le conducteur et écris des réserves précises et motivées sur le bon de livraison, papier ou électronique. L'Espace destinataire le rappelle : « la législation transport m'autorise à le signaler par écrit dans les trois jours qui suivent ma livraison ». Sans réserves en bonne et due forme, les conditions de GEODIS disent qu'aucune action ne pourra être exercée contre lui. L'indemnisation passe par le contrat de l'expéditeur : commence par le magasin.
 
-**Pas content de la livraison.** Les conditions de GEODIS demandent aux consommateurs de contacter en priorité le vendeur, puis le service client du transporteur chargé de la livraison ou dpm@geodis.com. Sans réponse dans les 2 mois, ou si la réponse ne te convient pas, tu peux écrire au [médiateur de la consommation AME](https://www.mediationconso-ame.com/).
+**Pas content de la livraison.** Les conditions de GEODIS demandent aux consommateurs de contacter en priorité le vendeur, puis le service client du transporteur chargé de la livraison ou dpm@geodis.com. Sans réponse dans les 2 mois, ou si la réponse ne te convient pas, tu peux écrire au [médiateur de la consommation AME](https://www.avenir-conso.com/).
 
 ## GEODIS contact : formulaire, e-mail et agences
 
@@ -108,7 +108,7 @@ Pour un colis que tu attends, utilise l'Espace destinataire ([espace-client.geod
 
 ### Un colis GEODIS ou Calberson, c'est quoi ?
 
-C'est un colis confié par un magasin ou une entreprise au réseau de colis et de palettes de GEODIS, filiale à 100 % de la SNCF depuis 2008. Calberson est l'ancien nom de GEODIS : l'entreprise fondée par Émile Calberson en 1904 a pris le nom de GEODIS vers 1995, et le groupe a réuni ses marques sous le nom GEODIS en 2015. Certains colis affichent le nom France Express, l'un de ses réseaux, qui a son propre [Espace destinataire](https://espace-client.france-express.com/services/destinataire).
+C'est un colis confié par un magasin ou une entreprise au réseau de colis et de palettes de GEODIS, filiale à 100 % de la SNCF depuis 2008. Calberson est l'ancien nom de GEODIS : l'entreprise fondée par Émile Calberson en 1904 a pris le nom de GEODIS vers 1995, et le groupe a réuni ses marques sous le nom GEODIS en 2015. Certains colis affichent le nom France Express, l'un de ses réseaux, qui a son propre [Espace destinataire](https://espace-client.france-express.com/services/destinataires/).
 
 ### Combien de temps met une livraison GEODIS ?
 
@@ -142,6 +142,6 @@ Non, GEODIS ne publie aucune ligne téléphonique pour les destinataires. Passe 
 - [GEODIS : Notre histoire](https://geodis.com/fr/notre-histoire) – Calberson en 1904, nom GEODIS vers 1995, SNCF en 2008, marque unique en 2015
 - [GEODIS : Liste des agences](https://geodis.com/fr/liste-des-agences?territory=FR) – noms et adresses des agences, agences France Express
 - [France Express : Accueil](https://france-express.com/) – Espace destinataire de France Express
-- [AME : Médiation de la consommation](https://www.mediationconso-ame.com/) – médiateur cité par les conditions de GEODIS
+- [AME : Médiation de la consommation](https://www.avenir-conso.com/) – médiateur cité par les conditions de GEODIS
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ce que Peek lit et affiche
 :::

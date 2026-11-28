@@ -3,7 +3,7 @@ title: Tracciamento GEODIS: numero 1G, stati e contatti
 description: Traccia una spedizione GEODIS: dove trovare il numero 1G, cosa significano gli stati in francese, come cambiare data o ritirare in filiale e contatti.
 slug: geodis-tracciamento
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 GEODIS è un gruppo francese di trasporto e logistica controllato al 100% dalle ferrovie pubbliche francesi SNCF dal 2008. La sua rete di pacchi e pallet (*Distribution & Express*) consegna ordini in Francia e su strada in Europa. Come destinatario segui una spedizione senza account nello spazio destinatari (*Espace destinataire*) su [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) con il numero `1G` da 12 caratteri, oppure incollandolo qui sopra. Il portale *Mon espace GEODIS*, invece, è riservato ai clienti mittenti registrati.
@@ -100,7 +100,7 @@ Mentre hai il pacco aperto sullo schermo, o nel giorno della consegna con le not
 
 ### Che legame c'è tra GEODIS, Calberson e France Express?
 
-Il gruppo nasce dall'impresa fondata da Émile Calberson nel 1904, ha preso il nome GEODIS a fine 1995, dal 2008 appartiene al 100% a SNCF e nel 2015 ha unificato i suoi marchi sotto GEODIS. France Express è una delle sue reti espresse con un proprio [spazio destinatari](https://espace-client.france-express.com/services/destinataire).
+Il gruppo nasce dall'impresa fondata da Émile Calberson nel 1904, ha preso il nome GEODIS a fine 1995, dal 2008 appartiene al 100% a SNCF e nel 2015 ha unificato i suoi marchi sotto GEODIS. France Express è una delle sue reti espresse con un proprio [spazio destinatari](https://espace-client.france-express.com/services/destinataires/).
 
 ### In quali giorni e orari consegna GEODIS?
 
@@ -133,6 +133,6 @@ Senza garanzia contrattuale, GEODIS indica 24–48 ore in Francia nello standard
 - [GEODIS: Notre histoire](https://geodis.com/fr/notre-histoire) – Calberson 1904, GEODIS 1995, SNCF 2008 e marchio unico 2015
 - [GEODIS: Liste des agences](https://geodis.com/fr/liste-des-agences?territory=FR) – agenzie e France Express
 - [France Express: Home](https://france-express.com/) – spazio destinatari France Express
-- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataire) – tracciamento destinatari France Express
+- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataires/) – tracciamento destinatari France Express
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – lettura di GEODIS in Peek
 :::

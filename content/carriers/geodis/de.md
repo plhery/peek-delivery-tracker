@@ -3,7 +3,7 @@ title: GEODIS Sendungsverfolgung: 1G-Nummer, Status & Kontakt
 description: GEODIS-Sendung verfolgen: wo die 1G-Sendungsnummer steht, was die französischen Statusmeldungen heißen, wie du die Zustellung änderst und Kontakt.
 slug: geodis-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 GEODIS ist ein französischer Transport- und Logistikkonzern, der seit 2008 zu 100 % zur französischen Staatsbahn SNCF gehört. Sein Paket- und Palettennetz (*Distribution & Express*) liefert Bestellungen in Frankreich und im europäischen Straßenverkehr aus. Eine solche Sendung verfolgst du ohne Konto in GEODIS’ Empfängerbereich (*Espace destinataire*) unter [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) mit der 12-stelligen `1G`-Sendungsnummer – oder direkt im Suchfeld oben auf dieser Seite. Das Portal *Mon espace GEODIS* ist dagegen für Versender mit Kundenkonto gedacht.
@@ -100,7 +100,7 @@ Das ist das Kundenportal unter [espace-client.geodis.com/index](https://espace-c
 
 ### Was haben GEODIS, Calberson und France Express miteinander zu tun?
 
-Die Wurzeln des Konzerns liegen in dem Unternehmen, das Émile Calberson 1904 gründete; Ende 1995 nahm die Gruppe den Namen GEODIS an, seit 2008 ist sie eine 100-prozentige Tochter der SNCF, und 2015 führte sie ihre Marken unter dem Namen GEODIS zusammen. France Express ist eines der Expressnetze von GEODIS mit einem eigenen [Empfängerbereich](https://espace-client.france-express.com/services/destinataire).
+Die Wurzeln des Konzerns liegen in dem Unternehmen, das Émile Calberson 1904 gründete; Ende 1995 nahm die Gruppe den Namen GEODIS an, seit 2008 ist sie eine 100-prozentige Tochter der SNCF, und 2015 führte sie ihre Marken unter dem Namen GEODIS zusammen. France Express ist eines der Expressnetze von GEODIS mit einem eigenen [Empfängerbereich](https://espace-client.france-express.com/services/destinataires/).
 
 ### Wann und zu welchen Uhrzeiten liefert GEODIS?
 
@@ -132,6 +132,6 @@ Innerhalb Frankreichs nennt GEODIS unverbindlich 24 bis 48 Stunden im Standard-S
 - [GEODIS: Notre histoire](https://geodis.com/fr/notre-histoire) – Calberson 1904, Name GEODIS 1995, SNCF 2008, Einheitsmarke 2015
 - [GEODIS: Liste des agences](https://geodis.com/fr/liste-des-agences?territory=FR) – Agenturen und France-Express-Standorte
 - [France Express: Startseite](https://france-express.com/) – Empfängerbereich von France Express
-- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataire) – Sendungsverfolgung für France-Express-Empfänger
+- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataires/) – Sendungsverfolgung für France-Express-Empfänger
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – was Peek ausliest und anzeigt
 :::

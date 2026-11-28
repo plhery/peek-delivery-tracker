@@ -3,7 +3,7 @@ title: Śledzenie przesyłek GEODIS: numer 1G, statusy i kontakt
 description: Jak śledzić przesyłkę GEODIS z numerem 1G (a kiedy wybrać GEODIS Polska): co oznaczają francuskie statusy, zmiana terminu dostawy, odbiór i kontakt.
 slug: geodis-sledzenie
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 GEODIS to francuska grupa transportowo-logistyczna, od 2008 roku należąca w 100% do państwowych kolei francuskich SNCF. Ten przewodnik dotyczy francuskiej i europejskiej sieci paczkowo-paletowej GEODIS (*Distribution & Express*), w której numery śledzenia zaczynają się od `1G`: taką przesyłkę sprawdzisz bez logowania w strefie odbiorcy (*Espace destinataire*) pod adresem [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) albo wklejając numer w pole powyżej. Jeśli natomiast twój numer zaczyna się od `PL` i 16 cyfr (dawny Pekaes, Strefa Klienta), przejdź do przewodnika [GEODIS Polska](carrier:geodis-pl). Portal *Mon espace GEODIS* służy nadawcom posiadającym konto.
@@ -105,7 +105,7 @@ To portal klienta pod adresem [espace-client.geodis.com/index](https://espace-cl
 
 ### Co łączy GEODIS, Calberson i France Express?
 
-Korzenie grupy sięgają firmy założonej przez Émile’a Calbersona w 1904 roku; pod koniec 1995 roku grupa przyjęła nazwę GEODIS, od 2008 roku należy w 100% do SNCF, a w 2015 roku połączyła swoje marki pod szyldem GEODIS. France Express to jedna z sieci ekspresowych GEODIS z własną [strefą odbiorcy](https://espace-client.france-express.com/services/destinataire).
+Korzenie grupy sięgają firmy założonej przez Émile’a Calbersona w 1904 roku; pod koniec 1995 roku grupa przyjęła nazwę GEODIS, od 2008 roku należy w 100% do SNCF, a w 2015 roku połączyła swoje marki pod szyldem GEODIS. France Express to jedna z sieci ekspresowych GEODIS z własną [strefą odbiorcy](https://espace-client.france-express.com/services/destinataires/).
 
 ### W jakich dniach i godzinach dostarcza GEODIS?
 
@@ -133,6 +133,6 @@ Według FAQ GEODIS standardowe doręczenia odbywają się zazwyczaj od poniedzia
 - [GEODIS: Notre histoire](https://geodis.com/fr/notre-histoire) – Calberson 1904, nazwa GEODIS w 1995, SNCF w 2008 i wspólna marka w 2015
 - [GEODIS: Liste des agences](https://geodis.com/fr/liste-des-agences?territory=FR) – oddziały GEODIS i France Express
 - [France Express: Strona główna](https://france-express.com/) – dostęp do strefy odbiorcy France Express
-- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataire) – strefa śledzenia France Express dla odbiorców
+- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataires/) – strefa śledzenia France Express dla odbiorców
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – co Peek odczytuje i pokazuje dla GEODIS
 :::

@@ -3,7 +3,7 @@ title: Asendia tracking: stati, consegna in Italia e contatti
 description: Tracking Asendia: dove trovi il numero, cosa vogliono dire gli stati, chi consegna il pacco in Italia, dogana e a chi scrivere se il pacco si blocca.
 slug: asendia-tracking
 published: 2026-10-27
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 Asendia è una società di spedizioni internazionali di proprietà di La Poste e della Posta Svizzera, con uffici anche in Italia. Lavora per i negozi online: porta il pacco dal magazzino del venditore all'estero fino in Italia, dove la consegna passa a un corriere locale. Il numero che ti dà il negozio inseriscilo sul [sito di tracciamento di Asendia](https://track.asendia.com/track), disponibile anche in italiano, oppure incollalo nel box qui sopra. Per i pacchi di Asendia USA c'è anche [A1 Tracking](https://a1.asendiausa.com/tracking/), solo in inglese.
@@ -85,7 +85,7 @@ Dal 1° luglio 2026, dice la Commissione europea, sulle spedizioni di e-commerce
 
 ## Asendia contatti: assistente virtuale, telefono ed e-mail
 
-Al 27 ottobre 2026 Asendia non pubblica un numero di telefono o un'e-mail per chi riceve un pacco dall'estero. Il suo canale è l'assistente virtuale Ask Asendia, nell'angolo in basso a destra della pagina [Assistenza clienti](https://www.asendia.it/contattaci/assistenza-clienti): aprilo, scrivi «contatto» e compila il modulo di ricontatto. L'ordine che Asendia consiglia è questo: traccia il pacco, poi senti il corriere che consegna in Italia, poi il negozio.
+Al 27 ottobre 2026 Asendia non pubblica un numero di telefono o un'e-mail per chi riceve un pacco dall'estero. Il suo canale è l'assistente virtuale Ask Asendia, nell'angolo in basso a destra della pagina [Assistenza clienti](https://www.asendia.it/assistenza-clienti): aprilo, scrivi «contatto» e compila il modulo di ricontatto. L'ordine che Asendia consiglia è questo: traccia il pacco, poi senti il corriere che consegna in Italia, poi il negozio.
 
 - **Asendia Italia SRL:** Via Cassino d'Alberi 21, 20067 Tribiano (MI), telefono +39 02 9062931, info.it@asendia.com. Sono i recapiti della nota legale; nella Carta dei Servizi lo stesso numero è quello dell'Ufficio commerciale.
 - **Servizio clienti e reclami di Asendia Italy:** numero verde 800 006 022, dal lunedì al venerdì dalle 9:00 alle 17:30, e reclami.it@asendia.com. In un altro punto la stessa Carta dei Servizi dà per il servizio clienti lo 02 906293400, con gli stessi orari. La Carta copre solo i servizi di Asendia Italy, cioè le spedizioni che partono dall'Italia verso l'estero.
@@ -127,7 +127,7 @@ Per un pacco da fuori UE dipende dal negozio. Se il rivenditore paga in anticipo
 
 :::sources
 - [Asendia Italia: FAQ](https://www.asendia.it/contattaci/faq) – proprietà, uffici, Paesi serviti, partner dell'ultimo miglio, tentativi, avviso, riprogrammazione, cambio indirizzo, consegna contestata, centri di transito, giorni tra le scansioni, tempi, numero mancante
-- [Asendia Italia: Assistenza per i clienti](https://www.asendia.it/contattaci/assistenza-clienti) – ruolo di Asendia, corriere nel tracking, ritardi, segnalazioni tramite il negozio, danni, pacco aperto, notifica, dogana, assistente virtuale, servizi senza tracking, sito giusto
+- [Asendia Italia: Assistenza per i clienti](https://www.asendia.it/assistenza-clienti) – ruolo di Asendia, corriere nel tracking, ritardi, segnalazioni tramite il negozio, danni, pacco aperto, notifica, dogana, assistente virtuale, servizi senza tracking, sito giusto
 - [Asendia Italia: Nota Legale](https://www.asendia.it/nota-legale/) – sede, telefono, e-mail
 - [Asendia Italia: Carta dei Servizi Asendia Italy 2024](https://www.asendia.it/hubfs/carta%20servizi%20ASIT%202024_rev%2006.05.2024.pdf) – numeri del servizio clienti e dell'Ufficio commerciale, e-mail per i reclami, servizi coperti
 - [Asendia Italia: Soluzioni di sdoganamento per e-commerce](https://www.asendia.it/soluzioni-per-lo-sdoganamento) – DDP, pagamento prima della spedizione, DAP, portale di pagamento, verifica dell'identità, 30 giorni

@@ -3,7 +3,7 @@ title: Rastreio GEODIS: número 1G, estados, entrega e contacto
 description: Segue a tua encomenda GEODIS: formato do código 1G, o que significam os estados em francês, alterar data de entrega, levantamento em agência e contacto.
 slug: geodis-rastreio
 published: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 A GEODIS é um grupo francês de transporte e logística que desde 2008 pertence a 100 % aos caminhos de ferro públicos franceses SNCF. A sua rede de encomendas e paletes (*Distribution & Express*) faz entregas em França e por estrada na Europa. Como destinatário, podes seguir um envio sem conta no espaço de destinatários (*Espace destinataire*) em [espace-client.geodis.com/services/destinataires/](https://espace-client.geodis.com/services/destinataires/) com o teu código `1G` de 12 caracteres, ou colá-lo na caixa de pesquisa acima. O portal *Mon espace GEODIS*, pelo contrário, destina-se a clientes expedidores com conta.
@@ -100,7 +100,7 @@ O Peek verifica até a cada 10 minutos enquanto tens a encomenda aberta, ou no d
 
 ### Qual é a relação entre a GEODIS, a Calberson e a France Express?
 
-O grupo tem origem na empresa criada por Émile Calberson em 1904, adotou o nome GEODIS no final de 1995, é filial a 100 % da SNCF desde 2008 e unificou as suas marcas sob o nome GEODIS em 2015. A France Express é uma das suas redes expresso e dispõe do seu próprio [espaço de destinatários](https://espace-client.france-express.com/services/destinataire).
+O grupo tem origem na empresa criada por Émile Calberson em 1904, adotou o nome GEODIS no final de 1995, é filial a 100 % da SNCF desde 2008 e unificou as suas marcas sob o nome GEODIS em 2015. A France Express é uma das suas redes expresso e dispõe do seu próprio [espaço de destinatários](https://espace-client.france-express.com/services/destinataires/).
 
 ### Em que dias e horários entrega a GEODIS?
 
@@ -131,6 +131,6 @@ Sem garantia contratual, a GEODIS indica prazos orientativos de 24–48 horas em
 - [GEODIS: Notre histoire](https://geodis.com/fr/notre-histoire) – Calberson 1904, GEODIS 1995, SNCF 2008 e marca única 2015
 - [GEODIS: Liste des agences](https://geodis.com/fr/liste-des-agences?territory=FR) – agências francesas e France Express
 - [France Express: Início](https://france-express.com/) – rede expresso e acesso destinatário
-- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataire) – seguimento para destinatários da France Express
+- [France Express: Espace destinataire](https://espace-client.france-express.com/services/destinataires/) – seguimento para destinatários da France Express
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – reconhecimento, leitura francesa, fusos horários e campos mostrados no Peek
 :::

@@ -3,7 +3,7 @@ title: Śledzenie DPD Ireland: statusy, punkty Pickup i kontakt
 description: Śledź paczkę DPD Ireland: 9-cyfrowy numer, znaczenie statusów, zmiana doręczenia, punkty Pickup, cło i kontakt z obsługą DPD Ireland.
 slug: sledzenie-dpd-ireland
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Ireland doręcza paczki na całej wyspie Irlandii, na Północy i Południu, z 38 oddziałów oraz centrali w Athlone. Aby sprawdzić przesyłkę, wpisz numer na [stronie śledzenia DPD Ireland](https://www.dpd.ie/tracking/). Numer znajduje się w e-mailu od DPD po odbiorze paczki oraz zazwyczaj w wiadomości z potwierdzeniem wysyłki ze sklepu.
@@ -70,7 +70,7 @@ Komunikat `We couldn't locate the consignment number.` oznacza, że paczka mogł
 
 Na dpd.ie:
 
-- **Formularz online:** „Ask Our Team a Question” na [stronie kontaktowej](https://www.dpd.ie/contact). Godziny obsługi klienta: od poniedziałku do piątku 8:00–18:00 oraz w soboty 8:00–10:30 (czasu irlandzkiego), z wyłączeniem świąt.
+- **Formularz online:** „Ask Our Team a Question” na [stronie kontaktowej](https://www.dpd.ie/contact-support-other-logistics-queries/). Godziny obsługi klienta: od poniedziałku do piątku 8:00–18:00 oraz w soboty 8:00–10:30 (czasu irlandzkiego), z wyłączeniem świąt.
 - **Chatbot:** na dpd.ie, może połączyć z konsultantem w tych godzinach.
 - **Twój oddział:** kolumna *Location* w śledzeniu wskazuje obsługujący oddział. [Depot Finder](https://www.dpd.ie/dpd-depot-finder/) podaje telefon, e-mail i godziny każdego oddziału, najczęściej poniedziałek–piątek 9:00–18:00 i sobota 9:00–10:30 (czasu irlandzkiego).
 
@@ -107,7 +107,7 @@ Zależy to od usługi wybranej przez nadawcę. DPD Ireland oferuje doręczenie n
 - [DPD Ireland: Tracking](https://www.dpd.ie/tracking/) – formularz i link śledzenia
 - [DPD Ireland: DPD Quick Tracking](https://tracking.dpd.ie/) – treści statusów, lokalizacje, tylko cyfry, limit sześciu miesięcy
 - [DPD Ireland: strona główna](https://www.dpd.ie/) – 38 oddziałów, centrala w Athlone, niemal 600 punktów Pickup, zapowiadana sieć
-- [DPD Ireland: Contact Support](https://www.dpd.ie/contact) – formularz online, godziny obsługi
+- [DPD Ireland: Contact Support](https://www.dpd.ie/contact-support-other-logistics-queries/) – formularz online, godziny obsługi
 - [DPD Ireland: Manage My Parcel Delivery](https://www.dpd.ie/manage-my-deliveries/) – Predict, pozostałe przystanki, mapa na żywo, bezpieczne miejsce, nieudane doręczenie
 - [DPD Ireland: MyDPD](https://www.dpd.ie/my-dpd-never-miss-a-delivery/) – zmiana terminu i przekierowanie, zapowiadana sieć Pickup
 - [DPD Ireland: DPD Pick Up](https://www.dpd.ie/dpd-pick-up-my-parcel/) – punkty Pickup w sklepach i na stacjach paliw, dłuższe godziny

@@ -3,7 +3,7 @@ title: Austrian Post tracking: numbers, statuses and pickup
 description: Track an Austrian Post parcel in English: 22-digit and AT tracking numbers, English and German status meanings, yellow notices, Poststation pickup and hotline.
 slug: austrian-post-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Austrian Post (Österreichische Post AG, based in Vienna) is Austria's national postal operator. Paste your tracking number in the box above, enter it on post.at (which has an English switch) or open the Post App to follow your parcel. Look for the tracking number in the shop's shipping email, in Austrian Post's e-notification or on the yellow notice left after a missed delivery.
@@ -80,7 +80,7 @@ The sender is Austrian Post's customer, so the sender is your first contact for 
 As listed on Austrian Post's pages:
 
 - **Hotline for private customers:** +43 800 010 100, Monday to Friday 7:00 to 19:00, Saturday 8:00 to 13:00.
-- **Contact form:** on [post.at's contact page](https://www.post.at/kontaktformular), round the clock.
+- **Contact form:** on [post.at's contact page](https://www.post.at/k/f/kontaktformular), round the clock.
 - **Email:** none for recipients.
 
 > Austrian Post warns of fake SMS about missed deliveries asking you to confirm details through a link, and of fake yellow notices with a QR code. Its real emails end in @post.at, and it never asks for your IBAN to deliver a regular parcel.
@@ -113,7 +113,7 @@ Something is missing for your parcel's customs declaration. Austrian Post stores
 
 ### How do I contact Austrian Post customer service in English?
 
-Austrian Post has no customer service email for recipients. Call the private-customer hotline on +43 800 010 100 (Monday to Friday 7:00 to 19:00, Saturday 8:00 to 13:00) or use the 24/7 contact form on [post.at's contact page](https://www.post.at/kontaktformular).
+Austrian Post has no customer service email for recipients. Call the private-customer hotline on +43 800 010 100 (Monday to Friday 7:00 to 19:00, Saturday 8:00 to 13:00) or use the 24/7 contact form on [post.at's contact page](https://www.post.at/k/f/kontaktformular).
 
 :::sources
 - [Austrian Post: FAQ](https://www.post.at/en/p/c/faq) – number examples, delivery times, 14 days, customs
@@ -124,9 +124,9 @@ Austrian Post has no customer service email for recipients. Call the private-cus
 - [Austrian Post: Damage report](https://www.post.at/en/p/a/damage-report) – 7 days
 - [Austrian Post: Online risks](https://www.post.at/en/i/c/online-risks) – fake messages
 - [Österreichische Post: Hilfe zu Ihrem Sendungsstatus](https://www.post.at/p/c/hilfe-sendungsstatus) – status meanings, pickup period, damage
-- [Österreichische Post: Sendungssuche](https://www.post.at/s/sendungssuche) – tracking page, Post Account, EN switch, statuses
+- [Österreichische Post: Sendungssuche](https://www.post.at/v2/tnt/sendungssuche) – tracking page, Post Account, EN switch, statuses
 - [Österreichische Post: Nachforschung](https://www.post.at/p/a/nachforschung) – when to search, recipient steps
-- [Österreichische Post: Poststation](https://www.post.at/p/c/abholstation) – lockers, redirect
+- [Österreichische Post: Poststation](https://www.post.at/p/c/poststation) – lockers, redirect
 - [Österreichische Post: Wunsch-Poststation oder Wunsch-Postfiliale](https://www.post.at/g/c/paket-services-wunsch-poststation-postfiliale) – over 1,500 Poststationen
 - [Österreichische Post: Gelber Zettel](https://www.post.at/p/blog-gelber-zettel) – yellow notice, e-notification
 - [Österreichische Post: Paketumleitung](https://www.post.at/p/a/paketumleitung) – redirect options

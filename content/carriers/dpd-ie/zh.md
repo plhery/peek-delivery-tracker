@@ -3,7 +3,7 @@ title: DPD Ireland 快递追踪：状态含义、Pickup 自提点与客服
 description: 追踪爱尔兰 DPD Ireland 包裹：9 位追踪单号查找、英文状态含义、修改派送、Pickup 自提点、欧盟关税与客服联系方式。
 slug: dpd-ireland-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 DPD Ireland 通过遍布爱尔兰全岛（含爱尔兰共和国与北爱尔兰）的 38 座分拨网点及位于阿斯隆（Athlone）的总部提供包裹派送服务。你可在 [DPD Ireland 追踪页面](https://www.dpd.ie/tracking/)输入单号查询包裹进度。单号位于 DPD 揽收包裹后发送给你的电子邮件中，通常也附在商家的发货通知邮件里。
@@ -70,7 +70,7 @@ DPD Ireland 的追踪页面仅提供英文，按步骤列出扫描地点（通�
 
 dpd.ie 公布的联系渠道包括：
 
-- **在线表单：** [联系页面](https://www.dpd.ie/contact)上的“Ask Our Team a Question”表单。客服工作时间为爱尔兰时间周一至周五 8:00–18:00，周六 8:00–10:30（公共节假日除外）。
+- **在线表单：** [联系页面](https://www.dpd.ie/contact-support-other-logistics-queries/)上的“Ask Our Team a Question”表单。客服工作时间为爱尔兰时间周一至周五 8:00–18:00，周六 8:00–10:30（公共节假日除外）。
 - **在线聊天机器人：** 位于 dpd.ie 网站，可在上述客服时段内转接人工客服。
 - **当地分拨网点：** 追踪页面的 Location 一栏会列出负责你包裹的网点。[网点查询器（Depot Finder）](https://www.dpd.ie/dpd-depot-finder/)提供各网点电话、邮箱和营业时间（大多为爱尔兰时间周一至周五 9:00–18:00 及周六 9:00–10:30）。
 
@@ -107,7 +107,7 @@ DPD Ireland 确实会在派送当天以及需要缴纳关税时向你发送短�
 - [DPD Ireland: Tracking](https://www.dpd.ie/tracking/) – 追踪表单与链接格式
 - [DPD Ireland: DPD Quick Tracking](https://tracking.dpd.ie/) – 状态文案、网点位置、仅数字输入与六个月查询期限
 - [DPD Ireland: 首页](https://www.dpd.ie/) – 38 座分拨网点、阿斯隆总部、近 600 个 Pickup 自提点与即将推出的 24/7 网络
-- [DPD Ireland: Contact Support](https://www.dpd.ie/contact) – 在线表单与客服工作时间
+- [DPD Ireland: Contact Support](https://www.dpd.ie/contact-support-other-logistics-queries/) – 在线表单与客服工作时间
 - [DPD Ireland: Manage My Parcel Delivery](https://www.dpd.ie/manage-my-deliveries/) – Predict、剩余停靠站、实时地图、安全放置点与派送未成功
 - [DPD Ireland: MyDPD](https://www.dpd.ie/my-dpd-never-miss-a-delivery/) – 改期、改寄与即将推出的 Pickup 网络
 - [DPD Ireland: DPD Pick Up](https://www.dpd.ie/dpd-pick-up-my-parcel/) – 商铺与加油站自提点及延长营业时间

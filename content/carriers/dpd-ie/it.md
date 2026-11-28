@@ -3,7 +3,7 @@ title: Tracking DPD Ireland: stati, punti Pickup e contatti
 description: Traccia un pacco DPD Ireland: numero a 9 cifre, significato degli stati, modifica della consegna, punti Pickup, dogana e assistenza.
 slug: tracking-dpd-ireland
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Ireland consegna pacchi in tutta l'isola d'Irlanda, nord e sud, da 38 depositi e dalla sede di Athlone. Per tracciare un pacco, inserisci il numero sulla [pagina di tracking di DPD Ireland](https://www.dpd.ie/tracking/). Il numero si trova nell'e-mail inviata da DPD al momento del ritiro e di solito anche nell'e-mail di spedizione del negozio.
@@ -70,7 +70,7 @@ Se compare `We couldn't locate the consignment number.`, il pacco potrebbe non a
 
 Su dpd.ie:
 
-- **Modulo online:** «Ask Our Team a Question» sulla [pagina dei contatti](https://www.dpd.ie/contact). Orari del servizio clienti: dal lunedì al venerdì 8:00–18:00 e sabato 8:00–10:30 (ora irlandese), festivi esclusi.
+- **Modulo online:** «Ask Our Team a Question» sulla [pagina dei contatti](https://www.dpd.ie/contact-support-other-logistics-queries/). Orari del servizio clienti: dal lunedì al venerdì 8:00–18:00 e sabato 8:00–10:30 (ora irlandese), festivi esclusi.
 - **Chatbot:** su dpd.ie, che può metterti in contatto con un operatore in quegli orari.
 - **Il tuo deposito:** la colonna *Location* del tracking indica il deposito che gestisce il pacco. Il [Depot Finder](https://www.dpd.ie/dpd-depot-finder/) elenca telefono, e-mail e orari di ciascun deposito, di solito lunedì–venerdì 9:00–18:00 e sabato 9:00–10:30 (ora irlandese).
 
@@ -107,7 +107,7 @@ Dipende dal servizio scelto dal mittente. DPD Ireland offre consegna il giorno s
 - [DPD Ireland: Tracking](https://www.dpd.ie/tracking/) – modulo e link di tracciamento
 - [DPD Ireland: DPD Quick Tracking](https://tracking.dpd.ie/) – diciture di stato, località, solo cifre, limite di sei mesi
 - [DPD Ireland: home page](https://www.dpd.ie/) – 38 depositi, sede di Athlone, quasi 600 punti Pickup, rete in arrivo
-- [DPD Ireland: Contact Support](https://www.dpd.ie/contact) – modulo web e orari del servizio clienti
+- [DPD Ireland: Contact Support](https://www.dpd.ie/contact-support-other-logistics-queries/) – modulo web e orari del servizio clienti
 - [DPD Ireland: Manage My Parcel Delivery](https://www.dpd.ie/manage-my-deliveries/) – Predict, fermate rimanenti, mappa live, luogo sicuro, mancata consegna
 - [DPD Ireland: MyDPD](https://www.dpd.ie/my-dpd-never-miss-a-delivery/) – riprogrammazione e reindirizzamento, rete Pickup in arrivo
 - [DPD Ireland: DPD Pick Up](https://www.dpd.ie/dpd-pick-up-my-parcel/) – punti Pickup in negozi e stazioni di servizio, orari estesi

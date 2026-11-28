@@ -3,7 +3,7 @@ title: DPD Ireland Sendungsverfolgung: Status, Pickup & Kontakt
 description: DPD-Ireland-Paket verfolgen: 9-stellige Nummer, Bedeutung der Status, Zustellung ändern, Pickup-Shops, Zoll und Kontakt zu DPD Ireland.
 slug: dpd-ireland-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Ireland liefert Pakete auf der gesamten irischen Insel, im Norden wie im Süden, von 38 Depots und der Zentrale in Athlone aus. Um ein Paket zu verfolgen, gibst du die Sendungsnummer auf [der Tracking-Seite von DPD Ireland](https://www.dpd.ie/tracking/) ein. Die Nummer steht in der E-Mail, die DPD bei der Abholung deines Pakets schickt, und meistens auch in der Versandbestätigung des Shops.
@@ -70,7 +70,7 @@ Meldet der Tracker `We couldn't locate the consignment number.`, hat das Paket d
 
 Laut dpd.ie:
 
-- **Kontaktformular:** „Ask Our Team a Question“ auf der [Kontaktseite](https://www.dpd.ie/contact). Servicezeiten: Montag bis Freitag 8:00 bis 18:00 Uhr und Samstag 8:00 bis 10:30 Uhr (irische Zeit), außer an Feiertagen.
+- **Kontaktformular:** „Ask Our Team a Question“ auf der [Kontaktseite](https://www.dpd.ie/contact-support-other-logistics-queries/). Servicezeiten: Montag bis Freitag 8:00 bis 18:00 Uhr und Samstag 8:00 bis 10:30 Uhr (irische Zeit), außer an Feiertagen.
 - **Chatbot:** auf dpd.ie, kann dich zu diesen Zeiten mit dem Kundenservice verbinden.
 - **Dein Depot:** Die Spalte *Location* im Tracking nennt das zuständige Depot. Der [Depot Finder](https://www.dpd.ie/dpd-depot-finder/) listet Telefonnummer, E-Mail und Öffnungszeiten jedes Depots, meist Montag bis Freitag 9:00 bis 18:00 Uhr und Samstag 9:00 bis 10:30 Uhr (irische Zeit).
 
@@ -107,7 +107,7 @@ Das hängt vom gewählten Versandservice ab. DPD Ireland bietet landesweite Zust
 - [DPD Ireland: Tracking](https://www.dpd.ie/tracking/) – Tracking-Formular und Link
 - [DPD Ireland: DPD Quick Tracking](https://tracking.dpd.ie/) – Statusformulierungen, Orte, nur Ziffern, Sechs-Monats-Frist
 - [DPD Ireland: Startseite](https://www.dpd.ie/) – 38 Depots, Zentrale Athlone, fast 600 Pickup-Standorte, angekündigtes Netz
-- [DPD Ireland: Contact Support](https://www.dpd.ie/contact) – Kontaktformular, Servicezeiten
+- [DPD Ireland: Contact Support](https://www.dpd.ie/contact-support-other-logistics-queries/) – Kontaktformular, Servicezeiten
 - [DPD Ireland: Manage My Parcel Delivery](https://www.dpd.ie/manage-my-deliveries/) – Predict, verbleibende Stopps, Live-Karte, Abstellort, verpasste Zustellung
 - [DPD Ireland: MyDPD](https://www.dpd.ie/my-dpd-never-miss-a-delivery/) – Termin ändern und umleiten, geplantes 24/7-Pickup-Netz
 - [DPD Ireland: DPD Pick Up](https://www.dpd.ie/dpd-pick-up-my-parcel/) – Pickup-Shops in Läden und Tankstellen, längere Öffnungszeiten

@@ -3,7 +3,7 @@ title: Rastreio Austrian Post: números, estados e levantamento
 description: Segue uma encomenda da Austrian Post (Correios da Áustria): formatos de número, estados em inglês e alemão, avisos amarelos, cacifos Poststation e contactos.
 slug: rastreio-austrian-post
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
 A Austrian Post (Österreichische Post AG, sediada em Viena) é o operador postal da Áustria. Segue uma encomenda em post.at, que tem versão inglesa, na Post App, ou cola o número na caixa acima. O número vem da loja que enviou a encomenda, da notificação eletrónica da Austrian Post ou do aviso amarelo deixado após uma tentativa falhada.
@@ -80,7 +80,7 @@ O cliente da Austrian Post é o remetente, logo o remetente é o teu primeiro co
 Canais indicados nas páginas da Austrian Post:
 
 - **Linha para particulares:** +43 800 010 100, de segunda a sexta das 7h00 às 19h00 e sábado das 8h00 às 13h00, hora da Áustria.
-- **Formulário de contacto:** no [formulário em post.at](https://www.post.at/kontaktformular), disponível 24 horas por dia.
+- **Formulário de contacto:** no [formulário em post.at](https://www.post.at/k/f/kontaktformular), disponível 24 horas por dia.
 - **Email:** nenhum para destinatários.
 
 > A Austrian Post alerta para SMS falsos de entregas falhadas que pedem confirmação de dados através de um link e para avisos amarelos falsos com código QR. Os seus emails reais terminam em @post.at e nunca pede o teu IBAN para entregar uma encomenda normal.
@@ -116,14 +116,14 @@ Algo impede a declaração aduaneira da encomenda. A Austrian Post guarda-a com 
 - [Austrian Post: Helpful information about your item status](https://www.post.at/en/p/c/helpful-information-item-status) – significados ingleses, levantamento
 - [Austrian Post: Contact us by phone](https://www.post.at/en/k/c/hotline) – linha telefónica, horários, lista de estados
 - [Österreichische Post: Kontakt](https://www.post.at/k/c/kontakt) – linha telefónica, formulário de contacto
-- [Österreichische Post: Kontaktformular](https://www.post.at/kontaktformular) – formulário de contacto online
+- [Österreichische Post: Kontaktformular](https://www.post.at/k/f/kontaktformular) – formulário de contacto online
 - [Austrian Post: Item inquiry](https://www.post.at/en/p/a/item-inquiry) – quem pede pesquisa, prazos
 - [Austrian Post: Damage report](https://www.post.at/en/p/a/damage-report) – 7 dias
 - [Austrian Post: Online risks](https://www.post.at/en/i/c/online-risks) – mensagens falsas
 - [Österreichische Post: Hilfe zu Ihrem Sendungsstatus](https://www.post.at/p/c/hilfe-sendungsstatus) – significados, prazo de levantamento, danos
-- [Österreichische Post: Sendungssuche](https://www.post.at/s/sendungssuche) – página de rastreio, Post Account, botão EN, estados
+- [Österreichische Post: Sendungssuche](https://www.post.at/v2/tnt/sendungssuche) – página de rastreio, Post Account, botão EN, estados
 - [Österreichische Post: Nachforschung](https://www.post.at/p/a/nachforschung) – quando pesquisar, passos do destinatário
-- [Österreichische Post: Poststation](https://www.post.at/p/c/abholstation) – cacifos, redirecionamento
+- [Österreichische Post: Poststation](https://www.post.at/p/c/poststation) – cacifos, redirecionamento
 - [Österreichische Post: Wunsch-Poststation oder Wunsch-Postfiliale](https://www.post.at/g/c/paket-services-wunsch-poststation-postfiliale) – mais de 1500 Poststationen
 - [Österreichische Post: Gelber Zettel](https://www.post.at/p/blog-gelber-zettel) – aviso amarelo, notificação eletrónica
 - [Österreichische Post: Paketumleitung](https://www.post.at/p/a/paketumleitung) – opções de redirecionamento

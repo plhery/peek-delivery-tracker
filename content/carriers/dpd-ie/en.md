@@ -3,7 +3,7 @@ title: DPD Ireland tracking: statuses, Pickup points and contact
 description: Track a DPD Ireland parcel: 9-digit consignment numbers, Predict 1-hour windows, almost 600 Pickup points, 5-day customs payments (€3/€2) and Depot Finder.
 slug: dpd-ireland-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 DPD Ireland delivers parcels across the island of Ireland, North and South, from 38 depots and its Athlone head office, alongside almost 600 Pickup points. Track your parcel on [DPD Ireland's tracking page](https://www.dpd.ie/tracking/) or in the box above using the 9- or 10-digit consignment number from DPD's collection email or the shop's dispatch notice.
@@ -70,7 +70,7 @@ If the tracker says `We couldn't locate the consignment number.`, the parcel may
 
 dpd.ie lists:
 
-- **Web form:** "Ask Our Team a Question" on the [contact page](https://www.dpd.ie/contact). Customer service hours are Monday to Friday 8am to 6pm and Saturday 8am to 10:30am Irish time, excluding public holidays.
+- **Web form:** "Ask Our Team a Question" on the [contact page](https://www.dpd.ie/contact-support-other-logistics-queries/). Customer service hours are Monday to Friday 8am to 6pm and Saturday 8am to 10:30am Irish time, excluding public holidays.
 - **Chatbot:** on dpd.ie, which can connect you to an agent during those hours.
 - **Your depot:** the tracker's Location column names the depot handling your parcel. The [Depot Finder](https://www.dpd.ie/dpd-depot-finder/) lists each depot's phone number, email and hours, mostly Monday to Friday 9:00 to 18:00 and Saturday 9:00 to 10:30, Irish time.
 
@@ -111,7 +111,7 @@ dpd.ie lists no central phone line: use the "Ask Our Team a Question" form or ch
 - [DPD Ireland: Tracking](https://www.dpd.ie/tracking/) – tracking form and link
 - [DPD Ireland: DPD Quick Tracking](https://tracking.dpd.ie/) – status wordings, locations, digits only, six-month limit
 - [DPD Ireland: home page](https://www.dpd.ie/) – 38 depots, Athlone head office, almost 600 Pickup locations, coming-soon network
-- [DPD Ireland: Contact Support](https://www.dpd.ie/contact) – web form, customer service hours
+- [DPD Ireland: Contact Support](https://www.dpd.ie/contact-support-other-logistics-queries/) – web form, customer service hours
 - [DPD Ireland: Manage My Parcel Delivery](https://www.dpd.ie/manage-my-deliveries/) – Predict, stops left, live map, safe place, missed delivery
 - [DPD Ireland: MyDPD](https://www.dpd.ie/my-dpd-never-miss-a-delivery/) – reschedule and redirect, Pickup network coming soon
 - [DPD Ireland: DPD Pick Up](https://www.dpd.ie/dpd-pick-up-my-parcel/) – Pickup points in shops and petrol stations, extended hours

@@ -3,7 +3,7 @@ title: Austrian Post Sendungsverfolgung: Status, Abholung, Hilfe
 description: Österreichische Post Sendungsverfolgung: 22-stellige und AT-Nummern, Statusbedeutung, Abholfrist in Filiale und Poststation, Zollhindernis und Hotline.
 slug: austrian-post-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Ein Paket der Österreichischen Post (Österreichische Post AG, Sitz in Wien, international Austrian Post) verfolgst du ohne Konto direkt oben im Feld, auf post.at unter „Sendungsverfolgung“ oder in der Post App. Die Sendungsnummer (22 Ziffern oder eine internationale Nummer wie `RR…AT`) findest du in der Versandmail des Shops, in der e-Benachrichtigung oder auf dem gelben Zettel. Abholbereite Pakete warten in Filiale oder Poststation meist mindestens 14 Kalendertage (bei manchen Versandhändlern 5 Werktage); die Hotline erreichst du unter +43 800 010 100.
@@ -86,7 +86,7 @@ Der Versender ist Kunde der Post, darum ist er bei Problemen dein erster Ansprec
 So nennt die Post ihre Kanäle für Privatkunden:
 
 - **Hotline:** +43 800 010 100, Montag bis Freitag 7 bis 19 Uhr, Samstag 8 bis 13 Uhr.
-- **Kontaktformular:** auf [post.at/kontaktformular](https://www.post.at/kontaktformular), rund um die Uhr.
+- **Kontaktformular:** auf [post.at/kontaktformular](https://www.post.at/k/f/kontaktformular), rund um die Uhr.
 - **E-Mail:** Eine Adresse für Empfänger nennt die Post nicht.
 
 > Die Post warnt vor SMS über angebliche Zustellversuche, die dich über einen Link Daten bestätigen lassen, und vor gefälschten gelben Zetteln mit QR-Code. Echte E-Mails enden auf @post.at, und für ein normales Paket fragt die Post nie nach IBAN oder BIC.
@@ -124,12 +124,12 @@ Der Zollanmeldung deines Pakets steht etwas im Weg. Die Post lagert das Paket mi
 :::sources
 - [Österreichische Post: Hilfe zu Ihrem Sendungsstatus](https://www.post.at/p/c/hilfe-sendungsstatus) – Bedeutung der Status, Benachrichtigung, Abholfrist, Abholung mit und ohne Zettel, Poststation in der Filiale, e-Benachrichtigung und Versanddaten, Schaden, Nachforschung
 - [Österreichische Post: FAQ Privatkund\*innen](https://www.post.at/p/c/faq-privat) – Nummernformen, Aufgabebeleg, Laufzeiten, 14 Tage in Filiale, Poststation und Empfangsbox, Wunsch-Poststation, CRN-Code, Zoll
-- [Österreichische Post: Sendungssuche](https://www.post.at/s/sendungssuche) – Sendungsverfolgung ohne Konto, Post Konto, Umschalter EN, Statustexte
+- [Österreichische Post: Sendungssuche](https://www.post.at/v2/tnt/sendungssuche) – Sendungsverfolgung ohne Konto, Post Konto, Umschalter EN, Statustexte
 - [Österreichische Post: Kontaktieren Sie uns telefonisch](https://www.post.at/k/c/hotline) – Hotline, Zeiten, Statusliste, Nummernformen
 - [Österreichische Post: Kontaktmöglichkeiten](https://www.post.at/k/c/kontakt) – Kontaktformular rund um die Uhr
 - [Österreichische Post: Zentrale Fragen zur Nachforschung](https://www.post.at/p/a/nachforschung) – wer sucht, Fristen, Schritte für Empfänger, derzeit kostenlos, Einschätzung durch den Kundenservice
 - [Österreichische Post: Schadensmeldung](https://www.post.at/p/a/schadensmeldung) – 7 Tage, Ablauf
-- [Österreichische Post: Poststation](https://www.post.at/p/c/abholstation) – Standorte, rund um die Uhr, Umleitung
+- [Österreichische Post: Poststation](https://www.post.at/p/c/poststation) – Standorte, rund um die Uhr, Umleitung
 - [Österreichische Post: Wunsch-Poststation oder Wunsch-Postfiliale](https://www.post.at/g/c/paket-services-wunsch-poststation-postfiliale) – über 1.500 Poststationen
 - [Österreichische Post: Gelber Zettel von der Post](https://www.post.at/p/blog-gelber-zettel) – gelber Zettel, e-Benachrichtigung, Abholung ohne Zettel
 - [Österreichische Post: Pakete empfangen, wo Sie wollen](https://www.post.at/p/a/paketumleitung) – Umleitung, kostenlos, 3 Werktage, einzelne Pakete unter „Meine Sendungen“, E-Mail nach der Zustellung

@@ -3,7 +3,7 @@ title: 奥地利邮政（Austrian Post）查询：单号、状态与取件
 description: 查询奥地利邮政（Austrian Post）包裹：22 位与 AT 单号格式、德英状态对照、黄色取件通知单、Poststation 自提柜与客服联系。
 slug: austrian-post-kuaidi-chaxun
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 奥地利邮政（Österreichische Post AG，总部位于维也纳）是奥地利的国家邮政公司。你可以在提供英文界面的 post.at、Post App 中查件，或直接将单号粘贴到上方查询框。单号由发货商家、奥地利邮政电子通知（e-notification）或派送未成功后留下的黄色通知单提供。
@@ -80,7 +80,7 @@ post.at 的查件结果有德语和英语两种（切换 EN 即可查看英文�
 以下渠道来自奥地利邮政网站：
 
 - **个人客户热线：** +43 800 010 100，周一至周五 7:00 至 19:00，周六 8:00 至 13:00。
-- **在线联系表单：** 全天候开放的 [post.at 联系表单](https://www.post.at/kontaktformular)。
+- **在线联系表单：** 全天候开放的 [post.at 联系表单](https://www.post.at/k/f/kontaktformular)。
 - **电子邮箱：** 不对收件人提供客服邮箱。
 
 > 奥地利邮政提醒防范假冒的派送未成功短信（诱导点击链接确认信息）及带二维码的假黄色通知单。官方邮件均以 @post.at 结尾，且派送普通包裹绝不会索要你的 IBAN 银行账号。
@@ -120,9 +120,9 @@ Peek 会展示当前状态、每个物流中心在地图上的位置、重量、
 - [Austrian Post: Damage report](https://www.post.at/en/p/a/damage-report) – 7 天破损申报期限
 - [Austrian Post: Online risks](https://www.post.at/en/i/c/online-risks) – 诈骗短信与假通知单警示
 - [Österreichische Post: Hilfe zu Ihrem Sendungsstatus](https://www.post.at/p/c/hilfe-sendungsstatus) – 德文状态含义、保管期与破损说明
-- [Österreichische Post: Sendungssuche](https://www.post.at/s/sendungssuche) – 查件页、Post Account、EN 切换与状态
+- [Österreichische Post: Sendungssuche](https://www.post.at/v2/tnt/sendungssuche) – 查件页、Post Account、EN 切换与状态
 - [Österreichische Post: Nachforschung](https://www.post.at/p/a/nachforschung) – 何时发起查单及收件人处理步骤
-- [Österreichische Post: Poststation](https://www.post.at/p/c/abholstation) – 自提柜与改投功能
+- [Österreichische Post: Poststation](https://www.post.at/p/c/poststation) – 自提柜与改投功能
 - [Österreichische Post: Wunsch-Poststation oder Wunsch-Postfiliale](https://www.post.at/g/c/paket-services-wunsch-poststation-postfiliale) – 1,500 多组 Poststation 自提柜
 - [Österreichische Post: Gelber Zettel](https://www.post.at/p/blog-gelber-zettel) – 黄色通知单与电子通知
 - [Österreichische Post: Paketumleitung](https://www.post.at/p/a/paketumleitung) – 改投选项

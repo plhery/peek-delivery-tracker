@@ -3,7 +3,7 @@ title: Rastreamento Austrian Post: códigos, status e retirada
 description: Rastreie encomendas da Austrian Post (Correios da Áustria): formatos de 22 dígitos e AT, status em alemão e inglês, aviso amarelo, Poststation e contatos.
 slug: rastreamento-austrian-post
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 A Austrian Post (Österreichische Post AG, com sede em Viena) é a empresa postal da Áustria. Rastreie uma encomenda em post.at, que tem versão em inglês, no Post App, ou colando o código na caixa acima. O código vem da loja que enviou o pacote, da notificação eletrônica da Austrian Post ou do aviso amarelo deixado após uma entrega não realizada.
@@ -80,7 +80,7 @@ O remetente é o cliente da Austrian Post, portanto deve ser seu primeiro contat
 Canais informados nas páginas da Austrian Post:
 
 - **Telefone para clientes particulares:** +43 800 010 100, segunda a sexta das 7h às 19h e sábado das 8h às 13h.
-- **Formulário online:** disponível 24 horas na [página de contato em post.at](https://www.post.at/kontaktformular).
+- **Formulário online:** disponível 24 horas na [página de contato em post.at](https://www.post.at/k/f/kontaktformular).
 - **E-mail:** não há endereço de e-mail para destinatários.
 
 > A Austrian Post alerta sobre SMS falsos de entregas não realizadas pedindo confirmação de dados por link e sobre avisos amarelos falsos com código QR. E-mails verdadeiros terminam em @post.at, e a empresa nunca pede seu IBAN para entregar uma encomenda comum.
@@ -120,9 +120,9 @@ Algo impede a declaração aduaneira do pacote. A Austrian Post armazena o envio
 - [Austrian Post: Damage report](https://www.post.at/en/p/a/damage-report) – prazo de 7 dias
 - [Austrian Post: Online risks](https://www.post.at/en/i/c/online-risks) – mensagens falsas
 - [Österreichische Post: Hilfe zu Ihrem Sendungsstatus](https://www.post.at/p/c/hilfe-sendungsstatus) – status em alemão, prazo de guarda e danos
-- [Österreichische Post: Sendungssuche](https://www.post.at/s/sendungssuche) – rastreamento, Post Account, idioma EN e status
+- [Österreichische Post: Sendungssuche](https://www.post.at/v2/tnt/sendungssuche) – rastreamento, Post Account, idioma EN e status
 - [Österreichische Post: Nachforschung](https://www.post.at/p/a/nachforschung) – quando investigar e passos do destinatário
-- [Österreichische Post: Poststation](https://www.post.at/p/c/abholstation) – armários e redirecionamento
+- [Österreichische Post: Poststation](https://www.post.at/p/c/poststation) – armários e redirecionamento
 - [Österreichische Post: Wunsch-Poststation oder Wunsch-Postfiliale](https://www.post.at/g/c/paket-services-wunsch-poststation-postfiliale) – mais de 1.500 Poststationen
 - [Österreichische Post: Gelber Zettel](https://www.post.at/p/blog-gelber-zettel) – aviso amarelo e notificação eletrônica
 - [Österreichische Post: Paketumleitung](https://www.post.at/p/a/paketumleitung) – opções de redirecionamento

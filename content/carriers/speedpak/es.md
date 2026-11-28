@@ -3,7 +3,7 @@ title: SpeedPAK seguimiento: paquetes de eBay, estados y contacto
 description: Sigue tu paquete SpeedPAK de eBay: cómo es el número de 28 caracteres, qué significa cada estado en inglés, quién lo entrega y a quién preguntar si se para.
 slug: speedpak-seguimiento
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 SpeedPAK es el servicio de envíos internacionales de eBay, gestionado con la empresa logística Orange Connex y pensado para paquetes que salen de China. Su número tiene 28 caracteres y empieza por ES, EE o EX: escríbelo en la web de seguimiento de Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), o pégalo en la casilla de arriba. En eBay, el número aparece como un vínculo junto al artículo, en tu «Historial de compras».
@@ -115,7 +115,7 @@ No: Orange Connex solo publica teléfonos en China continental y Hong Kong. Para
 - [Orange Connex Logistics DE: Hilfecenter](https://globalshipping.orangeconnex.de/helpPage) – los compradores preguntan a su vendedor
 - [Orange Connex: Claims](https://help.orangeconnex.com/helpCentre/claims.html) – las reclamaciones son de los vendedores
 - [eBay: SpeedPAK shipping services](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – servicio desde China, plazos, listas de países, contacto según eBay
-- [eBay: eBay SpeedPAK](https://export.ebay.com/en/ebay-speedpak/) – acuerdo con Orange Connex, números EX, EM y EE
+- [eBay: eBay SpeedPAK](https://export.ebay.com/en/services-tools/ebay-speedpak/) – acuerdo con Orange Connex, números EX, EM y EE
 - [eBay UK: International purchases and postage](https://www.ebay.co.uk/help/buying/postage-delivery/changing-delivery-address-method/international-purchases-postage-buy?id=4057) – SpeedPAK desde Alemania a Estados Unidos, Reino Unido y Australia
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – lo que muestra Peek, números EX con DHL Express
 :::

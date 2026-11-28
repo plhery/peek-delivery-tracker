@@ -3,7 +3,7 @@ title: DHL eCommerce 荷兰快递查询：JVGL 单号、状态与自提点
 description: 查询荷兰与比利时 DHL eCommerce（原 DHL Parcel）包裹：JVGL 与 3S 单号格式、物流状态中文解读、ServicePoint 自提点及客服。
 slug: dhl-ecommerce-helan-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 DHL eCommerce 荷兰（前身为 DHL Parcel）负责荷兰与比利时的电商包裹派送，其比利时站点署名为 DHL eCommerce Benelux。你可以凭运单号在 [dhlecommerce.nl 的 Track and trace 页面](https://www.dhlecommerce.nl/en/consumer/track-and-trace)查件（比利时站点还会要求填写邮编），或直接把商家或 DHL 邮件里的单号粘贴到上方输入框。
@@ -101,7 +101,7 @@ Peek 查询时不带邮编，因此 DHL 接口不会返回收件人、地址、�
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – 邮编要求、派送日、未妥投转自提点与 My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en/consumer) – 由 DHL Parcel 更名说明
+- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – 由 DHL Parcel 更名说明
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – 单号来源
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – 黄色通知卡、重新预约与 23:59 截止时间
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – 黄色卡、自提点与快递柜 5 天保管期

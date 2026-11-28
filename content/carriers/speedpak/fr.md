@@ -3,7 +3,7 @@ title: SpeedPAK suivi : colis eBay, statuts et qui contacter
 description: Suivre un colis eBay SpeedPAK : à quoi ressemble le numéro de 28 caractères, ce que veut dire chaque statut, qui le livre et qui contacter s'il bloque.
 slug: speedpak-suivi
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 SpeedPAK est le service d'expédition d'eBay pour les commandes venues de l'étranger, conçu avec la société logistique Orange Connex pour les colis qui partent de Chine. Son numéro compte 28 caractères et commence par ES, EE ou EX : saisis-le sur la page de suivi d'Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), ou colle-le dans le champ ci-dessus. Sur eBay.fr, tu le trouves sous forme de lien à côté de l'objet, dans « Mon eBay », puis « Objets achetés ».
@@ -115,7 +115,7 @@ La page d'Orange Connex n'existe qu'en anglais et en chinois, et s'ouvre en chin
 - [eBay.fr : Suivre l'acheminement d'un objet](https://www.ebay.fr/help/buying/shipping-delivery/suivre-votre-objet?id=4027) – Objets achetés, achat sans compte, numéro manquant
 - [eBay.fr : Obtenir de l'aide pour un objet qui n'est pas arrivé](https://www.ebay.fr/help/buying/returns-items-not-received-refunds-buyers/obtenir-de-laide-pour-un-objet-qui-nest-pas-arriv?id=4042) – 30 jours, 3 jours ouvrables, intervention d'eBay
 - [eBay : SpeedPAK shipping services](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – service depuis la Chine, délais, listes de pays, heure de Chine
-- [eBay : eBay SpeedPAK](https://export.ebay.com/en/ebay-speedpak/) – partenariat avec Orange Connex, numéros EX, EM et EE
+- [eBay : eBay SpeedPAK](https://export.ebay.com/en/services-tools/ebay-speedpak/) – partenariat avec Orange Connex, numéros EX, EM et EE
 - [eBay UK : International purchases and postage](https://www.ebay.co.uk/help/buying/postage-delivery/changing-delivery-address-method/international-purchases-postage-buy?id=4057) – SpeedPAK depuis l'Allemagne vers les États-Unis, le Royaume-Uni et l'Australie
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ce que Peek affiche, numéros EX avec DHL Express
 :::

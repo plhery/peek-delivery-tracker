@@ -3,7 +3,7 @@ title: DHL eCommerce Netherlands suivi colis : statuts et contact
 description: Suivre un colis DHL eCommerce (ex-DHL Parcel) en Belgique ou aux Pays-Bas : le numéro JVGL, ce que veut dire chaque statut, les points bpost et qui contacter.
 slug: dhl-ecommerce-netherlands-suivi-colis
 published: 2026-10-12
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 DHL eCommerce, l'ancien DHL Parcel, livre les colis des boutiques en ligne en Belgique et aux Pays-Bas ; son site belge signe « DHL eCommerce Benelux (anciennement DHL Parcel Benelux) ». Pour suivre ton colis, saisis le numéro de suivi et ton code postal sur le [Track & Trace de DHL](https://www.dhlecommerce.be/fr/particuliers/track-trace), ou colle-le dans le champ ci-dessus. Ce numéro t'est envoyé par la boutique ou par DHL dans l'e-mail d'expédition.
@@ -124,7 +124,7 @@ En Belgique, 14 jours calendrier dans un point bpost et 5 jours calendrier dans 
 - [DHL eCommerce Belgique : Phishing par SMS ou e-mail](https://www.dhlecommerce.be/fr/phishing) – faux messages, adresses d'envoi, signalement
 - [DHL eCommerce : Traductions du suivi (fr-BE)](https://api-gw.dhlparcel.nl/translations/fr_BE.json) – libellés français des statuts
 - [DHL eCommerce : Traductions du suivi (en-NL)](https://api-gw.dhlparcel.nl/translations/en_NL.json) – libellés anglais, 15 minutes
-- [DHL eCommerce : Consumer](https://www.dhlecommerce.nl/en/consumer) – changement de nom
+- [DHL eCommerce : Consumer](https://www.dhlecommerce.nl/en) – changement de nom
 - [DHL eCommerce : Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – Pays-Bas, lundi au samedi, effet du code postal
 - [DHL eCommerce : Can I still make changes to the delivery?](https://www.dhlecommerce.nl/en/consumer/support/receiving/can-i-still-make-changes-delivery) – options, trois changements
 - [DHL eCommerce : Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – ServicePoint et Locker 5 jours

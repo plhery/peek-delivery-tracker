@@ -3,7 +3,7 @@ title: PostNord Track & Trace: spor din pakke i Danmark
 description: Spor din PostNord-pakke: sådan ser forsendelsesnummeret ud, det betyder statusserne, så længe venter pakken i pakkeshop og pakkeboks, og sådan når du PostNord.
 slug: postnord-spor-pakke
 published: 2026-10-22
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 PostNord leverer pakker til, fra og i Norden, og i Danmark er det i dag kun pakker: fra 1. januar 2026 håndterer PostNord ikke længere breve. Du sporer din pakke i Track & Trace i PostNord-appen, på postnord.dk eller på [PostNords sporingsside](https://tracking.postnord.com/dk/), eller du sætter nummeret ind i feltet ovenfor. Har du ikke forsendelsesnummeret, får du det hos afsenderen, typisk webshoppen.
@@ -125,8 +125,7 @@ Nej, PostNord i Danmark har ingen telefonlinje længere. Skriv på chatten i Pos
 :::sources
 - [PostNord: Track og Trace](https://tracking.postnord.com/dk/) – statusoverskrifterne, Forventet leveringsdato, Sidste dag for afhentning, Kunne ikke finde forsendelsen
 - [PostNord: Om os](https://group.postnord.com/da/om-os/) – pakker til, fra og i Norden
-- [PostNord: Resultatet påverkat av nedstängningen i Danmark](https://group.postnord.com/sv/nyheter-och-press/postnord-pressmeddelanden/2026/resultatet-paverkat-av-nedstangningen-i-danmark/) – sidste kvartal med breve i Danmark var 4. kvartal 2025
-- [PostNord Danmark: Breve – PostNord stopper omdeling af breve fra 2026](https://kundeservice.postnord.dk/s/article/Breve-PostNord-stopper-omdeling-af-breve-fra-2026-dk-ex?language=da) – ingen breve fra 1. januar 2026
+- [PostNord: Resultatet påverkat av nedstängningen i Danmark](https://group.postnord.com/sv/nyheter-och-press/postnord-pressmeddelanden/2026/resultatet-paverkat-av-nedstangningen-i-danmark/) – sidste kvartal med breve i Danmark var 4. kvartal 2025, ingen breve fra 2026
 - [PostNord Danmark: Hvor er min pakke? Track & Trace](https://kundeservice.postnord.dk/s/article/Hvor-er-min-pakke-Track-Trace-dk?language=da) – app og postnord.dk, 13 til 20 tegn, nummeret fås hos afsenderen
 - [PostNord Danmark: Hvorfor kan jeg ikke oprette en reklamation?](https://kundeservice.postnord.dk/s/article/Hvorfor-kan-jeg-ikke-oprette-en-reklamation-dk?language=da) – nummerets form, DPD-pakker, returlabel, afsender reklamerer
 - [PostNord Danmark: Sådan henter du pakker med hentekode](https://kundeservice.postnord.dk/s/article/S%C3%A5dan-henter-du-pakker-med-hentekode?language=da) – hentekode uden ID, tablet, nummeret i linket

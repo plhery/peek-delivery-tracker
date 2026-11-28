@@ -3,7 +3,7 @@ title: Seguimento SpeedPAK: encomendas eBay, estados e contacto
 description: Segue uma encomenda SpeedPAK do eBay pelo número de 28 caracteres: estados explicados, quem entrega no teu país e quem contactar se parar.
 slug: seguimento-speedpak
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 O SpeedPAK é o serviço de envio transfronteiriço do eBay, operado em parceria com a empresa de logística Orange Connex para encomendas enviadas a partir da China. O código tem 28 caracteres e começa por `ES`, `EE` ou `EX`: escreve-o na [página de seguimento da Orange Connex](https://www.orangeconnex.com/tracking) ou cola-o na caixa acima. No eBay, o número surge como ligação junto ao artigo no Histórico de compras.
@@ -115,7 +115,7 @@ A página da Orange Connex existe em inglês e chinês, e abre em chinês a meno
 - [Orange Connex Logistics DE: Help centre](https://globalshipping.orangeconnex.de/helpPage) – compradores devem falar com o vendedor
 - [Orange Connex: Claims](https://help.orangeconnex.com/helpCentre/claims.html) – reclamações destinadas apenas a vendedores
 - [eBay: SpeedPAK shipping services](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – serviço da China, prazos, países, contacto em hora padrão da China
-- [eBay: eBay SpeedPAK](https://export.ebay.com/en/ebay-speedpak/) – parceria Orange Connex, códigos EX, EM e EE
+- [eBay: eBay SpeedPAK](https://export.ebay.com/en/services-tools/ebay-speedpak/) – parceria Orange Connex, códigos EX, EM e EE
 - [eBay UK: International purchases and postage](https://www.ebay.co.uk/help/buying/postage-delivery/changing-delivery-address-method/international-purchases-postage-buy?id=4057) – SpeedPAK da Alemanha para EUA, Reino Unido e Austrália
 - [eBay UK: Tracking your item](https://www.ebay.co.uk/help/buying/postage-delivery/tracking-item?id=4027) – Histórico de compras, compras como convidado, número em falta
 - [eBay UK: Get help with an item that hasn't arrived](https://www.ebay.co.uk/help/buying/returns-refunds/get-help-item-hasnt-arrived?id=4042) – 30 dias, 3 e 21 dias úteis, reembolsos, vizinhos

@@ -3,7 +3,7 @@ title: DHL eCommerce Niederlande Sendungsverfolgung & Kontakt
 description: DHL eCommerce Niederlande & Belgien (früher DHL Parcel) verfolgen: JVGL-/3S-Nummer, Statusmeldungen, 5 Tage im ServicePoint (NL), bpost in Belgien und Chat.
 slug: dhl-ecommerce-netherlands-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Um ein Paket von **DHL eCommerce Netherlands** (früher *DHL Parcel*, in Belgien *DHL eCommerce Benelux*) zu verfolgen, füge die Sendungsnummer aus der E-Mail von DHL oder des Shops (auf dem Etikett meist der Code mit `JVGL`) oben ein oder nutze „Track and trace“ auf [dhlecommerce.nl](https://www.dhlecommerce.nl/en/consumer/track-and-trace) (für Belgien zusätzlich mit Postleitzahl). In den Niederlanden stellt DHL Montag bis Samstag zu (mit rund 5.000 ServicePoints), in Belgien übernimmt meist [bpost](carrier:bpost).
@@ -107,7 +107,7 @@ Nein — auf den Verbraucherseiten nennt DHL weder für die Niederlande noch fü
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – Postleitzahl, Liefertage, Umleitung an ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en/consumer) – Umbenennung von DHL Parcel
+- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – Umbenennung von DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – Nummer von DHL oder dem Shop
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – Karte mit Code, neuer Versuch, 23:59 Uhr
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – gelbe Karte, ServicePoint und Paketstation 5 Tage

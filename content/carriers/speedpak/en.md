@@ -3,7 +3,7 @@ title: SpeedPAK tracking: eBay parcels, statuses and who to ask
 description: Track an eBay SpeedPAK parcel (28-character ES, EE or EX number via Orange Connex): what statuses and LM Carrier mean, transit times and when to claim on eBay.
 slug: speedpak-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Track an eBay SpeedPAK parcel by pasting its 28-character tracking number (starting `ES`, `EE` or `EX`) into the box above or on [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking). SpeedPAK is eBay's cross-border shipping service run with Orange Connex for parcels from China; find your number next to the item in your eBay Purchase history, and watch for the `LM Carrier` line naming the local carrier that delivers the last leg.
@@ -123,7 +123,7 @@ Orange Connex's tracker displays Chinese or English and defaults to Chinese unle
 - [Orange Connex Logistics DE: Help centre](https://globalshipping.orangeconnex.de/helpPage) – buyers ask their seller
 - [Orange Connex: Claims](https://help.orangeconnex.com/helpCentre/claims.html) – claims are for sellers
 - [eBay: SpeedPAK shipping services](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – service from China, delivery times, country lists, contact as eBay prints it
-- [eBay: eBay SpeedPAK](https://export.ebay.com/en/ebay-speedpak/) – Orange Connex partnership, EX, EM and EE numbers
+- [eBay: eBay SpeedPAK](https://export.ebay.com/en/services-tools/ebay-speedpak/) – Orange Connex partnership, EX, EM and EE numbers
 - [eBay UK: International purchases and postage](https://www.ebay.co.uk/help/buying/postage-delivery/changing-delivery-address-method/international-purchases-postage-buy?id=4057) – SpeedPAK from Germany to the US, UK and Australia
 - [eBay UK: Tracking your item](https://www.ebay.co.uk/help/buying/postage-delivery/tracking-item?id=4027) – Purchase history, guest orders, missing number
 - [eBay UK: Get help with an item that hasn't arrived](https://www.ebay.co.uk/help/buying/returns-refunds/get-help-item-hasnt-arrived?id=4042) – 30 days, 3 and 21 business days, refunds, neighbour

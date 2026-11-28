@@ -3,7 +3,7 @@ title: Rastreamento SpeedPAK (eBay): códigos de 28 caracteres
 description: Rastreie encomendas SpeedPAK do eBay (Orange Connex): códigos ES, EE e EX de 28 caracteres, status, entregador final, prazos, reembolso e contato.
 slug: rastreamento-speedpak
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 O SpeedPAK é o serviço de envio do eBay para pedidos internacionais, operado com a empresa logística Orange Connex e criado para encomendas que saem da China. O código tem 28 caracteres e começa com `ES`, `EE` ou `EX`: digite-o na página de rastreamento da Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), ou na caixa acima. No eBay, o número aparece como link ao lado do item no seu Histórico de compras.
@@ -119,7 +119,7 @@ O site da Orange Connex oferece inglês ou chinês e abre em chinês a menos que
 - [Orange Connex Logistics DE: Help centre](https://globalshipping.orangeconnex.de/helpPage) – compradores contatam o vendedor
 - [Orange Connex: Claims](https://help.orangeconnex.com/helpCentre/claims.html) – reclamações voltadas a vendedores
 - [eBay: SpeedPAK shipping services](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – serviço da China, prazos, países e contato divulgado pelo eBay
-- [eBay: eBay SpeedPAK](https://export.ebay.com/en/ebay-speedpak/) – parceria com Orange Connex e códigos EX, EM e EE
+- [eBay: eBay SpeedPAK](https://export.ebay.com/en/services-tools/ebay-speedpak/) – parceria com Orange Connex e códigos EX, EM e EE
 - [eBay UK: International purchases and postage](https://www.ebay.co.uk/help/buying/postage-delivery/changing-delivery-address-method/international-purchases-postage-buy?id=4057) – SpeedPAK da Alemanha para EUA, Reino Unido e Austrália
 - [eBay UK: Tracking your item](https://www.ebay.co.uk/help/buying/postage-delivery/tracking-item?id=4027) – Histórico de compras, pedidos de convidado e código ausente
 - [eBay UK: Get help with an item that hasn't arrived](https://www.ebay.co.uk/help/buying/returns-refunds/get-help-item-hasnt-arrived?id=4042) – 30 dias, 3 e 21 dias úteis, reembolsos e vizinhos

@@ -3,10 +3,10 @@ title: eBay SpeedPAK 物流查询：28位单号、状态与尾程
 description: 查询eBay与橙联SpeedPAK跨境包裹：ES/EE/EX28位单号规则、中英文状态与LM尾程单号含义、欧美时效、售后及客服电话。
 slug: ebay-speedpak-wuliu-chaxun
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
-SpeedPAK 是 eBay 联合橙联（Orange Connex）专为中国发往海外的跨境订单打造的官方物流服务（参见 [eBay SpeedPAK 官方介绍](https://export.ebay.com/en/ebay-speedpak/)）。在橙联查件系统上读到的 SpeedPAK 运单号均为 28 位字符，以 `ES`、`EE` 或 `EX` 开头——你可以直接粘贴到上方查询框，或前往橙联追踪页 `www.orangeconnex.com/tracking` 查询。在 eBay 买家端，单号直接显示在「Purchase history（购买记录）」对应商品旁边的链接中。
+SpeedPAK 是 eBay 联合橙联（Orange Connex）专为中国发往海外的跨境订单打造的官方物流服务（参见 [eBay SpeedPAK 官方介绍](https://export.ebay.com/en/services-tools/ebay-speedpak/)）。在橙联查件系统上读到的 SpeedPAK 运单号均为 28 位字符，以 `ES`、`EE` 或 `EX` 开头——你可以直接粘贴到上方查询框，或前往橙联追踪页 `www.orangeconnex.com/tracking` 查询。在 eBay 买家端，单号直接显示在「Purchase history（购买记录）」对应商品旁边的链接中。
 
 ## SpeedPAK 单号格式：28 位 `ES`/`EE`/`EX` 编码
 
@@ -96,7 +96,7 @@ eBay 与橙联没有公开英国固定合作尾程商，请等待轨迹里出现
 
 :::sources
 - [eBay：SpeedPAK 跨境物流服务与时效（英文）](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – 中国发往欧美标准/经济时效、覆盖国家与橙联客服邮箱时段
-- [eBay：eBay SpeedPAK 介绍（英文）](https://export.ebay.com/en/ebay-speedpak/) – 与橙联合作及 EX/EM/EE 号段说明
+- [eBay：eBay SpeedPAK 介绍（英文）](https://export.ebay.com/en/services-tools/ebay-speedpak/) – 与橙联合作及 EX/EM/EE 号段说明
 - [Orange Connex：理赔政策（英文）](https://help.orangeconnex.com/helpCentre/claims.html) – 理赔通道仅面向签约卖家
 - [Orange Connex：Tracking For SpeedPAK（英文）](https://www.orangeconnex.com/tracking) – 中英文界面、客服电话与时间、邮箱
 - [Orange Connex Logistics DE：Tracking（德文）](https://globalshipping.orangeconnex.de/tracking) – 买家联系卖家、超过五天没有移动

@@ -3,7 +3,7 @@ title: Seguimiento DHL eCommerce Países Bajos: estados y contacto
 description: Sigue un paquete de DHL eCommerce en Países Bajos o Bélgica (antes DHL Parcel): número JVGL, qué significa cada estado, ServicePoints y contacto.
 slug: seguimiento-dhl-ecommerce-netherlands
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
 DHL eCommerce Netherlands, antes llamada DHL Parcel, entrega paquetes de tiendas online en los Países Bajos y Bélgica; su sitio belga firma como DHL eCommerce Benelux. Sigue un paquete en «Track and trace» en [dhlecommerce.nl](https://www.dhlecommerce.nl/en/consumer/track-and-trace) con el número de envío (la web belga pide también tu código postal), o pega arriba el número del correo de la tienda o de DHL.
@@ -103,7 +103,7 @@ Como máximo 5 días en los Países Bajos; en Bélgica, 14 días naturales en un
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – código postal, días de reparto, desvío a ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en/consumer) – cambio de nombre de DHL Parcel
+- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – cambio de nombre de DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – número enviado por DHL o la tienda
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – tarjeta con código, nuevo intento, 23:59
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – tarjeta amarilla, ServicePoint y taquilla 5 días

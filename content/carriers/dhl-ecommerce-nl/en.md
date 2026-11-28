@@ -3,7 +3,7 @@ title: DHL eCommerce Netherlands tracking: statuses and contact
 description: Track a DHL eCommerce parcel in the Netherlands or Belgium (formerly DHL Parcel): the JVGL number, what each status means, ServicePoints and who to contact.
 slug: dhl-ecommerce-netherlands-tracking
 published: 2026-10-12
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 DHL eCommerce Netherlands, formerly DHL Parcel, delivers parcels for online shops in the Netherlands and Belgium; its Belgian site signs as DHL eCommerce Benelux. Track a parcel with "Track and trace" on [dhlecommerce.nl](https://www.dhlecommerce.nl/en/consumer/track-and-trace) with the shipment number (Belgium's site also asks your postcode), or paste the number from the shop's or DHL's email in the box above.
@@ -101,7 +101,7 @@ In the Netherlands DHL delivers Monday to Saturday, so Saturday yes. In Belgium 
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – postcode, delivery days, missed delivery to a ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en/consumer) – renamed from DHL Parcel
+- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – renamed from DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – number from DHL or the shop
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – card with code, other attempt, 11.59 PM
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – yellow card, ServicePoint and locker 5 days

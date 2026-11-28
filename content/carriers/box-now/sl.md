@@ -3,7 +3,7 @@ title: Sledenje pošiljke BOX NOW: paketomat, PIN-koda in statusi
 description: Sledite pošiljki BOX NOW v Sloveniji: 10-mestna številka, pomen statusov, PIN-koda, rok 48 ur, plačilo ob prevzemu, pritožbe, carina in kontakt.
 slug: box-now-sledenje-posiljke
 published: 2026-10-27
-updated: 2026-10-27
+updated: 2026-11-29
 ---
 
 BOX NOW pakete iz spletnih trgovin dostavlja v svoje paketomate, ki so dostopni 24 ur na dan, vse dni v tednu. Pošiljki sledite s številko za sledenje na strani [Sledite svoji pošiljki](https://boxnow.si/track), v aplikaciji BOX NOW ali v polju zgoraj. Številko najdete v e-pošti in v sporočilu, ki ste ga ob začetku postopka prejeli po SMS-u ali Vibru.
@@ -120,7 +120,7 @@ Da, iz paketomata v Sloveniji v paketomat v Sloveniji ali na Hrvaškem. Naročil
 - [BOX NOW: Domača stran](https://boxnow.si/) – paketomati 24/7, PIN-koda po SMS-u, pošiljanje paketa, klicni center in ure
 - [BOX NOW: Kje lahko najdem svojo sledilno številko?](https://boxnow.si/my-tracking-number) – e-pošta in SMS ali Viber sporočilo
 - [BOX NOW: Sledite svoji pošiljki](https://boxnow.si/track) – statusi in sporočila, »Številka za sledenje ne obstaja.«, »Predvideni datum dostave«, »Zadnji čas za prevzem«, podaljšanje, ponovno pošiljanje PIN-a s klicno kodo, »PLAČAJ«, »Prijavite težavo«
-- [BOX NOW: Kako plačati paket s kartico?](https://boxnow.si/COD-SL) – plačilo ob prevzemu po korakih, potrdilo po e-pošti
+- [BOX NOW: Kako plačati paket s kartico?](https://boxnow.si/spletno-placilo-ob-prevzemu) – plačilo ob prevzemu po korakih, potrdilo po e-pošti
 - [BOX NOW: Mobilna aplikacija](https://boxnow.si/mobile-app) – podaljšanje roka z enim klikom, brezkontaktni prevzem, obvestila v aplikaciji
 - [BOX NOW: Splošni pogoji za opravljanje poštnih storitev](https://boxnow.si/pogoji-uporabe-storitev-posiljanja) – veljajo od 26. 10. 2026: kanali obvestil, opomnik 8 ur prej, PIN-koda in tretje osebe, 48 ur, vrnitev pošiljatelju, dostava na naslov, plačilo s kartico, roki dostave, mere in teža, pošiljanje za zasebnike, nalepka, prepovedana vsebina, odškodnine, pritožbe na info@boxnow.si, 4 ure, komisija za pritožbe potrošnikov, AKOS, pristojbine, o katerih obvesti pošiljatelj; cenik pošiljanja med paketomati
 - [BOX NOW: Poiščite paketomat](https://boxnow.si/locker-finder) – iskalnik paketomatov

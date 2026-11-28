@@ -3,7 +3,7 @@ title: DHL eCommerce pakket volgen: status, ServicePoint, klacht
 description: Volg je DHL eCommerce-pakket (vroeger DHL Parcel) in Nederland of België: het JVGL-nummer, wat de statussen betekenen, ServicePoints, klachten en contact.
 slug: dhl-ecommerce-pakket-volgen
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 DHL eCommerce is de nieuwe naam van DHL Parcel, de pakketdienst die in Nederland en België bestellingen van webshops bezorgt. Je volgt je pakket op [dhlecommerce.nl](https://www.dhlecommerce.nl/nl/consument/track-en-trace), in België op [dhlecommerce.be](https://www.dhlecommerce.be/nl/particulieren/track-trace), of je plakt het zendingsnummer in het vak hierboven. Dat nummer krijg je van de webshop of van DHL.
@@ -143,6 +143,6 @@ In Nederland wel, via de chat, als je er met de verzender niet uitkomt. In Belgi
 - [FOD Financiën: Extra kosten verbonden aan uw pakje](https://fin.belgium.be/nl/particulieren/internationaal/online-aankopen-buitenland/problemen-pakje/extra-kosten) – 3 euro per artikel, btw
 - [European Commission: Guidance and legal text on temporary flat fee on low-value imports](https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en) – voorbeelden T-shirts en horloge
 - [ACM ConsuWijzer: Klachten over postbezorging](https://consument.acm.nl/post/klachten-over-postbezorging) – webwinkel of bezorgdienst
-- [BIPT: Waar dien ik een klacht in over postdiensten?](https://www.bipt.be/consumenten/faq/waar-dien-ik-een-klacht-in-over-postdiensten-brief-pers-of-pakket) – Ombudsdienst voor de Postsector
+- [BIPT: Waar dien ik een klacht in over postdiensten?](https://www.bipt.be/gebruikers/faq/waar-dien-ik-een-klacht-in-over-postdiensten-brief-pers-of-pakket) – Ombudsdienst voor de Postsector
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – wat Peek leest
 :::

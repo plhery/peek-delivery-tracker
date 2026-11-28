@@ -3,7 +3,7 @@ title: Rastreamento DHL eCommerce Holanda: códigos JVGL e status
 description: Rastreie encomendas da DHL eCommerce na Holanda e Bélgica (antiga DHL Parcel): códigos JVGL, status explicados, ServicePoints, lockers e atendimento.
 slug: rastreamento-dhl-ecommerce-holanda
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 A DHL eCommerce Holanda (antiga DHL Parcel) entrega encomendas de lojas online na Holanda e na Bélgica; seu site belga assina como DHL eCommerce Benelux. Você pode rastrear um pacote em "Track and trace" no site [dhlecommerce.nl](https://www.dhlecommerce.nl/en/consumer/track-and-trace) usando o código de envio (o site da Bélgica pede também o código postal), ou colar o código do e-mail da loja ou da DHL na caixa acima.
@@ -101,7 +101,7 @@ No máximo 5 dias na Holanda; na Bélgica, 14 dias corridos em um ponto bpost e 
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – código postal, dias de entrega, entrega em ServicePoint e My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en/consumer) – mudança de nome de DHL Parcel
+- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – mudança de nome de DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – código enviado pela DHL ou pela loja
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – cartão com código, nova tentativa e limite das 23h59
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – cartão amarelo, ServicePoint e locker por 5 dias

@@ -3,7 +3,7 @@ title: SpeedPAK Sendungsverfolgung: eBay-Pakete, Status, Kontakt
 description: eBay-Paket mit SpeedPAK verfolgen: wie die 28-stellige Nummer aussieht, was die englischen Status bedeuten, wer zustellt und wen du fragst, wenn nichts passiert.
 slug: speedpak-sendungsverfolgung
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 SpeedPAK ist der Versandservice von eBay für grenzüberschreitende Bestellungen, betrieben mit dem Logistiker Orange Connex und gedacht für Pakete aus China. Die Nummer hat 28 Zeichen und beginnt mit ES, EE oder EX: Gib sie auf der Tracking-Seite von Orange Connex ein, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), oder füg sie oben ins Feld ein. Bei eBay findest du sie unter „Mein eBay“ und „Käufe“, als Link neben dem Artikel.
@@ -123,6 +123,6 @@ Die Seite von Orange Connex öffnet auf Chinesisch, außer dein Browser steht ge
 - [eBay.de: Hilfe, wenn Ihr Artikel nicht geliefert wurde](https://www.ebay.de/help/buying/returns-refunds/hilfe-wenn-artikel-nicht-angekommen-ist?id=4042) – 30 Tage, 3 und 21 Werktage, Erstattung, Nachbarn
 - [eBay.de: SpeedPAK Verkäuferportal](https://www.ebay.de/verkaeuferportal/versand/logistik-programme/speedpak) – SpeedPAK aus Deutschland, DHL innerhalb Deutschlands
 - [eBay: SpeedPAK shipping services](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – Versand aus China, Laufzeiten, Länderlisten
-- [eBay: eBay SpeedPAK](https://export.ebay.com/en/ebay-speedpak/) – Partnerschaft mit Orange Connex, EX-, EM- und EE-Nummern
+- [eBay: eBay SpeedPAK](https://export.ebay.com/en/services-tools/ebay-speedpak/) – Partnerschaft mit Orange Connex, EX-, EM- und EE-Nummern
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – was Peek zeigt, EX-Nummern mit DHL Express
 :::

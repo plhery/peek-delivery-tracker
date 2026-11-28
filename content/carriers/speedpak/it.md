@@ -3,7 +3,7 @@ title: SpeedPAK tracking: pacchi eBay, stati e chi consegna
 description: Tracking SpeedPAK per i pacchi eBay: com'è fatto il numero di 28 caratteri, cosa vogliono dire gli stati in inglese e a chi chiedere se il pacco si ferma.
 slug: speedpak-tracking
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 SpeedPAK è il servizio di spedizione di eBay per gli ordini dall'estero, gestito con la società di logistica Orange Connex e pensato per i pacchi che partono dalla Cina. Il numero ha 28 caratteri e comincia con ES, EE o EX: inseriscilo sulla pagina di tracciamento di Orange Connex, [orangeconnex.com/tracking](https://www.orangeconnex.com/tracking), oppure incollalo nel box qui sopra. Su eBay lo trovi come link accanto all'oggetto, in «Cronologia acquisti».
@@ -115,6 +115,6 @@ La pagina di Orange Connex esiste solo in inglese e in cinese, e si apre in cine
 - [Orange Connex Logistics DE: Hilfecenter](https://globalshipping.orangeconnex.de/helpPage) – chi compra chiede al venditore
 - [Orange Connex: Claims](https://help.orangeconnex.com/helpCentre/claims.html) – i reclami sono per i venditori
 - [eBay: SpeedPAK shipping services](https://export.ebay.com/sea-en/speedpak/speedpak-shipping-services/) – servizio dalla Cina, tempi, elenchi dei Paesi, contatto come lo riporta eBay
-- [eBay: eBay SpeedPAK](https://export.ebay.com/en/ebay-speedpak/) – accordo con Orange Connex, numeri EX, EM ed EE, partenze via DHL e FedEx
+- [eBay: eBay SpeedPAK](https://export.ebay.com/en/services-tools/ebay-speedpak/) – accordo con Orange Connex, numeri EX, EM ed EE, partenze via DHL e FedEx
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – cosa legge e mostra Peek, numeri EX con DHL Express
 :::

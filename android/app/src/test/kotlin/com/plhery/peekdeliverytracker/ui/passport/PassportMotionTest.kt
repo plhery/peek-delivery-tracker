@@ -291,31 +291,42 @@ class PassportMotionTest {
     }
 
     /**
-     * The room the first new countries make: the page grows only when one of them opens a row and they aren't the very
-     * first; each of the first two moves the stamp before it in its row and the one above it, never a new one.
+     * The room the first new countries make, wherever they sort: the page grows only when they add a row and they aren't
+     * the very first, from the rows it held without them; each of the first two moves the stamp before it in its row and
+     * the one above it, never a new one.
      */
     @Test
     fun whichStampsGiveWayAndWhetherThePageGrows() {
         fun nudge(index: Int, drop: Int, up: Boolean) = CountriesRoom.Nudge(index, drop, if (up) 0f else -1.5f, if (up) -1.5f else 0f)
         // The very first country: no room to make.
-        assertEquals(CountriesRoom.NONE, countriesRoom(0, 1, 2))
-        assertEquals(CountriesRoom.NONE, countriesRoom(-1, 0, 2))
+        assertEquals(CountriesRoom.NONE, countriesRoom(listOf(0), 1, 2))
+        assertEquals(CountriesRoom.NONE, countriesRoom(emptyList(), 0, 2))
         assertEquals(0f, CountriesRoom.NONE.grow)
-        // Two to a row, the third opens a row: the page grows; the one above gives way.
-        assertEquals(CountriesRoom(2, listOf(nudge(0, 0, up = true))), countriesRoom(2, 1, 2))
-        assertEquals(240f, countriesRoom(2, 1, 2).grow)
+        // Two to a row, the third opens a row: the page grows from one row; the one above gives way.
+        assertEquals(CountriesRoom(1, listOf(nudge(0, 0, up = true))), countriesRoom(listOf(2), 3, 2))
+        assertEquals(240f, countriesRoom(listOf(2), 3, 2).grow)
         // The second, beside the first: no row opens; only the one before it gives way.
-        assertEquals(CountriesRoom(null, listOf(nudge(0, 0, up = false))), countriesRoom(1, 1, 2))
+        assertEquals(CountriesRoom(null, listOf(nudge(0, 0, up = false))), countriesRoom(listOf(1), 2, 2))
         // The fourth and fifth: the fifth opens a row; the fourth moves the third and the second, the fifth the third.
         assertEquals(
-            CountriesRoom(4, listOf(nudge(2, 0, up = false), nudge(1, 0, up = true), nudge(2, 1, up = true))),
-            countriesRoom(3, 2, 2),
+            CountriesRoom(2, listOf(nudge(2, 0, up = false), nudge(1, 0, up = true), nudge(2, 1, up = true))),
+            countriesRoom(listOf(3, 4), 5, 2),
         )
         // Three to a row, three landing from the fifth: the seventh opens a row; the sixth's neighbour before it is new,
         // and the seventh (the third landing) only appears.
         assertEquals(
-            CountriesRoom(6, listOf(nudge(3, 0, up = false), nudge(1, 0, up = true), nudge(2, 1, up = true))),
-            countriesRoom(4, 3, 3),
+            CountriesRoom(2, listOf(nudge(3, 0, up = false), nudge(1, 0, up = true), nudge(2, 1, up = true))),
+            countriesRoom(listOf(4, 5, 6), 7, 3),
+        )
+        // One first reached before others sorts second among five: the page grows from the two rows the four kept held,
+        // and only the stamp before it gives way.
+        assertEquals(CountriesRoom(2, listOf(nudge(0, 0, up = false))), countriesRoom(listOf(1), 5, 2))
+        // Sorting second among four, it fills the last row: the page keeps its height.
+        assertEquals(CountriesRoom(null, listOf(nudge(0, 0, up = false))), countriesRoom(listOf(1), 4, 2))
+        // Two apart, three to a row: each moves its own neighbours.
+        assertEquals(
+            CountriesRoom(2, listOf(nudge(0, 0, up = false), nudge(4, 1, up = false), nudge(2, 1, up = true))),
+            countriesRoom(listOf(1, 5), 7, 3),
         )
     }
 

@@ -310,36 +310,51 @@ final class PassportTests: XCTestCase {
         XCTAssertEqual(PassportMotion.fade(200), 1)
     }
 
-    func testANewCountryThatOpensARowGrowsThePageAndItsNeighboursGiveWay() {
+    func testANewCountryThatAddsARowGrowsThePageAndItsNeighboursGiveWay() {
         typealias Nudge = PassportMotion.Landing.Nudge
-        // One opening the third row of two: the page grows first, and the stamp above it gives way at its impact.
-        let opening = PassportMotion.Landing(first: 4, count: 1, columns: 2)
-        XCTAssertEqual(opening.opener, 4)
+        // One opening the third row of two: the page grows first, from two rows, and the stamp above it gives way at its
+        // impact.
+        let opening = PassportMotion.Landing(places: [4], total: 5, columns: 2)
+        XCTAssertEqual(opening.grownFrom, 2)
         XCTAssertEqual(opening.growth, 240)
         XCTAssertEqual(opening.nudges, [Nudge(neighbour: 2, x: 0, y: -1.5, impact: 240 + 180 + 234)])
         // One beside another in its row: no growing; the one before it gives way to the left, the one above it upwards.
-        let beside = PassportMotion.Landing(first: 3, count: 1, columns: 2)
-        XCTAssertNil(beside.opener)
+        let beside = PassportMotion.Landing(places: [3], total: 4, columns: 2)
+        XCTAssertNil(beside.grownFrom)
         XCTAssertEqual(beside.nudges, [Nudge(neighbour: 2, x: -1.5, y: 0, impact: 414), Nudge(neighbour: 1, x: 0, y: -1.5, impact: 414)])
         // Two, the second opening a row: the page grows to it; the second's neighbour on the left is new, so only the one
         // above it gives way, 120 ms after the first's.
-        let two = PassportMotion.Landing(first: 3, count: 2, columns: 2)
-        XCTAssertEqual(two.opener, 4)
+        let two = PassportMotion.Landing(places: [3, 4], total: 5, columns: 2)
+        XCTAssertEqual(two.grownFrom, 2)
         XCTAssertEqual(two.nudges, [Nudge(neighbour: 2, x: -1.5, y: 0, impact: 654), Nudge(neighbour: 1, x: 0, y: -1.5, impact: 654),
                                     Nudge(neighbour: 2, x: 0, y: -1.5, impact: 774)])
         // Three in rows of three: only the first two drop and move their neighbours.
-        let three = PassportMotion.Landing(first: 6, count: 3, columns: 3)
-        XCTAssertEqual(three.opener, 6)
+        let three = PassportMotion.Landing(places: [6, 7, 8], total: 9, columns: 3)
+        XCTAssertEqual(three.grownFrom, 2)
         XCTAssertEqual(three.nudges, [Nudge(neighbour: 3, x: 0, y: -1.5, impact: 654), Nudge(neighbour: 4, x: 0, y: -1.5, impact: 774)])
         // The very first countries open no row of their own, and have nobody to move.
-        let first = PassportMotion.Landing(first: 0, count: 2, columns: 2)
-        XCTAssertNil(first.opener)
+        let first = PassportMotion.Landing(places: [0, 1], total: 2, columns: 2)
+        XCTAssertNil(first.grownFrom)
         XCTAssertEqual(first.growth, 0)
         XCTAssertTrue(first.nudges.isEmpty)
-        // One to a row, at the largest text: each opens a row, and only the stamp above the first gives way.
-        let column = PassportMotion.Landing(first: 2, count: 2, columns: 1)
-        XCTAssertEqual(column.opener, 2)
+        // One to a row, at the largest text: each adds a row, and only the stamp above the first gives way.
+        let column = PassportMotion.Landing(places: [2, 3], total: 4, columns: 1)
+        XCTAssertEqual(column.grownFrom, 2)
         XCTAssertEqual(column.nudges, [Nudge(neighbour: 1, x: 0, y: -1.5, impact: 654)])
+        // One first reached before others sorts among them. Four kept in two rows of two, a fifth sorting second adds a
+        // row at the end: the page grows from two rows, and the stamp before it gives way, none above it.
+        let among = PassportMotion.Landing(places: [1], total: 5, columns: 2)
+        XCTAssertEqual(among.grownFrom, 2)
+        XCTAssertEqual(among.nudges, [Nudge(neighbour: 0, x: -1.5, y: 0, impact: 654)])
+        // Three kept, a fourth sorting second fills the last row: the page keeps its height.
+        let filling = PassportMotion.Landing(places: [1], total: 4, columns: 2)
+        XCTAssertNil(filling.grownFrom)
+        XCTAssertEqual(filling.nudges, [Nudge(neighbour: 0, x: -1.5, y: 0, impact: 414)])
+        // Two apart: each moves its own neighbours, the second's 120 ms after the first's.
+        let apart = PassportMotion.Landing(places: [1, 5], total: 7, columns: 3)
+        XCTAssertEqual(apart.grownFrom, 2)
+        XCTAssertEqual(apart.nudges, [Nudge(neighbour: 0, x: -1.5, y: 0, impact: 654), Nudge(neighbour: 4, x: -1.5, y: 0, impact: 774),
+                                      Nudge(neighbour: 2, x: 0, y: -1.5, impact: 774)])
 
         // A stamp giving way jumps at the impact and is back 240 ms later; the later nudge takes over.
         XCTAssertEqual(PassportMotion.Give(two.nudges, elapsed: 653).scale, 1)

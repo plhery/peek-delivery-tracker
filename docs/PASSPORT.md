@@ -34,8 +34,8 @@ cases ([`passport-cases.json`](../shared/passport-cases.json)).
 - **Changed numbers.** The device also keeps the numbers as it last showed them. One that
   changed since moves once when its page is shown: the cover's count rolls, Delivered and
   Countries count up, the times and the rows cross-fade. One shown for the first time, or
-  unchanged, just stands there. A new country that opens a row grows the page before it lands,
-  and the stamps beside and above it give way.
+  unchanged, just stands there. New countries that add a row grow the page before they land,
+  wherever they sort, and the stamps beside and above each give way.
 - **The year's card.** In December, once a parcel was delivered that year, the passport
   offers "Your <year> in parcels": a 1080×1350 picture made on the device and handed to the
   share sheet or saved. It carries counts, the countries that year's parcels went through

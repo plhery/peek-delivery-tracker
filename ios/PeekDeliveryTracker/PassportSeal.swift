@@ -231,10 +231,11 @@ extension PassportMotion {
     /// How far the page has grown, 0 to 1, `elapsed` ms after it showed.
     static func grown(_ elapsed: Double) -> Double { move(min(1, max(0, (elapsed - 180) / growDuration))) }
 
-    /// Countries landing together (FABLE.md 2.5): `count` of them from the `first`'s place in a grid of `columns`. When
-    /// one of them opens a row, and they do not start the passport, the page grows to it first and every drop waits for
-    /// it. As each of the first two lands, the stamp beside it (before it in its row) gives way to the left and the one
-    /// above it upwards, unless they are new themselves.
+    /// Countries landing together (FABLE.md 2.5): at `places` in grid order, which is their drop order, among `total`
+    /// in a grid of `columns`, wherever they sort (one first reached before others sorts among them). When they add a
+    /// row, and they do not start the passport, the page grows to it first, from the rows it held without them, and every
+    /// drop waits for it. As each of the first two lands, the stamp beside it (before it in its row) gives way to the
+    /// left and the one above it upwards, unless they are new themselves.
     struct Landing: Equatable {
         /// A stamp giving way, by its place in the grid: 1.5 points along `x` and `y`, at the impact of the drop beside
         /// or under it, in ms from the landing's start.
@@ -245,24 +246,26 @@ extension PassportMotion {
             let impact: Double
         }
 
-        /// The first landing that opens a row: the page grows from the rows above it. Nil when it does not grow.
-        let opener: Int?
+        /// The rows the page held without them, which it grows from. Nil when it does not grow.
+        let grownFrom: Int?
         let nudges: [Nudge]
         /// How much later every drop starts, for the page to grow first.
-        var growth: Double { opener == nil ? 0 : PassportMotion.growDuration }
+        var growth: Double { grownFrom == nil ? 0 : PassportMotion.growDuration }
 
-        init(first: Int, count: Int, columns: Int) {
+        init(places: [Int], total: Int, columns: Int) {
             let columns = max(1, columns)
-            opener = first > 0 ? (first..<first + max(0, count)).first { $0 % columns == 0 } : nil
-            let growth = opener == nil ? 0 : PassportMotion.growDuration
+            let rows = { (count: Int) in (count + columns - 1) / columns }
+            let kept = total - places.count
+            grownFrom = kept > 0 && rows(total) > rows(kept) ? rows(kept) : nil
+            let growth = grownFrom == nil ? 0 : PassportMotion.growDuration
+            let landing = Set(places)
             var nudges: [Nudge] = []
-            for drop in 0..<min(2, max(0, count)) {
-                let index = first + drop
+            for (drop, index) in places.prefix(2).enumerated() {
                 let impact = growth + PassportMotion.dropDelay(drop) + PassportMotion.dropImpact
-                if index % columns != 0, index - 1 < first { nudges.append(Nudge(neighbour: index - 1, x: -1.5, y: 0, impact: impact)) }
-                if index - columns >= 0, index - columns < first { nudges.append(Nudge(neighbour: index - columns, x: 0, y: -1.5, impact: impact)) }
+                if index % columns != 0 { nudges.append(Nudge(neighbour: index - 1, x: -1.5, y: 0, impact: impact)) }
+                nudges.append(Nudge(neighbour: index - columns, x: 0, y: -1.5, impact: impact))
             }
-            self.nudges = nudges
+            self.nudges = nudges.filter { $0.neighbour >= 0 && !landing.contains($0.neighbour) }
         }
     }
 

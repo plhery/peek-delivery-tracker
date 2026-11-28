@@ -251,7 +251,7 @@ struct PassportView: View {
     }
 
     /// Presses the fresh seals and drops the fresh countries of `pages`, once each, starting `delay` ms from now, with
-    /// one light impact as the first lands. Countries that open a row wait for their page to grow to it.
+    /// one light impact as the first lands. Countries that add a row wait for their page to grow to it.
     private func land(pages: Set<Int>, after delay: Double) {
         guard !reduceMotion, !picture, visible else { return }
         let start = Date().addingTimeInterval(delay / 1000)
@@ -274,8 +274,9 @@ struct PassportView: View {
             for (index, key) in keys.enumerated() {
                 landings[key] = PassportLanding(start: start, delay: PassportMotion.dropDelay(index), index: index, end: PassportMotion.dropEnd)
             }
-            if let first = keys.first, let place = news.book.countries.firstIndex(where: { $0.seenKey == first }) {
-                countries = PassportCountryLanding(start: start, first: place, count: keys.count)
+            let places = news.book.countries.indices.filter { keys.contains(news.book.countries[$0].seenKey) }
+            if !places.isEmpty {
+                countries = PassportCountryLanding(start: start, places: places, total: news.book.countries.count)
                 countryLanding = countries
                 dropImpact = PassportMotion.dropDelay(0) + PassportMotion.dropImpact
                 end = max(end, PassportMotion.dropDelay(keys.count - 1) + PassportMotion.dropEnd)
@@ -287,7 +288,7 @@ struct PassportView: View {
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(Int(delay + earliest)))
             // Whether the page grows is known once it has laid its countries out, as it has by now.
-            let growth = countries.map { PassportMotion.Landing(first: $0.first, count: $0.count, columns: countryColumns).growth } ?? 0
+            let growth = countries.map { PassportMotion.Landing(places: $0.places, total: $0.total, columns: countryColumns).growth } ?? 0
             let impact = min(pressImpact, dropImpact + growth)
             if impact > earliest { try? await Task.sleep(for: .milliseconds(Int(impact - earliest))) }
             impacts += 1
@@ -380,15 +381,15 @@ struct PassportView: View {
             } else {
                 // Two to a row on a phone, three on a wider page; one at the largest text sizes on a phone.
                 let columns = dynamicTypeSize.isAccessibilitySize ? (wide ? 2 : 1) : (wide ? 3 : 2)
-                let landing = countryLanding.map { PassportMotion.Landing(first: $0.first, count: $0.count, columns: columns) }
+                let landing = countryLanding.map { PassportMotion.Landing(places: $0.places, total: $0.total, columns: columns) }
                 let nudges = Dictionary(grouping: landing?.nudges ?? []) { book.countries.indices.contains($0.neighbour) ? book.countries[$0.neighbour].seenKey : "" }
-                let growing = moving && landing?.opener != nil
-                // New countries landing in a row of their own: the page grows to it first, from the rows above it, laid
-                // out alone and never drawn.
+                let growing = moving && landing?.grownFrom != nil
+                // New countries adding a row: the page grows to it first, from the rows it held without them, laid out
+                // alone and never drawn.
                 TimelineView(.animation(minimumInterval: nil, paused: !growing)) { context in
                     PassportGrowth(grown: growing ? PassportMotion.grown(countryLanding?.elapsed(at: context.date) ?? .infinity) : 1) {
-                        if growing, let opener = landing?.opener {
-                            PassportGrid(items: Array(book.countries.prefix(opener)), columns: columns, spacing: 12, rowSpacing: 22) {
+                        if growing, let rows = landing?.grownFrom {
+                            PassportGrid(items: Array(book.countries.prefix(rows * columns)), columns: columns, spacing: 12, rowSpacing: 22) {
                                 countryArt($0, fresh: false, drop: PassportMotion.Drop(elapsed: nil))
                             }
                             .hidden()
@@ -798,8 +799,9 @@ private struct PassportLanding {
 /// The countries landing together: when their page showed, the first's place in the grid and how many they are.
 private struct PassportCountryLanding {
     let start: Date
-    let first: Int
-    let count: Int
+    /// Where they sort in the grid, and how many countries it holds.
+    let places: [Int]
+    let total: Int
 
     /// Milliseconds since their page showed.
     func elapsed(at date: Date) -> Double { date.timeIntervalSince(start) * 1000 }

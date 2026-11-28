@@ -7,6 +7,26 @@ type Continent = keyof typeof passportData.outlines;
 /** When the `drop`th country landing together starts: 180 ms after its page settled, 120 ms apart, after the page grew. */
 export const dropDelay = (drop: number) => `calc(var(--grow, 0ms) + ${180 + drop * 120}ms)`;
 
+/** A stamp that gives way as the `drop`th country lands: it moves `x`, `y` px and comes back. */
+export interface GiveWay { index: number; drop: number; x: number; y: number }
+
+/**
+ * How the Countries grid makes room for the countries landing at places `landing` (grid order, which is their drop
+ * order) among `total` in `columns`, wherever they sort: `grownFrom` is how many rows the grid held without them when
+ * they add a row (it grows from there first), and as each of the first two lands, the stamp before it in its row and the
+ * one above give way, unless they are landing too.
+ */
+export function countriesRoom(landing: readonly number[], total: number, columns: number): { grownFrom: number | null; nudges: GiveWay[] } {
+  const rows = (count: number) => Math.ceil(count / columns);
+  const kept = total - landing.length;
+  const landed = new Set(landing);
+  const nudges = landing.slice(0, 2).flatMap((index, drop): GiveWay[] => [
+    ...(index % columns ? [{ index: index - 1, drop, x: -1.5, y: 0 }] : []),
+    { index: index - columns, drop, x: 0, y: -1.5 },
+  ]).filter((nudge) => nudge.index >= 0 && !landed.has(nudge.index));
+  return { grownFrom: kept > 0 && rows(total) > rows(kept) ? rows(kept) : null, nudges };
+}
+
 /**
  * A country's ink stamp: its continent's outline with the inner line, its running number, its code and the day a parcel
  * first reached it, in the country's tone and tilt; a friend's carries only its code. A new one drops in (`drop` is its

@@ -203,31 +203,33 @@ internal fun rememberInkDrop(drop: Int?, lead: Int = 0, grow: Float = 0f): InkDr
 }
 
 /**
- * How the Countries page makes room for [drops] countries landing together, from [firstNew] (−1 for none), [columns] to a
- * row. New countries take the highest Nº, so they land at its end: where one of them opens a row, the page grows to its
- * new height first ([opener] that country), unless they are its very first; and as each of the first two lands, the
- * stamp before it in its row and the one above it give way ([nudges]), but not a new one.
+ * How the Countries page makes room for the countries landing together at [places] (in the grid's order, which is their
+ * drop order) among [total], [columns] to a row. They usually take the highest Nº and land at its end, but one first
+ * reached before others sorts among them. Where they add a row, the page grows to its new height first, from the rows it
+ * held without them ([grownFrom]), unless they are its very first; and as each of the first two lands, the stamp before it
+ * in its row and the one above it give way ([nudges]), but not a new one.
  */
-internal fun countriesRoom(firstNew: Int, drops: Int, columns: Int): CountriesRoom {
-    if (firstNew < 0 || drops <= 0 || columns <= 0) return CountriesRoom.NONE
-    val opener = if (firstNew == 0) null else (firstNew until firstNew + drops).firstOrNull { it % columns == 0 }
-    val nudges = (0 until minOf(InkDrop.FALLING, drops)).flatMap { drop ->
-        val index = firstNew + drop
+internal fun countriesRoom(places: List<Int>, total: Int, columns: Int): CountriesRoom {
+    if (places.isEmpty() || columns <= 0) return CountriesRoom.NONE
+    fun rows(count: Int) = (count + columns - 1) / columns
+    val kept = total - places.size
+    val grownFrom = rows(kept).takeIf { kept > 0 && rows(total) > it }
+    val nudges = places.take(InkDrop.FALLING).flatMapIndexed { drop, index ->
         listOfNotNull(
             CountriesRoom.Nudge(index - 1, drop, -GIVE_WAY, 0f).takeIf { index % columns != 0 },
             CountriesRoom.Nudge(index - columns, drop, 0f, -GIVE_WAY),
-        ).filter { it.index in 0 until firstNew }
+        ).filter { it.index >= 0 && it.index !in places }
     }
-    return CountriesRoom(opener, nudges)
+    return CountriesRoom(grownFrom, nudges)
 }
 
-/** [countriesRoom]: the new country whose row the page grows by, if it grows, and the stamps that give way. */
-internal data class CountriesRoom(val opener: Int?, val nudges: List<Nudge>) {
+/** [countriesRoom]: the rows the page grows from, if it grows, and the stamps that give way. */
+internal data class CountriesRoom(val grownFrom: Int?, val nudges: List<Nudge>) {
     /** The stamp at [index] giving way to the [drop]th country landing: [x] and [y] dp from where it stands. */
     data class Nudge(val index: Int, val drop: Int, val x: Float, val y: Float)
 
     /** How long the page grows before the drops: 240 ms, or none. */
-    val grow: Float get() = if (opener != null) GROW else 0f
+    val grow: Float get() = if (grownFrom != null) GROW else 0f
 
     companion object {
         val NONE = CountriesRoom(null, emptyList())
@@ -281,7 +283,7 @@ internal class MakingRoom(val room: CountriesRoom, private val clock: Animatable
 @Composable
 internal fun rememberMakingRoom(room: CountriesRoom, firstNew: Int, lead: Int): MakingRoom {
     val reduceMotion = PeekTheme.reduceMotion
-    val moves = !reduceMotion && (room.opener != null || room.nudges.isNotEmpty())
+    val moves = !reduceMotion && (room.grownFrom != null || room.nudges.isNotEmpty())
     val making = remember(firstNew, reduceMotion) { MakingRoom(room, if (moves) Animatable(0f) else null) }
     LaunchedEffect(making) { making.play(lead) }
     return making
@@ -348,9 +350,9 @@ internal fun PassportCountries(state: PassportState, countries: List<CountryStam
         return
     }
     val columns = if (wide) 3 else 2
-    val firstNew = countries.indexOfFirst { it.code in dropping }
-    val making = rememberMakingRoom(countriesRoom(firstNew, dropping.size, columns), firstNew, lead)
-    StampGrid(columns, gap = 12.dp, rowGap = 22.dp, grows = making.room.opener?.let { it / columns }, grown = { making.grown }) {
+    val places = countries.indices.filter { countries[it].code in dropping }
+    val making = rememberMakingRoom(countriesRoom(places, countries.size, columns), places.firstOrNull() ?: -1, lead)
+    StampGrid(columns, gap = 12.dp, rowGap = 22.dp, grows = making.room.grownFrom, grown = { making.grown }) {
         countries.forEachIndexed { index, country ->
             androidx.compose.runtime.key(country.code) {
                 CountryCell(state, country, dropping.indexOf(country.code).takeIf { it >= 0 }, lead, index, making)

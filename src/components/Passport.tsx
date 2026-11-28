@@ -10,7 +10,7 @@ import { PassportSeal } from './passport/PassportSeal';
 import { STAMP_COPY, stampDay, stampFullDay, stampProgress } from './passport/copy';
 import type { PassportNews } from './passport/news';
 import { inkDay, YearCard } from './passport/YearCard';
-import { CountryInk, dropDelay } from './passport/CountryInk';
+import { CountryInk, countriesRoom, dropDelay } from './passport/CountryInk';
 import { Changed, CountUp, useChangedNumbers } from './passport/numbers';
 import { PassportPages } from './passport/PassportPages';
 
@@ -86,34 +86,29 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
   const pressing = shownPages.has(STAMPS) ? pressed : [];
   const dropping = shownPages.has(COUNTRIES) ? landing : [];
   const grid = useRef<HTMLDivElement>(null);
-  const firstLanding = countries.findIndex((country) => dropping.includes(country.code));
-  // New countries land at the end of the grid. When one opens a row, the page grows to it first; as each of the first two
-  // lands, the stamp beside it and the one above give way a little.
+  // Where the new countries sort, in grid order: usually at the end, but one first reached before others can sort among
+  // them.
+  const landingAt = countries.flatMap((country, index) => dropping.includes(country.code) ? [index] : []).join(' ');
+  // When the new countries add a row, the page grows to it first; as each of the first two lands, the stamp before it in
+  // its row and the one above give way a little.
   useLayoutEffect(() => {
     const element = grid.current;
-    if (!element || firstLanding < 0 || typeof element.animate !== 'function' || reducedMotion()) return;
+    if (!element || !landingAt || typeof element.animate !== 'function' || reducedMotion()) return;
     const cells = [...element.children] as HTMLElement[];
     const columns = getComputedStyle(element).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-    const opener = firstLanding === 0 ? -1 : cells.findIndex((_, index) => index >= firstLanding && index % columns === 0);
-    const grows = opener > 0;
+    const { grownFrom, nudges } = countriesRoom(landingAt.split(' ').map(Number), cells.length, columns);
+    const grows = grownFrom !== null;
     element.style.setProperty('--grow', grows ? '240ms' : '0ms');
     if (grows) {
       const top = element.getBoundingClientRect().top;
-      const before = cells[opener].getBoundingClientRect().top - top - parseFloat(getComputedStyle(element).rowGap || '0');
+      const before = cells[grownFrom * columns].getBoundingClientRect().top - top - parseFloat(getComputedStyle(element).rowGap || '0');
       element.animate([{ height: `${before}px` }, { height: `${element.offsetHeight}px` }], { duration: 240, delay: 180, easing: MOVE, fill: 'backwards' });
     }
-    for (let drop = 0; drop < 2; drop++) {
-      const index = firstLanding + drop;
-      if (index >= cells.length) break;
+    for (const { index, drop, x, y } of nudges) {
       const impact = (grows ? 240 : 0) + 180 + drop * 120 + 234;
-      const nudge = (neighbour: number, x: number, y: number) => {
-        if (neighbour < 0 || neighbour >= firstLanding) return;
-        cells[neighbour].querySelector('.passport-ink')?.animate([{ translate: `${x}px ${y}px`, scale: .985 }, { translate: '0 0', scale: 1 }], { duration: 240, delay: impact, easing: SETTLE });
-      };
-      if (index % columns) nudge(index - 1, -1.5, 0);
-      nudge(index - columns, 0, -1.5);
+      cells[index].querySelector('.passport-ink')?.animate([{ translate: `${x}px ${y}px`, scale: .985 }, { translate: '0 0', scale: 1 }], { duration: 240, delay: impact, easing: SETTLE });
     }
-  }, [firstLanding]);
+  }, [landingAt]);
   const { scope } = news;
   const cover = useChangedNumbers(scope, { cover: stats.deliveredCount }, !loading);
   const moved = useChangedNumbers(scope, {

@@ -314,5 +314,10 @@
   { "id": "dpd-cn", "catalog": "dpd-cn", "name": "DPD China", "languages": ["en", "zh"] },
   { "id": "alphastline", "catalog": "alphastline", "name": "Alphastline", "languages": ["en", "zh"] },
   { "id": "tiptop", "catalog": "tiptop", "name": "TipTop", "languages": ["en", "zh"] },
-  { "id": "liuchen", "catalog": "liuchen", "name": "Liuchen", "languages": ["en", "zh"] }
+  { "id": "liuchen", "catalog": "liuchen", "name": "Liuchen", "languages": ["en", "zh"] },
+  { "id": "shipentegra", "catalog": "shipentegra", "name": "ShipEntegra", "languages": ["en"] },
+  { "id": "apc-postal-logistics", "catalog": "apc-postal-logistics", "name": "APC Postal Logistics", "languages": ["en"] },
+  { "id": "celeritas", "catalog": "celeritas", "name": "Celeritas", "languages": ["en", "es"] },
+  { "id": "relaytech", "catalog": "relaytech", "name": "Relay", "languages": ["en"] },
+  { "id": "sfc", "catalog": "sfc", "name": "SFC Service", "languages": ["en", "zh"] }
 ]

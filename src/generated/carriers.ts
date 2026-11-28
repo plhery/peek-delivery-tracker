@@ -2536,6 +2536,46 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Liuchen tracking: LCWL…YQ numbers, statuses and contact",
       "name": "Liuchen",
       "color": "#b81c25"
+    },
+    {
+      "id": "shipentegra",
+      "catalog": "shipentegra",
+      "slug": "shipentegra-tracking",
+      "title": "ShipEntegra tracking: 1SE numbers, statuses and contact",
+      "name": "ShipEntegra",
+      "color": "#0db6dc"
+    },
+    {
+      "id": "apc-postal-logistics",
+      "catalog": "apc-postal-logistics",
+      "slug": "apc-postal-logistics-tracking",
+      "title": "APC Postal Logistics tracking: statuses, customs and help",
+      "name": "APC Postal Logistics",
+      "color": "#2e2d77"
+    },
+    {
+      "id": "celeritas",
+      "catalog": "celeritas",
+      "slug": "celeritas-tracking",
+      "title": "Celeritas tracking: reference numbers, statuses and pickup",
+      "name": "Celeritas",
+      "color": "#009aab"
+    },
+    {
+      "id": "relaytech",
+      "catalog": "relaytech",
+      "slug": "relay-tracking",
+      "title": "Relay tracking: RELR numbers, postcode, Pitstops and help",
+      "name": "Relay",
+      "color": "#d6ec83"
+    },
+    {
+      "id": "sfc",
+      "catalog": "sfc",
+      "slug": "sfc-service-tracking",
+      "title": "SFC Service tracking: SFC numbers, statuses and contact",
+      "name": "SFC Service",
+      "color": "#ff8100"
     }
   ],
   "de": [
@@ -12384,6 +12424,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Seguimiento Shipter: números H3 desde Corea del Sur",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "celeritas",
+      "catalog": "celeritas",
+      "slug": "celeritas-seguimiento",
+      "title": "Seguimiento Celeritas: referencia, estados y recogida",
+      "name": "Celeritas",
+      "color": "#009aab"
     }
   ],
   "pt": [
@@ -22482,6 +22530,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "六尘国际物流（Liuchen）查询：LCWL单号、状态与联系",
       "name": "Liuchen",
       "color": "#b81c25"
+    },
+    {
+      "id": "sfc",
+      "catalog": "sfc",
+      "slug": "sfc-santai-sudi-wuliu-chaxun",
+      "title": "SFC Service（三态速递）单号查询：SFC单号、状态与联系",
+      "name": "SFC Service",
+      "color": "#ff8100"
     }
   ],
   "nl": [

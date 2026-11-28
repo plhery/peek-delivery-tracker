@@ -319,5 +319,10 @@
   { "id": "apc-postal-logistics", "catalog": "apc-postal-logistics", "name": "APC Postal Logistics", "languages": ["en"] },
   { "id": "celeritas", "catalog": "celeritas", "name": "Celeritas", "languages": ["en", "es"] },
   { "id": "relaytech", "catalog": "relaytech", "name": "Relay", "languages": ["en"] },
-  { "id": "sfc", "catalog": "sfc", "name": "SFC Service", "languages": ["en", "zh"] }
+  { "id": "sfc", "catalog": "sfc", "name": "SFC Service", "languages": ["en", "zh"] },
+  { "id": "naqel", "catalog": "naqel", "name": "Naqel Express", "languages": ["en"] },
+  { "id": "smsa-express", "catalog": "smsa-express", "name": "SMSA Express", "languages": ["en"] },
+  { "id": "trans-o-flex", "catalog": "trans-o-flex", "name": "trans-o-flex", "languages": ["en", "de"] },
+  { "id": "direct-freight-express", "catalog": "direct-freight-express", "name": "Direct Freight Express", "languages": ["en"] },
+  { "id": "mandae", "catalog": "mandae", "name": "Mandaê", "languages": ["en", "pt-br"] }
 ]

@@ -2576,6 +2576,46 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SFC Service tracking: SFC numbers, statuses and contact",
       "name": "SFC Service",
       "color": "#ff8100"
+    },
+    {
+      "id": "naqel",
+      "catalog": "naqel",
+      "slug": "naqel-express-tracking",
+      "title": "Naqel Express tracking: waybills, statuses and contact",
+      "name": "Naqel Express",
+      "color": "#06205c"
+    },
+    {
+      "id": "smsa-express",
+      "catalog": "smsa-express",
+      "slug": "smsa-express-tracking",
+      "title": "SMSA Express tracking: 12-digit numbers, statuses and help",
+      "name": "SMSA Express",
+      "color": "#fc671a"
+    },
+    {
+      "id": "trans-o-flex",
+      "catalog": "trans-o-flex",
+      "slug": "trans-o-flex-tracking",
+      "title": "trans-o-flex tracking: status, insight app and contact",
+      "name": "trans-o-flex",
+      "color": "#f37e00"
+    },
+    {
+      "id": "direct-freight-express",
+      "catalog": "direct-freight-express",
+      "slug": "direct-freight-express-tracking",
+      "title": "Direct Freight Express tracking: statuses, ATL and contact",
+      "name": "Direct Freight Express",
+      "color": "#1e4488"
+    },
+    {
+      "id": "mandae",
+      "catalog": "mandae",
+      "slug": "mandae-tracking",
+      "title": "Mandaê tracking (Rastreaê): codes, statuses and help",
+      "name": "Mandaê",
+      "color": "#0050c3"
     }
   ],
   "de": [
@@ -5042,6 +5082,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shipter Sendungsverfolgung: H3-Nummern aus Südkorea",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "trans-o-flex",
+      "catalog": "trans-o-flex",
+      "slug": "trans-o-flex-sendungsverfolgung",
+      "title": "trans-o-flex Sendungsverfolgung: App, Zustellung & Kontakt",
+      "name": "trans-o-flex",
+      "color": "#f37e00"
     }
   ],
   "fr": [
@@ -17212,6 +17260,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreio Shipter: códigos coreanos H3 e status",
       "name": "Shipter",
       "color": "#005eff"
+    },
+    {
+      "id": "mandae",
+      "catalog": "mandae",
+      "slug": "rastreio-mandae",
+      "title": "Rastreio Mandaê (Rastreaê): código, status e ajuda",
+      "name": "Mandaê",
+      "color": "#0050c3"
     }
   ],
   "pl": [

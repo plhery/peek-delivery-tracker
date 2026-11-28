@@ -3,7 +3,7 @@ title: Suivi Meest : numéros, statuts et contacts
 description: Suis un colis Meest depuis les États-Unis, le Canada, le Royaume-Uni ou la Pologne : formats de numéros, statuts, livraisons, réclamations et contacts.
 slug: suivi-meest
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Meest est un groupe de transport de colis d’origine ukrainienne, présent aux États-Unis, au Canada, au Royaume-Uni, en Pologne et en Europe (Meest International) avec des partenaires locaux. Suis ton colis sur le suivi du groupe, t.meest-group.com, sur la page de suivi du site meest.com de ton pays, ou dans le champ ci-dessus. Le numéro figure dans ta confirmation d’expédition, sur l’étiquette du colis ou dans l’e-mail d’expédition de la boutique.
@@ -70,7 +70,7 @@ Selon les sites Meest :
 - **États-Unis (Meest America) :** +1 862-682-4224, bureau +1 732-634-1517, info.usa@meest.com. Du lundi au vendredi de 8 h à 18 h et le samedi de 9 h à 15 h (heure de l’Est, EST) ; Live Help en semaine de 9 h à 18 h (EST).
 - **Canada (Meest Corporation) :** numéro gratuit +1-800-361-7345 ou +1-416-236-2032, info.canada@meest.com.
 - **Royaume-Uni :** +44 330 533 0230, help.uk@meest.com, du lundi au vendredi de 9 h à 18 h (heure britannique).
-- **Europe (Meest International) :** formulaire de contact sur [international.meest.com/contact-us](https://international.meest.com/contact-us) (Meest International Sp. z o.o., Rondo Organizacji Narodów Zjednoczonych 1, 00-124 Varsovie, Pologne ; e-mail commercial pl.sales@meest.com).
+- **Europe (Meest International) :** formulaire de contact sur [international.meest.com/contact-us](https://international.meest.com/en/contact-us) (Meest International Sp. z o.o., Rondo Organizacji Narodów Zjednoczonych 1, 00-124 Varsovie, Pologne ; e-mail commercial pl.sales@meest.com).
 - **Pologne (Meest Post) :** +48 22 113 40 54, info@meestpost.com, en semaine de 8 h à 18 h et le samedi de 9 h à 15 h (heure de Pologne, CET).
 
 ## Suivre un colis Meest avec Peek
@@ -109,7 +109,7 @@ Meest America précise qu’il commence généralement par un code de lettres su
 - [Meest Canada : Understanding the tracking status](https://ca.meest.com/news/understanding-the-tracking-status-what-each-step-means-for-your-delivery) – mention Delivered et vérification autour du domicile
 - [Meest UK : Contact Center](https://uk.meest.com/contact-center) – téléphone, help.uk@meest.com, horaires britanniques
 - [Meest UK : Parcel Track](https://uk.meest.com/parcel-track) – module de suivi en anglais
-- [Meest International : Contact Us](https://international.meest.com/contact-us) – Meest International Sp. z o.o. à Varsovie, pl.sales@meest.com, formulaire
+- [Meest International : Contact Us](https://international.meest.com/en/contact-us) – Meest International Sp. z o.o. à Varsovie, pl.sales@meest.com, formulaire
 - [Meest : Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 5 jours ouvrés gratuits, frais journaliers, retour depuis les points partenaires
 - [Meest Post : About us](https://www.meestpost.com/en/about-us) – Meest Polska, Meest Group, fondation en 1989
 - [Meest Post : Reklamacje](https://www.meestpost.com/pl/complaints) – qui peut réclamer, délais de 6 mois et 7 jours

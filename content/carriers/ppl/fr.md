@@ -3,10 +3,10 @@ title: Suivi PPL : numéro à 11 chiffres, statuts et Parcelbox
 description: Suis un colis PPL en Tchéquie avec son numéro à 11 chiffres : statuts en anglais, PPL shop, PPL box, AlzaBox, réclamations et contact.
 slug: suivi-ppl
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
-PPL (PPL CZ) est un transporteur de colis tchèque, filiale du groupe DHL depuis 2006, qui livre à domicile, en PPL shop (Parcelshop) et en PPL box (Parcelbox) dans toute la Tchéquie. Tu peux suivre un colis avec son numéro d’expédition à 11 chiffres sur le [site de suivi de PPL](https://www.ppl.cz/en/track-a-shipment), dans l’application mojePPL ou dans le champ ci-dessus en sélectionnant PPL. Le numéro figure dans l’e-mail d’expédition du vendeur ou dans les messages envoyés par PPL.
+PPL (PPL CZ) est un transporteur de colis tchèque, filiale du groupe DHL depuis 2006, qui livre à domicile, en PPL shop (Parcelshop) et en PPL box (Parcelbox) dans toute la Tchéquie. Tu peux suivre un colis avec son numéro d’expédition à 11 chiffres sur le [site de suivi de PPL](https://www.ppl.cz/en), dans l’application mojePPL ou dans le champ ci-dessus en sélectionnant PPL. Le numéro figure dans l’e-mail d’expédition du vendeur ou dans les messages envoyés par PPL.
 
 ## Numéro de suivi PPL et où le trouver
 
@@ -46,7 +46,7 @@ Le suivi de PPL n’affiche ses statuts qu’en tchèque ou en anglais ; voici l
 
 Lors de la commande, tu choisis la livraison à une adresse ou en point de retrait : PPL shop, PPL box ou consigne partenaire comme AlzaBox. PPL indique généralement une livraison le jour ouvré suivant en Tchéquie, et 2 à 5 jours ouvrés pour atteindre la Tchéquie après la collecte à l’étranger.
 
-**Modifier la livraison.** Dans mojePPL, ou sur la [page de modification PPL](https://www.ppl.cz/en/change-of-delivery) avec le numéro d’expédition et le code PIN, tu peux faire livrer le colis dans un point de retrait PPL.
+**Modifier la livraison.** Dans mojePPL, ou sur la [page de modification PPL](https://www.ppl.cz/en?form=change-delivery) avec le numéro d’expédition et le code PIN, tu peux faire livrer le colis dans un point de retrait PPL.
 
 **En cas d’absence.** Si le livreur ne te trouve pas lors de la première tentative, le colis peut être déposé automatiquement au point de retrait le plus proche (ou dans ton point favori défini dans mojePPL).
 
@@ -58,7 +58,7 @@ Lors de la commande, tu choisis la livraison à une adresse ou en point de retra
 
 PPL traite les réclamations principalement avec l’expéditeur qui a commandé le transport : commence donc par contacter la boutique en cas de retard ou de perte. Voir aussi [pourquoi un suivi ne bouge plus](guide:tracking-not-updating).
 
-**Carton endommagé :** tu peux accepter le colis, mais fais consigner l’avarie sur le scanner du livreur (acceptation sous réserve). **Contenu endommagé dans un carton intact :** déclare le sinistre via le [formulaire de réclamation PPL](https://www.ppl.cz/en/claims) dans les 7 jours calendaires suivant la livraison, avec des photos du colis, du contenu, du calage, de l’emballage avec toutes ses étiquettes et la facture d’achat. PPL traite les réclamations complètes et documentées sous 30 jours.
+**Carton endommagé :** tu peux accepter le colis, mais fais consigner l’avarie sur le scanner du livreur (acceptation sous réserve). **Contenu endommagé dans un carton intact :** déclare le sinistre via le [formulaire de réclamation PPL](https://www.ppl.cz/en?form=claim) dans les 7 jours calendaires suivant la livraison, avec des photos du colis, du contenu, du calage, de l’emballage avec toutes ses étiquettes et la facture d’achat. PPL traite les réclamations complètes et documentées sous 30 jours.
 
 **Fraude au contre-remboursement.** Si tu as payé un colis à la livraison et que son contenu ne correspond pas à ta commande, PPL recommande de conserver la confirmation de commande, la preuve de paiement, des photos du contenu et tes échanges avec le vendeur, puis de contacter la police tchèque.
 
@@ -103,15 +103,15 @@ Pas exactement : PPL est un transporteur tchèque qui appartient au groupe DHL (
 :::sources
 - [PPL CZ : Customer service](https://www.ppl.cz/en/customer-service) – numéro à 11 chiffres, PIN, délais de garde, paiement à la livraison, dommages sous 7 jours calendaires, 30 jours, fraude, chatbot
 - [PPL CZ : Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – équivalent tchèque des réponses clients
-- [PPL CZ : Shipment tracking](https://www.ppl.cz/en/track-a-shipment) – suivi en ligne et accès livraison
-- [PPL CZ : Change of delivery](https://www.ppl.cz/en/change-of-delivery) – modification de livraison
-- [PPL CZ : Claims](https://www.ppl.cz/en/claims) – formulaire de réclamation
+- [PPL CZ : Shipment tracking](https://www.ppl.cz/en) – suivi en ligne et accès livraison
+- [PPL CZ : Change of delivery](https://www.ppl.cz/en?form=change-delivery) – modification de livraison
+- [PPL CZ : Claims](https://www.ppl.cz/en?form=claim) – formulaire de réclamation
 - [PPL CZ : Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – PPL shop (7 jours), PPL box (72 h, 24 h/24, carte), consignes tierces / AlzaBox (48 h), PIN transférable
 - [PPL CZ : mojePPL](https://www.ppl.cz/en/mobile-app) – fonctionnalités de l’application
 - [PPL CZ : About us](https://www.ppl.cz/en/about-us) – groupe DHL depuis 2006, e-mail info@ppl.cz, raccourcissement saisonnier de la garde
-- [PPL CZ : International transport](https://www.ppl.cz/en/international-transport) – livraisons en Europe via DHL
+- [PPL CZ : International transport](https://www.ppl.cz/en/products) – livraisons en Europe via DHL
 - [PPL CZ : Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ et ČOI
 - [PPL CZ : Contact form](https://www.ppl.cz/en/contact-form) – formulaire de contact
-- [PPL CZ : Všeobecné podmínky doručování zásilek](https://www.ppl.cz/documents/20122/1825980/ppl_cz_obchodni_podminky.pdf/80b8645c-14e6-e5ce-b9ca-06c60a9c8239) – raccourcissement de la garde du 1er octobre au 31 janvier
+- [PPL CZ : Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – raccourcissement de la garde du 1er octobre au 31 janvier
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – détection et données lues par Peek
 :::

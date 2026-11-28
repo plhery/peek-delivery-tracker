@@ -3,7 +3,7 @@ title: Meest tracking: śledzenie przesyłki, statusy i kontakt
 description: Śledzenie przesyłki Meest i Meest Post (Polska–Ukraina i z Chin): numery CV…G i ANS…UA, angielskie i polskie statusy, czas dostawy oraz infolinia 22 113 40 54.
 slug: meest-sledzenie-przesylki
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Meest to grupa kurierska z ukraińskimi korzeniami — w Polsce działają Meest Post z Dębicy (paczki między Polską, Ukrainą i ponad 30 krajami na meestpost.com i pl.meest.com) oraz Meest International z Warszawy (przesyłki ze sklepów zagranicznych). Paczkę wyśledzisz na t.meest-group.com (również 17-znakowe numery zbiorcze kończące się na `G`), w polskim trackerze Meest albo w polu powyżej. Poniżej wyjaśniamy mylące statusy, czasy dostawy z Ukrainy, kontakt i reklamacje.
@@ -67,7 +67,7 @@ Najbardziej mylą polskie wersje z pola śledzenia. `Przybycie do urzędu wymian
 Według stron Meest:
 
 - **Meest Post (Meest Polska):** +48 22 113 40 54, info@meestpost.com, [formularz kontaktowy](https://www.meestpost.com/pl/contact-us). Infolinia pon.–pt. 8:00–18:00, sob. 9:00–15:00 czasu polskiego.
-- **Meest International:** [formularz kontaktowy](https://international.meest.com/contact-us) na international.meest.com (Meest International sp. z o.o., Warszawa). Numeru telefonu strona nie podaje.
+- **Meest International:** [formularz kontaktowy](https://international.meest.com/en/contact-us) na international.meest.com (Meest International sp. z o.o., Warszawa). Numeru telefonu strona nie podaje.
 
 Strona meest.pl nie należy do przewoźnika: to inna firma.
 
@@ -111,9 +111,9 @@ Infolinia Meest Post działa pod numerem +48 22 113 40 54 (pon.–pt. 8:00–18:
 - [Meest Post: Kontakt](https://www.meestpost.com/pl/contact-us) – telefon, e-mail, godziny infolinii
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – kto składa reklamację, terminy
 - [Meest Post: FAQ](https://www.meestpost.com/pl/faq) – czasy dostawy, 48 godzin bez zmiany statusu, powiadomienia, kierunkowy kraju w numerze telefonu, ponowne doręczenie, terminy z Niemiec i Czech
-- [Meest: Śledzenie przesyłki](https://pl.meest.com/parcel-track) – prowadzi do trackera Meest Post
+- [Meest: Śledzenie przesyłki](https://www.meestpost.com/pl/pl/tracking) – prowadzi do trackera Meest Post
 - [Meest International](https://international.meest.com/) – przesyłki sklepów internetowych przez granice
-- [Meest International: Contact Us](https://international.meest.com/contact-us) – formularz, Meest International sp. z o.o. w Warszawie
+- [Meest International: Contact Us](https://international.meest.com/en/contact-us) – formularz, Meest International sp. z o.o. w Warszawie
 - [Meest: Śledzenie przesyłki](https://tracking-iframe.meest.com/t/pl) – gdzie jest numer, 6–16 znaków, język statusu
 - [Meest Group: Трекінг Meest Group](https://t.meest-group.com/n/) – tracker grupy, angielskie komunikaty, numery z 17 znakami
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska, Dębica, 1989, ponad 30 krajów

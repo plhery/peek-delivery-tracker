@@ -3,7 +3,7 @@ title: Meest 物流查询：运单号、状态含义与联系方式
 description: 查询发往乌克兰、美国、加拿大或中国至欧洲的 Meest 包裹：集运与邮政单号格式、英文状态中文含义、末端合作商、理赔与客服电话。
 slug: meest-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 Meest 是一家起源于乌克兰的国际包裹集团，在美国、加拿大、英国和波兰均设有机构，旗下的 Meest International 负责跨境运送网店订单。你可以在集团总查询页 t.meest-group.com、所在国家的 meest.com 包裹查询页，或上方输入框查询包裹。单号在发货确认函、面单或商家的发货邮件中。
@@ -68,7 +68,7 @@ t.meest-group.com 仅显示乌克兰语步骤；Meest 美国、加拿大和英�
 - **美国（Meest America）：** +1 862-682-4224，办公室 +1 732-634-1517，info.usa@meest.com。美东时间周一至周五 8:00–18:00、周六 9:00–15:00；在线人工客服（Live Help）工作日 9:00–18:00。
 - **加拿大（Meest Corporation）：** 免费热线 +1-800-361-7345，或 +1-416-236-2032，info.canada@meest.com。
 - **英国：** +44 330 533 0230，help.uk@meest.com，英国时间周一至周五 9:00–18:00。
-- **Meest International：** 通过 [international.meest.com](https://international.meest.com/contact-us) 联系表单联系（Meest International sp. z o.o.，华沙）。
+- **Meest International：** 通过 [international.meest.com](https://international.meest.com/en/contact-us) 联系表单联系（Meest International sp. z o.o.，华沙）。
 - **波兰（Meest Post）：** +48 22 113 40 54，info@meestpost.com，波兰时间工作日 8:00–18:00、周六 9:00–15:00。
 
 ## 用 Peek 跟踪 Meest 包裹
@@ -114,12 +114,12 @@ Meest America 说明，单号通常以字母代码开头后接数字，位于发
 - [Meest UK: Contact Center](https://uk.meest.com/contact-center) – 电话、邮箱、时间
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – 英文查询框
 - [Meest International](https://international.meest.com/) – 面向网店的跨境派送
-- [Meest International: Contact Us](https://international.meest.com/contact-us) – 联系表单、华沙
+- [Meest International: Contact Us](https://international.meest.com/en/contact-us) – 联系表单、华沙
 - [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 免费保管 5 个工作日、超期按天收费、合作网点退件
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska、Meest Group、1989 年
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – 索赔主体与时限
 - [Meest Post: Kontakt](https://www.meestpost.com/pl/contact-us) – 电话、邮箱、时间
 - [Meest Post: FAQ](https://www.meestpost.com/pl/faq) – 参考派送时效
-- [Meest: Śledzenie przesyłki](https://pl.meest.com/parcel-track) – 跳转至 Meest Post 查询页
+- [Meest: Śledzenie przesyłki](https://www.meestpost.com/pl/pl/tracking) – 跳转至 Meest Post 查询页
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取与展示内容、IHB 单号格式
 :::

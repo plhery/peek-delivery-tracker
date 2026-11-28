@@ -3,7 +3,7 @@ title: Meest Sendungsverfolgung: Nummern, Status und Kontakt
 description: Verfolge ein Meest-Paket aus den USA, Kanada, dem Vereinigten Königreich oder Polen: Nummernformate, Statusmeldungen, Abholung, Reklamation und Kontakte.
 slug: meest-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Meest ist eine aus der Ukraine stammende Paketgruppe mit Gesellschaften in den USA, Kanada, dem Vereinigten Königreich, Polen sowie einem europäischen Netz (Meest International) mit lokalen Zustellpartnern. Verfolge dein Paket im Gruppen-Tracking auf t.meest-group.com, auf der Parcel-Track-Seite deiner nationalen meest.com-Website oder direkt im Suchfeld oben. Die Sendungsnummer steht in deiner Versandbestätigung, auf dem Paketlabel oder in der Versand-E-Mail des Shops.
@@ -70,7 +70,7 @@ Die Kontaktwege laut den Meest-Websites:
 - **USA (Meest America):** +1 862-682-4224, Büro +1 732-634-1517, info.usa@meest.com. Montag bis Freitag 8:00–18:00 Uhr, Samstag 9:00–15:00 Uhr (EST); Live Help werktags 9:00–18:00 Uhr (EST).
 - **Kanada (Meest Corporation):** gebührenfrei +1-800-361-7345 oder +1-416-236-2032, info.canada@meest.com.
 - **Vereinigtes Königreich:** +44 330 533 0230, help.uk@meest.com, Montag bis Freitag 9:00–18:00 Uhr (britische Zeit).
-- **Europa (Meest International):** Kontaktformular auf [international.meest.com/contact-us](https://international.meest.com/contact-us) (Meest International Sp. z o.o., Rondo Organizacji Narodów Zjednoczonych 1, 00-124 Warschau, Polen; E-Mail pl.sales@meest.com).
+- **Europa (Meest International):** Kontaktformular auf [international.meest.com/contact-us](https://international.meest.com/en/contact-us) (Meest International Sp. z o.o., Rondo Organizacji Narodów Zjednoczonych 1, 00-124 Warschau, Polen; E-Mail pl.sales@meest.com).
 - **Polen (Meest Post):** +48 22 113 40 54, info@meestpost.com, Montag bis Freitag 8:00–18:00 Uhr und Samstag 9:00–15:00 Uhr (MEZ/CET).
 
 ## Meest-Pakete mit Peek verfolgen
@@ -109,7 +109,7 @@ Laut Meest America beginnt sie meist mit einem Buchstabencode gefolgt von Ziffer
 - [Meest Canada: Understanding the tracking status](https://ca.meest.com/news/understanding-the-tracking-status-what-each-step-means-for-your-delivery) – Bedeutung von Delivered
 - [Meest UK: Contact Center](https://uk.meest.com/contact-center) – Telefon, help.uk@meest.com, britische Geschäftszeiten
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – englisches Tracking-Feld
-- [Meest International: Contact Us](https://international.meest.com/contact-us) – Meest International Sp. z o.o. in Warschau, pl.sales@meest.com, Kontaktformular
+- [Meest International: Contact Us](https://international.meest.com/en/contact-us) – Meest International Sp. z o.o. in Warschau, pl.sales@meest.com, Kontaktformular
 - [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 5 Werktage kostenlose Lagerung, Tagesgebühr, Rücksendung bei Partnerfilialen
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska, Meest Group, 1989
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – Anspruchsberechtigte, Fristen von 6 Monaten und 7 Tagen

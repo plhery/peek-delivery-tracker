@@ -3,10 +3,10 @@ title: PPL sledování zásilky: číslo, stavy a výdejní místa
 description: Jak sledovat zásilku PPL: kde najdete 11místné číslo zásilky, co znamenají stavy, jak dlouho čeká balík v PPL shopu a boxu, reklamace a kontakty.
 slug: ppl-sledovani-zasilky
 published: 2026-10-25
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
-PPL (PPL CZ) je český přepravce balíků, od roku 2006 součást skupiny DHL Group. Doručuje na adresu, do PPL shopů a PPL boxů a do boxů jiných sítí, třeba Alza boxů. Zásilku sledujete na stránce [Vyhledat zásilku](https://www.ppl.cz/vyhledat-zasilku) na ppl.cz, v aplikaci mojePPL, nebo tak, že 11místné číslo zásilky vložíte do pole nahoře. Číslo vám pošle e-mailem e-shop nebo přímo PPL.
+PPL (PPL CZ) je český přepravce balíků, od roku 2006 součást skupiny DHL Group. Doručuje na adresu, do PPL shopů a PPL boxů a do boxů jiných sítí, třeba Alza boxů. Zásilku sledujete na stránce [Vyhledat zásilku](https://www.ppl.cz/) na ppl.cz, v aplikaci mojePPL, nebo tak, že 11místné číslo zásilky vložíte do pole nahoře. Číslo vám pošle e-mailem e-shop nebo přímo PPL.
 
 ## Číslo zásilky PPL: jak vypadá a kde ho najdete
 
@@ -49,7 +49,7 @@ Při objednávce si vyberete doručení na adresu, nebo na výdejní místo PPL:
 
 **Na adresu.** Soukromým osobám PPL podle produktových podmínek doručuje v pracovní dny mezi 8. a 18. hodinou a v den doručení pošle SMS s dvouhodinovým časovým oknem. Řidič zásilku přinese k prvním uzamykatelným dveřím; do patra ji nosit nemusí.
 
-**Změna doručení.** V mojePPL, nebo na stránce [Změna dispozic](https://www.ppl.cz/zmena-dispozic) po zadání čísla zásilky a PINu, si můžete nechat zásilku doručit na výdejní místo PPL.
+**Změna doručení.** V mojePPL, nebo na stránce [Změna dispozic](https://www.ppl.cz/?form=change-delivery) po zadání čísla zásilky a PINu, si můžete nechat zásilku doručit na výdejní místo PPL.
 
 **Nejste doma.** Zásilku za vás podle obchodních podmínek může převzít plnoletý příbuzný nebo jiná osoba na vaší adrese. U zásilek pro soukromé osoby dělá PPL jen jeden pokus o doručení na adresu; když vás řidič nezastihne, může zásilku uložit na nejbližší výdejní místo. V mojePPL si můžete nastavit oblíbené výdejní místo poblíž adresy: když PPL dáte vědět, že doma nebudete, uloží zásilku rovnou tam. Další pokus o doručení na adresu je doplňková služba, kterou si objednává odesílatel.
 
@@ -67,7 +67,7 @@ Při objednávce si vyberete doručení na adresu, nebo na výdejní místo PPL:
 
 PPL nepíše, co dělat, když se stav dlouho nemění. Smlouvu s PPL má odesílatel a PPL o reklamacích píše: „Reklamaci převážně řešíme s příkazcem zásilky“, tedy s odesílatelem. Začněte proto u e-shopu. Jak dlouho čekat, radí návod [co dělat, když se sledování neaktualizuje](guide:tracking-not-updating) (v angličtině).
 
-**Poškozený obal.** Zásilku můžete od řidiče převzít, ale poškození musí být zapsané v jeho skeneru (převzetí s výhradou). **Poškozený obsah v neporušeném obalu** nahlaste přes [reklamační formulář](https://www.ppl.cz/reklamace) do 7 kalendářních dnů od doručení. Přiložte fotky zásilky, obsahu, výplně a obalu se všemi etiketami a prodejní fakturu. Kompletně doloženou reklamaci PPL vyřídí do 30 dnů.
+**Poškozený obal.** Zásilku můžete od řidiče převzít, ale poškození musí být zapsané v jeho skeneru (převzetí s výhradou). **Poškozený obsah v neporušeném obalu** nahlaste přes [reklamační formulář](https://www.ppl.cz/?form=claim) do 7 kalendářních dnů od doručení. Přiložte fotky zásilky, obsahu, výplně a obalu se všemi etiketami a prodejní fakturu. Kompletně doloženou reklamaci PPL vyřídí do 30 dnů.
 
 **Námitka u ČTÚ.** Ve sporech o poštovní služby PPL odkazuje na Český telekomunikační úřad, v ostatních na Českou obchodní inspekci. Když PPL reklamaci nevyhoví nebo ji nevyřídí včas, může odesílatel i adresát podat u ČTÚ námitku do 1 měsíce od doručení vyřízení, nebo ode dne, kdy měla být vyřízena. Řízení stojí správní poplatek 100 Kč.
 
@@ -120,17 +120,17 @@ Ne úplně. PPL je český přepravce, který od března 2006 patří do skupiny
 
 :::sources
 - [PPL: Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – číslo, PIN, změna doručení na výdejní místo, nezastižení, úložní doby, dobírka, výdejní místa, poškození, stížnosti, podvodné dobírky, chatbot
-- [PPL: Vyhledat zásilku](https://www.ppl.cz/vyhledat-zasilku) – kde je číslo, SmartPIN, česká znění stavů, nenalezená zásilka
-- [PPL: Reklamace zásilky](https://www.ppl.cz/reklamace) – reklamační formulář
-- [PPL: Změna dispozic](https://www.ppl.cz/zmena-dispozic) – změna doručení s číslem zásilky a PINem
+- [PPL: Vyhledat zásilku](https://www.ppl.cz/) – kde je číslo, SmartPIN, česká znění stavů, nenalezená zásilka
+- [PPL: Reklamace zásilky](https://www.ppl.cz/?form=claim) – reklamační formulář
+- [PPL: Změna dispozic](https://www.ppl.cz/?form=change-delivery) – změna doručení s číslem zásilky a PINem
 - [PPL: Mobilní aplikace mojePPL](https://www.ppl.cz/mobilni-aplikace) – funkce aplikace
 - [PPL: Oblíbené výdejní místo PPL](https://www.ppl.cz/oblibene-vydejni-misto-ppl) – oblíbené výdejní místo
 - [PPL: Prodlužte si úložní dobu v PPL boxu](https://www.ppl.cz/novinka-prodluzte-si-ulozni-dobu-v-ppl-boxu-klidne-na-tyden) – prodloužení o 2, 4 nebo 6 dní, až o 30 dní
-- [PPL: Všeobecné podmínky doručování zásilek](https://www.ppl.cz/documents/20122/1825980/ppl_cz_obchodni_podminky.pdf/80b8645c-14e6-e5ce-b9ca-06c60a9c8239) – úložní doby, rozdíly mezi boxy, zkrácení od října do ledna, náhradní příjemce, první uzamykatelné dveře
-- [PPL: Produktové podmínky](https://www.ppl.cz/documents/20122/1732429/PPL_CZ_produktove_podminky.pdf/08160b07-44e6-6405-de08-98297b32f8c0) – doručovací doba, okno 2 hodiny, jeden pokus, další pokus jako doplňková služba
+- [PPL: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – úložní doby, rozdíly mezi boxy, zkrácení od října do ledna, náhradní příjemce, první uzamykatelné dveře
+- [PPL: Produktové podmínky](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_produktove_podminky_platne_od_1_11_2026_ef69a1cd30.pdf) – doručovací doba, okno 2 hodiny, jeden pokus, další pokus jako doplňková služba
 - [PPL: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – podvodné dobírky, falešné stránky a SMS, policie
 - [PPL: O nás](https://www.ppl.cz/o-nas) – DHL Group, e-mail
-- [PPL: Mezinárodní přeprava](https://www.ppl.cz/mezinarodni-preprava) – Evropa s DHL
+- [PPL: Mezinárodní přeprava](https://www.ppl.cz/produkty) – Evropa s DHL
 - [PPL: Řešení sporů](https://www.ppl.cz/reseni-sporu) – ČTÚ a ČOI
 - [ČTÚ: Reklamace služeb elektronických komunikací a poštovních služeb](https://ctu.gov.cz/reklamace-sluzeb-ek-ps) – námitka do 1 měsíce
 - [ČTÚ: Jaké spory ČTÚ řeší](https://ctu.gov.cz/resene-spory-ctu) – poplatek 100 Kč

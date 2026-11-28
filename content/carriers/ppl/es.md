@@ -3,10 +3,10 @@ title: Seguimiento PPL: número de 11 dígitos, estados y boxes
 description: Sigue un paquete PPL en Chequia con su número de 11 dígitos: estados en inglés, PPL shops, PPL boxes, AlzaBox, reclamaciones y contacto.
 slug: seguimiento-ppl
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
-PPL (PPL CZ) es un transportista checo de paquetería, parte de DHL Group desde 2006, que entrega a domicilio, en PPL shops (Parcelshops) y en taquillas PPL box (Parcelboxes) en toda Chequia. Puedes seguir un envío con su número de 11 dígitos en la [web de seguimiento de PPL](https://www.ppl.cz/en/track-a-shipment), en la app mojePPL o en el recuadro superior eligiendo PPL. El número llega en el correo de envío de la tienda o en los correos y SMS de PPL.
+PPL (PPL CZ) es un transportista checo de paquetería, parte de DHL Group desde 2006, que entrega a domicilio, en PPL shops (Parcelshops) y en taquillas PPL box (Parcelboxes) en toda Chequia. Puedes seguir un envío con su número de 11 dígitos en la [web de seguimiento de PPL](https://www.ppl.cz/en), en la app mojePPL o en el recuadro superior eligiendo PPL. El número llega en el correo de envío de la tienda o en los correos y SMS de PPL.
 
 ## Número de seguimiento de PPL y dónde encontrarlo
 
@@ -46,7 +46,7 @@ El seguimiento de PPL solo muestra textos en checo o en inglés; estos son los i
 
 En la tienda eliges entrega a domicilio o punto de recogida: PPL shop, PPL box o taquilla asociada como AlzaBox. En Chequia suele entregarse el siguiente día laborable, y los paquetes del extranjero tardan de 2 a 5 días laborables en llegar a Chequia tras la recogida en origen.
 
-**Cambiar la entrega.** Desde mojePPL, o en la [página de cambio de entrega](https://www.ppl.cz/en/change-of-delivery) con el número de envío y el PIN, puedes desviar el paquete a un punto de recogida PPL.
+**Cambiar la entrega.** Desde mojePPL, o en la [página de cambio de entrega](https://www.ppl.cz/en?form=change-delivery) con el número de envío y el PIN, puedes desviar el paquete a un punto de recogida PPL.
 
 **Si no estás en casa.** Si el repartidor no te localiza en el primer intento, el paquete puede depositarse automáticamente en el punto de recogida más cercano (o en tu punto favorito configurado en mojePPL).
 
@@ -58,7 +58,7 @@ En la tienda eliges entrega a domicilio o punto de recogida: PPL shop, PPL box o
 
 PPL gestiona las reclamaciones principalmente con el remitente que contrató el envío, así que empieza por la tienda en caso de retraso o pérdida. Consulta [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 
-**Caja dañada:** puedes aceptarla, pero pide al repartidor que registre el daño en su escáner (aceptación con reserva). **Contenido dañado con caja intacta:** notifícalo en el [formulario de reclamaciones](https://www.ppl.cz/en/claims) en los 7 días naturales siguientes a la entrega, con fotos del envío, el contenido, el relleno, el embalaje con todas sus etiquetas y la factura de compra. PPL resuelve las reclamaciones completas y documentadas en 30 días.
+**Caja dañada:** puedes aceptarla, pero pide al repartidor que registre el daño en su escáner (aceptación con reserva). **Contenido dañado con caja intacta:** notifícalo en el [formulario de reclamaciones](https://www.ppl.cz/en?form=claim) en los 7 días naturales siguientes a la entrega, con fotos del envío, el contenido, el relleno, el embalaje con todas sus etiquetas y la factura de compra. PPL resuelve las reclamaciones completas y documentadas en 30 días.
 
 **Estafa contra reembolso.** Si pagaste un envío contra reembolso y el contenido no corresponde a tu pedido, PPL indica guardar la confirmación del pedido, el comprobante de pago, fotos del contenido y los mensajes con el vendedor, y denunciarlo a la Policía de la República Checa.
 
@@ -103,15 +103,15 @@ No exactamente: PPL es un transportista checo integrado en DHL Group (división 
 :::sources
 - [PPL CZ: Customer service](https://www.ppl.cz/en/customer-service) – número de 11 dígitos, PIN, plazos de custodia, contra reembolso, daños en 7 días naturales, 30 días, fraude, chatbot
 - [PPL CZ: Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – versión checa de ayuda
-- [PPL CZ: Shipment tracking](https://www.ppl.cz/en/track-a-shipment) – seguimiento de envíos
-- [PPL CZ: Change of delivery](https://www.ppl.cz/en/change-of-delivery) – cambio de entrega
-- [PPL CZ: Claims](https://www.ppl.cz/en/claims) – formulario de reclamación
+- [PPL CZ: Shipment tracking](https://www.ppl.cz/en) – seguimiento de envíos
+- [PPL CZ: Change of delivery](https://www.ppl.cz/en?form=change-delivery) – cambio de entrega
+- [PPL CZ: Claims](https://www.ppl.cz/en?form=claim) – formulario de reclamación
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – PPL shop (7 días), PPL box (72 h, 24/7, tarjeta), taquillas de socios / AlzaBox (48 h), PIN transferible
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – funciones de la app
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL Group desde 2006, correo info@ppl.cz, reducción estacional de custodia
-- [PPL CZ: International transport](https://www.ppl.cz/en/international-transport) – envíos europeos con DHL
+- [PPL CZ: International transport](https://www.ppl.cz/en/products) – envíos europeos con DHL
 - [PPL CZ: Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ y ČOI
 - [PPL CZ: Contact form](https://www.ppl.cz/en/contact-form) – formulario web
-- [PPL CZ: Všeobecné podmínky doručování zásilek](https://www.ppl.cz/documents/20122/1825980/ppl_cz_obchodni_podminky.pdf/80b8645c-14e6-e5ce-b9ca-06c60a9c8239) – custodia acortada del 1 de octubre al 31 de enero
+- [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – custodia acortada del 1 de octubre al 31 de enero
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – detección y datos leídos por Peek
 :::

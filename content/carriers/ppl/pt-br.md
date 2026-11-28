@@ -3,10 +3,10 @@ title: Rastreamento PPL: código de 11 dígitos, status e Parcelshops
 description: Rastreie uma encomenda PPL na Tchéquia: código de 11 dígitos, significado dos status em inglês, Parcelshops, Parcelboxes, entregas não realizadas e contatos.
 slug: rastreamento-ppl
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
-A PPL (PPL CZ) é uma transportadora tcheca integrante do DHL Group que entrega em domicílios, Parcelshops e Parcelboxes em toda a Tchéquia. Rastreie uma encomenda pelo número de 11 dígitos na [página de rastreamento da PPL](https://www.ppl.cz/en/track-a-shipment), no aplicativo mojePPL ou no campo acima, escolhendo PPL. O número vem no e-mail de envio ou na página do pedido da loja, ou no e-mail e SMS da própria PPL.
+A PPL (PPL CZ) é uma transportadora tcheca integrante do DHL Group que entrega em domicílios, Parcelshops e Parcelboxes em toda a Tchéquia. Rastreie uma encomenda pelo número de 11 dígitos na [página de rastreamento da PPL](https://www.ppl.cz/en), no aplicativo mojePPL ou no campo acima, escolhendo PPL. O número vem no e-mail de envio ou na página do pedido da loja, ou no e-mail e SMS da própria PPL.
 
 ## Código de rastreamento PPL e onde encontrar
 
@@ -46,7 +46,7 @@ O rastreamento da PPL exibe textos apenas em tcheco ou inglês; estes são os te
 
 Você escolhe entrega em casa ou ponto de retirada no checkout da loja: um Parcelshop, um Parcelbox ou um AlzaBox e outros armários de terceiros. A PPL informa entrega até o dia útil seguinte, e encomendas do exterior chegam à Tchéquia em 2 a 5 dias úteis após a coleta fora do país.
 
-**Alterar a entrega.** No mojePPL, ou na [página de alteração de entrega da PPL](https://www.ppl.cz/en/change-of-delivery) com o código e o PIN, você pode redirecionar o pacote para um ponto de retirada da PPL.
+**Alterar a entrega.** No mojePPL, ou na [página de alteração de entrega da PPL](https://www.ppl.cz/en?form=change-delivery) com o código e o PIN, você pode redirecionar o pacote para um ponto de retirada da PPL.
 
 **Ausente em casa.** Os termos da PPL permitem que um parente adulto ou outra pessoa no endereço receba por você. Para clientes particulares a PPL faz uma tentativa no endereço: se o motorista não conseguir contato, o pacote pode ir para o ponto de retirada mais próximo ou para o ponto favorito definido no mojePPL.
 
@@ -58,7 +58,7 @@ Você escolhe entrega em casa ou ponto de retirada no checkout da loja: um Parce
 
 As páginas da PPL não dizem nada sobre rastreamento parado ou encomendas extraviadas e não fixam prazo para isso. O remetente detém o contrato com a PPL, e a PPL trata reclamações "principalmente" com o remetente, então comece pela loja. Veja [rastreamento que não atualiza](guide:tracking-not-updating) para saber quanto esperar.
 
-**Caixa danificada:** você pode aceitar, mas peça para registrar o dano no coletor do motorista. **Conteúdo danificado em caixa intacta:** informe no [formulário de pedidos de indenização da PPL](https://www.ppl.cz/en/claims) em até 7 dias corridos da entrega, com fotos da encomenda, conteúdo, preenchimento e embalagem (incluindo todas as etiquetas) e nota fiscal quando aplicável. A PPL conclui reclamações completas em até 30 dias.
+**Caixa danificada:** você pode aceitar, mas peça para registrar o dano no coletor do motorista. **Conteúdo danificado em caixa intacta:** informe no [formulário de pedidos de indenização da PPL](https://www.ppl.cz/en?form=claim) em até 7 dias corridos da entrega, com fotos da encomenda, conteúdo, preenchimento e embalagem (incluindo todas as etiquetas) e nota fiscal quando aplicável. A PPL conclui reclamações completas em até 30 dias.
 
 **Golpe de pagamento na entrega.** A PPL alerta contra lojas falsas, em sua maioria estrangeiras, cujas encomendas com pagamento na entrega contêm algo sem valor ou só enchimento, e contra encomendas não pedidas. Se você pagou por uma, guarde confirmação do pedido, comprovante de pagamento, fotos do conteúdo e mensagens com o vendedor e procure a Polícia Tcheca imediatamente: a PPL é obrigada a repassar o valor, e só a polícia pode bloquear o repasse.
 
@@ -107,18 +107,18 @@ Não exatamente: a PPL é uma transportadora tcheca que faz parte do DHL Group d
 :::sources
 - [PPL CZ: Customer service](https://www.ppl.cz/en/customer-service) – código de 11 dígitos, e-mails, mudança para ponto de retirada, entrega não realizada, prazos de guarda, pagamento na entrega, dano, reclamações, golpes, chatbot
 - [PPL CZ: Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – mesmas respostas em tcheco
-- [PPL CZ: Shipment tracking](https://www.ppl.cz/en/track-a-shipment) – página de rastreamento, Parcelboxes 24/7, troca de idioma, textos dos status
+- [PPL CZ: Shipment tracking](https://www.ppl.cz/en) – página de rastreamento, Parcelboxes 24/7, troca de idioma, textos dos status
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – Parcelshops, armários, prazos de guarda, prorrogação em Parcelbox, PIN transferível
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – recursos do aplicativo
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL Group, e-mail da empresa
-- [PPL CZ: International transport](https://www.ppl.cz/en/international-transport) – entregas pela Europa com a DHL
+- [PPL CZ: International transport](https://www.ppl.cz/en/products) – entregas pela Europa com a DHL
 - [PPL CZ: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – lojas falsas, encomendas não solicitadas com pagamento na entrega, só a polícia pode barrar o pagamento (em tcheco)
 - [PPL CZ: Prodlužte si úložní dobu v PPL boxu](https://www.ppl.cz/novinka-prodluzte-si-ulozni-dobu-v-ppl-boxu-klidne-na-tyden) – prorrogação de Parcelbox em 2, 4 ou 6 dias, até 30 dias (em tcheco)
 - [PPL CZ: Oblíbené výdejní místo](https://www.ppl.cz/oblibene-vydejni-misto-ppl) – ponto de retirada favorito (em tcheco)
 - [PPL CZ: Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ e ČOI
 - [PPL CZ: Contact form](https://www.ppl.cz/en/contact-form) – formulário web
-- [PPL CZ: Claims](https://www.ppl.cz/en/claims) – formulário de danos
-- [PPL CZ: Všeobecné podmínky doručování zásilek](https://www.ppl.cz/documents/20122/1825980/ppl_cz_obchodni_podminky.pdf/80b8645c-14e6-e5ce-b9ca-06c60a9c8239) – redução de guarda entre outubro e janeiro, quem pode receber no endereço (em tcheco)
-- [PPL CZ: Produktové podmínky](https://www.ppl.cz/documents/20122/1732429/PPL_CZ_produktove_podminky.pdf/08160b07-44e6-6405-de08-98297b32f8c0) – uma tentativa de entrega para clientes particulares (em tcheco)
+- [PPL CZ: Claims](https://www.ppl.cz/en?form=claim) – formulário de danos
+- [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – redução de guarda entre outubro e janeiro, quem pode receber no endereço (em tcheco)
+- [PPL CZ: Produktové podmínky](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_produktove_podminky_platne_od_1_11_2026_ef69a1cd30.pdf) – uma tentativa de entrega para clientes particulares (em tcheco)
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

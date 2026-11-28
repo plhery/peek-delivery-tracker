@@ -3,7 +3,7 @@ title: SmartPosti paki jälgimine: olekud, pakiautomaat ja toll
 description: Jälgi SmartPosti pakki Eestis: kust leiad pakikoodi, mida olekud tähendavad, kui kaua pakk pakiautomaadis ootab, kuidas käib tollivormistus ja kuhu pöörduda.
 slug: smartposti-paki-jalgimine
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 SmartPosti on osa Posti Grupist ja toob Eestis pakke pakiautomaatidesse ja pakipunktidesse ning kulleriga koju. Peekis leiad SmartPosti Posti nime alt. Paki teekonda näed SmartPosti lehel [smartposti.ee/saadetise-jalgimine](https://www.smartposti.ee/saadetise-jalgimine) või siin: kleebi pakikood ülalolevasse lahtrisse. Pakikoodi või jälgimislingi annab sulle paki saatja. Kui sulle pole koodi saadetud, küsi seda saatjalt.
@@ -144,7 +144,7 @@ Jah, SmartPosti jälgimisleht on olemas ka inglise ja vene keeles. Peekis on sam
 - [Maksu- ja Tolliamet: Paki deklareerimine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/paki-deklareerimine) – teade, MRN, e-MTA, tolliagentuur, IOSS, 24%, tollikontroll
 - [Maksu- ja Tolliamet: Saadetise maksustamine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/saadetise-maksustamine) – 3 eurot ja 2 eurot kaubaartikli kohta, kingitused, IOSS, maksud telefoni teel
 - [Euroopa Komisjon: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3-eurone tollimaks alates 1. juulist 2026, käitlustasu alates 1. novembrist 2026
-- [TTJA: Üldhuviteenused](https://www.ttja.ee/eraklient/tarbija-oigused/teenused/uldhuviteenused) – Konkurentsiamet ja postiseadus, TTJA tarbijakaitse küsimustes, tarbijavaidluste komisjon, e-poe vastutus
-- [TTJA: Avalduse esitamine](https://www.ttja.ee/avalduse-esitamine) – 15 päeva, komisjoni pädevus, tasuta, 90 päeva
+- [TTJA: Üldhuviteenused](https://www.ttja.ee/eraklient/tarbijaoiguste-valdkond/tarbija-oigused-ja-kohustused/uldhuviteenused-elekter-gaas-vesi) – Konkurentsiamet ja postiseadus, TTJA tarbijakaitse küsimustes, tarbijavaidluste komisjon, e-poe vastutus
+- [TTJA: Avalduse esitamine](https://www.ttja.ee/eraklient/tarbijaoiguste-valdkond/tarbijavaidluste-komisjon/avalduse-esitamine) – 15 päeva, komisjoni pädevus, tasuta, 90 päeva
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – mida Peek loeb ja näitab, koodide kujud, lingid, olekud
 :::

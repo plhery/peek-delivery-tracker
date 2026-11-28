@@ -3,7 +3,7 @@ title: Seguimento Meest: números, estados e contactos
 description: Segue uma encomenda Meest dos EUA, Canadá, Reino Unido ou Polónia: formatos de número, estados de seguimento, entregas, reclamações e contactos.
 slug: seguimento-meest
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 A Meest é um grupo de encomendas de origem ucraniana com empresas nos Estados Unidos, Canadá, Reino Unido e Polónia, além de uma rede europeia (Meest International) que entrega compras online com parceiros locais. Podes seguir uma encomenda no seguimento do grupo, t.meest-group.com, na página de seguimento do site meest.com do teu país ou na caixa acima. O número aparece na confirmação de envio, na etiqueta da encomenda ou no e-mail de envio da loja.
@@ -70,7 +70,7 @@ Canais indicados nos sites da Meest:
 - **EUA (Meest America):** +1 862-682-4224, escritório +1 732-634-1517, info.usa@meest.com. Segunda a sexta das 8h00 às 18h00 e sábado das 9h00 às 15h00 (hora da costa leste, EST); Live Help nos dias úteis das 9h00 às 18h00 (EST).
 - **Canadá (Meest Corporation):** linha gratuita +1-800-361-7345 ou +1-416-236-2032, info.canada@meest.com.
 - **Reino Unido:** +44 330 533 0230, help.uk@meest.com, segunda a sexta das 9h00 às 18h00 (hora britânica).
-- **Europa (Meest International):** formulário em [international.meest.com/contact-us](https://international.meest.com/contact-us) (Meest International Sp. z o.o., Rondo Organizacji Narodów Zjednoczonych 1, 00-124 Varsóvia, Polónia; e-mail pl.sales@meest.com).
+- **Europa (Meest International):** formulário em [international.meest.com/contact-us](https://international.meest.com/en/contact-us) (Meest International Sp. z o.o., Rondo Organizacji Narodów Zjednoczonych 1, 00-124 Varsóvia, Polónia; e-mail pl.sales@meest.com).
 - **Polónia (Meest Post):** +48 22 113 40 54, info@meestpost.com, dias úteis das 8h00 às 18h00 e sábado das 9h00 às 15h00 (hora da Polónia, CET).
 
 ## Seguir uma encomenda Meest com o Peek
@@ -109,7 +109,7 @@ A Meest America indica que começa habitualmente por um código de letras seguid
 - [Meest Canada: Understanding the tracking status](https://ca.meest.com/news/understanding-the-tracking-status-what-each-step-means-for-your-delivery) – significado de Delivered
 - [Meest UK: Contact Center](https://uk.meest.com/contact-center) – telefone, help.uk@meest.com, horário britânico
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – caixa de seguimento em inglês
-- [Meest International: Contact Us](https://international.meest.com/contact-us) – Meest International Sp. z o.o. em Varsóvia, pl.sales@meest.com, formulário
+- [Meest International: Contact Us](https://international.meest.com/en/contact-us) – Meest International Sp. z o.o. em Varsóvia, pl.sales@meest.com, formulário
 - [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 5 dias úteis gratuitos, taxa diária, devolução em agências parceiras
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska, Meest Group, 1989
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – quem pode reclamar, prazos de 6 meses e 7 dias

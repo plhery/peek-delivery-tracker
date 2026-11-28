@@ -3,7 +3,7 @@ title: SunYou tracking: numero SY, stati e chi consegna in Italia
 description: Traccia un pacco SunYou (SYPost) dalla Cina: com'è fatto il numero SY, cosa vogliono dire gli stati, chi lo consegna in Italia e a chi chiedere se si ferma.
 slug: sunyou-tracking
 published: 2026-10-12
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 SunYou, scritto anche SYPost, è un'azienda di logistica di Shenzhen che spedisce all'estero i piccoli pacchi dei venditori online cinesi e li affida, nel Paese di arrivo, a un corriere locale per l'ultimo tratto. I suoi numeri cominciano con SY: inserisci il tuo sul sito di tracciamento di SunYou, [sypost.net](https://www.sypost.net), oppure nel box qui sopra. Il numero te lo dà il negozio, con i dati di spedizione dell'ordine.
@@ -108,7 +108,6 @@ No: SunYou indica solo il numero cinese +86 4006075388 e l'email mto@sypost.com.
 
 :::sources
 - [SunYou: Sunyou Package Tracking](https://www.sypost.net/) – sito di tracciamento, lingue, numeri accettati, telefono, email, stati, numero del corriere locale, scansioni e corrieri
-- [SunYou: file delle lingue del tracking](https://www.sypost.net/language) – stati e scansioni in italiano e in inglese
 - [SunYou: 联系我们 (contatti)](https://www.sypost.com/views/contact.html) – telefono, email, reclami
 - [SunYou: 顺邮宝专线 (linea generale)](https://www.sypost.com/views/services-1.html) – posta ordinaria tracciata fino alla posta di arrivo, tempi, rimborsi ai venditori
 - [SunYou: 顺速宝专线 (linea commerciale)](https://www.sypost.com/views/services-2.html) – corrieri locali, Paesi tra cui l'Italia, tempi

@@ -3,7 +3,7 @@ title: Meest tracking: numbers, statuses and contacts
 description: Track a Meest parcel from the US, Canada, UK, Poland or China to Ukraine and Europe: number formats, statuses, local partners, branch hold and phone numbers.
 slug: meest-tracking
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Meest is an international parcel group with Ukrainian roots, operating Meest America (US), Meest Corporation (Canada), Meest UK, Meest Post (Poland) and Meest International for cross-border online orders. Track your parcel on t.meest-group.com, on your country's meest.com tracking page, or by pasting the tracking number in the box above. You'll find the number in your shipment confirmation email, on the shipping label or in the shop's dispatch notice.
@@ -68,7 +68,7 @@ The tracking box words some steps differently from this table: where one says `S
 - **USA (Meest America):** +1 862-682-4224, office +1 732-634-1517, info.usa@meest.com. Monday to Friday 8:00 AM to 6:00 PM, Saturday 9:00 AM to 3:00 PM, US Eastern Time; Live Help on weekdays 9:00 AM to 6:00 PM Eastern Time.
 - **Canada (Meest Corporation):** toll free +1-800-361-7345, or +1-416-236-2032, info.canada@meest.com.
 - **United Kingdom:** +44 330 533 0230, help.uk@meest.com, Monday to Friday 9:00 AM to 6:00 PM UK time.
-- **Meest International:** the contact form on [international.meest.com](https://international.meest.com/contact-us) (Meest International sp. z o.o., Warsaw).
+- **Meest International:** the contact form on [international.meest.com](https://international.meest.com/en/contact-us) (Meest International sp. z o.o., Warsaw).
 - **Poland (Meest Post):** +48 22 113 40 54, info@meestpost.com, weekdays 8:00 to 18:00 and Saturday 9:00 to 15:00, Polish time.
 
 ## Tracking a Meest parcel with Peek
@@ -122,12 +122,12 @@ Call +1 862-682-4224 (US), +1-800-361-7345 (Canada), +44 330 533 0230 (UK) or +4
 - [Meest UK: Contact Center](https://uk.meest.com/contact-center) – phone, email, hours
 - [Meest UK: Parcel Track](https://uk.meest.com/parcel-track) – English tracking box
 - [Meest International](https://international.meest.com/) – cross-border delivery for online shops
-- [Meest International: Contact Us](https://international.meest.com/contact-us) – contact form, Warsaw
+- [Meest International: Contact Us](https://international.meest.com/en/contact-us) – contact form, Warsaw
 - [Meest: Правила пересилання по Україні](https://ua.meest.com/pravila-peresilanna-po-ukraini) – 5 working days' free storage, daily fee, return from partner branches
 - [Meest Post: About us](https://www.meestpost.com/en/about-us) – Meest Polska, Meest Group, 1989
 - [Meest Post: Reklamacje](https://www.meestpost.com/pl/complaints) – who may claim, deadlines
 - [Meest Post: Kontakt](https://www.meestpost.com/pl/contact-us) – phone, email, hours
 - [Meest Post: FAQ](https://www.meestpost.com/pl/faq) – delivery times
-- [Meest: Śledzenie przesyłki](https://pl.meest.com/parcel-track) – leads to Meest Post's tracker
+- [Meest: Śledzenie przesyłki](https://www.meestpost.com/pl/pl/tracking) – leads to Meest Post's tracker
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads and shows, the IHB number shape
 :::

@@ -3,10 +3,10 @@ title: PPL（PPL CZ）物流查询：11 位单号、状态与 Parcelshop
 description: 查询捷克 PPL（PPL CZ）包裹：11 位运单号格式、英文物流状态中文含义、Parcelshop 网点与 Parcelbox 快递柜及联系。
 slug: ppl-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
-PPL（PPL CZ）是隶属于 DHL 集团的捷克包裹承运商，在捷克全境提供送货上门、Parcelshop 自提网点和 Parcelbox 快递柜服务。你可以在 [PPL 网站查询页](https://www.ppl.cz/en/track-a-shipment)、mojePPL 应用中输入 11 位运单号查件，或粘贴到上方输入框后选择 PPL。单号来自商家的发货邮件、订单页，或 PPL 发出的邮件和短信。
+PPL（PPL CZ）是隶属于 DHL 集团的捷克包裹承运商，在捷克全境提供送货上门、Parcelshop 自提网点和 Parcelbox 快递柜服务。你可以在 [PPL 网站查询页](https://www.ppl.cz/en)、mojePPL 应用中输入 11 位运单号查件，或粘贴到上方输入框后选择 PPL。单号来自商家的发货邮件、订单页，或 PPL 发出的邮件和短信。
 
 ## PPL 运单号及查找方法
 
@@ -46,7 +46,7 @@ PPL 查询页仅提供捷克语或英语文案；以下是将网站切换为英�
 
 在网店结账时可选择送货上门或自提点：Parcelshop、Parcelbox，或 AlzaBox 等第三方快递柜。PPL 表示国内包裹次工作日送达，海外包裹在境外揽收后 2 至 5 个工作日抵达捷克。
 
-**更改派送。** 在 mojePPL 中，或在 [PPL 改派页面](https://www.ppl.cz/en/change-of-delivery) 输入运单号与 PIN 码，可将包裹改投至 PPL 自提点。
+**更改派送。** 在 mojePPL 中，或在 [PPL 改派页面](https://www.ppl.cz/en?form=change-delivery) 输入运单号与 PIN 码，可将包裹改投至 PPL 自提点。
 
 **人不在家时。** PPL 条款允许地址上的成年亲属或其他人代收。个人客户的上门件 PPL 尝试派送一次；如司机无法联系到你，包裹可能转送至最近的自提点，或你在 mojePPL 中设置的常用自提点。
 
@@ -58,7 +58,7 @@ PPL 查询页仅提供捷克语或英语文案；以下是将网站切换为英�
 
 PPL 网页未说明物流停更或丢件的处理规则，也未为此设定时限。与 PPL 签约的是寄件人，PPL“主要”与寄件人处理投诉，因此请先联系商家。等待时间参见[物流不更新怎么办](guide:tracking-not-updating)（英文）。
 
-**外箱破损：** 你可以签收，但须让司机在扫描枪中记录破损情况。**外箱完好但内件破损：** 须在签收后 7 个自然日内通过 [PPL 理赔表单](https://www.ppl.cz/en/claims) 申报，并附包裹、内件、填充物、包装（含所有标签）的照片及适用时的发票。材料齐全的投诉 PPL 在 30 天内处理完毕。
+**外箱破损：** 你可以签收，但须让司机在扫描枪中记录破损情况。**外箱完好但内件破损：** 须在签收后 7 个自然日内通过 [PPL 理赔表单](https://www.ppl.cz/en?form=claim) 申报，并附包裹、内件、填充物、包装（含所有标签）的照片及适用时的发票。材料齐全的投诉 PPL 在 30 天内处理完毕。
 
 **货到付款诈骗。** PPL 提醒警惕多为境外假网店发出的货到付款包裹，里面装的可能是无价值物品或仅填充物，或根本无人下过单。若你已付款，请保留订单确认、付款凭证、内件照片和与卖家的沟通记录，并立即向捷克警方报案：PPL 必须将代收款转出，只有警方有权下令止付。
 
@@ -107,18 +107,18 @@ Parcelshop 是在营业时间内提供包裹自提的门店；Parcelbox 是全�
 :::sources
 - [PPL CZ: Customer service](https://www.ppl.cz/en/customer-service) – 11 位单号、通知邮件、改投自提点、派送未成功、保管时长、货到付款、破损、投诉、诈骗、聊天机器人
 - [PPL CZ: Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – 捷克语同内容帮助页
-- [PPL CZ: Shipment tracking](https://www.ppl.cz/en/track-a-shipment) – 查询页、24/7 快递柜、语言切换、状态文案
+- [PPL CZ: Shipment tracking](https://www.ppl.cz/en) – 查询页、24/7 快递柜、语言切换、状态文案
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – Parcelshop、快递柜、保管期、Parcelbox 延期、可转交 PIN 码
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – 应用功能
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL 集团、公司邮箱
-- [PPL CZ: International transport](https://www.ppl.cz/en/international-transport) – 联合 DHL 全欧派送
+- [PPL CZ: International transport](https://www.ppl.cz/en/products) – 联合 DHL 全欧派送
 - [PPL CZ: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – 假网店、未订购货到付款包裹、仅警方可止付（捷克语）
 - [PPL CZ: Prodlužte si úložní dobu v PPL boxu](https://www.ppl.cz/novinka-prodluzte-si-ulozni-dobu-v-ppl-boxu-klidne-na-tyden) – Parcelbox 延期 2、4 或 6 天，最多 30 天（捷克语）
 - [PPL CZ: Oblíbené výdejní místo](https://www.ppl.cz/oblibene-vydejni-misto-ppl) – 常用自提点（捷克语）
 - [PPL CZ: Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ 与 ČOI
 - [PPL CZ: Contact form](https://www.ppl.cz/en/contact-form) – 网页联系表单
-- [PPL CZ: Claims](https://www.ppl.cz/en/claims) – 破损理赔表单
-- [PPL CZ: Všeobecné podmínky doručování zásilek](https://www.ppl.cz/documents/20122/1825980/ppl_cz_obchodni_podminky.pdf/80b8645c-14e6-e5ce-b9ca-06c60a9c8239) – 10 月至 1 月缩短保管期、地址代收资格（捷克语）
-- [PPL CZ: Produktové podmínky](https://www.ppl.cz/documents/20122/1732429/PPL_CZ_produktove_podminky.pdf/08160b07-44e6-6405-de08-98297b32f8c0) – 个人客户一次派送尝试（捷克语）
+- [PPL CZ: Claims](https://www.ppl.cz/en?form=claim) – 破损理赔表单
+- [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – 10 月至 1 月缩短保管期、地址代收资格（捷克语）
+- [PPL CZ: Produktové podmínky](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_produktove_podminky_platne_od_1_11_2026_ef69a1cd30.pdf) – 个人客户一次派送尝试（捷克语）
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取范围
 :::

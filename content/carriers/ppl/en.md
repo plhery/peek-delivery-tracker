@@ -3,10 +3,10 @@ title: PPL tracking: shipment numbers, statuses and Parcelshops
 description: Track a PPL CZ parcel in Czechia in English: 11-digit shipment number, status meanings, Parcelshop (7 days) and Parcelbox (72h) pickup, mojePPL and support.
 slug: ppl-tracking
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
-PPL (PPL CZ) is a Czech parcel carrier in DHL Group delivering across Czechia to homes, Parcelshops, 24/7 Parcelboxes and partner lockers such as AlzaBox. Track your 11-digit shipment number in English on [PPL's tracking page](https://www.ppl.cz/en/track-a-shipment), in the mojePPL app, or in the box above (pick PPL). Below: what PPL's English statuses mean, storage limits and extensions, missed-delivery rules and claims.
+PPL (PPL CZ) is a Czech parcel carrier in DHL Group delivering across Czechia to homes, Parcelshops, 24/7 Parcelboxes and partner lockers such as AlzaBox. Track your 11-digit shipment number in English on [PPL's tracking page](https://www.ppl.cz/en), in the mojePPL app, or in the box above (pick PPL). Below: what PPL's English statuses mean, storage limits and extensions, missed-delivery rules and claims.
 
 ## PPL tracking number and where to find it
 
@@ -46,7 +46,7 @@ PPL's tracking shows its wordings in Czech or English only; these are the Englis
 
 You choose home delivery or a pickup point at the shop's checkout: a Parcelshop, a Parcelbox, or an AlzaBox or other third-party box. PPL says it delivers by the next working day, and a parcel from abroad reaches Czechia 2 to 5 working days after collection abroad.
 
-**Changing the delivery.** In mojePPL, or on [PPL's change-of-delivery page](https://www.ppl.cz/en/change-of-delivery) with the shipment number and PIN, you can have the parcel delivered to a PPL pickup point instead.
+**Changing the delivery.** In mojePPL, or on [PPL's change-of-delivery page](https://www.ppl.cz/en?form=change-delivery) with the shipment number and PIN, you can have the parcel delivered to a PPL pickup point instead.
 
 **Not at home.** PPL's terms let an adult relative or someone else at the address take the parcel for you. For private customers PPL tries the address once: if the driver can't reach you, the parcel may go to the nearest pickup point, or to the favourite pickup point you set in mojePPL.
 
@@ -58,7 +58,7 @@ You choose home delivery or a pickup point at the shop's checkout: a Parcelshop,
 
 PPL's pages say nothing about tracking that stops moving or lost parcels, and set no deadline for them. The sender holds the contract with PPL, and PPL handles complaints "mainly" with the sender, so start with the shop. See [tracking not updating](guide:tracking-not-updating) for how long to wait.
 
-**Damaged box:** you may accept it, but have the damage recorded in the driver's scanner. **Damaged contents in an intact box:** report it on [PPL's claims form](https://www.ppl.cz/en/claims) within 7 calendar days of delivery, with photos of the parcel, contents, filling and packaging (all labels included) and the invoice where relevant. PPL handles complete complaints within 30 days.
+**Damaged box:** you may accept it, but have the damage recorded in the driver's scanner. **Damaged contents in an intact box:** report it on [PPL's claims form](https://www.ppl.cz/en?form=claim) within 7 calendar days of delivery, with photos of the parcel, contents, filling and packaging (all labels included) and the invoice where relevant. PPL handles complete complaints within 30 days.
 
 **Cash-on-delivery fraud.** PPL warns about fake shops, mostly abroad, whose cash-on-delivery parcels hold something worthless or only filler, and about cash-on-delivery parcels nobody ordered. If you've paid for one, keep the order confirmation, payment details, photos of the contents and your messages with the seller, and contact the Czech Police at once: PPL has to pass the amount on, and only the police can order it stopped.
 
@@ -90,7 +90,7 @@ Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ### Can I track a PPL CZ parcel in English?
 
-Yes. Both [ppl.cz/en/track-a-shipment](https://www.ppl.cz/en/track-a-shipment) and PPL's help pages have English versions with English statuses, and Peek reads PPL's English history directly.
+Yes. Both [ppl.cz/en/track-a-shipment](https://www.ppl.cz/en) and PPL's help pages have English versions with English statuses, and Peek reads PPL's English history directly.
 
 ### How long does PPL hold a parcel at a Parcelshop or Parcelbox?
 
@@ -106,23 +106,23 @@ Yes: mojePPL (Android and iOS) lists parcels linked to your email, redirects del
 
 ### Is PPL the same as DHL, and how do I contact PPL?
 
-PPL CZ is a Czech carrier in DHL Group since 2006 with its own 11-digit tracker. PPL publishes no recipient phone line: use the 24/7 chatbot on ppl.cz, the [Contact form](https://www.ppl.cz/en/contact-form), or [PPL's claims form](https://www.ppl.cz/en/claims) within 7 calendar days of delivery for damaged contents in an intact box.
+PPL CZ is a Czech carrier in DHL Group since 2006 with its own 11-digit tracker. PPL publishes no recipient phone line: use the 24/7 chatbot on ppl.cz, the [Contact form](https://www.ppl.cz/en/contact-form), or [PPL's claims form](https://www.ppl.cz/en?form=claim) within 7 calendar days of delivery for damaged contents in an intact box.
 
 :::sources
 - [PPL CZ: Customer service](https://www.ppl.cz/en/customer-service) – 11-digit number, emails, change to a pickup point, missed delivery, holding times, cash on delivery, damage, complaints, fraud, chatbot
 - [PPL CZ: Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – the same answers in Czech
-- [PPL CZ: Shipment tracking](https://www.ppl.cz/en/track-a-shipment) – tracking page, Parcelboxes 24/7, language switch, status wordings
+- [PPL CZ: Shipment tracking](https://www.ppl.cz/en) – tracking page, Parcelboxes 24/7, language switch, status wordings
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – Parcelshops, boxes, holding times, Parcelbox extension, transferable PIN
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – app features
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL Group, company email
-- [PPL CZ: International transport](https://www.ppl.cz/en/international-transport) – delivery across Europe with DHL
+- [PPL CZ: International transport](https://www.ppl.cz/en/products) – delivery across Europe with DHL
 - [PPL CZ: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – fake shops, unordered cash-on-delivery parcels, only the police can stop the payment (in Czech)
 - [PPL CZ: Prodlužte si úložní dobu v PPL boxu](https://www.ppl.cz/novinka-prodluzte-si-ulozni-dobu-v-ppl-boxu-klidne-na-tyden) – Parcelbox extension by 2, 4 or 6 days, up to 30 days (in Czech)
 - [PPL CZ: Oblíbené výdejní místo](https://www.ppl.cz/oblibene-vydejni-misto-ppl) – favourite pickup point (in Czech)
 - [PPL CZ: Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ and ČOI
 - [PPL CZ: Contact form](https://www.ppl.cz/en/contact-form) – web form
-- [PPL CZ: Claims](https://www.ppl.cz/en/claims) – damage form
-- [PPL CZ: Všeobecné podmínky doručování zásilek](https://www.ppl.cz/documents/20122/1825980/ppl_cz_obchodni_podminky.pdf/80b8645c-14e6-e5ce-b9ca-06c60a9c8239) – storage shortened from October to January, who may take the parcel at the address (in Czech)
-- [PPL CZ: Produktové podmínky](https://www.ppl.cz/documents/20122/1732429/PPL_CZ_produktove_podminky.pdf/08160b07-44e6-6405-de08-98297b32f8c0) – one delivery attempt for private customers (in Czech)
+- [PPL CZ: Claims](https://www.ppl.cz/en?form=claim) – damage form
+- [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – storage shortened from October to January, who may take the parcel at the address (in Czech)
+- [PPL CZ: Produktové podmínky](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_produktove_podminky_platne_od_1_11_2026_ef69a1cd30.pdf) – one delivery attempt for private customers (in Czech)
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
 :::

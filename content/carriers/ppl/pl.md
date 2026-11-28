@@ -3,10 +3,10 @@ title: Śledzenie PPL: 11-cyfrowy numer, statusy i PPL boxy
 description: Śledź paczkę PPL w Czechach po 11-cyfrowym numerze: angielskie statusy, PPL shopy, PPL boxy, AlzaBoxy, reklamacje i kontakt.
 slug: sledzenie-ppl
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
-PPL (PPL CZ) to czeski przewoźnik paczkowy należący od 2006 roku do grupy DHL, doręczający pod adresy, do punktów PPL shop (Parcelshop) oraz automatów PPL box (Parcelbox) w całych Czechach. Paczkę sprawdzisz po 11-cyfrowym numerze przesyłki na [stronie śledzenia PPL](https://www.ppl.cz/en/track-a-shipment), w aplikacji mojePPL albo w polu powyżej po wybraniu PPL. Numer pochodzi z e-maila sklepu o wysyłce lub z wiadomości od PPL.
+PPL (PPL CZ) to czeski przewoźnik paczkowy należący od 2006 roku do grupy DHL, doręczający pod adresy, do punktów PPL shop (Parcelshop) oraz automatów PPL box (Parcelbox) w całych Czechach. Paczkę sprawdzisz po 11-cyfrowym numerze przesyłki na [stronie śledzenia PPL](https://www.ppl.cz/en), w aplikacji mojePPL albo w polu powyżej po wybraniu PPL. Numer pochodzi z e-maila sklepu o wysyłce lub z wiadomości od PPL.
 
 ## Numer śledzenia PPL i gdzie go znaleźć
 
@@ -46,7 +46,7 @@ Aplikacja mojePPL pokazuje paczkę automatycznie tylko wtedy, gdy adres e-mail p
 
 Przy zakupie wybierasz adres albo punkt odbioru: PPL shop, PPL box lub automat partnerski, np. AlzaBox. W Czechach paczki docierają zazwyczaj następnego dnia roboczego, a przesyłki z zagranicy docierają do Czech w 2–5 dni roboczych od odbioru za granicą.
 
-**Zmiana doręczenia.** W mojePPL albo na [stronie zmiany doręczenia](https://www.ppl.cz/en/change-of-delivery), podając numer przesyłki i kod PIN, możesz przekierować paczkę do punktu odbioru PPL.
+**Zmiana doręczenia.** W mojePPL albo na [stronie zmiany doręczenia](https://www.ppl.cz/en?form=change-delivery), podając numer przesyłki i kod PIN, możesz przekierować paczkę do punktu odbioru PPL.
 
 **Nieobecność.** Jeśli kurier nie zastanie cię przy pierwszej próbie, paczka może automatycznie trafić do najbliższego punktu odbioru (lub ulubionego punktu ustawionego w mojePPL).
 
@@ -58,7 +58,7 @@ Przy zakupie wybierasz adres albo punkt odbioru: PPL shop, PPL box lub automat p
 
 PPL rozpatruje reklamacje głównie ze zleceniodawcą (nadawcą), dlatego przy opóźnieniu lub zaginięciu zacznij od sklepu. Zobacz [dlaczego śledzenie nie aktualizuje się](guide:tracking-not-updating).
 
-**Uszkodzony karton:** możesz przyjąć paczkę, ale poproś kuriera o odnotowanie szkody w skanerze (odbiór z zastrzeżeniem). **Uszkodzona zawartość w nienaruszonym kartonie:** zgłoś reklamację przez [formularz reklamacyjny PPL](https://www.ppl.cz/en/claims) w ciągu 7 dni kalendarzowych od doręczenia, dołączając zdjęcia przesyłki, zawartości, wypełnienia, opakowania ze wszystkimi etykietami oraz fakturę zakupu. Kompletne i udokumentowane reklamacje PPL rozpatruje w ciągu 30 dni.
+**Uszkodzony karton:** możesz przyjąć paczkę, ale poproś kuriera o odnotowanie szkody w skanerze (odbiór z zastrzeżeniem). **Uszkodzona zawartość w nienaruszonym kartonie:** zgłoś reklamację przez [formularz reklamacyjny PPL](https://www.ppl.cz/en?form=claim) w ciągu 7 dni kalendarzowych od doręczenia, dołączając zdjęcia przesyłki, zawartości, wypełnienia, opakowania ze wszystkimi etykietami oraz fakturę zakupu. Kompletne i udokumentowane reklamacje PPL rozpatruje w ciągu 30 dni.
 
 **Oszustwo przy przesyłce pobraniowej.** Jeśli opłaciłeś paczkę za pobraniem, a zawartość odbiega od zamówienia, PPL zaleca zachować potwierdzenie zamówienia, dane płatności, zdjęcia zawartości oraz korespondencję ze sprzedawcą i zgłosić sprawę czeskiej policji.
 
@@ -103,15 +103,15 @@ Niezupełnie: PPL to czeski przewoźnik należący od 2006 roku do grupy DHL (dz
 :::sources
 - [PPL CZ: Customer service](https://www.ppl.cz/en/customer-service) – 11-cyfrowy numer, PIN, czasy przechowywania, pobranie, szkody w 7 dni kalendarzowych, 30 dni, oszustwa, chatbot
 - [PPL CZ: Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – czeska strona pomocy
-- [PPL CZ: Shipment tracking](https://www.ppl.cz/en/track-a-shipment) – śledzenie przesyłek
-- [PPL CZ: Change of delivery](https://www.ppl.cz/en/change-of-delivery) – zmiana doręczenia
-- [PPL CZ: Claims](https://www.ppl.cz/en/claims) – formularz reklamacyjny
+- [PPL CZ: Shipment tracking](https://www.ppl.cz/en) – śledzenie przesyłek
+- [PPL CZ: Change of delivery](https://www.ppl.cz/en?form=change-delivery) – zmiana doręczenia
+- [PPL CZ: Claims](https://www.ppl.cz/en?form=claim) – formularz reklamacyjny
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – PPL shop (7 dni), PPL box (72 godz., 24/7, karta), automaty partnerskie / AlzaBox (48 godz.), przekazywalny PIN
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – funkcje aplikacji
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – grupa DHL od 2006 r., e-mail info@ppl.cz, sezonowe skracanie przechowywania
-- [PPL CZ: International transport](https://www.ppl.cz/en/international-transport) – doręczenia europejskie przez DHL
+- [PPL CZ: International transport](https://www.ppl.cz/en/products) – doręczenia europejskie przez DHL
 - [PPL CZ: Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ i ČOI
 - [PPL CZ: Contact form](https://www.ppl.cz/en/contact-form) – formularz kontaktowy
-- [PPL CZ: Všeobecné podmínky doručování zásilek](https://www.ppl.cz/documents/20122/1825980/ppl_cz_obchodni_podminky.pdf/80b8645c-14e6-e5ce-b9ca-06c60a9c8239) – skrócenie przechowywania od 1 października do 31 stycznia
+- [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – skrócenie przechowywania od 1 października do 31 stycznia
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – wykrywanie i dane czytane przez Peek
 :::

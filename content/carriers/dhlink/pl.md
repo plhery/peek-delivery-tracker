@@ -3,7 +3,7 @@ title: Śledzenie DHLink: numer z DHgate, statusy i doręczenie
 description: Śledź paczkę DHLink z zamówienia na DHgate: jakie numery przyjmuje wyszukiwarka, co znaczą angielskie statusy, kto doręcza przesyłkę i do kogo pisać.
 slug: dhlink-sledzenie
 published: 2026-11-16
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 DHLink (驼飞侠) to transgraniczna platforma logistyczna serwisu DHgate (敦煌网). Założona w 2014 roku, wysyła zamówienia sprzedawców z DHgate i innych klientów z Chin lub ze swoich magazynów zagranicznych, a na ostatnim odcinku przekazuje je lokalnemu przewoźnikowi w kraju docelowym. Wpisz swój numer na [stronie śledzenia DHLink](https://www.dhlink.com/trackQuery?lang=en) albo wklej go w polu powyżej. Numer znajdziesz w szczegółach zamówienia na DHgate; jeśli go tam nie ma, poproś o niego sprzedawcę.
@@ -20,7 +20,7 @@ DHLink nie publikuje stałego wzoru numeracji. Jego wyszukiwarka przyjmuje do 40
 | `QH999999999980FS` | `QH`, 12 cyfr i `FS`: inna linia do USA doręczana przez GOFO. |
 | `EYT9999999980HZ` | `EYT`, 10 cyfr i `HZ`: linia do USA doręczana przez SwiftX. |
 | `CYS99999999980` | `CYS` i 11 cyfr: linia do USA doręczana przez UniUni. |
-| `JXCYI9999999990YQ` | `JXC`, `YI`, `ZO`, `US` lub `ZI`, 10 cyfr i `YQ`: format listu przewozowego Juxi Express, na który przy części paczek do USA odpowiada też śledzenie DHLink. Peek pyta tylko DHLink; pozostałe numery `JXC` przypisuje do Juxi Express. |
+| `JXCYI9999999990YQ` | `JXC`, `YI`, `ZO`, `US` lub `ZI`, 10 cyfr i `YQ`: format listu przewozowego Juxi Express, na który przy części paczek do USA odpowiada też śledzenie DHLink. Peek rozpoznaje każdy numer `JXC` jako Juxi Express i dodatkowo odpytuje DHLink. |
 | `RR482910576CN` | Dwie litery, 9 cyfr i `CN`: numer [China Post](carrier:china-post), używany, gdy paczka idzie drogą pocztową. |
 | `GFUS99999999999980` | To nie numer DHLink, lecz GOFO Express z ostatniego odcinka niektórych linii amerykańskich. |
 
@@ -76,7 +76,7 @@ Według stanu na 16 listopada 2026 roku strona kontaktowa DHLink podaje jeden ad
 
 ## Śledzenie paczki DHLink w Peek
 
-[Peek](/) nie rozpoznaje DHLink na pewno po samym kształcie numeru: serie `FC`, `XZG`, `YLUS`, `QH`, `EYT`, `CYS`, `JXCYI`, `JXCZO`, `JXCUS` i `JXCZI` to jedynie słabe dopasowania. Wklej numer mimo to – Peek obsługuje ponad 4500 przewoźników, pokazuje „Sprawdzanie usług śledzenia…”, a gdy DHLink potwierdzi przesyłkę, wyświetla „DHLink ma tę przesyłkę.”; w przeciwnym razie wybierz DHLink przyciskiem „Zmień”. Numer `JXCYI`, `JXCZO`, `JXCUS` lub `JXCZI` może należeć również do Juxi Express: Peek odpytuje tylko DHLink i dopóki żaden przewoźnik nie odpowie, oznacza paczkę jako „Prawdopodobnie DHLink”; jeśli sprzedawca nadał ją przez Juxi, przełącz na Juxi Express przez „Zmień”. Numer pocztowy (dwie litery, 9 cyfr i `CN`) trafia do [China Post](carrier:china-post).
+[Peek](/) rozpoznaje od razu numer `YLUS` z 10 cyframi jako DHLink. Serie `FC`, `XZG`, `QH`, `EYT` i `CYS` to po samym kształcie jedynie słabe dopasowania. Wklej numer mimo to – Peek obsługuje ponad 4500 przewoźników, pokazuje „Sprawdzanie usług śledzenia…”, a gdy DHLink potwierdzi przesyłkę, wyświetla „DHLink ma tę przesyłkę.”; w przeciwnym razie wybierz DHLink przyciskiem „Zmień”. Każdy numer `JXC` (`JXC`, dwie litery, 10 cyfr i `YQ`) Peek rozpoznaje od razu jako Juxi Express, a ponieważ śledzenie DHLink zna część przesyłek `JXCYI`, `JXCZO`, `JXCUS` i `JXCZI`, odpytuje o każdy numer `JXC` także DHLink: gdy DHLink zna numer, Peek wyświetla „DHLink ma tę przesyłkę.” i śledzi paczkę w DHLink; w przeciwnym razie śledzi ją jako Juxi Express. Numer pocztowy (dwie litery, 9 cyfr i `CN`) trafia do [China Post](carrier:china-post).
 
 Peek czyta bezpośrednio śledzenie DHLink, pokazuje status, kraj przeznaczenia i miejscowość każdego zdarzenia oraz wyświetla każdy skan tylko raz (tak jak zapisuje go DHLink, zazwyczaj po angielsku), odrzucając duplikaty między źródłami, kody pocztowe i numery referencyjne zamówienia. Skany z Chin odczytuje według czasu pekińskiego, skany USPS według czasu danego stanu USA, a wpisy Pactic z trasy przez Węgry według czasu w Budapeszcie, po czym przelicza je na strefę czasową twojego urządzenia (na peektracker.com i w aplikacji na iPhonie przypomina o tym dopisek pod historią: „Godziny w twojej strefie czasowej: …”); pozostałe wpisy zachowują czas podany przez DHLink. DHLink nie podaje wagi, nazwy usługi ani godziny doręczenia, a jedyną prognozą w Peek jest przekazany skan USPS typu `Out for Delivery, Expected Delivery …`, o ile pozostaje najnowszy i zawiera przedział godzinowy na ten sam dzień. Gdy „Last Leg No.” to numer GOFO (`GFUS` i 14 cyfr), SwiftX (`SWX` i 18 cyfr) lub szwajcarskiego DPD (14 cyfr zaczynających się od `060` lub `061`), Peek pokazuje tego przewoźnika i jego numer, odpytuje go i przełącza na niego, gdy tylko pojawi się tam nowszy postęp; inne numery ostatniej mili zostają na historii DHLink.
 

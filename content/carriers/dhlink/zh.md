@@ -3,7 +3,7 @@ title: 驼飞侠（DHLink）物流查询：敦煌网单号、状态与尾程
 description: 查询敦煌网驼飞侠（DHLink）跨境包裹：FC与各合作专线单号规则、英文轨迹及转交UPS/USPS/GOFO尾程说明、赔付规则与客服邮箱。
 slug: tuofeixia-dhlink-wuliu-chaxun
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-28
 ---
 
 驼飞侠（DHLink，运营主体为驼飞侠科技（北京）有限公司）是敦煌网（DHgate）旗下的跨境综合电商物流平台，创立于 2014 年，负责为敦煌网卖家及其他跨境客户承运从中国直发或海外仓发出的包裹，并移交目的国当地快递商完成最后一公里派送。你可以把运单号粘贴到上方查询框，或前往驼飞侠网站轨迹查询页 `dhlink.com/trackQuery`（加 `?lang=en` 为英文界面，不加默认为中文）查件。单号请从你的敦煌网订单页面获取或向卖家索取。
@@ -20,7 +20,7 @@ updated: 2026-11-23
 | `QH482917360514FS` | `QH` + 12 位数字 + `FS`：另一条末端由 GOFO 派送的美国专线。 |
 | `EYT4829173605HZ` | `EYT` + 10 位数字 + `HZ`：末端由 SwiftX 派送的美国专线。 |
 | `CYS48291736051` | `CYS` 加 11 位数字：末端由 UniUni 派送的美国专线。 |
-| `JXCYI4829173605YQ` | `JXC` 后接 `YI`、`ZO`、`US` 或 `ZI` + 10 位数字 + `YQ`：也是驹隙物流（Juxi Express）的格式，但部分美国专线由 DHLink 后台应答；Peek 对这几个前缀只问 DHLink，其他 `JXC` 号段归驹隙物流。 |
+| `JXCYI4829173605YQ` | `JXC` 后接 `YI`、`ZO`、`US` 或 `ZI` + 10 位数字 + `YQ`：也是驹隙物流（Juxi Express）的格式，但部分美国专线由 DHLink 后台应答；Peek 会把所有 `JXC` 单号识别为驹隙物流，同时也会向 DHLink 核查。 |
 | `RR482917367CN` | 2 位字母 + 9 位数字 + `CN`：[中国邮政](carrier:china-post) 单号，部分 DHLink 订单走中国邮政。 |
 | `GFUS48291736051428` | 不是 DHLink 主单号，而是美国尾程 GOFO Express 的独立单号。 |
 
@@ -76,7 +76,7 @@ DHLink 网站面向卖家，不按国家公布固定合作快递表，具体派�
 
 ## 用 Peek 跟踪驼飞侠（DHLink）包裹
 
-由于 `FC`、`XZG`、`YLUS`、`QH`、`EYT`、`CYS`、`JXCYI`、`JXCZO`、`JXCUS`、`JXCZI` 等号段均为弱匹配，粘贴（如虚构单号 `FC4829173605142` 或 `XZG482917365WL`）后 [Peek](/) 会自动实时向 DHLink 后台核实（`FC` 单号还会问 GOFO Express，提示为美国时先问 GOFO），确认有记录后显示「DHLink 有这个包裹的记录。」；如果暂未查到或需手动指定，点击添加页的「更换」或详情页的「更换快递公司」即可（Peek 跟踪 4,500 多家快递公司）。`JXCYI/JXCZO/JXCUS/JXCZI` 号段在暂无结果时会标记为可能是 DHLink，若卖家实发驹隙物流可手动改选；`CN` 结尾国际邮政单号则默认走中国邮政。
+[Peek](/) 会把 `YLUS` 加 10 位数字的单号直接识别为 DHLink。`FC`、`XZG`、`QH`、`EYT`、`CYS` 等号段仅凭格式为弱匹配，粘贴（如虚构单号 `FC4829173605142` 或 `XZG482917365WL`）后 Peek 会自动实时向 DHLink 后台核实（`FC` 单号还会问 GOFO Express，提示为美国时先问 GOFO），确认有记录后显示“DHLink 有这个包裹的记录。”；如果暂未查到或需手动指定，点击添加页的“更换”或详情页的“更换快递公司”即可（Peek 跟踪 4,500 多家快递公司）。对于 `JXC` 开头（`JXC` + 2 位字母 + 10 位数字 + `YQ`）的单号，Peek 会直接识别为驹隙物流，并同时向 DHLink 核查：只要 DHLink 返回该包裹记录，就显示“DHLink 有这个包裹的记录。”并由 DHLink 持续跟踪；否则按驹隙物流跟踪。`CN` 结尾国际邮政单号则默认走中国邮政。
 
 Peek 直接读取 DHLink 轨迹并自动合并去重，展示规范化阶段（「已生成面单」「已揽收」「运输中」「清关中」「派送中」「派送未成功」「已签收」等）、扫描地点和目的国。中国扫描按北京时间解析、USPS 扫描按对应美国州时间解析、匈牙利 Pactic 节点按布达佩斯时间解析，并隐藏邮编和订单参考号；只有当同步到的最新记录是带预计时段的 USPS「Out for Delivery, Expected Delivery …」扫描时才会展示当天预计时段。只要「Last Leg No.」属于 GOFO（`GFUS` + 14 位）、SwiftX（`SWX` + 18 位）或 DPD Switzerland（`060`/`061` 开头 14 位），Peek 就会自动显示该尾程商与单号，待其出现最新扫描后无缝接力切换。
 
@@ -101,5 +101,5 @@ Peek 直接读取 DHLink 轨迹并自动合并去重，展示规范化阶段（�
 :::sources
 - [敦煌网卖家帮助：DHLink 物流异常件赔付规则](https://seller.dhgate.com/help/c7502/516002.html) – 卖家理赔主体、90 天索赔期限及买家未取件/未配合清关免责说明
 - [Revenue（爱尔兰税务局）：欧盟统一处理费新闻稿（英文）](https://www.revenue.ie/en/corporate/press-office/press-releases/2026/pr-092926-handling-fee.aspx) – 2026 年 11 月 1 日起每类商品 2 欧元欧盟统一处理费
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 驼飞侠公司主体（驼飞侠科技（北京）有限公司、`dhlinkservice@dhlink.com`）、FC/XZG/YLUS/QH/EYT/CYS/JXC 等弱匹配号段规则、中英文/Pactic/UniUni/中国邮政状态映射、去重与时区换算及 GOFO/SwiftX/DPD Switzerland 自动接力机制
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 驼飞侠公司主体（驼飞侠科技（北京）有限公司、`dhlinkservice@dhlink.com`）、YLUS 高置信度与 FC/XZG/QH/EYT/CYS 弱匹配及 JXC 同步核查规则、中英文/Pactic/UniUni/中国邮政状态映射、去重与时区换算及 GOFO/SwiftX/DPD Switzerland 自动接力机制
 :::

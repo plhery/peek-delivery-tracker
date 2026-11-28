@@ -3,7 +3,7 @@ title: Omniva saadetise jälgimine: olekud, pakiautomaat ja toll
 description: Omniva saadetise jälgimine Eestis: JJEE- ja EE-koodid, olekute tähendused, 4-päevane hoiuaeg pakiautomaadis, toll (3 € ja 2 €) ning klienditugi 661 6616.
 slug: omniva-saadetise-jalgimine
 published: 2026-10-25
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Omniva (Aktsiaselts Eesti Post) toimetab pakke üle Eesti pakiautomaatidesse (1–2 tööpäeva), postkontoritesse ja kulleriga ukseni. Paki teekonda saad jälgida `JJEE`- või `EE`-koodiga Omniva e-teeninduses [minu.omniva.ee](https://minu.omniva.ee/track), Omniva äpis või ülalolevas lahtris; allpool leiad ingliskeelsete olekute tähendused, 4-päevase hoiuaja ja pikendamise, tollideklareerimise reeglid ning klienditoe kontaktid.
@@ -162,7 +162,7 @@ Välismaa pakki näed Omnivas, kui saatjariik on selle rahvusvahelisse andmebaas
 - [Maksu- ja Tolliamet: Paki deklareerimine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/paki-deklareerimine) – e-MTA, MRN, „Kliendi nõusolek“, IOSS, 24%, tollikontroll
 - [Maksu- ja Tolliamet: Saadetise maksustamine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/saadetise-maksustamine) – 3 eurot ja 2 eurot kaubaartikli kohta, kingitused
 - [Euroopa Komisjon: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3-eurone tollimaks alates 1. juulist 2026, käitlustasu alates 1. novembrist 2026
-- [TTJA: Üldhuviteenused](https://www.ttja.ee/eraklient/tarbija-oigused/teenused/uldhuviteenused) – tarbijavaidluste komisjon, e-poe vastutus
-- [TTJA: Avalduse esitamine](https://www.ttja.ee/avalduse-esitamine) – 15 päeva, tasuta, 90 päeva
+- [TTJA: Üldhuviteenused](https://www.ttja.ee/eraklient/tarbijaoiguste-valdkond/tarbija-oigused-ja-kohustused/uldhuviteenused-elekter-gaas-vesi) – tarbijavaidluste komisjon, e-poe vastutus
+- [TTJA: Avalduse esitamine](https://www.ttja.ee/eraklient/tarbijaoiguste-valdkond/tarbijavaidluste-komisjon/avalduse-esitamine) – 15 päeva, tasuta, 90 päeva
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – mida Peek loeb ja näitab, numbrite kujud, olekud
 :::

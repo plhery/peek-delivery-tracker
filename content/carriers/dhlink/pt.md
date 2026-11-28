@@ -3,7 +3,7 @@ title: DHLink rastreio: número da DHgate, estados e quem entrega
 description: Segue uma encomenda DHLink da DHgate: que números o rastreio aceita, o que querem dizer os estados em inglês, quem entrega no teu país e quem contactar.
 slug: dhlink-rastreio
 published: 2026-11-14
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 A DHLink (驼飞侠) é a plataforma de logística transfronteiriça da DHgate (敦煌网). Criada em 2014, envia encomendas de vendedores da DHgate e de outros clientes a partir da China ou dos seus armazéns no estrangeiro, entregando-as depois a uma transportadora no país de destino para a etapa final. Segue o teu código na [página de rastreio da DHLink](https://www.dhlink.com/trackQuery?lang=en) ou cola-o na caixa acima. Encontras o número nos detalhes da encomenda na DHgate; se não aparecer lá, pede-o ao vendedor.
@@ -20,7 +20,7 @@ A DHLink não publica um formato fixo de numeração. A sua página de rastreio 
 | `QH999999999980FS` | `QH`, 12 algarismos e `FS`: outra linha para os EUA entregue pela GOFO. |
 | `EYT9999999980HZ` | `EYT`, 10 algarismos e `HZ`: linha para os EUA entregue pela SwiftX. |
 | `CYS99999999980` | `CYS` e 11 algarismos: linha para os EUA entregue pela UniUni. |
-| `JXCYI9999999990YQ` | `JXC`, `YI`, `ZO`, `US` ou `ZI`, 10 algarismos e `YQ`: formato de carta de porte da Juxi Express a que o seguimento da DHLink também responde em algumas linhas para os EUA. O Peek pergunta apenas à DHLink por este formato; os restantes códigos `JXC` ficam atribuídos à Juxi Express. |
+| `JXCYI9999999990YQ` | `JXC`, `YI`, `ZO`, `US` ou `ZI`, 10 algarismos e `YQ`: formato de carta de porte da Juxi Express a que o seguimento da DHLink também responde em algumas linhas para os EUA. O Peek reconhece cada código `JXC` como Juxi Express e também pergunta à DHLink. |
 | `RR482910576CN` | Duas letras, 9 algarismos e `CN`: número da [China Post](carrier:china-post), usado quando a encomenda segue por via postal. |
 | `GFUS99999999999980` | Não é da DHLink: é um número da GOFO Express para a última etapa de algumas linhas norte-americanas. |
 
@@ -76,7 +76,7 @@ Consultada a 14 de novembro de 2026, a página de contactos da DHLink indica ape
 
 ## Rastrear uma encomenda DHLink com o Peek
 
-O [Peek](/) não consegue confirmar a DHLink só pelo formato do código: os números `FC`, `XZG`, `YLUS`, `QH`, `EYT`, `CYS`, `JXCYI`, `JXCZO`, `JXCUS` e `JXCZI` são correspondências fracas. Cola-o na mesma: o Peek acompanha mais de 4.500 transportadoras, mostra «A verificar serviços de seguimento…» e, quando a DHLink reconhece a encomenda, indica «DHLink tem esta encomenda.»; caso contrário, toca em «Alterar» e escolhe a DHLink. Um código `JXCYI`, `JXCZO`, `JXCUS` ou `JXCZI` também pode ser da Juxi Express: o Peek pergunta apenas à DHLink e, enquanto ninguém responder, mostra «Provavelmente DHLink»; se o vendedor enviou pela Juxi, muda para a Juxi Express em «Alterar». Um código da China Post (duas letras, 9 algarismos, `CN`) segue para a [China Post](carrier:china-post).
+O [Peek](/) reconhece de imediato um código `YLUS` com 10 algarismos como DHLink. Os números `FC`, `XZG`, `QH`, `EYT` e `CYS` são apenas correspondências fracas pelo formato. Cola-o na mesma: o Peek acompanha mais de 4.500 transportadoras, mostra «A verificar serviços de seguimento…» e, quando a DHLink reconhece a encomenda, indica «DHLink tem esta encomenda.»; caso contrário, toca em «Alterar» e escolhe a DHLink. O Peek reconhece de imediato qualquer código `JXC` (`JXC`, duas letras, 10 algarismos e `YQ`) como Juxi Express e, como o seguimento da DHLink responde por algumas encomendas `JXCYI`, `JXCZO`, `JXCUS` e `JXCZI`, pergunta também à DHLink por cada código `JXC`: se a DHLink conhecer o código, o Peek mostra «DHLink tem esta encomenda.» e segue-o na DHLink; caso contrário, segue-o como Juxi Express. Um código da China Post (duas letras, 9 algarismos, `CN`) segue para a [China Post](carrier:china-post).
 
 O Peek lê o seguimento da DHLink, mostra o estado, o país de destino e a localidade de cada evento, e apresenta cada leitura uma única vez (como a DHLink a escreve, quase sempre em inglês), limpando códigos postais e referências de encomenda. As leituras feitas na China são interpretadas na hora de Pequim, as da USPS na hora do respetivo estado norte-americano e as da Pactic, na rota via Hungria, na hora de Budapeste, aparecendo no fuso horário do teu dispositivo (no peektracker.com e nas apps para iPhone e Android, uma linha no fim do histórico recorda-o: «Horas no teu fuso horário: …»); as restantes mantêm a hora dada pela DHLink. A DHLink não fornece peso, nome do serviço nem hora de entrega; a única previsão de entrega que o Peek mostra vem de uma leitura reencaminhada da USPS do tipo `Out for Delivery, Expected Delivery …` quando traz uma janela horária para o próprio dia. Quando o «Last Leg No.» é da GOFO (`GFUS` e 14 algarismos), da SwiftX (`SWX` e 18 algarismos) ou da DPD Suíça (14 algarismos começados por `060` ou `061`), o Peek mostra essa transportadora e o seu número, consulta-a e passa a segui-la assim que tiver progresso mais recente; outros números de última etapa mantêm-se no histórico da DHLink.
 

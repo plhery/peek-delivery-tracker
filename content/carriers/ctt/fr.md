@@ -3,7 +3,7 @@ title: Suivi CTT Portugal : numéros, statuts, relais et douane
 description: Suivez un colis CTT Portugal depuis la France, la Belgique, la Suisse ou le Portugal : formats PT, statuts en français, délais de retrait, douane et contact.
 slug: suivi-ctt-portugal
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 CTT (CTT – Correios de Portugal) est l'opérateur postal national du Portugal, doté de sa branche express portugaise CTT Expresso. Suivez un envoi dans « Seguir objeto » sur [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (en portugais et en anglais), dans l'App CTT ou en collant votre code ci-dessus. Ce numéro provient de l'expéditeur, d'un SMS ou e-mail de CTT, ou d'un avis laissé dans la boîte aux lettres.
@@ -128,7 +128,7 @@ Aucune ligne francophone ni anglophone n'est mentionnée : le `+351 21 047 16 16
 - [Commission européenne : Réforme douanière UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_fr) – 3 € dès juillet 2026 et 2 € dès novembre 2026 par type de produit
 - [Commission européenne : Guidance EUR 3 duty (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – calcul par type de produit quelle que soit la valeur
 - [OFDF : Réception de lettres et paquets](https://www.bazg.admin.ch/fr/reception-de-lettres-et-paquets) – TVA suisse (8,1 % / 2,6 %) et franchise 5 CHF (62 / 193 CHF)
-- [OFDF : Importation en Suisse (DE)](https://www.bazg.admin.ch/bazg/de/home/information-private/interneteinkauf--post--und-kuriersendungen/einfuhr-in-die-schweiz.html) – cadeaux exonérés jusqu'à 100 CHF
+- [OFDF : Importation en Suisse (DE)](https://www.bazg.admin.ch/de/interneteinkauf-postsendungen-informationen-einfuhr) – cadeaux exonérés jusqu'à 100 CHF
 - [CTT : Prazo para desalfandegar](https://www.ctt.pt/ajuda/particulares/importacoes-e-desalfandegamento/prazo-de-desalfandegamento/prazo-para-desalfandegar-a-minha-encomenda) – délai de 20 jours
 - [CTT : Condições Expresso](https://www.ctt.pt/transversais/condicoes-gerais-transporte-encomendas-expresso) – réclamations 8 et 30 jours
 - [CTT : Refugo Postal](https://www.ctt.pt/ajuda/particulares/receber/levantar-correspondencia-ou-encomendas-/recuperar-o-correio-que-esta-no-refugo-postal) – récupération de 20 jours à 3 mois

@@ -3,7 +3,7 @@ title: Seguimiento DHLink: número de DHgate, estados y reparto
 description: Sigue tu paquete de DHLink de un pedido en DHgate: qué números acepta su buscador, qué significan los estados en inglés, quién entrega y a quién reclamar.
 slug: dhlink-seguimiento
 published: 2026-11-16
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 DHLink (驼飞侠) es la plataforma logística transfronteriza de DHgate (敦煌网). Fundada en 2014, envía pedidos de vendedores de DHgate y de otros clientes desde China o desde sus almacenes en el extranjero y los entrega a un transportista del país de destino para el último tramo. Consulta tu código en la [página de seguimiento de DHLink](https://www.dhlink.com/trackQuery?lang=en) o pégalo en el recuadro de arriba. Encontrarás el número en los detalles de tu pedido de DHgate; si no aparece, pídeselo al vendedor.
@@ -20,7 +20,7 @@ DHLink no publica un formato fijo de numeración. Su buscador admite hasta 40 c�
 | `QH999999999980FS` | `QH`, 12 cifras y `FS`: otra línea hacia Estados Unidos repartida por GOFO. |
 | `EYT9999999980HZ` | `EYT`, 10 cifras y `HZ`: una línea hacia Estados Unidos repartida por SwiftX. |
 | `CYS99999999980` | `CYS` y 11 cifras: una línea hacia Estados Unidos repartida por UniUni. |
-| `JXCYI9999999990YQ` | `JXC`, `YI`, `ZO`, `US` o `ZI`, 10 cifras y `YQ`: un formato de albarán de Juxi Express al que el buscador de DHLink también responde en algunos envíos hacia Estados Unidos. Peek pregunta solo a DHLink por esta forma; los demás números `JXC` los asigna a Juxi Express. |
+| `JXCYI9999999990YQ` | `JXC`, `YI`, `ZO`, `US` o `ZI`, 10 cifras y `YQ`: un formato de albarán de Juxi Express al que el buscador de DHLink también responde en algunos envíos hacia Estados Unidos. Peek reconoce cada código `JXC` como Juxi Express y además consulta a DHLink. |
 | `RR482910576CN` | Dos letras, 9 cifras y `CN`: un número de [China Post](carrier:china-post), usado cuando el paquete viaja por correo postal. |
 | `GFUS99999999999980` | No es de DHLink: es un número de [GOFO Express](carrier:gofo) para el último tramo de algunas líneas estadounidenses. |
 
@@ -76,7 +76,7 @@ Consultada el 16 de noviembre de 2026, la página de contacto de DHLink muestra 
 
 ## Seguir un paquete de DHLink con Peek
 
-[Peek](/) no puede confirmar DHLink solo por la forma del código: las series `FC`, `XZG`, `YLUS`, `QH`, `EYT`, `CYS`, `JXCYI`, `JXCZO`, `JXCUS` y `JXCZI` son coincidencias débiles. Pégalo igualmente: Peek sigue más de 4500 transportistas, muestra «Comprobando servicios de seguimiento…» y, cuando DHLink reconoce el envío, indica «DHLink tiene este paquete.»; si no, pulsa «Cambiar» para elegir DHLink. Un código `JXCYI`, `JXCZO`, `JXCUS` o `JXCZI` también puede pertenecer a Juxi Express: Peek consulta solo a DHLink y, mientras nadie responda, muestra el envío como «Probablemente DHLink»; si el vendedor envió con Juxi, cámbialo a Juxi Express con «Cambiar». Un número de China Post (dos letras, 9 cifras y `CN`) pasa directamente a [China Post](carrier:china-post).
+[Peek](/) reconoce directamente un código `YLUS` con 10 cifras como DHLink. Las series `FC`, `XZG`, `QH`, `EYT` y `CYS` son solo coincidencias débiles por la forma del código. Pégalo igualmente: Peek sigue más de 4500 transportistas, muestra «Comprobando servicios de seguimiento…» y, cuando DHLink reconoce el envío, indica «DHLink tiene este paquete.»; si no, pulsa «Cambiar» para elegir DHLink. Peek reconoce directamente cada código `JXC` (`JXC`, dos letras, 10 cifras y `YQ`) como Juxi Express y, como el buscador de DHLink responde por algunos envíos `JXCYI`, `JXCZO`, `JXCUS` y `JXCZI`, consulta también a DHLink por cada código `JXC`: si DHLink lo conoce, Peek muestra «DHLink tiene este paquete.» y lo sigue con DHLink; de lo contrario, lo sigue como Juxi Express. Un número de China Post (dos letras, 9 cifras y `CN`) pasa directamente a [China Post](carrier:china-post).
 
 Peek lee el seguimiento de DHLink, muestra el estado, el país de destino y la localidad de cada evento, y lista cada escaneo una sola vez (tal como lo escribe DHLink, casi siempre en inglés), descartando duplicados entre fuentes además de códigos postales y referencias de pedido. Las lecturas en China se interpretan en hora de Pekín, las de [USPS](carrier:usps) en la hora del estado estadounidense correspondiente y las de Pactic, en la ruta vía Hungría, en hora de Budapest, mostrándose en la zona horaria de tu dispositivo (en peektracker.com y en las apps para iPhone y Android, una línea al pie del historial lo recuerda: «Horas en tu zona horaria: …»); las demás conservan la hora que da DHLink. DHLink no facilita peso, nombre del servicio ni hora de entrega, y la única estimación que muestra Peek procede de un escaneo reenviado de USPS del tipo `Out for Delivery, Expected Delivery …` cuando sigue siendo el más reciente e incluye una franja horaria para ese mismo día. Cuando el «Last Leg No.» es un código de [GOFO Express](carrier:gofo) (`GFUS` y 14 cifras), de SwiftX (`SWX` y 18 cifras) o de DPD Suiza (14 cifras que empiezan por `060` o `061`), Peek muestra ese transportista con su número, lo consulta y cambia a él en cuanto ofrece avances más recientes; el resto de números de última milla permanecen en el historial de DHLink.
 

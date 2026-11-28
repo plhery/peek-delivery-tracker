@@ -3,7 +3,7 @@ title: Tracking CTT Portugal: codici, stati, ritiro e dogana
 description: Traccia un pacco CTT Portugal dall'Italia, dalla Svizzera o in Portogallo: codici PT, significato degli stati, tempi di giacenza, dogana e contatti.
 slug: ctt-portugal-tracking
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 CTT (CTT – Correios de Portugal) è il servizio postale nazionale portoghese, affiancato in Portogallo dal ramo espresso CTT Expresso. Puoi seguire una spedizione con «Seguir objeto» su [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (disponibile in portoghese e in inglese), nell'app mobile App CTT oppure incollando il codice nel riquadro qui sopra. Il numero arriva dal mittente, via SMS o e-mail da CTT o su un avviso cartaceo lasciato nella cassetta delle lettere.
@@ -128,7 +128,7 @@ CTT non indica linee telefoniche in italiano né in inglese: il `+351 21 047 16 
 - [Commissione europea: Riforma doganale dell'UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_it) – dazio di 3 € dal 1° luglio 2026 e tassa di gestione di 2 € dal 1° novembre 2026
 - [Commissione europea: Guidance on the €3 customs duty and Union handling fee (PDF, inglese)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – applicazione per tipologia di prodotto indipendentemente dal valore
 - [UDSC: Ricevere lettere e pacchi](https://www.bazg.admin.ch/it/ricevere-lettere-e-pacchi) – IVA svizzera (8,1 % / 2,6 %) e franchigia d'imposta fino a 5 CHF (62 CHF / 193 CHF)
-- [BAZG: Einfuhr in die Schweiz (tedesco)](https://www.bazg.admin.ch/bazg/de/home/information-private/interneteinkauf--post--und-kuriersendungen/einfuhr-in-die-schweiz.html) – regali tra privati esenti fino a 100 CHF
+- [BAZG: Einfuhr in die Schweiz (tedesco)](https://www.bazg.admin.ch/de/interneteinkauf-postsendungen-informationen-einfuhr) – regali tra privati esenti fino a 100 CHF
 - [CTT: Prazo para desalfandegar](https://www.ctt.pt/ajuda/particulares/importacoes-e-desalfandegamento/prazo-de-desalfandegamento/prazo-para-desalfandegar-a-minha-encomenda) – termine di 20 giorni per sdoganare
 - [CTT: Condições gerais de transporte de Encomendas Expresso](https://www.ctt.pt/transversais/condicoes-gerais-transporte-encomendas-expresso) – termini di reclamo Expresso (8 e 30 giorni)
 - [CTT: Refugo Postal](https://www.ctt.pt/ajuda/particulares/receber/levantar-correspondencia-ou-encomendas-/recuperar-o-correio-que-esta-no-refugo-postal) – recupero pacchi tra 20 giorni e 3 mesi

@@ -3,7 +3,7 @@ title: CTT Portugal Sendungsverfolgung: Status, Abholung und Zoll
 description: CTT-Paket aus oder in Portugal verfolgen: PT-Sendungsnummern, portugiesische Statusmeldungen auf Deutsch, Abholfristen, Zollgebühren und Kontakt.
 slug: ctt-portugal-sendungsverfolgung
 published: 2026-11-17
-updated: 2026-11-20
+updated: 2026-11-28
 ---
 
 CTT (CTT – Correios de Portugal) ist die nationale Post Portugals mit ihrem portugiesischen Expresszweig CTT Expresso. Sendungen lassen sich über „Seguir objeto“ auf [ctt.pt](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (auf Portugiesisch und Englisch verfügbar), in der App CTT oder direkt über das Eingabefeld oben verfolgen. Die Sendungsnummer erhältst du vom Absender, per SMS oder E-Mail von CTT oder auf einer Benachrichtigungskarte im Briefkasten.
@@ -128,7 +128,7 @@ CTT führt weder eine deutsch- noch eine englischsprachige Telefonlinie auf. Unt
 - [Europäische Kommission: EU-Zollreform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_de) – 3 € Zoll seit 1. Juli 2026 und 2 € Bearbeitungsgebühr seit 1. November 2026
 - [Europäische Kommission: Guidance on the €3 customs duty and Union handling fee (PDF, Englisch)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – Erhebung pro Warenart unabhängig vom Warenwert
 - [BAZG: Empfangen von Briefen und Paketen](https://www.bazg.admin.ch/de/empfangen-von-briefen-und-paketen) – Schweizer MWST (8,1 % / 2,6 %) und Abgabenfreigrenze bis 5 CHF (62 CHF / 193 CHF)
-- [BAZG: Einfuhr in die Schweiz](https://www.bazg.admin.ch/bazg/de/home/information-private/interneteinkauf--post--und-kuriersendungen/einfuhr-in-die-schweiz.html) – Geschenksendungen bis 100 CHF
+- [BAZG: Einfuhr in die Schweiz](https://www.bazg.admin.ch/de/interneteinkauf-postsendungen-informationen-einfuhr) – Geschenksendungen bis 100 CHF
 - [CTT: Prazo para desalfandegar](https://www.ctt.pt/ajuda/particulares/importacoes-e-desalfandegamento/prazo-de-desalfandegamento/prazo-para-desalfandegar-a-minha-encomenda) – 20 Tage Verzollungsfrist
 - [CTT: Condições gerais de transporte de Encomendas Expresso](https://www.ctt.pt/transversais/condicoes-gerais-transporte-encomendas-expresso) – Reklamationsfristen Expresso (8 und 30 Tage)
 - [CTT: Refugo Postal](https://www.ctt.pt/ajuda/particulares/receber/levantar-correspondencia-ou-encomendas-/recuperar-o-correio-que-esta-no-refugo-postal) – Rückforderung zwischen 20 Tagen und 3 Monaten

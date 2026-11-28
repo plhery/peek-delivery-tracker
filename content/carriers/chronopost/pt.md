@@ -3,7 +3,7 @@ title: Chronopost rastreio: estados e entrega em Portugal
 description: Rastreio Chronopost: como é o número, o que querem dizer os estados em francês, quem pode entregar em Portugal, os pontos Pickup e os contactos úteis.
 slug: chronopost-rastreio
 published: 2026-10-22
-updated: 2026-11-17
+updated: 2026-11-28
 ---
 
 A Chronopost é a transportadora expresso francesa da Geopost, a empresa de encomendas do grupo La Poste. Esta página é sobretudo para quem está em Portugal à espera de uma encomenda enviada de França com a Chronopost; mais abaixo há uma parte para quem vive em França. Segues a encomenda com o número no chronopost.fr ou colando-o na caixa acima. O rastreio da La Poste, no laposte.fr, também responde a números Chronopost, mas pode omitir os eventos do parceiro no estrangeiro e o número dele. Não tens o número? Pede-o à loja ou vê [onde encontrar o número de rastreio](guide:find-tracking-number).
@@ -50,7 +50,7 @@ A Chronopost e a DPD Portugal são duas empresas da Geopost. O aviso, o email ou
 
 **Se o aviso ou o email vierem da DPD Portugal**, segundo as páginas dela:
 
-- O número da DPD vem no email e no aviso de passagem. Com ele segues a entrega no [Track & Trace da DPD](https://tracking.dpd.pt/track-and-trace).
+- O número da DPD vem no email e no aviso de passagem. Com ele segues a entrega no [Track & Trace da DPD](https://tracking.dpd.pt/pt).
 - No dia da entrega, o Predict diz-te a hora exata a que ela chega, e podes segui-la em tempo real.
 - Se não estiveres, fica um aviso de passagem. No dpd.pt, em «Receber uma encomenda», mudas a data ou o local, ou mandas a encomenda para um ponto Pickup. Conta a última alteração que fizeres.
 - Num ponto Pickup recebes um SMS quando a encomenda chega. As FAQ da DPD dão 7 dias úteis numa resposta e 10 noutra: conta com 7. Num cacifo tens 72 horas.
@@ -124,7 +124,7 @@ Num ponto Pickup da DPD Portugal, o prazo que vem no SMS: a DPD fala em 7 dias �
 - [DPD Portugal: Contactos](https://www.dpd.com/pt/pt/ajuda/contactos/) – telefone, horário, email, formulário, Maria
 - [DPD Portugal: Inovação](https://www.dpd.com/pt/pt/empresa/inovacao/) – Maria 24 horas por dia
 - [DPD Portugal: Ajuda](https://www.dpd.com/pt/pt/ajuda/) – alerta de phishing, sem pagamentos por mensagem, cobrança paga ao estafeta
-- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/track-and-trace) – rastreio e estados da DPD Portugal
+- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/pt) – rastreio e estados da DPD Portugal
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formas do número, estados da Chronopost, o que o Peek lê e mostra
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – o rastreio da La Poste responde a números Chronopost e pode omitir os eventos do parceiro
 :::

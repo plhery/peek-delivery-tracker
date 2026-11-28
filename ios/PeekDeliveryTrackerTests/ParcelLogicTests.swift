@@ -6981,7 +6981,10 @@ extension ParcelLogicTests {
     /// makes room in a row of its own as the stamp above it gives way, and on the Numbers page the counts count and a row
     /// cross-fades, while a screen reader hears only the new values. With Reduce Motion everything is simply there, as
     /// the motion leaves it. Frames at known moments are kept with the results (every frame in `PASSPORT_PICTURES`).
+    /// It films in real time, so a busy machine misses its moments: it runs when someone looks at the motion, with
+    /// `PASSPORT_PICTURES` set; the timings and the landing are checked in PassportTests everywhere.
     @MainActor func testChangedNumbersMoveOnceAndANewCountryMakesRoom() async throws {
+        try XCTSkipIf(ProcessInfo.processInfo.environment["PASSPORT_PICTURES"]?.isEmpty ?? true, "Films the motion in real time; set PASSPORT_PICTURES to run it")
         // SwiftUI builds what a screen reader reads only while accessibility is on.
         let accessibility = try turnOnAccessibility()
         defer { accessibility() }

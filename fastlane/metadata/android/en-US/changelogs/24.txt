@@ -1,0 +1,5 @@
+Passport: new Countries, Stamps and Numbers pages; each stamp shows the day you earned it. In December, share “Your 2026 in parcels”.
+Friends: put your passport beside a friend’s, and choose whether friends see your countries.
+Paste a shop’s tracking link before the order ships, and Peek waits for the parcel.
+Search highlights its match, even in a parcel’s note.
+Fixed a crash after going back.

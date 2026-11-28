@@ -337,5 +337,9 @@
   { "id": "j-and-t", "catalog": "j-and-t", "name": "J&T Express", "languages": ["en"] },
   { "id": "deppon", "catalog": "deppon", "name": "Deppon", "languages": ["en", "zh"] },
   { "id": "postlogistics", "catalog": "postlogistics", "name": "PostLogistics", "languages": ["en", "de"] },
-  { "id": "neighbour-express", "catalog": "neighbour-express", "name": "Neighbour Express", "languages": ["en"] }
+  { "id": "neighbour-express", "catalog": "neighbour-express", "name": "Neighbour Express", "languages": ["en"] },
+  { "id": "rincos", "catalog": "rincos", "name": "Rincos", "languages": ["en"] },
+  { "id": "apple-express", "catalog": "apple-express", "name": "Apple Express", "languages": ["en"] },
+  { "id": "lm-parcel", "catalog": "lm-parcel", "name": "LM Parcel", "languages": ["en", "zh"] },
+  { "id": "fedex-international-connect", "catalog": "fedex-international-connect", "name": "FedEx International Connect", "languages": ["en"] }
 ]

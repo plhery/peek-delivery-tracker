@@ -2720,6 +2720,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Neighbour Express tracking: Canada delivery, returns & help",
       "name": "Neighbour Express",
       "color": "#254b8d"
+    },
+    {
+      "id": "rincos",
+      "catalog": "rincos",
+      "slug": "rincos-tracking",
+      "title": "Rincos tracking: 14-digit numbers, statuses and customs",
+      "name": "Rincos",
+      "color": "#f37022"
+    },
+    {
+      "id": "apple-express",
+      "catalog": "apple-express",
+      "slug": "apple-express-tracking",
+      "title": "Apple Express tracking: APPL numbers, statuses and contacts",
+      "name": "Apple Express",
+      "color": "#cc2131"
+    },
+    {
+      "id": "lm-parcel",
+      "catalog": "lm-parcel",
+      "slug": "lm-parcel-tracking",
+      "title": "LM Parcel tracking: LM numbers, statuses and delivery",
+      "name": "LM Parcel",
+      "color": "#955b99"
+    },
+    {
+      "id": "fedex-international-connect",
+      "catalog": "fedex-international-connect",
+      "slug": "fedex-international-connect-tracking",
+      "title": "FedEx International Connect tracking: FIC numbers and scans",
+      "name": "FedEx International Connect",
+      "color": "#4d148c"
     }
   ],
   "de": [
@@ -22754,6 +22786,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "德邦快递单号查询：DPK单号格式、物流状态与95353客服",
       "name": "Deppon",
       "color": "#004191"
+    },
+    {
+      "id": "lm-parcel",
+      "catalog": "lm-parcel",
+      "slug": "liumai-suyun-danhao-chaxun",
+      "title": "六脉速运单号查询：LM单号格式、美英德专线时效与尾程派送",
+      "name": "LM Parcel",
+      "color": "#955b99"
     }
   ],
   "nl": [

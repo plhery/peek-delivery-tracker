@@ -341,5 +341,9 @@
   { "id": "rincos", "catalog": "rincos", "name": "Rincos", "languages": ["en"] },
   { "id": "apple-express", "catalog": "apple-express", "name": "Apple Express", "languages": ["en"] },
   { "id": "lm-parcel", "catalog": "lm-parcel", "name": "LM Parcel", "languages": ["en", "zh"] },
-  { "id": "fedex-international-connect", "catalog": "fedex-international-connect", "name": "FedEx International Connect", "languages": ["en"] }
+  { "id": "fedex-international-connect", "catalog": "fedex-international-connect", "name": "FedEx International Connect", "languages": ["en"] },
+  { "id": "starlinks-global", "catalog": "starlinks-global", "name": "Starlinks Global", "languages": ["en"] },
+  { "id": "gfs-express", "catalog": "gfs-express", "name": "GFS Express", "languages": ["en"] },
+  { "id": "kazpost", "catalog": "kazpost", "name": "Kazpost", "languages": ["en", "ru"] },
+  { "id": "whatsship", "catalog": "whatsship", "name": "WhatsShip", "languages": ["en"] }
 ]

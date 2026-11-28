@@ -2752,6 +2752,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "FedEx International Connect tracking: FIC numbers and scans",
       "name": "FedEx International Connect",
       "color": "#4d148c"
+    },
+    {
+      "id": "starlinks-global",
+      "catalog": "starlinks-global",
+      "slug": "starlinks-global-tracking",
+      "title": "Starlinks Global tracking: 20-char numbers and handoffs",
+      "name": "Starlinks Global",
+      "color": "#00a0af"
+    },
+    {
+      "id": "gfs-express",
+      "catalog": "gfs-express",
+      "slug": "gfs-express-tracking",
+      "title": "GFS Express tracking: CGD numbers, statuses and support",
+      "name": "GFS Express",
+      "color": "#1f63ac"
+    },
+    {
+      "id": "kazpost",
+      "catalog": "kazpost",
+      "slug": "kazpost-tracking",
+      "title": "Kazpost (QazPost) tracking: KZ S10 numbers and statuses",
+      "name": "Kazpost",
+      "color": "#fed201"
+    },
+    {
+      "id": "whatsship",
+      "catalog": "whatsship",
+      "slug": "whatsship-tracking",
+      "title": "WhatsShip tracking: WS…DL numbers, statuses and support",
+      "name": "WhatsShip",
+      "color": "#2563eb"
     }
   ],
   "de": [
@@ -20312,6 +20344,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание 5Post — статусы, постаматы и контакты",
       "name": "5Post",
       "color": "#64b441"
+    },
+    {
+      "id": "kazpost",
+      "catalog": "kazpost",
+      "slug": "kazpost-tracking",
+      "title": "Отслеживание Казпочты (QazPost): трек-номера и статусы",
+      "name": "Kazpost",
+      "color": "#fed201"
     }
   ],
   "zh": [

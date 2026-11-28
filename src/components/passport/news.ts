@@ -45,6 +45,8 @@ function subscribe(notify: () => void) {
 export interface PassportNewsItem { seen: string; parcelId: string | null; stamp?: StampProgress; country?: CountryStamp }
 
 export interface PassportNews {
+  /** Whose passport: an account, or the guest. */
+  scope: string;
   book: PassportBook;
   /** Earned and not shown yet, oldest first. */
   unseen: PassportNewsItem[];
@@ -80,6 +82,6 @@ export function usePassportNews(parcels: readonly ParcelWithEvents[], scope: str
     const unseen = seen ? earned.filter((item) => !seen.has(item.seen) && !(before && item.country)) : [];
     const byParcel = new Map<string, PassportNewsItem[]>();
     for (const item of unseen) if (item.parcelId) byParcel.set(item.parcelId, [...(byParcel.get(item.parcelId) ?? []), item]);
-    return { book, unseen, byParcel, markSeen };
-  }, [before, book, earned, markSeen, seen]);
+    return { scope, book, unseen, byParcel, markSeen };
+  }, [before, book, earned, markSeen, scope, seen]);
 }

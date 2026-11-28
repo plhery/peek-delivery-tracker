@@ -98,18 +98,30 @@
 .passport-countries__empty p { margin: 0; font-size: 14px; line-height: 1.5; }
 .passport-countries__ghost { width: 124px; height: 92px; border: 1.5px dashed var(--line); border-radius: 12px; rotate: -4deg; }
 
-/* A new country drops in, its outline bleeding at the impact; the name rises after. The third and later just appear. */
+/* A new country drops in, its outline bleeding at the impact; the name rises after. The third and later just appear. When
+   one opens a new row, the page grows first (--grow, set while it does). */
 .passport-ink--drop { animation: passport-drop 520ms var(--drop-delay) both, passport-ink-in 100ms var(--drop-delay) linear both; }
 .passport-ink--drop .passport-ink__outline { animation: passport-bleed 286ms calc(var(--drop-delay) + 234ms) var(--passport-settle) both; }
 .passport-ink--appear { animation: passport-ink-in 200ms var(--drop-delay) linear both; }
-.country-ink--new .country-ink__name, .country-ink--new .country-ink__count { animation: passport-rise 300ms 494ms var(--passport-settle) both; }
-.country-ink--new .passport-new-pill { animation-delay: 614ms; }
+.country-ink--new .country-ink__name, .country-ink--new .country-ink__count { animation: passport-rise 300ms calc(var(--drop-delay) + 314ms) var(--passport-settle) both; }
+.country-ink--new .passport-new-pill { animation-delay: calc(var(--drop-delay) + 434ms); }
 @keyframes passport-drop {
   0% { scale: 1.6; rotate: calc(var(--tilt) - 10deg); translate: 0 -14px; animation-timing-function: var(--passport-drop); }
   45% { scale: .95; rotate: var(--tilt); translate: 0 0; animation-timing-function: var(--passport-settle); }
   100% { scale: 1; rotate: var(--tilt); translate: 0 0; }
 }
 @keyframes passport-bleed { from { stroke-width: 2.4; } to { stroke-width: 1.7; } }
+
+/* A value that changed since it was last shown: the cover's count rolls, the times and rows cross-fade. */
+.passport-change { display: inline-grid; }
+.passport-change > * { grid-area: 1 / 1; }
+.passport-change--roll .passport-change__old { animation: passport-roll-out 280ms var(--change-delay) var(--passport-settle) both; }
+.passport-change--roll .passport-change__new { animation: passport-roll-in 280ms var(--change-delay) var(--passport-settle) both; }
+.passport-change--fade .passport-change__old { animation: passport-fade-out 200ms var(--change-delay) linear both; }
+.passport-change--fade .passport-change__new { animation: passport-ink-in 200ms var(--change-delay) linear both; }
+@keyframes passport-roll-out { to { opacity: 0; translate: 0 -10px; } }
+@keyframes passport-roll-in { from { opacity: 0; translate: 0 10px; } }
+@keyframes passport-fade-out { to { opacity: 0; } }
 
 /* Numbers: the counts, the two times, then the busiest month and the carriers. */
 .passport-numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
@@ -129,6 +141,8 @@
   .passport-pages__dot { animation: passport-ink-in 150ms linear both; }
   .passport-ink--drop, .passport-ink--drop .passport-ink__outline, .passport-ink--appear,
   .country-ink--new .country-ink__name, .country-ink--new .country-ink__count { animation: none; }
+  .passport-change__old { display: none; }
+  .passport-change__new { animation: none; }
   .passport-seal--press, .passport-seal--press .passport-postmark__outer, .passport-seal--press .passport-postmark__inner,
   .passport-new-pill, .passport-news-line > :first-child, .passport-news-line__text { animation: none; }
   .passport-news-line { animation: passport-ink-in 200ms linear both; }

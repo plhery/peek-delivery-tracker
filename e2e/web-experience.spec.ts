@@ -329,6 +329,49 @@ test('turns the Passport’s pages with a swipe, and lays two side by side on a 
   await noOverflow(page);
 });
 
+test('moves only what changed since the Passport was last shown: the count rolls and counts, a new country lands', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await demo(page);
+  await page.getByRole('button', { name: 'Passport', exact: true }).click();
+  await expect(page.locator('.passport-cover__count')).toHaveText('10');
+  await expect(page.locator('.passport-change, .country-ink--new')).toHaveCount(0);
+  // As if the last country and the tenth delivery came after the Passport was last shown here.
+  const { code, total } = await page.evaluate(() => {
+    const inks = [...document.querySelectorAll('.passport-countries__grid .passport-ink')];
+    const code = [...inks.at(-1)!.querySelectorAll('text')].map((text) => text.textContent).find((text) => /^[A-Z]{2}$/.test(text ?? ''))!;
+    const seen = (JSON.parse(localStorage.getItem('peek-passport-seen:guest')!) as string[]).filter((key) => key !== `country:${code}`);
+    localStorage.setItem('peek-passport-seen:guest', JSON.stringify(seen));
+    localStorage.setItem('peek-passport-numbers:guest', JSON.stringify({ ...JSON.parse(localStorage.getItem('peek-passport-numbers:guest') ?? '{}'), cover: 9, delivered: 9, countries: inks.length - 1 }));
+    return { code, total: inks.length };
+  });
+  await page.getByRole('button', { name: 'Deliveries', exact: true }).click();
+  await page.reload();
+  await expect(page.getByText('Coffee beans ☕', { exact: true })).toBeVisible();
+  // The new country puts a dot on the tab.
+  await page.getByRole('button', { name: 'Passport New', exact: true }).click();
+  const motion = await page.evaluate(() => document.getAnimations().filter((animation) => !(animation instanceof CSSAnimation) && !(animation instanceof CSSTransition))
+    .map((animation) => ((animation.effect as KeyframeEffect).target as Element).classList[0]));
+  await expect(page.locator('.passport-cover__count .passport-change--roll .passport-change__old')).toHaveText('9');
+  await expect(page.locator('.passport-cover__count .passport-change')).toHaveCount(0);
+  await expect(page.locator('.passport-cover__count')).toHaveText('10');
+  await expect(page.locator('.country-ink--new')).toHaveCount(1);
+  await expect(page.locator('.country-ink--new svg')).toContainText(code);
+  // The stamp above it gives way; the page grows first when it opens a row (two columns here).
+  expect(motion).toContain('passport-ink');
+  expect(motion.includes('passport-countries__grid')).toBe((total - 1) % 2 === 0);
+  await page.getByRole('tab', { name: 'Numbers', exact: true }).click();
+  const delivered = page.locator('.passport-number').first().locator('strong');
+  await expect(delivered.locator('.sr-only')).toHaveText('10');
+  await expect(delivered.locator('[aria-hidden="true"]')).toHaveText('10');
+  await expect(page.locator('.passport-number').nth(1).locator('strong .sr-only')).toHaveText(String(total));
+  await page.getByRole('button', { name: 'Deliveries', exact: true }).click();
+  await page.reload();
+  await expect(page.getByText('Coffee beans ☕', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Passport', exact: true }).click();
+  await expect(page.locator('.passport-cover__count')).toHaveText('10');
+  await expect(page.locator('.passport-change, .country-ink--new')).toHaveCount(0);
+});
+
 test('respects reduced motion while retaining every action', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

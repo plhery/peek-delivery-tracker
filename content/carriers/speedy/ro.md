@@ -10,7 +10,7 @@ updated: 2026-11-23
 
 ## Numărul de AWB Speedy (11 cifre)
 
-Speedy numește codul de urmărire **număr de AWB / waybill** (*waybill number*). Numerele din exemplele Speedy și din urmărirea sa au **11 cifre**, de exemplu `64829173605` (număr inventat), deși Speedy nu publică o regulă pentru lungime. Îl găsești în:
+Speedy numește codul de urmărire **număr de AWB / waybill** (*waybill number*). Numerele din exemplele Speedy și din urmărirea sa au **11 cifre**, de exemplu `63482917364` (număr inventat), deși Speedy nu publică o regulă pentru lungime. Îl găsești în:
 
 - mesajul Speedy cu linkul **Smart Control** (trimis prin e-mail, SMS sau Viber după prelucrarea coletului);
 - aplicația **Speedy Mobile**;

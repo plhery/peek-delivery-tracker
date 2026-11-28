@@ -15,7 +15,7 @@ SF l’appelle numéro de lettre de transport (*waybill number*). Son suivi dema
 | Numéro (exemple fictif) | Ce que c’est |
 | --- | --- |
 | `SF4829105736499` | `SF` suivi de 13 chiffres : une lettre de transport SF Express. |
-| `482910573649` | 12 chiffres : également une lettre de transport SF, mais beaucoup d’autres transporteurs attribuent aussi des numéros à 12 chiffres. |
+| `482910573647` | 12 chiffres : également une lettre de transport SF, mais beaucoup d’autres transporteurs attribuent aussi des numéros à 12 chiffres. |
 
 Les minuscules et les espaces n’ont pas d’importance dans Peek.
 

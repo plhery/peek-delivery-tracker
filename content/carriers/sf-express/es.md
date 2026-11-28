@@ -15,7 +15,7 @@ SF lo llama número de guía o carta de porte (*waybill number*). Su localizador
 | Número (ejemplo inventado) | Qué es |
 | --- | --- |
 | `SF4829105736499` | `SF` y 13 cifras: una guía de SF Express. |
-| `482910573649` | 12 cifras: también es una guía de SF, aunque muchas otras paqueterías usan números de 12 dígitos. |
+| `482910573647` | 12 cifras: también es una guía de SF, aunque muchas otras paqueterías usan números de 12 dígitos. |
 
 Las minúsculas y los espacios no importan en Peek.
 

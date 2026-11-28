@@ -15,7 +15,7 @@ ZTO calls it the waybill number (`运单号`). Peek knows two shapes. With inven
 | Number | What it is |
 | --- | --- |
 | `784920573280` | 12 digits: a ZTO Express waybill, but [FedEx](carrier:fedex), [SF Express](carrier:sf-express) and others use 12 digits too. |
-| `70000000000000` | 14 digits starting with 7: ZTO Express too, a shape DPD, SEUR, BRT and others share. |
+| `73184920573649` | 14 digits starting with 7: ZTO Express too, a shape DPD, SEUR, BRT and others share. |
 | `77100000000000` | 771 and 11 more digits: ZTO International's shape. Peek asks ZTO International first. |
 
 Spaces don't matter in Peek. ZTO's own tracker takes up to 10 numbers at once, separated by commas or spaces.

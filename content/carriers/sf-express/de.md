@@ -15,7 +15,7 @@ SF nennt sie Frachtbriefnummer (waybill number). Seine Sendungsverfolgung fragt 
 | Nummer | Was es ist |
 | --- | --- |
 | `SF4829105736499` | SF und 13 Ziffern: ein Frachtbrief von SF Express. |
-| `482910573649` | 12 Ziffern: ebenfalls ein SF-Frachtbrief, aber 12-stellige Nummern vergeben viele Paketdienste. |
+| `482910573647` | 12 Ziffern: ebenfalls ein SF-Frachtbrief, aber 12-stellige Nummern vergeben viele Paketdienste. |
 
 Groß- und Kleinschreibung und Leerzeichen spielen in Peek keine Rolle.
 

@@ -15,7 +15,7 @@ ZTO noemt het nummer de vrachtbrief (`运单号`). Peek kent twee vormen voor ZT
 | Nummer | Wat het is |
 | --- | --- |
 | `784920573280` | 12 cijfers: een vrachtbrief van ZTO Express, maar ook [FedEx](carrier:fedex), [SF Express](carrier:sf-express) en anderen gebruiken 12 cijfers. |
-| `74829105736428` | 14 cijfers beginnend met `7`: eveneens ZTO Express, een vorm die DPD, SEUR, BRT en anderen delen. |
+| `73184920573649` | 14 cijfers beginnend met `7`: eveneens ZTO Express, een vorm die DPD, SEUR, BRT en anderen delen. |
 | `77148291057364` | `771` en nog 11 cijfers: de vorm van ZTO International. Peek vraagt eerst ZTO International. |
 
 Spaties maken in Peek niets uit. De eigen tracker van ZTO accepteert tot 10 nummers tegelijk, gescheiden door komma's of spaties.

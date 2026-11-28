@@ -15,7 +15,7 @@ A SF chama o código de *waybill number*. Seu rastreador solicita um código de 
 | Código (inventado) | O que é |
 | --- | --- |
 | `SF4829105736499` | `SF` seguido de 13 dígitos: código próprio da SF Express. |
-| `482910573649` | 12 dígitos: também usado pela SF, embora compartilhado por várias transportadoras. |
+| `482910573647` | 12 dígitos: também usado pela SF, embora compartilhado por várias transportadoras. |
 
 Letras minúsculas e espaços não fazem diferença no Peek.
 

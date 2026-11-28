@@ -15,7 +15,7 @@ A SF chama-lhe número de carta de porte (*waybill number*). O seu localizador p
 | Número (exemplo fictício) | O que é |
 | --- | --- |
 | `SF4829105736499` | `SF` mais 13 dígitos: uma carta de porte da SF Express. |
-| `482910573649` | 12 dígitos: também é uma carta de porte da SF, mas muitas outras transportadoras atribuem códigos de 12 dígitos. |
+| `482910573647` | 12 dígitos: também é uma carta de porte da SF, mas muitas outras transportadoras atribuem códigos de 12 dígitos. |
 
 Minúsculas e espaços não fazem diferença no Peek.
 

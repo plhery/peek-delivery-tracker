@@ -15,7 +15,7 @@ SF calls it the waybill number. Its tracker asks for a "12-digit waybill No. or 
 | Number | What it is |
 | --- | --- |
 | `SF4829105736499` | SF and 13 digits: an SF Express waybill. |
-| `482910573649` | 12 digits: an SF waybill too, but many carriers use 12-digit numbers. |
+| `482910573647` | 12 digits: an SF waybill too, but many carriers use 12-digit numbers. |
 
 Lower case and spaces don't matter in Peek.
 

@@ -14,7 +14,7 @@ Chez TNT, le numéro de suivi est celui du bon de transport. TNT conseille au de
 
 | Ce que tu as | Ce que c'est | Exemple (inventé) |
 | --- | --- | --- |
-| 16 chiffres | Le bon de transport d'un envoi national, en France | `0000000000000000` |
+| 16 chiffres | Le bon de transport d'un envoi national, en France | `6194827351029483` |
 | 9 chiffres (ou 8) | Le bon de transport d'un envoi international | Aucun : TNT réutilise ces numéros |
 | Lettres et chiffres choisis par l'expéditeur | Sa référence interne | – |
 | 3 lettres et 9 chiffres | Un envoi intérieur en Australie, suivi sur le site de suivi de TNT Australia, pas sur tnt.com | `XYZ000000000` |

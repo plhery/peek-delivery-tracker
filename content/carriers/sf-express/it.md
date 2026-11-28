@@ -15,7 +15,7 @@ SF lo chiama numero di lettera di vettura (*waybill number*). Il suo sistema di 
 | Numero (esempio inventato) | Che cos’è |
 | --- | --- |
 | `SF4829105736499` | `SF` seguito da 13 cifre: una lettera di vettura SF Express. |
-| `482910573649` | 12 cifre: anche questa è una lettera di vettura SF, ma molti altri corrieri usano codici di 12 cifre. |
+| `482910573647` | 12 cifre: anche questa è una lettera di vettura SF, ma molti altri corrieri usano codici di 12 cifre. |
 
 Lettere minuscole e spazi non fanno differenza in Peek.
 

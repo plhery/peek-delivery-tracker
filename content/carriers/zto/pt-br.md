@@ -15,7 +15,7 @@ A ZTO chama o código de número de conhecimento (`运单号`). O Peek reconhece
 | Código | O que é |
 | --- | --- |
 | `784920573280` | 12 dígitos: conhecimento da ZTO Express, mas [FedEx](carrier:fedex), [SF Express](carrier:sf-express) e outras empresas também usam 12 dígitos. |
-| `74829105736491` | 14 dígitos começando com 7: também da ZTO Express, formato compartilhado com DPD, SEUR, BRT e outras. |
+| `73184920573649` | 14 dígitos começando com 7: também da ZTO Express, formato compartilhado com DPD, SEUR, BRT e outras. |
 | `77148291057364` | `771` e mais 11 dígitos: formato da ZTO International. O Peek consulta a ZTO International primeiro. |
 
 Espaços não interferem no Peek. O rastreador oficial da ZTO aceita até 10 códigos de uma vez, separados por vírgulas ou espaços.

@@ -15,7 +15,7 @@ SF nazywa numer przesyłki numerem listu przewozowego (*waybill number*). Wyszuk
 | Numer (wymyślony przykład) | Co oznacza |
 | --- | --- |
 | `SF1428593716200` | `SF` i 13 cyfr: jednoznaczny list przewozowy SF Express. |
-| `755128493006` | 12 samych cyfr: również list przewozowy SF, choć ten sam układ stosuje wielu innych przewoźników. |
+| `482910573647` | 12 samych cyfr: również list przewozowy SF, choć ten sam układ stosuje wielu innych przewoźników. |
 
 Wielkość liter i spacje nie mają znaczenia w Peek.
 

@@ -22334,6 +22334,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcd00"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-tracking",
+      "title": "NACEX tracking: nummer, statussen en klantenservice",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "cainiao",
       "catalog": "aliexpress",
       "slug": "cainiao-tracking",
@@ -22430,6 +22438,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005baa"
     },
     {
+      "id": "geodis",
+      "catalog": "geodis",
+      "slug": "geodis-tracking",
+      "title": "GEODIS tracking: 1G-nummer, statussen en bezorgopties",
+      "name": "GEODIS",
+      "color": "#3100e6"
+    },
+    {
       "id": "swiss-post-cargo",
       "catalog": "swiss-post-cargo",
       "slug": "swiss-post-cargo-pakket-volgen",
@@ -22524,6 +22540,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express-tracking: statussen, foto's en ondersteuning",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "nz-post",
+      "catalog": "nz-post",
+      "slug": "nz-post-tracking",
+      "title": "NZ Post tracking: nummers, statussen en gemiste pakketten",
+      "name": "NZ Post",
+      "color": "#d8291c"
     },
     {
       "id": "jcex",
@@ -23055,6 +23079,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "cs": [
+    {
+      "id": "quickpac",
+      "catalog": "quickpac",
+      "slug": "quickpac-tracking",
+      "title": "Sledování Quickpac: 18místné číslo, stavy a kontakt",
+      "name": "Quickpac",
+      "color": "#ed1c24"
+    },
     {
       "id": "correos-express",
       "catalog": "correos-express",

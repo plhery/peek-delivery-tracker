@@ -2784,6 +2784,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "WhatsShip tracking: WS…DL numbers, statuses and support",
       "name": "WhatsShip",
       "color": "#2563eb"
+    },
+    {
+      "id": "dongdu",
+      "catalog": "dongdu",
+      "slug": "dongdu-tracking",
+      "title": "Dongdu Logistics tracking: DDGYL numbers and statuses",
+      "name": "Dongdu Logistics",
+      "color": "#5b9a68"
+    },
+    {
+      "id": "zecheng",
+      "catalog": "zecheng",
+      "slug": "zecheng-tracking",
+      "title": "Zecheng International Logistics tracking: ZCGJ numbers",
+      "name": "Zecheng International Logistics",
+      "color": "#0b467e"
     }
   ],
   "de": [
@@ -22834,6 +22850,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "六脉速运单号查询：LM单号格式、美英德专线时效与尾程派送",
       "name": "LM Parcel",
       "color": "#955b99"
+    },
+    {
+      "id": "dongdu",
+      "catalog": "dongdu",
+      "slug": "dongdu-wuliu-danhao-chaxun",
+      "title": "东渡供应链单号查询：DDGYL 单号格式、拉美专线与状态说明",
+      "name": "Dongdu Logistics",
+      "color": "#5b9a68"
+    },
+    {
+      "id": "zecheng",
+      "catalog": "zecheng",
+      "slug": "zecheng-wuliu-danhao-chaxun",
+      "title": "择诚国际物流单号查询：ZCGJ 单号格式、专线服务与状态说明",
+      "name": "Zecheng International Logistics",
+      "color": "#0b467e"
     }
   ],
   "nl": [

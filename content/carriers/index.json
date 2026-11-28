@@ -345,5 +345,7 @@
   { "id": "starlinks-global", "catalog": "starlinks-global", "name": "Starlinks Global", "languages": ["en"] },
   { "id": "gfs-express", "catalog": "gfs-express", "name": "GFS Express", "languages": ["en"] },
   { "id": "kazpost", "catalog": "kazpost", "name": "Kazpost", "languages": ["en", "ru"] },
-  { "id": "whatsship", "catalog": "whatsship", "name": "WhatsShip", "languages": ["en"] }
+  { "id": "whatsship", "catalog": "whatsship", "name": "WhatsShip", "languages": ["en"] },
+  { "id": "dongdu", "catalog": "dongdu", "name": "Dongdu Logistics", "languages": ["en", "zh"] },
+  { "id": "zecheng", "catalog": "zecheng", "name": "Zecheng International Logistics", "languages": ["en", "zh"] }
 ]

@@ -36322,7 +36322,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Stockholm",
     "tracking": {
       "mode": "automatic",
-      "adapter": "airmee"
+      "adapter": "airmee",
+      "recognitionRank": 751
     },
     "linkRules": [
       {
@@ -36332,7 +36333,12 @@ export const CARRIER_CAPABILITIES = {
         "fragment": "^/shipment-track/([A-Za-z0-9]{4,40})(?:\\?.*)?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^AM\\d{9}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://tracking.airmee.com/#/shipment-search",
     "helpUrl": "https://www.airmee.com/en/support/",
     "trackingUrlTemplate": "https://tracking.airmee.com/#/shipment-track/{trackingNumber}?startDate=2018-01-01&endDate=2099-12-31"
@@ -64608,7 +64614,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://starintlship.top/waybill-tracking/",
-    "helpUrl": "https://starintlship.top/contact/"
+    "helpUrl": "https://starintlship.top/contact/",
+    "trackingUrlTemplate": "https://starintlship.top/waybill-tracking/?action=track&tracknumbers={trackingNumber}"
   },
   "jetspeed": {
     "displayName": "JETSPEED",

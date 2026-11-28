@@ -2504,6 +2504,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Airmee tracking: AM numbers, lockers, delivery and help",
       "name": "Airmee",
       "color": "#000000"
+    },
+    {
+      "id": "dpd-cn",
+      "catalog": "dpd-cn",
+      "slug": "dpd-china-tracking",
+      "title": "DPD China tracking: 8415 numbers, statuses and contact",
+      "name": "DPD China",
+      "color": "#dc0032"
+    },
+    {
+      "id": "alphastline",
+      "catalog": "alphastline",
+      "slug": "alphastline-tracking",
+      "title": "Alphastline tracking: AF numbers, statuses and handoffs",
+      "name": "Alphastline",
+      "color": "#2637ba"
+    },
+    {
+      "id": "tiptop",
+      "catalog": "tiptop",
+      "slug": "tiptop-tracking",
+      "title": "TipTop tracking: YHC…CN numbers, service notice and help",
+      "name": "TipTop",
+      "color": "#e6212a"
+    },
+    {
+      "id": "liuchen",
+      "catalog": "liuchen",
+      "slug": "liuchen-tracking",
+      "title": "Liuchen tracking: LCWL…YQ numbers, statuses and contact",
+      "name": "Liuchen",
+      "color": "#b81c25"
     }
   ],
   "de": [
@@ -22418,6 +22450,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "速丰捷运（Quick Fort）物流查询：QFT单号与中英法状态",
       "name": "Quick Fort",
       "color": "#0a275f"
+    },
+    {
+      "id": "dpd-cn",
+      "catalog": "dpd-cn",
+      "slug": "dpd-zhongguo-wuliu-chaxun",
+      "title": "DPD 中国（DPD China）单号查询：8415单号、状态与联系",
+      "name": "DPD China",
+      "color": "#dc0032"
+    },
+    {
+      "id": "alphastline",
+      "catalog": "alphastline",
+      "slug": "alphastline-aofei-wuliu-chaxun",
+      "title": "傲飞国际快线（Alphastline）查询：AF单号、状态与尾程",
+      "name": "Alphastline",
+      "color": "#2637ba"
+    },
+    {
+      "id": "tiptop",
+      "catalog": "tiptop",
+      "slug": "tiptop-yihao-wuliu-chaxun",
+      "title": "TipTop（义乌壹皓物流）查询：YHC单号、暂停公告与帮助",
+      "name": "TipTop",
+      "color": "#e6212a"
+    },
+    {
+      "id": "liuchen",
+      "catalog": "liuchen",
+      "slug": "liuchen-liuchen-wuliu-chaxun",
+      "title": "六尘国际物流（Liuchen）查询：LCWL单号、状态与联系",
+      "name": "Liuchen",
+      "color": "#b81c25"
     }
   ],
   "nl": [

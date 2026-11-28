@@ -310,5 +310,9 @@
   { "id": "jetspeed", "catalog": "jetspeed", "name": "JETSPEED", "languages": ["en", "zh"] },
   { "id": "takesend", "catalog": "takesend", "name": "Take Send", "languages": ["en", "zh"] },
   { "id": "quick-fort", "catalog": "quick-fort", "name": "Quick Fort", "languages": ["en", "zh"] },
-  { "id": "airmee", "catalog": "airmee", "name": "Airmee", "languages": ["en", "sv"] }
+  { "id": "airmee", "catalog": "airmee", "name": "Airmee", "languages": ["en", "sv"] },
+  { "id": "dpd-cn", "catalog": "dpd-cn", "name": "DPD China", "languages": ["en", "zh"] },
+  { "id": "alphastline", "catalog": "alphastline", "name": "Alphastline", "languages": ["en", "zh"] },
+  { "id": "tiptop", "catalog": "tiptop", "name": "TipTop", "languages": ["en", "zh"] },
+  { "id": "liuchen", "catalog": "liuchen", "name": "Liuchen", "languages": ["en", "zh"] }
 ]

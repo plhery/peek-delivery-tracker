@@ -53,9 +53,9 @@ Peek leser JDs øvrige trinn etter koden JD gir hvert av dem: ordren opprettet (
 
 **Pakker fra et JD-varehus nær deg.** JD driver også varehus i utlandet: i USA (New Jersey, Los Angeles og Atlanta), i England og i Sydney, blant annet. En selger som har lager der kan sende bestillingen din innenlands: da viser historikken `Picking Completed.` og `Weighed at Warehouse.` først. En pakke fra Kina begynner i stedet med `Shipment Picked up`.
 
-JDs sider sier ikke hvor mange leveringsforsøk den lokale transportøren gjør, eller hvor en mislykket levering blir liggende: det er opp til transportøren i ditt land. Se [mislykket levering (på engelsk)](guide:missed-delivery).
+JDs sider sier ikke hvor mange leveringsforsøk den lokale transportøren gjør, eller hvor en pakke venter etter et mislykket leveringsforsøk: det er opp til transportøren i ditt land. Se [mislykket levering (på engelsk)](guide:missed-delivery).
 
-**Toll.** En pakke fra Kina går gjennom tollen i landet ditt. JDs regler for internasjonal ekspress fra Kina sier at toll og avgifter kan påløpe ved fortolling, at avsender eller mottaker betaler dem, og at fraktprisen ikke inkluderer dem. Spør butikken om prisen din gjorde det. Mer i [pakker i tollen (på engelsk)](guide:customs).
+**Toll.** En pakke fra Kina går gjennom tollen i landet ditt. JDs regler for internasjonal ekspress fra Kina sier at toll og avgifter kan påløpe ved fortolling, at avsender eller mottaker betaler dem, og at fraktprisen ikke inkluderer dem. Spør butikken om prisen din inkluderte dem. Mer i [pakker i tollen (på engelsk)](guide:customs).
 
 ## JD Logistics-pakke oppdaterer ikke, tapt eller returnert
 

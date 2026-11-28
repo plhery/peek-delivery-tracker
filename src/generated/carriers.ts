@@ -19594,6 +19594,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0056a7"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-tracking",
+      "title": "Отслеживание SEUR: номера, статусы и пункты выдачи",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "ctt-express",
       "catalog": "ctt-express",
       "slug": "ctt-express-otslezhivanie",
@@ -19714,6 +19722,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-tracking",
+      "title": "Отслеживание J&T Express Australia: номера JTAU и статусы",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "pochta-kitaya-otslezhivanie",
@@ -19744,6 +19760,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание Speedaf Express: номера NG/KE/PK и контакты",
       "name": "Speedaf",
       "color": "#ff8300"
+    },
+    {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-tracking",
+      "title": "Отслеживание Huaya Express: номера HYYT и где обрываются",
+      "name": "Huaya Express",
+      "color": "#e60013"
     },
     {
       "id": "topyou",
@@ -19818,6 +19842,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0812"
     },
     {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-tracking",
+      "title": "Отслеживание J&T Express в Саудовской Аравии, ОАЭ и Кувейте",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
+    },
+    {
       "id": "cdek",
       "catalog": "cdek",
       "slug": "cdek-otslezhivanie",
@@ -19848,6 +19880,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание STO Express (申通快递): номера и статусы",
       "name": "STO Express",
       "color": "#ff6700"
+    },
+    {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-tracking",
+      "title": "Отслеживание J&T Express China: номера 极兔速递 и статусы",
+      "name": "J&T Express China",
+      "color": "#e62019"
     },
     {
       "id": "xinghe-freight",
@@ -23180,6 +23220,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0e3a6b"
     },
     {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-tracking",
+      "title": "XYL-Ships nyomkövetés: NUDE és XLWL számok, státuszok",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
+    },
+    {
       "id": "gls-hu",
       "catalog": "gls-hu",
       "slug": "gls-magyarorszag-csomagkovetes",
@@ -23372,6 +23420,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire colet FAN Courier International: AWB și statusuri",
       "name": "FAN Courier International",
       "color": "#2daae1"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-tracking",
+      "title": "Urmărire XYL-Ships: numere NUDE și XLWL și statusuri",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "bg": [

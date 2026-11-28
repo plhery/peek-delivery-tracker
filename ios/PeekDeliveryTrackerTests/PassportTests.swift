@@ -237,6 +237,128 @@ final class PassportTests: XCTestCase {
         XCTAssertNil(copy.carriers(none.numbers))
     }
 
+    // MARK: - Numbers as last shown
+
+    func testANumberMovesOnceWhenItChangedSinceItWasLastShown() throws {
+        let defaults = try defaults()
+        let news = PassportNews(defaults: defaults)
+        let one = [delivered(1, .dhl, "2026-09-03T12:00:00Z")]
+        let two = one + [delivered(2, .ups, "2026-09-04T12:00:00Z")]
+        // Nothing is noted before the list has loaded.
+        news.update(parcels: one, scope: "test", loaded: false)
+        XCTAssertEqual(news.show(news.book.coverNumbers), [:])
+        XCTAssertNil(defaults.string(forKey: "peek-passport-numbers:test"))
+
+        // Shown for the first time, the count stands and is noted; unchanged, it stands.
+        news.update(parcels: one, scope: "test", loaded: true)
+        XCTAssertEqual(news.show(news.book.coverNumbers), [:])
+        XCTAssertEqual(defaults.string(forKey: "peek-passport-numbers:test"), #"{"cover":1}"#)
+        XCTAssertEqual(news.show(news.book.coverNumbers), [:])
+
+        // A second delivery: the count moves from the value shown last, once.
+        news.update(parcels: two, scope: "test", loaded: true)
+        XCTAssertEqual(news.show(news.book.coverNumbers), ["cover": .number(1)])
+        XCTAssertEqual(news.show(news.book.coverNumbers), [:])
+
+        // The Numbers page's are kept beside the cover's: shown for the first time, they stand.
+        XCTAssertEqual(news.show(news.book.pageNumbers), [:])
+        XCTAssertEqual(defaults.string(forKey: "peek-passport-numbers:test"),
+                       #"{"average":14400,"best":14400,"carriers":"2 dhl","countries":0,"cover":2,"delivered":2,"month":"2026-01 2"}"#)
+
+        // Another account keeps its own.
+        let three = two + [delivered(3, .fedex, "2026-09-05T12:00:00Z")]
+        news.update(parcels: three, scope: "other", loaded: true)
+        XCTAssertEqual(news.show(news.book.coverNumbers), [:])
+        news.update(parcels: three, scope: "test", loaded: true)
+        XCTAssertEqual(news.show(news.book.pageNumbers),
+                       ["delivered": .number(2), "carriers": .text("2 dhl"), "month": .text("2026-01 2")], "the times and countries did not change")
+        XCTAssertEqual(news.show(news.book.coverNumbers), ["cover": .number(2)])
+    }
+
+    func testTheRowsShownLastAreWordedAgainFromWhatWasNoted() throws {
+        let utc = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        func added(_ id: Int, _ carrier: CarrierID, _ at: String) -> Parcel {
+            Self.parcel(id: UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", id))!, label: "Parcel \(id)", carrier: carrier,
+                        createdAt: at, events: [])
+        }
+        let book = PassportBook(parcels: [added(1, .dhl, "2026-09-03T12:00:00Z"), added(2, .ups, "2026-11-04T12:00:00Z"),
+                                          added(3, .ups, "2026-11-05T12:00:00Z")], timeZone: utc)
+        let numbers = book.pageNumbers
+        XCTAssertEqual(numbers["month"], .text("2026-11 2"))
+        XCTAssertEqual(numbers["carriers"], .text("2 ups"))
+        XCTAssertEqual(numbers["average"], .text(""), "no time yet")
+        let copy = PassportStampCopy(localizer: localizer)
+        XCTAssertEqual(copy.busiestMonth(shown: "2026-11 2"), copy.busiestMonth(book.numbers))
+        XCTAssertEqual(copy.carriers(shown: "2 ups"), copy.carriers(book.numbers))
+        XCTAssertEqual(copy.carriers(shown: "1 dhl"), "DHL")
+        XCTAssertNil(copy.busiestMonth(shown: "2026-11"))
+    }
+
+    func testAChangedCountCountsInTwelveStepsAtMostAndTheCoverRollsOnce() {
+        // From the value shown last to the new one in 500 ms, whole numbers only.
+        XCTAssertEqual(PassportMotion.count(from: 9, to: 10, elapsed: -50), 9)
+        XCTAssertEqual(PassportMotion.count(from: 9, to: 10, elapsed: 500), 10)
+        XCTAssertEqual(PassportMotion.count(from: 12, to: 10, elapsed: 500), 10)
+        let shown = Set(stride(from: 0.0, through: 500, by: 1).map { PassportMotion.count(from: 0, to: 100, elapsed: $0) })
+        XCTAssertLessThanOrEqual(shown.count, 13, "the first value and twelve steps")
+        XCTAssertTrue(shown.isSuperset(of: [0, 100]))
+        XCTAssertEqual(Set(stride(from: 0.0, through: 500, by: 1).map { PassportMotion.count(from: 3, to: 5, elapsed: $0) }), [3, 4, 5])
+        // The cover's roll and a cross-fade, from their start.
+        XCTAssertEqual(PassportMotion.roll(0), 0)
+        XCTAssertEqual(PassportMotion.roll(280), 1)
+        XCTAssertEqual(PassportMotion.fade(100), 0.5)
+        XCTAssertEqual(PassportMotion.fade(200), 1)
+    }
+
+    func testANewCountryThatOpensARowGrowsThePageAndItsNeighboursGiveWay() {
+        typealias Nudge = PassportMotion.Landing.Nudge
+        // One opening the third row of two: the page grows first, and the stamp above it gives way at its impact.
+        let opening = PassportMotion.Landing(first: 4, count: 1, columns: 2)
+        XCTAssertEqual(opening.opener, 4)
+        XCTAssertEqual(opening.growth, 240)
+        XCTAssertEqual(opening.nudges, [Nudge(neighbour: 2, x: 0, y: -1.5, impact: 240 + 180 + 234)])
+        // One beside another in its row: no growing; the one before it gives way to the left, the one above it upwards.
+        let beside = PassportMotion.Landing(first: 3, count: 1, columns: 2)
+        XCTAssertNil(beside.opener)
+        XCTAssertEqual(beside.nudges, [Nudge(neighbour: 2, x: -1.5, y: 0, impact: 414), Nudge(neighbour: 1, x: 0, y: -1.5, impact: 414)])
+        // Two, the second opening a row: the page grows to it; the second's neighbour on the left is new, so only the one
+        // above it gives way, 120 ms after the first's.
+        let two = PassportMotion.Landing(first: 3, count: 2, columns: 2)
+        XCTAssertEqual(two.opener, 4)
+        XCTAssertEqual(two.nudges, [Nudge(neighbour: 2, x: -1.5, y: 0, impact: 654), Nudge(neighbour: 1, x: 0, y: -1.5, impact: 654),
+                                    Nudge(neighbour: 2, x: 0, y: -1.5, impact: 774)])
+        // Three in rows of three: only the first two drop and move their neighbours.
+        let three = PassportMotion.Landing(first: 6, count: 3, columns: 3)
+        XCTAssertEqual(three.opener, 6)
+        XCTAssertEqual(three.nudges, [Nudge(neighbour: 3, x: 0, y: -1.5, impact: 654), Nudge(neighbour: 4, x: 0, y: -1.5, impact: 774)])
+        // The very first countries open no row of their own, and have nobody to move.
+        let first = PassportMotion.Landing(first: 0, count: 2, columns: 2)
+        XCTAssertNil(first.opener)
+        XCTAssertEqual(first.growth, 0)
+        XCTAssertTrue(first.nudges.isEmpty)
+        // One to a row, at the largest text: each opens a row, and only the stamp above the first gives way.
+        let column = PassportMotion.Landing(first: 2, count: 2, columns: 1)
+        XCTAssertEqual(column.opener, 2)
+        XCTAssertEqual(column.nudges, [Nudge(neighbour: 1, x: 0, y: -1.5, impact: 654)])
+
+        // A stamp giving way jumps at the impact and is back 240 ms later; the later nudge takes over.
+        XCTAssertEqual(PassportMotion.Give(two.nudges, elapsed: 653).scale, 1)
+        let jump = PassportMotion.Give(two.nudges.filter { $0.neighbour == 2 }, elapsed: 654)
+        XCTAssertEqual([jump.x, jump.y, jump.scale], [-1.5, 0, 0.985])
+        let later = PassportMotion.Give(two.nudges.filter { $0.neighbour == 2 }, elapsed: 774)
+        XCTAssertEqual([later.x, later.y, later.scale], [0, -1.5, 0.985])
+        let back = PassportMotion.Give(two.nudges, elapsed: 774 + 240)
+        XCTAssertEqual([back.x, back.y, back.scale], [0, 0, 1])
+        // The page grows 180 ms after it shows, over 240 ms.
+        XCTAssertEqual(PassportMotion.grown(180), 0)
+        XCTAssertEqual(PassportMotion.grown(420), 1)
+        // Each drop's caption and New pill follow its own start: 314 ms and 434 ms into it.
+        XCTAssertEqual(PassportMotion.Drop(elapsed: 314).caption, 0)
+        XCTAssertGreaterThan(PassportMotion.Drop(elapsed: 330).caption, 0)
+        XCTAssertEqual(PassportMotion.Drop(elapsed: 434).pill, 0)
+        XCTAssertGreaterThan(PassportMotion.Drop(elapsed: 450).pill, 0)
+    }
+
     func testOneDeliveryNamesEveryStampItBroughtOnOneLine() throws {
         let news = PassportNews(defaults: try defaults())
         news.update(parcels: [], scope: "test", loaded: true)

@@ -6977,6 +6977,195 @@ extension ParcelLogicTests {
         keepPassportPicture(try XCTUnwrap(list.pngData()), named: "news-line-and-tab-dot")
     }
 
+    /// The passport shown again after deliveries that brought a new country: the cover's count rolls, the new country
+    /// makes room in a row of its own as the stamp above it gives way, and on the Numbers page the counts count and a row
+    /// cross-fades, while a screen reader hears only the new values. With Reduce Motion everything is simply there, as
+    /// the motion leaves it. Frames at known moments are kept with the results (every frame in `PASSPORT_PICTURES`).
+    @MainActor func testChangedNumbersMoveOnceAndANewCountryMakesRoom() async throws {
+        // SwiftUI builds what a screen reader reads only while accessibility is on.
+        let accessibility = try turnOnAccessibility()
+        defer { accessibility() }
+        let moving = try await showChangedPassport(reduceMotion: false)
+        let still = try await showChangedPassport(reduceMotion: true)
+        XCTAssertEqual(moving.countries, still.countries, "the Countries page ends as Reduce Motion shows it")
+        XCTAssertEqual(moving.numbers, still.numbers, "the Numbers page ends as Reduce Motion shows it")
+    }
+
+    /// Opens the changed passport and films each page as it shows; returns the last frame of each.
+    @MainActor private func showChangedPassport(reduceMotion: Bool) async throws -> (countries: Data, numbers: Data) {
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let suite = "passport-motion-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        // Thirteen deliveries through five countries, the fifth reached by the last of them.
+        let places = ["Wien, AT", "Tokyo, JP", "Paris, France", "Berlin, Germany"]
+        let parcels = (1...13).map { index -> Parcel in
+            let id = UUID(uuidString: String(format: "00000000-0000-0000-0000-%012d", index))!
+            let at = String(format: "2026-09-%02dT12:00:00Z", index)
+            let place = index == 13 ? "Roma, IT" : places[(index - 1) % places.count]
+            return PassportTests.parcel(id: id, label: "Order \(index)", carrier: index % 3 == 0 ? .ups : .dhl, events: [
+                TrackingEvent(id: UUID(), packageID: id, stage: .inTransit, description: "Sorted", location: place,
+                              occurredAt: at.replacingOccurrences(of: "T12", with: "T00")),
+                TrackingEvent(id: UUID(), packageID: id, stage: .delivered, description: "Delivered", location: place, occurredAt: at),
+            ])
+        }
+        let book = PassportBook(parcels: parcels)
+        XCTAssertEqual(book.countries.map(\.code), ["AT", "JP", "FR", "DE", "IT"])
+        // As if Italy came after the passport was last shown here: everything seen but Italy, and the numbers then (the
+        // counts made far behind, so that they count).
+        let seen = (book.countries.dropLast().map(\.seenKey) + book.stamps.filter(\.earned).map(\.seenKey) + [PassportNews.countriesOn]).sorted()
+        defaults.set(String(decoding: try JSONEncoder().encode(seen), as: UTF8.self), forKey: PassportNews.prefix + "test")
+        var before = book.coverNumbers.merging(book.pageNumbers) { $1 }
+        before["cover"] = .number(12)
+        before["delivered"] = .number(2)
+        before["countries"] = .number(4)
+        before["carriers"] = .text("1 dhl")
+        defaults.set(String(decoding: try JSONEncoder().encode(before), as: UTF8.self), forKey: PassportNews.numbersPrefix + "test")
+        let news = PassportNews(defaults: defaults)
+        news.update(parcels: parcels, scope: "test", loaded: true)
+        XCTAssertEqual(news.unseen.map(\.seen), ["country:IT"])
+
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        session.enterDemo()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        func open(_ news: PassportNews) -> (window: UIWindow, view: UIView) {
+            let host = UIHostingController(rootView: PassportView()
+                .environmentObject(session)
+                .environmentObject(store)
+                .environmentObject(localizer)
+                .environmentObject(FriendInvitationStore(defaults: defaults))
+                .environmentObject(FriendsActivityStore())
+                .environmentObject(ParcelLinkStore(defaults: defaults, configuration: demo))
+                .environmentObject(news)
+                .environment(\.locale, localizer.language.locale)
+                .environment(\._accessibilityReduceMotion, reduceMotion))
+            host.overrideUserInterfaceStyle = .light
+            let window = UIWindow(windowScene: scene)
+            let container = UIViewController()
+            window.rootViewController = container
+            container.addChild(host)
+            host.view.frame = CGRect(x: 0, y: 0, width: 402, height: 1000)
+            container.view.addSubview(host.view)
+            host.didMove(toParent: container)
+            window.isHidden = false
+            return (window, host.view)
+        }
+
+        // A first passport over numbers of its own, so that what is drawn for the first time in the run is not timed.
+        let warmSuite = "passport-motion-warm-\(UUID().uuidString)"
+        let warmDefaults = try XCTUnwrap(UserDefaults(suiteName: warmSuite))
+        defer { warmDefaults.removePersistentDomain(forName: warmSuite) }
+        let warmNews = PassportNews(defaults: warmDefaults)
+        warmNews.update(parcels: parcels, scope: "warm", loaded: true)
+        let warm = open(warmNews)
+        try await Task.sleep(for: .milliseconds(800))
+        warm.view.removeFromSuperview()
+        warm.window.isHidden = true
+
+        // The passport opens as it marks its news seen.
+        var opened: Date?
+        let opening = news.$unseen.dropFirst().sink { _ in if opened == nil { opened = Date() } }
+        defer { opening.cancel() }
+        let (window, view) = open(news)
+        defer { window.isHidden = true }
+        for _ in 0..<300 where opened == nil { try await Task.sleep(for: .milliseconds(10)) }
+
+        // The content below the bar, whose glass button shimmers on its own.
+        let top: CGFloat = 120
+        func frame() -> UIImage {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 2
+            return UIGraphicsImageRenderer(size: CGSize(width: 402, height: 1000 - top), format: format).image { _ in
+                view.drawHierarchy(in: CGRect(x: 0, y: -top, width: 402, height: 1000), afterScreenUpdates: true)
+            }
+        }
+        /// Frames from `start` until `end` ms, the last after it; those nearest `moments` are kept with the results.
+        func film(_ page: String, since start: Date, until end: Int, keeping moments: [Int]) async throws -> [(ms: Int, png: Data)] {
+            var frames: [(ms: Int, image: UIImage)] = []
+            while frames.last.map({ $0.ms < end }) ?? true {
+                if let last = frames.last, last.ms + 40 < end { try await Task.sleep(for: .milliseconds(40)) }
+                else if frames.last != nil { try await Task.sleep(for: .milliseconds(max(1, end - frames[frames.count - 1].ms))) }
+                frames.append((Int(Date().timeIntervalSince(start) * 1000), frame()))
+            }
+            let kept = Set(moments.compactMap { moment in frames.indices.min { abs(frames[$0].ms - moment) < abs(frames[$1].ms - moment) } } + [frames.count - 1])
+            let name = "passport-motion\(reduceMotion ? "-reduced" : "")-\(page)"
+            return try frames.enumerated().map { index, frame in
+                let png = try XCTUnwrap(frame.image.pngData())
+                keepPassportPicture(png, named: "\(name)-\(String(format: "%04d", frame.ms))ms", attached: kept.contains(index))
+                return (frame.ms, png)
+            }
+        }
+
+        // The Countries page: the count rolls from 180 ms to 460; the page grows from 180 ms to 420, Italy drops from
+        // 420 and lands at 654, as France above it gives way until 894.
+        let countries = try await film("countries", since: try XCTUnwrap(opened), until: 1500, keeping: reduceMotion ? [] : [300, 520, 700])
+        let countriesEnd = try XCTUnwrap(countries.last).png
+        XCTAssertEqual(countries.filter { $0.ms < 1100 }.contains { $0.png != countriesEnd }, !reduceMotion, "only Reduce Motion stands still")
+
+        // The Numbers page: after its turn, the counts count from 570 ms to 1070, the carriers' row cross-fades by 770.
+        var numbersLabel: NSObject?
+        for _ in 0..<100 where numbersLabel == nil {
+            numbersLabel = accessibilityElements(view).first { $0.accessibilityLabel == "Numbers" }
+            if numbersLabel == nil { try await Task.sleep(for: .milliseconds(30)) }
+        }
+        XCTAssertTrue(try XCTUnwrap(numbersLabel, "\(accessibilityLabels(view))").accessibilityActivate())
+        let chosen = Date()
+        let counting = try await film("numbers", since: chosen, until: 850, keeping: reduceMotion ? [] : [700])
+        // Mid-count, a screen reader hears where the numbers come to, and nothing they come from.
+        let heard = accessibilityLabels(view)
+        XCTAssertTrue(heard.contains("13 Delivered"), "\(heard)")
+        XCTAssertTrue(heard.contains("5 Countries"), "\(heard)")
+        XCTAssertFalse(heard.contains("2 Delivered") || heard.contains("4 Countries"), "\(heard)")
+        // The carriers' row, whose old words still lie under the new ones, is heard with the new ones alone.
+        let carriers = heard.filter { $0.contains("DHL") }
+        XCTAssertEqual(carriers.count, 1, "\(heard)")
+        XCTAssertEqual(carriers.first?.components(separatedBy: "DHL").count, 2, "\(heard)")
+        XCTAssertEqual(carriers.first.map { $0.contains("2 · most often DHL") }, true, "\(heard)")
+        let counted = try await film("numbers-after", since: chosen, until: 1500, keeping: [])
+        let numbersEnd = try XCTUnwrap(counted.last).png
+        XCTAssertEqual(counting.filter { $0.ms > 500 }.contains { $0.png != numbersEnd }, !reduceMotion, "only Reduce Motion stands still")
+        return (countriesEnd, numbersEnd)
+    }
+
+    /// Turns the app's accessibility on, as a screen reader does; the result turns it back as it was.
+    @MainActor private func turnOnAccessibility() throws -> () -> Void {
+        let library = try XCTUnwrap(dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW))
+        let get = unsafeBitCast(try XCTUnwrap(dlsym(library, "_AXSApplicationAccessibilityEnabled")), to: (@convention(c) () -> Bool).self)
+        let set = unsafeBitCast(try XCTUnwrap(dlsym(library, "_AXSApplicationAccessibilitySetEnabled")), to: (@convention(c) (Bool) -> Void).self)
+        let was = get()
+        set(true)
+        return { set(was) }
+    }
+
+    /// What a screen reader finds in `view`, in order.
+    @MainActor private func accessibilityElements(_ view: UIView) -> [NSObject] {
+        var found: [NSObject] = []
+        func visit(_ object: NSObject, depth: Int) {
+            guard depth < 80 else { return }
+            if object.isAccessibilityElement { found.append(object) }
+            if let elements = object.accessibilityElements as? [NSObject] {
+                elements.forEach { visit($0, depth: depth + 1) }
+            } else if object.accessibilityElementCount() > 0, object.accessibilityElementCount() != NSNotFound {
+                (0..<object.accessibilityElementCount()).compactMap { object.accessibilityElement(at: $0) as? NSObject }.forEach { visit($0, depth: depth + 1) }
+            } else if let view = object as? UIView {
+                view.subviews.forEach { visit($0, depth: depth + 1) }
+            }
+        }
+        visit(view, depth: 0)
+        return found
+    }
+
+    @MainActor private func accessibilityLabels(_ view: UIView) -> [String] {
+        accessibilityElements(view).compactMap(\.accessibilityLabel)
+    }
+
     /// Friends' new parts over the demo, as pictures kept with the results: the demo Mila's page, her stamps beside the
     /// demo's and her countries; the sharing form with its Countries switch; and the sample pair before a profile. A run
     /// that sets `PASSPORT_PICTURES` (`TEST_RUNNER_PASSPORT_PICTURES` for xcodebuild) gets them there as PNGs.
@@ -7065,11 +7254,13 @@ extension ParcelLogicTests {
         }
     }
 
-    private func keepPassportPicture(_ png: Data, named name: String) {
-        let attachment = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
+    private func keepPassportPicture(_ png: Data, named name: String, attached: Bool = true) {
+        if attached {
+            let attachment = XCTAttachment(data: png, uniformTypeIdentifier: "public.png")
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
         if let folder = ProcessInfo.processInfo.environment["PASSPORT_PICTURES"], !folder.isEmpty {
             XCTAssertNoThrow(try png.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(name).png")))
         }

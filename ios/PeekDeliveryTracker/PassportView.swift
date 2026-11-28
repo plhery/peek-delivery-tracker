@@ -18,6 +18,13 @@ struct PassportView: View {
     @State private var fresh: Set<String> = []
     /// When each fresh seal's press or country's landing began, and its place among those landing together.
     @State private var landings: [String: PassportLanding] = [:]
+    /// The countries landing together: when their page showed, the first's place in the grid and how many they are.
+    @State private var countryLanding: PassportCountryLanding?
+    /// How many countries stand in a row of the Countries page, as it last laid them out.
+    @State private var countryColumns = 2
+    /// The numbers that changed since this device last showed them, while they move: the cover's, the Numbers page's.
+    @State private var coverChange: PassportChange?
+    @State private var pageChange: PassportChange?
     @State private var moving = false
     @State private var impacts = 0
     @State private var visible = false
@@ -110,13 +117,42 @@ struct PassportView: View {
         .onAppear(perform: appear)
         // A stamp or a country earned while the passport is open lands there and then.
         .onChange(of: news.unseen.map(\.seen)) { if visible { takeFresh() } }
+        // The cover's count shows while the passport is open, the Numbers page's numbers while that page is chosen; a
+        // number that changed since this device last showed it moves once.
+        .onChange(of: coverShowing, initial: true) { _, values in
+            if let values { show(values, delay: PassportMotion.coverDelay, duration: PassportMotion.rollDuration, change: $coverChange) }
+        }
+        .onChange(of: pageShowing, initial: true) { _, values in
+            if let values { show(values, delay: PassportMotion.numbersDelay, duration: PassportMotion.countDuration, change: $pageChange) }
+        }
         // What was new stays new until the reader leaves the passport; the pages start afresh at the next opening.
         .onDisappear {
             visible = false
             fresh = []
             landings = [:]
+            countryLanding = nil
+            coverChange = nil
+            pageChange = nil
             moving = false
             shownPages = []
+        }
+    }
+
+    /// The cover's numbers while the passport is in view with its parcels loaded.
+    private var coverShowing: PassportShownNumbers? { visible && news.loaded ? news.book.coverNumbers : nil }
+    /// The Numbers page's while that page is chosen too.
+    private var pageShowing: PassportShownNumbers? { visible && news.loaded && page == Self.numbers ? news.book.pageNumbers : nil }
+
+    /// Notes `values` as shown. Those that changed since they were last shown move from `delay` ms on, for `duration`;
+    /// with Reduce Motion they are simply there.
+    private func show(_ values: PassportShownNumbers, delay: Double, duration: Double, change: Binding<PassportChange?>) {
+        let moved = news.show(values)
+        guard !moved.isEmpty, !reduceMotion else { return }
+        let next = PassportChange(from: moved, start: Date().addingTimeInterval(delay / 1000))
+        change.wrappedValue = next
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(Int(delay + duration) + 40))
+            if change.wrappedValue == next { change.wrappedValue = nil }
         }
     }
 
@@ -215,19 +251,21 @@ struct PassportView: View {
     }
 
     /// Presses the fresh seals and drops the fresh countries of `pages`, once each, starting `delay` ms from now, with
-    /// one light impact as the first lands.
+    /// one light impact as the first lands. Countries that open a row wait for their page to grow to it.
     private func land(pages: Set<Int>, after delay: Double) {
         guard !reduceMotion, !picture, visible else { return }
         let start = Date().addingTimeInterval(delay / 1000)
-        var impact = Double.infinity
+        var pressImpact = Double.infinity
+        var dropImpact = Double.infinity
         var end = 0.0
+        var countries: PassportCountryLanding?
         if pages.contains(Self.stamps) {
             let keys = news.book.stamps.map(\.seenKey).filter { fresh.contains($0) && landings[$0] == nil }
             for (index, key) in keys.enumerated() {
                 landings[key] = PassportLanding(start: start, delay: PassportMotion.pressDelay(index), index: index, end: PassportMotion.pressEnd)
             }
             if !keys.isEmpty {
-                impact = min(impact, PassportMotion.pressDelay(0) + PassportMotion.impact)
+                pressImpact = PassportMotion.pressDelay(0) + PassportMotion.impact
                 end = max(end, PassportMotion.pressDelay(keys.count - 1) + PassportMotion.pressEnd)
             }
         }
@@ -236,18 +274,26 @@ struct PassportView: View {
             for (index, key) in keys.enumerated() {
                 landings[key] = PassportLanding(start: start, delay: PassportMotion.dropDelay(index), index: index, end: PassportMotion.dropEnd)
             }
-            if !keys.isEmpty {
-                impact = min(impact, PassportMotion.dropDelay(0) + PassportMotion.dropImpact)
+            if let first = keys.first, let place = news.book.countries.firstIndex(where: { $0.seenKey == first }) {
+                countries = PassportCountryLanding(start: start, first: place, count: keys.count)
+                countryLanding = countries
+                dropImpact = PassportMotion.dropDelay(0) + PassportMotion.dropImpact
                 end = max(end, PassportMotion.dropDelay(keys.count - 1) + PassportMotion.dropEnd)
             }
         }
-        guard impact.isFinite else { return }
+        let earliest = min(pressImpact, dropImpact)
+        guard earliest.isFinite else { return }
         moving = true
         Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(Int(delay + impact)))
+            try? await Task.sleep(for: .milliseconds(Int(delay + earliest)))
+            // Whether the page grows is known once it has laid its countries out, as it has by now.
+            let growth = countries.map { PassportMotion.Landing(first: $0.first, count: $0.count, columns: countryColumns).growth } ?? 0
+            let impact = min(pressImpact, dropImpact + growth)
+            if impact > earliest { try? await Task.sleep(for: .milliseconds(Int(impact - earliest))) }
             impacts += 1
-            try? await Task.sleep(for: .milliseconds(Int(end - impact) + 40))
-            if landings.values.allSatisfy({ $0.ended(at: Date()) }) { moving = false }
+            try? await Task.sleep(for: .milliseconds(Int(end + growth - impact) + 40))
+            let now = Date().addingTimeInterval(-growth / 1000)
+            if landings.values.allSatisfy({ $0.ended(at: now) }) { moving = false }
         }
     }
 
@@ -258,10 +304,9 @@ struct PassportView: View {
             Button { toggle(.cover) } label: {
                 HStack(spacing: 20) {
                     VStack(alignment: .leading, spacing: 9) {
-                        Text(stats.deliveredCount, format: .number)
-                            .font(.system(size: totalSize, weight: .semibold))
+                        coverCount(stats.deliveredCount)
+                            .font(.system(size: totalSize, weight: .semibold).monospacedDigit())
                             .tracking(-2)
-                            .contentTransition(.numericText())
                         Text(copy.delivered(stats.deliveredCount))
                             .font(.subheadline)
                             .foregroundStyle(Brand.onAccent.opacity(0.7))
@@ -290,6 +335,27 @@ struct PassportView: View {
         .background(Brand.accent, in: RoundedRectangle(cornerRadius: 20))
     }
 
+    /// The cover's count: when it changed since it was last shown, one roll, the old value going up and out as the new
+    /// one comes in from below.
+    @ViewBuilder private func coverCount(_ value: Int) -> some View {
+        if let change = coverChange, let from = change.from["cover"]?.number.map({ Int($0) }), from != value, !reduceMotion {
+            TimelineView(.animation) { context in
+                let roll = PassportMotion.roll(change.elapsed(at: context.date))
+                ZStack(alignment: .leading) {
+                    Text(from, format: .number)
+                        .offset(y: -10 * roll)
+                        .opacity(1 - roll)
+                        .accessibilityHidden(true)
+                    Text(value, format: .number)
+                        .offset(y: 10 * (1 - roll))
+                        .opacity(roll)
+                }
+            }
+        } else {
+            Text(value, format: .number)
+        }
+    }
+
     // MARK: - Countries
 
     private func countriesPage(_ book: PassportBook, wide: Bool) -> some View {
@@ -314,16 +380,35 @@ struct PassportView: View {
             } else {
                 // Two to a row on a phone, three on a wider page; one at the largest text sizes on a phone.
                 let columns = dynamicTypeSize.isAccessibilitySize ? (wide ? 2 : 1) : (wide ? 3 : 2)
-                PassportGrid(items: book.countries, columns: columns, spacing: 12, rowSpacing: 22) { countryCell($0) }
+                let landing = countryLanding.map { PassportMotion.Landing(first: $0.first, count: $0.count, columns: columns) }
+                let nudges = Dictionary(grouping: landing?.nudges ?? []) { book.countries.indices.contains($0.neighbour) ? book.countries[$0.neighbour].seenKey : "" }
+                let growing = moving && landing?.opener != nil
+                // New countries landing in a row of their own: the page grows to it first, from the rows above it, laid
+                // out alone and never drawn.
+                TimelineView(.animation(minimumInterval: nil, paused: !growing)) { context in
+                    PassportGrowth(grown: growing ? PassportMotion.grown(countryLanding?.elapsed(at: context.date) ?? .infinity) : 1) {
+                        if growing, let opener = landing?.opener {
+                            PassportGrid(items: Array(book.countries.prefix(opener)), columns: columns, spacing: 12, rowSpacing: 22) {
+                                countryArt($0, fresh: false, drop: PassportMotion.Drop(elapsed: nil))
+                            }
+                            .hidden()
+                            .accessibilityHidden(true)
+                        }
+                        PassportGrid(items: book.countries, columns: columns, spacing: 12, rowSpacing: 22) {
+                            countryCell($0, growth: landing?.growth ?? 0, nudges: nudges[$0.seenKey] ?? [])
+                        }
+                    }
+                }
+                .onChange(of: columns, initial: true) { _, columns in countryColumns = columns }
             }
         }
     }
 
-    private func countryCell(_ country: PassportBook.CountryStamp) -> some View {
+    private func countryCell(_ country: PassportBook.CountryStamp, growth: Double, nudges: [PassportMotion.Landing.Nudge]) -> some View {
         let id = PassportSelection.country(country.code)
         let isFresh = fresh.contains(country.seenKey)
         return Button { toggle(id) } label: {
-            landingInk(country, fresh: isFresh)
+            landingInk(country, fresh: isFresh, growth: growth, nudges: nudges)
                 .contentShape(Rectangle())
         }
         .buttonStyle(PassportPressStyle())
@@ -336,24 +421,32 @@ struct PassportView: View {
         }
     }
 
-    /// A country's ink, dropping in while it is new and its page has just shown.
-    @ViewBuilder private func landingInk(_ country: PassportBook.CountryStamp, fresh: Bool) -> some View {
+    /// A country's ink, dropping in while it is new and its page has just shown, `growth` ms later when the page grows
+    /// first; or giving way as a new one lands beside it or under it.
+    @ViewBuilder private func landingInk(_ country: PassportBook.CountryStamp, fresh: Bool, growth: Double,
+                                         nudges: [PassportMotion.Landing.Nudge]) -> some View {
         if fresh, moving, let landing = landings[country.seenKey] {
             TimelineView(.animation) { context in
-                let elapsed = landing.elapsed(at: context.date)
+                let elapsed = landing.elapsed(at: context.date) - growth
                 countryArt(country, fresh: true, drop: PassportMotion.Drop(elapsed: elapsed < landing.end ? elapsed : nil, drops: landing.index < 2))
+            }
+        } else if moving, !nudges.isEmpty, let landing = countryLanding {
+            TimelineView(.animation) { context in
+                countryArt(country, fresh: fresh, drop: PassportMotion.Drop(elapsed: nil),
+                           give: PassportMotion.Give(nudges, elapsed: landing.elapsed(at: context.date)))
             }
         } else {
             countryArt(country, fresh: fresh, drop: PassportMotion.Drop(elapsed: nil))
         }
     }
 
-    private func countryArt(_ country: PassportBook.CountryStamp, fresh: Bool, drop: PassportMotion.Drop) -> some View {
+    private func countryArt(_ country: PassportBook.CountryStamp, fresh: Bool, drop: PassportMotion.Drop,
+                            give: PassportMotion.Give = .rest) -> some View {
         VStack(spacing: 3) {
             CountryInk(code: country.code, number: country.number,
                        day: PassportDates.inkDay(country.firstAt, language: localizer.language), outline: drop.outline, turn: drop.turn)
-                .scaleEffect(drop.scale)
-                .offset(y: drop.lift)
+                .scaleEffect(drop.scale * give.scale)
+                .offset(x: give.x, y: drop.lift + give.y)
                 .opacity(drop.opacity)
                 .padding(.bottom, 6)
             VStack(spacing: 3) {
@@ -473,8 +566,8 @@ struct PassportView: View {
     private func numbersPage(_ book: PassportBook) -> some View {
         let stats = book.stats
         let times = stats.averageDeliveryDuration.flatMap { average in stats.fastestDelivery.map { (average, $0) } }
-        let delivered = count(stats.deliveredCount, copy.delivered(stats.deliveredCount))
-        let countries = count(book.countries.count, localizer.text("passport.countriesLabel", ["count": book.countries.count]))
+        let delivered = count(stats.deliveredCount, copy.delivered(stats.deliveredCount), shown: "delivered")
+        let countries = count(book.countries.count, localizer.text("passport.countriesLabel", ["count": book.countries.count]), shown: "countries")
         return VStack(alignment: .leading, spacing: 0) {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 20) {
@@ -506,9 +599,12 @@ struct PassportView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 16)
             }
-            let rows = [(localizer.text("passport.busiestMonth"), stampCopy.busiestMonth(book.numbers)),
-                        (localizer.text("passport.carriersUsed"), stampCopy.carriers(book.numbers))]
-                .compactMap { title, value in value.map { (title: title, value: $0) } }
+            // Each row with the words it showed last time, while they cross-fade.
+            let rows = [(localizer.text("passport.busiestMonth"), stampCopy.busiestMonth(book.numbers),
+                         pageChange?.from["month"]?.text.flatMap(stampCopy.busiestMonth(shown:))),
+                        (localizer.text("passport.carriersUsed"), stampCopy.carriers(book.numbers),
+                         pageChange?.from["carriers"]?.text.flatMap(stampCopy.carriers(shown:)))]
+                .compactMap { title, value, from in value.map { (title: title, value: $0, from: from) } }
             if !rows.isEmpty {
                 VStack(spacing: 0) {
                     Divider()
@@ -517,11 +613,11 @@ struct PassportView: View {
                             HStack(spacing: 12) {
                                 Text(row.title).foregroundStyle(Brand.ink)
                                 Spacer(minLength: 8)
-                                Text(row.value).foregroundStyle(Brand.secondaryText).monospacedDigit()
+                                fading(row.value, from: row.from, alignment: .trailing).foregroundStyle(Brand.secondaryText).monospacedDigit()
                             }
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(row.title).foregroundStyle(Brand.ink)
-                                Text(row.value).foregroundStyle(Brand.secondaryText).monospacedDigit()
+                                fading(row.value, from: row.from).foregroundStyle(Brand.secondaryText).monospacedDigit()
                             }
                             .padding(.vertical, 10)
                         }
@@ -539,10 +635,10 @@ struct PassportView: View {
         }
     }
 
-    /// A count on the Numbers page: the number, then what it counts.
-    private func count(_ value: Int, _ title: String) -> some View {
+    /// A count on the Numbers page: the number, then what it counts. A screen reader hears the number it comes to.
+    private func count(_ value: Int, _ title: String, shown key: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(value, format: .number)
+            counting(value, from: pageChange?.from[key]?.number.map { Int($0) })
                 .font(.system(size: numberSize, weight: .medium).monospacedDigit())
                 .tracking(-0.5)
             Text(title)
@@ -556,19 +652,49 @@ struct PassportView: View {
         .accessibilityLabel("\(value) \(title)")
     }
 
+    /// A number that changed since it was last shown counts from that value to its own, then stands.
+    @ViewBuilder private func counting(_ value: Int, from: Int?) -> some View {
+        if let change = pageChange, let from, from != value, !reduceMotion {
+            TimelineView(.animation) { context in
+                Text(PassportMotion.count(from: from, to: value, elapsed: change.elapsed(at: context.date)), format: .number)
+            }
+        } else {
+            Text(value, format: .number)
+        }
+    }
+
+    /// Words that replaced `from` since they were last shown cross-fade from them, then stand.
+    @ViewBuilder private func fading(_ text: String, from: String?, alignment: Alignment = .leading) -> some View {
+        if let change = pageChange, let from, from != text, !reduceMotion {
+            TimelineView(.animation) { context in
+                let shown = PassportMotion.fade(change.elapsed(at: context.date))
+                ZStack(alignment: alignment) {
+                    Text(from)
+                        .opacity(1 - shown)
+                        .accessibilityHidden(true)
+                    Text(text)
+                        .opacity(shown)
+                }
+            }
+        } else {
+            Text(text)
+        }
+    }
+
     private func averageCard(_ stats: PassportStatistics, _ average: TimeInterval) -> some View {
-        timeCard(id: .average, title: copy.average, duration: average,
+        timeCard(id: .average, title: copy.average, duration: average, shown: "average",
                  explanation: "\(copy.timedJourneys(stats.durationSampleCount)). \(copy.timingExplanation)")
     }
 
     private func fastestCard(_ stats: PassportStatistics, _ fastest: PassportStatistics.DeliveryRecord) -> some View {
-        timeCard(id: .personalBest, title: copy.personalBest, duration: fastest.duration, explanation: fastestExplanation(stats))
+        timeCard(id: .personalBest, title: copy.personalBest, duration: fastest.duration, shown: "best", explanation: fastestExplanation(stats))
     }
 
-    private func timeCard(id: PassportSelection, title: String, duration: TimeInterval, explanation: String) -> some View {
+    private func timeCard(id: PassportSelection, title: String, duration: TimeInterval, shown key: String, explanation: String) -> some View {
         Button { toggle(id) } label: {
             VStack(alignment: .leading, spacing: 4) {
-                Text(formattedDuration(duration))
+                // A time never counts: a changed one cross-fades.
+                fading(formattedDuration(duration), from: pageChange?.from[key]?.number.map { formattedDuration($0) })
                     .font(.system(size: numberSize, weight: .medium).monospacedDigit())
                     .tracking(-0.5)
                     .minimumScaleFactor(0.75)
@@ -667,6 +793,46 @@ private struct PassportLanding {
     /// Milliseconds since its own start, below 0 while it waits.
     func elapsed(at date: Date) -> Double { date.timeIntervalSince(start) * 1000 - delay }
     func ended(at date: Date) -> Bool { elapsed(at: date) > end }
+}
+
+/// The countries landing together: when their page showed, the first's place in the grid and how many they are.
+private struct PassportCountryLanding {
+    let start: Date
+    let first: Int
+    let count: Int
+
+    /// Milliseconds since their page showed.
+    func elapsed(at date: Date) -> Double { date.timeIntervalSince(start) * 1000 }
+}
+
+/// Numbers that changed since they were last shown, each with the value it had then, and when they start to move.
+private struct PassportChange: Equatable {
+    let from: PassportShownNumbers
+    let start: Date
+
+    /// Milliseconds since they started to move, below 0 while they wait.
+    func elapsed(at date: Date) -> Double { date.timeIntervalSince(start) * 1000 }
+}
+
+/// A grid growing to a new row: it stands `grown` (0 to 1) of the way from the height of its first view, the rows above
+/// the new one, to the height of its last, the whole grid, which reaches past it until then.
+private struct PassportGrowth: Layout {
+    var grown: Double
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let grid = subviews.last else { return .zero }
+        let width = ProposedViewSize(width: proposal.width, height: nil)
+        let size = grid.sizeThatFits(width)
+        guard subviews.count > 1, grown < 1 else { return size }
+        let before = subviews[0].sizeThatFits(width).height
+        return CGSize(width: size.width, height: before + (size.height - before) * max(0, grown))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews {
+            subview.place(at: bounds.origin, anchor: .topLeading, proposal: ProposedViewSize(width: proposal.width, height: nil))
+        }
+    }
 }
 
 /// Items in rows of `columns` equal cells, the last row's empty cells left blank.

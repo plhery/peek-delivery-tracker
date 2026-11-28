@@ -3,7 +3,8 @@ import SwiftUI
 /// What the passport has that this device has not shown yet: the stamps and countries earned since the reader last
 /// opened it. The seen ones are kept on this device, one list per account, one for a guest and one for the demo; the
 /// first time a passport is read here, everything it already holds counts as seen, so only what arrives after that is
-/// new. The web's `usePassportNews`.
+/// new. The web's `usePassportNews`. Beside the list it keeps the numbers as this device last showed them, so one that
+/// changed since moves once.
 @MainActor
 final class PassportNews: ObservableObject {
     /// A country or an earned stamp, by the key the seen list keeps it by.
@@ -24,15 +25,18 @@ final class PassportNews: ObservableObject {
     }
 
     static let prefix = "peek-passport-seen:"
+    /// The numbers as this device last showed them, beside the seen list and with the same scopes.
+    static let numbersPrefix = "peek-passport-numbers:"
     /// In a list once countries count as news. A list kept before then takes every country it can see now as seen.
     static let countriesOn = "countries:on"
 
     @Published private(set) var book = PassportBook(parcels: [])
     /// Earned and not shown yet: the countries, then the stamps, in the passport's order.
     @Published private(set) var unseen: [Item] = []
+    /// Whose passport is known and its parcels have loaded: only then is anything noted as seen or shown.
+    @Published private(set) var loaded = false
     private var seen: Set<String>?
     private var scope: String?
-    private var loaded = false
     private var parcels: [Parcel]?
     private let defaults: UserDefaults
     private let timeZone: () -> TimeZone
@@ -70,7 +74,7 @@ final class PassportNews: ObservableObject {
             self.scope = scope
             seen = scope.flatMap(read)
         }
-        self.loaded = loaded && scope != nil
+        if self.loaded != (loaded && scope != nil) { self.loaded = loaded && scope != nil }
         if self.loaded, let seen, !seen.contains(Self.countriesOn) {
             // A list kept before countries counted takes the countries the passport holds now as seen.
             write(seen.union(book.countries.map(\.seenKey)).union([Self.countriesOn]))
@@ -88,6 +92,26 @@ final class PassportNews: ObservableObject {
     }
 
     func noteLineOpened(_ key: String) { openedLines.insert(key) }
+
+    /// Notes `values` as shown now, beside the seen list; returns those that changed since this device last showed
+    /// them, each with the value it had then. A value shown for the first time, or unchanged, is not among them, so it
+    /// moves once at most. Nothing is noted while nobody is known or the list has not loaded. The web's
+    /// `useChangedNumbers`.
+    func show(_ values: PassportShownNumbers) -> PassportShownNumbers {
+        guard loaded, let scope else { return [:] }
+        let key = Self.numbersPrefix + scope
+        let before = defaults.string(forKey: key).flatMap { $0.data(using: .utf8) }
+            .flatMap { try? JSONDecoder().decode(PassportShownNumbers.self, from: $0) } ?? [:]
+        let after = before.merging(values) { $1 }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        if after != before, let data = try? encoder.encode(after), let text = String(data: data, encoding: .utf8) {
+            defaults.set(text, forKey: key)
+        }
+        return values.reduce(into: [:]) { moved, entry in
+            if let old = before[entry.key], old != entry.value { moved[entry.key] = old }
+        }
+    }
 
     /// Every country, then the earned stamps.
     private var earned: [Item] { book.countries.map(Item.init(country:)) + book.stamps.filter(\.earned).map(Item.init(stamp:)) }
@@ -111,6 +135,50 @@ final class PassportNews: ObservableObject {
         let before = seen.map { !$0.contains(Self.countriesOn) } ?? false
         let next = seen.map { seen in earned.filter { !seen.contains($0.seen) && !(before && $0.country != nil) } } ?? []
         if next != unseen { unseen = next }
+    }
+}
+
+/// The passport's numbers as shown, by name: a count or a time, or the words a row is made of ("2026-11 15", "3 dhl"),
+/// empty while there is none.
+typealias PassportShownNumbers = [String: PassportShownNumber]
+
+enum PassportShownNumber: Hashable, Codable {
+    case number(Double)
+    case text(String)
+
+    var number: Double? { if case .number(let number) = self { number } else { nil } }
+    /// The words, nil when empty.
+    var text: String? { if case .text(let text) = self, !text.isEmpty { text } else { nil } }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let number = try? container.decode(Double.self) { self = .number(number) } else { self = .text(try container.decode(String.self)) }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case .number(let number): try container.encode(number)
+        case .text(let text): try container.encode(text)
+        }
+    }
+}
+
+extension PassportBook {
+    /// What the cover shows: the deliveries' count.
+    var coverNumbers: PassportShownNumbers { ["cover": .number(Double(stats.deliveredCount))] }
+
+    /// What the Numbers page shows: the two counts, the two times, the busiest month ("2026-11 15") and the carriers
+    /// ("3 dhl").
+    var pageNumbers: PassportShownNumbers {
+        [
+            "delivered": .number(Double(stats.deliveredCount)),
+            "countries": .number(Double(countries.count)),
+            "average": stats.averageDeliveryDuration.map(PassportShownNumber.number) ?? .text(""),
+            "best": stats.fastestDelivery.map { .number($0.duration) } ?? .text(""),
+            "month": .text(numbers.busiestMonth.map { "\($0.month) \($0.count)" } ?? ""),
+            "carriers": .text(numbers.topCarrier.map { "\(numbers.carrierCount) \($0.carrier.rawValue)" } ?? ""),
+        ]
     }
 }
 
@@ -232,16 +300,35 @@ struct PassportStampCopy {
 
     /// "November 2026 · 15 parcels", or nil before any month has two parcels.
     func busiestMonth(_ numbers: PassportNumbers) -> String? {
-        numbers.busiestMonth.flatMap { busiest in
-            PassportDates.month(busiest.month, language: localizer.language).map { "\($0) · \(parcels(busiest.count))" }
-        }
+        numbers.busiestMonth.flatMap { busiestMonth($0.month, count: $0.count) }
     }
 
     /// "11 · most often DHL", or the one carrier's name; nil before any real carrier.
     func carriers(_ numbers: PassportNumbers) -> String? {
-        guard let top = numbers.topCarrier else { return nil }
-        let name = CarrierCatalog.shared.info(for: top.carrier, language: localizer.language).displayName
-        return numbers.carrierCount > 1 ? localizer.text("passport.carriersTop", ["count": numbers.carrierCount, "carrier": name]) : name
+        numbers.topCarrier.map { carriers(numbers.carrierCount, top: $0.carrier) }
+    }
+
+    /// The busiest month's row as it was shown, from the words noted then ("2026-11 15").
+    func busiestMonth(shown words: String) -> String? {
+        let parts = words.split(separator: " ", maxSplits: 1)
+        guard parts.count == 2, let count = Int(parts[1]) else { return nil }
+        return busiestMonth(String(parts[0]), count: count)
+    }
+
+    /// The carriers' row as it was shown, from the words noted then ("3 dhl").
+    func carriers(shown words: String) -> String? {
+        let parts = words.split(separator: " ", maxSplits: 1)
+        guard parts.count == 2, let count = Int(parts[0]) else { return nil }
+        return carriers(count, top: CarrierID(rawValue: String(parts[1])))
+    }
+
+    private func busiestMonth(_ month: String, count: Int) -> String? {
+        PassportDates.month(month, language: localizer.language).map { "\($0) · \(parcels(count))" }
+    }
+
+    private func carriers(_ count: Int, top: CarrierID) -> String {
+        let name = CarrierCatalog.shared.info(for: top, language: localizer.language).displayName
+        return count > 1 ? localizer.text("passport.carriersTop", ["count": count, "carrier": name]) : name
     }
 }
 

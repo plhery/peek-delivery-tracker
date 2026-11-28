@@ -172,7 +172,8 @@ extension PassportMotion {
     /// and any after it together.
     static func riseDelay(_ index: Int) -> Double { 160 + Double(min(index, 12)) * 45 }
 
-    /// New countries land 120 ms apart once their page has settled; the first two drop, any after them fade in.
+    /// New countries land 120 ms apart once their page has settled, and grown to a row they open (`Landing.growth`);
+    /// the first two drop, any after them fade in.
     static func dropDelay(_ index: Int) -> Double { 180 + Double(index) * 120 }
     /// The ink's impact, with its light haptic.
     static let dropImpact: Double = 234
@@ -221,6 +222,98 @@ extension PassportMotion {
             pill = PassportMotion.settle(min(1, max(0, (t - impact - 200) / 200)))
         }
     }
+}
+
+extension PassportMotion {
+    /// The page grows to a row a new country opens in this long, `move`, 180 ms after it shows; the countries drop after.
+    static let growDuration: Double = 240
+
+    /// How far the page has grown, 0 to 1, `elapsed` ms after it showed.
+    static func grown(_ elapsed: Double) -> Double { move(min(1, max(0, (elapsed - 180) / growDuration))) }
+
+    /// Countries landing together (FABLE.md 2.5): `count` of them from the `first`'s place in a grid of `columns`. When
+    /// one of them opens a row, and they do not start the passport, the page grows to it first and every drop waits for
+    /// it. As each of the first two lands, the stamp beside it (before it in its row) gives way to the left and the one
+    /// above it upwards, unless they are new themselves.
+    struct Landing: Equatable {
+        /// A stamp giving way, by its place in the grid: 1.5 points along `x` and `y`, at the impact of the drop beside
+        /// or under it, in ms from the landing's start.
+        struct Nudge: Equatable {
+            let neighbour: Int
+            let x: Double
+            let y: Double
+            let impact: Double
+        }
+
+        /// The first landing that opens a row: the page grows from the rows above it. Nil when it does not grow.
+        let opener: Int?
+        let nudges: [Nudge]
+        /// How much later every drop starts, for the page to grow first.
+        var growth: Double { opener == nil ? 0 : PassportMotion.growDuration }
+
+        init(first: Int, count: Int, columns: Int) {
+            let columns = max(1, columns)
+            opener = first > 0 ? (first..<first + max(0, count)).first { $0 % columns == 0 } : nil
+            let growth = opener == nil ? 0 : PassportMotion.growDuration
+            var nudges: [Nudge] = []
+            for drop in 0..<min(2, max(0, count)) {
+                let index = first + drop
+                let impact = growth + PassportMotion.dropDelay(drop) + PassportMotion.dropImpact
+                if index % columns != 0, index - 1 < first { nudges.append(Nudge(neighbour: index - 1, x: -1.5, y: 0, impact: impact)) }
+                if index - columns >= 0, index - columns < first { nudges.append(Nudge(neighbour: index - columns, x: 0, y: -1.5, impact: impact)) }
+            }
+            self.nudges = nudges
+        }
+    }
+
+    /// A stamp giving way at `elapsed` ms since the landing began: at the impact it jumps 1.5 points away and to .985,
+    /// and eases back over 240 ms on the settle curve. A later nudge takes over from an earlier one.
+    struct Give {
+        let x: Double
+        let y: Double
+        let scale: Double
+
+        static let rest = Give(x: 0, y: 0, scale: 1)
+
+        private init(x: Double, y: Double, scale: Double) {
+            (self.x, self.y, self.scale) = (x, y, scale)
+        }
+
+        init(_ nudges: [Landing.Nudge], elapsed: Double) {
+            guard let nudge = nudges.last(where: { elapsed >= $0.impact && elapsed < $0.impact + 240 }) else {
+                self = .rest
+                return
+            }
+            let back = PassportMotion.settle((elapsed - nudge.impact) / 240)
+            self.init(x: nudge.x * (1 - back), y: nudge.y * (1 - back), scale: 0.985 + 0.015 * back)
+        }
+    }
+}
+
+extension PassportMotion {
+    /// A changed number on the cover rolls 180 ms after the passport opens; on the Numbers page they move 150 ms after
+    /// its turn (420 ms) has ended (FABLE.md 2.4).
+    static let coverDelay: Double = 180
+    static let numbersDelay: Double = 570
+    static let rollDuration: Double = 280
+    static let countDuration: Double = 500
+    static let fadeDuration: Double = 200
+
+    /// The cover's roll at `elapsed` ms, 0 to 1: the old value goes up 10 points and fades as the new one comes from 10
+    /// points below, both on the settle curve.
+    static func roll(_ elapsed: Double) -> Double { settle(min(1, max(0, elapsed / rollDuration))) }
+
+    /// A count from the value last shown to the new one at `elapsed` ms: whole numbers on the settle curve, in twelve
+    /// steps at most.
+    static func count(from: Int, to: Int, elapsed: Double) -> Int {
+        let steps = min(12, abs(to - from))
+        guard steps > 0 else { return to }
+        let step = (settle(min(1, max(0, elapsed / countDuration))) * Double(steps)).rounded()
+        return from + Int((Double(to - from) * step / Double(steps)).rounded())
+    }
+
+    /// A cross-fade at `elapsed` ms, linear: how much of the new words shows.
+    static func fade(_ elapsed: Double) -> Double { min(1, max(0, elapsed / fadeDuration)) }
 }
 
 /// A cell rising into place as its page opens (the web's `passport-rise`): from 8 points lower and clear, over 320 ms on

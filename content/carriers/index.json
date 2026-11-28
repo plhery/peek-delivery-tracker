@@ -324,5 +324,10 @@
   { "id": "smsa-express", "catalog": "smsa-express", "name": "SMSA Express", "languages": ["en"] },
   { "id": "trans-o-flex", "catalog": "trans-o-flex", "name": "trans-o-flex", "languages": ["en", "de"] },
   { "id": "direct-freight-express", "catalog": "direct-freight-express", "name": "Direct Freight Express", "languages": ["en"] },
-  { "id": "mandae", "catalog": "mandae", "name": "Mandaê", "languages": ["en", "pt-br"] }
+  { "id": "mandae", "catalog": "mandae", "name": "Mandaê", "languages": ["en", "pt-br"] },
+  { "id": "ubi-smart-parcel", "catalog": "ubi-smart-parcel", "name": "UBI Smart Parcel", "languages": ["en", "zh"] },
+  { "id": "precision-deliveries", "catalog": "precision-deliveries", "name": "Precision Deliveries", "languages": ["en"] },
+  { "id": "bh-posta", "catalog": "bh-posta", "name": "BH Pošta", "languages": ["en"] },
+  { "id": "jetpak", "catalog": "jetpak", "name": "Jetpak", "languages": ["en", "sv"] },
+  { "id": "atual-cargas", "catalog": "atual-cargas", "name": "Atual Cargas", "languages": ["en", "pt-br"] }
 ]

@@ -2616,6 +2616,46 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Mandaê tracking (Rastreaê): codes, statuses and help",
       "name": "Mandaê",
       "color": "#0050c3"
+    },
+    {
+      "id": "ubi-smart-parcel",
+      "catalog": "ubi-smart-parcel",
+      "slug": "ubi-smart-parcel-tracking",
+      "title": "UBI Smart Parcel tracking: AU numbers, statuses and help",
+      "name": "UBI Smart Parcel",
+      "color": "#053c80"
+    },
+    {
+      "id": "precision-deliveries",
+      "catalog": "precision-deliveries",
+      "slug": "precision-deliveries-tracking",
+      "title": "Precision Deliveries tracking: ASL numbers, statuses, help",
+      "name": "Precision Deliveries",
+      "color": "#0000fe"
+    },
+    {
+      "id": "bh-posta",
+      "catalog": "bh-posta",
+      "slug": "bh-posta-tracking",
+      "title": "BH Pošta tracking: Bosnia S10 numbers, statuses and help",
+      "name": "BH Pošta",
+      "color": "#034ea2"
+    },
+    {
+      "id": "jetpak",
+      "catalog": "jetpak",
+      "slug": "jetpak-tracking",
+      "title": "Jetpak tracking: AWB numbers, delivery, claims and contact",
+      "name": "Jetpak",
+      "color": "#d60e1f"
+    },
+    {
+      "id": "atual-cargas",
+      "catalog": "atual-cargas",
+      "slug": "atual-cargas-tracking",
+      "title": "Atual Cargas tracking: Brazil freight, redelivery & help",
+      "name": "Atual Cargas",
+      "color": "#0d3b70"
     }
   ],
   "de": [
@@ -17268,6 +17308,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreio Mandaê (Rastreaê): código, status e ajuda",
       "name": "Mandaê",
       "color": "#0050c3"
+    },
+    {
+      "id": "atual-cargas",
+      "catalog": "atual-cargas",
+      "slug": "rastreio-atual-cargas",
+      "title": "Rastreio Atual Cargas: encomendas, nova entrega e contato",
+      "name": "Atual Cargas",
+      "color": "#0d3b70"
     }
   ],
   "pl": [
@@ -22594,6 +22642,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SFC Service（三态速递）单号查询：SFC单号、状态与联系",
       "name": "SFC Service",
       "color": "#ff8100"
+    },
+    {
+      "id": "ubi-smart-parcel",
+      "catalog": "ubi-smart-parcel",
+      "slug": "ubi-litong-zhineng-baoguo-wuliu-chaxun",
+      "title": "UBI Smart Parcel（利通智能包裹）单号查询：AU单号、状态与联系",
+      "name": "UBI Smart Parcel",
+      "color": "#053c80"
     }
   ],
   "nl": [
@@ -23118,6 +23174,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Airmee spårning: AM-nummer, paketskåp, tider och hjälp",
       "name": "Airmee",
       "color": "#000000"
+    },
+    {
+      "id": "jetpak",
+      "catalog": "jetpak",
+      "slug": "jetpak-sparning",
+      "title": "Jetpak spårning: AWB-nummer, leverans, reklamation & hjälp",
+      "name": "Jetpak",
+      "color": "#d60e1f"
     }
   ],
   "da": [

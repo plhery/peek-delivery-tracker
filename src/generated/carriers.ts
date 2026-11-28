@@ -19650,6 +19650,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#234182"
     },
     {
+      "id": "hrvatska-posta",
+      "catalog": "hrvatska-posta",
+      "slug": "otslezhivanie-hrvatska-posta",
+      "title": "Отслеживание Hrvatska pošta: статусы, постаматы и контакты",
+      "name": "Hrvatska pošta",
+      "color": "#ffd100"
+    },
+    {
       "id": "posta-srbije",
       "catalog": "posta-srbije",
       "slug": "pochta-serbii-otslezhivanie",
@@ -22366,6 +22374,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-tracking",
+      "title": "Chronopost tracking: nummers, statussen en afhaalpunten",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-pakket-volgen",
@@ -23006,6 +23022,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "fi": [
     {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-tracking",
+      "title": "ORLEN Paczka seuranta: numerot, tilat ja nouto",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-seuranta",
@@ -23406,6 +23430,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-tracking",
+      "title": "Urmărire Chronopost: numere, statusuri și puncte Pickup",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "packeta",
       "catalog": "packeta",
       "slug": "packeta-urmarire-colet",
@@ -23484,6 +23516,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire colet J&T Germania: numărul JTDE și statusurile",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-tracking",
+      "title": "Urmărire China Post: numere, statusuri și cine livrează",
+      "name": "China Post",
+      "color": "#006d46"
     },
     {
       "id": "mtscn",
@@ -23844,6 +23884,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffd100"
     },
     {
+      "id": "posta-srbije",
+      "catalog": "posta-srbije",
+      "slug": "posta-srbije-tracking",
+      "title": "Pošta Srbije: praćenje, statusi, paketomati i kontakt",
+      "name": "Pošta Srbije",
+      "color": "#fbba00"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-njemacka-pracenje-posiljke",
@@ -23926,6 +23974,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ORLEN Paczka sekimas: 210 numeriai, būsenos ir paštomatai",
       "name": "ORLEN Paczka",
       "color": "#db3830"
+    },
+    {
+      "id": "an-post",
+      "catalog": "an-post",
+      "slug": "an-post-tracking",
+      "title": "An Post sekimas: būsenos, muitinė ir kontaktai",
+      "name": "An Post",
+      "color": "#00a76a"
     },
     {
       "id": "amazon-logistics",

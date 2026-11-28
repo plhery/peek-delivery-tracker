@@ -20212,6 +20212,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#8cbe1e"
     },
     {
+      "id": "an-post",
+      "catalog": "an-post",
+      "slug": "an-post-kuaidi-chaxun",
+      "title": "爱尔兰邮政（An Post）快递查询：状态、海关与客服",
+      "name": "An Post",
+      "color": "#00a76a"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-tracking",
@@ -22454,6 +22462,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#d43b2c"
     },
     {
+      "id": "apc-overnight",
+      "catalog": "apc-overnight",
+      "slug": "apc-overnight-tracking",
+      "title": "APC Overnight tracking: nummers, statussen en bezorging",
+      "name": "APC Overnight",
+      "color": "#243269"
+    },
+    {
       "id": "ups",
       "catalog": "ups",
       "slug": "ups-pakket-volgen",
@@ -22982,6 +22998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-tracking",
+      "title": "YWE (YanwenExpress) seuranta: numerot, tilat ja tuki",
+      "name": "YWE",
+      "color": "#055aa1"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-seuranta",
@@ -23120,6 +23144,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Slovenská pošta sledovanie zásielok: podacie číslo a stavy",
       "name": "Slovenská pošta",
       "color": "#f9bb00"
+    },
+    {
+      "id": "latvijas-pasts",
+      "catalog": "latvijas-pasts",
+      "slug": "latvijas-pasts-tracking",
+      "title": "Sledovanie Latvijas Pasts: čísla, stavy a balíkomaty",
+      "name": "Latvijas Pasts",
+      "color": "#0c72ba"
     },
     {
       "id": "china-post",
@@ -23480,6 +23512,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "bg": [
     {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-tracking",
+      "title": "Проследяване на 4PX: номера, статуси и контакти",
+      "name": "4PX",
+      "color": "#005add"
+    },
+    {
       "id": "box-now",
       "catalog": "box-now",
       "slug": "box-now-prosledyavane-na-pratka",
@@ -23764,6 +23804,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#1928dc"
     },
     {
+      "id": "m-one",
+      "catalog": "m-one",
+      "slug": "m-one-tracking",
+      "title": "Praćenje M-ONE (Milšped ONE): statusi, dostava i kontakt",
+      "name": "M-ONE",
+      "color": "#024da0"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-pracenje-posiljke",
@@ -24036,6 +24084,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Нова пошта відстеження: номер ЕН, статуси, зберігання",
       "name": "Nova Poshta",
       "color": "#e30613"
+    },
+    {
+      "id": "lietuvos-pastas",
+      "catalog": "lietuvos-pastas",
+      "slug": "lietuvos-pastas-tracking",
+      "title": "Відстеження Lietuvos paštas: номери, статуси й поштомати",
+      "name": "Lietuvos paštas",
+      "color": "#fedd00"
     },
     {
       "id": "ukrposhta",

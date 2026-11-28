@@ -132,10 +132,34 @@ function itemAbove(lines: readonly string[], index: number, bareQuantity: boolea
   return null;
 }
 
+const ITEM_WORDS = String.raw`item|item\s+name|product|product\s+name|article|nom\s+de\s+l'article|artikel|artikelname|produkt|produktname|articolo|artículo|artigo|przedmiot`;
+/** "Item name:" alone on its line, as a table prints its label: the item's name is the next line. */
+const ITEM_LABEL = new RegExp(String.raw`^(?:${ITEM_WORDS})\s*[:：]$`, 'iu');
+/** How far below a label its item's quantity can stand. */
+const ITEM_BLOCK = 6;
+
+/**
+ * The item a table names under its label, one of it ("Item name:", then the name), when no quantity below counts it:
+ * a quantity line reads it itself.
+ */
+function labelledItem(lines: readonly string[], index: number, excluded: readonly string[]): EmailNoteItem | null {
+  const below = lines.slice(index + 1, index + 1 + ITEM_BLOCK).map(bare);
+  const at = below.findIndex((line) => !SEPARATOR.test(line));
+  if (at < 0 || at > 1 || /[:：]$/u.test(below[at]!)) return null;
+  if (below.some((line) => LABELLED_QUANTITY.test(line) || BARE_QUANTITY.test(line))) return null;
+  const name = clean(below[at]!, MOST_NAME_LENGTH, excluded);
+  return name ? { name, quantity: 1 } : null;
+}
+
 function itemsIn(lines: readonly string[], excluded: readonly string[]): EmailNoteItem[] {
   const items: EmailNoteItem[] = [];
   for (const [index, raw] of lines.entries()) {
     const line = bare(raw);
+    if (ITEM_LABEL.test(line)) {
+      const item = labelledItem(lines, index, excluded);
+      if (item) items.push(item);
+      continue;
+    }
     const labelled = LABELLED_QUANTITY.exec(line);
     const bareQuantity = BARE_QUANTITY.exec(line);
     let item: EmailNoteItem | null = null;

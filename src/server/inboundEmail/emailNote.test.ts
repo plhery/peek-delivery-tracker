@@ -49,6 +49,18 @@ describe('emailNoteOf', () => {
     expect(emailNoteOf('', lines('Your items', '', '', 'Quantity: 1'))).toBeNull();
   });
 
+  it('reads an item a table names under its label, one of it unless a quantity below counts it', () => {
+    const table = lines('Shipment details', 'Item name:', 'Example desk lamp', 'Package size:', 'Small', 'Tracking code:', 'AB0000000000');
+    expect(emailNoteOf('Your shipping label', table)?.items).toEqual([{ name: 'Example desk lamp', quantity: 1 }]);
+    expect(emailNoteOf('', lines('Artikel:', '', 'Beispiel Lampe', 'Größe:', 'M'))?.items).toEqual([{ name: 'Beispiel Lampe', quantity: 1 }]);
+    expect(emailNoteOf('', lines('Item:', 'Example desk lamp', 'Quantity: 2'))?.items).toEqual([{ name: 'Example desk lamp', quantity: 2 }]);
+    // A label under the label, a price or a link is no item's name; nor is a label with its value on its own line.
+    expect(emailNoteOf('', lines('Item name:', 'Package size:', 'Small'))).toBeNull();
+    expect(emailNoteOf('', lines('Item:', '£12.99'))).toBeNull();
+    expect(emailNoteOf('', lines('Item:', 'https://shop.example/lamp'))).toBeNull();
+    expect(emailNoteOf('', lines('Item: Example desk lamp', 'Package size: Small'))).toBeNull();
+  });
+
   it('keeps each item to its own lines', () => {
     const note = emailNoteOf('', lines('> Example lamp E27', '>', '> Menge: 1', '>', '> Example cable 2 m', '>', '> Menge: 3'));
     expect(note?.items.map(itemLine)).toEqual(['1 × Example lamp E27', '3 × Example cable 2 m']);

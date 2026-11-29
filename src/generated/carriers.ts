@@ -27574,6 +27574,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fbba00"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-pracenje-posiljke",
+      "title": "GOFO Express praćenje: statusi, fotografije i podrška",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-njemacka-pracenje-posiljke",
@@ -27848,6 +27856,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffc600"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-sledenje-posiljki",
+      "title": "GOFO Express sledenje: statusi, fotografije in podpora",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-sledenje-posiljki",
@@ -28104,6 +28120,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "APC Overnight sekimas: numeriai, būsenos ir pristatymas",
       "name": "APC Overnight",
       "color": "#243269"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-siuntos-sekimas",
+      "title": "GOFO Express sekimas: būsenos, nuotraukos ir pagalba",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "j-and-t-de",
@@ -28404,6 +28428,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0c72ba"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-sutijuma-sekosana",
+      "title": "GOFO Express izsekošana: statusi, foto un atbalsts",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "j-and-t-de-sutijuma-sekosana",
@@ -28676,6 +28708,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-paki-jalgimine",
+      "title": "GOFO Express jälgimine: staatused, fotod ja tugi",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "j-and-t-de",
@@ -28966,6 +29006,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "MaltaPost praćenje pošiljke: brojevi, statusi i kontakt",
       "name": "MaltaPost",
       "color": "#d43b2c"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-pracenje-posiljke",
+      "title": "GOFO Express praćenje: statusi, fotografije i podrška",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "j-and-t-de",

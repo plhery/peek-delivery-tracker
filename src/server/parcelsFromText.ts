@@ -16,7 +16,7 @@ import { accountLookupCountry, rememberLookupCountry } from './lookupCountry';
 import { captureOperationalError } from './observability';
 import { reviewDemoCarrier, reviewDemoNumbersInText } from './reviewDemo';
 import { settleTypedSupportCases } from './reviewQueues';
-import { shopLinkNumbers, withShopLinkNumbers } from './shopLinks';
+import { shopLinkNumbers, withShopLinkNumbers, type ShopLinkReading } from './shopLinks';
 import { keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 import { requiredRequirements } from './carriers';
@@ -194,7 +194,7 @@ export interface AddingOptions {
 }
 
 /** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
-function needsPostcodeOnly(carrier: string, number: string): boolean {
+export function needsPostcodeOnly(carrier: string, number: string): boolean {
   const required = requiredRequirements(carrier, number);
   return required.length > 0 && required.every(({ field }) => field === 'postcode');
 }
@@ -348,6 +348,26 @@ export async function addNumbersToAccount(
 }
 
 /**
+ * The numbers `addParcelsFromText` adds from a text, in its order, and the shop links that named none yet. Following a
+ * redirect counts as the reader's click: one is followed only for a parcel the text leaves unnamed, or its carrier
+ * unsure, and only among `redirectLinks`.
+ */
+export async function parcelNumbersInText(
+  userId: string,
+  text: string,
+  carriers: readonly CarrierId[] = [],
+  { trust, redirectLinks = [] }: Pick<AddingOptions, 'trust' | 'redirectLinks'> = {},
+): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved'] }> {
+  const demos = reviewDemoNumbersInText(userId, text.slice(0, MOST_TEXT_LENGTH));
+  const named = new Set(demos.map(({ normalized }) => normalized));
+  const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
+  const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : redirectLinks;
+  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects);
+  const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
+  return { numbers: [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT), unresolved: links.unresolved };
+}
+
+/**
  * Reads a text's tracking numbers and adds them to the account (addNumbersToAccount), named `label`. `carriers`
  * are those the text's writer is, for a carrier's own email (trackingNumbersInText). In a review demo account the
  * text's demo numbers come first (reviewDemo.ts). A shop's tracking-page link adds the parcels its platform names
@@ -362,16 +382,9 @@ export async function addParcelsFromText(
   carriers: readonly CarrierId[] = [],
   options: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
-  const demos = reviewDemoNumbersInText(userId, text.slice(0, MOST_TEXT_LENGTH));
-  const named = new Set(demos.map(({ normalized }) => normalized));
-  const read = trackingNumbersInText(text, carriers, options.trust).filter(({ normalized }) => !named.has(normalized));
-  // Following a redirect counts as the reader's click: only for a parcel the text leaves unnamed, or its carrier unsure.
-  const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : options.redirectLinks ?? [];
-  const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects);
-  const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
-  const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
+  const { numbers, unresolved } = await parcelNumbersInText(userId, text, carriers, options);
   // A link that names no parcel yet waits, unless the text names the parcel itself.
-  const waiting = options.addNew !== false && !numbers.length ? waitableLinks(links.unresolved) : [];
+  const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];
   if (waiting.length) {
     try {
       options.onWaiting?.(await keepShopWaits(service, userId, waiting, label));

@@ -1873,6 +1873,13 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) === true;
   }
 
+  /** A kept email by its id, as it came, with its account and when it came: null when none has that id. */
+  async keptInboundMail(id: number): Promise<{ userId: string; receivedAt: string; raw: Uint8Array } | null> {
+    const kept = await this.request('/rest/v1/rpc/kept_inbound_mail', { method: 'POST', body: { p_id: id } });
+    if (!isRecord(kept) || typeof kept.user_id !== 'string' || typeof kept.received_at !== 'string' || typeof kept.raw !== 'string') return null;
+    return { userId: kept.user_id, receivedAt: kept.received_at, raw: new Uint8Array(Buffer.from(kept.raw, 'base64')) };
+  }
+
   /** Deletes the emails kept over 30 days ago; returns how many. */
   async forgetOldInboundMail(): Promise<number> {
     return Number(await this.request('/rest/v1/rpc/forget_old_inbound_mail', { method: 'POST', body: {} }) ?? 0);

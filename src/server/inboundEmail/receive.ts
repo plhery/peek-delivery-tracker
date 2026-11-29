@@ -1,5 +1,6 @@
 import 'server-only';
 
+import type { CarrierId } from '../../types';
 import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker } from '../background';
@@ -9,7 +10,7 @@ import { addParcelsFromText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { carrierNames, carriersOfAddress } from './carrierSender';
 import { deliveredSubject } from './delivered';
-import { deliveryPostcode } from './deliveryPostcode';
+import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
 import { sentByReader, sentName } from './sentByReader';
@@ -138,6 +139,82 @@ async function keep(service: SupabaseServiceClient, userId: string, raw: Uint8Ar
   }
 }
 
+/** Whether the server takes email for the account (`INBOUND_EMAIL_ACCOUNTS`). */
+export async function openTo(service: SupabaseServiceClient, settings: InboundEmailSettings, userId: string): Promise<boolean> {
+  if (settings.accounts.everyone || settings.accounts.ids.has(userId)) return true;
+  const account = await service.getAuthAccount(userId);
+  const email = account?.emailConfirmed ? account.email : null;
+  return Boolean(account && inboundEmailOpenTo(settings, { id: userId, email }));
+}
+
+/** How an email is read, by its subject and sender. */
+export interface MailReading {
+  /**
+   * The carriers whose own email it is: its numbers are theirs, and its parcels take the name of the shop it says it
+   * carries for, or none. The carrier's mailbox name ("Info", "noreply") says nothing of the parcel.
+   */
+  carriers: readonly CarrierId[];
+  /** It says its parcel was delivered: too late for following it to help, it names one already followed, if any. */
+  delivered: boolean;
+  /**
+   * It is about no parcel, by its subject and sender: a reader may forward all their mail, and a newsletter's links and
+   * codes look like tracking numbers. Its links to a carrier's site or a shop's tracking platform are read, and nothing
+   * else (H&M's notice that a parcel is on its way may name only the order and its "Follow package" link).
+   */
+  linksOnly: boolean;
+  /** The name its parcels take: the shop's, tidied, or the one a carrier's email names. */
+  label: string;
+}
+
+export function mailReading(mail: InboundMail): MailReading {
+  const carriers = carriersOfAddress(mail.origin);
+  const delivered = deliveredSubject(mail.subject);
+  const linksOnly = !carriers.length && !delivered && !shippingSubject(mail.subject);
+  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender, mail.origin);
+  return { carriers, delivered, linksOnly, label };
+}
+
+/** The text of an email that is read for its numbers: an email about no parcel gives its tracking links alone. */
+export function readText(mail: InboundMail, { linksOnly }: MailReading): string {
+  return linksOnly ? mail.trackingLinks.join('\n') : mail.text;
+}
+
+/**
+ * The delivery postcode an email gives, for a carrier that finds a parcel only with it (deliveryPostcode.ts). An email
+ * read for its links alone gives none, and its owner is asked.
+ */
+export function emailPostcode(mail: InboundMail, { linksOnly }: MailReading): DeliveryPostcode | null {
+  return linksOnly ? null : deliveryPostcode(mail.text);
+}
+
+/**
+ * Adds an email's parcels once it is counted, names those followed without a name, puts what it says on its one
+ * parcel's page and announces those it added: what an email that comes does, and one the maintainer reads again
+ * (reread.ts). `result` is the email's outcome (mailResult).
+ */
+export async function addFromMail(service: SupabaseServiceClient, userId: string, mail: InboundMail, reading: MailReading): Promise<{
+  additions: ParcelAddition[];
+  named: number;
+  noted: boolean;
+  result: InboundMailResult | 'unavailable';
+}> {
+  const { carriers, delivered, linksOnly, label } = reading;
+  // A seller's notice tells of a parcel the reader sent: still followed, its name says so.
+  const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
+  let waiting = false;
+  // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel.
+  const additions = await addParcelsFromText(service, userId, readText(mail, reading), name, carriers, {
+    addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
+    emailPostcode: emailPostcode(mail, reading),
+    ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks }),
+  });
+  const named = await nameFollowedParcels(service, userId, additions, name);
+  // A shop's email, read whole: a carrier's counts parcels, not items.
+  const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
+  await announce(service, userId, additions);
+  return { additions, named, noted, result: mailResult(additions, { named, delivered, waiting }) };
+}
+
 /**
  * Takes one email the Worker passed on: finds the account its address names and, when that account takes email,
  * counts it against the address's allowance of emails received, then adds the numbers it holds, labelled with its
@@ -159,11 +236,7 @@ export async function receiveInboundMail(
   if (!token) return finish('dropped', 'address');
   const userId = await service.inboundMailboxOwner(token);
   if (!userId) return finish('dropped', 'unknown');
-  if (!settings.accounts.everyone && !settings.accounts.ids.has(userId)) {
-    const account = await service.getAuthAccount(userId);
-    const email = account?.emailConfirmed ? account.email : null;
-    if (!account || !inboundEmailOpenTo(settings, { id: userId, email })) return finish('dropped', 'closed');
-  }
+  if (!await openTo(service, settings, userId)) return finish('dropped', 'closed');
   // The server's own email about a parcel names one the account follows already: a filter that sends it back adds
   // nothing, and spends no allowance. Its header is read first; the parsed email is checked again below, before it
   // spends an allowance of emails read.
@@ -187,17 +260,8 @@ export async function receiveInboundMail(
     await service.recordInboundMail(userId, 'confirmation', 0, mail.confirmation, mail.sender);
     return finish('confirmation');
   }
-  // A carrier's own email: its numbers are that carrier's, and its parcels take the name of the shop it says it
-  // carries for, or none. The carrier's mailbox name ("Info", "noreply") says nothing of the parcel. A shop's own
-  // email takes the shop's name, tidied the same way.
-  const carriers = carriersOfAddress(mail.origin);
-  // A delivery confirmation comes too late for following its parcel to help: it names one already followed, if any.
-  const delivered = deliveredSubject(mail.subject);
-  // An email about no parcel, by its subject and sender, is neither read nor kept: a reader may forward all their
-  // mail, and a newsletter's links and codes look like tracking numbers. Its links to a carrier's site or a shop's
-  // tracking platform are read, and nothing else (H&M's notice that a parcel is on its way may name only the order and
-  // its "Follow package" link): it is kept only when they add a parcel, and is ignored when they name none.
-  const linksOnly = !carriers.length && !delivered && !shippingSubject(mail.subject);
+  const reading = mailReading(mail);
+  const { carriers, linksOnly, label } = reading;
   const ignored = async (reason: string) => {
     await service.recordInboundMail(userId, 'ignored', 0, null, shopNameOf(mail.sender, mail.origin));
     return finish('ignored', reason);
@@ -210,23 +274,7 @@ export async function receiveInboundMail(
     await service.recordInboundMail(userId, 'limited', 0);
     return finish('limited', claim.scope ?? 'account');
   }
-  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender, mail.origin);
-  // A seller's notice tells of a parcel the reader sent: still followed, its name says so.
-  const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
-  let waiting = false;
-  // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel.
-  // So is the delivery postcode, for a carrier that finds a parcel only with it: an email read for its links alone
-  // gives none, and its owner is asked.
-  const additions = await addParcelsFromText(service, userId, linksOnly ? mail.trackingLinks.join('\n') : mail.text, name, carriers, {
-    addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
-    emailPostcode: linksOnly ? null : deliveryPostcode(mail.text),
-    ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks }),
-  });
-  const named = await nameFollowedParcels(service, userId, additions, name);
-  // A shop's email, read whole: a carrier's counts parcels, not items.
-  const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
-  await announce(service, userId, additions);
-  const result = mailResult(additions, { named, delivered, waiting });
+  const { additions, named, noted, result } = await addFromMail(service, userId, mail, reading);
   if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
   const added = additions.filter(({ outcome }) => outcome === 'added').length;
   if (linksOnly && result === 'none') return ignored('links');

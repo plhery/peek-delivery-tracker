@@ -10,7 +10,7 @@ declare
   function_name text;
 begin
   foreach role_name in array array['anon', 'authenticated'] loop
-    foreach function_name in array array['public.keep_inbound_mail(uuid,text)', 'public.forget_old_inbound_mail()'] loop
+    foreach function_name in array array['public.keep_inbound_mail(uuid,text)', 'public.forget_old_inbound_mail()', 'public.kept_inbound_mail(bigint)'] loop
       if has_function_privilege(role_name, function_name, 'EXECUTE') then
         raise exception '% must be server-only', function_name;
       end if;
@@ -20,7 +20,8 @@ begin
     end if;
   end loop;
   if not has_function_privilege('service_role', 'public.keep_inbound_mail(uuid,text)', 'EXECUTE')
-      or not has_function_privilege('service_role', 'public.forget_old_inbound_mail()', 'EXECUTE') then
+      or not has_function_privilege('service_role', 'public.forget_old_inbound_mail()', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.kept_inbound_mail(bigint)', 'EXECUTE') then
     raise exception 'The server must reach the kept emails';
   end if;
   if not (select relrowsecurity from pg_class where oid = 'private.inbound_mail_kept'::regclass) then
@@ -63,6 +64,24 @@ begin
     raise exception 'An unknown outcome was recorded';
   exception when invalid_parameter_value then null;
   end;
+end;
+$$;
+reset role;
+
+-- The maintainer's re-read: the server reads a kept email by its id, as it came, with its account and when it came.
+select set_config('kept.first', (select min(id) from private.inbound_mail_kept)::text, true);
+set local role service_role;
+do $$
+declare
+  kept jsonb := public.kept_inbound_mail(current_setting('kept.first')::bigint);
+begin
+  if kept->>'user_id' <> 'e9100000-0000-4000-8000-000000000001' or (kept->>'received_at')::timestamptz > now()
+      or convert_from(decode(kept->>'raw', 'base64'), 'UTF8') not like E'From: shop@example.test\r\nSubject: Shipped%' then
+    raise exception 'The kept email was not read as it came: %', kept - 'raw';
+  end if;
+  if public.kept_inbound_mail(current_setting('kept.first')::bigint + 1000000) is not null then
+    raise exception 'An id with no kept email read one';
+  end if;
 end;
 $$;
 reset role;

@@ -56,7 +56,8 @@ using Peek involves.
   ignored: only that it came, its sender's name and that it was ignored are
   recorded. Each email the service reads is kept as it
   came, with your account's id and when it came, for 30 days. It is used to
-  learn to read such emails better. An ignored email, one a limit held back
+  learn to read such emails better. Within a day of its coming, once Peek reads
+  it better, it may be read again to add the parcels it missed. An ignored email, one a limit held back
   and Gmail's forwarding confirmation are not kept. When an email names one
   package under two numbers, a marketplace's and the delivering carrier's, both
   numbers are kept with the parcel that follows it until that parcel is deleted.

@@ -26134,6 +26134,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#045cd7"
     },
     {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-urmarire-colet",
+      "title": "JRT urmărire: numere JRT…MM, scanări de zbor și DHL",
+      "name": "JRT",
+      "color": "#023053"
+    },
+    {
       "id": "js-express",
       "catalog": "js-express",
       "slug": "js-express-urmarire-colet",
@@ -26430,6 +26438,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun (MTSCN) проследяване: AMTS номер и статуси",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-prosledyavane-na-pratka",
+      "title": "JRT проследяване: номера JRT…MM, полетни сканове и DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "wanbexpress",
@@ -27012,6 +27028,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#045cd7"
     },
     {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-pracenje-posiljke",
+      "title": "JRT praćenje: JRT…MM brojevi, skeniranja letova i DHL",
+      "name": "JRT",
+      "color": "#023053"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-pracenje-posiljke",
@@ -27236,6 +27260,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledenje Pengyou: številke PY, skeni in koga vprašati",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-sledenje-posiljki",
+      "title": "JRT sledenje: številke JRT…MM, letalski skeni in DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "js-express",
@@ -27478,6 +27510,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Pengyou siuntų sekimas: PY numeriai, skenavimai ir kontaktai",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-siuntos-sekimas",
+      "title": "JRT sekimas: JRT…MM numeriai, skrydžių skenai ir DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "wanbexpress",
@@ -27744,6 +27784,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Huaya Express sūtījuma sekošana: HYYT numuri un statusi",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-sutijuma-sekosana",
+      "title": "JRT izsekošana: JRT…MM numuri, lidojumu skeni un DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "wanbexpress",

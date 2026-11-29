@@ -166,7 +166,7 @@
   { "id": "byhd", "catalog": "byhd", "name": "BYHD", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "pt-br", "zh"] },
   { "id": "zto-international", "catalog": "zto-international", "name": "ZTO International", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "mayiyinfu", "catalog": "mayiyinfu", "name": "Mayi Yinfu", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "jrt", "catalog": "jrt", "name": "JRT", "languages": ["en", "pl", "it", "es", "de", "fr", "pt", "zh", "pt-br", "nb", "nl", "ru", "uk", "fi", "hu", "el", "et", "sr", "cs", "sv", "da", "sk"] },
+  { "id": "jrt", "catalog": "jrt", "name": "JRT", "languages": ["en", "pl", "it", "es", "de", "fr", "pt", "zh", "pt-br", "nb", "nl", "ru", "uk", "fi", "hu", "el", "et", "sr", "cs", "sv", "da", "sk", "ro", "bg", "hr", "sl", "lt", "lv"] },
   { "id": "thhy", "catalog": "thhy", "name": "Tianhui Hengyuan", "languages": ["en", "de", "fr", "es", "it", "pt", "pl", "zh", "pt-br", "sv", "el"] },
   { "id": "js-express", "catalog": "js-express", "name": "JS Express", "languages": ["en", "de", "fr", "pt", "es", "it", "pl", "zh", "pt-br", "ru", "uk", "nl", "ro", "cs", "hu", "da", "sl", "el"] },
   { "id": "wanbexpress", "catalog": "wanbexpress", "name": "WanbExpress", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "el", "lt", "uk", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "hr", "sl", "lv", "et", "sr", "ru"] },

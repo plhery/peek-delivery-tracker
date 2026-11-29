@@ -16,7 +16,7 @@ Peek 接受长度为 6 至 35 位、包含字母和数字（至少含 1 位数�
 
 - **`RWM` 后接 9 位数字**（共 12 位，如 `RWM482917360`）——Kuehne+Nagel 陆运货件单号，Peek 会直接识别为 Kuehne+Nagel 专属格式。
 - **`RAPI` 后接 8 位数字**（共 12 位，如 `RAPI48291736`）——Kuehne+Nagel 追踪单号，Peek 同样直接识别为 Kuehne+Nagel 专属格式。
-- **`NTG` 后接 9 位数字**（共 12 位，如 `NTG482917360`）——Kuehne+Nagel 追踪单号；由于 3 位字母加 9 位数字也符合 Purolator 和 [TNT Australia](carrier:tnt-au)，Peek 会优先向 Kuehne+Nagel 及这两家承运商查询。
+- **`NTG` 后接 9 位数字**（共 12 位，如 `NTG482917360`）——Kuehne+Nagel 追踪单号；由于 3 位字母加 9 位数字也符合 Purolator 和 [TNT Australia](carrier:tnt-au)，Peek 会先向 Kuehne+Nagel 查询，再询问这两家承运商。
 - **2 位数字 + `A` + 9 位数字**（共 12 位，如 `26A482917360`）——陆运货件单号。该格式同时符合 [Australia Post](carrier:australia-post) 与 [Colis Privé](carrier:colis-prive)，因此 Peek 会依次向 Australia Post、Colis Privé 与 Kuehne+Nagel 查询（在瑞士和德国会将 Kuehne+Nagel 排在第二顺位）。
 
 对于空运和海运货件，托运人还可能提供不在上述三种格式之内的 Kuehne+Nagel 运单号、分提单号（house bill of lading）或客户参考号。如果粘贴 `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` 链接，Peek 会提取参考编号并直接交给 Kuehne+Nagel 查询。如需对比更多货运与快递网络的单号规则，请参阅[单号格式指南](guide:tracking-number-formats)（英文）。

@@ -3,18 +3,19 @@ title: Suivi J&T Express Brazil : numéro, statuts et contact
 description: Suis un colis J&T Express Brazil : numéro à 15 chiffres 8880, statuts en portugais, Pontos J&T, douane Remessa Conforme et service client.
 slug: suivi-jt-express-brazil
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 J&T Express Brazil est la filiale brésilienne de J&T Express, un réseau de livraison express fondé en 2015 et présent dans de nombreux pays, dont 13 sont nommés sur sa page d'historique. Au Brésil, l'entreprise livre des commandes e-commerce, des colis entre particuliers et des envois transfrontaliers dans les 5 571 municipalités du pays, via plus de 50 centres de transfert, plus de 1 600 liaisons régionales et plus de 6 000 Pontos J&T, des commerces partenaires où les expéditeurs déposent leurs colis. Tu peux vérifier un envoi sur la [page de suivi J&T Express Brazil](https://www.jtexpress.com.br/trajectoryQuery), ou coller le numéro de lettre de transport dans le champ ci-dessus.
 
 ## Numéro de suivi J&T Express Brazil : format et où le trouver
 
-Cherche le code de suivi (*código de rastreio*) dans l'e-mail d'expédition de la boutique en ligne ou sur la page de ta commande. Le suivi de J&T l'appelle lettre de transport (*carta de porte*). J&T Express Brazil utilise un numéro à 15 chiffres commençant par `8880`.
+Cherche le code de suivi (*código de rastreio*) dans l'e-mail d'expédition de la boutique en ligne ou sur la page de ta commande. Le suivi de J&T l'appelle lettre de transport (*carta de porte*). J&T Express Brazil utilise des numéros à 15 chiffres commençant par `8880`, `8881` ou `99988`.
 
 | Format (inventé) | Ce que c'est |
 | --- | --- |
-| `888048291736405` | Lettre de transport J&T Express Brazil : `8880` suivi de 11 chiffres. |
+| `888048291736405` | Lettre de transport J&T Express Brazil : `8880` ou `8881` suivi de 11 chiffres. |
+| `999884829173640` | Lettre de transport J&T Express Brazil : `99988` suivi de 10 chiffres. |
 
 Si ton avis d'expédition comporte un code de 15 caractères commençant par `BR` (`BR`, 12 chiffres et un dernier chiffre ou lettre), il appartient à [SPX Express Brazil](carrier:spx-br) et non à J&T ; un code de 13 caractères finissant par `BR` avec deux lettres et neuf chiffres appartient à [Correios](carrier:correios-br) ; un code de 17 caractères commençant par `AJ` appartient à Anjun Logistics ; enfin, un numéro de 14 chiffres sans le préfixe `8880` correspond souvent à Jadlog. Consulte [les formats de numéros de suivi](guide:tracking-number-formats) en cas de doute.
 
@@ -76,7 +77,7 @@ Contacte d'abord le vendeur pour tout remboursement ou changement d'adresse. Pou
 
 ## Suivre un colis J&T Express Brazil avec Peek
 
-[Peek](/) reconnaît automatiquement un numéro de 15 chiffres commençant par `8880` comme J&T Express Brazil (« Transporteur détecté »), ainsi que les liens `jtexpress.com.br/trajectoryQuery` ou `/mobile/expressTracking` contenant `waybillNo=`. Si Peek propose un autre transporteur pour un autre code, appuie sur « Changer » à l'ajout ou sur « Changer de transporteur » sur la fiche du colis et choisis J&T Express Brazil (la recherche « J&T Express Brasil » ou « J&T Brazil » le trouve aussi ; Peek suit plus de 4 500 transporteurs).
+[Peek](/) reconnaît automatiquement un numéro de 15 chiffres commençant par `8880`, `8881` ou `99988` comme J&T Express Brazil (« Transporteur détecté »), ainsi que les liens `jtexpress.com.br/trajectoryQuery` ou `/mobile/expressTracking` contenant `waybillNo=`. Si Peek propose un autre transporteur pour un autre code, appuie sur « Changer » à l'ajout ou sur « Changer de transporteur » sur la fiche du colis et choisis J&T Express Brazil (la recherche « J&T Express Brasil » ou « J&T Brazil » le trouve aussi ; Peek suit plus de 4 500 transporteurs).
 
 Peek interroge directement le suivi public de J&T Express Brazil et affiche l'étape en cours (« Étiquette créée », « Pris en charge », « En transit », « En livraison », « Livré »), les descriptions d'événements en portugais et les horaires lus en heure brésilienne (`America/Sao_Paulo`, affichés dans le fuseau horaire de ton appareil). Peek n'affiche ni date estimée, ni point de retrait, ni photo de livraison. Quand une ligne de J&T mentionne le livreur, son nom reste masqué tel que J&T l'écrit.
 
@@ -90,7 +91,7 @@ Tu peux choisir des alertes pour « Chaque scan », « Étapes importantes » ou
 
 ### À quoi ressemble un numéro de suivi J&T Express Brazil ?
 
-Une lettre de transport J&T Express Brazil compte 15 chiffres commençant par `8880` (par exemple `888048291736405`, chiffres inventés). Colle-la dans Peek ou sur la page de suivi de J&T.
+Une lettre de transport J&T Express Brazil compte 15 chiffres commençant par `8880`, `8881` ou `99988` (par exemple `888048291736405` ou `999884829173640`, chiffres inventés). Colle-la dans Peek ou sur la page de suivi de J&T.
 
 ### Pourquoi mon colis J&T Express reste-t-il sur `Em transferencia` pendant des jours ?
 
@@ -116,5 +117,5 @@ Appelle le `0800-055-0050`, écris à `meajuda@jtexpress.com.br` (ou `escalation
 - [J&T Express Brazil : Ouvidoria](https://www.jtexpress.com.br/contactus/supervise) – périmètre éthique par opposition au service client
 - [Receita Federal : Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – règles des droits d'importation et de l'ICMS pour boutiques certifiées et non certifiées
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – plateforme publique de médiation (réponse sous 10 jours, compte gov.br argent/or)
-- [Universal Parcel Scraper : j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – détection `8880`, règles d'URL, correspondance des statuts en portugais, cadence 30 minutes et lien d'aide
+- [Universal Parcel Scraper : j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – détection `8880`, `8881` et `99988`, règles d'URL, correspondance des statuts en portugais, cadence 30 minutes et lien d'aide
 :::

@@ -3,18 +3,19 @@ title: J&T Express Brazil tracking: status, pickup and contact
 description: Track a J&T Express Brazil parcel: 15-digit waybill numbers, Portuguese tracking statuses, Pontos J&T, Remessa Conforme customs rules and customer service.
 slug: jt-express-brazil-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 J&T Express Brazil is the Brazilian operation of J&T Express, an express logistics network founded in 2015 that works in many countries, 13 of them named on its history page. In Brazil it delivers e-commerce orders, personal parcels and cross-border shipments to all 5,571 municipalities through more than 50 transfer centres, over 1,600 regional routes and more than 6,000 Pontos J&T, partner shops where senders drop off parcels. You can check a parcel on [J&T Express Brazil's tracking page](https://www.jtexpress.com.br/trajectoryQuery), or paste the waybill number into the box above.
 
 ## J&T Express Brazil tracking number: format and where to find it
 
-Look for the tracking code (*código de rastreio*) in the online store's dispatch email or on your marketplace order page. J&T's tracker calls it the waybill (*carta de porte*). J&T Express Brazil uses a 15-digit waybill number beginning with `8880`.
+Look for the tracking code (*código de rastreio*) in the online store's dispatch email or on your marketplace order page. J&T's tracker calls it the waybill (*carta de porte*). J&T Express Brazil uses 15-digit waybill numbers beginning with `8880`, `8881` or `99988`.
 
 | Format (invented) | What it is |
 | --- | --- |
-| `888048291736405` | J&T Express Brazil waybill: `8880` followed by 11 digits. |
+| `888048291736405` | J&T Express Brazil waybill: `8880` or `8881` followed by 11 digits. |
+| `999884829173640` | J&T Express Brazil waybill: `99988` followed by 10 digits. |
 
 If your dispatch message carries a 15-character `BR` code (`BR`, 12 digits and a final digit or letter), that belongs to [SPX Express Brazil](carrier:spx-br) rather than J&T; a 13-character code ending in `BR` with two leading letters and nine digits belongs to [Correios](carrier:correios-br); a 17-character code starting with `AJ` belongs to [Anjun Logistics](carrier:anjun); and a 14-digit number without the `8880` prefix often belongs to [Jadlog](carrier:jadlog). See [tracking number formats](guide:tracking-number-formats) if you are unsure which carrier issued your code.
 
@@ -76,7 +77,7 @@ Contact the seller first for order refunds or address changes. To reach J&T Expr
 
 ## Track a J&T Express Brazil parcel with Peek
 
-[Peek](/) recognises a 15-digit `8880` waybill number as J&T Express Brazil automatically, with high confidence, and also recognises pasted `jtexpress.com.br/trajectoryQuery` or `/mobile/expressTracking` links containing `waybillNo=`. If Peek ever guesses a different carrier for another code, tap "Change" while adding or "Change carrier" on the parcel screen and choose J&T Express Brazil (searching for "J&T Express Brasil" or "J&T Brazil" finds it too).
+[Peek](/) recognises a 15-digit `8880`, `8881` or `99988` waybill number as J&T Express Brazil automatically, with high confidence, and also recognises pasted `jtexpress.com.br/trajectoryQuery` or `/mobile/expressTracking` links containing `waybillNo=`. If Peek ever guesses a different carrier for another code, tap "Change" while adding or "Change carrier" on the parcel screen and choose J&T Express Brazil (searching for "J&T Express Brasil" or "J&T Brazil" finds it too).
 
 Peek queries J&T Express Brazil's guest tracking directly and displays the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), J&T's Portuguese scan descriptions and timestamps read in Brazilian local time (`America/Sao_Paulo`, displayed in your device's time zone). Peek shows no expected date, pickup point or delivery photo. When J&T's line names the courier, the name shows masked, as J&T writes it.
 
@@ -90,7 +91,7 @@ You can choose notification alerts for "Every scan", "Important steps" or "Deliv
 
 ### What does a J&T Express Brazil tracking number look like?
 
-A J&T Express Brazil waybill is 15 digits starting with `8880` (for example `888048291736405`, digits invented). Paste it into Peek or into J&T's tracking page.
+A J&T Express Brazil waybill is 15 digits starting with `8880`, `8881` or `99988` (for example `888048291736405` or `999884829173640`, digits invented). Paste it into Peek or into J&T's tracking page.
 
 ### Why does my J&T Express parcel say `Em transferencia` for days?
 
@@ -116,5 +117,5 @@ Call `0800-055-0050`, email `meajuda@jtexpress.com.br` (or `escalations@jtexpres
 - [J&T Express Brazil: Ouvidoria](https://www.jtexpress.com.br/contactus/supervise) – ethics channel scope versus customer service
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – certified vs non-certified import duty and ICMS rules
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – public consumer mediation platform (10-day response, silver/gold gov.br account)
-- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880` number detection, tracking URL rules, Portuguese status mapping, 30-minute refresh cadence and help URL
+- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880`, `8881` and `99988` number detection, tracking URL rules, Portuguese status mapping, 30-minute refresh cadence and help URL
 :::

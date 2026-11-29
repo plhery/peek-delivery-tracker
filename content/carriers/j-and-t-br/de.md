@@ -3,18 +3,19 @@ title: J&T Express Brazil Sendungsverfolgung: Status & Kontakt
 description: Verfolge ein J&T-Express-Brazil-Paket: 15-stellige 8880-Nummern, portugiesische Statusmeldungen, Pontos J&T, Zollregeln Remessa Conforme und Kontakt.
 slug: jt-express-brazil-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 J&T Express Brazil ist die brasilianische Landesgesellschaft von J&T Express, einem 2015 gegründeten Expresslogistik-Netzwerk, das in vielen Ländern aktiv ist — 13 davon werden auf der Unternehmensgeschichtsseite genannt. In Brasilien stellt das Unternehmen E-Commerce-Bestellungen, Privatpakete und grenzüberschreitende Sendungen in allen 5.571 Gemeinden über mehr als 50 Umschlagzentren, über 1.600 Regionalrouten und mehr als 6.000 Pontos J&T (Partnergeschäfte zur Paketabgabe durch Absender) zu. Du kannst deine Sendung auf der [Tracking-Seite von J&T Express Brazil](https://www.jtexpress.com.br/trajectoryQuery) prüfen oder die Frachtbriefnummer oben in das Suchfeld einfügen.
 
 ## J&T Express Brazil Sendungsnummer: Format und Fundort
 
-Suche den Sendungscode (*código de rastreio*) in der Versandbestätigung des Online-Shops oder auf deiner Bestellseite. Der J&T-Tracker bezeichnet ihn als Frachtbriefnummer (*carta de porte*). J&T Express Brazil verwendet 15-stellige Nummern, die mit `8880` beginnen.
+Suche den Sendungscode (*código de rastreio*) in der Versandbestätigung des Online-Shops oder auf deiner Bestellseite. Der J&T-Tracker bezeichnet ihn als Frachtbriefnummer (*carta de porte*). J&T Express Brazil verwendet 15-stellige Nummern, die mit `8880`, `8881` oder `99988` beginnen.
 
 | Format (erfunden) | Was es ist |
 | --- | --- |
-| `888048291736405` | J&T Express Brazil Frachtbriefnummer: `8880` gefolgt von 11 Ziffern. |
+| `888048291736405` | J&T Express Brazil Frachtbriefnummer: `8880` oder `8881` gefolgt von 11 Ziffern. |
+| `999884829173640` | J&T Express Brazil Frachtbriefnummer: `99988` gefolgt von 10 Ziffern. |
 
 Enthält deine Versandmitteilung einen 15-stelligen `BR`-Code (`BR`, 12 Ziffern plus eine letzte Ziffer oder ein Buchstabe), gehört er zu [SPX Express Brazil](carrier:spx-br) statt zu J&T; ein 13-stelliger Code mit zwei Buchstaben, neun Ziffern und `BR` am Ende gehört zu [Correios](carrier:correios-br); ein 17-stelliger Code mit `AJ` am Anfang zu Anjun Logistics; und eine 14-stellige Zahl ohne das Präfix `8880` gehört häufig zu Jadlog. Wenn du unsicher bist, hilft die Übersicht [Sendungsnummern-Formate](guide:tracking-number-formats).
 
@@ -76,7 +77,7 @@ Für Erstattungen oder Adressänderungen wende dich zuerst an den Verkäufer. Di
 
 ## Ein J&T Express Brazil Paket mit Peek verfolgen
 
-[Peek](/) erkennt eine 15-stellige `8880`-Frachtbriefnummer automatisch als J&T Express Brazil („Erkannter Paketdienst“), ebenso eingefügte `jtexpress.com.br/trajectoryQuery`- oder `/mobile/expressTracking`-Links mit `waybillNo=`. Schlägt Peek bei einem anderen Code einen anderen Dienst vor, tippe beim Hinzufügen auf „Ändern“ oder in der Paketansicht auf „Paketdienst ändern“ und wähle J&T Express Brazil (auch über die Suche nach „J&T Express Brasil“ oder „J&T Brazil“; Peek verfolgt mehr als 4.500 Paketdienste).
+[Peek](/) erkennt eine 15-stellige `8880`-, `8881`- oder `99988`-Frachtbriefnummer automatisch als J&T Express Brazil („Erkannter Paketdienst“), ebenso eingefügte `jtexpress.com.br/trajectoryQuery`- oder `/mobile/expressTracking`-Links mit `waybillNo=`. Schlägt Peek bei einem anderen Code einen anderen Dienst vor, tippe beim Hinzufügen auf „Ändern“ oder in der Paketansicht auf „Paketdienst ändern“ und wähle J&T Express Brazil (auch über die Suche nach „J&T Express Brasil“ oder „J&T Brazil“; Peek verfolgt mehr als 4.500 Paketdienste).
 
 Peek ruft das öffentliche Tracking von J&T Express Brazil direkt ab und zeigt die aktuelle Phase („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Zugestellt“), die portugiesischen Scan-Texte von J&T sowie die Zeitstempel in brasilianischer Ortszeit (`America/Sao_Paulo`, umgerechnet in die Zeitzone deines Geräts). Ein voraussichtliches Lieferdatum, eine Abholstelle oder ein Zustellfoto zeigt Peek nicht an. Nennt eine J&T-Zeile den Fahrer, bleibt der Name wie bei J&T maskiert.
 
@@ -90,7 +91,7 @@ Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder
 
 ### Wie sieht eine J&T Express Brazil Sendungsnummer aus?
 
-Ein J&T Express Brazil Frachtbrief besteht aus 15 Ziffern und beginnt mit `8880` (zum Beispiel `888048291736405`, Ziffern erfunden). Füge sie in Peek oder auf der Tracking-Seite von J&T ein.
+Ein J&T Express Brazil Frachtbrief besteht aus 15 Ziffern und beginnt mit `8880`, `8881` oder `99988` (zum Beispiel `888048291736405` oder `999884829173640`, Ziffern erfunden). Füge sie in Peek oder auf der Tracking-Seite von J&T ein.
 
 ### Warum steht mein J&T Express Paket tagelang auf `Em transferencia`?
 
@@ -116,5 +117,5 @@ Rufe `0800-055-0050` an, schreibe an `meajuda@jtexpress.com.br` (oder `escalatio
 - [J&T Express Brazil: Ouvidoria](https://www.jtexpress.com.br/contactus/supervise) – Zuständigkeit für Ethikmeldungen gegenüber dem Kundenservice
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – Einfuhrzoll- und ICMS-Regeln für zertifizierte und nicht zertifizierte Shops
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – öffentliche Schlichtungsstelle (10 Tage Antwortfrist, Silber-/Gold-gov.br-Konto)
-- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880`-Erkennung, Link-Regeln, portugiesisches Status-Mapping, 30-Minuten-Taktung und Hilfe-URL
+- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880`-, `8881`- und `99988`-Erkennung, Link-Regeln, portugiesisches Status-Mapping, 30-Minuten-Taktung und Hilfe-URL
 :::

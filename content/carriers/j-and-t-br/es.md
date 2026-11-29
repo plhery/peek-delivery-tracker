@@ -3,18 +3,19 @@ title: Seguimiento J&T Express Brazil: estados, aduanas y contacto
 description: Sigue un paquete de J&T Express Brazil: números de 15 dígitos 8880, estados en portugués, Pontos J&T, aduanas Remessa Conforme y atención al cliente.
 slug: seguimiento-jt-express-brazil
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 J&T Express Brazil es la filial brasileña de J&T Express, una red de mensajería urgente fundada en 2015 que opera en numerosos países, 13 de ellos citados en su página de historia. En Brasil entrega pedidos de comercio electrónico, paquetes personales y envíos transfronterizos en los 5.571 municipios del país a través de más de 50 centros de transferencia, más de 1.600 rutas regionales y más de 6.000 Pontos J&T, comercios asociados donde los remitentes depositan sus envíos. Puedes consultar un paquete en la [página de seguimiento de J&T Express Brazil](https://www.jtexpress.com.br/trajectoryQuery), o pegar el número de carta de porte en la casilla superior.
 
 ## Número de seguimiento de J&T Express Brazil: formato y dónde encontrarlo
 
-Busca el código de seguimiento (*código de rastreio*) en el correo de envío de la tienda online o en la página de tu pedido. El rastreador de J&T lo denomina carta de porte (*carta de porte*). J&T Express Brazil utiliza un número de 15 dígitos que empieza por `8880`.
+Busca el código de seguimiento (*código de rastreio*) en el correo de envío de la tienda online o en la página de tu pedido. El rastreador de J&T lo denomina carta de porte (*carta de porte*). J&T Express Brazil utiliza números de 15 dígitos que empiezan por `8880`, `8881` o `99988`.
 
 | Formato (inventado) | Qué es |
 | --- | --- |
-| `888048291736405` | Carta de porte de J&T Express Brazil: `8880` seguido de 11 dígitos. |
+| `888048291736405` | Carta de porte de J&T Express Brazil: `8880` o `8881` seguido de 11 dígitos. |
+| `999884829173640` | Carta de porte de J&T Express Brazil: `99988` seguido de 10 dígitos. |
 
 Si tu mensaje de envío trae un código de 15 caracteres que empieza por `BR` (`BR`, 12 dígitos y un último dígito o letra), pertenece a [SPX Express Brazil](carrier:spx-br) y no a J&T; un código de 13 caracteres terminado en `BR` con dos letras iniciales y nueve dígitos corresponde a [Correios](carrier:correios-br); uno de 17 caracteres que empieza por `AJ` es de Anjun Logistics; y un número de 14 dígitos sin el prefijo `8880` suele pertenecer a Jadlog. Consulta [formatos de números de seguimiento](guide:tracking-number-formats) si tienes dudas sobre qué transportista emitió tu código.
 
@@ -76,7 +77,7 @@ Contacta primero con el vendedor para reembolsos o cambios de dirección. Para c
 
 ## Seguir un paquete de J&T Express Brazil con Peek
 
-[Peek](/) reconoce automáticamente una carta de porte de 15 dígitos iniciada por `8880` como J&T Express Brazil («Transportista detectado»), además de los enlaces `jtexpress.com.br/trajectoryQuery` o `/mobile/expressTracking` que incluyan `waybillNo=`. Si Peek sugiere otro transportista para otro código, pulsa «Cambiar» al añadirlo o «Cambiar transportista» en la ficha del paquete y selecciona J&T Express Brazil (buscar «J&T Express Brasil» o «J&T Brazil» también lo encuentra; Peek sigue a más de 4.500 transportistas).
+[Peek](/) reconoce automáticamente una carta de porte de 15 dígitos iniciada por `8880`, `8881` o `99988` como J&T Express Brazil («Transportista detectado»), además de los enlaces `jtexpress.com.br/trajectoryQuery` o `/mobile/expressTracking` que incluyan `waybillNo=`. Si Peek sugiere otro transportista para otro código, pulsa «Cambiar» al añadirlo o «Cambiar transportista» en la ficha del paquete y selecciona J&T Express Brazil (buscar «J&T Express Brasil» o «J&T Brazil» también lo encuentra; Peek sigue a más de 4.500 transportistas).
 
 Peek consulta directamente el rastreador público de J&T Express Brazil y muestra la fase actual («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En reparto», «Entregado»), las descripciones en portugués y las horas leídas en horario de Brasil (`America/Sao_Paulo`, mostradas en la zona horaria de tu dispositivo). Peek no muestra fecha estimada, punto de recogida ni foto de entrega. Cuando una línea de J&T incluye el nombre del repartidor, aparece enmascarado tal como lo escribe J&T.
 
@@ -90,7 +91,7 @@ Puedes elegir avisos para «Cada escaneo», «Pasos importantes» o «Solo la en
 
 ### ¿Cómo es un número de seguimiento de J&T Express Brazil?
 
-Una carta de porte de J&T Express Brazil tiene 15 dígitos y empieza por `8880` (por ejemplo, `888048291736405`, dígitos inventados). Pégala en Peek o en la web de seguimiento de J&T.
+Una carta de porte de J&T Express Brazil tiene 15 dígitos y empieza por `8880`, `8881` o `99988` (por ejemplo, `888048291736405` o `999884829173640`, dígitos inventados). Pégala en Peek o en la web de seguimiento de J&T.
 
 ### ¿Por qué mi paquete de J&T Express lleva días en `Em transferencia`?
 
@@ -116,5 +117,5 @@ Llama al `0800-055-0050`, escribe a `meajuda@jtexpress.com.br` (o a `escalations
 - [J&T Express Brazil: Ouvidoria](https://www.jtexpress.com.br/contactus/supervise) – alcance ético frente a atención al cliente
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – reglas del impuesto de importación e ICMS para tiendas certificadas y no certificadas
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – plataforma pública de mediación (respuesta en 10 días, cuenta gov.br plata/oro)
-- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – detección `8880`, reglas de enlace, mapeo de estados en portugués, frecuencia de 30 minutos y URL de ayuda
+- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – detección `8880`, `8881` y `99988`, reglas de enlace, mapeo de estados en portugués, frecuencia de 30 minutos y URL de ayuda
 :::

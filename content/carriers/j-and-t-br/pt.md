@@ -3,18 +3,19 @@ title: Rastreio J&T Express Brazil: estado, alfândega e contacto
 description: Acompanha uma encomenda J&T Express Brazil: números 8880 de 15 dígitos, estados em português, Pontos J&T, alfândega Remessa Conforme e apoio ao cliente.
 slug: rastreio-jt-express-brazil
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 A J&T Express Brazil é a operação brasileira da J&T Express, uma rede de distribuição expresso fundada em 2015 que atua em vários países, 13 deles referidos na sua página de história. No Brasil, entrega encomendas de comércio eletrónico, envios pessoais e remessas transfronteiriças nos 5 571 municípios através de mais de 50 centros de transferência, mais de 1 600 rotas regionais e mais de 6 000 Pontos J&T, lojas parceiras onde os remetentes entregam encomendas. Podes consultar um envio na [página de rastreio da J&T Express Brazil](https://www.jtexpress.com.br/trajectoryQuery), ou colar o número da carta de porte na caixa acima.
 
 ## Número de rastreio J&T Express Brazil: formato e onde encontrar
 
-Procura o código de seguimento (*código de rastreio*) no e-mail de envio da loja online ou na página da tua encomenda. A página da J&T chama-lhe carta de porte (*carta de porte*). A J&T Express Brazil utiliza um número de 15 dígitos que começa por `8880`.
+Procura o código de seguimento (*código de rastreio*) no e-mail de envio da loja online ou na página da tua encomenda. A página da J&T chama-lhe carta de porte (*carta de porte*). A J&T Express Brazil utiliza números de 15 dígitos que começam por `8880`, `8881` ou `99988`.
 
 | Formato (inventado) | O que é |
 | --- | --- |
-| `888048291736405` | Carta de porte da J&T Express Brazil: `8880` seguido de 11 dígitos. |
+| `888048291736405` | Carta de porte da J&T Express Brazil: `8880` ou `8881` seguido de 11 dígitos. |
+| `999884829173640` | Carta de porte da J&T Express Brazil: `99988` seguido de 10 dígitos. |
 
 Se a mensagem de envio indicar um código de 15 caracteres iniciado por `BR` (`BR`, 12 dígitos e um dígito ou letra final), pertence à [SPX Express Brazil](carrier:spx-br) e não à J&T; um código de 13 caracteres terminado em `BR` com duas letras iniciais e nove dígitos pertence aos [Correios](carrier:correios-br); um código de 17 caracteres iniciado por `AJ` pertence à Anjun Logistics; e um número de 14 dígitos sem o prefixo `8880` pertence frequentemente à Jadlog. Consulta [formatos de números de rastreio](guide:tracking-number-formats) se não tiveres a certeza de qual a transportadora.
 
@@ -76,7 +77,7 @@ Contacta primeiro o vendedor para reembolsos ou alterações de morada. Para fal
 
 ## Seguir uma encomenda J&T Express Brazil com o Peek
 
-O [Peek](/) reconhece automaticamente um número de 15 dígitos iniciado por `8880` como J&T Express Brazil («Transportadora detetada»), bem como ligações coladas de `jtexpress.com.br/trajectoryQuery` ou `/mobile/expressTracking` com `waybillNo=`. Se o Peek sugerir outra transportadora para outro código, toca em «Alterar» ao adicionar ou em «Alterar transportadora» no ecrã da encomenda e escolhe J&T Express Brazil (pesquisar «J&T Express Brasil» ou «J&T Brazil» também a encontra; o Peek acompanha mais de 4 500 transportadoras).
+O [Peek](/) reconhece automaticamente um número de 15 dígitos iniciado por `8880`, `8881` ou `99988` como J&T Express Brazil («Transportadora detetada»), bem como ligações coladas de `jtexpress.com.br/trajectoryQuery` ou `/mobile/expressTracking` com `waybillNo=`. Se o Peek sugerir outra transportadora para outro código, toca em «Alterar» ao adicionar ou em «Alterar transportadora» no ecrã da encomenda e escolhe J&T Express Brazil (pesquisar «J&T Express Brasil» ou «J&T Brazil» também a encontra; o Peek acompanha mais de 4 500 transportadoras).
 
 O Peek consulta diretamente o seguimento público da J&T Express Brazil e mostra a etapa atual («Etiqueta criada», «Aceite pela transportadora», «Em trânsito», «Em distribuição», «Entregue»), as descrições em português e os horários lidos na hora local brasileira (`America/Sao_Paulo`, apresentados no fuso horário do teu dispositivo). O Peek não mostra data prevista, ponto de levantamento nem fotografia de entrega. Quando um registo da J&T refere o estafeta, o nome aparece ocultado tal como a J&T o escreve.
 
@@ -90,7 +91,7 @@ Podes escolher alertas para «Todos os registos», «Passos importantes» ou «S
 
 ### Qual é o aspeto de um número de rastreio J&T Express Brazil?
 
-Uma carta de porte da J&T Express Brazil tem 15 dígitos e começa por `8880` (por exemplo `888048291736405`, dígitos inventados). Cola-a no Peek ou na página de rastreio da J&T.
+Uma carta de porte da J&T Express Brazil tem 15 dígitos e começa por `8880`, `8881` ou `99988` (por exemplo `888048291736405` ou `999884829173640`, dígitos inventados). Cola-a no Peek ou na página de rastreio da J&T.
 
 ### Porque é que a minha encomenda J&T Express fica dias em `Em transferencia`?
 
@@ -116,5 +117,5 @@ Liga para `0800-055-0050`, envia e-mail para `meajuda@jtexpress.com.br` (ou `esc
 - [J&T Express Brazil: Ouvidoria](https://www.jtexpress.com.br/contactus/supervise) – âmbito ético face ao apoio ao cliente
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – regras de imposto federal de importação e ICMS para lojas certificadas e não certificadas
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – plataforma pública de mediação (resposta em 10 dias, conta gov.br prata/ouro)
-- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – deteção `8880`, regras de URL, mapeamento de estados em português, ritmo de 30 minutos e ligação de ajuda
+- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – deteção `8880`, `8881` e `99988`, regras de URL, mapeamento de estados em português, ritmo de 30 minutos e ligação de ajuda
 :::

@@ -3,18 +3,19 @@ title: 极兔巴西（J&T Express Brazil）查询：单号、状态与清关
 description: 查询巴西极兔（J&T Express Brazil）包裹：8880 开头 15 位单号、葡语状态说明、Remessa Conforme 清关规则与客服。
 slug: jt-express-brazil-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 极兔速递巴西（J&T Express Brazil）是 J&T Express 的巴西分支；J&T Express 是成立于 2015 年的快递物流网络，业务遍及多个国家，其发展历程页面点名了其中 13 个。在巴西，它通过 50 多个转运中心、1,600 多条区域干线以及 6,000 多个 Pontos J&T 合作寄件网点，覆盖全巴西全部 5,571 个市镇，承接电商包裹、个人寄件和跨境直邮。你可以在 [J&T Express Brazil 网站查询页](https://www.jtexpress.com.br/trajectoryQuery)查件，或直接把运单号粘贴到上方查询框。
 
 ## 极兔巴西运单号格式与查找方式
 
-运单号（葡萄牙语 *código de rastreio*）可在网店的发货邮件或购物平台订单页面上找到；J&T 查询页称之为运单（*carta de porte*）。J&T Express Brazil 使用以 `8880` 开头的 15 位纯数字运单号。
+运单号（葡萄牙语 *código de rastreio*）可在网店的发货邮件或购物平台订单页面上找到；J&T 查询页称之为运单（*carta de porte*）。J&T Express Brazil 使用以 `8880`、`8881` 或 `99988` 开头的 15 位纯数字运单号。
 
 | 格式（虚构） | 说明 |
 | --- | --- |
-| `888048291736405` | 极兔巴西运单号：`8880` 后接 11 位数字。 |
+| `888048291736405` | 极兔巴西运单号：`8880` 或 `8881` 后接 11 位数字。 |
+| `999884829173640` | 极兔巴西运单号：`99988` 后接 10 位数字。 |
 
 如果你的发货通知里是以 `BR` 开头的 15 位单号（`BR`、12 位数字加 1 位数字或字母），那属于 [SPX Express Brazil](carrier:spx-br) 而非极兔；两位字母、九位数字加 `BR` 结尾的 13 位单号属于巴西邮政 [Correios](carrier:correios-br)；以 `AJ` 开头的 17 位单号属于[安骏物流（Anjun Logistics）](carrier:anjun)；不带 `8880` 前缀的 14 位数字则多属于 Jadlog。如果不确定单号归属哪家快递，请看[运单号格式指南](guide:tracking-number-formats)（英文）。
 
@@ -76,7 +77,7 @@ J&T Express Brazil 还提供接入巴西税务合规计划 *Programa Remessa Con
 
 ## 使用 Peek 跟踪极兔巴西包裹
 
-输入以 `8880` 开头的 15 位运单号时，[Peek](/) 会以高置信度自动识别为 J&T Express Brazil；同时也支持粘贴包含 `waybillNo=` 的 `jtexpress.com.br/trajectoryQuery` 或 `/mobile/expressTracking` 链接。如果遇到其他格式而 Peek 猜成别家，可在添加时点击“更换”或在包裹页点击“更换快递公司”选择 J&T Express Brazil（搜索“J&T Express Brasil”或“J&T Brazil”也能找到）。
+输入以 `8880`、`8881` 或 `99988` 开头的 15 位运单号时，[Peek](/) 会以高置信度自动识别为 J&T Express Brazil；同时也支持粘贴包含 `waybillNo=` 的 `jtexpress.com.br/trajectoryQuery` 或 `/mobile/expressTracking` 链接。如果遇到其他格式而 Peek 猜成别家，可在添加时点击“更换”或在包裹页点击“更换快递公司”选择 J&T Express Brazil（搜索“J&T Express Brasil”或“J&T Brazil”也能找到）。
 
 Peek 直接查询 J&T Express Brazil 网站访客跟踪接口，显示当前阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”）、极兔的葡萄牙语扫描描述，以及按巴西本地时间（`America/Sao_Paulo`）解析并换算为你设备时区的时间戳。Peek 不显示预计送达日期、自提点或签收照片；当极兔记录里出现快递员姓名时，会按极兔原文以脱敏方式显示。
 
@@ -90,7 +91,7 @@ Peek 最多每 30 分钟向 J&T Express Brazil 查询一次，在你打开包裹
 
 ### 极兔巴西运单号长什么样？
 
-J&T Express Brazil 运单号是以 `8880` 开头的 15 位数字（例如 `888048291736405`，数字为虚构），直接粘贴到 Peek 或极兔查询页即可查询。
+J&T Express Brazil 运单号是以 `8880`、`8881` 或 `99988` 开头的 15 位数字（例如 `888048291736405` 或 `999884829173640`，数字为虚构），直接粘贴到 Peek 或极兔查询页即可查询。
 
 ### 为什么我的极兔巴西包裹连续几天都显示 `Em transferencia`？
 
@@ -116,5 +117,5 @@ J&T Express Brazil 运单号是以 `8880` 开头的 15 位数字（例如 `88804
 - [J&T Express Brazil: Ouvidoria](https://www.jtexpress.com.br/contactus/supervise) – 监察渠道受理范围与客服区分
 - [Receita Federal: Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) – 认证与非认证商家的进口关税及 ICMS 规则
 - [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1) – 公共消费者调解平台（10 天回复期、银牌/金牌 gov.br 账号）
-- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880` 单号识别、查询链接规则、葡语状态映射、30 分钟刷新频率与帮助链接
+- [Universal Parcel Scraper: j-and-t-br](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-br) – `8880`、`8881` 与 `99988` 单号识别、查询链接规则、葡语状态映射、30 分钟刷新频率与帮助链接
 :::

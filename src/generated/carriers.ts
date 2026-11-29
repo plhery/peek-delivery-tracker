@@ -23504,6 +23504,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#db3830"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-spara-paket",
+      "title": "Spåra Yanwen: UL…YP-nummer och vem som levererar",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-spara-paket",
@@ -23730,6 +23738,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#db3830"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-spor-pakke",
+      "title": "Yanwen sporing: UL…YP-format og hvem der leverer",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-spor-pakke",
@@ -23892,6 +23908,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-sporing",
+      "title": "Yanwen sporing: UL…YP-format og hvem som leverer",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-sporing",
@@ -24052,6 +24076,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ORLEN Paczka seuranta: numerot, tilat ja nouto",
       "name": "ORLEN Paczka",
       "color": "#db3830"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-paketin-seuranta",
+      "title": "Yanwen-seuranta: UL…YP-muoto ja kuka toimittaa",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "vinted-go",
@@ -24360,6 +24392,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie zásielky Packeta: číslo Z, stavy a Z-BOX",
       "name": "Packeta",
       "color": "#ba1b02"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-sledovanie-zasielok",
+      "title": "Sledovanie Yanwen: formát UL…YP a kto doručuje",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "amazon-logistics",
@@ -26100,6 +26140,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження Chronopost: номери, статуси та пункти Pickup",
       "name": "Chronopost",
       "color": "#0056a7"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-vidstezhennia",
+      "title": "Відстеження Yanwen: формат UL…YP і хто доставляє",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "vinted-go",

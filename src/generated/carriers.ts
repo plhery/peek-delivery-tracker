@@ -11370,6 +11370,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "seguimiento-jcex",
+      "title": "Seguimiento JCEX: números JCZ, estados y quién entrega",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "lingdong",
       "catalog": "lingdong",
       "slug": "lingdong-seguimiento",
@@ -11696,6 +11704,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sending seguimiento: número, estados y teléfono",
       "name": "Sending",
       "color": "#e52021"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "seguimiento-hywl",
+      "title": "Seguimiento HYWL: números TRK de Huiyi Logistics y escaneos",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ywe",
@@ -13836,6 +13852,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "seguimento-jcex",
+      "title": "Seguimento JCEX: números JCZ, estados e quem entrega",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "lingdong",
       "catalog": "lingdong",
       "slug": "seguimento-lingdong",
@@ -14162,6 +14186,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Seguimento Sending: número, estados e contacto telefónico",
       "name": "Sending",
       "color": "#e52021"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "seguimento-hywl",
+      "title": "Seguimento HYWL: números TRK Huiyi Logistics e registos",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ywe",
@@ -16230,6 +16262,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "rastreamento-jcex",
+      "title": "Rastreamento JCEX: códigos JCZ, status e quem entrega",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "lingdong",
       "catalog": "lingdong",
       "slug": "rastreamento-lingdong",
@@ -16532,6 +16572,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreamento Sending na Espanha: código, status e contato",
       "name": "Sending",
       "color": "#e52021"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "rastreamento-hywl",
+      "title": "Rastreamento HYWL: códigos TRK Huiyi Logistics e etapas",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ywe",
@@ -18974,6 +19022,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sending śledzenie w Hiszpanii: numer, statusy i telefon",
       "name": "Sending",
       "color": "#e52021"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "sledzenie-hywl",
+      "title": "Śledzenie HYWL: numery TRK Huiyi Logistics i skany",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ywe",

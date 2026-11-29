@@ -18,6 +18,9 @@ struct ParcelDetailView: View {
     var listFree = true
     /// Someone opened the parcel. The one shown beside the list by itself, so that the column isn't empty, is not read.
     var chosen = true
+    /// Opens Add with the number a mistyped one's note suggests, under the parcel's name. Without it, the note only
+    /// names the number.
+    var trackSuggested: ((_ number: String, _ label: String) -> Void)?
 
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
@@ -475,7 +478,7 @@ struct ParcelDetailView: View {
                         } else if let likely = parcel.likelyCarrierPrompt() {
                             likelyCarrierPrompt(likely.carrier, waited: likely.waited, tint: branding.ink)
                         } else if let shape = parcel.nonTrackingShape {
-                            nonTrackingPrompt(shape, tint: branding.ink)
+                            nonTrackingPrompt(shape, label: parcel.label, tint: branding.ink)
                         }
                     }
                 })
@@ -827,15 +830,32 @@ struct ParcelDetailView: View {
 
     /// A number that looks like a shop's order number or a shipping container's, one carrier's with a character
     /// missing or one too many, a post's with a digit, or is shorter than tracking numbers are: where the tracking
-    /// number is, or that it may be mistyped, and the way to choose the carrier.
-    private func nonTrackingPrompt(_ shape: NonTrackingShape, tint: Color) -> some View {
+    /// number is, or that it may be mistyped, and the way to choose the carrier. A digit typed twice names the number
+    /// without it, with a way to add that one.
+    private func nonTrackingPrompt(_ shape: NonTrackingShape, label: String, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             switch shape {
             case .order(let shop):
                 Text(NonTrackingShape.orderNote(shop, localizer: localizer))
             case .container:
                 Text(localizer.text("link.notTracking.container"))
-            case .mistyped(let carrier, let change, let postal):
+            case .mistyped(let carrier, _, _, let suggestion?):
+                Text(localizer.text("link.notTracking.extraSuggested", [
+                    "carrier": catalog.info(for: carrier, language: localizer.language).displayName, "number": suggestion,
+                ]))
+                if let trackSuggested {
+                    Button {
+                        DeliveryAnalytics.shared.action("parcel-track-suggested")
+                        trackSuggested(suggestion, label)
+                    } label: {
+                        Text(localizer.text("link.notTracking.trackSuggested", ["number": suggestion]))
+                            .font(.footnote.weight(.semibold))
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(TactileButtonStyle())
+                }
+            case .mistyped(let carrier, let change, let postal, nil):
                 Text(localizer.text(NonTrackingShape.mistypedKey(change, postal: postal),
                                     ["carrier": catalog.info(for: carrier, language: localizer.language).displayName]))
             case .short:

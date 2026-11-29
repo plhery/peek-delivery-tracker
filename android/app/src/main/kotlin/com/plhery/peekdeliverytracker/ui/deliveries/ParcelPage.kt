@@ -448,6 +448,7 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
         onMap = { state.openMap(pageId, it) },
         onEditCarrier = { carrier, focus -> state.editCarrier(pageId, carrier, focus) }, onRename = { state.renameOnPage(pageId, it) },
         onShare = { state.shareOnPage(pageId, it) },
+        onTrackSuggested = { state.trackSuggested(it, parcel.label) },
     )
 }
 

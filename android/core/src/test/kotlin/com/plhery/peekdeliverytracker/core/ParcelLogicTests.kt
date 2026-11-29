@@ -840,6 +840,17 @@ class ParcelLogicTests {
         // J&T Germany's rule leaves out the numbers its other rule takes, still twelve digits.
         assertEquals(NonTrackingShape.Mistyped(CarrierId.JAndTDe, NonTrackingShape.Change.Extra), CarrierCatalog.nonTrackingShape("JTDE1234567890123"))
         assertEquals(NonTrackingShape.Mistyped(CarrierId.JAndTDe, missing), CarrierCatalog.nonTrackingShape("JTDE12345678901"))
+        // A synthetic J&T Germany number whose check digit adds up, JTDE580057748256, with a 0 or a 2 typed twice: the
+        // reading with one taken out is the one whose check digit adds up. With its last digit wrong too, none does.
+        // J&T Australia's numbers have no check digit, and China Post's ZA ones start with an international serial.
+        val extra = NonTrackingShape.Change.Extra
+        val doubled = NonTrackingShape.Mistyped(CarrierId.JAndTDe, extra, suggestion = "JTDE580057748256")
+        assertEquals(doubled, CarrierCatalog.nonTrackingShape("JTDE5800057748256"))
+        assertEquals(doubled, CarrierCatalog.nonTrackingShape("JTDE5800577482256"))
+        assertEquals("link.notTracking.extraSuggested", doubled.noteKey)
+        assertEquals(NonTrackingShape.Mistyped(CarrierId.JAndTDe, extra), CarrierCatalog.nonTrackingShape("JTDE5800057748257"))
+        assertEquals(NonTrackingShape.Mistyped(CarrierId.JAndTAu, extra), CarrierCatalog.nonTrackingShape("JTAU5582047193650"))
+        assertEquals(NonTrackingShape.Mistyped(CarrierId.ChinaPost, extra), CarrierCatalog.nonTrackingShape("ZA714334128174"))
         assertNull(CarrierCatalog.nonTrackingShape("1Z999AA10123456784"))
         assertNull(CarrierCatalog.nonTrackingShape("JJD0000000000000000"))
         assertNull(CarrierCatalog.nonTrackingShape("1Z999AA10123456"))

@@ -482,9 +482,43 @@ class CarrierCatalog private constructor(
     }
 
     /**
+     * The rule that decided detection's answer for one of its carriers, when that rule checked a check digit: the
+     * first of the rules that could have decided, when they all name one checksum (`checksumRule` in
+     * src/lib/doubledDigit.ts).
+     */
+    private fun checksumRule(match: CarrierMatch, carrier: CarrierId, number: String): CarrierDefinition.DetectionRule? {
+        val fitting = definitions[carrier]?.detectionRules.orEmpty().filter { rule ->
+            matches(number, rule.pattern) && rule.rawPattern.let { it == null || matches(number, it) }
+        }
+        val deciding = if (match.confidence == CarrierMatch.Confidence.High) fitting.filter { it.confidence == "high" } else fitting
+        val first = deciding.firstOrNull() ?: return null
+        val checksum = first.checksum ?: return null
+        return if (deciding.all { it.checksum == checksum }) first else null
+    }
+
+    /**
+     * The carrier's number with one of two identical neighbouring digits left out, when that is the one such reading
+     * whose check digit adds up for it: a digit typed twice. None for a carrier whose numbers have no check digit, nor
+     * for S10 numbers (`undoubled` in src/peek/lookup/reading.ts).
+     */
+    private fun undoubled(normalized: String, carrier: CarrierId): String? {
+        val readings = doubledDigitReadings(normalized).filter { reading ->
+            val match = detect(reading)
+            val rule = if (match.confidence == CarrierMatch.Confidence.High && match.carrier == carrier) {
+                checksumRule(match, carrier, reading)
+            } else {
+                null
+            }
+            rule != null && rule.confidence == "high" && rule.checksum !in POSTAL_CHECKSUMS
+        }
+        return readings.singleOrNull()
+    }
+
+    /**
      * A number that starts like one carrier's numbers but is one character short of their length or one over it, or
      * is one digit off a post's international shape (`postal`): it may be mistyped. Only when no high-confidence rule
-     * takes the number as it is, and the rules it is one character off are one carrier's (`mistypedNumber` in
+     * takes the number as it is, and the rules it is one character off are one carrier's. One over, it names the
+     * number a digit typed twice would have been, when its check digit says so (`mistypedNumber` in
      * src/peek/lookup/reading.ts).
      */
     fun mistypedNumber(normalized: String): NonTrackingShape.Mistyped? {
@@ -496,7 +530,9 @@ class CarrierCatalog private constructor(
             }
         }
         val first = found.firstOrNull() ?: return postalDigitOff(normalized)
-        return if (found.all { it.carrier == first.carrier }) first else null
+        if (!found.all { it.carrier == first.carrier }) return null
+        val suggestion = if (first.change == NonTrackingShape.Change.Extra) undoubled(normalized, first.carrier) else null
+        return if (suggestion != null) first.copy(suggestion = suggestion) else first
     }
 
     /**
@@ -1388,6 +1424,17 @@ class CarrierCatalog private constructor(
         /** The international postal shape (S10) with a digit too few or too many: two letters, 8 or 10 digits, two
          * letters. */
         private const val POSTAL_DIGIT_OFF = """^[A-Z]{2}(?:\d{8}|\d{10})[A-Z]{2}$"""
+
+        /** Check digits the posts' international numbers (S10) and those starting with their serial carry: the ones
+         * looked up with what read as a digit typed twice were right as typed. */
+        private val POSTAL_CHECKSUMS = setOf("s10", "s10-serial")
+
+        /** The numbers left by taking out one digit of two identical neighbours, each once: what a digit typed twice
+         * was. */
+        fun doubledDigitReadings(number: String): List<String> = (0 until number.length - 1)
+            .filter { number[it] in '0'..'9' && number[it] == number[it + 1] }
+            .map { number.removeRange(it, it + 1) }
+            .distinct()
 
         /** Whether leaving out one character after the rule's start, or adding one, makes the number fit the rule. */
         private fun oneCharacterOff(number: String, start: String, pattern: String): NonTrackingShape.Change? {

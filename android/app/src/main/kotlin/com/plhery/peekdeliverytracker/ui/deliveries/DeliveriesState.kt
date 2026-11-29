@@ -941,6 +941,16 @@ internal class DeliveriesState(
     }
 
     /**
+     * `trackSuggested(_:label:)`: the number a mistyped parcel's note suggests opens Add under that parcel's name, over
+     * the list it reveals the new parcel on.
+     */
+    fun trackSuggested(number: String, label: String) {
+        source.action("parcel-track-suggested")
+        showList()
+        addSharedDraft(SharedParcelDraft(label = label, trackingInput = number))
+    }
+
+    /**
      * Add has taken the text and the name it opened with, or was filled with while it was up ([AddRequest.fill]): its
      * form keeps them from then on, the window doesn't keep them twice, and a window made again doesn't fill it again.
      */

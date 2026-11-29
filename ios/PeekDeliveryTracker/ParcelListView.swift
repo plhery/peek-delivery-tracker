@@ -698,7 +698,8 @@ private struct DeliveryListView: View {
     private func page(_ parcelID: UUID, release: (() -> Void)? = nil) -> some View {
         ParcelDetailView(parcelID: parcelID, transition: parcelTransition,
                          sample: parcelID == FirstOpenJourney.parcelID ? sample : nil, release: release,
-                         covering: $pageCovered, listFree: isSelected && !listCovered, chosen: navigation.chosen == parcelID)
+                         covering: $pageCovered, listFree: isSelected && !listCovered, chosen: navigation.chosen == parcelID,
+                         trackSuggested: { trackSuggested($0, label: $1) })
             .environment(\.keyboardInFront, keyboardFree && !searchFocused)
     }
 
@@ -710,6 +711,14 @@ private struct DeliveryListView: View {
     private func show(_ parcelID: UUID) {
         closeSheets()
         navigation.open(parcelID)
+    }
+
+    /// Add, with the number a mistyped parcel's note suggests under that parcel's name, over the list it reveals the
+    /// new parcel on.
+    private func trackSuggested(_ number: String, label: String) {
+        showList()
+        sharedDraft = SharedParcelDraft(label: label, trackingInput: number)
+        showingAdd = true
     }
 
     /// The list, as the widget opens it. Beside a parcel, it is in view already.

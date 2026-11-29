@@ -950,9 +950,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   (`mistypedNumber` in `src/peek/lookup/reading.ts`). One over that reads as a digit typed
   twice also names the number without it, with a button to track that: the one reading with
   one of two identical neighbouring digits left out that a high-confidence rule of that
-  carrier takes with its check digit, other than the S10 one or an S10 serial's. On the web
-  the parcel page hands it to the front door, asking that carrier first, and the detail opens
-  the Add sheet with it under the parcel's name. One a digit off the international
+  carrier takes with its check digit, other than the S10 one or an S10 serial's. The web's
+  parcel page hands it to the front door, asking that carrier first; the parcel detail on the
+  web, iPhone, iPad, Mac and Android opens the Add sheet with it under the parcel's name. One
+  a digit off the international
   postal shape (two letters, 8 or 10 digits, two letters) names the post that every reading
   with the digit put back or taken out whose S10 check digit adds up belongs to, when that is
   one post and no carrier's rule was one character off.

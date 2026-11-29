@@ -156,8 +156,8 @@ internal class PassBell(
  * `working` a change being saved, which the bell waits for.
  * `onMap` opens the map, TalkBack going back to the given element once it closes, `onEditCarrier` the carrier
  * editor, on the carrier a prompt names, TalkBack going back to the mark or the button that opened it, `onRename`
- * the rename alert, TalkBack going back to the name, and `onShare` the share sheet, or the reader link's own share,
- * TalkBack going back to the share button.
+ * the rename alert, TalkBack going back to the name, `onShare` the share sheet, or the reader link's own share,
+ * TalkBack going back to the share button, and `onTrackSuggested` Add with the number a mistyped one's note suggests.
  */
 @Composable
 internal fun LivePassCard(
@@ -175,6 +175,7 @@ internal fun LivePassCard(
     onRename: (AccessibilityFocus?) -> Unit,
     onShare: (AccessibilityFocus?) -> Unit,
     modifier: Modifier = Modifier,
+    onTrackSuggested: ((number: String) -> Unit)? = null,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -337,7 +338,7 @@ internal fun LivePassCard(
             }
             if (editable) {
                 carrierPrompt(parcel, now, localizer, identities, language)?.let { prompt ->
-                    CarrierPrompt(prompt, ink) { onEditCarrier(prompt.carrier, it) }
+                    CarrierPrompt(prompt, ink, onTrackSuggested) { onEditCarrier(prompt.carrier, it) }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -585,7 +586,13 @@ private fun BellButton(parcel: Parcel, bell: PassBell, working: Boolean, tint: C
  * What the page asks of the parcel's carrier, the words of the button that answers it, if it has one, and the carrier
  * the editor that button opens starts on, where it names one.
  */
-internal class CarrierPromptCopy(val text: String, val action: String?, val carrier: CarrierId? = null)
+internal class CarrierPromptCopy(
+    val text: String,
+    val action: String?,
+    val carrier: CarrierId? = null,
+    /** The number a mistyped one's note suggests, and the button that adds it. */
+    val suggestion: Pair<String, String>? = null,
+)
 
 /**
  * The first of what the page asks of the parcel's carrier: the delivery postcode its carrier, or the one its number
@@ -619,25 +626,49 @@ internal fun carrierPrompt(
         return CarrierPromptCopy(text, if (it.waited) localizer.text("link.likely.choose") else null)
     }
     val shape = parcel.nonTrackingShape ?: return null
+    val suggestion = (shape as? NonTrackingShape.Mistyped)?.suggestion
     val text = when (shape) {
         is NonTrackingShape.Order -> NonTrackingShape.orderNote(shape.shop, localizer, language)
         NonTrackingShape.Container -> localizer.text("link.notTracking.container")
-        is NonTrackingShape.Mistyped -> named(shape.noteKey, shape.carrier)
+        is NonTrackingShape.Mistyped -> localizer.text(
+            shape.noteKey,
+            mapOf("carrier" to identities.displayName(shape.carrier, language)) + listOfNotNull(suggestion?.let { "number" to it }),
+        )
         NonTrackingShape.Short -> localizer.text("link.notTracking.short")
     }
-    return CarrierPromptCopy(text, localizer.text("link.chooseCarrier"))
+    return CarrierPromptCopy(
+        text, localizer.text("link.chooseCarrier"),
+        suggestion = suggestion?.let { it to localizer.text("link.notTracking.trackSuggested", mapOf("number" to it)) },
+    )
 }
 
 /**
  * What the page asks of the parcel's carrier in footnote, in the card's ink, and the button that answers it, semibold
- * and 44 tall, which gives under the finger and opens the carrier editor (`action`), TalkBack coming back to it.
+ * and 44 tall, which gives under the finger and opens the carrier editor (`action`), TalkBack coming back to it. A
+ * number the note suggests has its own such button before it, which opens Add with it (`trackSuggested`).
  */
 @Composable
-private fun CarrierPrompt(prompt: CarrierPromptCopy, tint: Color, action: (AccessibilityFocus) -> Unit) {
+private fun CarrierPrompt(
+    prompt: CarrierPromptCopy,
+    tint: Color,
+    trackSuggested: ((String) -> Unit)?,
+    action: (AccessibilityFocus) -> Unit,
+) {
     val type = PeekTheme.type
     val focus = remember { AccessibilityFocus() }
     Column(Modifier.testTag(PAGE_PROMPT).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(prompt.text, color = tint, style = type.footnote.sfLines())
+        val suggestion = prompt.suggestion
+        if (suggestion != null && trackSuggested != null) {
+            Box(
+                Modifier
+                    .heightIn(min = HEADER_BUTTON)
+                    .button(interactionSource = null, indication = PressStyle.Tactile, role = Role.Button) { trackSuggested(suggestion.first) },
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(suggestion.second, color = tint, style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines())
+            }
+        }
         if (prompt.action != null) {
             Box(
                 Modifier

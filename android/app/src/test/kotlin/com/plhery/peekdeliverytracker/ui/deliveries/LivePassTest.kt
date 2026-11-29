@@ -153,13 +153,19 @@ class LivePassTest {
     }
 
     /** `parcel` on its own in the list's card width, as the page draws its pass, through [LivePassCard]. */
-    private fun card(parcel: () -> Parcel, atlas: () -> WorldAtlas? = { WorldAtlases.loadedOrNull() }, readerLink: Boolean = false, onMap: () -> Unit = {}) {
+    private fun card(
+        parcel: () -> Parcel,
+        atlas: () -> WorldAtlas? = { WorldAtlases.loadedOrNull() },
+        readerLink: Boolean = false,
+        onMap: () -> Unit = {},
+        onTrackSuggested: (String) -> Unit = {},
+    ) {
         compose.waitsForMaps()
         compose.setContent {
             CardHost(reduceMotion = false) {
                 LivePassCard(
                     parcel(), atlas(), sample = false, readerLink = readerLink, bell = null, working = false, onMap = { onMap() },
-                    onEditCarrier = { _, _ -> }, onRename = {}, onShare = {},
+                    onEditCarrier = { _, _ -> }, onRename = {}, onShare = {}, onTrackSuggested = onTrackSuggested,
                 )
             }
         }
@@ -534,6 +540,24 @@ class LivePassTest {
         parcel = parcel.copy(trackingNumber = "AB123")
         compose.waitForIdle()
         assertTrue(textExists("shorter than most tracking numbers"))
+    }
+
+    @Test
+    fun aDigitTypedTwiceIsNamedWithAWayToTrackTheNumberWithoutIt() {
+        // Synthetic: a J&T Germany number with a 0 typed twice, whose check digit adds up without it.
+        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "JTDE5800057748256", carrierData = null))
+        val tracked = mutableListOf<String>()
+        card({ parcel }, onTrackSuggested = { tracked += it })
+        assertTrue(textExists("One character too many for J&T Express Germany: did you mean JTDE580057748256?"))
+        compose.onNode(hasText("Choose the carrier") and hasClickAction()).assertExists()
+        compose.onNode(hasText("Track JTDE580057748256") and hasClickAction()).performClick()
+        assertEquals(listOf("JTDE580057748256"), tracked)
+
+        // Without a reading whose check digit adds up, the note asks to compare the number, and suggests none.
+        parcel = parcel.copy(trackingNumber = "JTDE5800057748257")
+        compose.waitForIdle()
+        assertTrue(textExists("has one character too many"))
+        assertFalse(textExists("Track JTDE"))
     }
 
     @Test

@@ -279,8 +279,9 @@ enum NonTrackingShape: Equatable, Sendable {
     case order(shop: String)
     case container
     /// The number starts like the carrier's numbers and is one character short of their length, or one over it;
-    /// or, `postal`, it is a digit off the international postal shape the post's numbers have.
-    case mistyped(carrier: CarrierID, change: Change, postal: Bool = false)
+    /// or, `postal`, it is a digit off the international postal shape the post's numbers have. One over, the
+    /// `suggestion` is the carrier's number a digit typed twice would have been.
+    case mistyped(carrier: CarrierID, change: Change, postal: Bool = false, suggestion: String? = nil)
     case short
 
     /// What the parcel says of a mistyped number, naming its carrier (`nonTrackingNote` in src/peek/lookup/reading.ts).
@@ -1707,7 +1708,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         if isContainerNumber(normalized) { return .container }
         if let mistyped = catalog.mistypedNumber(normalized) {
-            return .mistyped(carrier: mistyped.carrier, change: mistyped.change, postal: mistyped.postal)
+            return .mistyped(carrier: mistyped.carrier, change: mistyped.change, postal: mistyped.postal,
+                             suggestion: mistyped.suggestion)
         }
         return normalized.count < 8 ? .short : nil
     }
@@ -1779,11 +1781,59 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return (post, change)
     }
 
+    /// The rule that decided detection's answer for one of its carriers, when that rule checked a check digit: the
+    /// first of the rules that could have decided, when they all name one checksum (`checksumRule` in
+    /// src/lib/doubledDigit.ts).
+    private func checksumRule(_ match: CarrierMatch, carrier: CarrierID, number: String) -> CarrierDefinition.DetectionRule? {
+        let fitting = (definitions[carrier]?.detectionRules ?? []).filter { rule in
+            Self.matches(number, pattern: rule.pattern) && rule.rawPattern.map { Self.matches(number, pattern: $0) } != false
+        }
+        let deciding = match.confidence == .high ? fitting.filter { $0.confidence == "high" } : fitting
+        guard let first = deciding.first, let checksum = first.checksum,
+              deciding.allSatisfy({ $0.checksum == checksum }) else { return nil }
+        return first
+    }
+
+    /// The numbers left by taking out one digit of two identical neighbours, each once: what a digit typed twice was.
+    static func doubledDigitReadings(_ number: String) -> [String] {
+        let characters = Array(number)
+        var readings: [String] = []
+        for index in characters.indices.dropLast() where characters[index].isASCII && characters[index].isNumber
+            && characters[index] == characters[index + 1] {
+            var reading = characters
+            reading.remove(at: index)
+            let read = String(reading)
+            if !readings.contains(read) { readings.append(read) }
+        }
+        return readings
+    }
+
+    /// Check digits the posts' international numbers (S10) and those starting with their serial carry: the ones
+    /// looked up with what read as a digit typed twice were right as typed.
+    private static let postalChecksums: Set<String> = ["s10", "s10-serial"]
+
+    /// The carrier's number with one of two identical neighbouring digits left out, when that is the one such reading
+    /// whose check digit adds up for it: a digit typed twice. None for a carrier whose numbers have no check digit, nor
+    /// for S10 numbers (`undoubled` in src/peek/lookup/reading.ts).
+    private func undoubled(_ normalized: String, carrier: CarrierID) -> String? {
+        let readings = Self.doubledDigitReadings(normalized).filter { reading in
+            let match = detect(reading)
+            guard match.confidence == .high, match.carrier == carrier,
+                  let rule = checksumRule(match, carrier: carrier, number: reading),
+                  let checksum = rule.checksum else { return false }
+            return rule.confidence == "high" && !Self.postalChecksums.contains(checksum)
+        }
+        return readings.count == 1 ? readings[0] : nil
+    }
+
     /// A number that starts like one carrier's numbers but is one character short of their length or one over it,
     /// or is one digit off a post's international shape (`postal`): it may be mistyped. Only when no high-confidence
-    /// rule takes the number as it is, and the rules it is one character off are one carrier's (`mistypedNumber` in
+    /// rule takes the number as it is, and the rules it is one character off are one carrier's. One over, it names
+    /// the number a digit typed twice would have been, when its check digit says so (`mistypedNumber` in
     /// src/peek/lookup/reading.ts).
-    func mistypedNumber(_ normalized: String) -> (carrier: CarrierID, change: NonTrackingShape.Change, postal: Bool)? {
+    func mistypedNumber(
+        _ normalized: String
+    ) -> (carrier: CarrierID, change: NonTrackingShape.Change, postal: Bool, suggestion: String?)? {
         guard detect(normalized).confidence != .high else { return nil }
         var found: [(carrier: CarrierID, change: NonTrackingShape.Change)] = []
         for (carrier, definition) in definitions {
@@ -1793,8 +1843,12 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 found.append((carrier, change))
             }
         }
-        guard let first = found.first else { return postalDigitOff(normalized).map { ($0.carrier, $0.change, true) } }
-        return found.allSatisfy({ $0.carrier == first.carrier }) ? (first.carrier, first.change, false) : nil
+        guard let first = found.first else {
+            return postalDigitOff(normalized).map { ($0.carrier, $0.change, true, nil) }
+        }
+        guard found.allSatisfy({ $0.carrier == first.carrier }) else { return nil }
+        let suggestion = first.change == .extra ? undoubled(normalized, carrier: first.carrier) : nil
+        return (first.carrier, first.change, false, suggestion)
     }
 
     /// ISO 6346's letter values: 10 for A and up from there, leaving out 11, 22 and 33.

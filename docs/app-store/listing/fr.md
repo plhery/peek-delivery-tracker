@@ -73,11 +73,6 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Ouvrir un colis ne ferme plus l’app : la version 1.1.20 plantait sur iPhone et iPad dès que tu en ouvrais un.
-• Ajouter des colis par e-mail : quand l’e-mail d’une boutique indique ce que contient ton colis, Peek l’ajoute désormais en haut de la note du colis : les articles, le numéro de commande, un code de retrait ou le délai pour le retourner. Garde-le dans ta note ou retire-le ; un bouton dans les Réglages désactive cette fonction.
-• Quand tu te connectes, un colis ajouté avant la connexion et dont le lien de suivi avait expiré n’est plus perdu : il reste sur ton téléphone avec sa note et ses fichiers jusqu’à ce que tu le supprimes.
-• Tant que le transporteur n’a que l’étiquette, les listes et les widgets affichent désormais « selon Planzer : aujourd’hui » au lieu de « prévu aujourd’hui », car un jour annoncé si tôt change souvent.
-• Quand un transporteur connaît un numéro mais n’affiche pas de suivi pour celui-ci, Peek le dit désormais, au lieu d’indiquer que le transporteur ne connaît pas ce numéro.
-• Passeport : les chiffres qui ont changé depuis ta dernière visite défilent une fois jusqu’à leur nouvelle valeur, et un nouveau pays fait de la place pour son tampon. Si Peek n’a pas pu lire ton compte, le passeport ne repart plus de 0.
-• 27 transporteurs de plus au choix, pour la plupart des sociétés de logistique chinoises.
+• Si Peek se ferme de façon inattendue, l’app envoie désormais un rapport de plantage à sa prochaine ouverture, pour qu’on puisse corriger le problème plus vite. Il indique où l’app s’est arrêtée, le modèle de ton appareil et les versions du système et de l’app, jamais tes colis, tes numéros de suivi ni ton nom.
+• Un colis que l’expéditeur n’a pas encore remis au transporteur l’indique désormais en une seule phrase.
 ```

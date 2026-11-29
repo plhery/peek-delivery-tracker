@@ -73,11 +73,6 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• Opening a package no longer closes the app: version 1.1.20 crashed on iPhone and iPad as soon as you opened one.
-• Add packages by email: when a store’s email lists what’s in your package, Peek now puts it at the top of the package’s note: the items, the order number, a pickup code or the days you have to return it. Keep it in your note or remove it; a switch in Settings turns it off.
-• Signing in no longer loses a package you added before signing in whose tracking link had expired: it stays on your phone with its note and files until you delete it.
-• While the carrier has only the label, lists and widgets now say “Planzer says today” rather than “expected today”, as a day given that early often moves.
-• When a carrier knows a number but shows no tracking for it, Peek now says so, instead of saying the carrier doesn’t know the number.
-• Passport: numbers that changed since you last looked count up once, and a new country makes room for its stamp. If Peek couldn’t read your account, the passport no longer starts again from 0.
-• 27 more carriers to choose from, most of them Chinese logistics firms.
+• If Peek closes unexpectedly, it now sends a crash report the next time you open it, so we can fix the problem sooner. The report says where in the app it stopped, your device’s model and the system and app versions, never your packages, tracking numbers or name.
+• A package the sender hasn’t handed to the carrier yet now says so in one short sentence.
 ```

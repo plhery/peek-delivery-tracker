@@ -71,11 +71,6 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Ao abrires uma encomenda, a app já não fecha: a versão 1.1.20 ia abaixo no iPhone e no iPad assim que abrias uma.
-• Adicionar encomendas por e-mail: quando o e-mail de uma loja indica o que vem na tua encomenda, o Peek põe-no agora no topo da nota da encomenda: os artigos, o número da encomenda, um código de levantamento ou os dias que tens para a devolver. Guarda-o na tua nota ou remove-o; um botão nas Definições desativa esta função.
-• Ao iniciares sessão, já não perdes uma encomenda que adicionaste antes e cuja ligação de seguimento tinha expirado: fica no teu telemóvel com a nota e os ficheiros até a eliminares.
-• Enquanto a transportadora só tiver a etiqueta, as listas e os widgets mostram agora «Planzer diz hoje» em vez de «previsto para hoje», porque um dia indicado tão cedo muda muitas vezes.
-• Quando uma transportadora reconhece um número, mas não mostra o seguimento dele, o Peek indica-o agora, em vez de dizer que a transportadora não reconhece o número.
-• Passaporte: os números que mudaram desde a tua última visita sobem uma vez até ao novo valor, e um país novo abre espaço para o seu carimbo. Se o Peek não conseguiu ler a tua conta, o passaporte já não volta a começar do 0.
-• Mais 27 transportadoras à escolha, na maioria empresas de logística chinesas.
+• Se o Peek fechar inesperadamente, envia agora um relatório de erro da próxima vez que o abrires, para corrigirmos o problema mais depressa. Diz onde a app parou, o modelo do teu dispositivo e as versões do sistema e da app, nunca as tuas encomendas, números de seguimento nem o teu nome.
+• Uma encomenda que o remetente ainda não entregou à transportadora diz agora isso numa só frase.
 ```

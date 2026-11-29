@@ -71,11 +71,6 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Ao abrir uma encomenda, o app não fecha mais: na versão 1.1.20, ele fechava sozinho no iPhone e no iPad assim que você abria uma.
-• Adicionar encomendas por e-mail: quando o e-mail de uma loja lista o que vem na sua encomenda, o Peek agora coloca isso no topo da anotação da encomenda: os itens, o número do pedido, um código de retirada ou os dias que você tem para devolvê-la. Mantenha na sua anotação ou remova; um botão nas Configurações desativa esse recurso.
-• Ao entrar na conta, você não perde mais uma encomenda que adicionou antes e cujo link de rastreamento tinha expirado: ela fica no seu celular, com a anotação e os arquivos, até você excluí-la.
-• Enquanto a transportadora só tem a etiqueta, as listas e os widgets agora mostram “Planzer diz hoje” em vez de “previsto para hoje”, porque um dia informado tão cedo costuma mudar.
-• Quando uma transportadora reconhece um código, mas não mostra o rastreamento dele, o Peek agora informa isso, em vez de dizer que a transportadora não reconhece o código.
-• Passaporte: os números que mudaram desde a sua última visita sobem uma vez até o novo valor, e um país novo abre espaço para o carimbo dele. Se o Peek não conseguiu ler sua conta, o passaporte não recomeça mais do 0.
-• Mais 27 transportadoras para escolher, a maioria empresas de logística chinesas.
+• Se o Peek fechar inesperadamente, ele agora envia um relatório de falha na próxima vez que você abrir o app, para corrigirmos o problema mais rápido. O relatório mostra onde o app parou, o modelo do seu aparelho e as versões do sistema e do app, nunca suas encomendas, códigos de rastreamento ou seu nome.
+• Uma encomenda que o remetente ainda não entregou à transportadora agora diz isso em uma frase só.
 ```

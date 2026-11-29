@@ -71,11 +71,6 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Aprire un pacco non chiude più l’app: la versione 1.1.20 andava in crash su iPhone e iPad appena ne aprivi uno.
-• Aggiungi pacchi via e-mail: quando l’e-mail di un negozio elenca cosa c’è nel tuo pacco, ora Peek lo mette in cima alla nota del pacco: gli articoli, il numero d’ordine, un codice di ritiro o i giorni che hai per restituirlo. Tienilo nella tua nota o rimuovilo; un interruttore in Impostazioni disattiva questa funzione.
-• Quando accedi, un pacco aggiunto prima dell’accesso e il cui link di tracciamento era scaduto non va più perso: resta sul tuo telefono con la sua nota e i suoi file finché non lo elimini.
-• Finché il corriere ha solo l’etichetta, elenchi e widget ora mostrano «Planzer dice oggi» invece di «previsto per oggi», perché un giorno indicato così presto cambia spesso.
-• Quando un corriere riconosce un numero ma non ne mostra il tracciamento, ora Peek lo segnala, invece di dire che il corriere non riconosce il numero.
-• Passaporto: i numeri cambiati dalla tua ultima visita scorrono una volta fino al nuovo valore, e un nuovo paese fa spazio al suo timbro. Se Peek non è riuscito a leggere il tuo account, il passaporto non riparte più da 0.
-• 27 corrieri in più tra cui scegliere, per lo più aziende di logistica cinesi.
+• Se Peek si chiude all’improvviso, ora invia un rapporto sull’arresto anomalo alla successiva apertura, così possiamo correggere il problema prima. Indica dove si è fermata l’app, il modello del tuo dispositivo e le versioni del sistema e dell’app, mai i tuoi pacchi, i numeri di tracciamento o il tuo nome.
+• Un pacco che il mittente non ha ancora affidato al corriere ora lo dice in una sola frase.
 ```

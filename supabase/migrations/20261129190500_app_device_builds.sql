@@ -41,5 +41,5 @@ grant all on public.app_notice_switches to service_role;
 comment on table public.app_notice_switches is
   'Switches for the app bug notices (src/server/appBugNotices.ts): update enabled by notice.';
 
-insert into public.applied_migrations (name) values ('20261129190000_app_device_builds') on conflict do nothing;
+insert into public.applied_migrations (name) values ('20261129190500_app_device_builds') on conflict do nothing;
 notify pgrst, 'reload schema';

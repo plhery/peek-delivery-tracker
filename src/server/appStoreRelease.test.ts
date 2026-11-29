@@ -31,7 +31,7 @@ describe('the App Store release', () => {
     expect(appFollowsLinks(now, fetcher)).toBe(false);
     await appStoreLookupDone();
     expect(appFollowsLinks(now, fetcher)).toBe(false);
-    expect(fetcher).toHaveBeenCalledExactlyOnceWith('https://itunes.apple.com/lookup?id=6823615370', expect.anything());
+    expect(fetcher).toHaveBeenCalledExactlyOnceWith(`https://itunes.apple.com/lookup?id=6823615370&t=${now}`, expect.anything());
     await resetAppStoreRelease();
     const released = lookup(APP_FOLLOWS_LINKS_FROM);
     appFollowsLinks(now, released);
@@ -44,7 +44,8 @@ describe('the App Store release', () => {
     await appStoreLookupDone();
     expect(appFollowsLinks(now + HOUR + 1, down)).toBe(true);
     await appStoreLookupDone();
-    expect(down).toHaveBeenCalledOnce();
+    // Each check asks its own address, which Apple's CDN has not kept.
+    expect(down).toHaveBeenCalledExactlyOnceWith(`https://itunes.apple.com/lookup?id=6823615370&t=${now + HOUR}`, expect.anything());
     appFollowsLinks(now + HOUR + 10 * 60 * 1_000, down);
     await appStoreLookupDone();
     expect(down).toHaveBeenCalledTimes(2);
@@ -77,7 +78,7 @@ describe('the iPhone app held back from iPhones and iPads', () => {
     expect(appStoreHeldBack(now, broken)).toBe(true);
     await appStoreLookupDone();
     expect(appStoreHeldBack(now, broken)).toBe(true);
-    expect(broken).toHaveBeenCalledExactlyOnceWith('https://itunes.apple.com/lookup?id=6823615370', expect.anything());
+    expect(broken).toHaveBeenCalledExactlyOnceWith(`https://itunes.apple.com/lookup?id=6823615370&t=${now}`, expect.anything());
     // A failed lookup keeps the version read: still held back.
     const down = vi.fn(async () => new Response('', { status: 503 }));
     appStoreHeldBack(now + HOUR, down);

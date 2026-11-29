@@ -33,7 +33,8 @@ export function versionAtLeast(version: string, minimum: string): boolean {
 
 async function check(id: string, now: number, fetcher: typeof fetch): Promise<void> {
   try {
-    const response = await fetcher(`https://itunes.apple.com/lookup?id=${id}`, {
+    // Apple's CDN keeps a lookup for up to a day, past a release: a parameter that changes with each check reaches the App Store.
+    const response = await fetcher(`https://itunes.apple.com/lookup?id=${id}&t=${now}`, {
       signal: AbortSignal.timeout(5_000), cache: 'no-store',
     });
     if (!response.ok) throw new Error(`The App Store answered HTTP ${response.status}`);

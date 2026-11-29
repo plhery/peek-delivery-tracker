@@ -23062,6 +23062,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fe5000"
     },
     {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-pakket-volgen",
+      "title": "YunExpress pakket volgen: YT-nummers, statussen en bezorging",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
+    {
       "id": "cainiao",
       "catalog": "aliexpress",
       "slug": "cainiao-tracking",
@@ -23650,6 +23658,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "da": [
     {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-spor-pakke",
+      "title": "YunExpress spor pakke: YT-numre, statusser og levering",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sporing",
@@ -23796,6 +23812,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcd00"
     },
     {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-sporing",
+      "title": "YunExpress sporing: YT-numre, statuser og hvem som leverer",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
+    {
       "id": "amazon-logistics",
       "catalog": "amazon-logistics",
       "slug": "amazon-logistics-sporing",
@@ -23925,6 +23949,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "fi": [
+    {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-paketin-seuranta",
+      "title": "YunExpress paketin seuranta: YT-numerot, tilat ja toimitus",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
     {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
@@ -24070,6 +24102,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Correos Express sledování zásilek: stavy, výdej a kontakt",
       "name": "Correos Express",
       "color": "#ffcd00"
+    },
+    {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-sledovani-zasilek",
+      "title": "YunExpress sledování zásilek: YT čísla, stavy, kdo doručuje",
+      "name": "YunExpress",
+      "color": "#008284"
     },
     {
       "id": "packeta",

@@ -25446,6 +25446,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ed1c24"
     },
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-sledenje-posiljke",
+      "title": "Sledenje BRT: številke, statusi in zgrešene dostave",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sledenje-posiljke",
@@ -25535,6 +25543,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "lt": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-siuntos-sekimas",
+      "title": "BRT sekimas: numeriai, būsenos ir praleisti pristatymai",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",
@@ -25706,6 +25722,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "lv": [
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-sutijuma-izsekosana",
+      "title": "BRT izsekošana: numuri, statusi un nokavētas piegādes",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sutijuma-izsekosana",
@@ -25851,6 +25875,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "et": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-paki-jalgimine",
+      "title": "BRT jälgimine: numbrid, staatused ja luhtunud tarned",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",
@@ -26247,6 +26279,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "sr": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-pracenje-posiljke",
+      "title": "Praćenje BRT pošiljke: brojevi, statusi i isporuka",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",

@@ -24,7 +24,7 @@ Juxi nepublicē numura formātu. Līdz šim redzētās pavadzīmes ir 17 rakstz�
 
 ## Juxi Express izsekošanas statusu skaidrojums
 
-Juxi nepublicē skenēšanas tekstu sarakstu, un bez savas izsekošanas redzamās rindas ir izsekošanas servisu kopijas viņu vārdiem. Tomēr Juxi noteikumi pārdevējiem iezīmē posmus, kuros paka iziet cauri:
+Juxi nepublicē skenēšanas tekstu sarakstu, un bez savas izsekošanas redzamās rindas ir izsekošanas servisu kopijas viņu vārdiem. Tomēr Juxi noteikumi pārdevējiem iezīmē posmus, kuriem paka iziet cauri:
 
 | Posms | Ko tas nozīmē tev |
 | --- | --- |
@@ -107,7 +107,7 @@ Juxi norāda 5 līdz 8 dienas savā AK līnijā, 8 līdz 12 darba dienas uz Kan�
 Vispirms sazinies ar pārdevēju vai tirdzniecības platformu: Juxi pieņem pretenzijas tikai no sūtītāja, rakstiski 30 dienu laikā pēc sūtījuma saņemšanas; savās speciālajās līnijās tas izmeklē sūtījumu, par kuru paziņots 30 dienu laikā no nosūtīšanas, starp 30 un 60 dienām veic tikai pieprasījumus un pēc 60 dienām nepieņem neko. Juxi fiksētais tālrunis Šanhajā vietnē juxiex.com ir +86 21 6073 9366, bez saņēmēju atbalsta ārzemēs.
 
 :::sources
-- [Juxi Express: 上海驹隙国际物流有限公司 (sākumlapa)](https://www.juxiex.com/) – uzņēmums un angļu nosaukums, sākums 2016. gadā, līnijas, neizsekojama ekonomiskā sīkpaka, izsekošanas poga bez strādājošas saites, uzticības tālrunis, adrese
+- [Juxi Express: 上海驹隙国际物流有限公司 (sākumlapa)](https://www.juxiex.com/) – uzņēmums un angļu nosaukums, sākums 2016. gadā, līnijas, neizsekojama ekonomiskā sīkpaka, izsekošanas poga bez strādājošas saites, klientu apkalpošanas tālrunis, adrese
 - [Juxi Express: 关于我们 (par mums)](https://www.juxiex.com/about.php) – savas līnijas, ekspres- un pasta pakalpojumi, AK līnija (Pudong uz Heathrow, 5 līdz 8 dienas), Kanādas līnija (Vankūvera, Toronto), pasta piegāde caur katras valsts pastu, paņemšana un biroji, fiksētais tālrunis
 - [Juxi Express: 托运条款 (sūtīšanas noteikumi)](https://www.juxiex.com/server.php) – sūtītāja pretenzijas 30 dienu laikā, aizturētie sūtījumi un paziņojums vietnē
 - [Juxi Express: JX英德小包 (sīkpaka uz AK un Vāciju)](https://www.juxiex.com/product_show.php?id=65) – DHL Paket Vācijā, līdz 5 kg un €22 deklarētā vērtība Vācijai, neapkalpotās AK zonas, nepiegādājamie sūtījumi, 17TRACK izsekošanai

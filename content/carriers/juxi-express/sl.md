@@ -18,7 +18,7 @@ Juxi ne objavlja oblike številke. Doslej videni tovorni listi imajo 17 znakov: 
 | `JXCAB482910573YQ` | Samo devet števk: ni oblika Juxi. Preveri, ali manjka števka. |
 | `RR482910576CN` | Dve črki, devet števk, CN: [poštna sprejemna številka](guide:tracking-number-formats) China Posta, ene od storitev, ki jih Juxi preprodaja. |
 
-**Kje jo najdeš.** Nobena stran Juxi ne navaja, kako številka pride do tebe. Prodajalec rezervira paket pri Juxiju in številko posreduje v e-pošti o pošiljanju ali na strani tvojega naročila. Če je ne najdeš, glej [kako najti številko za sledenje](guide:find-tracking-number).
+**Kje jo najdeš.** Nobena stran Juxi ne navaja, kako številka pride do tebe. Prodajalec naroči prevoz paketa pri Juxiju in številko posreduje v e-pošti o pošiljanju ali na strani tvojega naročila. Če je ne najdeš, glej [kako najti številko za sledenje](guide:find-tracking-number).
 
 **Podobne številke.** Tudi drugi kitajski špediterji zaključujejo svoje tovorne liste s črkama YQ, s svojimi črkami spredaj: prav JXC na začetku označuje Juxi Express. Presledki, vezaji in male črke niso pomembni, ko številko prilepiš v Peek.
 

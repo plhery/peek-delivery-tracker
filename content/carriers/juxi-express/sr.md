@@ -18,7 +18,7 @@ Juxi ne objavljuje format broja. Do sada viđeni tovarni listovi imaju 17 znakov
 | `JXCAB482910573YQ` | Samo devet cifara: nije Juxi oblik. Proveri da li nedostaje cifra. |
 | `RR482910576CN` | Dva slova, devet cifara, CN: [poštanska oznaka za praćenje](guide:tracking-number-formats) China Posta, jedne od usluga koje Juxi preprodaje. |
 
-**Gde ga pronaći.** Nijedna Juxi stranica ne navodi kako broj stiže do tebe. Prodavac rezerviše paket kod Juxija i daje broj u imejlu o slanju ili na stranici tvoje porudžbine. Ako ne možeš da ga nađeš, vidi [kako pronaći broj za praćenje](guide:find-tracking-number).
+**Gde ga pronaći.** Nijedna Juxi stranica ne navodi kako broj stiže do tebe. Prodavac naručuje prevoz paketa kod Juxija i daje broj u imejlu o slanju ili na stranici tvoje porudžbine. Ako ne možeš da ga nađeš, vidi [kako pronaći broj za praćenje](guide:find-tracking-number).
 
 **Slični brojevi.** I drugi kineski špediteri završavaju svoje tovarne listove slovima YQ, sa sopstvenim slovima na početku: JXC na početku označava Juxi Express. Razmaci, crtice i mala slova nisu važni kada nalepiš broj u Peek.
 
@@ -41,7 +41,7 @@ Za zastoje i predaje tipične za pakete iz Kine vidi [praćenje paketa iz Kine](
 
 ## Ko isporučuje pakete Juxi Expressa
 
-Juxi izvlači pakete iz Kine, a dostavljač u tvojoj zemlji ih isporučuje. Uslovi njegovih linija navode tog dostavljača za neka odredišta:
+Juxi izvozi pakete iz Kine, a dostavljač u tvojoj zemlji ih isporučuje. Uslovi njegovih linija navode tog dostavljača za neka odredišta:
 
 - **Ujedinjeno Kraljevstvo.** Britanska linija leti iz Šangaja Pudong za London Heathrow, a [Royal Mail](carrier:royal-mail) isporučuje deo britanskih porudžbina. Juxi linija za male pakete u Ujedinjeno Kraljevstvo i Nemačku ne pokriva priobalna ostrva, vojna područja ni Severnu Irsku (poštanski brojevi BT), a britanski paket koji ne može da isporuči uništava bez drugog pokušaja.
 - **Nemačka.** Posle carine [DHL Paket](carrier:dhl) isporučuje pakete na toj liniji, ne u poštanske pregrade. Za Nemačku Juxi na toj liniji prima samo pakete do 5 kg sa prijavljenom vrednošću do €22. To je Juxijevo sopstveno ograničenje, a ne prag za carinu ili PDV. Paket koji ne može da se isporuči vraća se i uništava ili ponovo šalje, kako pošiljalac izabere i plati.

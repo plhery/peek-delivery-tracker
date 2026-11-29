@@ -60,7 +60,7 @@ GZYL svoje korake zapisuje v angleščini, vključno s tipkarskimi napakami. V v
 
 Peek ne ve, kdo dostavlja pošiljke GZYL v ZDA, Združenem kraljestvu, na Irskem, v Kanadi ali Avstraliji: koraki GZYL v vaši državi ne imenujejo nobenega podjetja. Edini dostavljavec, ki mu lahko Peek preda pošiljko GZYL, je [Swiss Post](carrier:swiss-post) v Švici in Lihtenštajnu.
 
-Peek pri GZYL ni našel nobenih dobavnih rokov niti pravil za poskuse dostave, prevzemne točke ali čas hrambe: ta določa podjetje, ki dostavlja. Na sledilni strani GZYL poglejte stolpec `渠道转单号` (prenosna številka) in stolpec `跟踪号码` (sledilna številka), če vsebuje kaj drugega kot vašo številko `YL…YQ`: katera koli od teh je lahko številka dostavljavca, ki jo lahko v Peek dodate kot samostojno pošiljko. Če ni nobene, vprašajte prodajalca, katero podjetje dostavlja vaše naročilo, in za njegovo sledilno številko.
+Peek pri GZYL ni našel nobenih dobavnih rokov niti pravil za poskuse dostave, prevzemne točke ali čas hrambe: te določa podjetje, ki dostavlja. Na sledilni strani GZYL poglejte stolpec `渠道转单号` (prenosna številka) in stolpec `跟踪号码` (sledilna številka), če vsebuje kaj drugega kot vašo številko `YL…YQ`: katera koli od teh je lahko številka dostavljavca, ki jo lahko v Peek dodate kot samostojno pošiljko. Če ni nobene, vprašajte prodajalca, katero podjetje dostavlja vaše naročilo, in za njegovo sledilno številko.
 
 ## Pošiljka GZYL ne prispe ali sledenje stoji
 
@@ -72,7 +72,7 @@ Peek pri GZYL ni našel nobenih dobavnih rokov niti pravil za poskuse dostave, p
 
 **`Delivered`, vendar ni prišlo nič.** Korak je lahko del načrta GZYL, ne sken. Razen če pošiljko dostavlja Swiss Post, Peek pod »Delivered« napiše: »GZYL updates on a fixed schedule, with no signature. If nothing came, ask the seller.« Sporočite prodajalcu, da pošiljka ni prispela, in vprašajte, katero podjetje jo dostavlja ter kakšna je njegova številka. Več v [dostavljeno, vendar neprejeto](guide:delivered-not-received) (v angleščini).
 
-**Nič najdenega.** Za številko, ki je ne pozna, sledilnik GZYL prikaže en rezultat z vašo številko pod `参考号` (referenca) in vsa druga polja prazna. Peek ta odgovor obravnava kot nenajden: prikaže »Waiting for GZYL«, dva dni pozneje pa »Check the tracking number«. Primerjajte številko s sporočilom prodajalca.
+**Nič ni najdeno.** Za številko, ki je ne pozna, sledilnik GZYL prikaže en rezultat z vašo številko pod `参考号` (referenca) in vsa druga polja prazna. Peek ta odgovor obravnava kot nenajden: prikaže »Waiting for GZYL«, dva dni pozneje pa »Check the tracking number«. Primerjajte številko s sporočilom prodajalca.
 
 **Izgubljeno ali vrnjeno.** Prodajalec je pošiljko naročil pri GZYL, zato za vračilo kupnine ali novo pošiljko prosite prodajalca ali tržnico. Glejte [izgubljene pošiljke](guide:lost-parcel) (v angleščini) in [vrnjeno pošiljatelju](guide:returned-to-sender) (v angleščini).
 

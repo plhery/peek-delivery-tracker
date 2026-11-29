@@ -84,7 +84,7 @@ Peek abas muitas rindas uzskaita kā tranzītā, jo tās ziņo par muitošanu, n
 
 ### Kas ir Huaya Express (华亚运通)?
 
-Tas ir `华亚运通国际货运代理有限公司` (Huaya Yuntong International Freight Forwarding) — Guandžou ekspeditors, kas sūta sūtījumus Shopify veikaliem, Vova, DHgate un Facebook pārdevējiem. Tā vietne norāda, ka tas galvenokārt izmanto China Post, savas līnijas ar iekļautiem nodokļiem uz ASV un Eiropu, līnijas jutīgām precēm un četrus lielos eksprespasta uzņēmumus.
+Tas ir `华亚运通国际货运代理有限公司` (Huaya Yuntong International Freight Forwarding) — Guandžou ekspeditors, kas sūta sūtījumus Shopify veikalu, Vova, DHgate un Facebook pārdevēju vārdā. Tā vietne norāda, ka tas galvenokārt izmanto China Post, savas līnijas ar iekļautiem nodokļiem uz ASV un Eiropu, līnijas jutīgām precēm un četrus lielos eksprespasta uzņēmumus.
 
 ### Kā izskatās Huaya Express izsekošanas numurs?
 

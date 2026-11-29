@@ -25560,6 +25560,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-siuntos-sekimas",
+      "title": "Cainiao sekimas: numeriai, būsenos ir kontaktai",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
       "slug": "orlen-paczka-siuntos-sekimas",
@@ -25738,6 +25746,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-sutijuma-izsekosana",
+      "title": "Cainiao izsekošana: numuri, statusi un kontakti",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "dpd-pl",
       "catalog": "dpd-pl",
       "slug": "dpd-pl-sutijuma-sekosana",
@@ -25890,6 +25906,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress paki jälgimine: YT numbrid, staatused ja tarne",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-paki-jalgimine",
+      "title": "Cainiao jälgimine: numbrid, staatused ja kontaktid",
+      "name": "Cainiao",
+      "color": "#e62e04"
     },
     {
       "id": "vinted-go",
@@ -26294,6 +26318,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress praćenje: YT brojevi, statusi i ko dostavlja",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-pracenje-posiljke",
+      "title": "Praćenje Cainiao pošiljke: brojevi, statusi i kontakt",
+      "name": "Cainiao",
+      "color": "#e62e04"
     },
     {
       "id": "dpd-ch",

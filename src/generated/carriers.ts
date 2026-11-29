@@ -24530,6 +24530,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-spara-paket",
+      "title": "Shouwu spårning: SWECN…YQ-nummer, statusar och leverans",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-logistics-spara-paket",
@@ -24850,6 +24858,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL sporing: YL…YQ-numre, skanninger og hvem du spørger",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-spor-pakke",
+      "title": "Shouwu sporing: SWECN…YQ-numre, statusser og levering",
+      "name": "Shouwu International",
+      "color": "#be2c33"
     },
     {
       "id": "cne",
@@ -27752,6 +27768,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#043a82"
     },
     {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-sledenje-posiljki",
+      "title": "Meiteshun sledenje: številke AMTS, skeni in stik",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-sledenje-posiljki",
@@ -28008,6 +28032,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Pengyou siuntų sekimas: PY numeriai, skenavimai ir kontaktai",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-siuntos-sekimas",
+      "title": "Meiteshun sekimas: AMTS numeriai, skenai ir pagalba",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
     },
     {
       "id": "jrt",
@@ -28284,6 +28316,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#043a82"
     },
     {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-sutijuma-sekosana",
+      "title": "Meiteshun izsekošana: AMTS numuri, skeni un palīdzība",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-sutijuma-sekosana",
@@ -28540,6 +28580,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Pengyou paki jälgimine: PY numbrid, skannid ja kontaktid",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-paki-jalgimine",
+      "title": "Meiteshun jälgimine: AMTS numbrid, skännid ja kontakt",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
     },
     {
       "id": "jrt",
@@ -28814,6 +28862,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Pengyou praćenje: PY brojevi, skenovi i koga pitati",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-pracenje-posiljke",
+      "title": "Meiteshun praćenje: AMTS brojevi, skenovi i kontakt",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
     },
     {
       "id": "cttyex",

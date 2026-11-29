@@ -35,7 +35,7 @@ Sledovacia stránka Yanwen existuje len v angličtine a čínštine a vlastné r
 | `Yanwen Pickup Scan` | Yanwen má balík v Číne. |
 | `Yanwen facility - Outbound` | Opustil triediace centrum Yanwen. |
 | `Tendered for Delivery` | Odovzdaný na cestu do zahraničia, pár minút po odchode z triediaceho centra Yanwen a pred vývoznou colnicou. Napriek zneniu nejde o rozvoz. |
-| `International shipment release - Export` | Vývozná colnica v Číne je hotová. |
+| `International shipment release - Export` | Vývozné colné konanie v Číne je ukončené. |
 | `Port of departure - Departure` | Odovzdaný leteckej spoločnosti a odletel. |
 | `Port of destination - Arrival` | Dorazil do vašej krajiny alebo do jej blízkosti. |
 | `International shipment release - Import` | Dovozná colnica ho uvoľnila. |

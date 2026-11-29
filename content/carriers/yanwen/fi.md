@@ -10,18 +10,18 @@ Seurantanumero, jossa on kaksi kirjainta (usein `UL` tai `UK`), 9 numeroa ja lop
 
 ## Yanwen-seurantanumero: miltä se näyttää
 
-Yanwen ei julkaise esimerkkien numeroa eikä tukisivua vastaanottajille. Yanwenin paketeissa näkyvät muodot keksityillä numeroilla:
+Yanwen ei julkaise esimerkkinumeroa eikä tukisivua vastaanottajille. Yanwenin paketeissa näkyvät muodot keksityillä numeroilla:
 
 | Numero | Kenelle se kuuluu |
 | --- | --- |
 | `BYS123456789` | BYS ja 9 numeroa: Yanwen. |
 | `UL000000005YP` | Kaksi kirjainta, 9 numeroa, sitten YP: Yanwen. UL ja UK ovat yleisiä alkuja. |
 | `YWABC123456789012` | YW, kolme kirjainta ja 12 numeroa: Yhdysvalloissa toimitetun paketin loppujakelunumero. |
-| `RR000000005CN` | Sama postityylinen muoto, joka päättyy CN: [China Post](carrier:china-post), ei Yanwen. |
+| `RR000000005CN` | Sama postityylinen muoto, joka päättyy kirjaimiin CN: [China Post](carrier:china-post), ei Yanwen. |
 | `YT1234567890123456` | Ei Yanwen vaan [YunExpress](carrier:yunexpress). |
 | `LP12345678901234` | Ei Yanwen vaan [Cainiao](carrier:cainiao), AliExpressin logistiikkaviite. |
 
-Postityylinen Yanwen-numero päättyy aina YP; mikä tahansa muu loppu kuuluu toiselle postille. Yanwenin tulossivu näyttää kaksi numeroa: "Tracking Number", joka on Yanwenin oma, ja "Last Mile Tracking", joka kuuluu maassasi jakavalle kuljetusyhtiölle. Jos kauppa antoi sinulle kyseisen paikallisen numeron, Yanwenin sivusto vastaa myös sillä. Jos et löydä numeroa lainkaan, kysy sitä kaupalta.
+Postityylinen Yanwen-numero päättyy aina kirjaimiin YP; mikä tahansa muu loppu kuuluu toiselle postille. Yanwenin tulossivu näyttää kaksi numeroa: "Tracking Number", joka on Yanwenin oma, ja "Last Mile Tracking", joka kuuluu maassasi jakavalle kuljetusyhtiölle. Jos kauppa antoi sinulle kyseisen paikallisen numeron, Yanwenin sivusto löytää myös sen. Jos et löydä numeroa lainkaan, kysy sitä kaupalta.
 
 Yanwenin sivusto hyväksyy kerralla enintään 100 numeroa, mutta itsepalveluseuranta kattaa vain viimeisen vuoden rahtikirjat. Se ei seuraa China Postin tuotteita.
 

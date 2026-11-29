@@ -56,7 +56,7 @@ YunExpress flyr pakker ut av Kina, får dem tollklarert og overleverer dem deret
 
 **Storbritannia og Irland.** YunExpress lanserte en egen UK-linje i 2016, men sidene nevner ingen leveringspartner i Storbritannia eller Irland, og ikke noe kontor eller telefonnummer for mottakere der: for levering, spør transportøren som nevnes i sporingen din. Én av linjene leverer over hele Storbritannia, inkludert øyer innenfor, men ikke til øyer utenfor som Jersey og Guernsey. Sidene sier ingenting til britiske kjøpere om mva. eller toll; se [hva du kan måtte betale](guide:customs).
 
-**USA.** YunExpress' kinesiske side tilbyr selgere en siste-mil-tjeneste, CIRRO-E-COMMERCE, uten å si hvilke pakker den frakter. Den lanserte også en «US Standard Postal Service»-linje i 2020, men sier ikke hvilken lokal transportør som leverer en bestemt amerikansk pakke. Noen amerikanske historikker viser at [GOFO](carrier:gofo) leverer: skanningene deres videresendes fra GOFO, siste-mil-transportøren som nevnes i dem, og GOFOs egen sporing kjenner disse pakkene under samme YT-nummer.
+**USA.** YunExpress' kinesiske side tilbyr selgere en siste-mil-tjeneste, CIRRO-E-COMMERCE, uten å si hvilke pakker den frakter. YunExpress lanserte også en «US Standard Postal Service»-linje i 2020, men sier ikke hvilken lokal transportør som leverer en bestemt amerikansk pakke. Noen amerikanske historikker viser at [GOFO](carrier:gofo) leverer: skanningene deres videresendes fra GOFO, siste-mil-transportøren som nevnes i dem, og GOFOs egen sporing kjenner disse pakkene under samme YT-nummer.
 
 YunExpress sier ingenting til mottakere om leveringsforsøk, hentelapper, oppbevaringstider eller endring av tidspunkt; for dette, sjekk den lokale transportøren som nevnes i sporingen.
 

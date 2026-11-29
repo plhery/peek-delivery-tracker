@@ -6,7 +6,7 @@ published: 2026-11-29
 updated: 2026-11-29
 ---
 
-YunExpress (psáno také Yun Express) je logistický dopravce ze Šen-čenu stojící za sledovacími čísly začínajícími na `YT` — včetně `YT2` a `YT22` — po nichž následuje 16 číslic (celkem 18 znaků), která používají prodejci na Amazonu, Temu, SHEINu a AliExpressu. Zásilku `YT` sledujte na [yuntrack.com](https://www.yuntrack.com/), vlastní sledovací platformě YunExpress, nebo vložte číslo do pole výše. YunExpress nezmiňuje SMS ani e-maily příjemcům, takže hledejte v e-mailu o odeslání z obchodu nebo na stránce objednávky.
+YunExpress (psáno také Yun Express) je logistický dopravce ze Šen-čenu stojící za sledovacími čísly začínajícími na `YT` — včetně `YT2` a `YT22` — po nichž následuje 16 číslic (celkem 18 znaků). Používají ho prodejci na Amazonu, Temu, SHEINu a AliExpressu. Zásilku `YT` sledujte na [yuntrack.com](https://www.yuntrack.com/), vlastní sledovací platformě YunExpress, nebo vložte číslo do pole výše. YunExpress nezmiňuje SMS ani e-maily příjemcům, takže hledejte v e-mailu o odeslání z obchodu nebo na stránce objednávky.
 
 ## Sledovací číslo YunExpress: YT a 16 číslic
 
@@ -54,7 +54,7 @@ Po `Delivered to local carrier` následují vlastní řádky místního dopravce
 
 YunExpress letecky přepraví balíky z Číny, nechá je proclít a poté je předá místnímu dopravci, což je [obvyklá cesta zásilek z Číny](guide:tracking-from-china). Řádky po `Delivered to local carrier` někdy jmenují dopravce, který má váš balík.
 
-**Spojené království a Irsko.** YunExpress spustilo v roce 2016 vyhrazenou linku do Spojeného království, ale jeho stránky nejmenují žádného doručovacího partnera ve Spojeném království ani v Irsku a žádnou kancelář ani telefonní linku pro tamní příjemce: ohledně doručení se ptejte dopravce uvedeného ve vašem sledování. Jedna z jeho linek doručuje po celém Spojeném království včetně vnitřních ostrovů, ale ne na zámořské ostrovy jako Jersey a Guernsey. Stránky britským kupujícím nic neříkají o DPH ani clu; viz [co můžete platit](guide:customs).
+**Spojené království a Irsko.** YunExpress spustilo v roce 2016 vyhrazenou linku do Spojeného království, ale jeho stránky nejmenují žádného doručovacího partnera ve Spojeném království ani v Irsku a žádnou kancelář ani telefonní linku pro tamní příjemce: ohledně doručení se ptejte dopravce uvedeného ve vašem sledování. Jedna z jeho linek doručuje po celém Spojeném království včetně ostrovů na jeho území, ale ne na ostrovy mimo něj, jako jsou Jersey a Guernsey. Stránky britským kupujícím nic neříkají o DPH ani clu; viz [co můžete platit](guide:customs).
 
 **USA.** Čínský web YunExpress nabízí prodejcům službu poslední míle CIRRO-E-COMMERCE, aniž by uvedl, které balíky přepravuje. V roce 2020 také spustilo linku „US Standard Postal Service“, ale neříká, který místní dopravce doručí konkrétní americký balík. Některé americké historie ukazují, že doručuje [GOFO](carrier:gofo): jejich skeny jsou přeposílány z GOFO, dopravce poslední míle v nich uvedeného, a vlastní sledování GOFO tyto balíky zná pod stejným YT číslem.
 

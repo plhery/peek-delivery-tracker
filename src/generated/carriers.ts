@@ -24176,6 +24176,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0068AC"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-pakket-volgen",
+      "title": "TopYou pakket volgen: TYZR-nummers, scans en bezorgers",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-pakket-volgen",
@@ -25504,6 +25512,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-paketin-seuranta",
+      "title": "TopYou seuranta: TYZR-numerot, skannaukset ja jakelijat",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-lahetyksen-seuranta",
@@ -25810,6 +25826,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-sledovani-zasilek",
+      "title": "TopYou sledování: čísla TYZR, skeny a kdo doručuje",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-sledovani-zasilky",
@@ -26100,6 +26124,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-sledovanie-zasielok",
+      "title": "TopYou sledovanie: čísla TYZR, skeny a kto doručuje",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-sledovanie-zasielok",
@@ -26388,6 +26420,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun (MTSCN) csomagkövetés: AMTS szám és státuszok",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-csomagkovetes",
+      "title": "TopYou csomagkövetés: TYZR számok, státuszok és kézbesítés",
+      "name": "TopYou",
+      "color": "#045cd7"
     },
     {
       "id": "jrt",
@@ -27088,6 +27128,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun (MTSCN) проследяване: AMTS номер и статуси",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-prosledyavane-na-pratka",
+      "title": "TopYou проследяване: TYZR номера, статуси и куриери",
+      "name": "TopYou",
+      "color": "#045cd7"
     },
     {
       "id": "jrt",

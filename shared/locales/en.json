@@ -1532,7 +1532,7 @@
   "assistants.consent.from": "Its name comes from {{host}}.",
   "assistants.consent.unverified": "Peek can’t check this name: allow it only if you just connected Peek from {{name}}.",
   "assistants.consent.can": "{{name}} will be able to:",
-  "assistants.consent.read": "See your parcels: where each one is, when it’s expected and its history",
+  "assistants.consent.read": "See your parcels: where each one is, when it’s expected, its history, your note and what Peek kept from your emails",
   "assistants.consent.write": "Add parcels from the tracking numbers you give it",
   "assistants.consent.edit": "Change your parcels’ name, carrier or notifications, and archive or restore them",
   "assistants.consent.returns": "Peek then sends you back to {{host}}.",

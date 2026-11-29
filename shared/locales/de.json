@@ -1532,7 +1532,7 @@
   "assistants.consent.from": "Der Name stammt von {{host}}.",
   "assistants.consent.unverified": "Peek kann diesen Namen nicht prüfen: Erlaube es nur, wenn du Peek gerade aus {{name}} verbunden hast.",
   "assistants.consent.can": "{{name}} kann dann:",
-  "assistants.consent.read": "Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird und seinen Verlauf",
+  "assistants.consent.read": "Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird, seinen Verlauf, deine Notiz und was Peek aus deinen E-Mails behalten hat",
   "assistants.consent.write": "Pakete aus den Sendungsnummern hinzufügen, die du ihm gibst",
   "assistants.consent.edit": "Name, Paketdienst oder Mitteilungen deiner Pakete ändern und sie archivieren oder wiederherstellen",
   "assistants.consent.returns": "Danach schickt Peek dich zurück zu {{host}}.",

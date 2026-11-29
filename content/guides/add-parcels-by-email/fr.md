@@ -4,7 +4,7 @@ description: Transfère un e-mail d'expédition à ton adresse Peek et Peek ajou
 slug: suivre-colis-depuis-e-mail
 picture: Une enveloppe glisse d'une boîte de réception vers une liste de colis sur un téléphone, et Pip, le colis avec un visage, fait coucou en haut de la liste.
 published: 2026-11-19
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 Transfère l'e-mail d'expédition à ta propre adresse e-mail Peek, et Peek ajoute le colis à tes livraisons. Tu trouves cette adresse dans « Réglages » → « Livraisons » → « Ajouter des colis par e-mail », et tu peux transférer un e-mail à la main ou laisser ta messagerie transférer d'elle-même les e-mails d'expédition.
@@ -21,7 +21,7 @@ Il faut un compte Peek : les invités, qui suivent des colis sans compte, n'ont 
 
 Chaque colis prend le nom de la boutique qui a envoyé l'e-mail, nettoyé (« EXAMPLE® SHOP AG » devient « Example Shop »), ou, pour l'e-mail d'un transporteur, celui de la boutique pour laquelle il dit livrer. Peek le marque comme nouveau dans ta liste et envoie une seule notification, « Ajouté depuis ton e-mail », avec son nom et son transporteur.
 
-Si l'e-mail nomme un de tes colis et aucun autre, Peek met aussi ce qu'il liste, comme les articles, le numéro de commande ou un code de retrait, en haut de la note de ce colis, sous « D’après ton e-mail », rien que pour toi : « Garder dans ma note » le copie dans ta note, « Retirer » l'enlève pour de bon, et « Ajouter ce que dit l’e-mail à la note du colis », sur la même page, le désactive.
+Si l'e-mail nomme un de tes colis et aucun autre, Peek met aussi ce qu'il liste, comme les articles, le numéro de commande ou un code de retrait, en haut de la note de ce colis, sous « D’après ton e-mail », rien que pour toi et un assistant que tu autorises à voir tes colis : « Garder dans ma note » le copie dans ta note, « Retirer » l'enlève pour de bon, et « Ajouter ce que dit l’e-mail à la note du colis », sur la même page, le désactive.
 
 ## Peut-on suivre ses colis automatiquement depuis ses e-mails ?
 

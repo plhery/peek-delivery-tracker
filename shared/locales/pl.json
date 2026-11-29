@@ -1532,7 +1532,7 @@
   "assistants.consent.from": "Nazwa pochodzi ze strony {{host}}.",
   "assistants.consent.unverified": "Peek nie może sprawdzić tej nazwy: zezwól tylko wtedy, gdy właśnie łączysz Peek z poziomu aplikacji {{name}}.",
   "assistants.consent.can": "{{name}} będzie mógł:",
-  "assistants.consent.read": "Widzieć twoje przesyłki: gdzie jest każda z nich, kiedy ma dotrzeć i jej historię",
+  "assistants.consent.read": "Widzieć twoje przesyłki: gdzie jest każda z nich, kiedy ma dotrzeć, jej historię, twoją notatkę i to, co Peek zachował z twoich e-maili",
   "assistants.consent.write": "Dodawać przesyłki na podstawie numerów śledzenia, które mu podasz",
   "assistants.consent.edit": "Zmieniać nazwę, przewoźnika lub powiadomienia twoich przesyłek, archiwizować je i przywracać z archiwum",
   "assistants.consent.returns": "Potem Peek przeniesie cię z powrotem na {{host}}.",

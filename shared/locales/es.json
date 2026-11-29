@@ -1532,7 +1532,7 @@
   "assistants.consent.from": "El nombre viene de {{host}}.",
   "assistants.consent.unverified": "Peek no puede comprobar este nombre: permítelo solo si acabas de conectar Peek desde {{name}}.",
   "assistants.consent.can": "{{name}} podrá:",
-  "assistants.consent.read": "Ver tus paquetes: dónde está cada uno, cuándo está previsto y su historial",
+  "assistants.consent.read": "Ver tus paquetes: dónde está cada uno, cuándo está previsto, su historial, tu nota y lo que Peek guardó de tus correos",
   "assistants.consent.write": "Añadir paquetes a partir de los números de seguimiento que le des",
   "assistants.consent.edit": "Cambiar el nombre, el transportista o las notificaciones de tus paquetes, y archivarlos o restaurarlos",
   "assistants.consent.returns": "Después, Peek te devuelve a {{host}}.",

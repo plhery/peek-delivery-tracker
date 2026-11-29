@@ -4,7 +4,7 @@ description: Forward a shipping email to your own Peek address and Peek adds the
 slug: add-parcels-by-email
 picture: An envelope sliding out of an inbox into a list of parcels on a phone, with Pip, the parcel with a face, waving from the top of the list.
 published: 2026-11-19
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 Forward the shipping email to your own Peek email address, and Peek adds the parcel to your deliveries. You find that address under "Settings" → "Deliveries" → "Add parcels by email", and you can forward one email by hand or have your mail app forward shipping emails by itself.
@@ -21,7 +21,7 @@ It needs a Peek account: guests, who follow parcels without one, don't get an ad
 
 Each parcel is named after the shop that sent the email, tidied ("EXAMPLE® SHOP AG" becomes "Example Shop"), or, for a carrier's email, after the shop it says it carries for. Peek marks it new in your list and sends one notification, "Added from your email", with its name and carrier.
 
-When the email names one of your parcels and no other, Peek also puts what it lists, such as the items, the order number or a pickup code, at the top of that parcel's note under "From your email", for you alone: "Keep in my note" copies it into your note, "Remove" takes it away for good, and "Add what the email says to the parcel’s note", on the same page, turns it off.
+When the email names one of your parcels and no other, Peek also puts what it lists, such as the items, the order number or a pickup code, at the top of that parcel's note under "From your email", for you alone and an assistant you allow to see your parcels: "Keep in my note" copies it into your note, "Remove" takes it away for good, and "Add what the email says to the parcel’s note", on the same page, turns it off.
 
 ## Can I track packages automatically from my email?
 

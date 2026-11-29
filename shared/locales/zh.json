@@ -1532,7 +1532,7 @@
   "assistants.consent.from": "此名称来自 {{host}}。",
   "assistants.consent.unverified": "Peek 无法核实这个名称：只有在你刚刚从 {{name}} 连接 Peek 时才允许。",
   "assistants.consent.can": "{{name}} 将能够：",
-  "assistants.consent.read": "查看你的包裹：每个包裹在哪里、预计何时送达，以及物流记录",
+  "assistants.consent.read": "查看你的包裹：每个包裹在哪里、预计何时送达、物流记录、你的备注，以及 Peek 从你的邮件中保留的信息",
   "assistants.consent.write": "根据你提供的运单号添加包裹",
   "assistants.consent.edit": "更改包裹的名称、快递公司或通知，以及归档或恢复包裹",
   "assistants.consent.returns": "之后 Peek 会带你返回 {{host}}。",

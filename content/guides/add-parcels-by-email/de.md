@@ -4,7 +4,7 @@ description: Leite eine Versandmail an deine eigene Peek-Adresse weiter, und Pee
 slug: versandmail-weiterleiten-paket-verfolgen
 picture: Ein Briefumschlag gleitet aus einem Posteingang in eine Paketliste auf einem Handy, und Pip, das Paket mit Gesicht, winkt oben aus der Liste.
 published: 2026-11-19
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 Leite die Versandmail an deine eigene Peek-E-Mail-Adresse weiter, und Peek fügt das Paket deinen Sendungen hinzu. Die Adresse findest du unter „Einstellungen“ → „Sendungen“ → „Pakete per E-Mail hinzufügen“, und du kannst eine einzelne E-Mail von Hand weiterleiten oder dein Mailprogramm Versandmails von selbst weiterleiten lassen.
@@ -21,7 +21,7 @@ Dafür brauchst du ein Peek-Konto: Gäste, die Pakete ohne Konto verfolgen, beko
 
 Jedes Paket bekommt den Namen des Shops, der die E-Mail geschickt hat, aufgeräumt („EXAMPLE® SHOP AG“ wird zu „Example Shop“), oder bei der E-Mail eines Paketdienstes den Namen des Shops, für den er laut E-Mail liefert. Peek markiert es in deiner Liste als neu und schickt eine einzige Mitteilung, „Aus deiner E-Mail hinzugefügt“, mit seinem Namen und Paketdienst.
 
-Nennt die E-Mail eines deiner Pakete und kein anderes, setzt Peek auch, was sie aufzählt, etwa die Artikel, die Bestellnummer oder einen Abholcode, oben in die Notiz dieses Pakets, unter „Aus deiner E-Mail“, nur für dich: „In meine Notiz übernehmen“ kopiert es in deine Notiz, „Entfernen“ nimmt es für immer weg, und „Was die E-Mail sagt, zur Notiz des Pakets hinzufügen“ auf derselben Seite schaltet es aus.
+Nennt die E-Mail eines deiner Pakete und kein anderes, setzt Peek auch, was sie aufzählt, etwa die Artikel, die Bestellnummer oder einen Abholcode, oben in die Notiz dieses Pakets, unter „Aus deiner E-Mail“, nur für dich und einen Assistenten, dem du erlaubst, deine Pakete zu sehen: „In meine Notiz übernehmen“ kopiert es in deine Notiz, „Entfernen“ nimmt es für immer weg, und „Was die E-Mail sagt, zur Notiz des Pakets hinzufügen“ auf derselben Seite schaltet es aus.
 
 ## Kann ich Pakete automatisch aus meinen E-Mails verfolgen?
 

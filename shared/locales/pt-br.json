@@ -1532,7 +1532,7 @@
   "assistants.consent.from": "O nome vem de {{host}}.",
   "assistants.consent.unverified": "O Peek não consegue verificar este nome: só permita se você acabou de conectar o Peek a partir de {{name}}.",
   "assistants.consent.can": "{{name}} vai poder:",
-  "assistants.consent.read": "Ver suas encomendas: onde cada uma está, qual a previsão de entrega e o histórico",
+  "assistants.consent.read": "Ver suas encomendas: onde cada uma está, qual a previsão de entrega, o histórico, sua anotação e o que o Peek guardou dos seus e-mails",
   "assistants.consent.write": "Adicionar encomendas pelos códigos de rastreamento que você passar",
   "assistants.consent.edit": "Trocar o nome, a transportadora ou as notificações das suas encomendas, e arquivá-las ou restaurá-las",
   "assistants.consent.returns": "Depois, o Peek leva você de volta para {{host}}.",

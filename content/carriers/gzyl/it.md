@@ -66,7 +66,7 @@ Peek non ha trovato tempi di consegna di GZYL, né regole su tentativi di conseg
 
 ## Pacco GZYL fermo o che non arriva
 
-**Solo `Order information received` o `货物电子信息已经收到`.** Il venditore ha creato l'ordine, ma GZYL non ha ancora scansionato il pacco. Se dopo un giorno non è arrivato altro, Peek scrive sotto lo stato: «Il mittente non l’ha ancora affidato a GZYL. Il tracciamento partirà da quel momento.» Se dopo qualche giorno non succede niente, chiedi al venditore se l'ha spedito davvero.
+**Solo `Order information received` o `货物电子信息已经收到`.** Il venditore ha creato l'ordine, ma GZYL non ha ancora scansionato il pacco. Se dopo un giorno non è arrivato altro, Peek scrive sotto lo stato: «Il mittente non l’ha ancora affidato a GZYL.» Se dopo qualche giorno non succede niente, chiedi al venditore se l'ha spedito davvero.
 
 **Fermo in dogana.** Se ti chiedono di pagare spese d'importazione, leggi [pacco fermo in dogana](guide:customs). Dal 1° novembre 2026, oltre al dazio, è dovuta anche la tassa di gestione dell'Unione: 2 € per articolo, cioè per voce doganale come il dazio di 3 €, qualunque sia il valore. Se il venditore non te l'ha già fatta pagare all'acquisto, di solito te la chiede chi consegna (Poste, per esempio) insieme a dazio e IVA, online prima della consegna o alla consegna. Se resta lì per giorni, avvisa il venditore.
 

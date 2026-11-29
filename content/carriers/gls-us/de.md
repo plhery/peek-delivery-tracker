@@ -39,7 +39,7 @@ Jeder Scan im GLS-US-Tracker enthält Datum und Uhrzeit, und die meisten nennen 
 
 **Weitere Meldungen.** Peeks Code kennt keine eigenen GLS-US-Wortlaute für verpasste Zustellung, Problem, Lagerung oder Abholstelle. Unbekannte Zeilen bleiben im Originalwortlaut stehen und werden nach Peeks allgemeinen Regeln eingeordnet. Mehr unter [Bedeutung von Tracking-Status](guide:tracking-statuses).
 
-Folgt auf `LABEL CREATED` mindestens einen Tag lang nichts, zeigt Peek: „Der Absender hat es noch nicht an GLS US übergeben. Die Sendungsverfolgung beginnt mit der Übergabe.“ Frag beim Shop nach.
+Folgt auf `LABEL CREATED` mindestens einen Tag lang nichts, zeigt Peek: „Der Absender hat es noch nicht an GLS US übergeben.“ Frag beim Shop nach.
 
 **E-Mails und SMS von GLS.** Meldet der Shop dich beim Erstellen des Etiketts an, schreibt GLS beim Depot-Eingang (mit erwartetem Lieferdatum), bei Verspätung oder fehlgeschlagenem Versuch, bei der Auslieferung (mit geschätzter Zeit) und bei Zustellung.
 

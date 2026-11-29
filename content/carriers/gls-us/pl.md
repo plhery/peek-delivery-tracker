@@ -39,7 +39,7 @@ Każdy skan w systemie GLS US ma datę i godzinę, a większość podaje lokaliz
 
 **Inne wpisy.** Kod Peek nie ma dedykowanych tekstów GLS US dla nieudanej próby, problemu, zatrzymania czy punktu odbioru. Nieznane wpisy wyświetlają się w brzmieniu GLS US według ogólnych reguł Peek. Więcej w [znaczenie statusów śledzenia](guide:tracking-statuses).
 
-Jeśli po `LABEL CREATED` przez dobę lub dłużej nic nie przybywa, Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi GLS US. Śledzenie zacznie się po przekazaniu.”. Zapytaj sklep.
+Jeśli po `LABEL CREATED` przez dobę lub dłużej nic nie przybywa, Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi GLS US.”. Zapytaj sklep.
 
 **E-maile i SMS-y od GLS.** Jeśli sklep zapisze cię przy tworzeniu etykiety, GLS informuje o przyjęciu w oddziale (z przewidywaną datą), o opóźnieniu lub nieudanej próbie, o wyjeździe do doręczenia (z przybliżoną godziną) oraz o doręczeniu.
 

@@ -36,6 +36,10 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   has a 运单号; carriers are 快递公司; the statuses read as Chinese trackers write them
   (已揽收, 运输中, 派送中, 已签收, 待取件).
 
+**Parcel card.** Keep the sentences in the card short: under a parcel's status line, one short
+sentence. Cut a sentence that tells the reader nothing new and nothing they can act on ("Tracking
+starts when they do" doesn't bring much info).
+
 **Counts.** A key's `.one`, `.few` and `.many` forms are picked from `count` by the language's
 CLDR rule in Polish and Russian, and `.one` for 1 in the other languages. Russian reads 21 and
 101 with `.one` too, so a Russian `.one` writes `{{count}}` wherever its other forms do.

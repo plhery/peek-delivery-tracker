@@ -132,7 +132,7 @@ describe('shipment details', () => {
 
   it('says the sender still has the parcel once its only scan, the label, is a day old', () => {
     const label = (hoursAgo: number) => [{ id: 'label', parcelId: 'parcel', stage: 'registered' as const, description: 'Label created', occurredAt: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() }];
-    const note = 'The sender hasn’t handed it to Chronopost yet. Tracking starts when they do.';
+    const note = 'The sender hasn’t handed it to Chronopost yet.';
     let view = show({ carrier: 'chronopost', events: label(30) });
     expect(screen.getByText(note)).toHaveClass('detail__handover');
     view.unmount();
@@ -268,7 +268,7 @@ describe('shipment details', () => {
   it('leaves the quiet note off a label the sender has kept for days', () => {
     const label = [{ id: 'label', parcelId: 'parcel', stage: 'registered', description: 'Label', occurredAt: new Date(Date.now() - 5 * 86_400_000).toISOString() }] as const;
     const view = show({ carrier: 'dhl', events: [...label] });
-    expect(screen.getByText('The sender hasn’t handed it to DHL yet. Tracking starts when they do.')).toBeVisible();
+    expect(screen.getByText('The sender hasn’t handed it to DHL yet.')).toBeVisible();
     expect(document.querySelector('.detail__quiet')).toBeNull();
     view.unmount();
 

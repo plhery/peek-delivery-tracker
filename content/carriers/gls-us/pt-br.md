@@ -39,7 +39,7 @@ Cada leitura no rastreador da GLS US traz data e hora, e quase todas indicam cid
 
 **Outras linhas.** O código do Peek não conhece textos específicos da GLS US para entrega não realizada, problema, retenção ou ponto de retirada. Qualquer linha desconhecida é exibida exatamente como a GLS US escreve e classificada pelas regras gerais do Peek. Veja mais em [status de rastreamento explicados](guide:tracking-statuses), em inglês.
 
-Se nada aparecer depois de `LABEL CREATED` por um dia ou mais, o Peek mostra "O remetente ainda não entregou a encomenda a GLS US. O rastreamento começa quando ele entregar." Fale com a loja.
+Se nada aparecer depois de `LABEL CREATED` por um dia ou mais, o Peek mostra "O remetente ainda não entregou a encomenda a GLS US." Fale com a loja.
 
 **E-mails e SMS da GLS.** Quando a loja cadastra seus dados ao gerar a etiqueta, a GLS avisa na entrada no depósito (com a data prevista), em caso de atraso ou falha na entrega, ao sair para entrega (com horário estimado) e na entrega concluída.
 

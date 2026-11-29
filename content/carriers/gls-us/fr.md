@@ -39,7 +39,7 @@ Chaque scan sur le suivi de GLS US indique une date et une heure, et la plupart 
 
 **Autres libellés.** Le code de Peek ne connaît pas de libellé propre à GLS US pour une livraison manquée, un incident, une retenue ou un point relais. Toute ligne inconnue reste affichée telle que GLS US l'écrit, et Peek la classe selon ses règles générales. Plus dans [signification des statuts de suivi](guide:tracking-statuses).
 
-Si rien ne suit `LABEL CREATED` pendant au moins un jour, Peek indique « L’expéditeur ne l’a pas encore remis à GLS US. Le suivi commencera à la remise. ». Demande au magasin.
+Si rien ne suit `LABEL CREATED` pendant au moins un jour, Peek indique « L’expéditeur ne l’a pas encore remis à GLS US. ». Demande au magasin.
 
 **E-mails et SMS de GLS.** Si le magasin t'inscrit lors de la création de l'étiquette, GLS t'écrit lorsque son dépôt scanne le colis (avec la date de livraison prévue), en cas de retard ou d'échec, lors de la mise en livraison (avec une heure estimée) et à la livraison.
 

@@ -39,7 +39,7 @@ Cada escaneo en el rastreador de GLS US incluye fecha y hora, y la mayoría nomb
 
 **Otras líneas.** El código de Peek no conoce textos específicos de GLS US para intento fallido, incidencia, retención o punto de recogida. Cualquier línea desconocida se muestra tal como la escribe GLS US y se clasifica con las reglas generales de Peek. Más en [significado de los estados de seguimiento](guide:tracking-statuses).
 
-Si nada sigue a `LABEL CREATED` tras un día o más, Peek indica «El remitente aún no lo ha entregado a GLS US. El seguimiento empezará cuando lo haga.». Pregunta a la tienda.
+Si nada sigue a `LABEL CREATED` tras un día o más, Peek indica «El remitente aún no lo ha entregado a GLS US.». Pregunta a la tienda.
 
 **Correos y SMS de GLS.** Si la tienda te inscribe al crear la etiqueta, GLS te escribe cuando su depósito escanea el paquete (con fecha prevista), ante retrasos o intentos fallidos, al salir a reparto (con hora estimada) y al entregarse.
 

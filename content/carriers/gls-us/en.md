@@ -39,7 +39,7 @@ Each scan on GLS US's tracker has a date and a time, and most name a place: the 
 
 **Other lines.** Peek's code knows no GLS US wording for a missed delivery, a problem, a hold or a pickup point. A line it doesn't know still shows as GLS US writes it, and Peek sorts it by the rules it uses for every carrier. More in [tracking statuses explained](guide:tracking-statuses).
 
-If nothing follows `LABEL CREATED` for a day or more, Peek says "The sender hasn’t handed it to GLS US yet. Tracking starts when they do." Ask the shop.
+If nothing follows `LABEL CREATED` for a day or more, Peek says "The sender hasn’t handed it to GLS US yet." Ask the shop.
 
 **GLS's emails and texts.** If the shop signs you up when it makes the label, GLS writes when its depot scans the parcel in (with the expected delivery date), when the parcel is delayed or an attempt fails, when it's out for delivery (with an estimated time) and when it's delivered.
 

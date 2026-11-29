@@ -648,7 +648,7 @@
   "parcel.autoChangedCarrier": "已自动从 {{carrier}} 切换",
   "parcel.deliveryCarrier": "由 {{carrier}} 派送",
   "parcel.deliveryAnnounced": "{{carrier}} 已收到预报，尚未收到包裹",
-  "parcel.awaitingHandover": "寄件人还没有把包裹交给 {{carrier}}，交寄后就会开始跟踪。",
+  "parcel.awaitingHandover": "寄件人还没有把包裹交给 {{carrier}}。",
   "parcel.carrierOutage": "{{carrier}} 的物流查询目前出现问题。恢复后，你的物流信息会立即更新。",
   "parcel.carrierOutageLink": "在 {{carrier}} 网站上查看",
   "parcel.scheduledDelivery": "{{carrier}} 按固定时间表更新，不显示签收人。如果没有收到，请联系卖家。",

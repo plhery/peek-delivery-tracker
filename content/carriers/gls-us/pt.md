@@ -39,7 +39,7 @@ Cada registo no seguimento GLS US traz data e hora, e a maioria indica local: ci
 
 **Outras linhas.** O código do Peek não conhece textos próprios da GLS US para entrega falhada, problema, retenção ou ponto de levantamento. Linhas desconhecidas surgem exatamente como escritas pela GLS US e seguem as regras gerais do Peek. Mais em [significado dos estados de seguimento](guide:tracking-statuses).
 
-Se nada se seguir a `LABEL CREATED` durante um dia ou mais, o Peek mostra: «O remetente ainda não a entregou a GLS US. O seguimento começa quando a entregar.» Pergunta à loja.
+Se nada se seguir a `LABEL CREATED` durante um dia ou mais, o Peek mostra: «O remetente ainda não a entregou a GLS US.» Pergunta à loja.
 
 **E-mails e SMS da GLS.** Se a loja te inscrever ao criar a etiqueta, a GLS escreve quando o depósito regista a encomenda (com data prevista), em caso de atraso ou tentativa falhada, ao sair para distribuição (com hora estimada) e ao entregar.
 

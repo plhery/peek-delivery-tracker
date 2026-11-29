@@ -39,7 +39,7 @@ Ogni scansione su GLS US riporta data e ora, e quasi tutte indicano il luogo: ci
 
 **Altre righe.** Il codice di Peek non conosce diciture specifiche GLS US per mancata consegna, problema, fermo o punto ritiro. Eventuali testi non mappati restano nella dicitura di GLS US e vengono ordinati con le regole generali di Peek. Altro in [significato degli stati di tracciamento](guide:tracking-statuses).
 
-Se nulla segue `LABEL CREATED` per almeno un giorno, Peek avvisa: «Il mittente non l’ha ancora affidato a GLS US. Il tracciamento partirà da quel momento.» Chiedi al negozio.
+Se nulla segue `LABEL CREATED` per almeno un giorno, Peek avvisa: «Il mittente non l’ha ancora affidato a GLS US.» Chiedi al negozio.
 
 **E-mail ed SMS di GLS.** Se il negozio ti registra alla creazione dell'etichetta, GLS scrive all'ingresso in deposito (con data prevista), in caso di ritardo o mancato tentativo, all'uscita in consegna (con fascia stimata) e a consegna avvenuta.
 

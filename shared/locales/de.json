@@ -648,7 +648,7 @@
   "parcel.autoChangedCarrier": "Automatisch von {{carrier}} gewechselt",
   "parcel.deliveryCarrier": "Zustellung durch {{carrier}}",
   "parcel.deliveryAnnounced": "Bei {{carrier}} angekündigt, noch nicht eingetroffen",
-  "parcel.awaitingHandover": "Der Absender hat es noch nicht an {{carrier}} übergeben. Die Sendungsverfolgung beginnt mit der Übergabe.",
+  "parcel.awaitingHandover": "Der Absender hat es noch nicht an {{carrier}} übergeben.",
   "parcel.carrierOutage": "Die Sendungsverfolgung von {{carrier}} hat gerade Probleme. Dein Paket wird aktualisiert, sobald sie wieder läuft.",
   "parcel.carrierOutageLink": "Auf der Website von {{carrier}} nachsehen",
   "parcel.scheduledDelivery": "{{carrier}} aktualisiert nach festem Zeitplan, ohne Unterschrift. Ist nichts angekommen, frag beim Verkäufer nach.",

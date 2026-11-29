@@ -345,13 +345,13 @@ describe('ParcelPage stages and troubles', () => {
   it('says the sender still has the parcel once its label is a day old', async () => {
     await shown(view([scan('registered', 30)], { carrier: 'chronopost' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();
-    expect(within(card()).getByText('The sender hasn’t handed it to Chronopost yet. Tracking starts when they do.')).toBeVisible();
+    expect(within(card()).getByText('The sender hasn’t handed it to Chronopost yet.')).toBeVisible();
     expect(within(card()).queryByText(/hasn’t scanned the parcel yet/)).toBeNull();
   });
 
   it('leaves the quiet note off a label the sender has kept for days', async () => {
     await shown(view([scan('registered', 140)], { carrier: 'chronopost' }));
-    expect(within(card()).getByText('The sender hasn’t handed it to Chronopost yet. Tracking starts when they do.')).toBeVisible();
+    expect(within(card()).getByText('The sender hasn’t handed it to Chronopost yet.')).toBeVisible();
     expect(screen.queryByText(/go quiet on long flights/)).toBeNull();
   });
 

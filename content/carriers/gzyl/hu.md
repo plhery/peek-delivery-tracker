@@ -66,7 +66,7 @@ A GZYL-től a Peek nem talált sem szállítási időket, sem a kézbesítési k
 
 ## Nem érkezik a GZYL-csomag, vagy nem frissül a nyomkövetés
 
-**Csak `Order information received` vagy `货物电子信息已经收到`.** Az eladó létrehozta a rendelést, de a GZYL még nem olvasta be a csomagot. Ha egy ilyen lépés után egy nap elteltével sincs újabb, a Peek a „Label created” alá ezt írja: „The sender hasn’t handed it to GZYL yet. Tracking starts when they do.” Vagyis a feladó még nem adta át a csomagot a GZYL-nek, és a követés csak akkor indul, amikor átadja. Ha néhány nap múlva sem történik semmi, kérdezze meg az eladót, valóban elküldte-e a csomagot.
+**Csak `Order information received` vagy `货物电子信息已经收到`.** Az eladó létrehozta a rendelést, de a GZYL még nem olvasta be a csomagot. Ha egy ilyen lépés után egy nap elteltével sincs újabb, a Peek a „Label created” alá ezt írja: „The sender hasn’t handed it to GZYL yet.” Vagyis a feladó még nem adta át a csomagot a GZYL-nek, és a követés csak akkor indul, amikor átadja. Ha néhány nap múlva sem történik semmi, kérdezze meg az eladót, valóban elküldte-e a csomagot.
 
 **Elakadt a vámnál.** Ha behozatali költségeket kérnek Öntől, olvassa el a [vámnál feltartott csomagokról szóló útmutatót](guide:customs) (angolul). 2026. november 1-jétől a vámon felül uniós kezelési díjat is fizetni kell: tételsoronként 2 eurót, ugyanúgy számolva, mint a 3 eurós átalányvámot, de a küldemény értékétől függetlenül. Ha a webáruház nem számolta fel a vásárláskor, a vámkezelést intéző posta vagy futárszolgálat kérheti el Öntől. Ha a csomag napokig ott marad, szóljon az eladónak.
 

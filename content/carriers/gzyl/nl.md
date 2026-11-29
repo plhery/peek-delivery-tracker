@@ -66,7 +66,7 @@ Peek vond bij GZYL geen levertijden en geen regels over bezorgpogingen, afhaalpu
 
 ## GZYL-pakket komt niet aan of tracking staat stil
 
-**Alleen `Order information received` of `货物电子信息已经收到`.** De verkoper heeft de bestelling aangemaakt, maar GZYL heeft het pakket nog niet gescand. Een dag na die stap zet Peek onder "Label created": "The sender hasn’t handed it to GZYL yet. Tracking starts when they do." Dat wil zeggen: de afzender heeft het pakket nog niet aan GZYL gegeven, en de tracking begint zodra dat gebeurt. Komt er na een paar dagen niets bij, vraag de verkoper dan of het pakket echt verstuurd is.
+**Alleen `Order information received` of `货物电子信息已经收到`.** De verkoper heeft de bestelling aangemaakt, maar GZYL heeft het pakket nog niet gescand. Een dag na die stap zet Peek onder "Label created": "The sender hasn’t handed it to GZYL yet." Dat wil zeggen: de afzender heeft het pakket nog niet aan GZYL gegeven, en de tracking begint zodra dat gebeurt. Komt er na een paar dagen niets bij, vraag de verkoper dan of het pakket echt verstuurd is.
 
 **Vast bij de douane.** Moet je invoerkosten betalen, lees dan de gids over [pakketten bij de douane](guide:customs) (in het Engels). Sinds 1 november 2026 int de douane in de hele EU naast de invoerrechten ook een afhandelingsvergoeding van € 2 per productcategorie (HS-code), net als de € 3 invoerrechten, maar ook voor zendingen van meer dan € 150. Meestal betaal je die al bij het afrekenen; zo niet, dan kan in Nederland je bezorger, zoals PostNL of DHL, je erom vragen. Blijft het pakket er dagen liggen, laat het de verkoper weten.
 

@@ -40,7 +40,7 @@ Faut-il payer quelque chose à la frontière ? Ça dépend de ton pays ([douane]
 
 Le numéro existe souvent avant que le transporteur ait le colis. Jusqu'au premier scan, Peek affiche l'un de ces messages :
 
-- **Étiquette créée** : le transporteur a l'étiquette, pas le colis (Colissimo écrit `Votre Colissimo va bientôt nous être confié ! Il est en cours de préparation chez votre expéditeur.`). Au bout d'un jour, Peek précise que l'expéditeur ne lui a pas encore remis le colis ; le suivi commencera à la remise.
+- **Étiquette créée** : le transporteur a l'étiquette, pas le colis (Colissimo écrit `Votre Colissimo va bientôt nous être confié ! Il est en cours de préparation chez votre expéditeur.`). Au bout d'un jour, Peek précise que l'expéditeur ne lui a pas encore remis le colis.
 - **En attente de** et le nom du transporteur (« En attente de bpost ») : le colis est classé chez ce transporteur, d'après la forme du numéro ou parce que tu l'as choisi, mais il n'a pas encore enregistré le numéro ou n'a pas pu être joint. Peek continue de l'interroger. Si deux jours plus tard le transporteur ne connaît toujours pas le numéro et qu'aucune autre source ne répond pour lui, Peek te demande de vérifier le numéro, de choisir un autre transporteur ou de supprimer le colis.
 - **Probablement** et le nom d'un transporteur : le numéro a la forme des siens, mais ce transporteur ne le connaît pas encore. Peek continue de l'interroger et affiche le colis dès que le transporteur le connaît. Toujours rien au bout d'une semaine ? Vérifie le numéro auprès de Temu, ou choisis un autre transporteur.
 - **Transporteur pas encore trouvé** : aucun transporteur ne connaît le numéro. C'est normal un jour ou deux après la commande, et Peek continue de vérifier.

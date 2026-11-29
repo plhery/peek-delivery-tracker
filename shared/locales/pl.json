@@ -648,7 +648,7 @@
   "parcel.autoChangedCarrier": "Automatycznie zmieniono przewoźnika (wcześniej: {{carrier}})",
   "parcel.deliveryCarrier": "Doręcza: {{carrier}}",
   "parcel.deliveryAnnounced": "Zgłoszona przewoźnikowi {{carrier}}, jeszcze nieprzyjęta",
-  "parcel.awaitingHandover": "Nadawca nie przekazał jej jeszcze przewoźnikowi {{carrier}}. Śledzenie zacznie się po przekazaniu.",
+  "parcel.awaitingHandover": "Nadawca nie przekazał jej jeszcze przewoźnikowi {{carrier}}.",
   "parcel.carrierOutage": "Śledzenie przesyłek u przewoźnika {{carrier}} ma teraz problemy. Status przesyłki zaktualizuje się, gdy tylko znów zadziała.",
   "parcel.carrierOutageLink": "Sprawdź na stronie przewoźnika {{carrier}}",
   "parcel.scheduledDelivery": "Statusy przewoźnika {{carrier}} pojawiają się według stałego harmonogramu, bez podpisu. Jeśli nic nie dotarło, zapytaj sprzedawcę.",

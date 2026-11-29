@@ -66,7 +66,7 @@ Peek kod GZYL-a nije našao rokove dostave ni pravila o pokušajima dostave, mje
 
 ## GZYL pošiljka ne stiže ili praćenje stoji
 
-**Samo `Order information received` ili `货物电子信息已经收到`.** Prodavač je izradio narudžbu, ali GZYL paket još nije skenirao. Ako se ni dan nakon takvog koraka ne pojavi ništa novo, Peek ispod "Label created" dopiše: "The sender hasn’t handed it to GZYL yet. Tracking starts when they do." To znači da pošiljatelj paket još nije predao GZYL-u, a praćenje počinje kad to učini. Ako se ni nakon nekoliko dana ništa ne pomakne, pitaj prodavača je li paket stvarno poslan.
+**Samo `Order information received` ili `货物电子信息已经收到`.** Prodavač je izradio narudžbu, ali GZYL paket još nije skenirao. Ako se ni dan nakon takvog koraka ne pojavi ništa novo, Peek ispod "Label created" dopiše: "The sender hasn’t handed it to GZYL yet." To znači da pošiljatelj paket još nije predao GZYL-u, a praćenje počinje kad to učini. Ako se ni nakon nekoliko dana ništa ne pomakne, pitaj prodavača je li paket stvarno poslan.
 
 **Paket je zapeo na carini.** Ako od tebe traže uvozna davanja, pogledaj vodič o [pošiljkama na carini](guide:customs) (na engleskom). Od 1. studenoga 2026. za internetske narudžbe iz zemalja izvan EU-a osim carine plaća se i naknada za rukovanje: 2 € za svaku stavku deklaracije, kao kod fiksne carine od 3 €, ali i za narudžbe iznad 150 €. Ako ih trgovina nije naplatila pri kupnji, plaća ih onaj tko prijavljuje pošiljku carini, obično prijevoznik, koji ih može tražiti od tebe prije uručenja. Ako paket ondje stoji danima, javi prodavaču.
 

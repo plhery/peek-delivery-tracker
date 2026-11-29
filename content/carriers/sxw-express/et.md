@@ -50,7 +50,7 @@ Enamik samme SXW jälgijas on inglise keeles; kolm on hiina keeles ja Peek näit
 
 ## Kes toimetab SXW Express pakid kohale
 
-SXW sait ütleb, et ettevõte pakub „DDU/DDP door-to-door delivery“ ja „local last-mile delivery“ teenust ning selle võrgustik katab Euroopat, Ameerikat, Kagu-Aasiat, Lähis-Ida ja Aafrikat. Tooteloend nimetab Hongkongist väljuvaid UPS-i liine, „ARAMEX Special Line“, „Middle East and Europe small package“ ja „US Express Mail Small Packet“. See ei ütle, milline ettevõte paki sinu riigis kohale toimetab.
+SXW sait ütleb, et ettevõte pakub „DDU/DDP door-to-door delivery“ ja „local last-mile delivery“ teenust ning selle võrgustik katab Euroopat, Ameerikat, Kagu-Aasiat, Lähis-Ida ja Aafrikat. Tooteloend nimetab Hongkongist väljuvaid UPS-i liine, „ARAMEX Special Line“, „Middle East and Europe small package“ ja „US Express Mail Small Packet“. Sait ei ütle, milline ettevõte paki sinu riigis kohale toimetab.
 
 **Mida Peeki kood näitab.** USA-sse mineva paki puhul võib SXW kirje anda SXW enda numbri kõrval [GOFO Expressi](carrier:gofo) numbri (GFUS ja neliteist numbrit). Kui see nii on, nimetab Peek kohaletoimetavaks ettevõtteks GOFO Expressi („Delivery with GOFO Express“) ning näitab selle numbrit ja linki GOFO jälgimisele. Ainus erand on kirje, mille saatmiskanal nimetab teise ettevõtte, näiteks UPS-i: siis ei nimeta Peek ühtegi kohaletoimetavat ettevõtet. Seni kuni GOFO näitab pakki, kuid pole seda veel skanninud, seisab real „Announced to GOFO Express, not received yet“. Niipea kui GOFO enda jälgimine näitab vähemalt sama värsket skanni kui SXW viimane, või värskemat, jälgib Peek pakki seal. Kui kirje saatmiskanal nimetab Šveitsi või Liechtensteini mineva paki puhul [Swiss Posti](carrier:swiss-post) kehtiva Swiss Posti numbriga, annab Peek jälgimise samamoodi üle Swiss Postile.
 
@@ -70,7 +70,7 @@ SXW sait ütleb, et ettevõte pakub „DDU/DDP door-to-door delivery“ ja „lo
 
 **Kohale toimetatud, aga midagi ei tulnud.** Küsi kohaletoimetavalt ettevõttelt ja müüjalt. Rohkem juhendis [kohale toimetatud, kuid kätte saamata](guide:delivered-not-received).
 
-**Kadunud või tagastatud.** Müüja tellis paki SXW-lt, nii et küsi müüjalt või ostukohalt raha tagasi või uut pakki. Vaata [kadunud pakid](guide:lost-parcel) ja [saatjale tagastatud](guide:returned-to-sender).
+**Kadunud või tagastatud.** Müüja broneeris paki SXW juures, nii et küsi müüjalt või ostukohalt raha tagasi või uut pakki. Vaata [kadunud pakid](guide:lost-parcel) ja [saatjale tagastatud](guide:returned-to-sender).
 
 ## SXW Express kontaktnumber ja klienditeenindus
 
@@ -88,7 +88,7 @@ Peek hoiab kinni iga sammu, mis on dateeritud pärast kontrolli hetke, ja iga sa
 
 Peale ülaltoodud GOFO Expressi ja Swiss Posti üleandmiste jääb Peek SXW jälgija juurde. Kui müüja annab sulle kohaletoimetava ettevõtte numbri, lisa see Peeki eraldi pakina.
 
-Kui sul on pakk avatud või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel; muidu, ja kui pakk on vaikseks jäänud, kord tunnis. See saab sind teavitada igast skannist, ainult tähtsatest sammudest või ainult kohaletoimetamisest. „Important steps“ hõlmab tolli, probleeme, tarneringi, ebaõnnestunud tarneid, kättesaamist, kohaletoimetamist ja tagastusi, nii et ükski ülaltoodud tabeli sammudest seda ei käivita, kaasa arvatud `Customs declaration completed`. „Delivery only“ hõlmab tarneringi ja kohaletoimetamist. Peek ei saa sinu eest SXW Expressi ega müüjaga ühendust võtta.
+Kui sul on pakk avatud või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel; muidu, ja kui pakk on vaikseks jäänud, kord tunnis. See saab sind teavitada igast skannist, ainult tähtsatest sammudest või ainult kohaletoimetamisest. „Important steps“ hõlmab tolli, probleeme, tarneringi, ebaõnnestunud tarneid, kättesaamist, kohaletoimetamist ja tagastusi, nii et ükski ülaltoodud tabeli sammudest sellist teavitust ei käivita, kaasa arvatud `Customs declaration completed`. „Delivery only“ hõlmab tarneringi ja kohaletoimetamist. Peek ei saa sinu eest SXW Expressi ega müüjaga ühendust võtta.
 
 ## Küsimused SXW Express jälgimise kohta
 

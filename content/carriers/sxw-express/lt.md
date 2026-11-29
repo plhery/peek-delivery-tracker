@@ -76,11 +76,11 @@ SXW svetainėje rašoma, kad ji siūlo „DDU/DDP door-to-door delivery“ ir �
 
 SXW svetainėje sxwexpress.cn nenurodytas nei telefono numeris, nei el. paštas, nei gatvės adresas. Jos puslapyje „Contact US“ yra tik antraštė ir nieko daugiau, o skydelis „Online Support“ tuščias. Svetainės nario prisijungimas skirtas SXW paskyroms: siuntai sekti paskyros nereikia.
 
-SXW klientas yra pardavėjas, todėl dėl užsakymo pirmiausia klauskite pardavėjo, o jam neatsakius — prekyvietės. Dėl siuntos, kurią JAV pristato „GOFO Express“, dėl paties pristatymo klauskite GOFO.
+SXW klientas yra pardavėjas, todėl dėl užsakymo pirmiausia klauskite pardavėjo, o jam neatsakius — prekyvietės. Jei siuntą JAV pristato „GOFO Express“, dėl paties pristatymo klauskite GOFO.
 
 ## Sekite SXW Express siuntą su Peek
 
-[Peek](/) iš karto nurodo „SXW Express“ numeriui iš SXW ir dvylikos skaitmenų su žyma „Detected carrier“. Joks kitas vežėjas Peek kataloge nenaudoja tokio formato. Jei pardavėjas davė kito formato numerį, vis tiek jį įklijuokite: Peek seka daugiau nei 4 500 vežėjų. Norėdami priskirti numerį SXW rankiniu būdu, paspauskite „Change“ ir ieškokite „SXW Express“ (įvedus Shengxingwang arba 胜兴旺 taip pat randa), arba naudokite „Change carrier“ jau pridėtoje siuntoje.
+[Peek](/) iš karto nurodo „SXW Express“ numeriui iš SXW ir dvylikos skaitmenų su žyma „Detected carrier“. Joks kitas vežėjas Peek kataloge nenaudoja tokio formato. Jei pardavėjas davė kito formato numerį, vis tiek jį įklijuokite: Peek seka daugiau nei 4 500 vežėjų. Norėdami priskirti numerį SXW rankiniu būdu, paspauskite „Change“ ir ieškokite „SXW Express“ (ją rasite ir įvedę Shengxingwang arba 胜兴旺), arba naudokite „Change carrier“ jau pridėtoje siuntoje.
 
 Peek klausia paties SXW sekiklio — to, kurį atveria laukelis svetainėje sxwexpress.cn — be paskyros, pašto kodo ar telefono numerio. Jis rodo būseną, kiekvieną žingsnį su jo vieta, kai sekiklis ją pateikia, ir paskirties šalį. Jis praleidžia vardus, adresą, pašto kodus, svorį, pakuočių skaičių, kliento nuorodą, mokėjimo duomenis, parašą ir pristatymo įrodymą, kuriuos įrašas gali turėti. SXW sekiklis nepateikia pristatymo datos, todėl Peek jokios nerodo.
 
@@ -88,7 +88,7 @@ Peek sulaiko kiekvieną žingsnį, datuotą po tikrinimo momento, taip pat kiekv
 
 Išskyrus aukščiau minėtus perdavimus „GOFO Express“ ir „Swiss Post“, Peek lieka prie SXW sekiklio. Jei pardavėjas duoda jums pristatančios bendrovės numerį, pridėkite jį prie Peek kaip atskirą siuntą.
 
-Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių; kitu atveju, ir siuntai nutilus, kas valandą. Jis gali pranešti apie kiekvieną nuskaitymą, tik svarbius žingsnius arba tik pristatymą. „Important steps“ apima muitinę, problemas, pristatymo reisą, praleistus pristatymus, atsiėmimą, pristatymą ir grąžinimus, todėl nė vienas iš aukščiau esančios lentelės žingsnių jo neįjungia, įskaitant `Customs declaration completed`. „Delivery only“ apima pristatymo reisą ir pristatymą. Peek negali už jus susisiekti su „SXW Express“ ar pardavėju.
+Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių; kitu atveju, ir siuntai nutilus, kas valandą. Jis gali pranešti apie kiekvieną nuskaitymą, tik svarbius žingsnius arba tik pristatymą. „Important steps“ apima muitinę, problemas, pristatymo reisą, praleistus pristatymus, atsiėmimą, pristatymą ir grąžinimus, todėl nė vienas iš aukščiau esančios lentelės žingsnių tokio pranešimo nesukelia, įskaitant `Customs declaration completed`. „Delivery only“ apima pristatymo reisą ir pristatymą. Peek negali už jus susisiekti su „SXW Express“ ar pardavėju.
 
 ## Klausimai apie SXW Express sekimą
 

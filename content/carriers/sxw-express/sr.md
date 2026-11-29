@@ -31,7 +31,7 @@ Većina koraka na praćenju SXW-a na engleskom je; tri su na kineskom, a Peek ih
 | Praćenje SXW-a navodi | Šta to znači za vas | Peek prikazuje |
 | --- | --- | --- |
 | `Parcel Data Received` | Prodavac je poslao podatke o paketu. Niko još nema paket. | „Label created” |
-| `货物电子信息已经收到` → `The electronic cargo information has been received` | Znači da su elektronski podaci o teretu primljeni: isto to, zapisano od sistema praćenja SXW-a. | „Label created” |
+| `货物电子信息已经收到` → `The electronic cargo information has been received` | Znači da su elektronski podaci o teretu primljeni: isto to, samo zapisano u sistemu praćenja SXW-a. | „Label created” |
 | `到达收货点` → `Arrived at the receiving point` | Znači da je paket stigao na prijemnu tačku: SXW ga ima. Ovo je prvi sken u njihovim rukama. | „Received by carrier” |
 | `Parcel picked up` | Paket je preuzet: prvi sken na liniji otpreme koja ga prevozi. | „Received by carrier” |
 | `货物离开操作中心` → `Goods leave the operation center` | Znači da je roba napustila operativni centar: sopstveni centar SXW-a. | „In transit” |
@@ -50,7 +50,7 @@ Većina koraka na praćenju SXW-a na engleskom je; tri su na kineskom, a Peek ih
 
 ## Ko dostavlja pakete SXW Express
 
-Sajt SXW-a navodi da nudi „DDU/DDP door-to-door delivery” i „local last-mile delivery”, i da njegova mreža pokriva Evropu, Ameriku, jugoistočnu Aziju, Bliski istok i Afriku. Lista proizvoda navodi linije UPS iz Hong Konga, „ARAMEX Special Line”, „Middle East and Europe small package” i „US Express Mail Small Packet”. Ne navodi koja firma dostavlja paket u vašoj zemlji.
+Sajt SXW-a navodi da nudi „DDU/DDP door-to-door delivery” i „local last-mile delivery”, i da njegova mreža pokriva Evropu, Ameriku, jugoistočnu Aziju, Bliski istok i Afriku. Lista proizvoda navodi linije UPS iz Hong Konga, „ARAMEX Special Line”, „Middle East and Europe small package” i „US Express Mail Small Packet”. Sajt ne navodi koja firma dostavlja paket u vašoj zemlji.
 
 **Šta pokazuje kod Peeka.** Za paket u SAD zapis SXW-a može dati broj [GOFO Expressa](carrier:gofo) (GFUS i četrnaest cifara) uz SXW-ov sopstveni. Kad to učini, Peek imenuje GOFO Express kao firmu koja dostavlja („Delivery with GOFO Express”) i prikazuje njen broj i link na praćenje GOFO-a. Jedini izuzetak jeste zapis čiji kanal otpreme imenuje drugu firmu, na primer UPS: tada Peek ne imenuje dostavnu firmu. Dok GOFO navodi paket ali ga još nije skenirao, red glasi „Announced to GOFO Express, not received yet”. Čim sopstveno praćenje GOFO-a pokaže sken bar jednako nov kao najnoviji od SXW-a, ili noviji, Peek prati paket tamo. Kad kanal otpreme zapisa imenuje [Swiss Post](carrier:swiss-post), sa važećim brojem Swiss Posta, za paket u Švajcarsku ili Lihtenštajn, Peek predaje praćenje Swiss Postu na isti način.
 
@@ -62,7 +62,7 @@ Sajt SXW-a navodi da nudi „DDU/DDP door-to-door delivery” i „local last-mi
 
 **Samo `Parcel Data Received` ili `货物电子信息已经收到`.** Prodavac je kreirao pošiljku, ali niko nije skenirao paket. Ako posle nekoliko dana ništa ne sledi, pitajte prodavca da li je zaista poslat.
 
-**„Waiting for SXW Express”.** Peek još nema korak za vaš broj: praćenje SXW-a ga ne poznaje, nema koraka za njega ili sadrži samo unapred upisane korake, a ni servisi za praćenje koje Peek pita nemaju ništa. Peek nastavlja da proverava. Kad SXW navodi pošiljku bez skena još, ili drži samo unapred upisane korake, Peek nastavlja da prikazuje „Waiting for SXW Express”. Kad ni praćenje SXW-a ni servisi za praćenje ne poznaju broj, Peek prvo prikazuje „Waiting for SXW Express”, a posle dva dana „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Uporedite broj sa porukom prodavca: SXW i dvanaest cifara.
+**„Waiting for SXW Express”.** Peek još nema korak za vaš broj: praćenje SXW-a ga ne poznaje, nema koraka za njega ili sadrži samo unapred upisane korake, a ni servisi za praćenje koje Peek pita nemaju ništa. Peek nastavlja da proverava. Kad SXW navodi pošiljku još bez skena, ili drži samo unapred upisane korake, Peek nastavlja da prikazuje „Waiting for SXW Express”. Kad ni praćenje SXW-a ni servisi za praćenje ne poznaju broj, Peek prvo prikazuje „Waiting for SXW Express”, a posle dva dana „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Uporedite broj sa porukom prodavca: SXW i dvanaest cifara.
 
 **`Customs declaration completed`.** To je izvozna deklaracija u Kini, pre leta, ne carina u vašoj zemlji. Paket nije zadržan, pa Peek prikazuje „In transit”. Ako od vas kasnije zatraže plaćanje uvoznih dažbina, pogledajte [paketi zadržani na carini](guide:customs).
 
@@ -82,13 +82,13 @@ Klijent SXW-a je prodavac, pa za svoju porudžbinu prvo pitajte prodavca, a zati
 
 [Peek](/) odmah imenuje SXW Express za broj od SXW i dvanaest cifara, uz „Detected carrier”. Nijedan drugi prevoznik u katalogu Peeka ne koristi taj oblik. Ako vam je prodavac dao broj drugačijeg oblika, svejedno ga nalepite: Peek prati više od 4.500 prevoznika. Za ručno stavljanje broja pod SXW pritisnite „Change” i potražite SXW Express (upisivanje Shengxingwang ili 胜兴旺 takođe ga nalazi), ili upotrebite „Change carrier” na paketu koji ste već dodali.
 
-Peek pita sopstveno praćenje SXW-a — ono koje otvara polje na sxwexpress.cn — bez naloga, poštanskog broja ili broja telefona. Prikazuje status, svaki korak sa njegovim mestom kad praćenje navede jedno, i odredišnu zemlju. Izostavlja imena, adresu, poštanske brojeve, težinu, broj komada, referencu kupca, podatke o plaćanju, potpis i dokaz o dostavi koje zapis može sadržati. Praćenje SXW-a ne daje datum dostave, pa Peek ne prikazuje nijedan.
+Peek pita sopstveno praćenje SXW-a — ono koje otvara polje na sxwexpress.cn — bez naloga, poštanskog broja ili broja telefona. Prikazuje status, svaki korak sa njegovim mestom kad ga praćenje navodi, i odredišnu zemlju. Izostavlja imena, adresu, poštanske brojeve, težinu, broj komada, referencu kupca, podatke o plaćanju, potpis i dokaz o dostavi koje zapis može sadržati. Praćenje SXW-a ne daje datum dostave, pa Peek ne prikazuje nijedan.
 
 Peek zadržava svaki korak datiran posle trenutka kad proverava i svaki korak upisan više od 12 sati pre vremena koje prikazuje, ili više od 6 sati pre njega u istoj sekundi sa takvim korakom: unapred upisani koraci su planovi, ne skenovi. Istorija tada počinje tekstom „Other sites may show more steps, but they’re only predictions.” dok paket nije dostavljen ili vraćen, a „Show them” ispisuje te korake sivo, svaki sa „Predicted for” i njegovim danom. Takav korak se nikad ne računa kao sken: ne menja status i ne šalje obaveštenje. Kad praćenje SXW-a ne poznaje vaš broj ili nije dostupno, Peek umesto toga pita servise za praćenje i prikazuje njihovu kopiju koraka njihovim sopstvenim rečima.
 
 Osim predaja GOFO Expressu i Swiss Postu iznad, Peek ostaje na praćenju SXW-a. Ako vam prodavac da broj dostavne firme, dodajte ga u Peek kao zaseban paket.
 
-Dok imate paket otvoren, ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta; inače, i kad paket utihne, na sat vremena. Može da vas obaveštava o svakom skenu, samo važnim koracima ili samo dostavi. „Important steps” pokriva carinu, probleme, rutu dostave, propuštene dostave, preuzimanje, dostavu i povrate, pa nijedan od koraka iz gornje tabele ne pokreće jedno, uključujući `Customs declaration completed`. „Delivery only” pokriva rutu dostave i dostavu. Peek ne može umesto vas kontaktirati SXW Express ili prodavca.
+Dok imate paket otvoren, ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta; inače, i kad paket utihne, na sat vremena. Može da vas obaveštava o svakom skenu, samo važnim koracima ili samo dostavi. „Important steps” pokriva carinu, probleme, rutu dostave, propuštene dostave, preuzimanje, dostavu i povrate, pa nijedan od koraka iz gornje tabele ne pokreće takvo obaveštenje, uključujući `Customs declaration completed`. „Delivery only” pokriva rutu dostave i dostavu. Peek ne može umesto vas kontaktirati SXW Express ili prodavca.
 
 ## Pitanja o praćenju SXW Express
 

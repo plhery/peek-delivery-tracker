@@ -31,7 +31,7 @@ Lielākā daļa soļu SXW izsekotājā ir angļu valodā; trīs ir ķīniešu va
 | SXW izsekotājs raksta | Ko tas nozīmē jums | Peek rāda |
 | --- | --- | --- |
 | `Parcel Data Received` | Pārdevējs ir nosūtījis sūtījuma datus. Neviens vēl nav saņēmis pašu sūtījumu. | „Label created“ |
-| `货物电子信息已经收到` → `The electronic cargo information has been received` | Nozīmē, ka saņemta elektroniskā kravas informācija: tas pats, ko ieraksta SXW izsekošanas sistēma. | „Label created“ |
+| `货物电子信息已经收到` → `The electronic cargo information has been received` | Nozīmē, ka saņemta elektroniskā kravas informācija: tas pats, tikai ierakstīts SXW izsekošanas sistēmā. | „Label created“ |
 | `到达收货点` → `Arrived at the receiving point` | Nozīmē, ka sūtījums ieradies pieņemšanas punktā: tas ir pie SXW. Šis ir pirmais skenējums viņu rokās. | „Received by carrier“ |
 | `Parcel picked up` | Sūtījums paņemts: pirmais skenējums nosūtīšanas līnijā, kas to pārvadā. | „Received by carrier“ |
 | `货物离开操作中心` → `Goods leave the operation center` | Nozīmē, ka preces pametušas operāciju centru: paša SXW centru. | „In transit“ |
@@ -62,11 +62,11 @@ SXW vietne saka, ka tā piedāvā „DDU/DDP door-to-door delivery“ un „loca
 
 **Tikai `Parcel Data Received` vai `货物电子信息已经收到`.** Pārdevējs izveidoja sūtījumu, bet neviens to nav noskenējis. Ja pēc dažām dienām nekas neseko, jautājiet pārdevējam, vai tas tiešām ir nosūtīts.
 
-**„Waiting for SXW Express“.** Peek vēl nav neviena soļa jūsu numuram: SXW izsekotājs to nepazīst, tam nav soļu vai tajā ir tikai uz priekšu ierakstīti soļi, un arī izsekošanas servisiem, kam Peek jautā, nekā nav. Peek turpina pārbaudīt. Kad SXW norāda sūtījumu bez skenējuma vēl vai satur tikai uz priekšu ierakstītus soļus, Peek turpina rādīt „Waiting for SXW Express“. Kad ne SXW izsekotājs, ne izsekošanas servisi numuru nepazīst, Peek vispirms rāda „Waiting for SXW Express“, bet pēc divām dienām — „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Salīdziniet numuru ar pārdevēja ziņu: SXW un divpadsmit cipari.
+**„Waiting for SXW Express“.** Peek vēl nav neviena soļa jūsu numuram: SXW izsekotājs to nepazīst, tam nav soļu vai tajā ir tikai uz priekšu ierakstīti soļi, un arī izsekošanas servisiem, kam Peek jautā, nekā nav. Peek turpina pārbaudīt. Kad SXW norāda sūtījumu vēl bez skenējuma vai satur tikai uz priekšu ierakstītus soļus, Peek turpina rādīt „Waiting for SXW Express“. Kad ne SXW izsekotājs, ne izsekošanas servisi numuru nepazīst, Peek vispirms rāda „Waiting for SXW Express“, bet pēc divām dienām — „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Salīdziniet numuru ar pārdevēja ziņu: SXW un divpadsmit cipari.
 
 **`Customs declaration completed`.** Tā ir eksporta deklarācija Ķīnā pirms lidojuma, nevis jūsu valsts muita. Sūtījums nav aizturēts, tāpēc Peek rāda „In transit“. Ja vēlāk lūdz maksāt importa maksas, skatiet [muitā aizturēti sūtījumi](guide:customs).
 
-**Dienām ilgi nav jauna soļa.** Ja Peek rāda GOFO Express numuru, pārbaudiet GOFO izsekošanu. Citādi vadīties pēc veikala piegādes aplēses un jautājiet pārdevējam, kad tā pagājusi. Vairāk skatiet [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating) un [sūtījuma izsekošana no Ķīnas](guide:tracking-from-china).
+**Dienām ilgi nav jauna soļa.** Ja Peek rāda GOFO Express numuru, pārbaudiet GOFO izsekošanu. Citādi vadieties pēc veikala piegādes aplēses un jautājiet pārdevējam, kad tā pagājusi. Vairāk skatiet [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating) un [sūtījuma izsekošana no Ķīnas](guide:tracking-from-china).
 
 **Piegādāts, bet nekas neatnāca.** Jautājiet piegādājošajam uzņēmumam un pārdevējam. Vairāk skatiet [piegādāts, bet nav saņemts](guide:delivered-not-received).
 
@@ -76,7 +76,7 @@ SXW vietne saka, ka tā piedāvā „DDU/DDP door-to-door delivery“ un „loca
 
 SXW vietnē sxwexpress.cn nav norādīts tālruņa numurs, e-pasts vai ielas adrese. Tās lapai „Contact US“ ir tikai virsraksts un nekas cits, bet panelis „Online Support“ ir tukšs. Vietnes dalībnieka pieteikšanās ir SXW kontiem: jums nevajag kontu, lai izsekotu sūtījumu.
 
-SXW klients ir pārdevējs, tāpēc par savu pasūtījumu vispirms jautājiet pārdevējam, un tirdzniecības vietnei, ja pārdevējs neatbild. Par sūtījumu, ko ASV piegādā GOFO Express, par pašu piegādi jautājiet GOFO.
+SXW klients ir pārdevējs, tāpēc par savu pasūtījumu vispirms jautājiet pārdevējam, un tirdzniecības vietnei, ja pārdevējs neatbild. Ja sūtījumu ASV piegādā GOFO Express, par pašu piegādi jautājiet GOFO.
 
 ## Sekojiet SXW Express sūtījumam ar Peek
 
@@ -88,7 +88,7 @@ Peek aiztur jebkuru soli ar datumu pēc pārbaudes brīža un jebkuru soli, kas 
 
 Izņemot iepriekš minētās nodošanas GOFO Express un Swiss Post, Peek paliek pie SXW izsekotāja. Ja pārdevējs iedod jums piegādājošā uzņēmuma numuru, pievienojiet to Peek kā atsevišķu sūtījumu.
 
-Kamēr sūtījums jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz pat ik pēc 10 minūtēm; citādi, un kad sūtījums apklusis, reizi stundā. Tas var paziņot par katru skenējumu, tikai svarīgiem soļiem vai tikai piegādi. „Important steps“ aptver muitu, problēmas, piegādes reisu, nokavētas piegādes, saņemšanu, piegādi un atgriešanas, tāpēc neviens no iepriekšējās tabulas soļiem tādu neizraisa, ieskaitot `Customs declaration completed`. „Delivery only“ aptver piegādes reisu un piegādi. Peek jūsu vietā nevar sazināties ar SXW Express vai pārdevēju.
+Kamēr sūtījums jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz pat ik pēc 10 minūtēm; citādi, un kad sūtījums apklusis, reizi stundā. Tas var paziņot par katru skenējumu, tikai svarīgiem soļiem vai tikai piegādi. „Important steps“ aptver muitu, problēmas, piegādes reisu, nokavētas piegādes, saņemšanu, piegādi un atgriešanas, tāpēc neviens no iepriekšējās tabulas soļiem tādu paziņojumu neizraisa, ieskaitot `Customs declaration completed`. „Delivery only“ aptver piegādes reisu un piegādi. Peek jūsu vietā nevar sazināties ar SXW Express vai pārdevēju.
 
 ## Jautājumi par SXW Express izsekošanu
 

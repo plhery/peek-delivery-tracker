@@ -24998,6 +24998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#001e60"
     },
     {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-paketin-seuranta",
+      "title": "J&T Express Germany seuranta: JTDE-numerot ja tilat",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
       "id": "juxi-express",
       "catalog": "juxi-express",
       "slug": "juxi-express-paketin-seuranta",
@@ -25280,6 +25288,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063a9"
     },
     {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-sledovani-zasilek",
+      "title": "J&T Express Germany sledování: čísla JTDE a stavy",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
       "id": "juxi-express",
       "catalog": "juxi-express",
       "slug": "juxi-express-sledovani-zasilek",
@@ -25520,6 +25536,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Latvijas Pasts: čísla, stavy a balíkomaty",
       "name": "Latvijas Pasts",
       "color": "#0c72ba"
+    },
+    {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-sledovanie-zasielok",
+      "title": "J&T Express Germany sledovanie: čísla JTDE a stavy",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
     },
     {
       "id": "juxi-express",
@@ -25786,6 +25810,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Magyar Posta nyomkövetés: státuszok, PostaPont, vám",
       "name": "Magyar Posta",
       "color": "#346631"
+    },
+    {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-csomagkovetes",
+      "title": "J&T Express Germany csomagkövetés: JTDE számok és státuszok",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
     },
     {
       "id": "juxi-express",
@@ -27302,6 +27334,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffc600"
     },
     {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-sledenje-posiljki",
+      "title": "J&T Express Germany sledenje: številke JTDE in statusi",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
       "id": "juxi-express",
       "catalog": "juxi-express",
       "slug": "juxi-express-sledenje-posiljki",
@@ -27534,6 +27574,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "APC Overnight sekimas: numeriai, būsenos ir pristatymas",
       "name": "APC Overnight",
       "color": "#243269"
+    },
+    {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-siuntos-sekimas",
+      "title": "J&T Express Germany sekimas: JTDE numeriai ir būsenos",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
     },
     {
       "id": "juxi-express",
@@ -28066,6 +28114,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-paki-jalgimine",
+      "title": "J&T Express Germany jälgimine: JTDE numbrid ja staatused",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
     },
     {
       "id": "juxi-express",

@@ -37,7 +37,7 @@
   { "id": "yanwen", "catalog": "yanwen", "name": "Yanwen", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "zh", "pt-br", "nl", "cs", "uk", "sv", "da", "nb", "fi", "sk", "sl", "lt", "lv", "et", "sr", "hu", "ro", "bg", "el", "hr"] },
   {"id": "an-post", "catalog": "an-post", "name": "An Post", "languages": ["en", "de", "es", "fr", "it", "pl", "pt", "zh", "lt"]},
   { "id": "vinted-go", "catalog": "vinted-go", "name": "Vinted Go", "languages": ["en", "fr", "es", "pt", "nl", "it", "de", "pl", "fi", "zh", "pt-br", "hr", "uk", "sv", "da", "nb", "cs", "sl", "lt", "lv", "et", "sr", "sk", "hu", "ro", "bg", "el"] },
-  { "id": "amazon-logistics", "catalog": "amazon-logistics", "name": "Amazon Logistics", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "zh", "pt-br", "ro", "nl", "ru", "lt", "uk", "nb", "sk", "el", "hr", "sl", "lv", "et", "sr"] },
+  { "id": "amazon-logistics", "catalog": "amazon-logistics", "name": "Amazon Logistics", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "zh", "pt-br", "ro", "nl", "ru", "lt", "uk", "nb", "sk", "el", "hr", "sl", "lv", "et", "sr", "sv", "da", "fi", "cs", "hu", "bg"] },
   { "id": "dpd-uk", "catalog": "dpd-uk", "name": "DPD UK", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "sk"] },
   { "id": "parcelforce", "catalog": "parcelforce", "name": "Parcelforce Worldwide", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "bpost", "catalog": "bpost", "name": "bpost", "languages": ["en", "fr", "nl", "de", "pt", "es", "it", "pl", "zh", "pt-br"] },

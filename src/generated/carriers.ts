@@ -23568,6 +23568,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#004654"
     },
     {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-spara-paket",
+      "title": "Spåra Amazon Logistics: var du letar och vad du gör",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
+    },
+    {
       "id": "gofo-fr",
       "catalog": "gofo-fr",
       "slug": "gofo-france-spara-paket",
@@ -23840,6 +23848,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Vinted Go sporing: statusser, pakkebokse og kontakt",
       "name": "Vinted Go",
       "color": "#004654"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-spor-pakke",
+      "title": "Spor Amazon Logistics: hvor du kigger og hvad du gør",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
     },
     {
       "id": "gofo-fr",
@@ -24278,6 +24294,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#004654"
     },
     {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-paketin-seuranta",
+      "title": "Amazon Logistics -seuranta: mistä katsoa ja mitä tehdä",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
+    },
+    {
       "id": "gofo-fr",
       "catalog": "gofo-fr",
       "slug": "gofo-france-paketin-seuranta",
@@ -24510,6 +24534,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledování Vinted Go: stavy, boxy a zákaznická podpora",
       "name": "Vinted Go",
       "color": "#004654"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-sledovani-zasilek",
+      "title": "Sledování Amazon Logistics: kde hledat a co dělat",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
     },
     {
       "id": "gofo-fr",
@@ -24914,6 +24946,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Vinted Go nyomkövetés: állapotok, automaták és segítség",
       "name": "Vinted Go",
       "color": "#004654"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-csomagkovetes",
+      "title": "Amazon Logistics követés: hol nézd meg és mit tegyél",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
     },
     {
       "id": "gofo-fr",
@@ -25486,6 +25526,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на Vinted Go: статуси, автомати и поддръжка",
       "name": "Vinted Go",
       "color": "#004654"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-prosledyavane",
+      "title": "Проследяване на Amazon Logistics: къде да видите и контакти",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
     },
     {
       "id": "gofo-fr",

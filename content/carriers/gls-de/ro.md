@@ -1,6 +1,6 @@
 ---
 title: Urmărire GLS Germania: statusuri, ParcelShop și contact
-description: Urmărește un colet GLS în Germania sau Europa: număr de 11–12 cifre și cod poștal, statusuri traduse, 9.000 de ParcelShop-uri, termene și contact.
+description: Urmărește un colet GLS în Germania sau Europa: număr de 11–12 cifre și cod poștal, statusuri în engleză, 9.000 de ParcelShop-uri, termene și contact.
 slug: gls-de-urmarire-colet
 published: 2026-11-29
 updated: 2026-11-29

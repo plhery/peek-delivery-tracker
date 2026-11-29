@@ -436,6 +436,20 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText('This is shorter than most tracking numbers. If it’s an order number, check the shipping email or the order page.')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeVisible();
 
+    // A synthetic J&T Germany number with a 0 typed twice, whose check digit adds up without it: the note names that
+    // number, and the front door looks it up, asking J&T Germany first.
+    cleanup();
+    await shown(unknown('JTDE5800057748256'));
+    expect(within(card()).getByText('One character too many for J&T Express Germany: did you mean JTDE580057748256?')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Track JTDE580057748256' }));
+    expect(takeCarrierHandoff()).toEqual({ text: 'JTDE580057748256', pick: false, carrier: 'j-and-t-de' });
+    // Without a reading whose check digit adds up, the note asks to compare the number, and suggests none.
+    cleanup();
+    await shown(unknown('JTDE5800057748257'));
+    expect(within(card()).getByText(/^This starts like a J&T Express Germany tracking number but has one character too many/)).toBeVisible();
+    expect(screen.queryByRole('button', { name: /^Track JTDE/ })).toBeNull();
+
     // A carrier's number keeps the usual words, and the carrier the number's own format points to wins.
     cleanup();
     await shown(unknown('12345678'));

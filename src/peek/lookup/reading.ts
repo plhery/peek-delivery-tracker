@@ -10,6 +10,7 @@ import {
   parseTrackingInput,
   type TrackingInputMatch,
 } from '../../lib/carriers';
+import { checksumRule, doubledDigitReadings } from '../../lib/doubledDigit';
 import type { Translate } from '../../lib/messages';
 import type { CarrierId } from '../../types';
 import rules from '../../../shared/reading.json';
@@ -135,6 +136,8 @@ export interface MistypedNumber {
   change: 'missing' | 'extra';
   /** The number is a digit off the international postal shape the post's numbers have (`postalDigitOff`). */
   postal?: true;
+  /** With a character too many: the carrier's number a digit typed twice would have been (`undoubled`). */
+  suggestion?: string;
 }
 
 /** Tracking numbers have 8 characters or more, but for a few carriers' own. */
@@ -229,10 +232,28 @@ function postalDigitOff(normalized: string): MistypedNumber | null {
   return posts.size === 1 && post !== 'unknown' && post !== 'intl-post' ? { kind: 'mistyped', carrier: post, change, postal: true } : null;
 }
 
+const POSTAL_CHECKSUMS = new Set(['s10', 's10-serial']);
+
+/**
+ * The carrier's number with one of two identical neighbouring digits left out, when that is the one such reading whose
+ * check digit adds up for it: a digit typed twice. A carrier whose numbers have no check digit gets none, and so do the
+ * posts' international numbers (S10) and those that start with their serial: the ones looked up with what read as a
+ * digit typed twice were right as typed.
+ */
+function undoubled(normalized: string, carrier: CarrierId): string | null {
+  const readings = doubledDigitReadings(normalized).filter((reading) => {
+    const detection = detectCarrierMatch(reading);
+    const rule = detection.confidence === 'high' && detection.carrier === carrier ? checksumRule(detection, carrier, reading) : null;
+    return rule?.confidence === 'high' && !POSTAL_CHECKSUMS.has(rule.checksum!);
+  });
+  return readings.length === 1 ? readings[0] : null;
+}
+
 /**
  * A number that starts like one carrier's numbers but is one character short of their length or one over it, or is
  * one digit off a post's international shape: it may be mistyped. Only when no high-confidence rule takes the number
- * as it is, and the rules it is one character off are one carrier's.
+ * as it is, and the rules it is one character off are one carrier's. One over, it names the number a digit typed twice
+ * would have been, when its check digit says so.
  */
 export function mistypedNumber(normalized: string): MistypedNumber | null {
   if (detectCarrierMatch(normalized).confidence === 'high') return null;
@@ -241,7 +262,10 @@ export function mistypedNumber(normalized: string): MistypedNumber | null {
     return change ? [{ kind: 'mistyped' as const, carrier: rule.carrier, change }] : [];
   });
   if (!found.length) return postalDigitOff(normalized);
-  return found.every(({ carrier }) => carrier === found[0].carrier) ? found[0] : null;
+  const [first] = found;
+  if (!found.every(({ carrier }) => carrier === first.carrier)) return null;
+  const suggestion = first.change === 'extra' ? undoubled(normalized, first.carrier) : null;
+  return suggestion ? { ...first, suggestion } : first;
 }
 
 /**
@@ -260,6 +284,9 @@ export function nonTrackingShape(normalized: string): NonTrackingShape | null {
 export function nonTrackingNote(shape: NonTrackingShape, t: Translate, locale?: string): string {
   if (shape.kind === 'order' && shape.shop === 'mercadolibre') return t('link.notTracking.mercadolibre');
   if (shape.kind === 'order') return t('link.notTracking.order', { shop: shopName(shape.shop, locale) });
+  if (shape.kind === 'mistyped' && shape.suggestion) {
+    return t('link.notTracking.extraSuggested', { carrier: carrierInfo(shape.carrier, locale).name, number: shape.suggestion });
+  }
   if (shape.kind === 'mistyped') {
     const key = shape.postal ? (shape.change === 'missing' ? 'link.notTracking.digitMissing' : 'link.notTracking.digitExtra')
       : shape.change === 'missing' ? 'link.notTracking.missing' : 'link.notTracking.extra';

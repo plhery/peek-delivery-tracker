@@ -212,6 +212,12 @@ function Gone({ stopped = false, onHome }: { stopped?: boolean; onHome: () => vo
 
 type Word = { kind: 'own-link' | 'copied' | 'copy-failed' | 'calendar' | 'calendar-failed' | 'remove-failed' };
 
+/** Hands the front door the number a parcel's note suggests, to look it up asking its carrier first. */
+function handSuggestion(number: string, carrier: CarrierId): void {
+  trackAction('parcel-track-suggested');
+  writeCarrierHandoff(number, Date.now(), { carrier });
+}
+
 function Parcel({ linkId, entrance, state, view, onHome }: {
   linkId: string;
   entrance: 'reveal' | 'direct';
@@ -558,6 +564,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     writeCarrierHandoff(parcel.trackingNumber, Date.now(), { pick: true, link: linkId, ...(carrier ? { carrier } : {}) });
     toLanding();
   };
+  // The number its note suggests, with a digit typed twice taken out: the front door looks it up.
+  const suggested = shape?.kind === 'mistyped' && shape.suggestion && !sample ? { number: shape.suggestion, carrier: shape.carrier } : null;
   const invitation = sample && <SampleInvitation carrier={displayed} onTrack={onHome} onSignIn={visitor ? signInToKeep : undefined} />;
   const map = (shape: 'card' | 'tile', covered?: Rect | null, room?: number) =>
     <RouteMap route={route} parcel={parcel} stage={stage} shape={shape} pip={figure === 'map' || figure === 'none'} covered={covered} room={room} onOpen={openMap} />;
@@ -600,6 +608,11 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {/* Peek keeps asking while no carrier lists the number, its likely one too. After a week, its words ask to check
             the number instead; no carrier will answer for an order number. */}
         {!carrierKnown && !placeholder && !likely?.waited && !shape && <p className="peekp-keeppage">{t('link.unknown.keep')}</p>}
+        {suggested && <button type="button" className="button button--primary peekp-choose" onClick={() => {
+          handSuggestion(suggested.number, suggested.carrier);
+          toLanding();
+        }}>
+          {t('link.notTracking.trackSuggested', { number: suggested.number })}</button>}
         {choosing && <button type="button" className="button button--secondary peekp-choose" onClick={() => chooseCarrier()}>
           {t(likely ? 'link.likely.choose' : 'link.chooseCarrier')}</button>}
         {signedIn && !followed && canKeep && <AddToDeliveries busy={adding || pendingId === linkId} error={addError && t(addError)} onAdd={() => void add()} />}

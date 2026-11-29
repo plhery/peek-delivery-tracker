@@ -333,6 +333,23 @@ describe('App', () => {
     expect(checked).not.toHaveTextContent('2025');
   });
 
+  it('opens the add sheet with the number a mistyped parcel’s note suggests, under the parcel’s name', async () => {
+    const repo = createDemoRepo(window.localStorage);
+    const [parcel] = await repo.list();
+    // Synthetic: a J&T Germany number with a 0 typed twice, whose check digit adds up without it.
+    Object.assign(parcel, { carrier: 'unknown', trackingNumber: 'JTDE5800057748256', events: [], archivedAt: null });
+    repo.list = vi.fn().mockResolvedValue([parcel]);
+    const user = userEvent.setup();
+    renderApp(repo);
+    await user.click((await screen.findAllByText(parcel.label))[0]);
+    const detail = screen.getByRole('dialog', { name: parcel.label });
+    await user.click(within(detail).getByRole('button', { name: 'Track JTDE580057748256' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Add a parcel' });
+    expect(within(sheet).getByLabelText(/^name/i)).toHaveValue(parcel.label);
+    expect(within(sheet).getByLabelText(/tracking number or link/i)).toHaveValue('JTDE580057748256');
+    expect(screen.queryByRole('dialog', { name: parcel.label })).toBeNull();
+  });
+
   it('opens a prefilled add sheet for content shared to the installed PWA', async () => {
     window.history.replaceState({}, '', '/?share-target=00000000-0000-4000-8000-000000000001');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({

@@ -842,6 +842,12 @@ export default function App({
           onRemoveNoteFile={(p, fileId, keepalive) => removeParcelFile(p.id, fileId, keepalive ? { keepalive } : undefined)}
           onRereadNote={() => retryLoad()}
           onRemoveEmailNote={(p, note) => removeEmailNote(p.id, note)}
+          onTrackSuggested={(p, number) => {
+            trackAction('parcel-track-suggested');
+            closeParcelDetail();
+            setShared({ input: { label: p.label, trackingInput: number } });
+            setAdding(true);
+          }}
           onChangeCarrier={(p, input) => changeParcelCarrier(p.id, input)}
           usedCarriers={usedCarriers}
           postcodes={givenPostcodes}

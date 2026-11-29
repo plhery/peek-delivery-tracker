@@ -947,7 +947,12 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   a high-confidence rule of one length spelling out at least two characters at its start,
   one a letter (`^1Z[A-Z0-9]{16}$`, or `^JTDE(?!\d{2}00)\d{12}$`, whose lookahead only leaves
   out some numbers of that length), and no high-confidence rule taking the number as it is
-  (`mistypedNumber` in `src/peek/lookup/reading.ts`). One a digit off the international
+  (`mistypedNumber` in `src/peek/lookup/reading.ts`). One over that reads as a digit typed
+  twice also names the number without it, with a button to track that: the one reading with
+  one of two identical neighbouring digits left out that a high-confidence rule of that
+  carrier takes with its check digit, other than the S10 one or an S10 serial's. On the web
+  the parcel page hands it to the front door, asking that carrier first, and the detail opens
+  the Add sheet with it under the parcel's name. One a digit off the international
   postal shape (two letters, 8 or 10 digits, two letters) names the post that every reading
   with the digit put back or taken out whose S10 check digit adds up belongs to, when that is
   one post and no carrier's rule was one character off.

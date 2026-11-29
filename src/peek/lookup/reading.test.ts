@@ -176,6 +176,15 @@ describe('a looked-up number no carrier answered for', () => {
     ['JTAU12345678901', { kind: 'mistyped', carrier: 'j-and-t-au', change: 'missing' }],
     ['JTDE1234567890123', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra' }],
     ['JTDE12345678901', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'missing' }],
+    // A synthetic J&T Germany number whose check digit adds up, JTDE580057748256, with a 0 or a 2 typed twice: the
+    // reading with one taken out is the one whose check digit adds up. With its last digit wrong too, none does.
+    ['JTDE5800057748256', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra', suggestion: 'JTDE580057748256' }],
+    ['JTDE5800577482256', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra', suggestion: 'JTDE580057748256' }],
+    ['JTDE5800057748257', { kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra' }],
+    // J&T Australia's numbers have no check digit, and China Post's ZA ones start with an international serial: a
+    // digit typed twice is named for neither.
+    ['JTAU5582047193650', { kind: 'mistyped', carrier: 'j-and-t-au', change: 'extra' }],
+    ['ZA714334128174', { kind: 'mistyped', carrier: 'china-post', change: 'extra' }],
     // UPS's own length, and a DHL rule that takes numbers of several lengths: neither says the number is mistyped.
     ['1Z999AA10123456784', null],
     ['JJD0000000000000000', null],
@@ -210,6 +219,12 @@ describe('a looked-up number no carrier answered for', () => {
     expect(nonTrackingNote({ kind: 'mistyped', carrier: 'ups', change: 'extra' }, t, 'en')).toBe('link.notTracking.extra:UPS');
     expect(nonTrackingNote({ kind: 'mistyped', carrier: 'india-post', change: 'missing', postal: true }, t, 'en')).toBe('link.notTracking.digitMissing:India Post');
     expect(nonTrackingNote({ kind: 'mistyped', carrier: 'swiss-post', change: 'extra', postal: true }, t, 'en')).toBe('link.notTracking.digitExtra:Swiss Post');
+  });
+
+  it('names the number a digit typed twice would have been', () => {
+    const t = ((key: string, values?: Record<string, string>) => `${key}:${values?.carrier}:${values?.number}`) as Translate;
+    expect(nonTrackingNote({ kind: 'mistyped', carrier: 'j-and-t-de', change: 'extra', suggestion: 'JTDE580057748256' }, t, 'en'))
+      .toBe('link.notTracking.extraSuggested:J&T Express Germany:JTDE580057748256');
   });
 
   it('reads a container number only as normalized', () => {

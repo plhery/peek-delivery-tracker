@@ -105,6 +105,7 @@ export function ParcelDetail({
   onRemoveNoteFile,
   onRereadNote,
   onRemoveEmailNote,
+  onTrackSuggested,
   onExitDemo,
   openingOrigin,
   usedCarriers,
@@ -151,6 +152,8 @@ export function ParcelDetail({
   onRereadNote?: (parcel: ParcelWithEvents) => Promise<unknown>;
   /** Removes what the emails said; with `note`, keeps it as the parcel's note in the same change. */
   onRemoveEmailNote?: (parcel: ParcelWithEvents, note?: string) => Promise<unknown>;
+  /** Adds the number the note suggests for a mistyped one. Without it, the note only names the number. */
+  onTrackSuggested?: (parcel: ParcelWithEvents, number: string) => void;
 }) {
   const { locale, languageTag, t, use24HourTime, weightUnit } = useI18n();
   const carrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
@@ -672,6 +675,8 @@ export function ParcelDetail({
         {shape && (
           <div className="detail__input-needed" role="status">
             <p>{nonTrackingNote(shape, t, locale)}</p>
+            {shape.kind === 'mistyped' && shape.suggestion && onTrackSuggested && <button type="button" className="text-button"
+              onClick={() => onTrackSuggested(parcel, shape.suggestion!)}>{t('link.notTracking.trackSuggested', { number: shape.suggestion })}</button>}
             <button type="button" className="text-button" onClick={() => setEditingCarrier(true)}>{t('link.chooseCarrier')}</button>
           </div>
         )}

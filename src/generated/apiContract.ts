@@ -77228,6 +77228,70 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": []
+  },
+  "gdjida56": {
+    "displayName": "Jida Logistics",
+    "aliases": [
+      "继达物流",
+      "顺德继达物流",
+      "佛山市顺德区继达物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ed6c00",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "gdjida56"
+    },
+    "trackingUrlTemplate": "https://www.1008656.com/index.aspx?id=85253&keyword={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.1008656.com/index.aspx?id=85253"
+  },
+  "ikyi": {
+    "displayName": "Kuaiyi Logistics",
+    "aliases": [
+      "快翼物流",
+      "快翼物流有限公司",
+      "精翼运通"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#3488ea",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ikyi"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "rensu56": {
+    "displayName": "Rensu Logistics",
+    "aliases": [
+      "仁速物流",
+      "厦门仁速物流",
+      "厦门仁速物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#005298",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "rensu56"
+    },
+    "trackingUrlTemplate": "https://www.1008656.com/index.aspx?id=90875&keyword={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.1008656.com/index.aspx?id=90875"
   }
 } as const;
 
@@ -79618,7 +79682,10 @@ export const CARRIER_IDS = [
   "jiajisong",
   "suyoukd",
   "gyjjwl",
-  "pengyuntong"
+  "pengyuntong",
+  "gdjida56",
+  "ikyi",
+  "rensu56"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

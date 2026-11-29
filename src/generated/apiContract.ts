@@ -1539,7 +1539,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^XR\\d{13}$",
+        "pattern": "^XR\\d{12}[0-9A-Z]$",
         "confidence": "low"
       },
       {
@@ -3319,7 +3319,7 @@ export const CARRIER_CAPABILITIES = {
       "BRT Italy (DPD Group)",
       "myBRT.it"
     ],
-    "helpUrl": "https://www.brt.it/it/servizio-clienti/contattaci/"
+    "helpUrl": "https://services.brt.it/it/assistenza"
   },
   "ecoscooting": {
     "displayName": "Ecoscooting",
@@ -69302,9 +69302,10 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Karachi",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "postex",
+      "upstreamName": "PostEx"
     },
-    "trackingUrlTemplate": "https://callcourier.com.pk/tracking/?tc={trackingNumber}",
+    "trackingUrlTemplate": "https://postex.pk/tracking?cn={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -69318,7 +69319,9 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://callcourier.com.pk/tracking/"
+    "trackingSearchUrl": "https://postex.pk/tracking",
+    "trackingSiteName": "PostEx",
+    "helpUrl": "https://postex.pk/contact-us"
   },
   "aquantuo": {
     "displayName": "Aquantuo",
@@ -77075,6 +77078,37 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=%2B8w8Ub%2FlhA6yLf1TWLD5DA%3D%3D"
+  },
+  "kylm360": {
+    "displayName": "Kuaiyun Lianmeng",
+    "aliases": [
+      "快运联盟",
+      "KYLM"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1a5fb4",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "kylm360"
+    },
+    "trackingUrlTemplate": "https://www.kylm360.com/track?keyword={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "kylm360.com"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "keyword"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.kylm360.com/"
   }
 } as const;
 
@@ -79458,7 +79492,8 @@ export const CARRIER_IDS = [
   "qingewuliu",
   "tcxfx",
   "yiluyz",
-  "yulongwuliu"
+  "yulongwuliu",
+  "kylm360"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

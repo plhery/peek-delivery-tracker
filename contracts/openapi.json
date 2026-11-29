@@ -1544,7 +1544,7 @@
           "confidence": "low"
         },
         {
-          "pattern": "^XR\\d{13}$",
+          "pattern": "^XR\\d{12}[0-9A-Z]$",
           "confidence": "low"
         },
         {
@@ -3324,7 +3324,7 @@
         "BRT Italy (DPD Group)",
         "myBRT.it"
       ],
-      "helpUrl": "https://www.brt.it/it/servizio-clienti/contattaci/"
+      "helpUrl": "https://services.brt.it/it/assistenza"
     },
     "ecoscooting": {
       "displayName": "Ecoscooting",
@@ -69307,9 +69307,10 @@
       "timezone": "Asia/Karachi",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "postex",
+        "upstreamName": "PostEx"
       },
-      "trackingUrlTemplate": "https://callcourier.com.pk/tracking/?tc={trackingNumber}",
+      "trackingUrlTemplate": "https://postex.pk/tracking?cn={trackingNumber}",
       "linkRules": [
         {
           "domains": [
@@ -69323,7 +69324,9 @@
         }
       ],
       "detectionRules": [],
-      "trackingSearchUrl": "https://callcourier.com.pk/tracking/"
+      "trackingSearchUrl": "https://postex.pk/tracking",
+      "trackingSiteName": "PostEx",
+      "helpUrl": "https://postex.pk/contact-us"
     },
     "aquantuo": {
       "displayName": "Aquantuo",
@@ -77080,6 +77083,37 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=%2B8w8Ub%2FlhA6yLf1TWLD5DA%3D%3D"
+    },
+    "kylm360": {
+      "displayName": "Kuaiyun Lianmeng",
+      "aliases": [
+        "快运联盟",
+        "KYLM"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1a5fb4",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "kylm360"
+      },
+      "trackingUrlTemplate": "https://www.kylm360.com/track?keyword={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "kylm360.com"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "keyword"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.kylm360.com/"
     }
   },
   "servers": [
@@ -83673,7 +83707,8 @@
           "qingewuliu",
           "tcxfx",
           "yiluyz",
-          "yulongwuliu"
+          "yulongwuliu",
+          "kylm360"
         ]
       },
       "Stage": {

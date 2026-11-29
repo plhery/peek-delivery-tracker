@@ -31,7 +31,7 @@ HuaHan izsekotājs uzskaita katru skenējumu ar laiku, tekstu un vietu, jaunāko
 
 | Ko raksta HuaHan | Ko tas nozīmē tev | Peek rāda |
 | --- | --- | --- |
-| `快件电子信息已经收到 Shipment information received`, `Shipment information received` | Veikals nosūtīja HuaHan pakas datus. HuaHan paka vēl nav. | „Label created“ |
+| `快件电子信息已经收到 Shipment information received`, `Shipment information received` | Veikals nosūtīja HuaHan pakas datus. HuaHan to vēl nav saņēmis. | „Label created“ |
 | `快件到达作业中心 Shipment arrived at facility`, `Has entered the warehouse` | HuaHan centram Ķīnā ir paka: Peek koda vēsturēs Šeņdžeņā. | „Received by carrier“ |
 | `快件操作完成 Shipment departed from facility` | Apstrādāta un ceļā prom no šī centra. | „In transit“ |
 | `Transfer to Origin airport` | Ceļā uz lidostu. | „In transit“ |
@@ -56,11 +56,11 @@ HuaHan izsekotājs uzskaita katru skenējumu ar laiku, tekstu un vietu, jaunāko
 | `Awaiting Pickup, Parcel was deposited in Pickup parcel station` | Pēc tā mēģinājuma DPD atstāja paku saņemšanas punktā, lai tu to izņemtu. | „Ready for pickup“ |
 | `The parcel has been successfully delivered.` | Piegādāta. | „Delivered“ |
 
-HuaHan ierindo vietējā pārvadātāja piegādes, saņemšanas punkta un piegādāšanas skenējumus zem saviem kodiem, un Peek tos rāda kā „Out for delivery“, „Ready for pickup“ vai „Delivered“, ja vien vārdi nenosauc citu soli: HuaHan zem sava piegādes koda liek arī USPS izbraukšanu no sadales centra.
+HuaHan ierindo vietējā pārvadātāja izvešanas piegādei, saņemšanas punkta un piegādes skenējumus zem saviem kodiem, un Peek tos rāda kā „Out for delivery“, „Ready for pickup“ vai „Delivered“, ja vien vārdi nenosauc citu soli: HuaHan zem sava izvešanas piegādei koda liek arī USPS izbraukšanu no sadales centra.
 
 **Divas rindas, kas mulsina cilvēkus.** `We will pick up your parcel from the sender soon.` var parādīties pašā sākumā, pirms HuaHan vispār saņēmusi paku Ķīnā: tas ir vietējā pārvadātāja paziņojums, ka tam paziņots par paku, nevis paņemšana no tevis. Peek rāda „Label created“. `The parcel was redirected. As soon as it is in the couriers possession, it will be processed as requested.` ir tā pārvadātāja piezīme par tavu pieprasīto pārvirzīšanu, arī ierakstīta, kamēr paka vēl ir Ķīnā. Tā neko nepārvieto, un Peek tai nedod savu statusu.
 
-**Dati, nevis skenējumi.** `The instruction data for this shipment have been provided by the sender to DHL electronically.`, reizēm bez punkta, ir DHL ieraksts par pakas datiem pēdējam posmam, nodots pirms HuaHan paka ir Ķīnā vai pēc tās izbraukšanas no turienes. `货物电子信息已经收到` (saņemti preču elektroniskie dati) ķīniešu valodā ir pasūtījuma dati un var pienākt pēc tam, kad HuaHan jau ir paka. Neviens no tiem nav kustība: Peek rāda „Label created“ vai saglabā statusu, kāds pakai jau bija.
+**Dati, nevis skenējumi.** `The instruction data for this shipment have been provided by the sender to DHL electronically.`, reizēm bez punkta, ir DHL ieraksts par pakas datiem pēdējam posmam, nodots, pirms paka ir pie HuaHan Ķīnā, vai pēc tās izbraukšanas no turienes. `货物电子信息已经收到` (saņemti preču elektroniskie dati) ķīniešu valodā ir pasūtījuma dati un var pienākt pēc tam, kad paka jau ir pie HuaHan. Neviens no tiem nav kustība: Peek rāda „Label created“ vai saglabā statusu, kāds pakai jau bija.
 
 **Viens skenējums, divas rindas.** HuaHan izsekotājs var uzrādīt vienu no vietējā pārvadātāja skenējumiem divreiz tajā pašā laikā: šī pārvadātāja vārdiem ar tā vietu un bez vietas HuaHan vispārīgos vārdos, piemēram, `Delivered, Parcel was delivered successfully`. Peek saglabā rindu ar vietu.
 
@@ -79,7 +79,7 @@ HuaHan ierindo vietējā pārvadātāja piegādes, saņemšanas punkta un piegā
 | `寄达地海关允许进口（无需缴税）` | Importa muita to ielaidusi bez maksājamas muitas. | „In transit“ |
 | `离开【…】处理中心`, `已到达【…】投递局` | Atstājusi apstrādes centru valstī, kas nosaukta 【】, tad ieradusies piegādes nodaļā. | „In transit“ |
 
-**Caur Landmark Global.** Dažiem sūtījumiem HuaHan izsekotājs pārsūta [Landmark Global](carrier:landmark-global) rindas angļu valodā. Pirmās divas pienāk pirms HuaHan paka ir Ķīnā; pārējās seko pēc Landmark Global nodošanas [bpost](carrier:bpost) tīklam, kas piegādā:
+**Caur Landmark Global.** Dažiem sūtījumiem HuaHan izsekotājs pārsūta [Landmark Global](carrier:landmark-global) rindas angļu valodā. Pirmās divas pienāk, pirms paka ir pie HuaHan Ķīnā; pārējās seko pēc Landmark Global nodošanas [bpost](carrier:bpost) tīklam, kas piegādā:
 
 | HuaHan pārsūta | Ko tas nozīmē tev | Peek rāda |
 | --- | --- | --- |
@@ -90,13 +90,13 @@ HuaHan ierindo vietējā pārvadātāja piegādes, saņemšanas punkta un piegā
 | `Out for delivery (On the way)` | Piegādes maršrutā. | „Out for delivery“ |
 | `Delivery attempt (Delivery not possible)` | Piegādes maršruts, kas to nepiegādāja. | „Delivery attempted“ |
 
-HuaHan ierindo `Outgoing scan at facility` zem sava piegādes koda, bet vārdi apzīmē izbraukšanu no depo, tāpēc Peek rāda „In transit“.
+HuaHan ierindo `Outgoing scan at facility` zem sava izvešanas piegādei koda, bet vārdi apzīmē izbraukšanu no depo, tāpēc Peek rāda „In transit“.
 
 ## Kurš piegādā HuaHan sūtījumus
 
 Pēc `Has been given to local carrier` paku piegādā pārvadātājs galamērķa valstī, un HuaHan izsekotājs var to nosaukt un dot tā numuru.
 
-**Ko rāda Peek kods.** Viena HuaHan vēsture rāda Sameday kā piegādātāju: tā piegādes rinda norāda uz lietotni SAMEDAY. Peek kods arī sagaida [USPS](carrier:usps) numurus no HuaHan: kad HuaHan dod garo USPS etiķetes svītrkodu, Peek no tā saglabā paša USPS izsekošanas numuru. [DHL](carrier:dhl) rezervēts dažu paku pēdējam posmam: augstāk citētā datu rinda ir tā ieraksts par sūtītāja datiem. DPD piegādā dažas: tā depo skenējumi, piemēram, `In Transit, Scanned By DPD At parcel delivery centre.`, ir tabulā augstāk. [CTT Express](carrier:ctt-express) pieteikts citu pēdējam posmam: HuaHan izsekotājs pārsūta tā paziņojumu `Pendiente de recepción en CTT Express` („gaida saņemšanu CTT Express“) dažas minūtes pēc HuaHan ierašanās skenējuma Ķīnā, pēc Madrides laika, un Peek rāda „Label created“. Citas iet caur [Landmark Global](carrier:landmark-global): HuaHan izsekotājs pārsūta tā rindas no sūtītāja datu ieraksta līdz piegādes maršrutam, un pēc Landmark Global nodošanas piegādā bpost tīkls (skat. „Caur Landmark Global“ augstāk). Papildus šiem kods nesaista nevienu pārvadātāju ar kādu valsti: Peek vadās pēc tā, kuru HuaHan nosauc tavai pakai.
+**Ko rāda Peek kods.** Viena HuaHan vēsture rāda Sameday kā piegādātāju: tā izvešanas piegādei rinda norāda uz lietotni SAMEDAY. Peek kods arī sagaida [USPS](carrier:usps) numurus no HuaHan: kad HuaHan dod garo USPS etiķetes svītrkodu, Peek no tā saglabā paša USPS izsekošanas numuru. [DHL](carrier:dhl) rezervēts dažu paku pēdējam posmam: augstāk citētā datu rinda ir tā ieraksts par sūtītāja datiem. DPD piegādā dažas: tā depo skenējumi, piemēram, `In Transit, Scanned By DPD At parcel delivery centre.`, ir tabulā augstāk. [CTT Express](carrier:ctt-express) pieteikts citu pēdējam posmam: HuaHan izsekotājs pārsūta tā paziņojumu `Pendiente de recepción en CTT Express` („gaida saņemšanu CTT Express“) dažas minūtes pēc HuaHan ierašanās skenējuma Ķīnā, pēc Madrides laika, un Peek rāda „Label created“. Citas iet caur [Landmark Global](carrier:landmark-global): HuaHan izsekotājs pārsūta tā rindas no sūtītāja datu ieraksta līdz piegādes maršrutam, un pēc Landmark Global nodošanas piegādā bpost tīkls (skat. „Caur Landmark Global“ augstāk). Papildus šiem kods nesaista nevienu pārvadātāju ar kādu valsti: Peek vadās pēc tā, kuru HuaHan nosauc tavai pakai.
 
 **Piegādes mēģinājumi un saņemšana.** Mēģinājumi, paziņojumu lapiņas un tas, kur un cik ilgi nokavēta paka gaida, seko vietējā pārvadātāja noteikumiem: jautā šim pārvadātājam ar tā numuru par jaunu piegādes laiku. Skat. [nokavēta piegāde](guide:missed-delivery) un [neizņemti sūtījumi](guide:uncollected-parcel).
 
@@ -116,11 +116,11 @@ Pēc `Has been given to local carrier` paku piegādā pārvadātājs galamērķa
 
 **Piegādāta, bet nekas neatnāca.** Pārbaudi, kur tā atstāta, un pajautā kaimiņiem, tad vietējam pārvadātājam un pārdevējam. Skat. [piegādāts, bet nav saņemts](guide:delivered-not-received).
 
-**Pazudusi vai atgriezta.** Paku pie HuaHan pieteica pārdevējs, tāpēc par naudas atmaksu vai jaunu paku jālūdz pārdevējam vai tirdzniecības platformai. Skat. [pazuduši sūtījumi](guide:lost-parcel) un [atgriezts sūtītājam](guide:returned-to-sender).
+**Pazudusi vai atgriezta.** Paku pie HuaHan pieteica pārdevējs, tāpēc naudas atmaksu vai jaunu paku prasi pārdevējam vai tirdzniecības platformai. Skat. [pazuduši sūtījumi](guide:lost-parcel) un [atgriezts sūtītājam](guide:returned-to-sender).
 
 ## HuaHan kontakttālrunis un klientu serviss
 
-Savā vietnē ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) HuaHan norāda uzticības tālruni **Ķīnā**, `400-015-6080`, bez publicēta darba laika, un galveno biroju Šeņdžeņā; tā nenorāda atbalsta e-pastu saņēmējiem. Paku pie HuaHan pieteica pārdevējs, un viņam jājautā par pasūtījumu, bet tirdzniecības platformai, ja pārdevējs neatbild. Par pašu piegādi jautā vietējam pārvadātājam.
+Savā vietnē ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) HuaHan norāda palīdzības tālruni **Ķīnā**, `400-015-6080`, bez publicēta darba laika, un galveno biroju Šeņdžeņā; tā nenorāda atbalsta e-pastu saņēmējiem. Paku pie HuaHan pieteica pārdevējs, tāpēc par pasūtījumu jautā viņam, bet, ja pārdevējs neatbild, tirdzniecības platformai. Par pašu piegādi jautā vietējam pārvadātājam.
 
 ## Izseko HuaHan sūtījumu ar Peek
 
@@ -154,11 +154,11 @@ Vietējais pārvadātājs, ko HuaHan izsekotājs var nosaukt ar tā numuru pakai
 
 ### Ar ko sazināties par pazudušu HuaHan sūtījumu?
 
-Ar pārdevēju, no kura pasūtīji: viņš pieteica paku pie HuaHan. Paša HuaHan uzticības tālrunis ir Ķīnā (`400-015-6080`).
+Ar pārdevēju, no kura pasūtīji: viņš pieteica paku pie HuaHan. Paša HuaHan palīdzības tālrunis ir Ķīnā (`400-015-6080`).
 
 :::sources
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 muitas nodoklis par vienību līdz €150 kopš 2026. gada 1. jūlija, €2 Savienības apstrādes maksa kopš 2026. gada 1. novembra
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 par vienību neatkarīgi no vērtības, kas ir vienība
-- [HuaHan Express: 联系我们 (kontakti, ķīniešu valodā)](https://www.hh-exp.com/lxwm) – galvenais birojs Šeņdžeņā un oficiālais uzticības tālrunis 400-015-6080.
+- [HuaHan Express: 联系我们 (kontakti, ķīniešu valodā)](https://www.hh-exp.com/lxwm) – galvenais birojs Šeņdžeņā un oficiālais palīdzības tālrunis 400-015-6080.
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nosaukumi, HHW numura forma, izsekotājs un tā summas pārbaude, skenējumu formulējumi, kodi un to posmi, vietējā pārvadātāja pārsūtītie skenējumi un dublētās rindas, Sameday formulējums, DPD depo skenējumi, mēģinājumi un saņemšanas punkts, CTT Express paziņojums, China Post un galamērķa pasta skenējumi ķīniešu valodā pasta līnijā un to posmi, Landmark Global pārsūtītās rindas, nodošana bpost tīklam un to posmi, vietējā pārvadātāja nosaukums un numurs ar pasvītrojuma piedēkli un USPS svītrkodi, pulksteņi, galamērķa valsts, nav piegādes datuma vai svara, nodošana
 :::

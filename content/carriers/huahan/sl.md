@@ -70,7 +70,7 @@ HuaHan razvršča skeniranja lokalnega prevoznika za dostavo na poti, prevzemno 
 | --- | --- | --- |
 | `中国邮政已收取邮件` | China Post je prevzel paket od HuaHana: od tu gre po pošti. | »In transit« |
 | `邮件已在【…】完成分拣，准备发出`, `邮件到达【…】`, `邮件离开【…】，正在发往【…】`, `邮件离开【…】，正在发往下一站` | Sortirano, prispelo ali zapustilo urad China Posta na Kitajskem, imenovan v 【】. | »In transit« |
-| `送交出口海关` | Predano izvozni carini na Kitajskem. Ne carina tvoje države. | »At customs« |
+| `送交出口海关` | Predano izvozni carini na Kitajskem. To ni carina tvoje države. | »At customs« |
 | `出口海关/放行` | Izvozna carina ga je sprostila. | »In transit« |
 | `已交承运商运输` | Predano letalskemu prevozniku, ki ga pelje v tujino. | »In transit« |
 | `到达寄达地`, `到达寄达地处理中心`, `到达境外经转局` | Prispelo v ciljno državo, v center obdelave njene pošte ali na tranzitni urad na poti. | »In transit« |

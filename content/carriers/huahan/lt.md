@@ -23,7 +23,7 @@ Daugelis Kinijos ekspeditorių užbaigia savo važtaraščius raidėmis YQ, kiek
 
 **Kur jį rasti.** Parduotuvė pateikia numerį išsiuntimo el. laiške arba tavo užsakymo puslapyje. Jei nerandi, žr. [kaip rasti sekimo numerį](guide:find-tracking-number).
 
-**Antras numeris.** HuaHan sekiklis gali parodyti ir paties vietinio vežėjo numerį siuntai. HuaHan kartais prideda priesagą po pabraukimo brūkšnio, kurios vežėjo numeryje nėra: palik ją nuošalyje tikrindamas numerį to vežėjo svetainėje.
+**Antras numeris.** HuaHan sekiklis gali parodyti ir paties vietinio vežėjo numerį siuntai. HuaHan kartais prideda priesagą po pabraukimo brūkšnio, kurios vežėjo numeryje nėra: jos neįvesk, kai tikrini numerį to vežėjo svetainėje.
 
 ## HuaHan sekimo statusų paaiškinimas
 
@@ -112,7 +112,7 @@ Po `Has been given to local carrier` siuntą pristato vežėjas paskirties šaly
 
 **Nieko po `Has been given to local carrier`.** Siuntą turi vietinis vežėjas, ir jo sekimas gali lenkti HuaHan. Rask jo pavadinimą ir numerį HuaHan sekiklyje arba Peek siuntos kortelėje, kai Peek tą vežėją žino, arba paklausk pardavėjo, kuris vežėjas pristato.
 
-**Jokio atnaujinimo dienomis.** Kai vis dar keliaujanti siunta keturias dienas neturi naujo skenavimo, Peek ją pažymi paskutinio skenavimo diena („No tracking update since Mon 12 Oct“) ir pažymi, kad siuntos dažnai nutyla ilgų skrydžių metu, muitinėje ar savaitgalį; po trijų savaičių be naujienų pataria kreiptis į pardavėją. Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating) ir [siuntų iš Kinijos sekimas](guide:tracking-from-china).
+**Jokio atnaujinimo dienomis.** Kai vis dar keliaujanti siunta keturias dienas neturi naujo skenavimo, Peek ją pažymi paskutinio skenavimo diena („No tracking update since Mon 12 Oct“) ir nurodo, kad siuntos dažnai nutyla ilgų skrydžių metu, muitinėje ar savaitgalį; po trijų savaičių be naujienų pataria kreiptis į pardavėją. Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating) ir [siuntų iš Kinijos sekimas](guide:tracking-from-china).
 
 **Pristatyta, bet nieko negavai.** Patikrink, kur ji buvo palikta, ir paklausk kaimynų, tada vietinio vežėjo ir pardavėjo. Žr. [pristatyta, bet negauta](guide:delivered-not-received).
 
@@ -132,7 +132,7 @@ Kai HuaHan įvardija Peek žinomą vietinį vežėją su to vežėjo formos nume
 
 Kai HuaHan sekiklis nepasiekiamas, Peek vietoj jo klausia sekimo paslaugų ir rodo jų turimą istoriją jų žodžiais.
 
-Kol laikai siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių ir iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai siunta iškeliauja į pristatymą (kas 5, kai patikra atidaro naršyklę), kol atsako paties HuaHan sekiklis; kitu atveju kas valandą. Per sekimo paslaugas tikrinama kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių pristatymo dieną esant tai pačiai sąlygai. Kai pristatymą perima kitas vežėjas, Peek laikosi to vežėjo tempo. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą. Ji gali pranešti apie „Every scan“, „Important steps“ arba „Delivery only“. „Important steps“ apima `Import Customs clearance started`, China Post muitinės skenavimus, kuriuos HuaHan perduoda kinų kalba paštu siunčiamai siuntai (tokius kaip `送交出口海关` ir `送交境外进口海关`), pristatymo maršrutą, atsiėmimo punktą ir pristatymą, bet ne skrydžius ar pačios HuaHan eksporto muitinės skenavimus: eksporto muitinė pakeliui į oro uostą, `快件从转运仓发出至机场，出口报关中（ The package is shipped from the transfer warehouse to the airport Export customs clearance in progress ）`, yra įprastas žingsnis prieš skrydį, ir Peek jį rodo kaip „In transit“. Peek negali susisiekti su HuaHan ar pardavėju už tave.
+Kol laikai siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių ir iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai siunta iškeliauja į pristatymą (kas 5, kai patikra atidaro naršyklę), kol atsako paties HuaHan sekiklis; kitu atveju kas valandą. Per sekimo paslaugas tikrinama kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių pristatymo dieną esant tai pačiai sąlygai. Kai pristatymą perima kitas vežėjas, Peek laikosi to vežėjo tempo. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą. Ji gali pranešti apie „Every scan“, „Important steps“ arba „Delivery only“. „Important steps“ apima `Import Customs clearance started`, China Post muitinės skenavimus, kuriuos HuaHan perduoda kinų kalba paštu siunčiamai siuntai (tokius kaip `送交出口海关` ir `送交境外进口海关`), pristatymo maršrutą, atsiėmimo punktą ir pristatymą, bet ne skrydžius ar pačios HuaHan eksporto muitinės skenavimus: eksporto muitinis įforminimas pakeliui į oro uostą, `快件从转运仓发出至机场，出口报关中（ The package is shipped from the transfer warehouse to the airport Export customs clearance in progress ）`, yra įprastas žingsnis prieš skrydį, ir Peek jį rodo kaip „In transit“. Peek negali susisiekti su HuaHan ar pardavėju už tave.
 
 ## Klausimai apie HuaHan sekimą
 

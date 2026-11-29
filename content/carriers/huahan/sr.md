@@ -94,7 +94,7 @@ HuaHan svrstava `Outgoing scan at facility` pod svoj kod za isporuku u toku, ali
 
 ## Ko isporučuje pakete HuaHana
 
-Posle `Has been given to local carrier` paket isporučuje dostavljač u zemlji odredišta, a HuaHan traker može da ga imenuje i da njegov broj.
+Posle `Has been given to local carrier` paket isporučuje dostavljač u zemlji odredišta, a HuaHan traker može da ga imenuje i navede njegov broj.
 
 **Šta pokazuje Peek kod.** Jedna istorija HuaHana pokazuje Sameday kao dostavljača: njen red za isporuku u toku upućuje na aplikaciju SAMEDAY. Peek kod takođe očekuje brojeve [USPS-a](carrier:usps) od HuaHana: kada HuaHan daje dugi barkod nalepnice USPS-a, Peek iz njega zadržava sopstveni broj za praćenje USPS-a. [DHL](carrier:dhl) je rezervisan za poslednju deonicu nekih paketa: gore citirani red podataka je njegov zapis podataka pošiljaoca. DPD isporučuje neke: njegova skeniranja skladišta kao što je `In Transit, Scanned By DPD At parcel delivery centre.` nalaze se u tabeli iznad. [CTT Express](carrier:ctt-express) najavljen je za poslednju deonicu drugih: HuaHan traker prenosi njegovo obaveštenje `Pendiente de recepción en CTT Express` („čeka prijem u CTT Expressu”) nekoliko minuta posle HuaHan ulaznog skeniranja u Kini, po madridskom vremenu, a Peek prikazuje „Label created”. Drugi idu preko [Landmark Globala](carrier:landmark-global): HuaHan traker prenosi njegove redove od zapisa podataka pošiljaoca do rute isporuke, a posle predaje Landmark Globala isporučuje mreža bposta (vidi „Preko Landmark Globala” iznad). Osim ovih, kod ne vezuje nijednog dostavljača za određenu zemlju: Peek se oslanja na onog kog HuaHan navede za tvoj paket.
 

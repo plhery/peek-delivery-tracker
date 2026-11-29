@@ -77189,6 +77189,45 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://suyoukd.com/"
+  },
+  "gyjjwl": {
+    "displayName": "Guiyang Jiaji Transport",
+    "aliases": [
+      "贵阳佳吉",
+      "贵阳佳吉运输有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#d7000f",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "gyjjwl"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "pengyuntong": {
+    "displayName": "Pengyuntong Freight",
+    "aliases": [
+      "鹏运通物流",
+      "鹏运通",
+      "深圳市鹏运通货运有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1e5fa8",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "pengyuntong"
+    },
+    "linkRules": [],
+    "detectionRules": []
   }
 } as const;
 
@@ -79577,7 +79616,9 @@ export const CARRIER_IDS = [
   "gdkl",
   "fuliyuan",
   "jiajisong",
-  "suyoukd"
+  "suyoukd",
+  "gyjjwl",
+  "pengyuntong"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -24360,6 +24360,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#004654"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-sledovani-zasilek",
+      "title": "Sledování Allegro One: One Box, One Punkt a One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "ppl",
       "catalog": "ppl",
       "slug": "ppl-sledovani-zasilky",
@@ -24506,6 +24514,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-sledovanie-zasielok",
+      "title": "Sledovanie Allegro One: One Box, One Punkt a One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "slovak-parcel-service",
       "catalog": "slovak-parcel-service",
       "slug": "sps-sledovanie-zasielky",
@@ -24642,6 +24658,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ORLEN Paczka csomagkövetés: 210-es számok és automaták",
       "name": "ORLEN Paczka",
       "color": "#db3830"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-csomagkovetes",
+      "title": "Allegro One csomagkövetés: One Box, One Punkt, One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "fan-courier",
@@ -24836,6 +24860,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire GOFO France: numere GFFR, statusuri și contact",
       "name": "GOFO France",
       "color": "#fc4c02"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-urmarire-colet",
+      "title": "Urmărire Allegro One: One Box, One Punkt și One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "sameday",
@@ -25064,6 +25096,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005add"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-prosledyavane",
+      "title": "Проследяване на Allegro One: One Box, Punkt и Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "box-now",
       "catalog": "box-now",
       "slug": "box-now-prosledyavane-na-pratka",
@@ -25248,6 +25288,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Εντοπισμός Asendia: καταστάσεις, παράδοση και επικοινωνία",
       "name": "Asendia",
       "color": "#005d69"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-parakolouthisi",
+      "title": "Παρακολούθηση Allegro One: One Box, One Punkt & Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "box-now",

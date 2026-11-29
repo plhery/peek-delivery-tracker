@@ -360,11 +360,16 @@ extension Parcel {
     /// A number its carrier still did not know two days after it first said so, with nothing else answering for it: Peek
     /// stopped waiting, though it still looks now and then, and its first scan clears this.
     static let numberUnknown = "carrier:number_unknown"
+    /// The same for a number its carrier holds but shows no tracking for (`tracking_withheld`), in words of its own.
+    static let trackingWithheld = "carrier:tracking_withheld"
+
+    /// Whether Peek stopped waiting for the parcel's carrier to know or show its number.
+    var stoppedWaiting: Bool { syncError == Self.numberUnknown || syncError == Self.trackingWithheld }
 
     /// Whether only the owner can make the number trackable: a placeholder, one its carrier does not issue, or one its
-    /// carrier has not known for two days.
+    /// carrier has not known, or shown, for two days.
     var numberToCheck: Bool {
-        syncError == "carrier:placeholder_number" || syncError == "carrier:refused_number" || syncError == Self.numberUnknown
+        syncError == "carrier:placeholder_number" || syncError == "carrier:refused_number" || stoppedWaiting
     }
 
     /// Failures only the owner's details can fix. Any other failure of a parcel with no scans is its carrier's.

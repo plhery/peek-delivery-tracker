@@ -417,7 +417,7 @@ internal fun TrackingNotes(
         ) { onSwitch(claiming, it) }
     }
     if (editable && error in CARRIER_ERRORS) NoteButton(localizer.text("detail.changeCarrier"), ink, action = onEditCarrier)
-    if (onDelete != null && error == "carrier:number_unknown") {
+    if (onDelete != null && error in STOPPED_WAITING) {
         NoteButton(localizer.text("detail.delete"), ink, enabled = !working, action = onDelete)
     }
 }
@@ -479,8 +479,11 @@ internal fun isWebAddress(url: String): Boolean = url.startsWith("https://") || 
 /** The errors whose details the parcel's carrier asked for. */
 private val INPUT_ERRORS = listOf("carrier:input_required", "carrier:invalid_input")
 
-/** The numbers another carrier may know: one its carrier does not issue, or has not known for two days. */
-private val CARRIER_ERRORS = listOf("carrier:refused_number", "carrier:number_unknown")
+/** Peek stopped waiting for the parcel's carrier to know its number, or to show it. */
+private val STOPPED_WAITING = listOf("carrier:number_unknown", "carrier:tracking_withheld")
+
+/** The numbers another carrier may know: one its carrier does not issue, or has not known or shown for two days. */
+private val CARRIER_ERRORS = listOf("carrier:refused_number") + STOPPED_WAITING
 
 private val CARD_RADIUS = 16.dp
 private val BUTTON_RADIUS = 12.dp

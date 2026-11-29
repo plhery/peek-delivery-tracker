@@ -172,11 +172,22 @@ export const REFUSED_NUMBER = 'carrier:refused_number';
 export const NUMBER_UNKNOWN = 'carrier:number_unknown';
 
 /**
+ * The same for a number its carrier holds but shows no tracking for (the scraper's `tracking_withheld`, as ORLEN Paczka's
+ * error 1004): worded for a carrier that knows the number.
+ */
+export const TRACKING_WITHHELD = 'carrier:tracking_withheld';
+
+/** Whether Peek stopped waiting for the parcel's carrier to know or show its number (NUMBER_UNKNOWN, TRACKING_WITHHELD). */
+export function stoppedWaiting(error: unknown): boolean {
+  return error === NUMBER_UNKNOWN || error === TRACKING_WITHHELD;
+}
+
+/**
  * Whether only the owner can make the number trackable: a placeholder, one its carrier does not issue, or one its carrier
- * has not known for two days.
+ * has not known, or shown, for two days.
  */
 export function numberToCheck(error: string | null | undefined): boolean {
-  return error === PLACEHOLDER_NUMBER || error === REFUSED_NUMBER || error === NUMBER_UNKNOWN;
+  return error === PLACEHOLDER_NUMBER || error === REFUSED_NUMBER || stoppedWaiting(error);
 }
 
 /** Only stable service codes select specific copy; diagnostics never reach the UI. */

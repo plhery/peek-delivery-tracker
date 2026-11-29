@@ -1568,7 +1568,7 @@ class ParcelLogicTests {
         assertEquals(ParcelAttention.SyncError, failed.notice(now))
         assertTrue(failed.updateFailed)
         // A number only the owner can correct still sorts first, but its card does not say the update failed.
-        for (code in listOf("carrier:refused_number", "carrier:placeholder_number", "carrier:number_unknown")) {
+        for (code in listOf("carrier:refused_number", "carrier:placeholder_number", "carrier:number_unknown", "carrier:tracking_withheld")) {
             val refused = failed.copy(syncError = code)
             assertEquals(ParcelAttention.SyncError, refused.attention(now))
             assertNull(refused.notice(now))
@@ -1670,6 +1670,16 @@ class ParcelLogicTests {
         assertEquals(
             "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.",
             localizer.trackingFailureMessage("carrier:number_unknown"),
+        )
+        // A carrier holding the number but showing no tracking for it says so in words of its own, and asks the same.
+        val withheld = parcel.copy(syncError = "carrier:tracking_withheld")
+        assertTrue(withheld.stoppedWaiting)
+        assertTrue(withheld.numberToCheck)
+        assertNull(withheld.awaitedCarrier)
+        assertEquals("Check the tracking number", localizer.parcelStatus(withheld))
+        assertEquals(
+            "The carrier doesn’t show tracking for this number. Check it, choose another carrier or delete the parcel.",
+            localizer.trackingFailureMessage("carrier:tracking_withheld"),
         )
     }
 

@@ -1,5 +1,5 @@
 import 'server-only';
-import { NUMBER_UNKNOWN, REFUSED_NUMBER } from '../lib/messages';
+import { REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { accountParcel, CANDIDATE_PROBE_WINDOW, routingState } from './trackingRouting';
 import { isRecord, type JsonObject } from './types';
 
@@ -49,7 +49,7 @@ export function unseenIntervalHours(unseen: number, opened = false): number {
  * for its number yet: no carrier identified or recognised, no history and
  * nothing asked of the user. Null once one has. A parcel filed under a carrier
  * counts only while that carrier refuses its number as one it does not issue
- * (`carrier:refused_number`), or has not known it for two days (`carrier:number_unknown`):
+ * (`carrier:refused_number`), or has not known or shown it for two days (`carrier:number_unknown`, `carrier:tracking_withheld`):
  * asking it again changes nothing, or hardly anything. So does a lookup
  * without an account while its carrier's last answer is that it has not found
  * the number or has no history for it, so it leaves the schedule as an unfiled
@@ -62,7 +62,7 @@ export function unseenFor(parcel: JsonObject, now: Date): number | null {
   if (String(parcel.current_stage ?? 'pending') !== 'pending') return null;
   const carrier = String(parcel.carrier);
   const routing = routingState(parcel);
-  const unfiled = ['unknown', 'intl-post'].includes(carrier) || parcel.sync_error === REFUSED_NUMBER || parcel.sync_error === NUMBER_UNKNOWN
+  const unfiled = ['unknown', 'intl-post'].includes(carrier) || parcel.sync_error === REFUSED_NUMBER || stoppedWaiting(parcel.sync_error)
     || (parcel.one_off === true && ['not_found', 'no_history'].includes(routing.failures[carrier]?.kind ?? ''));
   if (!unfiled) return null;
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};

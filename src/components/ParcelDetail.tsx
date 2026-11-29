@@ -34,7 +34,7 @@ import {
   useI18n,
 } from '../i18n';
 import { dayAndTime, localizedCalendarDate, localizedClockTime } from '../lib/format';
-import { estimateDays, NUMBER_UNKNOWN, numberToCheck, REFUSED_NUMBER } from '../lib/messages';
+import { estimateDays, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { formatDimensions, formatWeight } from '../lib/units';
 import {
@@ -854,10 +854,10 @@ export function ParcelDetail({
                 {t('detail.switchCarrier', { carrier: carrierInfo(claimingCarrier, locale).name })}
               </button>
             )}
-            {(parcel.syncError === REFUSED_NUMBER || parcel.syncError === NUMBER_UNKNOWN) && (
+            {(parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError)) && (
               <button type="button" className={claimingCarrier ? 'text-button' : 'button button--secondary'} onClick={() => setEditingCarrier(true)}>{t('detail.changeCarrier')}</button>
             )}
-            {parcel.syncError === NUMBER_UNKNOWN && (
+            {stoppedWaiting(parcel.syncError) && (
               <button type="button" className="text-button" disabled={deleting} onClick={() => { setCheckError(null); setConfirmingDelete(true); }}>
                 {t('detail.delete')}
               </button>

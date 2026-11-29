@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "This doesn’t look like a real tracking number. Check the number in your order and add the parcel again.",
   "tracking.failure.refusedNumber": "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.",
   "tracking.failure.numberUnknown": "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.",
+  "tracking.failure.trackingWithheld": "The carrier doesn’t show tracking for this number. Check it, choose another carrier or delete the parcel.",
   "tracking.failure.severalParcels": "This tracking number covers several parcels. Add each parcel with its own number.",
   "event.carrier.incomplete": "Incomplete delivery information",
   "event.carrier.lockerFailed": "Locker delivery unsuccessful",

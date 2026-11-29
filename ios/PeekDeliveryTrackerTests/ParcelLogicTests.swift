@@ -1757,7 +1757,7 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(failed.notice(now: now), .syncError)
         XCTAssertTrue(failed.updateFailed)
         // A number only the owner can correct still sorts first, but its card does not say the update failed.
-        for code in ["carrier:refused_number", "carrier:placeholder_number", "carrier:number_unknown"] {
+        for code in ["carrier:refused_number", "carrier:placeholder_number", "carrier:number_unknown", "carrier:tracking_withheld"] {
             var refused = failed
             refused.syncError = code
             XCTAssertEqual(refused.attention(now: now), .syncError)
@@ -1870,6 +1870,15 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertFalse(parcel.updateFailed)
         XCTAssertEqual(localizer.trackingFailureMessage(Parcel.numberUnknown),
                        "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.")
+        // A carrier holding the number but showing no tracking for it says so in words of its own, and asks the same.
+        parcel.syncError = Parcel.trackingWithheld
+        XCTAssertEqual(Parcel.trackingWithheld, "carrier:tracking_withheld")
+        XCTAssertTrue(parcel.stoppedWaiting)
+        XCTAssertTrue(parcel.numberToCheck)
+        XCTAssertNil(parcel.awaitedCarrier)
+        XCTAssertEqual(localizer.parcelStatus(parcel), "Check the tracking number")
+        XCTAssertEqual(localizer.trackingFailureMessage(Parcel.trackingWithheld),
+                       "The carrier doesn’t show tracking for this number. Check it, choose another carrier or delete the parcel.")
     }
 
     func testAwaitingHandoverMatchesWebApp() {

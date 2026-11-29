@@ -87,7 +87,7 @@ describe('parcelDisplayStatus', () => {
     expect(parcelDisplayStatusKey({ ...waiting, dpdPostcode: undefined, postcodeRefused: true })).toBe('status.waitingFor');
   });
 
-  it.each(['carrier:refused_number', 'carrier:placeholder_number', 'carrier:number_unknown'])('asks to check a number no carrier will answer for (%s)', (syncError) => {
+  it.each(['carrier:refused_number', 'carrier:placeholder_number', 'carrier:number_unknown', 'carrier:tracking_withheld'])('asks to check a number no carrier will answer for (%s)', (syncError) => {
     for (const carrier of ['swiss-post', 'unknown'] as const) {
       const refused = { ...parcel('error'), carrier, syncError };
       expect(parcelDisplayStatusKey(refused)).toBe('status.checkNumber');

@@ -8573,6 +8573,37 @@ describe('TrackingSyncService', () => {
     expect((saved.carrier_data as { routing: JsonObject }).routing.unknown_since).toBeUndefined();
   });
 
+  it('tells the owner two days on that a carrier holding the number shows no tracking for it, in words of its own', async () => {
+    let now = new Date('2026-09-10T12:00:00Z');
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn(async () => ({ token: 'lease', retry_at: now.toISOString() })),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    const withheld = () => new IndeterminateError('ORLEN Paczka', 'No tracking for this number', { reason: 'tracking_withheld' });
+    const adapter = { fetch: vi.fn(async (): Promise<never> => { throw withheld(); }),
+      fetchUniversal: vi.fn(async (source: string) => { throw new NotFoundError(source); }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    let parcel: JsonObject = { id: 'withheld-number', carrier: 'orlen-paczka', tracking_number: 'TEST1234', current_stage: 'pending',
+      created_at: '2026-09-10T11:59:00Z' };
+    const check = async (at: string) => {
+      now = new Date(at);
+      await service.syncPackage(parcel, { trigger: 'scheduled' });
+      const saved = client.updatePackage.mock.calls.at(-1)![1] as JsonObject;
+      parcel = { ...parcel, ...saved };
+      return saved;
+    };
+    expect(await check('2026-09-10T12:00:00Z')).toMatchObject({ sync_status: 'waiting', sync_error: null,
+      carrier_data: { routing: { failures: { 'orlen-paczka': { kind: 'no_history', withheld: true } } } } });
+    expect(await check('2026-09-12T12:00:00Z')).toMatchObject({ sync_status: 'error', sync_error: 'carrier:tracking_withheld' });
+    expect(unseenFor(parcel, now)).not.toBeNull();
+    // The carrier out of reach keeps it.
+    adapter.fetch.mockRejectedValue(new UpstreamHttpError('orlen-paczka', 502));
+    expect(await check('2026-09-13T12:00:00Z')).toMatchObject({ sync_status: 'error', sync_error: 'carrier:tracking_withheld' });
+    // Once it no longer knows the number at all, it says so.
+    adapter.fetch.mockRejectedValue(new NotFoundError('ORLEN Paczka'));
+    expect(await check('2026-09-14T12:00:00Z')).toMatchObject({ sync_status: 'error', sync_error: 'carrier:number_unknown' });
+  });
+
   it('never asks the owner to check a number its carrier lists without a scan, and stops asking once it lists it', async () => {
     let now = new Date('2026-09-10T12:00:00Z');
     const client = { ...fakeClient(),

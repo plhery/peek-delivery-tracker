@@ -973,6 +973,20 @@ class PassNotesTest {
     }
 
     @Test
+    fun aNumberItsCarrierHoldsButShowsNoTrackingForSaysSoWithTheSameOffers() {
+        show(demo("Birthday gift") { it.failing("carrier:tracking_withheld") })
+        open(gift)
+        compose.onNodeWithTag(PAGE_SYNC_ERROR).performScrollTo()
+        assertEquals(
+            listOf("The carrier doesn’t show tracking for this number. Check it, choose another carrier or delete the parcel."),
+            texts(node(PAGE_SYNC_ERROR)),
+        )
+        assertEquals(0, buttons("Update tracking details"))
+        assertEquals(1, buttons("Change carrier"))
+        assertEquals(1, buttons("Delete permanently"))
+    }
+
+    @Test
     fun someoneElsesNumberItsCarrierHasNotKnownOffersOnlyTheDelete() {
         show(demo("Birthday gift") { it.failing("carrier:number_unknown") }) { viewerLinks = mapOf(gift to "link-0001") }
         open(gift)

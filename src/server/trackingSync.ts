@@ -1,6 +1,6 @@
 import 'server-only';
 import { answeredWithoutNews, carrierErrorReason, deferredTrackingFailure, NO_NEW_SCANS, PLACEHOLDER_NUMBER, selfPacedRefusal, trackingFailureCode, WITHHELD_REASON } from './trackingFailure';
-import { NUMBER_UNKNOWN, REFUSED_NUMBER } from '../lib/messages';
+import { NUMBER_UNKNOWN, REFUSED_NUMBER, stoppedWaiting, TRACKING_WITHHELD } from '../lib/messages';
 import { CarrierError, carrierErrorKind, classifyStage, IndeterminateError, inferStage, stageSource, resultStage, resultHasUpdate, CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
 export { classifyStage, inferStage, stageSource, resultStage, resultHasUpdate } from 'universal-parcel-scraper';
 import { AMAZON_HISTORY_EXPIRED, requiresAmazonAccount } from '../lib/amazon';
@@ -2931,7 +2931,9 @@ export class TrackingSyncService {
               since: routing.unknown_since?.carrier === carrierId ? routing.unknown_since.since : now.toISOString() };
           }
           const gaveUp = routing?.unknown_since?.carrier === carrierId && (unknown
-            ? now.getTime() - Date.parse(routing.unknown_since.since) >= NUMBER_UNKNOWN_AFTER_MS : parcel.sync_error === NUMBER_UNKNOWN);
+            ? now.getTime() - Date.parse(routing.unknown_since.since) >= NUMBER_UNKNOWN_AFTER_MS : stoppedWaiting(parcel.sync_error));
+          // One that holds the number but shows no tracking for it (`tracking_withheld`) says so in words of its own.
+          const gaveUpCopy = !unknown ? parcel.sync_error : answer?.withheld ? TRACKING_WITHHELD : NUMBER_UNKNOWN;
           // A parcel that showed its label first answering without it is a review signal, as when
           // its carrier lists fewer of its scans (`scans_withdrawn`, below): once a source that showed
           // the label answered without it this round. One the round did not ask has withdrawn nothing.
@@ -2946,7 +2948,7 @@ export class TrackingSyncService {
           const waiting = besideFailure({
             last_synced_at: this.now().toISOString(),
             sync_status: gaveUp ? 'error' : 'waiting',
-            sync_error: gaveUp ? NUMBER_UNKNOWN : null,
+            sync_error: gaveUp ? gaveUpCopy : null,
             ...(error instanceof RoutingDeferred || withdrawn ? { carrier_data: {
               ...(isRecord(parcel.carrier_data) ? parcel.carrier_data : {}),
               ...(error instanceof RoutingDeferred ? { routing: error.routing } : {}),
@@ -3704,10 +3706,10 @@ export class TrackingSyncService {
         const probe = lookupProbe ?? (isRecord(parcel.carrier_data) ? parcel.carrier_data.delivery_probe : undefined);
         const listed = noNews && isRecord(probe) && probe.listed === true;
         const failing = (error.stale && !listed) || refused;
-        // A carrier that did not know the number for two days and could not be asked this time still does not know it.
-        const gaveUp = !refused && previousStage === 'pending' && parcel.sync_error === NUMBER_UNKNOWN
+        // A carrier that did not know or show the number for two days and could not be asked this time still does not.
+        const gaveUp = !refused && previousStage === 'pending' && stoppedWaiting(parcel.sync_error)
           && error.routing.unknown_since?.carrier === carrierId;
-        const syncError = gaveUp ? NUMBER_UNKNOWN : !failing ? null : noNews ? NO_NEW_SCANS : await failureCopy(code, carrierId, parcel,
+        const syncError = gaveUp ? String(parcel.sync_error) : !failing ? null : noNews ? NO_NEW_SCANS : await failureCopy(code, carrierId, parcel,
           error.routing.failures[carrierId]?.wrong_number === true) ?? error.message;
         const deferred = besideFailure({ last_synced_at: this.now().toISOString(),
           sync_status: failing || gaveUp ? 'error' : previousStage === 'pending' ? 'waiting' : 'ok',

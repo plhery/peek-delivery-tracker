@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "Ce numéro ne ressemble pas à un vrai numéro de suivi. Vérifie le numéro dans ta commande et ajoute à nouveau le colis.",
   "tracking.failure.refusedNumber": "Ce transporteur n’émet pas de numéros de suivi comme celui-ci. Vérifie le numéro ou choisis un autre transporteur.",
   "tracking.failure.numberUnknown": "Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis.",
+  "tracking.failure.trackingWithheld": "Le transporteur n’affiche pas de suivi pour ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis.",
   "tracking.failure.severalParcels": "Ce numéro de suivi regroupe plusieurs colis. Ajoute chaque colis avec son propre numéro.",
   "event.carrier.incomplete": "Informations de livraison incomplètes",
   "event.carrier.lockerFailed": "Livraison en consigne infructueuse",

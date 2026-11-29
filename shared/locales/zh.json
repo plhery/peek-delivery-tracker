@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "这看起来不像真实的运单号。请核对订单中的单号，然后重新添加包裹。",
   "tracking.failure.refusedNumber": "这家快递公司不使用这种格式的运单号。请检查单号，或选择其他快递公司。",
   "tracking.failure.numberUnknown": "两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。",
+  "tracking.failure.trackingWithheld": "快递公司不显示这个单号的物流信息。请检查单号、更换快递公司，或删除这个包裹。",
   "tracking.failure.severalParcels": "这个运单号对应多个包裹。请用每个包裹各自的单号分别添加。",
   "event.carrier.incomplete": "派送信息不完整",
   "event.carrier.lockerFailed": "投递快递柜未成功",

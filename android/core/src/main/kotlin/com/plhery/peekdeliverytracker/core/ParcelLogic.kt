@@ -439,11 +439,18 @@ val Parcel.activeTrackingCarrier: CarrierId
     }
 
 /**
+ * Whether Peek stopped waiting for the parcel's carrier to know its number (`carrier:number_unknown`), or to show it
+ * (`carrier:tracking_withheld`: the carrier holds the number but shows no tracking for it).
+ */
+val Parcel.stoppedWaiting: Boolean
+    get() = syncError == "carrier:number_unknown" || syncError == "carrier:tracking_withheld"
+
+/**
  * Whether only the owner can make the number trackable: a placeholder, one its carrier does not issue, or one its
- * carrier has not known for two days (`carrier:number_unknown`).
+ * carrier has not known, or shown, for two days.
  */
 val Parcel.numberToCheck: Boolean
-    get() = syncError == "carrier:placeholder_number" || syncError == "carrier:refused_number" || syncError == "carrier:number_unknown"
+    get() = syncError == "carrier:placeholder_number" || syncError == "carrier:refused_number" || stoppedWaiting
 
 /** Failures only the owner's details can fix. Any other failure of a parcel with no scans is its carrier's. */
 private val ownerFailures = setOf("carrier:input_required", "carrier:invalid_input", "carrier:several_parcels")

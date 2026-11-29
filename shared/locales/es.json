@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "Esto no parece un número de seguimiento real. Revisa el número en tu pedido y vuelve a añadir el paquete.",
   "tracking.failure.refusedNumber": "Este transportista no emite números de seguimiento como este. Revisa el número o elige otro transportista.",
   "tracking.failure.numberUnknown": "Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.",
+  "tracking.failure.trackingWithheld": "El transportista no muestra el seguimiento de este número. Revísalo, elige otro transportista o elimina el paquete.",
   "tracking.failure.severalParcels": "Este número de seguimiento agrupa varios paquetes. Añade cada paquete con su propio número.",
   "event.carrier.incomplete": "Información de entrega incompleta",
   "event.carrier.lockerFailed": "Entrega en taquilla fallida",

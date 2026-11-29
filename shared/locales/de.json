@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "Das sieht nicht nach einer echten Sendungsnummer aus. Prüfe die Nummer in deiner Bestellung und füge das Paket erneut hinzu.",
   "tracking.failure.refusedNumber": "Dieser Paketdienst vergibt keine Sendungsnummern wie diese. Prüfe die Nummer oder wähle einen anderen Paketdienst.",
   "tracking.failure.numberUnknown": "Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.",
+  "tracking.failure.trackingWithheld": "Der Paketdienst zeigt für diese Nummer keine Sendungsverfolgung an. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.",
   "tracking.failure.severalParcels": "Diese Sendungsnummer gilt für mehrere Pakete. Füge jedes Paket mit seiner eigenen Nummer hinzu.",
   "event.carrier.incomplete": "Unvollständige Lieferangaben",
   "event.carrier.lockerFailed": "Zustellung an Paketstation fehlgeschlagen",

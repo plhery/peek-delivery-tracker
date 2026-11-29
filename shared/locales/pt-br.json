@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "Isto não parece um código de rastreamento real. Confira o código no seu pedido e adicione a encomenda de novo.",
   "tracking.failure.refusedNumber": "Esta transportadora não emite códigos de rastreamento como este. Confira o código ou escolha outra transportadora.",
   "tracking.failure.numberUnknown": "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda.",
+  "tracking.failure.trackingWithheld": "A transportadora não mostra o rastreamento deste código. Confira o código, escolha outra transportadora ou exclua a encomenda.",
   "tracking.failure.severalParcels": "Este código de rastreamento abrange várias encomendas. Adicione cada encomenda com o próprio código.",
   "event.carrier.incomplete": "Dados de entrega incompletos",
   "event.carrier.lockerFailed": "Entrega no locker sem sucesso",

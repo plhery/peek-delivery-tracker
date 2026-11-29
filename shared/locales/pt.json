@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "Isto não parece um número de seguimento real. Verifica o número no teu pedido e adiciona a encomenda de novo.",
   "tracking.failure.refusedNumber": "Esta transportadora não emite números de seguimento como este. Verifica o número ou escolhe outra transportadora.",
   "tracking.failure.numberUnknown": "Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.",
+  "tracking.failure.trackingWithheld": "A transportadora não mostra o seguimento deste número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.",
   "tracking.failure.severalParcels": "Este número de seguimento abrange várias encomendas. Adiciona cada encomenda com o seu próprio número.",
   "event.carrier.incomplete": "Dados de entrega incompletos",
   "event.carrier.lockerFailed": "Entrega no cacifo sem sucesso",

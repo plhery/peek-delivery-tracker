@@ -1079,6 +1079,7 @@
   "tracking.failure.placeholderNumber": "To nie wygląda na prawdziwy numer śledzenia. Sprawdź numer w zamówieniu i dodaj przesyłkę ponownie.",
   "tracking.failure.refusedNumber": "Ten przewoźnik nie wydaje takich numerów śledzenia. Sprawdź numer lub wybierz innego przewoźnika.",
   "tracking.failure.numberUnknown": "Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.",
+  "tracking.failure.trackingWithheld": "Przewoźnik nie udostępnia śledzenia dla tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.",
   "tracking.failure.severalParcels": "Ten numer śledzenia obejmuje kilka przesyłek. Dodaj każdą przesyłkę osobno, z jej własnym numerem.",
   "event.carrier.incomplete": "Niepełne dane doręczenia",
   "event.carrier.lockerFailed": "Nieudane doręczenie do automatu paczkowego",

@@ -343,6 +343,16 @@ describe('shipment details', () => {
     expect(screen.getByRole('button', { name: 'Carrier Heppner' })).toBeInTheDocument();
   });
 
+  it('says a carrier holding the number shows no tracking for it, with the same offers', async () => {
+    const notice = () => screen.getByText('The carrier doesn’t show tracking for this number. Check it, choose another carrier or delete the parcel.')
+      .closest('.detail__sync-error') as HTMLElement;
+    show({ syncStatus: 'error', syncError: 'carrier:tracking_withheld' });
+    expect(screen.getByText('Check the tracking number')).toBeInTheDocument();
+    expect(within(notice()).getByRole('button', { name: 'Delete permanently' })).toBeInTheDocument();
+    await userEvent.click(within(notice()).getByRole('button', { name: 'Change carrier' }));
+    expect(screen.getByRole('button', { name: 'Carrier Heppner' })).toBeInTheDocument();
+  });
+
   it('says Peek keeps trying a carrier it could not reach for a parcel with no scans', () => {
     show({ syncStatus: 'error', syncError: 'carrier:transport' });
     expect(screen.getByText('Waiting for Heppner')).toBeInTheDocument();

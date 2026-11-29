@@ -748,12 +748,12 @@ struct ParcelDetailView: View {
                         .font(.footnote.weight(.semibold)).foregroundStyle(branding.ink)
                         .disabled(working)
                 }
-                if editable, error == "carrier:refused_number" || error == Parcel.numberUnknown {
+                if editable, error == "carrier:refused_number" || parcel.stoppedWaiting {
                     Button(localizer.text("detail.changeCarrier")) { carrierEditor = CarrierEditorRequest() }
                         .font(.footnote).foregroundStyle(branding.ink)
                 }
-                // Two days on, its carrier still doesn't know the number: the parcel can go for good, as from the ••• menu.
-                if sample == nil, error == Parcel.numberUnknown {
+                // Two days on, its carrier still doesn't know or show the number: the parcel can go for good, as from the ••• menu.
+                if sample == nil, parcel.stoppedWaiting {
                     Button(localizer.text("detail.delete")) { showingDeleteConfirmation = true }
                         .font(.footnote).foregroundStyle(branding.ink)
                         .disabled(working)

@@ -26172,6 +26172,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-sledovanie-zasielok",
+      "title": "iMile sledovanie: čísla, stavy a kto doručuje",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sledovanie-zasielok",
@@ -26476,6 +26484,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post csomagkövetés: szám, státuszok és kézbesítés",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-csomagkovetes",
+      "title": "iMile csomagkövetés: számok, státuszok és kézbesítés",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",
@@ -26856,6 +26872,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-urmarire-colet",
+      "title": "iMile urmărire: numere, statusuri și cine livrează",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-urmarire-colet",
@@ -27184,6 +27208,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на China Post: номер, статуси и кой доставя",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-prosledyavane-na-pratka",
+      "title": "iMile проследяване: номера, статуси и кой доставя",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",
@@ -27556,6 +27588,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-entopismos-dematos",
+      "title": "iMile εντοπισμός: αριθμοί, καταστάσεις και παράδοση",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-parakolouthisi",
@@ -27860,6 +27900,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post praćenje: broj, statusi i tko dostavlja",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-pracenje-posiljke",
+      "title": "iMile praćenje: brojevi, statusi i tko dostavlja",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",

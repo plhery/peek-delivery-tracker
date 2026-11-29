@@ -1018,6 +1018,8 @@
   "app.allArrived": "Everything has arrived.",
   "app.allArrivedDescription": "Your recent deliveries are listed below.",
   "app.trackAnother": "Track another parcel",
+  "appNotice.update": "Update",
+  "appNotice.website": "Open {{site}}",
   "friends.stampCount.one": "{{count}} stamp",
   "friends.countryCount.one": "{{count}} country",
   "friends.cancelPrevious.one": "Cancel {{count}} previous link",

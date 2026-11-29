@@ -1018,6 +1018,8 @@
   "app.allArrived": "Alles ist angekommen.",
   "app.allArrivedDescription": "Deine letzten Lieferungen findest du unten.",
   "app.trackAnother": "Ein weiteres Paket verfolgen",
+  "appNotice.update": "Aktualisieren",
+  "appNotice.website": "{{site}} öffnen",
   "friends.stampCount.one": "{{count}} Briefmarke",
   "friends.countryCount.one": "{{count}} Land",
   "friends.cancelPrevious.one": "{{count}} früheren Link deaktivieren",

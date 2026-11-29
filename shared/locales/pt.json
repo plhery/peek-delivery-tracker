@@ -1018,6 +1018,8 @@
   "app.allArrived": "Chegou tudo.",
   "app.allArrivedDescription": "As tuas últimas entregas aparecem abaixo.",
   "app.trackAnother": "Seguir outra encomenda",
+  "appNotice.update": "Atualizar",
+  "appNotice.website": "Abrir {{site}}",
   "friends.stampCount.one": "{{count}} selo",
   "friends.countryCount.one": "{{count}} país",
   "friends.cancelPrevious.one": "Cancelar {{count}} ligação anterior",

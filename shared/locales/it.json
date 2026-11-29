@@ -1018,6 +1018,8 @@
   "app.allArrived": "È arrivato tutto.",
   "app.allArrivedDescription": "Le tue consegne recenti sono elencate qui sotto.",
   "app.trackAnother": "Traccia un altro pacco",
+  "appNotice.update": "Aggiorna",
+  "appNotice.website": "Apri {{site}}",
   "friends.stampCount.one": "{{count}} francobollo",
   "friends.countryCount.one": "{{count}} paese",
   "friends.cancelPrevious.one": "Annulla {{count}} link precedente",

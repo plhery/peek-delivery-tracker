@@ -1018,6 +1018,8 @@
   "app.allArrived": "Tout est arrivé.",
   "app.allArrivedDescription": "Tes dernières livraisons sont affichées ci-dessous.",
   "app.trackAnother": "Suivre un autre colis",
+  "appNotice.update": "Mettre à jour",
+  "appNotice.website": "Ouvrir {{site}}",
   "friends.stampCount.one": "{{count}} timbre",
   "friends.countryCount.one": "{{count}} pays",
   "friends.cancelPrevious.one": "Annuler {{count}} lien précédent",

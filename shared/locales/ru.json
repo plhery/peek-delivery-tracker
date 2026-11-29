@@ -1018,6 +1018,8 @@
   "app.allArrived": "Всё доставлено.",
   "app.allArrivedDescription": "Последние доставки — ниже.",
   "app.trackAnother": "Отследить ещё посылку",
+  "appNotice.update": "Обновить",
+  "appNotice.website": "Открыть {{site}}",
   "friends.stampCount.one": "{{count}} марка",
   "friends.countryCount.one": "{{count}} страна",
   "friends.cancelPrevious.one": "Отменить {{count}} прошлую ссылку",

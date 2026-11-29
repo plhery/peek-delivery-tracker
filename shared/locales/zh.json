@@ -1018,6 +1018,8 @@
   "app.allArrived": "包裹都到齐了。",
   "app.allArrivedDescription": "最近的包裹列在下方。",
   "app.trackAnother": "跟踪其他包裹",
+  "appNotice.update": "更新",
+  "appNotice.website": "打开 {{site}}",
   "friends.stampCount.one": "{{count}} 枚邮票",
   "friends.countryCount.one": "{{count}} 个国家/地区",
   "friends.cancelPrevious.one": "取消之前的 {{count}} 个链接",

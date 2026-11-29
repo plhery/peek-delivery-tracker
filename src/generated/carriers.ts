@@ -23046,6 +23046,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#aa78ff"
     },
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-pakket-volgen",
+      "title": "BRT pakket volgen: nummers, statussen en gemiste bezorging",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "correos-express",
       "catalog": "correos-express",
       "slug": "correos-express-pakket-volgen",
@@ -23388,6 +23396,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express pakket volgen: YT-nummers, statussen en contact",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-br-pakket-volgen",
+      "title": "SPX Express Brazilië volgen: Shopee-orders en statussen",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
     },
     {
       "id": "cttyex",
@@ -24334,6 +24350,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "fi": [
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-paketin-seuranta",
+      "title": "BRT-paketin seuranta: numerot, tilat ja noutopisteet",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
+      "id": "correos-express",
+      "catalog": "correos-express",
+      "slug": "correos-express-paketin-seuranta",
+      "title": "Correos Express -paketin seuranta: tilat ja yhteystiedot",
+      "name": "Correos Express",
+      "color": "#ffcd00"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-paketin-seuranta",
@@ -24540,6 +24572,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics seuranta: HHW…YQ-numerot ja toimitus",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "dpd-nl",
+      "catalog": "dpd-nl",
+      "slug": "dpd-nl-paketin-seuranta",
+      "title": "DPD Alankomaat -seuranta: tilat, toimitus ja tuki",
+      "name": "DPD Netherlands",
+      "color": "#dc0032"
     },
     {
       "id": "ozon-logistics",
@@ -24750,6 +24790,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledování Pengyou: čísla PY, skeny a koho se zeptat",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-sledovani-zasilky",
+      "title": "JRT sledování zásilky: čísla JRT…MM, lety a DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "js-express",
@@ -25695,6 +25743,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "bg": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-prosledyavane-na-pratka",
+      "title": "BRT проследяване: номера, статуси и пропуснати доставки",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",

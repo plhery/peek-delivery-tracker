@@ -91,7 +91,7 @@ Sam oblik ne govori Peeku pripada li JT broj J&T China ili J&T Expressu u jugois
 
 **Odakle dolaze koraci.** Praćenje J&T-a prikazuje paket samo uz posljednje četiri znamenke telefona primatelja ili pošiljatelja. Kad je J&T Express China prijevoznik paketa, upišite ih pod „Last 4 digits of the phone number“ pri dodavanju paketa ili promjeni prijevoznika, ili dodirnite „Add the digits“ na stranici paketa: Peek tada čita praćenje J&T-a i prikazuje korake kineskim riječima J&T-a. Peek čuva znamenke uz paket i šalje ih samo J&T-u. Bez njih Peek umjesto toga pita servise za praćenje — ParcelsApp, Ship24 i 17TRACK, promjenjivim redoslijedom — i prikazuje status i povijest prvoga koji ima paket, riječima tog servisa. Oni se možda neće poklapati s kineskim statusima J&T-a gore i mogu kasniti za vlastitim praćenjem J&T-a.
 
-**Poveznica na stranici paketa.** Dok neki servis nema paket, „Open the J&T Express China website“ otvara broj na praćenju J&T-a. Čim ga neki servis ima, poveznica umjesto toga otvara taj servis, primjerice „Open the ParcelsApp website“.
+**Poveznica na stranici paketa.** Dok ga nijedan servis nema, „Open the J&T Express China website“ otvara broj na praćenju J&T-a. Čim ga neki servis ima, poveznica umjesto toga otvara taj servis, primjerice „Open the ParcelsApp website“.
 
 **Dostavlja drugi prijevoznik.** Ako servis za praćenje navede drugog prijevoznika za vaš paket s njegovim brojem, a Peek čita vlastito praćenje tog prijevoznika, Peek pita i njega. Čim taj prijevoznik pokaže sken barem jednako nov kao posljednji sa servisa, Peek prati paket ondje. Broj posrednika za prosljeđivanje drugi je paket koji treba dodati.
 

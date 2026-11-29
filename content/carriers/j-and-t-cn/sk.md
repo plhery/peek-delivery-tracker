@@ -129,5 +129,5 @@ Nie svojou vlastnou medzinárodnou službou: International Standard Express od J
 - [J&T Express China: J&T International Standard Express](https://www.jtexpress.com.cn/internationalv3.html) – sedem krajín
 - [Ministerstvo dopravy Číny: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – súhlas pre boxy a stanice, kontrola pri doručení, odvolania
 - [Universal Parcel Scraper: J&T Express China](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-cn) – tvar čísla, názvy, sledovací odkaz, posledné štyri číslice telefónu, sledovacie služby, významy stavov
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – zdieľaný tvar JT, 13-miestni dopravcovia, poradie sledovacích služieb, odovzdania
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – zdieľaný tvar JT, dopravcovia s 13-miestnymi číslami, poradie sledovacích služieb, odovzdania
 :::

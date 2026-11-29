@@ -6,7 +6,7 @@ published: 2026-11-29
 updated: 2026-11-29
 ---
 
-J&T Express China (极兔速递) este rețeaua J&T Express din China, activă din martie 2020. Un număr J&T China aparține de obicei unui colet din interiorul Chinei, adesea o comandă online pe drum spre tine, un cunoscut sau depozitul unui expeditor intermediar. Urmărește-l pe [pagina de urmărire J&T](https://www.jtexpress.com.cn/service.html), care este în chineză, sau în caseta de mai sus. Serviciul internațional propriu al J&T China zboară doar către șapte țări din Asia de Sud-Est. În alte părți, cum ar fi SUA sau Regatul Unit, un număr J&T China poate acoperi doar traseul coletului din interiorul Chinei, de exemplu până la un expeditor intermediar.
+J&T Express China (极兔速递) este rețeaua J&T Express din China, activă din martie 2020. Un număr J&T China aparține de obicei unui colet din interiorul Chinei, adesea o comandă online pe drum spre tine, un cunoscut sau depozitul unui serviciu de redirecționare. Urmărește-l pe [pagina de urmărire J&T](https://www.jtexpress.com.cn/service.html), care este în chineză, sau în caseta de mai sus. Serviciul internațional propriu al J&T China zboară doar către șapte țări din Asia de Sud-Est. În alte părți, cum ar fi SUA sau Regatul Unit, un număr J&T China poate acoperi doar traseul coletului din interiorul Chinei, de exemplu până la un serviciu de redirecționare.
 
 ## Numărul de urmărire J&T Express China: cum arată
 
@@ -43,7 +43,7 @@ Când ceva nu merge bine, sistemul de urmărire J&T poate afișa și o notificar
 
 Acestea sunt propriile cuvinte ale J&T. Peek le afișează odată ce îi dai ultimele patru cifre de telefon; până atunci, afișează ce spun serviciile de urmărire (vezi mai jos).
 
-**Trimis la un expeditor intermediar?** Atunci `已签收` înseamnă că depozitul lui a semnat pentru colet, iar partea J&T s-a încheiat. De acolo urmărește numărul propriu al intermediarului.
+**Trimis la un serviciu de redirecționare?** Atunci `已签收` înseamnă că depozitul lui a semnat pentru colet, iar partea J&T s-a încheiat. De acolo urmărește numărul propriu al serviciului de redirecționare.
 
 ## Livrarea J&T Express China: curieri, puncte de ridicare și lockere
 
@@ -68,7 +68,7 @@ Măsurile de administrare a pieței de curierat expres din China continentală (
 
 **Returnat.** J&T poate trimite un colet înapoi, sau îl poate trata după cererea rezonabilă a expeditorului, când adresa este neclară, destinatarul îl refuză (`已拒收`) sau livrarea eșuează fără vina J&T. Expeditorul plătește. Vezi [returnat la expeditor](guide:returned-to-sender).
 
-**Livrat dar nu este acolo.** Verifică punctele de ridicare și lockerele din apropierea adresei, recepția clădirii tale și, dacă coletul a mers acolo, expeditorul intermediar. Apoi sună J&T la 956025 sau folosește serviciul clienți online cu numărul scrisorii de trăsură. Dacă răspunsul J&T nu te mulțumește sau nu vine la timp, regulile Chinei continentale îți permit să faci apel la autoritățile poștale. Vezi [livrat dar neprimit](guide:delivered-not-received).
+**Livrat dar nu este acolo.** Verifică punctele de ridicare și lockerele din apropierea adresei, recepția clădirii tale și, dacă coletul a mers acolo, serviciul de redirecționare. Apoi sună J&T la 956025 sau folosește serviciul clienți online cu numărul scrisorii de trăsură. Dacă răspunsul J&T nu te mulțumește sau nu vine la timp, regulile Chinei continentale îți permit să faci apel la autoritățile poștale. Vezi [livrat dar neprimit](guide:delivered-not-received).
 
 ## Contact și serviciu clienți J&T Express China
 
@@ -93,9 +93,9 @@ Forma singură nu îi spune lui Peek că un număr JT aparține J&T China și nu
 
 **Linkul de pe pagina coletului.** Până când un serviciu are coletul, „Open the J&T Express China website” deschide numărul pe sistemul de urmărire J&T. Odată ce un serviciu îl are, linkul deschide acel serviciu în schimb, de exemplu „Open the ParcelsApp website”.
 
-**Alt transportator livrează.** Dacă un serviciu de urmărire numește alt transportator pentru coletul tău, cu numărul acelui transportator, iar Peek citește urmărirea proprie a acelui transportator, Peek îl întreabă și pe el. Odată ce acel transportator arată o scanare cel puțin la fel de recentă ca ultima a serviciului, Peek urmărește coletul acolo. Numărul unui expeditor intermediar este un alt colet de adăugat.
+**Alt transportator livrează.** Dacă un serviciu de urmărire numește alt transportator pentru coletul tău, cu numărul acelui transportator, iar Peek citește urmărirea proprie a acelui transportator, Peek îl întreabă și pe el. Odată ce acel transportator arată o scanare cel puțin la fel de recentă ca ultima a serviciului, Peek urmărește coletul acolo. Numărul unui serviciu de redirecționare este un alt colet de adăugat.
 
-**Verificări și alerte.** Cât timp un serviciu de urmărire are coletul, Peek îl verifică din oră în oră, la fiecare 3 ore odată ce trece o zi fără un pas nou, și până la fiecare 15 minute în ziua în care este în curs de livrare — numai cât timp îl ai deschis sau notificările sunt pornite. Te poate notifica pentru „Every scan”, „Important steps” sau „Delivery only”. Pentru un colet care poate aștepta la un punct de ridicare sau într-un locker, alege „Important steps”: „Delivery only” nu te anunță când este gata de ridicat. Peek nu poate contacta J&T, intermediarul sau vânzătorul în locul tău.
+**Verificări și alerte.** Cât timp un serviciu de urmărire are coletul, Peek îl verifică din oră în oră, la fiecare 3 ore odată ce trece o zi fără un pas nou, și până la fiecare 15 minute în ziua în care este în curs de livrare — numai cât timp îl ai deschis sau notificările sunt pornite. Te poate notifica pentru „Every scan”, „Important steps” sau „Delivery only”. Pentru un colet care poate aștepta la un punct de ridicare sau într-un locker, alege „Important steps”: „Delivery only” nu te anunță când este gata de ridicat. Peek nu poate contacta J&T, serviciul de redirecționare sau vânzătorul în locul tău.
 
 ## Întrebări despre urmărirea J&T Express China
 
@@ -113,7 +113,7 @@ Semnat pentru primire: livrat ție, cuiva care locuiește cu tine, unei persoane
 
 ### Livrează J&T Express China în SUA sau Regatul Unit?
 
-Nu prin propriul serviciu internațional: International Standard Express al J&T China zboară din China continentală doar în Malaezia, Vietnam, Singapore, Thailanda, Filipine, Indonezia și Cambodgia. Un număr J&T China pe o comandă către SUA sau Regatul Unit poate acoperi doar drumul în interiorul Chinei, de exemplu până la depozitul unui expeditor intermediar.
+Nu prin propriul serviciu internațional: International Standard Express al J&T China zboară din China continentală doar în Malaezia, Vietnam, Singapore, Thailanda, Filipine, Indonezia și Cambodgia. Un număr J&T China pe o comandă către SUA sau Regatul Unit poate acoperi doar drumul în interiorul Chinei, de exemplu până la depozitul unui serviciu de redirecționare.
 
 ### Care este numărul de telefon al J&T Express China?
 

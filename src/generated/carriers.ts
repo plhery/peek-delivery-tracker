@@ -25502,6 +25502,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-sledenje-posiljki",
+      "title": "Yanwen sledenje pošiljki: format UL…YP in kdo dostavlja",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-sledenje-posiljke",
@@ -25614,6 +25622,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ORLEN Paczka sekimas: 210 numeriai, būsenos ir paštomatai",
       "name": "ORLEN Paczka",
       "color": "#db3830"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-siuntos-sekimas",
+      "title": "Yanwen siuntos sekimas: UL…YP formatas ir kas pristato",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "an-post",
@@ -25802,6 +25818,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-sutijuma-izsekosana",
+      "title": "Yanwen sūtījuma izsekošana: UL…YP formāts un piegāde",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-sutijuma-izsekosana",
@@ -25954,6 +25978,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Cainiao jälgimine: numbrid, staatused ja kontaktid",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-paki-jalgimine",
+      "title": "Yanwen paki jälgimine: UL…YP formaat ja kes tarnib",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "vinted-go",
@@ -26390,6 +26422,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri praćenje paketa: statusi, ParcelShop i dostava",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-pracenje-posiljke",
+      "title": "Yanwen praćenje pošiljke: UL…YP format i ko isporučuje",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "vinted-go",

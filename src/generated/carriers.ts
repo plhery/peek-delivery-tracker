@@ -20226,6 +20226,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0091cd"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-otslezhivanie",
+      "title": "Отслеживание InPost: номера, статусы и выдача в постамате",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-otslezhivanie",
@@ -20274,6 +20282,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#df0024"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-otslezhivanie",
+      "title": "Отслеживание Yanwen: номера UL…YP и кто доставляет",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "vinted-go-otslezhivanie",
@@ -20288,6 +20304,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание Amazon Logistics: номера TBA, Locker и чат",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-otslezhivanie",
+      "title": "Отслеживание GOFO France: номера GFFR, статусы и помощь",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "allegro-one",
@@ -20424,6 +20448,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание J&T Express в Германии: трек-номер и статусы",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-otslezhivanie",
+      "title": "Отслеживание Juxi Express: номера JXC, доставка и помощь",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "jcex",
@@ -20586,6 +20618,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#055aa1"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-otslezhivanie",
+      "title": "Отслеживание JD Logistics: номера JD, статусы и контакты",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "zto",
       "catalog": "zto",
       "slug": "zto-express-otslezhivanie",
@@ -20704,6 +20744,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание FAN Courier International: AWB и статусы",
       "name": "FAN Courier International",
       "color": "#2daae1"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-otslezhivanie",
+      "title": "Отслеживание XYL-Ships: номера NUDE, XLWL и статусы",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
+    },
+    {
+      "id": "j-and-t-mx",
+      "catalog": "j-and-t-mx",
+      "slug": "jt-express-mexico-otslezhivanie",
+      "title": "Отслеживание J&T Express Mexico: коды JMX и телефон",
+      "name": "J&T Express Mexico",
+      "color": "#e60012"
     },
     {
       "id": "cj-packet",

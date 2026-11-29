@@ -25320,6 +25320,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0e3a6b"
     },
     {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-siuntu-sekimas",
+      "title": "SXW Express sekimas: SXW numeriai, skenai ir pristatymas",
+      "name": "SXW Express",
+      "color": "#003876"
+    },
+    {
       "id": "samus",
       "catalog": "samus",
       "slug": "samus-siuntu-sekimas",
@@ -25440,6 +25448,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight izsekošana: GZXH…YQ numurs un statusi",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-sutijuma-izsekosana",
+      "title": "SXW Express izsekošana: SXW numuri, skenējumi un piegāde",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ],
   "et": [
@@ -25530,6 +25546,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight jälgimine: GZXH…YQ numbrid ja skaneeringud",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-paki-jalgimine",
+      "title": "SXW Express jälgimine: SXW numbrid, skannid ja vedaja",
+      "name": "SXW Express",
+      "color": "#003876"
     },
     {
       "id": "dk-logistics-ee",
@@ -25742,6 +25766,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0e3a6b"
     },
     {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-vidstezhennia",
+      "title": "SXW Express відстеження: номери SXW, скани і хто доставляє",
+      "name": "SXW Express",
+      "color": "#003876"
+    },
+    {
       "id": "nova-global",
       "catalog": "nova-global",
       "slug": "vidstezhennia-nova-global",
@@ -25846,6 +25878,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje pošiljki M-ONE (Milšped ONE) — statusi i kontakt",
       "name": "M-ONE",
       "color": "#024da0"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-pracenje-posiljke",
+      "title": "SXW Express praćenje: SXW brojevi, skenovi i ko dostavlja",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ]
 };

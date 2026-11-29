@@ -16,7 +16,7 @@ Huaya publiserer ikke noe nummerformat. Oppsettet Peek kjenner er HYYT, tolv sif
 | --- | --- |
 | `HYYT000000000017GZ` | HYYT, tolv sifre, GZ: formatet på et Huaya Express-fraktbrev. |
 | `HYYT00000000017GZ` | Elleve sifre: ett siffer mangler etter kopiering. Kopier det på nytt fra meldingen fra selgeren. |
-| `RR482910576CN` | Et postnummer som slutter på CN: [China Post](carrier:china-post) sporer det, ikke Huaya. |
+| `RR482910576CN` | Et internasjonalt sendingsnummer som slutter på CN: [China Post](carrier:china-post) sporer det, ikke Huaya. |
 
 Peek leser nummeret med eller uten mellomrom, med store eller små bokstaver.
 

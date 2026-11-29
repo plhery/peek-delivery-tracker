@@ -23302,6 +23302,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#d8291c"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-pakket-volgen",
+      "title": "Juxi Express pakket volgen: JXC-nummers, bezorging en hulp",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "jcex",
       "catalog": "jcex",
       "slug": "jcex-tracking",
@@ -23568,6 +23576,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#001e60"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-spara-paket",
+      "title": "Spåra Juxi Express: JXC-nummer, leverans och hjälp",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-spara-paket",
@@ -23802,6 +23818,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffbe0c"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-spor-pakke",
+      "title": "Spor Juxi Express: JXC-numre, levering og hjælp",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "jcex",
       "catalog": "jcex",
       "slug": "jcex-sporing",
@@ -23980,6 +24004,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffb202"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-sporing",
+      "title": "Spor Juxi Express: JXC-numre, levering og hjelp",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sporing",
@@ -24132,6 +24164,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Matkahuollon seuranta: lähetystunnus, nouto ja tilat",
       "name": "Matkahuolto",
       "color": "#001e60"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-paketin-seuranta",
+      "title": "Juxi Express seuranta: JXC-numerot, toimitus ja apu",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "dhlink",
@@ -24302,6 +24342,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ELTA Hellenic Post sledování zásilek: stavy, výdej, kontakt",
       "name": "ELTA Hellenic Post",
       "color": "#0063a9"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-sledovani-zasilek",
+      "title": "Sledování Juxi Express: čísla JXC, doručení a pomoc",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "dhlink",

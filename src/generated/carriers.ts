@@ -27492,6 +27492,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-entopismos-dematos",
+      "title": "TopYou εντοπισμός: αριθμοί TYZR, σαρώσεις και παράδοση",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-entopismos-dematos",
@@ -28064,6 +28072,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-sledenje-posiljki",
+      "title": "TopYou sledenje: številke TYZR, skeni in kdo dostavlja",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-sledenje-posiljki",
@@ -28352,6 +28368,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun sekimas: AMTS numeriai, skenai ir pagalba",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-siuntos-sekimas",
+      "title": "TopYou sekimas: TYZR numeriai, skenavimai ir pristatymas",
+      "name": "TopYou",
+      "color": "#045cd7"
     },
     {
       "id": "jrt",
@@ -28668,6 +28692,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-sutijuma-sekosana",
+      "title": "TopYou izsekošana: TYZR numuri, skenējumi un piegādātāji",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-sutijuma-sekosana",
@@ -28948,6 +28980,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun jälgimine: AMTS numbrid, skännid ja kontakt",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-paki-jalgimine",
+      "title": "TopYou jälgimine: TYZR numbrid, skännid ja kohaletoimetaja",
+      "name": "TopYou",
+      "color": "#045cd7"
     },
     {
       "id": "jrt",
@@ -29262,6 +29302,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "CTTYEX praćenje: CTTY brojevi, skenovi i pekinško vreme",
       "name": "CTTYEX",
       "color": "#0068AC"
+    },
+    {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-pracenje-posiljke",
+      "title": "TopYou praćenje: TYZR brojevi, skenovi i ko dostavlja",
+      "name": "TopYou",
+      "color": "#045cd7"
     },
     {
       "id": "jrt",

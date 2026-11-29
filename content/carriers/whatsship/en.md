@@ -50,7 +50,7 @@ According to [www.whatsship.com](https://www.whatsship.com/):
 
 ## When a WhatsShip parcel is stuck, missing or shows a wrong address
 
-- **Not found (`Tracking number not exist!`):** Verify all 21 characters (`WS`, 17 digits, `DL`) with no missing suffix, or wait a day if the merchant only just printed the label.
+- **Not found (`Tracking number not exist!`):** Verify all 21 characters (`WS`, 17 digits, `DL`) with no missing suffix, or check with the merchant if the label was only just created and WhatsShip has no record for it yet.
 - **Quiet after `MAIN_LINE_DEPART` or `CUSTOMS_PROCESSING`:** International flights, customs inspection and handover to a local last-mile partner (`TRANSITHUB_ARRIVE` / `Delivered to local carrier`) commonly create multi-day gaps between scans. See [tracking that isn't updating](guide:tracking-not-updating).
 - **Wrong delivery address:** Check your email (including spam) in case the merchant enabled WhatsShip's Dynamic Address Correction flow; otherwise contact the online store immediately so the merchant or its fulfillment warehouse can request a correction.
 - **Delivered but missing, damaged or disputed:** Contact the store where you placed the order first — WhatsShip serves merchants and fulfillment warehouses directly (including automated Proof of Delivery retrieval for merchant disputes). See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
@@ -60,7 +60,7 @@ According to [www.whatsship.com](https://www.whatsship.com/):
 
 As read on [www.whatsship.com](https://www.whatsship.com/) on 29 November 2026:
 
-- **Primary contact for shoppers:** Contact the online store or marketplace where you bought the item — WhatsShip's platform is built for merchants and fulfillment warehouses and does not publish a public consumer telephone hotline on its homepage.
+- **Primary contact for shoppers:** Contact the online store or marketplace where you bought the item — WhatsShip's platform is built for merchants and fulfillment warehouses (`whatsship.com` lists Contact Sales and a footer email link rather than a shopper telephone hotline).
 - **Official website & portal:** [www.whatsship.com](https://www.whatsship.com/) (operated by **WhatsShip Logistics Inc.**; full tracking records are hosted via `57track.com`).
 
 ## Tracking WhatsShip parcels with Peek

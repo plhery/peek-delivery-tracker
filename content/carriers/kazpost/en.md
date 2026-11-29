@@ -56,7 +56,7 @@ According to QazPost's official [English](https://qazpost.kz/en) and [Russian](h
 
 ## When a Kazpost parcel is stuck, missing or waiting
 
-- **No record found yet:** International S10 items can take a day or more to appear after posting, and an invalid check digit prevents lookup. Double-check the 13 characters against your receipt or merchant email.
+- **No record found yet:** Kazpost's tracking API returns no record when an S10 item has not entered its system yet, and an invalid check digit prevents lookup. Double-check the 13 characters against your receipt or merchant email.
 - **Quiet during international transit or customs:** Long pauses between `Отправлено в страну назначения` and arrival at the destination exchange office — or during `Передано на таможенный досмотр` — are common. Check if `Keden` requires a customs declaration for inbound orders, and see [tracking that isn't updating](guide:tracking-not-updating).
 - **Can't redirect or track by phone:** Make sure your mobile number is verified in your QazPost profile and that the parcel already shows `"Прибыло и ожидает"`.
 - **Missing, damaged or returned parcel:** Contact both the sender/shop and Kazpost's Contact Center (`1499` or `1499@kazpost.kz`) or submit an online appeal via `post.kz/appeal`. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).

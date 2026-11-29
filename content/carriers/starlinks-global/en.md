@@ -39,7 +39,7 @@ Starlinks Global harmonises scans from its origin hubs and its local final-mile 
 | `Delivered` | Delivered to the recipient or designated location. | "Delivered" |
 | `Returned to Origin` / `Shipment Returned to Origin` | Being returned to the sender's origin hub. | "Returned to sender" |
 
-**Clocks and fields.** Starlinks Global publishes each scan as a local wall clock (`YYYY-MM-DD HH:MM:SS`) without a time-zone offset, so Peek displays each scan time as reported rather than converting it to your device's time zone. Peek also reads the destination country, destination town and parcel weight in kilograms when present; Starlinks Global's page does not provide an estimated delivery date. If Starlinks Global marks a parcel as cancelled, its page hides the event history and Peek cannot show further scans.
+**Clocks and fields.** Starlinks Global publishes each scan as a local wall clock (`YYYY-MM-DD HH:MM:SS`) without a time-zone offset, so Peek displays each scan time as reported rather than converting it to your device's time zone. Peek also reads the destination country, the destination town (used on your private map) and parcel weight in kilograms when present; Starlinks Global's page does not provide an estimated delivery date. If Starlinks Global marks a parcel as cancelled, its page hides the event history and Peek cannot show further scans.
 
 ## Starlinks Global delivery services, final-mile handoffs and customs
 
@@ -47,13 +47,13 @@ According to Starlinks Global's [Services](https://starlinks-global.com/services
 
 - **Cross-Border Standard:** Multi-origin international e-commerce delivery from the UK and other origins to 200+ destinations, tracked end to end through integrated local domestic delivery partners.
 - **Cross-Border Express:** Faster cross-border option advertised at 1–2 days into Europe and 1–3 days to Rest of World destinations, with dedicated collections.
-- **Domestic UK:** Next Day, 48-hour and 72-hour UK delivery options using integrated UK domestic carriers (such as [Royal Mail](carrier:royal-mail), [Evri](carrier:evri) or [DPD UK](carrier:dpd-uk)).
+- **Domestic UK:** Next Day, 48-hour and 72-hour UK delivery options using integrated UK domestic carriers.
 - **Harmonised final-mile tracking:** Starlinks Global's portal displays both its own transit events and a link to the local final-mile carrier's tracker once handed over.
 - **Destination customs and import rules:** International orders shipped via Starlinks Global are subject to destination customs rules. For parcels entering the **UK**, GOV.UK says the courier bills any VAT, duty or delivery fee and typically holds the parcel for about 3 weeks before returning it if unpaid. For parcels entering the **EU** from outside the EU, the European Commission notes that since 1 July 2026 consignments up to €150 carry a €3 customs duty per kind of product, and since 1 November 2026 a €2 Union handling fee also applies. For **US** orders, CBP explains that international parcels may require customs entry and duty payment depending on value and origin. See [parcels held at customs](guide:customs).
 
 ## When a Starlinks Global parcel is stuck, missing or delayed
 
-- **`Parcel not found` on starlinks.app:** The retailer may have generated a label before Starlinks Global's hub scanned the item, or a character in the 20-character code may be mistyped. Wait a business day or verify the number in your dispatch email.
+- **`Parcel not found` on starlinks.app:** Starlinks Global has no record for that number yet — for example if the retailer has generated a label that has not been scanned yet — or a character in the 20-character code is mistyped. Verify the number in your dispatch email or ask the retailer.
 - **Long quiet gap between export and arrival:** International linehaul flights and customs inspections frequently pause tracking for several days. See [tracking that isn't updating](guide:tracking-not-updating).
 - **Handed to a local courier:** Once `Received by Final Mile Carrier` or `In Transit, with delivery partner` appears, check whether a local courier tracking number is shown for rearranging delivery or collecting at a pickup point.
 - **Missing, damaged or returned parcel:** Because Starlinks Global serves e-commerce retailers directly, contact the retailer where you bought the item first — under UK consumer guidance (Citizens Advice), the retailer is responsible for ensuring your order arrives. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
@@ -73,7 +73,7 @@ As read on Starlinks Global's [Contact](https://starlinks-global.com/contact) an
 - **Bare 20-character number (`SLG4829GB17360514289`):** Paste it into [Peek](/). Because the format matches both [FedEx International Connect](carrier:fedex-international-connect) and Starlinks Global, Peek asks both and shows "Starlinks Global has this parcel." once Starlinks Global responds — or click "Change" (or "Change carrier" on the parcel page) and pick **Starlinks Global** under "Fits this number".
 - **`starlinks.app` link:** Pasting `https://starlinks.app/track/...` with a valid 20-character number selects **Starlinks Global** immediately.
 
-Peek reads Starlinks Global's public tracking page directly (`starlinks.app/track/<number>`), displaying the current stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Delivered" or "Returned to sender"), the event list newest first, destination town and country, and parcel weight in kg when available. Use "Open the Starlinks Global website" on the parcel page to check the carrier's original tracker.
+Peek reads Starlinks Global's public tracking page directly (`starlinks.app/track/<number>`), displaying the current stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Delivered" or "Returned to sender"), the event list newest first, destination country (with the destination town on your private map), and parcel weight in kg when available. Use "Open the Starlinks Global website" on the parcel page to check the carrier's original tracker.
 
 **Automatic final-mile handoffs.** Whenever Starlinks Global's tracking page publishes a supported local courier's tracking link and partner tracking number, Peek automatically follows that final-mile carrier too — displaying "Delivery with …" while keeping Starlinks Global's cross-border scans under "Earlier journey".
 
@@ -97,7 +97,7 @@ Starlinks Global advertises Cross-Border Express transit times as fast as 1–2 
 
 ### Why does my Starlinks Global tracking show `Parcel not found`?
 
-That usually means the retailer created the shipping label before Starlinks Global physically scanned the parcel at its processing hub, or there is a typo in the 20-character code. Double-check the number in your dispatch email and check again after one business day.
+It means Starlinks Global has no record for that number yet — for instance if the retailer has generated a label not yet scanned by Starlinks Global — or there is a typo in the 20-character code. Double-check the number in your dispatch email or ask the retailer.
 
 ### Who should I contact if my Starlinks Global parcel is missing or delayed?
 

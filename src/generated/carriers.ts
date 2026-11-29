@@ -2765,7 +2765,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "gfs-express",
       "catalog": "gfs-express",
       "slug": "gfs-express-tracking",
-      "title": "GFS Express tracking: CGD numbers, statuses and support",
+      "title": "GFS Express tracking: CGD/CGG numbers, statuses and support",
       "name": "GFS Express",
       "color": "#1f63ac"
     },

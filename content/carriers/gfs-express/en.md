@@ -1,25 +1,26 @@
 ---
-title: GFS Express tracking: CGD numbers, statuses and support
-description: Track a GFS Express parcel across Saudi Arabia, Kuwait and the GCC by CGD number or track.gfsxpress.com link: scan meanings, customs and support lines.
+title: GFS Express tracking: CGD/CGG numbers, statuses and support
+description: Track a GFS Express parcel in Saudi Arabia, the UAE, Kuwait and the GCC by CGD or CGG number or track.gfsxpress.com link: statuses, customs and support.
 slug: gfs-express-tracking
 published: 2026-11-29
 updated: 2026-11-29
 ---
 
-Track a **GFS Express** (also written **GFS Xpress**) parcel by pasting its 14-character `CGD` tracking number — or a `track.gfsxpress.com` tracking link — in the box above. Operated by **GFS Express Ltd.**, GFS Express is a Middle East e-commerce logistics and last-mile delivery carrier serving Saudi Arabia, Kuwait, Qatar, Jordan, Oman, Bahrain and additional routes including Azerbaijan, Georgia and South Africa (distinct from unrelated UK freight company `gfsxp.com`). You can look up a shipment on [track.gfsxpress.com](https://track.gfsxpress.com/) or let [Peek](/) check GFS Express automatically.
+Track a **GFS Express** (also written **GFS Xpress**) parcel by pasting its 14-character `CGD` or `CGG` tracking number — or a `track.gfsxpress.com` tracking link — in the box above. Operated by **GFS Express Ltd.**, GFS Express is a Middle East e-commerce logistics and last-mile delivery carrier serving Saudi Arabia, the UAE, Kuwait, Qatar, Jordan, Oman, Bahrain and additional routes including Azerbaijan, Georgia and South Africa. You can look up a shipment on [track.gfsxpress.com](https://track.gfsxpress.com/) or let [Peek](/) check GFS Express automatically.
 
 ## GFS Express tracking number: format and where to find it
 
-GFS Express tracking numbers recognised automatically by Peek start with `CGD` followed by 11 digits (14 characters total) — commonly issued on cross-border [AliExpress](guide:aliexpress-orders) and [Cainiao](carrier:cainiao) orders bound for Saudi Arabia and Kuwait. GFS Express's own tracking gateway also accepts other 6-to-40-character alphanumeric waybill codes when you choose GFS Express manually. All examples below are invented:
+GFS Express tracking numbers recognised automatically by Peek start with `CGD` or `CGG` followed by 11 digits (14 characters total) — used on cross-border e-commerce shipments bound for Saudi Arabia, the UAE, Kuwait and the wider GCC. GFS Express's own tracking gateway also accepts other 6-to-40-character alphanumeric waybill codes when you choose GFS Express manually. All examples below are invented:
 
 | Example (invented) | What it is |
 | --- | --- |
 | `CGD48291736051` | `CGD` + 11 digits (14 characters): recognised automatically as **GFS Express** with high confidence. |
+| `CGG48291736051` | `CGG` + 11 digits (14 characters): recognised automatically as **GFS Express** with high confidence (such as UAE-bound shipments). |
 | `https://track.gfsxpress.com/#/track-order?trackingStr=CGD48291736051` | GFS Express tracking link (`track.gfsxpress.com`): Peek extracts the number and selects **GFS Express** straight away. |
 
 Spaces and hyphens are ignored when you paste a number.
 
-**Where to find it.** Check your order details in AliExpress or your online store's shipping confirmation, or the WhatsApp, SMS or email tracking notice sent by GFS Express. If you only see a store order number, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+**Where to find it.** Check your online store or marketplace shipping confirmation, or the WhatsApp, SMS or email tracking notice sent by GFS Express. If you only see a store order number, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## What GFS Express tracking statuses mean
 
@@ -49,10 +50,9 @@ According to GFS Express's official [website](https://www.gfsxpress.com/) and it
 
 ## When a GFS Express parcel is stuck, missing or delayed
 
-- **No scans yet (`Data Registed` or not found):** On cross-border orders (such as AliExpress), GFS Express often receives electronic order data before the parcel lands at the destination airport. Allow a few days for the flight leg and airport handover before chasing the courier. See [tracking that isn't updating](guide:tracking-not-updating).
+- **No scans yet (`Data Registed` or empty event list):** GFS Express often receives electronic order data before the parcel lands at the destination airport, and its gateway echoes a number with an empty track list when it has no scan history for it yet. Double-check the number against your dispatch email and allow time for the flight leg and airport handover. See [tracking that isn't updating](guide:tracking-not-updating).
 - **Stuck on `Under Customs Clearance`:** Wait for `Customs Clearance Completed` and `Parcel picked up from customs`, and watch WhatsApp or SMS for any address or ID verification request from GFS Express.
 - **Missing, damaged or returned delivery:** Contact both the online store/marketplace and the local GFS Express customer-service hotline below. In Saudi Arabia, file any formal postal complaint within 30 days and note the 5–7 working day carrier response deadline before escalating to the TGA. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
-- **Do not confuse with UK company `gfsxp.com`:** An unrelated UK air-cargo company operating at `gfsxp.com` posts a notice confirming it does not deliver AliExpress or Saudi Arabia e-commerce parcels. Only use `gfsxpress.com` / `track.gfsxpress.com` and the phone numbers listed below.
 
 ## How to contact GFS Express
 
@@ -71,7 +71,7 @@ As read on [www.gfsxpress.com](https://www.gfsxpress.com/) on 29 November 2026 (
 
 ## Tracking GFS Express parcels with Peek
 
-- **`CGD` number (`CGD48291736051`):** Paste it into [Peek](/) and it selects **GFS Express** automatically (high confidence).
+- **`CGD` or `CGG` number (`CGD48291736051` / `CGG48291736051`):** Paste it into [Peek](/) and it selects **GFS Express** automatically (high confidence).
 - **`track.gfsxpress.com` link:** Pasting `https://track.gfsxpress.com/#/track-order?trackingStr=...` also selects **GFS Express** immediately.
 - **Other GFS Express numbers:** Paste any 6-to-40-character alphanumeric GFS waybill, click "Change" (or "Change carrier" on the parcel page) and pick **GFS Express** (searching `GFS Xpress` also finds it).
 
@@ -99,13 +99,13 @@ GFS Express lists `+966 8001240177` for Saudi Arabia and `+965 22207259` for Kuw
 
 According to the Customer Rights document published on `gfsxpress.com`, submit your complaint to GFS Express within 30 days of receiving the shipment. GFS Express must process it within 5–7 working days; if it remains unresolved after that period, you can escalate it to Saudi Arabia's Transport General Authority (TGA).
 
-### Why does `gfsxp.com` say it doesn't track my AliExpress parcel?
+### Why does GFS Express tracking show no scans yet?
 
-Because `gfsxp.com` is an unrelated UK air-cargo company. Middle East e-commerce parcels with `CGD` tracking numbers belong to **GFS Express Ltd.** at `track.gfsxpress.com` and `www.gfsxpress.com`.
+When GFS Express's gateway does not hold scans for a number yet, it echoes the tracking number back with an empty event list (which Peek treats as waiting for the carrier). Double-check the 14-character `CGD` or `CGG` number against your merchant's confirmation or ask the seller if the parcel has been handed over.
 
 :::sources
 - [GFS Express: Official Website](https://www.gfsxpress.com/) – GFS Express Ltd., 2–7 working days global delivery, WhatsApp/SMS/email tracking, COD, GCC road/air/sea freight and regional customer support phone lines and hours
 - [GFS Express: Customer Rights (TGA Notice PDF)](https://s3.gfscdn.com/g_dmc/774a4e84-b0b5-4bdd-981d-9dae85f30763.pdf) – Saudi Transport General Authority recipient rights, national address delivery, 30-day complaint window and 5–7 working day carrier resolution before TGA escalation
 - [GFS Express: Privacy Policy](https://www.gfsxpress.com/#/privacy) – GFS Express Ltd. support directory and legal footer
-- [Universal Parcel Scraper: GFS Express](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gfs-express) – `^CGD\d{11}$` high-confidence detection (`aliexpress` origin), `track.gfsxpress.com` link rule, direct JSON gateway adapter, exact status wording table and UTC timestamp parsing
+- [Universal Parcel Scraper: GFS Express](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gfs-express) – `^CGD\d{11}$` and `^CGG\d{11}$` high-confidence detection, `track.gfsxpress.com` link rule, direct JSON gateway adapter, exact status wording table and UTC timestamp parsing
 :::

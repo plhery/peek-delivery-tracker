@@ -1,6 +1,6 @@
 ---
 title: SEUR sporing: numre, statusser og Pickup-steder
-description: Spor en SEUR-pakke i Spanien: hvordan nummeret ser ud, hvad SEUR's spanske statusser betyder, Pickup-steder, mistede leveringer og kontakt til SEUR.
+description: Spor en SEUR-pakke i Spanien: hvordan nummeret ser ud, hvad SEUR's spanske statusser betyder, Pickup-steder, mislykkede leveringer og kontakt til SEUR.
 slug: seur-spor-pakke
 published: 2026-11-29
 updated: 2026-11-29
@@ -42,7 +42,7 @@ SEUR's sporingsside findes på spansk og engelsk. Statusserne nedenfor er de spa
 | `EL ENVÍO HA SUFRIDO UN RETRASO Y ES POSIBLE QUE SE DEMORE LA ENTREGA. DISCULPA LAS MOLESTIAS.` | Forsinket: leveringen kan komme senere end planlagt. |
 | `EL ENVÍO ESTÁ EN REPARTO.` | Ude til levering i dag. |
 | `EL ENVÍO ESTÁ EN REPARTO INTERNACIONAL.` | Ude til levering, for en pakke fra eller til et andet land. |
-| `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.` | Mistet levering: ingen var hjemme eller stedet var lukket. Du kan ombooke. |
+| `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.` | Mislykket levering: ingen var hjemme eller stedet var lukket. Du kan ombooke. |
 | `EL ENVÍO NO SE HA ENTREGADO PORQUE LA DIRECCIÓN DE ENTREGA ES INCORRECTA.` | Ikke leveret: leveringsadressen er forkert. Peek viser "Delivery attempted". |
 | `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Ikke leveret: adressen er forkert eller forældet. |
 | `NO SE HA PODIDO DEPOSITAR EL ENVÍO EN EL PUNTO SOLICITADO` | Ikke leveret: det valgte SEUR Pickup-sted kunne ikke tage imod pakken. |
@@ -52,9 +52,9 @@ SEUR's sporingsside findes på spansk og engelsk. Statusserne nedenfor er de spa
 
 Forsinkelsesbeskeden oplyser ingen årsag eller varighed. Pakker, der går gennem tolden, viser også toldtrin som ankomst til told og fortoldning før levering.
 
-## SEUR-levering, Pickup-steder og mistede leveringer
+## SEUR-levering, Pickup-steder og mislykkede leveringer
 
-**Mistet levering.** Sporingen viser `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.`, og du kan ombooke. Hvis leveringen flyttes til et SEUR Pickup-sted, ser du `LOS DATOS DEL ENVÍO HAN SIDO MODIFICADOS Y SE ENTREGARÁ EN UN PUNTO SEUR PICKUP.`
+**Mislykket levering.** Sporingen viser `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.`, og du kan ombooke. Hvis leveringen flyttes til et SEUR Pickup-sted, ser du `LOS DATOS DEL ENVÍO HAN SIDO MODIFICADOS Y SE ENTREGARÁ EN UN PUNTO SEUR PICKUP.`
 
 **SEUR Pickup-steder og pakkebokse.** SEUR har tusindvis af Pickup-butikker og pakkebokse; find en på seur.com. Når din pakke er der, viser sporingen `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.`, og når du har hentet den i en butik, `EL DESTINATARIO HA RETIRADO EL ENVÍO DE LA TIENDA SEUR PICKUP SELECCIONADA.` Når det valgte Pickup-sted ikke kunne tage imod pakken, siger sporingen `NO SE HA PODIDO DEPOSITAR EL ENVÍO EN EL PUNTO SOLICITADO`. Hvis en pakkeboks ikke kunne tage imod den, betyder `EL ENVÍO NO HA SIDO DEPOSITADO EN EL LOCKER SELECCIONADO. SE DEBE ELEGIR OTRO PUNTO SEUR PICKUP.`, at du skal vælge et andet sted.
 

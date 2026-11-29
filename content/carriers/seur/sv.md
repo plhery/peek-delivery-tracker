@@ -97,5 +97,5 @@ Inte riktigt: SEUR är ett av Geopost-koncernens leveransvarumärken, vid sidan 
 - [Geopost: SEUR](https://www.geopost.com/en/about-us/our-companies-and-partners/seur/) – expresstransporter i Spanien, Pickup-butiker och paketskåp
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – säljaren ansvarar för skador tills du tar emot varorna
 - [INCIBE: Circulan SMS fraudulentos que suplantan a SEUR (på spanska)](https://www.incibe.es/ciudadania/avisos/circulan-sms-fraudulentos-que-suplantan-seur-que-no-te-enganen) – varning från februari 2021: falska sms, liten betalning, kortuppgifter, skriv adressen själv, kontakta banken
-- [Universal Parcel Scraper: SEUR](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seur) – slagning utan konto, spårning på spanska och engelska, nummerformat, statusar och skeden, svaret "hittades inte", supportsida, vad Peek läser in
+- [Universal Parcel Scraper: SEUR](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seur) – sökning utan konto, spårning på spanska och engelska, nummerformat, statusar och skeden, svaret "hittades inte", supportsida, vad Peek läser in
 :::

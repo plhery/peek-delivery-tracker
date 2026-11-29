@@ -41,7 +41,7 @@ O prodlevách a předáních typických pro zásilky z Číny viz [sledování z
 
 ## Kdo doručuje zásilky Juxi Express
 
-Juxi dostává zásilky z Číny a doručuje je dopravce v tvé zemi. Podmínky jednotlivých linek tohoto dopravce pro některé destinace uvádějí:
+Juxi dopravuje zásilky ven z Číny a doručuje je dopravce v tvé zemi. Podmínky jednotlivých linek tohoto dopravce pro některé destinace uvádějí:
 
 - **Spojené království.** Britská linka létá ze Šanghaje Pudong na London Heathrow a [Royal Mail](carrier:royal-mail) doručuje některé britské objednávky. Linka Juxi pro malé zásilky do Spojeného království a Německa neobsluhuje ostrovy mimo pevninu, vojenské prostory ani Severní Irsko (PSČ začínající BT) a britskou zásilku, kterou nelze doručit, bez druhého pokusu zničí.
 - **Německo.** Po proclení doručuje zásilky na této lince [DHL Paket](carrier:dhl), nikoli do poštovních přihrádek. Pro Německo Juxi na této lince přijímá jen zásilky do 5 kg s deklarovanou hodnotou do €22. Jde o vlastní limit Juxi, nikoli o hranici pro clo nebo DPH. Zásilka, kterou nelze doručit, se vrací a zničí se nebo znovu odešle podle volby a na náklady odesílatele.
@@ -107,7 +107,7 @@ Juxi uvádí 5 až 8 dnů na své britské lince, 8 až 12 pracovních dnů do K
 Nejprve se obrať na prodejce nebo tržiště: Juxi přijímá reklamace pouze od odesílatele, písemně do 30 dnů od převzetí zásilky; na vlastních linkách prověřuje zásilku nahlášenou do 30 dnů od odeslání, mezi 30 a 60 dny provádí jen dotazy a po 60 dnech nepřijímá nic. Pevná linka Juxi v Šanghaji na juxiex.com je +86 21 6073 9366, bez podpory pro příjemce v zahraničí.
 
 :::sources
-- [Juxi Express: 上海驹隙国际物流有限公司 (domovská stránka)](https://www.juxiex.com/) – společnost a anglický název, začátek v roce 2016, linky, nesledovaný ekonomický malý balíček, tlačítko sledování bez funkčního odkazu, linka, adresa
+- [Juxi Express: 上海驹隙国际物流有限公司 (domovská stránka)](https://www.juxiex.com/) – společnost a anglický název, začátek v roce 2016, linky, nesledovaný ekonomický malý balíček, tlačítko sledování bez funkčního odkazu, telefonní linka, adresa
 - [Juxi Express: 关于我们 (o nás)](https://www.juxiex.com/about.php) – vlastní linky, expresní a poštovní služby, britská linka (Pudong na Heathrow, 5 až 8 dnů), kanadská linka (Vancouver, Toronto), poštovní doručení poštou každé země, svoz a kanceláře, pevná linka
 - [Juxi Express: 托运条款 (přepravní podmínky)](https://www.juxiex.com/server.php) – reklamace od odesílatele do 30 dnů, zadržené zásilky a oznámení na webu
 - [Juxi Express: JX英德小包 (malý balíček do Spojeného království a Německa)](https://www.juxiex.com/product_show.php?id=65) – DHL Paket v Německu, do 5 kg a €22 deklarované hodnoty pro Německo, neobsluhované oblasti Spojeného království, nedoručitelné zásilky, 17TRACK pro sledování

@@ -50,7 +50,7 @@ Juxi får pakker ud af Kina, og en transportør i dit land leverer dem. Linjebet
 - **USA.** Den amerikanske økonomilinje betjener ikke Alaska, Hawaii, Puerto Rico, Guam eller andre territorier. Juxi nævner ikke den leverende transportør. Visse JXC-numre på en USA-linje findes også i sporingen hos [DHLink](carrier:dhlink), DHgates logistikplatform: når et andet firma leverer, viser DHLinks resultat et "Last Leg No.", det firmas eget nummer, så du kan spore pakken der.
 - **Post og tog.** Juxi sælger også China Post-småpakker, ePacket, EMS, China Post-pakker, en globalt sporbar småpakke sendt via PostNL (det hollandske postvæsen) samt småpakker med Kina–Europa-tog til omkring 20 europæiske lande, de fleste i EU. Juxi oplyser, at hvert lands postvæsen toldbehandler og leverer sine postpakker.
 
-Juxi videresælger også DHL, UPS, FedEx og TNT. Den offentliggør ingen regler for leveringsforsøg, anmeldelser eller afhentningssteder: de hører under den lokale transportør. Hvis en sporingstjenestes historik nævner den transportør eller dens nummer, så brug transportørens egen sporing til at ændre leveringen eller finde ud af, hvor pakken venter.
+Juxi videresælger også DHL, UPS, FedEx og TNT. Den offentliggør ingen regler for leveringsforsøg, beskedkort eller afhentningssteder: de hører under den lokale transportør. Hvis en sporingstjenestes historik nævner den transportør eller dens nummer, så brug transportørens egen sporing til at ændre leveringen eller finde ud af, hvor pakken venter.
 
 ## Juxi Express-pakke kommer ikke frem, sidder fast eller er væk
 

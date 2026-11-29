@@ -1,6 +1,6 @@
 ---
 title: Juxi Express seuranta: JXC-numerot, toimitus ja apu
-description: Seuraa Juxi Express (SHJX) -pakettia Kiinasta: JXC…YQ-numerot, toimitusajat, paikalliset kuljettajat (Royal Mail, DHL, Canada Post) ja apu.
+description: Seuraa Juxi Express (SHJX) -pakettia Kiinasta: JXC…YQ-numerot, toimitusajat, paikalliset kuljetusyhtiöt (Royal Mail, DHL, Canada Post) ja apu.
 slug: juxi-express-paketin-seuranta
 published: 2026-10-21
 updated: 2026-11-27
@@ -18,7 +18,7 @@ Juxi ei julkaise numeromuotoa. Tähän mennessä nähdyt rahtikirjat ovat 17 mer
 | `JXCAB482910573YQ` | Vain yhdeksän numeroa: ei Juxi-muotoa. Tarkista, puuttuuko numero. |
 | `RR482910576CN` | Kaksi kirjainta, yhdeksän numeroa, CN: China Postin [postin lähetystunnus](guide:tracking-number-formats), yksi palveluista, joita Juxi jälleenmyy. |
 
-**Mistä sen löytää.** Mikään Juxin sivu ei kerro, miten numero tavoittaa sinut. Myyjä varaa paketin Juxilta ja antaa numeron lähetysviestissään tai tilaussivullasi. Jos et löydä sitä, katso [miten löydät seurantanumerosi](guide:find-tracking-number).
+**Mistä sen löytää.** Mikään Juxin sivu ei kerro, miten numero tavoittaa sinut. Myyjä varaa paketille kuljetuksen Juxilta ja antaa numeron lähetysviestissään tai tilaussivullasi. Jos et löydä sitä, katso [miten löydät seurantanumerosi](guide:find-tracking-number).
 
 **Samankaltaiset numerot.** Myös muut kiinalaiset huolitsijat päättävät rahtikirjansa kirjaimiin YQ, omien alkukirjaintensa kera: alussa oleva JXC erottaa Juxi Expressin. Välilyönneillä, väliviivoilla ja pienillä kirjaimilla ei ole väliä, kun liität numeron Peekiin.
 

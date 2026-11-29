@@ -50,7 +50,7 @@ Juxi brengt pakketten China uit, en een vervoerder in jouw land bezorgt ze. De l
 - **Verenigde Staten.** De Amerikaanse economylijn bedient Alaska, Hawaï, Puerto Rico, Guam en andere territoria niet. Juxi noemt de bezorgende vervoerder niet. Sommige JXC-nummers op een Amerikaanse lijn staan ook in de tracker van [DHLink](carrier:dhlink), het logistieke platform van DHgate: wanneer een ander bedrijf bezorgt, toont het resultaat van DHLink een "Last Leg No.", het eigen nummer van dat bedrijf, om het pakket daarmee te volgen.
 - **Post en spoor.** Juxi verkoopt ook China Post-kleinpakketten, ePacket, EMS, China Post-pakketten, een wereldwijd gevolgd kleinpakket via PostNL (de Nederlandse post), en kleinpakketten per China–Europa-trein naar ongeveer 20 Europese landen, waarvan de meeste in de EU. Juxi zegt dat de post van elk land zijn postpakketten inklaart en bezorgt.
 
-Juxi verkoopt ook DHL, UPS, FedEx en TNT door. Het publiceert geen regels voor bezorgpogingen, niet-thuisbriefjes of afhaalpunten: die gelden van de lokale vervoerder. Als de geschiedenis van een trackingdienst die vervoerder of zijn nummer noemt, gebruik dan de eigen tracking van die vervoerder om een bezorging te verplaatsen of te zien waar het pakket wacht.
+Juxi verkoopt ook DHL, UPS, FedEx en TNT door. Het publiceert geen regels voor bezorgpogingen, niet-thuisbriefjes of afhaalpunten: dat zijn die van de lokale vervoerder. Als de geschiedenis van een trackingdienst die vervoerder of zijn nummer noemt, gebruik dan de eigen tracking van die vervoerder om een bezorging te verplaatsen of te zien waar het pakket wacht.
 
 ## Juxi Express-pakket komt niet aan, staat stil of is kwijt
 

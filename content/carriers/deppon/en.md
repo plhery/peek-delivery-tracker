@@ -47,7 +47,7 @@ According to Deppon's [homepage](https://www.deppon.com/), [Company Profile](htt
 
 ## Deppon parcel not found, delayed or missing
 
-- **Not found (`运单轨迹不存在，请检查运单号是否正确`).** Confirm all 12 digits after `DPK`; newly booked waybills appear once Deppon's branch scans the parcel in.
+- **Not found (`运单轨迹不存在，请检查运单号是否正确`).** Deppon has no movement records for that waybill yet. Confirm all 12 digits after `DPK` with the sender or check again later.
 - **Held on `库存中` or `清关中`.** Heavy freight and LTL shipments often wait at a hub for scheduled line-haul trucks or upstairs delivery appointments, while Taiwan/cross-border shipments pause during customs clearance. See [why tracking stops updating](guide:tracking-not-updating).
 - **Signed by a collection point (`代收点签收`), damaged or lost.** Check building parcel lockers, community collection points (*代收点*) or reception first; for online store orders, contact the seller alongside Deppon's `95353` hotline. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
@@ -64,7 +64,7 @@ As read on 28 November 2026, Deppon's [homepage](https://www.deppon.com/) and [O
 - **A `DPK` waybill:** Paste your 15-character code (for example `DPK482917360514`, invented) into [Peek](/). Peek shows "Detected carrier" for Deppon straight away and queries Deppon directly.
 - **Another 8–20 character Deppon waybill:** Paste it into Peek, tap "Change" (or "Change carrier") and choose **Deppon** (searching `德邦` or `Deppon Express` also finds it).
 
-Peek queries Deppon's tracking service directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), up to 100 newest-first Chinese scan events and operation codes while stripping personal names and mobile numbers for privacy. Deppon supplies no expected delivery date. Tap "Open the Deppon website" to open `deppon.com/orderTrack`.
+Peek queries Deppon's tracking service directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), up to 100 newest-first Chinese scan events and operation codes while stripping personal names and mobile numbers for privacy. Deppon supplies no expected delivery date; you can also look up your waybill directly on [deppon.com/orderTrack](https://www.deppon.com/orderTrack).
 
 While Deppon has no scans for your waybill yet, Peek shows "Waiting for Deppon" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Deppon." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Deppon."
 

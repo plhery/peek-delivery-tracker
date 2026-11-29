@@ -25422,6 +25422,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-sledenje-posiljke",
+      "title": "Sledenje Vinted Go: statusi, paketomati in podpora",
+      "name": "Vinted Go",
+      "color": "#004654"
+    },
+    {
       "id": "amazon-logistics",
       "catalog": "amazon-logistics",
       "slug": "amazon-logistics-sledenje-posiljke",
@@ -25518,6 +25526,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "An Post sekimas: būsenos, muitinė ir kontaktai",
       "name": "An Post",
       "color": "#00a76a"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-siuntos-sekimas",
+      "title": "Vinted Go sekimas: būsenos, paštomatai ir pagalba",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",
@@ -25674,6 +25690,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-sutijuma-izsekosana",
+      "title": "Vinted Go izsekošana: statusi, pakomāti un palīdzība",
+      "name": "Vinted Go",
+      "color": "#004654"
+    },
+    {
       "id": "amazon-logistics",
       "catalog": "amazon-logistics",
       "slug": "amazon-logistics-sutijuma-izsekosana",
@@ -25802,6 +25826,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress paki jälgimine: YT numbrid, staatused ja tarne",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-paki-jalgimine",
+      "title": "Vinted Go jälgimine: staatused, pakiautomaadid, abi",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",
@@ -26198,6 +26230,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri praćenje paketa: statusi, ParcelShop i dostava",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-pracenje-posiljke",
+      "title": "Praćenje Vinted Go: statusi, paketomati i podrška",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",

@@ -3,7 +3,7 @@ title: Suivi DPD Austria : statuts, points Pickup et contact
 description: Suivre un colis DPD en Autriche : numéro à 14 chiffres et PIN, statuts myDPD, délais Pickup, douane et contacter DPD Austria.
 slug: suivi-dpd-austria
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-11-23
 ---
 
 DPD Austria est une société privée de livraison de colis basée à Leopoldsdorf. En Autriche, elle livre généralement en un jour ouvré après réception du colis remis par le magasin. Suis un colis sur [myDPD](https://www.mydpd.at/), le site et l'application de suivi de DPD Austria, avec le numéro de colis à 14 chiffres figurant dans l'e-mail d'expédition du magasin, ou colle ce numéro dans le champ ci-dessus.
@@ -73,7 +73,7 @@ Pour un remboursement ou un nouvel envoi, adresse-toi au magasin : c'est lui qui
 Peek ne peut pas contacter DPD ni le magasin à ta place. Sur les pages de DPD Austria :
 
 - **Téléphone :** 05 03 73 420 (+43 5 03 73 420 depuis l'étranger), ligne particuliers, du lundi au vendredi de 7 h à 18 h (heure d'Autriche).
-- **En ligne :** [formulaire de contact DPD Austria pour destinataires](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/), avec le numéro de colis ou le PIN, ton nom et ton e-mail. DPD demande de n'utiliser qu'un seul canal à la fois afin de ne pas ralentir le traitement.
+- **En ligne :** [formulaire de contact DPD Austria pour destinataires](https://www.dpd.com/at/en/support/contact-form-consignee/), avec le numéro de colis ou le PIN, ton nom et ton e-mail. DPD demande de n'utiliser qu'un seul canal à la fois afin de ne pas ralentir le traitement.
 - **Courrier :** DPD Direct Parcel Distribution Austria GmbH, Arbeitergasse 46, 2333 Leopoldsdorf.
 
 > De faux e-mails et SMS au nom de DPD circulent régulièrement. DPD recommande : ne paie pas, n'ouvre aucune pièce jointe, ne clique pas sur les liens de connexion et supprime le message. En cas de perte financière, DPD conseille de porter plainte auprès de la police. Voir [arnaques aux SMS de livraison](guide:delivery-scam-texts).
@@ -127,7 +127,7 @@ Le 05 03 73 420 pour les particuliers, du lundi au vendredi de 7 h à 18 h (heur
 - [DPD Austria : My parcel can't be located](https://www.dpd.com/at/en/faq/mein-paket-ist-unauffindbar-was-soll-ich-tun/) – service client
 - [DPD Austria : Parcel arrives damaged](https://www.dpd.com/at/en/faq/was-ist-zu-tun-wenn-ein-paket-beschadigt-beim-empfanger-ankommt/) – contacter l'expéditeur en premier
 - [DPD Austria : Contact](https://www.dpd.com/at/en/support/contact/) – téléphone, horaires
-- [DPD Austria : Kontaktformular Empfänger](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) – un seul canal à la fois
+- [DPD Austria : Contact form for consignees](https://www.dpd.com/at/en/support/contact-form-consignee/) – un seul canal à la fois
 - [DPD Austria : Security](https://www.dpd.com/at/en/security/) – faux e-mails et SMS
 - [DPD Austria : Legal notice](https://www.dpd.com/at/en/legal-notice/) – société, adresse, téléphone depuis l'étranger
 - [Commission européenne : réforme douanière de l'UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – droit de 3 € depuis le 1er juillet 2026, frais de 2 € depuis le 1er novembre 2026

@@ -3,7 +3,7 @@ title: Tracking DPD Austria: stati, punti Pickup e contatti
 description: Traccia un pacco DPD in Austria: numero a 14 cifre e PIN, stati myDPD, giacenza nei punti Pickup, dogana e assistenza DPD Austria.
 slug: tracking-dpd-austria
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-11-23
 ---
 
 DPD Austria è un corriere privato con sede a Leopoldsdorf. All'interno dell'Austria consegna di norma entro un giorno lavorativo dal momento in cui riceve il pacco dal negozio. Traccia una spedizione su [myDPD](https://www.mydpd.at/), il sito e l'app di DPD Austria, con il numero pacco a 14 cifre ricevuto nell'e-mail del negozio, oppure incollalo nel box qui sopra.
@@ -73,7 +73,7 @@ Per un rimborso o una nuova spedizione rivolgiti al negozio, che detiene il cont
 Peek non può contattare DPD o il negozio per te. Sulle pagine di DPD Austria:
 
 - **Telefono:** 05 03 73 420 (+43 5 03 73 420 dall'estero), linea privati, lunedì–venerdì dalle 7:00 alle 18:00 (ora austriaca).
-- **Online:** [modulo di contatto DPD Austria per destinatari](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) con numero pacco o PIN, nome ed e-mail. DPD chiede di usare un solo canale per volta per non rallentare la risposta.
+- **Online:** [modulo di contatto DPD Austria per destinatari](https://www.dpd.com/at/en/support/contact-form-consignee/) con numero pacco o PIN, nome ed e-mail. DPD chiede di usare un solo canale per volta per non rallentare la risposta.
 - **Posta:** DPD Direct Parcel Distribution Austria GmbH, Arbeitergasse 46, 2333 Leopoldsdorf.
 
 > Circolano e-mail ed SMS falsi a nome DPD. DPD raccomanda di non pagare, non aprire allegati, non cliccare sui link di accesso ed eliminare il messaggio. In caso di perdita economica, DPD consiglia di sporgere denuncia alla polizia. Vedi [SMS truffa sulle consegne](guide:delivery-scam-texts).
@@ -127,7 +127,7 @@ Il negozio ha trasmesso a DPD i dati del pacco, ma DPD non ha ancora il pacco. S
 - [DPD Austria: My parcel can't be located](https://www.dpd.com/at/en/faq/mein-paket-ist-unauffindbar-was-soll-ich-tun/) – assistenza clienti
 - [DPD Austria: Parcel arrives damaged](https://www.dpd.com/at/en/faq/was-ist-zu-tun-wenn-ein-paket-beschadigt-beim-empfanger-ankommt/) – prima il mittente
 - [DPD Austria: Contact](https://www.dpd.com/at/en/support/contact/) – telefono, orari
-- [DPD Austria: Kontaktformular Empfänger](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) – un solo canale per volta
+- [DPD Austria: Contact form for consignees](https://www.dpd.com/at/en/support/contact-form-consignee/) – un solo canale per volta
 - [DPD Austria: Security](https://www.dpd.com/at/en/security/) – e-mail ed SMS falsi
 - [DPD Austria: Legal notice](https://www.dpd.com/at/en/legal-notice/) – azienda, indirizzo, numero dall'estero
 - [Commissione europea: riforma doganale UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – dazio di 3 € dal 1° luglio 2026, tariffa di 2 € dal 1° novembre 2026

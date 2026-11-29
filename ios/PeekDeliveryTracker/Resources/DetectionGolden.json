@@ -97322,6 +97322,12 @@
     "candidates": []
   },
   {
+    "input": "FLY95055646",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "FM663550656CN",
     "carrier": "unknown",
     "confidence": "low",
@@ -102225,6 +102231,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "JJS1930612",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ],
+    "asked": [
+      "australia-post"
+    ]
   },
   {
     "input": "JKB8021031800011",
@@ -118838,6 +118855,19 @@
     ]
   },
   {
+    "input": "SY24111143",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-it",
+      "tnt-it"
+    ],
+    "asked": [
+      "gls-it",
+      "tnt-it"
+    ]
+  },
+  {
     "input": "SY99999999980",
     "carrier": "sunyou",
     "confidence": "high",
@@ -118919,6 +118949,19 @@
   },
   {
     "input": "SYS000000287",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "purolator",
+      "tnt-au"
+    ],
+    "asked": [
+      "tnt-au",
+      "purolator"
+    ]
+  },
+  {
+    "input": "SYS000002053",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [

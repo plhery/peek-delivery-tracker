@@ -2397,6 +2397,9 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let yulongwuliu = CarrierID(rawValue: "yulongwuliu")
     static let kylm360 = CarrierID(rawValue: "kylm360")
     static let gdkl = CarrierID(rawValue: "gdkl")
+    static let fuliyuan = CarrierID(rawValue: "fuliyuan")
+    static let jiajisong = CarrierID(rawValue: "jiajisong")
+    static let suyoukd = CarrierID(rawValue: "suyoukd")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -4727,6 +4730,9 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .yulongwuliu,
         .kylm360,
         .gdkl,
+        .fuliyuan,
+        .jiajisong,
+        .suyoukd,
     ]
 
     init(from decoder: Decoder) throws {

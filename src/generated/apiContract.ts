@@ -77129,6 +77129,66 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": []
+  },
+  "fuliyuan": {
+    "displayName": "Fuliyuan Logistics",
+    "aliases": [
+      "富利源物流",
+      "贵州富利源物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#e17000",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "fuliyuan"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "jiajisong": {
+    "displayName": "Jiajisong Transport",
+    "aliases": [
+      "加急送",
+      "贵州加急送运输有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#e17000",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "jiajisong"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "suyoukd": {
+    "displayName": "Suyou International Express",
+    "aliases": [
+      "速优国际快递",
+      "速优"
+    ],
+    "countries": [
+      "US",
+      "CN"
+    ],
+    "color": "#004487",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "suyoukd"
+    },
+    "trackingUrlTemplate": "https://suyoukd.com/index.php?m=content&c=index&a=lists&catid=19?key={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://suyoukd.com/"
   }
 } as const;
 
@@ -79514,7 +79574,10 @@ export const CARRIER_IDS = [
   "yiluyz",
   "yulongwuliu",
   "kylm360",
-  "gdkl"
+  "gdkl",
+  "fuliyuan",
+  "jiajisong",
+  "suyoukd"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

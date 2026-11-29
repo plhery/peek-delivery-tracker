@@ -24674,6 +24674,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0c72ba"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-sledovanie-zasielok",
+      "title": "Sledovanie Juxi Express: čísla JXC, doručenie a pomoc",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sledovanie-zasielok",
@@ -24850,6 +24858,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Magyar Posta nyomkövetés: státuszok, PostaPont, vám",
       "name": "Magyar Posta",
       "color": "#346631"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-csomagkovetes",
+      "title": "Juxi Express csomagkövetés: JXC számok, kézbesítés, súgó",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "pengyou",
@@ -25116,6 +25132,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire colet J&T Germania: numărul JTDE și statusurile",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-urmarire-colet",
+      "title": "Urmărire Juxi Express: numere JXC, livrare și ajutor",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "china-post",
@@ -25554,6 +25578,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-parakolouthisi",
+      "title": "Παρακολούθηση Juxi Express: αριθμοί JXC και παράδοση",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "jcex",
       "catalog": "jcex",
       "slug": "jcex-entopismos-dematos",
@@ -25754,6 +25786,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje J&T pošiljke u Njemačkoj: JTDE broj i statusi",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-pracenje-posiljke",
+      "title": "Juxi Express praćenje: JXC brojevi, dostava i pomoć",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "pengyou",

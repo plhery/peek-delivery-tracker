@@ -23734,6 +23734,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#d8291c"
     },
     {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-pakket-volgen",
+      "title": "J&T Express Germany volgen: JTDE-nummers en statussen",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
       "id": "juxi-express",
       "catalog": "juxi-express",
       "slug": "juxi-express-pakket-volgen",
@@ -24072,6 +24080,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#001e60"
     },
     {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-spara-paket",
+      "title": "J&T Express Germany spårning: JTDE-nummer och statusar",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
       "id": "juxi-express",
       "catalog": "juxi-express",
       "slug": "juxi-express-spara-paket",
@@ -24402,6 +24418,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffbe0c"
     },
     {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-spor-pakke",
+      "title": "J&T Express Germany sporing: JTDE-numre og statusser",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
       "id": "juxi-express",
       "catalog": "juxi-express",
       "slug": "juxi-express-spor-pakke",
@@ -24674,6 +24698,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Helthjem sporing — sporingsnummer, statuser og hentested",
       "name": "Helthjem",
       "color": "#ffb202"
+    },
+    {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-sporing",
+      "title": "J&T Express Germany sporing: JTDE-numre og statuser",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
     },
     {
       "id": "juxi-express",
@@ -27850,6 +27882,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#023053"
     },
     {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-sutijuma-sekosana",
+      "title": "JS Express izsekošana: JSE…YQ numuri, skeni un piegāde",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-sutijuma-izsekosana",
@@ -28082,6 +28122,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT paki jälgimine: JRT…MM numbrid, lennud ja DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-paki-jalgimine",
+      "title": "JS Express jälgimine: JSE…YQ numbrid, skannid ja tarne",
+      "name": "JS Express",
+      "color": "#fe9b00"
     },
     {
       "id": "wanbexpress",
@@ -28678,6 +28726,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT praćenje pošiljke: JRT…MM brojevi, letovi i DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-pracenje-posiljke",
+      "title": "JS Express praćenje: JSE…YQ brojevi, skeniranja i dostava",
+      "name": "JS Express",
+      "color": "#fe9b00"
     },
     {
       "id": "wanbexpress",

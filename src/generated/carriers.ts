@@ -23478,6 +23478,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0056a7"
     },
     {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-vidstezhennia",
+      "title": "Poste Italiane відстеження: номери, статуси та отримання",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-vidstezhennia",
@@ -28114,6 +28122,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-siuntos-sekimas",
+      "title": "Poste Italiane sekimas: numeriai, būsenos ir atsiėmimas",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-siuntos-sekimas",
@@ -28420,6 +28436,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-sutijuma-sekosana",
+      "title": "Poste Italiane izsekošana: numuri, statusi un saņemšana",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-sutijuma-izsekosana",
@@ -28708,6 +28732,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost paki jälgimine: numbrid, staatused ja pakiautomaat",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-paki-jalgimine",
+      "title": "Poste Italiane jälgimine: koodid, staatused ja kättesaamine",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
     },
     {
       "id": "seur",
@@ -29014,6 +29046,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri praćenje paketa: statusi, ParcelShop i dostava",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-pracenje-posiljke",
+      "title": "Poste Italiane praćenje: brojevi, statusi i preuzimanje",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
     },
     {
       "id": "seur",

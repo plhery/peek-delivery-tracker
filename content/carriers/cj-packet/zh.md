@@ -3,19 +3,20 @@ title: CJ Packet 快递查询：CJP 单号、汇总状态与客服联系
 description: 查询 CJ Packet（CJ Dropshipping）中国跨境包裹：CJP…YQ 单号规则、0 至 7 汇总状态与末端快递交接单号、清关停滞及客服。
 slug: cj-packet-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 CJ Packet（*CJPacket*）是与 [CJ Dropshipping](https://cjdropshipping.com/) 关联的跨境包裹运输与物流查询服务，通过国际航空干线与各国末端合作快递，将中国履约仓库发出的跨境小包、低成本大宗包裹和快速专线送往全球买家手中。你可以在 [cjpacket.com](https://www.cjpacket.com/) 直接输入运单号查询，也可以将单号粘贴到上方查询框中。
 
 ## CJ Packet 单号格式：CJP…YQ
 
-CJ Packet 运单号可在网店发货确认邮件或订单页面中找到。单号以 `CJP` 开头，紧跟 2 或 3 位线路字母代码、10 位数字并以 `YQ` 结尾，总长度为 17 或 18 位（以下均为虚构示例）：
+CJ Packet 运单号可在网店发货确认邮件或订单页面中找到。单号以 `CJP` 或 `LWP` 开头，紧跟 2 或 3 位线路字母代码、10 位数字并以 `YQ` 结尾，总长度为 17 或 18 位（以下均为虚构示例）：
 
 | 单号（虚构） | 归属与说明 |
 | --- | --- |
 | `CJPOS4829173640YQ` | 17 位 CJ Packet 运单号（`CJP` + 2 位线路字母 + 10 位数字 + `YQ`）。 |
 | `CJPAEE4829173640YQ` | 18 位 CJ Packet 运单号（`CJP` + 3 位线路字母 + 10 位数字 + `YQ`）。 |
+| `LWPBJB4829173640YQ` | 18 位 CJ Packet 运单号（`LWP` + 2 或 3 位线路字母 + 10 位数字 + `YQ`，用于由 CJ Packet 追踪的 LuWei 线路）。 |
 
 包裹落地目的国并完成清关后，CJ Packet 会移交给当地快递或国家邮政——例如 USPS、Canada Post、[FedEx](carrier:fedex) 或 CTT Express——并在 `CJP…YQ` 轨迹里一并回传对方本地单号及末端派送扫描。如需了解其他中国电商前缀规则，请参阅[运单号格式说明](guide:tracking-number-formats)（英文）。
 
@@ -62,7 +63,7 @@ CJ Packet 将整体进度标签（`0` 至 `7`）与 CJ 仓库、出口货代及�
 
 ## 使用 Peek 追踪 CJ Packet 包裹
 
-在 [Peek](/) 输入 `CJP` 加 2 或 3 位字母加 10 位数字加 `YQ`（如虚构示例 `CJPOS4829173640YQ` 和 `CJPAEE4829173640YQ`）时，Peek 会以高置信度自动识别为 CJ Packet，并能直接识别粘贴的 `cjpacket.com/?trackingNumber=` 链接。如需手动选择，可在添加时点击“更换”或在包裹页点击“更换快递公司”（搜索“CJPacket”或“CJ Dropshipping”同样可以找到）。
+在 [Peek](/) 输入 `CJP` 或 `LWP` 加 2 或 3 位字母加 10 位数字加 `YQ`（如虚构示例 `CJPOS4829173640YQ`、`CJPAEE4829173640YQ` 和 `LWPBJB4829173640YQ`）时，Peek 会以高置信度自动识别为 CJ Packet，并能直接识别粘贴的 `cjpacket.com/?trackingNumber=` 链接。如需手动选择，可在添加时点击“更换”或在包裹页点击“更换快递公司”（搜索“CJPacket”或“CJ Dropshipping”同样可以找到）。
 
 Peek 直接读取 CJ Packet 追踪接口，展示对应阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“待取件”、“需要留意”、“已签收”）、仓库、货代及末端快递的扫描文案（自动剔除快递员电话、邮箱及客服热线）、扫描地点与目的地国家。所有 Peek 应用均不显示具体线路或服务名称，也会隐藏签收人姓名。自带时区偏移的扫描按原偏移解析，不带时区的按扫描地点时区解析，Peek 会统一换算为你设备的本地时间，并在签收扫描带有偏移时显示签收时间。当 CJ Packet 给出末端承运商及本地单号且 Peek 识别出该承运商时，Peek 会核实对方是否已收录该包裹：确认后页面会显示“由 <承运商> 派送”，并同时列出两个单号。Peek 不会展示始发国、别名单号、订单及商户参考号或联系信息；CJ Packet 追踪系统本身不提供预计送达日期、重量或签收照片。
 
@@ -93,5 +94,5 @@ CJ Packet 是供使用 [CJ Dropshipping](https://cjdropshipping.com/) 的跨境�
 :::sources
 - [CJ Packet 官方查询网站](https://www.cjpacket.com/) – 小包运输、低成本大宗包裹、快速专线、24/7 客服与 `logistics@cjpacket.com`
 - [CJ Dropshipping 网站](https://cjdropshipping.com/) – 上游跨境代发履约平台
-- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – `CJP[A-Z]{2,3}\d{10}YQ` 格式识别、`cjpacket.com/?trackingNumber=` 链接规则、汇总状态 `0`–`7`、末端交接与签收人解析、时区换算及隐藏字段
+- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – `CJP` 与 `LWP`（`…YQ`）格式识别、`cjpacket.com/?trackingNumber=` 链接规则、汇总状态 `0`–`7`、末端交接与签收人解析、时区换算及隐藏字段
 :::

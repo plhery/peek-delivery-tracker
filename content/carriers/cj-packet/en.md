@@ -3,19 +3,20 @@ title: CJ Packet tracking: CJP...YQ codes, handoffs & contacts
 description: Track a CJ Packet (CJ Dropshipping) parcel from China: CJP...YQ tracking numbers, summary & relayed local statuses, customs gaps and support email.
 slug: cj-packet-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 CJ Packet (*CJPacket*) is the cross-border parcel shipping and tracking service linked to [CJ Dropshipping](https://cjdropshipping.com/), moving small e-commerce orders, low-cost bulk parcels and fast-express shipments from Chinese fulfilment warehouses to buyers worldwide via international air linehaul and local last-mile delivery partners. You can look up a shipment directly on [cjpacket.com](https://www.cjpacket.com/), or paste your tracking number into the box above.
 
 ## CJ Packet tracking numbers: CJP...YQ format
 
-Look for your CJ Packet waybill in your online store's shipping confirmation email or order page. CJ Packet numbers begin with `CJP`, followed by 2 or 3 letters (indicating the shipping line), 10 digits and `YQ` (17 or 18 characters total):
+Look for your CJ Packet waybill in your online store's shipping confirmation email or order page. CJ Packet numbers begin with `CJP` or `LWP`, followed by 2 or 3 letters (indicating the shipping line), 10 digits and `YQ` (17 or 18 characters total):
 
 | Format (invented) | What it is |
 | --- | --- |
 | `CJPOS4829173640YQ` | 17-character CJ Packet waybill (`CJP` + 2 line letters + 10 digits + `YQ`). |
 | `CJPAEE4829173640YQ` | 18-character CJ Packet waybill (`CJP` + 3 line letters + 10 digits + `YQ`). |
+| `LWPBJB4829173640YQ` | 18-character CJ Packet waybill (`LWP` + 2 or 3 line letters + 10 digits + `YQ`, used on LuWei lines tracked by CJ Packet). |
 
 Once your order lands in the destination country and clears customs, CJ Packet hands it to a local courier or national post — such as [USPS](carrier:usps), [Canada Post](carrier:canada-post), [FedEx](carrier:fedex) or [CTT Express](carrier:ctt-express) — and relays that carrier's local tracking number and delivery scans inside the `CJP...YQ` history. For other Chinese e-commerce prefixes, see [tracking number formats](guide:tracking-number-formats).
 
@@ -62,7 +63,7 @@ Official contact details published on [cjpacket.com](https://www.cjpacket.com/) 
 
 ## Track a CJ Packet parcel with Peek
 
-[Peek](/) automatically recognises `CJP` + 2 or 3 letters + 10 digits + `YQ` (`CJPOS4829173640YQ` and `CJPAEE4829173640YQ`, digits invented) as CJ Packet with high confidence, and also recognises pasted `cjpacket.com/?trackingNumber=` links. If you ever need to choose CJ Packet manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "CJPacket" or "CJ Dropshipping" finds it too).
+[Peek](/) automatically recognises `CJP` or `LWP` + 2 or 3 letters + 10 digits + `YQ` (`CJPOS4829173640YQ`, `CJPAEE4829173640YQ` and `LWPBJB4829173640YQ`, digits invented) as CJ Packet with high confidence, and also recognises pasted `cjpacket.com/?trackingNumber=` links. If you ever need to choose CJ Packet manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "CJPacket" or "CJ Dropshipping" finds it too).
 
 Peek reads CJ Packet's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Needs attention", "Delivered"), the warehouse, forwarder and local-courier scan wording without couriers' phone numbers, email addresses or support lines, the scan's place and the destination country. The service or line name stays out of every Peek app, and the name of whoever received the parcel is private. A scan with a time-zone offset keeps it, one without is dated on its place's time zone, and Peek shows them all on your device's clock, with the delivery time when the delivery scan has an offset. When CJ Packet gives the local carrier and its number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek leaves out the origin country, alias numbers, order and merchant references and contact details; CJ Packet's tracker gives no estimated delivery date, weight or proof-of-delivery photo.
 
@@ -93,5 +94,5 @@ Contact the online retailer where you placed your order first for refunds or add
 :::sources
 - [CJ Packet: Official Tracking Portal](https://www.cjpacket.com/) – Small-package Transportation, Low-cost Bulk Packages, Fast Express, 24/7 support and `logistics@cjpacket.com`
 - [CJ Dropshipping](https://cjdropshipping.com/) – parent e-commerce fulfilment platform
-- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – `CJP[A-Z]{2,3}\d{10}YQ` detection, `cjpacket.com/?trackingNumber=` link rule, summary codes `0`–`7`, relayed local-partner handoff & signatory parsing, offset/local clocks and stripped fields
+- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – `CJP` and `LWP` (`…YQ`) detection, `cjpacket.com/?trackingNumber=` link rule, summary codes `0`–`7`, relayed local-partner handoff & signatory parsing, offset/local clocks and stripped fields
 :::

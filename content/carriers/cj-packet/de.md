@@ -3,19 +3,20 @@ title: CJ Packet Sendungsverfolgung: CJP...YQ-Codes & Kontakt
 description: Verfolge ein CJ-Packet-Paket (CJ Dropshipping) aus China: CJP...YQ-Nummern, Status und lokale Übergabe, Zollpausen sowie Support-E-Mail.
 slug: cj-packet-sendungsverfolgung
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 CJ Packet (*CJPacket*) ist der grenzüberschreitende Paketversand- und Trackingdienst von [CJ Dropshipping](https://cjdropshipping.com/), der kleine E-Commerce-Bestellungen, günstige Sammelpakete und Expresssendungen aus chinesischen Fulfillment-Lagern per internationaler Luftfracht und lokaler Zustellpartner an Käufer weltweit bewegt. Du kannst eine Sendung direkt auf [cjpacket.com](https://www.cjpacket.com/) nachschlagen oder deine Sendungsnummer oben einfügen.
 
 ## CJ-Packet-Sendungsnummern: Format CJP...YQ
 
-Suche deine CJ-Packet-Nummer in der Versandbestätigung per E-Mail oder auf der Bestellseite deines Onlineshops. CJ-Packet-Nummern beginnen mit `CJP`, gefolgt von 2 oder 3 Buchstaben (für die Versandlinie), 10 Ziffern und `YQ` (insgesamt 17 oder 18 Zeichen):
+Suche deine CJ-Packet-Nummer in der Versandbestätigung per E-Mail oder auf der Bestellseite deines Onlineshops. CJ-Packet-Nummern beginnen mit `CJP` oder `LWP`, gefolgt von 2 oder 3 Buchstaben (für die Versandlinie), 10 Ziffern und `YQ` (insgesamt 17 oder 18 Zeichen):
 
 | Format (erfunden) | Worum es sich handelt |
 | --- | --- |
 | `CJPOS4829173640YQ` | 17-stellige CJ-Packet-Sendungsnummer (`CJP` + 2 Linienbuchstaben + 10 Ziffern + `YQ`). |
 | `CJPAEE4829173640YQ` | 18-stellige CJ-Packet-Sendungsnummer (`CJP` + 3 Linienbuchstaben + 10 Ziffern + `YQ`). |
+| `LWPBJB4829173640YQ` | 18-stellige CJ-Packet-Sendungsnummer (`LWP` + 2 oder 3 Linienbuchstaben + 10 Ziffern + `YQ`, für über CJ Packet verfolgte LuWei-Linien). |
 
 Sobald deine Bestellung im Zielland landet und verzollt ist, übergibt CJ Packet sie an einen örtlichen Kurier oder die Landespost — etwa [USPS](carrier:usps), [Canada Post](carrier:canada-post), [FedEx](carrier:fedex) oder [CTT Express](carrier:ctt-express) — und zeigt deren lokale Sendungsnummer und Zustellscans im `CJP...YQ`-Verlauf an. Weitere chinesische E-Commerce-Präfixe findest du unter [Sendungsnummern-Formate](guide:tracking-number-formats).
 
@@ -62,7 +63,7 @@ Offizielle Kontaktdaten auf [cjpacket.com](https://www.cjpacket.com/) und [cjdro
 
 ## Ein CJ-Packet-Paket mit Peek verfolgen
 
-[Peek](/) erkennt `CJP` + 2 oder 3 Buchstaben + 10 Ziffern + `YQ` (`CJPOS4829173640YQ` und `CJPAEE4829173640YQ`, Ziffern erfunden) automatisch mit hoher Sicherheit als CJ Packet und erkennt ebenso eingefügte Links von `cjpacket.com/?trackingNumber=`. Musst du CJ Packet manuell auswählen, tippe beim Hinzufügen auf „Ändern“ oder in der Sendungsansicht auf „Paketdienst ändern“ (auch die Suche nach „CJPacket“ oder „CJ Dropshipping“ findet den Dienst).
+[Peek](/) erkennt `CJP` oder `LWP` + 2 oder 3 Buchstaben + 10 Ziffern + `YQ` (`CJPOS4829173640YQ`, `CJPAEE4829173640YQ` und `LWPBJB4829173640YQ`, Ziffern erfunden) automatisch mit hoher Sicherheit als CJ Packet und erkennt ebenso eingefügte Links von `cjpacket.com/?trackingNumber=`. Musst du CJ Packet manuell auswählen, tippe beim Hinzufügen auf „Ändern“ oder in der Sendungsansicht auf „Paketdienst ändern“ (auch die Suche nach „CJPacket“ oder „CJ Dropshipping“ findet den Dienst).
 
 Peek liest den CJ-Packet-Tracker direkt aus und zeigt die Phase („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „Beim Zoll“, „In Zustellung“, „Abholbereit“, „Problem gemeldet“, „Zugestellt“), den Wortlaut der Lager-, Spediteur- und lokalen Kurier-Scans ohne Telefonnummern, E-Mail-Adressen oder Supportzeilen der Dienste, den Scan-Ort und das Zielland. Der Service- oder Linienname bleibt aus jeder Peek-App heraus, und der Name der Person, die angenommen hat, bleibt privat. Ein Scan mit Zeitzonenversatz behält diesen, einer ohne Versatz wird in der Zeitzone seines Ortes datiert, und Peek zeigt alle in der Uhrzeit deines Geräts — samt Zustelluhrzeit, wenn der Zustellscan einen Versatz trägt. Nennt CJ Packet den lokalen Paketdienst samt Nummer und erkennt Peek diesen Dienst, prüft Peek, ob er das Paket führt: Die Sendung zeigt dann „Zustellung durch“ mit dem Namen des Dienstes und listet beide Nummern. Peek lässt Herkunftsland, Aliasnummern, Bestell- und Händlerreferenzen sowie Kontaktdaten weg; der CJ-Packet-Tracker liefert kein voraussichtliches Zustelldatum, kein Gewicht und kein Zustellfoto.
 
@@ -93,5 +94,5 @@ Wende dich bei Erstattungen oder Adressproblemen zuerst an den Onlineshop deiner
 :::sources
 - [CJ Packet: Offizielles Trackingportal](https://www.cjpacket.com/) – Small-package Transportation, Low-cost Bulk Packages, Fast Express, 24/7-Support und `logistics@cjpacket.com`
 - [CJ Dropshipping](https://cjdropshipping.com/) – übergeordnete E-Commerce-Fulfillment-Plattform
-- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – `CJP[A-Z]{2,3}\d{10}YQ`-Erkennung, Link-Regel `cjpacket.com/?trackingNumber=`, Statuscodes `0`–`7`, lokale Partnerübergabe & Empfänger-Parsing, Zeitzonenversatz/Ortszeit und verworfene Felder
+- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – `CJP`- und `LWP`-Erkennung (`…YQ`), Link-Regel `cjpacket.com/?trackingNumber=`, Statuscodes `0`–`7`, lokale Partnerübergabe & Empfänger-Parsing, Zeitzonenversatz/Ortszeit und verworfene Felder
 :::

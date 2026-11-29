@@ -3,19 +3,20 @@ title: Tracciamento CJ Packet: codici CJP...YQ, consegna e aiuto
 description: Traccia un pacco CJ Packet (CJ Dropshipping) dalla Cina: codici CJP...YQ, stati riepilogativi e locali, pause in dogana ed e-mail di supporto.
 slug: tracciamento-cj-packet
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 CJ Packet (*CJPacket*) è il servizio di spedizione e tracciamento internazionale collegato a [CJ Dropshipping](https://cjdropshipping.com/), che muove piccoli ordini e-commerce, pacchi economici in volume e spedizioni espresse veloci dai magazzini logistici in Cina verso gli acquirenti di tutto il mondo tramite trasporto aereo internazionale e partner locali dell’ultimo miglio. Puoi cercare una spedizione direttamente su [cjpacket.com](https://www.cjpacket.com/) oppure incollare il codice nel campo qui sopra.
 
 ## Codici di tracciamento CJ Packet: formato CJP...YQ
 
-Cerca il codice CJ Packet nell’e-mail di conferma spedizione o nella pagina ordine del tuo negozio online. I codici CJ Packet iniziano con `CJP`, seguiti da 2 o 3 lettere (che indicano la linea di spedizione), 10 cifre e `YQ` (17 o 18 caratteri in totale):
+Cerca il codice CJ Packet nell’e-mail di conferma spedizione o nella pagina ordine del tuo negozio online. I codici CJ Packet iniziano con `CJP` o `LWP`, seguiti da 2 o 3 lettere (che indicano la linea di spedizione), 10 cifre e `YQ` (17 o 18 caratteri in totale):
 
 | Formato (inventato) | Che cos’è |
 | --- | --- |
 | `CJPOS4829173640YQ` | Lettera di vettura CJ Packet da 17 caratteri (`CJP` + 2 lettere di linea + 10 cifre + `YQ`). |
 | `CJPAEE4829173640YQ` | Lettera di vettura CJ Packet da 18 caratteri (`CJP` + 3 lettere di linea + 10 cifre + `YQ`). |
+| `LWPBJB4829173640YQ` | Lettera di vettura CJ Packet da 18 caratteri (`LWP` + 2 o 3 lettere di linea + 10 cifre + `YQ`, usata sulle linee LuWei tracciate da CJ Packet). |
 
 Quando l’ordine arriva nel paese di destinazione e supera la dogana, CJ Packet lo affida a un corriere o servizio postale locale — come [USPS](carrier:usps), [Canada Post](carrier:canada-post), [FedEx](carrier:fedex) o [CTT Express](carrier:ctt-express) — e riporta il codice locale e le scansioni di consegna di quel vettore nello storico `CJP...YQ`. Per altri prefissi e-commerce cinesi, vedi [formati dei codici di tracciamento](guide:tracking-number-formats).
 
@@ -62,7 +63,7 @@ Contatti ufficiali pubblicati su [cjpacket.com](https://www.cjpacket.com/) e [cj
 
 ## Tracciare un pacco CJ Packet con Peek
 
-[Peek](/) riconosce automaticamente `CJP` + 2 o 3 lettere + 10 cifre + `YQ` (`CJPOS4829173640YQ` e `CJPAEE4829173640YQ`, cifre inventate) come CJ Packet con elevata sicurezza, e riconosce anche i link incollati di `cjpacket.com/?trackingNumber=`. Se devi selezionare CJ Packet manualmente, tocca «Cambia» mentre aggiungi o «Cambia corriere» nella schermata del pacco (cercare «CJPacket» o «CJ Dropshipping» lo trova ugualmente).
+[Peek](/) riconosce automaticamente `CJP` o `LWP` + 2 o 3 lettere + 10 cifre + `YQ` (`CJPOS4829173640YQ`, `CJPAEE4829173640YQ` e `LWPBJB4829173640YQ`, cifre inventate) come CJ Packet con elevata sicurezza, e riconosce anche i link incollati di `cjpacket.com/?trackingNumber=`. Se devi selezionare CJ Packet manualmente, tocca «Cambia» mentre aggiungi o «Cambia corriere» nella schermata del pacco (cercare «CJPacket» o «CJ Dropshipping» lo trova ugualmente).
 
 Peek legge direttamente il tracker di CJ Packet e mostra la fase («Etichetta creata», «Preso in carico», «In transito», «In dogana», «In consegna», «Pronto per il ritiro», «Problema segnalato», «Consegnato»), il testo delle scansioni di magazzino, spedizioniere e corriere locale senza telefoni, e-mail né righe di assistenza dei corrieri, il luogo della scansione e il paese di destinazione. Il nome del servizio o della linea resta fuori da tutte le app Peek e il nome di chi ha ricevuto il pacco resta privato. Una scansione con offset di fuso lo mantiene, una senza viene datata sul fuso orario del suo luogo, e Peek le mostra tutte con l’ora del tuo dispositivo, con l’orario di consegna quando la scansione di consegna ha un offset. Quando CJ Packet indica il corriere locale e il relativo codice e Peek lo riconosce, verifica che quel corriere abbia il pacco: la scheda mostra quindi «Consegna con» seguito dal nome del corriere ed elenca entrambi i codici. Peek omette paese di origine, codici alias, riferimenti ordine/venditore e recapiti; il tracker di CJ Packet non fornisce data stimata di consegna, peso né foto di prova di consegna.
 
@@ -93,5 +94,5 @@ Contatta prima il negozio online dove hai effettuato l’ordine per rimborsi o p
 :::sources
 - [CJ Packet: portale di tracciamento ufficiale](https://www.cjpacket.com/) – Small-package Transportation, Low-cost Bulk Packages, Fast Express, supporto 24/7 e `logistics@cjpacket.com`
 - [CJ Dropshipping](https://cjdropshipping.com/) – piattaforma madre di evasione e-commerce
-- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – rilevamento `CJP[A-Z]{2,3}\d{10}YQ`, regola link `cjpacket.com/?trackingNumber=`, codici riepilogo `0`–`7`, passaggio partner locale e parsing firmatario, orologi con offset/locali e campi esclusi
+- [Universal Parcel Scraper: cj-packet](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cj-packet) – rilevamento `CJP` e `LWP` (`…YQ`), regola link `cjpacket.com/?trackingNumber=`, codici riepilogo `0`–`7`, passaggio partner locale e parsing firmatario, orologi con offset/locali e campi esclusi
 :::

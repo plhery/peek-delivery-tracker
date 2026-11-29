@@ -24322,6 +24322,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-spara-paket",
+      "title": "Poste Italiane spårning: nummer, statusar och hämtning",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-spara-paket",
@@ -24676,6 +24684,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-spor-pakke",
+      "title": "Poste Italiane sporing: numre, statusser og afhentning",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-spor-pakke",
@@ -24980,6 +24996,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Spor InPost: numre, statuser og henting i pakkeboks",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-sporing",
+      "title": "Poste Italiane sporing: numre, statuser og henting",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
     },
     {
       "id": "seur",
@@ -25294,6 +25318,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost seuranta: numerot, tilat ja automaattinouto",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-paketin-seuranta",
+      "title": "Poste Italiane seuranta: numerot, tilat ja nouto",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
     },
     {
       "id": "seur",
@@ -25618,6 +25650,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-sledovani-zasilek",
+      "title": "Poste Italiane sledování: čísla, stavy a vyzvednutí",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-sledovani-zasilek",
@@ -25874,6 +25914,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie zásielok InPost: čísla, stavy a vyzdvihnutie",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-sledovanie-zasielok",
+      "title": "Poste Italiane sledovanie: čísla, stavy a vyzdvihnutie",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
     },
     {
       "id": "seur",

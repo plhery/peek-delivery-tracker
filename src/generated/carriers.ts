@@ -24618,6 +24618,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "sk": [
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-sledovanie-zasielok",
+      "title": "Sledovanie BRT: čísla, stavy a nezastihnuté doručenie",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sledovanie-zasielok",
@@ -24795,6 +24803,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "hu": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-nyomkovetes",
+      "title": "BRT nyomkövetés: számok, állapotok és kézbesítés",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",
@@ -25029,6 +25045,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "ro": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-urmarire-colet",
+      "title": "Urmărire BRT: numere, statusuri și livrări ratate",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",
@@ -25562,6 +25586,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "el": [
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-parakolouthisi",
+      "title": "Παρακολούθηση BRT: αριθμοί, καταστάσεις και παράδοση",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-parakolouthisi",
@@ -25795,6 +25827,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "hr": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-pracenje-posiljke",
+      "title": "Praćenje BRT pošiljke: brojevi, statusi i dostava",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",

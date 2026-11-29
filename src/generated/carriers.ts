@@ -24674,6 +24674,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#8cbe1e"
     },
     {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-sledovanie-zasielok",
+      "title": "Sledovanie Vinted Go: stavy, boxy a podpora",
+      "name": "Vinted Go",
+      "color": "#004654"
+    },
+    {
       "id": "amazon-logistics",
       "catalog": "amazon-logistics",
       "slug": "amazon-logistics-sledovanie-zasielok",
@@ -24882,6 +24890,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Yanwen csomagkövetés: UL…YP szám és ki kézbesíti",
       "name": "Yanwen",
       "color": "#8cbe1e"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-nyomkovetes",
+      "title": "Vinted Go nyomkövetés: állapotok, automaták és segítség",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "allegro-one",
@@ -25124,6 +25140,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire colet Yanwen: format UL…YP și cine livrează",
       "name": "Yanwen",
       "color": "#8cbe1e"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-urmarire-colet",
+      "title": "Urmărire Vinted Go: statusuri, lockere și contact",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",
@@ -25416,6 +25440,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#8cbe1e"
     },
     {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-prosledyavane",
+      "title": "Проследяване на Vinted Go: статуси, автомати и поддръжка",
+      "name": "Vinted Go",
+      "color": "#004654"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-prosledyavane",
@@ -25632,6 +25664,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση Yanwen: μορφή UL…YP και ποιος παραδίδει",
       "name": "Yanwen",
       "color": "#8cbe1e"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-parakolouthisi",
+      "title": "Παρακολούθηση Vinted Go: καταστάσεις, θυρίδες, βοήθεια",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",

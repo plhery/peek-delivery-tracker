@@ -72,7 +72,7 @@ HuaHan zaraďuje skeny miestneho dopravcu pre doručovanie, výdajné miesto a d
 | `邮件已在【…】完成分拣，准备发出`, `邮件到达【…】`, `邮件离开【…】，正在发往【…】`, `邮件离开【…】，正在发往下一站` | Roztriedené, príchod alebo odchod z úradu China Post v Číne, uvedeného v 【】. | „In transit“ |
 | `送交出口海关` | Odovzdané vývoznej colnici v Číne. Nie je to colnica tvojej krajiny. | „At customs“ |
 | `出口海关/放行` | Vývozná colnica ju uvoľnila. | „In transit“ |
-| `已交承运商运输` | Odovzdané leteckej spoločnosti, ktorá ju letí do zahraničia. | „In transit“ |
+| `已交承运商运输` | Odovzdané leteckej spoločnosti, ktorá ju letecky prepraví do zahraničia. | „In transit“ |
 | `到达寄达地`, `到达寄达地处理中心`, `到达境外经转局` | Príchod do cieľovej krajiny, do spracovateľského centra jej pošty alebo na tranzitný úrad po ceste. | „In transit“ |
 | `境外进口海关留存待验(等待提交给边境机构/安全部门)` | Zadržané pre dovoznú colnicu tvojej krajiny; v zátvorke je uvedené, že čaká na predloženie pohraničným alebo bezpečnostným orgánom. | „At customs“ |
 | `境外进口互换局留存`, `送交境外进口海关` | Podržané na výmennom úrade cieľovej pošty, potom odovzdané dovoznej colnici. | „At customs“ |
@@ -120,7 +120,7 @@ Po `Has been given to local carrier` doručuje zásielku dopravca v cieľovej kr
 
 ## Kontaktné číslo a zákaznícky servis HuaHan
 
-Na svojom webe ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) uvádza HuaHan horúcu linku v **Číne**, `400-015-6080`, bez zverejnených prevádzkových hodín, a svoje sídlo v Šen-čene; neuvádza žiadny podporný e-mail pre príjemcov. Zásielku u HuaHan objednal predajca a naňho sa treba pýtať ohľadom objednávky, prípadne na trhovisko, ak predajca neodpovedá. Ohľadom samotného doručenia sa pýtaj miestneho dopravcu.
+Na svojom webe ([hh-exp.com/lxwm](https://www.hh-exp.com/lxwm)) uvádza HuaHan horúcu linku v **Číne**, `400-015-6080`, bez zverejnených prevádzkových hodín, a svoje sídlo v Šen-čene; neuvádza žiadny podporný e-mail pre príjemcov. Zásielku u HuaHan objednal predajca a jeho sa treba pýtať na objednávku, prípadne trhovisko, ak predajca neodpovedá. Ohľadom samotného doručenia sa pýtaj miestneho dopravcu.
 
 ## Sleduj zásielku HuaHan s Peek
 

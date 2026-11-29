@@ -52,7 +52,7 @@ Les envois transfrontaliers des États-Unis vers l’Amérique latine via SkyPos
 
 ## Service client SkyPostal et assistance destinataires
 
-Sur [SkyPostal Tracking & Support](https://www.skypostal.com/support/), SkyPostal traite les demandes des destinataires via deux formulaires en ligne plutôt que des e-mails directs, avec une réponse de l’équipe de ton pays promise **sous 24 heures** (en anglais, espagnol ou portugais) :
+Sur [SkyPostal Tracking & Support](https://www.skypostal.com/support/), SkyPostal traite les demandes des destinataires via deux formulaires en ligne plutôt que des e-mails directs, avec une réponse de l’équipe de ton pays promise **sous 24 heures** (tu peux écrire en anglais, espagnol ou portugais) :
 
 - **Formulaire d’aide à la livraison (*Request Help With a Delivery*) :** pour les colis en retard, non livrés, endommagés ou retournés (demande le numéro de suivi, le nom, l’e-mail et le pays de destination : Brésil, Colombie, Pérou, Équateur, Mexique, Costa Rica ou Autre).
 - **Formulaire de questions générales (*Questions or Something Else*) :** pour un changement d’adresse, la douane et les taxes, les retours ou toute autre question.

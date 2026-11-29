@@ -52,7 +52,7 @@ SkyPostal 为每个节点附带 3 位字母事件代码，涵盖电子预清关�
 
 ## SkyPostal 客服与在线支持表单
 
-在 [SkyPostal 追踪与支持](https://www.skypostal.com/support/) 页面中，SkyPostal 改为通过两份在线表单受理收件人咨询（不再公开各国直连邮箱），并承诺由对应国家团队在 **24 小时内**回复（支持英语、西班牙语或葡萄牙语）：
+在 [SkyPostal 追踪与支持](https://www.skypostal.com/support/) 页面中，SkyPostal 通过两份在线表单受理收件人咨询（而非直连邮箱），并承诺由对应国家团队在 **24 小时内**回复（支持英语、西班牙语或葡萄牙语）：
 
 - **派送问题表单（*Request Help With a Delivery*）：** 用于延误、未送达、破损或退件包裹（需填写单号、姓名、邮箱与目的国：巴西、哥伦比亚、秘鲁、厄瓜多尔、墨西哥、哥斯达黎加或其他）。
 - **其他咨询表单（*Questions or Something Else*）：** 用于修改收件地址、清关与税费、退货或一般问题。

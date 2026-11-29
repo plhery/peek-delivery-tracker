@@ -52,7 +52,7 @@ Internationale Sendungen aus den USA nach Lateinamerika über SkyPostal unterlie
 
 ## SkyPostal Kundenservice und Supportformulare
 
-Auf [SkyPostal Tracking & Support](https://www.skypostal.com/support/) bearbeitet SkyPostal Empfängeranfragen über zwei Online-Formulare statt direkter E-Mail-Adressen; laut SkyPostal antwortet das zuständige Länderteam **innerhalb von 24 Stunden** (auf Englisch, Spanisch oder Portugiesisch):
+Auf [SkyPostal Tracking & Support](https://www.skypostal.com/support/) bearbeitet SkyPostal Empfängeranfragen über zwei Online-Formulare statt direkter E-Mail-Adressen; laut SkyPostal antwortet das zuständige Länderteam **innerhalb von 24 Stunden** (du kannst auf Englisch, Spanisch oder Portugiesisch schreiben):
 
 - **Lieferhilfe-Formular (*Request Help With a Delivery*):** für verspätete, vermisste, beschädigte oder zurückgesandte Pakete (erfordert Sendungsnummer, Name, E-Mail-Adresse und Zielland – Brasilien, Kolumbien, Peru, Ecuador, Mexiko, Costa Rica oder Sonstige).
 - **Allgemeines Anfrageformular (*Questions or Something Else*):** für Adressänderungen, Zoll, Steuern und Abgaben, Rücksendungen oder allgemeine Fragen.

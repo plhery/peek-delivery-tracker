@@ -23624,6 +23624,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0e3a6b"
     },
     {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-spara-paket",
+      "title": "SXW Express spåra paket: SXW-nummer, skanningar och leverans",
+      "name": "SXW Express",
+      "color": "#003876"
+    },
+    {
       "id": "airmee",
       "catalog": "airmee",
       "slug": "airmee-sparning",
@@ -23768,6 +23776,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight sporing: GZXH…YQ-numre og statuser",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-spor-pakke",
+      "title": "SXW Express spor pakke: SXW-numre, scanninger og levering",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ],
   "nb": [
@@ -23898,6 +23914,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight-sporing: GZXH…YQ-nummer, statuser og hjelp",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-sporing",
+      "title": "SXW Express sporing: SXW-numre, skanninger og levering",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ],
   "fi": [
@@ -24020,6 +24044,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight seuranta: GZXH…YQ-numero ja tilat",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-paketin-seuranta",
+      "title": "SXW Express paketin seuranta: SXW-numerot ja skannaukset",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ],
   "cs": [
@@ -24378,6 +24410,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight csomagkövetés: GZXH…YQ szám és státuszok",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-csomagkovetes",
+      "title": "SXW Express csomagkövetés: SXW számok, szkennek, kézbesítés",
+      "name": "SXW Express",
+      "color": "#003876"
     },
     {
       "id": "xyl-ships",

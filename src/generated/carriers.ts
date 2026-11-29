@@ -24530,6 +24530,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#6aae66"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-spara-paket",
+      "title": "YTO Express spåra paket: YT-nummer, status och kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-spara-paket",
@@ -24892,6 +24900,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#6aae66"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-spor-pakke",
+      "title": "YTO Express spor pakke: YT-numre, statusser og kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-spor-pakke",
@@ -25212,6 +25228,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Straightship sporing: STRTD-numre, statuser og levering",
       "name": "Straightship",
       "color": "#6aae66"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-sporing",
+      "title": "YTO Express sporing: YT-numre, statuser og kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "pengyou",
@@ -25890,6 +25914,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#6aae66"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-sledovani-zasilek",
+      "title": "YTO Express sledování zásilek: YT čísla, stavy a kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-sledovani-zasilek",
@@ -26194,6 +26226,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Straightship: čísla STRTD, stavy a doručenie",
       "name": "Straightship",
       "color": "#6aae66"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-sledovanie-zasielok",
+      "title": "YTO Express sledovanie zásielok: YT čísla, stavy a kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "pengyou",
@@ -26508,6 +26548,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Straightship követés: STRTD számok, állapotok és kézbesítés",
       "name": "Straightship",
       "color": "#6aae66"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-csomagkovetes",
+      "title": "YTO Express csomagkövetés: YT számok, állapotok, kapcsolat",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "pengyou",

@@ -39,7 +39,7 @@ O Rastreaê mostra títulos curtos em português (`descricao`) junto com a situa
 | `Devolvida` / `Devolvida para remetente` | Devolvida ao remetente (loja). | "Devolvida ao remetente" |
 | `Em devolução` / `Não coletada` / `Extraviada` / `Cancelada` / `Bloqueada` | Ocorrência na entrega — processo de devolução, não coletada, extraviada, cancelada ou bloqueada. Fale com a loja. | "Precisa de atenção" |
 
-Situações genéricas sem indicação de movimento (`Pendente`, `Em Processamento`, `Expirada`) não sobrescrevem o histórico: o último registro de movimentação define a etapa.
+Situações finais, de retirada ou de ocorrência (`Entregue`, `Aguardando retirada`, `Devolvida`, `Devolvida para remetente`, `Em devolução`, `Não coletada`, `Extraviada`, `Cancelada`, `Bloqueada`) prevalecem mesmo quando nenhuma movimentação traz essa etapa; situações iniciais (`Nova`, `Aguardando postagem`, `Coletada`, `Enviada`) só definem a etapa quando nenhuma movimentação se encaixa em uma fase, e situações genéricas (`Pendente`, `Em Processamento`, `Expirada`) deixam a etapa para o histórico de movimentações.
 
 **Horários.** A API do Rastreaê envia data e hora com fuso horário explícito (horário do Brasil), que o Peek exibe corretamente no horário do seu aparelho.
 
@@ -49,11 +49,11 @@ Segundo as páginas [Home](https://www.mandae.com.br/), [A Mandaê](https://www.
 
 - **Hub multitransportadoras:** Fundada em 2014 e parte do grupo Nuvemshop desde 2021, a Mandaê realiza mais de **7 milhões de entregas por ano** (mais de 12.000 encomendas processadas por hora) com cobertura em mais de **5.500 cidades do Brasil** a partir de centros de cross-docking em **São Paulo e Minas Gerais**, usando algoritmos para selecionar a transportadora parceira com melhor prazo e custo para cada destino.
 - **Modalidades Nuvem Envio:** Para lojas Nuvemshop, a Mandaê oferece **Nuvem Envio Correios** (postagem nas agências dos [Correios](carrier:correios-br)), **Nuvem Envio Com Coleta** (coleta em São Paulo e Minas Gerais roteirizada entre transportadoras parceiras) e **Nuvem Envio Jadlog** (envio expresso ou econômico com a [Jadlog](carrier:jadlog)).
-- **Rastreamento Rastreaê:** Todos os envios ficam disponíveis em [rastreae.com.br](https://rastreae.com.br/), que exibe a previsão de chegada informada na compra e monitora atrasos.
+- **Rastreamento Rastreaê:** Todos os envios ficam disponíveis em [rastreae.com.br](https://rastreae.com.br/), que usa inteligência artificial para prever a chegada das remessas e avisar sobre possíveis atrasos.
 
 ## Encomenda Mandaê parada, atrasada ou não recebida
 
-- **Pedido cadastrado sem movimentações.** Se a encomenda aparece como `Nova` ou `Aguardando postagem`, a loja ainda não entregou o pacote à coleta da Mandaê ou ao ponto de postagem. Aguarde 1 a 2 dias úteis ou confirme com a loja.
+- **Pedido cadastrado sem movimentações.** Se a encomenda aparece como `Nova` ou `Aguardando postagem` sem movimentações, a Mandaê ainda não registrou coleta nem postagem pela loja. Volte a consultar depois ou confirme o envio com a loja.
 - **Dias sem atualização após `Encomenda encaminhada` ou `Encomenda em rota`.** Transferências rodoviárias entre estados costumam passar vários dias sem novo registro até a chegada à unidade de destino. Veja o guia sobre [rastreio que não atualiza](guide:tracking-not-updating) (em português de Portugal).
 - **Status `Entrega realizada` sem receber, extravio (`Extraviada`), devolução ou bloqueio.** Verifique antes com vizinhos, familiares ou na portaria do prédio e entre em contato diretamente com a **loja onde você comprou** — o atendimento da Mandaê é voltado às lojas contratantes. Veja [entregue mas não recebido](guide:delivered-not-received), [encomenda danificada](guide:damaged-parcel), [encomenda perdida](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender) (em português de Portugal).
 

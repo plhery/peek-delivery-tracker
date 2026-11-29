@@ -20,7 +20,7 @@ Naqel Express tracks shipments by an 8- or 9-digit waybill number, or a 13- or 1
 
 Spaces and dashes don't matter when you paste the number into Peek.
 
-**Where to find it.** Naqel sends your tracking number by SMS once it receives the shipment, and the merchant also includes it in your dispatch email or order page. If Naqel's tracker displays `Sorry Tracking information is not available`, check the digits or wait for the shipper to hand the parcel over. See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+**Where to find it.** Naqel sends your tracking number by SMS once it receives the shipment, and the merchant also includes it in your dispatch email or order page. If Naqel's tracker displays `Sorry Tracking information is not available`, Naqel has no record for that waybill yet — Naqel's FAQ notes this can mean it has not received the parcel from the shipper yet or the number is incorrect, so verify the digits with the shipper or check again later. See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## Naqel Express tracking statuses explained
 
@@ -57,7 +57,7 @@ According to Naqel Express's [About Us](https://www.naqelexpress.com/en/sa/About
 
 ## Naqel Express parcel delayed, damaged or missing
 
-- **No tracking data (`Sorry Tracking information is not available`).** Naqel has not yet scanned the physical parcel from the retailer, or the waybill number has a typo. Wait a day or confirm the number with the seller.
+- **No tracking data (`Sorry Tracking information is not available`).** Naqel has no record for that waybill yet. According to Naqel's FAQ, this can mean Naqel has not yet received the package from the shipper or the tracking number is incorrect — verify the number with the shipper or check again later, and contact Naqel customer support if it persists.
 - **Delayed shipment.** Contact Naqel customer support to investigate and confirm an updated delivery date. See [why tracking stops updating](guide:tracking-not-updating).
 - **Damaged or lost contents, or returns.** Naqel's FAQ directs recipients to contact the **retailer or shipper** first for damaged or lost items and to initiate returns (once the shipper submits a return, Naqel sends an SMS to confirm courier pickup location or select a drop-off branch). See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 - **Complaints:** You can lodge a complaint via Naqel's complaints page, chatbot, social media or call centre; Naqel's FAQ states complaints are resolved within a **maximum of 7 days**, with an SMS notice once closed.

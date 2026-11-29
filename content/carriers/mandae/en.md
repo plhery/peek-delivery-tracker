@@ -39,7 +39,7 @@ Rastreaê publishes short scan titles in Portuguese (`descricao`) together with 
 | `Devolvida` / `Devolvida para remetente` | Returned back to the sender. | "Returned to sender" |
 | `Em devolução` / `Não coletada` / `Extraviada` / `Cancelada` / `Bloqueada` | Exception state — returning in progress, not collected, lost, cancelled or blocked. Contact the online store. | "Needs attention" |
 
-General order states that don't specify movement (`Pendente`, `Em Processamento`, `Expirada`) let the latest scan decide the stage instead.
+Finished, pickup and exception order states (`Entregue`, `Aguardando retirada`, `Devolvida`, `Devolvida para remetente`, `Em devolução`, `Não coletada`, `Extraviada`, `Cancelada`, `Bloqueada`) take precedence even when no scan carries that stage; early states (`Nova`, `Aguardando postagem`, `Coletada`, `Enviada`) apply only when no scan maps to a stage, and generic states (`Pendente`, `Em Processamento`, `Expirada`) leave the stage to the scans.
 
 **Times.** Mandaê's Rastreaê API provides timestamps with explicit UTC offsets (Brazil time), which Peek converts cleanly to your device's clock.
 
@@ -49,11 +49,11 @@ According to Mandaê's [homepage](https://www.mandae.com.br/), [A Mandaê](https
 
 - **Multi-carrier e-commerce hub:** Founded in 2014 and acquired by Nuvemshop in 2021, Mandaê processes over **7 million deliveries a year** (12,000+ parcels per hour) across more than **5,500 Brazilian cities** from cross-docking centres in **São Paulo and Minas Gerais**, using routing algorithms to pick the partner carrier with the best delivery SLA and cost for each route.
 - **Nuvem Envio options:** For Nuvemshop stores, Mandaê powers **Nuvem Envio Correios** (post-office drop-off via [Correios](carrier:correios-br)), **Nuvem Envio Com Coleta** (pickup in São Paulo and Minas Gerais routed across partner carriers) and **Nuvem Envio Jadlog** (express or economy delivery via [Jadlog](carrier:jadlog)).
-- **Rastreaê AI tracking:** Mandaê tracks all shipments on [rastreae.com.br](https://rastreae.com.br/), which provides the store's promised arrival date and proactive delay monitoring.
+- **Rastreaê AI tracking:** Mandaê tracks all shipments on [rastreae.com.br](https://rastreae.com.br/), which uses AI to estimate arrival dates and notify about possible delays.
 
 ## Mandaê parcel delayed, stuck or missing
 
-- **Order listed with no scans yet.** If Mandaê knows the order (`Nova` / `Aguardando postagem`) without scans yet, the store has not handed the parcel over to Mandaê's collection driver or drop-off point. Wait 1–2 working days or ask the store.
+- **Order listed with no scans yet.** If Mandaê knows the order (`Nova` / `Aguardando postagem`) without scans yet, Mandaê has not recorded a collection or drop-off scan from the store yet. Check again later or confirm dispatch with the store.
 - **No updates after `Encomenda encaminhada` or `Encomenda em rota`.** Long inter-state road transfers in Brazil often leave several quiet days between regional hubs. See [why tracking stops updating](guide:tracking-not-updating).
 - **Marked `Entrega realizada`, lost (`Extraviada`), returned (`Devolvida para remetente`) or blocked.** Check with neighbours, building concierge (*portaria*) or relatives first, then contact the **online store** you purchased from — Mandaê's logistics contract and customer support portal are exclusively for merchant accounts. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 

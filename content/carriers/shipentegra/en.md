@@ -3,10 +3,10 @@ title: ShipEntegra tracking: 1SE numbers, statuses and contact
 description: Track a ShipEntegra parcel from Turkey with a 1SE number: status meanings, customs clearance, last-mile handoff to DHL, FedEx, UPS or USPS, and contact info.
 slug: shipentegra-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
-Track a ShipEntegra parcel from Turkey by pasting its `1SE` tracking number into the box above. ShipEntegra is a Turkish e-export software and logistics provider operating 12 operation and transfer centres in Turkey and the United States and shipping e-commerce orders to more than 220 countries for sellers on Amazon, Etsy, eBay, Shopify, Walmart, Temu and other marketplaces. You can check a shipment on [track.shipentegra.com](https://track.shipentegra.com/) or track it in Peek to follow both Turkish export handling and the automatic handoff to the destination courier.
+Track a ShipEntegra parcel from Turkey by pasting its `1SE` tracking number into the box above. ShipEntegra is a Turkish e-export software and logistics provider operating 12 operation and transfer centres in Turkey and the United States and shipping e-commerce orders to more than 220 countries for sellers on Amazon, Etsy, eBay, Shopify, Walmart, Temu and other marketplaces. You can check a shipment on [track.shipentegra.com](https://track.shipentegra.com/) or track it in Peek to follow Turkish export handling and, when ShipEntegra hands the parcel to a partner Peek recognises, follow the destination courier too.
 
 ## ShipEntegra tracking number: what it looks like
 
@@ -44,22 +44,22 @@ ShipEntegra's tracker returns English scan descriptions covering acceptance in T
 | `Delivery was attempted, but was unsuccessful.` | A delivery attempt failed; wait for a reattempt or local pickup instructions. | "Delivery attempted" |
 | `Package has been delivered.` | Delivered to the recipient or designated address. | "Delivered" |
 
-When ShipEntegra's record carries a top-level summary status — `DELIVERED`, `SHIPMENT EXCEPTION` or `RETURNED` — Peek uses it to set "Delivered", "Needs attention" or "Returned to sender" even if an individual scan wording varies.
+When ShipEntegra's record carries a top-level summary status of `DELIVERED`, `SHIPMENT EXCEPTION` or `RETURNED`, Peek uses it to set "Delivered", "Needs attention" or "Returned to sender" even if an individual scan wording varies; its other summary statuses (`PENDING`, `PICKED UP`, `IN TRANSIT`, `UNDELIVERED`) fill in only when Peek can place no scan in a stage.
 
 **Times.** ShipEntegra records scans on the local wall clock of the scanning facility rather than with a UTC offset.
 
 ## Network, last-mile handoff and customs
 
-According to ShipEntegra's [English homepage](https://www.shipentegra.com/en), [About Us](https://www.shipentegra.com/en/about-us), [e-commerce logistics](https://www.shipentegra.com/en/e-commerce-logistics) and [IOSS](https://www.shipentegra.com/en/ioss) pages:
+According to ShipEntegra's [English homepage](https://www.shipentegra.com/en), [About Us](https://www.shipentegra.com/en/about-us), [e-commerce logistics](https://www.shipentegra.com/en/ecommerce-logistics) and [IOSS](https://www.shipentegra.com/en/ioss-service) pages:
 
 - **12 transfer and operation centres:** ShipEntegra operates centres in Turkey (Istanbul Europe HQ in Esenler, Istanbul Anatolia, Ankara, Izmir, Bursa, Antalya, two locations in Kayseri, Konya, Denizli and Eskişehir) plus a US warehouse in Northvale, New Jersey, alongside global offices in Florida, California, Texas, London, Warsaw and Sofia.
-- **Last-mile delivery partners:** Depending on the destination and service chosen by the seller, ShipEntegra hands parcels over to international and local carriers. Peek automatically reads ShipEntegra's handoff details and follows the destination leg when the partner is [DHL Express](carrier:dhl-express), [DHL eCommerce](carrier:dhl-ecommerce), [FedEx](carrier:fedex), [TNT](carrier:tnt), [UPS](carrier:ups) or [USPS](carrier:usps) (stripping USPS's leading routing-barcode ZIP prefix automatically).
+- **Last-mile delivery partners:** Depending on the destination and service chosen by the seller, ShipEntegra hands parcels over to international and local carriers. Peek reads ShipEntegra's handoff details and follows the destination leg when ShipEntegra names [DHL Express](carrier:dhl-express), [DHL eCommerce](carrier:dhl-ecommerce), [FedEx](carrier:fedex), [TNT](carrier:tnt), [UPS](carrier:ups) or [USPS](carrier:usps) under a tracking number that matches that carrier's rules (stripping USPS's leading routing-barcode ZIP prefix automatically).
 - **Customs and EU IOSS:** ShipEntegra offers an Import One-Stop Shop (IOSS) intermediary service so Turkish sellers shipping EU orders valued up to €150 can collect VAT at checkout. Whether duties, VAT or handling fees are prepaid or collected on delivery depends on the seller's shipping terms — see [parcels held at customs](guide:customs) for current import rules, including EU handling charges.
 - **Volumetric weight:** ShipEntegra calculates dimensional weight as `Length × Width × Height / 5000` (cm).
 
 ## ShipEntegra parcel stuck, delayed or missing
 
-- **Not found (`NOTFOUND`).** If ShipEntegra does not recognise the `1SE` number yet, wait 1–2 working days for the seller to hand the parcel over, and double-check that there are exactly nine digits after `1SE`.
+- **Not found (`NOTFOUND`).** ShipEntegra has no order data for this `1SE` number yet: check that there are exactly nine digits after `1SE` and ask the seller to confirm the number.
 - **Stuck on `ShipEntegra Currently Awaiting Shipment and Tracking Will Be Updated When Received`.** Only the label has been created; ask the seller when the parcel will reach ShipEntegra's distribution centre.
 - **No updates after `Flight departed` or during customs.** International air transit and import customs clearance often produce several quiet days before the destination partner scans the parcel. See [why tracking stops updating](guide:tracking-not-updating).
 - **Marked delivered, damaged or returned.** Check whether a last-mile partner (such as UPS, FedEx, DHL or USPS) took over delivery and verify any safe place or signer details. For online marketplace orders (Etsy, Amazon, eBay, Shopify), contact the seller to open a claim or refund. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
@@ -82,7 +82,7 @@ If you bought from a Turkish store or Etsy/Amazon seller, contact the seller fir
 - **A ShipEntegra tracking link:** Pasting a `track.shipentegra.com/?trackno=…` link selects ShipEntegra straight away.
 - **A bare 9-digit number:** Because nine digits alone match other carriers, paste it with the `1SE` prefix, or tap "Change" (or "Change carrier") and choose ShipEntegra manually.
 
-Peek reads ShipEntegra's tracking API directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"), up to 100 scan events in English, signer name on delivery when provided, and automatic last-mile handoff ("Delivery with …" or "Announced to …, not received yet") when ShipEntegra passes the parcel to DHL Express, DHL eCommerce, FedEx, TNT, UPS or USPS. Peek strips any embedded phone numbers from scan text and shows no expected delivery date because ShipEntegra's tracker provides none. Tap "Open the ShipEntegra website" to view the shipment on `track.shipentegra.com`, or "Get help from ShipEntegra" to open ShipEntegra's contact page.
+Peek reads ShipEntegra's tracking API directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"), up to 100 scan events in English, the destination country and last-mile handoff ("Delivery with …" or "Announced to …, not received yet") when ShipEntegra passes the parcel to DHL Express, DHL eCommerce, FedEx, TNT, UPS or USPS under a tracking number that matches that carrier's rules. Peek strips any embedded phone numbers from scan text and shows no expected delivery date because ShipEntegra's tracker provides none. Tap "Open the ShipEntegra website" to view the shipment on `track.shipentegra.com`, or "Get help from ShipEntegra" to open ShipEntegra's contact page.
 
 While ShipEntegra has no scans for your number yet, Peek shows "Waiting for ShipEntegra" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking ShipEntegra." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking ShipEntegra."
 
@@ -100,7 +100,7 @@ ShipEntegra is a Turkish e-export logistics and software company operating 12 tr
 
 ### Who delivers a ShipEntegra parcel in my country?
 
-ShipEntegra exports parcels from Turkey and hands them off to international and postal partners — including DHL Express, DHL eCommerce, FedEx, TNT, UPS and USPS. Peek follows both the `1SE` number and the linked partner number automatically once ShipEntegra publishes the handoff.
+ShipEntegra exports parcels from Turkey and hands them off to international and postal partners — including DHL Express, DHL eCommerce, FedEx, TNT, UPS and USPS. Peek follows the linked partner number automatically when ShipEntegra names one of those six carriers with a tracking number that fits its rules.
 
 ### Why is my ShipEntegra parcel showing `TR custom not cleared`?
 
@@ -112,9 +112,9 @@ Call `0 850 550 5859` (`+90 850 550 58 59` from abroad, Mon–Fri 09:00–18:00;
 
 :::sources
 - [ShipEntegra: Home (EN)](https://www.shipentegra.com/en) – Turkish e-export platform, marketplace integrations (Amazon, Etsy, eBay, Shopify, Walmart, Temu), shipping to 220+ countries, 12 centres
-- [ShipEntegra: About Us](https://www.shipentegra.com/en/about-us) – 12 transfer and operation centres in Turkey and the US, global office locations
-- [ShipEntegra: E-Commerce Logistics](https://www.shipentegra.com/en/e-commerce-logistics) – volumetric weight formula (`L × W × H / 5000`), export services
-- [ShipEntegra: IOSS](https://www.shipentegra.com/en/ioss) – EU IOSS VAT intermediary service for orders up to €150
-- [ShipEntegra: Contact (EN / TR)](https://www.shipentegra.com/en/contact) – phone `0 850 550 5859` (`+90 850 550 58 59`), working hours, Istanbul HQ and Northvale NJ warehouse addresses, online contact form
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^1SE\d{9}$` detection rule, `track.shipentegra.com/?trackno=` link rule, English scan wordings, summary statuses (`DELIVERED`, `SHIPMENT EXCEPTION`, `RETURNED`, `NOTFOUND`), 6-carrier handoff (`dhl-express`, `dhl-ecommerce`, `fedex`, `tnt`, `ups`, `usps`), USPS barcode prefix stripping, phone redaction and local wall clocks
+- [ShipEntegra: About Us](https://www.shipentegra.com/en/about-us) – marketplace integrations, global express partners (UPS, FedEx, TNT, DHL), global office locations
+- [ShipEntegra: E-Commerce Logistics](https://www.shipentegra.com/en/ecommerce-logistics) – volumetric weight formula (`L × W × H / 5000`), export services
+- [ShipEntegra: IOSS](https://www.shipentegra.com/en/ioss-service) – EU IOSS VAT intermediary service for orders up to €150
+- [ShipEntegra: Contact (EN / TR)](https://www.shipentegra.com/en/contact) – phone `0 850 550 5859` (`+90 850 550 58 59`), working hours, 12 centres (11 in Turkey + Northvale NJ warehouse), online contact form
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^1SE\d{9}$` detection rule, `track.shipentegra.com/?trackno=` link rule, English scan wordings, summary statuses (`DELIVERED`, `SHIPMENT EXCEPTION`, `RETURNED`, `NOTFOUND`, plus fallback summaries), 6-carrier handoff (`dhl-express`, `dhl-ecommerce`, `fedex`, `tnt`, `ups`, `usps`), USPS barcode prefix stripping, phone redaction and local wall clocks
 :::

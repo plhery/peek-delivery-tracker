@@ -23414,6 +23414,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ee4d2d"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-pakket-volgen",
+      "title": "Pengyou pakket volgen: PY-nummers, scans en contact",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "cttyex",
       "catalog": "cttyex",
       "slug": "cttyex-tracking",
@@ -24220,6 +24228,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#56b529"
     },
     {
+      "id": "slovenska-posta",
+      "catalog": "slovenska-posta",
+      "slug": "slovenska-posta-sporing",
+      "title": "Slovenská pošta sporing: numre, statuser og henting",
+      "name": "Slovenská pošta",
+      "color": "#f9bb00"
+    },
+    {
       "id": "latvijas-pasts",
       "catalog": "latvijas-pasts",
       "slug": "latvijas-pasts-sporing",
@@ -24484,6 +24500,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Postin seuranta: lähetystunnus, tilat ja pakettiautomaatit",
       "name": "Posti",
       "color": "#ff8000"
+    },
+    {
+      "id": "speedy",
+      "catalog": "speedy",
+      "slug": "speedy-paketin-seuranta",
+      "title": "Speedy paketin seuranta: rahtikirjanumero ja automaatit",
+      "name": "Speedy",
+      "color": "#dc0032"
     },
     {
       "id": "slovenska-posta",
@@ -24986,6 +25010,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d57"
     },
     {
+      "id": "express-one",
+      "catalog": "express-one",
+      "slug": "express-one-sledovanie-zasielky",
+      "title": "Sledovanie Express One: stavy, výdajné miesta a kontakty",
+      "name": "Express One",
+      "color": "#ec6500"
+    },
+    {
       "id": "slovak-parcel-service",
       "catalog": "slovak-parcel-service",
       "slug": "sps-sledovanie-zasielky",
@@ -25484,6 +25516,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire colet Packeta: numărul Z, statusuri și Z-BOX",
       "name": "Packeta",
       "color": "#ba1b02"
+    },
+    {
+      "id": "dpd-fr",
+      "catalog": "dpd-fr",
+      "slug": "dpd-fr-urmarire-colet",
+      "title": "Urmărire DPD France: numere, statusuri și puncte Pickup",
+      "name": "DPD France",
+      "color": "#dc0032"
     },
     {
       "id": "yanwen",
@@ -26394,6 +26434,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost praćenje: brojevi, statusi i preuzimanje u paketomatu",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-pracenje-posiljke",
+      "title": "SEUR praćenje pošiljke: brojevi, statusi i Pickup lokacije",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "yanwen",

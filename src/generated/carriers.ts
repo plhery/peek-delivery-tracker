@@ -23648,6 +23648,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-spara-paket",
+      "title": "JCEX spåra paket: JCZ-nummer, status och vem som levererar",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-spara-paket",
@@ -24204,6 +24212,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-sporing",
+      "title": "JCEX sporing: JCZ-numre, statuser og hvem som leverer",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sporing",
@@ -24436,6 +24452,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Juxi Express seuranta: JXC-numerot, toimitus ja apu",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-paketin-seuranta",
+      "title": "JCEX paketin seuranta: JCZ-numerot, tilat ja toimittaja",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "dhlink",
@@ -24696,6 +24720,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-sledovani-zasilek",
+      "title": "JCEX sledování zásilek: čísla JCZ, stavy a kdo doručuje",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sledovani-zasilek",
@@ -24912,6 +24944,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Juxi Express: čísla JXC, doručenie a pomoc",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-sledovanie-zasielok",
+      "title": "JCEX sledovanie zásielok: čísla JCZ, stavy a kto doručuje",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "china-post",
@@ -25154,6 +25194,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Juxi Express csomagkövetés: JXC számok, kézbesítés, súgó",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-csomagkovetes",
+      "title": "JCEX csomagkövetés: JCZ számok, állapotok és ki kézbesít",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "dhlink",
@@ -25484,6 +25532,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire Juxi Express: numere JXC, livrare și ajutor",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-urmarire-colet",
+      "title": "JCEX urmărire colet: numere JCZ, statusuri și cine livrează",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "china-post",

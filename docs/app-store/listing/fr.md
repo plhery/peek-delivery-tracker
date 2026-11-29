@@ -73,6 +73,7 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
+• Ouvrir un colis ne ferme plus l’app : la version 1.1.20 plantait sur iPhone et iPad dès que tu en ouvrais un.
 • Ajouter des colis par e-mail : quand l’e-mail d’une boutique indique ce que contient ton colis, Peek l’ajoute désormais en haut de la note du colis : les articles, le numéro de commande, un code de retrait ou le délai pour le retourner. Garde-le dans ta note ou retire-le ; un bouton dans les Réglages désactive cette fonction.
 • Quand tu te connectes, un colis ajouté avant la connexion et dont le lien de suivi avait expiré n’est plus perdu : il reste sur ton téléphone avec sa note et ses fichiers jusqu’à ce que tu le supprimes.
 • Tant que le transporteur n’a que l’étiquette, les listes et les widgets affichent désormais « selon Planzer : aujourd’hui » au lieu de « prévu aujourd’hui », car un jour annoncé si tôt change souvent.

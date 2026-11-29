@@ -71,6 +71,7 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
+• Aprire un pacco non chiude più l’app: la versione 1.1.20 andava in crash su iPhone e iPad appena ne aprivi uno.
 • Aggiungi pacchi via e-mail: quando l’e-mail di un negozio elenca cosa c’è nel tuo pacco, ora Peek lo mette in cima alla nota del pacco: gli articoli, il numero d’ordine, un codice di ritiro o i giorni che hai per restituirlo. Tienilo nella tua nota o rimuovilo; un interruttore in Impostazioni disattiva questa funzione.
 • Quando accedi, un pacco aggiunto prima dell’accesso e il cui link di tracciamento era scaduto non va più perso: resta sul tuo telefono con la sua nota e i suoi file finché non lo elimini.
 • Finché il corriere ha solo l’etichetta, elenchi e widget ora mostrano «Planzer dice oggi» invece di «previsto per oggi», perché un giorno indicato così presto cambia spesso.

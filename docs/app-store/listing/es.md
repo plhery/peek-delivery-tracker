@@ -71,6 +71,7 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
+• Abrir un paquete ya no cierra la app: la versión 1.1.20 fallaba en iPhone y iPad en cuanto abrías uno.
 • Añadir paquetes por correo: cuando el correo de una tienda enumera lo que hay en tu paquete, Peek ahora lo pone al principio de la nota del paquete: los artículos, el número de pedido, un código de recogida o los días que tienes para devolverlo. Guárdalo en tu nota o quítalo; un interruptor en Ajustes desactiva esta función.
 • Iniciar sesión ya no te hace perder un paquete que añadiste antes y cuyo enlace de seguimiento había caducado: se queda en tu teléfono con su nota y sus archivos hasta que lo elimines.
 • Mientras el transportista solo tiene la etiqueta, las listas y los widgets ahora muestran «según Planzer: hoy» en lugar de «previsto para hoy», porque un día indicado tan pronto suele cambiar.

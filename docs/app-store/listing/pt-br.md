@@ -71,6 +71,7 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
+• Ao abrir uma encomenda, o app não fecha mais: na versão 1.1.20, ele fechava sozinho no iPhone e no iPad assim que você abria uma.
 • Adicionar encomendas por e-mail: quando o e-mail de uma loja lista o que vem na sua encomenda, o Peek agora coloca isso no topo da anotação da encomenda: os itens, o número do pedido, um código de retirada ou os dias que você tem para devolvê-la. Mantenha na sua anotação ou remova; um botão nas Configurações desativa esse recurso.
 • Ao entrar na conta, você não perde mais uma encomenda que adicionou antes e cujo link de rastreamento tinha expirado: ela fica no seu celular, com a anotação e os arquivos, até você excluí-la.
 • Enquanto a transportadora só tem a etiqueta, as listas e os widgets agora mostram “Planzer diz hoje” em vez de “previsto para hoje”, porque um dia informado tão cedo costuma mudar.

@@ -71,6 +71,7 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
+• Ao abrires uma encomenda, a app já não fecha: a versão 1.1.20 ia abaixo no iPhone e no iPad assim que abrias uma.
 • Adicionar encomendas por e-mail: quando o e-mail de uma loja indica o que vem na tua encomenda, o Peek põe-no agora no topo da nota da encomenda: os artigos, o número da encomenda, um código de levantamento ou os dias que tens para a devolver. Guarda-o na tua nota ou remove-o; um botão nas Definições desativa esta função.
 • Ao iniciares sessão, já não perdes uma encomenda que adicionaste antes e cuja ligação de seguimento tinha expirado: fica no teu telemóvel com a nota e os ficheiros até a eliminares.
 • Enquanto a transportadora só tiver a etiqueta, as listas e os widgets mostram agora «Planzer diz hoje» em vez de «previsto para hoje», porque um dia indicado tão cedo muda muitas vezes.

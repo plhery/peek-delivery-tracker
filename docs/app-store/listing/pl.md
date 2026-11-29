@@ -71,6 +71,7 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
+• Otwarcie przesyłki nie zamyka już aplikacji: wersja 1.1.20 przestawała działać na urządzeniach iPhone i iPad zaraz po otwarciu dowolnej przesyłki.
 • Dodawaj przesyłki e-mailem: gdy e-mail ze sklepu wymienia, co jest w twojej przesyłce, Peek umieszcza to teraz na górze notatki przesyłki: produkty, numer zamówienia, kod odbioru albo to, ile dni masz na zwrot. Zachowaj to w swojej notatce lub usuń; przełącznik w Ustawieniach wyłącza tę funkcję.
 • Po zalogowaniu nie tracisz już przesyłki dodanej przed zalogowaniem, której link śledzenia wygasł: zostaje w twoim telefonie z notatką i plikami, dopóki jej nie usuniesz.
 • Dopóki przewoźnik ma tylko etykietę, listy i widżety pokazują teraz „według przewoźnika Planzer: dziś” zamiast „planowana na dziś”, bo dzień podany tak wcześnie często się zmienia.

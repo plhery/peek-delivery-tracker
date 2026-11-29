@@ -73,6 +73,7 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
+• Opening a parcel no longer closes the app: version 1.1.20 crashed on iPhone and iPad as soon as you opened one.
 • Add parcels by email: when a shop’s email lists what’s in your parcel, Peek now puts it at the top of the parcel’s note: the items, the order number, a pickup code or the days you have to return it. Keep it in your note or remove it; a switch in Settings turns it off.
 • Signing in no longer loses a parcel you added before signing in whose tracking link had expired: it stays on your phone with its note and files until you delete it.
 • While the carrier has only the label, lists and widgets now say “Planzer says today” rather than “expected today”, as a day given that early often moves.

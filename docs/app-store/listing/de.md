@@ -71,6 +71,7 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
+• Wenn du ein Paket öffnest, schließt sich die App nicht mehr: Version 1.1.20 stürzte auf iPhone und iPad beim Öffnen eines Pakets sofort ab.
 • Pakete per E-Mail hinzufügen: Wenn die E-Mail eines Shops auflistet, was in deinem Paket ist, schreibt Peek das jetzt oben in die Notiz des Pakets: die Artikel, die Bestellnummer, einen Abholcode oder die Rückgabefrist. Übernimm es in deine Notiz oder entferne es; mit einem Schalter in den Einstellungen schaltest du das ab.
 • Wenn du dich anmeldest, geht ein Paket, das du vorher hinzugefügt hast und dessen Tracking-Link abgelaufen war, nicht mehr verloren: Es bleibt mit seiner Notiz und seinen Dateien auf deinem Handy, bis du es löschst.
 • Solange der Paketdienst nur das Etikett hat, zeigen Listen und Widgets jetzt „laut Planzer: heute“ statt „heute erwartet“, denn ein so früh genannter Tag verschiebt sich oft.

@@ -23696,6 +23696,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00a2e9"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-spara-paket",
+      "title": "Spåra WanbExpress: WNB…YQ-nummer, statusar och leverans",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-spara-paket",
@@ -23978,6 +23986,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fe9b00"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-spor-pakke",
+      "title": "Spor WanbExpress: WNB…YQ-numre, statusser og levering",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "cne",
       "catalog": "cne",
       "slug": "cne-express-sporing",
@@ -24212,6 +24228,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#023053"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-sporing",
+      "title": "WanbExpress sporing: WNB…YQ-numre, statuser og levering",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-tracking",
@@ -24412,6 +24436,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT-seuranta: JRT…MM-numerot, lentoskannaukset ja DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-paketin-seuranta",
+      "title": "WanbExpress-seuranta: WNB…YQ-koodit, tilat ja toimitus",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "gzyl",
@@ -27340,6 +27372,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження JS Express: номери JSE…YQ, статуси, доставка",
       "name": "JS Express",
       "color": "#fe9b00"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-vidstezhennia",
+      "title": "Відстеження WanbExpress: номери WNB…YQ, статуси й доставка",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "gzyl",

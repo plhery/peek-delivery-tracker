@@ -3,7 +3,7 @@ title: DPD Belgium 比利时物流查询：状态、派送与联系
 description: 查询比利时 DPD Belgium 包裹：14 位运单号格式、各项英文状态含义、派送时间、Pickup 自提网点、清关、丢件处理与客服电话。
 slug: dpd-belgium-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 DPD Belgium 即 DPD (Belgium) N.V.，是负责比利时境内包裹派送的 DPD 分公司。使用 14 位包裹单号即可在 dpd.com/be 的 Track & Trace 页面、myDPD 应用或上方输入框中查询包裹。
@@ -78,9 +78,7 @@ DPD 每个阶段只向 Peek 提供一次及其最新日期，不带地点：阶�
 
 **退回寄件人。** `Return to sender` 表示包裹正在退回，请联系商家补发或退款。参见[退回寄件人](guide:returned-to-sender)（英文）。
 
-**清关。** 所有从欧盟以外进入比利时的包裹都会接受海关检查。DPD 仅在清关放行且缴清应缴增值税和关税后才会派送。自 2026 年 7 月 1 日起，从欧盟以外网购、价值不超过 150 欧元的订单，按商品种类每类征收 3 欧元欧盟关税；自 2026 年 11 月 1 日起，无论订单金额多少，按商品种类每类还需缴纳 2 欧元欧盟处理费。DPD Belgium 的进口说明页未提及这两项费用。
-
-对于不超过 150 欧元的订单，商家可在结账时通过欧盟进口一站式申报系统（IOSS）代收增值税；若未代收，DPD 会在派送前向你代收增值税。来自英国（不含北爱尔兰）的货物会经由 DPD 荷兰分拣中心转运。如已付货款未含税费，DPD 会通过邮件和短信向你发送付款通知。详见[包裹卡在海关怎么办](guide:customs)（英文）。
+**清关。** 自 2026 年 7 月 1 日起，从欧盟以外网购、价值不超过 150 欧元的订单，按商品种类每类征收 3 欧元欧盟关税；自 2026 年 11 月 1 日起，无论订单金额多少，按商品种类每类还需缴纳 2 欧元欧盟处理费。详见[包裹卡在海关怎么办](guide:customs)（英文）。
 
 ## DPD Belgium 客服与联系方式
 
@@ -138,7 +136,6 @@ DPD 周一至周六 8:30 至 18:00 派送。周六是否送货上门取决于寄
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – 先联系寄件人、电话、工单表单
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V.、电话时段、聊天机器人
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – 丢失或破损包裹、电话时段
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – 海关查验、IOSS、代收增值税、英国包裹付款通知
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – DPD (Belgium) NV 网站使用条款
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 150 欧元以内每类商品 3 欧元关税、自 2026 年 11 月 1 日起 2 欧元欧盟处理费
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 不分订单金额每类商品 2 欧元

@@ -3,7 +3,7 @@ title: Seguimento DPD Belgium: estados, entrega e contacto
 description: Segue uma encomenda da DPD na Bélgica: número de 14 dígitos, estados DPD, dias de entrega, lojas Pickup, alfândega e telefone.
 slug: seguimento-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 A DPD Belgium é a DPD (Belgium) N.V., a empresa da DPD que entrega encomendas na Bélgica. Segue uma encomenda com o número de 14 dígitos no Track & Trace em dpd.com/be, na app myDPD ou na caixa acima.
@@ -78,9 +78,7 @@ O remetente é cliente da DPD e pode abrir um processo junto da DPD, pelo que a 
 
 **Devolvida.** `Return to sender` significa que está a voltar atrás. Pede à loja novo envio ou reembolso. Vê [devolvida ao remetente](guide:returned-to-sender).
 
-**Alfândega.** A alfândega verifica todas as encomendas que entram na Bélgica vindas de fora da UE. A DPD só entrega após desalfandegamento e pagamento do IVA e direitos devidos. Compras online de fora da UE pagam um direito aduaneiro da UE de 3 € por tipo de produto em encomendas até 150 € desde 1 de julho de 2026 e uma taxa de tratamento da União de 2 € por tipo de produto, qualquer que seja o valor, desde 1 de novembro de 2026. A página de importação da DPD Belgium não refere estas duas taxas.
-
-Em encomendas até 150 €, a loja pode cobrar o IVA no momento da compra via IOSS; caso contrário, a DPD cobra-te o IVA antes da entrega. Bens vindos do Reino Unido (excluindo Irlanda do Norte) passam pelo hub da DPD nos Países Baixos. Se o preço não incluía direitos e impostos, a DPD envia um pedido de pagamento por e-mail e SMS. Vê [encomendas retidas na alfândega](guide:customs).
+**Alfândega.** Compras online de fora da UE pagam um direito aduaneiro da UE de 3 € por tipo de produto em encomendas até 150 € desde 1 de julho de 2026 e uma taxa de tratamento da União de 2 € por tipo de produto, qualquer que seja o valor, desde 1 de novembro de 2026. Vê [encomendas retidas na alfândega](guide:customs).
 
 ## Contacto e apoio ao cliente da DPD Belgium
 
@@ -138,7 +136,6 @@ Numa morada particular, o motorista pode deixá-la com um vizinho. Se nenhum viz
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – remetente primeiro, telefone, formulário
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horários telefónicos, chatbot
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – encomendas perdidas ou danificadas, horários telefónicos
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – controlos aduaneiros, IOSS, cobrança de IVA, pedidos de pagamento Reino Unido
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – termos de uso do site DPD (Belgium) NV
 - [Comissão Europeia: reforma aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – direitos de 3 € por tipo de produto até 150 € desde 1 de julho de 2026, taxa de 2 € desde 1 de novembro de 2026
 - [Comissão Europeia: guia sobre os direitos de 3 € e a taxa de tratamento da União (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € por tipo de produto qualquer que seja o valor

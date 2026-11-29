@@ -3,7 +3,7 @@ title: Tracking DPD Belgium: stati, consegna e contatti
 description: Traccia un pacco DPD in Belgio: numero a 14 cifre, stati DPD, giorni di consegna, Pickup Parcelshop, dogana e numero telefonico.
 slug: tracking-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Belgium è DPD (Belgium) N.V., la società DPD che consegna i pacchi in Belgio. Traccia una spedizione con il numero pacco a 14 cifre su Track & Trace di dpd.com/be, nell'app myDPD oppure nel box qui sopra.
@@ -78,9 +78,7 @@ Il cliente di DPD è il mittente, che può aprire una pratica con DPD: per quest
 
 **Restituito.** `Return to sender` indica che sta tornando indietro. Chiedi al negozio una nuova spedizione o un rimborso. Vedi [restituito al mittente](guide:returned-to-sender).
 
-**Dogana.** La dogana controlla ogni pacco che entra in Belgio da fuori UE. DPD consegna solo dopo lo sdoganamento e il pagamento di IVA e dazi dovuti. Gli acquisti online da fuori UE prevedono dal 1° luglio 2026 un dazio UE di 3 € per tipo di prodotto sugli ordini fino a 150 € e dal 1° novembre 2026 una tariffa di gestione dell'Unione di 2 € per tipo di prodotto di qualunque valore. La pagina import di DPD Belgium non menziona questi due oneri.
-
-Sugli ordini fino a 150 € il negozio può incassare l'IVA all'acquisto tramite IOSS; altrimenti DPD riscuote l'IVA prima della consegna. Le merci dal Regno Unito (esclusa l'Irlanda del Nord) transitano dall'hub DPD nei Paesi Bassi. Se il prezzo non includeva dazi e imposte, DPD invia una richiesta di pagamento via e-mail e SMS. Vedi [pacchi fermi in dogana](guide:customs).
+**Dogana.** Gli acquisti online da fuori UE prevedono dal 1° luglio 2026 un dazio UE di 3 € per tipo di prodotto sugli ordini fino a 150 € e dal 1° novembre 2026 una tariffa di gestione dell'Unione di 2 € per tipo di prodotto di qualunque valore. Vedi [pacchi fermi in dogana](guide:customs).
 
 ## Contatti e assistenza clienti DPD Belgium
 
@@ -138,7 +136,6 @@ A un indirizzo privato l'autista può consegnare a un vicino. Se nessun vicino �
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – prima il mittente, telefono, modulo
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., orari telefonici, chatbot
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – pacchi smarriti o danneggiati, orari telefonici
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – dogana, IOSS, riscossione IVA, pagamenti dal Regno Unito
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – note legali del sito DPD (Belgium) NV
 - [Commissione europea: riforma doganale UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – dazio di 3 € per tipo di prodotto fino a 150 € dal 1° luglio 2026, tariffa di 2 € dal 1° novembre 2026
 - [Commissione europea: guida al dazio di 3 € e alla tariffa di gestione dell'Unione (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € per tipo di prodotto di qualunque valore

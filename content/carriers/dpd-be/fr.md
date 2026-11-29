@@ -3,7 +3,7 @@ title: Suivi DPD Belgium : statuts, livraison et contact
 description: Suivre un colis DPD en Belgique : numéro à 14 chiffres, statuts DPD, jours de livraison, points Pickup, colis manquant et contact.
 slug: suivi-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Belgium est DPD (Belgium) N.V., la filiale DPD qui livre les colis en Belgique. Suis un colis avec le numéro de colis à 14 chiffres : sur le Track & Trace de DPD sur dpd.com/be, dans l'application myDPD ou dans le champ ci-dessus.
@@ -78,9 +78,7 @@ L'expéditeur est le client de DPD et peut ouvrir un dossier auprès de DPD : DP
 
 **Retourné.** `Return to sender` signifie que le colis repart. Demande au magasin de le renvoyer ou de te rembourser. Voir [retour à l'expéditeur](guide:returned-to-sender).
 
-**Douane.** La douane contrôle tout colis entrant en Belgique depuis l'extérieur de l'UE. DPD ne le livre qu'une fois dédouané et les droits et TVA payés. Les achats en ligne venant de hors UE sont soumis à un droit de douane européen de 3 € par type de produit sur les commandes jusqu'à 150 € depuis le 1er juillet 2026, et à des frais de dossier de l'Union de 2 € par type de produit, quelle que soit la valeur, depuis le 1er novembre 2026. La page d'importation de DPD Belgium ne nomme pas ces deux frais.
-
-Pour les commandes jusqu'à 150 €, le magasin peut percevoir la TVA lors de l'achat via le guichet IOSS de l'UE ; sinon DPD collecte la TVA auprès de toi avant livraison. Les marchandises venant du Royaume-Uni (hors Irlande du Nord) transitent par le hub DPD aux Pays-Bas. Si ton prix ne couvrait pas les droits et taxes, DPD t'envoie une demande de paiement par e-mail et SMS. Voir [colis bloqué en douane](guide:customs).
+**Douane.** Les achats en ligne venant de hors UE sont soumis à un droit de douane européen de 3 € par type de produit sur les commandes jusqu'à 150 € depuis le 1er juillet 2026, et à des frais de dossier de l'Union de 2 € par type de produit, quelle que soit la valeur, depuis le 1er novembre 2026. Voir [colis bloqué en douane](guide:customs).
 
 ## Contacter DPD Belgium
 
@@ -138,7 +136,6 @@ Le 070/222 222 (0,30 € par minute), du lundi au vendredi de 8 h à 18 h (heure
 - [DPD Belgium : Support and help](https://www.dpd.com/be/en/contact/) – expéditeur en premier, téléphone, formulaire
 - [DPD Belgium : Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horaires téléphoniques, chatbot
 - [DPD Belgium : Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – colis perdus ou abîmés, horaires téléphoniques
-- [DPD Belgium : Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – contrôles douaniers, IOSS, TVA, demandes de paiement Royaume-Uni
 - [DPD Belgium : Legal notice](https://www.dpd.com/be/en/legal-notice/) – conditions d'utilisation du site DPD (Belgium) NV
 - [Commission européenne : réforme douanière de l'UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – droit de 3 € par type de produit jusqu'à 150 € depuis le 1er juillet 2026, frais de dossier de 2 € depuis le 1er novembre 2026
 - [Commission européenne : guide sur le droit de 3 € et les frais de dossier de l'Union (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € par type de produit quelle que soit la valeur

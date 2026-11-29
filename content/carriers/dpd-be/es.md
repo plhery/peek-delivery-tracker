@@ -3,7 +3,7 @@ title: Seguimiento DPD Belgium: estados, entrega y contacto
 description: Sigue un paquete de DPD en Bélgica: número de 14 dígitos, estados DPD, días de reparto, tiendas Pickup, aduanas y teléfono.
 slug: seguimiento-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Belgium es DPD (Belgium) N.V., la empresa de DPD que reparte paquetes en Bélgica. Sigue un envío con su número de paquete de 14 dígitos en Track & Trace de dpd.com/be, en la app myDPD o en el recuadro superior.
@@ -78,9 +78,7 @@ El remitente es el cliente de DPD y puede abrir incidencia con DPD, así que DPD
 
 **Devuelto.** `Return to sender` indica que vuelve atrás. Pide a la tienda un nuevo envío o reembolso. Ver [devuelto al remitente](guide:returned-to-sender).
 
-**Aduanas.** Aduanas revisa todo paquete que entra en Bélgica desde fuera de la UE. DPD lo entrega una vez despachado y abonados los impuestos y aranceles. Las compras online de fuera de la UE llevan un arancel europeo de 3 € por tipo de producto en pedidos de hasta 150 € desde el 1 de julio de 2026 y una tasa de gestión de la Unión de 2 € por tipo de producto, sin importar el valor, desde el 1 de noviembre de 2026. La página de importación de DPD Belgium no menciona ambos cargos.
-
-En pedidos hasta 150 €, la tienda puede cobrar el IVA al comprar mediante IOSS; si no, DPD te cobra el IVA antes de entregar. Las mercancías del Reino Unido (excluida Irlanda del Norte) pasan por el hub de DPD en Países Bajos. Si tu compra no incluía derechos e impuestos, DPD envía la solicitud de pago por correo y SMS. Ver [paquetes retenidos en aduanas](guide:customs).
+**Aduanas.** Las compras online de fuera de la UE llevan un arancel europeo de 3 € por tipo de producto en pedidos de hasta 150 € desde el 1 de julio de 2026 y una tasa de gestión de la Unión de 2 € por tipo de producto, sin importar el valor, desde el 1 de noviembre de 2026. Ver [paquetes retenidos en aduanas](guide:customs).
 
 ## Contacto y atención al cliente de DPD Belgium
 
@@ -138,7 +136,6 @@ El 070/222 222 (0,30 € por minuto), de lunes a viernes de 8:00 a 18:00 (hora b
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – primero remitente, teléfono, formulario
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horario telefónico, chatbot
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – paquetes perdidos o dañados, horario telefónico
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – controles aduaneros, IOSS, cobro de IVA, solicitudes de pago Reino Unido
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – condiciones de uso del sitio DPD (Belgium) NV
 - [Comisión Europea: reforma aduanera de la UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – arancel de 3 € por tipo de producto hasta 150 € desde el 1 de julio de 2026, tasa de 2 € desde el 1 de noviembre de 2026
 - [Comisión Europea: guía sobre el arancel de 3 € y la tasa de gestión de la Unión (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € por tipo de producto cualquiera que sea el valor

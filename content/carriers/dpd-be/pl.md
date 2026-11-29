@@ -3,7 +3,7 @@ title: Śledzenie DPD Belgium: statusy, doręczenie i kontakt
 description: Śledź paczkę DPD w Belgii: 14-cyfrowy numer, znaczenie statusów DPD, dni doręczeń, punkty Pickup, cło i telefon do obsługi.
 slug: sledzenie-dpd-belgium
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Belgium to DPD (Belgium) N.V. – belgijska spółka DPD doręczająca paczki w Belgii. Przesyłkę sprawdzisz za pomocą 14-cyfrowego numeru paczki w Track & Trace na dpd.com/be, w aplikacji myDPD lub w polu powyżej.
@@ -78,9 +78,7 @@ Klientem DPD jest nadawca i to on może otworzyć sprawę, dlatego DPD kieruje n
 
 **Zwrócona.** `Return to sender` oznacza zwrot do nadawcy. Poproś sklep o ponowną wysyłkę lub zwrot pieniędzy. Zobacz [zwrot do nadawcy](guide:returned-to-sender).
 
-**Cło.** Służby celne sprawdzają każdą paczkę wjeżdżającą do Belgii spoza UE. DPD doręcza ją po odprawie i opłaceniu należnego VAT oraz cła. Zakupy online spoza UE podlegają od 1 lipca 2026 r. unijnemu cłu 3 € za rodzaj produktu w zamówieniach do 150 €, a od 1 listopada 2026 r. unijnej opłacie manipulacyjnej 2 € za rodzaj produktu niezależnie od wartości. Strona importowa DPD Belgium nie wymienia tych dwóch opłat.
-
-Przy zamówieniach do 150 € sklep może pobrać VAT w chwili zakupu przez IOSS; w przeciwnym razie DPD pobiera VAT przed doręczeniem. Towary z Wielkiej Brytanii (poza Irlandią Północną) przechodzą przez hub DPD w Holandii. Jeśli cena nie obejmowała ceł i podatków, DPD wysyła wezwanie do zapłaty e-mailem i SMS-em. Zobacz [paczki zatrzymane na cle](guide:customs).
+**Cło.** Zakupy online spoza UE podlegają od 1 lipca 2026 r. unijnemu cłu 3 € za rodzaj produktu w zamówieniach do 150 €, a od 1 listopada 2026 r. unijnej opłacie manipulacyjnej 2 € za rodzaj produktu niezależnie od wartości. Zobacz [paczki zatrzymane na cle](guide:customs).
 
 ## Kontakt i obsługa klienta DPD Belgium
 
@@ -138,7 +136,6 @@ Pod adresem domowym kurier może zostawić paczkę u sąsiada. Jeśli żaden są
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – najpierw nadawca, telefon, formularz
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., godziny infolinii, chatbot
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – zaginione lub uszkodzone paczki, godziny infolinii
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – kontrole celne, IOSS, pobór VAT, wezwania z Wielkiej Brytanii
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – warunki korzystania ze strony DPD (Belgium) NV
 - [Komisja Europejska: reforma celna UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € za rodzaj produktu do 150 € od 1 lipca 2026 r., opłata 2 € od 1 listopada 2026 r.
 - [Komisja Europejska: wytyczne dotyczące cła 3 € i unijnej opłaty manipulacyjnej (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € za rodzaj produktu niezależnie od wartości

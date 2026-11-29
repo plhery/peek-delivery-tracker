@@ -3,7 +3,7 @@ title: Rastreamento DPD Belgium: status, entrega e contato
 description: Rastreie uma encomenda DPD na Bélgica: código de 14 dígitos, significado dos status da DPD, dias de entrega, pontos Pickup, extravios e telefone.
 slug: rastreamento-dpd-belgium
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 A DPD Belgium é a DPD (Belgium) N.V., a empresa da DPD que entrega encomendas na Bélgica. Rastreie uma encomenda com o número de 14 dígitos no Track & Trace da DPD em dpd.com/be, no aplicativo myDPD ou no campo acima.
@@ -78,9 +78,7 @@ O remetente é o cliente contratual da DPD e pode abrir chamado diretamente, ent
 
 **Devolvida.** `Return to sender` significa que a encomenda está retornando. Peça à loja que reenvie ou faça o reembolso. Veja [encomenda devolvida ao remetente](guide:returned-to-sender).
 
-**Alfândega.** A alfândega fiscaliza toda encomenda que entra na Bélgica vinda de fora da União Europeia. A DPD só faz a entrega depois do desembaraço e do pagamento de eventual IVA e tributos. Compras online vindas de fora da UE pagam imposto aduaneiro da UE de €3 por tipo de produto em pedidos de até €150, desde 1º de julho de 2026, além de uma taxa de manuseio da União de €2 por tipo de produto, independentemente do valor, desde 1º de novembro de 2026. A página de importação da DPD Belgium não menciona essas duas cobranças.
-
-Em pedidos de até €150, a loja pode cobrar o IVA na compra pelo sistema IOSS (Import One-Stop Shop) da UE. Se não cobrar, a DPD recolhe o IVA antes da entrega. Mercadorias do Reino Unido (exceto Irlanda do Norte) passam pelo hub da DPD nos Países Baixos. Se o preço pago não incluiu taxas e impostos, a DPD envia uma cobrança por e-mail e por SMS. Veja [encomendas retidas na alfândega](guide:customs).
+**Alfândega.** Compras online vindas de fora da UE pagam imposto aduaneiro da UE de €3 por tipo de produto em pedidos de até €150, desde 1º de julho de 2026, além de uma taxa de manuseio da União de €2 por tipo de produto, independentemente do valor, desde 1º de novembro de 2026. Veja [encomendas retidas na alfândega](guide:customs).
 
 ## Contato e atendimento ao cliente da DPD Belgium
 
@@ -138,7 +136,6 @@ Em endereço residencial, o motorista pode deixar com um vizinho. Se nenhum vizi
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – falar primeiro com o remetente, telefone, formulário de chamado
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., horários do telefone, chatbot
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – encomendas extraviadas ou danificadas, horários do telefone
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – inspeção aduaneira, IOSS, cobrança de IVA, solicitações de pagamento do Reino Unido
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – termos de uso do site da DPD (Belgium) NV
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – imposto aduaneiro de €3 por tipo de produto até €150 desde 1º de julho de 2026, taxa de manuseio da União de €2 desde 1º de novembro de 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 por tipo de produto independentemente do valor

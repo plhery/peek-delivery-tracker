@@ -3,7 +3,7 @@ title: DPD Belgium tracking: statuses, delivery and contact
 description: Track a DPD parcel in Belgium: the 14-digit number, what DPD's statuses mean, delivery days, Pickup parcelshops, missing parcels and who to call.
 slug: dpd-belgium-tracking
 published: 2026-11-03
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 DPD Belgium is DPD (Belgium) N.V., the DPD company that delivers parcels in Belgium. Track a parcel with the 14-digit parcel number: on DPD's Track & Trace at dpd.com/be, in the myDPD app, or in the box above.
@@ -78,9 +78,7 @@ The sender is DPD's client and can open a case with DPD, so DPD sends you to the
 
 **Returned.** `Return to sender` means the parcel is going back. Ask the shop to send it again or refund you. See [returned to sender](guide:returned-to-sender).
 
-**Customs.** Customs checks every parcel that comes into Belgium from outside the EU. DPD delivers it only once it is cleared and any VAT and duties due are paid. Goods bought online from outside the EU carry a €3 EU customs duty per kind of product on orders worth up to €150, since 1 July 2026. A €2 Union handling fee per kind of product is also due, whatever the value, since 1 November 2026. DPD Belgium's import page doesn't name these two charges.
-
-On orders up to €150, the shop can charge the VAT when you buy, through the EU's Import One-Stop Shop (IOSS). If it doesn't, DPD collects the VAT from you before delivery. Goods from the UK (Northern Ireland excluded) pass through DPD's hub in the Netherlands. If the price you paid didn't include duties and taxes, DPD sends you a payment request by mail and by SMS. See [parcels held at customs](guide:customs).
+**Customs.** Goods bought online from outside the EU carry a €3 EU customs duty per kind of product on orders worth up to €150, since 1 July 2026. A €2 Union handling fee per kind of product is also due, whatever the value, since 1 November 2026. See [parcels held at customs](guide:customs).
 
 ## DPD Belgium contact and customer service
 
@@ -138,7 +136,6 @@ At a home address, the driver may leave it with a neighbour. If no neighbour is 
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – sender first, phone, case form
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., phone hours, chatbot
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – lost or damaged parcels, phone hours
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – customs checks, IOSS, VAT collection, UK payment requests
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – terms of use of DPD (Belgium) NV's website
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product whatever the value

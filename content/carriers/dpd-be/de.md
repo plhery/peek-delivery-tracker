@@ -3,7 +3,7 @@ title: DPD Belgium Sendungsverfolgung: Status, Pickup & Kontakt
 description: DPD-Paket in Belgien verfolgen: 14-stellige Nummer, Bedeutung der Status, Liefertage, Pickup Parcelshops, Zoll und Kontakt.
 slug: dpd-belgium-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Belgium ist die DPD (Belgium) N.V., die belgische DPD-Gesellschaft für Paketzustellungen in Belgien. Verfolge ein Paket mit der 14-stelligen Paketnummer: über Track & Trace auf dpd.com/be, in der myDPD-App oder im Feld oben.
@@ -78,9 +78,7 @@ Der Absender ist Kunde von DPD und kann einen Fall eröffnen; daher verweist DPD
 
 **Zurückgesendet.** `Return to sender` heißt, das Paket geht zurück. Bitte den Shop um Neuversand oder Erstattung. Siehe [Zurück an Absender](guide:returned-to-sender).
 
-**Zoll.** Der Zoll prüft jedes Paket, das von außerhalb der EU nach Belgien kommt. DPD liefert erst nach Freigabe und Zahlung fälliger Steuern und Zölle. Online-Käufe von außerhalb der EU tragen seit dem 1. Juli 2026 einen EU-Zoll von 3 € je Produktart auf Bestellungen bis 150 €, und seit dem 1. November 2026 eine Unions-Bearbeitungsgebühr von 2 € je Produktart unabhängig vom Wert. Die Importseite von DPD Belgium erwähnt diese beiden Abgaben nicht.
-
-Bei Bestellungen bis 150 € kann der Shop die Mehrwertsteuer beim Kauf über IOSS abrechnen; andernfalls zieht DPD sie vor der Zustellung bei dir ein. Waren aus Großbritannien (ohne Nordirland) laufen über DPDs Hub in den Niederlanden. Waren Zölle und Steuern nicht im Preis enthalten, schickt DPD dir per E-Mail und SMS eine Zahlungsaufforderung. Siehe [Paket beim Zoll](guide:customs).
+**Zoll.** Online-Käufe von außerhalb der EU tragen seit dem 1. Juli 2026 einen EU-Zoll von 3 € je Produktart auf Bestellungen bis 150 €, und seit dem 1. November 2026 eine Unions-Bearbeitungsgebühr von 2 € je Produktart unabhängig vom Wert. Siehe [Paket beim Zoll](guide:customs).
 
 ## DPD Belgium Kontakt und Kundenservice
 
@@ -138,7 +136,6 @@ An einer Privatadresse kann der Fahrer es bei einem Nachbarn abgeben. Ist kein N
 - [DPD Belgium: Support and help](https://www.dpd.com/be/en/contact/) – zuerst Absender, Telefon, Fall-Formular
 - [DPD Belgium: Imprint](https://www.dpd.com/be/en/imprint/) – DPD (Belgium) N.V., Telefonzeiten, Chatbot
 - [DPD Belgium: Complaint and claim settlement](https://www.dpd.com/be/en/claims/) – verlorene oder beschädigte Pakete, Telefonzeiten
-- [DPD Belgium: Import from non-EU countries](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/) – Zollprüfungen, IOSS, Mehrwertsteuer, UK-Zahlungsaufforderungen
 - [DPD Belgium: Legal notice](https://www.dpd.com/be/en/legal-notice/) – Nutzungsbedingungen der Website von DPD (Belgium) NV
 - [Europäische Kommission: EU-Zollreform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € Zoll je Produktart bis 150 € seit 1. Juli 2026, 2 € Unions-Bearbeitungsgebühr seit 1. November 2026
 - [Europäische Kommission: Leitfaden zu 3-€-Zoll und Unions-Bearbeitungsgebühr (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € je Produktart unabhängig vom Wert

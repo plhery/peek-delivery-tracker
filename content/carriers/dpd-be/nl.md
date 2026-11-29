@@ -3,7 +3,7 @@ title: DPD België volgen — pakketnummer, Pickup en bezorging
 description: Volg je DPD Belgium pakket: 14-cijferig pakketnummer, bezorgdagen ma–za, myDPD live tracking, 5 dagen bij Pickup parcelshop, invoer en 070/222 222.
 slug: dpd-belgie-volgen
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 **DPD België** (*DPD (Belgium) N.V.*) is de Belgische pakketvervoerder binnen het DPD-netwerk voor binnenlandse en internationale pakketten in België ([dpd.com/be/nl/ontvangen](https://www.dpd.com/be/nl/ontvangen/)). Je volgt een zending met het **14-cijferige pakketnummer** via Track & Trace op `dpd.com/be`, in de myDPD-app of door het nummer hierboven in te plakken.
@@ -52,7 +52,7 @@ Omdat de afzender de contractpartner van DPD is, verwijst DPD België je voor on
 
 - **Geen update of geleverd maar niet ontvangen:** Blijft de status dagenlang stilstaan, neem dan contact op met DPD ([tracking that isn't updating](guide:tracking-not-updating)). Staat het pakket op `Delivered` zonder dat je het hebt, check eerst je veilige plaats en vraag de buren voordat je DPD belt ([delivered not received](guide:delivered-not-received)).
 - **Verlies, schade of retour:** Bij schade mag DPD enkel op verzoek van de afzender een onderzoek openen ([damaged parcel](guide:damaged-parcel), [lost parcel](guide:lost-parcel)). Bij `Return to sender` vraag je de webshop om terugbetaling of herverzending ([returned to sender](guide:returned-to-sender)).
-- **Invoer van buiten de EU:** Pakketten van buiten de EU worden ingeklaard voordat DPD levert. Voor online bestellingen van buiten de EU geldt sinds 1 juli 2026 een EU-douanerecht van € 3 per productsoort tot € 150, en sinds 1 november 2026 een EU-afhandelingsvergoeding van € 2 per productsoort ongeacht de waarde ([customs](guide:customs)). Bij bestellingen tot € 150 kan de shop de btw vooraf innen via IOSS; anders int DPD de btw vóór levering. Zendingen uit het Verenigd Koninkrijk (zonder Noord-Ierland) passeren via de DPD-hub in Nederland; ontbreken btw of rechten, dan stuurt DPD een betaalverzoek per e-mail en sms.
+- **Invoer van buiten de EU:** Voor online bestellingen van buiten de EU geldt sinds 1 juli 2026 een EU-douanerecht van € 3 per productsoort tot € 150, en sinds 1 november 2026 een EU-afhandelingsvergoeding van € 2 per productsoort ongeacht de waarde ([customs](guide:customs)).
 
 ## DPD België volgen met Peek
 
@@ -108,7 +108,6 @@ Je bereikt DPD België telefonisch op `070/222 222` (€ 0,30/min) van maandag t
 - [DPD Belgium — Does DPD deliver on Saturdays? (EN)](https://www.dpd.com/be/en/faq/does-dpd-deliver-on-saturdays/)
 - [DPD Belgium — Delivered but not arrived (EN)](https://www.dpd.com/be/en/faq/a-parcel-that-is-displayed-to-me-as-delivered-has-not-arrived-what-is-the-reason-for-this/)
 - [DPD Belgium — Complaint and claim settlement (EN)](https://www.dpd.com/be/en/claims/)
-- [DPD Belgium — Import from non-EU countries (EN)](https://www.dpd.com/be/en/receiving/import-from-non-eu-countries-2/)
 - [Europese Commissie — EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en)
 - [Europese Commissie — Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf)
 - [universal-parcel-scraper DPD Belgium-adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dpd-be)

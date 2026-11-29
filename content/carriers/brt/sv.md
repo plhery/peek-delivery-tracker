@@ -41,7 +41,7 @@ BRT:s spårning på vas.brt.it öppnas på italienska med växel till engelska; 
 | `NOTICE OF ATTEMPTED DELIVERY` | Inte levererat: ingen var hemma, så kuriren lämnade en avi. |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Inte levererat: mottagaren eller adressen hittades inte. |
 | `TURMOIL` | En allmän demonstration fördröjer det just nu. |
-| `PATRONAL HOLIDAY` | Skyddshelgonets helgdag på destinationsorten håller kvar paketet under dagen innan det når leveransdepån. Ingen leverans försöks. |
+| `PATRONAL HOLIDAY` | Skyddshelgonets helgdag på destinationsorten håller kvar paketet under dagen, innan det når leveransdepån. Ingen leverans försöks. |
 | `DELIVERED` | Levererat. |
 | `ARRIVED AT BRT-fermopoint` | Väntar på dig i en BRT-fermopoint-butik. |
 | `COLLECTED AT BRT-fermopoint` | Utlämnat från fermopoint. |
@@ -60,7 +60,7 @@ Med länken i BRT:s meddelande, eller i myBRT-appen eller på mybrt.it med din B
 
 **I förvaring ("in giacenza").** Orsaker är bland annat frånvarande eller okänd mottagare, felaktig eller ofullständig adress och avvisat gods; spårningsdetaljen visar vilken. Frigör det från BRT:s meddelande eller spårningen. BRT ber avsändaren om instruktioner; utan skriftliga sådana säger chartern att paketet går tillbaka 10 dagar efter att avsändaren underrättats, om inte butikens avtal anger annat antal dagar. När avsändaren har lämnat instruktioner visar spårningsdetaljen om lagringskostnader tas ut, av avsändaren eller av dig; BRT publicerar inget belopp.
 
-**På ett kontor** hämtar du det personligen eller skickar någon med egen legitimation, en kopia av din och BRT:s fullmaktsblankett.
+**På ett kontor** hämtar du det personligen eller skickar någon med egen legitimation, en kopia av din legitimation och BRT:s fullmaktsblankett.
 
 **BRT-fermopoint**-butiker (tidningskiosker, tobaksaffärer, pappershandlar med flera, vissa öppna på helger) meddelar dig när paketet kommer och förvarar det i 10 dagar.
 
@@ -111,7 +111,7 @@ Normalt 24 till 48 timmar i Italien, enligt BRT, plus 12 till 24 timmar för Kal
 
 ### Var finns närmaste BRT-paketombud?
 
-BRT:s [fermopoint-sökning](https://www.brt.it/en/brt-fermopoint/) hittar närmaste BRT-fermopoint-butiker. Paket över 20 kg kan inte skickas till ett sådant.
+BRT:s [fermopoint-sökning](https://www.brt.it/en/brt-fermopoint/) hittar närmaste BRT-fermopoint-butiker. Paket över 20 kg kan inte skickas till en sådan butik.
 
 :::sources
 - [BRT: FAQ](https://www.brt.it/en/customer-service/faq/) – BRTcode, leveranser, förvaring, tider, skador

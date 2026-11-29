@@ -41,7 +41,7 @@ BRTs sporing på vas.brt.it åpner på italiensk med bytte til engelsk; dette er
 | `NOTICE OF ATTEMPTED DELIVERY` | Ikke levert: ingen var hjemme, så budet la igjen en lapp. |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Ikke levert: mottakeren eller adressen ble ikke funnet. |
 | `TURMOIL` | En offentlig demonstrasjon holder den igjen foreløpig. |
-| `PATRONAL HOLIDAY` | Skytshelgenens helligdag der den skal, holder den tilbake for dagen før den når depotet som leverer. Ingen levering forsøkes. |
+| `PATRONAL HOLIDAY` | Skytshelgenens helligdag der den skal, holder den tilbake for dagen, før den når depotet som leverer. Ingen levering forsøkes. |
 | `DELIVERED` | Levert. |
 | `ARRIVED AT BRT-fermopoint` | Venter på deg i en BRT-fermopoint-butikk. |
 | `COLLECTED AT BRT-fermopoint` | Hentet på fermopoint. |
@@ -64,7 +64,7 @@ Med lenken i BRTs melding, eller i myBRT-appen eller på mybrt.it med din BRTcod
 
 **BRT-fermopoint**-butikker (kiosker, tobakksbutikker, papirhandler og andre, noen åpne i helger) gir deg beskjed når pakken kommer og oppbevarer den i 10 dager.
 
-**BRT-pakkebokser** (i butikker, kjøpesentre og på bensinstasjoner; utendørs bokser åpne 24 timer) tar enkeltpakker opptil 20 kg: skann QR-koden fra BRTs melding eller tast den 8-sifrede PIN-koden. Ved defekt skjerm eller tom luke bruker du skjemaet nederst i BRTs hentee-post.
+**BRT-pakkebokser** (i butikker, kjøpesentre og på bensinstasjoner; utendørs bokser åpne 24 timer) tar enkeltpakker opptil 20 kg: skann QR-koden fra BRTs melding eller tast den 8-sifrede PIN-koden. Ved defekt skjerm eller tom luke bruker du skjemaet nederst i e-posten fra BRT om henting.
 
 ## BRT-pakke forsinket, tapt eller skadet
 

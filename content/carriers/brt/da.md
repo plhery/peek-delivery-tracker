@@ -85,7 +85,7 @@ BRT's kanaler for modtagere den 5. november 2026:
 
 Bologna-nummeret på BRT's dokumenter er dets kontor, ikke kundeservice.
 
-> Den 16. april 2026 advarede BRT om falske SMS'er og e-mails i sit navn, for eksempel om missede leveringer. Tjek afsenderen, og klik ikke på links eller åbn vedhæftede filer, hvis du er i tvivl.
+> Den 16. april 2026 advarede BRT om falske SMS'er og e-mails i sit navn, for eksempel om missede leveringer. Tjek afsenderen, og klik ikke på links, og åbn ikke vedhæftede filer, hvis du er i tvivl.
 
 ## Spor BRT-pakker med Peek
 

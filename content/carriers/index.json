@@ -351,5 +351,9 @@
   { "id": "intel-valley", "catalog": "intel-valley", "name": "Intel-Valley", "languages": ["en", "zh"] },
   { "id": "shengao", "catalog": "shengao", "name": "SHENGAO", "languages": ["en", "zh"] },
   { "id": "byt", "catalog": "byt", "name": "BYT", "languages": ["en", "zh"] },
-  { "id": "pwb", "catalog": "pwb", "name": "PWB", "languages": ["en", "zh"] }
+  { "id": "pwb", "catalog": "pwb", "name": "PWB", "languages": ["en", "zh"] },
+  { "id": "yypost", "catalog": "yypost", "name": "YYpost", "languages": ["en", "zh"] },
+  { "id": "fsqh", "catalog": "fsqh", "name": "Foshan Qianhe", "languages": ["en", "zh"] },
+  { "id": "meso-global", "catalog": "meso-global", "name": "Meso-global", "languages": ["en", "zh"] },
+  { "id": "qlgj", "catalog": "qlgj", "name": "Qilin International", "languages": ["en", "zh"] }
 ]

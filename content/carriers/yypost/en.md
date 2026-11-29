@@ -1,0 +1,98 @@
+---
+title: YYpost tracking: YY…CN numbers, statuses & hand-offs
+description: Track a YYpost (Shenzhen Yuanyou International Logistics) YY…CN parcel from China: UPU S10 format, status meanings, local delivery partners and support.
+slug: yypost-tracking
+published: 2026-11-29
+updated: 2026-11-29
+---
+
+Track a **YYpost** (Shenzhen Yuanyou International Logistics / 深圳市远邮国际物流有限公司) parcel by pasting its 13-character `YY…CN` tracking number in the box above. YYpost ships cross-border e-commerce parcels from China across major European destinations — including the United Kingdom, France, Germany, Italy, Spain, Portugal, the Netherlands, Belgium and the Nordic countries — as well as routes to the United States and other markets, alongside postal channels such as PostNL, Swiss Post, Australia Post, Singapore Post and China Post (ePacket, EMS and ETK). You can also check a shipment on YYpost's tracking page at `http://www.yypostal.com/track.html`, or paste the number into Peek to read the live timeline and follow the carrying partner's tracking number when YYpost gives one Peek recognises.
+
+## YYpost tracking number: what it looks like
+
+YYpost issues 13-character UPU S10 tracking numbers starting with `YY`, followed by nine digits (including a valid S10 check digit) and ending in `CN`. With an invented example:
+
+:::anatomy YY 48291736 7 CN
+- YY | YYpost prefix (Shenzhen Yuanyou International Logistics)
+- 48291736 | Eight-digit parcel serial
+- 7 | UPU S10 check digit
+- CN | Origin country code (China)
+:::
+
+| Number | What it is | How Peek recognises it |
+| --- | --- | --- |
+| `YY482917367CN` | 13 characters: `YY`, eight serial digits, S10 check digit and `CN`. | Detected automatically as YYpost at high confidence. |
+| `YY482917360CN` | Wrong check digit (`0` instead of `7`). | Fails the S10 check digit and won't match YYpost automatically. |
+
+Spaces, hyphens and lowercase letters don't matter when you paste into Peek.
+
+**Where to find it.** The online seller or marketplace sends the `YY…CN` tracking number in your dispatch email or order page once the label is created. See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+
+## What YYpost tracking statuses mean
+
+YYpost's tracker returns English scan descriptions covering warehouse intake in Shenzhen, export clearance, air line-haul through Hong Kong, destination import clearance and relayed last-mile scans (for example from [GOFO](carrier:gofo), [iMile](carrier:imile) or [EcoScooting](carrier:ecoscooting)):
+
+| YYpost shows | What it means for your parcel | Peek shows |
+| --- | --- | --- |
+| `create, Shipment order created` | Electronic shipment order recorded by the onward network. | "Label created" |
+| `Has been put into storage` | Parcel scanned into YYpost's warehouse in Shenzhen. | "Received by carrier" |
+| `Has left the warehouse`, `Export customs clearance completed`, `Handover to airline`, `Flight departure`, `Flight arrival` | Dispatched from Shenzhen, cleared Chinese export customs and flown to the destination country. | "In transit" |
+| `Import clearance start` | Undergoing destination import customs clearance. | "At customs" |
+| `Import customs clearance completed`, `Shipment been picked up by the destination partner`, `Loaded on Vehicle`, `Departed GOFO Regional Hub`, `In Transit to Next Facility`, `Arrived at GOFO Delivery Station`, `Sorting center outbound…` | Cleared import customs and moving through the local destination partner's hubs and stations. | "In transit" |
+| `Out of delivery` | Out for final delivery on the local carrier's route (for [EcoScooting](carrier:ecoscooting) hand-offs, Peek treats the first `Out of delivery` acceptance row as "In transit" and later ones as delivery rounds). | "Out for delivery" |
+| `Delivery Exception, …` (for example `Incorrect/Insufficient Address`) | Failed delivery attempt relayed from the local courier. | "Delivery attempted" |
+| `Address Corrected` | Address issue resolved and parcel returning to transit. | "In transit" |
+| Delivered scan (with optional signatory name) | Delivered at the destination address. | "Delivered" |
+
+When a parcel already has warehouse or transit scans, a later `create, Shipment order created` row from the onward carrier won't move the parcel backwards to "Label created". An iMile delivery-day-booked notice also leaves the parcel at its previous stage.
+
+**Scan clocks.** YYpost's tracker returns local wall-clock times without timezone offsets, so Peek keeps scans on their local wall clock — except relayed [EcoScooting](carrier:ecoscooting) rows without a YYpost code or place, which Peek converts from `Europe/Madrid` time when a high-confidence EcoScooting hand-off number is present.
+
+## Delivery partners, customs and support
+
+- **Who delivers locally:** YYpost handles origin collection, export consolidation and international air freight from China, then hands parcels over to a local destination carrier or postal operator (such as [GOFO](carrier:gofo) in the United States, [EcoScooting](carrier:ecoscooting), [iMile](carrier:imile) or postal lines including [PostNL](carrier:postnl) and [China Post](carrier:china-post)). When YYpost's reply includes an onward partner tracking number (`channel_hawbcode`) that Peek recognises, Peek follows that carrying partner automatically. If no recognised partner number appears, ask the seller which local courier handles final delivery.
+- **Customs and import charges:** Cross-border parcels shipped from China clear destination import customs (`Import clearance start` to `Import customs clearance completed`). Any VAT, duties or handling fees depend on the destination country's rules and how the seller shipped the order. See [customs clearance and import fees](guide:customs).
+- **Contacting YYpost:** YYpost's public site (`http://www.yypostal.com/`) does not publish a verified recipient hotline or customer-service email address. For missing, delayed, damaged or misdelivered orders, contact the seller or marketplace where you bought the item — the seller is YYpost's contracting customer and can request an investigation, replacement or refund.
+
+## YYpost parcel stuck, not found or delayed
+
+- **Not found on YYpost.** Double-check the nine digits between `YY` and `CN` (especially the S10 check digit). Until the seller's order data reaches YYpost, its tracker has no record of the number; if nothing appears after two days, ask the seller to confirm the number.
+- **Stuck after `Handover to airline`, `Flight departure` or `Import clearance start`.** Long-haul flights from China and destination customs clearance commonly pause tracking for several days or longer. See [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
+- **Delivery exception (`Incorrect/Insufficient Address`).** Contact the seller and, if Peek shows a local carrying partner, contact that destination courier directly with the local tracking number to verify or correct your address.
+- **Delivered but not received, lost, damaged or returned.** Check with household members, building reception and neighbours, review any signatory name recorded on delivery, and contact the seller or marketplace to open a refund or replacement claim. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
+
+## Tracking YYpost with Peek
+
+Peek queries YYpost's tracking lookup directly (`szyy.rtb56.com`) and displays the current stage, scan history (up to 100 events) with locations, destination country, signatory name once delivered and the onward partner tracking number when YYpost provides one Peek recognises. Peek discards the merchant's order reference and proof-of-delivery links, and shows no expected delivery date, weight or service tier because YYpost's tracker provides none.
+
+While YYpost doesn't list scans for your number yet, Peek shows "Waiting for YYpost" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking YYpost." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking YYpost."
+
+You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact YYpost for you.
+
+## Questions about YYpost tracking
+
+### What is YYpost?
+
+YYpost is **Shenzhen Yuanyou International Logistics Co., Ltd.** (`深圳市远邮国际物流有限公司`), a Chinese cross-border logistics company operating international small-parcel and dedicated e-commerce shipping lines from China to Europe, the United States and other destinations.
+
+### Why does my YYpost tracking number end with `CN`?
+
+YYpost issues 13-character UPU S10 tracking numbers (`YY` + nine digits + `CN`) where `CN` denotes China as the country of origin and the ninth digit is a standard S10 check digit.
+
+### Who delivers a YYpost parcel in my country?
+
+YYpost transfers parcels after import customs clearance to a destination last-mile carrier or postal operator (such as GOFO, iMile, EcoScooting or national postal channels). When YYpost's record returns an onward tracking number Peek recognises, Peek follows that partner automatically; otherwise ask the seller which local carrier delivers it.
+
+### Why did tracking jump back to `create, Shipment order created`?
+
+Onward destination carriers often create their local shipment record after YYpost has already processed the parcel in China. Peek ignores that late order-creation row for the parcel's stage so your tracking doesn't appear to move backwards.
+
+### How do I contact YYpost about a missing or delayed parcel?
+
+YYpost does not publish a verified recipient support phone or email on its public website. Contact the online store or marketplace where you placed the order — the seller has the commercial account with YYpost and handles refunds, replacements and carrier enquiries.
+
+:::sources
+- [YYpost (Shenzhen Yuanyou International Logistics): Home](http://www.yypostal.com/) – legal name `深圳市远邮国际物流有限公司` (`ICP备2022023631号-1`), focus destinations (UK, France, Germany, Italy, Spain, Portugal, Netherlands, Belgium, Sweden, Denmark, Norway, Finland) and postal routes (PostNL, Swiss Post, Australia Post, Singapore Post, China Post ePacket/EMS/ETK)
+- [YYpost: Tracking Page](http://www.yypostal.com/track.html) – official `深圳远邮 -轨迹查询` tracking page
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^YY\d{9}CN$` S10 high-confidence detection rule, direct JSONP lookup (`szyy.rtb56.com`), English scan map, GOFO/iMile/EcoScooting relayed-scan handling, signatory and onward `channel_hawbcode` extraction, local wall clocks and discarded fields
+:::

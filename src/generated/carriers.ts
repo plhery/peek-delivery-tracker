@@ -2832,6 +2832,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "PWB (Paiwanbang) tracking: PWB…CN numbers & help",
       "name": "PWB",
       "color": "#2da0f8"
+    },
+    {
+      "id": "yypost",
+      "catalog": "yypost",
+      "slug": "yypost-tracking",
+      "title": "YYpost tracking: YY…CN numbers, statuses & hand-offs",
+      "name": "YYpost",
+      "color": "#0000cc"
+    },
+    {
+      "id": "fsqh",
+      "catalog": "fsqh",
+      "slug": "foshan-qianhe-tracking",
+      "title": "Foshan Qianhe (FSQH) tracking: QH…FS numbers & help",
+      "name": "Foshan Qianhe",
+      "color": "#083870"
+    },
+    {
+      "id": "meso-global",
+      "catalog": "meso-global",
+      "slug": "meso-global-tracking",
+      "title": "Meso-global tracking: ZJKJ numbers, statuses & help",
+      "name": "Meso-global",
+      "color": "#3b73e3"
+    },
+    {
+      "id": "qlgj",
+      "catalog": "qlgj",
+      "slug": "qilin-international-tracking",
+      "title": "Qilin International (QLGJ) tracking: QL…YQ numbers & help",
+      "name": "Qilin International",
+      "color": "#1F6BD6"
     }
   ],
   "de": [
@@ -22930,6 +22962,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "派万邦（PWB）单号查询：PWB…CN 格式、状态与说明",
       "name": "PWB",
       "color": "#2da0f8"
+    },
+    {
+      "id": "yypost",
+      "catalog": "yypost",
+      "slug": "yypost-yuanyou-wuliu-chaxun",
+      "title": "远邮国际（YYpost）单号查询：YY…CN 格式、状态与尾程",
+      "name": "YYpost",
+      "color": "#0000cc"
+    },
+    {
+      "id": "fsqh",
+      "catalog": "fsqh",
+      "slug": "foshan-qianhe-wuliu-chaxun",
+      "title": "佛山乾和（FSQH）单号查询：QH…FS 格式、状态与尾程",
+      "name": "Foshan Qianhe",
+      "color": "#083870"
+    },
+    {
+      "id": "meso-global",
+      "catalog": "meso-global",
+      "slug": "meso-global-zhongji-kuajing-chaxun",
+      "title": "中际跨境（Meso-global）单号查询：ZJKJ 格式、状态与尾程",
+      "name": "Meso-global",
+      "color": "#3b73e3"
+    },
+    {
+      "id": "qlgj",
+      "catalog": "qlgj",
+      "slug": "qilin-guoji-wuliu-chaxun",
+      "title": "琪林国际物流（QLGJ）单号查询：QL…YQ 格式、状态与尾程",
+      "name": "Qilin International",
+      "color": "#1F6BD6"
     }
   ],
   "nl": [

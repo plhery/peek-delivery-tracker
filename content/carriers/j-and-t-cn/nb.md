@@ -56,7 +56,7 @@ J&Ts fraktbrevvilkår lar selskapet levere en pakke på én av fire måter:
 
 Hvis du ber om eller samtykker til det, kan budet også levere den på en annen adresse du oppgir, eller på et pakkepunkt satt opp av lokale myndigheter, beboerkomiteen eller bygningsforvaltningen. Når pakken er levert på én av disse måtene med ytteremballasjen intakt, regner J&T sin tjeneste som fullført.
 
-Fastlands-Kinas regler for ekspressmarkedet (Express Market Administration Measures), i kraft siden 1. mars 2024, legger til tre regler. En pakke legges bare i et smart pakkeskap eller på en pakkestasjon med ditt samtykke, og budfirmaet kan ikke bekrefte mottak for deg uten det. Og du kan sjekke pakken mot fraktbrevet når den overleveres, se inni eller avvise den hvis emballasjen er synlig skadet eller innholdet er skjørt.
+Fastlands-Kinas regler for ekspressmarkedet (Express Market Administration Measures), i kraft siden 1. mars 2024, legger til tre regler. En pakke legges bare i et smart pakkeskap eller på en pakkestasjon med ditt samtykke, og budfirmaet får ikke bekrefte mottak for deg uten det. Og du kan sjekke pakken mot fraktbrevet når den overleveres, se inni eller avvise den hvis emballasjen er synlig skadet eller innholdet er skjørt.
 
 ## J&T-pakke oppdaterer ikke, tapt eller returnert
 
@@ -74,8 +74,8 @@ Fastlands-Kinas regler for ekspressmarkedet (Express Market Administration Measu
 
 J&T Express China oppgir:
 
-- **956025**: sin kundeservicelinje (`服务热线`). Mennesker svarer fra 08:30 til 20:00 i Kina.
-- **Nettbasert kundeservice** (`在线客服`) på jtexpress.com.cn: mennesker svarer fra 08:30 til 21:00. J&T oppgir også en automatisert kundeservice døgnet rundt.
+- **956025**: sin kundeservicelinje (`服务热线`). Medarbeidere svarer fra 08:30 til 20:00 i Kina.
+- **Nettbasert kundeservice** (`在线客服`) på jtexpress.com.cn: medarbeidere svarer fra 08:30 til 21:00. J&T oppgir også en automatisert kundeservice døgnet rundt.
 - **jtservice@jtexpress.com**: sin kundeservice-e-post (`服务邮箱`).
 - **WeChat**: miniprogrammet 极兔速递+, for å sende pakker og for flere sporingsdetaljer.
 
@@ -117,7 +117,7 @@ Ikke med sin egen utenlandstjeneste: J&T Chinas International Standard Express f
 
 ### Hva er telefonnummeret til J&T Express China?
 
-956025, kundeservicelinjen, som besvares av mennesker fra 08:30 til 20:00 i Kina. Nettbasert kundeservice har mennesker til 21:00.
+956025, kundeservicelinjen, som besvares av medarbeidere fra 08:30 til 20:00 i Kina. Nettbasert kundeservice har medarbeidere til 21:00.
 
 :::sources
 - [J&T Express China: 极兔速递 (forside)](https://www.jtexpress.com.cn/) – grunnlagt 2015, 13 land, kundeservicelinje og e-post

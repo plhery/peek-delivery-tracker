@@ -74,8 +74,8 @@ Fastlands-Kinas regler för expressmarknaden (Express Market Administration Meas
 
 J&T Express China anger:
 
-- **956025**: sin kundtjänstlinje (`服务热线`). Människor svarar kl. 08:30 till 20:00 i Kina.
-- **Onlinekundtjänst** (`在线客服`) på jtexpress.com.cn: människor svarar kl. 08:30 till 21:00. J&T anger också en automatiserad kundtjänst dygnet runt.
+- **956025**: sin kundtjänstlinje (`服务热线`). Personal svarar kl. 08:30 till 20:00 i Kina.
+- **Onlinekundtjänst** (`在线客服`) på jtexpress.com.cn: personal svarar kl. 08:30 till 21:00. J&T anger också en automatiserad kundtjänst dygnet runt.
 - **jtservice@jtexpress.com**: sin kundtjänstmejl (`服务邮箱`).
 - **WeChat**: miniprogrammet 极兔速递+, för att skicka paket och för fler spårningsdetaljer.
 
@@ -117,7 +117,7 @@ Inte med sin egen utlandstjänst: J&T Chinas International Standard Express flyg
 
 ### Vad är J&T Express Chinas telefonnummer?
 
-956025, dess kundtjänstlinje, som besvaras av människor kl. 08:30 till 20:00 i Kina. Dess onlinekundtjänst har personal fram till 21:00.
+956025, dess kundtjänstlinje, där personal svarar kl. 08:30 till 20:00 i Kina. Dess onlinekundtjänst har personal fram till 21:00.
 
 :::sources
 - [J&T Express China: 极兔速递 (startsida)](https://www.jtexpress.com.cn/) – grundat 2015, 13 länder, telefonlinje och mejl

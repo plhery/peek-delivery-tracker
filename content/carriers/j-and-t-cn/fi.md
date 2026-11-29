@@ -15,7 +15,7 @@ J&T kutsuu sitä rahtikirjanumeroksi (`运单号`). Peek tuntee yhden muodon J&T
 | Numero | Mikä se on |
 | --- | --- |
 | `JT4829105736491` | JT ja 13 numeroa. J&T Expressillä, konsernin Kaakkois-Aasian verkostolla, on sama muoto Peekin luettelossa, joten Peek ei nimeä J&T Chinaa yksinään (alla). |
-| `0148291057364` | 13 numeroa ilman JT-alkua. J&T:n oma seuranta lisää JT:n itse. Peekissä pelkät numerot sopivat muille kuljettajille, kuten DPD Francelle ja Yundalle, eivät J&T:lle: kirjoita JT mukaan. |
+| `0148291057364` | 13 numeroa ilman JT-alkua. J&T:n oma seuranta lisää JT:n itse. Peekissä pelkät numerot sopivat muille kuljetusyhtiöille, kuten DPD Francelle ja Yundalle, eivät J&T:lle: kirjoita JT mukaan. |
 
 Pienet kirjaimet, välilyönnit ja viivat eivät vaikuta Peekissä.
 
@@ -60,7 +60,7 @@ Manner-Kiinan pikakuljetusmarkkinoiden hallintamääräykset (Express Market Adm
 
 ## J&T-paketti ei päivity, katosi tai palautettiin
 
-**Ei mitään vielä.** Jos J&T:n seuranta sanoo, ettei rahtikirjaa löydy (`抱歉！未查到此运单`), tarkista numero myyjältä. Sillä välin Peek näyttää "No tracking history yet" paketille, jolle ei ole valittu kuljettajaa, ja "Waiting for J&T Express China" paketille, joka on merkitty J&T Express Chinalle. Ilman neljää viimeistä puhelinnumeroa, jos millään seurantapalvelullakaan ei ole pakettia, Peek näyttää toisesta tarkistuksesta alkaen "Update unavailable" ja painikkeen "Update tracking details" niiden lisäämistä varten.
+**Ei mitään vielä.** Jos J&T:n seuranta sanoo, ettei rahtikirjaa löydy (`抱歉！未查到此运单`), tarkista numero myyjältä. Sillä välin Peek näyttää "No tracking history yet" paketille, jolle ei ole valittu kuljetusyhtiötä, ja "Waiting for J&T Express China" paketille, joka on merkitty J&T Express Chinalle. Ilman neljää viimeistä puhelinnumeroa, jos millään seurantapalvelullakaan ei ole pakettia, Peek näyttää toisesta tarkistuksesta alkaen "Update unavailable" ja painikkeen "Update tracking details" niiden lisäämistä varten.
 
 **Ei päivitystä.** Kun matkalla olevassa paketissa ei ole ollut uutta vaihetta 4 päivään, Peek merkitsee sen viimeisimmän vaiheen päivällä: "No tracking update since Mon 12 Oct". Se huomauttaa, että paketit hiljenevät usein, ja jatkaa kyselyä; kolmen viikon jälkeen ilman uutta se kehottaa kysymään myyjältä. Katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating) ja [pakettien seuranta Kiinasta](guide:tracking-from-china).
 
@@ -83,17 +83,17 @@ Itse tilauksen osalta kysy myyjältä.
 
 ## Seuraa J&T Express China -pakettia Peekillä
 
-Pelkän muodon perusteella Peek ei voi tietää, kuuluuko JT-numero J&T Chinalle vai Kaakkois-Aasian J&T Expressille. Liitä se silti: [Peek](/) seuraa yli 4 500 kuljettajaa.
+Pelkän muodon perusteella Peek ei voi tietää, kuuluuko JT-numero J&T Chinalle vai Kaakkois-Aasian J&T Expressille. Liitä se silti: [Peek](/) seuraa yli 4 500 kuljetusyhtiötä.
 
-- **Liitetty yksinään.** Peek kysyy siitä seurantapalveluilta ja näyttää sillä välin "Checking tracking services…". Jos seurantapalveluilla on paketti ja ne nimeävät J&T Express Chinan päivättyine vaiheineen, Peek kirjaa sen sinne itse. Jos jollakin on paketti mutta kuljettaja ei ole vielä varma, näet "Tracking history found. Peek will confirm the carrier after saving." Jos millään ei vielä ole sitä, numeron alla lukee "not found yet · Peek keeps checking". Lisää se silti.
+- **Liitetty yksinään.** Peek kysyy siitä seurantapalveluilta ja näyttää sillä välin "Checking tracking services…". Jos seurantapalveluilla on paketti ja ne nimeävät J&T Express Chinan päivättyine vaiheineen, Peek kirjaa sen sinne itse. Jos jollakin on paketti mutta kuljetusyhtiö ei ole vielä varma, näet "Tracking history found. Peek will confirm the carrier after saving." Jos millään ei vielä ole sitä, numeron alla lukee "not found yet · Peek keeps checking". Lisää se silti.
 - **Itse valittu.** Napauta "Change" ja valitse J&T Express China kohdasta "Fits this number", tai hae J&T tai 极兔 kohdasta "All carriers". Jo lisäämässäsi paketissa käytä "Change carrier". Tee samoin, jos Peek joskus kirjaa J&T China -paketin J&T Expressin alle.
 - **Linkki.** Liitä J&T Chinan seurantalinkki (jtexpress.com.cn, jossa `indexIpt=` ja numero), niin Peek kirjaa paketin heti J&T Express Chinan alle ("Detected carrier").
 
-**Mistä vaiheet tulevat.** J&T:n seuranta näyttää paketin vain vastaanottajan tai lähettäjän puhelinnumeron neljällä viimeisellä numerolla. Kun J&T Express China on paketin kuljettaja, kirjoita ne kohtaan "Last 4 digits of the phone number" pakettia lisätessäsi tai kuljettajaa vaihtaessasi, tai napauta "Add the digits" paketin sivulla: tällöin Peek lukee J&T:n seurantaa ja näyttää vaiheet J&T:n kiinankielisinä teksteinä. Peek säilyttää numerot paketin yhteydessä ja lähettää ne vain J&T:lle. Ilman niitä Peek kysyy sen sijaan seurantapalveluilta — ParcelsApp, Ship24 ja 17TRACK vaihtelevassa järjestyksessä — ja näyttää ensimmäisen paketin tuntevan palvelun tilan ja historian kyseisen palvelun sanoin. Ne eivät välttämättä vastaa J&T:n yllä olevia kiinankielisiä tiloja ja voivat olla J&T:n omaa seurantaa jäljessä.
+**Mistä vaiheet tulevat.** J&T:n seuranta näyttää paketin vain vastaanottajan tai lähettäjän puhelinnumeron neljällä viimeisellä numerolla. Kun J&T Express China on paketin kuljetusyhtiö, kirjoita ne kohtaan "Last 4 digits of the phone number" pakettia lisätessäsi tai kuljetusyhtiötä vaihtaessasi, tai napauta "Add the digits" paketin sivulla: tällöin Peek lukee J&T:n seurantaa ja näyttää vaiheet J&T:n kiinankielisinä teksteinä. Peek säilyttää numerot paketin yhteydessä ja lähettää ne vain J&T:lle. Ilman niitä Peek kysyy sen sijaan seurantapalveluilta — ParcelsApp, Ship24 ja 17TRACK vaihtelevassa järjestyksessä — ja näyttää ensimmäisen paketin tuntevan palvelun tilan ja historian kyseisen palvelun sanoin. Ne eivät välttämättä vastaa J&T:n yllä olevia kiinankielisiä tiloja ja voivat olla J&T:n omaa seurantaa jäljessä.
 
 **Linkki paketin sivulla.** Kunnes jollakin palvelulla on paketti, "Open the J&T Express China website" avaa numeron J&T:n seurannassa. Kun palvelulla on se, linkki avaa sen sijaan kyseisen palvelun, kuten "Open the ParcelsApp website".
 
-**Toinen kuljettaja toimittaa.** Jos seurantapalvelu nimeää paketillesi toisen kuljettajan sen omalla numerolla ja Peek lukee kyseisen kuljettajan omaa seurantaa, Peek kysyy myös siltä. Kun tämä kuljettaja näyttää vähintään yhtä tuoreen skannauksen kuin palvelun uusin, Peek seuraa pakettia siellä. Huolitsijan numero on erikseen lisättävä paketti.
+**Toinen kuljetusyhtiö toimittaa.** Jos seurantapalvelu nimeää paketillesi toisen kuljetusyhtiön sen omalla numerolla ja Peek lukee kyseisen kuljetusyhtiön omaa seurantaa, Peek kysyy myös siltä. Kun tämä kuljetusyhtiö näyttää vähintään yhtä tuoreen skannauksen kuin palvelun uusin, Peek seuraa pakettia siellä. Huolitsijan numero on erikseen lisättävä paketti.
 
 **Tarkistukset ja ilmoitukset.** Kun paketti on seurantapalvelussa, Peek tarkistaa sen tunnin välein, 3 tunnin välein päivän kuluttua ilman uutta vaihetta ja enintään 15 minuutin välein sinä päivänä, jona se on jakelussa — vain kun pidät sen auki tai ilmoitukset ovat päällä. Se voi ilmoittaa sinulle vaihtoehdoilla "Every scan", "Important steps" tai "Delivery only". Paketille, joka voi odottaa noutopisteessä tai lokerikossa, valitse "Important steps": "Delivery only" ei kerro, kun se on valmis noudettavaksi. Peek ei voi ottaa yhteyttä J&T:hen, huolitsijaan tai myyjään puolestasi.
 
@@ -105,7 +105,7 @@ Kyllä. J&T Express perustettiin Indonesiassa elokuussa 2015 ja aloitti toiminna
 
 ### Miltä J&T Express China -seurantanumero näyttää?
 
-JT ja 13 numeroa, kuten `JT4829105736491`. Pidä JT mukana Peekissä: pelkät 13 numeroa sopivat muille kuljettajille.
+JT ja 13 numeroa, kuten `JT4829105736491`. Pidä JT mukana Peekissä: pelkät 13 numeroa sopivat muille kuljetusyhtiöille.
 
 ### Mitä 已签收 tarkoittaa J&T-seurannassa?
 
@@ -129,5 +129,5 @@ Ei omalla kansainvälisellä palvelullaan: J&T Chinan International Standard Exp
 - [J&T Express China: J&T International Standard Express](https://www.jtexpress.com.cn/internationalv3.html) – seitsemän maata
 - [Kiinan liikenneministeriö: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – suostumus lokerikkoihin ja asemille, tarkistus toimitettaessa, valitukset
 - [Universal Parcel Scraper: J&T Express China](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-cn) – numeromuoto, nimet, seurantalinkki, neljä viimeistä puhelinnumeroa, seurantapalvelut, tilojen merkitykset
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – jaettu JT-muoto, 13-numeroiset kuljettajat, seurantapalvelujen järjestys, luovutukset
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – jaettu JT-muoto, 13-numeroiset kuljetusyhtiöt, seurantapalvelujen järjestys, luovutukset
 :::

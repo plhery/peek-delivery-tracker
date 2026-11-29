@@ -26260,6 +26260,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#045cd7"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-pracenje-posiljke",
+      "title": "WanbExpress praćenje: WNB…YQ brojevi, skenovi i dostava",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-pracenje-posiljke",
@@ -26468,6 +26476,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JS Express sledenje pošiljki: številke JSE…YQ in dostava",
       "name": "JS Express",
       "color": "#fe9b00"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-sledenje-posiljke",
+      "title": "Sledenje WanbExpress: številke WNB…YQ, skeni in dostava",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "gzyl",
@@ -26922,6 +26938,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-sutijuma-izsekosana",
+      "title": "WanbExpress izsekošana: WNB…YQ numuri, skeni un piegāde",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-sutijuma-sekosana",
@@ -27122,6 +27146,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT paki jälgimine: JRT…MM numbrid, lennud ja DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-paki-jalgimine",
+      "title": "WanbExpress paki jälgimine: WNB…YQ numbrid, skannid, tarne",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "gzyl",
@@ -27662,6 +27694,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT praćenje pošiljke: JRT…MM brojevi, letovi i DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-pracenje-posiljke",
+      "title": "WanbExpress praćenje: WNB…YQ brojevi, skenovi i dostava",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "huahan",

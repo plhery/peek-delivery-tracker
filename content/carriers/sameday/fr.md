@@ -3,7 +3,7 @@ title: Suivi Sameday : AWB, easybox et statuts expliqués
 description: Suis un colis Sameday en Roumanie ou en Bulgarie : numéro AWB, statuts de suivi, délais easybox et SAMEDAY point, absences, réclamations et contacts.
 slug: suivi-sameday
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Sameday est un transporteur roumain, également présent en Bulgarie, qui exploite son propre réseau de consignes automatiques easybox. Suis ton colis avec son numéro AWB — indiqué dans le SMS, l’e-mail et l’application SAMEDAY App — sur la page de suivi de sameday.ro ou via « Check AWB » sur sameday.bg, ou en le collant dans le champ ci-dessus.
@@ -105,9 +105,9 @@ En Bulgarie, les réclamations écrites s’envoient à claims@sameday.bg. En Ro
 - [Sameday : FAQ easybox delivery (Bulgarie)](https://sameday.bg/frequent-questions/easybox-delivery/?lang=en) – 48 et 72 heures, prolongation
 - [Sameday : FAQ delivery to address (Bulgarie)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en) – SMS du jour, reprogrammation
 - [Sameday : SAMEDAY point (Bulgarie)](https://sameday.bg/sameday-point/?lang=en) – 48 heures ouvrées
-- [Sameday : Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/) – claims@sameday.bg, 6 mois, 7,67 €, délais de réponse, CRC
+- [Sameday : Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/) – claims@sameday.bg, 6 mois, 7,67 €, délais de réponse, CRC
 - [Sameday : Доставка до easybox](https://sameday.bg/pravila-i-usloviya-za-predostavyane-na-n/) – conditions easybox : 36 heures, 24 heures en haute saison
-- [Sameday : Често задавани въпроси](https://sameday.bg/frequent-questions/) – 72 heures en consigne
+- [Sameday : Често задавани въпроси](https://sameday.bg/chesto-zadavani-vaprosi/) – 72 heures en consigne
 - [Sameday : Accueil (Bulgarie)](https://sameday.bg/) – près de 1 000 easybox
 - [Sameday : Sameday App (Bulgarie)](https://sameday.bg/sameday-app/) – 800 easybox
 - [Sameday : Accueil (Hongrie)](https://sameday.hu/) – arrêt d’activité au 23 juillet 2026

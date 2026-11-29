@@ -3,7 +3,7 @@ title: Seguimento Sameday: AWB, easybox e estados explicados
 description: Segue uma encomenda Sameday na Roménia ou Bulgária: número AWB, significado dos estados, prazos easybox e SAMEDAY point, falhas de entrega e contactos.
 slug: seguimento-sameday
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 A Sameday é uma transportadora romena, também ativa na Bulgária, com a sua própria rede de cacifos automáticos easybox. Segue a encomenda com o AWB — o código enviado por SMS, e-mail e na SAMEDAY App — na página de seguimento de sameday.ro ou em «Check AWB» em sameday.bg, ou colando-o na caixa acima.
@@ -105,9 +105,9 @@ Na Bulgária, as reclamações escritas seguem para claims@sameday.bg. Na Romén
 - [Sameday: FAQ easybox delivery (Bulgária)](https://sameday.bg/frequent-questions/easybox-delivery/?lang=en) – 48 e 72 horas, prolongamento
 - [Sameday: FAQ delivery to address (Bulgária)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en) – SMS no dia, reagendamento
 - [Sameday: SAMEDAY point (Bulgária)](https://sameday.bg/sameday-point/?lang=en) – 48 horas úteis
-- [Sameday: Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/) – claims@sameday.bg, 6 meses, 7,67 €, prazos de resposta, CRC
+- [Sameday: Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/) – claims@sameday.bg, 6 meses, 7,67 €, prazos de resposta, CRC
 - [Sameday: Доставка до easybox](https://sameday.bg/pravila-i-usloviya-za-predostavyane-na-n/) – termos easybox: 36 horas, 24 em picos
-- [Sameday: Често задавани въпроси](https://sameday.bg/frequent-questions/) – 72 horas em cacifo
+- [Sameday: Често задавани въпроси](https://sameday.bg/chesto-zadavani-vaprosi/) – 72 horas em cacifo
 - [Sameday: Início (Bulgária)](https://sameday.bg/) – quase 1 000 easybox
 - [Sameday: Sameday App (Bulgária)](https://sameday.bg/sameday-app/) – 800 easybox
 - [Sameday: Início (Hungria)](https://sameday.hu/) – encerramento a partir de 23 de julho de 2026

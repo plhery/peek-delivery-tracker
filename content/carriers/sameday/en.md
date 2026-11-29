@@ -3,7 +3,7 @@ title: Sameday tracking: AWB, easybox and statuses explained
 description: Track a Sameday parcel in Romania or Bulgaria with your AWB: English status meanings, easybox pickup times, missed delivery options and phone support.
 slug: sameday-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Sameday is a Romanian courier also operating in Bulgaria, with its own easybox parcel lockers and SAMEDAY points. Track a parcel with your AWB number (from Sameday's SMS, email or the SAMEDAY App) on sameday.ro, under "Check AWB" on sameday.bg, or in the box above. Below: what Sameday's English statuses mean, easybox pickup times and PIN rules, missed-delivery rescheduling, and customer service numbers.
@@ -115,9 +115,9 @@ In Romania, call 021 637 06 60 (Monday to Friday 09:00–13:00 and 13:30–17:00
 - [Sameday: FAQ easybox delivery (Bulgaria)](https://sameday.bg/frequent-questions/easybox-delivery/?lang=en) – 48 and 72 hours, extension
 - [Sameday: FAQ delivery to address (Bulgaria)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en) – delivery-day SMS, rescheduling
 - [Sameday: SAMEDAY point (Bulgaria)](https://sameday.bg/sameday-point/?lang=en) – 48 working hours
-- [Sameday: Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/) – claims@sameday.bg, 6 months, sender or recipient, €7.67, answer times, CRC
+- [Sameday: Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/) – claims@sameday.bg, 6 months, sender or recipient, €7.67, answer times, CRC
 - [Sameday: Доставка до easybox](https://sameday.bg/pravila-i-usloviya-za-predostavyane-na-n/) – easybox terms: 36 hours, 24 at busy times
-- [Sameday: Често задавани въпроси](https://sameday.bg/frequent-questions/) – 72-hour locker figure
+- [Sameday: Често задавани въпроси](https://sameday.bg/chesto-zadavani-vaprosi/) – 72-hour locker figure
 - [Sameday: Home (Bulgaria)](https://sameday.bg/) – nearly 1,000 easyboxes
 - [Sameday: Sameday App (Bulgaria)](https://sameday.bg/sameday-app/) – 800 easyboxes
 - [Sameday: Home (Hungary)](https://sameday.hu/) – closure from 23 July 2026

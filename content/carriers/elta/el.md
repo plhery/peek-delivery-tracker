@@ -3,7 +3,7 @@ title: Εντοπισμός δέματος ΕΛΤΑ: κωδικός, κατασ�
 description: Πώς εντοπίζετε δέμα ΕΛΤΑ ή ΕΛΤΑ Courier: πού θα βρείτε τον κωδικό, τι σημαίνουν οι καταστάσεις, PostBox, εκτελωνισμός, αναζήτηση και επικοινωνία.
 slug: elta-entopismos-dematos
 published: 2026-10-22
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 Τα ΕΛΤΑ (Ελληνικά Ταχυδρομεία) είναι ο εθνικός ταχυδρομικός φορέας της Ελλάδας και η ΕΛΤΑ Courier είναι η υπηρεσία ταχυμεταφορών τους. Ένα ταχυδρομικό αντικείμενο το εντοπίζετε στον [Εντοπισμό Αντικειμένου](https://www.elta.gr/track) του elta.gr και μια αποστολή courier στην [Αναζήτηση Αποστολής](https://www.elta-courier.gr/search) του elta-courier.gr. Μπορείτε επίσης να επικολλήσετε τον κωδικό στο πεδίο επάνω. Τον κωδικό τον δίνει ο αποστολέας: θα τον βρείτε στην απόδειξη κατάθεσης, στο voucher της ΕΛΤΑ Courier ή στο μήνυμα του καταστήματος από το οποίο αγοράσατε.
@@ -117,6 +117,6 @@ PostBox μπορείτε να διαλέξετε μόνοι σας: στο SMS �
 - [ΕΛΤΑ Courier: Συχνές ερωτήσεις](https://www.elta-courier.gr/faq) – δύο προσπάθειες, ωράριο καταστημάτων, αλλαγή διεύθυνσης, ασφάλιση, 11120
 - [ΕΛΤΑ Courier: Επικοινωνία](https://www.elta-courier.gr/contact) – 210 6073000, ωράριο εντοπισμού, δήλωση επιφύλαξης σε μία εργάσιμη
 - [ΕΛΤΑ Courier: Έντυπο Αποζημίωσης](https://www.elta-courier.gr/apozimiwseis) – e-mail αποζημιώσεων, δικαιολογητικά
-- [ΕΛΤΑ: Γενικοί όροι Courier](https://media.elta.gr/uploads/media/etairia/general_terms_courier_12_2024_compressed%20(1).pdf) – σε ποιον καταβάλλεται η αποζημίωση
+- [ΕΛΤΑ: Γενικοί όροι Courier](https://media.elta.gr/uploads/media/etairia/general_terms_courier_12_2024_compressed%20%281%29.pdf) – σε ποιον καταβάλλεται η αποζημίωση
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – τι διαβάζει το Peek
 :::

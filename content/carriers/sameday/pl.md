@@ -3,7 +3,7 @@ title: Śledzenie Sameday: numer AWB, easybox i statusy
 description: Śledź paczkę Sameday w Rumunii lub Bułgarii: numer AWB, znaczenie statusów, terminy w easybox i SAMEDAY point, nieudane doręczenia oraz kontakt.
 slug: sledzenie-sameday
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Sameday to rumuńska firma kurierska działająca również w Bułgarii, z własną siecią automatów paczkowych easybox. Paczkę sprawdzisz po numerze AWB z SMS-a, e-maila lub aplikacji SAMEDAY App na stronie śledzenia sameday.ro albo w sekcji „Check AWB” na sameday.bg, a także wklejając go w pole powyżej.
@@ -105,9 +105,9 @@ W Bułgarii pisemne reklamacje przyjmuje claims@sameday.bg. W Rumunii Sameday ko
 - [Sameday: FAQ easybox delivery (Bułgaria)](https://sameday.bg/frequent-questions/easybox-delivery/?lang=en) – 48 i 72 godziny, przedłużenie
 - [Sameday: FAQ delivery to address (Bułgaria)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en) – SMS w dniu doręczenia, zmiana terminu
 - [Sameday: SAMEDAY point (Bułgaria)](https://sameday.bg/sameday-point/?lang=en) – 48 godzin roboczych
-- [Sameday: Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/) – claims@sameday.bg, 6 miesięcy, 7,67 €, terminy odpowiedzi, CRC
+- [Sameday: Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/) – claims@sameday.bg, 6 miesięcy, 7,67 €, terminy odpowiedzi, CRC
 - [Sameday: Доставка до easybox](https://sameday.bg/pravila-i-usloviya-za-predostavyane-na-n/) – regulamin easybox: 36 godzin, 24 w szczycie
-- [Sameday: Често задавани въпроси](https://sameday.bg/frequent-questions/) – 72 godziny w automacie
+- [Sameday: Често задавани въпроси](https://sameday.bg/chesto-zadavani-vaprosi/) – 72 godziny w automacie
 - [Sameday: Strona główna (Bułgaria)](https://sameday.bg/) – blisko 1000 easybox
 - [Sameday: Sameday App (Bułgaria)](https://sameday.bg/sameday-app/) – 800 easybox
 - [Sameday: Strona główna (Węgry)](https://sameday.hu/) – zakończenie działalności 23 lipca 2026

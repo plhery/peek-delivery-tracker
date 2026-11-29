@@ -3,7 +3,7 @@ title: Urmărire colet Sameday — AWB, easybox, statusuri și contact
 description: Urmărește colete Sameday în România și Bulgaria: format AWB, statusuri, termen păstrare easybox 36–72 ore, SAMEDAY point, reclamații ANCOM și 021 637 06 60.
 slug: urmarire-colet-sameday
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 **Sameday** este o companie de curierat din România, activă și în Bulgaria, cu propria rețea de peste 4.700 de lockere **easybox** în România și puncte partenere **SAMEDAY point** ([sameday.ro](https://sameday.ro/)). Poți urmări un colet folosind numărul **AWB** din SMS, e-mail sau aplicația SAMEDAY App — pe pagina de urmărire de pe `sameday.ro`, la „Check AWB” pe `sameday.bg` sau lipind codul direct în câmpul de mai sus.
@@ -109,7 +109,7 @@ Da, dacă ai comandat folosind numărul tău de telefon: instalează și deschid
 - [Sameday — Contacts (Bulgaria)](https://sameday.bg/contacts-sameday/?lang=en)
 - [Sameday — FAQ delivery to address (Bulgaria)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en)
 - [Sameday — SAMEDAY point (Bulgaria)](https://sameday.bg/sameday-point/?lang=en)
-- [Sameday — Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/)
+- [Sameday — Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/)
 - [Sameday — Home (Bulgaria)](https://sameday.bg/)
 - [Sameday — Sameday App (Bulgaria)](https://sameday.bg/sameday-app/)
 - [Sameday — Home (Hungary)](https://sameday.hu/)

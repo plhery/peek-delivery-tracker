@@ -3,7 +3,7 @@ title: Seguimiento Sameday: AWB, easybox y estados
 description: Sigue un paquete Sameday en Rumanía o Bulgaria: número AWB, estados de seguimiento, plazos en easybox y SAMEDAY point, entregas fallidas y contactos.
 slug: seguimiento-sameday
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Sameday es una empresa de mensajería rumana, también presente en Bulgaria, que gestiona su propia red de taquillas automáticas easybox. Sigue tu paquete con su AWB —el código que aparece en el SMS, correo electrónico y la SAMEDAY App— en la página de seguimiento de sameday.ro o en «Check AWB» en sameday.bg, o pegándolo en el buscador de arriba.
@@ -105,9 +105,9 @@ En Bulgaria las reclamaciones por escrito se envían a claims@sameday.bg. En Rum
 - [Sameday: FAQ easybox delivery (Bulgaria)](https://sameday.bg/frequent-questions/easybox-delivery/?lang=en) – 48 y 72 horas, ampliación
 - [Sameday: FAQ delivery to address (Bulgaria)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en) – SMS del día, cambio de fecha
 - [Sameday: SAMEDAY point (Bulgaria)](https://sameday.bg/sameday-point/?lang=en) – 48 horas laborables
-- [Sameday: Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/) – claims@sameday.bg, 6 meses, 7,67 €, plazos de respuesta, CRC
+- [Sameday: Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/) – claims@sameday.bg, 6 meses, 7,67 €, plazos de respuesta, CRC
 - [Sameday: Доставка до easybox](https://sameday.bg/pravila-i-usloviya-za-predostavyane-na-n/) – condiciones easybox: 36 horas, 24 en picos
-- [Sameday: Често задавани въпроси](https://sameday.bg/frequent-questions/) – 72 horas en taquilla
+- [Sameday: Често задавани въпроси](https://sameday.bg/chesto-zadavani-vaprosi/) – 72 horas en taquilla
 - [Sameday: Inicio (Bulgaria)](https://sameday.bg/) – casi 1.000 easybox
 - [Sameday: Sameday App (Bulgaria)](https://sameday.bg/sameday-app/) – 800 easybox
 - [Sameday: Inicio (Hungría)](https://sameday.hu/) – cierre desde el 23 de julio de 2026

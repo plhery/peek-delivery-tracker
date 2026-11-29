@@ -3,7 +3,7 @@ title: Sameday Sendungsverfolgung: AWB, easybox und Status
 description: Verfolge ein Sameday-Paket in Rumänien oder Bulgarien: AWB-Nummer, Statusmeldungen, easybox-Fristen, SAMEDAY points, Reklamationen und Kontakte.
 slug: sameday-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Sameday ist ein rumänischer Paketdienst, der auch in Bulgarien tätig ist und ein eigenes Netz aus easybox-Paketstationen betreibt. Verfolge deine Sendung mit der AWB-Nummer aus der SAMEDAY App oder den SMS und E-Mails von Sameday auf der Trackingseite von sameday.ro oder unter „Check AWB“ auf sameday.bg – oder direkt im Suchfeld oben.
@@ -105,9 +105,9 @@ In Bulgarien gehen schriftliche Reklamationen an claims@sameday.bg. In Rumänien
 - [Sameday: FAQ easybox delivery (Bulgarien)](https://sameday.bg/frequent-questions/easybox-delivery/?lang=en) – 48 und 72 Stunden, Verlängerung
 - [Sameday: FAQ delivery to address (Bulgarien)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en) – Liefertag-SMS, Umterminierung
 - [Sameday: SAMEDAY point (Bulgarien)](https://sameday.bg/sameday-point/?lang=en) – 48 Arbeitsstunden
-- [Sameday: Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/) – claims@sameday.bg, 6 Monate, 7,67 €, Antwortfristen, CRC
+- [Sameday: Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/) – claims@sameday.bg, 6 Monate, 7,67 €, Antwortfristen, CRC
 - [Sameday: Доставка до easybox](https://sameday.bg/pravila-i-usloviya-za-predostavyane-na-n/) – easybox-Bedingungen: 36 Stunden, 24 in Spitzenzeiten
-- [Sameday: Често задавани въпроси](https://sameday.bg/frequent-questions/) – 72 Stunden Lagerung
+- [Sameday: Често задавани въпроси](https://sameday.bg/chesto-zadavani-vaprosi/) – 72 Stunden Lagerung
 - [Sameday: Startseite (Bulgarien)](https://sameday.bg/) – fast 1.000 easybox-Stationen
 - [Sameday: Sameday App (Bulgarien)](https://sameday.bg/sameday-app/) – 800 easybox-Stationen
 - [Sameday: Startseite (Ungarn)](https://sameday.hu/) – Einstellung ab 23. Juli 2026

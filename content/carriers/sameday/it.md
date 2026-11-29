@@ -3,7 +3,7 @@ title: Tracciamento Sameday: AWB, easybox e stati spiegati
 description: Traccia un pacco Sameday in Romania o Bulgaria: codice AWB, significato degli stati, giacenza in easybox e SAMEDAY point, mancate consegne e contatti.
 slug: tracciamento-sameday
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Sameday è un corriere rumeno attivo anche in Bulgaria con la propria rete di locker automatici easybox. Traccia la spedizione con il codice AWB indicato negli SMS, nelle e-mail e nella SAMEDAY App, nella pagina di tracciamento di sameday.ro o nella sezione «Check AWB» su sameday.bg, oppure incollandolo qui sopra.
@@ -105,9 +105,9 @@ In Bulgaria i reclami scritti vanno a claims@sameday.bg. In Romania Sameday usa 
 - [Sameday: FAQ easybox delivery (Bulgaria)](https://sameday.bg/frequent-questions/easybox-delivery/?lang=en) – 48 e 72 ore, proroga
 - [Sameday: FAQ delivery to address (Bulgaria)](https://sameday.bg/frequent-questions/delivery-to-address/?lang=en) – SMS del giorno, riprogrammazione
 - [Sameday: SAMEDAY point (Bulgaria)](https://sameday.bg/sameday-point/?lang=en) – 48 ore lavorative
-- [Sameday: Общи условия](https://sameday.bg/terms-and-conditions-delivery-courier-services-bg/) – claims@sameday.bg, 6 mesi, 7,67 €, tempi di risposta, CRC
+- [Sameday: Общи условия](https://sameday.bg/pravila-i-usloviya-za-kurierski-uslugi/) – claims@sameday.bg, 6 mesi, 7,67 €, tempi di risposta, CRC
 - [Sameday: Доставка до easybox](https://sameday.bg/pravila-i-usloviya-za-predostavyane-na-n/) – condizioni easybox: 36 ore, 24 nei picchi
-- [Sameday: Често задавани въпроси](https://sameday.bg/frequent-questions/) – 72 ore in locker
+- [Sameday: Често задавани въпроси](https://sameday.bg/chesto-zadavani-vaprosi/) – 72 ore in locker
 - [Sameday: Home (Bulgaria)](https://sameday.bg/) – quasi 1.000 easybox
 - [Sameday: Sameday App (Bulgaria)](https://sameday.bg/sameday-app/) – 800 easybox
 - [Sameday: Home (Ungheria)](https://sameday.hu/) – cessazione attività dal 23 luglio 2026

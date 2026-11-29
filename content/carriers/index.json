@@ -146,7 +146,7 @@
   { "id": "tnt-it", "catalog": "tnt-it", "name": "TNT Italy", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "tnt", "catalog": "tnt", "name": "TNT", "languages": ["en", "pt", "fr", "de", "es", "pl", "it", "zh", "pt-br"] },
   { "id": "sf-express", "catalog": "sf-express", "name": "SF Express", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "zh", "pt-br"] },
-  { "id": "straightship", "catalog": "straightship", "name": "Straightship", "languages": ["en", "zh", "fr", "de", "es", "it", "pt", "pl", "pt-br", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el"] },
+  { "id": "straightship", "catalog": "straightship", "name": "Straightship", "languages": ["en", "zh", "fr", "de", "es", "it", "pt", "pl", "pt-br", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "correios-br", "catalog": "correios-br", "name": "Correios Brazil", "languages": ["en", "pt-br", "es", "fr", "de", "it", "pt", "pl", "zh"] },
   { "id": "yto", "catalog": "yto", "name": "YTO Express", "languages": ["en", "ru", "zh", "pt-br", "fr", "de", "es", "it", "pt", "pl", "fi", "nl", "lt", "lv", "et", "uk", "sr"] },
   { "id": "spx-br", "catalog": "spx-br", "name": "SPX Express Brazil", "languages": ["en", "pt-br", "fr", "de", "es", "it", "pt", "pl", "zh"] },

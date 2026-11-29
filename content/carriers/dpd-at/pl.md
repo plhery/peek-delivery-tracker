@@ -3,7 +3,7 @@ title: Śledzenie DPD Austria: statusy, punkty Pickup i kontakt
 description: Śledź paczkę DPD w Austrii: 14-cyfrowy numer i kod PIN, statusy myDPD, terminy odbioru w Pickup, cło i kontakt z DPD Austria.
 slug: sledzenie-dpd-austria
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Austria to prywatna firma kurierska z siedzibą w Leopoldsdorf. Na terenie Austrii doręcza paczki zazwyczaj w jeden dzień roboczy od przekazania przesyłki przez sklep. Paczkę sprawdzisz w [myDPD](https://www.mydpd.at/) – na stronie i w aplikacji DPD Austria – wpisując 14-cyfrowy numer z potwierdzenia wysyłki ze sklepu albo wklejając go w pole powyżej.
@@ -73,7 +73,7 @@ O zwrot pieniędzy lub nową wysyłkę zwróć się do sklepu, bo to on ma umow�
 Peek nie skontaktuje się z DPD ani ze sklepem w twoim imieniu. Na stronach DPD Austria:
 
 - **Telefon:** 05 03 73 420 (+43 5 03 73 420 z zagranicy), infolinia dla klientów indywidualnych, od poniedziałku do piątku 7:00–18:00 (czasu austriackiego).
-- **Online:** [formularz kontaktowy DPD Austria dla odbiorców](https://www.dpd.com/at/en/support/contact-form-consignee/) z numerem paczki lub PIN-em, imieniem, nazwiskiem i e-mailem. DPD prosi o korzystanie z jednego kanału naraz, bo równoległe zgłoszenia spowalniają obsługę.
+- **Online:** [formularz kontaktowy DPD Austria dla odbiorców](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) z numerem paczki lub PIN-em, imieniem, nazwiskiem i e-mailem. DPD prosi o korzystanie z jednego kanału naraz, bo równoległe zgłoszenia spowalniają obsługę.
 - **Poczta:** DPD Direct Parcel Distribution Austria GmbH, Arbeitergasse 46, 2333 Leopoldsdorf.
 
 > W obiegu są fałszywe e-maile i SMS-y podszywające się pod DPD. DPD zaleca: nie płać, nie otwieraj załączników, nie klikaj linków logowania i usuń wiadomość. W razie straty pieniędzy DPD radzi zgłosić sprawę policji. Zobacz [fałszywe SMS-y o przesyłkach](guide:delivery-scam-texts).
@@ -127,7 +127,7 @@ Sklep przesłał do DPD dane przesyłki, ale DPD nie ma jeszcze paczki. Jeśli s
 - [DPD Austria: My parcel can't be located](https://www.dpd.com/at/en/faq/mein-paket-ist-unauffindbar-was-soll-ich-tun/) – obsługa klienta
 - [DPD Austria: Parcel arrives damaged](https://www.dpd.com/at/en/faq/was-ist-zu-tun-wenn-ein-paket-beschadigt-beim-empfanger-ankommt/) – najpierw nadawca
 - [DPD Austria: Contact](https://www.dpd.com/at/en/support/contact/) – telefon, godziny
-- [DPD Austria: Contact form for consignees](https://www.dpd.com/at/en/support/contact-form-consignee/) – jeden kanał naraz
+- [DPD Austria: Kontaktformular Empfänger](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) – jeden kanał naraz
 - [DPD Austria: Security](https://www.dpd.com/at/en/security/) – fałszywe e-maile i SMS-y
 - [DPD Austria: Legal notice](https://www.dpd.com/at/en/legal-notice/) – firma, adres, numer z zagranicy
 - [Komisja Europejska: reforma celna UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 € od 1 lipca 2026 r., opłata 2 € od 1 listopada 2026 r.

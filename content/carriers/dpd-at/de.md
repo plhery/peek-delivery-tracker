@@ -3,7 +3,7 @@ title: DPD Austria Sendungsverfolgung: Status, Pickup & Kontakt
 description: DPD-Paket in Österreich verfolgen: 14-stellige Paketnummer und PIN, myDPD-Status, Pickup-Fristen, Zoll und Kontakt zu DPD Austria.
 slug: dpd-austria-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Austria ist ein privater Paketdienst mit Sitz in Leopoldsdorf. Innerhalb Österreichs liefert DPD in der Regel innerhalb eines Werktags, nachdem der Shop das Paket übergeben hat. Verfolge deine Sendung auf [myDPD](https://www.mydpd.at/), der Website und App von DPD Austria, mit der 14-stelligen Paketnummer aus der Versandmail des Shops, oder füge die Nummer oben ein.
@@ -73,7 +73,7 @@ Für eine Erstattung oder Ersatzlieferung wende dich an den Shop, denn er hat de
 Peek kann DPD oder den Shop nicht für dich kontaktieren. Laut den Kontaktseiten von DPD Austria:
 
 - **Telefon:** 05 03 73 420 (+43 5 03 73 420 aus dem Ausland), Servicehotline für Privatkunden, Montag bis Freitag 7:00 bis 18:00 Uhr (österreichische Zeit).
-- **Online:** [Kontaktformular für Empfänger von DPD Austria](https://www.dpd.com/at/en/support/contact-form-consignee/) mit Paketnummer oder PIN, Name und E-Mail. DPD bittet darum, nur einen Kanal gleichzeitig zu nutzen, da mehrfache Anfragen die Bearbeitung verzögern.
+- **Online:** [Kontaktformular für Empfänger von DPD Austria](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) mit Paketnummer oder PIN, Name und E-Mail. DPD bittet darum, nur einen Kanal gleichzeitig zu nutzen, da mehrfache Anfragen die Bearbeitung verzögern.
 - **Post:** DPD Direct Parcel Distribution Austria GmbH, Arbeitergasse 46, 2333 Leopoldsdorf.
 
 > Gefälschte E-Mails und SMS im Namen von DPD sind im Umlauf. DPD rät: nicht zahlen, keine Anhänge öffnen, keine Login-Links anklicken und die Nachricht löschen. Bei finanziellem Schaden empfiehlt DPD eine Anzeige bei der Polizei. Siehe [Betrugs-SMS zu Paketen](guide:delivery-scam-texts).
@@ -127,7 +127,7 @@ Der Shop hat DPD die Paketdaten geschickt, das Paket selbst aber noch nicht übe
 - [DPD Austria: My parcel can't be located](https://www.dpd.com/at/en/faq/mein-paket-ist-unauffindbar-was-soll-ich-tun/) – Kundenservice
 - [DPD Austria: Parcel arrives damaged](https://www.dpd.com/at/en/faq/was-ist-zu-tun-wenn-ein-paket-beschadigt-beim-empfanger-ankommt/) – zuerst an den Absender
 - [DPD Austria: Contact](https://www.dpd.com/at/en/support/contact/) – Telefonnummer, Servicezeiten
-- [DPD Austria: Contact form for consignees](https://www.dpd.com/at/en/support/contact-form-consignee/) – ein Kanal zur Zeit
+- [DPD Austria: Kontaktformular Empfänger](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) – ein Kanal zur Zeit
 - [DPD Austria: Security](https://www.dpd.com/at/en/security/) – gefälschte E-Mails und SMS
 - [DPD Austria: Legal notice](https://www.dpd.com/at/en/legal-notice/) – Gesellschaft, Adresse, Nummer aus dem Ausland
 - [Europäische Kommission: EU-Zollreform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € Zoll seit 1. Juli 2026, 2 € Gebühr seit 1. November 2026

@@ -3,7 +3,7 @@ title: Seguimiento DPD Austria: estados, Pickup y contacto
 description: Sigue un paquete de DPD en Austria: número de 14 dígitos y PIN, estados de myDPD, plazos en Pickup, aduanas y contacto DPD Austria.
 slug: seguimiento-dpd-austria
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 DPD Austria es una empresa privada de paquetería con sede en Leopoldsdorf. Dentro de Austria suele entregar en un día laborable desde que recibe el paquete de la tienda. Sigue un envío en [myDPD](https://www.mydpd.at/), la web y aplicación de seguimiento de DPD Austria, con el número de paquete de 14 dígitos del correo de envío de la tienda, o pégalo en el recuadro superior.
@@ -73,7 +73,7 @@ Para un reembolso o nuevo envío, habla con la tienda: ella tiene el contrato co
 Peek no puede contactar con DPD ni con la tienda por ti. En las páginas de DPD Austria:
 
 - **Teléfono:** 05 03 73 420 (+43 5 03 73 420 desde el extranjero), línea para particulares, de lunes a viernes de 7:00 a 18:00 (hora de Austria).
-- **En línea:** [formulario de contacto de DPD Austria para destinatarios](https://www.dpd.com/at/en/support/contact-form-consignee/), con número de paquete o PIN, nombre y correo. DPD pide usar un único canal cada vez para no ralentizar la gestión.
+- **En línea:** [formulario de contacto de DPD Austria para destinatarios](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/), con número de paquete o PIN, nombre y correo. DPD pide usar un único canal cada vez para no ralentizar la gestión.
 - **Correo postal:** DPD Direct Parcel Distribution Austria GmbH, Arbeitergasse 46, 2333 Leopoldsdorf.
 
 > Circulan correos y SMS falsos en nombre de DPD. DPD aconseja: no pagues, no abras adjuntos, no pulses sus enlaces para iniciar sesión y borra el mensaje. Si has perdido dinero, DPD recomienda acudir a la policía. Ver [mensajes falsos de entrega](guide:delivery-scam-texts).
@@ -127,7 +127,7 @@ El 05 03 73 420 para clientes particulares, de lunes a viernes de 7:00 a 18:00 (
 - [DPD Austria: My parcel can't be located](https://www.dpd.com/at/en/faq/mein-paket-ist-unauffindbar-was-soll-ich-tun/) – atención al cliente
 - [DPD Austria: Parcel arrives damaged](https://www.dpd.com/at/en/faq/was-ist-zu-tun-wenn-ein-paket-beschadigt-beim-empfanger-ankommt/) – primero al remitente
 - [DPD Austria: Contact](https://www.dpd.com/at/en/support/contact/) – teléfono, horarios
-- [DPD Austria: Contact form for consignees](https://www.dpd.com/at/en/support/contact-form-consignee/) – un canal cada vez
+- [DPD Austria: Kontaktformular Empfänger](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) – un canal cada vez
 - [DPD Austria: Security](https://www.dpd.com/at/en/security/) – correos y SMS falsos
 - [DPD Austria: Legal notice](https://www.dpd.com/at/en/legal-notice/) – empresa, dirección, teléfono internacional
 - [Comisión Europea: reforma aduanera de la UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – arancel de 3 € desde el 1 de julio de 2026, tasa de 2 € desde el 1 de noviembre de 2026

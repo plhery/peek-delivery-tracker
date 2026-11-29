@@ -3,7 +3,7 @@ title: DPD 奥地利（DPD Austria）物流查询：状态、自提点与客服
 description: 查询奥地利 DPD 包裹：14 位单号与 PIN 码、myDPD 德英双语状态说明、Pickup 自提点与快递柜保管期，以及客服联系方法。
 slug: dpd-austria-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 DPD 奥地利（DPD Austria）是一家总部位于利奥波德斯多夫（Leopoldsdorf）的私营包裹快递公司。在奥地利境内，包裹通常在 DPD 从网店揽收后 1 个工作日内送达。你可以凭商家发货邮件中的 14 位包裹号在 DPD 奥地利查询网站及应用 [myDPD](https://www.mydpd.at/) 查件，或直接将单号粘贴到上方输入框。
@@ -73,7 +73,7 @@ myDPD 会以德语或英语列出每条扫描及经办分拨站。以下按包�
 Peek 无法代你联系 DPD 或网店。DPD Austria 英文页面公布如下：
 
 - **电话：** `05 03 73 420`（境外拨打 `+43 5 03 73 420`），个人客户专线，奥地利时间周一至周五 07:00–18:00。
-- **在线表单：** [DPD Austria 收件人联系表单](https://www.dpd.com/at/en/support/contact-form-consignee/)，需填包裹号或 PIN 码、姓名和邮箱。DPD 建议只通过一个渠道提交，多渠道重复咨询反而拖慢处理进度。
+- **在线表单：** [DPD Austria 收件人联系表单](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/)，需填包裹号或 PIN 码、姓名和邮箱。DPD 建议只通过一个渠道提交，多渠道重复咨询反而拖慢处理进度。
 - **邮寄地址：** DPD Direct Parcel Distribution Austria GmbH, Arbeitergasse 46, 2333 Leopoldsdorf。
 
 > 冒充 DPD 的诈骗邮件与短信屡见不鲜。DPD 提醒：切勿付款、勿打开附件、勿点击登录链接，直接删除即可；如已蒙受资金损失，DPD 建议报警。另见[快递诈骗短信识别](guide:delivery-scam-texts)（英文）。
@@ -126,7 +126,7 @@ Pickup 自提点保管 7 个自然日，Pickup 快递柜保管 5 个自然日，
 - [DPD Austria: My parcel can't be located](https://www.dpd.com/at/en/faq/mein-paket-ist-unauffindbar-was-soll-ich-tun/) – 客服
 - [DPD Austria: Parcel arrives damaged](https://www.dpd.com/at/en/faq/was-ist-zu-tun-wenn-ein-paket-beschadigt-beim-empfanger-ankommt/) – 先找寄件人
 - [DPD Austria: Contact](https://www.dpd.com/at/en/support/contact/) – 电话、服务时间
-- [DPD Austria: Contact form for consignees](https://www.dpd.com/at/en/support/contact-form-consignee/) – 一次只用一个渠道
+- [DPD Austria: Kontaktformular Empfänger](https://www.dpd.com/at/de/support/kontaktformular-empfaenger/) – 一次只用一个渠道
 - [DPD Austria: Security](https://www.dpd.com/at/en/security/) – 虚假邮件与短信
 - [DPD Austria: Legal notice](https://www.dpd.com/at/en/legal-notice/) – 公司、地址、境外拨打的电话
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起的 €3 关税、自 2026 年 11 月 1 日起的 €2 处理费

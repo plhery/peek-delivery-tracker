@@ -8764,7 +8764,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^WNB[A-Z]{2}\\d{10}YQ$",
+        "pattern": "^WNB[A-Z]{2}\\d{10}[A-Z]{2}$",
         "confidence": "high"
       }
     ]

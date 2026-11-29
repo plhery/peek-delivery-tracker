@@ -123033,6 +123033,14 @@
     ]
   },
   {
+    "input": "WNBZZ0000000001AZ",
+    "carrier": "wanbexpress",
+    "confidence": "high",
+    "candidates": [
+      "wanbexpress"
+    ]
+  },
+  {
     "input": "WO01020256971451AU",
     "carrier": "winit",
     "confidence": "high",

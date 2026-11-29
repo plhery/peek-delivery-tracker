@@ -3,7 +3,7 @@ title: YTO Express Sendungsverfolgung: YT-Nummer & Status
 description: Verfolge ein YTO-Express-Paket (圆通): Aufbau der YT-Sendungsnummer, Bedeutung der chinesischen Scans, Zustellung in China, Laufzeiten nach Europa und Kontakt.
 slug: yto-express-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 YTO Express (圆通速递, Yuantong) ist ein im Jahr 2000 in Shanghai gegründeter chinesischer Expressdienst mit mehr als 5.000 Niederlassungen in ganz China. Eine YTO-Nummer gehört meistens zu einem Paket innerhalb Chinas: etwa einer Bestellung von Taobao, Pinduoduo oder Douyin – Plattformen, die YTO beliefert – auf dem Weg zum Lager eines Weiterleitungsdiensts oder zu einer Privatadresse. Verfolgen kannst du sie im [YTO-Tracker](https://www.yto.net.cn/ytoExpress/waybill/search), der ausschließlich auf Chinesisch verfügbar ist, oder direkt im Feld oben. Sendungen von YTO ins Ausland laufen über YTO International mit eigenem Tracker unter [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -15,6 +15,7 @@ YTO bezeichnet sie als Frachtbriefnummer (`运单号`). Mit erfundenen Ziffern:
 | Nummer | Was das ist |
 | --- | --- |
 | `YT2468135790246` | `YT` und 13 Ziffern: ein Frachtbrief von YTO Express. |
+| `YTG246813579024` | `YTG` und 12 Ziffern: ein Frachtbrief von YTO Global. |
 | `D24681357902` | `D` und 11 Ziffern: ein YTO-Format, doch Nummern von Colis Privé können genauso aussehen. |
 | `G24681357902` | `G` und 11 Ziffern: ein weiteres YTO-Format, das ebenfalls mit Colis Privé überlappen kann. |
 | `YT2612468135790246` | `YT` und 16 Ziffern: nicht YTO, sondern [YunExpress](carrier:yunexpress). |
@@ -93,7 +94,7 @@ Servicezeiten oder Sprachen gibt YTO dafür nicht an. Auf der Website gibt es zu
 
 ## Ein YTO-Express-Paket mit Peek verfolgen
 
-[Peek](/) erkennt YTO Express sofort anhand von `YT` und 13 Ziffern. Ein `D`- oder `G`-Code mit 11 Ziffern passt hingegen auch zu Colis Privé, sodass Peek allein aus der Form keine sichere Zuordnung treffen kann. Füge ihn dennoch ein: Peek verfolgt über 4.500 Paketdienste und prüft die Tracking-Dienste („Tracking-Dienste werden geprüft…“). Erscheint YTO Express nicht automatisch, tippe auf „Ändern“ und wähle ihn unter „Passt zu dieser Nummer“ aus, oder nutze „Paketdienst ändern“ beim Paket. Peeks YTO-Abfrage verarbeitet auch YTO-Frachtbriefe in anderen Formaten – wähle dafür YTO Express unter „Alle Paketdienste“. Ein Link von `yto.net.cn` mit `mailNo=` oder `waybillNo=` samt Nummer ordnet das Paket ebenfalls YTO zu.
+[Peek](/) erkennt YTO Express sofort anhand von `YT` und 13 Ziffern oder `YTG` und 12 Ziffern. Ein `D`- oder `G`-Code mit 11 Ziffern passt hingegen auch zu Colis Privé, sodass Peek allein aus der Form keine sichere Zuordnung treffen kann. Füge ihn dennoch ein: Peek verfolgt über 4.500 Paketdienste und prüft die Tracking-Dienste („Tracking-Dienste werden geprüft…“). Erscheint YTO Express nicht automatisch, tippe auf „Ändern“ und wähle ihn unter „Passt zu dieser Nummer“ aus, oder nutze „Paketdienst ändern“ beim Paket. Peeks YTO-Abfrage verarbeitet auch YTO-Frachtbriefe in anderen Formaten – wähle dafür YTO Express unter „Alle Paketdienste“. Ein Link von `yto.net.cn` mit `mailNo=` oder `waybillNo=` samt Nummer ordnet das Paket ebenfalls YTO zu.
 
 Peek liest YTOs Inlands-Tracking in China aus, nicht das von YTO International. Angezeigt werden der Status, die von YTO gemeldeten Scans mit der Stadt der jeweiligen Niederlassung oder Station (oder ihrem chinesischen Namen, falls Peek sie nicht verorten kann) sowie die Zustellzeit. Uhrzeiten werden nach chinesischer Zeit (`UTC+8`: `20:00` Uhr in Peking entspricht in Deutschland, Österreich und der Schweiz im Winter `13:00` Uhr MEZ und im Sommer `14:00` Uhr MESZ) gelesen und in deiner Geräte-Zeitzone ausgegeben; auf peektracker.com und in den Apps für iPhone und Android endet der Verlauf mit „Uhrzeiten in deiner Zeitzone:“ und deren Namen. Wiederholte Scans erscheinen nur einmal. Unmittelbar nach `退回件扫描` wechselt der Status auf „Problem gemeldet“, und Peek zeigt den Rückweg auf Englisch als `Out for delivery back to the sender` und `In a parcel locker or station on its way back` sowie die Unterschrift des Absenders als `Returned to the sender` mit dem Status „Zurück an Absender“.
 

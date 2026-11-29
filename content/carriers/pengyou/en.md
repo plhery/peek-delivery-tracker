@@ -3,7 +3,7 @@ title: Pengyou tracking: PY numbers, scans and who to ask
 description: Track a Pengyou (捧友) parcel from Shenzhen: what its PY number looks like, where its tracker is, why some steps are written in advance and who to ask.
 slug: pengyou-tracking
 published: 2026-10-28
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Pengyou (捧友, 深圳市捧友供应链有限公司), which writes its English name as Shenzhen Pony Supply Chain Co., Ltd, is a Shenzhen forwarder whose lines carry parcels by air to Europe and the United States for exporters, other forwarders and online sellers. To track a parcel, type its number in the 运单查询 (waybill lookup) box on Pengyou's site, szpy56.com, or in the box above. The shop that sent your order gives the number with its shipping details.
@@ -15,6 +15,7 @@ Pengyou publishes no number format, and no public page shows a whole Pengyou num
 | Number | What it is |
 | --- | --- |
 | `ZZZ999999980PY` | Three letters, nine digits and PY: the layout Peek links to Pengyou. |
+| `AMS482917367YQ` | AMS, nine digits (with check digit) and YQ: another layout Peek checks at Pengyou. |
 | `ZZZ00000001PY` | Only eight digits: not that layout. Check for a missing digit. |
 | `RR482910576PY` | Two letters, nine digits and PY: an international postal number, not Pengyou's. |
 
@@ -67,7 +68,7 @@ Pengyou lists no email address and no street address. For anything about your or
 
 ## Track a Pengyou parcel with Peek
 
-[Peek](/) names Pengyou straight away for a number that starts with ZXA, a series Pengyou's own tracker answers. With other letters, it can't be sure of a Pengyou number by its shape alone: three letters, nine digits and PY is only a weak match. Paste it all the same: Peek follows more than 4,500 carriers. While you add it, Peek asks Pengyou's tracker ("Checking tracking services…") and shows "Pengyou has this parcel." when the tracker knows the number. Otherwise press "Change" and pick Pengyou (typing 捧友 finds it too), or use "Change carrier" on a parcel you already added. Do the same for a seller's reference: Peek then shows the order's own tracking number too. There's no Pengyou tracking link to paste, as its tracker takes a form.
+[Peek](/) names Pengyou straight away for a number that starts with ZXA, a series Pengyou's own tracker answers. With other letters, or with `AMS`, nine digits (passing the check digit) and `YQ`, it can't be sure of a Pengyou number by its shape alone: both are only weak matches. Paste it all the same: Peek follows more than 4,500 carriers. While you add it, Peek asks Pengyou's tracker ("Checking tracking services…") and shows "Pengyou has this parcel." when the tracker knows the number. Otherwise press "Change" and pick Pengyou (typing 捧友 finds it too), or use "Change carrier" on a parcel you already added. Do the same for a seller's reference: Peek then shows the order's own tracking number too. There's no Pengyou tracking link to paste, as its tracker takes a form.
 
 Peek reads Pengyou's own tracker and shows the status, each scan with its place, and the destination country when Pengyou's record gives it. Scans show as Pengyou writes them, city in brackets included, except that a `Delivered` line followed by a town shows as `Delivered`, with the town as its place and without the postcode. `Shenzhen Processing Center has received it` counts as received by the carrier. Scan times are read on Beijing time and shown in your device's time zone. Peek leaves out the names, address, postcodes, weight, fees and signature Pengyou's record can hold, and shows no expected delivery date: Pengyou gives none.
 

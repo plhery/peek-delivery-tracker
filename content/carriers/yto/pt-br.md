@@ -3,7 +3,7 @@ title: Rastreio YTO Express: código YT, status e contato
 description: Rastreie sua encomenda YTO Express (圆通): como é o código YT, o que significam os registros em chinês, prazos para o Brasil e a Ásia e como falar com a YTO.
 slug: rastreio-yto-express
 published: 2026-11-03
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 A YTO Express (圆通速递, Yuantong) é uma empresa chinesa de entregas expressas, fundada em Xangai em 2000 e com mais de 5.000 filiais no país. Um código da YTO costuma ser de um pacote que ainda está dentro da China: um pedido do Taobao, do Pinduoduo ou do Douyin, plataformas que a YTO atende, a caminho do armazém de um redirecionador ou da casa de um amigo. Para rastrear, use o [rastreador da YTO](https://www.yto.net.cn/ytoExpress/waybill/search/), que é só em chinês, ou o campo acima. Os envios da YTO para fora da China ficam com a YTO International, que tem rastreador próprio no [ytoglobal.com](https://www.ytoglobal.com/service/?lang=en-us).
@@ -15,6 +15,7 @@ A YTO chama o código de rastreio de `运单号` (número da guia). Com dígitos
 | Código | O que é |
 | --- | --- |
 | `YT2468135790246` | `YT` e 13 dígitos: um envio da YTO Express. |
+| `YTG246813579024` | `YTG` e 12 dígitos: um envio da YTO Global. |
 | `D24681357902` | `D` e 11 dígitos: um formato da YTO, mas códigos da Colis Privé também podem ser assim. |
 | `G24681357902` | `G` e 11 dígitos: outro formato da YTO, que códigos da Colis Privé também podem ter. |
 | `YT2612468135790246` | `YT` e 16 dígitos: não é da YTO, e sim da YunExpress. |
@@ -105,7 +106,7 @@ A YTO não informa horários nem idiomas desses números. O site também tem um 
 
 ## Rastrear uma encomenda YTO Express com o Peek
 
-Com `YT` e 13 dígitos, o [Peek](/) já indica a YTO Express como transportadora ("Transportadora detectada"). Um código `D` ou `G` com 11 dígitos, por outro lado, também pode ser da Colis Privé, e só pelo formato o Peek não sabe de qual das duas ele é. Cole assim mesmo: o Peek acompanha mais de 4.500 transportadoras e consulta os serviços de rastreamento ("Consultando serviços de rastreamento…"). Se a YTO Express não aparecer, toque em "Trocar" e escolha a YTO Express em "Compatível com este código", ou use "Trocar transportadora" na encomenda. A consulta da YTO no Peek também aceita códigos da YTO em outros formatos: para esses, escolha YTO Express em "Todas as transportadoras". Um link do yto.net.cn com `mailNo=` ou `waybillNo=` e o código também indica a YTO.
+Com `YT` e 13 dígitos, ou `YTG` e 12 dígitos, o [Peek](/) já indica a YTO Express como transportadora ("Transportadora detectada"). Um código `D` ou `G` com 11 dígitos, por outro lado, também pode ser da Colis Privé, e só pelo formato o Peek não sabe de qual das duas ele é. Cole assim mesmo: o Peek acompanha mais de 4.500 transportadoras e consulta os serviços de rastreamento ("Consultando serviços de rastreamento…"). Se a YTO Express não aparecer, toque em "Trocar" e escolha a YTO Express em "Compatível com este código", ou use "Trocar transportadora" na encomenda. A consulta da YTO no Peek também aceita códigos da YTO em outros formatos: para esses, escolha YTO Express em "Todas as transportadoras". Um link do yto.net.cn com `mailNo=` ou `waybillNo=` e o código também indica a YTO.
 
 O Peek lê o rastreio doméstico da YTO, na China, e não o da YTO International. Ele mostra o status, os registros que a YTO devolve, com a cidade da filial ou do posto de cada um (ou o nome em chinês, quando o Peek não consegue localizá-lo), e a hora da entrega. Os horários são lidos no fuso da China e mostrados no fuso do seu aparelho: um registro feito às 20h15 em Pequim aparece às 20h15 em Hong Kong ou em Singapura, que têm o mesmo fuso, e às 9h15 no horário de Brasília. Registros repetidos aparecem uma vez só. Logo depois de `退回件扫描`, o status passa a "Precisa de atenção", e o Peek mostra a volta, em inglês, como `Out for delivery back to the sender` e `In a parcel locker or station on its way back`. Quando o remetente recebe o pacote, aparece `Returned to the sender`, com o status "Devolvida ao remetente".
 

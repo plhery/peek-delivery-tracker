@@ -3,7 +3,7 @@ title: Rastreamento Pengyou: códigos PY, etapas e a quem perguntar
 description: Rastreie encomendas Pengyou (捧友) de Shenzhen: formato dos códigos PY, onde consultar, por que algumas etapas são escritas com antecedência e a quem perguntar.
 slug: rastreamento-pengyou
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 A Pengyou (捧友, 深圳市捧友供应链有限公司), que escreve seu nome em inglês como Shenzhen Pony Supply Chain Co., Ltd, é uma agente de cargas de Shenzhen cujas rotas levam encomendas por via aérea para a Europa e os Estados Unidos para exportadores, outras agentes e lojas online. Para rastrear uma encomenda, digite o código na caixa 运单查询 (consulta de conhecimento) no site da Pengyou, szpy56.com, ou na caixa acima. A loja que enviou seu pedido fornece o código nos detalhes de envio.
@@ -15,6 +15,7 @@ A Pengyou não publica formato de código, e nenhuma página pública exibe um c
 | Código | O que é |
 | --- | --- |
 | `ZZZ482910573PY` | Três letras, nove dígitos e PY: formato que o Peek associa à Pengyou. |
+| `AMS482917367YQ` | AMS, nove dígitos (com dígito verificador) e YQ: outro formato que o Peek consulta na Pengyou. |
 | `ZZZ48291057PY` | Apenas oito dígitos: não segue esse formato. Confira se falta um dígito. |
 | `RR482910576PY` | Duas letras, nove dígitos e PY: número postal internacional, não da Pengyou. |
 
@@ -67,7 +68,7 @@ A Pengyou não informa endereço de e-mail nem endereço físico. Para qualquer 
 
 ## Rastrear uma encomenda Pengyou com o Peek
 
-O [Peek](/) identifica a Pengyou na hora para códigos iniciados por ZXA, série respondida pelo próprio rastreador da Pengyou. Com outras letras, não tem certeza apenas pelo formato: três letras, nove dígitos e PY é correspondência fraca. Cole mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Ao adicionar, consulta o rastreador da Pengyou ("Consultando serviços de rastreamento…") e exibe "Pengyou está com esta encomenda." quando ele reconhece o código. Caso contrário, toque em "Trocar" e escolha Pengyou (digitar 捧友 também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada. Faça o mesmo para uma referência do vendedor: o Peek exibirá também o código de rastreamento próprio do pedido. Não há link de rastreamento da Pengyou para colar, pois o rastreador funciona por formulário.
+O [Peek](/) identifica a Pengyou na hora para códigos iniciados por ZXA, série respondida pelo próprio rastreador da Pengyou. Com outras letras, ou com `AMS`, nove dígitos (com dígito verificador válido) e `YQ`, não tem certeza apenas pelo formato: ambos são correspondência fraca. Cole mesmo assim: o Peek acompanha mais de 4.500 transportadoras. Ao adicionar, consulta o rastreador da Pengyou ("Consultando serviços de rastreamento…") e exibe "Pengyou está com esta encomenda." quando ele reconhece o código. Caso contrário, toque em "Trocar" e escolha Pengyou (digitar 捧友 também encontra), ou use "Trocar transportadora" em uma encomenda já adicionada. Faça o mesmo para uma referência do vendedor: o Peek exibirá também o código de rastreamento próprio do pedido. Não há link de rastreamento da Pengyou para colar, pois o rastreador funciona por formulário.
 
 O Peek lê o próprio rastreador da Pengyou e exibe o status, cada leitura com sua localidade e o país de destino quando consta no registro. As linhas aparecem como a Pengyou as escreve, incluindo a cidade entre colchetes, exceto uma linha `Delivered` seguida de cidade, que aparece como `Delivered` com a cidade como local e sem código postal. `Shenzhen Processing Center has received it` conta como recebida pela transportadora. Os horários são lidos no horário de Pequim e exibidos no fuso horário do seu aparelho. O Peek omite nomes, endereços, códigos postais, peso, taxas e assinatura que o registro possa conter, e não mostra previsão de entrega porque a Pengyou não informa nenhuma.
 

@@ -3,7 +3,7 @@ title: Suivi YTO Express : numéro YT, statuts et contacts
 description: Suivez un colis YTO Express (圆通) : format du numéro YT, signification des scans chinois, retrait en Chine, délais vers l'Europe et numéros utiles de YTO.
 slug: suivi-yto-express
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 YTO Express (圆通速递, Yuantong) est une société chinoise de transport express fondée à Shanghai en 2000, qui compte plus de 5 000 agences à travers la Chine. Un numéro YTO correspond le plus souvent à un colis circulant à l'intérieur de la Chine : une commande passée sur Taobao, Pinduoduo ou Douyin — des plateformes servies par YTO — en route vers l'entrepôt d'un transitaire ou l'adresse d'un proche. Tu peux le suivre sur [l'outil de suivi de YTO](https://www.yto.net.cn/ytoExpress/waybill/search), disponible uniquement en chinois, ou dans le champ ci-dessus. Les envois de YTO hors de Chine relèvent de YTO International, qui dispose de son propre outil sur [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -15,6 +15,7 @@ YTO appelle ce code le numéro de bordereau (`运单号`). Avec des chiffres inv
 | Numéro | Ce que c'est |
 | --- | --- |
 | `YT2468135790246` | `YT` suivi de 13 chiffres : un bordereau YTO Express. |
+| `YTG246813579024` | `YTG` suivi de 12 chiffres : un bordereau YTO Global. |
 | `D24681357902` | `D` suivi de 11 chiffres : un format YTO, mais les numéros [Colis Privé](carrier:colis-prive) peuvent avoir la même forme. |
 | `G24681357902` | `G` suivi de 11 chiffres : un autre format YTO, que les numéros Colis Privé peuvent aussi partager. |
 | `YT2612468135790246` | `YT` suivi de 16 chiffres : ce n'est pas YTO, mais [YunExpress](carrier:yunexpress). |
@@ -93,7 +94,7 @@ YTO n'indique ni horaires ni langues pour ces lignes. Son site propose aussi un 
 
 ## Suivre un colis YTO Express avec Peek
 
-[Peek](/) désigne immédiatement YTO Express devant `YT` suivi de 13 chiffres. Un numéro commençant par `D` ou `G` suivi de 11 chiffres convient aussi à [Colis Privé](carrier:colis-prive), si bien que Peek ne peut pas trancher par la seule forme. Colle-le tout de même : Peek suit plus de 4 500 transporteurs et interroge les services de suivi (« Vérification des services de suivi… »). Si YTO Express n'apparaît pas, touche « Changer » et choisis-le sous « Correspond à ce numéro », ou utilise « Changer de transporteur » sur le colis. La recherche YTO de Peek accepte aussi des bordereaux YTO d'autres formats : sélectionne alors YTO Express sous « Tous les transporteurs ». Un lien `yto.net.cn` contenant `mailNo=` ou `waybillNo=` avec le numéro désigne également YTO.
+[Peek](/) désigne immédiatement YTO Express devant `YT` suivi de 13 chiffres ou `YTG` suivi de 12 chiffres. Un numéro commençant par `D` ou `G` suivi de 11 chiffres convient aussi à [Colis Privé](carrier:colis-prive), si bien que Peek ne peut pas trancher par la seule forme. Colle-le tout de même : Peek suit plus de 4 500 transporteurs et interroge les services de suivi (« Vérification des services de suivi… »). Si YTO Express n'apparaît pas, touche « Changer » et choisis-le sous « Correspond à ce numéro », ou utilise « Changer de transporteur » sur le colis. La recherche YTO de Peek accepte aussi des bordereaux YTO d'autres formats : sélectionne alors YTO Express sous « Tous les transporteurs ». Un lien `yto.net.cn` contenant `mailNo=` ou `waybillNo=` avec le numéro désigne également YTO.
 
 Peek lit le suivi intérieur de YTO en Chine, et non celui de YTO International. Il affiche le statut, les scans renvoyés par YTO avec la ville de l'agence ou du poste auteur de chacun (ou son nom chinois lorsque Peek ne peut pas le localiser) ainsi que l'heure de livraison ; les horaires sont lus sur le fuseau de la Chine (`UTC+8` : `20 h 00` à Pékin vaut `13 h 00` en hiver et `14 h 00` en été à Paris, Bruxelles ou Genève) et affichés dans le fuseau de ton appareil, suivis sur peektracker.com et dans les applications iPhone et Android par « Heures dans ton fuseau horaire : » et son nom. Les scans répétés n'apparaissent qu'une fois. Juste après `退回件扫描`, le statut passe à « Problème signalé » et Peek affiche le trajet retour en anglais sous la forme `Out for delivery back to the sender` et `In a parcel locker or station on its way back`, puis la signature de l'expéditeur comme `Returned to the sender` avec le statut « Retourné à l’expéditeur ».
 

@@ -3,7 +3,7 @@ title: Śledzenie YTO Express: numer YT, statusy i dostawa
 description: Śledź paczkę YTO Express (圆通): jak wygląda numer YT, co oznaczają chińskie skany, doręczenie w Chinach, czas dostawy do Polski i kontakt.
 slug: sledzenie-yto-express
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 YTO Express (圆通速递, Yuantong) to chińska firma kurierska założona w Szanghaju w 2000 roku, dysponująca ponad 5000 oddziałów w całych Chinach. Numer YTO dotyczy najczęściej przesyłki krajowej na terenie Chin – na przykład zamówienia z platform Taobao, Pinduoduo lub Douyin, które YTO obsługuje, jadącego do magazynu spedytora albo pod lokalny adres. Możesz sprawdzić go w [wyszukiwarce YTO](https://www.yto.net.cn/ytoExpress/waybill/search), dostępnej wyłącznie po chińsku, albo w polu powyżej. Przesyłki zagraniczne YTO obsługuje natomiast YTO International z osobną wyszukiwarką na [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -15,6 +15,7 @@ YTO nazywa go numerem listu przewozowego (`运单号`). Z przykładowymi cyframi
 | Numer | Co oznacza |
 | --- | --- |
 | `YT2468135790246` | `YT` i 13 cyfr: list przewozowy YTO Express. |
+| `YTG246813579024` | `YTG` i 12 cyfr: list przewozowy YTO Global. |
 | `D24681357902` | `D` i 11 cyfr: format używany przez YTO, ale identyczny układ mogą mieć numery Colis Privé. |
 | `G24681357902` | `G` i 11 cyfr: kolejny format YTO, który również pokrywa się z Colis Privé. |
 | `YT2612468135790246` | `YT` i 16 cyfr: to nie YTO, lecz [YunExpress](carrier:yunexpress). |
@@ -93,7 +94,7 @@ YTO nie podaje godzin pracy ani obsługiwanych języków dla tych numerów. Na c
 
 ## Śledzenie paczki YTO Express w Peek
 
-[Peek](/) od razu rozpoznaje YTO Express po literach `YT` i 13 cyfrach. Kod złożony z `D` lub `G` oraz 11 cyfr pasuje natomiast również do Colis Privé, więc sam układ znaków nie przesądza o przewoźniku. Mimo to wklej numer: Peek obsługuje ponad 4500 przewoźników i odpytuje usługi śledzenia („Sprawdzanie usług śledzenia…”). Jeśli YTO Express nie ustawi się sam, kliknij „Zmień” i wskaż go w sekcji „Pasują do numeru” albo użyj opcji „Zmień przewoźnika” na karcie dodanej już przesyłki. Moduł YTO w Peek odczytuje także listy przewozowe YTO w innych formatach po wybraniu YTO Express z listy „Wszyscy przewoźnicy”. Link z domeny `yto.net.cn` zawierający `mailNo=` lub `waybillNo=` wraz z numerem również od razu przypisuje paczkę do YTO.
+[Peek](/) od razu rozpoznaje YTO Express po literach `YT` i 13 cyfrach lub `YTG` i 12 cyfrach. Kod złożony z `D` lub `G` oraz 11 cyfr pasuje natomiast również do Colis Privé, więc sam układ znaków nie przesądza o przewoźniku. Mimo to wklej numer: Peek obsługuje ponad 4500 przewoźników i odpytuje usługi śledzenia („Sprawdzanie usług śledzenia…”). Jeśli YTO Express nie ustawi się sam, kliknij „Zmień” i wskaż go w sekcji „Pasują do numeru” albo użyj opcji „Zmień przewoźnika” na karcie dodanej już przesyłki. Moduł YTO w Peek odczytuje także listy przewozowe YTO w innych formatach po wybraniu YTO Express z listy „Wszyscy przewoźnicy”. Link z domeny `yto.net.cn` zawierający `mailNo=` lub `waybillNo=` wraz z numerem również od razu przypisuje paczkę do YTO.
 
 Peek odczytuje krajowe chińskie śledzenie YTO, a nie system YTO International: pokazuje status, skany zwrócone przez YTO wraz z miastem oddziału lub stacji (albo ich chińską nazwą, gdy nie da się jej przypisać do miasta) oraz godzinę doręczenia. Czasy są odczytywane według czasu chińskiego (`UTC+8`: `20:00` w Pekinie to w Polsce `13:00` CET zimą i `14:00` CEST w czasie letnim) i przeliczane na strefę czasową twojego urządzenia; na peektracker.com i w aplikacjach na iPhone’a i Androida historia kończy się dopiskiem „Godziny w twojej strefie czasowej:” z jej nazwą. Powtórzone skany wyświetlają się tylko raz. Tuż po `退回件扫描` status zmienia się na „Zgłoszono problem”, a etapy drogi powrotnej Peek pokazuje po angielsku jako `Out for delivery back to the sender` i `In a parcel locker or station on its way back`, natomiast podpis nadawcy jako `Returned to the sender` ze statusem „Zwrócona nadawcy”.
 

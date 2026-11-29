@@ -3,7 +3,7 @@ title: Seguimento YTO Express: número YT, estados e entrega
 description: Segue uma encomenda YTO Express (圆通): formato do número YT, significado das leituras em chinês, entrega na China, prazos para Portugal e contactos.
 slug: seguimento-yto-express
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 A YTO Express (圆通速递, Yuantong) é uma transportadora expresso chinesa fundada em Xangai em 2000, com mais de 5 000 filiais em toda a China. Um número YTO pertence quase sempre a um envio doméstico dentro da China: por exemplo, uma compra na Taobao, Pinduoduo ou Douyin — plataformas servidas pela YTO — a caminho do armazém de um transitário ou de uma morada local. Podes segui-lo no [rastreador da YTO](https://www.yto.net.cn/ytoExpress/waybill/search), disponível apenas em chinês, ou na caixa acima. Os envios da YTO para fora da China seguem pela YTO International, que tem o seu próprio rastreador em [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -15,6 +15,7 @@ A YTO chama-lhe número de carta de porte (`运单号`). Com algarismos inventad
 | Número | O que é |
 | --- | --- |
 | `YT2468135790246` | `YT` e 13 algarismos: uma carta de porte da YTO Express. |
+| `YTG246813579024` | `YTG` e 12 algarismos: uma carta de porte da YTO Global. |
 | `D24681357902` | `D` e 11 algarismos: formato usado pela YTO, mas também compatível com números da Colis Privé. |
 | `G24681357902` | `G` e 11 algarismos: outro formato da YTO que também se pode sobrepor à Colis Privé. |
 | `YT2612468135790246` | `YT` e 16 algarismos: não pertence à YTO, mas sim à [YunExpress](carrier:yunexpress). |
@@ -93,7 +94,7 @@ A YTO não indica horários de atendimento nem idiomas disponíveis nestas linha
 
 ## Seguir uma encomenda YTO Express com o Peek
 
-O [Peek](/) identifica de imediato a YTO Express a partir de `YT` seguido de 13 algarismos. Já um código começado por `D` ou `G` com 11 algarismos também corresponde ao formato da Colis Privé, pelo que o Peek não o pode atribuir apenas pela forma. Cola-o ainda assim: o Peek acompanha mais de 4 500 transportadoras e consulta os serviços de seguimento («A verificar serviços de seguimento…»). Se a YTO Express não aparecer automaticamente, toca em «Alterar» e escolhe-a em «Corresponde a este número», ou usa «Alterar transportadora» numa encomenda já adicionada. O conector da YTO no Peek também aceita cartas de porte da YTO noutros formatos se selecionares YTO Express em «Todas as transportadoras». Um link `yto.net.cn` com `mailNo=` ou `waybillNo=` e o número atribui igualmente a encomenda à YTO.
+O [Peek](/) identifica de imediato a YTO Express a partir de `YT` seguido de 13 algarismos ou de `YTG` seguido de 12 algarismos. Já um código começado por `D` ou `G` com 11 algarismos também corresponde ao formato da Colis Privé, pelo que o Peek não o pode atribuir apenas pela forma. Cola-o ainda assim: o Peek acompanha mais de 4 500 transportadoras e consulta os serviços de seguimento («A verificar serviços de seguimento…»). Se a YTO Express não aparecer automaticamente, toca em «Alterar» e escolhe-a em «Corresponde a este número», ou usa «Alterar transportadora» numa encomenda já adicionada. O conector da YTO no Peek também aceita cartas de porte da YTO noutros formatos se selecionares YTO Express em «Todas as transportadoras». Um link `yto.net.cn` com `mailNo=` ou `waybillNo=` e o número atribui igualmente a encomenda à YTO.
 
 O Peek lê o seguimento doméstico chinês da YTO, não o da YTO International: apresenta o estado, cada leitura devolvida pela YTO com a cidade da filial ou estação (ou o nome em chinês quando não consegue associá-lo a uma cidade) e a hora de entrega. As horas são lidas na hora da China (`UTC+8`: `20:00` em Pequim correspondem em Portugal continental a `12:00` WET no inverno e a `13:00` WEST na hora de verão) e convertidas para o fuso horário do teu dispositivo; em peektracker.com e nas aplicações para iPhone e Android, o histórico termina com «Horas no teu fuso horário:» e o respetivo nome. As leituras repetidas aparecem uma única vez. Logo após `退回件扫描` o estado muda para «Problema reportado», e o Peek apresenta o percurso de regresso em inglês como `Out for delivery back to the sender` e `In a parcel locker or station on its way back`, e a assinatura do remetente como `Returned to the sender` com o estado «Devolvida ao remetente».
 

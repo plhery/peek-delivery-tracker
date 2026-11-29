@@ -3,7 +3,7 @@ title: Suivi Pengyou : numéros PY, étapes et qui contacter
 description: Suivez un colis Pengyou (捧友) depuis Shenzhen : format du numéro PY, fonctionnement du suivi, étapes écrites à l'avance et qui contacter en cas de blocage.
 slug: suivi-pengyou
 published: 2026-11-18
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Pengyou (捧友, 深圳市捧友供应链有限公司), qui écrit son nom anglais Shenzhen Pony Supply Chain Co., Ltd dans le logo de son site, est un transitaire de Shenzhen dont les lignes acheminent des colis par avion vers l'Europe et les États-Unis pour le compte d'exportateurs, d'autres transitaires et de boutiques en ligne. Pour suivre un envoi, saisis son numéro dans le champ `运单查询` (recherche de bordereau) sur la page d'accueil de Pengyou, szpy56.com, ou colle-le directement dans le champ ci-dessus. La boutique auprès de laquelle tu as passé commande fournit ce numéro avec ses informations d'expédition.
@@ -16,6 +16,7 @@ Pengyou ne publie aucun format de numéro et aucune page publique ne montre un n
 | --- | --- |
 | `ZXA246813576PY` | `ZXA`, neuf chiffres et `PY` : une série à laquelle le suivi de Pengyou répond et que Peek identifie immédiatement. |
 | `ZZZ999999980PY` | Trois autres lettres, neuf chiffres et `PY` : le format rattaché à Pengyou (correspondance faible tant que le suivi n'a pas répondu). |
+| `AMS482917367YQ` | `AMS`, neuf chiffres (avec clé de contrôle) et `YQ` : un autre format que Peek vérifie chez Pengyou. |
 | `ZZZ24681357PY` | Huit chiffres seulement : ce n'est pas ce format. Vérifie s'il manque un chiffre. |
 | `RR246813576PY` | Deux lettres, neuf chiffres et `PY` : un numéro postal international, pas un numéro Pengyou. |
 
@@ -68,7 +69,7 @@ Pengyou n'indique aucune adresse e-mail ni aucune adresse postale avec rue. Pour
 
 ## Suivre un colis Pengyou avec Peek
 
-[Peek](/) désigne Pengyou immédiatement pour un numéro commençant par `ZXA`, une série à laquelle le propre suivi de Pengyou répond. Avec d'autres lettres initiales, il ne peut pas être certain d'un numéro Pengyou par sa seule forme : trois lettres, neuf chiffres et `PY` ne constituent qu'une correspondance faible. Colle-le malgré tout : Peek suit plus de 4 500 transporteurs. Pendant l'ajout, Peek interroge le suivi de Pengyou (« Vérification des services de suivi… ») et affiche « Pengyou a ce colis. » lorsque le suivi connaît le numéro. Sinon, touche « Changer » et sélectionne Pengyou (taper `捧友` le trouve aussi), ou utilise « Changer de transporteur » sur un colis déjà enregistré. Procède de même avec une référence du vendeur : Peek affiche alors également le numéro de suivi propre à la commande. Il n'existe aucun lien de suivi Pengyou à coller, car son outil passe par un formulaire.
+[Peek](/) désigne Pengyou immédiatement pour un numéro commençant par `ZXA`, une série à laquelle le propre suivi de Pengyou répond. Avec d'autres lettres initiales, ou avec `AMS`, neuf chiffres (dont la clé de contrôle est valide) et `YQ`, il ne peut pas être certain d'un numéro Pengyou par sa seule forme : les deux ne constituent qu'une correspondance faible. Colle-le malgré tout : Peek suit plus de 4 500 transporteurs. Pendant l'ajout, Peek interroge le suivi de Pengyou (« Vérification des services de suivi… ») et affiche « Pengyou a ce colis. » lorsque le suivi connaît le numéro. Sinon, touche « Changer » et sélectionne Pengyou (taper `捧友` le trouve aussi), ou utilise « Changer de transporteur » sur un colis déjà enregistré. Procède de même avec une référence du vendeur : Peek affiche alors également le numéro de suivi propre à la commande. Il n'existe aucun lien de suivi Pengyou à coller, car son outil passe par un formulaire.
 
 Peek lit le propre suivi de Pengyou et affiche le statut, chaque scan avec son lieu ainsi que le pays de destination lorsque la fiche de Pengyou le mentionne. Les scans apparaissent tels que Pengyou les écrit, ville entre crochets comprise, sauf lorsqu'une ligne `Delivered` est suivie d'une ville : Peek affiche alors « Livré », retient la ville comme lieu et retire le code postal. `Shenzhen Processing Center has received it` est classé comme « Pris en charge ». Les horaires sont lus à l'heure de Pékin et convertis dans le fuseau horaire de ton appareil (« Heures dans ton fuseau horaire : … » sur peektracker.com et dans les applications iPhone et Android). Peek écarte les noms, l'adresse, les codes postaux, le poids, les frais et la signature que la fiche de Pengyou peut contenir, et n'affiche aucune date de livraison prévue, car Pengyou n'en fournit aucune.
 

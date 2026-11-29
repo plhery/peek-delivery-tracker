@@ -3,7 +3,7 @@ title: Seguimiento YTO Express: números YT, estados y ayuda
 description: Rastrea un paquete de YTO Express (圆通): cómo es el código YT, qué significan sus estados en chino, plazos a España y América y teléfonos de contacto de YTO.
 slug: seguimiento-yto-express
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 YTO Express (圆通速递, Yuantong) es una empresa china de mensajería urgente fundada en Shanghái en el año 2000, con más de 5.000 sucursales repartidas por toda China. Un código de YTO suele corresponder a un paquete que viaja dentro de China: por ejemplo, un pedido de Taobao, Pinduoduo o Douyin —plataformas a las que da servicio YTO— camino del almacén de un transitario o del domicilio de un conocido. Puedes consultarlo en el [rastreador de YTO](https://www.yto.net.cn/ytoExpress/waybill/search), disponible únicamente en chino, o pegándolo en el buscador de arriba. Los envíos de YTO fuera de China corren a cargo de YTO International, que dispone de su propio buscador en [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -15,6 +15,7 @@ YTO llama a este código número de albarán o guía (`运单号`). Con cifras i
 | Código | Qué es |
 | --- | --- |
 | `YT2468135790246` | `YT` y 13 cifras: un albarán de YTO Express. |
+| `YTG246813579024` | `YTG` y 12 cifras: un albarán de YTO Global. |
 | `D24681357902` | `D` y 11 cifras: un formato de YTO, aunque los códigos de Colis Privé pueden tener la misma forma. |
 | `G24681357902` | `G` y 11 cifras: otro formato de YTO que también pueden compartir los envíos de Colis Privé. |
 | `YT2612468135790246` | `YT` y 16 cifras: no pertenece a YTO, sino a [YunExpress](carrier:yunexpress). |
@@ -93,7 +94,7 @@ YTO no detalla horarios ni idiomas de atención para ninguno de ellos. Su web cu
 
 ## Seguir un paquete de YTO Express con Peek
 
-[Peek](/) identifica a YTO Express al instante cuando el código empieza por `YT` seguido de 13 cifras. En cambio, un código `D` o `G` con 11 cifras también encaja con Colis Privé, por lo que Peek no puede distinguirlos solo por su forma. Pégalo igualmente: Peek sigue a más de 4.500 transportistas y consulta los servicios de seguimiento («Comprobando servicios de seguimiento…»). Si no sale YTO Express, toca «Cambiar» y elígelo bajo «Encaja con este número», o usa «Cambiar transportista» dentro del paquete. La consulta de YTO en Peek admite asimismo albaranes de YTO con otros formatos: para ellos, selecciona YTO Express en «Todos los transportistas». Un enlace de `yto.net.cn` que lleve `mailNo=` o `waybillNo=` con el código también apunta directamente a YTO.
+[Peek](/) identifica a YTO Express al instante cuando el código empieza por `YT` seguido de 13 cifras o por `YTG` seguido de 12 cifras. En cambio, un código `D` o `G` con 11 cifras también encaja con Colis Privé, por lo que Peek no puede distinguirlos solo por su forma. Pégalo igualmente: Peek sigue a más de 4.500 transportistas y consulta los servicios de seguimiento («Comprobando servicios de seguimiento…»). Si no sale YTO Express, toca «Cambiar» y elígelo bajo «Encaja con este número», o usa «Cambiar transportista» dentro del paquete. La consulta de YTO en Peek admite asimismo albaranes de YTO con otros formatos: para ellos, selecciona YTO Express en «Todos los transportistas». Un enlace de `yto.net.cn` que lleve `mailNo=` o `waybillNo=` con el código también apunta directamente a YTO.
 
 Peek lee el seguimiento doméstico de YTO en China, no el de YTO International. Muestra el estado actual, los escaneos devueltos por YTO con la localidad de la sucursal o estación de cada uno (o su nombre en chino cuando Peek no puede situarlo) y la hora de entrega. Las marcas se leen en el huso de China (`UTC+8`: las `20:00` en Pekín equivalen en la España peninsular y Baleares a las `13:00` en invierno y a las `14:00` en verano, una hora menos en Canarias) y se muestran en la zona horaria de tu dispositivo; en peektracker.com y en las apps para iPhone y Android el historial cierra con «Horas en tu zona horaria:» seguido de su nombre. Los escaneos repetidos se muestran una sola vez. Justo tras `退回件扫描`, el estado pasa a «Incidencia» y Peek enseña el viaje de regreso en inglés como `Out for delivery back to the sender` e `In a parcel locker or station on its way back`, y la firma del remitente como `Returned to the sender` bajo el estado «Devuelto al remitente».
 

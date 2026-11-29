@@ -24820,6 +24820,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#db3830"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-csomagkovetes",
+      "title": "Yanwen csomagkövetés: UL…YP szám és ki kézbesíti",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-csomagkovetes",
@@ -25036,6 +25044,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire colet Packeta: numărul Z, statusuri și Z-BOX",
       "name": "Packeta",
       "color": "#ba1b02"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-urmarire-colet",
+      "title": "Urmărire colet Yanwen: format UL…YP și cine livrează",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "amazon-logistics",
@@ -25312,6 +25328,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005add"
     },
     {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-prosledyavane",
+      "title": "Проследяване на Yanwen: формат UL…YP и кой доставя",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-prosledyavane",
@@ -25504,6 +25528,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση SEUR: αριθμοί, καταστάσεις και σημεία Pickup",
       "name": "SEUR",
       "color": "#0063b3"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-parakolouthisi",
+      "title": "Παρακολούθηση Yanwen: μορφή UL…YP και ποιος παραδίδει",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "amazon-logistics",
@@ -25722,6 +25754,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost praćenje: brojevi, statusi i preuzimanje u paketomatu",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-pracenje-posiljke",
+      "title": "Yanwen praćenje pošiljke: UL…YP format i tko dostavlja",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
     },
     {
       "id": "vinted-go",

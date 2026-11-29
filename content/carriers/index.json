@@ -168,7 +168,7 @@
   { "id": "mayiyinfu", "catalog": "mayiyinfu", "name": "Mayi Yinfu", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "jrt", "catalog": "jrt", "name": "JRT", "languages": ["en", "pl", "it", "es", "de", "fr", "pt", "zh", "pt-br", "nb", "nl", "ru", "uk", "fi", "hu", "el", "et", "sr", "cs", "sv", "da", "sk", "ro", "bg", "hr", "sl", "lt", "lv"] },
   { "id": "thhy", "catalog": "thhy", "name": "Tianhui Hengyuan", "languages": ["en", "de", "fr", "es", "it", "pt", "pl", "zh", "pt-br", "sv", "el"] },
-  { "id": "js-express", "catalog": "js-express", "name": "JS Express", "languages": ["en", "de", "fr", "pt", "es", "it", "pl", "zh", "pt-br", "ru", "uk", "nl", "ro", "cs", "hu", "da", "sl", "el"] },
+  { "id": "js-express", "catalog": "js-express", "name": "JS Express", "languages": ["en", "de", "fr", "pt", "es", "it", "pl", "zh", "pt-br", "ru", "uk", "nl", "ro", "cs", "hu", "da", "sl", "el", "sv", "nb", "fi", "sk", "bg", "hr", "lt"] },
   { "id": "wanbexpress", "catalog": "wanbexpress", "name": "WanbExpress", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "el", "lt", "uk", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "hr", "sl", "lv", "et", "sr", "ru"] },
   { "id": "gzyl", "catalog": "gzyl", "name": "GZYL", "languages": ["en", "de", "pl", "ru", "fr", "es", "nl", "bg", "el", "sk", "hr", "hu", "it", "pt", "zh", "pt-br", "sv", "cs", "ro", "lt", "lv", "uk", "et", "sl", "fi", "da", "nb", "sr"] },
   { "id": "shouwu", "catalog": "shouwu", "name": "Shouwu International", "languages": ["en", "it", "de", "fr", "es", "pt", "pl", "zh", "pt-br", "ro", "fi", "hr", "nl", "hu", "ru"] },

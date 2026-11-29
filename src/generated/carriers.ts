@@ -24160,6 +24160,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00a2e9"
     },
     {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-spara-paket",
+      "title": "JS Express spårning: JSE…YQ-nummer, skanningar och leverans",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-spara-paket",
@@ -24740,6 +24748,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#023053"
     },
     {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-sporing",
+      "title": "JS Express sporing: JSE…YQ-numre, skanninger og levering",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-sporing",
@@ -25004,6 +25020,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT-seuranta: JRT…MM-numerot, lentoskannaukset ja DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-paketin-seuranta",
+      "title": "JS Express seuranta: JSE…YQ-numerot, skannaukset ja jakelu",
+      "name": "JS Express",
+      "color": "#fe9b00"
     },
     {
       "id": "wanbexpress",
@@ -25520,6 +25544,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT sledovanie: čísla JRT…MM, letecké skeny a DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-sledovanie-zasielok",
+      "title": "JS Express sledovanie: čísla JSE…YQ, skeny a doručenie",
+      "name": "JS Express",
+      "color": "#fe9b00"
     },
     {
       "id": "wanbexpress",
@@ -26448,6 +26480,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#023053"
     },
     {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-prosledyavane-na-pratka",
+      "title": "JS Express проследяване: номера JSE…YQ, сканове и доставка",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-prosledyavane",
@@ -27036,6 +27076,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#023053"
     },
     {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-pracenje-posiljke",
+      "title": "JS Express praćenje: JSE…YQ brojevi, skeniranja i dostava",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-pracenje-posiljke",
@@ -27518,6 +27566,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT sekimas: JRT…MM numeriai, skrydžių skenai ir DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-siuntos-sekimas",
+      "title": "JS Express sekimas: JSE…YQ numeriai, skenai ir pristatymas",
+      "name": "JS Express",
+      "color": "#fe9b00"
     },
     {
       "id": "wanbexpress",

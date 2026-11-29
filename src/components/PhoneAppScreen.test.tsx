@@ -1,5 +1,7 @@
-import { screen } from '@testing-library/react';
-import { renderOnPeek } from '../test/site';
+import { render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
+import { SiteProvider } from '../SiteContext';
+import { PEEK_SITE, renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
@@ -64,5 +66,28 @@ describe('the page of the code for both phones', () => {
     const { container } = renderOnPeek(<PhoneAppScreen source="landing-qr" />);
     expect(container.querySelector('.phone-app')).not.toBeVisible();
     expect(mocks.screen).not.toHaveBeenCalled();
+  });
+
+  it('sends an iPad to the home page instead while the site holds the iPhone app back, and still offers it to a computer', () => {
+    const replace = vi.fn();
+    vi.stubGlobal('location', { ...location, replace });
+    try {
+      const held = { ...PEEK_SITE, appStoreHeldBack: true };
+      // As the server sends it, before the page knows it is on an iPad that says it is a Mac: no App Store to tap.
+      const sent = renderToString(<SiteProvider site={held}><PhoneAppScreen source="landing-qr" /></SiteProvider>);
+      expect(sent).not.toContain('apps.apple.com');
+      expect(sent).toContain('/android?utm_source=landing-qr');
+      const computer = render(<SiteProvider site={held}><PhoneAppScreen source="landing-qr" /></SiteProvider>);
+      expect(screen.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', expect.stringContaining('&ct=web-qr&'));
+      expect(replace).not.toHaveBeenCalled();
+      computer.unmount();
+      mocks.iPad.mockReturnValue(true);
+      const { container } = render(<SiteProvider site={held}><PhoneAppScreen source="landing-qr" /></SiteProvider>);
+      expect(container.querySelector('.phone-app')).not.toBeVisible();
+      expect(replace).toHaveBeenCalledExactlyOnceWith('/');
+      expect(mocks.screen).toHaveBeenCalledOnce();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

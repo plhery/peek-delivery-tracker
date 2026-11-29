@@ -3,12 +3,13 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { smartAppBanner } from '../lib/appStore';
 import { SAMPLE_LINK_ID, SAMPLE_PATH } from '../peek/sample';
+import { bannerApp } from './appStoreRelease';
 import { parcelLinkPreview } from './parcelLinkPreview';
 import { isParcelLinkId } from './publicParcels';
 import { requestLocale } from './requestLocale';
 import { requestOrigin } from './requestOrigin';
 import { siteTitle, wordsIn } from './sitePreview';
-import { appStoreApp, siteName } from './siteSettings';
+import { siteName } from './siteSettings';
 
 /** Where a parcel link's preview image is served. An id that cannot be a link's is not echoed. */
 export function parcelLinkImagePath(linkId: unknown): string {
@@ -53,7 +54,7 @@ export async function parcelLinkMetadata(linkId: unknown): Promise<Metadata> {
     robots: { index: false, follow: false },
     referrer: 'no-referrer',
     ...shared(url, image, title, description),
-    other: smartAppBanner(appStoreApp(), url.href),
+    other: smartAppBanner(bannerApp(), url.href),
   };
 }
 

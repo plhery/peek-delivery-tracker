@@ -9,7 +9,7 @@ import {
   subscribeToNotificationInvitation,
 } from '../lib/notificationInvitation';
 import { enablePushNotifications, inspectPushState, type PushState } from '../lib/pushNotifications';
-import { useSite } from '../SiteContext';
+import { useAppStore } from '../SiteContext';
 import { HomeScreenSteps } from './HomeScreenSteps';
 import { Icon } from './Icon';
 import './NotificationPrompt.css';
@@ -17,7 +17,7 @@ import './NotificationPrompt.css';
 /** A nonmodal invitation: no automatic permission request or focus change. */
 export function NotificationPrompt({ apiAuth, eligible }: { apiAuth: ApiAuth; eligible: boolean }) {
   const { t, locale } = useI18n();
-  const { appStore } = useSite();
+  const appStore = useAppStore();
   const dismissed = useSyncExternalStore(
     subscribeToNotificationInvitation,
     () => notificationInvitationDismissed(apiAuth.userId),

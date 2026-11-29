@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { PEEK_SITE } from '../test/site';
 import { appStoreLink } from './appStore';
 import {
-  PHONE_APP_QR_SOURCE, PHONE_APP_SETTINGS_QR_SOURCE, PHONE_APP_SETTINGS_SOURCE, phoneAppDestination, phoneAppLink, phoneAppSource,
+  iPhoneAppDestination, PHONE_APP_QR_SOURCE, PHONE_APP_SETTINGS_QR_SOURCE, PHONE_APP_SETTINGS_SOURCE, phoneAppDestination, phoneAppLink, phoneAppSource,
 } from './phoneApp';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
@@ -43,6 +43,15 @@ describe('the code for both phones', () => {
     expect(phoneAppDestination(peek, MAC, PHONE_APP_QR_SOURCE)).toBeNull();
     expect(phoneAppDestination(peek, WINDOWS)).toBeNull();
     expect(phoneAppDestination(peek, '')).toBeNull();
+  });
+
+  it('sends an iPhone or an iPad to the home page while the site holds the app back, and leaves it to the page without the app', () => {
+    expect(iPhoneAppDestination(store, true, PHONE_APP_QR_SOURCE)).toBe('/');
+    expect(iPhoneAppDestination(store, false, PHONE_APP_QR_SOURCE)).toBe(appStoreLink(store, 'web-qr'));
+    const held = { appStore: null, android: PEEK_SITE.android };
+    expect(phoneAppDestination(held, IPHONE, PHONE_APP_QR_SOURCE)).toBeNull();
+    expect(phoneAppDestination(held, IPAD_MOBILE)).toBeNull();
+    expect(phoneAppDestination(held, ANDROID, PHONE_APP_QR_SOURCE)).toBe('/android?utm_source=landing-qr');
   });
 
   it('passes on only a source a link of the site’s own could carry', () => {

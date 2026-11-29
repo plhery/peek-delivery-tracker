@@ -192,6 +192,20 @@ describe('the page proxy', () => {
     for (const path of ['/', '/privacy', '/apps']) expect(rewrite(path), path).toBeNull();
   });
 
+  it('sends an iPhone from `/app` to the App Store where the site holds no version back, and leaves it to the page where it does', () => {
+    const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
+    const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36';
+    const scan = (userAgent: string) => page('https://peek.example.test/app?utm_source=landing-qr', { headers: { host: 'peek.example.test', 'user-agent': userAgent } });
+    vi.stubEnv('APP_STORE_HELD_BACK', '');
+    expect([scan(IPHONE).status, scan(IPHONE).headers.get('location')]).toEqual([302, 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-qr&mt=8']);
+    // Only the page knows the App Store's live version.
+    vi.stubEnv('APP_STORE_HELD_BACK', '1.1.20');
+    const left = scan(IPHONE);
+    expect([left.status, left.headers.get('location'), left.headers.get('x-middleware-rewrite')]).toEqual([200, null, null]);
+    expect(left.headers.get('cache-control')).toBe('private, no-store');
+    expect([scan(ANDROID).status, scan(ANDROID).headers.get('location')]).toEqual([302, 'https://peek.example.test/android?utm_source=landing-qr']);
+  });
+
   it('answers a page on a legacy host with a permanent redirect that nothing stores', () => {
     vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example.test');
     vi.stubEnv('LEGACY_HOSTS', 'delivery.example.test');

@@ -12,7 +12,7 @@ import App from '../App';
 import { createDemoRepo } from '../store/demoRepo';
 import { ParcelsProvider } from '../store/ParcelsContext';
 import { useEntryExperience } from '../lib/experience';
-import { useSite } from '../SiteContext';
+import { useAppStore } from '../SiteContext';
 
 type Props = ComponentProps<typeof SignInScreen> & {
   invitation: PendingInvitationState;
@@ -24,7 +24,7 @@ const emptyParcels: ParcelWithEvents[] = [];
 
 export function FriendInvitation({ invitation, onDismiss, client, parcels = emptyParcels, ...signIn }: Props) {
   const { t } = useI18n();
-  const { appStore } = useSite();
+  const appStore = useAppStore();
   const activity = useFriendsActivity();
   const experience = useEntryExperience();
   const [demoRepo, setDemoRepo] = useState<ReturnType<typeof createDemoRepo> | null>(null);

@@ -8,11 +8,12 @@ import { ENTRY_HINT_BOOTSTRAP } from '../src/lib/entryHintConfig';
 import { ERROR_REPORTS_META } from '../src/lib/errorReportsConfig';
 import { documentLanguage, manifestPath } from '../src/lib/locale';
 import { SiteProvider } from '../src/SiteContext';
+import { appStoreHeldBack, bannerApp } from '../src/server/appStoreRelease';
 import { browserErrorReporting } from '../src/server/browserErrors';
 import { requestLocale, requestPageLanguage } from '../src/server/requestLocale';
 import { requestOrigin } from '../src/server/requestOrigin';
 import { PREVIEW_LOCALES, sitePicture, siteTitle, wordsIn } from '../src/server/sitePreview';
-import { appStoreApp, siteName, siteSettings } from '../src/server/siteSettings';
+import { siteName, siteSettings } from '../src/server/siteSettings';
 
 const icons: Metadata['icons'] = {
   icon: { url: '/icons/favicon.svg', type: 'image/svg+xml' },
@@ -24,7 +25,7 @@ const icons: Metadata['icons'] = {
  * browser installs from it. A page that draws no preview of its own shares the site's picture,
  * under its own title and description. On an iPhone, where the site has an app on the App Store,
  * Safari offers it above every page, or opens it where it is installed: at the page's own address
- * where the page names one.
+ * where the page names one. Not while the site holds the app back (`appStoreHeldBack`).
  */
 export async function generateMetadata(): Promise<Metadata> {
   const origin = await requestOrigin();
@@ -42,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: manifestPath(locale),
     openGraph: { type: 'website', siteName: name, locale: PREVIEW_LOCALES[locale], images: [picture] },
     twitter: { card: 'summary_large_image', images: [picture.url] },
-    other: smartAppBanner(appStoreApp(), new URL('/', origin).href),
+    other: smartAppBanner(bannerApp(), new URL('/', origin).href),
   };
 }
 
@@ -73,7 +74,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {errorReports && <meta name={ERROR_REPORTS_META} content={JSON.stringify(errorReports)} />}
       </head>
       {/* What the server's settings say about the site, such as whether the pages link the guides, which only the server knows. */}
-      <body><SiteProvider site={siteSettings()}>{children}</SiteProvider></body>
+      <body><SiteProvider site={{ ...siteSettings(), appStoreHeldBack: appStoreHeldBack() }}>{children}</SiteProvider></body>
     </html>
   );
 }

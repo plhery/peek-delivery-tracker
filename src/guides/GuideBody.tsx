@@ -2,7 +2,9 @@ import { Fragment, type ReactNode } from 'react';
 import { carrierPath } from '../carriers/paths';
 import { CARRIER_LINKS } from '../generated/carriers';
 import type { GuideLink } from '../generated/guides';
+import { appStorePageId } from '../lib/appStore';
 import { documentLanguage, guideLanguage, languagePath, type Locale, type PageLanguage } from '../lib/locale';
+import { AppStorePageLink } from './AppStorePageLink';
 import type { Block, Inline, JourneyIcon } from './markdown';
 import { NumberChecker, type CheckerWords } from './NumberChecker';
 import { guidePath } from './paths';
@@ -83,7 +85,9 @@ export function GuideBody({ blocks, locale, language = locale, links, sources, c
         case 'section': return <a key={index} href={`#${node.id}`}>{inline(node.children)}</a>;
         case 'link': return node.href === '/'
           ? <a key={index} href={languagePath(locale)}>{inline(node.children)}</a>
-          : <a key={index} href={node.href} target="_blank" rel="noopener noreferrer">{inline(node.children)}</a>;
+          : appStorePageId(node.href)
+            ? <AppStorePageLink key={index} href={node.href}>{inline(node.children)}</AppStorePageLink>
+            : <a key={index} href={node.href} target="_blank" rel="noopener noreferrer">{inline(node.children)}</a>;
       }
     });
   }

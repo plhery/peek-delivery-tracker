@@ -52,6 +52,8 @@ export default defineConfig({
     env: {
       // The journeys walk Peek's own site: its name, apps, author links, documents, guides and carriers' pages.
       ...PEEK_ENV,
+      // No version of the iPhone app held back: the journeys never depend on the App Store's live version.
+      APP_STORE_HELD_BACK: '',
       HOSTNAME: '127.0.0.1',
       NEXT_PUBLIC_USE_API: 'false',
       PORT: port,

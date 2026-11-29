@@ -7,7 +7,7 @@ import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import { appStoreLink } from '../../lib/appStore';
 import { homeScreenPath } from '../../lib/homeScreen';
-import { useSite } from '../../SiteContext';
+import { useAppStore } from '../../SiteContext';
 import { AlertError, alertFailure, alertSupport, deviceAlert, quietRequests, turnOffAlert, turnOnAlert, type AlertSupport } from '../alerts';
 import { alertsForAll, setAlertsForAll, useAlertsForAll } from '../alertsForAll';
 import { appParcelURL, appStoreVisited, noteAppStoreVisit } from '../appLink';
@@ -83,7 +83,7 @@ export function AlertsSheet({ linkId, ownerKey, name = null, alerts, initialPres
   onClose: () => void;
 }) {
   const { t, locale } = useI18n();
-  const { appStore } = useSite();
+  const appStore = useAppStore();
   const noted = useLinkNote(linkId).alert;
   const forAll = useAlertsForAll();
   const [support, setSupport] = useState<AlertSupport>(() => alertSupport(alerts));

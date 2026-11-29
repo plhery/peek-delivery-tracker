@@ -5,6 +5,7 @@ import { PEEK_ENV } from '../test/peekEnv';
 import {
   androidStoreApp,
   appStoreApp,
+  appStoreHeldBackVersions,
   assistantServerTitle,
   authorLinksOn,
   legalPagesOn,
@@ -56,6 +57,12 @@ describe('each setting', () => {
     expect(appStoreApp(env({ APP_STORE_ID: '123', APP_STORE_PROVIDER_TOKEN: 'abc' }))).toEqual({ id: '123', providerToken: null });
     expect(appStoreApp(env({ APP_STORE_ID: 'id123' }))).toBeNull();
     expect(appStoreApp(env({ APP_STORE_PROVIDER_TOKEN: '456' }))).toBeNull();
+  });
+
+  it('holds back the iPhone app versions the site lists, and the code’s own list where it lists none', () => {
+    expect(appStoreHeldBackVersions(env({}))).toEqual(['1.1.20']);
+    expect(appStoreHeldBackVersions(env({ APP_STORE_HELD_BACK: ' 1.1.20, 1.2 ,' }))).toEqual(['1.1.20', '1.2']);
+    expect(appStoreHeldBackVersions(env({ APP_STORE_HELD_BACK: '' }))).toEqual([]);
   });
 
   it('reads the Android app by its package, keeping only the https addresses that go with it', () => {

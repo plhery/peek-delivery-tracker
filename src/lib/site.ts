@@ -15,6 +15,11 @@ export interface Site {
   guidePages: boolean;
   /** The iPhone app on the App Store, or null. */
   appStore: AppStoreApp | null;
+  /**
+   * Whether the pages hold the iPhone app back from iPhones and iPads, while the App Store's live version is one no page
+   * leads to (src/server/appStoreRelease.ts). Absent, they offer it.
+   */
+  appStoreHeldBack?: boolean;
   /** The Android app, or null. */
   android: AndroidApp | null;
   /** Where the code lives. */

@@ -33,6 +33,16 @@ export function onIPad(): boolean {
     && (/iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 }
 
+/** The id of the app an address on the App Store names, as `https://apps.apple.com/fr/app/peek/id123` does, or null. */
+export function appStorePageId(address: string): string | null {
+  return /^https:\/\/apps\.apple\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?app\/(?:[^/?#]+\/)?id(\d+)(?:[/?#]|$)/i.exec(address)?.[1] ?? null;
+}
+
+/** An iPhone, an iPod or an iPad, the last also where its Safari says it is a Mac: where the iPhone app runs. */
+export function onIPhoneOrIPad(): boolean {
+  return typeof navigator !== 'undefined' && (/\b(?:iPhone|iPod)\b/.test(navigator.userAgent) || onIPad());
+}
+
 /**
  * Safari's Smart App Banner on an iPhone: it offers the app, or, where the app is installed,
  * opens it at `address`. Safari reads it once, from the page as the server sends it. None without an app.

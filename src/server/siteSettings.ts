@@ -56,6 +56,19 @@ export function appStoreApp(env: NodeJS.ProcessEnv = process.env): AppStoreApp |
   return { id, providerToken: token && /^\d+$/.test(token) ? token : null };
 }
 
+/** Peek's iPhone app 1.1.20 closes as soon as a parcel opens. */
+const HELD_BACK_VERSIONS: readonly string[] = ['1.1.20'];
+
+/**
+ * The versions of the iPhone app that no page leads an iPhone or an iPad to while the App Store has one of them live
+ * (`APP_STORE_HELD_BACK`, comma-separated, empty for none; unset, the list above). The App Store's live version decides
+ * (src/server/appStoreRelease.ts), so a later version brings the app back by itself.
+ */
+export function appStoreHeldBackVersions(env: NodeJS.ProcessEnv = process.env): readonly string[] {
+  const listed = env.APP_STORE_HELD_BACK;
+  return listed === undefined ? HELD_BACK_VERSIONS : listed.split(',').map((version) => version.trim()).filter(Boolean);
+}
+
 /**
  * The Android app on Google Play (`ANDROID_APP_PACKAGE`), with its closed test's group of testers while the site
  * invites to it (`ANDROID_TEST_GROUP`), its F-Droid repository (`ANDROID_FDROID_REPO`) and its releases

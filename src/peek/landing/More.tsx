@@ -8,7 +8,7 @@ import { trackAction } from '../../lib/analytics';
 import { androidAppLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { DEMO_PATH } from '../../lib/experience';
-import { useSite } from '../../SiteContext';
+import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
 import { PlatformLogo } from './glyphs';
 import { followDemoLink, followInPlace } from './links';
@@ -48,6 +48,7 @@ export function More({ onSignIn, landed }: {
   const { t, languageTag } = useI18n();
   const { deliveryEmails, account, openDeliveries } = usePeekSession();
   const site = useSite();
+  const appStore = useAppStore();
   const android = androidAppLink(site.android);
   // Someone signed in already has what the section offers: it leads to their deliveries.
   const mine = account === 'signed-in' && openDeliveries;
@@ -106,15 +107,15 @@ export function More({ onSignIn, landed }: {
           <a className="button button--secondary" href={DEMO_PATH} onClick={followDemoLink}>{t('landing.more.demo')}</a>
         </div>
         {/* The two apps side by side, on a row of their own, each in its platform's colour. */}
-        {(site.appStore || android) && <div className="landing-more__actions">
-          {site.appStore && <a className="button button--apple" href={appStoreLink(site.appStore, 'web-more')} target="_blank" rel="noopener noreferrer"><PlatformLogo name="apple" />{t('landing.more.app')}</a>}
+        {(appStore || android) && <div className="landing-more__actions">
+          {appStore && <a className="button button--apple" href={appStoreLink(appStore, 'web-more')} target="_blank" rel="noopener noreferrer"><PlatformLogo name="apple" />{t('landing.more.app')}</a>}
           {/* While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group. */}
           {android && <a className="button button--android" href={android} onClick={() => trackAction('android-test-open', undefined, 'landing')}><PlatformLogo name="android" />{t('landing.more.android')}</a>}
         </div>}
       </div>
       {/* On a computer either phone is a scan away: the code's address, `/app`, sends each on to its own app. A site
           without an iPhone app has no such address. */}
-      {site.appStore && <div className="landing-qr">
+      {appStore && <div className="landing-qr">
         {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing, fetched only where it shows */}
         <img src="/landing/app-qr.svg" alt="" width={92} height={92} loading="lazy" />
         <span><strong>{t('landing.more.qr.title')}</strong><span>{t('landing.more.qr.body')}</span></span>

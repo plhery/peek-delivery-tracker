@@ -6,7 +6,8 @@ import { appStoreLink, type AppStoreApp, type AppStoreCampaign } from './appStor
  * iPhone app (`APP_STORE_ID`); on another it is the 404 page and nothing links it. The server sends a phone whose user
  * agent names it on to its app: an iPhone or an iPad to the App Store, an Android phone where the landing's "Get the
  * Android app" leads. Anyone else, a computer or an iPad whose Safari says it is a Mac, gets a page with both apps,
- * which sends an iPad on to the App Store itself.
+ * which sends an iPad on to the App Store itself. While the site holds the iPhone app back (`appStoreHeldBack`), an
+ * iPhone or an iPad goes to the site's home page instead.
  */
 export const PHONE_APP_PATH = '/app';
 
@@ -48,9 +49,22 @@ export function phoneAppAndroidLink(app: AndroidApp | null, source?: string): st
   return link && source && link.startsWith('/') ? `${link}?utm_source=${source}` : link;
 }
 
-/** Where `/app` sends the phone a user agent names, or null when it names none the server can tell, or none of the site's apps runs on it. */
-export function phoneAppDestination(apps: { appStore: AppStoreApp; android: AndroidApp | null }, userAgent: string, source?: string): string | null {
-  if (/\b(?:iPhone|iPad|iPod)\b/.test(userAgent)) return phoneAppStoreLink(apps.appStore, source);
+/** Whether a user agent names an iPhone, an iPod or an iPad. */
+export function namesIPhoneOrIPad(userAgent: string): boolean {
+  return /\b(?:iPhone|iPad|iPod)\b/.test(userAgent);
+}
+
+/** Where `/app` sends an iPhone or an iPad: the App Store, or the site's home page while the site holds the app back. */
+export function iPhoneAppDestination(app: AppStoreApp, heldBack: boolean, source?: string): string {
+  return heldBack ? '/' : phoneAppStoreLink(app, source);
+}
+
+/**
+ * Where `/app` sends the phone a user agent names, or null when it names none the server can tell, or none of the
+ * site's apps runs on it. Without `appStore`, an iPhone or an iPad is left to the page as well.
+ */
+export function phoneAppDestination(apps: { appStore: AppStoreApp | null; android: AndroidApp | null }, userAgent: string, source?: string): string | null {
+  if (namesIPhoneOrIPad(userAgent)) return apps.appStore && iPhoneAppDestination(apps.appStore, false, source);
   if (/\bAndroid\b/.test(userAgent)) return phoneAppAndroidLink(apps.android, source);
   return null;
 }

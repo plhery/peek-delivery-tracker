@@ -31,6 +31,7 @@ import { GUIDE_LINKS } from './generated/guides';
 import { guidePath } from './guides/paths';
 import { ADDRESS_LANGUAGES, documentLanguage, GUIDE_LANGUAGES, hrefLanguage, hrefLanguages, PAGE_LANGUAGES, SUPPORTED_LOCALES, type GuideLanguage, type PageLanguage } from './lib/locale';
 import { UPSTREAM_SOURCE } from './lib/source';
+import { appStoreLookupDone, resetAppStoreRelease } from './server/appStoreRelease';
 import { shownDay } from './server/buildDay';
 import { messagesFor } from './server/requestLocale';
 import { stubPeekEnv } from './test/site';
@@ -66,7 +67,7 @@ async function structuredData(page: ReactElement | Promise<ReactElement>) {
 
 describe('public product metadata', () => {
   // As Peek's own site is set up: each page says exactly what it says there.
-  beforeEach(() => { stubPeekEnv(); });
+  beforeEach(stubPeekEnv);
 
   it('names the site and the installed PWA Peek, with what it does where the name stands alone', async () => {
     expect(await layoutMetadata()).toMatchObject({
@@ -111,6 +112,26 @@ describe('public product metadata', () => {
     expect((await layoutMetadata()).other).toEqual({
       'apple-itunes-app': 'app-id=6823615370, app-argument=https://delivery.example.test/, affiliate-data=pt=129628155&ct=web-banner',
     });
+  });
+
+  it('offers no banner while the App Store’s live version is one the site holds back, and the banner again after', async () => {
+    vi.stubEnv('APP_STORE_HELD_BACK', '1.1.20');
+    await resetAppStoreRelease();
+    const live = { version: '1.1.20' };
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ resultCount: 1, results: [live] })));
+    try {
+      expect((await layoutMetadata()).other).toEqual({});
+      await appStoreLookupDone();
+      expect((await layoutMetadata()).other).toEqual({});
+      await resetAppStoreRelease();
+      live.version = '1.1.21';
+      await layoutMetadata();
+      await appStoreLookupDone();
+      expect((await layoutMetadata()).other).toHaveProperty('apple-itunes-app');
+    } finally {
+      vi.unstubAllGlobals();
+      await resetAppStoreRelease();
+    }
   });
 
   it('draws the browser tab with the mark on its rounded tile and the Home Screen with the full-bleed icon', async () => {

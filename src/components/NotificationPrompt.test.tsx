@@ -1,11 +1,12 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { renderOnPeek } from '../test/site';
+import { SiteProvider } from '../SiteContext';
+import { PEEK_SITE, renderOnPeek } from '../test/site';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { dismissNotificationInvitation, notificationInvitationDismissed } from '../lib/notificationInvitation';
 import { enablePushNotifications, inspectPushState, type PushState } from '../lib/pushNotifications';
-import { IPHONE_LINKEDIN, IPHONE_SAFARI_27 } from '../test/alertBrowser';
+import { IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27 } from '../test/alertBrowser';
 import { NotificationPrompt } from './NotificationPrompt';
 
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
@@ -173,6 +174,14 @@ describe('NotificationPrompt', () => {
     expect(screen.getByRole('button', { name: 'Got it' })).toHaveFocus();
     await user.click(screen.getByRole('button', { name: 'Got it' }));
     expect(screen.queryByRole('region')).not.toBeInTheDocument();
+  });
+
+  it('gives an iPhone the Home Screen steps at once while the site holds the iPhone app back', async () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(IPHONE_SAFARI);
+    vi.mocked(inspectPushState).mockResolvedValue({ kind: 'install' });
+    render(<SiteProvider site={{ ...PEEK_SITE, appStoreHeldBack: true }}><NotificationPrompt apiAuth={apiAuth} eligible /></SiteProvider>);
+    expect(await screen.findByRole('region', { name: 'Add to your Home Screen' })).toBeInTheDocument();
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('gives the Home Screen steps at once on a site with no iPhone app', async () => {

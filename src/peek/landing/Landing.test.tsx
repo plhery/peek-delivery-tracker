@@ -1,7 +1,9 @@
 import { act, render, screen, within } from '@testing-library/react';
 import { UPSTREAM_SOURCE } from '../../lib/source';
-import { renderOnPeek } from '../../test/site';
+import { SiteProvider } from '../../SiteContext';
+import { PEEK_SITE, renderOnPeek } from '../../test/site';
 import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider, loadMessages, type Locale } from '../../i18n';
@@ -110,6 +112,30 @@ describe('Landing', () => {
     expect(code).toHaveTextContent('Opens Peek for your phone, iPhone or Android.');
     expect(code?.querySelector('img')).toHaveAttribute('src', '/landing/app-qr.svg');
     expect(document.querySelectorAll('.landing-qr')).toHaveLength(1);
+  });
+
+  it('holds the iPhone app back from an iPhone or an iPad while the site does, still offering it to a computer and the Android app to all', () => {
+    const held = ({ children }: { children: ReactNode }) => <SiteProvider site={{ ...PEEK_SITE, appStoreHeldBack: true }}>{children}</SiteProvider>;
+    // The page as the server sends it leads no one to the App Store.
+    const sent = renderToString(held({ children: <><Landing onSignIn={onSignIn} /><LandingFooter /></> }));
+    expect(sent).not.toContain('apps.apple.com');
+    expect(sent).toContain('href="/android"');
+    // A computer gets it as soon as the page runs.
+    const computer = render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: held });
+    expect(screen.getAllByRole('link', { name: 'iPhone app' })).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'your iPhone' })).toBeInTheDocument();
+    expect(document.querySelector('.landing-qr')).not.toBeNull();
+    computer.unmount();
+    const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1');
+    try {
+      render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: held });
+      expect(screen.queryByRole('link', { name: /iPhone/ })).not.toBeInTheDocument();
+      expect(document.querySelector('.landing-qr, .landing-more__actions .button--apple, a[href*="apps.apple.com"]')).toBeNull();
+      expect(screen.getByText(/Peek notifies you when it matters, on your iPhone or in your browser\.$/)).toBeInTheDocument();
+      expect(screen.getAllByRole('link', { name: 'Android app' })).toHaveLength(2);
+    } finally {
+      agent.mockRestore();
+    }
   });
 
   it('offers the Android app beside the iPhone app, each in its platform\'s colour, the Android one through the closed test\'s steps', () => {

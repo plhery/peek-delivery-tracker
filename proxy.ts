@@ -14,7 +14,7 @@ import { assistantsConfigured } from './src/server/assistants/settings';
 import { guidePagesOn } from './src/server/guideSettings';
 import { pageSupabaseOrigins } from './src/server/runtime';
 import { legacyHostRedirect } from './src/server/siteHosts';
-import { androidStoreApp, appStoreApp, legalPagesOn } from './src/server/siteSettings';
+import { androidStoreApp, appStoreApp, appStoreHeldBackVersions, legalPagesOn } from './src/server/siteSettings';
 
 // The app and the static documents (the privacy notice, the terms, the help page and the accessibility page, where the
 // site serves them) use this exact, fixed prepaint script.
@@ -43,12 +43,15 @@ export function proxy(request: NextRequest) {
   const carrier = pages && carrierDestination(request.nextUrl.pathname);
   if (carrier) return NextResponse.redirect(new URL(carrier, request.url), { status: 308 });
 
-  // The landing's code to scan sends a phone on to its own app; the page at `/app` is for anyone else. A site without
-  // an iPhone app has no such code, and the address is its 404 page.
+  // The landing's code to scan sends a phone on to its own app; the page at `/app` is for anyone else. While the site
+  // lists versions of the iPhone app to hold back (`APP_STORE_HELD_BACK`), the page answers an iPhone or an iPad too:
+  // it alone knows which version the App Store has live. A site without an iPhone app has no such code, and the
+  // address is its 404 page.
   const appStore = appStoreApp();
   if (request.nextUrl.pathname === PHONE_APP_PATH && appStore) {
     const source = phoneAppSource(request.nextUrl.searchParams.get('utm_source'));
-    const destination = phoneAppDestination({ appStore, android: androidStoreApp() }, request.headers.get('user-agent') ?? '', source);
+    const iPhoneApp = appStoreHeldBackVersions().length === 0 ? appStore : null;
+    const destination = phoneAppDestination({ appStore: iPhoneApp, android: androidStoreApp() }, request.headers.get('user-agent') ?? '', source);
     // Never stored either: the answer depends on the phone that asks.
     if (destination) {
       return NextResponse.redirect(new URL(destination, request.url), { status: 302, headers: { 'Cache-Control': 'private, no-store', Vary: 'User-Agent' } });

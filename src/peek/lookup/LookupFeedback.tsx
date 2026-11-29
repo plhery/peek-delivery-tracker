@@ -15,7 +15,7 @@ import { useNumberRefusal } from '../../lib/numberRefusal';
 import { forgetPostcode } from '../../lib/postcodeMemory';
 import { PHONE_APP_CHECK_SOURCE, phoneAppLink } from '../../lib/phoneApp';
 import { lettersPostcode, postcodeExample } from '../../lib/postcodeExample';
-import { useSite } from '../../SiteContext';
+import { useAppStore } from '../../SiteContext';
 import type { CarrierId } from '../../types';
 import { usePeekSession } from '../session';
 import { DoorNote } from './DoorNote';
@@ -268,7 +268,7 @@ function onPhone(): boolean {
  */
 function CheckFreeApp() {
   const { t } = useI18n();
-  const { appStore } = useSite();
+  const appStore = useAppStore();
   if (!appStore || !onPhone()) return null;
   return <AppOffer className="door-note__app" title={t('door.verification.app.title')} body={t('door.verification.app.body')}>
     <a href={phoneAppLink(PHONE_APP_CHECK_SOURCE)} onClick={() => trackAction('door-verification-app')}>{t('alerts.app.get')}</a>

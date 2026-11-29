@@ -6,7 +6,7 @@ import { trackAction } from '../../lib/analytics';
 import { androidAppLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { LANDING_PATH, landingAtRoot } from '../../lib/experience';
-import { useSite } from '../../SiteContext';
+import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
 import { AndroidRobotCredit, LandingIcon, XLogo } from './glyphs';
 import { GuidesLink } from './Guides';
@@ -49,6 +49,7 @@ export function Who() {
 export function LandingFooter() {
   const { t, locale } = useI18n();
   const site = useSite();
+  const appStore = useAppStore();
   const android = androidAppLink(site.android);
   const { account } = usePeekSession();
   // English lives at `/`. Where that is the deliveries, the demo or the sign-in step, the landing in English is at its own address.
@@ -58,7 +59,7 @@ export function LandingFooter() {
     <GuidesLink />
     {site.privacy && <a href={site.privacy} onClick={() => trackAction('privacy-open')}>{t('auth.privacyLink')}</a>}
     {site.legalPages && <a href="/accessibility.html">{t('landing.footer.accessibility')}</a>}
-    {site.appStore && <a href={appStoreLink(site.appStore, 'web-footer')} target="_blank" rel="noopener noreferrer">{t('landing.footer.app')}</a>}
+    {appStore && <a href={appStoreLink(appStore, 'web-footer')} target="_blank" rel="noopener noreferrer">{t('landing.footer.app')}</a>}
     {android && <a href={android} onClick={() => trackAction('android-test-open', undefined, 'footer')}>{t('landing.footer.android')}</a>}
     <a href={site.source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />GitHub</a>
     <LanguageControl englishAddress={englishAddress} />

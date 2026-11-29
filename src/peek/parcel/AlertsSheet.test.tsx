@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { renderOnPeek } from '../../test/site';
+import { SiteProvider } from '../../SiteContext';
+import { PEEK_SITE, renderOnPeek } from '../../test/site';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -376,6 +377,20 @@ describe('the Notify me sheet', () => {
       const sheet = screen.getByRole('dialog', { name: 'Notifications on iPhone' });
       expect(within(sheet).queryByText('Notifications in the Peek app')).toBeNull();
       expect(within(sheet).queryByRole('link', { name: 'Get' })).toBeNull();
+      expect(within(sheet).getByText('An email when it arrives')).toBeVisible();
+      expect(within(sheet).getAllByRole('listitem')).toHaveLength(3);
+    });
+
+    it('neither offers nor opens the app while the site holds it back from iPhones and iPads', () => {
+      stubAlertBrowser({ userAgent: IPHONE_SAFARI });
+      // Even where this browser went for the app before.
+      localStorage.setItem('peek.appStoreVisited', '1');
+      render(<SiteProvider site={{ ...PEEK_SITE, appStoreHeldBack: true }}>
+        <AlertsSheet linkId={LINK_ID} ownerKey={OWNER_KEY} alerts={APP} initialPreset="important" calendar={WINDOW} onCalendar={vi.fn(() => true)} onSignIn={vi.fn()} onClose={vi.fn()} />
+      </SiteProvider>);
+      const sheet = screen.getByRole('dialog', { name: 'Notifications on iPhone' });
+      expect(within(sheet).queryByText('Notifications in the Peek app')).toBeNull();
+      expect(within(sheet).queryByRole('link', { name: /^(Get|Open)$/ })).toBeNull();
       expect(within(sheet).getByText('An email when it arrives')).toBeVisible();
       expect(within(sheet).getAllByRole('listitem')).toHaveLength(3);
     });

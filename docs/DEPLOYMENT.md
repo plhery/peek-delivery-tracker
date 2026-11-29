@@ -378,6 +378,13 @@ comes from. Peek's own site sets each of them.
   Store Connect provider token its campaign links count under. Without an id, no page shows
   the Smart App Banner, an App Store link or the app's code, `/app` is the 404 page, and the
   App Store is never asked. The codes (`public/*/app-qr.svg`) lead to Peek's `/app`.
+  `APP_STORE_HELD_BACK` (comma-separated) lists versions of the app no page leads an iPhone or
+  an iPad to; unset, the code's own list (`src/server/siteSettings.ts`), empty for none. While
+  the App Store's live version, read once an hour, is one of them, or until the first answer
+  after a start, an iPhone or an iPad gets no banner, App Store link or invitation into the app,
+  and `/app` sends it to the home page. Computers and Android phones keep both apps' links, and
+  a later version brings everything back by itself, except on the home page a service worker
+  keeps (`/`, `/move`): that copy is the one the last deploy stored, and changes with the next.
 - `ANDROID_APP_PACKAGE` is the Android app on Google Play; without it no page offers one.
   `ANDROID_TEST_GROUP` is the Google Group of its closed test's testers: with it, the site
   invites Android phones to the test at `/android`; without it, the Android buttons lead to

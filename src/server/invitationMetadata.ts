@@ -3,11 +3,12 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { smartAppBanner } from '../lib/appStore';
 import { isInvitationPreviewId } from '../lib/invitationLinkFormat';
+import { bannerApp } from './appStoreRelease';
 import { invitationSocialNickname, invitationTitle } from './invitationSocial';
 import { requestLocale } from './requestLocale';
 import { requestOrigin } from './requestOrigin';
 import { PREVIEW_LOCALES, wordsIn } from './sitePreview';
-import { appStoreApp, siteName } from './siteSettings';
+import { siteName } from './siteSettings';
 
 export async function invitationMetadata(preview: string | string[] | undefined): Promise<Metadata> {
   const nickname = await invitationSocialNickname(preview, await headers());
@@ -39,6 +40,6 @@ export async function invitationMetadata(preview: string | string[] | undefined)
     },
     twitter: { card: 'summary_large_image', title, description: invitationDescription, images: [{ url: image.href, alt: title }] },
     // Safari's banner opens a short invitation in the iPhone app. An older one keeps its code after the `#`, which the server never sees.
-    other: smartAppBanner(appStoreApp(), short ? url.href : new URL('/', origin).href),
+    other: smartAppBanner(bannerApp(), short ? url.href : new URL('/', origin).href),
   };
 }

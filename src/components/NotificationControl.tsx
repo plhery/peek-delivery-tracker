@@ -25,7 +25,7 @@ import {
   useNotificationPreferences,
 } from '../store/notificationPreferences';
 import { type MessageKey, type Translate, useI18n } from '../i18n';
-import { useSite } from '../SiteContext';
+import { useAppStore, useSite } from '../SiteContext';
 import { AppOffer, HomeScreenInstead } from './AppOffer';
 import { HomeScreenSteps } from './HomeScreenSteps';
 import { Icon } from './Icon';
@@ -46,7 +46,8 @@ export function NotificationControl({ apiAuth, email, variant = 'icon' }: {
   variant?: 'icon' | 'row';
 }) {
   const { t, locale } = useI18n();
-  const { appStore, privacy } = useSite();
+  const { privacy } = useSite();
+  const appStore = useAppStore();
   const [open, setOpen] = useState(false);
   useEffect(() => { if (open) return trackOverlay('notifications'); }, [open]);
   const [state, setState] = useState<PushState | null>(null);

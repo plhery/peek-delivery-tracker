@@ -24336,6 +24336,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-sledovani-zasilek",
+      "title": "Sledování InPost: čísla, stavy a vyzvednutí v boxu",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "packeta",
       "catalog": "packeta",
       "slug": "packeta-sledovani-zasilky",
@@ -24628,6 +24636,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-csomagkovetes",
+      "title": "InPost csomagkövetés: számok, státuszok és automata",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-csomagkovetes",
@@ -24820,6 +24836,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire GLS Germania: statusuri, ParcelShop și contact",
       "name": "GLS Germany",
       "color": "#ffdd00"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-urmarire-colet",
+      "title": "Urmărire InPost: numere, statusuri și ridicare la locker",
+      "name": "InPost",
+      "color": "#ffcc05"
     },
     {
       "id": "evri",
@@ -25080,6 +25104,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-prosledyavane",
+      "title": "Проследяване на InPost: номера, статуси и автомати",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-prosledyavane-na-pratka",
@@ -25274,6 +25306,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-parakolouthisi",
+      "title": "Παρακολούθηση InPost: αριθμοί, καταστάσεις και θυρίδες",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "amazon-logistics",
       "catalog": "amazon-logistics",
       "slug": "amazon-logistics-parakolouthisi",
@@ -25466,6 +25506,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DPD Švicarska praćenje pošiljke: statusi, dostava, kontakt",
       "name": "DPD Switzerland",
       "color": "#dc0032"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-pracenje-posiljke",
+      "title": "InPost praćenje: brojevi, statusi i preuzimanje u paketomatu",
+      "name": "InPost",
+      "color": "#ffcc05"
     },
     {
       "id": "vinted-go",

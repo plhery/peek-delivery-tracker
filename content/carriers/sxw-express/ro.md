@@ -88,7 +88,7 @@ Peek reține orice pas datat după momentul în care verifică și orice pas scr
 
 În afara predărilor către GOFO Express și Swiss Post de mai sus, Peek rămâne la sistemul SXW. Dacă vânzătorul îți dă numărul companiei care livrează, adaugă-l în Peek ca un colet separat.
 
-Cât timp ai coletul deschis, sau în ziua livrării lui cu notificările pornite, Peek verifică până la fiecare 10 minute; altfel, și odată ce coletul a devenit tăcut, din oră în oră. Te poate notifica la fiecare scanare, doar la pașii importanți sau doar la livrare. „Important steps” acoperă vama, problemele, tura de livrare, livrările ratate, ridicarea, livrarea și retururile, așa că niciunul dintre pașii din tabelul de mai sus nu declanșează una, inclusiv `Customs declaration completed`. „Delivery only” acoperă tura de livrare și livrarea. Peek nu poate contacta SXW Express sau vânzătorul în locul tău.
+Cât timp ai coletul deschis, sau în ziua livrării lui cu notificările pornite, Peek verifică până la fiecare 10 minute; altfel, și odată ce coletul a devenit tăcut, din oră în oră. Te poate notifica la fiecare scanare, doar la pașii importanți sau doar la livrare. „Important steps” acoperă vama, problemele, tura de livrare, livrările ratate, ridicarea, livrarea și retururile, așa că niciunul dintre pașii din tabelul de mai sus nu declanșează o notificare, inclusiv `Customs declaration completed`. „Delivery only” acoperă tura de livrare și livrarea. Peek nu poate contacta SXW Express sau vânzătorul în locul tău.
 
 ## Întrebări despre urmărirea SXW Express
 

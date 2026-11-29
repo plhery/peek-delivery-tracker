@@ -31,7 +31,7 @@ Većina koraka na praćenju SXW-a na engleskom je; tri su na kineskom, a Peek ih
 | Praćenje SXW-a navodi | Što to znači za vas | Peek prikazuje |
 | --- | --- | --- |
 | `Parcel Data Received` | Prodavač je poslao podatke o paketu. Nitko još nema paket. | „Label created“ |
-| `货物电子信息已经收到` → `The electronic cargo information has been received` | Znači da su elektronički podaci o teretu zaprimljeni: isto to, zapisano od sustava praćenja SXW-a. | „Label created“ |
+| `货物电子信息已经收到` → `The electronic cargo information has been received` | Znači da su elektronički podaci o teretu zaprimljeni: isto to, kako ga zapisuje sustav praćenja SXW-a. | „Label created“ |
 | `到达收货点` → `Arrived at the receiving point` | Znači da je paket stigao na prijemnu točku: SXW ga ima. Ovo je prvi sken u njihovim rukama. | „Received by carrier“ |
 | `Parcel picked up` | Paket je preuzet: prvi sken na liniji otpreme koja ga prevozi. | „Received by carrier“ |
 | `货物离开操作中心` → `Goods leave the operation center` | Znači da je roba napustila operativni centar: vlastiti centar SXW-a. | „In transit“ |
@@ -86,9 +86,9 @@ Peek pita vlastito praćenje SXW-a — ono koje otvara polje na sxwexpress.cn �
 
 Peek zadržava svaki korak datiran nakon trenutka kad provjerava i svaki korak upisan više od 12 sati prije vremena koje prikazuje, ili više od 6 sati prije njega u istoj sekundi s takvim korakom: unaprijed upisani koraci su planovi, ne skenovi. Povijest tada počinje tekstom „Other sites may show more steps, but they’re only predictions.“ dok paket nije dostavljen ili vraćen, a „Show them“ ispisuje te korake sivo, svaki s „Predicted for“ i njegovim danom. Takav se korak nikad ne računa kao sken: ne mijenja status i ne šalje obavijest. Kad praćenje SXW-a ne poznaje vaš broj ili nije dostupno, Peek umjesto toga pita servise za praćenje i prikazuje njihovu kopiju koraka njihovim vlastitim riječima.
 
-Osim predaja GOFO Expressu i Swiss Postu gore, Peek ostaje na praćenju SXW-a. Ako vam prodavač da broj dostavne tvrtke, dodajte ga u Peek kao zaseban paket.
+Osim gore opisanih predaja GOFO Expressu i Swiss Postu, Peek ostaje na praćenju SXW-a. Ako vam prodavač da broj dostavne tvrtke, dodajte ga u Peek kao zaseban paket.
 
-Dok imate paket otvoren, ili na dan njegove dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta; inače, i kad paket utihne, svaki sat. Može vas obavještavati o svakom skenu, samo važnim koracima ili samo dostavi. „Important steps“ pokriva carinu, probleme, rutu dostave, propuštene dostave, preuzimanje, dostavu i povrate, pa nijedan od koraka iz gornje tablice ne pokreće jednu, uključujući `Customs declaration completed`. „Delivery only“ pokriva rutu dostave i dostavu. Peek ne može umjesto vas kontaktirati SXW Express ili prodavača.
+Dok imate paket otvoren, ili na dan njegove dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta; inače, i kad paket utihne, svaki sat. Može vas obavještavati o svakom skenu, samo važnim koracima ili samo dostavi. „Important steps“ pokriva carinu, probleme, rutu dostave, propuštene dostave, preuzimanje, dostavu i povrate, pa nijedan od koraka iz gornje tablice ne pokreće obavijest, uključujući `Customs declaration completed`. „Delivery only“ pokriva rutu dostave i dostavu. Peek ne može umjesto vas kontaktirati SXW Express ili prodavača.
 
 ## Pitanja o praćenju SXW Express
 

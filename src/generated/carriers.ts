@@ -20186,6 +20186,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "ru": [
     {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-otslezhivanie",
+      "title": "Отслеживание YunExpress: номера YT, статусы и доставка",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
+    {
       "id": "cainiao",
       "catalog": "aliexpress",
       "slug": "cainiao-otslezhivanie",
@@ -20224,6 +20232,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание Chronopost: номера, статусы и пункты Pickup",
       "name": "Chronopost",
       "color": "#0056a7"
+    },
+    {
+      "id": "poste-italiane",
+      "catalog": "poste-italiane",
+      "slug": "poste-italiane-otslezhivanie",
+      "title": "Отслеживание Poste Italiane: номера, статусы и выдача",
+      "name": "Poste Italiane",
+      "color": "#eedc00"
     },
     {
       "id": "seur",
@@ -20378,6 +20394,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f68841"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-otslezhivanie",
+      "title": "Отслеживание GOFO Express: статусы, фото и поддержка",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germaniya-otslezhivanie",
@@ -20418,12 +20442,28 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-otslezhivanie",
+      "title": "Отслеживание Straightship: номера STRTD и доставка",
+      "name": "Straightship",
+      "color": "#6aae66"
+    },
+    {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-otslezhivanie",
       "title": "Отслеживание YTO Express: трек-номер, статусы и телефон",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-br-otslezhivanie",
+      "title": "Отслеживание SPX Express Brazil: заказы Shopee и статусы",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
     },
     {
       "id": "mtscn",
@@ -20480,6 +20520,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание посылки GZYL: трек-номер YL…YQ и статусы",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-otslezhivanie",
+      "title": "Отслеживание Shouwu: номера SWECN…YQ и доставка",
+      "name": "Shouwu International",
+      "color": "#be2c33"
     },
     {
       "id": "hywl",
@@ -20584,6 +20632,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание Xinghe Freight: трек-номер GZXH…YQ и статусы",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-otslezhivanie",
+      "title": "Отслеживание SXW Express: номера SXW, этапы и доставка",
+      "name": "SXW Express",
+      "color": "#003876"
     },
     {
       "id": "fan-courier-international",

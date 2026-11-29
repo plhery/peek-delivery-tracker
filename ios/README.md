@@ -177,8 +177,9 @@ former. Server settings are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md).
   `~/.appstoreconnect/private_keys/`. `--export` only writes the signed `.ipa`. The build
   number is the commit count. It needs a production `Local.xcconfig`, a clean `ios/`, the
   App Group on the three identifiers and the app record in App Store Connect.
-- Crash reports go to Sentry when `Local.xcconfig` sets `SDT_CRASH_REPORTS_DSN`; each
-  archive's dSYMs go with them ([OBSERVABILITY.md](../docs/OBSERVABILITY.md)).
+- Crash reports go to Sentry when `Local.xcconfig` sets `SDT_CRASH_REPORTS_DSN`; the
+  upload script then sends each archive's dSYMs too, with the token in
+  `~/.config/sentry/peek-app-symbols.env` ([OBSERVABILITY.md](../docs/OBSERVABILITY.md)).
 - The listing, review notes and privacy answers are in
   [docs/app-store](../docs/app-store/README.md).
 

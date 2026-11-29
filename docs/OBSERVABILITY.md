@@ -1179,8 +1179,11 @@ issue in `production`, so the alerts above notify it.
   no installation id and Sentry keeps no IP address. Sentry would still place the report by
   the connection's address; the report's empty place (`user.geo`) stops it.
 - **Symbols**: `scripts/upload-app-symbols.sh` sends an archive's dSYMs to Sentry, so
-  frames name the app's functions. `scripts/upload-ios-app.sh` runs it when
-  `SENTRY_AUTH_TOKEN` and `SENTRY_PROJECT` are set; run it by hand for a Mac archive.
+  frames name the app's functions. It reads `SENTRY_AUTH_TOKEN` and `SENTRY_PROJECT` from
+  `~/.config/sentry/peek-app-symbols.env` (mode 600, never committed) when that file
+  exists, else from the environment. The token is the organization token "Peek app symbols
+  upload" (scope `org:ci`, the one debug-file uploads need). `scripts/upload-ios-app.sh`
+  runs it after each archive that sends crash reports; run it by hand for a Mac archive.
 - **Privacy answers**: Crash Data, not linked to the user, for app functionality
   ([docs/app-store](app-store/README.md)).
 

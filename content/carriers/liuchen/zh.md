@@ -55,7 +55,7 @@ Peek 自动向六尘物流核验的单号格式为 `LCWL` 开头、中间 8 位�
 
 ## 六尘物流包裹查不到、停滞或未收到怎么办
 
-- **提示查无此单（`查询不到` / `Not Found`）。** 请核对 `LCWL` 与 `YQ` 中间的 8 位数字是否准确；刚下单的包裹建议等待 1–2 天待仓库扫描，超过两天仍查不到请联系卖家核实。
+- **提示查无此单（`查询不到` / `Not Found`）。** 请核对 `LCWL` 与 `YQ` 中间的 8 位数字是否准确；卖家的订单信息传至六尘之前，系统查不到该单号；超过两天仍查不到请联系卖家核实。
 - **停在 `Order information received`。** 仅有电子建单信息，包裹尚未到达收货点；若数日无进展，请找卖家确认是否已交货。
 - **停在 `Departure from the airport of origin domestic` 或 `Import customs clearance`。** 飞往拉美的长途国际干线及进口清关阶段常有数日甚至更长时间无新动态。参见 [物流为什么停止更新](guide:tracking-not-updating) 和 [中国直邮包裹跟踪指南](guide:tracking-from-china)。
 - **显示已签收却未收到，或丢件、破损、退回。** 先向同住人、门卫及邻居核实，再联系卖家或购物平台（如 Mercado Libre）询问当地派送商并申请退款或补发。参见 [显示已签收但未收到](guide:delivered-not-received)、[包裹丢失怎么办](guide:lost-parcel)、[包裹破损怎么办](guide:damaged-parcel) 和 [包裹退回寄件人](guide:returned-to-sender)。

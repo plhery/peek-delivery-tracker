@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Track an Alphastline (傲飞国际快线 / 傲飞物流, Alphast) parcel by pasting its 23-character `AF` tracking number in the box above. Alphastline is a Chinese cross-border dropshipping and e-commerce shipping line (linked to the DSers logistics gateway) offering three published shipping tiers: Alphast Express, Alphast Standard and Alphast Standard (BAT) for battery-containing goods. You can look up a parcel on [alphastline.com](https://www.alphastline.com/en_us), or paste the `AF` number into Peek to read the live English timeline in your own time zone and automatically follow the carrying partner's tracking number once Alphastline assigns one.
+Track an Alphastline (傲飞国际快线 / 傲飞物流, Alphast) parcel by pasting its 23-character `AF` tracking number in the box above. Alphastline is a Chinese cross-border dropshipping and e-commerce shipping line (linked to the DSers logistics gateway) offering three published shipping tiers: Alphast Express, Alphast Standard and Alphast Standard (BAT) for battery-containing goods. You can look up a parcel on [alphastline.com](https://www.alphastline.com/en_us), or paste the `AF` number into Peek to read the live English timeline in your own time zone and follow the carrying partner's tracking number when Alphastline gives one Peek recognises.
 
 ## Alphastline tracking number: what it looks like
 
@@ -46,7 +46,7 @@ When a parcel's overall summary status moves further ahead (`Finished` for deliv
 
 According to [Alphastline's service page](https://www.alphastline.com/en_us/productService), its three published cross-border channels are **Alphast Express** (`傲飞国际快线（快线普货）`), **Alphast Standard** (`傲飞国际快线（标准普货）`) and **Alphast Standard (BAT)** (`傲飞国际快线（标准带电）`).
 
-**Who delivers locally.** Alphastline's public website does not publish transit-time tables, weight limits or a fixed list of destination last-mile couriers. Instead, Alphastline hands parcels over to a carrying line or destination carrier and records that partner's tracking number (`mailNo`) on the shipment. Whenever that partner tracking number matches another carrier in Peek at high confidence, Peek displays the delivering carrier on your parcel card and tracks the destination leg automatically. If no partner number appears, ask the seller which local carrier is handling final delivery.
+**Who delivers locally.** Alphastline's [fees page](https://www.alphastline.com/chargeStandard) gives Alphast Express to the United States in 5–10 days, priced up to 30 kg, and Alphast Standard and Alphast Standard (BAT) to the United States, Brazil, the United Kingdom, Spain, the Netherlands, Germany, France, Belgium and Austria in 16–35 days, up to 2 kg, but names no destination couriers. Alphastline hands parcels over to a carrying line or destination carrier and records that partner's tracking number (`mailNo`) on the shipment. Whenever that partner tracking number matches another carrier in Peek at high confidence, Peek displays the delivering carrier on your parcel card and tracks the destination leg automatically. If no partner number appears, ask the seller which local carrier is handling final delivery.
 
 **Customs and import charges.** Cross-border shipments from China may undergo import customs clearance or incur VAT, customs duty or handling fees depending on your destination country and how the merchant declared the goods. See [parcels held at customs](guide:customs).
 

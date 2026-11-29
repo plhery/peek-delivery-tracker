@@ -55,7 +55,7 @@ According to [Liuchen's website](https://www.liuchenwl.com/), the company focuse
 
 ## Liuchen parcel stuck, not found or not arriving
 
-- **Not found (`查询不到` / `Not Found`).** Double-check the eight digits between `LCWL` and `YQ`. If you ordered recently, allow 1–2 days for warehouse intake; if nothing appears after two days, ask the seller to confirm the number.
+- **Not found (`查询不到` / `Not Found`).** Double-check the eight digits between `LCWL` and `YQ`. Until the seller's order data reaches Liuchen, its tracker has no record of the number; if nothing appears after two days, ask the seller to confirm the number.
 - **Only `Order information received`.** Electronic booking data exists, but Liuchen hasn't scanned the parcel at its receiving point yet. Ask the seller if nothing updates after a few days.
 - **Stuck after `Departure from the airport of origin domestic` or `Import customs clearance`.** Long-haul flights to Latin America and local import customs frequently pause tracking for several days or more. See [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 - **Delivered but not received, lost, damaged or returned.** Check with household members, reception and neighbours, then contact the seller or marketplace (such as Mercado Libre) to ask which local courier handled delivery and request a refund or replacement. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).

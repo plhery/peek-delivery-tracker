@@ -42,7 +42,7 @@ DPD 中国的 Hub-ez 查询接口按时间倒序返回英文节点，覆盖中�
 
 **非位移通知记录。** 轨迹中常会出现不代表包裹移动的提示行：`Signature available`、`The signature or the runsheet completed has been received. POD available`、`Email notification has been sent successfully!`、`Notification has been sent successfully!`、`Redirection Requested to safe place` 和 `Redirection requested to PUDO`。Peek 会在时间线中保留这些记录，但不会改变包裹当前阶段（例如提前申请放安全地点或自提点不会覆盖运输中，签收后补传凭证也不会重复触发签收提醒）。
 
-如果最新一条节点不在上述固定原文中，Peek 会读取记录的汇总状态：`Info Received` 对应“已生成面单”，`InTransit` 对应“运输中”，`Delivered` 对应“已签收”，`Return` 对应“已退回寄件人”，`Exception`（派送异常、海关扣留、破损或丢失）对应“需要留意”。
+如果 Peek 无法为任何一条节点归入阶段，则读取记录的汇总状态：`Info Received` 对应“已生成面单”，`InTransit` 对应“运输中”，`Delivered` 对应“已签收”，`Return` 对应“已退回寄件人”，`Exception`（派送异常、海关扣留、破损或丢失）对应“需要留意”。
 
 **时间标准。** 每条记录均使用当地操作网点的墙钟时间——起运段为中国时间，抵达欧洲等目的地后为当地 DPD 网点时间。
 
@@ -59,7 +59,7 @@ DPD 中国的 Hub-ez 查询接口按时间倒序返回英文节点，覆盖中�
 
 ## DPD 中国包裹停滞、查不到或异常怎么办
 
-- **查询显示 `Not Found`：** 刚生成的单号可能尚未在深圳入仓扫描，建议等待 1–2 天或联系卖家核对 14 位数字。
+- **查询显示 `Not Found`：** DPD 中国尚未收到该单号的寄件数据，请联系卖家核对 14 位数字。
 - **停在 `Order Created` 或 `Order Printed`：** 仅有电子建单记录，包裹尚未送达深圳操作仓；数日无 `Depot scan in Shenzhen` 请找卖家确认发货。
 - **干线阶段多日无更新：** 从 `Processed for export` / `Add Hawb to Mawb` 到欧洲三大口岸（LHR、CDG、AMS）清关入网之间常有数天间隔。参见 [物流为什么停止更新](guide:tracking-not-updating) 和 [中国直邮包裹跟踪指南](guide:tracking-from-china)。
 - **显示已签收却未收到，或丢件、破损：** 先确认安全放置点、邻居及自提点改派记录，并向卖家核实；网购订单的理赔与补发需由卖家向 DPD 提出。参见 [显示已签收但未收到](guide:delivered-not-received)、[包裹破损怎么办](guide:damaged-parcel)、[包裹丢失怎么办](guide:lost-parcel) 和 [包裹退回寄件人](guide:returned-to-sender)。

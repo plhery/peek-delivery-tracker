@@ -42,7 +42,7 @@ DPD China's Hub-ez tracking service returns English scan lines (newest first), c
 
 **Non-movement notices.** DPD China's timeline also includes updates that don't move the parcel — `Signature available`, `The signature or the runsheet completed has been received. POD available`, `Email notification has been sent successfully!`, `Notification has been sent successfully!`, `Redirection Requested to safe place` and `Redirection requested to PUDO`. Peek displays these lines in the history without changing the parcel's stage (so a pre-flight redirection request doesn't override transit, and a POD line after delivery doesn't trigger a duplicate delivery alert).
 
-When a scan uses wording outside that list, Peek reads the record's summary status: `Info Received` maps to "Label created", `InTransit` to "In transit", `Delivered` to "Delivered", `Return` to "Returned to sender" and `Exception` (failed delivery, customs hold, damage or loss) to "Needs attention".
+When Peek can place none of the scans in a stage, it reads the record's summary status: `Info Received` maps to "Label created", `InTransit` to "In transit", `Delivered` to "Delivered", `Return` to "Returned to sender" and `Exception` (failed delivery, customs hold, damage or loss) to "Needs attention".
 
 **Times.** Each scan is recorded on the local wall clock of the scanning facility — China time for origin scans and destination local time once the local DPD network scans the parcel.
 
@@ -59,9 +59,9 @@ According to DPD China's [about](https://www.dpd.com/cn/en/about-us/), [services
 
 ## DPD China parcel stuck, delayed or missing
 
-- **Not found (`Not Found`).** If DPD China's tracker doesn't recognise your 14-digit number yet, wait 1–2 days after ordering for the parcel to be scanned in Shenzhen, or ask the seller to check the number.
+- **Not found (`Not Found`).** If DPD China's tracker doesn't know your 14-digit number yet, it has received no order data under it: ask the seller to check the number.
 - **Stuck on `Order Created` or `Order Printed`.** Only electronic label data exists — DPD China hasn't scanned the physical parcel at its depot yet. Ask the seller if no `Depot scan in Shenzhen` follows after a few days.
-- **No updates during transit.** Gaps are normal between `Processed for export` / `Add Hawb to Mawb` and arrival at the European gateway (LHR, CDG or AMS) or destination depot. DPD China's English FAQ notes that delay notices aren't automatically sent for every parcel (while European recipients may receive email/SMS updates from the local DPD unit). See [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
+- **No updates during transit.** Gaps are normal between `Processed for export` / `Add Hawb to Mawb` and arrival at the European gateway (LHR, CDG or AMS) or destination depot. DPD China's English FAQ says it sends no notice when a parcel is delayed and asks you to contact its customer service with questions (European recipients may still get email or SMS updates from the local DPD unit). See [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 - **Marked delivered, damaged or lost.** Check safe places, neighbours and any Pickup point redirection first; DPD China advises confirming with the recipient and then contacting the seller or DPD customer service to open a claim. For an online purchase, refunds and claims go through the seller. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
 ## DPD China contact number and customer service

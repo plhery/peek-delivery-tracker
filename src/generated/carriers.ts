@@ -23078,6 +23078,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-pakket-volgen",
+      "title": "YTO Express pakket volgen: YT-nummers, statussen en contact",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "cttyex",
       "catalog": "cttyex",
       "slug": "cttyex-tracking",
@@ -23172,6 +23180,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight pakket volgen: GZXH…YQ-nummer en statussen",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-pakket-volgen",
+      "title": "XYL-Ships pakket volgen: NUDE- en XLWL-nummers en statussen",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "sv": [
@@ -23432,6 +23448,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DSV sporing — forsendelsesnumre, DB Schenker og status",
       "name": "DSV",
       "color": "#002664"
+    },
+    {
+      "id": "xinghe-freight",
+      "catalog": "xinghe-freight",
+      "slug": "xinghe-freight-sporing",
+      "title": "Xinghe Freight sporing: GZXH…YQ-numre og statuser",
+      "name": "Xinghe Freight",
+      "color": "#0e3a6b"
     }
   ],
   "nb": [
@@ -23620,6 +23644,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YWE (YanwenExpress) seuranta: numerot, tilat ja tuki",
       "name": "YWE",
       "color": "#055aa1"
+    },
+    {
+      "id": "tsjy",
+      "catalog": "tsjy",
+      "slug": "tsjy-paketin-seuranta",
+      "title": "TSJY-paketin seuranta (通世集运): numerot ja tilat",
+      "name": "TSJY",
+      "color": "#4042e2"
     },
     {
       "id": "xinghe-freight",
@@ -24548,6 +24580,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledenje pošiljk Pošte Slovenije: statusi, prevzem, kontakt",
       "name": "Pošta Slovenije",
       "color": "#ffc600"
+    },
+    {
+      "id": "xinghe-freight",
+      "catalog": "xinghe-freight",
+      "slug": "xinghe-freight-sledenje-posiljki",
+      "title": "Xinghe Freight sledenje: številke GZXH…YQ in statusi",
+      "name": "Xinghe Freight",
+      "color": "#0e3a6b"
     }
   ],
   "lt": [
@@ -24608,6 +24648,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#243269"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-siuntos-sekimas",
+      "title": "WanbExpress siuntos sekimas: WNB…YQ numeriai ir būsenos",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-siuntos-sekimas",
@@ -24649,6 +24697,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "lv": [
+    {
+      "id": "dpd-pl",
+      "catalog": "dpd-pl",
+      "slug": "dpd-pl-sutijuma-sekosana",
+      "title": "DPD Poland sūtījuma sekošana: statusi, Pickup un kontakti",
+      "name": "DPD Poland",
+      "color": "#dc0032"
+    },
     {
       "id": "omniva",
       "catalog": "omniva",

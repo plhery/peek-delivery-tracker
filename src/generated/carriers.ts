@@ -25458,6 +25458,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-parakolouthisi",
+      "title": "Παρακολούθηση HuaHan Logistics: αριθμοί HHW…YQ & παράδοση",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
+    },
+    {
       "id": "quantium-solutions",
       "catalog": "quantium-solutions",
       "slug": "quantium-solutions-entopismos-dematos",
@@ -25636,6 +25644,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#1928dc"
     },
     {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-pracenje-posiljke",
+      "title": "HuaHan Logistics praćenje: HHW…YQ brojevi i tko dostavlja",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-pracenje-posiljke",
@@ -25788,6 +25804,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL sledenje pošiljki: številke YL…YQ, statusi in kontakt",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-sledenje-posiljki",
+      "title": "HuaHan Logistics sledenje: številke HHW…YQ in kdo dostavlja",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "xinghe-freight",
@@ -25982,6 +26006,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL siuntos sekimas: YL…YQ numeris, būsenos ir pagalba",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-siuntos-sekimas",
+      "title": "HuaHan Logistics sekimas: HHW…YQ numeriai ir kas pristato",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "xinghe-freight",
@@ -26192,6 +26224,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL sūtījuma izsekošana: YL…YQ numurs un statusi",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-sutijuma-izsekosana",
+      "title": "HuaHan Logistics izsekošana: HHW…YQ numuri un piegāde",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "ozon-logistics",
@@ -26846,6 +26886,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT praćenje pošiljke: JRT…MM brojevi, letovi i DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-pracenje-posiljke",
+      "title": "HuaHan Logistics praćenje: HHW…YQ brojevi i ko isporučuje",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "correos-chile",

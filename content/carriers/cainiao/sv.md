@@ -10,14 +10,14 @@ Cainiao är Alibabas logistikkoncern: den skickar paket utomlands åt säljare p
 
 ## Cainiao-spårningsnummer: hur det ser ut
 
-Ingen Cainiao-sida beskriver formaten LP, CNG, DOFR eller CNFR. Webbplatsen tar bara emot bokstäver och siffror, och dess eget exempel är ett postnummer: två bokstäver, nio siffror och sedan `HK`. Formaten, med påhittade siffror:
+Ingen Cainiao-sida beskriver formaten LP, CNG, DOFR eller CNFR. Webbplatsen tar bara emot bokstäver och siffror, och dess eget exempel är ett internationellt försändelsenummer: två bokstäver, nio siffror och sedan `HK`. Formaten, med påhittade siffror:
 
 | Nummer | Vems det är |
 | --- | --- |
 | `LP12345678901234` | `LP` och 14 siffror: troligen Cainiao, men inte säkert. |
 | `CNG12345678900000` | `CNG` och 14 siffror: Cainiao. |
 | `DOFR1234567890123HD` | `DOFR` eller `CNFR`, 13 siffror och sedan `HD`: Cainiao. |
-| `RR000000005CN` | Ett [postnummer](guide:tracking-number-formats) (på engelska): Cainiaos webbplats spårar detta format, men det gör även posten, här [China Post](carrier:china-post). |
+| `RR000000005CN` | Ett [internationellt försändelsenummer](guide:tracking-number-formats) (på engelska): Cainiaos webbplats spårar detta format, men det gör även posten, här [China Post](carrier:china-post). |
 | `YT1234567890123456` | Inte Cainiao utan [YunExpress](carrier:yunexpress). |
 
 Cainiaos spårning svarar även på andra format, som `AP` och 14 siffror. Ingen Cainiao-sida anger var numret visas utanför AliExpress, och ingen nämner sms till mottagare: se [hur du hittar ditt spårningsnummer](guide:find-tracking-number) (på engelska). Om sidan inte visar någon spårning ber Cainiao dig kontrollera att det verkligen är ett Cainiao- eller AliExpress-nummer.
@@ -77,7 +77,7 @@ I Spanien listar Ecoscootings FAQ `+34 912 15 93 69`, gratisnumret `+34 800 00 0
 
 ## Spåra ett Cainiao-paket med Peek
 
-[Peek](/) visar dessa paket som "AliExpress / Cainiao". Peek känner igen `DOFR`-, `CNFR`-, `CNG`- och `AP`-nummer direkt; för `LP`-nummer och andra Cainiao-referenser som `CNUSUP`, `CNBR` eller `CNMEX` frågar Peek Cainiao bland de troliga transportörerna. Postnummer som skrivs in ensamma går till posten, utom de som slutar på `TY`, `MI`, `XX` eller `GO`, där Peek även frågar Cainiao. För andra postnummer kan du klistra in `global.cainiao.com`-länken med `mailNoList=`, vilket når Cainiao oavsett nummer. Peek känner inte igen länkar från `track.cainiao.com` eller AliExpress-beställningar.
+[Peek](/) visar dessa paket som "AliExpress / Cainiao". Peek känner igen `DOFR`-, `CNFR`-, `CNG`- och `AP`-nummer direkt; för `LP`-nummer och andra Cainiao-referenser som `CNUSUP`, `CNBR` eller `CNMEX` frågar Peek Cainiao bland de troliga transportörerna. Internationella försändelsenummer som skrivs in ensamma går till posten, utom de som slutar på `TY`, `MI`, `XX` eller `GO`, där Peek även frågar Cainiao. För andra sådana nummer kan du klistra in `global.cainiao.com`-länken med `mailNoList=`, vilket når Cainiao oavsett nummer. Peek känner inte igen länkar från `track.cainiao.com` eller AliExpress-beställningar.
 
 AliExpress ger dig ibland den lokala levererande transportörens eget nummer, som ett SDA-nummer för ett paket till Italien, medan Cainiao fortfarande har paketet. För vissa av dessa format frågar Peek både Cainiao och den transportören. Om båda känner igen numret ligger paketet kvar under AliExpress / Cainiao, och den levererande transportörens skanningar läggs till i historiken så snart den rapporterar paketet.
 

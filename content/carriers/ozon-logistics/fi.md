@@ -67,7 +67,7 @@ Vaiheet kertovat, millä tavalla tilauksesi tulee.
 
 **Noutopisteeseen.** Odota merkintää `Заказ в пункте выдачи` ja mene sitten noutamaan se. Kun olet hakenut sen, Ozonin seuranta näyttää `Заказ получен в пункте выдачи.` Se käyttää samoja sanoja, kun noudat tilauksen postitoimistosta.
 
-Peek ei päässyt lukemaan Ozonin verkkosivustoa, joten tämä sivu ei anna toimitusaikoja, aukioloaikoja, säilytysaikoja eikä sääntöjä toimitusyrityksille. Kysy niistä Ozonilta. Katso myös [noutamattomat paketit](guide:uncollected-parcel) (englanniksi) ja [epäonnistuneet toimitukset](guide:missed-delivery) (englanniksi).
+Peek ei päässyt lukemaan Ozonin verkkosivustoa, joten tämä sivu ei anna toimitusaikoja, aukioloaikoja, säilytysaikoja eikä toimitusyrityksiä koskevia sääntöjä. Kysy niistä Ozonilta. Katso myös [noutamattomat paketit](guide:uncollected-parcel) (englanniksi) ja [epäonnistuneet toimitukset](guide:missed-delivery) (englanniksi).
 
 **Ulkomailta.** Yllä olevat tullivaiheet näyttävät, missä toisesta maasta tuleva tilaus on. Tämä sivu ei anna tullisääntöjä tai -maksuja: Peek ei pystynyt tarkistamaan niitä viralliselta sivulta. Katso [tulliin jääneet paketit](guide:customs) (englanniksi).
 

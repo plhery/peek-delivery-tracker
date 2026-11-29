@@ -23430,6 +23430,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-pakket-volgen",
+      "title": "J&T Express China pakket volgen: 极兔速递 nummers en statussen",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-pakket-volgen",
@@ -23592,6 +23600,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-spara-paket",
+      "title": "J&T Express China spåra paket: 极兔速递 nummer, status, kontakt",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "early-bird",
       "catalog": "early-bird",
       "slug": "early-bird-sparning",
@@ -23738,6 +23754,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#002664"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-spor-pakke",
+      "title": "J&T Express China spor pakke: 极兔速递 numre, status og kontakt",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-sporing",
@@ -23860,6 +23884,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#050059"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-sporing",
+      "title": "J&T Express China sporing: 极兔速递 numre, statuser, kontakt",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-sporing",
@@ -23966,6 +23998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005bff"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-paketin-seuranta",
+      "title": "J&T Express China paketin seuranta: 极兔速递 numerot ja tilat",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "tsjy",
       "catalog": "tsjy",
       "slug": "tsjy-paketin-seuranta",
@@ -24062,6 +24102,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics sledování zásilek: HHW…YQ a dopravci",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-sledovani-zasilek",
+      "title": "J&T Express China sledování: 极兔速递 čísla, stavy a kontakt",
+      "name": "J&T Express China",
+      "color": "#e62019"
     },
     {
       "id": "xinghe-freight",

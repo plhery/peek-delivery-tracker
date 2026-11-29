@@ -23496,6 +23496,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#db3830"
     },
     {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-spara-paket",
+      "title": "Spåra Vinted Go: statusar, paketskåp och kundtjänst",
+      "name": "Vinted Go",
+      "color": "#004654"
+    },
+    {
       "id": "gofo-fr",
       "catalog": "gofo-fr",
       "slug": "gofo-france-spara-paket",
@@ -23706,6 +23714,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#db3830"
     },
     {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-spor-pakke",
+      "title": "Vinted Go sporing: statusser, pakkebokse og kontakt",
+      "name": "Vinted Go",
+      "color": "#004654"
+    },
+    {
       "id": "gofo-fr",
       "catalog": "gofo-fr",
       "slug": "gofo-france-spor-pakke",
@@ -23850,6 +23866,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress sporing: YT-numre, statuser og hvem som leverer",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-sporing",
+      "title": "Vinted Go sporing: statuser, pakkeboks og kundeservice",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",
@@ -24182,6 +24206,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Yanwen sledování zásilek: číslo UL…YP, stavy a doručení",
       "name": "Yanwen",
       "color": "#8cbe1e"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-sledovani-zasilek",
+      "title": "Sledování Vinted Go: stavy, boxy a zákaznická podpora",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "ppl",
@@ -25940,6 +25972,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження Chronopost: номери, статуси та пункти Pickup",
       "name": "Chronopost",
       "color": "#0056a7"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-vidstezhennia",
+      "title": "Відстеження Vinted Go: статуси, поштомати і підтримка",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",

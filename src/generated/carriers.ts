@@ -23262,6 +23262,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffc600"
     },
     {
+      "id": "posta-srbije",
+      "catalog": "posta-srbije",
+      "slug": "posta-srbije-pakket-volgen",
+      "title": "Pošta Srbije volgen: Servische Post statussen en hulp",
+      "name": "Pošta Srbije",
+      "color": "#fbba00"
+    },
+    {
       "id": "dao",
       "catalog": "dao",
       "slug": "dao-pakket-volgen",
@@ -23516,6 +23524,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight pakket volgen: GZXH…YQ-nummer en statussen",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-pakket-volgen",
+      "title": "SXW Express pakket volgen: SXW-nummers en bezorging",
+      "name": "SXW Express",
+      "color": "#003876"
     },
     {
       "id": "xyl-ships",
@@ -24314,6 +24330,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Spor HuaHan Logistics: HHW…YQ-numre og hvem som leverer",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-sporing",
+      "title": "ePost Global sporing: EPG-numre og hvem som leverer",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "morning-global",
@@ -26130,6 +26154,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#44d62c"
     },
     {
+      "id": "sameday",
+      "catalog": "sameday",
+      "slug": "sameday-entopismos-dematos",
+      "title": "Εντοπισμός Sameday: AWB, easybox και καταστάσεις",
+      "name": "Sameday",
+      "color": "#e92427"
+    },
+    {
+      "id": "hrvatska-posta",
+      "catalog": "hrvatska-posta",
+      "slug": "hrvatska-posta-entopismos-dematos",
+      "title": "Εντοπισμός Hrvatska pošta: καταστάσεις και επαφές",
+      "name": "Hrvatska pošta",
+      "color": "#ffd100"
+    },
+    {
       "id": "acs-courier",
       "catalog": "acs-courier",
       "slug": "acs-courier-entopismos-apostolis",
@@ -26160,6 +26200,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Κυπριακά Ταχυδρομεία: εντοπισμός δέματος, κωδικός, τελωνείο",
       "name": "Cyprus Post",
       "color": "#e4a50e"
+    },
+    {
+      "id": "whistl",
+      "catalog": "whistl",
+      "slug": "whistl-entopismos-dematos",
+      "title": "Εντοπισμός Whistl: ποιος παραδίδει το δέμα σας",
+      "name": "Whistl",
+      "color": "#fd4f00"
     },
     {
       "id": "j-and-t-de",

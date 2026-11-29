@@ -537,8 +537,25 @@ function swiftProperty(schemaName, propertyName, schema, required) {
   };
 }
 
+/**
+ * The key the iPhone app's decoder reads a JSON name as. It decodes with `.convertFromSnakeCase`, which joins the words
+ * underscores split in lower camel case (tracking_url is trackingUrl) and leaves a name without one as it is: pt-br stays
+ * pt-br, so its coding key must too. A name whose words Foundation would capitalize in a way this can't tell is refused.
+ */
+function swiftDecodedKey(jsonName) {
+  const [, leading, core, trailing] = /^(_*)(.*?)(_*)$/su.exec(jsonName);
+  if (!core.includes('_')) return jsonName;
+  const words = core.split('_').filter(Boolean);
+  if (words.some((word, index) => !/^\p{L}[\p{L}\p{N}]*$/u.test(word) && !(index && /^\p{N}+$/u.test(word)))) {
+    throw new Error(`Cannot tell how Swift's convertFromSnakeCase reads ${jsonName}: `
+      + 'give the property a name of letters and digits between underscores, or none, in contracts/openapi.json');
+  }
+  const [first, ...rest] = words;
+  return leading + first.toLowerCase() + rest.map((word) => upperFirst(word.toLowerCase())).join('') + trailing;
+}
+
 function swiftCodingKey(property) {
-  const decodedName = lowerCamelIdentifier(property.jsonName);
+  const decodedName = swiftDecodedKey(property.jsonName);
   return property.name === decodedName
     ? `        case ${property.name}`
     : `        case ${property.name} = ${JSON.stringify(decodedName)}`;
@@ -602,7 +619,7 @@ function generatedSwiftStruct(schemaName, swiftName, schema) {
     const defaultValue = property.specialEmptyArray ? ' = []' : property.optional ? ' = nil' : '';
     lines.push(`    var ${property.name}: ${property.type}${property.optional ? '?' : ''}${defaultValue}`);
   }
-  if (properties.some((property) => property.lenient || property.name !== lowerCamelIdentifier(property.jsonName))) {
+  if (properties.some((property) => property.lenient || property.name !== swiftDecodedKey(property.jsonName))) {
     lines.push('', '    private enum CodingKeys: String, CodingKey {');
     properties.forEach((property) => lines.push(swiftCodingKey(property)));
     lines.push('    }');

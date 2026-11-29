@@ -40,8 +40,11 @@ test('reads on past a scraper that is the locked one', (t) => {
   assert.match(run.stderr, /openapi\.json/);
 });
 
-/** Runs the generator on the real scraper catalog and contract, with carriers `ids` added to the catalog. */
-function generateWith(t, ids) {
+/**
+ * Runs the generator on the real scraper catalog and contract, with carriers `ids` added to the catalog and the
+ * contract's `schemas` added to its own.
+ */
+function generateWith(t, ids, schemas = {}) {
   const root = checkout('0.1.0', '0.1.0');
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const scraper = import.meta.resolve('universal-parcel-scraper');
@@ -52,7 +55,9 @@ function generateWith(t, ids) {
     `export const CARRIER_CATALOG = { ...catalog, ${ids.map((id) => `${JSON.stringify(id)}: carrier`).join(', ')} };`,
   ].join('\n'));
   mkdirSync(path.join(root, 'contracts'));
-  cpSync(fileURLToPath(new URL('../contracts/openapi.json', import.meta.url)), path.join(root, 'contracts', 'openapi.json'));
+  const contract = JSON.parse(readFileSync(fileURLToPath(new URL('../contracts/openapi.json', import.meta.url)), 'utf8'));
+  Object.assign(contract.components.schemas, schemas);
+  writeFileSync(path.join(root, 'contracts', 'openapi.json'), JSON.stringify(contract, null, 2));
   const run = spawnSync(process.execPath, [path.join(root, 'scripts', 'generate-api-contract.mjs')], { encoding: 'utf8' });
   return { root, run };
 }
@@ -124,4 +129,34 @@ test('says how to name a carrier whose first word starts with a digit after a se
   assert.notEqual(run.status, 0);
   assert.match(run.stderr, /Cannot make a Swift or Kotlin identifier of -9lives: its first word must start with a letter\. Name an enum value in swiftEnumCaseNames/);
   assert.doesNotMatch(run.stdout, /Wrote/);
+});
+
+test('gives a Swift property the coding key the app\'s snake-case decoder reads its JSON name as', (t) => {
+  const property = { type: 'string' };
+  const { root, run } = generateWith(t, [], {
+    SyntheticNames: {
+      type: 'object',
+      additionalProperties: false,
+      properties: { en: property, 'pt-br': property, tracking_url: property, created_at: property, 'parcels:read': property },
+    },
+  });
+  assert.equal(run.status, 0, run.stderr);
+  const swift = readFileSync(path.join(root, 'ios', 'PeekDeliveryTracker', 'GeneratedAPIContract.swift'), 'utf8');
+  const kotlin = readFileSync(path.join(root, 'android', 'core', 'src', 'main', 'kotlin', 'com', 'plhery', 'peekdeliverytracker',
+    'core', 'api', 'GeneratedApiContract.kt'), 'utf8');
+  const keys = /struct SyntheticNames:[^]*?private enum CodingKeys: String, CodingKey \{\n([^}]*)\}/.exec(swift)?.[1];
+  assert.ok(keys, 'SyntheticNames has its coding keys');
+  // convertFromSnakeCase leaves a name without an underscore as it is, and joins the words of one with.
+  assert.deepEqual(keys.trim().split('\n').map((line) => line.trim()), [
+    'case en', 'case ptBr = "pt-br"', 'case trackingURL = "trackingUrl"', 'case createdAt', 'case parcelsRead = "parcels:read"',
+  ]);
+  assert.match(kotlin, /@SerialName\("pt-br"\)/);
+});
+
+test('refuses a JSON name whose words Swift\'s snake-case decoder may read another way', (t) => {
+  const { run } = generateWith(t, [], {
+    SyntheticNames: { type: 'object', additionalProperties: false, properties: { 'pick_up-code': { type: 'string' } } },
+  });
+  assert.notEqual(run.status, 0);
+  assert.match(run.stderr, /Cannot tell how Swift's convertFromSnakeCase reads pick_up-code/);
 });

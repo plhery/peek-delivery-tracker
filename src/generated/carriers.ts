@@ -23264,6 +23264,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ef7d00"
     },
     {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-spara-paket",
+      "title": "Meiteshun spårning: AMTS-nummer, statusar och kontakt",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-spara-paket",
@@ -23498,6 +23506,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Posten- og Bring-sporing: nummer, status og hentefrister",
       "name": "Bring",
       "color": "#56b529"
+    },
+    {
+      "id": "latvijas-pasts",
+      "catalog": "latvijas-pasts",
+      "slug": "latvijas-pasts-sporing",
+      "title": "Latvijas Pasts sporing: LV-nummer, statuser og pakkebokser",
+      "name": "Latvijas Pasts",
+      "color": "#0c72ba"
     },
     {
       "id": "helthjem",
@@ -23962,6 +23978,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL csomagkövetés Kínából: YL…YQ szám, státuszok",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-csomagkovetes",
+      "title": "Shouwu csomagkövetés: SWECN…YQ számok, státuszok és átadás",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
+      "id": "ozon-logistics",
+      "catalog": "ozon-logistics",
+      "slug": "ozon-logistics-csomagkovetes",
+      "title": "Ozon csomagkövetés: rendelésszámok és státuszok magyarul",
+      "name": "Ozon",
+      "color": "#005bff"
     },
     {
       "id": "xinghe-freight",
@@ -24434,6 +24466,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "quantium-solutions",
+      "catalog": "quantium-solutions",
+      "slug": "quantium-solutions-entopismos-dematos",
+      "title": "Quantium Solutions εντοπισμός: αριθμοί, στάδια και βοήθεια",
+      "name": "Quantium Solutions",
+      "color": "#00474f"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-entopismos-dematos",
@@ -24706,6 +24746,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "speedpak",
+      "catalog": "speedpak",
+      "slug": "speedpak-sutijuma-sekosana",
+      "title": "SpeedPAK sūtījuma sekošana: eBay pakas, statusi un palīdzība",
+      "name": "SpeedPAK",
+      "color": "#ee7532"
+    },
+    {
       "id": "omniva",
       "catalog": "omniva",
       "slug": "omniva-sutijumu-izsekosana",
@@ -24964,6 +25012,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження GZYL: номер YL…YQ, статуси та контакти",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "sto",
+      "catalog": "sto",
+      "slug": "sto-vidstezhennia",
+      "title": "Відстеження STO Express (申通快递): номери і статуси",
+      "name": "STO Express",
+      "color": "#ff6700"
     },
     {
       "id": "xinghe-freight",

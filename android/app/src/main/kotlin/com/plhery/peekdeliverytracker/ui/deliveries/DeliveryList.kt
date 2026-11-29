@@ -228,7 +228,8 @@ internal fun DeliveryList(state: DeliveriesState) {
     }
     val shopWaits = rememberShopWaits(source, session)
     val language = LocalLanguage.current
-    val serverNotice = appNotice?.let { shown ->
+    // Never in the store's screenshots of the demo.
+    val serverNotice = appNotice?.takeUnless { source.storeScreenshots }?.let { shown ->
         AppNotices.text(shown, language)?.let { ListItem.AppNotice(shown.id, it, AppNotices.button(shown)) }
     }
     val entries = listEntries(

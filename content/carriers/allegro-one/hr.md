@@ -66,7 +66,7 @@ Neki redci izgledaju gore nego što jesu. `Parcel may be delivered with delay` i
 
 **Predugo čekanje.** Provjeri „Moje przesyłki“. Uopće ga nema ondje? Pitaj prodavatelja za broj za praćenje. Vidi i [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
 
-**Prodavatelj ne pomaže.** Prijavi „problem z zakupem“ (problem s kupnjom); to možeš učiniti sat vremena nakon plaćanja. Prodavatelj ima 24 sata za odgovor na tvoju prvu poruku, ne računajući subote, nedjelje i državne praznike, a kako bi uključio Allegro klikni „Pomoc Allegro“ (Pomoć Allegro). Za kašnjenje, izgubljeni paket ili artikl koji nedostaje u paketu prodavatelj ima 7 dana da to riješi. Ako Allegro tada ne vidi da je riješeno, pita tebe, a ako odgovoriš da još nije, predlaže zahtjev pod Allegro Ochrona Kupujących (zaštita kupaca). Na Allegro Lokalnie i kod prodavatelja koji koriste Magazyn Allegro, Allegrovu logistiku, i dalje otvaraš „Dyskusja“ (Rasprava).
+**Prodavatelj ne pomaže.** Prijavi „problem z zakupem“ (problem s kupnjom); to možeš učiniti sat vremena nakon plaćanja. Prodavatelj ima 24 sata za odgovor na tvoju prvu poruku, ne računajući subote, nedjelje i državne praznike, a kako bi uključio Allegro klikni „Pomoc Allegro“ (Pomoć Allegro). Za kašnjenje, izgubljeni paket ili artikl koji nedostaje u paketu prodavatelj ima 7 dana da to riješi. Ako Allegro tada ne vidi da je riješeno, pita tebe, a ako odgovoriš da još nije, predlaže zahtjev pod Allegro Ochrona Kupujących (zaštita kupaca). Na Allegro Lokalnie i kod prodavatelja koji koriste Magazyn Allegro, Allegrovo skladište, i dalje otvaraš „Dyskusja“ (Rasprava).
 
 **Označeno dostavljenim, ali nije primljeno.** Provjeri je li ga preuzeo netko u tvojem kućanstvu, susjed ili recepcija tvoje tvrtke. Zatim vidi [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 
@@ -84,7 +84,7 @@ Allegro vodi korisničku službu za pakete Allegro Deliveryja, uključujući pak
 
 [Peek](/) odmah imenuje Allegro One za `A0` ili `AD` i 8 slova ili znamenki te za 17-znakovni oblik `AD0`. Za `ALE` i 12 znamenki odaberi Allegro One putem „Change“.
 
-Čita Allegrovu evidenciju na engleskom, ili na poljskom ako Peek koristiš na poljskom, i prikazuje formulacije kako su napisane, s poviješću i vremenom dostave. Allegro ne daje mjesta pa nema ničega za označavanje na karti, niti naziv mjesta preuzimanja, očekivanu dostavu, težinu ili pošiljatelja.
+Čita Allegrovo praćenje na engleskom, ili na poljskom ako Peek koristiš na poljskom, i prikazuje formulacije kako su napisane, s poviješću i vremenom dostave. Allegro ne daje mjesta pa nema ničega za označavanje na karti, niti naziv mjesta preuzimanja, očekivanu dostavu, težinu ili pošiljatelja.
 
 Dok imaš paket otvoren ili na dan njegove dostave uz uključene obavijesti, provjerava do svakih 10 minuta ili svake 2 minute od 6:00 po lokalnom vremenu na dan kada Allegro One skenira paket za dostavu, sve dok vlastito praćenje Allegro Onea odgovara (putem servisa za praćenje do svakih 15 minuta tog dana); inače svakih sat vremena. Može te obavijestiti o svakom skeniranju, samo o važnim koracima ili samo na dan dostave. Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svakih sat vremena.
 

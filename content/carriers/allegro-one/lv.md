@@ -60,7 +60,7 @@ Dažas rindas izskatās sliktāk nekā patiesībā ir. `Parcel may be delivered 
 
 **Pilns vai slēgts pakomāts?** Allegro var ievietot paku citā pakomātā 3 km rādiusā (6 km lauku apvidos) un paziņo, kur un līdz kuram laikam to izņemt.
 
-**One Kurier** piegādā uz pasūtīto adresi atsevišķās pilsētās. Allegro var ļaut vienreiz pārvirzīt kurjera paku, ja tās izmērs ļauj, uz pakomātu vai punktu, kas pieņem pārvirzījumus piegādājošās filiāles ietvaros. To pieprasi lietotnē Allegro vai vietnē allegro.pl no nosūtīšanas līdz nodošanai piegādei; tas pievieno vienu darba dienu, un pēcapmaksas pakas nevar pārvirzīt. Ja neviena nav mājās, kurjers atstāj paziņojumu (`Notice`): izņem paku 48 stundu laikā norādītajā vietā vai pasūti maksas jaunu piegādi.
+**One Kurier** piegādā uz pasūtīto adresi atsevišķās pilsētās. Allegro var ļaut vienreiz pārvirzīt kurjera paku, ja tās izmērs ļauj, uz pakomātu vai punktu, kas pieņem pārvirzījumus piegādājošās filiāles ietvaros. To pieprasi lietotnē Allegro vai vietnē allegro.pl no nosūtīšanas līdz nodošanai piegādei; tas pievieno vienu darba dienu, un pēcapmaksas pakas nevar pārvirzīt. Ja neviena nav mājās, kurjers atstāj paziņojumu (`Notice`): izņem paku 48 stundu laikā norādītajā vietā vai pasūti jaunu maksas piegādi.
 
 ## Allegro One sūtījums kavējas, pazudis vai bojāts
 

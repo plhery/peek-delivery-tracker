@@ -27,7 +27,7 @@ Peek lahko pri Allegro One sledi tem oblikam (znaki so izmišljeni):
 
 Še nimaš številke? Prodajalec jo doda naročilu, razen če je Allegro samodejno prejme od povezanega prevoznika. Glej [kako najti številko za sledenje](guide:find-tracking-number).
 
-Allegro Delivery uporablja tudi ORLEN Paczka, DHL in DPD. Njihovi paketi Allegro Delivery nosijo lastno številko Allegra in se sledijo pri Allegru, s skeniranji partnerja v istem besedilu. Paket, ki ga prodajalec pošlje zunaj Allegro Delivery po lastni pogodbi s prevoznikom, nosi številko tega prevoznika in se sledi tam, na primer pri [ORLEN Paczka](carrier:orlen-paczka) ali [DPD Poland](carrier:dpd-pl).
+Allegro Delivery uporablja tudi ORLEN Paczka, DHL in DPD. Njihovi paketi Allegro Delivery nosijo lastno številko Allegra in jim slediš pri Allegru, s skeniranji partnerja v istem besedilu. Paket, ki ga prodajalec pošlje zunaj Allegro Delivery po lastni pogodbi s prevoznikom, nosi številko tega prevoznika in mu slediš tam, na primer pri [ORLEN Paczka](carrier:orlen-paczka) ali [DPD Poland](carrier:dpd-pl).
 
 ## Pojasnilo statusov sledenja Allegro One
 
@@ -58,7 +58,7 @@ Nekatere vrstice so videti hujše, kot so. `Parcel may be delivered with delay` 
 
 **Kako dolgo čaka.** Allegro daje 2 koledarska dneva (48 ur) v One Boxu in 2 delovna dneva v One Punktu. Pri izbranih paketomatih in mestih ti Allegro pod ločenimi pogoji lahko omogoči podaljšanje roka; status se takrat glasi `Time for pick-up has been extended`. Če ga ne prevzameš pravočasno, se paket vrne prodajalcu.
 
-**Poln ali zaprt paketomat?** Allegro lahko paket odloži v drug paketomat v oddaljenosti 3 km (6 km na podeželju) in ti sporoči, kje in do kdaj ga prevzeti.
+**Poln ali zaprt paketomat?** Allegro lahko paket odloži v drug paketomat v oddaljenosti do 3 km (6 km na podeželju) in ti sporoči, kje in do kdaj ga prevzeti.
 
 **One Kurier** dostavlja na naročeni naslov v izbranih mestih. Allegro ti lahko enkrat omogoči preusmeritev kurirskega paketa, če velikost dopušča, v paketomat ali mesto, ki sprejema preusmeritve znotraj dostavne poslovalnice. Za to zaprosiš v aplikaciji Allegro ali na allegro.pl od oddaje do predaje v dostavo; to doda en delovni dan, paketov z odkupnino pa ni mogoče preusmeriti. Če nikogar ni doma, kurir pusti obvestilo (`Notice`): paket prevzemi v 48 urah na navedenem mestu ali naroči plačljivo novo dostavo.
 
@@ -84,7 +84,7 @@ Podporo strankam za pakete Allegro Delivery, vključno z Allegro One, opravlja A
 
 [Peek](/) takoj poimenuje Allegro One za `A0` ali `AD` in 8 črk ali števk ter za 17-znakovno obliko `AD0`. Za `ALE` in 12 števk izberi Allegro One z »Change«.
 
-Bere sledenje Allegro v angleščini, ali v poljščini, če Peek uporabljaš v poljščini, in prikaže besedila tako, kot so zapisana, z zgodovino in časom dostave. Allegro ne posreduje krajev, zato ni ničesar za pripeti na zemljevid, niti imena prevzemnega mesta, pričakovane dostave, teže ali pošiljatelja.
+Bere sledenje Allegro v angleščini, ali v poljščini, če Peek uporabljaš v poljščini, in prikaže besedila tako, kot so zapisana, z zgodovino in časom dostave. Allegro ne posreduje krajev, zato ni česa označiti na zemljevidu, niti imena prevzemnega mesta, pričakovane dostave, teže ali pošiljatelja.
 
 Medtem ko imaš paket odprt ali na dan njegove dostave z vklopljenimi obvestili, preverja do vsakih 10 minut ali vsaki 2 minuti od 6.00 po lokalnem času na dan, ko Allegro One paket skenira v dostavo, dokler se odziva lastno sledenje Allegro One (prek storitev sledenja do vsakih 15 minut tisti dan); sicer vsako uro. Obvešča te lahko o vsakem skeniranju, samo o pomembnih korakih ali samo na dan dostave. Po dveh dneh brez novosti (12 urah, dokler paket še prikazuje »Label created« ali »Received by carrier«) Peek preverja vsako uro.
 

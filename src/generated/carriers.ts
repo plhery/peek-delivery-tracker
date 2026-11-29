@@ -23022,6 +23022,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc00"
     },
     {
+      "id": "canada-post",
+      "catalog": "canada-post",
+      "slug": "canada-post-pakket-volgen",
+      "title": "Canada Post pakket volgen: nummers, statussen en afhalen",
+      "name": "Canada Post",
+      "color": "#e4002b"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-tracking",
@@ -23400,6 +23408,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Bring sporing: spor din pakke i Danmark",
       "name": "Bring",
       "color": "#56b529"
+    },
+    {
+      "id": "dachser",
+      "catalog": "dachser",
+      "slug": "dachser-sporing",
+      "title": "Dachser-sporing i Spanien og Portugal: link og statusser",
+      "name": "Dachser",
+      "color": "#005ca9"
     },
     {
       "id": "dao",
@@ -24054,6 +24070,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "gls-de",
+      "catalog": "gls-de",
+      "slug": "gls-de-urmarire-colet",
+      "title": "Urmărire GLS Germania: statusuri, ParcelShop și contact",
+      "name": "GLS Germany",
+      "color": "#ffdd00"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-tracking",
@@ -24124,6 +24148,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire colet FAN Courier: AWB, statusuri și FANbox",
       "name": "FAN Courier",
       "color": "#0f2345"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-urmarire-colet",
+      "title": "Urmărire Econt: număr de expediție, statusuri și oficii",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "slovenska-posta",
@@ -24342,6 +24374,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на пратка GZYL: номер YL…YQ и статуси",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-prosledyavane-na-pratka",
+      "title": "ECMS Express проследяване: номера, статуси и доставка",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "huahan",
@@ -24752,6 +24792,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-siuntos-sekimas",
+      "title": "China Post siuntos sekimas: numeriai, būsenos ir pristatymas",
+      "name": "China Post",
+      "color": "#006d46"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-siuntos-sekimas",
@@ -25116,6 +25164,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження GZYL: номер YL…YQ, статуси та контакти",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "cdek",
+      "catalog": "cdek",
+      "slug": "cdek-vidstezhennia",
+      "title": "Відстеження CDEK (СДЭК): номери замовлень і статуси",
+      "name": "CDEK",
+      "color": "#00b33c"
     },
     {
       "id": "sto",

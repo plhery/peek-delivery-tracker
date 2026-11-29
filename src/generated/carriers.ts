@@ -23898,6 +23898,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e83828"
     },
     {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-spor-pakke",
+      "title": "Spor HuaHan Logistics: HHW…YQ-numre og hvem der leverer",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
+    },
+    {
       "id": "dsv",
       "catalog": "dsv",
       "slug": "dsv-sporing",
@@ -24092,6 +24100,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-sporing",
+      "title": "Spor HuaHan Logistics: HHW…YQ-numre og hvem som leverer",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
+    },
+    {
       "id": "morning-global",
       "catalog": "morning-global",
       "slug": "morning-global-tracking",
@@ -24260,6 +24276,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YWE (YanwenExpress) seuranta: numerot, tilat ja tuki",
       "name": "YWE",
       "color": "#055aa1"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-paketin-seuranta",
+      "title": "HuaHan Logistics seuranta: HHW…YQ-numerot ja toimitus",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "ozon-logistics",
@@ -24594,6 +24618,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-sledovanie-zasielok",
+      "title": "Sledovanie HuaHan Logistics: čísla HHW…YQ a kto doručuje",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-sledovanie-zasielok",
@@ -24762,6 +24794,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu csomagkövetés: SWECN…YQ számok, státuszok és átadás",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-csomagkovetes",
+      "title": "HuaHan Logistics csomagkövetés: HHW…YQ számok, kézbesítés",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "ozon-logistics",
@@ -26676,6 +26716,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження GZYL: номер YL…YQ, статуси та контакти",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-vidstezhennia",
+      "title": "Відстеження HuaHan Logistics: номери HHW…YQ і доставка",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "cdek",

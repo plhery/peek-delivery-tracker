@@ -61,6 +61,8 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.ParcelStore
+import com.plhery.peekdeliverytracker.core.api.AppNotice
+import com.plhery.peekdeliverytracker.core.api.AppNoticeText
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
@@ -755,6 +757,51 @@ class DeliveryListTest {
         compose.runOnUiThread { source.serverDown.value = null }
         compose.waitForIdle()
         compose.onNodeWithTag(LIST_MAINTENANCE_EMPTY).assertDoesNotExist()
+    }
+
+    /**
+     * The server's notice for this app ([com.plhery.peekdeliverytracker.core.AppNotices]): over the cards, in the app's
+     * language, with its button. Update opens Peek's page in its store, "Open <site>" the site's page. The × hides the
+     * notice for good, and another one shows.
+     */
+    @Test
+    fun theServersNoticeShowsOverTheCardsUntilItsReaderHidesIt() {
+        show(width = 600.dp, session = reader)
+        compose.onNodeWithTag(APP_NOTICE).assertDoesNotExist()
+        val first = UUID.fromString("51000000-0000-4000-8000-000000000001")
+        val texts = listOf(AppNoticeText("en", "An update is on its way."), AppNoticeText("fr", "Une mise à jour arrive."))
+        compose.runOnUiThread { source.appNotices.heard(AppNotice(first, texts, button = "update")) }
+        compose.waitForIdle()
+        compose.onNode(hasText("An update is on its way.") and hasAnyAncestor(hasTestTag(APP_NOTICE))).assertExists()
+        val next = checkNotNull(deliveries.layout.next)
+        assertTrue(compose.onNodeWithTag(APP_NOTICE).getBoundsInRoot().bottom < compose.card(next.label).getBoundsInRoot().top)
+
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        compose.onNodeWithTag(APP_NOTICE_BUTTON).assert(hasText(localizer.text("appNotice.update"))).performClick()
+        compose.waitForIdle()
+        val store = shadowOf(app).nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, store.action)
+        assertEquals("market://details?id=${app.packageName}", store.dataString)
+
+        val second = UUID.fromString("51000000-0000-4000-8000-000000000002")
+        val website = AppNotice(second, listOf(AppNoticeText("en", "Peek is back.")), button = "website", url = "https://www.peek.example/status")
+        compose.runOnUiThread { source.appNotices.heard(website) }
+        compose.waitForIdle()
+        compose.onNodeWithTag(APP_NOTICE_BUTTON).assert(hasText("Open peek.example")).performClick()
+        compose.waitForIdle()
+        assertEquals("https://www.peek.example/status", shadowOf(app).nextStartedActivity.dataString)
+
+        compose.onNodeWithTag(APP_NOTICE_HIDE).assert(hasContentDescription(localizer.text("common.close"))).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag(APP_NOTICE).assertDoesNotExist()
+        compose.runOnUiThread { source.appNotices.heard(website) }
+        compose.waitForIdle()
+        compose.onNodeWithTag(APP_NOTICE).assertDoesNotExist()
+        // A notice without a button the app knows shows without one.
+        compose.runOnUiThread { source.appNotices.heard(AppNotice(first, texts, button = "survey")) }
+        compose.waitForIdle()
+        compose.onNodeWithTag(APP_NOTICE).assertExists()
+        compose.onNodeWithTag(APP_NOTICE_BUTTON).assertDoesNotExist()
     }
 
     /** As NoticeBanner's at the accessibility sizes: its circle, grown with the text, stands 8 over the words. */

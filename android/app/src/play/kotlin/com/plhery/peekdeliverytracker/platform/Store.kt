@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.UriHandler
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.StandardIntegrity
@@ -38,4 +39,7 @@ internal object Store {
     @Suppress("UNUSED_PARAMETER")
     @Composable
     fun pushRoute(localizer: Localizer): String? = null
+
+    /** A notice's Update: Peek's page on Google Play ([PlayListing]). */
+    fun openUpdate(context: Context, elsewhere: UriHandler) = PlayListing.open(context, elsewhere)
 }

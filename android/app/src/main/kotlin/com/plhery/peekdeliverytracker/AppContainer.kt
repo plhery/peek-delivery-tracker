@@ -19,6 +19,7 @@ import com.plhery.peekdeliverytracker.core.AnalyticsCatalog
 import com.plhery.peekdeliverytracker.core.AnalyticsLifecycleObserver
 import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.assistantsClient
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
@@ -303,17 +304,20 @@ class AppContainer(
         prepare = { parcelId, variant -> ParcelSharePreview.prepare(parcelId, variant, defaults) },
     )
 
+    /** The notice the server sets at the top of the parcel list, which the account's list and a link's parcel carry. */
+    val appNotices = AppNotices(defaults, AppNotices.header(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE))
+
     /** The account's service, which the parcels and the friends ask (`DeliveryAPIClient`). */
     private val api = DeliveryApiClient(
         configuration, session, transport, verification, deviceName = Device.name, region = Device::region, debug = debug,
-        analytics = analytics::action,
+        analytics = analytics::action, notices = appNotices,
     )
 
     val parcels: ParcelStore = run {
         val region = Device::region
         val deviceParcels = DeviceParcels(
             client = if (configuration.mode == AppConfiguration.Mode.Api) {
-                DeviceParcelClient.api(configuration, transport, verification, region)
+                DeviceParcelClient.api(configuration, transport, verification, region, appNotices)
             } else {
                 null
             },

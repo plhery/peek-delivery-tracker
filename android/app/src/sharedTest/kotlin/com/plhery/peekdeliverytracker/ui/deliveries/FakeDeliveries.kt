@@ -20,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.DeliveryEmail
 import com.plhery.peekdeliverytracker.core.FriendInvitationStore
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
+import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.FriendsActivityStore
@@ -748,6 +749,10 @@ class FakeDeliveries(
     val shopWaitsClient = FakeShopWaitsClient()
     var demoShopWait: (() -> ShopWait)? = null
     override val shopWaits by lazy { ShopWaitsStore(shopWaitsClient, demo = { demoShopWait?.invoke() }) }
+
+    /** No notice until a test hears one ([AppNotices.heard]); the ones hidden are kept in memory. */
+    val appNoticeDefaults: UserDefaults = MemoryDefaults()
+    override val appNotices by lazy { AppNotices(appNoticeDefaults, header = "android 1.1.30 24") }
 
     override val notificationStatus = MutableStateFlow(NotificationAuthorizationStatus.NotDetermined)
     override val notificationsEnabledOnDevice = MutableStateFlow(false)

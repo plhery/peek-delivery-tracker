@@ -380,6 +380,7 @@ class DeliveryApiClient(
     private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome) -> Unit = { _, _ -> },
     private val now: () -> Instant = AppClock::now,
     private val decoding: CoroutineDispatcher = Dispatchers.Default,
+    private val notices: AppNotices? = null,
 ) {
     /** What the client needs of SessionStore, which answers on its own thread whichever thread asks. */
     interface Session {
@@ -430,8 +431,14 @@ class DeliveryApiClient(
         rawRequest("/api/packages/${id.uuidString}/feedback", "POST", encode(ParcelFeedbackRequest.serializer(), value))
     }
 
-    suspend fun listPackages(): List<Parcel> =
-        request("/api/packages?includeArchived=true", PackageListResponse.serializer()).packages
+    /** The account's parcels, with the notice the server sets for this app ([AppNotices]). */
+    suspend fun listPackages(): List<Parcel> {
+        val app = notices?.header
+        val headers = if (app == null) emptyMap() else mapOf(AppNotices.HEADER_NAME to app)
+        val response = decodeAnswer(PackageListResponse.serializer(), rawRequest("/api/packages?includeArchived=true", headers = headers).body)
+        if (app != null) notices?.heard(response.notice)
+        return response.packages
+    }
 
     /** `typed`: the number as typed, which goes beside it when it differs ([typedTrackingNumber]). */
     /** The carrier check for the number, asked for [country], the one picked on the Add sheet, else the device's. */

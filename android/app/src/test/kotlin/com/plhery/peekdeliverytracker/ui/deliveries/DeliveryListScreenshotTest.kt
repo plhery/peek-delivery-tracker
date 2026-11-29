@@ -45,6 +45,8 @@ import com.plhery.peekdeliverytracker.core.PassportBook
 import com.plhery.peekdeliverytracker.core.PassportSeenRecord
 import com.plhery.peekdeliverytracker.core.ParcelSort
 import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
+import com.plhery.peekdeliverytracker.core.api.AppNotice
+import com.plhery.peekdeliverytracker.core.api.AppNoticeText
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.ui.LocalStatusBarHidden
@@ -422,6 +424,33 @@ class DeliveryListScreenshotTest {
     fun theServiceOutOfReachAtTheLargestText() {
         showError(cached = true, fontScale = 3f)
         compose.screenshot("list_error_cached_text5")
+    }
+
+    /** The server's notice for this app, with its Update button and its ×, over the cards. */
+    private fun showAppNotice(dark: Boolean = false, fontScale: Float = 1f) {
+        show(dark = dark, fontScale = fontScale, session = reader) {
+            val texts = listOf(AppNoticeText("en", "Peek 1.1.30 can stop when you go back. A fix is on its way."))
+            appNotices.heard(AppNotice(java.util.UUID.fromString("51000000-0000-4000-8000-000000000001"), texts, button = "update"))
+        }
+    }
+
+    @Test
+    fun theServersNotice() {
+        showAppNotice()
+        compose.screenshot("list_app_notice_light")
+    }
+
+    @Test
+    fun theServersNoticeInDark() {
+        showAppNotice(dark = true)
+        compose.screenshot("list_app_notice_dark")
+    }
+
+    /** At the largest text size, Accessibility 5. */
+    @Test
+    fun theServersNoticeAtTheLargestText() {
+        showAppNotice(fontScale = 3f)
+        compose.screenshot("list_app_notice_text5")
     }
 
     /** An iPad's 1032 × 1376: the list beside the first card's parcel, its card ringed. */

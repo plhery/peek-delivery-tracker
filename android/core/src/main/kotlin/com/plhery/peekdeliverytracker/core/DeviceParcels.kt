@@ -292,16 +292,20 @@ class DeviceParcelClient(
             transport: HttpTransport,
             verification: NativeVerification,
             region: () -> Locale,
+            notices: AppNotices? = null,
         ): DeviceParcelClient {
+            val app = notices?.header
             suspend fun send(
                 path: String,
                 method: String,
                 key: String? = null,
                 body: ByteArray? = null,
                 query: List<UrlComponents.QueryItem> = emptyList(),
+                withNotice: Boolean = false,
             ): HttpResponse {
                 val headers = linkedMapOf("Accept" to "application/json", "X-Peek-Inputs" to CLIENT_INPUTS)
                 if (key != null) headers["X-Parcel-Key"] = key
+                if (withNotice && app != null) headers[AppNotices.HEADER_NAME] = app
                 if (body != null) headers["Content-Type"] = "application/json"
                 val url = configuration.apiBaseUrl.appendingPath(path)
                 val address = if (query.isEmpty()) url else url.appendingQueryItems(query)
@@ -345,22 +349,22 @@ class DeviceParcelClient(
                     decode(PublicLookupResponse.serializer(), response)
                 },
                 read = { linkId, key ->
-                    val response = send("api/public/parcels/$linkId", "GET", key)
+                    val response = send("api/public/parcels/$linkId", "GET", key, withNotice = true)
                     if (response.statusCode == 410 || response.isServiceNotFound) {
                         null
                     } else {
                         if (response.statusCode != 200) throw failure(response)
-                        decode(PublicParcelResponse.serializer(), response)
+                        decode(PublicParcelResponse.serializer(), response).also { if (app != null) notices?.heard(it.notice) }
                     }
                 },
                 check = { linkId, key ->
                     val refresh = listOf(UrlComponents.QueryItem("refresh", "true"))
-                    val response = send("api/public/parcels/$linkId", "GET", key, query = refresh)
+                    val response = send("api/public/parcels/$linkId", "GET", key, query = refresh, withNotice = true)
                     if (response.statusCode == 410 || response.isServiceNotFound) {
                         null
                     } else {
                         if (response.statusCode != 200) throw failure(response)
-                        decode(PublicParcelResponse.serializer(), response)
+                        decode(PublicParcelResponse.serializer(), response).also { if (app != null) notices?.heard(it.notice) }
                     }
                 },
                 forget = { linkId, key ->

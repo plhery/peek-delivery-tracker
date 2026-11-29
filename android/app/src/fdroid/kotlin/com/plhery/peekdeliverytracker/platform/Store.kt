@@ -2,12 +2,16 @@ package com.plhery.peekdeliverytracker.platform
 
 import android.app.Activity
 import android.app.Application
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.UriHandler
+import androidx.core.net.toUri
 import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ReviewRequester
@@ -53,6 +57,29 @@ internal object Store {
         return distributor?.let { localizer.text("notifications.route.unifiedpush", mapOf("app" to label(context, it))) }
             ?: localizer.text("notifications.route.inbox")
     }
+
+    /**
+     * A notice's Update: Peek's page in the app that installed it, or in F-Droid's, either of which takes `market://`
+     * addresses; on a phone with neither, such as one where the APK came from GitHub, the latest release there, which
+     * F-Droid's repository holds too. Never Google Play, whose copies another key signs.
+     */
+    fun openUpdate(context: Context, elsewhere: UriHandler) {
+        val installer = runCatching { context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName }.getOrNull()
+        for (store in listOfNotNull(installer, FDROID).distinct() - PlayListing.STORE_PACKAGE) {
+            val page = Intent(Intent.ACTION_VIEW, PlayListing.storeUri(context.packageName).toUri()).setPackage(store)
+            if (context !is Activity) page.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                context.startActivity(page)
+                return
+            } catch (_: ActivityNotFoundException) {
+                continue
+            }
+        }
+        elsewhere.openUri(RELEASES)
+    }
+
+    private const val FDROID = "org.fdroid.fdroid"
+    private const val RELEASES = "https://github.com/plhery/peek-delivery-tracker/releases/latest"
 
     private fun label(context: Context, packageName: String): String = try {
         val manager = context.packageManager

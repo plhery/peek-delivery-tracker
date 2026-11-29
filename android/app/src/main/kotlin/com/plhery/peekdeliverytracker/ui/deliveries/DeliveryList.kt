@@ -71,8 +71,10 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -89,6 +91,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
+import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
@@ -100,6 +103,7 @@ import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
 import com.plhery.peekdeliverytracker.core.notice
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
+import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
@@ -184,6 +188,7 @@ internal fun DeliveryList(state: DeliveriesState) {
     val cached by source.usingCachedData.collectAsState()
     val serverDown by source.serverDown.collectAsState()
     val listReadAt by source.listReadAt.collectAsState()
+    val appNotice by source.appNotices.shown.collectAsState()
     val colors = PeekTheme.colors
     val edges = LocalColumnEdges.current
     val sideBySide = state.arrangement == DeliveriesArrangement.SideBySide
@@ -222,7 +227,13 @@ internal fun DeliveryList(state: DeliveriesState) {
         }
     }
     val shopWaits = rememberShopWaits(source, session)
-    val entries = listEntries(state, sideBySide, guest, loading, notice, maintenance, firstLoad, invitation = state.invitationShown && largeText, shopWaits)
+    val language = LocalLanguage.current
+    val serverNotice = appNotice?.let { shown ->
+        AppNotices.text(shown, language)?.let { ListItem.AppNotice(shown.id, it, AppNotices.button(shown)) }
+    }
+    val entries = listEntries(
+        state, sideBySide, guest, loading, notice, serverNotice, maintenance, firstLoad, invitation = state.invitationShown && largeText, shopWaits,
+    )
     state.itemKeys = entries.map { it.key }
     state.itemTops = entries.map { with(density) { it.top.toPx() } }
     val keptCard = state.navigator.keptCard
@@ -537,6 +548,9 @@ private sealed interface ListItem {
     @Immutable
     data class Notice(val message: String, val authenticationRequired: Boolean, val cached: Boolean) : ListItem
 
+    /** The notice the server sets for this app, in the app's language ([AppNoticeRow]). */
+    data class AppNotice(val id: java.util.UUID, val text: String, val button: AppNotices.Button?) : ListItem
+
     /** Nothing in the parcels matches the custom view. */
     @Immutable
     data object NoResults : ListItem
@@ -587,6 +601,7 @@ private fun listEntries(
     guest: Boolean,
     loading: Boolean,
     notice: ListItem.Notice?,
+    appNotice: ListItem.AppNotice?,
     maintenance: ListItem?,
     firstLoad: Boolean,
     invitation: Boolean,
@@ -610,6 +625,7 @@ private fun listEntries(
     if (custom) first("chips", "chips", ListItem.Chips)
     if (maintenance is ListItem.Maintenance) first("maintenance", "maintenance", maintenance)
     notice?.let { first("notice", "notice", it) }
+    appNotice?.let { first("appNotice-${it.id}", "appNotice", it) }
     if (!loading) {
         if (parcels.isEmpty() && maintenance is ListItem.MaintenanceEmpty) {
             first("maintenanceEmpty", "maintenanceEmpty", maintenance)
@@ -679,6 +695,7 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
             Modifier.fillMaxWidth().padding(vertical = 32.dp).testTag(LIST_MAINTENANCE_EMPTY),
         )
         is ListItem.Notice -> ListNotice(state, item)
+        is ListItem.AppNotice -> AppNoticeRow(item) { state.source.appNotices.hide(item.id) }
         ListItem.NoResults -> NoResults(state)
         is ListItem.Next -> NextCard(state, item)
         is ListItem.OnTheWay -> OnTheWayCard(state, item)
@@ -712,6 +729,80 @@ private fun ListNotice(state: DeliveriesState, notice: ListItem.Notice) {
         action = { source.scope.launch { source.reload() } },
     )
 }
+
+/**
+ * The notice the server sets for this app ([AppNotices]), under the store's own: on Peek's soft yellow with corners of
+ * 14, as the maintenance banner, "info.circle" in semibold subheadline 10 from the text in subheadline in the ink, and
+ * its button, if any, 10 under the text in footnote medium on a paper capsule 34 tall: "appNotice.update" opens Peek's
+ * page in the store it comes from ([Store.openUpdate]), "appNotice.website" the site's page. An × in caption semibold
+ * secondary stands in the top corner, in a target of its own 48 square that the banner leaves room for:
+ * "common.close" hides this notice for good.
+ */
+@Composable
+private fun AppNoticeRow(item: ListItem.AppNotice, onHide: () -> Unit) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val localizer = LocalLocalizer.current
+    val language = LocalLanguage.current
+    val button = item.button
+    val title = remember(button, language) {
+        when (button) {
+            AppNotices.Button.Update -> localizer.text("appNotice.update")
+            is AppNotices.Button.Website -> localizer.text("appNotice.website", mapOf("site" to button.site))
+            null -> null
+        }
+    }
+    Box(Modifier.fillMaxWidth().testTag(APP_NOTICE)) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .background(colors.yellowSoft, ContinuousRoundedShape(Radii.noticeBanner))
+                .padding(start = 16.dp, top = 12.dp, end = APP_NOTICE_HIDE_SIZE, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            PeekSymbol("info.circle", Modifier.clearAndSetSemantics {}, font = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold), tint = colors.ink)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(item.text, color = colors.ink, style = type.style(IosTextStyle.Subheadline).sfLines())
+                if (button != null && title != null) {
+                    Box(
+                        Modifier
+                            .testTag(APP_NOTICE_BUTTON)
+                            .button(interactionSource = null, indication = PressStyle.Tactile, role = Role.Button) {
+                                when (button) {
+                                    AppNotices.Button.Update -> Store.openUpdate(context, uriHandler)
+                                    is AppNotices.Button.Website -> uriHandler.openUri(button.url)
+                                }
+                            }
+                            .heightIn(min = 34.dp)
+                            .background(colors.paper, CapsuleShape)
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(title, color = colors.ink, style = type.style(IosTextStyle.Footnote, FontWeight.Medium).sfLines())
+                    }
+                }
+            }
+        }
+        val label = localized("common.close")
+        Box(
+            Modifier
+                .align(Alignment.TopEnd)
+                .size(APP_NOTICE_HIDE_SIZE)
+                .testTag(APP_NOTICE_HIDE)
+                .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onHide)
+                .semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) {
+            PeekSymbol("xmark", font = type.style(IosTextStyle.Caption, FontWeight.SemiBold), tint = colors.secondaryText)
+        }
+    }
+}
+
+/** The notice's ×'s target, which the banner leaves room for at its end. */
+private val APP_NOTICE_HIDE_SIZE = 48.dp
 
 /**
  * FirstOpenView's `DeviceAccountRow` (A-S19): "link.account.title" in subheadline medium in the ink over
@@ -1140,3 +1231,6 @@ const val LIST_MAINTENANCE_EMPTY = "deliveries.maintenance"
 /** iOS's ids for the guest's offer of an account (`DeviceAccountRow`) and its ×; the account button has its own. */
 const val DEVICE_ACCOUNT_ROW = "deliveries.account"
 const val DEVICE_ACCOUNT_HIDE = "deliveries.account.hide"
+const val APP_NOTICE = "deliveries.appNotice"
+const val APP_NOTICE_BUTTON = "deliveries.appNotice.button"
+const val APP_NOTICE_HIDE = "deliveries.appNotice.hide"

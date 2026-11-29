@@ -15,6 +15,7 @@ import com.plhery.peekdeliverytracker.core.NoteFileError
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
+import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.AuthenticationState
@@ -496,6 +497,9 @@ interface DeliveriesSource {
 
     /** The list's waits for shops that haven't shipped yet (the web's `useShopWaits`), kept for the process. */
     val shopWaits: ShopWaitsStore
+
+    /** The notice the server sets at the top of the list, and the ones its reader hid. */
+    val appNotices: AppNotices
 }
 
 /**
@@ -765,6 +769,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val assistants: AssistantsStore get() = container.assistants
 
     override val shopWaits: ShopWaitsStore get() = container.shopWaits
+
+    override val appNotices: AppNotices get() = container.appNotices
 
     override val notificationError get() = container.parcels.notificationErrorFlow
 

@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Track a Jetpak Air or Jetpak Road express delivery across Sweden, Norway, Denmark, Finland and Europe by pasting your Jetpak air waybill (AWB) number or `my.jetpak.com` tracking link into the box above. Headquartered at Stockholm-Arlanda (`Jetpak Group AB`), Jetpak operates time-critical door-to-door air and road courier deliveries 24 hours a day, every day of the year — from same-city deliveries within 60 minutes and Nordic air routes in 4–6 hours to next-day global shipments. You can check a shipment on [my.jetpak.com/app/en/track](https://my.jetpak.com/app/en/track) or follow it in Peek with automatic updates.
+Track a Jetpak Air or Jetpak Road express delivery across Sweden, Norway, Denmark, Finland and Europe by pasting your Jetpak air waybill (AWB) number or `my.jetpak.com` tracking link into the box above. Headquartered at Stockholm-Arlanda (`Jetpak Group AB`), Jetpak operates time-critical door-to-door air and road courier deliveries 24 hours a day, every day of the year — from same-city deliveries within 60 minutes and Nordic air routes from 4 hours to next-day global shipments. You can check a shipment on [my.jetpak.com/app/en/track](https://my.jetpak.com/app/en/track) or follow it in Peek with automatic updates.
 
 ## Jetpak tracking number: what it looks like
 

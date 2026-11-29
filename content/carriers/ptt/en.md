@@ -43,7 +43,7 @@ PTT's tracking service returns movement rows in Turkish with the PTT branch/prov
 | `İADE` | Being returned to the sender (typically followed by the reason, such as `Tanınmıyor`). | "Returned to sender" |
 | `TESLİM EDİLDİ` / `Gonderi teslim edildi (Gelen)` | Delivered and signed for. | "Delivered" |
 
-**Times and details.** PTT returns local wall-clock timestamps (`dd/MM/yyyy HH:mm:ss`) with no UTC offset. Peek also reads the parcel weight (converted from grams to kg), the holding PTT branch when awaiting pickup, and masked recipient/signatory fields where PTT provides them (omitting sender name, postage and internal office codes).
+**Times and details.** PTT returns local wall-clock timestamps (`dd/MM/yyyy HH:mm:ss`) with no UTC offset. Peek also reads the parcel weight (converted from grams to kg), the holding PTT branch when awaiting pickup, and the masked recipient name for the signed-in owner where PTT provides it (omitting sender name, postage and internal office codes).
 
 ## Delivery rules, Kargomat lockers, customs and inquiry deadlines
 
@@ -57,7 +57,7 @@ According to PTT's [Domestic Cargo](https://www.ptt.gov.tr/kargo-ptt-yurt-ici-ka
 
 ## PTT parcel stuck, delayed or missing
 
-- **Not found (`Girilen barkoda ait hareket bulunmamaktadır`).** Newly posted items appear once scanned at the accepting PTT centre; inbound foreign parcels only appear on PTT's tracker after arrival in Turkey.
+- **Not found (`Girilen barkoda ait hareket bulunmamaktadır`).** PTT has no movement records for that barcode yet (for inbound foreign parcels, PTT only records scans after the shipment reaches Turkey). Verify the 13 characters with the sender or check again later.
 - **`Haber kağıdı bırakıldı` / `PTT İŞYERİNDE` / `KARGOMATA BIRAKILDI`.** Check your door/mailbox for the notice slip or SMS PIN and collect with valid photo ID before the holding window expires (**3 days** for Kargomat).
 - **Lost, delayed or damaged parcel.** For international inbound/outbound items with no scan progression, request an inquiry form (*haber isteme formu*) via `444 1 788`, `info@ptt.gov.tr` or any PTT branch (within 6 months for Posta Kolisi, 4 months for APG, 30 days for Turpex). For online store purchases, contact the seller too. See [why tracking stops updating](guide:tracking-not-updating), [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 

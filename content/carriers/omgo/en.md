@@ -37,7 +37,7 @@ OMGO Express publishes English scan descriptions covering label creation, pickup
 
 Other final-mile delivery or delivery-attempt wordings returned by destination partners are classified automatically to "Out for delivery", "Delivery attempted" or "Delivered".
 
-**Times and order.** OMGO Express returns scans in newest-first order with destination country and shipping method (`service_name`) where available. Because cross-border scans span multiple countries without always carrying UTC offsets, Peek preserves OMGO's feed order and keeps explicit offsets where given and local wall-clock times otherwise.
+**Times and order.** OMGO Express returns scans in newest-first order with destination country where available. Because cross-border scans span multiple countries without always carrying UTC offsets, Peek preserves OMGO's feed order and keeps explicit offsets where given and local wall-clock times otherwise.
 
 ## Cross-border tracking, partner networks and delivery notes
 
@@ -48,7 +48,7 @@ According to OMGO Express's [homepage](https://omgoexpress.cn/), [Terms of Servi
 
 ## OMGO Express parcel not found, stuck or missing
 
-- **Not found (`Tracking Code not Found.`).** Newly created `OMGO` numbers can take a day or two before appearing on `omgoexpress.cn`; verify all 13 digits after `OMGO`.
+- **Not found (`Tracking Code not Found.`).** OMGO has no record for that tracking code yet. Verify all 13 digits after `OMGO` with the seller, or check again later.
 - **Stuck on `Tendered for Delivery` or `Port of departure - Departure`.** `Tendered for Delivery` is an export-side handover scan before international transit, not a missed doorstep delivery. Allow several days for air/sea transit and destination customs clearance before `Port of destination - Arrival` or `Cleared Customs` posts. See [why tracking stops updating](guide:tracking-not-updating).
 - **Unloaded at delivery location, delayed, damaged or missing.** `Completed Unloading at Delivery Location` means the batch was unloaded at a hub, not delivered to your door. For retail purchases that go quiet, arrive damaged or go missing, contact the seller first and see [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
@@ -65,7 +65,7 @@ For online orders, contact the store you purchased from first — OMGO's Terms d
 
 Paste your 17-character `OMGO` tracking number (for example `OMGO4829173605142`, invented) into [Peek](/). Peek shows "Detected carrier" for OMGO straight away and queries `omgoexpress.cn` directly.
 
-Peek displays the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered", etc.), up to 100 scan events in OMGO's newest-first order, destination country and shipping method (`service_name`) where returned — omitting internal invoice references. OMGO provides no expected delivery date. Tap "Open the OMGO website" to open `omgoexpress.cn/track-package/`.
+Peek displays the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered", etc.), up to 100 scan events in OMGO's newest-first order and the destination country where returned — omitting internal invoice references. OMGO provides no expected delivery date. Tap "Open the OMGO website" to open `omgoexpress.cn/track-package/`.
 
 While OMGO has no scans for your number yet, Peek shows "Waiting for OMGO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking OMGO." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking OMGO."
 
@@ -87,7 +87,7 @@ It means the consolidated shipment was unloaded at a destination facility or del
 
 ### Why does OMGO Express say `Tracking Code not Found.`?
 
-Either the parcel has just been labelled and has not yet synced into OMGO's tracking system, or one of the 13 digits following `OMGO` was mistyped. Double-check all 17 characters and contact the seller if no scans appear after a couple of days.
+OMGO Express has no shipment record under that code yet, or one of the 13 digits following `OMGO` was mistyped. Double-check all 17 characters with the seller, or check again later.
 
 ### How do I contact OMGO Express?
 

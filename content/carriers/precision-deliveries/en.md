@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Track a Precision Deliveries parcel across Canada by pasting its `ASL` tracking number (or `track.precisiondeliveries.com` link) into the box above. Formerly known as ASL Distribution and operating as part of Consolidated Fastfrate Inc. (**Fastfrate Group**, headquartered in Woodbridge, Ontario), Precision Deliveries handles more than 110,000 packages daily across Canada with over 1,000 drivers delivering B2B and B2C orders seven days a week for online retailers including Amazon and Shopify merchants. You can look up a shipment on [track.precisiondeliveries.com](https://track.precisiondeliveries.com/) or follow it in Peek with automatic updates.
+Track a Precision Deliveries parcel across Canada by pasting its `ASL` tracking number (or `track.precisiondeliveries.com` link) into the box above. Formerly known as ASL Distribution and operating as part of Consolidated Fastfrate Inc. (**Fastfrate Group**, headquartered in Woodbridge, Ontario), Precision Deliveries handles more than 110,000 packages daily across Canada with over 1,000 drivers delivering B2B and B2C e-commerce orders seven days a week. You can look up a shipment on [track.precisiondeliveries.com](https://track.precisiondeliveries.com/) or follow it in Peek with automatic updates.
 
 ## Precision Deliveries tracking number: what it looks like
 
@@ -49,8 +49,8 @@ According to Precision Deliveries' [homepage](https://precisiondeliveries.com/),
 
 ## Precision Deliveries parcel stuck, delayed or missing
 
-- **Not found (`No item was found`).** Wait a day after ordering if the parcel has just been manifested, and verify that all ten digits follow `ASL`.
-- **Stuck on `Manifest Scan`.** The retailer created the shipping manifest, but Precision Deliveries has not scanned the parcel into a terminal yet. Contact the seller if no `First Mile Inbound` or `Received at Terminal` scan follows after a couple of days.
+- **Not found (`No item was found`).** Precision Deliveries has no shipment record under that parcel ID yet. Verify the characters (for example `ASL` followed by ten digits) with the seller, or check again later.
+- **Stuck on `Manifest Scan`.** The retailer created the shipping manifest, but Precision Deliveries has not scanned the parcel into a terminal yet. Contact the seller if no `First Mile Inbound` or `Received at Terminal` scan follows.
 - **No updates after `Received at Terminal`.** Line-haul transfers between Canadian hubs or peak-season volumes can create short pauses before `Out for Delivery`. See [why tracking stops updating](guide:tracking-not-updating).
 - **Marked `Delivered - Safe location` or `Delivered - Mailroom/Mailbox` but not found.** Check porches, side doors, parcel rooms, building lobbies and mailboxes first, then check Precision's tracking page and contact the retailer for a replacement or refund. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel) and [lost parcels](guide:lost-parcel).
 

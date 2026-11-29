@@ -55,7 +55,7 @@ According to BH Pošta's [Parcel Services](https://www.posta.ba/paketske-usluge/
 
 ## BH Pošta parcel stuck, delayed or missing
 
-- **Empty result on BH Pošta's tracker.** Newly posted items may take until the first postal centre scan to appear; for inbound international parcels, BH Pošta only records scans after the shipment reaches Bosnia and Herzegovina's office of exchange (`Prispijeće pošiljke u izmjeničnu poštu - Uvoz`).
+- **Empty result on BH Pošta's tracker.** BH Pošta returns an empty table both when it has no record for a code yet and before its first postal scan; for inbound international parcels, BH Pošta only records scans after the shipment reaches Bosnia and Herzegovina's office of exchange (`Prispijeće pošiljke u izmjeničnu poštu - Uvoz`). Check again later or verify the 13-character code with the sender.
 - **Held on `Otprema paketa na carinu - Uvoz`.** Customs inspection times do not count toward postal transit standards; watch for a post-office notice requesting invoices or customs documentation. See [why tracking stops updating](guide:tracking-not-updating).
 - **Damaged or missing item.** Report visible damage immediately upon handover at the door or post office counter; for lost online purchases, ask the seller to open a postal inquiry (`CN 08` / `P-105`) with their originating post. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel) and [lost parcels](guide:lost-parcel).
 

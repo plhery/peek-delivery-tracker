@@ -91,7 +91,7 @@ Zadnja vrstica sledenja pokaže njegovo fazo, kraj pa le, kadar ga skeniranje im
 
 ### Ali je Cainiao zaupanja vreden?
 
-Cainiao je logistična skupina Alibabe, ustanovljena leta 2013 s sedežem v Hangdžovu na Kitajskem. AliExpress svoje kupce usmerja na stran za sledenje Cainiao.
+Cainiao je logistična skupina Alibabe, ustanovljena leta 2013 s sedežem v mestu Hangdžou na Kitajskem. AliExpress svoje kupce usmerja na stran za sledenje Cainiao.
 
 ### Kako dolgo traja dostava s Cainiao?
 

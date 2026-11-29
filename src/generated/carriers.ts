@@ -24704,6 +24704,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-sledovani-zasilek",
+      "title": "Sledování Straightship: čísla STRTD, stavy a doručení",
+      "name": "Straightship",
+      "color": "#6aae66"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-sledovani-zasilek",
@@ -24920,6 +24928,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie DHLink: čísla, stavy a kto doručuje",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-sledovanie-zasielok",
+      "title": "Sledovanie Straightship: čísla STRTD, stavy a doručenie",
+      "name": "Straightship",
+      "color": "#6aae66"
     },
     {
       "id": "pengyou",
@@ -25146,6 +25162,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DHLink nyomkövetés: számok, állapotok és kézbesítés",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-csomagkovetes",
+      "title": "Straightship követés: STRTD számok, állapotok és kézbesítés",
+      "name": "Straightship",
+      "color": "#6aae66"
     },
     {
       "id": "pengyou",
@@ -25478,6 +25502,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-urmarire-colet",
+      "title": "Urmărire Straightship: numere STRTD, statusuri și livrare",
+      "name": "Straightship",
+      "color": "#6aae66"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-urmarire-colet",
@@ -25750,6 +25782,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на DHLink: номера, статуси и доставка",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-prosledyavane",
+      "title": "Straightship проследяване: STRTD номера, статуси и доставка",
+      "name": "Straightship",
+      "color": "#6aae66"
     },
     {
       "id": "eushipments",
@@ -26032,6 +26072,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση DHLink: αριθμοί, καταστάσεις, παράδοση",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-parakolouthisi",
+      "title": "Παρακολούθηση Straightship: STRTD, καταστάσεις και παράδοση",
+      "name": "Straightship",
+      "color": "#6aae66"
     },
     {
       "id": "pengyou",

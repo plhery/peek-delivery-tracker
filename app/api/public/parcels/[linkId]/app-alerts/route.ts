@@ -7,7 +7,9 @@ import {
   requireService,
   type RouteParameters,
 } from '../../../../../../src/server/api';
+import { recordAppBuild } from '../../../../../../src/server/appBugNotices';
 import { recordParcelAlertRemoved, recordParcelAlertSet } from '../../../../../../src/server/metrics';
+import { appBuild } from '../../../../../../src/server/nativeVerification';
 import {
   isParcelLinkId,
   ownerKeyHash,
@@ -51,7 +53,8 @@ const UNAVAILABLE: Record<NativePushTransport, string> = {
  * Turns on notifications in the iPhone or Android app for this one parcel,
  * until it is delivered, without an account. Anyone holding the link may, as
  * in a browser. The device token, and a UnifiedPush endpoint and its keys, are
- * stored and never returned or logged.
+ * stored and never returned or logged. The app's build, from its user-agent, is
+ * kept for the token (appBugNotices.ts).
  */
 export const PUT = apiRoute<LinkParameters>(async (context) => {
   const { linkId } = await context.route.params;
@@ -66,6 +69,13 @@ export const PUT = apiRoute<LinkParameters>(async (context) => {
   if (outcome === null) return json(PARCEL_UNAVAILABLE, 404);
   if (outcome === 'stopped') return json({ error: PARCEL_NOT_SHARED }, 410);
   if (outcome === 'full') return json({ error: 'This parcel has all the alerts it can take' }, 409);
+  await recordAppBuild(service, alert.transport === 'apns' ? pushServices(service).native?.appSend ?? null : null, {
+    token: alert.token,
+    transport: alert.transport,
+    environment: alert.environment,
+    locale: alert.locale,
+    build: appBuild(context.request, alert.transport === 'apns' ? 'ios' : 'android'),
+  });
   // A journey that is over has nothing left to announce: the alert has already ended.
   return noContent();
 }, { authenticated: false, serviceRequired: true, capability: true, publicRateLimit: limits });

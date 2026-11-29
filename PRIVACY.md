@@ -37,6 +37,10 @@ using Peek involves.
   random local installation identifier, ActivityKit push-to-start and
   per-activity update tokens, delivery acknowledgements, and delivery errors
   when you enable the corresponding notification or Live Activity setting.
+  With the token, the build of the app it last came from, whether the device
+  is an iPhone, an iPad, a Mac or an Android device, and when; it lets the
+  service tell the devices of an app version with a bug, once, and is deleted
+  90 days after the device was last seen.
 - Whether you asked for an email when a parcel arrives and when you
   turned it on, the parcels you muted for it, and a record of each of these
   emails: the parcel, whether it told a delivery or a parcel ready for pickup,

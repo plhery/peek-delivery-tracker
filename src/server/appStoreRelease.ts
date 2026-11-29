@@ -85,6 +85,12 @@ export function appStoreHeldBack(now = Date.now(), fetcher: typeof fetch = fetch
   return version === null || versions.includes(version);
 }
 
+/** The version the App Store says is live for the iPhone app, read as above: null before its first answer, or without an app. */
+export function appStoreLiveVersion(now = Date.now(), fetcher: typeof fetch = fetch, env: NodeJS.ProcessEnv = process.env): string | null {
+  const app = appStoreApp(env);
+  return app ? liveVersion(app.id, now, fetcher) : null;
+}
+
 /** The iPhone app Safari's Smart App Banner offers: none while the pages hold it back. */
 export function bannerApp(env: NodeJS.ProcessEnv = process.env): AppStoreApp | null {
   return appStoreHeldBack(Date.now(), fetch, env) ? null : appStoreApp(env);

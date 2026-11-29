@@ -320,6 +320,37 @@ type NativePushTransport = ApiNativePushTransport;
 /** A UnifiedPush device's refusals in a row, until when its next send waits (ms), and when it last registered. */
 export interface NativePushRetry { failures: number; at: number; since?: string }
 
+/** What the server knows of a notification token's app (`app_device_builds`): its last build and the notices it got. */
+export interface AppDeviceBuild {
+  token: string;
+  environment: string;
+  locale: string;
+  build: string;
+  device: string | null;
+  device_id: string | null;
+  bug_notice_at: string | null;
+  fixed_notice_at: string | null;
+}
+
+const APP_DEVICE_BUILD_FIELDS = 'token,environment,locale,build,device,device_id,bug_notice_at,fixed_notice_at';
+
+function appDeviceBuild(row: JsonObject): AppDeviceBuild | null {
+  if (typeof row.token !== 'string' || typeof row.build !== 'string') return null;
+  const text = (value: unknown) => typeof value === 'string' ? value : null;
+  return {
+    token: row.token,
+    environment: text(row.environment) ?? 'production',
+    locale: text(row.locale) ?? 'en',
+    build: row.build,
+    device: text(row.device),
+    device_id: text(row.device_id),
+    bug_notice_at: text(row.bug_notice_at),
+    fixed_notice_at: text(row.fixed_notice_at),
+  };
+}
+
+const appDeviceBuilds = (value: unknown) => rows(value).flatMap((row) => appDeviceBuild(row) ?? []);
+
 export interface WebPushKeys {
   endpoint: string;
   p256dh: string;
@@ -1236,6 +1267,69 @@ export class SupabaseClient {
         at: typeof retry_at === 'string' ? Date.parse(retry_at) || 0 : 0,
         ...typeof subscribed_at === 'string' ? { since: subscribed_at } : {},
       }] as const] : []));
+  }
+
+  /** Keeps the build a call came from for the token it names: the row as it now is. */
+  async recordAppDeviceBuild(values: JsonObject): Promise<AppDeviceBuild> {
+    const [row] = appDeviceBuilds(await this.request(`/rest/v1/app_device_builds?${query({
+      on_conflict: 'token', select: APP_DEVICE_BUILD_FIELDS,
+    })}`, { method: 'POST', body: values, prefer: 'resolution=merge-duplicates,return=representation' }));
+    if (!row) throw new SupabaseError('Supabase did not return the app build');
+    return row;
+  }
+
+  /** The tokens among `tokens` whose last build is one of `builds`. */
+  async appDeviceBuilds(tokens: readonly string[], builds: readonly string[]): Promise<AppDeviceBuild[]> {
+    const unique = [...new Set(tokens)];
+    const pages = Array.from({ length: Math.ceil(unique.length / 50) }, (_, page) => unique.slice(page * 50, page * 50 + 50));
+    return (await Promise.all(pages.map(async (page) => appDeviceBuilds(await this.request(`/rest/v1/app_device_builds?${query([
+      ['token', `in.(${page.join(',')})`],
+      ['build', `in.(${builds.join(',')})`],
+      ['select', APP_DEVICE_BUILD_FIELDS],
+    ])}`))))).flat();
+  }
+
+  /** Records a notice as sent to a token unless it already was: whether this call did. */
+  async claimAppNotice(token: string, notice: 'bug' | 'fixed', path: string | null): Promise<boolean> {
+    const column = notice === 'bug' ? 'bug_notice_at' : 'fixed_notice_at';
+    return rows(await this.request(`/rest/v1/app_device_builds?${query([
+      ['token', `eq.${token}`], [column, 'is.null'], ['select', 'token'],
+    ])}`, {
+      method: 'PATCH',
+      body: { [column]: new Date().toISOString(), ...path ? { bug_notice_path: path } : {} },
+      prefer: 'return=representation',
+    })).length > 0;
+  }
+
+  /**
+   * The iPhones and iPads a notice is still due to, those seen first first: for `bug`, those on one of `builds` that
+   * were not told; for `fixed`, those told of the bug or still on one of `builds` that were not told of the fix.
+   */
+  async pendingAppNotices(notice: 'bug' | 'fixed', builds: readonly string[], limit = 100): Promise<AppDeviceBuild[]> {
+    const list = `(${builds.join(',')})`;
+    return appDeviceBuilds(await this.request(`/rest/v1/app_device_builds?${query([
+      ['device', 'in.(iphone,ipad)'],
+      ['transport', 'eq.apns'],
+      ...notice === 'bug'
+        ? [['build', `in.${list}`], ['bug_notice_at', 'is.null']] as const
+        : [['fixed_notice_at', 'is.null'], ['or', `(bug_notice_at.not.is.null,build.in.${list})`]] as const,
+      ['order', 'seen_at.asc'],
+      ['limit', String(limit)],
+      ['select', APP_DEVICE_BUILD_FIELDS],
+    ])}`));
+  }
+
+  /** Forgets the builds of tokens unseen since `before`. */
+  async forgetAppDeviceBuilds(before: string): Promise<void> {
+    await this.request(`/rest/v1/app_device_builds?${query({ seen_at: `lt.${before}` })}`, {
+      method: 'DELETE', prefer: 'return=minimal',
+    });
+  }
+
+  /** The app notices switched on (`app_notice_switches`). */
+  async appNoticeSwitches(): Promise<string[]> {
+    return rows(await this.request(`/rest/v1/app_notice_switches?${query({ enabled: 'is.true', select: 'notice' })}`))
+      .flatMap(({ notice }) => typeof notice === 'string' ? [notice] : []);
   }
 
   async updateNativePushDevice(deviceId: string, values: JsonObject): Promise<void> {

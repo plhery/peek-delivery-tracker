@@ -31,7 +31,8 @@ import { repeatedScans } from './scanRepeats';
 import { stageNotices } from './stageNotices';
 import { messagesFor } from './requestLocale';
 import { siteName } from './siteSettings';
-import type { NativePushRetry, RecentScan, SupabaseServiceClient } from './supabase';
+import { beforeParcelNotification, buggyDevices, sweepAppNotices, withoutParcel, type AppSend } from './appBugNotices';
+import type { AppDeviceBuild, NativePushRetry, RecentScan, SupabaseServiceClient } from './supabase';
 import { errorMessage, isRecord, type JsonObject } from './types';
 import { WorkerLease } from './workerLease';
 
@@ -799,6 +800,7 @@ async function orNone<T>(load: () => Promise<T>, none: T): Promise<T> {
   try { return await load(); } catch { return none; }
 }
 
+const NO_BUGGY: ReadonlyMap<string, AppDeviceBuild> = new Map();
 const batchParcels = (batches: readonly JsonObject[][]) => batches.map((events) => stringField(events[0]!, 'package_id')).filter(Boolean);
 
 type RecentScans = Awaited<ReturnType<SupabaseServiceClient['recentScans']>>;
@@ -1217,6 +1219,9 @@ export class ParcelLinkAlertService {
     const hiding = viewers.length ? await orNone(() => client.numberHidingParcels(viewers), null) : new Map<string, JsonObject>();
     const recipients = viewers.length
       ? await orNone(() => client.linkRecipientDetails(viewers, PRIVATE_CARRIER_DATA), null) : new Map<string, JsonObject>();
+    const appleTokens = [...grouped.values()].filter((events) => linkAlertTransport(events[0]!) === 'apns')
+      .map((events) => stringField(events[0]!, 'apns_token'));
+    const buggy = this.native && appleTokens.length ? await orNone(() => buggyDevices(client, appleTokens), NO_BUGGY) : NO_BUGGY;
     for (const [alertId, events] of grouped) {
       signal?.throwIfAborted();
       const owner = events[0]!.owner === true;
@@ -1250,8 +1255,13 @@ export class ParcelLinkAlertService {
       summary.attempted += 1;
       const told = this.viewerScan(toldScan(newest, announced, times, events), hiding, recipients);
       try {
-        if (transport !== 'web') await app!.send(this.appDevice(told), this.appPayload(told), `link-${stringField(told, 'link_id')}`);
-        else await this.web!.send(told, this.payload(told));
+        if (transport !== 'web') {
+          const device = this.appDevice(told);
+          const plain = transport === 'apns'
+            && await beforeParcelNotification(client, this.native!.appSend, buggy.get(stringField(device, 'token')));
+          const payload = this.appPayload(told);
+          await app!.send(device, plain ? withoutParcel(payload) : payload, `link-${stringField(told, 'link_id')}`);
+        } else await this.web!.send(told, this.payload(told));
       } catch (error) {
         signal?.throwIfAborted();
         const status = typeof error === 'object' && error !== null && 'statusCode' in error ? Number(error.statusCode) : 0;
@@ -1533,6 +1543,9 @@ abstract class AppPushNotificationService {
   /** Whether the push service says the device's token will never take a notification again. */
   abstract isExpired(error: unknown): boolean;
 
+  /** `send` for the app bug notices. */
+  readonly appSend: AppSend = (device, payload, collapseId) => this.send(device, payload, collapseId);
+
   /** The app that metrics count this transport's sends for. */
   get app(): 'ios' | 'android' {
     return this.transport === 'apns' ? 'ios' : 'android';
@@ -1551,6 +1564,10 @@ abstract class AppPushNotificationService {
     }
     const summary = emptySummary();
     const times = await parcelTimes(this.client, grouped.values(), this.now() * 1_000);
+    // The iPhones on an app build with a bug get its notice first, and a notification a tap of which opens the list.
+    const buggy = this.transport === 'apns'
+      ? await orNone(() => buggyDevices(this.client, [...grouped.values()].map((events) => stringField(events[0]!, 'token'))), NO_BUGGY)
+      : NO_BUGGY;
     const subscribed = new Map<string, string | undefined>();
     if (this.transport === 'unifiedpush') {
       // A server just started waits as the last one did, and counts on from its refusals; a device registered again
@@ -1581,7 +1598,10 @@ abstract class AppPushNotificationService {
       if ((this.#retries.get(deviceId)?.at ?? 0) > this.now() * 1_000) continue;
       summary.attempted += 1;
       try {
-        await this.send(toldScan(newest, events, times));
+        const told = toldScan(newest, events, times);
+        const plain = await beforeParcelNotification(this.client, this.appSend, buggy.get(stringField(told, 'token')));
+        if (plain) await this.send(told, withoutParcel(this.eventPayload(told)));
+        else await this.send(told);
         this.#retries.delete(deviceId);
         // Sent is recorded, even while the server stops: the scan must not go out twice.
         await this.client.recordNativePushDeliveries(
@@ -2216,6 +2236,8 @@ export class CompositePushNotificationService {
         errors.push(error);
       }
     }
+    // The app bug notices nothing else sent (appBugNotices.ts): every 30 seconds at most, never failing the dispatch.
+    if (this.native) await sweepAppNotices(this.native.client, this.native.appSend);
     if (errors.length > 0) throw new PushDispatchError(errors, combined);
     return combined;
   }

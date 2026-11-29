@@ -918,6 +918,13 @@ Key JSON events:
 - `app_store_lookup_failed` (warning): the App Store did not say which version of the
   iPhone app is out; the server asks again ten minutes later and offers the app until then
   as it last knew.
+- `app_notice_sent`: an app bug notice went to a device (src/server/appBugNotices.ts), with
+  its `device_id` (the account's device, when known), its `build`, the `notice` (`bug` or
+  `fixed`) and, for `bug`, the `path` that found it (`a` the sweep, `b` its call, `c` a
+  parcel's notification). `app_notice_failed` (warning) when the send failed; it is not
+  tried again. `app_build_record_failed`, `app_notice_switches_failed`,
+  `app_notice_sweep_failed` and `app_build_retention_failed` (warnings) when the database
+  did not answer.
 - `push_delivery_failed`: a notification the push service did not take, by `channel` (`web`,
   `native` or `live_activity`) and, for `native`, its `transport` (`apns`, `fcm`,
   `unifiedpush` or `inbox`), with its HTTP `status`, the `reason` APNs or FCM gave (FCM's

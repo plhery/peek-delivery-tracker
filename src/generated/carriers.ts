@@ -23694,6 +23694,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-vidstezhennia",
+      "title": "Shouwu відстеження: номери SWECN…YQ, статуси й доставка",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-vidstezhennia",
@@ -24410,6 +24418,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#001e60"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-spara-paket",
+      "title": "GOFO Express spårning: statusar, foton och kundservice",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-spara-paket",
@@ -24756,6 +24772,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffbe0c"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-spor-pakke",
+      "title": "GOFO Express sporing: statusser, billeder og kundeservice",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-spor-pakke",
@@ -25052,6 +25076,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Helthjem sporing — sporingsnummer, statuser og hentested",
       "name": "Helthjem",
       "color": "#ffb202"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-sporing",
+      "title": "GOFO Express sporing: statuser, bilder og kundeservice",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "j-and-t-de",
@@ -28420,6 +28452,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-sutijuma-sekosana",
+      "title": "Shouwu izsekošana: SWECN…YQ numuri, statusi un piegāde",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sutijuma-izsekosana",
@@ -28676,6 +28716,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL paki jälgimine: YL…YQ numbrid, staatused ja kontakt",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-paki-jalgimine",
+      "title": "Shouwu jälgimine: SWECN…YQ numbrid, staatused ja tarne",
+      "name": "Shouwu International",
+      "color": "#be2c33"
     },
     {
       "id": "huahan",
@@ -28966,6 +29014,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL praćenje: YL…YQ brojevi, skeniranja i kome se javiti",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-pracenje-posiljke",
+      "title": "Shouwu praćenje: SWECN…YQ brojevi, statusi i dostava",
+      "name": "Shouwu International",
+      "color": "#be2c33"
     },
     {
       "id": "huahan",

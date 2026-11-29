@@ -5361,7 +5361,7 @@
 <xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-11-27</lastmod>
+<lastmod>2026-11-28</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/de/carriers</loc>
@@ -52133,6 +52133,62 @@
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/shipter-tracking" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/shipter-tracking" />
 <lastmod>2026-11-26</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/jetspeed-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetspeed-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/jetspeed-jiesuda-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetspeed-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/takesend-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/takesend-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/takesend-taijia-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/takesend-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/takesend-taijia-wuliu-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/takesend-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/takesend-taijia-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/takesend-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/quick-fort-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/quick-fort-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/quick-fort-sufeng-jieyun-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/quick-fort-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/quick-fort-sufeng-jieyun-wuliu-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/quick-fort-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/quick-fort-sufeng-jieyun-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/quick-fort-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/airmee-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/airmee-tracking" />
+<xhtml:link rel="alternate" hreflang="sv" href="https://peektracker.com/sv/carriers/airmee-sparning" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/airmee-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/sv/carriers/airmee-sparning</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/airmee-tracking" />
+<xhtml:link rel="alternate" hreflang="sv" href="https://peektracker.com/sv/carriers/airmee-sparning" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/airmee-tracking" />
+<lastmod>2026-11-28</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/assistants</loc>

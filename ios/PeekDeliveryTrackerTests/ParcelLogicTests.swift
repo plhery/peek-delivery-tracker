@@ -4532,7 +4532,8 @@ extension SessionIsolationTests {
         defer { observation.cancel() }
         let start = try await store.refreshAll()
         XCTAssertEqual(start, .queued)
-        await fulfillment(of: [finished], timeout: 2)
+        // A check and its list read took 5.8 s on a busy CI runner; here they take well under a second.
+        await fulfillment(of: [finished], timeout: 10)
         return store.refreshOutcome?.result
     }
 

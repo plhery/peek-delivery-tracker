@@ -3,7 +3,7 @@ title: Geniki Taxydromiki 物流查询：运单号、状态与联系
 description: 查询希腊和塞浦路斯的 Geniki Taxydromiki 包裹：10 位运单号、各状态含义、派送未成功、理赔与联系方式。
 slug: geniki-taxydromiki-wuliu-chaxun
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 Geniki Taxydromiki（Γενική Ταχυδρομική，有时称为 General Post）是一家希腊快递公司，在希腊、塞浦路斯、保加利亚和罗马尼亚拥有自有派送网络。你可以在 taxydromiki.com 的 Track & Trace 页面输入 10 位运单号（voucher）查询包裹，或直接粘贴到上方输入框。单号由下单寄件的一方提供，通常是你购物的商家。
@@ -109,12 +109,12 @@ info@taxydromiki.gr。任何发件地址不以 @taxydromiki.gr 结尾的邮件�
 - [Geniki Taxydromiki: Track](https://taxydromiki.com/en/track/) – voucher 运单号、查询语言、查无记录仅显示希腊语提示
 - [Geniki Taxydromiki: Consumer Obligations Charter](https://taxydromiki.com/en/consumer-obligations-charter/) – SYDETA 编号、EETT 牌照、派送与成年同住人代收、派送次数、改址、寄件人免签选项、快递柜 48 小时、破损保留声明、六个月保管、参考时效、理赔与投诉
 - [Geniki Taxydromiki: General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – 二次派送、六个月索赔期、两个工作日破损申报
-- [Geniki Taxydromiki: Frequently Asked Questions](https://taxydromiki.com/en/erotiseis-kai-apantiseis/) – 希腊与塞浦路斯派送天数、联系门店、20 天申请时限
+- [Geniki Taxydromiki: Frequently Asked Questions](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – 希腊与塞浦路斯派送天数、联系门店、20 天申请时限
 - [Geniki Taxydromiki: Ερωτήσεις και Απαντήσεις](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – 20 天理赔申请
-- [Geniki Taxydromiki: Services in Cyprus](https://taxydromiki.com/en/ypiresies-kyprou/) – 塞浦路斯 D2SP、希腊至塞浦路斯时效
-- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/en/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP、海外合作伙伴
+- [Geniki Taxydromiki: Services in Cyprus](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-kyprou/) – 塞浦路斯 D2SP、希腊至塞浦路斯时效
+- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP、海外合作伙伴
 - [Geniki Taxydromiki: Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – 客服中心、办公时间、邮箱、表单、总部与塞浦路斯办事处
-- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/en/ypovoli-paraponon/) – 投诉表单字段
+- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/ypovoli-paraponon/) – 投诉表单字段
 - [Geniki Taxydromiki: Attempted Fraud Using the Brand Name Geniki Taxydromiki](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – 仿冒短信、邮件与 Viber 消息、官方邮箱域名
 - [Geniki Taxydromiki: Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – 门店查询
 - [Geniki Taxydromiki: Automated Lockers Network](https://taxydromiki.com/en/lockers/) – 快递柜查询、BOX NOW 与 Geniki 快递柜

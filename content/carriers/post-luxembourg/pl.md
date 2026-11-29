@@ -3,7 +3,7 @@ title: Śledzenie POST Luxembourg: numery, statusy i kontakt
 description: Śledź paczkę lub przesyłkę poleconą POST Luxembourg: format LU, statusy, PackUp, awiza, opłaty celne i numery kontaktowe.
 slug: sledzenie-post-luxembourg
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 POST Luxembourg to narodowa poczta Luksemburga, prowadząca także sieć telekomunikacyjną oraz bank. Paczkę lub przesyłkę poleconą wyśledzisz na jej [stronie Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (prowadzi tam również adres trackandtrace.lu), w aplikacji POST Parcel & Mail albo wklejając numer w pole powyżej. Numer podaje nadawca — widnieje na potwierdzeniu nadania.
@@ -75,7 +75,7 @@ Bezpłatna aplikacja POST Parcel & Mail pozwala także wybrać miejsce doręczen
 
 Kwoty mogą ulec zmianie, więc sprawdź stronę POST. Więcej w [paczki zatrzymane na cle](guide:customs).
 
-**Zaginiona lub uszkodzona:** paczki POST mają podstawowe ubezpieczenie pokrywające rzeczywistą szkodę w granicach zależnych od kraju docelowego — od 50 € do 530 €; nadawcy mogą dokupić SecurPack. Strony POST nie określają, kto składa reklamację ani w jakim terminie, więc zacznij od sklepu, który nadał paczkę i zawarł umowę. Reklamację do POST złożysz przez [formularz kontaktowy](https://www.post.lu/particuliers/infos-aide/contactez-nous#/form). W sporze dotyczącym własnej umowy z POST, jeśli pisemna reklamacja pozostanie bez odpowiedzi w rozsądnym czasie lub otrzymasz odpowiedź nie do przyjęcia, luksemburski regulator ILR oferuje bezpłatną mediację.
+**Zaginiona lub uszkodzona:** paczki POST mają podstawowe ubezpieczenie pokrywające rzeczywistą szkodę w granicach zależnych od kraju docelowego — od 50 € do 530 €; nadawcy mogą dokupić SecurPack. Strony POST nie określają, kto składa reklamację ani w jakim terminie, więc zacznij od sklepu, który nadał paczkę i zawarł umowę. Reklamację do POST złożysz przez [formularz kontaktowy](https://www.post.lu/en/particuliers/infos-aide/contactez-nous#/form). W sporze dotyczącym własnej umowy z POST, jeśli pisemna reklamacja pozostanie bez odpowiedzi w rozsądnym czasie lub otrzymasz odpowiedź nie do przyjęcia, luksemburski regulator ILR oferuje bezpłatną mediację.
 
 ## Numer kontaktowy POST Luxembourg
 

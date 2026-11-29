@@ -3,7 +3,7 @@ title: Rastreio Geniki Taxydromiki: estados, entregas e contacto
 description: Segue uma encomenda Geniki Taxydromiki na Grécia ou em Chipre: o voucher de 10 dígitos, significado dos estados, entregas falhadas, reclamações e contactos.
 slug: rastreio-geniki-taxydromiki
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
 A Geniki Taxydromiki (Γενική Ταχυδρομική, por vezes chamada General Post) é uma transportadora expresso grega com rede própria na Grécia, Chipre, Bulgária e Roménia. Podes seguir uma encomenda com o número de voucher de 10 dígitos na [página Track de taxydromiki.com](https://taxydromiki.com/en/track/) ou colando-o na caixa acima. O código vem de quem contratou o envio, normalmente a loja online.
@@ -62,7 +62,7 @@ Na página grega, `Out for Delivery` aparece como «Χρέωση σε κούρι
 
 **Perdida ou muito atrasada.** Em caso de perda, dano ou não entrega, a Geniki encaminha para a agência responsável. Segundo a Carta, um atraso superior a 15 dias úteis faz considerar o envio perdido. A indemnização cabe a quem celebrou o contrato e pagou o envio (normalmente o remetente, salvo renúncia escrita), pelo que numa compra online deves contactar primeiro a loja. A Carta e as condições permitem reclamações escritas até seis meses após a aceitação, mas as FAQ referem 20 dias desde a recolha: não adies.
 
-**Reclamações.** O [formulário de reclamações online](https://taxydromiki.com/en/ypovoli-paraponon/) (em grego) pede nome, e-mail, telefone, assunto (perda, dano, atraso, problemas de entrega, qualidade do serviço, cobranças), número SYDETA e mensagem. Cada reclamação online recebe um número de protocolo por e-mail e uma resposta escrita no prazo de 15 dias úteis.
+**Reclamações.** O [formulário de reclamações online](https://taxydromiki.com/ypovoli-paraponon/) (em grego) pede nome, e-mail, telefone, assunto (perda, dano, atraso, problemas de entrega, qualidade do serviço, cobranças), número SYDETA e mensagem. Cada reclamação online recebe um número de protocolo por e-mail e uma resposta escrita no prazo de 15 dias úteis.
 
 ## Apoio ao cliente e contactos Geniki Taxydromiki
 
@@ -70,7 +70,7 @@ Contactos publicados na [página Contact Us de taxydromiki.com](https://taxydrom
 
 - **Centro de atendimento (Grécia):** +30 210 4851100, segunda a sexta 08:00–20:00, sábado 09:00–14:00 (hora grega).
 - **Formulário e e-mail:** através da página Contact Us («Having an issue with your shipment?») ou endereço oficial em `@taxydromiki.gr` (`info@taxydromiki.gr`).
-- **Reclamações:** através do [formulário de reclamações](https://taxydromiki.com/en/ypovoli-paraponon/).
+- **Reclamações:** através do [formulário de reclamações](https://taxydromiki.com/ypovoli-paraponon/).
 - **Sede (Grécia):** 81 Str. Makrigianni, Ag. I. Rentis, Ática, 18233; segunda a sexta 09:00–20:00, sábado 09:00–14:00 (hora grega).
 - **Chipre:** 72 Digeni Akrita Av., 1061 Nicósia, tel. +357 22002146 ou 77770727 (sem horário publicado).
 - **Bulgária e Roménia:** Malkia Drum, 2800 Sandanski (+359 74990807 / 74990868); Ana Ipatescu 44, 077120 Jilava, Ilfov (+40314337800).
@@ -109,10 +109,10 @@ A Geniki refere que toda a comunicação eletrónica oficial parte exclusivament
 - [Geniki Taxydromiki: Consumer Obligations Charter](https://taxydromiki.com/en/consumer-obligations-charter/) – número SYDETA, licença EETT 99-149, 264 pontos de serviço, entrega, agregado familiar, tentativas, alteração de morada, PIN sem assinatura, cacifo 48 horas, reservas (1 ou 2 dias úteis), guarda 6 meses, prazos indicativos, perda após 15 dias úteis, reclamações (6 meses, resposta em 15 dias úteis)
 - [Geniki Taxydromiki: General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – segunda tentativa, 6 meses para reclamar, 2 dias úteis para reservas
 - [Geniki Taxydromiki: Ερωτήσεις και Απαντήσεις (FAQ)](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – prazos Grécia/Chipre/Bulgária, contacto de agência, prazo de 20 dias para indemnização
-- [Geniki Taxydromiki: Υπηρεσίες Κύπρου (Serviços em Chipre)](https://taxydromiki.com/en/ypiresies-kyprou/) – D2SP em Chipre, prazos Grécia–Chipre (1–2 dias úteis), entrega sábado até às 14:00
-- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/en/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker e parceiros internacionais
+- [Geniki Taxydromiki: Υπηρεσίες Κύπρου (Serviços em Chipre)](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP em Chipre, prazos Grécia–Chipre (1–2 dias úteis), entrega sábado até às 14:00
+- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker e parceiros internacionais
 - [Geniki Taxydromiki: Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – centro de atendimento, horários, formulário, sede e escritórios em Chipre, Bulgária e Roménia
-- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/en/ypovoli-paraponon/) – campos do formulário de reclamações
+- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/ypovoli-paraponon/) – campos do formulário de reclamações
 - [Geniki Taxydromiki: Attempted Fraud](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – SMS, e-mails e mensagens Viber falsas, endereços oficiais @taxydromiki.gr
 - [Geniki Taxydromiki: Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – localizador de lojas
 - [Geniki Taxydromiki: Automated Lockers Network](https://taxydromiki.com/en/lockers/) – localizador de cacifos na Grécia e Chipre

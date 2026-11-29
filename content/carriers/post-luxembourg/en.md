@@ -3,7 +3,7 @@ title: POST Luxembourg tracking: numbers, statuses and contacts
 description: Track a POST Luxembourg parcel or registered letter: LU tracking numbers, English status meanings, PackUp 24/24 lockers, customs fees, claims and 8002 8004.
 slug: post-luxembourg-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 POST Luxembourg is Luxembourg's national post, which also runs a telecom network and a bank. Track a registered item (`RR…LU`), parcel (`CP…LU`), FollowMe item (`LX…LU`) or incoming foreign postal parcel on its [Track and Trace page](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (`trackandtrace.lu`), in the POST Parcel & Mail app, or by pasting the number in the box above. The number comes from the sender's dispatch slip.
@@ -76,7 +76,7 @@ The free POST Parcel & Mail app also lets you choose where a parcel goes while y
 
 These amounts can change, so check POST's page. More in [parcels held at customs](guide:customs).
 
-**Lost or damaged:** POST parcels include basic insurance, paid for the actual damage within limits that depend on the destination country, from €50 to €530; senders can add SecurPack. POST's pages don't say who files the claim or by when, so start with the shop: it sent the parcel and holds the contract. To complain to POST, use its [contact form](https://www.post.lu/particuliers/infos-aide/contactez-nous#/form). In a dispute over your own contract with POST, if a written complaint gets no answer in reasonable time, or one you don't accept, Luxembourg's regulator, the ILR, offers free mediation.
+**Lost or damaged:** POST parcels include basic insurance, paid for the actual damage within limits that depend on the destination country, from €50 to €530; senders can add SecurPack. POST's pages don't say who files the claim or by when, so start with the shop: it sent the parcel and holds the contract. To complain to POST, use its [contact form](https://www.post.lu/en/particuliers/infos-aide/contactez-nous#/form). In a dispute over your own contract with POST, if a written complaint gets no answer in reasonable time, or one you don't accept, Luxembourg's regulator, the ILR, offers free mediation.
 
 ## POST Luxembourg contact number
 

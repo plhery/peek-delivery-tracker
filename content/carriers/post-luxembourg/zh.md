@@ -3,7 +3,7 @@ title: 卢森堡邮政（POST Luxembourg）查询：LU 单号与状态
 description: 查询卢森堡邮政 POST Luxembourg 包裹与挂号信：13 位 LU 单号格式、万国邮联状态含义、PackUp 自提、海关税费及客服电话。
 slug: post-luxembourg-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 POST Luxembourg 是卢森堡国家邮政机构，同时运营电信网络和银行业务。你可以在其 [Track and Trace 查询页面](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace)（trackandtrace.lu 也会跳转至该页）、POST Parcel & Mail 手机应用，或将单号粘贴到上方输入框中追踪包裹或挂号邮件。单号由寄件人提供，印在寄件凭单（dispatch slip）上。
@@ -76,7 +76,7 @@ PackUp 是 POST 在卢森堡提供的免费收件服务，可在 MyPost（mypost
 
 上述金额可能调整，请以 POST 的页面为准。更多见[包裹卡在海关怎么办](guide:customs)（英文）。
 
-**丢失或破损：** POST 包裹含基础保险，按实际损失在目的地对应限额内赔付（50 欧元至 530 欧元不等）；寄件人也可加购 SecurPack。POST 的页面未注明由谁在何时前索赔，因此请先联系寄出包裹并持有合同的商家。向 POST 投诉可使用其[联系表单](https://www.post.lu/particuliers/infos-aide/contactez-nous#/form)。如果你与 POST 之间直接存在合同争议，提交书面投诉后在合理期限内未获答复或对答复不满意，卢森堡监管机构 ILR 提供免费调解服务。
+**丢失或破损：** POST 包裹含基础保险，按实际损失在目的地对应限额内赔付（50 欧元至 530 欧元不等）；寄件人也可加购 SecurPack。POST 的页面未注明由谁在何时前索赔，因此请先联系寄出包裹并持有合同的商家。向 POST 投诉可使用其[联系表单](https://www.post.lu/en/particuliers/infos-aide/contactez-nous#/form)。如果你与 POST 之间直接存在合同争议，提交书面投诉后在合理期限内未获答复或对答复不满意，卢森堡监管机构 ILR 提供免费调解服务。
 
 ## 卢森堡邮政客服电话与联系方式
 

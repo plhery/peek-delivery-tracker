@@ -3,7 +3,7 @@ title: Seguimento POST Luxembourg: números, estados e contacto
 description: Segue uma encomenda ou correio registado POST Luxembourg: formato LU, estados, PackUp, avisos, alfândega e contactos.
 slug: seguimento-post-luxembourg
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 A POST Luxembourg é o serviço postal nacional do Luxemburgo, que também gere uma rede de telecomunicações e um banco. Segue uma encomenda ou envio registado na sua [página Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) (trackandtrace.lu leva lá também), na app POST Parcel & Mail ou colando o número na caixa acima. O número vem de quem enviou o objeto e está impresso no talão de expedição.
@@ -75,7 +75,7 @@ A app gratuita POST Parcel & Mail permite também escolher para onde vai a encom
 
 Estes montantes podem mudar, por isso confirma na página da POST. Mais em [encomendas retidas na alfândega](guide:customs).
 
-**Perdida ou danificada:** as encomendas da POST incluem seguro básico que cobre o prejuízo real até limites que variam conforme o país de destino, entre 50 € e 530 €; os remetentes podem acrescentar SecurPack. As páginas da POST não especificam quem reclama nem até quando, por isso começa pela loja: foi ela quem enviou e detém o contrato. Para reclamar junto da POST, usa o [formulário de contacto](https://www.post.lu/particuliers/infos-aide/contactez-nous#/form). Num litígio sobre o teu próprio contrato com a POST, se uma reclamação escrita ficar sem resposta em tempo razoável ou obtiver resposta que não aceites, o regulador luxemburguês ILR oferece mediação gratuita.
+**Perdida ou danificada:** as encomendas da POST incluem seguro básico que cobre o prejuízo real até limites que variam conforme o país de destino, entre 50 € e 530 €; os remetentes podem acrescentar SecurPack. As páginas da POST não especificam quem reclama nem até quando, por isso começa pela loja: foi ela quem enviou e detém o contrato. Para reclamar junto da POST, usa o [formulário de contacto](https://www.post.lu/en/particuliers/infos-aide/contactez-nous#/form). Num litígio sobre o teu próprio contrato com a POST, se uma reclamação escrita ficar sem resposta em tempo razoável ou obtiver resposta que não aceites, o regulador luxemburguês ILR oferece mediação gratuita.
 
 ## Número de contacto POST Luxembourg
 

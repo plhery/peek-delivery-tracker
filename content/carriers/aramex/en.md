@@ -36,9 +36,9 @@ Aramex's tracking portal publishes detailed English activity sentences with city
 | `Shipment collected from the shipper` / `The shipment has been received at our Aramex origin office and will continue its journey to the destination country` | Physical parcel collected or scanned in at the origin Aramex office. | "Received by carrier" |
 | `The shipment has left the Aramex origin office…`, `The shipment has reached Aramex transit office…`, `The shipment has arrived at the Aramex office at the destination…`, `Label added to shipment, shipment now waiting to be handed to the last mile courier.` | Moving through origin, transit and destination Aramex hubs, or waiting for handover to a last-mile courier. | "In transit" |
 | `The shipment is currently going through customs inspection` | Undergoing customs inspection at export or import. | "At customs" |
-| `Out for Delivery` (and destination delivery-round scans) | Out with the Aramex courier for final delivery. | "Out for delivery" |
+| `An Aramex Delivery Champion has the shipment and is expected to reach the customer's doorstep shortly` | Out with the Aramex courier for final delivery. | "Out for delivery" |
 | `We've attempted to deliver the shipment` | Courier attempted delivery without completing it. | "Delivery attempted" |
-| `Delivered` | Delivered at the destination address or collected from a Pickup Point. | "Delivered" |
+| `The shipment has been delivered` | Delivered at the destination. | "Delivered" |
 | `Updated delivery address required from customer` / `Shipment Confiscated by Customs Authorities` / `An issue was encountered which prevented the processing of this shipment…` | Needs updated address details, held or confiscated by customs, or stopped by a processing exception. | "Needs attention" |
 
 Non-movement notes — such as `One of our Aramex delivery champion has contacted the customer and they have responded`, `Customer ID received`, `Shipment charges paid`, `The value of the shipment has been successfully confirmed`, customer delivery-instruction notes and geopolitical flight-delay advisories — appear in your timeline without changing your parcel's current stage. Updates such as `The delivery address has been updated` or `The delivery has to be rescheduled for the following business day` move an earlier exception back to "In transit".
@@ -50,7 +50,6 @@ Non-movement notes — such as `One of our Aramex delivery champion has contacte
 According to [About Aramex](https://www.aramex.com/us/en/about-aramex), [Aramex Pickup Points](https://www.aramex.com/us/en/services-solutions/aramex-pickup-points) and [Aramex Fraud Prevention](https://www.aramex.com/us/en/fraud-prevention):
 
 - **Aramex Pickup Points and 7-day hold:** You can collect or drop off shipments at Aramex outlets, parcel lockers or partner Pickup Points (such as cafés, retail stores and pharmacies). Once your shipment arrives at the Pickup Point, Aramex sends an SMS with location details, and you have **7 days** to pick it up at a convenient time.
-- **Aramex mobile app:** The Aramex app lets recipients track orders in real time, schedule deliveries and make contactless payments.
 - **Global network vs Australia/New Zealand:** Aramex operates globally from the UAE across 600+ cities in 70 countries (including Shop & Ship and MyUS parcel forwarding). Domestic parcels handled by Aramex's former Fastway operations in Australia and New Zealand use separate portals and tracking formats — see [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz).
 - **Scam and phishing protection:** Aramex warns that it **never** asks for personal or payment details via email or traditional mail, and never asks for your mobile app activation key over phone or email. Verify any unexpected tracking number directly on `www.aramex.com` and report suspicious messages through **CareHub** (`Report Fraud/Scam`).
 
@@ -71,9 +70,9 @@ Aramex routes customer enquiries by country through its online [Help Center](htt
 
 ## Tracking Aramex with Peek
 
-Peek fetches Aramex's tracking page directly and reads the current status, full scan history (up to 100 events) with city and country locations, service type (`Shipment Type`), weight in kilograms (for single-item shipments, converting `LB` to `KG`) and destination country. Peek discards recipient details and shows no expected delivery date because Aramex's tracking page provides none; Aramex also provides no separate partner tracking number in its reply. Tap "Open the Aramex website" to view your waybill directly on `aramex.com`.
+Peek fetches Aramex's tracking page directly and shows the current status, full scan history (up to 100 events) with city and country locations, the weight of a single-item shipment and destination country. Peek discards recipient details and shows no expected delivery date because Aramex's tracking page provides none; Aramex also provides no separate partner tracking number in its reply. Tap "Open the Aramex website" to view your waybill directly on `aramex.com`.
 
-While Aramex doesn't list scans for your number yet, Peek shows "Waiting for Aramex" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Aramex." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Aramex."
+While Aramex doesn't list scans for your number yet, Peek shows "Waiting for Aramex" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Aramex." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Aramex." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Aramex yet."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't update your address, schedule delivery or contact Aramex for you.
 
@@ -89,7 +88,7 @@ According to Aramex's Pickup Points page, once you receive the SMS confirming de
 
 ### What is the difference between Aramex, Aramex Australia and Aramex New Zealand?
 
-Global **Aramex** (headquartered in the UAE) serves 70 countries across the Middle East, Europe, Asia and the Americas using 11-digit waybills on `aramex.com`. Domestic courier shipments in Australia and New Zealand run on Aramex's former Fastway networks with different tracking formats — see [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz).
+Global **Aramex** (headquartered in the UAE) operates in 600+ cities across 70 countries and uses 11-digit waybills on `aramex.com`. Domestic courier shipments in Australia and New Zealand run on Aramex's former Fastway networks with different tracking formats — see [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz).
 
 ### Is an Aramex email asking for payment or my app activation key real?
 

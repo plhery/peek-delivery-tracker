@@ -6,7 +6,7 @@ published: 2026-11-29
 updated: 2026-11-29
 ---
 
-Track a **MailAmericas** cross-border parcel by pasting its tracking number or a `mailamericas.com/tracking` link in the box above. MailAmericas ships international e-commerce orders from origins in China, Europe and the United States to more than 80 destinations across Latin America, Africa and the Middle East, combining line-haul flights, integrated customs clearance and local last-mile delivery. You can look up a parcel on [mailamericas.com/en/tracking](https://mailamericas.com/en/tracking), or track it in Peek to keep every scan code, customs update and delivery estimate on one card.
+Track a **MailAmericas** cross-border parcel by pasting its tracking number or a `mailamericas.com/tracking` link in the box above. MailAmericas ships international e-commerce orders from origins in China, Europe and the United States to more than 80 destinations across Latin America, Africa and the Middle East, combining line-haul flights, integrated customs clearance and local last-mile delivery. You can look up a parcel on [mailamericas.com/en/tracking](https://mailamericas.com/en/tracking), or track it in Peek to keep every scan, customs update and delivery estimate on one card.
 
 ## MailAmericas tracking number: what it looks like
 
@@ -16,7 +16,7 @@ MailAmericas issues several tracking number layouts depending on the origin, des
 - ML | MailAmericas cross-border prefix
 - AR | Two-letter destination or route code
 - 482917360 | Nine-digit parcel serial
-- EX | Express suffix (`EX` or registered `R`)
+- EX | Suffix (`EX` or `R`)
 :::
 
 | Number or link | What it is | How Peek recognises it |
@@ -47,10 +47,10 @@ MailAmericas tags each scan with a leg-and-number code (such as `WH-1`, `AD-2` o
 | `LM-4` | Held at the local delivery office waiting for collection. | "Ready for pickup" |
 | `LM-3`, `LM-7`, `LM-9` | Delivery attempted without success — recipient absent or address problem. | "Delivery attempted" |
 | `PF-1` | Delivered to the recipient or delivery point. | "Delivered" |
-| `LM-5`, `PF-2`, `RT-1` | Returned after failed deliveries or received back at the return warehouse. | "Returned to sender" |
-| `RT-3`, `Claim`, `Cancelled`, origin retention or customs intervention | Marked for disposal instead of return, opened as a lost/damaged claim, cancelled, retained at origin or flagged for customs intervention. | "Needs attention" |
+| `LM-5`, `PF-2`, `RT-1`, `RT-3` | Returned after failed deliveries, received back at the return warehouse or marked there for disposal instead of a return (`RT-3`, which MailAmericas still sums up as returned). | "Returned to sender" |
+| `Claim`, `Cancelled`, origin retention or customs intervention | Opened as a lost/damaged claim, cancelled, retained at origin or flagged for customs intervention. | "Needs attention" |
 
-Notice codes that record background checks — tax ID checks (`SM-1`, `SM-2`, `SM-4`, `SM-9`), prepaid import duty recorded (`AD-4`), informational notices (`AV-1`) and delivery moved to a later round (`LM-11`) — appear in the timeline without changing your parcel's current stage.
+Notice codes that record background checks — tax ID and buyer-details checks (`SM-1`, `SM-2`, `SM-4`, `SM-9`), prepaid import duty recorded (`AD-4`), informational notices (`AV-1`) and delivery moved to a later round (`LM-11`) — appear in the timeline without changing your parcel's current stage.
 
 **Scan clocks.** MailAmericas returns wall-clock dates and times without timezone offsets. Peek converts destination scans to your local time when the destination country and region have an unambiguous clock (Argentina, Colombia, Peru, and mapped states or regions in Mexico and Chile), and converts origin-warehouse scans when the origin country is distinct from the destination. Scans whose zone can't be placed stay on their local wall clock.
 
@@ -81,9 +81,9 @@ MailAmericas handles recipient support in English, Spanish and Portuguese throug
 
 ## Tracking MailAmericas with Peek
 
-Peek reads MailAmericas's tracking feed directly (falling back to a browser check when MailAmericas's firewall holds plain requests) and shows the current stage, full scan history with MailAmericas's event codes and locations, service name, destination country, estimated delivery date when MailAmericas supplies one (ignoring placeholder 1970 dates) and delivery timestamp. Peek omits origin country, sender name, recipient ID, delivery partner label, proof-of-delivery photos and payment details, and strips phone numbers from scan text. Tap "Open the MailAmericas website" to check payment links or open a case directly on `mailamericas.com`.
+Peek reads MailAmericas's tracking feed directly (falling back to a browser check when MailAmericas's firewall holds plain requests) and shows the current stage, full scan history with locations, destination country, estimated delivery date when MailAmericas supplies one (ignoring placeholder 1970 dates) and delivery timestamp. Peek omits origin country, sender name, recipient ID, delivery partner label, proof-of-delivery photos and payment details, and strips phone numbers from scan text. Tap "Open the MailAmericas website" to check payment links or open a case directly on `mailamericas.com`.
 
-While MailAmericas doesn't list scans for your number yet, Peek shows "Waiting for MailAmericas" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking MailAmericas." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking MailAmericas."
+While MailAmericas doesn't list scans for your number yet, Peek shows "Waiting for MailAmericas" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking MailAmericas." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking MailAmericas." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to MailAmericas yet."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't pay customs fees, change your delivery address or contact MailAmericas for you.
 
@@ -110,7 +110,7 @@ MailAmericas says changing the delivery address is possible in some cases. Searc
 Enter your tracking number on the [MailAmericas Help Center](https://mailamericas.com/en/help-center) page first to unlock the support option for that parcel. MailAmericas provides support in English, Spanish and Portuguese with a published response time of up to 72 hours.
 
 :::sources
-- [MailAmericas: Home (EN)](https://mailamericas.com/en) – 20+ years cross-border e-commerce experience, 80+ destinations (30 Americas, 44 Africa, 14 Middle East and Asia), origins in China, Europe and the United States, Spanish/Portuguese/English support, undeliverable parcel options
+- [MailAmericas: Home (EN)](https://mailamericas.com/en) – twenty years of cross-border e-commerce experience, 80+ destinations (30 Americas, 44 Africa, 14 Middle East and Asia), origins in China, Europe and the United States, Spanish/Portuguese/English support, undeliverable parcel options
 - [MailAmericas: Help Center (EN)](https://mailamericas.com/en/help-center) – 7–21 business days general transit time, customs hold and pending tax payment links, address change verification, missed delivery re-attempt or collection point notice, up to 72-hour Customer Experience response time
 - [MailAmericas: Tracking (EN)](https://mailamericas.com/en/tracking) – official real-time parcel tracking portal
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `ML`, `MMXQP`, `DOMC` and S10 `MH` detection and HTTP recognition rules, `mailamericas.com/tracking` link rules, direct and browser tracking steps, `OC`/`WH`/`HB`/`TD`/`AR`/`AD`/`WI`/`RC`/`LM`/`PF`/`RT` code map, non-movement notices (`SM-*`, `AD-4`, `AV-1`, `LM-11`), destination/origin clock conversion, phone stripping and discarded fields

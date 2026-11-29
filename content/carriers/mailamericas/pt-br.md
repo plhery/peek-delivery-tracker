@@ -6,7 +6,7 @@ published: 2026-11-29
 updated: 2026-11-29
 ---
 
-Faça o rastreio da sua encomenda internacional da **MailAmericas** colando o código de rastreamento ou um link de `mailamericas.com/tracking` no campo acima. A MailAmericas transporta compras internacionais de origens na China, Europa e Estados Unidos para mais de 80 destinos na América Latina, África e Oriente Médio, combinando transporte aéreo, desembaraço aduaneiro integrado e entrega local. Você pode consultar seu pedido em [mailamericas.com/en/tracking](https://mailamericas.com/en/tracking) ou acompanhar pelo Peek para reunir cada código de status, aviso alfandegário e previsão de entrega em um único cartão.
+Faça o rastreio da sua encomenda internacional da **MailAmericas** colando o código de rastreamento ou um link de `mailamericas.com/tracking` no campo acima. A MailAmericas transporta compras internacionais de origens na China, Europa e Estados Unidos para mais de 80 destinos na América Latina, África e Oriente Médio, combinando transporte aéreo, desembaraço aduaneiro integrado e entrega local. Você pode consultar seu pedido em [mailamericas.com/en/tracking](https://mailamericas.com/en/tracking) ou acompanhar pelo Peek para reunir cada movimentação, aviso alfandegário e previsão de entrega em um único cartão.
 
 ## Código de rastreio MailAmericas: formato e exemplos
 
@@ -16,7 +16,7 @@ A MailAmericas emite vários formatos de código conforme a origem, o país de d
 - ML | Prefixo internacional da MailAmericas
 - BR | Código de duas letras do destino ou rota
 - 482917360 | Sequência de nove dígitos da encomenda
-- R | Sufixo do serviço (`R` registrado ou `EX` expresso)
+- R | Sufixo (`R` ou `EX`)
 :::
 
 | Código ou link | O que é | Como o Peek reconhece |
@@ -47,10 +47,10 @@ A MailAmericas marca cada movimentação com um código de etapa e número (como
 | `LM-4` | Disponível na unidade local aguardando retirada. | "Pronta para retirada" |
 | `LM-3`, `LM-7`, `LM-9` | Tentativa de entrega sem sucesso — destinatário ausente ou problema no endereço. | "Tentativa de entrega" |
 | `PF-1` | Entregue ao destinatário ou no ponto de entrega. | "Entregue" |
-| `LM-5`, `PF-2`, `RT-1` | Devolvida após tentativas sem sucesso ou recebida de volta no armazém de devolução. | "Devolvida ao remetente" |
-| `RT-3`, `Claim`, `Cancelled`, retenção na origem ou intervenção aduaneira | Marcada para descarte em vez de devolução, sinistro aberto por perda ou dano, cancelada, retida na origem ou em intervenção aduaneira. | "Precisa de atenção" |
+| `LM-5`, `PF-2`, `RT-1`, `RT-3` | Devolvida após tentativas sem sucesso, recebida de volta no armazém de devolução ou marcada ali para descarte em vez de devolução (`RT-3`, que a MailAmericas continua resumindo como devolvida). | "Devolvida ao remetente" |
+| `Claim`, `Cancelled`, retenção na origem ou intervenção aduaneira | Sinistro aberto por perda ou dano, cancelada, retida na origem ou em intervenção aduaneira. | "Precisa de atenção" |
 
-Códigos administrativos e informativos — verificações de CPF/documento fiscal (`SM-1`, `SM-2`, `SM-4`, `SM-9`), registro de imposto pré-pago (`AD-4`), avisos (`AV-1`) e entrega movida para outra rota (`LM-11`) — aparecem no histórico sem alterar a etapa atual da encomenda.
+Códigos administrativos e informativos — verificações do CPF/documento fiscal e dos dados do comprador (`SM-1`, `SM-2`, `SM-4`, `SM-9`), registro de imposto pré-pago (`AD-4`), avisos (`AV-1`) e entrega movida para outra rota (`LM-11`) — aparecem no histórico sem alterar a etapa atual da encomenda.
 
 **Horários das movimentações.** A MailAmericas envia datas e horas sem fuso horário. O Peek converte para o horário do seu aparelho as movimentações de destino em países e regiões com fuso inequívoco (Argentina, Colômbia, Peru e estados ou regiões mapeadas do México e do Chile) e as do armazém de origem quando o país de origem difere do destino. As demais movimentações, incluindo Brasil, permanecem no horário local informado.
 
@@ -81,9 +81,9 @@ A MailAmericas oferece atendimento aos destinatários em português, espanhol e 
 
 ## Acompanhar a MailAmericas pelo Peek
 
-O Peek consulta o rastreamento da MailAmericas diretamente (recorrendo a uma verificação de navegador quando o firewall da MailAmericas retém consultas simples) e mostra a etapa atual, o histórico completo com códigos e locais da MailAmericas, o nome do serviço, o país de destino, a previsão de entrega quando a MailAmericas informa uma (descartando datas fictícias de 1970) e o horário de entrega. O Peek omite país de origem, nome do remetente, documento do destinatário, nome do parceiro local, fotos de comprovante e dados de pagamento, além de remover telefones do texto das movimentações. Toque em "Abrir o site de MailAmericas" para acessar links de pagamento ou abrir suporte em `mailamericas.com`.
+O Peek consulta o rastreamento da MailAmericas diretamente (recorrendo a uma verificação de navegador quando o firewall da MailAmericas retém consultas simples) e mostra a etapa atual, o histórico completo com os locais, o país de destino, a previsão de entrega quando a MailAmericas informa uma (descartando datas fictícias de 1970) e o horário de entrega. O Peek omite país de origem, nome do remetente, documento do destinatário, nome do parceiro local, fotos de comprovante e dados de pagamento, além de remover telefones do texto das movimentações. Toque em "Abrir o site de MailAmericas" para acessar links de pagamento ou abrir suporte em `mailamericas.com`.
 
-Enquanto a MailAmericas ainda não exibe registros para o código, o Peek mostra "Aguardando MailAmericas" e continua verificando; após dois dias sem resultado, exibe "Confira o código de rastreamento". O Peek verifica até a cada 10 minutos enquanto você mantém o pacote aberto ou no dia da entrega com notificações ligadas, e de hora em hora nos demais momentos (a cada 3 horas sem conta, sem abrir há uma hora e sem alertas; a cada 6 horas após 7 dias sem atualização em "Etiqueta criada"). Se uma encomenda em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito" ficar quatro dias sem nova leitura, o Peek destaca a data da última movimentação — como "Sem atualizações desde seg., 12 de out." — e mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando MailAmericas." Após mais de três semanas sem atualização, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando MailAmericas."
+Enquanto a MailAmericas ainda não exibe registros para o código, o Peek mostra "Aguardando MailAmericas" e continua verificando; após dois dias sem resultado, exibe "Confira o código de rastreamento". O Peek verifica até a cada 10 minutos enquanto você mantém o pacote aberto ou no dia da entrega com notificações ligadas, e de hora em hora nos demais momentos (a cada 3 horas sem conta, sem abrir há uma hora e sem alertas; a cada 6 horas após 7 dias sem atualização em "Etiqueta criada"). Se uma encomenda em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito" ficar quatro dias sem nova leitura, o Peek destaca a data da última movimentação — como "Sem atualizações desde seg., 12 de out." — e mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando MailAmericas." Após mais de três semanas sem atualização, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando MailAmericas." Uma remessa que ainda está em "Etiqueta criada" não recebe nenhuma das duas notas: o Peek diz "O remetente ainda não entregou a encomenda a MailAmericas."
 
 Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek apenas acompanha o rastreamento e não pode pagar taxas alfandegárias, alterar seu endereço de entrega nem falar com a MailAmericas por você.
 
@@ -110,7 +110,7 @@ A MailAmericas informa que em alguns casos é possível alterar o endereço de e
 Primeiro consulte o seu código na [Central de ajuda da MailAmericas](https://mailamericas.com/pt/help-center) para liberar o canal de atendimento desse envio. A MailAmericas atende em português, espanhol e inglês com prazo de resposta divulgado de até 72 horas.
 
 :::sources
-- [MailAmericas: Página inicial (EN)](https://mailamericas.com/en) – mais de 20 anos em logística internacional, mais de 80 destinos (30 nas Américas, 44 na África, 14 no Oriente Médio e Ásia), origens na China, Europa e Estados Unidos, suporte em português, espanhol e inglês e opções para pacotes não entregues
+- [MailAmericas: Página inicial (EN)](https://mailamericas.com/en) – vinte anos em logística internacional, mais de 80 destinos (30 nas Américas, 44 na África, 14 no Oriente Médio e Ásia), origens na China, Europa e Estados Unidos, suporte em português, espanhol e inglês e opções para pacotes não entregues
 - [MailAmericas: Central de ajuda (PT)](https://mailamericas.com/pt/help-center) – portal oficial de ajuda em português com prazo geral de 7 a 21 dias úteis, retenção na alfândega e pagamento de impostos, alteração de endereço, nova tentativa ou retirada e resposta em até 72 horas
 - [MailAmericas: Rastreamento (EN)](https://mailamericas.com/en/tracking) – portal oficial de rastreamento em tempo real
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – regras de detecção e reconhecimento HTTP `ML`, `MMXQP`, `DOMC` e S10 `MH`, regras de link `mailamericas.com/tracking`, consulta direta e por navegador, mapa de códigos `OC`/`WH`/`HB`/`TD`/`AR`/`AD`/`WI`/`RC`/`LM`/`PF`/`RT`, avisos sem mudança de etapa (`SM-*`, `AD-4`, `AV-1`, `LM-11`), conversão horária, remoção de telefones e campos descartados

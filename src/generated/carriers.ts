@@ -25158,6 +25158,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-sporing",
+      "title": "Shouwu sporing: SWECN…YQ-numre, statuser og levering",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-tracking",
@@ -25738,6 +25746,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-sledovani-zasilek",
+      "title": "Shouwu sledování: čísla SWECN…YQ, stavy a doručení",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-logistics-sledovani-zasilek",
@@ -26002,6 +26018,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie zásielky GZYL z Číny: číslo YL…YQ a stavy",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-sledovanie-zasielok",
+      "title": "Shouwu sledovanie: čísla SWECN…YQ, stavy a doručenie",
+      "name": "Shouwu International",
+      "color": "#be2c33"
     },
     {
       "id": "geodis-pl",
@@ -26946,6 +26970,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-prosledyavane-na-pratka",
+      "title": "Shouwu проследяване: SWECN…YQ номера, статуси и доставка",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-prosledyavane-na-pratka",
@@ -27282,6 +27314,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Εντοπισμός δέματος GZYL: αριθμός YL…YQ και καταστάσεις",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-entopismos-dematos",
+      "title": "Shouwu εντοπισμός: αριθμοί SWECN…YQ, καταστάσεις, παράδοση",
+      "name": "Shouwu International",
+      "color": "#be2c33"
     },
     {
       "id": "huahan",
@@ -27808,6 +27848,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-sledenje-posiljki",
+      "title": "Shouwu sledenje: številke SWECN…YQ, statusi in dostava",
+      "name": "Shouwu International",
+      "color": "#be2c33"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sledenje-posiljki",
@@ -28072,6 +28120,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL siuntos sekimas: YL…YQ numeris, būsenos ir pagalba",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "shouwu",
+      "catalog": "shouwu",
+      "slug": "shouwu-siuntos-sekimas",
+      "title": "Shouwu sekimas: SWECN…YQ numeriai, būsenos ir pristatymas",
+      "name": "Shouwu International",
+      "color": "#be2c33"
     },
     {
       "id": "huahan",

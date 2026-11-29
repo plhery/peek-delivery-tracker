@@ -23580,6 +23580,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-sporing",
+      "title": "Huaya Express sporing: HYYT-numre og hvor de stopper",
+      "name": "Huaya Express",
+      "color": "#e60013"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-sporing",
@@ -23684,6 +23692,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT-seuranta: JRT…MM-numerot, lentoskannaukset ja DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "gzyl",
+      "catalog": "gzyl",
+      "slug": "gzyl-paketin-seuranta",
+      "title": "GZYL seuranta: YL…YQ-numerot, tapahtumat ja yhteys",
+      "name": "GZYL",
+      "color": "#4e79e1"
     },
     {
       "id": "shouwu",
@@ -23814,6 +23830,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledování Xinghe Freight: číslo GZXH…YQ, stavy a kontakt",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-sledovani-zasilky",
+      "title": "SXW Express sledování: čísla SXW, stavy a kdo doručuje",
+      "name": "SXW Express",
+      "color": "#003876"
     },
     {
       "id": "wedo",
@@ -24312,6 +24336,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "bg": [
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-prosledyavane-na-pratka",
+      "title": "Evri проследяване: статуси, ParcelShop и пропуснати доставки",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "4px",
       "catalog": "four-px",
       "slug": "4px-tracking",
@@ -24528,6 +24560,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση Meiteshun (MTSCN): κωδικός AMTS & στάδια",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-entopismos-dematos",
+      "title": "Huaya Express εντοπισμός: αριθμοί HYYT και πού σταματούν",
+      "name": "Huaya Express",
+      "color": "#e60013"
     },
     {
       "id": "jrt",
@@ -25198,6 +25238,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-vidstezhennia",
+      "title": "Відстеження TopYou: номери TYZR, статуси і доставка",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-vidstezhennia",
@@ -25270,6 +25318,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri praćenje paketa: statusi, ParcelShop i dostava",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "hrvatska-posta",
+      "catalog": "hrvatska-posta",
+      "slug": "hrvatska-posta-pracenje-posiljke",
+      "title": "Hrvatska pošta praćenje: statusi, paketomat i kontakt",
+      "name": "Hrvatska pošta",
+      "color": "#ffd100"
     },
     {
       "id": "posta-srbije",

@@ -88,7 +88,7 @@ Gli orari di APC non hanno fuso orario: Peek li legge sull’ora britannica e mo
 
 Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e dalle 6:00 (ora britannica) del giorno in cui il pacco va in consegna fino a ogni 2 minuti quando APC Choice risponde direttamente, o ogni 5 minuti dopo un controllo via browser. Dopo due giorni senza novità (12 ore finché il pacco resta su «Etichetta creata» o «Preso in carico»), Peek passa a controlli ogni ora; e se resta su «Etichetta creata» per sette giorni, ogni 6 ore.
 
-Se un pacco ancora su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza una nuova scansione, Peek lo segnala con «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), spiega: «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a APC Overnight.» e mostra «Chiedi aiuto a APC Overnight». Puoi attivare gli avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare APC né il negozio al posto tuo.
+Se un pacco ancora su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza una nuova scansione, Peek lo segnala con «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), spiega: «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e mostra «Chiedi aiuto a APC Overnight». Puoi attivare gli avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare APC né il negozio al posto tuo.
 
 ## Domande sul tracciamento APC
 

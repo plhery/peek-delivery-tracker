@@ -67,7 +67,7 @@ Stone3PL lavora per le aziende che spediscono con lui e non offre pagine di assi
 
 **Solo `Order Submited.` o `Shipment information received`.** Stone3PL ha i dati dell’ordine, ma forse non ancora il pacco. Se non cambia per diversi giorni, chiedi al venditore se lo ha consegnato.
 
-**Nessun aggiornamento da giorni.** Quando un pacco su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove righe, Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e il messaggio «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a Stone3PL.», insieme al link «Chiedi aiuto a Stone3PL» verso la pagina contatti. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating) e [tracciare pacchi dalla Cina](guide:tracking-from-china).
+**Nessun aggiornamento da giorni.** Quando un pacco su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove righe, Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e il messaggio «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», insieme al link «Chiedi aiuto a Stone3PL» verso la pagina contatti. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating) e [tracciare pacchi dalla Cina](guide:tracking-from-china).
 
 **«Problema segnalato».** Stone3PL ha indicato un’anomalia. Leggi la riga più recente e chiedi al venditore cosa succede ora.
 

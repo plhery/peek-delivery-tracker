@@ -81,7 +81,7 @@ NDR（non-delivery report，未妥投报告）表示快递员未能成功派送�
 
 当你打开包裹，或在开启通知的情况下进入派送日时，只要 Shiprocket 自己的追踪页有响应，Peek 最多每 10 分钟读取一次，并在派送当天自最新扫描所在时钟（印度境内为印度时间）早上 6 点起提高至每 2 分钟一次。连续两天无新动态时（包裹仍显示“已生成面单”或“已揽收”时为 12 小时）改为每小时检查一次；在“已生成面单”下满七天无新动态则每 6 小时一次。Peek 展示当前状态、带地点的扫描节点、在途预计送达日以及印度境内送达时间。海外节点不带时区，Peek 按节点地点推算时钟（无地点的沿用相邻节点或印度时间）并换算为你设备的本地时间。节点按页面原文显示，仅 `Delivered` 等精确匹配项转为 Peek 自己的措辞。Peek 不显示卖家、订单商品、你的姓名与地址或签收凭证，也不会切换到目的国承运商。
 
-对于已归档的较早包裹，Peek 会显示归档状态与日期，并尝试从综合追踪服务补全历史。Peek 无法替你做买家验证、申请再派或联系 Shiprocket 和卖家。你可设置“每次扫描”、“重要环节”或“仅派送当天”通知。若包裹在“已生成面单”、“已揽收”或“运输中”连续四天无新扫描，Peek 会显示“自…起没有物流更新”，并提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。Peek 会持续向 Shiprocket 查询。”Peek 也按各自单号跟踪 [Delhivery](carrier:delhivery)、[Blue Dart](carrier:blue-dart)、Xpressbees、[Ekart](carrier:ekart)、DTDC、Shadowfax 和 [印度邮政（India Post）](carrier:india-post)。
+对于已归档的较早包裹，Peek 会显示归档状态与日期，并尝试从综合追踪服务补全历史。Peek 无法替你做买家验证、申请再派或联系 Shiprocket 和卖家。你可设置“每次扫描”、“重要环节”或“仅派送当天”通知。若包裹在“已生成面单”、“已揽收”或“运输中”连续四天无新扫描，Peek 会显示“自…起没有物流更新”，并提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”Peek 也按各自单号跟踪 [Delhivery](carrier:delhivery)、[Blue Dart](carrier:blue-dart)、Xpressbees、[Ekart](carrier:ekart)、DTDC、Shadowfax 和 [印度邮政（India Post）](carrier:india-post)。
 
 ## 关于 Shiprocket 物流查询的问题
 

@@ -91,7 +91,7 @@ Peek liest M-ONEs eigenen Tracker aus. Du erhältst Status und Verlauf im serbis
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek bis zu alle 10 Minuten, und ab 6:00 Uhr serbischer Zeit am Tag, an dem das Paket in Zustellung geht, bis zu alle 2 Minuten, solange M-ONEs eigener Tracker antwortet. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich; bleibt es sieben Tage lang bei „Etikett erstellt“, alle 6 Stunden.
 
-Bleibt ein Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei M-ONE nach.“ und bietet „Hol dir Hilfe bei M-ONE“ an. Peek kann dich bei „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ benachrichtigen. Es kann kein Paket umleiten, keine Reklamation einreichen und weder M-ONE noch den Shop für dich kontaktieren.
+Bleibt ein Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und bietet „Hol dir Hilfe bei M-ONE“ an. Peek kann dich bei „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ benachrichtigen. Es kann kein Paket umleiten, keine Reklamation einreichen und weder M-ONE noch den Shop für dich kontaktieren.
 
 ## Häufige Fragen zur M-ONE-Sendungsverfolgung
 

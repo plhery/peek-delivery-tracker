@@ -229,13 +229,13 @@ describe('shipment details', () => {
     const quiet = [{ id: 'moving', parcelId: 'parcel', stage: 'in_transit', description: 'Sorted', occurredAt: new Date(Date.now() - 5 * 86_400_000).toISOString() }] as const;
     const view = show({ carrier: 'dhl', events: [...quiet] });
     const note = within(document.querySelector<HTMLElement>('.detail__quiet')!);
-    expect(note.getByText(/^Parcels often go quiet on long flights.+Peek keeps asking DHL/)).toBeVisible();
+    expect(note.getByText('Parcels often go quiet on long flights, at customs or over a weekend.')).toBeVisible();
     expect(note.getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
     view.unmount();
 
     // YunExpress has no help page, as the parcel page's test and the apps' tests take it.
     show({ carrier: 'yunexpress', trackingNumber: 'YT0000000000000001', events: [...quiet] });
-    expect(document.querySelector('.detail__quiet')).toHaveTextContent('Peek keeps asking YunExpress');
+    expect(document.querySelector('.detail__quiet')).toHaveTextContent(/^Parcels often go quiet on long flights, at customs or over a weekend\.$/);
     expect(within(document.querySelector<HTMLElement>('.detail__quiet')!).queryByRole('link')).toBeNull();
   });
 

@@ -50,7 +50,7 @@ Diese Seite nennt keine Regeln zu Zustellversuchen, Benachrichtigungskarten, Abs
 
 **Steht bei „Etikett erstellt“.** Border Express hat die Sendungsdaten, aber noch keinen datierten Scan. Im eigenen Tracker steht womöglich `Picked Up` ohne Uhrzeit, das Peek weglässt — schau also zuerst dort nach. Steht auch dort nur `Shipment Data Received`, frag den Shop nach der Übergabe.
 
-**Seit Tagen kein Update.** Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Schritt, zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) und „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei Border Express nach.“ samt dem Link „Hol dir Hilfe bei Border Express“ zur Kundenservice-Seite. Siehe [warum die Sendungsverfolgung stoppt](guide:tracking-not-updating).
+**Seit Tagen kein Update.** Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Schritt, zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) und „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ samt dem Link „Hol dir Hilfe bei Border Express“ zur Kundenservice-Seite. Siehe [warum die Sendungsverfolgung stoppt](guide:tracking-not-updating).
 
 **Teilweise zugestellt.** Gleiche das Gelieferte mit deiner Bestellung ab. Der Rest der Sendung ist noch unterwegs; die Einzelscans jedes Packstücks stehen im Border-Express-Tracker, Peek zeigt sie nicht.
 

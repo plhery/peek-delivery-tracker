@@ -62,7 +62,7 @@ D'après la FAQ officielle de ZTO en Chine :
 
 **Aucun résultat pour l'instant.** Si le traceur de ZTO ne trouve rien, vérifiez le numéro auprès du vendeur. En attendant, un colis enregistré sous ZTO Express affiche « En attente de ZTO Express » ; sans transporteur attribué, il indique « Aucun historique de suivi pour le moment ».
 
-**Plus de nouveau scan.** Lorsqu'un colis toujours en route n'a reçu aucun scan depuis 4 jours, Peek rappelle que « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger ZTO Express. » et ajoute le lien « Demande de l’aide à ZTO Express » vers la page de contact de ZTO. Consultez [pourquoi le suivi ne bouge plus](guide:tracking-not-updating) et [suivre un colis venu de Chine](guide:tracking-from-china).
+**Plus de nouveau scan.** Lorsqu'un colis toujours en route n'a reçu aucun scan depuis 4 jours, Peek rappelle que « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et ajoute le lien « Demande de l’aide à ZTO Express » vers la page de contact de ZTO. Consultez [pourquoi le suivi ne bouge plus](guide:tracking-not-updating) et [suivre un colis venu de Chine](guide:tracking-from-china).
 
 **Perdu ou endommagé (en Chine continentale).** Prévenez le vendeur : selon le contrat de ZTO, l'expéditeur (ou l'ayant droit qu'il désigne) présente une réclamation écrite dans les 30 jours (`三十日`) après avoir eu connaissance de la perte ou de l'avarie. Sans assurance valeur déclarée (`保价`), ZTO indemnise au maximum à hauteur de 500 yuans (`500元`) ; avec assurance, dans la limite de la valeur assurée. Les manquants ou dommages internes lorsque l'emballage extérieur est intact sont exclus. Voyez [colis perdu](guide:lost-parcel).
 

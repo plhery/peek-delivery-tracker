@@ -67,7 +67,7 @@ Stone3PL trabaja para las empresas que envían con él y no ofrece páginas de a
 
 **Solo `Order Submited.` o `Shipment information received`.** Stone3PL tiene los datos del pedido, pero tal vez no el paquete. Si no cambia durante varios días, pregunta al vendedor si realmente lo entregó.
 
-**Días sin actualizaciones.** Cuando un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» lleva cuatro días sin nuevas líneas, Peek muestra la fecha del último escaneo («Sin novedades desde el …») y señala «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a Stone3PL.», junto al enlace «Pide ayuda a Stone3PL» hacia su página de contacto. Consulta [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating) y [seguir paquetes desde China](guide:tracking-from-china).
+**Días sin actualizaciones.** Cuando un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» lleva cuatro días sin nuevas líneas, Peek muestra la fecha del último escaneo («Sin novedades desde el …») y señala «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», junto al enlace «Pide ayuda a Stone3PL» hacia su página de contacto. Consulta [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating) y [seguir paquetes desde China](guide:tracking-from-china).
 
 **«Incidencia».** Stone3PL registró un problema. Lee la línea más reciente y pregunta al vendedor cómo proceder.
 

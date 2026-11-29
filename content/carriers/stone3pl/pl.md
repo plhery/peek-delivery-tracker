@@ -67,7 +67,7 @@ Stone3PL obsługuje firmy nadające paczki i nie prowadzi stron pomocy dla odbio
 
 **Tylko `Order Submited.` lub `Shipment information received`.** Stone3PL ma dane zamówienia, ale być może jeszcze nie samą paczkę. Jeśli przez kilka dni nic się nie zmienia, zapytaj sprzedawcę, czy nadał paczkę.
 
-**Brak aktualizacji od kilku dni.** Gdy przesyłka w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego wpisu przez cztery dni, Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika Stone3PL.” z linkiem „Poproś przewoźnika Stone3PL o pomoc” do strony kontaktu. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) oraz [śledzenie paczek z Chin](guide:tracking-from-china).
+**Brak aktualizacji od kilku dni.** Gdy przesyłka w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego wpisu przez cztery dni, Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Stone3PL o pomoc” do strony kontaktu. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) oraz [śledzenie paczek z Chin](guide:tracking-from-china).
 
 **„Zgłoszono problem”.** Stone3PL oznaczył usterkę. Przeczytaj najnowszy wpis i zapytaj sprzedawcę, co dalej.
 

@@ -86,7 +86,7 @@ Peek n'ayant pas pu lire le site web de Pitney Bowes, cette page ne dresse pas d
 
 **Plus de nouveauté une fois le colis chez la poste.** Après les premières lignes de la poste, son propre suivi peut être en avance sur ce que relaie Pitney Bowes, et Peek ne bascule pas automatiquement dessus. Ouvre la page de la poste depuis la ligne sur le suivi de Pitney Bowes, ou ajoute le numéro de la poste dans Peek comme un colis distinct.
 
-**Aucune mise à jour depuis plusieurs jours.** Après quatre jours sans nouveau scan sur un colis en « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche un signalement (« Aucune mise à jour depuis quatre jours » ou « Aucune mise à jour depuis … ») avec la note « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger Pitney Bowes. » Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating).
+**Aucune mise à jour depuis plusieurs jours.** Après quatre jours sans nouveau scan sur un colis en « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche un signalement (« Aucune mise à jour depuis quatre jours » ou « Aucune mise à jour depuis … ») avec la note « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating).
 
 **Indiqué livré mais introuvable.** Vérifie l'endroit du dépôt et demande aux voisins, puis à la poste qui a livré et au vendeur. Voir [livré mais non reçu](guide:delivered-not-received).
 

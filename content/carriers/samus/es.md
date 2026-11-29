@@ -103,7 +103,7 @@ Para un envío asignado a SAMUS, Peek pregunta por orden a ParcelsApp, Ship24 y 
 
 Hasta que un servicio conozca el número, un envío asignado a SAMUS muestra «Esperando a SAMUS». Cuando un servicio lo tiene, Peek comprueba cada hora, cada 3 horas una vez pasado un día sin escaneos nuevos, tras siete días sin novedades en «Etiqueta creada» cada 6 horas, y hasta cada 15 minutos el día de reparto mientras lo tengas abierto o las notificaciones estén activadas. Un servicio que no conocía el número vuelve a consultarse un día después.
 
-Si pasan cuatro días sin actualizaciones mientras el envío sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), junto con la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a SAMUS.» y el enlace «Pide ayuda a SAMUS».
+Si pasan cuatro días sin actualizaciones mientras el envío sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), junto con la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a SAMUS».
 
 Peek puede avisarte de «Cada escaneo», «Pasos importantes» o «Solo la entrega». No puede contactar con SAMUS ni con el remitente por ti.
 

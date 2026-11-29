@@ -2281,7 +2281,7 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(parcel.quietNoteKey(now: scanned.addingTimeInterval(21 * 86_400)), "link.quietLong")
         XCTAssertEqual(parcel.quietNoteKey(now: scanned.addingTimeInterval(40 * 86_400)), "link.quietLong")
         XCTAssertEqual(localizer.text(parcel.quietNoteKey(now: scanned.addingTimeInterval(30 * 86_400)), ["carrier": "DHL"]),
-                       "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking DHL.")
+                       "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.")
         XCTAssertEqual(makeParcel().quietNoteKey(now: scanned), "link.quiet")
     }
 

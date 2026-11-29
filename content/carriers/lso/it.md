@@ -79,7 +79,7 @@ Peek non può leggere direttamente il tracciamento di LSO. Segue invece i pacchi
 
 Peek controlla ogni ora, ogni 3 ore quando passa un giorno senza una nuova scansione, ogni 6 ore se il pacco resta fermo su «Etichetta creata» per sette giorni, e fino a ogni 15 minuti il giorno in cui il pacco è in consegna, mentre tieni il pacco aperto in Peek o con le notifiche attive.
 
-Se un pacco ancora su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza una nuova scansione, Peek lo segnala con «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), spiega: «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a LSO.» e propone «Chiedi aiuto a LSO». Puoi attivare gli avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Per la firma, un reclamo o un problema di consegna rivolgiti a LSO o al negozio.
+Se un pacco ancora su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza una nuova scansione, Peek lo segnala con «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), spiega: «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e propone «Chiedi aiuto a LSO». Puoi attivare gli avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Per la firma, un reclamo o un problema di consegna rivolgiti a LSO o al negozio.
 
 ## Domande sul tracciamento LSO
 

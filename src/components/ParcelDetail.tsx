@@ -174,7 +174,7 @@ export function ParcelDetail({
   // the page says so and quotes it.
   const carrierWaits = !parcel.archivedAt
     && (current?.recipientAction || current?.stage === 'failed_attempt' || current?.stage === 'exception') ? current : null;
-  // A carrier to name: without one the note would say Peek keeps asking an unknown carrier. A label waiting for its
+  // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting for its
   // handover has not gone quiet on the way: its stage note says the sender still has it.
   const stalled = !parcel.archivedAt && displayedCarrier.id !== 'unknown' && parcelAttention(parcel) === 'stalled'
     && !awaitingHandover(parcel.events);

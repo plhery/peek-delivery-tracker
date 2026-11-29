@@ -88,7 +88,7 @@ APC's times carry no time zone: Peek reads them on UK time and lists APC's own h
 
 While you have it open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. UK time on the day it shows `Out for delivery`, while APC Choice answers (every 5 minutes when it needs a browser; through tracking services, every 15 minutes); otherwise hourly. It also checks hourly after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), and every 6 hours after seven days without news at "Label created".
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking APC Overnight.", with a "Get help from APC Overnight" link to APC's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking APC Overnight."
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from APC Overnight" link to APC's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact APC or the shop for you.
 

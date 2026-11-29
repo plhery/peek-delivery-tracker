@@ -83,7 +83,7 @@ It shows the Polish wordings as written, the sorting-centre town on a map where 
 
 While you have the parcel open in Peek, Peek checks up to every 10 minutes. ORLEN Paczka gives no delivery day and doesn't scan parcels out for delivery, so Peek never switches to its delivery-day pace or its 2-minute checks. Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly however you follow it, and every 6 hours after seven days at "Label created".
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking ORLEN Paczka.", with a "Get help from ORLEN Paczka" link to ORLEN Paczka's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking ORLEN Paczka."
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from ORLEN Paczka" link to ORLEN Paczka's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 

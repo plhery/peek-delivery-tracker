@@ -62,7 +62,7 @@ Per un rimborso o una nuova spedizione contatta prima il negozio: è il negozio 
 
 **Fermo su `Generado` o `Solicitado`.** Il negozio ha creato la guía, ma Forza non ha ancora il pacco. Chiedi al negozio quando lo affiderà.
 
-**Nessuna nuova riga per giorni.** Se un pacco fermo su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da…» con la data) e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a Forza Delivery Express.» Forza non ha una pagina di aiuto in Peek, quindi nessun link «Chiedi aiuto a …». Chiama Forza con la tua guía. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating).
+**Nessuna nuova riga per giorni.** Se un pacco fermo su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuove scansioni, Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da…» con la data) e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» Forza non ha una pagina di aiuto in Peek, quindi nessun link «Chiedi aiuto a …». Chiama Forza con la tua guía. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating).
 
 **Danneggiato o smarrito.** Agisci subito. Le condizioni di Forza concedono al mittente 48 ore dall’accettazione del pacco per reclamare per iscritto, un reclamo per pacco. Senza assicurazione, il rimborso massimo è Q800 o l’equivalente locale (100 US$ nelle condizioni di El Salvador). Il mittente è il negozio: avvisalo il giorno stesso. Vedi [pacchi danneggiati](guide:damaged-parcel) e [pacchi smarriti](guide:lost-parcel).
 

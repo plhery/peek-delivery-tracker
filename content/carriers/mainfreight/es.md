@@ -88,7 +88,7 @@ En otros países, consulta [paquetes retenidos en aduanas](guide:customs) y preg
 
 **Aún sin datos.** Un envío guardado con Mainfreight que su rastreador aún no muestra indica «Esperando a Mainfreight» mientras Peek sigue consultando. Once dígitos sin respuesta de ningún transportista muestran «Todavía no hay historial de seguimiento». Comprueba los dígitos y pregunta al remitente si Mainfreight ya recogió la carga.
 
-**Sin movimiento.** Tras cuatro días sin novedades en un envío en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra en tu lista el día del último escaneo («Sin novedades desde el …») y en la ficha «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a Mainfreight.», con el enlace «Pide ayuda a Mainfreight» a su formulario de contacto solo en ese aviso. Pregunta al vendedor o remitente. Ver [seguimiento que no se actualiza](guide:tracking-not-updating).
+**Sin movimiento.** Tras cuatro días sin novedades en un envío en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra en tu lista el día del último escaneo («Sin novedades desde el …») y en la ficha «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», con el enlace «Pide ayuda a Mainfreight» a su formulario de contacto solo en ese aviso. Pregunta al vendedor o remitente. Ver [seguimiento que no se actualiza](guide:tracking-not-updating).
 
 **Dañado, incompleto o perdido.** Avisa primero a la tienda o remitente que contrató el flete. En Nueva Zelanda y Australia rigen las condiciones de Mainfreight y la ley local. Para carga por camión entre estados de EE. UU., la ley federal dispone:
 

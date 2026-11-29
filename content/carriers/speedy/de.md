@@ -94,7 +94,7 @@ Peek zeigt anschließend Status, Verlauf mit Ort (und Land) jedes Scans auf eine
 
 Speedys Wortlaute erscheinen wie von Speedy geliefert auf Englisch; `Delivered` zeigt Peek in eigenen Worten. Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek bis zu alle 10 Minuten, und ab 6 Uhr morgens bulgarischer Zeit am Tag, an dem Speedy das Paket als in Zustellung scannt: bis zu alle 2 Minuten bei direkter Antwort von Speedys Tracker, bis zu alle 5 Minuten nach einer Browser-Prüfung, oder bis zu alle 15 Minuten über Tracking-Dienste. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden.
 
-Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, zusammen mit „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei Speedy nach.“ und dem Link „Hol dir Hilfe bei Speedy“.
+Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, zusammen mit „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei Speedy“.
 
 Benachrichtigungen gelten nach Wahl für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. Peek kann weder die Lagerfrist verlängern noch deine PIN erneut zusenden.
 

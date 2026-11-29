@@ -70,7 +70,7 @@ Peek asks GLS Hungary for the overview its tracking page shows without the postc
 
 Peek checks a GLS Hungary parcel at most once an hour, a refresh you start included, and waits 4 hours after a check that failed. After seven days at "Label created", it checks every 6 hours.
 
-When GLS Hungary's status hasn't changed for four days and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with the day Peek last saw it change, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking GLS Hungary.", with a "Get help from GLS Hungary" link to GLS Hungary's contact page. After three weeks with nothing new, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking GLS Hungary."
+When GLS Hungary's status hasn't changed for four days and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with the day Peek last saw it change, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GLS Hungary" link to GLS Hungary's contact page. After three weeks with nothing new, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot redirect a parcel via FlexDeliveryService, extend storage or contact GLS Hungary for you.
 

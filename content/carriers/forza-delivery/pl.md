@@ -62,7 +62,7 @@ O zwrot pieniędzy lub ponowną wysyłkę zwróć się najpierw do sklepu — to
 
 **Stoi na `Generado` lub `Solicitado`.** Sklep utworzył guíę, ale Forza nie ma jeszcze paczki. Zapytaj sklep, kiedy ją przekaże.
 
-**Brak nowych wpisów od dni.** Jeśli paczka na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez cztery dni, Peek pokazuje „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od…” z datą) oraz komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika Forza Delivery Express.” Forza nie ma w Peek strony pomocy, więc nie ma linku do pomocy. Zadzwoń do Forza z numerem guíi. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
+**Brak nowych wpisów od dni.** Jeśli paczka na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu przez cztery dni, Peek pokazuje „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od…” z datą) oraz komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” Forza nie ma w Peek strony pomocy, więc nie ma linku do pomocy. Zadzwoń do Forza z numerem guíi. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
 
 **Uszkodzona lub zaginiona.** Reaguj natychmiast. Regulamin Forza daje nadawcy 48 godzin od przyjęcia paczki na pisemną reklamację (jedną na paczkę). Bez ubezpieczenia odszkodowanie ograniczono do Q800 lub równowartości w lokalnej walucie (100 USD w regulaminie dla Salwadoru). Nadawcą jest sklep — poinformuj go tego samego dnia. Zobacz [uszkodzone paczki](guide:damaged-parcel) i [zaginione paczki](guide:lost-parcel).
 

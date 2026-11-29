@@ -103,7 +103,7 @@ Für eine unter SAMUS gespeicherte Sendung fragt Peek nacheinander ParcelsApp, S
 
 Bis ein Dienst die Nummer kennt, zeigt eine unter SAMUS gespeicherte Sendung „Warten auf SAMUS“. Sobald ein Dienst sie führt, prüft Peek stündlich, alle 3 Stunden sobald ein Tag ohne neuen Scan vergeht, nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden, und bis zu alle 15 Minuten am Tag der Zustellung, solange du sie geöffnet hast oder Benachrichtigungen aktiviert sind. Ein Dienst ohne Treffer wird einen Tag später erneut gefragt.
 
-Bleibt eine Sendung vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, zusammen mit dem Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei SAMUS nach.“ und dem Link „Hol dir Hilfe bei SAMUS“.
+Bleibt eine Sendung vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, zusammen mit dem Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei SAMUS“.
 
 Peek kann dich über „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ benachrichtigen. Es kann weder SAMUS noch den Absender für dich kontaktieren.
 

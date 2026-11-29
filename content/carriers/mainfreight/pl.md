@@ -88,7 +88,7 @@ W innych krajach zobacz [paczka zatrzymana na cle](guide:customs) i ustal ze zle
 
 **Jeszcze brak danych.** Przesyłka zapisana w Mainfreight, której system jeszcze nie pokazuje, wyświetla „Oczekiwanie na przewoźnika Mainfreight”, a Peek sprawdza dalej. Wklejone 11 cyfr bez odpowiedzi żadnego przewoźnika pokazują „Brak historii śledzenia”. Sprawdź cyfry i zapytaj nadawcę, czy Mainfreight już odebrał ładunek.
 
-**Brak ruchu.** Po czterech dniach bez nowego wpisu przy statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika Mainfreight.” z linkiem „Poproś przewoźnika Mainfreight o pomoc” do formularza kontaktu wyłącznie w tej informacji. Zapytaj sklep lub nadawcę. Zobacz [śledzenie nie aktualizuje się](guide:tracking-not-updating).
+**Brak ruchu.** Po czterech dniach bez nowego wpisu przy statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Mainfreight o pomoc” do formularza kontaktu wyłącznie w tej informacji. Zapytaj sklep lub nadawcę. Zobacz [śledzenie nie aktualizuje się](guide:tracking-not-updating).
 
 **Uszkodzona, niekompletna lub zaginiona.** Najpierw poinformuj sklep lub nadawcę, który zamówił transport. W Nowej Zelandii i Australii obowiązują warunki Mainfreight i lokalne prawo. W międzystanowym transporcie drogowym w USA prawo federalne stanowi:
 

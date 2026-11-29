@@ -103,7 +103,7 @@ Em objetos atribuídos à SAMUS, o Peek consulta ParcelsApp, Ship24 e 17TRACK em
 
 Enquanto nenhum serviço conhecer o código, aparece "Aguardando SAMUS", com nova tentativa diária para cada serviço sem resposta. Quando há dados, o Peek verifica de hora em hora, a cada 3 horas após um dia sem novidade e a cada 6 horas após sete dias em "Etiqueta criada"; no dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto aberto ou com notificações ligadas.
 
-Quando a última leitura completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando SAMUS." e o link "Pedir ajuda a SAMUS", que abre a página de contato da SAMUS. Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando SAMUS."
+Quando a última leitura completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a SAMUS", que abre a página de contato da SAMUS. Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 Você escolhe alertas em "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a SAMUS nem o remetente por você.
 

@@ -88,7 +88,7 @@ Noutros países, vê [encomendas retidas na alfândega](guide:customs) e confirm
 
 **Ainda nada.** Um envio guardado na Mainfreight que o rastreio ainda não lista mostra «À espera de Mainfreight» enquanto o Peek continua a consultar. Onze dígitos sem resposta de nenhuma transportadora mostram «Ainda sem histórico de seguimento». Confirma os dígitos e pergunta ao remetente se a Mainfreight já recolheu a carga.
 
-**Sem movimento.** Após quatro dias sem novos passos em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã do envio «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a Mainfreight.», com a ligação «Pede ajuda a Mainfreight» para o formulário de contacto apenas nesse aviso. Pergunta à loja ou ao remetente o motivo. Ver [rastreio que não atualiza](guide:tracking-not-updating).
+**Sem movimento.** Após quatro dias sem novos passos em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã do envio «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a Mainfreight» para o formulário de contacto apenas nesse aviso. Pergunta à loja ou ao remetente o motivo. Ver [rastreio que não atualiza](guide:tracking-not-updating).
 
 **Danificado, incompleto ou perdido.** Fala primeiro com a loja ou remetente que reservou o transporte. Na Nova Zelândia e na Austrália aplicam-se os termos da Mainfreight e a lei local. Para carga rodoviária interestadual nos Estados Unidos, a lei federal estabelece:
 

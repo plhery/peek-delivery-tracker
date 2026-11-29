@@ -62,7 +62,7 @@ Według oficjalnego FAQ ZTO w Chinach:
 
 **Brak wpisów.** Jeśli wyszukiwarka ZTO nic nie znajduje, potwierdź numer u sprzedawcy. Do tego czasu przesyłka zapisana pod ZTO Express ma status „Oczekiwanie na przewoźnika ZTO Express”, a bez przypisanego przewoźnika — „Brak historii śledzenia”.
 
-**Brak nowych skanów.** Gdy paczka będąca nadal w drodze nie ma nowego skanu od 4 dni, Peek wyświetla komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika ZTO Express.” oraz link „Poproś przewoźnika ZTO Express o pomoc” prowadzący do strony kontaktowej ZTO. Sprawdź [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating) i [śledzenie paczki z Chin](guide:tracking-from-china).
+**Brak nowych skanów.** Gdy paczka będąca nadal w drodze nie ma nowego skanu od 4 dni, Peek wyświetla komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika ZTO Express o pomoc” prowadzący do strony kontaktowej ZTO. Sprawdź [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating) i [śledzenie paczki z Chin](guide:tracking-from-china).
 
 **Zagubienie lub uszkodzenie (w Chinach kontynentalnych).** Zgłoś się do sprzedawcy: według umowy ZTO nadawca (lub wskazana przez niego osoba uprawniona) składa pisemną reklamację w ciągu 30 dni (`三十日`) od powzięcia wiadomości o szkodzie. Bez ubezpieczenia (`保价`) ZTO wypłaca maksymalnie 500 juanów (`500元`), a z ubezpieczeniem — do kwoty ubezpieczenia. Braki lub uszkodzenia wewnątrz nienaruszonego opakowania zewnętrznego są wyłączone. Zobacz [zagubiona paczka](guide:lost-parcel).
 

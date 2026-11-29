@@ -83,7 +83,7 @@ Peek reads Quick Rabbit's own tracker: the status, the history in the English li
 
 While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Madrid time on the day Quick Rabbit scans the parcel out for delivery, while Quick Rabbit's own tracker answers; otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has spent seven days at "Label created" with no news.
 
-If a parcel at "Label created", "Received by carrier" or "In transit" has no new scan for four days, Peek flags it with the latest scan's day ("No tracking update since …") and adds "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Quick Rabbit." with a "Get help from Quick Rabbit" link. After three weeks the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Quick Rabbit."
+If a parcel at "Label created", "Received by carrier" or "In transit" has no new scan for four days, Peek flags it with the latest scan's day ("No tracking update since …") and adds "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Quick Rabbit" link. After three weeks the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't change the delivery, open a claim, or contact Quick Rabbit or the shop for you.
 

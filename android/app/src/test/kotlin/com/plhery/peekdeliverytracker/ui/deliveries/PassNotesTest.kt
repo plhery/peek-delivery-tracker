@@ -467,8 +467,7 @@ class PassNotesTest {
         assertEquals(ParcelAttention.Generated, parcel.attention(CAPTURED))
         pass(parcel)
         assertTrue(textExists("These updates look generated"))
-        assertTrue(textExists("most likely generated, not real scans"))
-        assertTrue(textExists("Peek keeps asking ${identities.displayName(parcel.carrier, AppLanguage.En)}."))
+        assertTrue(textExists("Evenly spaced updates, each in a new place: most likely generated, not real scans."))
 
         passParcel = DemoCards.parcel("Moon lamp")
         compose.waitForIdle()

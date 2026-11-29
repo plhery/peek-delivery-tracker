@@ -67,7 +67,7 @@ Peek nie ma bezpośredniego połączenia z BUFFALO i śledzi paczki BUFFALO prze
 
 Gdy Peek śledzi przesyłkę przez zewnętrzne usługi śledzenia, sprawdza status co godzinę, co 3 godziny po dniu bez nowego skanu i do co 15 minut w dniu, w którym paczka jest w doręczeniu, dopóki masz przesyłkę otwartą lub włączone powiadomienia.
 
-Kiedy najnowszy skan ma cztery dni, a przesyłka nadal stoi na „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Na stronie przesyłki wyświetla się wtedy „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika BUFFALO.” oraz link „Poproś przewoźnika BUFFALO o pomoc” do strony kontaktowej BUFFALO. Po trzech tygodniach bez nowego skanu pojawia się komunikat „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę. Peek dalej pyta przewoźnika BUFFALO.”
+Kiedy najnowszy skan ma cztery dni, a przesyłka nadal stoi na „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Na stronie przesyłki wyświetla się wtedy „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika BUFFALO o pomoc” do strony kontaktowej BUFFALO. Po trzech tygodniach bez nowego skanu pojawia się komunikat „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 
 Możesz wybrać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek jedynie monitoruje aktualizacje śledzenia i nie może opłacić cła w SARS, przesłać kodów importera ani skontaktować się z BUFFALO za Ciebie.
 

@@ -50,7 +50,7 @@ Avec SP8 et SP9, Ciblex livre en France métropolitaine avant 8 h ou 9 h en ton 
 
 ## Colis Ciblex en retard, perdu ou abîmé
 
-Les conditions de Ciblex sont écrites pour son client, l'expéditeur, qui a le contrat. Aucune page de Ciblex ne dit quoi faire quand le suivi ne bouge plus : contacte d'abord l'expéditeur, et lis [pourquoi un suivi ne bouge plus](guide:tracking-not-updating). Dans Peek, quand le dernier scan (étiquette créée, prise en charge ou en transit) a quatre jours ou plus, ta liste affiche le jour de ce scan, par exemple « Aucune mise à jour depuis lun 12 oct », et la page du colis ajoute « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger Ciblex. » Après trois semaines sans nouveau scan, elle dit plutôt « Rien de nouveau depuis plus de trois semaines. Si le colis n’est toujours pas arrivé, contacte le vendeur. Peek continue d’interroger Ciblex. »
+Les conditions de Ciblex sont écrites pour son client, l'expéditeur, qui a le contrat. Aucune page de Ciblex ne dit quoi faire quand le suivi ne bouge plus : contacte d'abord l'expéditeur, et lis [pourquoi un suivi ne bouge plus](guide:tracking-not-updating). Dans Peek, quand le dernier scan (étiquette créée, prise en charge ou en transit) a quatre jours ou plus, ta liste affiche le jour de ce scan, par exemple « Aucune mise à jour depuis lun 12 oct », et la page du colis ajoute « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » Après trois semaines sans nouveau scan, elle dit plutôt « Rien de nouveau depuis plus de trois semaines. Si le colis n’est toujours pas arrivé, contacte le vendeur. »
 
 Les conditions en vigueur depuis le 1er janvier 2026 fixent ces délais :
 

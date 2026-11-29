@@ -643,8 +643,8 @@ struct ParcelDetailView: View {
                 if let words = carrierWaits(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
                     carrierSaysNote(words, carrier: carrier.displayName)
                 }
-                // A carrier to name: without one the note would say Peek keeps asking an unknown carrier. A label waiting for
-                // its handover has not gone quiet on the way: the card says the sender still has it.
+                // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
+                // for its handover has not gone quiet on the way: the card says the sender still has it.
                 if !parcel.isArchived, !frozen, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
                     ParcelQuietNote(parcel: parcel, tint: branding.ink)
                 }

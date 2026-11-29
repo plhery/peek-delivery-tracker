@@ -88,7 +88,7 @@ O Peek exibe os textos em inglês da PostNord como escritos, com local de cada l
 
 Com a encomenda aberta no Peek, ou no dia da entrega com notificações ligadas, o Peek consulta a cada 10 minutos no máximo, e a cada 2 minutos a partir das 6h (horário local) no dia em que sai para entrega, enquanto o rastreador da PostNord responder (por serviços de rastreamento, a cada 15 minutos). Após dois dias sem novidade (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias em "Etiqueta criada".
 
-Quando a leitura mais recente completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek exibe "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando PostNord." e o link "Pedir ajuda a PostNord" para o FAQ da PostNord Suécia. Após três semanas sem novidade, passa a exibir "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando PostNord."
+Quando a leitura mais recente completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek exibe "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a PostNord" para o FAQ da PostNord Suécia. Após três semanas sem novidade, passa a exibir "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 O Peek pode notificar você em "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 

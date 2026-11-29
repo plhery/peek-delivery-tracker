@@ -83,7 +83,7 @@ Peek odczytuje bezpośrednio system śledzenia Quick Rabbit: status, historię w
 
 Gdy masz przesyłkę otwartą w Peek albo w dniu doręczenia przy włączonych powiadomieniach, Peek sprawdza status do co 10 minut, a od 6:00 czasu madryckiego nawet co 2 minuty w dniu, w którym Quick Rabbit zeskanuje paczkę jako w doręczeniu, dopóki działa śledzenie Quick Rabbit, a poza tym co godzinę. Po dwóch dniach bez nowych danych (po 12 godzinach, gdy przesyłka wciąż ma status „Zarejestrowana” lub „Przyjęta przez przewoźnika”) Peek sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin.
 
-Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika Quick Rabbit.” oraz link „Poproś przewoźnika Quick Rabbit o pomoc”.
+Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika Quick Rabbit o pomoc”.
 
 Peek może wysyłać powiadomienia dla opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Nie może zmienić doręczenia, zgłosić reklamacji ani skontaktować się w Twoim imieniu z Quick Rabbit czy sklepem.
 

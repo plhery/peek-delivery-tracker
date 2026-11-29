@@ -82,7 +82,7 @@ Z kodem pocztowym widzisz status, lokalizację każdego skanu na mapie, przewidy
 
 Peek sprawdza GLS mniej więcej raz na godzinę, także w dniu doręczenia, a ręczne odświeżenie tego nie przyspiesza (po nieudanej próbie co 4 godziny); po siedmiu dniach bez nowości przy „Zarejestrowana” co 6 godzin. Gdy śledzi paczkę tylko przez usługi śledzenia, sprawdza co godzinę, a po dniu bez zmian co 3 godziny.
 
-Gdy najnowszy skan ma cztery dni, a przesyłka wciąż ma status „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Strona przesyłki pokazuje wtedy „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika GLS Poland.” z linkiem „Poproś przewoźnika GLS Poland o pomoc” do strony kontaktowej GLS Polska. Po trzech tygodniach bez nowego skanu pojawia się „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę. Peek dalej pyta przewoźnika GLS Poland.”
+Gdy najnowszy skan ma cztery dni, a przesyłka wciąż ma status „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Strona przesyłki pokazuje wtedy „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika GLS Poland o pomoc” do strony kontaktowej GLS Polska. Po trzech tygodniach bez nowego skanu pojawia się „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 
 Możesz wybrać powiadomienia: "Każdy skan", "Ważne etapy" lub "Tylko doręczenie". Peek wyłącznie monitoruje statusy — nie przekieruje paczki ani nie złoży reklamacji w GLS Polska w Twoim imieniu.
 

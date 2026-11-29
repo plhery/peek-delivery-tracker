@@ -63,7 +63,7 @@ La página del pedido en my.cdek.ru muestra el punto de recogida, dirección, co
 
 **Solo `Создан` o sin pasos.** Puede que el vendedor no haya entregado el paquete todavía o haya un error en el código. Peek sigue preguntando. Revisa el código dígito a dígito y, si pasan varios días sin cambios, pregunta a la tienda.
 
-**Días sin novedades.** Si el último paso tiene cuatro días o más antes del reparto o del punto de recogida, Peek muestra en tu lista el día del último escaneo («Sin novedades desde el …») y en la ficha «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a CDEK.», solo en ese aviso con el enlace «Pide ayuda a CDEK» a sus FAQ. Ver [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
+**Días sin novedades.** Si el último paso tiene cuatro días o más antes del reparto o del punto de recogida, Peek muestra en tu lista el día del último escaneo («Sin novedades desde el …») y en la ficha «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», solo en ese aviso con el enlace «Pide ayuda a CDEK» a sus FAQ. Ver [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 
 **`Курьер не смог доставить заказ`.** Intento fallido. Un nuevo intento volverá a aparecer como `Выдан курьеру`; si no aparece, pregunta a la tienda.
 

@@ -103,7 +103,7 @@ Dla przesyłki zapisanej pod SAMUS Peek pyta kolejno ParcelsApp, Ship24 i 17TRAC
 
 Dopóki żadna usługa nie zna numeru, przesyłka przypisana do SAMUS pokazuje „Oczekiwanie na przewoźnika SAMUS”. Gdy usługa ją śledzi, Peek sprawdza co godzinę, co 3 godziny po dobie bez nowego skanu, po siedmiu dniach bez nowości przy statusie „Zarejestrowana” co 6 godzin, a w dniu doręczenia do co 15 minut, gdy masz ją otwartą lub włączone powiadomienia. Usługa bez wyniku jest pytana ponownie następnego dnia.
 
-Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika SAMUS.” oraz link „Poproś przewoźnika SAMUS o pomoc”.
+Gdy przez cztery dni nie pojawi się żaden nowy skan, a przesyłka pozostaje na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek wyświetla komunikat „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), dopisek „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” oraz link „Poproś przewoźnika SAMUS o pomoc”.
 
 Peek może powiadamiać o opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Nie może skontaktować się w Twoim imieniu z SAMUS ani nadawcą.
 

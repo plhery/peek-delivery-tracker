@@ -79,7 +79,7 @@ Peek ne peut pas lire directement le suivi propre de LSO. Il suit donc les colis
 
 Peek vérifie toutes les heures, toutes les 3 heures dès qu’une journée passe sans nouveau scan, toutes les 6 heures si le colis reste à « Étiquette créée » pendant sept jours, et jusqu’à toutes les 15 minutes le jour où le colis passe en livraison, tant que tu gardes le colis ouvert dans Peek ou si les notifications sont activées.
 
-Si un colis encore à « Étiquette créée », « Pris en charge » ou « En transit » reste quatre jours sans nouveau scan, Peek le signale par « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), explique qu’« Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger LSO. » et propose « Demande de l’aide à LSO ». Tu peux activer les notifications « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Pour la signature, une réclamation ou un problème de livraison, adresse-toi à LSO ou à la boutique.
+Si un colis encore à « Étiquette créée », « Pris en charge » ou « En transit » reste quatre jours sans nouveau scan, Peek le signale par « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), explique qu’« Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et propose « Demande de l’aide à LSO ». Tu peux activer les notifications « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Pour la signature, une réclamation ou un problème de livraison, adresse-toi à LSO ou à la boutique.
 
 ## Questions sur le suivi LSO
 

@@ -45,7 +45,7 @@ System GOFO dzieli ponadto przesyłki na ogólne kategorie. `Alerte` (alert) ozn
 
 ## Paczka GOFO opóźniona, niedoręczona, zagubiona lub uszkodzona
 
-**Brak nowych skanów.** Peek nadal odpytuje GOFO. Jeśli przed wydaniem paczki do doręczenia miną cztery dni bez nowego skanu, karta przesyłki w Peek informuje o tym („Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika GOFO France.”) i odsyła do strony pomocy GOFO France przyciskiem „Poproś przewoźnika GOFO France o pomoc”. Po trzech tygodniach bez skanu pojawia się zamiast tego: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę. Peek dalej pyta przewoźnika GOFO France.” Zobacz też [dlaczego śledzenie przesyłki się nie aktualizuje](guide:tracking-not-updating).
+**Brak nowych skanów.** Peek nadal odpytuje GOFO. Jeśli przed wydaniem paczki do doręczenia miną cztery dni bez nowego skanu, karta przesyłki w Peek informuje o tym („Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”) i odsyła do strony pomocy GOFO France przyciskiem „Poproś przewoźnika GOFO France o pomoc”. Po trzech tygodniach bez skanu pojawia się zamiast tego: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.” Zobacz też [dlaczego śledzenie przesyłki się nie aktualizuje](guide:tracking-not-updating).
 
 **Nieudana próba doręczenia.** Po wpisie `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek pokazuje „Próba doręczenia”; gdy po `motif :` widnieje inny powód, status zmienia się na „Zgłoszono problem”. O dalszych krokach decyduje GOFO; co warto sprawdzić, opisuje poradnik [nieudana próba doręczenia](guide:missed-delivery).
 

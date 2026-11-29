@@ -93,7 +93,7 @@ Incolla il numero in [Peek](/), con o senza parentesi: Peek unisce automaticamen
 
 Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e dalle 6:00 (ora tedesca) del giorno in cui PIN registra l’invio in consegna fino a ogni 2 minuti finché il tracker proprio di PIN risponde. Dopo due giorni senza novità (12 ore finché l’invio resta su «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora; e se resta su «Etichetta creata» per sette giorni, ogni 6 ore.
 
-Se un invio ancora su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza una nuova scansione, Peek lo segnala con «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), spiega: «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a PIN AG.» e propone «Chiedi aiuto a PIN AG». Puoi attivare gli avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
+Se un invio ancora su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza una nuova scansione, Peek lo segnala con «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), spiega: «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e propone «Chiedi aiuto a PIN AG». Puoi attivare gli avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna».
 
 ## Domande sul tracciamento PIN AG
 

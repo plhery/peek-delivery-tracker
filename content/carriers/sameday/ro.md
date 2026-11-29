@@ -66,7 +66,7 @@ Cât timp coletul e deschis în Peek, sau în ziua livrării cu notificările po
 
 Peek grupează statusurile Sameday în etape clare: **Label created** (AWB creat, așteaptă preluarea), **Received by carrier** (predat către Sameday), **In transit** (depozit central, tranzit și agenție locală), **Out for delivery** (în curs de livrare), **Delivery attempted** (încercare nereușită), **Ready for pickup** (ajuns în easybox / SAMEDAY point), **Delivered** (livrat / ridicat) și **Returned to sender** (retur către expeditor).
 
-Când cea mai nouă scanare are patru zile și coletul e încă la „Label created”, „Received by carrier” sau „In transit”, Peek îl marchează cu ziua acelei scanări, de exemplu „No tracking update since Mon 12 Oct”. Pagina coletului spune atunci „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Sameday.”, cu un link „Get help from Sameday” către pagina de contact de pe sameday.ro. După trei săptămâni fără scanare nouă, spune „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Sameday.”
+Când cea mai nouă scanare are patru zile și coletul e încă la „Label created”, „Received by carrier” sau „In transit”, Peek îl marchează cu ziua acelei scanări, de exemplu „No tracking update since Mon 12 Oct”. Pagina coletului spune atunci „Parcels often go quiet on long flights, at customs or over a weekend.”, cu un link „Get help from Sameday” către pagina de contact de pe sameday.ro. După trei săptămâni fără scanare nouă, spune „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.”
 
 Peek te poate anunța la „Every scan”, „Important steps” sau „Delivery only”. Nu poate prelungi păstrarea în easybox și nu-ți poate trimite un PIN.
 

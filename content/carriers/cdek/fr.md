@@ -63,7 +63,7 @@ La page de commande sur my.cdek.ru affiche le point de retrait, son adresse, ses
 
 **Uniquement `Создан` ou aucune étape.** L’expéditeur n’a peut-être pas encore remis le colis, ou le numéro comporte une erreur. Peek continue d’interroger CDEK. Vérifie chaque chiffre avec le message du vendeur et, sans évolution après quelques jours, demande-lui s’il a bien déposé le colis.
 
-**Plusieurs jours sans nouveauté.** Si la dernière étape date de quatre jours ou plus avant la mise en livraison ou l’arrivée en point relais, Peek affiche dans ta liste la date du dernier scan (« Aucune mise à jour depuis … ») et, sur la fiche, « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger CDEK. », accompagné alors seulement du lien « Demande de l’aide à CDEK » vers sa FAQ. Voir [suivi qui ne se met pas à jour](guide:tracking-not-updating).
+**Plusieurs jours sans nouveauté.** Si la dernière étape date de quatre jours ou plus avant la mise en livraison ou l’arrivée en point relais, Peek affiche dans ta liste la date du dernier scan (« Aucune mise à jour depuis … ») et, sur la fiche, « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », accompagné alors seulement du lien « Demande de l’aide à CDEK » vers sa FAQ. Voir [suivi qui ne se met pas à jour](guide:tracking-not-updating).
 
 **`Курьер не смог доставить заказ`.** Le coursier n’a pas pu livrer. Une nouvelle tentative s’affichera sous `Выдан курьеру` ; si rien ne vient, contacte le vendeur qui a réservé l’envoi.
 

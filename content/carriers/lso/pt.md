@@ -79,7 +79,7 @@ O Peek não consegue ler diretamente o seguimento próprio da LSO. Acompanha enc
 
 O Peek verifica de hora em hora, de 3 em 3 horas depois de passar um dia sem novo registo, de 6 em 6 horas se a encomenda permanecer em «Etiqueta criada» durante sete dias, e até de 15 em 15 minutos no dia em que sai para distribuição, enquanto manténs a encomenda aberta no Peek ou com as notificações ativadas.
 
-Se uma encomenda ainda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novo registo, o Peek assinala-a com «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), explica: «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a LSO.» e mostra «Pede ajuda a LSO». Podes escolher notificações para «Todos os registos», «Passos importantes» ou «Só a entrega». Para a assinatura, uma reclamação ou um problema de entrega, recorre à LSO ou à loja.
+Se uma encomenda ainda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novo registo, o Peek assinala-a com «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), explica: «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e mostra «Pede ajuda a LSO». Podes escolher notificações para «Todos os registos», «Passos importantes» ou «Só a entrega». Para a assinatura, uma reclamação ou um problema de entrega, recorre à LSO ou à loja.
 
 ## Perguntas sobre o seguimento LSO
 

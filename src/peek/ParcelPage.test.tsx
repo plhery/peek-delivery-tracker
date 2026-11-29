@@ -399,14 +399,16 @@ describe('ParcelPage stages and troubles', () => {
     await shown(waiting({ carrier: 'brt', since: ago(30) }));
     expect(card()).toHaveClass('peekp-card--neutral');
     expect(within(card()).getByText('Probably BRT')).toBeVisible();
-    expect(within(card()).getByText('Looks like a number from BRT, but it isn’t listed yet: senders often create it before handover. Peek keeps checking.')).toBeVisible();
-    // The words say Peek keeps asking already, and it is early to choose another carrier.
-    expect(screen.queryByText(/^Keep this page/)).toBeNull();
+    expect(within(card()).getByText('Looks like a number from BRT, but it isn’t listed yet: senders often create it before handover.')).toBeVisible();
+    // Peek keeps asking, as for any number no carrier lists yet, and it is early to choose another carrier.
+    expect(screen.getByText(/^Keep this page: Peek keeps asking the carriers/)).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Choose another carrier' })).toBeNull();
 
     cleanup();
     await shown(waiting({ carrier: 'brt', since: ago(8 * 24) }));
     expect(within(card()).getByText('BRT still doesn’t list it after a week. Check the number with the sender, or choose another carrier.')).toBeVisible();
+    // A week on, the words ask to check the number rather than to keep the page.
+    expect(screen.queryByText(/^Keep this page/)).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Choose another carrier' }));
     // The front door takes the number with its picker open, and the link the carrier chosen moves.
     expect(takeCarrierHandoff()).toEqual({ text: '1234567899', pick: true, link: LINK_ID });
@@ -549,7 +551,7 @@ describe('ParcelPage stages and troubles', () => {
     const part = (type: string) => day.find((entry) => entry.type === type)!.value;
     expect(within(card()).getByText(`No tracking update since ${part('weekday')} ${part('day')} ${part('month')}`)).toBeVisible();
     const note = screen.getByRole('note');
-    expect(note.querySelector('p')).toHaveTextContent(/^Parcels often go quiet on long flights.+Peek keeps asking DHL\.$/);
+    expect(note.querySelector('p')).toHaveTextContent(/^Parcels often go quiet on long flights, at customs or over a weekend\.$/);
     expect(within(note).getByRole('link', { name: 'Get help from DHL' })).toHaveAttribute('href', carrierInfo('dhl').helpUrl);
     expect(freshness()).toHaveTextContent('Last checked: 2 min ago');
   });
@@ -581,8 +583,10 @@ describe('ParcelPage stages and troubles', () => {
   it('says to ask the seller once a parcel has had no news for three weeks', async () => {
     await shown(view([scan('accepted', 40 * 24)]));
     expect(within(card()).getByText(/^No tracking update since /)).toBeVisible();
-    expect(screen.getByRole('note').querySelector('p')).toHaveTextContent(/^Nothing new for over three weeks\. If it still hasn’t arrived, ask the seller\. Peek keeps asking DHL\.$/);
+    expect(screen.getByRole('note').querySelector('p')).toHaveTextContent(/^Nothing new for over three weeks\. If it still hasn’t arrived, ask the seller\.$/);
     expect(screen.queryByText(/go quiet on long flights/)).toBeNull();
+    // The card says Peek still asks.
+    expect(freshness()).toHaveTextContent('Last checked: 2 min ago');
   });
 
   it('says a quiet parcel’s carrier shows nothing of its leg abroad, and links no help a carrier has no page for', async () => {
@@ -604,7 +608,7 @@ describe('ParcelPage stages and troubles', () => {
     // The place the track starts from is not known to the map.
     await shown(view([{ ...move(0), place: undefined }, move(1), move(2), move(3)]));
     expect(within(card()).getByText('These updates look generated')).toBeVisible();
-    expect(screen.getByRole('note')).toHaveTextContent(/^Evenly spaced updates, each in a new place.+Peek keeps asking DHL\.$/);
+    expect(screen.getByRole('note')).toHaveTextContent(/^Evenly spaced updates, each in a new place: most likely generated, not real scans\.$/);
     expect(freshness()).toHaveTextContent('Last checked: 2 min ago');
     expect(card()).not.toHaveClass('peekp-card--map');
   });

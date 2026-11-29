@@ -75,7 +75,7 @@ Peek lee el estado actual de Mój DHL en polaco o inglés, como se indicó antes
 
 Peek comprueba como máximo una vez por hora, también el día de reparto, espera 2 horas tras una comprobación fallida (una actualización manual espera lo mismo) y consulta cada 6 horas pasados siete días sin novedades en «Etiqueta creada».
 
-Si pasan cuatro días sin actualizaciones mientras el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), junto con la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a DHL eCommerce Poland.» y el enlace «Pide ayuda a DHL eCommerce Poland».
+Si pasan cuatro días sin actualizaciones mientras el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), junto con la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a DHL eCommerce Poland».
 
 Puede avisarte de «Cada escaneo», «Pasos importantes» o «Solo la entrega». No puede redirigir el paquete ni contactar con DHL o la tienda por ti.
 

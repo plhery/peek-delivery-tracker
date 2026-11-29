@@ -88,7 +88,7 @@ As horas da APC não trazem fuso horário: o Peek lê-as na hora do Reino Unido 
 
 Enquanto manténs a encomenda aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek verifica até de 10 em 10 minutos, e a partir das 6:00 (hora do Reino Unido) do dia em que sai para distribuição até de 2 em 2 minutos quando o site direto do APC Choice responde, ou de 5 em 5 minutos após uma verificação por navegador. Após dois dias sem novidades (12 horas enquanto a encomenda continuar em «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora em hora; e se ficar em «Etiqueta criada» durante sete dias, de 6 em 6 horas.
 
-Se uma encomenda ainda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novo registo, o Peek assinala-a com «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), explica: «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a APC Overnight.» e mostra «Pede ajuda a APC Overnight». Podes ativar alertas para «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não pode contactar a APC nem a loja por ti.
+Se uma encomenda ainda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novo registo, o Peek assinala-a com «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), explica: «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e mostra «Pede ajuda a APC Overnight». Podes ativar alertas para «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não pode contactar a APC nem a loja por ti.
 
 ## Perguntas sobre o seguimento APC
 

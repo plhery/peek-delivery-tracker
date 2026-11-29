@@ -67,7 +67,7 @@ Z-Leading has no tracker for Peek to read. So for a parcel filed under Z-Leading
 
 Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours after seven days without news at "Label created". On the day the parcel is out for delivery, it checks up to every 15 minutes while you have it open in Peek or with notifications on. A service that didn't know the number is asked again a day later.
 
-When a parcel at "Label created", "Received by carrier" or "In transit" has had no new scan for four days, Peek flags it with the newest scan's day, such as "No tracking update since Mon 12 Oct", and the parcel's page says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Z-Leading." Z-Leading has no help page in Peek, so a "Get help from …" link appears only once Peek follows the delivering company, and only if that company has one. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Z-Leading."
+When a parcel at "Label created", "Received by carrier" or "In transit" has had no new scan for four days, Peek flags it with the newest scan's day, such as "No tracking update since Mon 12 Oct", and the parcel's page says "Parcels often go quiet on long flights, at customs or over a weekend." Z-Leading has no help page in Peek, so a "Get help from …" link appears only once Peek follows the delivering company, and only if that company has one. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Z-Leading or the shop for you.
 

@@ -86,7 +86,7 @@ Peek konnte die Website von Pitney Bowes nicht auslesen, daher nennt diese Seite
 
 **Nichts Neues, sobald die Post es hat.** Nach den ersten Zeilen der Post ist deren eigenes Tracking oft weiter als das von Pitney Bowes, und Peek wechselt nicht selbst dorthin. Öffne die Seite der Post über die Zeile im Pitney-Bowes-Tracker oder lege die Nummer der Post als eigenes Paket in Peek an.
 
-**Tagelang kein Update.** Nach vier Tagen ohne Scan bei einem Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek einen Hinweis („Seit vier Tagen keine Aktualisierung“ bzw. „Keine Aktualisierung seit …“) samt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei Pitney Bowes nach.“ Siehe [Warum sich die Sendungsverfolgung nicht mehr aktualisiert](guide:tracking-not-updating).
+**Tagelang kein Update.** Nach vier Tagen ohne Scan bei einem Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek einen Hinweis („Seit vier Tagen keine Aktualisierung“ bzw. „Keine Aktualisierung seit …“) samt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ Siehe [Warum sich die Sendungsverfolgung nicht mehr aktualisiert](guide:tracking-not-updating).
 
 **Zugestellt, aber nicht da.** Prüfe den Ablageort und frag Nachbarn, danach die zustellende Post und den Verkäufer. Siehe [zugestellt, aber nicht erhalten](guide:delivered-not-received).
 

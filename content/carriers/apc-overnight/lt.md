@@ -88,7 +88,7 @@ APC laikai neturi laiko juostos: Peek juos skaito JK laiku ir rodo pačios APC i
 
 Kol siunta atidaryta arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 JK laiku dieną, kai rodoma `Out for delivery`, kol atsako APC Choice (kas 5 minutes, kai prireikia naršyklės; per sekimo servisus kas 15 minučių); kitu metu kas valandą. Kas valandą tikrinama ir po dviejų dienų be naujienų (12 valandų esant „Label created“ ar „Received by carrier“), o po septynių dienų be naujienų esant „Label created“ — kas 6 valandas.
 
-Kai naujausias skenavimas yra keturių dienų senumo, o siunta tebėra „Label created“, „Received by carrier“ ar „In transit“, Peek pažymi jos dieną („No tracking update since Mon 12 Oct“) ir parodo „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking APC Overnight.“ su nuoroda „Get help from APC Overnight“ į kontaktų puslapį. Po trijų savaičių be naujo skenavimo rašoma „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking APC Overnight.“
+Kai naujausias skenavimas yra keturių dienų senumo, o siunta tebėra „Label created“, „Received by carrier“ ar „In transit“, Peek pažymi jos dieną („No tracking update since Mon 12 Oct“) ir parodo „Parcels often go quiet on long flights, at customs or over a weekend.“ su nuoroda „Get help from APC Overnight“ į kontaktų puslapį. Po trijų savaičių be naujo skenavimo rašoma „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
 Peek gali pranešti apie „Every scan“, „Important steps“ arba „Delivery only“. Susisiekti su APC ar parduotuve tavo vardu Peek negali.
 

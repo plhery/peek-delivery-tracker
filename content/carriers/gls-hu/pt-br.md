@@ -70,7 +70,7 @@ O Peek consulta na GLS Hungria a visão geral que a página de rastreamento exib
 
 O Peek consulta uma encomenda GLS Hungary no máximo uma vez por hora (incluindo atualizações manuais) e aguarda 4 horas após falha na consulta; depois de sete dias em "Etiqueta criada", verifica a cada 6 horas.
 
-Quando o status da GLS Hungria não muda há quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com a data da última mudança observada, como "Sem atualizações desde seg 12 out". A página então mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando GLS Hungary.", com um link "Pedir ajuda a GLS Hungary" para a página de contato. Após três semanas sem novidade, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando GLS Hungary."
+Quando o status da GLS Hungria não muda há quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com a data da última mudança observada, como "Sem atualizações desde seg 12 out". A página então mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.", com um link "Pedir ajuda a GLS Hungary" para a página de contato. Após três semanas sem novidade, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek apenas acompanha o status e não redireciona pacotes via FlexDeliveryService, não prorroga prazos nem contata a GLS Hungria por você.
 

@@ -82,7 +82,7 @@ With the postcode, you see the status, each scan's place on a map, the expected 
 
 Peek checks GLS about once an hour, delivery day included, and refreshing by hand doesn't check sooner (4 hours after a failed check); every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, and every 3 hours after a quiet day.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking GLS Poland.", with a "Get help from GLS Poland" link to GLS Poland's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking GLS Poland."
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GLS Poland" link to GLS Poland's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can pick notification presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot redirect parcels or file complaints with GLS Poland on your behalf.
 

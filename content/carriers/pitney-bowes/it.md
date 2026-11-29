@@ -86,7 +86,7 @@ Peek non ha potuto leggere il sito di Pitney Bowes, quindi questa pagina non ele
 
 **Nessuna novità una volta affidato alle poste.** Dopo le prime righe delle poste, il loro sito può essere più aggiornato di quanto riporta Pitney Bowes e Peek non passa automaticamente alle poste. Apri la pagina delle poste dalla riga sul tracker Pitney Bowes oppure aggiungi il codice postale in Peek come pacco separato.
 
-**Nessun aggiornamento da giorni.** Dopo quattro giorni senza scansioni su un pacco in «Etichetta creata», «Preso in carico» o «In transito», Peek mostra un avviso («Nessun aggiornamento da quattro giorni» o «Nessun aggiornamento da …») con la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a Pitney Bowes.» Vedi [perché il tracking smette di aggiornarsi](guide:tracking-not-updating).
+**Nessun aggiornamento da giorni.** Dopo quattro giorni senza scansioni su un pacco in «Etichetta creata», «Preso in carico» o «In transito», Peek mostra un avviso («Nessun aggiornamento da quattro giorni» o «Nessun aggiornamento da …») con la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» Vedi [perché il tracking smette di aggiornarsi](guide:tracking-not-updating).
 
 **Consegnato ma non ricevuto.** Controlla dove può essere stato lasciato e chiedi ai vicini, poi alle poste che hanno consegnato e al venditore. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 

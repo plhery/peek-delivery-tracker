@@ -61,7 +61,7 @@ A tarifa regulamentar da TForce (LTL Rules Tariff UPGF 102-T, em vigor desde 17 
 
 **Dígito errado.** Um PRO cujo último dígito falhe o controlo não pertence à TForce e o Peek nunca pergunta à TForce por ele. Se escolheres TForce Freight ainda assim, o Peek diz que «não emite números como este» e o envio mostra «Verifica o número de seguimento».
 
-**Sem atualizações.** Após quatro dias sem registos numa carga em «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações desde…», explica que «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a TForce Freight.» e disponibiliza «Pede ajuda a TForce Freight». Pergunta à loja ou remetente. Vê [seguimento que não atualiza](guide:tracking-not-updating).
+**Sem atualizações.** Após quatro dias sem registos numa carga em «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações desde…», explica que «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e disponibiliza «Pede ajuda a TForce Freight». Pergunta à loja ou remetente. Vê [seguimento que não atualiza](guide:tracking-not-updating).
 
 **Entrega falhada.** Após uma linha `Shipment not delivered.`, o Peek assinala o envio («Consulta as instruções da transportadora»). Liga para a TForce ou pede a quem reservou o frete para combinar nova entrega. Mais em [entregas falhadas](guide:missed-delivery).
 

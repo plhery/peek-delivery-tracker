@@ -62,7 +62,7 @@ Für eine Erstattung oder Ersatzlieferung sprich zuerst den Shop an: er hat Forz
 
 **Hängt bei `Generado` oder `Solicitado`.** Der Shop hat die Guía angelegt, Forza hat das Paket aber noch nicht. Frag den Shop, wann er es übergibt.
 
-**Tagelang kein neuer Eintrag.** Bleibt ein Paket in „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit…“ mit Datum) und „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei Forza Delivery Express nach.“ Forza hat in Peek keine Hilfeseite, also keinen Link „Hol dir Hilfe bei …“. Ruf mit deiner Guía bei Forza an. Siehe [warum das Tracking stehen bleibt](guide:tracking-not-updating).
+**Tagelang kein neuer Eintrag.** Bleibt ein Paket in „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit…“ mit Datum) und „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ Forza hat in Peek keine Hilfeseite, also keinen Link „Hol dir Hilfe bei …“. Ruf mit deiner Guía bei Forza an. Siehe [warum das Tracking stehen bleibt](guide:tracking-not-updating).
 
 **Beschädigt oder verloren.** Handle sofort. Laut Forza-AGB hat der Absender 48 Stunden ab Übernahme durch Forza Zeit für eine schriftliche Reklamation, eine pro Paket. Ohne Versicherung begrenzen die AGB die Haftung auf Q800 bzw. den Gegenwert in Landeswährung (100 US$ in den AGB für El Salvador). Absender ist der Shop: informiere ihn noch am selben Tag. Siehe [beschädigte Pakete](guide:damaged-parcel) und [verlorene Pakete](guide:lost-parcel).
 

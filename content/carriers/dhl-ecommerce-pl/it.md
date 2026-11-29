@@ -75,7 +75,7 @@ Peek legge lo stato attuale da Mój DHL in polacco o inglese come sopra e la cro
 
 Peek controlla al massimo una volta all’ora, anche il giorno della consegna, attende 2 ore dopo un controllo fallito (un aggiornamento manuale attende lo stesso tempo) e controlla ogni 6 ore dopo sette giorni senza novità su «Etichetta creata».
 
-Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a DHL eCommerce Poland.» e al link «Chiedi aiuto a DHL eCommerce Poland».
+Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a DHL eCommerce Poland».
 
 Può avvisarti per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Non può reindirizzare il pacco né contattare DHL o il negozio al posto tuo.
 

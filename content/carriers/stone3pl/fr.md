@@ -67,7 +67,7 @@ Stone3PL travaille pour les entreprises qui expédient avec lui et ne publie auc
 
 **Uniquement `Order Submited.` ou `Shipment information received`.** Stone3PL a les données de la commande, mais peut-être pas encore le colis. Si rien ne bouge au bout de plusieurs jours, demande au vendeur si le colis a bien été remis.
 
-**Aucune mise à jour depuis des jours.** Lorsqu’un colis en « Étiquette créée », « Pris en charge » ou « En transit » n’a aucun nouveau scan depuis quatre jours, Peek affiche la date du dernier scan (« Aucune mise à jour depuis … ») ainsi que « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger Stone3PL. », avec le lien « Demande de l’aide à Stone3PL » vers sa page de contact. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating) et [suivre des colis venant de Chine](guide:tracking-from-china).
+**Aucune mise à jour depuis des jours.** Lorsqu’un colis en « Étiquette créée », « Pris en charge » ou « En transit » n’a aucun nouveau scan depuis quatre jours, Peek affiche la date du dernier scan (« Aucune mise à jour depuis … ») ainsi que « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », avec le lien « Demande de l’aide à Stone3PL » vers sa page de contact. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating) et [suivre des colis venant de Chine](guide:tracking-from-china).
 
 **« Problème signalé ».** Stone3PL a signalé une anomalie. Lis la dernière ligne, puis demande au vendeur quelle est la suite.
 

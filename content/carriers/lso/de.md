@@ -79,7 +79,7 @@ Peek kann die eigene LSO-Seite nicht direkt auslesen. Stattdessen verfolgt es LS
 
 Peek prüft stündlich, alle 3 Stunden, sobald ein Tag ohne neuen Scan vergangen ist, alle 6 Stunden, wenn das Paket sieben Tage lang im Status „Etikett erstellt“ bleibt, und an dem Tag, an dem das Paket in Zustellung geht, bis zu alle 15 Minuten, solange du das Paket in Peek geöffnet hast oder Benachrichtigungen aktiviert sind.
 
-Bleibt ein Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei LSO nach.“ und bietet „Hol dir Hilfe bei LSO“ an. Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ aktivieren. Für die Unterschrift, eine Reklamation oder ein Lieferproblem wende dich an LSO oder den Shop.
+Bleibt ein Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und bietet „Hol dir Hilfe bei LSO“ an. Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ aktivieren. Für die Unterschrift, eine Reklamation oder ein Lieferproblem wende dich an LSO oder den Shop.
 
 ## Häufige Fragen zur LSO-Sendungsverfolgung
 

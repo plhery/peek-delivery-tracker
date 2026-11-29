@@ -68,7 +68,7 @@ FAR arbeitet für Shops und Plattformen, die in der FAQ an ihren Kundenbetreuer 
 
 **Noch nichts sichtbar.** Findet FAR noch keine Daten, zeigt Peek „Warten auf FAR International“ und fragt weiter nach. Bleibt es einige Tage leer, prüfe die Nummer beim Verkäufer.
 
-**Tagelang keine Meldung.** Die FAR-FAQ weist darauf hin, dass Flugscans verzögert erscheinen können. Kommt unterwegs vier Tage lang keine neue Zeile, zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei FAR International nach.“. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating) und [Pakete aus China verfolgen](guide:tracking-from-china).
+**Tagelang keine Meldung.** Die FAR-FAQ weist darauf hin, dass Flugscans verzögert erscheinen können. Kommt unterwegs vier Tage lang keine neue Zeile, zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating) und [Pakete aus China verfolgen](guide:tracking-from-china).
 
 **Zugestellt, aber nicht da.** Die FAR-FAQ rät, rund um das Haus zu suchen (Ecken, Eingang, Postfach, Paketfach oder ähnliche Ablagen) und Verwandte sowie Nachbarn zu fragen. Bleibt das Paket verschwunden, informiere sofort den Verkäufer: Eine Nachforschung muss binnen **14 Tagen** ab dem Zustelldatum über den Verkäufer bei FAR gestartet werden. Siehe [zugestellt, aber nicht erhalten](guide:delivered-not-received).
 

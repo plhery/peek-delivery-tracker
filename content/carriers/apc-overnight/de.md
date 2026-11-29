@@ -88,7 +88,7 @@ Zeitangaben von APC enthalten keine Zeitzone: Peek liest sie in britischer Zeit 
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek bis zu alle 10 Minuten, und ab 6 Uhr britischer Zeit am Tag, an dem das Paket in Zustellung geht, bis zu alle 2 Minuten bei direkter Antwort von APC Choice oder alle 5 Minuten nach einer Browser-Prüfung. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange der Status bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ steht) prüft Peek stündlich; bleibt der Status sieben Tage lang bei „Etikett erstellt“, alle 6 Stunden.
 
-Bleibt ein Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei APC Overnight nach.“ und bietet „Hol dir Hilfe bei APC Overnight“ an. Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ einstellen. Peek kann weder APC noch den Shop für dich kontaktieren.
+Bleibt ein Paket im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und bietet „Hol dir Hilfe bei APC Overnight“ an. Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ einstellen. Peek kann weder APC noch den Shop für dich kontaktieren.
 
 ## Häufige Fragen zur APC-Sendungsverfolgung
 

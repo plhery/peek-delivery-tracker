@@ -83,7 +83,7 @@ A Peek szó szerint jeleníti meg a lengyel szövegeket, térképen mutatja az e
 
 Amíg nyitva tartod a csomagot a Peekben, legfeljebb 10 percenként frissít. Mivel az ORLEN Paczka nem ad kézbesítési napot és nem küld kiszállítási státuszt, a Peek sosem vált kézbesítési napi vagy 2 perces ritmusra. Egyébként óránként ellenőriz. 12 órányi változatlan „Label created” vagy „Received by carrier” állapot, illetve két hír nélküli nap után mindig óránként ellenőriz, hét napnyi változatlan „Label created” után pedig 6 óránként.
 
-Ha a legfrissebb beolvasás négy napos és a csomag még mindig „Label created”, „Received by carrier” vagy „In transit” állapotú, a Peek megjelöli a napjával („No tracking update since Mon 12 Oct”), és megmutatja a „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking ORLEN Paczka.” üzenetet a „Get help from ORLEN Paczka” kapcsolati hivatkozással. Három hét után új beolvasás nélkül a szöveg: „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking ORLEN Paczka.”
+Ha a legfrissebb beolvasás négy napos és a csomag még mindig „Label created”, „Received by carrier” vagy „In transit” állapotú, a Peek megjelöli a napjával („No tracking update since Mon 12 Oct”), és megmutatja a „Parcels often go quiet on long flights, at customs or over a weekend.” üzenetet a „Get help from ORLEN Paczka” kapcsolati hivatkozással. Három hét után új beolvasás nélkül a szöveg: „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.”
 
 A Peek értesíthet „Every scan”, „Important steps” vagy „Delivery only” módban.
 

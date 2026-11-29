@@ -88,7 +88,7 @@ Für andere Länder siehe [Paket hängt beim Zoll](guide:customs) und kläre mit
 
 **Noch nichts zu sehen.** Eine unter Mainfreight gespeicherte Sendung, die sein Tracker noch nicht führt, zeigt „Warten auf Mainfreight“, während Peek weiter fragt. Eingefügte 11 Ziffern ohne Treffer bei irgendeinem Dienst zeigen „Noch kein Sendungsverlauf“. Prüfe die Ziffern und frage den Absender, ob Mainfreight die Ware schon abgeholt hat.
 
-**Keine Bewegung.** Nach vier Tagen ohne neuen Schritt bei „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei Mainfreight nach.“, erst dann samt Link „Hol dir Hilfe bei Mainfreight“ zum Kontaktformular. Frage Shop oder Absender nach dem Grund. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+**Keine Bewegung.** Nach vier Tagen ohne neuen Schritt bei „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“, erst dann samt Link „Hol dir Hilfe bei Mainfreight“ zum Kontaktformular. Frage Shop oder Absender nach dem Grund. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **Beschädigt, unvollständig oder verloren.** Melde es zuerst dem Shop oder Absender als Auftraggeber. In Neuseeland und Australien gelten Mainfreights Bedingungen und das örtliche Recht. Für zwischenstaatliche US-Lkw-Fracht regelt das US-Bundesrecht:
 

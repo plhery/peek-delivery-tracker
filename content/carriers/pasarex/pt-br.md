@@ -53,7 +53,7 @@ O Peek organiza os eventos da PasarEX em etapas limpas: **Etiqueta criada** para
 
 O Peek consulta o rastreador da PasarEX no máximo uma vez por hora — o menor intervalo permitido pela PasarEX, inclusive após falha, estando o pacote aberto ou não — e não faz verificações a cada 2 minutos no dia da entrega. Após sete dias em "Etiqueta criada", consulta a cada 6 horas. Quando o rastreador da PasarEX não responde e o Peek acompanha apenas por serviços de rastreamento, consulta de hora em hora e a cada 3 horas após um dia sem novidades.
 
-Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". A página do pacote então exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando PasarEX." Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando PasarEX."
+Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". A página do pacote então exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 Escolha **Cada movimentação**, **Etapas importantes** ou **Só a entrega** nas configurações de alertas do Peek para decidir quais atualizações geram notificações.
 

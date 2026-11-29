@@ -79,7 +79,7 @@ Peek nie potrafi odczytać bezpośrednio własnego śledzenia LSO. Zamiast tego 
 
 Peek sprawdza co godzinę, co 3 godziny po upływie doby bez nowego skanu, co 6 godzin, jeśli przesyłka pozostaje na etapie „Zarejestrowana” przez siedem dni, oraz nawet co 15 minut w dniu wyjścia paczki do doręczenia, dopóki masz paczkę otwartą w Peek lub włączone powiadomienia.
 
-Gdy przesyłka nadal na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu od czterech dni, Peek oznacza ją komunikatem „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), wyjaśnia: „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika LSO.” i pokazuje link „Poproś przewoźnika LSO o pomoc”. Możesz wybrać powiadomienia „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. W sprawie podpisu, reklamacji lub problemu z doręczeniem skontaktuj się z LSO albo ze sklepem.
+Gdy przesyłka nadal na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu od czterech dni, Peek oznacza ją komunikatem „Brak aktualizacji od czterech dni” (lub „Brak aktualizacji od …”), wyjaśnia: „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” i pokazuje link „Poproś przewoźnika LSO o pomoc”. Możesz wybrać powiadomienia „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. W sprawie podpisu, reklamacji lub problemu z doręczeniem skontaktuj się z LSO albo ze sklepem.
 
 ## Pytania o śledzenie LSO
 

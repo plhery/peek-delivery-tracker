@@ -608,19 +608,19 @@ class ParcelStatesDeviceShots {
         return lamp.copy(trackingEvents = moves)
     }
 
-    /** B-ST11: made-up scans are flagged, and the page says the carrier is still asked, by its name. */
+    /** B-ST11: made-up scans are flagged, and the page says they are most likely generated. */
     @Test
-    fun madeUpScansAreFlaggedAndTheCarrierIsStillAsked() {
+    fun madeUpScansAreFlaggedAndSaidToBeGenerated() {
         val parcels = demo("Moon lamp" to ::generated)
         val lamp = parcels.named("Moon lamp")
         assertEquals(ParcelAttention.Generated, lamp.attention(CAPTURED))
         walk.show(parcels)
         walk.open(lamp)
         assertTrue(walk.inPage(walk.text("attention.generated")))
-        val asking = "Peek keeps asking ${name(lamp.carrier)}."
-        compose.onNode(hasText(asking, substring = true) and hasAnyAncestor(hasTestTag(PARCEL_PAGE)), useUnmergedTree = true).performScrollTo()
+        val note = walk.text("link.generated")
+        compose.onNode(hasText(note, substring = true) and hasAnyAncestor(hasTestTag(PARCEL_PAGE)), useUnmergedTree = true).performScrollTo()
         walk.settle()
-        assertTrue(walk.inPage(asking))
+        assertTrue(walk.inPage(note))
         walk.shot("B-ST11-generated")
     }
 

@@ -52,7 +52,7 @@ O Peek não consulta a E24 diretamente e acompanha as remessas da E24 por meio d
 
 Enquanto acompanha a encomenda por serviços de rastreamento, o Peek verifica a cada hora, passa a consultar a cada 3 horas depois de um dia sem nova movimentação e verifica até a cada 15 minutos no dia em que a encomenda sai para entrega, enquanto você estiver com ela aberta ou com notificações ativadas.
 
-Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". A página do pacote então exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando E24." Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando E24."
+Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". A página do pacote então exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek apenas acompanha atualizações de rastreamento e não pode agendar entregas, alterar seu endereço nem contatar a Metro Supply Chain ou a loja em seu nome.
 

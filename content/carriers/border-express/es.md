@@ -50,7 +50,7 @@ Esta página no detalla normas de intentos de entrega, avisos, entrega sin firma
 
 **Detenido en «Etiqueta creada».** Border Express tiene los datos del paquete pero ningún escaneo fechado todavía. Su rastreador puede mostrar `Picked Up` sin hora — que Peek omite —, así que mira allí primero. Si solo indica `Shipment Data Received`, pregunta a la tienda cuándo lo entregó.
 
-**Días sin actualizaciones.** Cuando un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» lleva cuatro días sin un nuevo paso, Peek muestra la fecha del último escaneo («Sin novedades desde el …») y señala «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a Border Express.», junto al enlace «Pide ayuda a Border Express» hacia su página de atención al cliente. Ver [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating).
+**Días sin actualizaciones.** Cuando un paquete en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» lleva cuatro días sin un nuevo paso, Peek muestra la fecha del último escaneo («Sin novedades desde el …») y señala «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», junto al enlace «Pide ayuda a Border Express» hacia su página de atención al cliente. Ver [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating).
 
 **Entrega parcial.** Revisa lo recibido frente a tu pedido. El resto del envío sigue en camino y el rastreador de Border Express muestra los escaneos de cada bulto por separado, que Peek omite.
 

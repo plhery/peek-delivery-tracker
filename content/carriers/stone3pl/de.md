@@ -67,7 +67,7 @@ Stone3PL arbeitet für versendende Unternehmen und bietet keine Hilfeseiten für
 
 **Nur `Order Submited.` oder `Shipment information received`.** Stone3PL hat die Auftragsdaten, das Paket aber möglicherweise noch nicht. Tut sich mehrere Tage nichts, frag den Verkäufer, ob es übergeben wurde.
 
-**Seit Tagen kein Update.** Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neue Zeile, zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) und den Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei Stone3PL nach.“ samt dem Link „Hol dir Hilfe bei Stone3PL“ zur Kontaktseite. Siehe [warum die Sendungsverfolgung stoppt](guide:tracking-not-updating) und [Pakete aus China verfolgen](guide:tracking-from-china).
+**Seit Tagen kein Update.** Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neue Zeile, zeigt Peek das Datum des letzten Scans („Keine Aktualisierung seit …“) und den Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ samt dem Link „Hol dir Hilfe bei Stone3PL“ zur Kontaktseite. Siehe [warum die Sendungsverfolgung stoppt](guide:tracking-not-updating) und [Pakete aus China verfolgen](guide:tracking-from-china).
 
 **„Problem gemeldet“.** Stone3PL hat eine Störung vermerkt. Lies die neueste Zeile und frag den Verkäufer, wie es weitergeht.
 

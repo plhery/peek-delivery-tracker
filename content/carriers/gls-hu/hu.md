@@ -70,7 +70,7 @@ A Peek a GLS Hungary áttekintő adatait kéri le, ugyanazt, amit a csomagkövet
 
 A Peek egy GLS Hungary-csomagot legfeljebb óránként egyszer ellenőriz, a kézi frissítést is beleértve, sikertelen ellenőrzés után pedig 4 órát vár. Hét nap „Label created” állapot után 6 óránként ellenőriz.
 
-Ha a GLS Hungary állapota négy napja nem változott, és a csomag még „Label created”, „Received by carrier” vagy „In transit” állapotban van, a Peek azzal a nappal jelzi, amikor utoljára változást látott, például: „No tracking update since Mon 12 Oct”. A csomag oldalán ekkor ez áll: „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking GLS Hungary.”, és egy „Get help from GLS Hungary” hivatkozás a GLS Hungary kapcsolati oldalára visz. Három hét új hír nélkül: „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking GLS Hungary.”
+Ha a GLS Hungary állapota négy napja nem változott, és a csomag még „Label created”, „Received by carrier” vagy „In transit” állapotban van, a Peek azzal a nappal jelzi, amikor utoljára változást látott, például: „No tracking update since Mon 12 Oct”. A csomag oldalán ekkor ez áll: „Parcels often go quiet on long flights, at customs or over a weekend.”, és egy „Get help from GLS Hungary” hivatkozás a GLS Hungary kapcsolati oldalára visz. Három hét új hír nélkül: „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.”
 
 Választhatsz értesítési beállítást: „Every scan”, „Important steps” vagy „Delivery only”. A Peek csak követi a csomag állapotát, és nem tudja átirányítani a küldeményt vagy felvenni a kapcsolatot a GLS Hungary-val helyetted.
 

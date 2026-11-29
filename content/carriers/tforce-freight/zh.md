@@ -61,7 +61,7 @@ TForce 的《零担运价规则》（LTL Rules Tariff UPGF 102-T，自 2026 年 
 
 **数字输错。** 末位通不过除 7 取余校验的 PRO 单号不可能属于 TForce，Peek 绝不会向 TForce 查询。若手动强选 TForce Freight，Peek 会提示其“不使用这种格式的单号”，页面并显示“请检查运单号”。
 
-**不更新。** 处于“已揽收”或“运输中”且连续 4 天无新记录时，Peek 会以最后一条扫描的日期标出提示（如“自10月12日周一起没有物流更新”），附带“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。Peek 会持续向 TForce Freight 查询。”以及“向 TForce Freight 寻求帮助”链接。请联系网店或发货方；详见[物流停止更新的原因](guide:tracking-not-updating)（英文）。
+**不更新。** 处于“已揽收”或“运输中”且连续 4 天无新记录时，Peek 会以最后一条扫描的日期标出提示（如“自10月12日周一起没有物流更新”），附带“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”以及“向 TForce Freight 寻求帮助”链接。请联系网店或发货方；详见[物流停止更新的原因](guide:tracking-not-updating)（英文）。
 
 **派送未成功。** 出现 `Shipment not delivered.` 后，Peek 会提示“查看快递公司的后续安排”。请致电 TForce 或联系订舱方重新安排送货。另见[派送未成功怎么办](guide:missed-delivery)（英文）。
 

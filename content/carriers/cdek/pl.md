@@ -63,7 +63,7 @@ Strona zamówienia na my.cdek.ru pokazuje punkt odbioru, jego adres, kontakt, go
 
 **Tylko `Создан` albo brak etapów.** Nadawca mógł jeszcze nie oddać paczki albo w numerze jest błąd. Peek sprawdza dalej. Porównaj cyfry z wiadomością sklepu, a po kilku dniach zapytaj sprzedawcę.
 
-**Brak zmian przez kilka dni.** Gdy ostatni wpis ma cztery dni lub więcej przed wyjściem do doręczenia albo punktem odbioru, Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika CDEK.” wyłącznie w tej informacji z linkiem „Poproś przewoźnika CDEK o pomoc” do FAQ. Zobacz [śledzenie nie aktualizuje się](guide:tracking-not-updating).
+**Brak zmian przez kilka dni.** Gdy ostatni wpis ma cztery dni lub więcej przed wyjściem do doręczenia albo punktem odbioru, Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” wyłącznie w tej informacji z linkiem „Poproś przewoźnika CDEK o pomoc” do FAQ. Zobacz [śledzenie nie aktualizuje się](guide:tracking-not-updating).
 
 **`Курьер не смог доставить заказ`.** Nieudana próba. Kolejna pojawi się znów jako `Выдан курьеру`; jeśli nie, zapytaj sklep.
 

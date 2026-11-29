@@ -93,7 +93,7 @@ Pega el número en [Peek](/), con o sin paréntesis: Peek une automáticamente u
 
 Mientras tengas el envío abierto en Peek, o el día de entrega si las notificaciones están activadas, Peek comprueba hasta cada 10 minutos, y a partir de las 6:00 (hora alemana) del día en que PIN escanea el envío en reparto hasta cada 2 minutos mientras el rastreador propio de PIN responda. Después de dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), Peek comprueba cada hora; y si permanece siete días en «Etiqueta creada», cada 6 horas.
 
-Si un envío aún en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin un nuevo escaneo, Peek lo marca con «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), explica «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a PIN AG.» y muestra «Pide ayuda a PIN AG». Puedes activar avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega».
+Si un envío aún en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin un nuevo escaneo, Peek lo marca con «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), explica «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y muestra «Pide ayuda a PIN AG». Puedes activar avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 
 ## Preguntas sobre el seguimiento de PIN AG
 

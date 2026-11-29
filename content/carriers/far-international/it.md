@@ -68,7 +68,7 @@ FAR lavora per negozi e marketplace, che nelle FAQ vengono indirizzati al propri
 
 **Ancora nessun dato.** Se il tracker di FAR non ha ancora nulla, Peek mostra «In attesa di FAR International» e continua a controllare. Se dopo alcuni giorni non cambia nulla, verifica il codice con il venditore.
 
-**Nessun aggiornamento da giorni.** Le FAQ di FAR segnalano che gli aggiornamenti sui voli possono arrivare in ritardo. Dopo quattro giorni senza novità lungo il percorso, Peek mostra nella tua lista il giorno dell’ultima scansione («Nessun aggiornamento da …») e nella scheda «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a FAR International.». Vedi [tracciamento che non si aggiorna](guide:tracking-not-updating) e [tracciare pacchi dalla Cina](guide:tracking-from-china).
+**Nessun aggiornamento da giorni.** Le FAQ di FAR segnalano che gli aggiornamenti sui voli possono arrivare in ritardo. Dopo quattro giorni senza novità lungo il percorso, Peek mostra nella tua lista il giorno dell’ultima scansione («Nessun aggiornamento da …») e nella scheda «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.». Vedi [tracciamento che non si aggiorna](guide:tracking-not-updating) e [tracciare pacchi dalla Cina](guide:tracking-from-china).
 
 **Consegnato ma non ricevuto.** Le FAQ di FAR consigliano di controllare intorno a casa (angoli, ingresso, casella postale, armadietto o altri posti possibili) e di chiedere a parenti e vicini. Se continua a mancare, avvisa subito il venditore: l’indagine di reclamo va aperta entro **14 giorni** dalla data di firma tramite il venditore presso FAR. Vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 

@@ -93,7 +93,7 @@ Cola o número no [Peek](/), com ou sem parênteses: o Peek junta um último dí
 
 Enquanto manténs o envio aberto no Peek, ou no dia da entrega com as notificações ativadas, o Peek verifica até de 10 em 10 minutos, e a partir das 6:00 (hora alemã) do dia em que a PIN regista o envio em distribuição até de 2 em 2 minutos enquanto o site próprio da PIN responder. Após dois dias sem novidades (12 horas enquanto o envio continuar em «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora em hora; e se ficar em «Etiqueta criada» durante sete dias, de 6 em 6 horas.
 
-Se um envio ainda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novo registo, o Peek assinala-o com «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), explica: «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a PIN AG.» e mostra «Pede ajuda a PIN AG». Podes escolher notificações para «Todos os registos», «Passos importantes» ou «Só a entrega».
+Se um envio ainda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novo registo, o Peek assinala-o com «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), explica: «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e mostra «Pede ajuda a PIN AG». Podes escolher notificações para «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 ## Perguntas sobre o seguimento PIN AG
 

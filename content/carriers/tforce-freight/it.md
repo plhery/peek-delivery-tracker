@@ -61,7 +61,7 @@ Il regolamento tariffario di TForce (LTL Rules Tariff UPGF 102-T, in vigore dal 
 
 **Cifra errata.** Un PRO con cifra di controllo errata non appartiene a TForce e Peek non interroga mai TForce. Se selezioni comunque TForce Freight, Peek indica che «non emette numeri come questo» e la spedizione mostra «Controlla il numero di tracciamento».
 
-**Nessun aggiornamento.** Dopo quattro giorni senza scansioni su una spedizione «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da…», ricorda che «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a TForce Freight.» e propone «Chiedi aiuto a TForce Freight». Chiedi al negozio o al mittente. Vedi [tracciamento che non si aggiorna](guide:tracking-not-updating).
+**Nessun aggiornamento.** Dopo quattro giorni senza scansioni su una spedizione «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da…», ricorda che «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e propone «Chiedi aiuto a TForce Freight». Chiedi al negozio o al mittente. Vedi [tracciamento che non si aggiorna](guide:tracking-not-updating).
 
 **Mancata consegna.** Dopo una riga `Shipment not delivered.`, Peek segnala la spedizione («Controlla le istruzioni del corriere»). Chiama TForce o chiedi a chi ha prenotato il trasporto di fissare una nuova consegna. Vedi [consegne mancate](guide:missed-delivery).
 

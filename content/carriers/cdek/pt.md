@@ -63,7 +63,7 @@ A página do pedido em my.cdek.ru mostra o ponto de recolha, morada, contactos, 
 
 **Apenas `Создан` ou sem passos.** O vendedor pode ainda não ter entregue o volume ou o código tem gralha. O Peek continua a verificar. Confere dígito a dígito e pergunta à loja se passarem dias sem mudança.
 
-**Dias sem novidades.** Se o registo mais recente tiver quatro dias ou mais antes da distribuição ou do ponto de recolha, o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã da encomenda «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a CDEK.», apenas nesse aviso com a ligação «Pede ajuda a CDEK» para as FAQ. Vê [seguimento que não atualiza](guide:tracking-not-updating).
+**Dias sem novidades.** Se o registo mais recente tiver quatro dias ou mais antes da distribuição ou do ponto de recolha, o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã da encomenda «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», apenas nesse aviso com a ligação «Pede ajuda a CDEK» para as FAQ. Vê [seguimento que não atualiza](guide:tracking-not-updating).
 
 **`Курьер не смог доставить заказ`.** Tentativa falhada. Nova tentativa surge de novo como `Выдан курьеру`; se não surgir, fala com a loja.
 

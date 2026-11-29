@@ -91,7 +91,7 @@ Peek čita vlastito praćenje M-ONE-a. Dobivate status i povijest izvornim srpsk
 
 Dok vam je paket otvoren u Peeku, ili na dan njegove dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta, a na dan kada paket krene na dostavu do svake 2 minute od 6:00 po srpskom vremenu, dok god vlastito praćenje M-ONE-a odgovara. Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“), Peek provjerava svakih sat vremena, a svakih 6 sati kad paket sedam dana prikazuje „Label created“.
 
-Kad je najnovije skeniranje staro četiri dana, a paket je još na „Label created“, „Received by carrier“ ili „In transit“, Peek ga označava danom tog skeniranja, primjerice „No tracking update since Mon 12 Oct“. Stranica paketa tada navodi „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking M-ONE.“, uz poveznicu „Get help from M-ONE“ na stranicu kontakata M-ONE-a. Nakon tri tjedna bez novog skeniranja piše „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking M-ONE.“.
+Kad je najnovije skeniranje staro četiri dana, a paket je još na „Label created“, „Received by carrier“ ili „In transit“, Peek ga označava danom tog skeniranja, primjerice „No tracking update since Mon 12 Oct“. Stranica paketa tada navodi „Parcels often go quiet on long flights, at customs or over a weekend.“, uz poveznicu „Get help from M-ONE“ na stranicu kontakata M-ONE-a. Nakon tri tjedna bez novog skeniranja piše „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“.
 
 Peek vas može obavijestiti za „Every scan“, „Important steps“ ili „Delivery only“. Ne može preusmjeriti paket, pokrenuti prigovor ni kontaktirati M-ONE ili trgovinu umjesto vas.
 

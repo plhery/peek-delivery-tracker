@@ -50,7 +50,7 @@ Cette page ne donne aucune règle sur les tentatives de livraison, les avis de p
 
 **Bloqué sur « Étiquette créée ».** Border Express possède les données du colis mais aucun scan horodaté pour le moment. Son suivi affiche peut-être `Picked Up` sans heure — que Peek laisse de côté —, vérifie donc là-bas en premier. S’il n’indique encore que `Shipment Data Received`, demande à la boutique quand elle a remis le colis.
 
-**Aucune mise à jour depuis des jours.** Lorsqu’un colis en « Étiquette créée », « Pris en charge » ou « En transit » n’a pas eu de nouvelle étape depuis quatre jours, Peek affiche la date du dernier scan (« Aucune mise à jour depuis … ») et indique « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger Border Express. », avec le lien « Demande de l’aide à Border Express » vers sa page de service client. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating).
+**Aucune mise à jour depuis des jours.** Lorsqu’un colis en « Étiquette créée », « Pris en charge » ou « En transit » n’a pas eu de nouvelle étape depuis quatre jours, Peek affiche la date du dernier scan (« Aucune mise à jour depuis … ») et indique « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », avec le lien « Demande de l’aide à Border Express » vers sa page de service client. Voir [pourquoi un suivi ne se met plus à jour](guide:tracking-not-updating).
 
 **Partiellement livré.** Compare ce que tu as reçu avec ta commande. Le reste de l’envoi est toujours en route, et le suivi Border Express détaille les scans de chaque article individuel, que Peek n’affiche pas.
 

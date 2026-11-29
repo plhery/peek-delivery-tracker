@@ -94,7 +94,7 @@ Peek muestra entonces el estado, el historial con la ciudad (y el país) de cada
 
 Los textos de Speedy aparecen en inglés tal como los redacta Speedy; `Delivered` se muestra con las palabras de Peek. Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos, y desde las 6:00 hora de Bulgaria el día en que Speedy lo marca en reparto: hasta cada 2 minutos cuando responde el rastreador directo de Speedy, hasta cada 5 minutos tras una comprobación por navegador, o hasta cada 15 minutos mediante servicios de seguimiento. Tras dos días sin novedades (12 horas mientras siga mostrando «Etiqueta creada» o «Admitido por el transportista»), Peek consulta cada hora, y tras siete días sin novedades en «Etiqueta creada», cada 6 horas.
 
-Si pasan cuatro días sin actualizaciones mientras el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), acompañado de la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a Speedy.» y el enlace «Pide ayuda a Speedy».
+Si pasan cuatro días sin actualizaciones mientras el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), acompañado de la nota «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y el enlace «Pide ayuda a Speedy».
 
 Sus notificaciones cubren «Cada escaneo», «Pasos importantes» o «Solo la entrega». No puede ampliar un plazo de recogida ni reenviarte el PIN.
 

@@ -93,7 +93,7 @@ Füge die Nummer in [Peek](/) ein – mit oder ohne Klammern: Peek hängt eine e
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek bis zu alle 10 Minuten, und ab 6 Uhr deutscher Zeit am Tag, an dem PIN die Sendung in Zustellung scannt, bis zu alle 2 Minuten, solange PINs eigener Tracker antwortet. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange die Sendung noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich; bleibt sie sieben Tage lang bei „Etikett erstellt“, alle 6 Stunden.
 
-Bleibt eine Sendung im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei PIN AG nach.“ und bietet „Hol dir Hilfe bei PIN AG“ an. Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ einstellen.
+Bleibt eine Sendung im Status „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, meldet Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“), erklärt: „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und bietet „Hol dir Hilfe bei PIN AG“ an. Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ einstellen.
 
 ## Häufige Fragen zur PIN-AG-Sendungsverfolgung
 

@@ -68,7 +68,7 @@ FAR obsługuje sklepy i platformy, a jej FAQ kieruje je do opiekuna klienta w FA
 
 **Brak danych.** Jeśli wyszukiwarka FAR nie zwraca jeszcze żadnych zdarzeń, Peek pokazuje „Oczekiwanie na przewoźnika FAR International” i sprawdza dalej. Gdy po kilku dniach nic się nie pojawi, potwierdź numer u sprzedawcy.
 
-**Brak zmian od kilku dni.** FAQ FAR ostrzega, że aktualizacje lotnicze mogą pojawiać się z opóźnieniem. Po czterech dniach bez nowego skanu w trasie Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika FAR International.”. Zobacz [śledzenie nie aktualizuje się](guide:tracking-not-updating) oraz [śledzenie paczek z Chin](guide:tracking-from-china).
+**Brak zmian od kilku dni.** FAQ FAR ostrzega, że aktualizacje lotnicze mogą pojawiać się z opóźnieniem. Po czterech dniach bez nowego skanu w trasie Peek pokazuje na liście dzień ostatniego skanu („Brak aktualizacji od …”), a na karcie paczki „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”. Zobacz [śledzenie nie aktualizuje się](guide:tracking-not-updating) oraz [śledzenie paczek z Chin](guide:tracking-from-china).
 
 **Doręczona, ale jej nie ma.** FAQ FAR radzi sprawdzić otoczenie domu (zakamarki, wejście, skrytkę pocztową, schowek lub inne możliwe miejsca) i zapytać domowników oraz sąsiadów. Jeśli nadal jej brak, natychmiast powiadom sprzedawcę: postępowanie reklamacyjne trzeba wszcząć w ciągu **14 dni** od daty podpisania odbioru, a zgłasza je sprzedawca w FAR. Zobacz [doręczono, ale nie ma paczki](guide:delivered-not-received).
 

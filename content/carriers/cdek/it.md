@@ -63,7 +63,7 @@ La pagina d’ordine su my.cdek.ru riporta punto di ritiro, indirizzo, contatti,
 
 **Solo `Создан` o nessun passaggio.** Il mittente potrebbe non aver ancora consegnato il pacco oppure c’è un errore nel numero. Peek continua a chiedere. Controlla le cifre con il messaggio del venditore e chiedi al negozio dopo qualche giorno.
 
-**Giorni senza aggiornamenti.** Se l’ultimo passaggio risale ad almeno quattro giorni fa prima della consegna o del punto di ritiro, Peek mostra nella tua lista il giorno dell’ultima scansione («Nessun aggiornamento da …») e nella scheda «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a CDEK.», solo in quell’avviso con il link «Chiedi aiuto a CDEK» alle FAQ. Vedi [tracciamento che non si aggiorna](guide:tracking-not-updating).
+**Giorni senza aggiornamenti.** Se l’ultimo passaggio risale ad almeno quattro giorni fa prima della consegna o del punto di ritiro, Peek mostra nella tua lista il giorno dell’ultima scansione («Nessun aggiornamento da …») e nella scheda «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», solo in quell’avviso con il link «Chiedi aiuto a CDEK» alle FAQ. Vedi [tracciamento che non si aggiorna](guide:tracking-not-updating).
 
 **`Курьер не смог доставить заказ`.** Tentativo non riuscito. Un nuovo tentativo apparirà come `Выдан курьеру`; se non arriva, contatta il negozio.
 

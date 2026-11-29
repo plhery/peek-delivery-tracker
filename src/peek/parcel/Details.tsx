@@ -175,9 +175,9 @@ export function NoteCard({ note }: { note: Note }) {
 
 /**
  * What needs saying beside the card: why nothing moves, what the carrier
- * said, why the latest update is missing. Each says what happened and what
- * Peek keeps doing; the carrier's own page is linked below the number, and
- * again in the note of a carrier whose site is down.
+ * said, why the latest update is missing. Each says what happened; the card
+ * says when Peek last asked the carrier. The carrier's own page is linked
+ * below the number, and again in the note of a carrier whose site is down.
  */
 export function Notes({ view, stage, flag, trouble, carrier, outage }: {
   view: ParcelLinkView;

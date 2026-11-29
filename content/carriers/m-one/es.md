@@ -91,7 +91,7 @@ Peek lee directamente el rastreador de M-ONE. Obtienes el estado y el historial 
 
 Mientras tengas el paquete abierto en Peek, o el día de entrega si las notificaciones están activadas, Peek comprueba hasta cada 10 minutos, y a partir de las 6:00 (hora de Serbia) del día en que sale a reparto hasta cada 2 minutos mientras el rastreador propio de M-ONE responda. Después de dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), Peek comprueba cada hora; y si permanece siete días en «Etiqueta creada», cada 6 horas.
 
-Si un paquete que sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin un nuevo escaneo, Peek lo marca con «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), explica «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a M-ONE.» y ofrece «Pide ayuda a M-ONE». Puedes activar avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede redirigir un paquete, abrir una reclamación ni contactar con M-ONE o la tienda por ti.
+Si un paquete que sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin un nuevo escaneo, Peek lo marca con «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), explica «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y ofrece «Pide ayuda a M-ONE». Puedes activar avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Peek no puede redirigir un paquete, abrir una reclamación ni contactar con M-ONE o la tienda por ti.
 
 ## Preguntas sobre el seguimiento de M-ONE
 

@@ -61,7 +61,7 @@ TForce's rules tariff (LTL Rules Tariff UPGF 102-T, effective 17 August 2026) se
 
 **A digit is wrong.** A PRO whose last digit fails the check isn't TForce's, and Peek never asks TForce about it. If you pick TForce Freight anyway, Peek says it "doesn’t issue numbers like this one", and the shipment shows "Check the tracking number".
 
-**Not updating.** After four days without a new line, a shipment showing "Received by carrier" or "In transit" gets a flag with the day of its latest line ("No tracking update since Mon 12 Oct"), with the note "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking TForce Freight." and a "Get help from TForce Freight" link. Ask the shop or the shipper. See [tracking that isn't updating](guide:tracking-not-updating).
+**Not updating.** After four days without a new line, a shipment showing "Received by carrier" or "In transit" gets a flag with the day of its latest line ("No tracking update since Mon 12 Oct"), with the note "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from TForce Freight" link. Ask the shop or the shipper. See [tracking that isn't updating](guide:tracking-not-updating).
 
 **Missed delivery.** After a `Shipment not delivered.` line, Peek flags the shipment ("Check the carrier’s next steps"). Call TForce or ask whoever booked the freight to set a new delivery. More in [missed deliveries](guide:missed-delivery).
 

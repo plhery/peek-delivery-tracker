@@ -67,7 +67,7 @@ A Stone3PL trabalha para as empresas que expedem consigo e não tem páginas de 
 
 **Apenas `Order Submited.` ou `Shipment information received`.** A Stone3PL tem os dados do pedido, mas talvez ainda não tenha a encomenda. Se não mudar durante vários dias, pergunta ao vendedor se a entregou.
 
-**Dias sem atualização.** Quando uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passa quatro dias sem novas linhas, o Peek mostra a data do último registo («Sem atualizações desde …») e indica «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a Stone3PL.», com a ligação «Pede ajuda a Stone3PL» para a página de contactos. Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating) e [seguir encomendas da China](guide:tracking-from-china).
+**Dias sem atualização.** Quando uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passa quatro dias sem novas linhas, o Peek mostra a data do último registo («Sem atualizações desde …») e indica «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a Stone3PL» para a página de contactos. Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating) e [seguir encomendas da China](guide:tracking-from-china).
 
 **«Problema reportado».** A Stone3PL assinalou um problema. Lê a linha mais recente e pergunta ao vendedor o que acontece a seguir.
 

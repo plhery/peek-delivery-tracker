@@ -732,13 +732,12 @@ class LivePassTest {
                 trackingEvents = quiet.trackingEvents.map { it.copy(occurredAt = DateParser.isoString(DateParser.date(it.occurredAt)!!.minus(shift))) },
             )
         }
-        val carrier = DemoCards.identities.displayName(quiet.displayedCarrier, AppLanguage.En)
         var noted by mutableStateOf(lastScanned(Duration.ofDays(21)))
         compose.setContent {
             CardHost { ParcelQuietNote(noted, Color.Blue, {}, Modifier.testTag(PAGE_QUIET)) }
         }
         compose.waitForIdle()
-        assertTrue(textExists("Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking $carrier."))
+        assertTrue(textExists("Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."))
         assertFalse(textExists("Parcels often go quiet"))
         assertTrue(textExists("Get help from"))
         // A minute short of three weeks, it may still be on its way.

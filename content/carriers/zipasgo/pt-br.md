@@ -75,7 +75,7 @@ Enquanto nenhum serviço conhecer o código, aparece "Aguardando ZipasGo". Depoi
 
 Com dados do serviço, o Peek verifica de hora em hora, a cada 3 horas após um dia sem novidades e a cada 6 horas após sete dias em "Etiqueta criada"; no dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto aberto ou com notificações ativas. Serviços que não conheciam o código são consultados novamente no dia seguinte.
 
-Quando a última leitura completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando ZipasGo." e o link "Pedir ajuda a ZipasGo" (que passa a apontar para a página da transportadora final caso o Peek migre para uma com página própria). Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando ZipasGo."
+Quando a última leitura completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", exibe "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a ZipasGo" (que passa a apontar para a página da transportadora final caso o Peek migre para uma com página própria). Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 O Peek notifica em "Cada movimentação", "Etapas importantes" ou "Só a entrega", mas não pode contatar a ZipasGo ou o vendedor por você.
 

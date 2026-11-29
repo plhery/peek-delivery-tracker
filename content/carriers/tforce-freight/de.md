@@ -61,7 +61,7 @@ TForces Tarifbestimmungen (LTL Rules Tariff UPGF 102-T, gültig seit 17. August 
 
 **Falsche Ziffer.** Eine PRO mit ungültiger Prüfziffer gehört nicht zu TForce, und Peek fragt TForce nie dazu ab. Wählst du TForce Freight dennoch, meldet Peek „vergibt keine Nummern wie diese“ und zeigt „Sendungsnummer prüfen“.
 
-**Keine Aktualisierung.** Nach vier Tagen ohne neuen Scan bei einer Sendung auf „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek „Keine Aktualisierung seit …“, erklärt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei TForce Freight nach.“ und bietet „Hol dir Hilfe bei TForce Freight“. Frage Shop oder Absender. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+**Keine Aktualisierung.** Nach vier Tagen ohne neuen Scan bei einer Sendung auf „Beim Paketdienst eingegangen“ oder „Unterwegs“ zeigt Peek „Keine Aktualisierung seit …“, erklärt „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und bietet „Hol dir Hilfe bei TForce Freight“. Frage Shop oder Absender. Siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **Verpasste Zustellung.** Nach einer Zeile `Shipment not delivered.` zeigt Peek „Nächste Schritte beim Paketdienst prüfen“. Rufe TForce an oder bitte den Auftraggeber, einen neuen Termin abzustimmen. Mehr unter [verpasste Zustellungen](guide:missed-delivery).
 

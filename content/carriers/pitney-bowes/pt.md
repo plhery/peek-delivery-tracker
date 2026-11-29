@@ -86,7 +86,7 @@ O Peek não conseguiu ler o site da Pitney Bowes, pelo que esta página não lis
 
 **Nada de novo depois de chegar aos correios.** Após as primeiras linhas dos correios, o seguimento próprio destes pode ir à frente do que a Pitney Bowes transmite, e o Peek não muda sozinho para lá. Abre a página dos correios a partir da linha no rastreador da Pitney Bowes ou adiciona o código postal ao Peek como encomenda separada.
 
-**Vários dias sem atualizações.** Ao fim de quatro dias sem registo numa encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra um aviso («Sem atualizações há quatro dias» ou «Sem atualizações desde …») com a nota «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a Pitney Bowes.» Vê [porque é que o seguimento deixa de atualizar](guide:tracking-not-updating).
+**Vários dias sem atualizações.** Ao fim de quatro dias sem registo numa encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra um aviso («Sem atualizações há quatro dias» ou «Sem atualizações desde …») com a nota «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» Vê [porque é que o seguimento deixa de atualizar](guide:tracking-not-updating).
 
 **Entregue mas não chegou.** Verifica onde poderá ter sido deixada e pergunta aos vizinhos, depois aos correios que entregaram e ao vendedor. Vê [entregue mas não recebida](guide:delivered-not-received).
 

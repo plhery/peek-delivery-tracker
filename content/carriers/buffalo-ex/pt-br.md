@@ -67,7 +67,7 @@ O Peek não consulta o site da BUFFALO diretamente e acompanha envios BUFFALO po
 
 Enquanto acompanha por serviços de rastreamento, o Peek verifica a cada hora, a cada 3 horas após um dia sem nova movimentação e até a cada 15 minutos no dia em que a encomenda sai para entrega com o app aberto ou notificações ligadas.
 
-Quando a movimentação mais recente completa quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com a data desse registro, como "Sem atualizações desde seg 12 out". A página então mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando BUFFALO.", com um link "Pedir ajuda a BUFFALO" para a página de contato da BUFFALO. Após três semanas sem novidade, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando BUFFALO."
+Quando a movimentação mais recente completa quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com a data desse registro, como "Sem atualizações desde seg 12 out". A página então mostra "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana.", com um link "Pedir ajuda a BUFFALO" para a página de contato da BUFFALO. Após três semanas sem novidade, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 Você pode escolher alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek apenas acompanha o rastreamento e não paga taxas aduaneiras da SARS, não envia códigos de importador nem contata a BUFFALO por você.
 

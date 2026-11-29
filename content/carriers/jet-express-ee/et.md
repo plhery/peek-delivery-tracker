@@ -87,7 +87,7 @@ Peek ei loe Jet Expressi jälgimislehte ise. Jet Expressi paki kohta küsib Peek
 
 Peek kontrollib pakki kord tunnis ja pärast päeva ilma uue sammuta iga 3 tunni järel. Kui pakk on seitse päeva ilma uudisteta olekus „Label created“, kontrollib Peek seda iga 6 tunni järel. Päeval, mil pakk on kulleriga teel, kontrollib Peek seda kuni iga 15 minuti järel, kui pakk on Peekis avatud või teavitused on sisse lülitatud. Teenuselt, mis numbrit ei teadnud, küsitakse uuesti päeva pärast.
 
-Kui olekus „Label created“, „Received by carrier“ või „In transit“ olevale pakile pole neli päeva uut sammu tulnud, märgib Peek selle viimase sammu päevaga, näiteks „No tracking update since Mon 12 Oct“. Paki lehel on siis märkus „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Jet Express.“ ja link „Get help from Jet Express“ Jet Expressi kontaktilehele. Kolme nädala pärast on märkus „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Jet Express.“
+Kui olekus „Label created“, „Received by carrier“ või „In transit“ olevale pakile pole neli päeva uut sammu tulnud, märgib Peek selle viimase sammu päevaga, näiteks „No tracking update since Mon 12 Oct“. Paki lehel on siis märkus „Parcels often go quiet on long flights, at customs or over a weekend.“ ja link „Get help from Jet Express“ Jet Expressi kontaktilehele. Kolme nädala pärast on märkus „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
 Teavitusi saab iga sammu kohta („Every scan“), ainult tähtsate sammude kohta („Important steps“) või ainult kättetoimetamisel („Delivery only“). Peek ei saa teie eest Jet Expressi ega saatjaga ühendust võtta.
 

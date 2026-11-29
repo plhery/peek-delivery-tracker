@@ -92,7 +92,7 @@ Peek reads the status, each scan's German wording and time (as German time) and 
 
 Day and night, while you have the shipment open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6:00 German time on the day nox scans a shipment out for delivery, while nox's own tracker answers (through tracking services, every 15 minutes). After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the shipment has shown "Label created" for seven days.
 
-When the newest scan is four days old and the shipment is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The shipment's page then says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking nox." nox has no help page in Peek, so the note offers no help link. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking nox."
+When the newest scan is four days old and the shipment is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The shipment's page then says "Parcels often go quiet on long flights, at customs or over a weekend." nox has no help page in Peek, so the note offers no help link. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't set your drop-off place or file a complaint for you.
 

@@ -79,7 +79,7 @@ Peek no puede leer directamente el rastreador propio de LSO. Sigue los paquetes 
 
 Peek comprueba cada hora, cada 3 horas cuando pasa un día sin un nuevo escaneo, cada 6 horas si el paquete permanece siete días en «Etiqueta creada», y hasta cada 15 minutos el día en que sale a reparto, mientras tengas el paquete abierto en Peek o con las notificaciones activadas.
 
-Si un paquete que sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin un nuevo escaneo, Peek lo señala con «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), añade «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a LSO.» y muestra «Pide ayuda a LSO». Puedes activar avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Para la firma, una reclamación o una incidencia de entrega, acude a LSO o a la tienda.
+Si un paquete que sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito» pasa cuatro días sin un nuevo escaneo, Peek lo señala con «Sin novedades desde hace cuatro días» (o «Sin novedades desde el …»), añade «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» y muestra «Pide ayuda a LSO». Puedes activar avisos de «Cada escaneo», «Pasos importantes» o «Solo la entrega». Para la firma, una reclamación o una incidencia de entrega, acude a LSO o a la tienda.
 
 ## Preguntas sobre el seguimiento de LSO
 

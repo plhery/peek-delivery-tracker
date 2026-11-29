@@ -93,7 +93,7 @@ Colle le numéro dans [Peek](/), avec ou sans parenthèses : Peek rattache autom
 
 Tant que tu gardes le colis ouvert dans Peek, ou le jour de livraison si les notifications sont activées, Peek vérifie jusqu’à toutes les 10 minutes, et à partir de 6 h (heure allemande) le jour où PIN passe l’envoi en livraison jusqu’à toutes les 2 minutes tant que le suivi propre de PIN répond. Après deux jours sans nouvelle (12 heures tant que l’envoi reste à « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures ; et s’il reste à « Étiquette créée » pendant sept jours, toutes les 6 heures.
 
-Si un envoi encore à « Étiquette créée », « Pris en charge » ou « En transit » reste quatre jours sans nouveau scan, Peek le signale par « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), explique qu’« Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger PIN AG. » et propose « Demande de l’aide à PIN AG ». Tu peux choisir les notifications « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
+Si un envoi encore à « Étiquette créée », « Pris en charge » ou « En transit » reste quatre jours sans nouveau scan, Peek le signale par « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), explique qu’« Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et propose « Demande de l’aide à PIN AG ». Tu peux choisir les notifications « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
 ## Questions sur le suivi PIN AG
 

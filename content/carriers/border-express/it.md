@@ -50,7 +50,7 @@ Questa pagina non indica regole su tentativi di consegna, avvisi, consegna senza
 
 **Fermo su «Etichetta creata».** Border Express ha i dati del pacco ma ancora nessuna scansione datata. Il suo tracker potrebbe mostrare `Picked Up` senza orario, che Peek omette: controlla lì prima. Se mostra solo `Shipment Data Received`, chiedi al negozio quando lo ha affidato.
 
-**Nessun aggiornamento da giorni.** Quando un pacco su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuovi passaggi, Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a Border Express.», con il link «Chiedi aiuto a Border Express» alla pagina di assistenza clienti. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating).
+**Nessun aggiornamento da giorni.** Quando un pacco su «Etichetta creata», «Preso in carico» o «In transito» resta quattro giorni senza nuovi passaggi, Peek mostra la data dell’ultima scansione («Nessun aggiornamento da …») e «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a Border Express» alla pagina di assistenza clienti. Vedi [perché il tracciamento si ferma](guide:tracking-not-updating).
 
 **Consegnato parzialmente.** Controlla quanto ricevuto rispetto all’ordine. Il resto della spedizione è ancora in viaggio e il tracker Border Express mostra le scansioni di ogni collo, che Peek omette.
 

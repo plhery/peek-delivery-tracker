@@ -474,8 +474,8 @@ private fun PickupPoint(state: DeliveriesState, parcel: Parcel) {
 
 /**
  * What the carrier says the parcel waits on ([CarrierSaysNote]), where its last scan does ([carrierWaits]) and says
- * something; then `ParcelQuietNote` while the parcel goes quiet, with a carrier to name: without one the note would
- * say Peek keeps asking an unknown carrier.
+ * something; then `ParcelQuietNote` while the parcel goes quiet, with a carrier known: without one, Peek is still
+ * finding who has the parcel, as its status says.
  */
 @Composable
 private fun CarrierNotes(state: DeliveriesState, parcel: Parcel) {

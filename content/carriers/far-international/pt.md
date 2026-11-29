@@ -68,7 +68,7 @@ A FAR serve as lojas e marketplaces que a contratam, remetendo-os nas FAQ para o
 
 **Ainda sem dados.** Se a FAR ainda não devolver registos, o Peek mostra «À espera de FAR International» e continua a verificar. Se passarem dias sem novidades, confirma o código com o vendedor.
 
-**Dias sem novidades.** As FAQ da FAR referem que os registos de voo podem atrasar-se. Quando uma encomenda em viagem fica quatro dias sem novas linhas, o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã da encomenda «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a FAR International.». Vê [seguimento que não atualiza](guide:tracking-not-updating) e [seguir encomendas da China](guide:tracking-from-china).
+**Dias sem novidades.** As FAQ da FAR referem que os registos de voo podem atrasar-se. Quando uma encomenda em viagem fica quatro dias sem novas linhas, o Peek mostra na tua lista o dia do último registo («Sem atualizações desde …») e no ecrã da encomenda «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.». Vê [seguimento que não atualiza](guide:tracking-not-updating) e [seguir encomendas da China](guide:tracking-from-china).
 
 **Entregue mas não recebida.** As FAQ da FAR recomendam procurar à volta de casa (cantos, entrada, apartado, cacifo ou outros locais possíveis) e perguntar a familiares e vizinhos. Se continuar desaparecida, avisa logo o vendedor: a investigação de reclamação tem de começar até **14 dias** após a data de assinatura, aberta pelo vendedor junto da FAR. Vê [entregue mas não recebida](guide:delivered-not-received).
 

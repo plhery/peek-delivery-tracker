@@ -83,7 +83,7 @@ Peek liest direkt den Tracker von Quick Rabbit aus: Status, Verlauf in den oben 
 
 Solange du das Paket in Peek geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek den Status bis zu alle 10 Minuten und ab 6 Uhr morgens Madrider Zeit bis zu alle 2 Minuten an dem Tag, an dem Quick Rabbit das Paket als in Zustellung scannt, solange das Tracking von Quick Rabbit antwortet, sonst stündlich. Nach zwei Tagen ohne Neuigkeiten (nach 12 Stunden, solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden.
 
-Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, samt dem Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei Quick Rabbit nach.“ und dem Link „Hol dir Hilfe bei Quick Rabbit“.
+Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, samt dem Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei Quick Rabbit“.
 
 Peek kann dich über „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ benachrichtigen. Es kann keine Lieferung ändern, keine Reklamation einreichen und weder Quick Rabbit noch den Shop für dich kontaktieren.
 

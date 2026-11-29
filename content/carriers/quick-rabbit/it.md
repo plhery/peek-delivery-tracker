@@ -83,7 +83,7 @@ Peek legge direttamente il tracker di Quick Rabbit: stato, cronologia nelle righ
 
 Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora di Madrid nel giorno in cui Quick Rabbit scansiona il pacco in consegna, finché il tracciamento di Quick Rabbit risponde; altrimenti ogni ora. Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore.
 
-Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a Quick Rabbit.» e al link «Chiedi aiuto a Quick Rabbit».
+Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a Quick Rabbit».
 
 Peek può avvisarti per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Non può modificare la consegna, aprire un reclamo né contattare Quick Rabbit o il negozio al posto tuo.
 

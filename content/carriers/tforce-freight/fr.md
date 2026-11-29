@@ -61,7 +61,7 @@ Le tarif réglementaire de TForce (LTL Rules Tariff UPGF 102-T, en vigueur depui
 
 **Un chiffre est faux.** Un PRO dont le dernier chiffre échoue au contrôle n'appartient pas à TForce, et Peek n'interroge jamais TForce à son sujet. Si tu choisis malgré tout TForce Freight, Peek indique qu'il « n’émet pas de numéros comme celui-ci » et l'envoi affiche « Numéro de suivi à vérifier ».
 
-**Suivi figé.** Après quatre jours sans nouveau scan sur un envoi « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis… », rappelle qu'« Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger TForce Freight. » et propose « Demande de l’aide à TForce Freight ». Demande à la boutique ou à l'expéditeur. Voir [le suivi qui ne se met plus à jour](guide:tracking-not-updating).
+**Suivi figé.** Après quatre jours sans nouveau scan sur un envoi « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis… », rappelle qu'« Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et propose « Demande de l’aide à TForce Freight ». Demande à la boutique ou à l'expéditeur. Voir [le suivi qui ne se met plus à jour](guide:tracking-not-updating).
 
 **Livraison manquée.** Après une ligne `Shipment not delivered.`, Peek signale l'envoi (« Consulte les instructions du transporteur »). Appelle TForce ou demande à qui a réservé le transport de planifier une nouvelle livraison. Voir [livraison manquée](guide:missed-delivery).
 

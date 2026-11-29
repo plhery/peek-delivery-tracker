@@ -86,7 +86,7 @@ O Peek não conseguiu ler o site da Pitney Bowes; por isso esta página não lis
 
 **Sem novidades depois que o correio assume.** Após as primeiras linhas do correio local, o rastreador próprio dele pode atualizar antes do repasse da Pitney Bowes, e o Peek não faz a troca sozinho. Abra o site do correio pelo link na página da Pitney Bowes ou adicione o código do correio como outra encomenda no Peek.
 
-**Dias sem atualização.** Após quatro dias sem nova linha em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia da última atualização ("Sem atualizações desde seg 12 out") e a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando Pitney Bowes." Após três semanas, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando Pitney Bowes." Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating), em inglês.
+**Dias sem atualização.** Após quatro dias sem nova linha em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia da última atualização ("Sem atualizações desde seg 12 out") e a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Após três semanas, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor." Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating), em inglês.
 
 **Entregue, mas não chegou.** Confira onde pode ter sido deixada, fale com vizinhos e depois contate o correio local e o vendedor. Veja [entregue mas não recebida](guide:delivered-not-received), em inglês.
 

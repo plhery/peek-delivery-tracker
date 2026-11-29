@@ -50,7 +50,7 @@ Esta página não apresenta regras sobre tentativas de entrega, avisos, entrega 
 
 **Parada em «Etiqueta criada».** A Border Express tem os dados da encomenda mas ainda nenhum registo com data e hora. O rastreador pode mostrar `Picked Up` sem hora — que o Peek omite —, por isso vê lá primeiro. Se continuar apenas em `Shipment Data Received`, pergunta à loja quando entregou a encomenda.
 
-**Sem atualização há dias.** Quando uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passa quatro dias sem novo passo, o Peek mostra a data do último registo («Sem atualizações desde …») e refere «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a Border Express.», com a ligação «Pede ajuda a Border Express» para a página de apoio ao cliente. Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating).
+**Sem atualização há dias.** Quando uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passa quatro dias sem novo passo, o Peek mostra a data do último registo («Sem atualizações desde …») e refere «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», com a ligação «Pede ajuda a Border Express» para a página de apoio ao cliente. Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating).
 
 **Parcialmente entregue.** Compara o que chegou com o teu pedido. O resto da expedição segue viagem e o rastreador da Border Express mostra os registos de cada volume, que o Peek omite.
 

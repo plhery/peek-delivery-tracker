@@ -83,7 +83,7 @@ Peek lit directement le suivi de Quick Rabbit : le statut, l’historique dans l
 
 Tant que le colis est ouvert dans Peek, ou le jour de sa livraison si les notifications sont activées, Peek vérifie le suivi jusqu’à toutes les 10 minutes, et jusqu’à toutes les 2 minutes à partir de 6 h (heure de Madrid) le jour où Quick Rabbit scanne le colis en cours de livraison, tant que le suivi de Quick Rabbit répond ; sinon toutes les heures. Après deux jours sans nouvelles (12 heures tant que le colis affiche encore « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et après sept jours sans nouvelles à l’étape « Étiquette créée », toutes les 6 heures.
 
-Si quatre jours passent sans mise à jour alors que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), accompagné du message « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. Peek continue d’interroger Quick Rabbit. » et du lien « Demande de l’aide à Quick Rabbit ».
+Si quatre jours passent sans mise à jour alors que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), accompagné du message « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et du lien « Demande de l’aide à Quick Rabbit ».
 
 Peek peut vous alerter pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Il ne peut pas modifier la livraison, ouvrir une réclamation ni contacter Quick Rabbit ou la boutique à votre place.
 

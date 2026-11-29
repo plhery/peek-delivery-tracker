@@ -75,7 +75,7 @@ Peek liest den aktuellen Status von Mój DHL auf Polnisch oder Englisch wie oben
 
 Peek prüft höchstens einmal pro Stunde — auch am Zustelltag —, wartet nach einer fehlgeschlagenen Prüfung 2 Stunden (ein manueller Abruf wartet ebenso lang) und prüft nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden.
 
-Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, zusammen mit „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei DHL eCommerce Poland nach.“ und dem Link „Hol dir Hilfe bei DHL eCommerce Poland“.
+Bleibt ein Paket vier Tage lang ohne neues Update auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ (oder „Keine Aktualisierung seit …“) an, zusammen mit „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ und dem Link „Hol dir Hilfe bei DHL eCommerce Poland“.
 
 Für Benachrichtigungen stehen „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ zur Wahl. Peek kann das Paket nicht umleiten und weder DHL noch den Shop für dich kontaktieren.
 

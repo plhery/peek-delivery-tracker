@@ -597,8 +597,9 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {asked && <PostcodeAsked carrier={asked.carrier} ask={ask} onAdd={() => setAddingPostcode(true)} />}
         {digitsSuggested && <PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
-        {/* The likely carrier's words say Peek keeps asking it already; no carrier will answer for an order number. */}
-        {!carrierKnown && !placeholder && !likely && !shape && <p className="peekp-keeppage">{t('link.unknown.keep')}</p>}
+        {/* Peek keeps asking while no carrier lists the number, its likely one too. After a week, its words ask to check
+            the number instead; no carrier will answer for an order number. */}
+        {!carrierKnown && !placeholder && !likely?.waited && !shape && <p className="peekp-keeppage">{t('link.unknown.keep')}</p>}
         {choosing && <button type="button" className="button button--secondary peekp-choose" onClick={() => chooseCarrier()}>
           {t(likely ? 'link.likely.choose' : 'link.chooseCarrier')}</button>}
         {signedIn && !followed && canKeep && <AddToDeliveries busy={adding || pendingId === linkId} error={addError && t(addError)} onAdd={() => void add()} />}

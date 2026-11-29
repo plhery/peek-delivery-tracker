@@ -91,7 +91,7 @@ Siuntos autobusais has no tracker Peek can read. So Peek asks ParcelsApp, Ship24
 
 Until a service knows the number, a parcel filed under Siuntos autobusais shows "Waiting for Siuntos autobusais". A service that didn't know the number is asked again a day later. While a service has the parcel, Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours once the parcel has spent seven days at "Label created". On the day it's out for delivery, Peek checks up to every 15 minutes while you have the parcel open or notifications on.
 
-When the newest line is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Siuntos autobusais.", with a "Get help from Siuntos autobusais" link to the terminals page. After three weeks with no new line, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Siuntos autobusais."
+When the newest line is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Siuntos autobusais" link to the terminals page. After three weeks with no new line, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Siuntos autobusais or the sender for you.
 

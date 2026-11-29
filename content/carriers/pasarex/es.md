@@ -53,7 +53,7 @@ Peek clasifica cada movimiento en etapas claras: **Etiqueta creada** al recibir 
 
 Peek consulta el rastreador de PasarEX como mucho cada hora, el mínimo que PasarEX permite entre dos consultas, también tras una consulta fallida, tengas o no el paquete abierto; el día del reparto no hace consultas cada 2 minutos. Tras siete días en «Etiqueta creada», revisa cada 6 horas. Cuando el rastreador de PasarEX no responde y Peek sigue el paquete solo a través de servicios de seguimiento, revisa cada hora, y cada 3 horas tras un día sin novedades.
 
-Cuando el escaneo más reciente tiene cuatro días y el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek lo marca con el día de ese escaneo, como «Sin novedades desde el lun 12 oct». La página del paquete dice entonces «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a PasarEX.» Tras tres semanas sin un escaneo nuevo, dice «Nada nuevo desde hace más de tres semanas. Si el paquete aún no ha llegado, contacta con el vendedor. Peek sigue preguntando a PasarEX.»
+Cuando el escaneo más reciente tiene cuatro días y el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek lo marca con el día de ese escaneo, como «Sin novedades desde el lun 12 oct». La página del paquete dice entonces «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» Tras tres semanas sin un escaneo nuevo, dice «Nada nuevo desde hace más de tres semanas. Si el paquete aún no ha llegado, contacta con el vendedor.»
 
 En los ajustes de notificaciones de Peek puedes elegir **Cada escaneo**, **Pasos importantes** o **Solo la entrega**.
 

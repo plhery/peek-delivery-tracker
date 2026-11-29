@@ -62,7 +62,7 @@ Dalle FAQ ufficiali di ZTO in Cina:
 
 **Ancora nessun risultato.** Se il tracker di ZTO non trova nulla, verifica il codice con il venditore. Nel frattempo un pacco salvato sotto ZTO Express mostra «In attesa di ZTO Express», mentre uno senza corriere assegnato mostra «Nessuna cronologia di tracciamento per ora».
 
-**Nessun aggiornamento.** Quando un pacco ancora in viaggio non riceve nuove scansioni da 4 giorni, Peek mostra «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a ZTO Express.» e aggiunge il link «Chiedi aiuto a ZTO Express» verso la pagina contatti di ZTO. Leggi [perché il tracciamento non si aggiorna](guide:tracking-not-updating) e [tracciare un pacco dalla Cina](guide:tracking-from-china).
+**Nessun aggiornamento.** Quando un pacco ancora in viaggio non riceve nuove scansioni da 4 giorni, Peek mostra «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e aggiunge il link «Chiedi aiuto a ZTO Express» verso la pagina contatti di ZTO. Leggi [perché il tracciamento non si aggiorna](guide:tracking-not-updating) e [tracciare un pacco dalla Cina](guide:tracking-from-china).
 
 **Smarrito o danneggiato (nella Cina continentale).** Contatta il venditore: secondo il contratto di ZTO, il mittente (o l'avente diritto designato) presenta reclamo scritto entro 30 giorni (`三十日`) da quando viene a conoscenza di perdita o danno. Senza assicurazione (`保价`), ZTO rimborsa al massimo 500 yuan (`500元`); con assicurazione, fino al valore assicurato. Sono esclusi ammanchi o danni interni con imballo esterno integro. Vedi [pacco smarrito](guide:lost-parcel).
 

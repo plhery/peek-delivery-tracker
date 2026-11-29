@@ -91,7 +91,7 @@ Como o Peek não consegue ler o rastreador da Siuntos autobusais, ele consulta P
 
 Enquanto nenhum serviço reconhece o código, aparece "Aguardando Siuntos autobusais", tentando novamente no dia seguinte. Quando há dados, o Peek consulta de hora em hora, a cada 3 horas após um dia sem novidade e a cada 6 horas após sete dias em "Etiqueta criada"; no dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto aberto ou com notificações ligadas.
 
-Quando a última linha completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", aparece "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando Siuntos autobusais." e o link "Pedir ajuda a Siuntos autobusais" para a página de terminais. Após três semanas sem novidade, passa a exibir "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando Siuntos autobusais."
+Quando a última linha completa quatro dias em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", aparece "Sem atualizações desde seg 12 out", a nota "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a Siuntos autobusais" para a página de terminais. Após três semanas sem novidade, passa a exibir "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 O Peek notifica em "Cada movimentação", "Etapas importantes" ou "Só a entrega", mas não pode contatar a Siuntos autobusais nem o remetente por você.
 

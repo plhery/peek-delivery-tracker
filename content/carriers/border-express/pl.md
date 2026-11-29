@@ -50,7 +50,7 @@ Ta strona nie podaje zasad prób doręczenia, awiz, pozostawiania bez podpisu, o
 
 **Stoi na „Zarejestrowana”.** Border Express ma dane przesyłki, ale jeszcze żaden skan nie ma daty. Jego tracker może pokazywać `Picked Up` bez godziny, co Peek pomija — sprawdź tam najpierw. Jeśli wciąż widnieje samo `Shipment Data Received`, zapytaj sklep o moment przekazania paczki.
 
-**Brak aktualizacji od dni.** Gdy przesyłka w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego etapu przez cztery dni, Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika Border Express.” z linkiem „Poproś przewoźnika Border Express o pomoc” do strony obsługi klienta. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
+**Brak aktualizacji od dni.** Gdy przesyłka w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego etapu przez cztery dni, Peek pokazuje datę ostatniego skanu („Brak aktualizacji od …”) i komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” z linkiem „Poproś przewoźnika Border Express o pomoc” do strony obsługi klienta. Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
 
 **Częściowo dostarczona.** Porównaj otrzymane rzeczy z zamówieniem. Reszta przesyłki jest jeszcze w drodze, a tracker Border Express pokazuje skany poszczególnych sztuk, których Peek nie wyświetla.
 

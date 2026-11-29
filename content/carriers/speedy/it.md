@@ -94,7 +94,7 @@ Peek mostra quindi lo stato, la cronologia con città (e paese) di ogni scansion
 
 Le diciture Speedy compaiono in inglese come scritte da Speedy; `Delivered` viene mostrato nelle parole di Peek. Mentre tieni il pacco aperto in Peek, oppure il giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e dalle 6:00 ora bulgara nel giorno in cui Speedy scansiona il pacco in consegna: fino a ogni 2 minuti quando risponde direttamente il tracker Speedy, fino a ogni 5 minuti dopo un controllo via browser, oppure fino a ogni 15 minuti tramite i servizi di tracciamento. Dopo due giorni senza novità (12 ore mentre il pacco mostra ancora «Etichetta creata» o «Preso in carico»), Peek controlla ogni ora, e dopo sette giorni senza novità su «Etichetta creata», ogni 6 ore.
 
-Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana. Peek continua a chiedere a Speedy.» e al link «Chiedi aiuto a Speedy».
+Se passano quattro giorni senza nuovi aggiornamenti mentre il pacco resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a Speedy».
 
 Le notifiche coprono a scelta «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può prolungare la giacenza né reinviarti il PIN.
 

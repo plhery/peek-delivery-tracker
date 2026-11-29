@@ -83,7 +83,7 @@ O Peek lê diretamente o sistema de seguimento da Quick Rabbit: o estado, o hist
 
 Enquanto tiver a encomenda aberta no Peek, ou no dia da entrega com as notificações ligadas, o Peek verifica até de 10 em 10 minutos, e até de 2 em 2 minutos a partir das 6h (hora de Madrid) no dia em que a Quick Rabbit regista a encomenda em distribuição, enquanto o sistema de seguimento da Quick Rabbit responder; caso contrário, de hora a hora. Após dois dias sem novidades (12 horas enquanto ainda mostrar «Etiqueta criada» ou «Aceite pela transportadora»), o Peek verifica de hora a hora, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas.
 
-Se passarem quatro dias sem novas atualizações enquanto a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), acompanhado pela nota «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a Quick Rabbit.» e pela ligação «Pede ajuda a Quick Rabbit».
+Se passarem quatro dias sem novas atualizações enquanto a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde …»), acompanhado pela nota «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e pela ligação «Pede ajuda a Quick Rabbit».
 
 O Peek pode notificá-lo para «Todos os registos», «Passos importantes» ou «Só a entrega». Não pode alterar a entrega, abrir reclamações nem contactar a Quick Rabbit ou a loja por si.
 

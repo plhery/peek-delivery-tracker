@@ -38,7 +38,8 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
 
 **Parcel card.** Keep the sentences in the card short: under a parcel's status line, one short
 sentence. Cut a sentence that tells the reader nothing new and nothing they can act on ("Tracking
-starts when they do" doesn't bring much info).
+starts when they do" doesn't bring much info). A note doesn't add that Peek keeps asking the
+carrier: the page says when it last checked.
 
 **Counts.** A key's `.one`, `.few` and `.many` forms are picked from `count` by the language's
 CLDR rule in Polish and Russian, and `.one` for 1 in the other languages. Russian reads 21 and

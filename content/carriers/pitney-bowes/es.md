@@ -86,7 +86,7 @@ Peek no pudo leer la web de Pitney Bowes, así que esta página no ofrece lista 
 
 **Sin novedades una vez lo tiene el correo.** Tras las primeras líneas del correo, su propio rastreador puede ir por delante de lo que transmite Pitney Bowes, y Peek no cambia solo hacia él. Abre la página del correo desde la línea del rastreador de Pitney Bowes o añade el número del correo en Peek como paquete independiente.
 
-**Varios días sin actualizaciones.** Si pasan cuatro días sin escaneo en un envío en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra un aviso («Sin novedades desde hace cuatro días» o «Sin novedades desde el …») junto con «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana. Peek sigue preguntando a Pitney Bowes.» Ver [por qué deja de actualizarse el seguimiento](guide:tracking-not-updating).
+**Varios días sin actualizaciones.** Si pasan cuatro días sin escaneo en un envío en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek muestra un aviso («Sin novedades desde hace cuatro días» o «Sin novedades desde el …») junto con «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» Ver [por qué deja de actualizarse el seguimiento](guide:tracking-not-updating).
 
 **Entregado, pero no llegó nada.** Revisa el punto de entrega y pregunta a los vecinos, luego al correo que entregó y al vendedor. Ver [entregado pero no recibido](guide:delivered-not-received).
 

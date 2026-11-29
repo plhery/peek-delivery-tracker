@@ -63,7 +63,7 @@ Auf der Bestellseite unter my.cdek.ru stehen Abholpunkt, Adresse, Kontaktdaten, 
 
 **Nur `Создан` oder keine Schritte.** Eventuell hat der Absender das Paket noch nicht übergeben, oder die Nummer hat einen Tippfehler. Peek fragt weiter nach. Prüfe die Nummer Ziffer für Ziffer und frag nach einigen Tagen beim Shop nach.
 
-**Tagelang kein neuer Schritt.** Ist der letzte Schritt vier Tage oder älter, bevor es in Zustellung oder an den Abholpunkt geht, zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei CDEK nach.“ erst dann samt Link „Hol dir Hilfe bei CDEK“ zur FAQ. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+**Tagelang kein neuer Schritt.** Ist der letzte Schritt vier Tage oder älter, bevor es in Zustellung oder an den Abholpunkt geht, zeigt Peek in deiner Liste den Tag des letzten Scans („Keine Aktualisierung seit …“) und auf der Paketseite „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ erst dann samt Link „Hol dir Hilfe bei CDEK“ zur FAQ. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **`Курьер не смог доставить заказ`.** Zustellung fehlgeschlagen. Ein weiterer Versuch erscheint wieder als `Выдан курьеру`; bleibt er aus, kontaktiere den Shop.
 

@@ -62,7 +62,7 @@ Para reembolso ou novo envio fala primeiro com a loja: foi ela quem escolheu a F
 
 **Parada em `Generado` ou `Solicitado`.** A loja criou a guía, mas a Forza ainda não tem a encomenda. Pergunta à loja quando a vai entregar.
 
-**Sem novas linhas durante dias.** Se uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novos registos, o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde…» com a data) e «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a Forza Delivery Express.» A Forza não tem página de ajuda no Peek, por isso não há ligação «Pede ajuda a …». Liga à Forza com a tua guía. Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating).
+**Sem novas linhas durante dias.** Se uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passar quatro dias sem novos registos, o Peek mostra «Sem atualizações há quatro dias» (ou «Sem atualizações desde…» com a data) e «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» A Forza não tem página de ajuda no Peek, por isso não há ligação «Pede ajuda a …». Liga à Forza com a tua guía. Vê [porque é que o seguimento para de atualizar](guide:tracking-not-updating).
 
 **Danificada ou perdida.** Age de imediato. Os termos da Forza dão ao remetente 48 horas desde a aceitação pela Forza para reclamar por escrito, uma reclamação por encomenda. Sem seguro, limitam o pagamento a Q800 ou equivalente local (100 US$ nos termos de El Salvador). O remetente é a loja: avisa-a no próprio dia. Vê [encomendas danificadas](guide:damaged-parcel) e [encomendas perdidas](guide:lost-parcel).
 

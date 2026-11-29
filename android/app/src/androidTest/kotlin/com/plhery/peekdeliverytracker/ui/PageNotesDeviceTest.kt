@@ -11,7 +11,6 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
@@ -158,19 +157,18 @@ class PageNotesDeviceTest {
     private fun inSheet(matcher: SemanticsMatcher): Boolean =
         compose.onAllNodes(matcher and hasAnyAncestor(hasTestTag(LINK_SHEET)), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
-    /** The quiet note's words up to the carrier's name, which any carrier's note starts with. */
-    private fun quietWords(): String = walk.text("link.quiet", "carrier" to MARK).substringBefore(MARK)
+    /** The quiet note's words, the same for any carrier. */
+    private fun quietWords(): String = walk.text("link.quiet")
 
     /**
-     * B-S76: a link's parcel gone quiet, its last scan in transit a week before, says so in a note naming its carrier
+     * B-S76: a link's parcel gone quiet, its last scan in transit a week before, says so in a note
      * (ParcelLinkSheet: `!wrapped`, a known carrier, `attention() == .stalled`).
      */
     @Test
     fun aQuietParcelsLinkSaysParcelsOftenGoQuiet() {
         val response = LinkFixtures.viewer().quiet()
         showLink(response)
-        val carrier = pinnedIdentities.displayName(SharedParcel(shared = response.parcel).displayedCarrier, AppLanguage.En)
-        val note = hasText(walk.text("link.quiet", "carrier" to carrier), substring = true)
+        val note = hasText(quietWords(), substring = true)
         assertTrue(inSheet(note))
         // Into view where the sheet scrolls: below the card on a short window.
         if (inSheet(note and hasAnyAncestor(hasScrollAction()))) {
@@ -191,7 +189,7 @@ class PageNotesDeviceTest {
         walk.shot("B-S76-quiet-gift", alsoDark = false)
     }
 
-    /** B-S76: a parcel gone quiet with no carrier known shows no quiet note: there is no carrier to keep asking. */
+    /** B-S76: a parcel gone quiet with no carrier known shows no quiet note: Peek is still finding who has it. */
     @Test
     fun aQuietParcelWithNoCarrierShowsNoQuietNote() {
         val viewer = LinkFixtures.viewer().quiet()
@@ -274,9 +272,6 @@ class PageNotesDeviceTest {
 
         /** A synthetic J&T Mexico number, which takes the phone's last digits. */
         const val PHONE = "JMX000000000001"
-
-        /** What stands in for the carrier's name while the quiet note's words are cut there. */
-        const val MARK = "\u0001"
 
         /** How long the sheet's rise and its card's entrance take to play out. */
         const val SETTLE_MILLIS = 3_000L

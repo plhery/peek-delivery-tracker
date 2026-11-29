@@ -61,7 +61,7 @@ Taryfa TForce (LTL Rules Tariff UPGF 102-T, obowiązująca od 17 sierpnia 2026 r
 
 **Błędna cyfra.** Numer PRO z błędną cyfrą kontrolną nie należy do TForce i Peek nigdy o niego nie pyta. Jeśli mimo to wybierzesz TForce Freight, Peek poda „nie wydaje takich numerów”, a przesyłka pokaże „Sprawdź numer śledzenia”.
 
-**Brak aktualizacji.** Po czterech dniach bez skanu przesyłki ze statusem „Przyjęta przez przewoźnika” lub „W transporcie” Peek wyświetla „Brak aktualizacji od…”, przypomina, że „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika TForce Freight.” i podsuwa „Poproś przewoźnika TForce Freight o pomoc”. Zapytaj sklep lub nadawcę. Zobacz [gdy śledzenie się nie aktualizuje](guide:tracking-not-updating).
+**Brak aktualizacji.** Po czterech dniach bez skanu przesyłki ze statusem „Przyjęta przez przewoźnika” lub „W transporcie” Peek wyświetla „Brak aktualizacji od…”, przypomina, że „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” i podsuwa „Poproś przewoźnika TForce Freight o pomoc”. Zapytaj sklep lub nadawcę. Zobacz [gdy śledzenie się nie aktualizuje](guide:tracking-not-updating).
 
 **Nieudana dostawa.** Po wpisie `Shipment not delivered.` Peek pokazuje „Sprawdź wskazówki przewoźnika”. Zadzwoń do TForce albo poproś zlecającego o ustalenie nowego terminu. Zobacz [nieudane doręczenia](guide:missed-delivery).
 

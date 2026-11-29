@@ -86,7 +86,7 @@ Peek nie zdołał odczytać strony internetowej Pitney Bowes, więc ta strona ni
 
 **Brak nowości po przejęciu przez pocztę.** Po pierwszych wierszach poczty jej własne śledzenie może wyprzedzać to, co przekazuje Pitney Bowes, a Peek sam się na nią nie przełącza. Otwórz stronę poczty z wiersza w wyszukiwarce Pitney Bowes albo dodaj numer pocztowy w Peek jako osobną przesyłkę.
 
-**Brak aktualizacji od dni.** Po czterech dniach bez skanu dla paczki w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje flagę („Brak aktualizacji od czterech dni” lub „Brak aktualizacji od …”) i informację „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend. Peek dalej pyta przewoźnika Pitney Bowes.” Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
+**Brak aktualizacji od dni.** Po czterech dniach bez skanu dla paczki w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” Peek pokazuje flagę („Brak aktualizacji od czterech dni” lub „Brak aktualizacji od …”) i informację „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” Zobacz [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating).
 
 **Doręczona, ale nic nie przyszło.** Sprawdź miejsce zostawienia i zapytaj sąsiadów, potem doręczającą pocztę i sprzedawcę. Zobacz [doręczona, ale nie otrzymana](guide:delivered-not-received).
 

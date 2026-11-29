@@ -83,7 +83,7 @@ Peek visar de polska texterna ordagrant, sorteringsterminalens ort på kartan d�
 
 Medan du har paketet öppet i Peek kontrollerar Peek upp till var 10:e minut. ORLEN Paczka anger ingen leveransdag och skannar inte paket som ute för leverans, så Peek går aldrig över till leveransdagstempo eller 2-minuterskontroller. I övrigt kontrollerar den varje timme. Efter 12 timmar med enbart "Label created" eller "Received by carrier", eller två dagar utan nytt, kontrollerar den varje timme oavsett hur du följer paketet, och var 6:e timme efter sju dagar på "Label created".
 
-När den senaste skanningen är fyra dagar gammal och paketet fortfarande står på "Label created", "Received by carrier" eller "In transit" markerar Peek det med den dagens datum ("No tracking update since Mon 12 Oct") och visar "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking ORLEN Paczka." samt länken "Get help from ORLEN Paczka" till kontaktsidan. Efter tre veckor utan ny skanning står det "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking ORLEN Paczka."
+När den senaste skanningen är fyra dagar gammal och paketet fortfarande står på "Label created", "Received by carrier" eller "In transit" markerar Peek det med den dagens datum ("No tracking update since Mon 12 Oct") och visar "Parcels often go quiet on long flights, at customs or over a weekend." samt länken "Get help from ORLEN Paczka" till kontaktsidan. Efter tre veckor utan ny skanning står det "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek kan skicka notiser för "Every scan", "Important steps" eller "Delivery only".
 

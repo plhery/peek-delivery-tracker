@@ -62,7 +62,7 @@ Aus den offiziellen FAQ von ZTO für China:
 
 **Noch kein Eintrag.** Findet der ZTO-Tracker nichts unter der Nummer, gleiche sie mit dem Verkäufer ab. Solange das Paket unter ZTO Express gespeichert ist, zeigt Peek „Warten auf ZTO Express“; ohne zugewiesenen Dienst steht dort „Noch kein Sendungsverlauf“.
 
-**Keine neuen Scans.** Hat ein noch reisendes Paket seit 4 Tagen keinen neuen Scan erhalten, blendet Peek den Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket. Peek fragt weiter bei ZTO Express nach.“ sowie den Link „Hol dir Hilfe bei ZTO Express“ zur Kontaktseite von ZTO ein. Siehe [Warum sich das Tracking nicht aktualisiert](guide:tracking-not-updating) und [Paket aus China verfolgen](guide:tracking-from-china).
+**Keine neuen Scans.** Hat ein noch reisendes Paket seit 4 Tagen keinen neuen Scan erhalten, blendet Peek den Hinweis „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ sowie den Link „Hol dir Hilfe bei ZTO Express“ zur Kontaktseite von ZTO ein. Siehe [Warum sich das Tracking nicht aktualisiert](guide:tracking-not-updating) und [Paket aus China verfolgen](guide:tracking-from-china).
 
 **Verloren oder beschädigt (in Festlandchina).** Wende dich an den Verkäufer: Nach dem Vertrag von ZTO muss der Absender (oder der von ihm benannte Berechtigte) binnen 30 Tagen (`三十日`) ab Kenntnis schriftlich reklamieren. Ohne Transportversicherung (`保价`) ersetzt ZTO höchstens 500 Yuan (`500元`), mit Versicherung bis zum versicherten Wert. Fehlender oder beschädigter Inhalt bei unversehrter Außenverpackung ist ausgeschlossen. Siehe [Paket verloren](guide:lost-parcel).
 

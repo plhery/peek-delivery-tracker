@@ -62,7 +62,7 @@ Segundo as perguntas frequentes oficiais da ZTO na China:
 
 **Ainda sem registo.** Se o localizador da ZTO nada encontrar para o número, confirma-o com o vendedor. Entretanto, uma encomenda guardada sob a ZTO Express mostra «À espera de ZTO Express», e uma sem transportadora atribuída mostra «Ainda sem histórico de seguimento».
 
-**Sem atualizações.** Quando uma encomenda em viagem está há 4 dias sem novas leituras, o Peek indica «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana. O Peek continua a perguntar a ZTO Express.» e acrescenta a ligação «Pede ajuda a ZTO Express» para a página de contactos da ZTO. Lê [porque é que o seguimento não atualiza](guide:tracking-not-updating) e [seguir uma encomenda vinda da China](guide:tracking-from-china).
+**Sem atualizações.** Quando uma encomenda em viagem está há 4 dias sem novas leituras, o Peek indica «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.» e acrescenta a ligação «Pede ajuda a ZTO Express» para a página de contactos da ZTO. Lê [porque é que o seguimento não atualiza](guide:tracking-not-updating) e [seguir uma encomenda vinda da China](guide:tracking-from-china).
 
 **Perdida ou danificada (na China continental).** Fala com o vendedor: segundo o contrato da ZTO, o remetente (ou quem este designar) deve reclamar por escrito no prazo de 30 dias (`三十日`) após tomar conhecimento da perda ou dano. Sem seguro (`保价`), a ZTO indemniza até 500 iuans (`500元`); com seguro, até ao valor segurado. Faltas ou danos internos com embalagem exterior intacta estão excluídos. Vê [encomenda perdida](guide:lost-parcel).
 

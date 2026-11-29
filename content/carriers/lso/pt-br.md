@@ -79,7 +79,7 @@ O Peek não consegue ler diretamente o rastreador da LSO; em vez disso, acompanh
 
 O Peek consulta de hora em hora, a cada 3 horas depois de um dia sem nova leitura, e a cada 6 horas após sete dias em "Etiqueta criada". No dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto você estiver com a encomenda aberta ou com notificações ativas.
 
-Quando a última leitura completa quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek exibe o alerta com a data daquela leitura, como "Sem atualizações desde seg 12 out". A página passa a mostrar "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando LSO." e o link "Pedir ajuda a LSO" para a página de contato. Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando LSO."
+Quando a última leitura completa quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek exibe o alerta com a data daquela leitura, como "Sem atualizações desde seg 12 out". A página passa a mostrar "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a LSO" para a página de contato. Após três semanas sem novidade, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 O Peek pode notificar você em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Para ver quem assinou, abrir reclamação ou resolver problemas de entrega, procure a LSO ou a loja.
 

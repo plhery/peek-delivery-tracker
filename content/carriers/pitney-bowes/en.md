@@ -86,7 +86,7 @@ Peek couldn't read Pitney Bowes's website, so this page has no list of its partn
 
 **Nothing new once the post has it.** After the post's first lines, its own tracking may be ahead of what Pitney Bowes passes on, and Peek doesn't switch to it by itself. Open the post's page from the line on Pitney Bowes's tracker, or add the post's number to Peek as a parcel of its own.
 
-**No update for days.** After four days without a new line, a parcel showing "Label created", "Received by carrier" or "In transit" gets a flag with the day of its latest line ("No tracking update since Mon 12 Oct") and the note "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Pitney Bowes." After three weeks the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Pitney Bowes." See [why tracking stops updating](guide:tracking-not-updating).
+**No update for days.** After four days without a new line, a parcel showing "Label created", "Received by carrier" or "In transit" gets a flag with the day of its latest line ("No tracking update since Mon 12 Oct") and the note "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." See [why tracking stops updating](guide:tracking-not-updating).
 
 **Delivered, but nothing came.** Check where it was left and ask neighbours, then the delivering post and the seller. See [delivered but not received](guide:delivered-not-received).
 

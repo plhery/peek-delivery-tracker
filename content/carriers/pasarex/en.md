@@ -51,7 +51,7 @@ Peek maps PasarEX's scan sentences into clean progress stages: **Label created**
 
 Peek checks PasarEX's tracker hourly at most, the least time PasarEX allows between two checks, also after a failed check, whether or not you have the parcel open; it makes no 2-minute checks on the out-for-delivery day. After seven days at "Label created" it checks every 6 hours. When PasarEX's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, and every 3 hours after a quiet day.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking PasarEX." After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking PasarEX."
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Choose **Every scan**, **Important steps**, or **Delivery only** in Peek's alert settings to control which updates notify you.
 

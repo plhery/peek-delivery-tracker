@@ -83,7 +83,7 @@ Peek rodo lenkiškus tekstus pažodžiui, skirstymo centro miestą žemėlapyje 
 
 Kol siunta atidaryta Peek, tikrinama iki kas 10 minučių. Kadangi ORLEN Paczka nepateikia pristatymo dienos ir neturi išvykimo kurjeriu skenavimo, Peek niekada neperjungia 2 minučių ritmo. Kitu metu tikrinama kas valandą. Po 12 valandų su vienu „Label created“ ar „Received by carrier“ arba po dviejų dienų be naujienų tikrinama kas valandą, o po septynių dienų esant „Label created“ — kas 6 valandas.
 
-Kai naujausias skenavimas yra keturių dienų senumo, o siunta tebėra „Label created“, „Received by carrier“ ar „In transit“, Peek pažymi jo datą („No tracking update since Mon 12 Oct“) ir parodo „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking ORLEN Paczka.“ su nuoroda „Get help from ORLEN Paczka“. Po trijų savaičių be naujo skenavimo rašoma „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking ORLEN Paczka.“
+Kai naujausias skenavimas yra keturių dienų senumo, o siunta tebėra „Label created“, „Received by carrier“ ar „In transit“, Peek pažymi jo datą („No tracking update since Mon 12 Oct“) ir parodo „Parcels often go quiet on long flights, at customs or over a weekend.“ su nuoroda „Get help from ORLEN Paczka“. Po trijų savaičių be naujo skenavimo rašoma „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
 Peek gali pranešti apie „Every scan“, „Important steps“ arba „Delivery only“.
 

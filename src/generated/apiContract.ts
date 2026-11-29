@@ -6168,7 +6168,6 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "mod7"
       }
     ],
-    "trackingSearchUrl": "https://k2k.sagawa-exp.co.jp/p/sagawa/web/okurijoinput.jsp",
     "helpUrl": "https://www.sagawa-exp.co.jp/contact/"
   },
   "speedpak": {

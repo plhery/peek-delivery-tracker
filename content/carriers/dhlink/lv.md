@@ -6,7 +6,7 @@ published: 2026-10-22
 updated: 2026-11-28
 ---
 
-DHLink (驼飞侠) ir DHgate (敦煌网) pārrobežu loģistikas platforma. Dibināta 2014. gadā, tā nosūta pasūtījumus DHgate pārdevējiem un citiem klientiem no Ķīnas vai no savām noliktavām ārzemēs un pēdējam posmam nodod tos pārvadātājam jūsu valstī. Izsekojiet numuru DHLink [izsekošanas lapā](https://www.dhlink.com/trackQuery?lang=en) vai augšējā lodziņā. Numuru ņemiet no sava DHgate pasūtījuma vai palūdziet to pārdevējam.
+DHLink (驼飞侠) ir DHgate (敦煌网) pārrobežu loģistikas platforma. Dibināta 2014. gadā, tā nosūta DHgate pārdevēju un citu klientu pasūtījumus no Ķīnas vai no savām noliktavām ārzemēs un pēdējam posmam nodod tos pārvadātājam jūsu valstī. Izsekojiet numuru DHLink [izsekošanas lapā](https://www.dhlink.com/trackQuery?lang=en) vai augšējā lodziņā. Numuru ņemiet no sava DHgate pasūtījuma vai palūdziet to pārdevējam.
 
 ## DHLink izsekošanas numurs: kā tas izskatās
 

@@ -1,6 +1,6 @@
 ---
 title: InPost sledenje: številke, statusi in prevzem v paketomatu
-description: Sledi paketu InPost v Združenem kraljestvu, na Poljskem, v Italiji ali na Portugalskem: JD/JJD/8YDR in 24 števk, Yodel by InPost, 3–5 dni in podpora.
+description: Sledi paketu InPost v Združenem kraljestvu, na Poljskem, v Italiji ali na Portugalskem: JD/JJD/8YDR in 24 števk, Yodel by InPost, 3–5 dni za prevzem, podpora.
 slug: inpost-sledenje-posiljki
 published: 2026-10-11
 updated: 2026-11-27
@@ -10,7 +10,7 @@ Sledi paketu InPost (ali Yodel by InPost) v Združenem kraljestvu, na Poljskem, 
 
 ## Številka za sledenje InPost: oblike in kje jo najti
 
-InPost Italija navaja, da je številka v e-pošti trgovine o naročilu in v e-pošti InPost za prevzem; InPost Portugalska pravi, da vprašaj pošiljatelja. Nimaš e-pošte? Glej [kako najti številko za sledenje](guide:find-tracking-number).
+InPost Italija navaja, da je številka v e-pošti trgovine o naročilu in v e-pošti InPost za prevzem; InPost Portugalska svetuje, da vprašaš pošiljatelja. Nimaš e-pošte? Glej [kako najti številko za sledenje](guide:find-tracking-number).
 
 | Številka (izmišljena) | Kaj je to |
 | --- | --- |
@@ -50,7 +50,7 @@ V angleščini storitev sledenja InPost (tista, ki jo bere Peek) druge korake im
 | Kje | Čas za prevzem |
 | --- | --- |
 | Paketomat ali trgovina v Združenem kraljestvu | 3 dnevi, z opomnikom 24 ur pred koncem. Brez podaljšanja. |
-| Poljska | Preveri aplikacijo InPost Mobile ali poljsko stran InPost. Pogoji računa InPost navajajo podaljšanje prevzema v Paczkomatu med svojimi storitvami. |
+| Poljska | Preveri aplikacijo InPost Mobile ali poljsko stran InPost. Pogoji računa InPost navajajo podaljšanje prevzema v Paczkomatu med storitvami InPost. |
 | Italija | Običajno okoli 3 dnevi; datum je v e-pošti InPost. Redko podaljšano. |
 | Portugalska | 5 koledarskih dni za domače pakete, čeprav strani InPost navajajo tudi 8. |
 
@@ -58,7 +58,7 @@ Nato se vrne pošiljatelju; InPost Italija ti za to ničesar ne zaračuna, v Zdr
 
 **Paketomat poln ali nedelujoč.** InPost UK lahko pošlje paket v bližnji InPost Locker ali Shop in ti pove kam; InPost Portugalska pošlje e-pošto in SMS, da počakaš na ponovno odprtje mesta ali izbereš drugo, in lahko izbere mesto blizu tvojega doma, če ne odgovoriš. Storitev sledenja InPost lahko prikaže `Stored Parcel - Temporary Parcel Locker`: paket čaka v bližnjem paketomatu z isto kodo in se premakne v tistega, ki si ga izbral, če tam ni prevzet pravočasno (`The storage period has expired`).
 
-**Dostava na dom v Združenem kraljestvu** poteka od ponedeljka do sobote od 7.00 do 21.00 z dvournim oknom v aplikaciji, takoj ko voznik odpelje. Če želiš upravičen paket namesto tega poslati v paketomat, se v aplikaciji InPost dotakni »Manage my parcel« in nato »Deliver to Locker«. Si jo zamudil? Najprej v sledenju preveri soseda ali svoje varno mesto; sicer ga InPost pusti v bližnjem InPost Lockerju, če je tam, ali poskusi znova naslednji delovni dan.
+**Dostava na dom v Združenem kraljestvu** poteka od ponedeljka do sobote od 7.00 do 21.00 z dvournim oknom v aplikaciji, takoj ko voznik odpelje. Če želiš upravičen paket namesto tega poslati v paketomat, se v aplikaciji InPost dotakni »Manage my parcel« in nato »Deliver to Locker«. Si jo zamudil? Najprej v sledenju preveri soseda ali svoje varno mesto; sicer ga InPost pusti v bližnjem InPost Lockerju, če ta obstaja, ali poskusi znova naslednji delovni dan.
 
 **Sprememba mesta zunaj Združenega kraljestva.** Na Poljskem pogoji računa InPost navajajo spremembe in preusmeritve med storitvami aplikacije. InPost Portugalska ne more spremeniti mesta, ko je paket enkrat v njenem omrežju, čeprav sledenje ali aplikacija InPost Iberia to lahko ponudita glede na status. Pogosta vprašanja InPost Italije kažejo na povezavo v e-pošti za preusmeritev dostave na dom v paketomat ali InPost Point, medtem ko drug odgovor tam navaja, da to ni mogoče.
 

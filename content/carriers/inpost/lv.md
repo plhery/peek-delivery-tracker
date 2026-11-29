@@ -29,7 +29,7 @@ InPost UK 2024. gada jūlija emuāra ierakstā secīgi uzskaitīti tīmekļa vie
 
 | Ko raksta InPost UK | Ko tas nozīmē tev |
 | --- | --- |
-| `Sit tight, your parcel’s loading` | Sūtītājs sapakojis; InPost paka vēl nav. |
+| `Sit tight, your parcel’s loading` | Sūtītājs sapakojis; InPost to vēl nav saņēmis. |
 | `We’re on it` | Sūtītājs nodevis, gaida InPost paņemšanu. |
 | `It’s on the road` | InPost tīklā. Var atkārtoties. |
 | `Not long now` | Tavā vietējā piegādes centrā. |
@@ -68,7 +68,7 @@ Pēc tam paka atgriežas sūtītājam; InPost Itālija par to neko neiekasē, be
 
 **Polija.** Polijas regulators UKE nosaka šos vispārīgos noteikumus katram pasta operatoram, un InPost ir iekļauts tā pasta operatoru reģistrā. Sūdzību (reklamacja) var iesniegt sūtītājs, kā arī tu, tiklīdz paka nonāk pie tevis vai sūtītājs nodod tev prasījuma tiesības. Iesniedz sūdzību 12 mēnešu laikā no nosūtīšanas un 7 dienu laikā par slēptu bojājumu; par redzamu bojājumu ziņo pakas saņemšanas brīdī. Operators atbild 30 dienu laikā, citādi sūdzība uzskatāma par pieņemtu.
 
-**Itālija un Portugāle.** InPost Itālija pazudušas vai kavētas pakas pieņem pa tālruni un bojāta satura gadījumā nosūta pie veikala; tā noteikumi strīdiem norāda Itālijas sakaru regulatoru AGCOM. InPost Portugāle pieņem kavējuma pretenziju, kad paka kavējas ilgāk par 5 dienām no nosūtīšanas paziņojuma, un zuduma pretenziju pēc 30 dienām.
+**Itālija un Portugāle.** InPost Itālija pazudušas vai kavētas pakas pieņem pa tālruni un bojāta satura gadījumā nosūta pie veikala; tā noteikumi strīdiem norāda Itālijas sakaru regulatoru AGCOM. InPost Portugāle pieņem kavējuma pretenziju, kad paka ir ceļā ilgāk par 5 dienām no nosūtīšanas paziņojuma, un zuduma pretenziju pēc 30 dienām.
 
 ## InPost klientu serviss un tālruņa numurs
 

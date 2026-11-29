@@ -83,7 +83,7 @@ U Španjolskoj skeniranje dostavnog partnera nakon carine može glasiti `Parcel 
 
 **Austrija.** Dostavljati može [DPD Austria](carrier:dpd-at), a TopYouov alat za praćenje tada nastavlja s DPD-ovim skeniranjima.
 
-**Drugdje.** TopYouov zapis može dati broj dostavljača, ali ne i njegovo ime, a ni naziv TopYouove linije kojom vaš paket putuje to ne otkriva: linija može nositi naziv drugog prijevoznika. Na liniji koju dostavlja pošta, poštanski broj također završava redak `Outbound in sorting center`, iza `Lastmile Number:`. Zato pitajte prodavača koja tvrtka dostavlja vašu narudžbu.
+**Drugdje.** TopYouov zapis može dati broj dostavljača, ali ne i njegovo ime, a ni naziv TopYouove linije kojom vaš paket putuje to ne otkriva: linija može nositi naziv drugog prijevoznika. Na liniji koju dostavlja pošta, i njezin broj za praćenje završava redak `Outbound in sorting center`, iza `Lastmile Number:`. Zato pitajte prodavača koja tvrtka dostavlja vašu narudžbu.
 
 ## TopYou paket ne stiže ili je praćenje zapelo
 

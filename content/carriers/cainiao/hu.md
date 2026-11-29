@@ -95,7 +95,7 @@ A Cainiao az Alibaba 2013-ban alapított, a kínai Hangcsouban működő logiszt
 
 ### Mennyi idő alatt szállít a Cainiao?
 
-A választott szállítási módtól függ. A Cainiao eladóknak tett ígéretei szerint – ami nem garantált dátum a rendelésedre – a Premium 5–10 naptári nap alatt ér célba a nagy forgalmú országokba, mint Spanyolország, Hollandia, az Egyesült Királyság és Belgium; a Standard 10–18 nap a kulcsországokba (felvétel után legfeljebb 7 nap az Egyesült Királyságba, Franciaországba vagy Németországba); az Economy pedig 20–45 nap.
+A választott szállítási módtól függ. A Cainiao eladóknak tett ígéretei szerint – ami nem garantált dátum a rendelésedre – a Premium 5–10 naptári nap alatt ér célba a nagy forgalmú országokba, mint Spanyolország, Hollandia, az Egyesült Királyság és Belgium; a Standard 10–18 nap a kulcsországokba (a felvételtől számítva leggyorsabban 7 nap az Egyesült Királyságba, Franciaországba vagy Németországba); az Economy pedig 20–45 nap.
 
 ### Mennyi ideig őrzi a csomagokat a Cainiao?
 

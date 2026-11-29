@@ -48,7 +48,7 @@ Yanwenova stranica za praćenje dostupna je samo na engleskom i kineskom, a Yanw
 
 Neki se paketi nakon `Yanwen facility - Outbound` predaju China Postu. Yanwen tada prenosi skeniranja China Posta na kineskom, objašnjena na stranici [China Post](carrier:china-post); `中国邮政已收取邮件` jest ta predaja. `【…】退回，备注:安检退回` znači da je sortirni centar vratio paket na sigurnosnoj provjeri i rješava ga prije daljnjeg slanja: to nije povrat prodavatelju. Peek ga prikazuje kao „Needs attention“.
 
-Iznad skeniranja Yanwen svaki paket svrstava u kategoriju. `Info_Received` je faza naljepnice. `In_Transportation` obuhvaća sve od leta do carine i lokalnog dijela puta. `End_of_Tracking` znači da je Yanwen prestao pratiti paket: ne govori ništa o tome gdje je paket i nije ni dostava ni gubitak. `Not_Found`, uz redak `No information was found`, znači da Yanwen nema ništa pod tim brojem. Redak dostavljenog paketa prikazuje broj dana koji je putovao, primjerice „Delivered（7d）“.
+Iznad skeniranja Yanwen svaki paket svrstava u kategoriju. `Info_Received` je faza naljepnice. `In_Transportation` obuhvaća sve od leta do carine i lokalnog dijela puta. `End_of_Tracking` znači da je Yanwen prestao pratiti paket: ne govori ništa o tome gdje je paket i nije ni dostava ni gubitak. `Not_Found`, uz redak `No information was found`, znači da Yanwen nema ništa pod tim brojem. Redak dostavljenog paketa prikazuje koliko je dana putovao, primjerice „Delivered（7d）“.
 
 ## Yanwen dostava, preuzimanje i neuspjela dostava
 

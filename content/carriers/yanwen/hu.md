@@ -54,7 +54,7 @@ A szkennelések fölött a Yanwen kategóriába sorolja a csomagokat. Az `Info_R
 
 A Yanwen Európában nem maga kézbesít: saját megfogalmazása szerint „helyi szállítókkal működik együtt a csomagok utolsó szakaszos kézbesítéséhez”. Amikor megnevezi ezt a szállítót, a találati oldalon megjelenik egy megjegyzésmező a „Distributor”, „Distributor Website” és „Contact Number” adatokkal. Egyes csomagoknál ez a mező üres.
 
-Az, hogy ki kézbesít, az országtól és a webáruház által választott szolgáltatástól függ. A Yanwen terméklistája például az Egyesült Királyságba szóló vonalakat említ a [Royal Mail](carrier:royal-mail), a Yodel, a Hermes és az [Evri](carrier:evri) közreműködésével. Az Egyesült Államokban a Yanwen oldalán követett csomagokat a [USPS](carrier:usps), a [UniUni](carrier:uniuni) vagy a YanwenExpress kézbesítette — egy amerikai utolsó szakaszos vállalat, amelynek oldala nem közli, hogy kapcsolódik-e a Yanwenhez (lásd [YWE](carrier:ywe)) —, Kanadában pedig az Emile vagy a UniUni. Ausztráliában a Yanwen érkezési kikötőben kötegekben adja át a csomagokat a [J&T Express Australia](carrier:j-and-t-au) részére; a J&T szkennelései ezután megjelennek a Yanwen előzményeiben, és a Peek „In transit” státuszként mutatja a J&T felvételét.
+Az, hogy ki kézbesít, az országtól és a webáruház által választott szolgáltatástól függ. A Yanwen terméklistája például az Egyesült Királyságba szóló vonalakat említ a [Royal Mail](carrier:royal-mail), a Yodel, a Hermes és az [Evri](carrier:evri) közreműködésével. Az Egyesült Államokban a Yanwen oldalán követett csomagokat a [USPS](carrier:usps), a [UniUni](carrier:uniuni) vagy a YanwenExpress kézbesítette — egy amerikai utolsó szakaszos vállalat, amelynek oldala nem közli, hogy kapcsolódik-e a Yanwenhez (lásd [YWE](carrier:ywe)) —, Kanadában pedig az Emile vagy a UniUni. Ausztráliában a Yanwen az érkezési kikötőben kötegekben adja át a csomagokat a [J&T Express Australia](carrier:j-and-t-au) részére; a J&T szkennelései ezután megjelennek a Yanwen előzményeiben, és a Peek „In transit” státuszként mutatja a J&T felvételét.
 
 A kézbesítési kísérletek, az értesítők, az újraidőzítés és a megőrzési idő a helyi szállító szabályai szerint működnek: a Yanwen ezekről nem tesz közzé semmit. Az `Available_For_Pick_Up` azt jelenti, hogy a csomag átvételi ponton vár; az `Undelivered` azt, hogy a kézbesítés sikertelen volt. Használd a „Last Mile Tracking” számot és a megjegyzésmezőben lévő elérhetőséget, hogy új kézbesítést kérj ettől a szállítótól.
 
@@ -64,7 +64,7 @@ A találati oldalon minden szkennelés mutatja a saját GMT-eltérését.
 
 **Még nincs követés.** Amíg a csomag `Info_Received` állapotban van, az eladó elkészítette a címkét, de lehet, hogy még nem adta át. Kérdezd meg a webáruházat, mikor adták fel.
 
-**Napok óta áll.** Amint a csomag a helyi szállítónál van, nézd meg a helyi szállító saját követőjét a „Last Mile Tracking” számmal. További részletek: [miért áll le a csomagkövetés frissülése](guide:tracking-not-updating).
+**Napok óta áll.** Amint a csomag a helyi szállítónál van, nézd meg a helyi szállító saját nyomkövetését a „Last Mile Tracking” számmal. További részletek: [miért áll le a csomagkövetés frissülése](guide:tracking-not-updating).
 
 **Kézbesítve, de nincs meg.** A kézbesítést a helyi szállító végezte, ezért nála kezdd, majd fordulj a webáruházhoz. Lásd: [kézbesített, de meg nem érkezett csomag](guide:delivered-not-received).
 
@@ -76,7 +76,7 @@ A találati oldalon minden szkennelés mutatja a saját GMT-eltérését.
 
 A Yanwen az alábbi csatornákat sorolja fel:
 
-- **Forródrót**: 400-108-5656, hétfőtől szombatig 9:00 és 18:00 között, a kínai kapcsolat oldala szerint. A 400-as szám kínai szolgáltatási szám; a Yanwen nem közli, hogy külföldről hívható-e, és milyen nyelveken beszélnek rajta.
+- **Forródrót**: 400-108-5656, hétfőtől szombatig 9:00 és 18:00 között, a kínai kapcsolati oldala szerint. A 400-as szám kínai szolgáltatási szám; a Yanwen nem közli, hogy külföldről hívható-e, és milyen nyelveken beszélnek rajta.
 - **E-mail**: marketing@yw56.com.cn, az egyetlen cím az angol oldalán. A Yanwen nem nevezi ügyfélszolgálati címnek.
 - **Egyéb csatornák**: online chat a yw56.com.cn jobb alsó sarkában, ügyfélportál és WeChat-fiók, mind kínai nyelven és eladóknak szánva.
 - **Amerikai utolsó szakasz**: a YanwenExpress ügyfélszolgálati oldala nem tüntet fel telefonszámot vagy e-mail-címet.

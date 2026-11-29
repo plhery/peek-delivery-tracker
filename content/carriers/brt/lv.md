@@ -85,7 +85,7 @@ BRT kanāli saņēmējiem uz 2026. gada 5. novembri:
 
 Boloņas numurs BRT dokumentos ir tā birojs, nevis klientu apkalpošana.
 
-> Uz 2026. gada 16. aprīli BRT brīdināja par viltotām SMS un e-pastiem, kuros izmantots tā nosaukums, piemēram, par nokavētām piegādēm. Pārbaudiet sūtītāju un šaubu gadījumā neklikšķiniet uz saitēm un neatveriet pielikumus.
+> 2026. gada 16. aprīlī BRT brīdināja par viltotām SMS un e-pastiem, kuros izmantots tā nosaukums, piemēram, par nokavētām piegādēm. Pārbaudiet sūtītāju un šaubu gadījumā neklikšķiniet uz saitēm un neatveriet pielikumus.
 
 ## BRT sūtījumu izsekošana ar Peek
 

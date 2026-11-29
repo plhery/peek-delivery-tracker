@@ -68,7 +68,7 @@ BRT sõnumis oleva lingiga, rakenduses myBRT või lehel mybrt.it oma BRTcode'i j
 
 ## BRT pakk hilineb, kadus või sai kahjustada
 
-BRT nimetab oma tarneaegu suunavateks. Kui jälgimine jääb seisma, küsi poelt, kellel on leping BRT-ga, või jälgimises nimetatud esinduselt, või vali „The delivery is delayed“ BRT [Toe](https://services.brt.it/en/support) lehel; vaata [jälgimine, mis ei uuene](guide:tracking-not-updating).
+BRT nimetab oma tarneaegu ligikaudseteks. Kui jälgimine jääb seisma, küsi poelt, kellel on leping BRT-ga, või jälgimises nimetatud esinduselt, või vali „The delivery is delayed“ BRT [Toe](https://services.brt.it/en/support) lehel; vaata [jälgimine, mis ei uuene](guide:tracking-not-updating).
 
 Kadumise või kahjustuse korral: kui veokulud tasusid sina, kasuta BRT kahjuvormi koos fotodega; kui mitte, teavita saatjat. Uksel märgi nähtav kahjustus saatelehele konkreetselt (BRT ütleb, et üldised märkused ei loe midagi) ning teata varjatud kahjustusest kirjalikult 8 kalendripäeva jooksul kättesaamisest Itaalia-siseste pakkide puhul.
 
@@ -85,7 +85,7 @@ BRT kanalid saajatele seisuga 5. november 2026:
 
 BRT dokumentidel olev Bologna number on selle kontor, mitte klienditugi.
 
-> Seisuga 16. aprill 2026 hoiatas BRT tema nime kasutavate võlts-SMS-ide ja e-kirjade eest, näiteks luhtunud tarnete kohta. Kontrolli saatjat ja kahtluse korral ära klõpsa linkidel ega ava manuseid.
+> 16. aprillil 2026 hoiatas BRT oma nime kasutavate võlts-SMS-ide ja e-kirjade eest, näiteks luhtunud tarnete kohta. Kontrolli saatjat ja kahtluse korral ära klõpsa linkidel ega ava manuseid.
 
 ## BRT pakkide jälgimine Peekiga
 

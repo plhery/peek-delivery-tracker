@@ -62,7 +62,7 @@ export function rerouteCarrier(parcel: JsonObject, rules = catalogRules(), now =
  * parcel's answer, the most likely first: 0, the carrier's own answer is now dated, it
  * refused the number under an older release, or the answer it gave that was set aside would
  * now be taken; 1, a carrier the parcel never asked, or one the release taught to recognize
- * the number of a parcel filed under no carrier; 2, one a parcel filed under no carrier
+ * or detect the number of a parcel filed under no carrier; 2, one a parcel filed under no carrier
  * asks again, the first its recognition would ask, or the filed carrier whose answer on
  * local clocks the release may date. A release queues no check of a parcel filed under no
  * carrier at 2: its own schedule asks those again (queueRedetections).
@@ -132,7 +132,11 @@ function rerouteLead(parcel: JsonObject, rules: string, now: number, refused: Re
     && !refused.has(carrier) && AUTOMATIC_CARRIER_IDS.has(carrier) && directCarrier(carrier));
   if (taken) return lead(taken, 0);
   const detected = detectCarrierMatch(number);
-  if (detected.confidence === 'high' && leads(detected.carrier)) return lead(detected.carrier);
+  // Detection names a carrier for an unfiled parcel's number that it did not name under the rules that last routed it
+  // (a rule the release added): that carrier is asked once more, though recognition asked it before. A check that
+  // noted nothing (`detected` unset) asks it as before.
+  const taughtDetection = unfiled && routing.detected !== undefined && routing.detected !== detected.carrier;
+  if (detected.confidence === 'high' && leads(detected.carrier)) return lead(detected.carrier, taughtDetection ? 1 : undefined);
   if (leads(named) && (named !== routing.discovered_carrier || refusedBefore(named))) return lead(named);
   if (unfiled) {
     // A carrier that recognizes the number under this release and did not under the one

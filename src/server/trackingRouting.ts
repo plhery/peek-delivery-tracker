@@ -227,6 +227,11 @@ export interface RoutingState extends JsonObject {
    * under those rules (`recognizers`): a release that adds one checks it again (redetection.ts).
    */
   recognizers?: string[];
+  /**
+   * For a parcel filed under no carrier, the carrier detection names with high confidence for its number under those
+   * rules, null for none: a release whose rules name another asks that one again (redetection.ts).
+   */
+  detected?: string | null;
   /** The last check that ran a lookup opened a browser: its own or the browser service. */
   browser_check?: true;
   /**
@@ -979,8 +984,14 @@ export class TrackingRouter {
     const postcode = String(parcel.dpd_postcode ?? '').trim();
     // The owner changing the postcode clears the parcel's last check: the refusal was of the old one.
     if (state.postcode_refused?.carrier !== declared || !postcode || parcel.last_synced_at == null) delete state.postcode_refused;
-    if (declared === 'unknown' || declared === 'intl-post') state.recognizers = recognizers(number);
-    else delete state.recognizers;
+    if (declared === 'unknown' || declared === 'intl-post') {
+      state.recognizers = recognizers(number);
+      const named = detectCarrierMatch(number);
+      state.detected = named.confidence === 'high' ? named.carrier : null;
+    } else {
+      delete state.recognizers;
+      delete state.detected;
+    }
     const metadata = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
     // The parcel filed by hand under a carrier whose adapter refuses its number, while another carrier answered for this
     // very number: that carrier is asked at every check its interval allows, and the parcel stays where the reader filed it.

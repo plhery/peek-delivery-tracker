@@ -3760,15 +3760,16 @@ describe('persistent tracking routing', () => {
     expect(failed.direct).not.toHaveBeenCalled();
   });
 
-  it('notes the carriers that recognize the number of a parcel filed under no carrier, for a release that adds one', async () => {
-    // A ten-digit DHL Express waybill, which other carriers' recognition is asked about too.
+  it('notes the carriers that recognize the number of a parcel filed under no carrier, and the one detection names, for a release that adds one', async () => {
+    // A ten-digit DHL Express waybill, which other carriers' recognition is asked about too, and no rule names.
     expect(recognizers('1234567891')).toContain('dhl-express');
     const unfiled = await setup().router.fetch(parcel({ tracking_number: '1234567891' }), true);
-    expect(unfiled.result.routing).toMatchObject({ recognizers: recognizers('1234567891') });
+    expect(unfiled.result.routing).toMatchObject({ recognizers: recognizers('1234567891'), detected: null });
     // A parcel filed under a carrier keeps none.
     const filed = await setup().router.fetch(parcel({ carrier: 'yamato', tracking_number: '123456789012',
-      carrier_data: { routing: state({ configured_carrier: 'yamato', recognizers: ['dhl-express'] }) } }), true);
+      carrier_data: { routing: state({ configured_carrier: 'yamato', recognizers: ['dhl-express'], detected: null }) } }), true);
     expect(filed.result.routing).not.toHaveProperty('recognizers');
+    expect(filed.result.routing).not.toHaveProperty('detected');
   });
 
   it('confirms the filed carrier from its local-clock answer, so a provider naming it does not ask it again', async () => {

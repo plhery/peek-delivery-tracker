@@ -263,6 +263,20 @@ it('points a parcel filed under no carrier to a carrier the release taught to re
   expect(await lead(unfiled({}))).toEqual({ carrier: 'dhl-express', rank: 2 });
 });
 
+it('asks a parcel filed under no carrier once more for a carrier the release\'s detection now names, asked before or not', async () => {
+  const now = Date.parse('2026-09-10T12:00:00Z');
+  const asked = { ups: { kind: 'not_found', count: 1, retry_at: '2026-09-10T11:00:00Z' } };
+  const unfiled = (detected?: string | null) => parcel({ current_stage: 'pending' },
+    { tracking_provider: undefined, routing: { failures: asked, ...detected === undefined ? {} : { detected } } });
+  const lead = (item: JsonObject) => rerouteAskable(item, 'newer', now, async () => false);
+  // Detection named nothing, or another carrier, under the rules that last routed it.
+  expect(await lead(unfiled(null))).toEqual({ carrier: 'ups', rank: 1 });
+  expect(await lead(unfiled('dhl-express'))).toEqual({ carrier: 'ups', rank: 1 });
+  // It named the same carrier, or the check noted nothing: asked again like any carrier asked before.
+  expect(await lead(unfiled('ups'))).toEqual({ carrier: 'ups', rank: 2 });
+  expect(await lead(unfiled())).toEqual({ carrier: 'ups', rank: 2 });
+});
+
 it('asks a carrier the parcel already asked that can open a browser again only once the parcel has gone half a day without a check', () => {
   const now = Date.parse('2026-09-10T12:00:00Z');
   const probe = { count: 7, retry_at: '2026-09-10T11:00:00Z' };

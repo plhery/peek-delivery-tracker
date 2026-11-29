@@ -62,6 +62,76 @@ enum MenuBarRequests {
     }
 }
 
+/// Peek in the Dock while it stays in the menu bar: there with its menus while the window or Settings is open, and
+/// gone once the last of them closes, so only the menu bar's eyes show. Without the eyes, closing the window quits
+/// Peek, and it never leaves the Dock.
+@MainActor
+enum MenuBarDock {
+    /// The windows that keep Peek in the Dock: the window and Settings, on screen or minimized into the Dock. Not the
+    /// menu bar's panel, a sheet or an alert.
+    static func keepsDock(_ window: NSWindow) -> Bool {
+        window.styleMask.contains(.titled) && !(window is NSPanel) && window.sheetParent == nil
+    }
+
+    /// Opens the window from wherever Peek is asked to: the menu bar, a notification, a service or a shortcut.
+    static func showWindow(_ openWindow: OpenWindowAction? = nil) {
+        enter()
+        (openWindow ?? TrackWithPeek.openWindow)?(id: MacWindow.id)
+        NSApp.activate()
+    }
+
+    /// Back in the Dock and in front, before a window opens. Peek comes forward as the Dock's apps do, so the menu bar
+    /// shows its menus: an app still out of the Dock when it came forward leaves the menu bar to the app before it.
+    static func enter() {
+        waitingAtLogin = false
+        guard NSApp.activationPolicy() != .regular else { return }
+        NSApp.setActivationPolicy(.regular)
+        if NSApp.isActive { NSApp.deactivate() }
+        NSApp.activate()
+    }
+
+    /// A window closed: once none is left, Peek waits in the menu bar alone.
+    static func closed(_ window: NSWindow) {
+        guard MenuBarExtraSettings.shown, keepsDock(window) else { return }
+        // The closing window is still listed until the close ends.
+        DispatchQueue.main.async {
+            guard MenuBarExtraSettings.shown, NSApp.activationPolicy() == .regular,
+                  !NSApp.windows.contains(where: { $0 !== window && keepsDock($0) && ($0.isVisible || $0.isMiniaturized) })
+            else { return }
+            NSApp.setActivationPolicy(.accessory)
+        }
+    }
+
+    /// A window showed, however it was opened: Peek comes back to the Dock.
+    static func shown(_ window: NSWindow) {
+        guard NSApp.activationPolicy() == .accessory, keepsDock(window), window.isVisible else { return }
+        // Shown by the launch, not asked for: it stays out of sight.
+        if waitingAtLogin {
+            window.orderOut(nil)
+            return
+        }
+        enter()
+    }
+
+    /// Opened at login and not opened since. Opening Peek from the menu bar, a notification, a service, Finder or
+    /// Spotlight goes through `enter`, which ends this.
+    private static var waitingAtLogin = false
+
+    /// Opened at login: Peek waits in the menu bar, and the window the launch shows stays out of sight until Peek is
+    /// opened. The panel reads the deliveries itself.
+    static func startInMenuBar() {
+        waitingAtLogin = true
+        NSApp.setActivationPolicy(.accessory)
+        for window in NSApp.windows where keepsDock(window) && window.isVisible { window.orderOut(nil) }
+    }
+
+    /// The eyes were taken out of the menu bar: Peek goes back to the Dock, where it can be found and quit.
+    static func menuBarRemoved() {
+        guard NSApp.activationPolicy() == .accessory else { return }
+        NSApp.setActivationPolicy(.regular)
+    }
+}
+
 extension ParcelStore {
     /// Keeps the menu bar's deliveries current, with the window closed too: they are read again every 15 minutes and
     /// when a parcel's notification comes in, from the list the window reads. That asks no carrier, so it spends none
@@ -100,8 +170,7 @@ final class TrackWithPeek: NSObject {
         guard !text.isEmpty else { return }
         // With no number in it, Add opens with the text all the same, and says what it found.
         MenuBarRequests.send(.add(FirstParcelRequest.drop(items) ?? .paste(String(text.prefix(FirstParcelRequest.pasteLimit)))))
-        Self.openWindow?(id: MacWindow.id)
-        NSApp.activate()
+        MenuBarDock.showWindow()
     }
 }
 
@@ -149,7 +218,7 @@ struct MenuBarPanel: View {
             command(localizer.text("menuBar.open"), action: showWindow)
             command(localizer.text("menuBar.settings"), shortcut: MenuKey.account) {
                 dismiss()
-                NSApp.activate()
+                MenuBarDock.enter()
                 openSettings()
             }
             command(localizer.text("menuBar.quit"), shortcut: KeyboardShortcut("q", modifiers: .command)) {
@@ -160,8 +229,14 @@ struct MenuBarPanel: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(5)
         .frame(width: 300)
-        // Each time it opens: the list, as the window reads it.
-        .onAppear { Task { await store.load() } }
+        // Each time it opens: the list, as the window reads it. Opened at login, Peek has not shown the window, which
+        // reopens the saved session: the panel does.
+        .onAppear {
+            Task {
+                if case .loading = session.state { await session.bootstrap() }
+                await store.load()
+            }
+        }
     }
 
     /// The parcels it lists: those out for delivery first, as the widget picks them, then the others, the most
@@ -269,8 +344,7 @@ struct MenuBarPanel: View {
     /// Closes the panel, as a menu closes once something is chosen, and brings the window forward.
     private func showWindow() {
         dismiss()
-        openWindow(id: MacWindow.id)
-        NSApp.activate()
+        MenuBarDock.showWindow(openWindow)
     }
 }
 

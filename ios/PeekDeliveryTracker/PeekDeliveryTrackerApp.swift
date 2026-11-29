@@ -80,7 +80,11 @@ struct PeekDeliveryTrackerApp: App {
     /// Whether Peek is in the menu bar, which taking it out of there turns off too. SwiftUI sets it again as the
     /// scene updates, so only a change is stored: storing the same value would update the scene again, without end.
     private var menuBarInserted: Binding<Bool> {
-        Binding(get: { menuBarShown }, set: { if $0 != menuBarShown { menuBarShown = $0 } })
+        Binding(get: { menuBarShown }, set: { shown in
+            guard shown != menuBarShown else { return }
+            menuBarShown = shown
+            if !shown { MenuBarDock.menuBarRemoved() }
+        })
     }
     #endif
 

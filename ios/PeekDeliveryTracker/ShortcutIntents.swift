@@ -99,8 +99,8 @@ struct AddParcelIntent: AppIntent {
         // Peek may be in front already, or come forward before `perform` runs where `openAppWhenRun` opens it.
         NotificationCenter.default.post(name: .didSaveSharedParcelDraft, object: nil)
         #if os(macOS)
-        // With its window closed, Peek keeps running for the menu bar.
-        TrackWithPeek.openWindow?(id: MacWindow.id)
+        // With its window closed, Peek keeps running for the menu bar, out of the Dock.
+        MenuBarDock.showWindow()
         #endif
         return .result()
     }

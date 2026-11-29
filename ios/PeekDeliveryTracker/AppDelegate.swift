@@ -80,20 +80,38 @@ final class AppDelegate: NSObject, PlatformApplicationDelegate, UNUserNotificati
         UNUserNotificationCenter.current().delegate = self
         UNUserNotificationCenter.current().setBadgeCount(0)
         NSApp.servicesProvider = TrackWithPeek.shared
-        // Opened at login, Peek waits in the menu bar. Its window is made and hidden, so the deliveries load as at
-        // any launch.
-        if MenuBarExtraSettings.shown && Self.launchedAtLogin {
-            DispatchQueue.main.async { NSApp.hide(nil) }
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(windowWillClose), name: NSWindow.willCloseNotification, object: nil)
+        for name in [NSWindow.didBecomeKeyNotification, NSWindow.didChangeOcclusionStateNotification] {
+            center.addObserver(self, selector: #selector(windowDidShow), name: name, object: nil)
         }
+        // Opened at login, Peek waits in the menu bar, out of the Dock.
+        if MenuBarExtraSettings.shown && Self.launchedAtLogin {
+            MenuBarDock.startInMenuBar()
+        }
+    }
+
+    @objc private func windowWillClose(_ notification: Notification) {
+        if let window = notification.object as? NSWindow { MenuBarDock.closed(window) }
+    }
+
+    @objc private func windowDidShow(_ notification: Notification) {
+        if let window = notification.object as? NSWindow { MenuBarDock.shown(window) }
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
         UNUserNotificationCenter.current().setBadgeCount(0)
     }
 
-    /// With Peek in the menu bar, closing the window leaves it running there.
+    /// With Peek in the menu bar, closing the window leaves it running there, out of the Dock.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         !MenuBarExtraSettings.shown
+    }
+
+    /// Peek opened again from Finder, Spotlight or the Dock while it waits in the menu bar: the window opens.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        if !hasVisibleWindows { MenuBarDock.showWindow() }
+        return true
     }
 
     /// Every notification that reaches the running app, in front or not: one about a parcel brings the menu bar's
@@ -155,5 +173,12 @@ final class AppDelegate: NSObject, PlatformApplicationDelegate, UNUserNotificati
             Self.pendingLinkID = linkID
             NotificationCenter.default.post(name: .didOpenLinkNotification, object: linkID)
         }
+        #if os(macOS)
+        // Waiting in the menu bar, Peek has no window to bring forward: it opens one for what was clicked.
+        switch NativeRoute(remoteNotification: payload) {
+        case .friend, .parcel, .link: MenuBarDock.showWindow()
+        default: break
+        }
+        #endif
     }
 }

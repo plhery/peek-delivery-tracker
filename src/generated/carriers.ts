@@ -24282,6 +24282,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-sledovanie-zasielok",
+      "title": "Sledovanie Pengyou: čísla PY, skeny a koho sa opýtať",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-sledovanie-zasielky",
@@ -24402,6 +24410,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Magyar Posta nyomkövetés: státuszok, PostaPont, vám",
       "name": "Magyar Posta",
       "color": "#346631"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-csomagkovetes",
+      "title": "Pengyou követés: PY számok, leolvasások és kihez fordulj",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "mtscn",
@@ -24638,6 +24654,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-urmarire-colet",
+      "title": "Urmărire Pengyou: numere PY, scanări și pe cine să întrebi",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "mtscn",
       "catalog": "mtscn",
       "slug": "meiteshun-urmarire-colet",
@@ -24832,6 +24856,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0a8fcf"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-prosledyavane",
+      "title": "Проследяване на Pengyou: PY номера, сканирания и контакти",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "mtscn",
       "catalog": "mtscn",
       "slug": "meiteshun-prosledyavane-na-pratka",
@@ -25002,6 +25034,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-parakolouthisi",
+      "title": "Παρακολούθηση Pengyou: αριθμοί PY, σαρώσεις και επικοινωνία",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "mtscn",
       "catalog": "mtscn",
       "slug": "meiteshun-entopismos-dematos",
@@ -25154,6 +25194,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje J&T pošiljke u Njemačkoj: JTDE broj i statusi",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-pracenje-posiljke",
+      "title": "Pengyou praćenje: PY brojevi, skenovi i koga pitati",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "huaya-express",

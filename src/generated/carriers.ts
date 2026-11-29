@@ -24680,6 +24680,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fe9b00"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-sledovani-zasilek",
+      "title": "Sledování WanbExpress: WNB…YQ čísla, skeny a kdo doručuje",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-sledovani-zasilek",
@@ -24880,6 +24888,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Pengyou: čísla PY, skeny a koho sa opýtať",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-sledovanie-zasielok",
+      "title": "Sledovanie WanbExpress: WNB…YQ čísla, skeny a doručenie",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "gzyl",
@@ -25122,6 +25138,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JS Express csomagkövetés: JSE…YQ számok, státuszok",
       "name": "JS Express",
       "color": "#fe9b00"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-csomagkovetes",
+      "title": "WanbExpress követés: WNB…YQ számok, állapotok és kézbesítés",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "gzyl",
@@ -25446,6 +25470,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fe9b00"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-urmarire-colet",
+      "title": "Urmărire WanbExpress: numere WNB…YQ, scanări și livrare",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-urmarire-colet",
@@ -25702,6 +25734,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun (MTSCN) проследяване: AMTS номер и статуси",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-prosledyavane",
+      "title": "WanbExpress проследяване: WNB…YQ номера, статуси и доставка",
+      "name": "WanbExpress",
+      "color": "#da381b"
     },
     {
       "id": "gzyl",

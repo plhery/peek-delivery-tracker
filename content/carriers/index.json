@@ -169,7 +169,7 @@
   { "id": "jrt", "catalog": "jrt", "name": "JRT", "languages": ["en", "pl", "it", "es", "de", "fr", "pt", "zh", "pt-br", "nb", "nl", "ru", "uk", "fi", "hu", "el", "et", "sr"] },
   { "id": "thhy", "catalog": "thhy", "name": "Tianhui Hengyuan", "languages": ["en", "de", "fr", "es", "it", "pt", "pl", "zh", "pt-br", "sv", "el"] },
   { "id": "js-express", "catalog": "js-express", "name": "JS Express", "languages": ["en", "de", "fr", "pt", "es", "it", "pl", "zh", "pt-br", "ru", "uk", "nl", "ro", "cs", "hu", "da", "sl", "el"] },
-  { "id": "wanbexpress", "catalog": "wanbexpress", "name": "WanbExpress", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "el", "lt", "uk", "sv", "da", "nb", "fi"] },
+  { "id": "wanbexpress", "catalog": "wanbexpress", "name": "WanbExpress", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "el", "lt", "uk", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg"] },
   { "id": "gzyl", "catalog": "gzyl", "name": "GZYL", "languages": ["en", "de", "pl", "ru", "fr", "es", "nl", "bg", "el", "sk", "hr", "hu", "it", "pt", "zh", "pt-br", "sv", "cs", "ro", "lt", "lv", "uk", "et", "sl", "fi"] },
   { "id": "shouwu", "catalog": "shouwu", "name": "Shouwu International", "languages": ["en", "it", "de", "fr", "es", "pt", "pl", "zh", "pt-br", "ro", "fi", "hr", "nl", "hu"] },
   { "id": "geodis-pl", "catalog": "geodis-pl", "name": "GEODIS Poland", "languages": ["en", "pl", "fr", "de", "es", "it", "pt", "zh", "pt-br", "sk"] },

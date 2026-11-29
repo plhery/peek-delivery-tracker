@@ -23544,6 +23544,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ef7d00"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-spara-paket",
+      "title": "Spåra DHLink: nummer, statusar och vem som levererar",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "mtscn",
       "catalog": "mtscn",
       "slug": "meiteshun-spara-paket",
@@ -24006,6 +24014,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#001e60"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-paketin-seuranta",
+      "title": "DHLink-seuranta: numerot, tilat ja kuka toimittaa",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-paketin-seuranta",
@@ -24152,6 +24168,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063a9"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-sledovani-zasilek",
+      "title": "Sledování DHLink: čísla, stavy a kdo doručuje",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "js-express",
       "catalog": "js-express",
       "slug": "js-express-sledovani-zasilek",
@@ -24280,6 +24304,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post sledovanie zásielok: čísla CN, stavy, doručenie",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-sledovanie-zasielok",
+      "title": "Sledovanie DHLink: čísla, stavy a kto doručuje",
+      "name": "DHLink",
+      "color": "#143167"
     },
     {
       "id": "pengyou",
@@ -25892,6 +25924,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження iMile: трек-номери, статуси та контакти",
       "name": "iMile",
       "color": "#0032a0"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-vidstezhennia",
+      "title": "Відстеження DHLink: номери, статуси й хто доставляє",
+      "name": "DHLink",
+      "color": "#143167"
     },
     {
       "id": "yto",

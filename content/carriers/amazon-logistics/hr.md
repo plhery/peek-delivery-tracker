@@ -22,7 +22,7 @@ Ovo su oblici koje Peek prepoznaje kao Amazon Logistics:
 | `TBC000000000000` | `TBC` i 12 znamenki. |
 | `TBM000000000000` | `TBM` i 12 znamenki. |
 | `TBAU000000000` | `TBAU` i 9 znamenki: broj od Amazona u Australiji. |
-| `UK0000000000` | Europski kod države i 10 znamenki (`UK`, `GB`, `IE`, `FR`, `DE` i drugi). |
+| `UK0000000000` | Europski kod države i 10 znamenki (`UK`, `IE`, `FR`, `DE` i drugi). |
 
 Dva slična formata. Broj narudžbe poput `000-0000000-0000000` nije broj za praćenje. A dva druga slova iza kojih slijedi 10 znamenki, poput `US0000000000`, nisu oblik Amazon Logisticsa. Nemate uopće broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
 
@@ -56,7 +56,7 @@ Amazonova korisnička služba rješava pitanja o vašim narudžbama. Na Amazon.c
 
 [Peek](/) ne može pratiti ni spremiti paket Amazon Logisticsa: Amazon prikazuje njegov status, povijest i fotografiju samo na vašem računu. Zalijepite jedan od ovih brojeva ili poveznicu track.amazon i Peek prvo provjerava Amazonovo javno praćenje Amazon Shippinga. Ako Amazon odgovori, riječ je o paketu [Amazon Shippinga](carrier:amazon-shipping), ili prodaji izvan Amazona koju Amazon prevozi za prodavača, i Peek ga prati: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ako Amazon više ne daje njegovu povijest, može ostati kao referenca.
 
-Inače Peek kaže „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ i nudi „Open my Amazon orders“, što otvara povijest narudžbi na stranici na koju broj upućuje: amazon.co.uk za `UK` i `GB`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU`. Ako se provjera ne može pokrenuti, dodirnite „Check again“. Broj narudžbe dobiva „That looks like an Amazon order number“.
+Inače Peek kaže „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ i nudi „Open my Amazon orders“, što otvara povijest narudžbi na stranici na koju broj upućuje: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU`. Ako se provjera ne može pokrenuti, dodirnite „Check again“. Broj narudžbe dobiva „That looks like an Amazon order number“.
 
 ## Pitanja o Amazon Logisticsu
 

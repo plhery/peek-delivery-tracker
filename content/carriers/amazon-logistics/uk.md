@@ -22,7 +22,7 @@ Amazon Logistics — власна мережа доставки останньо
 | `TBC482910573649` | `TBC` і 12 цифр. |
 | `TBM482910573649` | `TBM` і 12 цифр. |
 | `TBAU482910573` | `TBAU` і 9 цифр: номер Amazon в Австралії. |
-| `UK4829105736` | Код європейської країни і 10 цифр (`UK`, `GB`, `IE`, `FR`, `DE` та інші). |
+| `UK4829105736` | Код європейської країни і 10 цифр (`UK`, `IE`, `FR`, `DE` та інші). |
 
 Два схожі номери. Номер замовлення на кшталт `408-4829105-7364918` не є трек-номером. А дві інші літери з 10 цифрами, як-от `US4829105736`, не належать до формату Amazon Logistics. Зовсім немає номера? Дивіться [як знайти трек-номер](guide:find-tracking-number) (англійською).
 
@@ -56,7 +56,7 @@ Amazon Logistics — власна мережа доставки останньо
 
 [Peek](/) не може безпосередньо відстежувати або зберігати посилку Amazon Logistics: Amazon показує статус, історію та фото доставки лише всередині вашого акаунта. Якщо вставити один із цих номерів або посилання track.amazon, Peek спершу перевіряє публічний трекер Amazon Shipping. Якщо Amazon відповідає, це посилка [Amazon Shipping](carrier:amazon-shipping) (покупка поза Amazon, яку Amazon доставляє для продавця), і Peek відстежує її: «Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.» Якщо Amazon більше не віддає історію, запис може залишитися як довідка.
 
-Інакше Peek показує «Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.» та кнопку «Open my Amazon orders», яка відкриває історію замовлень на відповідному сайті: amazon.co.uk для `UK` і `GB`, amazon.ie для `IE`, amazon.com для `TBA`, amazon.com.au для `TBAU`. Якщо перевірка не запускається, натисніть «Check again». На номер замовлення виводиться «That looks like an Amazon order number».
+Інакше Peek показує «Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.» та кнопку «Open my Amazon orders», яка відкриває історію замовлень на відповідному сайті: amazon.co.uk для `UK`, amazon.ie для `IE`, amazon.com для `TBA`, amazon.com.au для `TBAU`. Якщо перевірка не запускається, натисніть «Check again». На номер замовлення виводиться «That looks like an Amazon order number».
 
 ## Питання про Amazon Logistics
 

@@ -1,6 +1,6 @@
 ---
 title: Amazon Logistics izsekošana: kur skatīties un ko darīt
-description: Izsekojiet Amazon Logistics pasūtījumu sadaļā Your Orders: TBA un UK/DE/FR numuri, Amazon Map Tracking, Amazon Lockers (3 dienas), A-to-z un kontakti.
+description: Izsekojiet Amazon Logistics pasūtījumu sadaļā Your Orders: TBA un UK/DE/FR numuri, Amazon Map Tracking, Amazon Lockers (3 dienas) un Counters, A-to-z un kontakti.
 slug: amazon-logistics-sutijuma-izsekosana
 published: 2026-10-11
 updated: 2026-11-27
@@ -12,7 +12,7 @@ Amazon Logistics ir paša Amazon pēdējās jūdzes piegādes tīkls, kas izmant
 
 Vietnē Amazon.co.uk noklikšķiniet uz Returns & Orders augšējā labajā stūrī. Amazon lietotnē pieskarieties personas ikonai apakšā: Your Orders parāda iepriekšējās un gaidāmās piegādes. Tālruņa pārlūkprogrammā pieskarieties personas ikonai augšējā labajā stūrī, tad Track & Manage Your Orders. Izvēlieties pasūtījumu un nospiediet Track Package.
 
-Tiklīdz jūsu paka ir 10 pieturu attālumā, Amazon nosūta pašpiegādes paziņojumu, ja esat ieslēdzis piegādes brīdinājumus. Pieskarieties tam vai izvēlieties Track Package, lai reāllaikā sekotu pakai Amazon Map Tracking kartē un redzētu, kad šoferis tuvojas.
+Tiklīdz jūsu paka ir 10 pieturu attālumā, Amazon nosūta push paziņojumu, ja esat ieslēdzis piegādes brīdinājumus. Pieskarieties tam vai izvēlieties Track Package, lai reāllaikā sekotu pakai Amazon Map Tracking kartē un redzētu, kad šoferis tuvojas.
 
 Šīs ir formas, kuras Peek atpazīst kā Amazon Logistics:
 
@@ -22,13 +22,13 @@ Tiklīdz jūsu paka ir 10 pieturu attālumā, Amazon nosūta pašpiegādes pazi�
 | `TBC000000000000` | `TBC` un 12 cipari. |
 | `TBM000000000000` | `TBM` un 12 cipari. |
 | `TBAU000000000` | `TBAU` un 9 cipari: numurs no Amazon Austrālijā. |
-| `UK0000000000` | Eiropas valsts kods un 10 cipari (`UK`, `GB`, `IE`, `FR`, `DE` un citi). |
+| `UK0000000000` | Eiropas valsts kods un 10 cipari (`UK`, `IE`, `FR`, `DE` un citi). |
 
 Divas līdzīgas formas. Pasūtījuma numurs, piemēram, `000-0000000-0000000`, nav izsekošanas numurs. Un divi citi burti, kam seko 10 cipari, piemēram, `US0000000000`, nav Amazon Logistics forma. Nav nekāda numura? Skatiet, [kā atrast savu izsekošanas numuru](guide:find-tracking-number).
 
 ## Amazon Logistics piegāde uz Lockers un Counters
 
-Apvienotajā Karalistē varat pasūtīt Amazon pasūtījumu uz Amazon Locker pakomātu vai Amazon Counter punktu, nevis uz mājām.
+Apvienotajā Karalistē Amazon pasūtījumu varat likt nosūtīt uz Amazon Locker pakomātu vai Amazon Counter punktu, nevis uz mājām.
 
 **Amazon Locker.** Izvēlieties Locker pie kases: meklējiet pēc pasta indeksa, adreses vai orientiera, vai pievienojiet vienu sadaļā Your Addresses. Pēc tam Amazon nosūta e-pastu ar piegādes apstiprinājumu un norādījumiem. Skapīša atvēršanai var būt nepieciešams sešciparu kods, svītrkods vai Amazon Shopping lietotne, tāpēc paņemiet līdzi tālruni. Lai paku izņemtu kāds cits, pārsūtiet viņam e-pastu. Ne katru preci var nosūtīt uz Locker: cita starpā tai jābūt vieglākai par 4,5 kg un mazākai par 42 × 35 × 32 cm, un preces ar vecuma ierobežojumu turp nosūtīt nevar. Jums ir trīs kalendārās dienas izņemšanai. Pēc tam Amazon atgriež paku un automātiski atmaksā naudu.
 
@@ -56,7 +56,7 @@ Amazon klientu apkalpošana risina jautājumus par jūsu pasūtījumiem. Vietnē
 
 [Peek](/) nevar izsekot vai saglabāt Amazon Logistics paku: Amazon parāda tās statusu, vēsturi un fotoattēlu tikai jūsu kontā. Ielīmējiet kādu no šiem numuriem vai track.amazon saiti, un Peek vispirms pārbauda Amazon publisko Amazon Shipping izsekotāju. Ja Amazon atbild, tā ir [Amazon Shipping](carrier:amazon-shipping) paka vai ārpus Amazon veikts pirkums, ko Amazon pārvadā pārdevējam, un Peek to izseko: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ja Amazon vairs nedod tās vēsturi, tā var palikt kā atsauce.
 
-Pretējā gadījumā Peek saka „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ un piedāvā „Open my Amazon orders“, kas atver pasūtījumu vēsturi vietnē, uz kuru norāda numurs: amazon.co.uk kodiem `UK` un `GB`, amazon.ie kodam `IE`, amazon.com kodam `TBA`, amazon.com.au kodam `TBAU`. Ja pārbaudi nevar palaist, pieskarieties „Check again“. Pasūtījuma numurs saņem „That looks like an Amazon order number“.
+Pretējā gadījumā Peek saka „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ un piedāvā „Open my Amazon orders“, kas atver pasūtījumu vēsturi vietnē, uz kuru norāda numurs: amazon.co.uk kodam `UK`, amazon.ie kodam `IE`, amazon.com kodam `TBA`, amazon.com.au kodam `TBAU`. Ja pārbaudi nevar palaist, pieskarieties „Check again“. Pasūtījuma numurs saņem „That looks like an Amazon order number“.
 
 ## Jautājumi par Amazon Logistics
 

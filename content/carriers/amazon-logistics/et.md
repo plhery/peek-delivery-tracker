@@ -22,7 +22,7 @@ Need on kujud, mille Peek tunneb ära Amazon Logisticsina:
 | `TBC000000000000` | `TBC` ja 12 numbrit. |
 | `TBM000000000000` | `TBM` ja 12 numbrit. |
 | `TBAU000000000` | `TBAU` ja 9 numbrit: number Amazonilt Austraalias. |
-| `UK0000000000` | Euroopa riigikood ja 10 numbrit (`UK`, `GB`, `IE`, `FR`, `DE` jt). |
+| `UK0000000000` | Euroopa riigikood ja 10 numbrit (`UK`, `IE`, `FR`, `DE` jt). |
 
 Kaks sarnast kuju. Tellimuse number nagu `000-0000000-0000000` ei ole jälgimisnumber. Ja kaks muud tähte, millele järgneb 10 numbrit, näiteks `US0000000000`, ei ole Amazon Logisticsi kuju. Kas numbrit pole üldse? Vaata, [kuidas oma jälgimisnumbrit leida](guide:find-tracking-number).
 
@@ -30,7 +30,7 @@ Kaks sarnast kuju. Tellimuse number nagu `000-0000000-0000000` ei ole jälgimisn
 
 Ühendkuningriigis saad lasta Amazoni tellimuse saata koju toomise asemel Amazon Lockeri pakiautomaati või Amazon Counteri väljastuspunkti.
 
-**Amazon Locker.** Vali Locker kassas: otsi postiindeksi, aadressi või maamärgi järgi, või lisa üks jaotises Your Addresses. Seejärel saadab Amazon e-kirjaga tarnekinnituse koos juhistega. Kapi avamiseks võib vaja minna kuuekohalist koodi, vöötkoodi või rakendust Amazon Shopping, seega võta telefon kaasa. Et keegi teine saaks järele tulla, edasta talle e-kiri. Mitte iga toode ei mahu Lockerisse: muude reeglite hulgas peab see kaaluma alla 4,5 kg ja olema väiksem kui 42 × 35 × 32 cm ning vanusepiiranguga kaupu sinna saata ei saa. Järele tulemiseks on sul kolm kalendripäeva. Pärast seda tagastab Amazon paki ja kannab raha automaatselt tagasi.
+**Amazon Locker.** Vali Locker kassas: otsi postiindeksi, aadressi või maamärgi järgi, või lisa üks jaotises Your Addresses. Seejärel saadab Amazon e-kirjaga tarnekinnituse koos juhistega. Kapi avamiseks võib vaja minna kuuekohalist koodi, vöötkoodi või rakendust Amazon Shopping, seega võta telefon kaasa. Et keegi teine saaks järele tulla, edasta talle e-kiri. Mitte iga toodet ei saa Lockerisse saata: muude reeglite hulgas peab see kaaluma alla 4,5 kg ja olema väiksem kui 42 × 35 × 32 cm ning vanusepiiranguga kaupu sinna saata ei saa. Järele tulemiseks on sul kolm kalendripäeva. Pärast seda tagastab Amazon paki ja kannab raha automaatselt tagasi.
 
 **Amazon Counter.** Counterid on personaliga väljastuspunktid partnerpoodides. Vali kassas „Find a collect location nearby“, et näha Countereid ja Lockereid koos järele tulemise aegadega. Amazon saadab sulle e-kirja, kui pakk kohale jõuab. Sõltuvalt poest võib vaja minna kättesaamiskoodi, isikut tõendavat dokumenti ja/või allkirja; kood on kirjas ka tellimuse jälgimisandmetes. Kui sa pakile õigel ajal järele ei lähe, kannab Amazon raha tagasi ja tagastab paki automaatselt.
 
@@ -56,7 +56,7 @@ Amazoni klienditeenindus tegeleb küsimustega sinu tellimuste kohta. Saidil Amaz
 
 [Peek](/) ei saa Amazon Logisticsi pakki jälgida ega salvestada: Amazon näitab selle staatust, ajalugu ja fotot ainult sinu kontol. Kleebi mõni neist numbritest või track.amazoni link ja Peek kontrollib esmalt Amazoni avalikku Amazon Shippingu jälgijat. Kui Amazon vastab, on tegu [Amazon Shippingu](carrier:amazon-shipping) pakiga või väljaspool Amazoni tehtud ostuga, mida Amazon müüja eest veab, ja Peek jälgib seda: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Kui Amazon enam selle ajalugu ei anna, võib see jääda viiteks.
 
-Muul juhul ütleb Peek „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ ja pakub „Open my Amazon orders“, mis avab tellimuste ajaloo saidil, millele number viitab: amazon.co.uk koodidele `UK` ja `GB`, amazon.ie koodile `IE`, amazon.com koodile `TBA`, amazon.com.au koodile `TBAU`. Kui kontroll ei saa käivituda, puuduta „Check again“. Tellimuse number saab vastuse „That looks like an Amazon order number“.
+Muul juhul ütleb Peek „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ ja pakub „Open my Amazon orders“, mis avab tellimuste ajaloo saidil, millele number viitab: amazon.co.uk koodile `UK`, amazon.ie koodile `IE`, amazon.com koodile `TBA`, amazon.com.au koodile `TBAU`. Kui kontroll ei saa käivituda, puuduta „Check again“. Tellimuse number saab vastuse „That looks like an Amazon order number“.
 
 ## Küsimused Amazon Logisticsi kohta
 

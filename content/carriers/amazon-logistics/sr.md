@@ -22,7 +22,7 @@ Ovo su oblici koje Peek prepoznaje kao Amazon Logistics:
 | `TBC000000000000` | `TBC` i 12 cifara. |
 | `TBM000000000000` | `TBM` i 12 cifara. |
 | `TBAU000000000` | `TBAU` i 9 cifara: broj od Amazona u Australiji. |
-| `UK0000000000` | Evropski kod zemlje i 10 cifara (`UK`, `GB`, `IE`, `FR`, `DE` i drugi). |
+| `UK0000000000` | Evropski kod zemlje i 10 cifara (`UK`, `IE`, `FR`, `DE` i drugi). |
 
 Dva slična formata. Broj porudžbine poput `000-0000000-0000000` nije broj za praćenje. A dva druga slova iza kojih sledi 10 cifara, poput `US0000000000`, nisu oblik Amazon Logisticsa. Nemate uopšte broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
 
@@ -30,7 +30,7 @@ Dva slična formata. Broj porudžbine poput `000-0000000-0000000` nije broj za p
 
 U Ujedinjenom Kraljevstvu možete porudžbinu sa Amazona poslati u Amazon Locker ili Amazon Counter umesto na kućnu adresu.
 
-**Amazon Locker.** Izaberite Locker pri plaćanju: pretražujte po poštanskom broju, adresi ili orijentiru, ili dodajte jedan u Your Addresses. Amazon potom šalje imejl sa potvrdom dostave i uputstvima. Za otvaranje pretinca može vam trebati šestocifreni kod, barkod ili aplikacija Amazon Shopping, pa ponesite telefon. Kako bi paket preuzeo neko drugi, prosledite mu taj imejl. Ne može svaki predmet u Locker: između ostalih pravila mora težiti manje od 4,5 kg i imati dimenzije manje od 42 × 35 × 32 cm, a artikli sa starosnim ograničenjem ne mogu se slati tamo. Imate tri kalendarska dana za preuzimanje. Posle toga Amazon vraća paket i automatski vam vraća novac.
+**Amazon Locker.** Izaberite Locker pri plaćanju: pretražujte po poštanskom broju, adresi ili orijentiru, ili dodajte jedan u Your Addresses. Amazon potom šalje imejl sa potvrdom dostave i uputstvima. Za otvaranje pregrade može vam trebati šestocifreni kod, barkod ili aplikacija Amazon Shopping, pa ponesite telefon. Kako bi paket preuzeo neko drugi, prosledite mu taj imejl. Ne može svaki predmet u Locker: između ostalih pravila mora težiti manje od 4,5 kg i imati dimenzije manje od 42 × 35 × 32 cm, a artikli sa starosnim ograničenjem ne mogu se slati tamo. Imate tri kalendarska dana za preuzimanje. Posle toga Amazon vraća paket i automatski vam vraća novac.
 
 **Amazon Counter.** Counteri su mesta za preuzimanje sa osobljem u partnerskim prodavnicama. Pri plaćanju izaberite „Find a collect location nearby” kako biste videli Countere i Lockere sa vremenima preuzimanja. Amazon vam šalje imejl kada paket stigne. U zavisnosti od prodavnice, može vam trebati kod za preuzimanje, lični dokument i/ili potpis; kod je takođe u podacima za praćenje vaše porudžbine. Ako ga ne preuzmete na vreme, Amazon vam vraća novac i automatski vraća paket.
 
@@ -56,7 +56,7 @@ Amazonova korisnička služba rešava pitanja o vašim porudžbinama. Na Amazon.
 
 [Peek](/) ne može pratiti ni sačuvati paket Amazon Logisticsa: Amazon prikazuje njegov status, istoriju i fotografiju samo na vašem nalogu. Nalepite jedan od ovih brojeva ili link track.amazon i Peek prvo proverava Amazonovo javno praćenje Amazon Shippinga. Ako Amazon odgovori, reč je o paketu [Amazon Shippinga](carrier:amazon-shipping), ili prodaji van Amazona koju Amazon prevozi za prodavca, i Peek ga prati: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Ako Amazon više ne daje njegovu istoriju, može ostati kao referenca.
 
-Inače Peek kaže „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.” i nudi „Open my Amazon orders”, što otvara istoriju porudžbina na sajtu na koji broj upućuje: amazon.co.uk za `UK` i `GB`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU`. Ako provera ne može da se pokrene, dodirnite „Check again”. Broj porudžbine dobija „That looks like an Amazon order number”.
+Inače Peek kaže „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.” i nudi „Open my Amazon orders”, što otvara istoriju porudžbina na sajtu na koji broj upućuje: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU`. Ako provera ne može da se pokrene, dodirnite „Check again”. Broj porudžbine dobija „That looks like an Amazon order number”.
 
 ## Pitanja o Amazon Logisticsu
 

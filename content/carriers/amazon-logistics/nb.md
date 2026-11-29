@@ -22,7 +22,7 @@ Dette er formatene Peek kjenner igjen som Amazon Logistics:
 | `TBC482917365482` | `TBC` og 12 sifre. |
 | `TBM482917365482` | `TBM` og 12 sifre. |
 | `TBAU482917365` | `TBAU` og 9 sifre: et nummer fra Amazon i Australia. |
-| `UK4829173654` | En europeisk landkode og 10 sifre (`UK`, `GB`, `IE`, `FR`, `DE` og flere). |
+| `UK4829173654` | En europeisk landkode og 10 sifre (`UK`, `IE`, `FR`, `DE` og flere). |
 
 To numre som kan forveksles: Et ordrenummer som `482-9173654-8291736` er ikke et sporingsnummer. Og to andre bokstaver fulgt av 10 sifre, som `US4829173654`, er ikke et Amazon Logistics-format. Har du ikke noe nummer? Se [hvordan du finner sporingsnummeret](guide:find-tracking-number) (engelsk).
 
@@ -56,7 +56,7 @@ Amazon Customer Service håndterer spørsmål om ordrene dine. På Amazon.co.uk:
 
 [Peek](/) kan ikke spore eller lagre en Amazon Logistics-pakke: Amazon viser bare status, historikk og leveringsbilde inne på kontoen din. Limer du inn et slikt nummer eller en track.amazon-lenke, sjekker Peek først Amazons offentlige Amazon Shipping-sporing. Hvis Amazon svarer, gjelder det en [Amazon Shipping](carrier:amazon-shipping)-pakke, eller et kjøp utenfor Amazon som Amazon sender for selgeren, og Peek sporer den: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Hvis Amazon ikke lenger gir historikk, kan den lagres som referanse.
 
-Ellers viser Peek meldingen "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." og knappen "Open my Amazon orders", som åpner ordrehistorikken på nettstedet nummeret peker til: amazon.co.uk for `UK` og `GB`, amazon.ie for `IE`, amazon.com for `TBA` og amazon.com.au for `TBAU`. Hvis sjekken ikke kan kjøres, trykker du "Check again". Et ordrenummer gir meldingen "That looks like an Amazon order number".
+Ellers viser Peek meldingen "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." og knappen "Open my Amazon orders", som åpner ordrehistorikken på nettstedet nummeret peker til: amazon.co.uk for `UK`, amazon.ie for `IE`, amazon.com for `TBA` og amazon.com.au for `TBAU`. Hvis sjekken ikke kan kjøres, trykker du "Check again". Et ordrenummer gir meldingen "That looks like an Amazon order number".
 
 ## Spørsmål om Amazon Logistics
 

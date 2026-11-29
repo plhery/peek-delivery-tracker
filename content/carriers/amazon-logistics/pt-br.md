@@ -22,7 +22,7 @@ Estes são os formatos que o Peek reconhece como Amazon Logistics (dígitos inve
 | `TBC482917360514` | `TBC` seguido de 12 dígitos. |
 | `TBM482917360514` | `TBM` seguido de 12 dígitos. |
 | `TBAU482917360` | `TBAU` seguido de 9 dígitos: código da Amazon na Austrália. |
-| `UK4829173605` | Código de país europeu seguido de 10 dígitos (`UK`, `GB`, `IE`, `FR`, `DE` e outros). |
+| `UK4829173605` | Código de país europeu seguido de 10 dígitos (`UK`, `IE`, `FR`, `DE` e outros). |
 
 Dois formatos parecidos que não são Amazon Logistics: um número de pedido como `482-9173605-1482917` não é código de rastreio, e outras duas letras seguidas de 10 dígitos como `US4829173605` também não correspondem à Amazon Logistics. Não tem nenhum código? Veja [como encontrar seu código de rastreio](guide:find-tracking-number).
 
@@ -56,7 +56,7 @@ O Atendimento ao Cliente Amazon cuida de dúvidas sobre seus pedidos. Na Amazon.
 
 O [Peek](/) não consegue rastrear nem salvar uma entrega Amazon Logistics: a Amazon exibe status, histórico e foto apenas dentro da sua conta. Ao colar um desses códigos ou um link `track.amazon`, o Peek consulta primeiro o rastreador público da Amazon Shipping: se a Amazon responder, trata-se de um envio [Amazon Shipping](carrier:amazon-shipping) (ou compra feita fora da Amazon enviada pela Amazon ao vendedor) e o Peek a acompanha: "A Amazon Shipping oferece rastreamento público. O Peek vai manter esta entrega atualizada." Se a Amazon não disponibilizar mais o histórico, ele pode ficar salvo apenas como referência.
 
-Caso contrário, o Peek diz "As entregas da Amazon Logistics costumam ser acompanhadas em “Seus pedidos”, na Amazon." e oferece "Abrir meus pedidos da Amazon", que abre o histórico de pedidos no site indicado pelo código: amazon.co.uk para `UK` e `GB`, amazon.ie para `IE`, amazon.com para `TBA` e amazon.com.au para `TBAU`. Se a verificação não puder ser feita, toque em "Verificar de novo". Um número de pedido recebe "Parece um número de pedido da Amazon".
+Caso contrário, o Peek diz "As entregas da Amazon Logistics costumam ser acompanhadas em “Seus pedidos”, na Amazon." e oferece "Abrir meus pedidos da Amazon", que abre o histórico de pedidos no site indicado pelo código: amazon.co.uk para `UK`, amazon.ie para `IE`, amazon.com para `TBA` e amazon.com.au para `TBAU`. Se a verificação não puder ser feita, toque em "Verificar de novo". Um número de pedido recebe "Parece um número de pedido da Amazon".
 
 ## Perguntas sobre a Amazon Logistics
 

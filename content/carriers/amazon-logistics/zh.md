@@ -22,7 +22,7 @@ Amazon Logistics 是亚马逊自有的派送网络，由配送服务合作伙伴
 | `TBC482917360514` | `TBC` 加 12 位数字。 |
 | `TBM482917360514` | `TBM` 加 12 位数字。 |
 | `TBAU482917360` | `TBAU` 加 9 位数字：澳大利亚亚马逊单号。 |
-| `UK4829173605` | 欧洲国家代码加 10 位数字（如 `UK`、`GB`、`IE`、`FR`、`DE` 等）。 |
+| `UK4829173605` | 欧洲国家代码加 10 位数字（如 `UK`、`IE`、`FR`、`DE` 等）。 |
 
 需要注意两种易混淆的编号：像 `482-9173605-1482917` 这样的订单号不是追踪单号；其他两位字母加 10 位数字（例如 `US4829173605`）也不属于 Amazon Logistics 格式。完全找不到单号？请参阅 [如何查找追踪单号](guide:find-tracking-number)（英文）。
 
@@ -56,7 +56,7 @@ Amazon Logistics 是亚马逊自有的派送网络，由配送服务合作伙伴
 
 [Peek](/) 无法追踪或保存 Amazon Logistics 包裹，因为亚马逊仅在登录账户内展示包裹状态、轨迹和送达照片。粘贴上述单号或 track.amazon 链接后，Peek 会先查询亚马逊公开的 Amazon Shipping 追踪系统：若亚马逊返回记录，说明属于 [Amazon Shipping](carrier:amazon-shipping) 包裹或亚马逊替站外卖家承运的订单，Peek 会跟踪它：“Amazon Shipping 提供公开的物流信息。Peek 会及时更新这个包裹的动态。”若亚马逊不再提供历史记录，该条目也可保留作参考。
 
-否则 Peek 会提示：Amazon Logistics 派送的包裹通常要在 Amazon 的“我的订单”里跟踪。并提供“打开我的 Amazon 订单”，按单号前缀打开对应站点上的订单记录（`UK`/`GB` 为 amazon.co.uk，`IE` 为 amazon.ie，`TBA` 为 amazon.com，`TBAU` 为 amazon.com.au）。若无法查询，可点“重新查询”。输入订单号时会显示“这看起来像 Amazon 订单号”。
+否则 Peek 会提示：Amazon Logistics 派送的包裹通常要在 Amazon 的“我的订单”里跟踪。并提供“打开我的 Amazon 订单”，按单号前缀打开对应站点上的订单记录（`UK` 为 amazon.co.uk，`IE` 为 amazon.ie，`TBA` 为 amazon.com，`TBAU` 为 amazon.com.au）。若无法查询，可点“重新查询”。输入订单号时会显示“这看起来像 Amazon 订单号”。
 
 ## 关于 Amazon Logistics 的问题
 

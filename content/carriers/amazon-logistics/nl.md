@@ -22,7 +22,7 @@ Dit zijn de vormen die Peek herkent als Amazon Logistics (verzonnen cijfers):
 | `TBC482910573649` | `TBC` gevolgd door 12 cijfers. |
 | `TBM482910573649` | `TBM` gevolgd door 12 cijfers. |
 | `TBAU482910573` | `TBAU` en 9 cijfers: een nummer van Amazon in Australië. |
-| `UK4829105736` | Een Europese landcode en 10 cijfers (`UK`, `GB`, `IE`, `FR`, `DE` en andere). |
+| `UK4829105736` | Een Europese landcode en 10 cijfers (`UK`, `IE`, `FR`, `DE` en andere). |
 
 Twee verwarrende nummers. Een bestelnummer zoals `408-4829105-7364918` is geen trackingnummer. En twee andere letters gevolgd door 10 cijfers, zoals `US4829105736`, vormen geen Amazon Logistics-code. Helemaal geen nummer? Zie [hoe je een trackingnummer vindt](guide:find-tracking-number) (in het Engels).
 
@@ -56,7 +56,7 @@ Amazon Customer Service behandelt vragen over je bestellingen. Op Amazon.co.uk:
 
 [Peek](/) kan een Amazon Logistics-pakket niet rechtstreeks volgen of opslaan: Amazon toont de status, geschiedenis en bezorgfoto alleen binnen je account. Plak je een van deze nummers of een track.amazon-link, dan controleert Peek eerst Amazons openbare Amazon Shipping-tracker. Antwoordt Amazon daar, dan gaat het om een [Amazon Shipping](carrier:amazon-shipping)-pakket (een aankoop buiten Amazon die Amazon voor de verkoper bezorgt), en volgt Peek het wel: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Geeft Amazon de geschiedenis niet langer vrij, dan kan het pakket als referentie blijven staan.
 
-Anders toont Peek "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." met de knop "Open my Amazon orders", die de bestelgeschiedenis opent op de bijpassende Amazon-site: amazon.co.uk voor `UK` en `GB`, amazon.ie voor `IE`, amazon.com voor `TBA`, amazon.com.au voor `TBAU`. Kan de controle niet worden uitgevoerd, tik dan op "Check again". Bij een bestelnummer toont Peek "That looks like an Amazon order number".
+Anders toont Peek "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." met de knop "Open my Amazon orders", die de bestelgeschiedenis opent op de bijpassende Amazon-site: amazon.co.uk voor `UK`, amazon.ie voor `IE`, amazon.com voor `TBA`, amazon.com.au voor `TBAU`. Kan de controle niet worden uitgevoerd, tik dan op "Check again". Bij een bestelnummer toont Peek "That looks like an Amazon order number".
 
 ## Veelgestelde vragen over Amazon Logistics
 

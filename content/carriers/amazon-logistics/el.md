@@ -22,7 +22,7 @@ updated: 2026-11-27
 | `TBC000000000000` | `TBC` και 12 ψηφία. |
 | `TBM000000000000` | `TBM` και 12 ψηφία. |
 | `TBAU000000000` | `TBAU` και 9 ψηφία: αριθμός από την Amazon στην Αυστραλία. |
-| `UK0000000000` | Ευρωπαϊκός κωδικός χώρας και 10 ψηφία (`UK`, `GB`, `IE`, `FR`, `DE` και άλλοι). |
+| `UK0000000000` | Ευρωπαϊκός κωδικός χώρας και 10 ψηφία (`UK`, `IE`, `FR`, `DE` και άλλοι). |
 
 Δύο παρόμοιες μορφές. Ένας αριθμός παραγγελίας όπως `000-0000000-0000000` δεν είναι αριθμός παρακολούθησης. Και δύο άλλα γράμματα ακολουθούμενα από 10 ψηφία, όπως `US0000000000`, δεν αποτελούν μορφή Amazon Logistics. Δεν έχετε καθόλου αριθμό; Δείτε [πώς να βρείτε τον αριθμό παρακολούθησής σας](guide:find-tracking-number).
 
@@ -56,7 +56,7 @@ updated: 2026-11-27
 
 Το [Peek](/) δεν μπορεί να παρακολουθήσει ή να αποθηκεύσει ένα δέμα Amazon Logistics: η Amazon εμφανίζει την κατάσταση, το ιστορικό και τη φωτογραφία του μόνο στον λογαριασμό σας. Επικολλήστε έναν από αυτούς τους αριθμούς ή έναν σύνδεσμο track.amazon και το Peek ελέγχει πρώτα το δημόσιο σύστημα παρακολούθησης Amazon Shipping της Amazon. Αν η Amazon απαντήσει, πρόκειται για δέμα [Amazon Shipping](carrier:amazon-shipping), ή πώληση εκτός Amazon που μεταφέρει η Amazon για τον πωλητή, και το Peek το παρακολουθεί: «Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.» Αν η Amazon δεν δίνει πλέον το ιστορικό του, μπορεί να μείνει ως αναφορά.
 
-Διαφορετικά το Peek εμφανίζει «Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.» και προσφέρει «Open my Amazon orders», που ανοίγει το ιστορικό παραγγελιών στον ιστότοπο που υποδεικνύει ο αριθμός: amazon.co.uk για `UK` και `GB`, amazon.ie για `IE`, amazon.com για `TBA`, amazon.com.au για `TBAU`. Αν ο έλεγχος δεν μπορεί να εκτελεστεί, πατήστε «Check again». Ένας αριθμός παραγγελίας εμφανίζει «That looks like an Amazon order number».
+Διαφορετικά το Peek εμφανίζει «Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.» και προσφέρει «Open my Amazon orders», που ανοίγει το ιστορικό παραγγελιών στον ιστότοπο που υποδεικνύει ο αριθμός: amazon.co.uk για `UK`, amazon.ie για `IE`, amazon.com για `TBA`, amazon.com.au για `TBAU`. Αν ο έλεγχος δεν μπορεί να εκτελεστεί, πατήστε «Check again». Ένας αριθμός παραγγελίας εμφανίζει «That looks like an Amazon order number».
 
 ## Ερωτήσεις για την Amazon Logistics
 

@@ -22,13 +22,13 @@ To so oblike, ki jih Peek prepozna kot Amazon Logistics:
 | `TBC000000000000` | `TBC` in 12 števk. |
 | `TBM000000000000` | `TBM` in 12 števk. |
 | `TBAU000000000` | `TBAU` in 9 števk: številka Amazona v Avstraliji. |
-| `UK0000000000` | Evropska koda države in 10 števk (`UK`, `GB`, `IE`, `FR`, `DE` in druge). |
+| `UK0000000000` | Evropska koda države in 10 števk (`UK`, `IE`, `FR`, `DE` in druge). |
 
 Dve podobni obliki. Številka naročila, kot je `000-0000000-0000000`, ni številka za sledenje. Tudi dve drugi črki, ki jima sledi 10 števk, na primer `US0000000000`, nista oblika Amazon Logisticsa. Nimate nobene številke? Oglejte si, [kako najti svojo številko za sledenje](guide:find-tracking-number).
 
 ## Dostava Amazon Logistics v Lockers in Counters
 
-V Združenem kraljestvu lahko Amazonovo naročilo naročite v Amazon Locker ali na Amazon Counter namesto na dom.
+V Združenem kraljestvu lahko Amazonovo naročilo namesto na dom pošljete v Amazon Locker ali na Amazon Counter.
 
 **Amazon Locker.** Izberite Locker na blagajni: iščite po poštni številki, naslovu ali znamenitosti, ali ga dodajte v Your Addresses. Amazon nato po e-pošti pošlje potrdilo o dostavi z navodili. Za odprtje predala boste morda potrebovali šestmestno kodo, črtno kodo ali aplikacijo Amazon Shopping, zato vzemite telefon s seboj. Če naj paket prevzame nekdo drug, mu posredujte e-pošto. V Locker ni mogoče poslati vsakega izdelka: med drugimi pravili mora tehtati manj kot 4,5 kg in meriti manj kot 42 × 35 × 32 cm, izdelkov s starostno omejitvijo pa tja ni mogoče poslati. Za prevzem imate tri koledarske dni. Nato Amazon paket vrne in vam samodejno povrne kupnino.
 
@@ -38,7 +38,7 @@ V Združenem kraljestvu lahko Amazonovo naročilo naročite v Amazon Locker ali 
 
 **Zamuja ali manjka.** Ko je naročilo že poslano, ga ne morete preklicati, lahko pa paket ob dostavi zavrnete ali ga po prihodu vrnete. Kaj storiti naprej: [sledenje, ki se ne posodablja](guide:tracking-not-updating), [zamujene dostave](guide:missed-delivery), [dostavljeno, a ne prejeto](guide:delivered-not-received) in [vrnjeno pošiljatelju](guide:returned-to-sender).
 
-**Prodajalci na tržnici Marketplace.** Prodajalec, ki naročilo pošlje sam, vodi njegovo podporo strankam; če je bil izdelek upravičen do Prime, Amazon pravi, da se raje obrnite na Amazonovo podporo strankam. Da stopite v stik s prodajalcem, poleg naročila v Your Orders izberite View Your Item in nato Contact Seller. Prodajalci naj bi odgovorili v dveh delovnih dneh, njihova sporočila pa se pojavijo v vašem Message Centre. Če želite povračilo in prodajalec ni odgovoril v 48 urah, večino naročil na tržnici pokriva A-to-z Guarantee, ki krije pravočasno dostavo in stanje izdelka: zahtevek vložite neposredno pri Amazonu. Kdo pošilja posamezne vrste naročil: [sledenje Amazonovemu naročilu](guide:amazon-orders).
+**Prodajalci na tržnici Marketplace.** Prodajalec, ki naročilo pošlje sam, vodi njegovo podporo strankam; če je bil izdelek upravičen do Prime, Amazon svetuje, da se namesto tega obrnete na Amazonovo podporo strankam. Da stopite v stik s prodajalcem, poleg naročila v Your Orders izberite View Your Item in nato Contact Seller. Prodajalci naj bi odgovorili v dveh delovnih dneh, njihova sporočila pa se pojavijo v vašem Message Centre. Če želite povračilo in prodajalec ni odgovoril v 48 urah, večino naročil na tržnici pokriva A-to-z Guarantee, ki krije pravočasno dostavo in stanje izdelka: zahtevek vložite neposredno pri Amazonu. Kdo pošilja posamezne vrste naročil: [sledenje Amazonovemu naročilu](guide:amazon-orders).
 
 ## Kontaktna številka in podpora strankam Amazon Logistics
 
@@ -50,13 +50,13 @@ Amazonova podpora strankam rešuje vprašanja o vaših naročilih. Na Amazon.co.
 - **Družbena omrežja.** @AmazonHelp odgovarja na Facebooku, X-u in Instagramu 24/7.
 - **Pri Lockerju.** Neposredna številka podpore strankam je natisnjena na vsakem Amazon Lockerju.
 
-> Če sporočilo omenja nakup, ki ga niste opravili, Amazon svetuje, da ne odgovarjate in ne klikate nobene povezave: raje preverite naročila v svojem računu ali aplikaciji. Amazon ne prosi za plačilo po telefonu ali e-pošti in vas nikoli ne prosi za nakup darilne kartice. Ne kličite številk iz SMS-ov ali e-pošte ali najdenih v rezultatih iskanja. Vaš Message Centre hrani evidenco vsakega stika Amazona z vami, samopostrežno orodje Amazona pa vam omogoča prijavo vsega sumljivega. Več v [lažni dostavni SMS-i](guide:delivery-scam-texts).
+> Če sporočilo omenja nakup, ki ga niste opravili, Amazon svetuje, da ne odgovarjate in ne klikate nobene povezave: raje preverite naročila v svojem računu ali aplikaciji. Amazon ne prosi za plačilo po telefonu ali e-pošti in vas nikoli ne prosi za nakup darilne kartice. Ne kličite številk iz SMS-ov ali e-pošte ali najdenih v rezultatih iskanja. Vaš Message Centre hrani evidenco vsakega stika Amazona z vami, samopostrežno orodje Amazona pa vam omogoča prijavo vsega sumljivega. Več v vodiču o [lažnih dostavnih SMS-ih](guide:delivery-scam-texts).
 
 ## Sledenje Amazon Logistics v Peeku
 
-[Peek](/) ne more slediti ali shraniti paketa Amazon Logistics: Amazon prikaže njegov status, zgodovino in fotografijo samo v vašem računu. Prilepite eno od teh številk ali povezavo track.amazon in Peek najprej preveri Amazonov javni sledilnik Amazon Shipping. Če Amazon odgovori, gre za paket [Amazon Shipping](carrier:amazon-shipping) ali prodajo zunaj Amazona, ki jo Amazon opravi za prodajalca, in Peek mu sledi: »Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.« Če Amazon ne daje več njegove zgodovine, lahko ostane kot referenca.
+[Peek](/) ne more slediti ali shraniti paketa Amazon Logistics: Amazon prikaže njegov status, zgodovino in fotografijo samo v vašem računu. Prilepite eno od teh številk ali povezavo track.amazon in Peek najprej preveri Amazonov javni sledilnik Amazon Shipping. Če Amazon odgovori, gre za paket [Amazon Shipping](carrier:amazon-shipping) ali prodajo zunaj Amazona, ki jo Amazon dostavi za prodajalca, in Peek mu sledi: »Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.« Če Amazon ne daje več njegove zgodovine, lahko ostane kot referenca.
 
-Sicer Peek sporoči »Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.« in ponudi »Open my Amazon orders«, kar odpre zgodovino naročil na strani, na katero kaže številka: amazon.co.uk za `UK` in `GB`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU`. Če preverjanja ni mogoče zagnati, tapnite »Check again«. Številka naročila dobi »That looks like an Amazon order number«.
+Sicer Peek sporoči »Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.« in ponudi »Open my Amazon orders«, kar odpre zgodovino naročil na strani, na katero kaže številka: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU`. Če preverjanja ni mogoče zagnati, tapnite »Check again«. Številka naročila dobi »That looks like an Amazon order number«.
 
 ## Vprašanja o Amazon Logistics
 

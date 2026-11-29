@@ -22,7 +22,7 @@ Toto sú formáty, ktoré Peek rozpoznáva ako Amazon Logistics:
 | `TBC482917365482` | `TBC` a 12 číslic. |
 | `TBM482917365482` | `TBM` a 12 číslic. |
 | `TBAU482917365` | `TBAU` a 9 číslic: číslo z Amazonu v Austrálii. |
-| `UK4829173654` | Európsky kód krajiny a 10 číslic (`UK`, `GB`, `IE`, `FR`, `DE` a ďalšie). |
+| `UK4829173654` | Európsky kód krajiny a 10 číslic (`UK`, `IE`, `FR`, `DE` a ďalšie). |
 
 Dva podobné kódy, ktoré sa mýlia: Číslo objednávky ako `482-9173654-8291736` nie je sledovacie číslo. Ani dve iné písmená s 10 číslicami, napríklad `US4829173654`, nie sú formátom Amazon Logistics. Nemáte vôbec žiadne číslo? Pozrite si [ako nájsť sledovacie číslo](guide:find-tracking-number) (anglicky).
 
@@ -56,7 +56,7 @@ Otázky k objednávkam vybavuje Amazon Customer Service. Na Amazon.co.uk:
 
 [Peek](/) nedokáže sledovať ani uložiť balík Amazon Logistics: Amazon zobrazuje jeho stav, históriu aj fotografiu iba vo vašom účte. Keď vložíte jedno z týchto čísel alebo odkaz track.amazon, Peek najprv skontroluje verejný sledovač Amazon Shipping. Ak Amazon odpovie, ide o zásielku [Amazon Shipping](carrier:amazon-shipping) alebo nákup mimo Amazonu, ktorý Amazon prepravuje pre predajcu, a Peek ju sleduje: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ak Amazon históriu už neposkytuje, zásielka môže zostať uložená ako referencia.
 
-Inak Peek zobrazí „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ a tlačidlo „Open my Amazon orders“, ktoré otvorí históriu objednávok na webe podľa čísla: amazon.co.uk pre `UK` a `GB`, amazon.ie pre `IE`, amazon.com pre `TBA`, amazon.com.au pre `TBAU`. Ak kontrolu nemožno spustiť, ťuknite na „Check again“. Pri čísle objednávky sa zobrazí „That looks like an Amazon order number“.
+Inak Peek zobrazí „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ a tlačidlo „Open my Amazon orders“, ktoré otvorí históriu objednávok na webe podľa čísla: amazon.co.uk pre `UK`, amazon.ie pre `IE`, amazon.com pre `TBA`, amazon.com.au pre `TBAU`. Ak kontrolu nemožno spustiť, ťuknite na „Check again“. Pri čísle objednávky sa zobrazí „That looks like an Amazon order number“.
 
 ## Otázky o sledovaní Amazon Logistics
 

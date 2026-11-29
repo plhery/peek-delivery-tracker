@@ -22,7 +22,7 @@ Kai siuntai lieka 10 sustojimų, Amazon atsiunčia pranešimą, jei esi įjungę
 | `TBC482910573649` | `TBC` ir 12 skaitmenų. |
 | `TBM482910573649` | `TBM` ir 12 skaitmenų. |
 | `TBAU482910573` | `TBAU` ir 9 skaitmenys: Amazon numeris Australijoje. |
-| `UK4829105736` | Europos šalies kodas ir 10 skaitmenų (`UK`, `GB`, `IE`, `FR`, `DE` ir kiti). |
+| `UK4829105736` | Europos šalies kodas ir 10 skaitmenų (`UK`, `IE`, `FR`, `DE` ir kiti). |
 
 Du klaidinantys formatai. Užsakymo numeris, pavyzdžiui `408-4829105-7364918`, nėra sekimo numeris. O dvi kitos raidės su 10 skaitmenų, pavyzdžiui `US4829105736`, neatitinka Amazon Logistics formato. Visai neturi numerio? Žr. [kaip rasti sekimo numerį](guide:find-tracking-number) (anglų kalba).
 
@@ -56,7 +56,7 @@ Klausimus dėl užsakymų tvarko Amazon Customer Service. Svetainėje Amazon.co.
 
 [Peek](/) negali sekti ar išsaugoti Amazon Logistics siuntos tiesiogiai: Amazon rodo būseną, istoriją ir pristatymo nuotrauką tik tavo paskyroje. Įklijavus tokį numerį arba track.amazon nuorodą, Peek pirmiausia patikrina viešą Amazon Shipping sistemą. Jei Amazon atsako, tai yra [Amazon Shipping](carrier:amazon-shipping) siunta (pirkinys ne iš Amazon, kurį Amazon pristato pardavėjui), ir Peek ją seka: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Jei Amazon istorijos nebegrąžina, įrašas gali likti kaip nuoroda.
 
-Priešingu atveju Peek rodo „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ ir siūlo mygtuką „Open my Amazon orders“, atidarantį užsakymų istoriją numerį atitinkančioje svetainėje: amazon.co.uk (`UK` ir `GB`), amazon.ie (`IE`), amazon.com (`TBA`), amazon.com.au (`TBAU`). Jei patikra negali įvykti, spausk „Check again“. Įvedus užsakymo numerį rodoma „That looks like an Amazon order number“.
+Priešingu atveju Peek rodo „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ ir siūlo mygtuką „Open my Amazon orders“, atidarantį užsakymų istoriją numerį atitinkančioje svetainėje: amazon.co.uk (`UK`), amazon.ie (`IE`), amazon.com (`TBA`), amazon.com.au (`TBAU`). Jei patikra negali įvykti, spausk „Check again“. Įvedus užsakymo numerį rodoma „That looks like an Amazon order number“.
 
 ## Klausimai apie Amazon Logistics
 

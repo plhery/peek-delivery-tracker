@@ -22,7 +22,7 @@ Acestea sunt formatele pe care Peek le recunoaște ca Amazon Logistics (cifre in
 | `TBC482910573649` | `TBC` urmat de 12 cifre. |
 | `TBM482910573649` | `TBM` urmat de 12 cifre. |
 | `TBAU482910573` | `TBAU` și 9 cifre: un cod Amazon din Australia. |
-| `UK4829105736` | Un cod de țară europeană și 10 cifre (`UK`, `GB`, `IE`, `FR`, `DE` și altele). |
+| `UK4829105736` | Un cod de țară europeană și 10 cifre (`UK`, `IE`, `FR`, `DE` și altele). |
 
 Două numere care pot crea confuzie. Un număr de comandă precum `408-4829105-7364918` nu este un număr de urmărire. Iar alte două litere urmate de 10 cifre, precum `US4829105736`, nu corespund formatului Amazon Logistics. Nu găsești niciun număr? Vezi ghidul [cum găsești numărul de urmărire](guide:find-tracking-number) (în engleză).
 
@@ -56,7 +56,7 @@ Amazon Customer Service gestionează întrebările despre comenzile tale. Pe Ama
 
 [Peek](/) nu poate urmări sau salva un colet Amazon Logistics: Amazon afișează statusul, istoricul și fotografia de livrare doar în interiorul contului tău. Dacă lipești unul dintre aceste coduri sau un link track.amazon, Peek verifică mai întâi sistemul public de urmărire Amazon Shipping. Dacă Amazon răspunde, înseamnă că este un colet [Amazon Shipping](carrier:amazon-shipping) (o achiziție făcută în afara Amazon pe care Amazon o livrează pentru vânzător), iar Peek îl urmărește: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Dacă Amazon nu mai oferă istoricul, poate rămâne salvat ca referință.
 
-În caz contrar, Peek afișează „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.” și îți oferă butonul „Open my Amazon orders”, care deschide istoricul comenzilor pe site-ul indicat de cod: amazon.co.uk pentru `UK` și `GB`, amazon.ie pentru `IE`, amazon.com pentru `TBA`, amazon.com.au pentru `TBAU`. Dacă verificarea nu poate rula, apasă „Check again”. Un număr de comandă primește mesajul „That looks like an Amazon order number”.
+În caz contrar, Peek afișează „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.” și îți oferă butonul „Open my Amazon orders”, care deschide istoricul comenzilor pe site-ul indicat de cod: amazon.co.uk pentru `UK`, amazon.ie pentru `IE`, amazon.com pentru `TBA`, amazon.com.au pentru `TBAU`. Dacă verificarea nu poate rula, apasă „Check again”. Un număr de comandă primește mesajul „That looks like an Amazon order number”.
 
 ## Întrebări despre Amazon Logistics
 

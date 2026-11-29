@@ -111,7 +111,7 @@ Tak: zadzwoń pod 09 70 80 85 66 w godzinach pracy albo napisz przez formularz l
 - [DPD France: Quand mon colis sera-t-il livré ?](https://www.dpd.com/fr/en/faq/quand-mon-colis-sera-t-il-livre-2/) – godziny, 24–48 godz., okno 3-godzinne
 - [DPD France: Dois-je répondre au sms ?](https://www.dpd.com/fr/en/faq/dois-je-repondre-au-sms-que-jai-recu-pour-ma-livraison-a-domicile/) – powiadomienia Predict
 - [DPD France: Comment re-planifier la livraison de mon colis ?](https://www.dpd.com/fr/en/faq/comment-re-planifier-la-livraison-de-mon-colis/) – limit 23:00, awizo, punkt Pickup
-- [DPD France: myDPD, my way](https://www.dpd.com/fr/en/receiving-parcels/) – opcje doręczenia
+- [DPD France: Receiving parcels](https://www.dpd.com/fr/en/receiving-parcels/) – opcje doręczenia
 - [DPD France: Livraison à domicile DPD Predict](https://www.dpd.com/fr/fr/expedier-des-colis/domicile-predict/) – opcje i aplikacja myDPD
 - [DPD France: Pendant combien de temps mon colis est-il gardé en relais Pickup ?](https://www.dpd.com/fr/en/faq/pendant-combien-de-temps-mon-colis-est-il-garde-en-relais-pickup/) – 9 dni kalendarzowych
 - [DPD France: Retrait en agence](https://www.dpd.com/fr/en/faq/suite-a-une-demande-de-retrait-en-agence-pendant-combien-de-temps-mon-colis-est-il-garde-en-agence-d/) – 6 dni roboczych

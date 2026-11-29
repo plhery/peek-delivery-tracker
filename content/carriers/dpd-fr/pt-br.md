@@ -116,7 +116,7 @@ Sim: ligue para 09 70 80 85 66 no horário de funcionamento, ou use o formulári
 - [DPD France: Quand mon colis sera-t-il livré ?](https://www.dpd.com/fr/en/faq/quand-mon-colis-sera-t-il-livre-2/) – horários, prazo de 24 a 48h e janela de 3 horas
 - [DPD France: Dois-je répondre au sms ?](https://www.dpd.com/fr/en/faq/dois-je-repondre-au-sms-que-jai-recu-pour-ma-livraison-a-domicile/) – mensagens Predict
 - [DPD France: Comment re-planifier la livraison de mon colis ?](https://www.dpd.com/fr/en/faq/comment-re-planifier-la-livraison-de-mon-colis/) – limite das 23h, aviso e entrega em ponto Pickup
-- [DPD France: myDPD, my way](https://www.dpd.com/fr/en/receiving-parcels/) – opções de entrega
+- [DPD France: Receiving parcels](https://www.dpd.com/fr/en/receiving-parcels/) – opções de entrega
 - [DPD France: Livraison à domicile DPD Predict](https://www.dpd.com/fr/fr/expedier-des-colis/domicile-predict/) – opções e app myDPD
 - [DPD France: Pendant combien de temps mon colis est-il gardé en relais Pickup ?](https://www.dpd.com/fr/en/faq/pendant-combien-de-temps-mon-colis-est-il-garde-en-relais-pickup/) – prazo de 9 dias
 - [DPD France: Retrait en agence](https://www.dpd.com/fr/en/faq/suite-a-une-demande-de-retrait-en-agence-pendant-combien-de-temps-mon-colis-est-il-garde-en-agence-d/) – prazo de 6 dias úteis

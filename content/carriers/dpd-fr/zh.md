@@ -116,7 +116,7 @@ DPD France 表示，在法国境内，包裹自寄件人发货起 24 至 48 小�
 - [DPD France: Quand mon colis sera-t-il livré ?](https://www.dpd.com/fr/en/faq/quand-mon-colis-sera-t-il-livre-2/) – 派送时段、24 至 48 小时时效与 3 小时预约窗口
 - [DPD France: Dois-je répondre au sms ?](https://www.dpd.com/fr/en/faq/dois-je-repondre-au-sms-que-jai-recu-pour-ma-livraison-a-domicile/) – Predict 短信说明
 - [DPD France: Comment re-planifier la livraison de mon colis ?](https://www.dpd.com/fr/en/faq/comment-re-planifier-la-livraison-de-mon-colis/) – 23:00 改派截止时间、通知单与转存自提点
-- [DPD France: myDPD, my way](https://www.dpd.com/fr/en/receiving-parcels/) – 派送修改选项
+- [DPD France: Receiving parcels](https://www.dpd.com/fr/en/receiving-parcels/) – 派送修改选项
 - [DPD France: Livraison à domicile DPD Predict](https://www.dpd.com/fr/fr/expedier-des-colis/domicile-predict/) – Predict 选项与 myDPD 应用
 - [DPD France: Pendant combien de temps mon colis est-il gardé en relais Pickup ?](https://www.dpd.com/fr/en/faq/pendant-combien-de-temps-mon-colis-est-il-garde-en-relais-pickup/) – 自提点保管 9 天
 - [DPD France: Retrait en agence](https://www.dpd.com/fr/en/faq/suite-a-une-demande-de-retrait-en-agence-pendant-combien-de-temps-mon-colis-est-il-garde-en-agence-d/) – 网点保管 6 个工作日

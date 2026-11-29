@@ -53,7 +53,7 @@ According to Starlinks Global's [Services](https://starlinks-global.com/services
 
 ## When a Starlinks Global parcel is stuck, missing or delayed
 
-- **`Parcel not found` on starlinks.app:** Starlinks Global has no record for that number yet — for example if the retailer has generated a label that has not been scanned yet — or a character in the 20-character code is mistyped. Verify the number in your dispatch email or ask the retailer.
+- **`Parcel not found` on starlinks.app:** Starlinks Global has no record for that number, or a character in the 20-character code is mistyped. Verify the number in your dispatch email or ask the retailer.
 - **Long quiet gap between export and arrival:** International linehaul flights and customs inspections frequently pause tracking for several days. See [tracking that isn't updating](guide:tracking-not-updating).
 - **Handed to a local courier:** Once `Received by Final Mile Carrier` or `In Transit, with delivery partner` appears, check whether a local courier tracking number is shown for rearranging delivery or collecting at a pickup point.
 - **Missing, damaged or returned parcel:** Because Starlinks Global serves e-commerce retailers directly, contact the retailer where you bought the item first — under UK consumer guidance (Citizens Advice), the retailer is responsible for ensuring your order arrives. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
@@ -77,7 +77,7 @@ Peek reads Starlinks Global's public tracking page directly (`starlinks.app/trac
 
 **Automatic final-mile handoffs.** Whenever Starlinks Global's tracking page publishes a supported local courier's tracking link and partner tracking number, Peek automatically follows that final-mile carrier too — displaying "Delivery with …" while keeping Starlinks Global's cross-border scans under "Earlier journey".
 
-If Starlinks Global does not recognise the number yet, Peek shows "Waiting for Starlinks Global" and keeps checking; after two days with no match, it shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." While you have the parcel open or on delivery day with notifications enabled, Peek checks Starlinks Global directly up to every 10 minutes (every 2 minutes from 6 a.m. UK time once it is out for delivery), or up to every 15 minutes if tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Starlinks Global.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Starlinks Global."
+If Starlinks Global does not recognise the number yet, Peek shows "Waiting for Starlinks Global" and keeps checking; after two days with no match, it shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." While you have the parcel open or on delivery day with notifications enabled, Peek checks Starlinks Global directly up to every 10 minutes (every 2 minutes from 6 a.m. UK time once it is out for delivery), or up to every 15 minutes if tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Starlinks Global.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Starlinks Global." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Starlinks Global yet."
 
 Notifications support "Every scan", "Important steps" or "Delivery only". Peek tracks parcels only and cannot arrange redelivery, pay customs charges or contact the retailer for you.
 
@@ -97,7 +97,7 @@ Starlinks Global advertises Cross-Border Express transit times as fast as 1–2 
 
 ### Why does my Starlinks Global tracking show `Parcel not found`?
 
-It means Starlinks Global has no record for that number yet — for instance if the retailer has generated a label not yet scanned by Starlinks Global — or there is a typo in the 20-character code. Double-check the number in your dispatch email or ask the retailer.
+It means Starlinks Global has no record for that number, or there is a typo in the 20-character code. Double-check the number in your dispatch email or ask the retailer.
 
 ### Who should I contact if my Starlinks Global parcel is missing or delayed?
 
@@ -113,5 +113,6 @@ Contact the online retailer you bought from first, as the retailer holds the shi
 - [Citizens Advice: If something you ordered hasn't been delivered](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – UK consumer rights and retailer responsibility for delivery
 - [GOV.UK: Report suspicious emails, texts and websites](https://www.gov.uk/report-suspicious-emails-websites-phishing) – UK `7726` SMS and `report@phishing.gov.uk` reporting
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty up to €150 since 1 July 2026 and €2 Union handling fee since 1 November 2026
+- [U.S. Customs and Border Protection: Internet Purchases](https://www.cbp.gov/trade/basic-import-export/internet-purchases) – US import customs and duty rules for international online orders
 - [Universal Parcel Scraper: Starlinks Global](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/starlinks-global) – `^[A-Z]{3}\d{4}[A-Z]{2}\d{11}$` format, `starlinks.app/track/` link rule, direct HTML adapter, status wording map, local clocks and last-mile handoff extraction
 :::

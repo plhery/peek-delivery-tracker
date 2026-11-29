@@ -14,7 +14,7 @@ Dongdu Logistics numbers recognised automatically by Peek are 15 characters long
 
 | Example (invented) | What it is |
 | --- | --- |
-| `DDGYL48291736YQ` | `DDGYL` + 8 digits + `YQ` (15 characters): Dongdu Logistics tracking number. Peek detects and queries **Dongdu Logistics** automatically. |
+| `DDGYL48291736YQ` | `DDGYL` + 8 digits + `YQ` (15 characters): Dongdu Logistics tracking number. Peek checks it with **Dongdu Logistics** automatically. |
 | `https://www.ddgyl.vip/index/tracknumber/track?nos=DDGYL48291736YQ` | Dongdu Logistics tracking link (`ddgyl.vip/index/tracknumber/track?nos=...`): Peek identifies **Dongdu Logistics** immediately. |
 | `DDGYL4829173YQ` | Only 7 digits (14 characters): invalid length — check your dispatch email for a missing digit. |
 
@@ -65,13 +65,13 @@ As read on [www.ddgyl.vip](https://www.ddgyl.vip/) on 29 November 2026:
 
 ## Tracking Dongdu Logistics parcels with Peek
 
-- **15-character `DDGYL…YQ` number (`DDGYL48291736YQ`):** Paste it into [Peek](/) and Peek queries **Dongdu Logistics** automatically, showing "Dongdu Logistics has this parcel." once Dongdu responds.
+- **15-character `DDGYL…YQ` number (`DDGYL48291736YQ`):** Paste it into [Peek](/) and Peek queries **Dongdu Logistics** automatically, showing "Dongdu Logistics has this parcel." when Dongdu's tracker knows it.
 - **`ddgyl.vip` link:** Pasting `https://www.ddgyl.vip/index/tracknumber/track?nos=...` selects **Dongdu Logistics** immediately.
 - **Other Dongdu shipment codes:** Paste any 8-to-40-character alphanumeric code, click "Change" (or "Change carrier" on the parcel page) and pick **Dongdu Logistics** (searching `DDGYL` or `东渡物流` also finds it).
 
 Peek connects directly to Dongdu's tracking endpoint (`ddgyl.vip/index/tracknumber/getTrackingByNos`), displaying the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Delivered"), deduplicated scans newest first converted to your time zone, and the destination country when returned. Use "Open the Dongdu Logistics website" on the parcel page to check Dongdu's web tracker directly.
 
-If Dongdu does not recognise the number yet, Peek shows "Waiting for Dongdu Logistics" and keeps checking; after two days with no match, it displays "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." While you have the parcel open or on delivery day with notifications enabled, Peek checks Dongdu directly up to every 10 minutes (every 2 minutes from 6 a.m. China time once out for delivery), or up to every 15 minutes if tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Dongdu Logistics.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Dongdu Logistics."
+If Dongdu doesn't know a `DDGYL…YQ` number yet, the add sheet says "not found yet · Peek keeps checking"; added all the same, the parcel shows "Probably Dongdu Logistics" and "Waiting for Dongdu Logistics’s first scan" while Peek keeps asking Dongdu, and after a week Peek asks you to check the number with the sender or choose another carrier. A parcel filed under Dongdu Logistics shows "Waiting for Dongdu Logistics" instead; after two days with no match, it displays "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." While you have the parcel open or on delivery day with notifications enabled, Peek checks Dongdu directly up to every 10 minutes (every 2 minutes from 6 a.m. China time once out for delivery), or up to every 15 minutes if tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Dongdu Logistics.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Dongdu Logistics." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Dongdu Logistics yet."
 
 Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, change a delivery address or submit a lost-parcel claim for you.
 
@@ -83,7 +83,7 @@ A 15-character code starting with `DDGYL`, followed by 8 digits and ending in `Y
 
 ### Why can't Dongdu's tracker find an older parcel?
 
-Dongdu's tracking page at `ddgyl.vip/index/tracknumber/track` notes that query results only cover parcels within the past **2 months** (and up to 20 numbers at once). Newer shipments can also show `查询不到` (`Not Found`) until the warehouse scans the label.
+Dongdu's tracking page at `ddgyl.vip/index/tracknumber/track` notes that query results only cover parcels within the past **2 months** (and up to 20 numbers at once). Newer shipments can also show `查询不到` (`Not Found`) until the seller's shipment data reaches Dongdu.
 
 ### What does `Order information received` mean on Dongdu tracking?
 

@@ -15254,6 +15254,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "pt-br": [
     {
+      "id": "planzer",
+      "catalog": "planzer",
+      "slug": "rastreamento-planzer",
+      "title": "Rastreamento Planzer: status, lojas parceiras e contato",
+      "name": "Planzer",
+      "color": "#e30613"
+    },
+    {
       "id": "colis-prive",
       "catalog": "colis-prive",
       "slug": "rastreamento-colis-prive",
@@ -16550,6 +16558,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#045cd7"
     },
     {
+      "id": "byhd",
+      "catalog": "byhd",
+      "slug": "rastreamento-byhd",
+      "title": "Rastreamento BYHD: códigos BYHD, etapas e quem entrega",
+      "name": "BYHD",
+      "color": "#084282"
+    },
+    {
       "id": "zto-international",
       "catalog": "zto-international",
       "slug": "zto-international-tracking",
@@ -16908,6 +16924,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreamento R+L Carriers: código PRO, status e indenizações",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "nox",
+      "catalog": "nox",
+      "slug": "rastreamento-nox-nachtexpress",
+      "title": "Rastreamento nox NachtExpress: status e entrega noturna",
+      "name": "nox",
+      "color": "#fadb00"
     },
     {
       "id": "far-international",
@@ -17412,6 +17436,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreamento DobroPost: códigos DBRPST, status e PVZ",
       "name": "DobroPost",
       "color": "#ffbe2e"
+    },
+    {
+      "id": "ems",
+      "catalog": "ems",
+      "slug": "rastreamento-ems",
+      "title": "Rastreamento EMS: códigos S10, status e ajuda postal",
+      "name": "EMS",
+      "color": "#003b7a"
     },
     {
       "id": "jiayang",
@@ -20596,6 +20628,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "zh": [
     {
+      "id": "planzer",
+      "catalog": "planzer",
+      "slug": "planzer-kuaidi-chaxun",
+      "title": "Planzer 快递查询：状态含义、自提点与瑞士客服",
+      "name": "Planzer",
+      "color": "#e30613"
+    },
+    {
       "id": "colis-prive",
       "catalog": "colis-prive",
       "slug": "colis-prive-kuaidi-chaxun",
@@ -21892,6 +21932,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#045cd7"
     },
     {
+      "id": "byhd",
+      "catalog": "byhd",
+      "slug": "byhd-boyi-hongda-wuliu-chaxun",
+      "title": "博益弘达（BYHD）物流查询：BYHD 单号、扫描与派送",
+      "name": "BYHD",
+      "color": "#084282"
+    },
+    {
       "id": "zto-international",
       "catalog": "zto-international",
       "slug": "zto-international-tracking",
@@ -22250,6 +22298,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers 货运查询：PRO 单号、状态与理赔",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "nox",
+      "catalog": "nox",
+      "slug": "nox-nachtexpress-kuaidi-chaxun",
+      "title": "nox NachtExpress 快递查询：条码格式、状态与夜配说明",
+      "name": "nox",
+      "color": "#fadb00"
     },
     {
       "id": "far-international",
@@ -22754,6 +22810,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DobroPost 集运单号查询：DBRPST 轨迹、清关与自提点",
       "name": "DobroPost",
       "color": "#ffbe2e"
+    },
+    {
+      "id": "ems",
+      "catalog": "ems",
+      "slug": "ems-guoji-kuaidi-chaxun",
+      "title": "EMS 国际快递查询：E 开头 S10 单号、状态与各国邮政",
+      "name": "EMS",
+      "color": "#003b7a"
     },
     {
       "id": "jiayang",

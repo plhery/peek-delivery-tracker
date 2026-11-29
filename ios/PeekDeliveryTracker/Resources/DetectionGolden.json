@@ -12712,6 +12712,14 @@
     ]
   },
   {
+    "input": "1000001",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
+    ]
+  },
+  {
     "input": "1000017524936",
     "carrier": "unknown",
     "confidence": "low",

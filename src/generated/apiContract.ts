@@ -77109,6 +77109,26 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.kylm360.com/"
+  },
+  "gdkl": {
+    "displayName": "Kuailong Logistics",
+    "aliases": [
+      "快龙物流",
+      "广东快龙",
+      "广东快龙供应链管理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#00733a",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "gdkl"
+    },
+    "linkRules": [],
+    "detectionRules": []
   }
 } as const;
 
@@ -79493,7 +79513,8 @@ export const CARRIER_IDS = [
   "tcxfx",
   "yiluyz",
   "yulongwuliu",
-  "kylm360"
+  "kylm360",
+  "gdkl"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

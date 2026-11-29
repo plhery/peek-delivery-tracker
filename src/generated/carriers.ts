@@ -24972,6 +24972,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-nyomkovetes",
+      "title": "DHLink nyomkövetés: számok, állapotok és kézbesítés",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-csomagkovetes",
@@ -25286,6 +25294,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-urmarire-colet",
+      "title": "Urmărire DHLink: numere, statusuri și cine livrează",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-urmarire-colet",
@@ -25534,6 +25550,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на Juxi Express: JXC номера, доставка и помощ",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-prosledyavane",
+      "title": "Проследяване на DHLink: номера, статуси и доставка",
+      "name": "DHLink",
+      "color": "#143167"
     },
     {
       "id": "eushipments",
@@ -25802,6 +25826,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-parakolouthisi",
+      "title": "Παρακολούθηση DHLink: αριθμοί, καταστάσεις, παράδοση",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-parakolouthisi",
@@ -26034,6 +26066,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Juxi Express praćenje: JXC brojevi, dostava i pomoć",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-pracenje-posiljke",
+      "title": "Praćenje DHLink pošiljke: brojevi, statusi i dostava",
+      "name": "DHLink",
+      "color": "#143167"
     },
     {
       "id": "pengyou",

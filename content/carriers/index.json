@@ -141,7 +141,7 @@
   { "id": "z-leading", "catalog": "z-leading", "name": "Z-Leading", "languages": ["en", "fr", "de", "es", "it", "pt", "pl"] },
   { "id": "imile", "catalog": "imile", "name": "iMile", "languages": ["en", "de", "es", "fr", "it", "pl", "pt", "pt-br", "ru", "uk", "zh"] },
   { "id": "postnl", "catalog": "spring-gds", "name": "PostNL", "languages": ["en", "nl", "it", "pl", "es", "fr", "de", "pt", "zh", "pt-br", "sv"] },
-  { "id": "dhlink", "catalog": "dhlink", "name": "DHLink", "languages": ["en", "fr", "pt", "de", "es", "it", "pl", "zh", "pt-br", "da", "nb", "nl", "uk", "sv", "fi", "cs", "sk", "sl", "lt", "lv", "et", "sr"] },
+  { "id": "dhlink", "catalog": "dhlink", "name": "DHLink", "languages": ["en", "fr", "pt", "de", "es", "it", "pl", "zh", "pt-br", "da", "nb", "nl", "uk", "sv", "fi", "cs", "sk", "sl", "lt", "lv", "et", "sr", "hu", "ro", "bg", "el", "hr"] },
   { "id": "dpd-pt", "catalog": "dpd-pt", "name": "DPD Portugal", "languages": ["en", "pt", "fr", "de", "es", "it", "pl", "zh", "pt-br"] },
   { "id": "tnt-it", "catalog": "tnt-it", "name": "TNT Italy", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "tnt", "catalog": "tnt", "name": "TNT", "languages": ["en", "pt", "fr", "de", "es", "pl", "it", "zh", "pt-br"] },

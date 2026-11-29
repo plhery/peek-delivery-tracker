@@ -3,7 +3,7 @@ title: DHL Express Sendungsverfolgung: Nummer, Status, Kontakt
 description: DHL Express Sendung verfolgen: wo die 10-stellige Frachtbriefnummer steht, was die englischen Status heißen, Zoll, verpasste Zustellung und Kontakt.
 slug: dhl-express-sendungsverfolgung
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 Füg eine Frachtbriefnummer von DHL Express oder einen MyDHL+-Link oben ins Feld ein, um das Paket zu verfolgen. DHLs eigene Sendungsverfolgung findest du in Deutschland auf dhl.de und in der App von DHL Express.
@@ -73,7 +73,7 @@ Hast du bei einem Händler bestellt, ist er dein Ansprechpartner, auch wenn DHL 
 
 Für Express-Sendungen in Deutschland nennt DHL auf dhl.de diese Kontakte:
 
-- **Kundenservice:** +49 (0) 228 902 435-11 für nationale und +49 (0) 228 902 435-13 für internationale Sendungen, Montag bis Freitag 7 bis 19 Uhr, nicht an bundesweiten Feiertagen.
+- **Kundenservice:** +49 (0) 228 902 435-11 für nationale und +49 (0) 228 902 435-13 für internationale Sendungen, Montag bis Freitag 7 bis 18 Uhr, nicht an bundesweiten Feiertagen.
 - **Sendung verpasst (On Demand Delivery):** +49 (0)228 90243514, Montag bis Freitag 7 bis 19 Uhr.
 - **Steuern und Einfuhrzölle:** +49 (0)2203 699 230-0, Montag bis Freitag 8.30 bis 16 Uhr.
 - **WhatsApp-Chat:** +49 (0) 173/54 64 461, Montag bis Freitag 8 bis 18 Uhr.
@@ -114,8 +114,8 @@ Nicht unbedingt. Laut den Sicherheitshinweisen auf dhl.de enthalten gefälschte 
 - [DHL: Express-Sendung verpasst (dhl.de)](https://www.dhl.de/de/privatkunden/pakete-empfangen/express-sendung-empfangen/express-sendung-verpasst.html) – Service Point oder Filiale, Referenznummer, am selben Tag abholen oder Zweitzustellung, Ausweis, Vollmacht, sieben Tage, E-Mail mit der Sendungsnummer
 - [DHL: Express-Sendung umleiten (dhl.de)](https://www.dhl.de/de/privatkunden/pakete-empfangen/express-sendung-empfangen/express-sendung-umleiten.html) – kostenloses On Demand Delivery, Optionen, Link aus SMS oder E-Mail, nur nach Freischaltung durch den Versender
 - [DHL: FAQ zur Express-Sendung (dhl.de)](https://www.dhl.de/de/privatkunden/pakete-empfangen/express-sendung-empfangen/faq.html) – bar, per QR-Code oder vorab online zahlen, keine Zustellung ohne Zahlung oder Zusage des Versenders, Absender echter Zahlungs-SMS und -E-Mails, Zahlung ohne Link
-- [DHL Express: Tracking & Tracing FAQ (dhl.de)](https://www.dhl.de/de/geschaeftskunden/express/verfolgen/tracking-tracing-faq.html) – Referenzsuche, Kontakt-Hinweis bei fehlenden Angaben, Zweitzustellung mit der Benachrichtigungskarte
-- [DHL Express: Kundenservice-FAQs (dhl.de)](https://www.dhl.de/de/geschaeftskunden/express/infos-knowhow/kundenservice-faqs.html) – DHL legt Zölle aus, Zahlung auch ohne Annahme, verlorene Sendung früh melden
+- [DHL Express: Tracking & Tracing FAQ (dhl.de)](https://www.dhl.de/de/geschaeftskunden/express/meine-sendung/sendungsverfolgung/tracking-tracing-faq.html) – Referenzsuche, Kontakt-Hinweis bei fehlenden Angaben, Zweitzustellung mit der Benachrichtigungskarte
+- [DHL Express: Kundenservice-FAQs (dhl.de)](https://www.dhl.de/de/geschaeftskunden/express/alles-rund-um-dhl-express/infos-knowhow/kundenservice-faqs.html) – DHL legt Zölle aus, Zahlung auch ohne Annahme, verlorene Sendung früh melden
 - [DHL Express: Kontakt per Telefon (dhl.de)](https://www.dhl.de/de/geschaeftskunden/express/kontakt-express/telefon.html) – Kundenservice, Sendung verpasst, Steuern und Einfuhrzölle, Zeiten, DHL Paket mit eigener Nummer
 - [DHL Express: WhatsApp (dhl.de)](https://www.dhl.de/de/geschaeftskunden/express/kontakt-express/whatsapp.html) – WhatsApp-Nummer und Zeiten
 - [DHL: Sicherheitshinweise (dhl.de)](https://www.dhl.de/de/toolbar/footer/sicherheitshinweise.html) – Kurzlinks, allgemeiner Absender, keine Zahlungsaufforderung per SMS, echte Absenderdomains, phishing@dhl.com

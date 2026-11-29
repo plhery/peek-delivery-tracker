@@ -3,7 +3,7 @@ title: DHL Express suivi : numéro de bordereau et statuts
 description: Suivre un colis DHL Express : où trouver le numéro de bordereau à 10 chiffres, le sens des statuts, la douane, les livraisons manquées et le contact.
 slug: dhl-express-suivi
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 Colle un numéro de bordereau DHL Express, ou un lien de suivi MyDHL+, dans le champ ci-dessus pour suivre ton colis. DHL propose aussi son propre suivi, sur son site (MyDHL+) et dans l'application DHL Express.
@@ -113,7 +113,7 @@ Pas dans Peek : il lui faut le bordereau à 10 chiffres ou un identifiant `JD01`
 - [DHL Express : Aide et support (France)](https://mydhl.express.dhl/fr/fr/help-and-support.html#/contact_us) – Service Douane, Droits et Taxes, horaires, chat, WhatsApp
 - [DHL Express : Guide des services et tarifs 2026 (France)](https://mydhl.express.dhl/content/dam/downloads/fr/fr/rate-guide/service_and_rate_guide_fr_fr_2026.pdf) – téléphones, messages On Demand Delivery
 - [DHL : Service Client (France)](https://www.dhl.com/fr-fr/home/customer-service.html) – origine du numéro
-- [Douane : Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – 3 € par type de produit jusqu'à 150 €, en vigueur depuis le 1er juillet 2026
+- [Douane : Mesures e-commerce européennes](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € par type de produit jusqu'à 150 €, en vigueur depuis le 1er juillet 2026
 - [Douane : Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – taxes demandées à la réception par le transporteur, ses frais de dédouanement
 - [Your Europe : Expédition et livraison](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm) – 3 € par type de produit dans l'UE, perçu par le vendeur ou le transporteur, responsabilité du commerçant jusqu'à la réception
 - [Service-Public.fr : Achat à distance : livraison du bien ou exécution de la prestation](https://www.service-public.gouv.fr/particuliers/vosdroits/F10037) – vendeur seul responsable, transfert des risques, 30 jours, délai supplémentaire, annulation, remboursement sous 14 jours

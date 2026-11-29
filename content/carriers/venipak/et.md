@@ -3,7 +3,7 @@ title: Venipaki saadetise jälgimine: olekud, pakiautomaat ja kuller
 description: Jälgige Venipaki pakki Eestis: kust leida saadetise kood, mida olekud tähendavad, kui kaua pakk pakiautomaadis ootab, kuidas aadressi muuta ja kuhu pöörduda.
 slug: venipak-saadetise-jalgimine
 published: 2026-10-26
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 Venipak on kullerfirma, mis toimetab pakke kohale Eestis, Lätis ja Leedus; Eestis osutab teenust Venipak Eesti OÜ. Kuller toob paki teie ukseni või viib selle Venipaki pakiautomaati või pick-up punkti. Saadetist saate jälgida Venipaki lehel [Paki jälgimine](https://venipak.com/ee/paki-jalgimine/), Venipaki äpis või siin: kleepige kood ülalolevasse lahtrisse. Koodi küsige saatjalt, näiteks e-poelt, kust ostsite.
@@ -141,7 +141,7 @@ Enamasti jah: Venipaki sõnul jõuab keskmiselt 98% saadetistest saajani järgmi
 - [Maksu- ja Tolliamet: Paki deklareerimine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/paki-deklareerimine) – kõik ELi välised pakid, saabumisteade, MRN, vedaja või tolliagentuur, IOSS, tollikontroll
 - [Maksu- ja Tolliamet: Saadetise maksustamine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/saadetise-maksustamine) – 3 eurot kaubaartikli kohta alates 1. juulist 2026, 2-eurone käitlustasu alates 1. novembrist 2026, kingitused, IOSS, maksu ei küsita SMS-iga
 - [Euroopa Komisjon: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3-eurone tollimaks alates 1. juulist 2026, 2-eurone käitlustasu alates 1. novembrist 2026
-- [TTJA: Üldhuviteenused](https://www.ttja.ee/eraklient/tarbija-oigused/teenused/uldhuviteenused) – e-pood vastutab ostja ees kohaletoimetamise eest, tarbijavaidluste komisjon, EL tarbija nõustamiskeskus
-- [TTJA: Avalduse esitamine](https://www.ttja.ee/avalduse-esitamine) – kõigepealt kauplejale, 15 päeva, Eestis registreeritud kaupleja, tasuta, 90 päeva
+- [TTJA: Üldhuviteenused](https://www.ttja.ee/eraklient/tarbijaoiguste-valdkond/tarbija-oigused-ja-kohustused/uldhuviteenused-elekter-gaas-vesi) – e-pood vastutab ostja ees kohaletoimetamise eest, tarbijavaidluste komisjon, EL tarbija nõustamiskeskus
+- [TTJA: Avalduse esitamine](https://www.ttja.ee/eraklient/tarbijaoiguste-valdkond/tarbijavaidluste-komisjon/avalduse-esitamine) – kõigepealt kauplejale, 15 päeva, Eestis registreeritud kaupleja, tasuta, 90 päeva
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – mida Peek loeb ja näitab, numbrite kujud, olekud
 :::

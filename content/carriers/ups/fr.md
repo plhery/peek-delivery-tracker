@@ -3,7 +3,7 @@ title: UPS tracking : suivi de colis, statuts et livraison
 description: Suivre un colis UPS (UPS tracking) : numéro 1Z à 18 caractères, statuts Exception et Access Point en français, frais de douane et recours en France ou Belgique.
 slug: ups-tracking-suivi-colis
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Pour suivre un colis UPS (UPS tracking), colle ton numéro de suivi, qui commence en général par `1Z` (18 caractères), ou un lien ups.com dans le champ ci-dessus, ou sur ups.com. Peek montre chaque scan UPS (`Exception`, `Out For Delivery Today`, `Delivered to UPS Access Point™`) avec son étape en français et son lieu ; cette page explique aussi le point Access Point, la douane et les recours en France, en Belgique et en Suisse.
@@ -97,7 +97,7 @@ Non : Peek lit uniquement le suivi UPS. Toute modification demandée auprès de 
 Ça peut l'être : Cybermalveillance.gouv.fr signale de faux SMS et e-mails au nom de transporteurs, UPS compris, qui réclament des frais de port, de TVA ou de douane et renvoient vers un faux site qui demande ta carte bancaire. Vérifie toujours toi-même sur ups.com ou dans Peek (les vrais frais apparaissent en scans de douane), et signale le SMS au 33700 en France. Plus d'infos dans [arnaque colis par SMS](guide:delivery-scam-texts).
 
 :::sources
-- [Douane : Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – 3 € par article jusqu'à 150 €, règlement de l'UE en vigueur depuis le 1er juillet 2026
+- [Douane : Mesures e-commerce européennes](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € par article jusqu'à 150 €, règlement de l'UE en vigueur depuis le 1er juillet 2026
 - [Douane : Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – TVA dès le premier euro hors UE, taxes demandées par le transporteur, ses frais de dédouanement
 - [Service-Public.fr : Achat à distance : livraison du bien ou exécution de la prestation](https://www.service-public.gouv.fr/particuliers/vosdroits/F10037) – vendeur seul responsable, preuve de réception, 30 jours, délai supplémentaire, annulation, remboursement sous 14 jours, mise en demeure
 - [SPF Économie : Achats en ligne : voici vos droits !](https://news.economie.fgov.be/245209-achats-en-ligne-voici-vos-droits/) – contacter le vendeur, mise en demeure, accusé de réception contesté, Service de médiation pour le secteur postal (Belgique)

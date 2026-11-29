@@ -31,7 +31,7 @@ A SEUR követőoldala spanyolul és angolul érhető el. Az alábbi státuszok s
 | `EL ENVÍO HA SIDO REGISTRADO.` | A feladó létrehozta a küldeményt. A csomag még nincs a SEUR-nál. |
 | `LA RECOGIDA HA SIDO REGISTRADA.` | Felvétel van foglalva: a csomag még nincs a SEUR-nál. |
 | `LA RECOGIDA HA SIDO MODIFICADA.` | A lefoglalt felvételt módosították. |
-| `LA RECOGIDA HA SIDO CONFIRMADA POR EL REPATIDOR.` | A futár felvette a csomagfelvételt a napi körébe (*REPATIDOR* a SEUR írásmódja). |
+| `LA RECOGIDA HA SIDO CONFIRMADA POR EL REPATIDOR.` | A csomagfelvétel bekerült a futár napi körébe (*REPATIDOR* a SEUR írásmódja). |
 | `RECOGIDA NO REALIZADA: CLIENTE CERRADO O AUSENTE. SE PUEDE REPROGRAMAR UNA NUEVA FECHA DE RECOGIDA.` | A futár nem tudta felvenni: a feladó zárva volt vagy nem volt jelen. Ez nem sikertelen kézbesítés neked: a Peek továbbra is „Label created” állapotot mutat. |
 | `LA RECOGIDA HA SIDO REALIZADA.` | A futár felvette a csomagot: a SEUR-nál van. |
 | `EL ENVÍO HA SIDO DEPOSITADO EN UN PUNTO SEUR PICKUP.` | A feladó leadta egy SEUR Pickup ponton, ahonnan a SEUR elszállítja. |
@@ -76,7 +76,7 @@ A SEUR ügyfélszolgálatához keresd fel a miSEUR támogatási részét a seur.
 
 A [Peek](/) a 21 számjegyű számokról közvetlenül a SEUR-t kérdezi meg. 14 számjegy esetén egyszerre kérdezi meg a valószínű futárokat, spanyolországi olvasóknál a SEUR-ral az élen. A „Checking tracking services…”, majd a „SEUR has this parcel.” feliratot látod, ha csak a SEUR ismeri; különben kattints a „Change” gombra, és válaszd a SEUR-t. Tégy ugyanígy a 7 számjegyű számnál is: a SEUR újrahasznosítja ezeket, így a Peek magától nem kérdezi meg róluk a SEUR-t. Egy `tracking=` paraméteres miSEUR vagy élő követési hivatkozás is működik, és irányítószámra sincs szükség. Egy olyan 21 számjegyű számot, amelynek a 13–15. számjegye `000`, a rendszer az [Australia Post](carrier:australia-post) számának tekinti: válaszd a SEUR-t a „Change” gombbal.
 
-A Peek megjeleníti a státuszt, az előzményeket és a súlyt. A SEUR nem ad meg helyszínt a szkennelésekhez, így a térképen semmi nem jelenik meg. A státuszok a SEUR spanyol szövegével maradnak meg; a kézbesítettek „Delivered” felirattal látszanak. A Peek elhagyja a csomagszámot, a feladót, a címzettet, valamint a kézbesítési PIN- és QR-kódot. A SEUR szkennelési időpontjai nem tartalmaznak megbízható időzónát, ezért a Peek madridi idő szerint olvassa be őket, és a SEUR saját előzményeit sorolja fel. A többcsomagos küldeményeket csak más követési szolgáltatásokon keresztül követi. Értesítést kérhetsz, ha változik a státusz.
+A Peek megjeleníti a státuszt, az előzményeket és a súlyt. A SEUR nem ad meg helyszínt a szkennelésekhez, így a térképen semmi nem jelenik meg. A státuszok a SEUR spanyol szövegével maradnak meg; a kézbesítettek „Delivered” felirattal látszanak. A Peek elhagyja a csomagok számát, a feladót, a címzettet, valamint a kézbesítési PIN- és QR-kódot. A SEUR szkennelési időpontjai nem tartalmaznak megbízható időzónát, ezért a Peek madridi idő szerint olvassa be őket, és a SEUR saját előzményeit sorolja fel. A többcsomagos küldeményeket csak más követési szolgáltatásokon keresztül követi. Értesítést kérhetsz, ha változik a státusz.
 
 ## Kérdések a SEUR csomagkövetésről
 

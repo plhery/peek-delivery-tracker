@@ -62,7 +62,7 @@ Správa o meškaní neuvádza dôvod ani dĺžku. Balíky, ktoré prechádzajú 
 
 SEUR dáva rovnakú odpoveď „nenájdené“ pri zásielke, ktorá je príliš nová na zobrazenie, ako aj pri čísle, ktoré nepozná, preto dajte novej zásielke trochu času. Ak sa číslo stále nenachádza, opýtajte sa odosielateľa, či balík odovzdal. Očakávaný deň už prešiel? Pozrite si [sledovanie, ktoré sa neaktualizuje](guide:tracking-not-updating).
 
-Kto koná: ak ste nakupovali online, začnite v obchode. Podľa pravidiel EÚ je predávajúci zodpovedný za poškodenie vášho tovaru dovtedy, kým ho neprevezmete.
+Kto koná: ak ste nakupovali online, obráťte sa najprv na obchod. Podľa pravidiel EÚ je predávajúci zodpovedný za poškodenie vášho tovaru dovtedy, kým ho neprevezmete.
 
 Označené ako doručené, ale nemáte ho? Ak sledovanie hovorí `EL ENVÍO HA SIDO ENTREGADO A UN VECINO.`, najprv sa opýtajte susedov; pozrite si [doručené, ale nedorazilo](guide:delivered-not-received).
 

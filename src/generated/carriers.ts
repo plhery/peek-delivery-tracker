@@ -25397,7 +25397,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-parakolouthisi",
-      "title": "Παρακολούθηση SEUR: αριθμοί, καταστάσεις και Pickup",
+      "title": "Παρακολούθηση SEUR: αριθμοί, καταστάσεις και σημεία Pickup",
       "name": "SEUR",
       "color": "#0063b3"
     },

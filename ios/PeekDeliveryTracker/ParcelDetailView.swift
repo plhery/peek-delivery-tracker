@@ -341,13 +341,17 @@ struct ParcelDetailView: View {
         // A lookup without an account keeps its postcode off the parcel: the iPhone notes only whether it had one.
         let postcodeGiven = store.postcodeGiven(for: parcel)
 
+        // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
+        let waitingAt = parcel.currentStage == .readyForPickup ? PickupPoint(parcel.carrierData?.pickupPoint) : nil
+        // Each part of the card, and each part after it, is its own AnyView. As one type the page nested so deep
+        // that resolving it overflowed an iPhone's 1 MB main-thread stack, and 1.1.20 closed on opening any parcel.
         return VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 16) {
+            AnyView(VStack(alignment: .leading, spacing: 16) {
                 // The buttons sit a tap apart, as on the web, which leaves a long carrier name its line. At the
                 // largest text sizes the name takes the whole line, and the buttons go under it.
                 let header = typeSize.isAccessibilitySize
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 0))
-                header {
+                AnyView(header {
                     let marks = CarrierFleetMark(identity: branding)
                         .overlay(alignment: .topLeading) {
                             if let delivery {
@@ -440,159 +444,165 @@ struct ParcelDetailView: View {
                     }
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.cardSpace)) } action: { buttonRow = $0 }
                 }
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                if placed {
-                    // Room for the route engraved behind this part of the card.
-                    Color.clear.frame(height: 68 + room).allowsHitTesting(false)
-                }
-                AutomaticCarrierNotice(parcel: parcel)
-                if editable, let needed = parcel.carrierData?.routing?.providerInputNeeded, !parcel.isArchived {
-                    let refused = parcel.providerRefusedPostcode
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(localizer.providerRequest(needed.provider, refused: refused))
-                        Button(localizer.text(refused == nil ? "detail.inputNeededAction" : "detail.editPostcode")) {
-                            carrierEditor = CarrierEditorRequest()
-                        }
-                    }.font(.footnote)
-                }
-                if editable {
-                    if let needed = parcel.inputNeededPrompt {
-                        inputNeededPrompt(needed.carrier, text: needed.carrier == parcel.carrier
-                            ? "detail.carrierInputNeeded" : "detail.inputNeeded", tint: branding.ink)
-                    } else if let suggested = parcel.inputSuggestedPrompt {
-                        switch suggested.field {
-                        case .dpdPostcode:
-                            inputNeededPrompt(suggested.carrier, text: "detail.inputSuggested", tint: branding.ink)
-                        case .phoneDigits:
-                            inputNeededPrompt(suggested.carrier, text: "detail.phoneDigitsSuggested", action: "detail.phoneDigitsAction",
-                                              tint: branding.ink)
-                        }
-                    } else if let likely = parcel.likelyCarrierPrompt() {
-                        likelyCarrierPrompt(likely.carrier, waited: likely.waited, tint: branding.ink)
-                    } else if let shape = parcel.nonTrackingShape {
-                        nonTrackingPrompt(shape, tint: branding.ink)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 })
+                AnyView(Group {
+                    if placed {
+                        // Room for the route engraved behind this part of the card.
+                        Color.clear.frame(height: 68 + room).allowsHitTesting(false)
                     }
-                }
-                HStack(alignment: .center, spacing: 18) {
-                    let name = Text(parcel.label.nonEmpty ?? localizer.text("common.parcel"))
-                        .font(.title2.weight(.semibold))
-                        .fixedSize(horizontal: false, vertical: true)
-                    // The name is tapped to change it, as the ••• menu's item does.
-                    Group {
-                        if sample == nil {
-                            Button { chose(.rename, on: parcel) } label: { name.multilineTextAlignment(.leading) }
-                                .buttonStyle(.plain)
-                                .accessibilityHint(localizer.text("detail.editTitle"))
-                        } else {
-                            name
+                    AutomaticCarrierNotice(parcel: parcel)
+                    if editable, let needed = parcel.carrierData?.routing?.providerInputNeeded, !parcel.isArchived {
+                        let refused = parcel.providerRefusedPostcode
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(localizer.providerRequest(needed.provider, refused: refused))
+                            Button(localizer.text(refused == nil ? "detail.inputNeededAction" : "detail.editPostcode")) {
+                                carrierEditor = CarrierEditorRequest()
+                            }
+                        }.font(.footnote)
+                    }
+                    if editable {
+                        if let needed = parcel.inputNeededPrompt {
+                            inputNeededPrompt(needed.carrier, text: needed.carrier == parcel.carrier
+                                ? "detail.carrierInputNeeded" : "detail.inputNeeded", tint: branding.ink)
+                        } else if let suggested = parcel.inputSuggestedPrompt {
+                            switch suggested.field {
+                            case .dpdPostcode:
+                                inputNeededPrompt(suggested.carrier, text: "detail.inputSuggested", tint: branding.ink)
+                            case .phoneDigits:
+                                inputNeededPrompt(suggested.carrier, text: "detail.phoneDigitsSuggested", action: "detail.phoneDigitsAction",
+                                                  tint: branding.ink)
+                            }
+                        } else if let likely = parcel.likelyCarrierPrompt() {
+                            likelyCarrierPrompt(likely.carrier, waited: likely.waited, tint: branding.ink)
+                        } else if let shape = parcel.nonTrackingShape {
+                            nonTrackingPrompt(shape, tint: branding.ink)
                         }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    DeliveryPostageStamp(parcel: parcel, identity: branding, width: 50, appeared: true)
-                }
-                let sender = parcel.carrierData?.senderName?.nonEmpty
-                if sender != nil || deliveryLine != nil {
-                    VStack(alignment: .leading, spacing: 2) {
-                        if let sender { Text(localizer.text("parcel.sender", ["sender": sender])) }
-                        if let deliveryLine { Text(deliveryLine) }
-                    }
-                    .font(.caption).foregroundStyle(Brand.secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                if let postcode = parcel.refusedPostcode
-                    ?? (parcel.carrierData?.dpdPostcodeVerified == false ? parcel.dpdPostcode?.nonEmpty : nil) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(localizer.text(parcel.refusedPostcode == nil ? "detail.postcodeNotVerified" : "detail.postcodeRefused",
-                                            ["carrier": carrier.displayName, "postcode": postcode]))
-                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                })
+                AnyView(Group {
+                    HStack(alignment: .center, spacing: 18) {
+                        let name = Text(parcel.label.nonEmpty ?? localizer.text("common.parcel"))
+                            .font(.title2.weight(.semibold))
                             .fixedSize(horizontal: false, vertical: true)
-                        if parcel.archivedAt == nil, editable {
-                            Button(localizer.text("detail.editPostcode")) { carrierEditor = CarrierEditorRequest() }
+                        // The name is tapped to change it, as the ••• menu's item does.
+                        Group {
+                            if sample == nil {
+                                Button { chose(.rename, on: parcel) } label: { name.multilineTextAlignment(.leading) }
+                                    .buttonStyle(.plain)
+                                    .accessibilityHint(localizer.text("detail.editTitle"))
+                            } else {
+                                name
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        DeliveryPostageStamp(parcel: parcel, identity: branding, width: 50, appeared: true)
+                    }
+                    let sender = parcel.carrierData?.senderName?.nonEmpty
+                    if sender != nil || deliveryLine != nil {
+                        VStack(alignment: .leading, spacing: 2) {
+                            if let sender { Text(localizer.text("parcel.sender", ["sender": sender])) }
+                            if let deliveryLine { Text(deliveryLine) }
+                        }
+                        .font(.caption).foregroundStyle(Brand.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let postcode = parcel.refusedPostcode
+                        ?? (parcel.carrierData?.dpdPostcodeVerified == false ? parcel.dpdPostcode?.nonEmpty : nil) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(localizer.text(parcel.refusedPostcode == nil ? "detail.postcodeNotVerified" : "detail.postcodeRefused",
+                                                ["carrier": carrier.displayName, "postcode": postcode]))
+                                .font(.caption).foregroundStyle(Brand.secondaryText)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if parcel.archivedAt == nil, editable {
+                                Button(localizer.text("detail.editPostcode")) { carrierEditor = CarrierEditorRequest() }
+                                    .font(.caption.weight(.semibold))
+                            }
+                        }
+                    }
+                    if editable, parcel.showsMoreWithPostcode(catalog, postcodeGiven: postcodeGiven) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(localizer.text("detail.postcodeShowsMore",
+                                                ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))
+                                .font(.caption).foregroundStyle(Brand.secondaryText)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button(localizer.text("detail.inputNeededAction")) { carrierEditor = CarrierEditorRequest() }
+                                .font(.caption.weight(.semibold))
+                        }
+                    } else if editable, parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: !store.isGuest, postcodeGiven: postcodeGiven) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(localizer.text("detail.phoneDigitsShowsMore",
+                                                ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))
+                                .font(.caption).foregroundStyle(Brand.secondaryText)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button(localizer.text("detail.phoneDigitsAction")) { carrierEditor = CarrierEditorRequest() }
                                 .font(.caption.weight(.semibold))
                         }
                     }
-                }
-                if editable, parcel.showsMoreWithPostcode(catalog, postcodeGiven: postcodeGiven) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(localizer.text("detail.postcodeShowsMore",
-                                            ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))
-                            .font(.caption).foregroundStyle(Brand.secondaryText)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Button(localizer.text("detail.inputNeededAction")) { carrierEditor = CarrierEditorRequest() }
-                            .font(.caption.weight(.semibold))
+                    if frozen {
+                        ParcelFlag(text: parcel.lastSyncedAt.flatMap(DateParser.date).map {
+                            localizer.text("link.frozen.banner", ["time": localizer.abbreviatedDateTime($0)])
+                        } ?? localizer.text("link.frozen.label"), symbol: "info.circle", calm: true)
                     }
-                } else if editable, parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: !store.isGuest, postcodeGiven: postcodeGiven) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(localizer.text("detail.phoneDigitsShowsMore",
-                                            ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))
-                            .font(.caption).foregroundStyle(Brand.secondaryText)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Button(localizer.text("detail.phoneDigitsAction")) { carrierEditor = CarrierEditorRequest() }
-                            .font(.caption.weight(.semibold))
-                    }
-                }
-                if frozen {
-                    ParcelFlag(text: parcel.lastSyncedAt.flatMap(DateParser.date).map {
-                        localizer.text("link.frozen.banner", ["time": localizer.abbreviatedDateTime($0)])
-                    } ?? localizer.text("link.frozen.label"), symbol: "info.circle", calm: true)
-                }
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(localizer.parcelStatus(parcel))
-                        .font(.subheadline)
-                    if let date = localizer.parcelPageDate(parcel, frozen: frozen) {
-                        if date.passed {
-                            Text(date.text).font(.caption).foregroundStyle(Brand.secondaryText)
-                                .accessibilityIdentifier("parcel.wasExpected")
-                        } else {
-                            Text(date.text).font(.caption).fullDateHelp(localizer.parcelCompletionFullDate(parcel))
+                })
+                AnyView(Group {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(localizer.parcelStatus(parcel))
+                            .font(.subheadline)
+                        if let date = localizer.parcelPageDate(parcel, frozen: frozen) {
+                            if date.passed {
+                                Text(date.text).font(.caption).foregroundStyle(Brand.secondaryText)
+                                    .accessibilityIdentifier("parcel.wasExpected")
+                            } else {
+                                Text(date.text).font(.caption).fullDateHelp(localizer.parcelCompletionFullDate(parcel))
+                            }
                         }
                     }
-                }
-                .foregroundStyle(branding.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
-                // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
-                if !parcel.isArchived, !frozen, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {
-                    Text(localizer.text("parcel.awaitingHandover",
-                                        ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
-                        .font(.caption).foregroundStyle(Brand.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                // A delivery its carrier writes on a schedule: if nothing came, the seller is who to ask.
-                if parcel.scheduledDelivery {
-                    Text(localizer.text("parcel.scheduledDelivery",
-                                        ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
-                        .font(.caption).foregroundStyle(Brand.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                // A delivery its carrier wrote in advance, which its site now shows: no real scan, and the seller is who to ask.
-                if !parcel.isArchived, !frozen, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
-                    Text(localizer.text("parcel.writtenAheadDelivered",
-                                        ["carrier": catalog.info(for: writer, language: localizer.language).displayName]))
-                        .font(.caption).foregroundStyle(Brand.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("parcel.writtenAheadDelivered")
-                }
-                // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
-                if !parcel.isArchived, !frozen, parcel.heldReturn {
-                    Text(localizer.text("parcel.returnUnderWay",
-                                        ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
-                        .font(.caption).foregroundStyle(Brand.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                if let waits = carrierWaits(parcel) {
-                    ParcelFlag(text: localizer.text(waits.recipientAction.map { ParcelAttention($0).localizationKey }
-                                                    ?? (waits.stage == .failedAttempt ? "attention.failed_attempt" : "attention.exception")),
-                               symbol: "exclamationmark.triangle")
-                }
-                if parcel.attention() == .generated {
-                    ParcelFlag(text: localizer.text("attention.generated"), symbol: "exclamationmark.triangle")
-                    Text(localizer.text("link.generated",
-                                        ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
-                        .font(.caption).foregroundStyle(Brand.secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                ExperimentalJourneyRail(stage: parcel.currentStage, tint: branding.ink.opacity(0.45), compact: true)
+                    .foregroundStyle(branding.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
+                    // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
+                    if !parcel.isArchived, !frozen, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {
+                        Text(localizer.text("parcel.awaitingHandover",
+                                            ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    // A delivery its carrier writes on a schedule: if nothing came, the seller is who to ask.
+                    if parcel.scheduledDelivery {
+                        Text(localizer.text("parcel.scheduledDelivery",
+                                            ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    // A delivery its carrier wrote in advance, which its site now shows: no real scan, and the seller is who to ask.
+                    if !parcel.isArchived, !frozen, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
+                        Text(localizer.text("parcel.writtenAheadDelivered",
+                                            ["carrier": catalog.info(for: writer, language: localizer.language).displayName]))
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("parcel.writtenAheadDelivered")
+                    }
+                    // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
+                    if !parcel.isArchived, !frozen, parcel.heldReturn {
+                        Text(localizer.text("parcel.returnUnderWay",
+                                            ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let waits = carrierWaits(parcel) {
+                        ParcelFlag(text: localizer.text(waits.recipientAction.map { ParcelAttention($0).localizationKey }
+                                                        ?? (waits.stage == .failedAttempt ? "attention.failed_attempt" : "attention.exception")),
+                                   symbol: "exclamationmark.triangle")
+                    }
+                    if parcel.attention() == .generated {
+                        ParcelFlag(text: localizer.text("attention.generated"), symbol: "exclamationmark.triangle")
+                        Text(localizer.text("link.generated",
+                                            ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    ExperimentalJourneyRail(stage: parcel.currentStage, tint: branding.ink.opacity(0.45), compact: true)
+                })
             }
             .padding(18)
             .coordinateSpace(.named(Self.cardSpace))
@@ -612,154 +622,156 @@ struct ParcelDetailView: View {
                 }
             }
             .cardEdge(RoundedRectangle(cornerRadius: 18))
-            .background(branding.surface, in: RoundedRectangle(cornerRadius: 18))
+            .background(branding.surface, in: RoundedRectangle(cornerRadius: 18)))
 
-            // Peek AI's own estimate while it holds; none on a copy no longer updated.
-            if store.showPeekAi, !frozen, parcel.shownPeekAi() != nil {
-                PeekAiPageCard(parcel: parcel) { peekAiSheet = $0 }
-            }
+            AnyView(Group {
+                // Peek AI's own estimate while it holds; none on a copy no longer updated.
+                if store.showPeekAi, !frozen, parcel.shownPeekAi() != nil {
+                    PeekAiPageCard(parcel: parcel) { peekAiSheet = $0 }
+                }
 
-            // Offered once, on a delivered parcel. Accepted, it stays as one line until the parcel is closed.
-            if sample == nil, let email, emailOffer == .accepted || email.isOffered(on: parcel) {
-                DeliveryEmailOffer(address: email.address, phase: emailOffer,
-                                   turnOn: { answerEmailOffer(true) }, notNow: { answerEmailOffer(false) })
-                    .transition(DeliveryEmailOffer.leaving)
-            }
+                // Offered once, on a delivered parcel. Accepted, it stays as one line until the parcel is closed.
+                if sample == nil, let email, emailOffer == .accepted || email.isOffered(on: parcel) {
+                    DeliveryEmailOffer(address: email.address, phase: emailOffer,
+                                       turnOn: { answerEmailOffer(true) }, notNow: { answerEmailOffer(false) })
+                        .transition(DeliveryEmailOffer.leaving)
+                }
 
-            // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
-            let waitingAt = parcel.currentStage == .readyForPickup ? PickupPoint(parcel.carrierData?.pickupPoint) : nil
-            if let waitingAt {
-                pickupPointCard(waitingAt, identity: branding)
-            }
-            if let words = carrierWaits(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
-                carrierSaysNote(words, carrier: carrier.displayName)
-            }
-            // A carrier to name: without one the note would say Peek keeps asking an unknown carrier. A label waiting for
-            // its handover has not gone quiet on the way: the card says the sender still has it.
-            if !parcel.isArchived, !frozen, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
-                ParcelQuietNote(parcel: parcel, tint: branding.ink)
-            }
-            // The reader's own note, after what Peek AI, the pickup point and the carrier say.
-            // What a shop's email listed shows at its top, even with no note of the reader's: an account's parcels only.
-            let emailNote = takesNote(parcel) && store.takesEmailNote(parcel) ? parcel.emailNote : nil
-            if takesNote(parcel), note.shown(parcel) || emailNote != nil {
-                ParcelNoteCard(text: note.text(of: parcel), files: note.files(of: parcel), fileURL: store.noteFileURL,
-                               edit: { openNote(parcel) }, open: { openNoteFile($0, of: parcel) },
-                               remove: { note.removeFile($0, of: parcel, in: store) },
-                               emailNote: emailNote, keepsEmailNote: !note.hidesText,
-                               changeEmailNote: { keep in try await changeEmailNote(of: parcel, keep: keep) })
-            }
-            shipmentIdentity(parcel, links: trackingLinks, tint: branding.ink)
-            if let details = parcel.carrierData {
-                VStack(alignment: .leading, spacing: 10) {
-                    if let charges = localizer.importCharges(parcel) {
-                        shipmentFact("detail.importCharges", value: charges.text)
-                    }
-                    if waitingAt == nil, let value = details.pickupPoint?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
-                        shipmentFact(parcel.currentStage == .delivered ? "detail.collectedAt" : "detail.pickupPoint", value: value)
-                    }
-                    if let value = details.receiverName?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
-                        shipmentFact("detail.recipient", value: value)
-                    }
-                    if let weight = details.weightKg, weight.isFinite, weight > 0 {
-                        shipmentFact("detail.weight", value: localizer.weight(kilograms: weight))
-                    }
-                    if let value = details.dimensionsText?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
-                        shipmentFact("detail.dimensions", value: localizer.dimensions(value))
+                if let waitingAt {
+                    pickupPointCard(waitingAt, identity: branding)
+                }
+                if let words = carrierWaits(parcel)?.description.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+                    carrierSaysNote(words, carrier: carrier.displayName)
+                }
+                // A carrier to name: without one the note would say Peek keeps asking an unknown carrier. A label waiting for
+                // its handover has not gone quiet on the way: the card says the sender still has it.
+                if !parcel.isArchived, !frozen, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
+                    ParcelQuietNote(parcel: parcel, tint: branding.ink)
+                }
+                // The reader's own note, after what Peek AI, the pickup point and the carrier say.
+                // What a shop's email listed shows at its top, even with no note of the reader's: an account's parcels only.
+                let emailNote = takesNote(parcel) && store.takesEmailNote(parcel) ? parcel.emailNote : nil
+                if takesNote(parcel), note.shown(parcel) || emailNote != nil {
+                    ParcelNoteCard(text: note.text(of: parcel), files: note.files(of: parcel), fileURL: store.noteFileURL,
+                                   edit: { openNote(parcel) }, open: { openNoteFile($0, of: parcel) },
+                                   remove: { note.removeFile($0, of: parcel, in: store) },
+                                   emailNote: emailNote, keepsEmailNote: !note.hidesText,
+                                   changeEmailNote: { keep in try await changeEmailNote(of: parcel, keep: keep) })
+                }
+            })
+            AnyView(Group {
+                shipmentIdentity(parcel, links: trackingLinks, tint: branding.ink)
+                if let details = parcel.carrierData {
+                    VStack(alignment: .leading, spacing: 10) {
+                        if let charges = localizer.importCharges(parcel) {
+                            shipmentFact("detail.importCharges", value: charges.text)
+                        }
+                        if waitingAt == nil, let value = details.pickupPoint?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+                            shipmentFact(parcel.currentStage == .delivered ? "detail.collectedAt" : "detail.pickupPoint", value: value)
+                        }
+                        if let value = details.receiverName?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+                            shipmentFact("detail.recipient", value: value)
+                        }
+                        if let weight = details.weightKg, weight.isFinite, weight > 0 {
+                            shipmentFact("detail.weight", value: localizer.weight(kilograms: weight))
+                        }
+                        if let value = details.dimensionsText?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+                            shipmentFact("detail.dimensions", value: localizer.dimensions(value))
+                        }
                     }
                 }
-            }
-            if catalog.tracksAutomatically(parcel.activeTrackingCarrier), !parcel.amazonShippingHistoryExpired,
-               let served = parcel.servedElsewhere {
-                // The carrier picked by hand refuses the number; the one that tracked it before still has news of it.
-                Text(localizer.text("detail.pickedCarrierSilent", [
-                    "picked": carrier.displayName,
-                    "carrier": catalog.info(for: served, language: localizer.language).displayName,
-                ]))
-                .font(.footnote).foregroundStyle(Brand.secondaryText)
-                .accessibilityIdentifier("parcel.pickedCarrierSilent")
-            }
-            if !catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.amazonShippingHistoryExpired {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(localizer.text(parcel.amazonShippingHistoryExpired ? "add.amazonHistoryExpired" : catalog.trackingHintKey(for: parcel.activeTrackingCarrier), ["carrier": carrier.displayName]))
+                if catalog.tracksAutomatically(parcel.activeTrackingCarrier), !parcel.amazonShippingHistoryExpired,
+                   let served = parcel.servedElsewhere {
+                    // The carrier picked by hand refuses the number; the one that tracked it before still has news of it.
+                    Text(localizer.text("detail.pickedCarrierSilent", [
+                        "picked": carrier.displayName,
+                        "carrier": catalog.info(for: served, language: localizer.language).displayName,
+                    ]))
+                    .font(.footnote).foregroundStyle(Brand.secondaryText)
+                    .accessibilityIdentifier("parcel.pickedCarrierSilent")
+                }
+                if !catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.amazonShippingHistoryExpired {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(localizer.text(parcel.amazonShippingHistoryExpired ? "add.amazonHistoryExpired" : catalog.trackingHintKey(for: parcel.activeTrackingCarrier), ["carrier": carrier.displayName]))
+                            .font(.footnote).foregroundStyle(Brand.secondaryText)
+                        if catalog.requiresAmazonAccount(parcel.activeTrackingCarrier) && !parcel.amazonShippingHistoryExpired,
+                           let guide = catalog.amazonGuideURL(base: session.configuration.apiBaseURL, language: localizer.language) {
+                            // The guide shows where Amazon names the carrier and number that track the parcel instead.
+                            Link(destination: guide) {
+                                HStack(spacing: 6) {
+                                    Text(localizer.text("add.amazonGuide"))
+                                    Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
+                                }
+                                .font(.footnote)
+                                .frame(minHeight: 44, alignment: .leading)
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(branding.ink)
+                            .accessibilityIdentifier("parcel.amazonGuide")
+                        }
+                        if editable, !catalog.requiresAmazonAccount(parcel.activeTrackingCarrier) && !parcel.amazonShippingHistoryExpired {
+                            Button(localizer.text("detail.changeCarrier")) { carrierEditor = CarrierEditorRequest() }
+                                .font(.footnote).foregroundStyle(branding.ink)
+                        }
+                    }
+                } else if let outage = parcel.shownCarrierOutage {
+                    // The carrier's own site is down for every parcel, not this one's fault: its page shows the reader so.
+                    let name = catalog.info(for: outage.carrier, language: localizer.language).displayName
+                    Text(localizer.text("parcel.carrierOutage", ["carrier": name]))
                         .font(.footnote).foregroundStyle(Brand.secondaryText)
-                    if catalog.requiresAmazonAccount(parcel.activeTrackingCarrier) && !parcel.amazonShippingHistoryExpired,
-                       let guide = catalog.amazonGuideURL(base: session.configuration.apiBaseURL, language: localizer.language) {
-                        // The guide shows where Amazon names the carrier and number that track the parcel instead.
-                        Link(destination: guide) {
+                    if let url = outage.trackingURL.flatMap(URL.init(string:)), ["https", "http"].contains(url.scheme) {
+                        Link(destination: url) {
                             HStack(spacing: 6) {
-                                Text(localizer.text("add.amazonGuide"))
-                                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
+                                Text(localizer.text("parcel.carrierOutageLink", ["carrier": name]))
+                                Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
                             }
                             .font(.footnote)
                             .frame(minHeight: 44, alignment: .leading)
                         }
                         .buttonStyle(.plain)
                         .foregroundStyle(branding.ink)
-                        .accessibilityIdentifier("parcel.amazonGuide")
+                        .simultaneousGesture(TapGesture().onEnded {
+                            DeliveryAnalytics.shared.action("parcel-carrier-link")
+                            feedback.visited(name)
+                        })
                     }
-                    if editable, !catalog.requiresAmazonAccount(parcel.activeTrackingCarrier) && !parcel.amazonShippingHistoryExpired {
+                } else if let error = parcel.syncError {
+                    // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
+                    let claiming = error == "carrier:refused_number"
+                        ? catalog.claimingCarrier(for: parcel.trackingNumber, besides: parcel.carrier) : nil
+                    // A carrier that could not be reached for a parcel with no scans yet: Peek keeps trying.
+                    let awaited = parcel.awaitedCarrier
+                    Text(claiming.map { localizer.text("detail.refusedNumberLooksLike", [
+                        "carrier": catalog.info(for: $0, language: localizer.language).displayName,
+                    ]) } ?? awaited.map { localizer.text("detail.waitingForCarrier", [
+                        "carrier": catalog.info(for: $0, language: localizer.language).displayName,
+                    ]) } ?? localizer.trackingFailureMessage(error))
+                        .font(.footnote).foregroundStyle(Brand.warning)
+                    if editable, ["carrier:input_required", "carrier:invalid_input"].contains(error), parcel.activeTrackingCarrier == parcel.carrier,
+                       !catalog.requirements(for: parcel.carrier, trackingNumber: parcel.trackingNumber).isEmpty {
+                        Button(localizer.text("detail.updateTrackingDetails")) { carrierEditor = CarrierEditorRequest() }
+                            .font(.footnote).foregroundStyle(branding.ink)
+                    }
+                    if editable, let claiming {
+                        Button(localizer.text("detail.switchCarrier", [
+                            "carrier": catalog.info(for: claiming, language: localizer.language).displayName,
+                        ])) { switchCarrier(parcel, to: claiming) }
+                            .font(.footnote.weight(.semibold)).foregroundStyle(branding.ink)
+                            .disabled(working)
+                    }
+                    if editable, error == "carrier:refused_number" || parcel.stoppedWaiting {
                         Button(localizer.text("detail.changeCarrier")) { carrierEditor = CarrierEditorRequest() }
                             .font(.footnote).foregroundStyle(branding.ink)
                     }
-                }
-            } else if let outage = parcel.shownCarrierOutage {
-                // The carrier's own site is down for every parcel, not this one's fault: its page shows the reader so.
-                let name = catalog.info(for: outage.carrier, language: localizer.language).displayName
-                Text(localizer.text("parcel.carrierOutage", ["carrier": name]))
-                    .font(.footnote).foregroundStyle(Brand.secondaryText)
-                if let url = outage.trackingURL.flatMap(URL.init(string:)), ["https", "http"].contains(url.scheme) {
-                    Link(destination: url) {
-                        HStack(spacing: 6) {
-                            Text(localizer.text("parcel.carrierOutageLink", ["carrier": name]))
-                            Image(systemName: "arrow.up.right").font(.system(size: 10, weight: .regular))
-                        }
-                        .font(.footnote)
-                        .frame(minHeight: 44, alignment: .leading)
+                    // Two days on, its carrier still doesn't know or show the number: the parcel can go for good, as from the ••• menu.
+                    if sample == nil, parcel.stoppedWaiting {
+                        Button(localizer.text("detail.delete")) { showingDeleteConfirmation = true }
+                            .font(.footnote).foregroundStyle(branding.ink)
+                            .disabled(working)
                     }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(branding.ink)
-                    .simultaneousGesture(TapGesture().onEnded {
-                        DeliveryAnalytics.shared.action("parcel-carrier-link")
-                        feedback.visited(name)
-                    })
                 }
-            } else if let error = parcel.syncError {
-                // A number the parcel's carrier refuses, whose shape and check digit name one other carrier: the warning names it.
-                let claiming = error == "carrier:refused_number"
-                    ? catalog.claimingCarrier(for: parcel.trackingNumber, besides: parcel.carrier) : nil
-                // A carrier that could not be reached for a parcel with no scans yet: Peek keeps trying.
-                let awaited = parcel.awaitedCarrier
-                Text(claiming.map { localizer.text("detail.refusedNumberLooksLike", [
-                    "carrier": catalog.info(for: $0, language: localizer.language).displayName,
-                ]) } ?? awaited.map { localizer.text("detail.waitingForCarrier", [
-                    "carrier": catalog.info(for: $0, language: localizer.language).displayName,
-                ]) } ?? localizer.trackingFailureMessage(error))
-                    .font(.footnote).foregroundStyle(Brand.warning)
-                if editable, ["carrier:input_required", "carrier:invalid_input"].contains(error), parcel.activeTrackingCarrier == parcel.carrier,
-                   !catalog.requirements(for: parcel.carrier, trackingNumber: parcel.trackingNumber).isEmpty {
-                    Button(localizer.text("detail.updateTrackingDetails")) { carrierEditor = CarrierEditorRequest() }
-                        .font(.footnote).foregroundStyle(branding.ink)
-                }
-                if editable, let claiming {
-                    Button(localizer.text("detail.switchCarrier", [
-                        "carrier": catalog.info(for: claiming, language: localizer.language).displayName,
-                    ])) { switchCarrier(parcel, to: claiming) }
-                        .font(.footnote.weight(.semibold)).foregroundStyle(branding.ink)
-                        .disabled(working)
-                }
-                if editable, error == "carrier:refused_number" || parcel.stoppedWaiting {
-                    Button(localizer.text("detail.changeCarrier")) { carrierEditor = CarrierEditorRequest() }
-                        .font(.footnote).foregroundStyle(branding.ink)
-                }
-                // Two days on, its carrier still doesn't know or show the number: the parcel can go for good, as from the ••• menu.
-                if sample == nil, parcel.stoppedWaiting {
-                    Button(localizer.text("detail.delete")) { showingDeleteConfirmation = true }
-                        .font(.footnote).foregroundStyle(branding.ink)
-                        .disabled(working)
-                }
-            }
-            if divided { Divider() }
+                if divided { Divider() }
+            })
         }
         .accessibilityElement(children: .contain)
     }

@@ -6447,6 +6447,14 @@ extension ParcelLogicTests {
 }
 
 extension ParcelLogicTests {
+    /// 1.1.20 closed on opening any parcel on an iPhone: its page's type nested so deep that resolving it overflowed the
+    /// 1 MB stack an iPhone gives its main thread, which the simulator's 8 MB hid. On the simulator the app is linked with
+    /// an iPhone's stack, so these tests, which draw every page below, open them as a phone does.
+    @MainActor func testTheAppRunsOnAnIPhonesMainThreadStackOnTheSimulator() {
+        XCTAssertTrue(Thread.isMainThread)
+        XCTAssertLessThanOrEqual(pthread_get_stacksize_np(pthread_self()), 1 << 20)
+    }
+
     /// The deliveries' screens drawn in a window at the widths a phone, an iPad's columns, its narrow windows and its
     /// whole screen give them, at regular type in light and at large type in dark, each picture kept with the test's
     /// results.

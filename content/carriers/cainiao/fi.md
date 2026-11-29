@@ -56,7 +56,7 @@ Espanjassa, missä Cainiaolla on oma verkosto ja se antaa [Ecoscooting](carrier:
 
 **Ei vielä seurantaa.** Cainiaon UKK sanoo, että seuranta ilmestyy tavallisesti 11 päivän kuluessa lähettämisestä; jos mikään ei ole muuttunut 12 päivän jälkeen, voit ottaa yhteyttä myyjään. `Not Found` voi tarkoittaa myös väärää numeroa tai sitä, ettei kuljetusyhtiö ole vielä kirjannut pakettia.
 
-**Jumiutunut maahasi saapumisen jälkeen.** Cainiaon UKK sanoo, ettei kohdemaa yleensä ole lähettänyt päivityksiä, ja ehdottaa kysymään paikallisesta postista. Väärä osoite tai puhelinnumero voi myös viivyttää sitä; tullissa Cainiao neuvoo vastaanottajia ottamaan yhteyttä tulliin. Pitkistä katkoista katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
+**Jumiutunut maahasi saapumisen jälkeen.** Cainiaon UKK sanoo, ettei kohdemaa yleensä ole lähettänyt päivityksiä, ja ehdottaa, että kysyt paikallisesta postista. Väärä osoite tai puhelinnumero voi myös viivyttää sitä; tullissa Cainiao neuvoo vastaanottajia ottamaan yhteyttä tulliin. Pitkistä katkoista katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
 
 **Erittäin myöhässä tai kadonnut.** Cainiao pyytää odottamaan viimeiseen luvattuun toimituspäivään saakka. Sen jälkeen AliExpress-tilauksessa siirry AliExpressissä kohtaan Customer Service (kohdassa Help) tai Disputes&Reports. Vastaanottajille suunnattua Cainiaon reklamaatiolomaketta ei löytynyt: hyvitykset hoituvat AliExpressin tai myyjän kautta.
 
@@ -77,7 +77,7 @@ Espanjassa Ecoscootingin UKK listaa numerot +34 912 15 93 69, maksuttoman linjan
 
 ## Seuraa Cainiao-pakettia Peekillä
 
-[Peek](/) näyttää nämä paketit nimellä "AliExpress / Cainiao". Se tunnistaa DOFR-, CNFR-, CNG- ja AP-numerot heti; LP-numeroille ja muille Cainiaon viitteille kuten CNUSUP, CNBR tai CNMEX se kysyy Cainiaolta todennäköisten kuljetusyhtiöiden joukossa. Yksinään kirjoitetut postilähetysnumerot menevät postille, paitsi ne, jotka päättyvät TY, MI, XX tai GO, joiden osalta se kysyy myös Cainiaolta. Muille postilähetysnumeroille liitä global.cainiao.com-linkki parametrilla `mailNoList=`, joka tavoittaa Cainiaon numerosta riippumatta. Se ei tunnista track.cainiao.com-linkkejä eikä AliExpress-tilausten linkkejä.
+[Peek](/) näyttää nämä paketit nimellä "AliExpress / Cainiao". Se tunnistaa DOFR-, CNFR-, CNG- ja AP-numerot heti; LP-numeroille ja muille Cainiaon viitteille kuten CNUSUP, CNBR tai CNMEX se kysyy Cainiaolta todennäköisten kuljetusyhtiöiden joukossa. Yksinään kirjoitetut postilähetysnumerot menevät postille, paitsi ne, jotka päättyvät kirjaimiin TY, MI, XX tai GO, joiden osalta se kysyy myös Cainiaolta. Muille postilähetysnumeroille liitä global.cainiao.com-linkki parametrilla `mailNoList=`, joka tavoittaa Cainiaon numerosta riippumatta. Se ei tunnista track.cainiao.com-linkkejä eikä AliExpress-tilausten linkkejä.
 
 AliExpress antaa sinulle joskus jakavan kuljetusyhtiön oman numeron, kuten SDA-numeron Italiaan menevälle paketille, vaikka paketti on yhä Cainiaolla. Joissakin näistä muodoista Peek kysyy Cainiaolta kyseisen kuljetusyhtiön rinnalla. Jos molemmat tuntevat sen, paketti pysyy kohdassa AliExpress / Cainiao, ja jakavan kuljetusyhtiön skannaukset liittyvät historiaan heti kun se ilmoittaa paketin.
 
@@ -102,7 +102,7 @@ Se riippuu toimitustavasta. Cainiaon lupaukset myyjille, eivät päivämäärä 
 Cainiao ei ilmoita päivien määrää ja kehottaa noutamaan paketin heti. Espanjassa Ecoscootingin UKK ilmoittaa 14 päivää noutopisteissään ja pakettiautomaateissaan.
 
 :::sources
-- [Cainiao: Global Express Tracking](https://global.cainiao.com/) – vain Cainiao ja AliExpress, esimerkkien numero
+- [Cainiao: Global Express Tracking](https://global.cainiao.com/) – vain Cainiao ja AliExpress, esimerkkinumero
 - [Cainiao: Guidance](https://global.cainiao.com/helpDoc.htm?slug=ofzig4) – kirjaimet ja numerot
 - [Cainiao: Logistics Status Explanation](https://global.cainiao.com/helpDoc.htm?slug=phdx0i) – tilat, noutoaika
 - [Cainiao: FAQ](https://global.cainiao.com/helpDoc.htm?slug=bp5fbp) – viivästykset, tulli, palautukset, kiistat

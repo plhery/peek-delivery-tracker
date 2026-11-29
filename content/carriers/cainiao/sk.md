@@ -77,7 +77,7 @@ V Španielsku uvádza FAQ Ecoscooting číslo +34 912 15 93 69, bezplatnú linku
 
 ## Sledujte balík Cainiao cez Peek
 
-[Peek](/) zobrazuje tieto balíky ako „AliExpress / Cainiao“. Čísla DOFR, CNFR, CNG a AP rozpozná okamžite; pri číslach LP a ďalších referenciách Cainiao, ako sú CNUSUP, CNBR alebo CNMEX, sa pýta Cainiao medzi pravdepodobnými dopravcami. Samotné zadané poštové sledovacie čísla idú na poštu, okrem tých končiacich na TY, MI, XX alebo GO, pri ktorých sa pýta aj Cainiao. Pri iných poštových sledovacích číslach vložte odkaz z global.cainiao.com s parametrom `mailNoList=`, ktorý zasiahne Cainiao bez ohľadu na číslo. Odkazy z track.cainiao.com ani objednávok na AliExpresse nerozpoznáva.
+[Peek](/) zobrazuje tieto balíky ako „AliExpress / Cainiao“. Čísla DOFR, CNFR, CNG a AP rozpozná okamžite; pri číslach LP a ďalších referenciách Cainiao, ako sú CNUSUP, CNBR alebo CNMEX, sa pýta Cainiao medzi pravdepodobnými dopravcami. Samotné zadané poštové sledovacie čísla idú na poštu, okrem tých končiacich na TY, MI, XX alebo GO, pri ktorých sa pýta aj Cainiao. Pri iných poštových sledovacích číslach vložte odkaz z global.cainiao.com s parametrom `mailNoList=`, ktorý sa dostane k Cainiao bez ohľadu na číslo. Odkazy z track.cainiao.com ani objednávok na AliExpresse nerozpoznáva.
 
 AliExpress vám niekedy dá vlastné číslo doručujúceho dopravcu, napríklad číslo SDA pre balík do Talianska, zatiaľ čo balík má stále Cainiao. Pri časti týchto tvarov sa Peek pýta Cainiao popri danom dopravcovi. Ak ho poznajú obaja, balík zostane pod AliExpress / Cainiao a skeny doručujúceho dopravcu sa pripoja k histórii, len čo balík nahlási.
 

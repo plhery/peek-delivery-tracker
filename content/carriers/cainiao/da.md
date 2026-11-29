@@ -12,7 +12,7 @@ Cainiao er Alibabas logistikkoncern: den sender pakker til udlandet for sælgere
 
 Ingen Cainiao-side oplyser formerne LP, CNG, DOFR eller CNFR. Dens hjemmeside accepterer kun bogstaver og cifre, og dens eget eksempel er et postforsendelsesnummer: to bogstaver, ni cifre og derefter HK. Formerne med opdigtede cifre:
 
-| Nummer | Hvis det er |
+| Nummer | Hvem det tilhører |
 | --- | --- |
 | `LP12345678901234` | LP og 14 cifre: sandsynligvis Cainiao, dog ikke sikkert. |
 | `CNG12345678900000` | CNG og 14 cifre: Cainiao. |

@@ -38,9 +38,9 @@ Foshan Qianhe's Hualei tracking feed mixes English scans with Chinese warehouse,
 | `Package departed from the warehouse`, `您的物品已离开华东仓` (`Your item has left the East China warehouse`), `货物发往机场途中` (`On the way to the airport`), `货物到达机场` (`Arrived at the airport`) | Departed the Chinese warehouse and transported to the departure airport. | "In transit" |
 | `国内清关完成` (`Export customs clearance completed`), `Customs export clearance completed`, `出口申报完成` (`Export declaration completed`), `安排航班中` (`Arranging a flight`), `Package handed over to airline`, `航班起飞，预计航班落地时间(…)` (`Flight departed, expected to land on …`), `Package in transit to destination country`, `Arrived at US … Airport` | Export customs cleared in China, flight arranged and parcel flown to the destination airport. | "In transit" |
 | `航班落地，清关中` (`Flight landed, customs clearance in progress`) | Flight landed and destination import customs clearance is underway. | "At customs" |
-| `清关完成` (`Customs clearance completed`), `已交仓` (`Handed to the warehouse`) | Destination customs cleared and parcel handed over to the local carrier's warehouse. | "In transit" |
+| `清关完成` (`Customs clearance completed`), `已交仓` (`Handed to the warehouse`) | Destination customs cleared and parcel handed to the line's warehouse in the destination country. | "In transit" |
 
-**Scan clocks.** Rows recorded in China (in Chinese, marked `CN` or without a place) are read on Beijing time (`Asia/Shanghai`) and converted to your timezone. Rows relayed from abroad (such as US airports, warehouses or local partner scans in English) stay on their local wall clock because no timezone offset is included.
+**Scan clocks.** Rows recorded in China (in Chinese, marked `CN` or without a place) are read on Beijing time (`Asia/Shanghai`) and converted to your timezone. Rows copied from the United States (US airports and warehouses, GOFO's label and scans) are read on the clock of the GOFO station or US state they name and converted too; other rows from abroad keep the wall-clock time the tracker gives, since it states no timezone.
 
 ## Services, local delivery partners and customs
 
@@ -59,13 +59,13 @@ According to Foshan Qianhe's website (`fsqh.hailei2018.com`) and company profile
 
 ## Contacting Foshan Qianhe
 
-Foshan Qianhe's corporate site (`http://www.fsqh.hailei2018.com/`) serves commercial shippers and does not publish a corporate landline or recipient support email address (only a personal mobile number, omitted here). For delivery issues, refunds, replacements or lost-parcel investigations on an online order, contact the merchant or marketplace where you purchased the item.
+Foshan Qianhe's corporate site (`http://www.fsqh.hailei2018.com/`) serves commercial shippers and does not publish a corporate landline or recipient support email address. For delivery issues, refunds, replacements or lost-parcel investigations on an online order, contact the merchant or marketplace where you purchased the item.
 
 ## Tracking Foshan Qianhe with Peek
 
-Peek queries Foshan Qianhe's Hualei tracker directly (`fsqh.hailei2018.com:8082`) and reads the current stage, scan history with locations, service name, destination country, canonical tracking number and — when Foshan Qianhe supplies one Peek recognises — the delivery partner and onward tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date because Foshan Qianhe's tracker provides none.
+Peek queries Foshan Qianhe's Hualei tracker directly (`fsqh.hailei2018.com:8082`) and shows the current stage, scan history with locations, destination country, canonical tracking number and — when Foshan Qianhe supplies one Peek recognises — the delivery partner and onward tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date because Foshan Qianhe's tracker provides none.
 
-While Foshan Qianhe doesn't list scans for your number yet, Peek shows "Waiting for Foshan Qianhe" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Foshan Qianhe." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Foshan Qianhe."
+While Foshan Qianhe doesn't list scans for your number yet, Peek shows "Waiting for Foshan Qianhe" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Foshan Qianhe." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Foshan Qianhe." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Foshan Qianhe yet."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact Foshan Qianhe for you.
 
@@ -85,7 +85,7 @@ On US lines Foshan Qianhe commonly hands cleared parcels to [GOFO](carrier:gofo)
 
 ### What does `已交仓` mean on a Foshan Qianhe tracking timeline?
 
-Peek translates `已交仓` as `Handed to the warehouse` ("In transit"): the parcel has cleared import customs and been handed over to the local destination carrier's warehouse for final-mile sorting.
+Peek translates `已交仓` as `Handed to the warehouse` ("In transit"): the parcel has cleared import customs and been handed to the line's own warehouse in the destination country, from where the local carrier takes it on.
 
 ### How do I contact Foshan Qianhe about a delayed or missing parcel?
 

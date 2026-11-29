@@ -33,7 +33,7 @@ updated: 2026-11-29
 
 | 琪林国际显示 | 实际含义 | Peek 显示 |
 | --- | --- | --- |
-| `The instruction data for this shipment have been provided by the sender to DHL electronically` | 电子预报信息已发送给 [DHL](carrier:dhl)。 | “已生成面单” |
+| `The instruction data for this shipment have been provided by the sender to DHL electronically` | [DHL](carrier:dhl) 的包裹数据记录，在琪林国际于德国交接后同步。 | “运输中” |
 | `Inbound in sorting center` | 包裹在深圳分拣中心完成首次入仓扫描。 | “已揽收” |
 | `SZX, START SITE TRANSPORT SHIPMENT`、`exit customs clearance complete`、`Domestic customs clearance completed`、`Wait for a flight`、`Cargo handed over to the airline`、`抵达航司已起飞`、`The flight has taken off`、`Arrived at … Airport`、`航班已抵达` | 完成中国出口清关、交航司排班并飞抵目的国机场。 | “运输中” |
 | `Arrived at customs clearance warehouse` | 已抵达目的国清关仓等待或正在办理进口清关。 | “清关中” |
@@ -41,7 +41,7 @@ updated: 2026-11-29
 
 标注订舱预计起降日期的提示行——`Estimated departure is …` 与 `Estimated arrival date is …`——属于航班预报而非实际操作扫描，Peek 会在时间线中保留显示但不会因此改变当前阶段。
 
-**时间显示。** 位于中国境内（中文地点、深圳/上海/广州/`CN` 或无地点）的扫描按北京时间（`Asia/Shanghai`）换算为你的设备本地时间；境外机场节点以及从 [DHL](carrier:dhl) 同步过来的扫描不带时区偏移，Peek 按当地墙钟时间原样显示。
+**时间显示。** 位于中国境内（中文地点、深圳/上海/广州/`CN` 或无地点）的扫描按北京时间（`Asia/Shanghai`）换算为你的设备本地时间；境外机场节点不带时区偏移，Peek 按当地墙钟时间原样显示；从 [DHL](carrier:dhl) 同步过来的扫描按所列城镇、德国或目的国的时区读取，并换算为你的本地时间。
 
 ## 渠道业务、欧洲交接与清关说明
 
@@ -55,18 +55,18 @@ updated: 2026-11-29
 
 - **查不到单号。** 请核对 `QL` 与 `YQ` 中间的 13 位数字。卖家的订单信息传至琪林国际之前，系统查不到该单号；超过两天仍查不到请联系卖家核实。
 - **停在 `Wait for a flight` 或 `Arrived at customs clearance warehouse`。** 等待航班舱位、长途飞行及欧洲口岸清关常有数天无新扫描。参见 [物流为什么停止更新](guide:tracking-not-updating) 和 [中国直邮包裹跟踪指南](guide:tracking-from-china)。
-- **停在 `抵达德国，已交服务商`。** 交付德国当地承运商（如 [DHL](carrier:dhl)）后，通常需 1–2 天才会在对方分拣中心出现新扫描。
+- **停在 `抵达德国，已交服务商`。** 交付德国当地承运商（如 [DHL](carrier:dhl)）后，后续扫描来自该承运商；若数日仍无新扫描，请向卖家索取其单号。
 - **显示已签收但未收到，或丢件、破损、退回。** 先向同住人、门卫及邻居核实，查看 Peek 是否已展示尾程承运商，再联系下单网店或平台申请退款或补发。参见 [显示已签收但未收到](guide:delivered-not-received)、[包裹丢失怎么办](guide:lost-parcel)、[包裹破损怎么办](guide:damaged-parcel) 和 [包裹退回寄件人](guide:returned-to-sender)。
 
 ## 联系琪林国际物流
 
-琪林国际网站（`http://www.qlgj168.com/`）主要面向商业寄件客户，未公布公司座机或面向收件人的客服邮箱（仅列出个人销售手机与 QQ，此处不予收录）。网购订单的查件、补发与退款请直接联系下单网店或购物平台。
+琪林国际网站（`http://www.qlgj168.com/`）主要面向商业寄件客户，未公布公司座机或面向收件人的客服邮箱。网购订单的查件、补发与退款请直接联系下单网店或购物平台。
 
 ## 用 Peek 跟踪琪林国际包裹
 
-Peek 直连琪林国际华磊查询系统（`qlgj168.com:8082`），展示当前阶段、带地点的扫描历史、服务名称、目的国、标准运单号，以及在记录提供 Peek 能识别的合作单号时的尾程承运商与转单号。Peek 会丢弃件数、重量、客户参考号、寄收件人信息、邮编、签收人、签收凭证与付款信息，且因系统不提供预计送达日期而不展示预计时间。
+Peek 直连琪林国际华磊查询系统（`qlgj168.com:8082`），展示当前阶段、带地点的扫描历史、目的国、标准运单号，以及在记录提供 Peek 能识别的合作单号时的尾程承运商与转单号。Peek 会丢弃件数、重量、客户参考号、寄收件人信息、邮编、签收人、签收凭证与付款信息，且因系统不提供预计送达日期而不展示预计时间。
 
-当琪林国际尚未录入扫描记录时，Peek 显示“等待 Qilin International 更新”并持续查询；两天后仍查不到则提示“请检查运单号”。你在查看包裹或派送当天开启通知时，Peek 最快每 10 分钟查询一次，其余时间每小时一次（不登录账户、一小时未打开且未开通知时每 3 小时一次；停在“已生成面单”7 天无更新时每 6 小时一次）。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。Peek 会持续向 Qilin International 查询。”；超过三周无新动态则提示“已超过三周没有新动态。如果还没收到，请联系卖家。Peek 会持续向 Qilin International 查询。”
+当琪林国际尚未录入扫描记录时，Peek 显示“等待 Qilin International 更新”并持续查询；两天后仍查不到则提示“请检查运单号”。你在查看包裹或派送当天开启通知时，Peek 最快每 10 分钟查询一次，其余时间每小时一次（不登录账户、一小时未打开且未开通知时每 3 小时一次；停在“已生成面单”7 天无更新时每 6 小时一次）。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。Peek 会持续向 Qilin International 查询。”；超过三周无新动态则提示“已超过三周没有新动态。如果还没收到，请联系卖家。Peek 会持续向 Qilin International 查询。”仍停在“已生成面单”的包裹不显示这两条提示，而是显示“寄件人还没有把包裹交给 Qilin International。”
 
 你可以自由选择“每次扫描”、“重要环节”或“仅派送当天”通知。Peek 仅监控物流状态，无法帮你修改地址或联系琪林国际物流。
 

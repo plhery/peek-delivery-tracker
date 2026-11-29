@@ -59,11 +59,11 @@ Paketin lähettämiseksi takaisin tai uuteen osoitteeseen ennen toimitusta (`退
 
 ## YTO International: ulkomaille lähetetyt paketit
 
-YTO International (圆通国际) perustettiin vuonna 2006, ja se kertoo pitävänsä yli 50 toimistoa 18 maassa ja alueella. Sen seurantapalvelu osoitteessa [ytoglobal.com/service](https://www.ytoglobal.com/service) toimii englanniksi nimellä "Express Freight Tracking" ja kiinaksi nimellä 国际快递查询, ja hyväksyy enintään 10 numeroa pilkuilla tai puolipisteillä erotettuina.
+YTO International (圆通国际) juontaa juurensa vuoteen 2006, ja se kertoo pitävänsä yli 50 toimistoa 18 maassa ja alueella. Sen seurantapalvelu osoitteessa [ytoglobal.com/service](https://www.ytoglobal.com/service) toimii englanniksi nimellä "Express Freight Tracking" ja kiinaksi nimellä 国际快递查询, ja hyväksyy enintään 10 numeroa pilkuilla tai puolipisteillä erotettuina.
 
 YTO:n sivuilla ei mainita, mikä yhtiö toimittaa paketin maassasi — vain kumppanuudet "top-notch global logistics service providers" -toimijoiden kanssa. Yksityishenkilöille suunnatulle International Standard Express -palvelulle YTO ilmoittaa kansainvälisestä varastostaan 7–12 työpäivää Isoon-Britanniaan, Kanadaan ja useimpiin EU-maihin, kuten Irlantiin, Ranskaan, Saksaan, Espanjaan ja Puolaan (12–17 Bulgariaan ja Romaniaan), 9–12 Yhdysvaltoihin ja 8–13 Australiaan — "for reference only".
 
-Jos et ole paikalla, sen UKK kehottaa seuraamaan "Redelivery Notification" -ilmoitusta maksuttoman uudelleenjakelun sopimiseksi; jos sekin epäonnistuu, YTO kysyy lähettäjältä, miten edetään. Toimitusajan sopimiseksi etukäteen UKK neuvoo soittamaan numeroon 400 60 95554. Tulli voi avata paketin, ja tullit riippuvat maastasi: katso [tullissa olevat paketit](guide:customs) (englanniksi). EU:n ulkopuolelta verkosta ostetuista tavaroista on 1. marraskuuta 2026 alkaen maksettava myös 2 € unionin käsittelymaksu tavaralajia kohti arvosta riippumatta, enintään 150 € paketeissa perittävän 3 € tullin lisäksi.
+Jos et ole paikalla, sen UKK kehottaa seuraamaan "Redelivery Notification" -ilmoitusta maksuttoman uudelleenjakelun sopimiseksi; jos sekin epäonnistuu, YTO kysyy lähettäjältä, miten edetään. Toimitusajan sopimiseksi etukäteen UKK neuvoo soittamaan numeroon 400 60 95554. Tulli voi avata paketin, ja tullit riippuvat maastasi: katso [tullissa olevat paketit](guide:customs) (englanniksi). EU:n ulkopuolelta verkosta ostetuista tavaroista on 1. marraskuuta 2026 alkaen maksettava myös 2 € unionin käsittelymaksu tavaralajia kohti arvosta riippumatta, tavaralajia kohti perittävän 3 € tullin lisäksi enintään 150 € paketeissa.
 
 ## YTO-paketti ei saavu, on kadonnut tai palautettu
 

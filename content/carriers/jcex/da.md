@@ -90,7 +90,7 @@ Peek tjekker op til hvert 10. minut, eller hvert 2. minut fra kl. 6:00 lokal tid
 
 ### Er JCEX legitimt?
 
-Ja. JCEX er varemærket for Jiacheng International Logistics, grundlagt i 2000 i Hangzhou i Kina, hvori det børsnoterede Huamao Logistics i Shanghai har ejet en andel siden 2021. Selskabet siger, at det er udpeget logistikudbyder for platforme som Alibaba.com, Cainiao og DHgate.
+Ja. JCEX er varemærket for Jiacheng International Logistics, grundlagt i 2000 i Hangzhou i Kina, hvori det i Shanghai børsnoterede Huamao Logistics har ejet en andel siden 2021. Selskabet siger, at det er udpeget logistikudbyder for platforme som Alibaba.com, Cainiao og DHgate.
 
 ### Hvad betyder "Arrive at the delivery point" hos JCEX?
 

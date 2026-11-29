@@ -346,6 +346,29 @@ describe('emails in the shapes readers forward', () => {
     expect(db.create).not.toHaveBeenCalled();
     expect(db.record).toHaveBeenCalledWith(userId, 'known', 0, null, 'Beispiel Versand');
   });
+
+  it('adds a GLS number with the postcode its forwarder signs with, and asks the reader for it when the email gives none', async () => {
+    /** A made-up number in GLS's link, which GLS Germany tracks only with the delivery postcode. */
+    const GLS = '403517390125';
+    const forwarded = (...signature: string[]) => mail('"Example Design" <info@example-design.test>', 'Fwd: Your shipment', [
+      'See below.', ...signature, '---------- Forwarded message ---------', 'From: Example Wholesale <orders@example-wholesale.test>',
+      'Your goods have shipped.', `Follow your parcel: https://gls-group.eu/BE/nl/pakket-volgen?match=${GLS}`,
+      'Example Wholesale NV, Industrieweg 9, 3000 Leuven, Belgium',
+    ].join('\n'));
+    const added = (db: ReturnType<typeof account>) => db.create.mock.calls.map(([, number, , carrier, , postcode]) => [number, carrier, postcode]);
+    let db = account();
+    await posted(forwarded('Kind regards,', 'Example Design BV', 'Voorbeeldstraat 12 - 8500 Kortrijk (BE)'));
+    expect(added(db)).toEqual([[GLS, 'gls-de', '8500']]);
+    vi.restoreAllMocks();
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    db = account();
+    await posted(forwarded('Kind regards,', 'Example Design BV'));
+    expect(added(db)).toEqual([[GLS, 'unknown', null]]);
+    expect(db.update).toHaveBeenLastCalledWith(`new-${GLS}`, { carrier_data: expect.objectContaining({
+      add_recognition_pending: true, routing: expect.objectContaining({ input_needed: { carrier: 'gls-de', field: 'dpdPostcode' } }),
+    }) });
+    expect(db.update.mock.invocationCallOrder.at(-1)).toBeLessThan(db.queue.mock.invocationCallOrder[0]!);
+  });
 });
 
 function mail(from: string, subject: string, body: string): Uint8Array<ArrayBuffer> {

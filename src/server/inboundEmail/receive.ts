@@ -9,6 +9,7 @@ import { addParcelsFromText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { carrierNames, carriersOfAddress } from './carrierSender';
 import { deliveredSubject } from './delivered';
+import { deliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
 import { sentByReader, sentName } from './sentByReader';
@@ -214,8 +215,11 @@ export async function receiveInboundMail(
   const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
   let waiting = false;
   // A mailing tool's redirect is followed for a shipping email alone: a newsletter's "Track order" leads to no parcel.
+  // So is the delivery postcode, for a carrier that finds a parcel only with it: an email read for its links alone
+  // gives none, and its owner is asked.
   const additions = await addParcelsFromText(service, userId, linksOnly ? mail.trackingLinks.join('\n') : mail.text, name, carriers, {
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
+    emailPostcode: linksOnly ? null : deliveryPostcode(mail.text),
     ...(linksOnly ? {} : { redirectLinks: mail.redirectLinks }),
   });
   const named = await nameFollowedParcels(service, userId, additions, name);

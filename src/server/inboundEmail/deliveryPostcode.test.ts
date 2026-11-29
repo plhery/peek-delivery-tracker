@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { deliveryPostcode } from './deliveryPostcode';
+
+// Emails as the reader gets them (subject first, then the body as text), with made-up shops, streets and people.
+const email = (...lines: string[]) => lines.join('\n');
+
+describe('deliveryPostcode', () => {
+  it('reads the postcode of the delivery address under its label, in several languages', () => {
+    expect(deliveryPostcode(email('Your order has shipped', 'Delivery address:', 'Alex Example', 'Examplestraat 12',
+      '1000 Brussel', 'Belgium', 'Track your parcel'))).toEqual({ postcode: '1000', country: 'BE' });
+    expect(deliveryPostcode(email('Je bestelling is verzonden', 'Leveradres: Voorbeeldlaan 3, 2000 Antwerpen (BE)')))
+      .toEqual({ postcode: '2000', country: 'BE' });
+    expect(deliveryPostcode(email('Votre commande est expédiée', 'Adresse de livraison', '12 rue de l’Exemple', 'B-4000 Liège')))
+      .toEqual({ postcode: '4000', country: 'BE' });
+    expect(deliveryPostcode(email('Ihre Bestellung', 'Lieferadresse:', 'Beispielweg 5', '10115 Berlin', 'Deutschland')))
+      .toEqual({ postcode: '10115', country: 'DE' });
+    expect(deliveryPostcode(email('Your order', 'Ship to', 'Voorbeeldstraat 1', '1012 AB Amsterdam')))
+      .toEqual({ postcode: '1012 AB', country: '' });
+    expect(deliveryPostcode(email('A sua encomenda', 'Morada de entrega:', 'Rua do Exemplo 4', '1000-001 Lisboa', 'Portugal')))
+      .toEqual({ postcode: '1000-001', country: 'PT' });
+  });
+
+  it('stops at another address\'s label and reads no billing address as the delivery one', () => {
+    expect(deliveryPostcode(email('Your order', 'Shipping address:', 'Same as billing', 'Billing address:', 'Examplestraat 1',
+      '9000 Gent'))).toBeNull();
+  });
+
+  it('reads nothing from a shop\'s own address, which is under no delivery label', () => {
+    expect(deliveryPostcode(email('Your order has shipped', 'Thank you for your order.', 'Tracking: 12345678901',
+      'Example Wholesale NV', 'Industrieweg 9, 3000 Leuven, Belgium', 'VAT BE0123456789'))).toBeNull();
+  });
+
+  it('reads the signature of the reader who forwarded a shop\'s email, when it names its country', () => {
+    const signature = ['Kind regards,', 'The Example team', 'EXAMPLE DESIGN BV', 'Voorbeeldstraat 12 bus 3 - 8500 Kortrijk (BE)',
+      'Showroom open Tue-Thu 9.00 - 17.00'];
+    expect(deliveryPostcode(email('Fwd: Shipment of the day 1001', ...signature, 'Begin doorgestuurd bericht:',
+      'Van: Example Wholesale <orders@example.test>', 'Datum: 18 november 2026 om 09:13:20 CET', 'Tracking:', '123456789012')))
+      .toEqual({ postcode: '8500', country: 'BE' });
+    // Above a reply's quote line too, and the date in that line is no postcode.
+    expect(deliveryPostcode(email('Re: Shipment of the day 1001', 'See below.', ...signature,
+      'Op 18 november 2026 om 09:13:20, Example Wholesale (orders@example.test) schreef:', '> Tracking: 123456789012')))
+      .toEqual({ postcode: '8500', country: 'BE' });
+  });
+
+  it('reads no signature that names no country, nor one in an email nobody forwarded', () => {
+    expect(deliveryPostcode(email('Fwd: Your order', 'Alex', 'Examplestraat 12, 8500 Kortrijk', '---------- Forwarded message ---------',
+      'From: Example Shop <shop@example.test>'))).toBeNull();
+    expect(deliveryPostcode(email('Your order', 'Example Shop', 'Examplestraat 12, 8500 Kortrijk (BE)'))).toBeNull();
+  });
+
+  it('reads the shop\'s address in the forwarded part as no signature', () => {
+    expect(deliveryPostcode(email('Fwd: Your order', 'FYI', '---------- Forwarded message ---------',
+      'From: Example Shop <shop@example.test>', 'Example Shop, Industrieweg 9, 3000 Leuven (BE)'))).toBeNull();
+  });
+
+  it('gives none for two delivery addresses that differ, and one for the same one twice', () => {
+    expect(deliveryPostcode(email('Your orders', 'Delivery address: Examplestraat 1, 1000 Brussel', 'Delivery address: Voorbeeldlaan 2, 2000 Antwerpen')))
+      .toBeNull();
+    expect(deliveryPostcode(email('Your order', 'Delivery address: Examplestraat 1, 1000 Brussel (BE)', 'Delivery address:', '1000 Brussel')))
+      .toEqual({ postcode: '1000', country: 'BE' });
+  });
+
+  it('takes no year, phone number or postcode that its country\'s shape refuses', () => {
+    expect(deliveryPostcode(email('Your order', 'Delivery address:', 'Sent 18 November 2026 at 09:13'))).toBeNull();
+    expect(deliveryPostcode(email('Your order', 'Delivery address:', 'Examplestraat 1', '123 Brussel', 'Belgium'))).toBeNull();
+    expect(deliveryPostcode(email('Your order', 'Delivery address:', 'Beispielweg 5', '1011 Berlin', 'Germany'))).toBeNull();
+  });
+});

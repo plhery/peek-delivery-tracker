@@ -508,6 +508,14 @@ Key server modules:
     loaded. Following one counts as the reader's click, so a newsletter's, read for its links
     alone, are never followed, and none is kept as a wait.
     `src/server/parcelsFromText.ts` is that step.
+  - A number whose carrier finds a parcel only with its delivery postcode (GLS Germany's, which tracks Belgium's GLS
+    parcels too) is added with the postcode the email gives (`inboundEmail/deliveryPostcode.ts`): its delivery
+    address's, under a label such as "Delivery address" or "Leveradres", or, in an email forwarded by hand, the one in
+    the forwarder's signature above the forwarded part when it names its country ("(BE)", "Belgium", "B-1000"): a
+    business forwarding its supplier's notice has its goods delivered there. The sender's own address, in its footer,
+    is never read, and two delivery addresses that differ give none. Without one, the number is filed under no
+    carrier and its owner is asked for the postcode (`routing.input_needed`), as when a check finds that carrier
+    needs it.
   - An email whose subject says its parcel was delivered adds no parcel: it comes too late
     for following to help. Only the past counts, in the languages of the Gmail filter
     (`inboundEmail/delivered.ts`): a delivery to come, one that failed and one to a pickup

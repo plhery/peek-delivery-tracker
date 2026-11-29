@@ -60,6 +60,10 @@ using Peek involves.
   and Gmail's forwarding confirmation are not kept. When an email names one
   package under two numbers, a marketplace's and the delivering carrier's, both
   numbers are kept with the parcel that follows it until that parcel is deleted.
+  When an email's parcel has a carrier that finds it only with its delivery
+  postcode, the postcode the email gives (its delivery address's, or the one in
+  the signature of whoever forwarded it by hand) is kept with that parcel, as
+  one you type in; without one, you are asked for it.
   When an email names exactly one of your parcels, the items, order number,
   pickup or return code and days to return that Peek's rules read in it, never
   names, addresses, phone numbers, prices or links, are kept with that parcel

@@ -19,6 +19,10 @@ import { settleTypedSupportCases } from './reviewQueues';
 import { shopLinkNumbers, withShopLinkNumbers } from './shopLinks';
 import { keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
+import { requiredRequirements } from './carriers';
+import type { DeliveryPostcode } from './inboundEmail/deliveryPostcode';
+import { routingState } from './trackingRouting';
+import { isRecord, type JsonObject } from './types';
 import { newPackageValues } from './validation';
 
 /** The most numbers one text adds: an email or a message names a few parcels, never a list of them. */
@@ -31,8 +35,11 @@ export const MOST_TEXT_LENGTH = 16_000;
 
 /** What became of one number a text named. */
 export type ParcelAddition =
-  /** `postcode`: the parcel was given the delivery postcode the text came with (AddingOptions.postcode). */
-  | { trackingNumber: string; carrier: string; outcome: 'added'; packageId: string; jobId: string | null; postcode?: true }
+  /**
+   * `postcode`: the parcel was given the delivery postcode the text came with (AddingOptions.postcode, emailPostcode).
+   * `asks`: it was filed under no carrier yet, and its owner is asked for the postcode this carrier needs.
+   */
+  | { trackingNumber: string; carrier: string; outcome: 'added'; packageId: string; jobId: string | null; postcode?: true; asks?: string }
   | { trackingNumber: string; carrier: string; outcome: 'known'; packageId: string | null }
   /** Not a number the account can follow, such as an Amazon number only Amazon's own account tracks. */
   | { trackingNumber: string; carrier: string; outcome: 'refused'; reason: string }
@@ -176,6 +183,35 @@ export interface AddingOptions {
    * takes none is given none.
    */
   postcode?: { postcode: string; country: string };
+  /**
+   * For an email: the delivery postcode it gives (deliveryPostcode.ts), or null for none. A number whose carrier finds
+   * a parcel only with its postcode (GLS Germany's) is added with it, as the Add sheet adds one typed in that carrier's
+   * field. Without one, or with one that field refuses, the number is filed under no carrier yet, and its owner is
+   * asked for the postcode that carrier needs (`routing.input_needed`), as when a carrier asks a check for it: the
+   * database files a parcel under such a carrier only with its postcode.
+   */
+  emailPostcode?: DeliveryPostcode | null;
+}
+
+/** Whether the carrier finds a parcel with this number only with its delivery postcode, and needs nothing else. */
+function needsPostcodeOnly(carrier: string, number: string): boolean {
+  const required = requiredRequirements(carrier, number);
+  return required.length > 0 && required.every(({ field }) => field === 'postcode');
+}
+
+/**
+ * Asks the owner of a parcel filed under no carrier for the delivery postcode `carrier` needs (`routing.input_needed`),
+ * as a check does once that carrier asks for it. A failure leaves the parcel to its checks, and is reported.
+ */
+async function askPostcode(service: SupabaseServiceClient, parcel: JsonObject, carrier: string): Promise<void> {
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  const routing = { ...routingState(parcel), input_needed: { carrier, field: 'dpdPostcode' } };
+  try {
+    await service.updatePackage(String(parcel.id), { carrier_data: { ...data, routing } });
+  } catch (error) {
+    if (!(error instanceof SupabaseError)) throw error;
+    captureOperationalError(error, { component: 'packages', operation: 'ask_postcode' });
+  }
 }
 
 /**
@@ -189,7 +225,7 @@ export async function addNumbersToAccount(
   userId: string,
   numbers: readonly NumberInText[],
   label: string,
-  { addNew = true, retryEligibility = false, twins = false, postcode }: AddingOptions = {},
+  { addNew = true, retryEligibility = false, twins = false, postcode, emailPostcode }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
   const known = await service.accountTrackingNumbers(userId, numbers.map(({ normalized }) => normalized));
   const pair = twins && !numbers.some(({ normalized }) => reviewDemoCarrier(userId, normalized)) ? twinNumbers(numbers) : null;
@@ -225,15 +261,26 @@ export async function addNumbersToAccount(
     country ??= accountLookupCountry(service, userId);
     const withPostcode = !demo && postcode !== undefined
       && carrierRequirements(carrier as CarrierId, normalized).some(({ field }) => field === 'dpdPostcode');
+    // An email's number whose carrier needs its postcode: the email's, else none, and the owner is asked for it.
+    const askable = !demo && emailPostcode !== undefined && needsPostcodeOnly(carrier, normalized);
+    const given = withPostcode ? postcode : askable ? emailPostcode : null;
+    let asks: string | undefined;
     try {
       values = newPackageValues({
         trackingNumber: match.trackingNumber, label, carrier, trackingUrl: demo ? '' : match.trackingUrl ?? '',
-        ...withPostcode ? { dpdPostcode: postcode.postcode, dpdPostcodeCountry: postcode.country } : {},
+        ...given ? { dpdPostcode: given.postcode, dpdPostcodeCountry: given.country } : {},
       }, await country);
     } catch (error) {
       if (!(error instanceof HttpError)) throw error;
-      additions.push({ trackingNumber: normalized, carrier, outcome: 'refused', reason: error.message });
-      continue;
+      try {
+        if (!askable) throw error;
+        values = newPackageValues({ trackingNumber: match.trackingNumber, label, carrier: 'unknown' }, await country);
+        asks = carrier;
+      } catch (refusal) {
+        if (!(refusal instanceof HttpError)) throw refusal;
+        additions.push({ trackingNumber: normalized, carrier, outcome: 'refused', reason: refusal.message });
+        continue;
+      }
     }
     const trackingNumber = values.trackingNumber;
     // Amazon Shipping's check comes before the allowance, so a number it refuses, or an email sent again while it
@@ -290,9 +337,11 @@ export async function addNumbersToAccount(
       return null;
     });
     if (parcel) await rememberLookupCountry(service, parcel, await country, values.dpdPostcodeCountry);
+    if (parcel && asks) await askPostcode(service, parcel, asks);
     await settleTypedSupportCases(service, trackingNumber);
     const jobId = await queueFirstCheck(service, userId, packageId);
-    additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId, ...values.dpdPostcode ? { postcode: true as const } : {} });
+    additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId,
+      ...values.dpdPostcode ? { postcode: true as const } : {}, ...asks ? { asks } : {} });
   }
   if (pair && twin) await keepTwins(service, userId, twin, pair);
   return additions;

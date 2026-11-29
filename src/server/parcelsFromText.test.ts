@@ -138,4 +138,54 @@ describe('a postcode that comes with a text', () => {
     expect(ups).toMatchObject({ carrier: 'ups', outcome: 'added' });
     expect(create).toHaveBeenCalledOnce();
   });
+
+  describe('an email\'s delivery postcode, for a carrier that finds a parcel only with it', () => {
+    // A synthetic number in GLS's link, which GLS Germany tracks, as it does Belgium's GLS parcels.
+    const GLS = '403517390125';
+    const email = `Your parcel: https://gls-group.eu/BE/nl/pakket-volgen?match=${GLS}\nUPS tracking number: ${UPS}`;
+    const created = (create: ReturnType<typeof database>['create']) => create.mock.calls.map(([, number, , carrier, , postcode]) => [number, carrier, postcode]);
+    const asked = (update: ReturnType<typeof database>['update']) => update.mock.calls
+      .flatMap(([id, patch]) => {
+        const routing = (patch as { carrier_data?: { routing?: { input_needed?: unknown } } }).carrier_data?.routing;
+        return routing ? [[id, routing.input_needed]] : [];
+      });
+
+    it('goes to that parcel alone, and its owner is asked nothing', async () => {
+      const { service, create, update } = database();
+      const [gls, ups] = await addParcelsFromText(service, 'user', email, 'Example Shop', [], {
+        emailPostcode: { postcode: '8500', country: 'BE' },
+      });
+      expect(created(create)).toEqual([[GLS, 'gls-de', '8500'], [UPS, 'ups', null]]);
+      expect(gls).toMatchObject({ carrier: 'gls-de', outcome: 'added', postcode: true });
+      expect(gls).not.toHaveProperty('asks');
+      expect(ups).not.toHaveProperty('postcode');
+      expect(asked(update)).toEqual([]);
+    });
+
+    it('files the number under no carrier yet and asks its owner, when the email gives none', async () => {
+      const { service, create, update } = database();
+      const [gls] = await addParcelsFromText(service, 'user', email, 'Example Shop', [], { emailPostcode: null });
+      expect(created(create)).toEqual([[GLS, 'unknown', null], [UPS, 'ups', null]]);
+      expect(gls).toMatchObject({ carrier: 'unknown', outcome: 'added', asks: 'gls-de' });
+      expect(asked(update)).toEqual([[`new-${GLS}`, { carrier: 'gls-de', field: 'dpdPostcode' }]]);
+    });
+
+    it('asks too when the carrier refuses the email\'s postcode', async () => {
+      const { service, create, update } = database();
+      const [gls] = await addParcelsFromText(service, 'user', email, 'Example Shop', [], {
+        emailPostcode: { postcode: '8500', country: 'XX' },
+      });
+      expect(created(create)).toEqual([[GLS, 'unknown', null], [UPS, 'ups', null]]);
+      expect(gls).toMatchObject({ outcome: 'added', asks: 'gls-de' });
+      expect(asked(update)).toHaveLength(1);
+    });
+
+    it('is no reason to add such a number from a text that is no email', async () => {
+      const { service, create, update } = database();
+      const [gls] = await addParcelsFromText(service, 'user', email, 'Example Shop');
+      expect(gls).toMatchObject({ carrier: 'gls-de', outcome: 'refused', reason: expect.stringContaining('requires the delivery postcode') });
+      expect(created(create)).toEqual([[UPS, 'ups', null]]);
+      expect(asked(update)).toEqual([]);
+    });
+  });
 });

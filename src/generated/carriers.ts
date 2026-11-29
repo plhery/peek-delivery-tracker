@@ -28208,6 +28208,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-sledenje-posiljki",
+      "title": "Sledenje iMile: številke, statusi in kdo dostavlja",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sledenje-posiljke",
@@ -28496,6 +28504,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post siuntos sekimas: numeriai, būsenos ir pristatymas",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-siuntu-sekimas",
+      "title": "„iMile“ siuntų sekimas: numeriai, būsenos ir kas pristato",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",
@@ -28820,6 +28836,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-sutijuma-izsekosana",
+      "title": "iMile sūtījumu izsekošana: numuri, statusi un piegāde",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sutijuma-izsekosana",
@@ -29124,6 +29148,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post jälgimine: number, staatused ja kohaletoimetaja",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-paki-jalgimine",
+      "title": "iMile paki jälgimine: numbrid, staatused ja kohaletoimetaja",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",
@@ -29446,6 +29478,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post praćenje: broj, statusi i ko dostavlja",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-pracenje-posiljke",
+      "title": "iMile praćenje: brojevi, statusi i ko dostavlja",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",

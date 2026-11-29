@@ -23216,6 +23216,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-spara-paket",
+      "title": "Cainiao spårning: nummer, statusar och kontakt",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
       "slug": "orlen-paczka-spara-paket",
@@ -23692,6 +23700,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YWE (YanwenExpress) seuranta: numerot, tilat ja tuki",
       "name": "YWE",
       "color": "#055aa1"
+    },
+    {
+      "id": "ozon-logistics",
+      "catalog": "ozon-logistics",
+      "slug": "ozon-logistics-paketin-seuranta",
+      "title": "Ozon-seuranta: tilausnumerot ja tilat suomeksi",
+      "name": "Ozon",
+      "color": "#005bff"
     },
     {
       "id": "tsjy",
@@ -24522,6 +24538,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#023053"
     },
     {
+      "id": "thhy",
+      "catalog": "thhy",
+      "slug": "thhy-entopismos-dematos",
+      "title": "Tianhui Hengyuan (THHY) εντοπισμός: αριθμοί AT και στάδια",
+      "name": "Tianhui Hengyuan",
+      "color": "#00a2e9"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-entopismos-dematos",
+      "title": "JS Express εντοπισμός: αριθμοί JSE…YQ και ποιος παραδίδει",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-entopismos-dematos",
@@ -24882,6 +24914,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#9339f2"
     },
     {
+      "id": "lietuvos-pastas",
+      "catalog": "lietuvos-pastas",
+      "slug": "lietuvos-pastas-sutijuma-sekosana",
+      "title": "Lietuvos paštas sūtījuma sekošana: statusi un pakomāti",
+      "name": "Lietuvos paštas",
+      "color": "#fedd00"
+    },
+    {
       "id": "latvijas-pasts",
       "catalog": "latvijas-pasts",
       "slug": "latvijas-pasts-sutijumu-izsekosana",
@@ -24956,6 +24996,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#9339f2"
     },
     {
+      "id": "lietuvos-pastas",
+      "catalog": "lietuvos-pastas",
+      "slug": "lietuvos-pastas-paki-jalgimine",
+      "title": "Lietuvos paštas paki jälgimine: staatused ja pakiautomaadid",
+      "name": "Lietuvos paštas",
+      "color": "#fedd00"
+    },
+    {
       "id": "ups",
       "catalog": "ups",
       "slug": "ups-paki-jalgimine",
@@ -24986,6 +25034,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics paki jälgimine: HHW…YQ numbrid ja tarne",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "ozon-logistics",
+      "catalog": "ozon-logistics",
+      "slug": "ozon-logistics-paki-jalgimine",
+      "title": "Ozoni jälgimine: tellimusnumbrid ja staatused eesti keeles",
+      "name": "Ozon",
+      "color": "#005bff"
     },
     {
       "id": "xinghe-freight",

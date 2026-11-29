@@ -72,11 +72,11 @@ describe('the number checker in a guide', () => {
   it('names a carrier without a link where the guide’s language has no page for it', async () => {
     const user = userEvent.setup();
     page('de', de);
-    // Deppon, which has no page in any language.
-    expect(Object.values(CARRIER_LINKS).flat().some(({ catalog }) => catalog === 'deppon')).toBe(false);
-    await user.type(screen.getByRole('textbox', { name: de['guides.checker.label'] }), 'DPK123456789012');
+    // Pos Malaysia, which has no page in any language (Deppon gained one in G543).
+    expect(Object.values(CARRIER_LINKS).flat().some(({ catalog }) => catalog === 'pos-malaysia')).toBe(false);
+    await user.type(screen.getByRole('textbox', { name: de['guides.checker.label'] }), 'MYPM12345678901');
     const result = document.getElementById('number-checker-result')!;
-    expect(await within(result).findByText('Deppon')).toBeVisible();
+    expect(await within(result).findByText('Pos Malaysia')).toBeVisible();
     expect(within(result).queryByRole('link')).toBeNull();
   });
 

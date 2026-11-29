@@ -41,7 +41,7 @@ O prestávkach a odovzdaniach typických pre zásielky z Číny pozri [sledovani
 
 ## Kto doručuje zásielky Juxi Express
 
-Juxi dostáva zásielky z Číny a doručuje ich dopravca v tvojej krajine. Podmienky jeho liniek tohto dopravcu pre niektoré destinácie uvádzajú:
+Juxi vyváža zásielky z Číny a doručuje ich dopravca v tvojej krajine. Pre niektoré destinácie tohto dopravcu uvádzajú podmienky jeho liniek:
 
 - **Spojené kráľovstvo.** Britská linka lieta zo Šanghaja Pudong na London Heathrow a [Royal Mail](carrier:royal-mail) doručuje niektoré britské objednávky. Linka Juxi pre malé zásielky do Spojeného kráľovstva a Nemecka neobsluhuje ostrovy mimo pevniny, vojenské priestory ani Severné Írsko (PSČ začínajúce BT) a britskú zásielku, ktorú nemožno doručiť, bez druhého pokusu zničí.
 - **Nemecko.** Po preclení doručuje zásielky na tejto linke [DHL Paket](carrier:dhl), nie do poštových priečinkov. Do Nemecka Juxi na tejto linke prijíma iba zásielky do 5 kg s deklarovanou hodnotou do €22. Ide o vlastný limit Juxi, nie o hranicu pre clo alebo DPH. Zásielka, ktorú nemožno doručiť, sa vráti a zničí sa alebo znova odošle podľa voľby a na náklady odosielateľa.

@@ -41,7 +41,7 @@ O zastojima i predajama tipičnim za pakete iz Kine vidi [praćenje paketa iz Ki
 
 ## Tko dostavlja pakete Juxi Expressa
 
-Juxi izvlači pakete iz Kine, a dostavljač u tvojoj zemlji ih dostavlja. Uvjeti njegovih linija navode tog dostavljača za neka odredišta:
+Juxi izvozi pakete iz Kine, a dostavljač u tvojoj zemlji ih dostavlja. Uvjeti njegovih linija navode tog dostavljača za neka odredišta:
 
 - **Ujedinjeno Kraljevstvo.** Britanska linija leti iz Šangaja Pudong za London Heathrow, a [Royal Mail](carrier:royal-mail) dostavlja dio britanskih narudžbi. Juxijeva linija za male pakete u Ujedinjeno Kraljevstvo i Njemačku ne pokriva priobalne otoke, vojna područja ni Sjevernu Irsku (poštanski brojevi BT), a britanski paket koji ne može dostaviti uništava bez drugog pokušaja.
 - **Njemačka.** Nakon carine [DHL Paket](carrier:dhl) dostavlja pakete na toj liniji, ne u poštanske pretince. Za Njemačku Juxi na toj liniji prima samo pakete do 5 kg s prijavljenom vrijednošću do €22. To je Juxijevo vlastito ograničenje, a ne prag za carinu ili PDV. Paket koji ne može dostaviti vraća se i uništava ili ponovno šalje, kako pošiljatelj odabere i plati.

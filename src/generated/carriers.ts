@@ -25166,6 +25166,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ed1c24"
     },
     {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-sledenje-posiljke",
+      "title": "Sledenje YunExpress: YT številke, statusi in kdo dostavlja",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
+    {
       "id": "box-now",
       "catalog": "box-now",
       "slug": "box-now-sledenje-posiljke",
@@ -25215,6 +25223,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "lt": [
+    {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-siuntu-sekimas",
+      "title": "YunExpress siuntų sekimas: YT numeriai, būsenos, pristatymas",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
     {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
@@ -25354,6 +25370,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "lv": [
     {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-sutijuma-izsekosana",
+      "title": "YunExpress sūtījumu izsekošana: YT numuri, statusi, piegāde",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
+    {
       "id": "dpd-pl",
       "catalog": "dpd-pl",
       "slug": "dpd-pl-sutijuma-sekosana",
@@ -25459,6 +25483,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "et": [
+    {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-paki-jalgimine",
+      "title": "YunExpress paki jälgimine: YT numbrid, staatused ja tarne",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
     {
       "id": "posti",
       "catalog": "posti",
@@ -25783,6 +25815,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "sr": [
+    {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-pracenje-posiljke",
+      "title": "YunExpress praćenje: YT brojevi, statusi i ko dostavlja",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
     {
       "id": "dpd-ch",
       "catalog": "dpd",

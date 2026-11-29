@@ -24344,6 +24344,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4e79e1"
     },
     {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-prosledyavane-na-pratka",
+      "title": "HuaHan Logistics проследяване: HHW…YQ номера и доставка",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
+    },
+    {
       "id": "epost-global",
       "catalog": "epost-global",
       "slug": "epost-global-proslediavane",
@@ -24564,6 +24572,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-pracenje-posiljke",
+      "title": "Huaya Express praćenje pošiljke: HYYT brojevi i statusi",
+      "name": "Huaya Express",
+      "color": "#e60013"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-tracking",
@@ -24652,6 +24668,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JS Express sledenje pošiljki: številke JSE…YQ in dostava",
       "name": "JS Express",
       "color": "#fe9b00"
+    },
+    {
+      "id": "gzyl",
+      "catalog": "gzyl",
+      "slug": "gzyl-sledenje-posiljki",
+      "title": "GZYL sledenje pošiljki: številke YL…YQ, statusi in kontakt",
+      "name": "GZYL",
+      "color": "#4e79e1"
     },
     {
       "id": "xinghe-freight",
@@ -24818,6 +24842,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0c72ba"
     },
     {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "j-and-t-de-sutijuma-sekosana",
+      "title": "J&T Express Germany sekošana: JTDE numuri un statusi",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-sutijuma-sekosana",
+      "title": "Huaya Express sūtījuma sekošana: HYYT numuri un statusi",
+      "name": "Huaya Express",
+      "color": "#e60013"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-sutijuma-sekosana",
@@ -24882,6 +24922,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JRT paki jälgimine: JRT…MM numbrid, lennud ja DHL",
       "name": "JRT",
       "color": "#023053"
+    },
+    {
+      "id": "gzyl",
+      "catalog": "gzyl",
+      "slug": "gzyl-paki-jalgimine",
+      "title": "GZYL paki jälgimine: YL…YQ numbrid, staatused ja kontakt",
+      "name": "GZYL",
+      "color": "#4e79e1"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-paki-jalgimine",
+      "title": "HuaHan Logistics paki jälgimine: HHW…YQ numbrid ja tarne",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
     },
     {
       "id": "xinghe-freight",

@@ -40,7 +40,7 @@ De trackingstatussen van Chronopost zijn in het Frans. In de volgorde waarin een
 | `Colis en retour expéditeur` | Onderweg terug naar de winkel. |
 | `Livraison effectuée` | Bezorgd. |
 
-`Livraison reportée de 24h` (een sorteermissing, adrescontrole of gesloten bedrijf) betekent niet dat het pakket kwijt is. `Destinataire informé par SMS ou mail` en `Instruction de livraison reçue` leggen alleen een melding of jouw instructie vast; het pakket is niet verplaatst. Een `Livraison effectuée` na `Colis en retour expéditeur` betekent dat het pakket terug is bij de winkel.
+`Livraison reportée de 24h` (een verkeerde sortering, adrescontrole of gesloten bedrijf) betekent niet dat het pakket kwijt is. `Destinataire informé par SMS ou mail` en `Instruction de livraison reçue` leggen alleen een melding of jouw instructie vast; het pakket is niet verplaatst. Een `Livraison effectuée` na `Colis en retour expéditeur` betekent dat het pakket terug is bij de winkel.
 
 ## Chronopost-bezorging, point relais en gemiste bezorgingen
 
@@ -89,7 +89,7 @@ Ja: Chronopost behoort tot Geopost, de pakketholding van La Poste Groupe naast D
 
 ### Wat betekent "Livraison reportée de 24h" bij Chronopost-tracking?
 
-Het betekent dat de bezorging op het depot met 24 uur is uitgesteld (bijvoorbeeld na een sorteermissing, adrescontrole of gesloten bedrijf) en automatisch wordt hervat — het betekent niet dat het pakket kwijt is.
+Het betekent dat de bezorging op het depot met 24 uur is uitgesteld (bijvoorbeeld na een verkeerde sortering, adrescontrole of gesloten bedrijf) en automatisch wordt hervat — het betekent niet dat het pakket kwijt is.
 
 ### Hoe lang bewaart Chronopost een pakket bij een Pickup-afhaalpunt of pakketkluis?
 

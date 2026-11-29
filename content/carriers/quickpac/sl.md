@@ -55,7 +55,7 @@ Quickpac dostavlja samo v Švici, v izbranih poštnih območjih. Hitrost izbere 
 **Zgrešena dostava.** Objavljena sta dva niza pravil in nobena stran ne navaja, kateri velja za vaš paket, zato sledite kartici ali sporočilu, ki ga prejmete:
 
 - **Kartica Quickpaca »Abholinformationen«** navaja bližnje prevzemno mesto, pripravljeno od naslednjega delovnega dne. Quickpac navaja, da paket tam čaka 14 dni, nato pa se vrne pošiljatelju. Njegova pogosta vprašanja omenjajo točke Migros PickMup; ravnajte se po kartici. Pokažite kodo za prevzem s kartice ali iz sledenja. Nekateri paketi gredo na Coop Pick-up, ki vas obvesti po SMS-u ali e-pošti. Pravilo Coop Pick-up je, da naročila vrne po 7 dneh.
-- **Dostavna kartica Planzer Paketa** vsebuje kodo za portal za prejemnike: izberite nov dan, določite varno mesto ali poglejte, katera trgovina Planzer Parcel hrani paket. Trgovina ga običajno hrani 7 dni: prinesite kodo za prevzem in osebni dokument. Nekatere točke so paketomati, nekateri odprti 24 ur na dan. Pošiljatelj lahko posamezne možnosti izklopi.
+- **Dostavna kartica Planzer Paketa** vsebuje kodo za portal za prejemnike: izberite nov dan, določite varno mesto ali poglejte, katera trgovina Planzer Parcel hrani paket. Trgovina ga običajno hrani 7 dni: prinesite kodo za prevzem in osebni dokument. Nekatere točke so paketomati, nekatere odprte 24 ur na dan. Pošiljatelj lahko posamezne možnosti izklopi.
 
 Paketi, predani pošti Swiss Post, dobijo nov poskus dostave, nato pa čakajo na pošti.
 

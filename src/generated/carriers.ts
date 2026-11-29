@@ -15846,6 +15846,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e30613"
     },
     {
+      "id": "sameday",
+      "catalog": "sameday",
+      "slug": "rastreamento-sameday",
+      "title": "Rastreamento Sameday: AWB, easybox e status explicados",
+      "name": "Sameday",
+      "color": "#e92427"
+    },
+    {
       "id": "speedy",
       "catalog": "speedy",
       "slug": "speedy-tracking",
@@ -16222,6 +16230,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc291e"
     },
     {
+      "id": "couriersplease",
+      "catalog": "couriersplease",
+      "slug": "rastreamento-couriersplease",
+      "title": "Rastreamento CouriersPlease: códigos, status e ajuda",
+      "name": "CouriersPlease",
+      "color": "#c21e36"
+    },
+    {
       "id": "nz-post",
       "catalog": "nz-post",
       "slug": "nz-post-tracking",
@@ -16332,6 +16348,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreamento Techlink: códigos ZHPHD, status e ajuda",
       "name": "Techlink",
       "color": "#e73547"
+    },
+    {
+      "id": "z-leading",
+      "catalog": "z-leading",
+      "slug": "rastreamento-z-leading",
+      "title": "Rastreamento Z-Leading (Zhongling): códigos e entrega",
+      "name": "Z-Leading",
+      "color": "#005ab0"
     },
     {
       "id": "imile",
@@ -21164,6 +21188,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e30613"
     },
     {
+      "id": "sameday",
+      "catalog": "sameday",
+      "slug": "sameday-kuaidi-chaxun",
+      "title": "Sameday 快递查询：AWB 单号、easybox 自提柜与状态",
+      "name": "Sameday",
+      "color": "#e92427"
+    },
+    {
       "id": "speedy",
       "catalog": "speedy",
       "slug": "speedy-tracking",
@@ -21540,6 +21572,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc291e"
     },
     {
+      "id": "couriersplease",
+      "catalog": "couriersplease",
+      "slug": "couriersplease-kuaidi-chaxun",
+      "title": "CouriersPlease 快递查询：CP 单号、状态与自提帮助",
+      "name": "CouriersPlease",
+      "color": "#c21e36"
+    },
+    {
       "id": "nz-post",
       "catalog": "nz-post",
       "slug": "nz-post-tracking",
@@ -21650,6 +21690,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "智禾国际（Techlink）物流查询：ZHPHD单号与状态",
       "name": "Techlink",
       "color": "#e73547"
+    },
+    {
+      "id": "z-leading",
+      "catalog": "z-leading",
+      "slug": "z-leading-zhongling-wuliu-chaxun",
+      "title": "中领国际（Z-Leading）物流查询：单号、派送与客服",
+      "name": "Z-Leading",
+      "color": "#005ab0"
     },
     {
       "id": "imile",

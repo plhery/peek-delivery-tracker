@@ -71,10 +71,10 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Passaporte: o teu passaporte tem agora páginas. «Países» mostra um carimbo por cada país por onde passaram as tuas encomendas, e depois vêm «Selos» e «Números». Cada selo mostra o dia em que o conquistaste, e um selo novo é anunciado por baixo da respetiva encomenda. Em dezembro, o Passaporte propõe-te «O teu 2026 em encomendas» para partilhares.
-• Amigos: põe o teu passaporte ao lado do de um amigo e vê os selos que ambos têm. Um novo botão «Países» decide se os teus amigos veem os teus países.
-• Adiciona uma nota privada a qualquer encomenda, com até 5 fotos ou PDF: um número de encomenda, uma etiqueta de devolução, um recibo. Só tu a vês, mesmo quando partilhas a encomenda.
-• Cola a ligação de seguimento de uma loja antes de a encomenda ser enviada, e o Peek fica à espera dela.
-• Na página de uma encomenda, «O que está errado?» começa agora com «Não recebi a encomenda» e diz-te o que fazer a seguir. O menu da encomenda tem agora uma ligação para o apoio ao cliente da transportadora quando esta tem uma página de ajuda.
-• As encomendas em distribuição aparecem em «Entrega prevista hoje», as atividades em direto terminam com a ronda de entregas e, no Peek IA, «Porquê» indica as encomendas em que se baseia.
+• Adicionar encomendas por e-mail: quando o e-mail de uma loja indica o que vem na tua encomenda, o Peek põe-no agora no topo da nota da encomenda: os artigos, o número da encomenda, um código de levantamento ou os dias que tens para a devolver. Guarda-o na tua nota ou remove-o; um botão nas Definições desativa esta função.
+• Ao iniciares sessão, já não perdes uma encomenda que adicionaste antes e cuja ligação de seguimento tinha expirado: fica no teu telemóvel com a nota e os ficheiros até a eliminares.
+• Enquanto a transportadora só tiver a etiqueta, as listas e os widgets mostram agora «Planzer diz hoje» em vez de «previsto para hoje», porque um dia indicado tão cedo muda muitas vezes.
+• Quando uma transportadora reconhece um número, mas não mostra o seguimento dele, o Peek indica-o agora, em vez de dizer que a transportadora não reconhece o número.
+• Passaporte: os números que mudaram desde a tua última visita sobem uma vez até ao novo valor, e um país novo abre espaço para o seu carimbo. Se o Peek não conseguiu ler a tua conta, o passaporte já não volta a começar do 0.
+• Mais 27 transportadoras à escolha, na maioria empresas de logística chinesas.
 ```

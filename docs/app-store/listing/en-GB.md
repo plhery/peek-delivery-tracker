@@ -73,10 +73,10 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• Passport: your passport now has pages. Countries shows an ink stamp for every country your parcels went through, then come Stamps and Numbers. Each stamp shows the day you earned it, and a new one says so under its parcel. In December, the Passport offers “Your 2026 in parcels” to share.
-• Friends: put your passport beside a friend’s and see the stamps you both have. A new “Countries” switch chooses whether friends see your countries.
-• Add a private note to any parcel, with up to 5 photos or PDFs: an order number, a return label, a receipt. Only you can see it, even when you share the parcel.
-• Paste a shop’s tracking link before the order has shipped, and Peek waits for the parcel.
-• On a parcel’s page, “What’s off?” now starts with “I haven’t received it” and tells you what to do next. The parcel’s menu now links to the carrier’s support when the carrier has a help page.
-• Parcels out for delivery are listed under “Arriving today”, Live Activities end with the delivery round, and Peek AI’s Why names the parcels it goes by.
+• Add parcels by email: when a shop’s email lists what’s in your parcel, Peek now puts it at the top of the parcel’s note: the items, the order number, a pickup code or the days you have to return it. Keep it in your note or remove it; a switch in Settings turns it off.
+• Signing in no longer loses a parcel you added before signing in whose tracking link had expired: it stays on your phone with its note and files until you delete it.
+• While the carrier has only the label, lists and widgets now say “Planzer says today” rather than “expected today”, as a day given that early often moves.
+• When a carrier knows a number but shows no tracking for it, Peek now says so, instead of saying the carrier doesn’t know the number.
+• Passport: numbers that changed since you last looked count up once, and a new country makes room for its stamp. If Peek couldn’t read your account, the passport no longer starts again from 0.
+• 27 more carriers to choose from, most of them Chinese logistics firms.
 ```

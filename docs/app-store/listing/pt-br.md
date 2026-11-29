@@ -71,10 +71,10 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Passaporte: seu passaporte agora tem páginas. “Países” mostra um carimbo para cada país por onde suas encomendas passaram, e depois vêm “Selos” e “Números”. Cada selo mostra o dia em que você o conquistou, e um selo novo é anunciado embaixo da respectiva encomenda. Em dezembro, o Passaporte oferece “Seu 2026 em encomendas” para você compartilhar.
-• Amigos: coloque seu passaporte ao lado do de um amigo e veja os selos que vocês dois têm. Um novo botão “Países” define se seus amigos veem seus países.
-• Adicione uma anotação privada a qualquer encomenda, com até 5 fotos ou PDF: um número de pedido, uma etiqueta de devolução, um recibo. Só você vê, mesmo quando compartilha a encomenda.
-• Cole o link de rastreamento de uma loja antes de o pedido ser enviado, e o Peek aguarda a encomenda.
-• Na página de uma encomenda, “O que está errado?” agora começa com “Não recebi a encomenda” e diz o que fazer em seguida. O menu da encomenda agora tem um link para o atendimento da transportadora quando ela tem uma página de ajuda.
-• As encomendas que saíram para entrega aparecem em “Chegando hoje”, as Atividades ao Vivo terminam junto com a rota de entrega e, no Peek IA, “Por quê” mostra as encomendas em que se baseia.
+• Adicionar encomendas por e-mail: quando o e-mail de uma loja lista o que vem na sua encomenda, o Peek agora coloca isso no topo da anotação da encomenda: os itens, o número do pedido, um código de retirada ou os dias que você tem para devolvê-la. Mantenha na sua anotação ou remova; um botão nas Configurações desativa esse recurso.
+• Ao entrar na conta, você não perde mais uma encomenda que adicionou antes e cujo link de rastreamento tinha expirado: ela fica no seu celular, com a anotação e os arquivos, até você excluí-la.
+• Enquanto a transportadora só tem a etiqueta, as listas e os widgets agora mostram “Planzer diz hoje” em vez de “previsto para hoje”, porque um dia informado tão cedo costuma mudar.
+• Quando uma transportadora reconhece um código, mas não mostra o rastreamento dele, o Peek agora informa isso, em vez de dizer que a transportadora não reconhece o código.
+• Passaporte: os números que mudaram desde a sua última visita sobem uma vez até o novo valor, e um país novo abre espaço para o carimbo dele. Se o Peek não conseguiu ler sua conta, o passaporte não recomeça mais do 0.
+• Mais 27 transportadoras para escolher, a maioria empresas de logística chinesas.
 ```

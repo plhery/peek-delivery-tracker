@@ -71,10 +71,10 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Paszport: twój paszport ma teraz strony. Strona „Kraje” pokazuje pieczątkę z każdego kraju, przez który przeszły twoje przesyłki, a po niej są „Znaczki” i „Liczby”. Każdy znaczek pokazuje dzień, w którym został zdobyty, a nowy jest ogłaszany pod swoją przesyłką. W grudniu Paszport proponuje „Twój 2026 w przesyłkach” do udostępnienia.
-• Znajomi: połóż swój paszport obok paszportu znajomego i zobacz znaczki, które oboje macie. Nowy przełącznik „Kraje” decyduje, czy znajomi widzą twoje kraje.
-• Dodaj prywatną notatkę do dowolnej przesyłki, z maksymalnie 5 zdjęciami lub plikami PDF: numer zamówienia, etykieta zwrotna, paragon. Widzisz ją tylko ty, nawet gdy udostępniasz przesyłkę.
-• Wklej link śledzenia ze sklepu, zanim zamówienie zostanie wysłane, a Peek poczeka na przesyłkę.
-• Na ekranie przesyłki „Co się nie zgadza?” zaczyna się teraz od „Przesyłka do mnie nie dotarła” i podpowiada, co zrobić dalej. Menu przesyłki zawiera teraz link do obsługi klienta przewoźnika, jeśli ten ma stronę pomocy.
-• Przesyłki w doręczeniu widać w sekcji „Dostawa dziś”, aktywności na żywo kończą się wraz z trasą doręczeń, a w Peek AI „Dlaczego” wymienia przesyłki, na których się opiera.
+• Dodawaj przesyłki e-mailem: gdy e-mail ze sklepu wymienia, co jest w twojej przesyłce, Peek umieszcza to teraz na górze notatki przesyłki: produkty, numer zamówienia, kod odbioru albo to, ile dni masz na zwrot. Zachowaj to w swojej notatce lub usuń; przełącznik w Ustawieniach wyłącza tę funkcję.
+• Po zalogowaniu nie tracisz już przesyłki dodanej przed zalogowaniem, której link śledzenia wygasł: zostaje w twoim telefonie z notatką i plikami, dopóki jej nie usuniesz.
+• Dopóki przewoźnik ma tylko etykietę, listy i widżety pokazują teraz „według przewoźnika Planzer: dziś” zamiast „planowana na dziś”, bo dzień podany tak wcześnie często się zmienia.
+• Gdy przewoźnik zna numer, ale nie udostępnia dla niego śledzenia, Peek teraz o tym informuje, zamiast pisać, że przewoźnik nie zna numeru.
+• Paszport: liczby, które zmieniły się od twojej ostatniej wizyty, raz rosną do nowej wartości, a nowy kraj robi miejsce na swoją pieczątkę. Jeśli Peek nie mógł odczytać twojego konta, paszport nie zaczyna już od nowa od 0.
+• Kolejnych 27 przewoźników do wyboru, w większości chińskie firmy logistyczne.
 ```

@@ -73,10 +73,10 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Passeport : ton passeport a maintenant des pages. « Pays » affiche un tampon pour chaque pays traversé par tes colis, puis viennent « Timbres » et « Chiffres ». Chaque timbre indique le jour où tu l’as obtenu, et un nouveau timbre est signalé sous son colis. En décembre, le Passeport te propose « Ton 2026 en colis » à partager.
-• Amis : pose ton passeport à côté de celui d’un ami et vois les timbres que vous avez tous les deux. Un nouveau bouton « Pays » permet de choisir si tes amis voient tes pays.
-• Ajoute une note privée à n’importe quel colis, avec jusqu’à 5 photos ou PDF : un numéro de commande, une étiquette de retour, un reçu. Elle n’est visible que par toi, même quand tu partages le colis.
-• Colle le lien de suivi d’une boutique avant que la commande soit expédiée, et Peek attend le colis.
-• Sur la page d’un colis, « Qu’est-ce qui cloche ? » commence désormais par « Je ne l’ai pas reçu » et te dit quoi faire ensuite. Le menu du colis renvoie désormais vers le service client du transporteur quand celui-ci a une page d’aide.
-• Les colis en livraison apparaissent sous « Livraison prévue aujourd’hui », les activités en direct se terminent avec la tournée de livraison et, dans Peek IA, « Pourquoi » cite les colis sur lesquels il se fonde.
+• Ajouter des colis par e-mail : quand l’e-mail d’une boutique indique ce que contient ton colis, Peek l’ajoute désormais en haut de la note du colis : les articles, le numéro de commande, un code de retrait ou le délai pour le retourner. Garde-le dans ta note ou retire-le ; un bouton dans les Réglages désactive cette fonction.
+• Quand tu te connectes, un colis ajouté avant la connexion et dont le lien de suivi avait expiré n’est plus perdu : il reste sur ton téléphone avec sa note et ses fichiers jusqu’à ce que tu le supprimes.
+• Tant que le transporteur n’a que l’étiquette, les listes et les widgets affichent désormais « selon Planzer : aujourd’hui » au lieu de « prévu aujourd’hui », car un jour annoncé si tôt change souvent.
+• Quand un transporteur connaît un numéro mais n’affiche pas de suivi pour celui-ci, Peek le dit désormais, au lieu d’indiquer que le transporteur ne connaît pas ce numéro.
+• Passeport : les chiffres qui ont changé depuis ta dernière visite défilent une fois jusqu’à leur nouvelle valeur, et un nouveau pays fait de la place pour son tampon. Si Peek n’a pas pu lire ton compte, le passeport ne repart plus de 0.
+• 27 transporteurs de plus au choix, pour la plupart des sociétés de logistique chinoises.
 ```

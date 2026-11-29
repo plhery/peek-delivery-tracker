@@ -71,10 +71,10 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Pasaporte: tu pasaporte ahora tiene páginas. «Países» muestra un sello de tinta por cada país por el que pasaron tus paquetes, y después vienen «Sellos» y «Cifras». Cada sello muestra el día en que lo conseguiste, y uno nuevo se anuncia bajo su paquete. En diciembre, el Pasaporte te ofrece «Tu 2026 en paquetes» para compartir.
-• Amigos: pon tu pasaporte junto al de un amigo y mira los sellos que tenéis los dos. Un nuevo interruptor «Países» decide si tus amigos ven tus países.
-• Añade una nota privada a cualquier paquete, con hasta 5 fotos o PDF: un número de pedido, una etiqueta de devolución, un recibo. Solo tú puedes verla, aunque compartas el paquete.
-• Pega el enlace de seguimiento de una tienda antes de que se envíe el pedido y Peek esperará el paquete.
-• En la página de un paquete, «¿Qué falla?» ahora empieza por «No lo he recibido» y te dice qué hacer a continuación. El menú del paquete ahora enlaza con la atención al cliente del transportista cuando este tiene una página de ayuda.
-• Los paquetes en reparto aparecen en «Entrega prevista hoy», las actividades en directo terminan con la ruta de reparto y, en Peek IA, «Por qué» indica los paquetes en los que se basa.
+• Añadir paquetes por correo: cuando el correo de una tienda enumera lo que hay en tu paquete, Peek ahora lo pone al principio de la nota del paquete: los artículos, el número de pedido, un código de recogida o los días que tienes para devolverlo. Guárdalo en tu nota o quítalo; un interruptor en Ajustes desactiva esta función.
+• Iniciar sesión ya no te hace perder un paquete que añadiste antes y cuyo enlace de seguimiento había caducado: se queda en tu teléfono con su nota y sus archivos hasta que lo elimines.
+• Mientras el transportista solo tiene la etiqueta, las listas y los widgets ahora muestran «según Planzer: hoy» en lugar de «previsto para hoy», porque un día indicado tan pronto suele cambiar.
+• Cuando un transportista reconoce un número, pero no muestra su seguimiento, Peek ahora lo indica, en lugar de decir que el transportista no reconoce el número.
+• Pasaporte: las cifras que han cambiado desde tu última visita suben una vez hasta su nuevo valor, y un país nuevo hace sitio para su sello. Si Peek no ha podido leer tu cuenta, el pasaporte ya no vuelve a empezar desde 0.
+• 27 transportistas más para elegir, la mayoría empresas de logística chinas.
 ```

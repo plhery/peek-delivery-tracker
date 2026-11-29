@@ -71,10 +71,10 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Passaporto: il tuo passaporto ora ha delle pagine. «Paesi» mostra un timbro per ogni paese attraversato dai tuoi pacchi, poi vengono «Francobolli» e «Numeri». Ogni francobollo mostra il giorno in cui l’hai ottenuto, e uno nuovo viene segnalato sotto il suo pacco. A dicembre il Passaporto ti propone «Il tuo 2026 in pacchi» da condividere.
-• Amici: metti il tuo passaporto accanto a quello di un amico e guarda i francobolli che avete entrambi. Un nuovo interruttore «Paesi» decide se gli amici vedono i tuoi paesi.
-• Aggiungi una nota privata a qualsiasi pacco, con fino a 5 foto o PDF: un numero d’ordine, un’etichetta di reso, una ricevuta. La vedi solo tu, anche quando condividi il pacco.
-• Incolla il link di tracciamento di un negozio prima che l’ordine sia spedito, e Peek aspetta il pacco.
-• Nella pagina di un pacco, «Cosa non torna?» ora inizia con «Non l’ho ricevuto» e ti dice cosa fare dopo. Se il corriere ha una pagina di aiuto, il menu del pacco ora rimanda alla sua assistenza.
-• I pacchi in consegna compaiono sotto «In arrivo oggi», le Attività Live terminano con il giro di consegne e, in Peek IA, «Perché» indica i pacchi su cui si basa.
+• Aggiungi pacchi via e-mail: quando l’e-mail di un negozio elenca cosa c’è nel tuo pacco, ora Peek lo mette in cima alla nota del pacco: gli articoli, il numero d’ordine, un codice di ritiro o i giorni che hai per restituirlo. Tienilo nella tua nota o rimuovilo; un interruttore in Impostazioni disattiva questa funzione.
+• Quando accedi, un pacco aggiunto prima dell’accesso e il cui link di tracciamento era scaduto non va più perso: resta sul tuo telefono con la sua nota e i suoi file finché non lo elimini.
+• Finché il corriere ha solo l’etichetta, elenchi e widget ora mostrano «Planzer dice oggi» invece di «previsto per oggi», perché un giorno indicato così presto cambia spesso.
+• Quando un corriere riconosce un numero ma non ne mostra il tracciamento, ora Peek lo segnala, invece di dire che il corriere non riconosce il numero.
+• Passaporto: i numeri cambiati dalla tua ultima visita scorrono una volta fino al nuovo valore, e un nuovo paese fa spazio al suo timbro. Se Peek non è riuscito a leggere il tuo account, il passaporto non riparte più da 0.
+• 27 corrieri in più tra cui scegliere, per lo più aziende di logistica cinesi.
 ```

@@ -25832,6 +25832,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-prosledyavane-na-pratka",
+      "title": "JCEX проследяване: JCZ номера, статуси и кой доставя",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-prosledyavane",
@@ -26372,6 +26380,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-pracenje-posiljke",
+      "title": "JCEX praćenje pošiljke: JCZ brojevi, statusi i tko dostavlja",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-pracenje-posiljke",
@@ -26604,6 +26620,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Juxi Express sledenje: številke JXC, dostava in pomoč",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-sledenje-posiljki",
+      "title": "JCEX sledenje pošiljki: JCZ številke, statusi, kdo dostavlja",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "dhlink",
@@ -27074,6 +27098,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e2393c"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-sutijuma-izsekosana",
+      "title": "JCEX sūtījuma izsekošana: JCZ numuri, statusi un piegāde",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sutijuma-izsekosana",
@@ -27290,6 +27322,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Juxi Express paki jälgimine: JXC numbrid, tarne ja abi",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-paki-jalgimine",
+      "title": "JCEX paki jälgimine: JCZ numbrid, staatused ja vedaja",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "dhlink",
@@ -27564,6 +27604,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження Juxi Express: номери JXC, доставка й допомога",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-vidstezhennia",
+      "title": "JCEX відстеження: номери JCZ, статуси і хто доставляє",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "imile",
@@ -27846,6 +27894,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Juxi Express praćenje: JXC brojevi, isporuka i pomoć",
       "name": "Juxi Express",
       "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-pracenje-posiljke",
+      "title": "JCEX praćenje pošiljke: JCZ brojevi, statusi i ko dostavlja",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "dhlink",

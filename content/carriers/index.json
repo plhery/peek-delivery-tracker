@@ -132,7 +132,7 @@
   { "id": "j-and-t-de", "catalog": "j-and-t-de", "name": "J&T Express Germany", "languages": ["en", "de", "ru", "ro", "hr", "it", "pl", "fr", "es", "pt", "zh", "pt-br", "bg", "el", "uk", "sr", "lv"] },
   { "id": "kun-express", "catalog": "kun-express", "name": "Kun Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "juxi-express", "catalog": "juxi-express", "name": "Juxi Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "bg", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sl", "lt", "lv", "et", "sr", "sk", "hu", "ro", "el", "hr"] },
-  {"id": "jcex", "catalog": "jcex", "name": "JCEX", "languages": ["en", "pl", "zh", "de", "fr", "nl", "it", "ru", "da", "el", "lt", "sv", "nb", "fi", "cs", "sk", "hu", "ro"]},
+  {"id": "jcex", "catalog": "jcex", "name": "JCEX", "languages": ["en", "pl", "zh", "de", "fr", "nl", "it", "ru", "da", "el", "lt", "sv", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "hr", "sl", "lv", "et", "uk", "sr"]},
   { "id": "lingdong", "catalog": "lingdong", "name": "Lingdong International", "languages": ["en", "es", "de", "fr", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "j-and-t-au", "catalog": "j-and-t-au", "name": "J&T Express Australia", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru"] },
   {"id": "china-post", "catalog": "china-post", "name": "China Post", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "ru", "zh", "pt-br", "sk", "sv", "nl", "da", "ro", "lt"]},

@@ -50,7 +50,7 @@ V angličtině nazývá sledovací služba InPost (ta, kterou čte Peek) další
 | Kde | Čas na vyzvednutí |
 | --- | --- |
 | Box nebo obchod ve Spojeném království | 3 dny, s připomínkou 24 hodin před koncem. Bez prodloužení. |
-| Polsko | Zkontroluj aplikaci InPost Mobile nebo polský web InPost. Podmínky účtu InPost uvádějí prodloužení vyzvednutí v Paczkomatu mezi svými službami. |
+| Polsko | Zkontroluj aplikaci InPost Mobile nebo polský web InPost. Podmínky účtu InPost uvádějí prodloužení vyzvednutí v Paczkomatu mezi službami InPost. |
 | Itálie | Obvykle zhruba 3 dny; datum je v e-mailu InPost. Zřídka prodlouženo. |
 | Portugalsko | 5 kalendářních dnů u vnitrostátních zásilek, i když stránky InPost uvádějí také 8. |
 

@@ -50,7 +50,7 @@ Na engleskom služba praćenja InPosta (ona koju čita Peek) druge korake naziva
 | Gdje | Vrijeme za preuzimanje |
 | --- | --- |
 | Paketomat ili trgovina u UK-u | 3 dana, uz podsjetnik 24 sata prije isteka. Nema produljenja. |
-| Poljska | Provjeri aplikaciju InPost Mobile ili poljsku stranicu InPosta. Uvjeti računa InPosta navode produljenje preuzimanja u Paczkomatu među svojim uslugama. |
+| Poljska | Provjeri aplikaciju InPost Mobile ili poljsku stranicu InPosta. Uvjeti računa InPosta navode produljenje preuzimanja u Paczkomatu među InPostovim uslugama. |
 | Italija | Obično oko 3 dana; datum je u e-poruci InPosta. Rijetko se produljuje. |
 | Portugal | 5 kalendarskih dana za domaće pakete, iako stranice InPosta navode i 8. |
 

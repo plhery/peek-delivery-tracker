@@ -1,6 +1,6 @@
 ---
 title: InPost csomagkövetés: számok, státuszok és automata
-description: Kövesd InPost csomagodat az Egyesült Királyságban, Lengyelországban, Olaszországban vagy Portugáliában: JD/JJD/8YDR és 24 jegyű számok, Yodel és 3–5 napos idő.
+description: Kövesd InPost csomagodat az Egyesült Királyságban, Lengyelországban, Olaszországban vagy Portugáliában: JD/JJD/8YDR, 24 jegyű számok, Yodel, 3–5 napos átvétel.
 slug: inpost-csomagkovetes
 published: 2026-10-11
 updated: 2026-11-27
@@ -21,7 +21,7 @@ Az InPost Olaszország szerint a szám a webáruház rendelési e-mailjeiben és
 | `012345678901234567890123` | 24 számjegy: Lengyelország és Olaszország. A [bpost](carrier:bpost) és a [Ciblex](carrier:ciblex) is ezt használja. |
 | `12345678` | 8 számjegy, mint az inpost.pt nyomkövetési oldalán szereplő példa. A [Mondial Relay](carrier:mondial-relay) formátumára is illik. |
 
-Az InPost UK szerint a számai általában JD, JJD vagy 8 karakterrel kezdődnek. A JJD vagy JD és utána 18 számjegy DHL-szám. Az átvételi kód, a PIN, a QR-kód és a lengyel „kod nadania” (az Allegro Lokalnie szabályai szerint egy 9 jegyű kód, amelyet az InPost ad az eladónak, hogy címkenyomtatás nélkül adhasson fel csomagot) nem használható követésre. Ha a webáruház e-mailje másik szállítót nevez meg, [lehet, hogy a szám hozzá tartozik](guide:tracking-number-formats).
+Az InPost UK szerint a számai általában JD-vel, JJD-vel vagy 8-cal kezdődnek. A JJD vagy JD és utána 18 számjegy DHL-szám. Az átvételi kód, a PIN, a QR-kód és a lengyel „kod nadania” (az Allegro Lokalnie szabályai szerint egy 9 jegyű kód, amelyet az InPost ad az eladónak, hogy címkenyomtatás nélkül adhasson fel csomagot) nem használható követésre. Ha a webáruház e-mailje másik szállítót nevez meg, [lehet, hogy a szám hozzá tartozik](guide:tracking-number-formats).
 
 ## Az InPost nyomkövetési szakaszai: mit jelent mindegyik frissítés
 

@@ -84,7 +84,7 @@ Allegro hoitaa asiakaspalvelun Allegro Delivery -paketeille, Allegro One mukaan 
 
 [Peek](/) tunnistaa Allegro Onen heti muodoista `A0` tai `AD` ja 8 kirjainta tai numeroa sekä 17 merkin `AD0`-muodosta. Muodolle `ALE` ja 12 numeroa valitse Allegro One painikkeella "Change".
 
-Se lukee Allegron seurannan englanniksi tai puolaksi, jos käytät Peekiä puolaksi, ja näyttää sanamuodot kirjoitetussa muodossaan historian ja toimitusajan kanssa. Allegro ei anna paikkoja, joten kartalle ei ole mitään merkittävää, eikä noutopisteen nimeä, arvioitua toimituspäivää, painoa tai lähettäjää.
+Se lukee Allegron seurannan englanniksi tai puolaksi, jos käytät Peekiä puolaksi, ja näyttää sanamuodot kirjoitetussa muodossaan historian ja toimitusajan kanssa. Allegro ei anna paikkoja, joten kartalle ei voi merkitä mitään, eikä noutopisteen nimeä, arvioitua toimituspäivää, painoa tai lähettäjää.
 
 Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, se tarkistaa enintään 10 minuutin välein tai 2 minuutin välein klo 6.00 paikallista aikaa alkaen sinä päivänä, jona Allegro One skannaa paketin jakeluun, kun Allegro Onen oma seuranta vastaa (seurantapalvelujen kautta enintään 15 minuutin välein tuona päivänä); muutoin tunnin välein. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituspäivänä. Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein.
 

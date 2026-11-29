@@ -60,7 +60,7 @@ Nogle linjer ser værre ud, end de er. `Parcel may be delivered with delay` og `
 
 **Fuld eller lukket pakkeboks?** Allegro kan lægge pakken i en anden boks inden for 3 km (6 km i landområder) og giver dig besked om, hvor og hvornår du senest skal hente den.
 
-**One Kurier** leverer til den bestilte adresse i udvalgte byer. Allegro kan lade dig omdirigere en kurérpakke én gang, hvis størrelsen tillader det, til en boks eller et punkt, der tager imod omdirigeringer inden for den afdeling, der leverer den. Du beder om det i Allegro-appen eller på allegro.pl fra indlevering, til den overdrages til levering; dette lægger en arbejdsdag til, og pakker på efterkrav kan ikke omdirigeres. Hvis ingen er hjemme, lægger kureren en besked (`Notice`): hent pakken inden for 48 timer, hvor der står, eller bestil en betalt ny levering.
+**One Kurier** leverer til den bestilte adresse i udvalgte byer. Allegro kan lade dig omdirigere en kurérpakke én gang, hvis størrelsen tillader det, til en boks eller et punkt, der tager imod omdirigeringer inden for den afdeling, der leverer den. Du beder om det i Allegro-appen eller på allegro.pl fra indlevering, til den overdrages til levering; dette lægger en arbejdsdag til, og pakker på efterkrav kan ikke omdirigeres. Hvis ingen er hjemme, lægger kureren en besked (`Notice`): hent pakken inden for 48 timer på det sted, beskeden angiver, eller bestil en betalt ny levering.
 
 ## Allegro One-pakke forsinket, bortkommet eller beskadiget
 

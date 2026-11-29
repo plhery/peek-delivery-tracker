@@ -23161,7 +23161,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-pakket-volgen",
-      "title": "Allegro One pakket volgen: One Box, One Punkt & Kurier",
+      "title": "Allegro One pakket volgen: One Box, One Punkt en One Kurier",
       "name": "Allegro One",
       "color": "#006d57"
     },

@@ -1,5 +1,5 @@
 ---
-title: Allegro One pakket volgen: One Box, One Punkt & Kurier
+title: Allegro One pakket volgen: One Box, One Punkt en One Kurier
 description: Volg een Allegro One-pakket (One Box, One Punkt, One Kurier): A0/AD0-nummers, statusbetekenissen, 2-daagse afhaaltermijnen, vertragingen en klachten.
 slug: allegro-one-pakket-volgen
 published: 2026-10-11

@@ -56,11 +56,11 @@ Enkelte linjer ser verre ut enn de er. `Parcel may be delivered with delay` og `
 
 **Ved en One Box** taster du inn hentekoden, alene eller med telefonnummeret ditt, bruker QR-koden sendt på SMS eller e-post, eller åpner luken med Allegro-appen. **Hos en One Punkt** oppgir du pakkenummeret og hentekoden.
 
-**Hvor lenge den venter.** Allegro gir 2 kalenderdager (48 timer) i en One Box og 2 virkedager hos en One Punkt. Ved utvalgte bokser og hentesteder kan Allegro la deg forlenge fristen på egne vilkår; statusen blir da `Time for pick-up has been extended`. Hvis du ikke henter den i tide, går pakken tilbake til selgeren.
+**Hvor lenge den venter.** Allegro gir 2 kalenderdager (48 timer) i en One Box og 2 virkedager hos en One Punkt. Ved utvalgte bokser og hentesteder kan Allegro la deg forlenge fristen på særskilte vilkår; statusen blir da `Time for pick-up has been extended`. Hvis du ikke henter den i tide, går pakken tilbake til selgeren.
 
 **Full eller stengt boks?** Allegro kan legge pakken i en annen boks innen 3 km (6 km i distriktene) og sier fra hvor og når du senest må hente den.
 
-**One Kurier** leverer til bestilt adresse i utvalgte byer. Allegro kan la deg omdirigere en budpakke én gang, hvis størrelsen tillater det, til en boks eller et punkt som tar omdirigeringer innen avdelingen som leverer den. Du ber om dette i Allegro-appen eller på allegro.pl fra innlevering til den overleveres for levering; dette legger til én virkedag, og postoppkravspakker kan ikke omdirigeres. Hvis ingen er hjemme, legger budet igjen en melding (`Notice`): hent pakken innen 48 timer der den angir, eller avtal en betalt ny levering.
+**One Kurier** leverer til bestilt adresse i utvalgte byer. Allegro kan la deg omdirigere en budpakke én gang, hvis størrelsen tillater det, til en boks eller et punkt som tar omdirigeringer innen avdelingen som leverer den. Du ber om dette i Allegro-appen eller på allegro.pl fra innlevering til den overleveres for levering; dette legger til én virkedag, og postoppkravspakker kan ikke omdirigeres. Hvis ingen er hjemme, legger budet igjen en melding (`Notice`): hent pakken innen 48 timer der meldingen angir, eller avtal en betalt ny levering.
 
 ## Allegro One-pakke forsinket, tapt eller skadet
 

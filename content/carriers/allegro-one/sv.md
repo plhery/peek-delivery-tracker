@@ -60,7 +60,7 @@ Vissa rader ser värre ut än de är. `Parcel may be delivered with delay` och `
 
 **Full eller stängd box?** Allegro kan lägga paketet i en annan box inom 3 km (6 km på landsbygden) och meddelar dig var och senast när du ska hämta det.
 
-**One Kurier** levererar till den beställda adressen i utvalda städer. Allegro kan låta dig omdirigera ett kurirpaket en gång, om storleken tillåter, till en box eller ett ombud som tar emot omdirigeringar inom det utlämnande kontoret. Du begär det i Allegro-appen eller på allegro.pl från inlämning tills det överlämnas för leverans; detta lägger till en arbetsdag, och postförskottspaket kan inte omdirigeras. Om ingen är hemma lämnar kuriren ett meddelande (`Notice`): hämta paketet inom 48 timmar där det anges, eller ordna en betald ny leverans.
+**One Kurier** levererar till den beställda adressen i utvalda städer. Allegro kan låta dig omdirigera ett kurirpaket en gång, om storleken tillåter, till en box eller ett ombud som tar emot omdirigeringar inom det kontor som levererar det. Du begär det i Allegro-appen eller på allegro.pl från inlämning tills det överlämnas för leverans; detta lägger till en arbetsdag, och postförskottspaket kan inte omdirigeras. Om ingen är hemma lämnar kuriren ett meddelande (`Notice`): hämta paketet inom 48 timmar där det anges, eller ordna en betald ny leverans.
 
 ## Allegro One-paket försenat, försvunnet eller skadat
 
@@ -68,7 +68,7 @@ Vissa rader ser värre ut än de är. `Parcel may be delivered with delay` och `
 
 **Säljaren hjälper inte.** Anmäl ett "problem z zakupem" (köpproblem); du kan göra det från en timme efter betalning. Säljaren har 24 timmar på sig att svara på ditt första meddelande, lördagar, söndagar och helgdagar oräknade, och för att koppla in Allegro klickar du på "Pomoc Allegro" (Allegro-hjälp). Vid försening, försvunnet paket eller en vara som saknas i paketet har säljaren 7 dagar på sig att lösa det. Om Allegro sedan inte ser att det är löst frågar den dig, och om du svarar att det fortfarande inte är löst föreslår den ett krav under Allegro Ochrona Kupujących (köparskydd). På Allegro Lokalnie och hos säljare som använder Magazyn Allegro, Allegros lager, öppnar du fortfarande en "Dyskusja" (Diskussion).
 
-**Markerat som levererat men inte mottaget.** Kontrollera om någon i ditt hushåll, en granne eller din arbetsplats reception tog emot det. Se sedan [levererat men inte mottaget](guide:delivered-not-received).
+**Markerat som levererat men inte mottaget.** Kontrollera om någon i ditt hushåll, en granne eller receptionen på din arbetsplats tog emot det. Se sedan [levererat men inte mottaget](guide:delivered-not-received).
 
 **Försvunnet, skadat eller försenat: reklamationer.** Allegro tar emot leveransreklamationer som operatör för Allegro Delivery: elektroniskt, inloggad på ditt Allegro-konto eller genom att bekräfta paketets uppgifter, eller på annat sätt som postlagen medger. Du får reklamera om paketet nått dig, eller om det inte gjort det och säljaren överlåtit reklamationsrätten till dig. Dold förlust eller skada måste anmälas inom 7 dagar efter mottagandet av paketet; annars har du upp till 12 månader från inlämningen. Allegro svarar inom högst 30 dagar.
 

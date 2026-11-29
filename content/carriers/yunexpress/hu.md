@@ -6,7 +6,7 @@ published: 2026-10-10
 updated: 2026-11-27
 ---
 
-A YunExpress (Yun Express néven is írják) az a sencseni logisztikai fuvarozó, amely a `YT` betűkkel — köztük a `YT2` és `YT22` kezdetűekkel —, majd 16 számjeggyel (összesen 18 karakterrel) folytatódó nyomkövetési számok mögött áll, és amelyet az Amazon, a Temu, a SHEIN és az AliExpress eladói használnak. A `YT` küldeményeket a [yuntrack.com](https://www.yuntrack.com/) oldalon, a YunExpress saját követőplatformján követheted, vagy beillesztheted a számot a fenti mezőbe. A YunExpress nem említ SMS-eket vagy e-maileket a címzetteknek, ezért nézd meg a webáruház feladási e-mailjét vagy a rendelési oldaladat.
+A YunExpress (Yun Express néven is írják) az a sencseni logisztikai fuvarozó, amely a `YT` betűkkel — köztük a `YT2` és `YT22` kezdetűekkel — kezdődő, majd 16 számjeggyel (összesen 18 karakterrel) folytatódó nyomkövetési számok mögött áll, és amelyet az Amazon, a Temu, a SHEIN és az AliExpress eladói használnak. A `YT` küldeményeket a [yuntrack.com](https://www.yuntrack.com/) oldalon, a YunExpress saját követőplatformján követheted, vagy beillesztheted a számot a fenti mezőbe. A YunExpress nem említ SMS-eket vagy e-maileket a címzetteknek, ezért nézd meg a webáruház feladási e-mailjét vagy a rendelési oldaladat.
 
 ## YunExpress nyomkövetési szám: YT és 16 számjegy
 
@@ -56,7 +56,7 @@ A YunExpress repülővel szállítja ki a csomagokat Kínából, elvégezteti a 
 
 **Egyesült Királyság és Írország.** A YunExpress 2016-ban elindított egy külön brit vonalat, de az oldalai nem neveznek meg kézbesítő partnert sem az Egyesült Királyságban, sem Írországban, és nem adnak meg ottani irodát vagy telefonszámot a címzetteknek: a kézbesítés ügyében a követésben megnevezett fuvarozót keresd. Egyik vonala az egész Egyesült Királyságba szállít, beleértve a belföldi szigeteket is, de nem szállít olyan külső szigetekre, mint Jersey és Guernsey. Az oldalai semmit sem mondanak a brit vásárlóknak az áfáról vagy a vámról; lásd [mit kellhet fizetned](guide:customs).
 
-**USA.** A YunExpress kínai oldala az eladóknak a CIRRO-E-COMMERCE utolsó mérföldes szolgáltatást kínálja anélkül, hogy megmondaná, mely csomagokat szállítja vele. 2020-ban elindított egy „US Standard Postal Service” vonalat is, de nem közli, hogy egy adott amerikai csomagot melyik helyi fuvarozó kézbesít. Egyes amerikai előzményekben a [GOFO](carrier:gofo) látható kézbesítőként: a leolvasásaikat a bennük megnevezett utolsó mérföldes fuvarozótól, a GOFO-tól továbbítják, és a GOFO saját követése ugyanazzal a YT számmal ismeri ezeket a csomagokat.
+**USA.** A YunExpress kínai oldala az eladóknak a CIRRO-E-COMMERCE utolsó mérföldes szolgáltatást kínálja anélkül, hogy megmondaná, mely csomagokat szállítja vele. 2020-ban a YunExpress elindított egy „US Standard Postal Service” vonalat is, de nem közli, hogy egy adott amerikai csomagot melyik helyi fuvarozó kézbesít. Egyes amerikai előzményekben a [GOFO](carrier:gofo) látható kézbesítőként: a leolvasásaikat a bennük megnevezett utolsó mérföldes fuvarozótól, a GOFO-tól továbbítják, és a GOFO saját követése ugyanazzal a YT számmal ismeri ezeket a csomagokat.
 
 A YunExpress semmit sem közöl a címzettekkel a kézbesítési kísérletekről, értesítőkről, őrzési időkről vagy az átütemezésről; ezekhez nézd meg a követésben megnevezett helyi fuvarozót.
 

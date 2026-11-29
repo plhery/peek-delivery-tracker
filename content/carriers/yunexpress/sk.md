@@ -40,7 +40,7 @@ Yuntrack je iba v angličtine. Každý balík zaraďuje pod kartu (`Processing`,
 | `Clearance processing completed - Import` | Colné konanie dokončené. |
 | `Delivered to local carrier` | Odovzdané dopravcovi, ktorý zásielku doručí, nie vám. |
 | `Item accepted` | Prevzaté z hlásení tohto dopravcu: prijal balík od YunExpressu. Ide o odovzdanie, nie o doručenie vám. |
-| `Arrived at GOFO Regional Destination Facility` | Dorazilo do GOFO, miestneho dopravcu uvedeného v skene. |
+| `Arrived at GOFO Regional Destination Facility` | Dorazilo do GOFO, dopravcu poslednej míle uvedeného v skene. |
 | `The driver is out for delivery` | Na ceste s kuriérom. |
 | `Your parcel is out for delivery.` | Prevzaté z J&T Express Australia pri balíku do Austrálie: na ceste s kuriérom. Môže končiť číslom zákazníckej linky J&T. |
 | `Item is out for delivery` | Prevzaté od dopravcu zo skenu `Item accepted`: na ceste s kuriérom. |
@@ -54,9 +54,9 @@ Po `Delivered to local carrier` nasledujú vlastné riadky miestneho dopravcu, t
 
 YunExpress letecky prepravuje balíky z Číny, zabezpečí ich preclenie a potom ich odovzdá miestnemu dopravcovi, čo je [bežná trasa balíkov z Číny](guide:tracking-from-china). Riadky po `Delivered to local carrier` niekedy uvádzajú meno dopravcu, ktorý má vašu zásielku.
 
-**Spojené kráľovstvo a Írsko.** YunExpress spustil špecializovanú linku do Spojeného kráľovstva v roku 2016, ale jeho stránky neuvádzajú žiadneho doručovacieho partnera v Spojenom kráľovstve ani v Írsku, ani pobočku či telefónnu linku pre tamojších príjemcov: ohľadom doručenia sa obráťte na dopravcu uvedeného vo vašom sledovaní. Jedna z jeho liniek doručuje po celom Spojenom kráľovstve vrátane vnútrozemských ostrovov, nie však na pobrežné ostrovy ako Jersey a Guernsey. Jeho stránky kupujúcim v Spojenom kráľovstve nehovoria nič o DPH ani cle; pozrite si, [čo môžete platiť](guide:customs).
+**Spojené kráľovstvo a Írsko.** YunExpress spustil špecializovanú linku do Spojeného kráľovstva v roku 2016, ale jeho stránky neuvádzajú žiadneho doručovacieho partnera v Spojenom kráľovstve ani v Írsku, ani pobočku či telefónnu linku pre tamojších príjemcov: ohľadom doručenia sa obráťte na dopravcu uvedeného vo vašom sledovaní. Jedna z jeho liniek doručuje po celom Spojenom kráľovstve vrátane ostrovov na jeho území, nie však na ostrovy mimo neho, ako sú Jersey a Guernsey. Jeho stránky kupujúcim v Spojenom kráľovstve nehovoria nič o DPH ani cle; pozrite si, [čo môžete platiť](guide:customs).
 
-**USA.** Čínska stránka YunExpressu ponúka predajcom službu poslednej míle CIRRO-E-COMMERCE bez uvedenia toho, ktoré balíky prepravuje. V roku 2020 spustila aj linku „US Standard Postal Service“, no neuvádza, ktorý miestny dopravca doručí konkrétny balík v USA. Niektoré americké histórie sledovania ukazujú ako doručovateľa [GOFO](carrier:gofo): ich skeny sú preberané od GOFO, dopravcu poslednej míle uvedeného v nich, a vlastné sledovanie GOFO pozná tieto balíky pod rovnakým číslom YT.
+**USA.** Čínska stránka YunExpressu ponúka predajcom službu poslednej míle CIRRO-E-COMMERCE bez uvedenia toho, ktoré balíky prepravuje. V roku 2020 YunExpress spustil aj linku „US Standard Postal Service“, no neuvádza, ktorý miestny dopravca doručí konkrétny balík v USA. Niektoré americké histórie sledovania ukazujú ako doručovateľa [GOFO](carrier:gofo): ich skeny sú preberané od GOFO, dopravcu poslednej míle uvedeného v nich, a vlastné sledovanie GOFO pozná tieto balíky pod rovnakým číslom YT.
 
 YunExpress príjemcom nič nehovorí o pokusoch o doručenie, oznámeniach, úložných lehotách ani o zmene termínu; pre tieto informácie si overte miestneho dopravcu uvedeného v sledovaní.
 
@@ -64,7 +64,7 @@ Nedatovaný článok YunExpressu v čínštine opisuje linky na výdajné miesta
 
 ## Sledovanie YunExpress sa neaktualizuje, mešká alebo sa balík stratil
 
-YunExpress príjemcom neposkytuje žiadny postup, reklamačný formulár ani lehotu pre zaseknutý, meškajúci, stratený alebo poškodený balík. Jeho zákazníkom je majiteľ účtu, ktorý podpisuje zmluvu, takže akúkoľvek reklamáciu drží predajca alebo obchod: obráťte sa na obchod alebo trhovisko s číslom objednávky a číslom YT. Pri dlhých prestávkach medzi skenmi si pozrite, [prečo sa sledovanie prestáva aktualizovať](guide:tracking-not-updating).
+YunExpress príjemcom neposkytuje žiadny postup, reklamačný formulár ani lehotu pre zaseknutý, meškajúci, stratený alebo poškodený balík. Jeho zákazníkom je majiteľ účtu, ktorý podpisuje zmluvu, takže akúkoľvek reklamáciu podáva predajca alebo obchod: obráťte sa na obchod alebo trhovisko s číslom objednávky a číslom YT. Pri dlhých prestávkach medzi skenmi si pozrite, [prečo sa sledovanie prestáva aktualizovať](guide:tracking-not-updating).
 
 Zaseknuté na `Customs inspection - Import`? Blog YunExpressu pre predajcov uvádza, že výber na kontrolu sám osebe neznamená dlhé zdržanie; rozhoduje úroveň kontroly. Kontrola dokladov zvyčajne pridá niekoľko pracovných dní až približne týždeň; skenovanie alebo fyzická kontrola často jeden až dva týždne, niekedy s poplatkami za uskladnenie alebo kontrolu; preskúmanie úradmi týždne až viac ako mesiac. Čo môžete dlhovať, nájdete v časti [balík zadržaný na colnici](guide:customs).
 

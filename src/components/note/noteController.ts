@@ -75,7 +75,8 @@ export function useNoteController({ text, files, store }: { text: string; files:
   const storeRef = useRef(store);
   const filesRef = useRef(files);
   const waiting = useRef<Undoable | null>(null);
-  const chosen = useRef(new Map<string, { file: File; prepared?: PreparedFile; sending?: AbortController }>());
+  // `offline`: the file waits for a connection, kept here as it fails so a connection coming back at once still sends it.
+  const chosen = useRef(new Map<string, { file: File; prepared?: PreparedFile; sending?: AbortController; offline?: boolean }>());
   const serial = useRef(0);
   useEffect(() => { storeRef.current = store; filesRef.current = files; }, [store, files]);
 
@@ -197,6 +198,7 @@ export function useNoteController({ text, files, store }: { text: string; files:
   const send = useCallback(async (key: string) => {
     const entry = chosen.current.get(key);
     if (!entry) return;
+    entry.offline = false;
     update(key, { problem: undefined, sent: 0 });
     try {
       entry.prepared ??= await prepareNoteFile(entry.file);
@@ -212,6 +214,7 @@ export function useNoteController({ text, files, store }: { text: string; files:
     } catch (error) {
       entry.sending = undefined;
       if (aborted(error) || !chosen.current.has(key)) { drop(key); return; }
+      entry.offline = problemOf(error) === 'offline';
       fail(key, error, entry.prepared?.name ?? entry.file.name, entry.prepared?.blob.size ?? entry.file.size);
     }
   }, [update, drop, fail]);
@@ -254,11 +257,11 @@ export function useNoteController({ text, files, store }: { text: string; files:
   // Back online, what waited for a connection goes.
   useEffect(() => {
     const online = () => {
-      for (const upload of uploads) if (upload.problem === 'offline') void send(upload.key);
+      for (const [key, entry] of chosen.current) if (entry.offline) void send(key);
     };
     window.addEventListener('online', online);
     return () => window.removeEventListener('online', online);
-  }, [uploads, send]);
+  }, [send]);
 
   // Chosen photos are let go with the page.
   const previews = useRef(uploads);

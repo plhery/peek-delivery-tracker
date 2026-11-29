@@ -344,6 +344,21 @@ describe("a note's files", () => {
     await waitFor(() => expect(calls.addFile).toHaveBeenCalledWith('Receipt.pdf', 100));
   });
 
+  it('sends a file that waited for a connection even when it comes back as the line shows', async () => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: false });
+    const calls = setup({ editing: true });
+    // Back online in the same task the line appeared in, before React runs that render's effects.
+    const back = new MutationObserver(() => {
+      if (!document.body.textContent?.includes('You’re offline.')) return;
+      back.disconnect();
+      Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
+      window.dispatchEvent(new Event('online'));
+    });
+    back.observe(document.body, { childList: true, subtree: true, characterData: true });
+    choose(chosen('Receipt.pdf', 'application/pdf'));
+    await waitFor(() => expect(calls.addFile).toHaveBeenCalledWith('Receipt.pdf', 100));
+  });
+
   it('holds five files: the sixth, and a chooser with no room, say so', async () => {
     const user = userEvent.setup();
     const calls = setup({ editing: true, files: [photo('1'), photo('2'), photo('3'), photo('4')] });

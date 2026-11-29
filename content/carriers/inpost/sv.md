@@ -50,25 +50,25 @@ På engelska kallar InPosts spårningstjänst (den som Peek läser) andra steg `
 | Var | Tid att hämta |
 | --- | --- |
 | Brittisk box eller butik | 3 dagar, med en påminnelse 24 timmar före slutet. Ingen förlängning. |
-| Polen | Kontrollera appen InPost Mobile eller InPosts polska sida. InPosts kontovillkor listar förlängning av Paczkomat-hämtning bland sina tjänster. |
+| Polen | Kontrollera appen InPost Mobile eller InPosts polska sida. InPosts kontovillkor listar förlängning av Paczkomat-hämtning bland tjänsterna. |
 | Italien | Vanligtvis cirka 3 dagar; datumet står i InPosts mejl. Förlängs sällan. |
 | Portugal | 5 kalenderdagar för inrikespaket, även om InPosts sidor också säger 8. |
 
 Sedan går det tillbaka till avsändaren; InPost Italien tar inget betalt av dig för det, och i Storbritannien kommer en eventuell återbetalning från butiken. Hinner du inte? InPost UK och Italien föreslår att du delar din kod med någon som kan.
 
-**Boxen full eller ur funktion.** InPost UK kan skicka paketet till en närliggande InPost Locker eller Shop och meddela dig var; InPost Portugal mejlar och sms:ar dig för att vänta tills punkten öppnar igen eller välja en annan, och kan välja en nära ditt hem om du inte svarar. InPosts spårningstjänst kan visa `Stored Parcel - Temporary Parcel Locker`: paketet väntar i en närliggande box med samma kod och flyttas vidare till den du valde om det inte hämtas där i tid (`The storage period has expired`).
+**Boxen full eller ur funktion.** InPost UK kan skicka paketet till en närliggande InPost Locker eller Shop och meddela dig var; InPost Portugal mejlar och sms:ar dig och ber dig vänta tills punkten öppnar igen eller välja en annan, och kan välja en nära ditt hem om du inte svarar. InPosts spårningstjänst kan visa `Stored Parcel - Temporary Parcel Locker`: paketet väntar i en närliggande box med samma kod och flyttas vidare till den du valde om det inte hämtas där i tid (`The storage period has expired`).
 
 **Hemleverans i Storbritannien** går måndag till lördag kl. 7–21, med ett 2-timmarsintervall i appen så snart chauffören gett sig av. För att skicka ett berättigat paket till en box i stället trycker du på "Manage my parcel" och sedan "Deliver to Locker" i InPost-appen. Missade du den? Kontrollera först i spårningen efter en granne eller din säkra plats; annars lämnar InPost det i en närliggande InPost Locker om det finns en, eller försöker igen nästa arbetsdag.
 
 **Ändra utlämningsställe utanför Storbritannien.** I Polen listar InPosts kontovillkor ändringar och omdirigeringar bland appens tjänster. InPost Portugal kan inte ändra platsen när paketet väl är i nätverket, även om spårningen eller appen InPost Iberia kan erbjuda det beroende på status. InPost Italiens FAQ pekar på en länk i deras mejl för att skicka en hemleverans till en box eller InPost Point, medan ett annat svar där säger att det inte går.
 
-## InPost-spårningen uppdateras inte, är försenad eller försvunnen
+## InPost-spårningen uppdateras inte, paketet är försenat eller försvunnet
 
 **Storbritannien.** Internationella paket kan ta upp till en vecka att nå InPost, och spårningen kan stå stilla tills dess. Ingen uppdatering på 72 timmar efter att InPost tog emot det? Kontakta Customer Care. Återbetalningar hanteras av återförsäljaren eller marknadsplatsen, enligt InPost. Se [varför spårningen slutar uppdateras](guide:tracking-not-updating).
 
 **Polen.** UKE, den polska tillsynsmyndigheten, anger dessa allmänna regler för varje postoperatör, och InPost finns i dess register över postoperatörer. Avsändaren kan reklamera (reklamacja), och det kan du också när paketet nått dig eller avsändaren överlåter kravet. Reklamera inom 12 månader från inlämning och inom 7 dagar för dold skada; anmäl synlig skada när du tar emot paketet. Operatören svarar inom 30 dagar, annars räknas reklamationen som godkänd.
 
-**Italien och Portugal.** InPost Italien tar emot ärenden om försvunna eller försenade paket per telefon och hänvisar dig till butiken vid skadat innehåll; villkoren anger AGCOM, Italiens kommunikationstillsynsmyndighet, för tvister. InPost Portugal tar emot en reklamation för försening när ett paket tar mer än 5 dagar från leveransaviseringen, och en förlustreklamation efter 30 dagar.
+**Italien och Portugal.** InPost Italien tar emot ärenden om försvunna eller försenade paket per telefon och hänvisar dig till butiken vid skadat innehåll; villkoren anger AGCOM, Italiens kommunikationstillsynsmyndighet, för tvister. InPost Portugal tar emot en reklamation för försening när ett paket tar mer än 5 dagar från meddelandet om att det skickats, och en förlustreklamation efter 30 dagar.
 
 ## InPosts kundservice och telefonnummer
 

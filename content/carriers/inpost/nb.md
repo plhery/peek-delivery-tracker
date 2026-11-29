@@ -43,14 +43,14 @@ InPost UKs blogg fra juli 2024 lister nettstedets overskrifter i rekkefølge; de
 
 På engelsk kaller InPosts sporingstjeneste (den Peek leser) andre trinn `Sent through Parcel Locker/Parcel Point` (innlevert av avsenderen i pakkeboks eller på hentested), `Collected by the Courier` (hentet av InPosts bud, ikke av deg), `Handed over for delivery` (ute til levering, til døren din eller en boks), `Failed delivery attempt` (budet fikk ikke levert den) og `Acceptance refusal` (nektet mottak).
 
-## Henting i InPost-pakkeboks: koder, tidsfrister og tapte leveringer
+## Henting i InPost-pakkeboks: koder, tidsfrister og mislykkede leveringer
 
 **Koden din.** InPost UK sender deg en 9-sifret hentekode på e-post, sender den på SMS til telefonnummeret du oppga til butikken, og viser den i InPost-appen. Ved boksen skanner du QR-koden eller taster telefonnummeret ditt uten første 0 og deretter koden. I Italia og Portugal inneholder varselet en hentekode eller PIN og en QR-kode. Ingen kode? InPost UK-appen viser den under Tracking → Receiving, og Remote Opening åpner boksen uten kode; i Italia virker appens «Apri a distanza» innen omtrent 70 meter fra boksen.
 
 | Hvor | Tid til å hente den |
 | --- | --- |
 | Britisk boks eller butikk | 3 dager, med en påminnelse 24 timer før slutt. Ingen forlengelse. |
-| Polen | Sjekk appen InPost Mobile eller InPosts polske nettsted. Kontovilkårene til InPost lister forlengelse av Paczkomat-henting blant tjenestene sine. |
+| Polen | Sjekk appen InPost Mobile eller InPosts polske nettsted. Kontovilkårene til InPost lister forlengelse av Paczkomat-henting blant tjenestene. |
 | Italia | Vanligvis rundt 3 dager; datoen står i InPosts e-post. Forlenges sjelden. |
 | Portugal | 5 kalenderdager for innenlandspakker, selv om InPosts sider også oppgir 8. |
 
@@ -60,15 +60,15 @@ Deretter går den tilbake til avsenderen; InPost Italia krever ingenting av deg 
 
 **Hjemlevering i Storbritannia** går mandag til lørdag kl. 07–21, med et 2-timers vindu i appen når sjåføren kjører ut. For i stedet å sende en kvalifisert pakke til en boks trykker du på «Manage my parcel» og deretter «Deliver to Locker» i InPost-appen. Gikk du glipp av den? Sjekk sporingen først for en nabo eller ditt trygge sted; ellers legger InPost den i en nærliggende InPost Locker hvis det finnes en, eller prøver igjen neste virkedag.
 
-**Endre hentested utenfor Storbritannia.** I Polen lister InPosts kontovilkår endringer og omdirigeringer blant tjenestene i appen. InPost Portugal kan ikke endre stedet når pakken først er i nettverket, selv om sporingen eller appen InPost Iberia kan tilby det avhengig av status. InPost Italias FAQ peker på en lenke i e-postene sine for å sende en hjemlevering til en boks eller et InPost Point, mens et annet svar der sier at dette ikke lar seg gjøre.
+**Endre hentested utenfor Storbritannia.** I Polen lister InPosts kontovilkår endringer og omdirigeringer blant tjenestene i appen. InPost Portugal kan ikke endre stedet når pakken først er i nettverket, selv om sporingen eller appen InPost Iberia kan tilby det avhengig av status. InPost Italias FAQ peker på en lenke i selskapets e-poster for å sende en hjemlevering til en boks eller et InPost Point, mens et annet svar der sier at dette ikke lar seg gjøre.
 
-## InPost-sporing oppdateres ikke, er forsinket eller tapt
+## InPost-sporing oppdateres ikke, pakken er forsinket eller tapt
 
 **Storbritannia.** Internasjonale pakker kan bruke opptil en uke på å nå InPost, og sporingen beveger seg kanskje ikke før da. Ingen oppdatering på 72 timer etter at InPost mottok den? Kontakt Customer Care. Refusjoner håndteres av forhandleren eller markedsplassen, sier InPost. Se [hvorfor sporingen slutter å oppdatere seg](guide:tracking-not-updating).
 
 **Polen.** UKE, det polske tilsynet, gir disse generelle reglene for enhver postoperatør, og InPost står i registeret over postoperatører. Avsenderen kan klage (reklamacja), og det kan du også så snart pakken når deg eller avsenderen overfører kravet. Klag innen 12 måneder fra innlevering og innen 7 dager ved skjult skade; meld synlig skade når du tar imot pakken. Operatøren svarer innen 30 dager, ellers regnes klagen som godtatt.
 
-**Italia og Portugal.** InPost Italia tar imot tapte eller forsinkede pakker på telefon og henviser deg til butikken ved skadet innhold; vilkårene nevner AGCOM, Italias kommunikasjonstilsyn, for tvister. InPost Portugal godtar et forsinkelseskrav når en pakke tar mer enn 5 dager fra forsendelsesvarselet, og et tapskrav etter 30 dager.
+**Italia og Portugal.** InPost Italia tar imot henvendelser om tapte eller forsinkede pakker på telefon og henviser deg til butikken ved skadet innhold; vilkårene nevner AGCOM, Italias kommunikasjonstilsyn, for tvister. InPost Portugal godtar et forsinkelseskrav når en pakke tar mer enn 5 dager fra forsendelsesvarselet, og et tapskrav etter 30 dager.
 
 ## InPost kundeservice og telefonnummer
 

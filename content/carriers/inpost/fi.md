@@ -41,7 +41,7 @@ InPost UK:n heinäkuun 2024 blogi luettelee sivustonsa otsikot järjestyksessä;
 
 `Delivery day, yay!` tarkoittaa, että paketti jo odottaa ja 3 päivääsi ovat alkaneet, ei sitä että kuljettaja olisi tulossa.
 
-Englanniksi InPostin seurantapalvelu (se, jota Peek lukee) kutsuu muita vaiheita nimillä `Sent through Parcel Locker/Parcel Point` (lähettäjän automaatista tai noutopisteestä lähettämä), `Collected by the Courier` (InPostin kuriirin noutama, ei sinun), `Handed over for delivery` (jakelussa, ovellesi tai automaattiin), `Failed delivery attempt` (kuriiri ei pystynyt toimittamaan) ja `Acceptance refusal` (vastaanotosta kieltäydytty).
+Englanniksi InPostin seurantapalvelu (se, jota Peek lukee) kutsuu muita vaiheita nimillä `Sent through Parcel Locker/Parcel Point` (lähettäjän automaatista tai noutopisteestä lähettämä), `Collected by the Courier` (InPostin kuriirin noutama, ei sinun noutamasi), `Handed over for delivery` (jakelussa, ovellesi tai automaattiin), `Failed delivery attempt` (kuriiri ei pystynyt toimittamaan) ja `Acceptance refusal` (vastaanotosta kieltäydytty).
 
 ## Nouto InPost-automaatista: koodit, aikarajat ja epäonnistuneet toimitukset
 
@@ -50,7 +50,7 @@ Englanniksi InPostin seurantapalvelu (se, jota Peek lukee) kutsuu muita vaiheita
 | Missä | Noutoaika |
 | --- | --- |
 | Iso-Britannian automaatti tai kauppa | 3 päivää, muistutus 24 tuntia ennen päättymistä. Ei pidennystä. |
-| Puola | Tarkista InPost Mobile -sovelluksesta tai InPostin puolalaiselta sivustolta. InPostin tiliehdot luettelevat Paczkomat-noudon pidennyksen palvelujensa joukossa. |
+| Puola | Tarkista InPost Mobile -sovelluksesta tai InPostin puolalaiselta sivustolta. InPostin tiliehdot luettelevat Paczkomat-noudon pidennyksen palvelujen joukossa. |
 | Italia | Yleensä noin 3 päivää; päivämäärä on InPostin sähköpostissa. Harvoin pidennetty. |
 | Portugali | 5 kalenteripäivää kotimaan paketeille, vaikka InPostin sivuilla mainitaan myös 8. |
 
@@ -72,7 +72,7 @@ Sen jälkeen se palaa lähettäjälle; InPost Italia ei veloita sinulta siitä m
 
 ## InPostin asiakaspalvelu ja puhelinnumero
 
-Tiedot 9. marraskuuta 2026 mukaisesti:
+Tilanne 9. marraskuuta 2026:
 
 - **Iso-Britannia:** 0330 335 0950 verkkosi paikallispuhelun hinnalla, maanantaista perjantaihin klo 7–22, viikonloppuisin klo 8–20, tai "Leave a message" [InPostin tukisivulla](https://inpost.co.uk/yodel-help).
 - **Puola:** yhteydenottolomake, tekoälychat InPost Mobile -sovelluksessa, +48 722 444 000 tai +48 746 600 000, tai kirje osoitteeseen InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
@@ -81,7 +81,7 @@ Tiedot 9. marraskuuta 2026 mukaisesti:
 
 ## InPost-paketin seuranta Peekillä
 
-[Peek](/) tunnistaa `8YDR`-numerot heti. 24-numeroisille, `JJD`-, `JD`- ja Yodel-tarranumeroille se kysyy InPostilta, tunteeko se ne (24 numerolle myös Austrian Postilta ja Ciblexiltä, ja bpostilta ensin, kun ne alkavat numeroilla 3232 tai 3299). Muita muotoja, 8 numeroa mukaan lukien, ei lueta InPostiksi vaikka valitsisit InPostin käsin; silloin kysytään vain yleisiltä seurantapalveluilta. Linkkejä sivulta inpost.pl voi liittää, ja inpost.co.uk-linkin vain silloin kun se sisältää `8YDR`-numeron; linkkejä sivuilta inpost.it ja inpost.pt ei lueta, ja pelkkä numero riittää.
+[Peek](/) tunnistaa `8YDR`-numerot heti. 24-numeroisille, `JJD`-, `JD`- ja Yodel-tarranumeroille se kysyy InPostilta, tunteeko se ne (24 numerolle myös Austrian Postilta ja Ciblexiltä, ja bpostilta ensin, kun ne alkavat numeroilla 3232 tai 3299). Muita muotoja, 8 numeroa mukaan lukien, ei lueta InPostiksi vaikka valitsisit InPostin käsin; silloin kysytään vain yleisiltä seurantapalveluilta. Linkkejä inpost.pl:n seurantasivulta voi liittää, ja inpost.co.uk-linkin vain silloin kun se sisältää `8YDR`-numeron; linkkejä sivuilta inpost.it ja inpost.pt ei lueta, ja pelkkä numero riittää.
 
 Espanjassa Peek seuraa InPostia merkinnän [Mondial Relay](carrier:mondial-relay) alla (hae "InPost Spain") ja lukee `FV`-numerot (FV ja 8 numeroa) sivulta inpost.es. 8-, 10- tai 12-numeroiselle espanjalaiselle numerolle paina "Change" ja valitse Mondial Relay; Peek hakee silloin Mondial Relayn ranskalaiselta sivulta, jonka ei ole vahvistettu löytävän InPost Spainin paketteja.
 
@@ -101,7 +101,7 @@ Iso-Britanniassa InPost-numerot alkavat yleensä kirjaimilla `JD` tai `JJD` (jot
 
 ### Missä on InPost-automaatin noutokoodini tai 6-numeroinen PIN?
 
-InPost UK lähettää 9-numeroisen noutokoodin sähköpostilla ja tekstiviestillä (myös InPost-sovelluksen kohdassa Tracking → Receiving, joka tukee myös Remote Opening -toimintoa). InPost Portugal lähettää 6-numeroisen PIN-koodin ja QR-koodin sähköpostilla tai tekstiviestillä; Italiassa tarkista InPostin noutosähköposti (sovelluksen "Apri a distanza" avaa lokeron noin 70 metrin säteellä), ja Puolassa tarkista InPost Mobile -sovellus.
+InPost UK lähettää 9-numeroisen noutokoodin sähköpostilla ja tekstiviestillä (myös InPost-sovelluksen kohdassa Tracking → Receiving; sovellus tukee myös Remote Opening -toimintoa). InPost Portugal lähettää 6-numeroisen PIN-koodin ja QR-koodin sähköpostilla tai tekstiviestillä; Italiassa tarkista InPostin noutosähköposti (sovelluksen "Apri a distanza" avaa lokeron noin 70 metrin säteellä), ja Puolassa tarkista InPost Mobile -sovellus.
 
 ### Kuinka kauan InPost toimittaa ja säilyttää paketteja automaatissa?
 

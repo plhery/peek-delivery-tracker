@@ -43,32 +43,32 @@ InPost UK's blog fra juli 2024 oplister hjemmesidens overskrifter i rækkefølge
 
 På engelsk kalder InPosts sporingstjeneste (den, Peek læser) andre trin `Sent through Parcel Locker/Parcel Point` (indleveret af afsenderen i en pakkeboks eller et udleveringssted), `Collected by the Courier` (afhentet af InPosts kurér, ikke af dig), `Handed over for delivery` (ude til levering, til din dør eller en boks), `Failed delivery attempt` (kureren kunne ikke levere den) og `Acceptance refusal` (afvist).
 
-## Afhentning i InPost-pakkeboks: koder, tidsfrister og missede leveringer
+## Afhentning i InPost-pakkeboks: koder, tidsfrister og mislykkede leveringer
 
 **Din kode.** InPost UK mailer dig en 9-cifret afhentningskode, sender den pr. sms til det telefonnummer, du gav butikken, og viser den i InPost-appen. Ved boksen scanner du QR-koden eller taster dit telefonnummer uden det første 0, og derefter koden. I Italien og Portugal indeholder beskeden en afhentningskode eller PIN og en QR-kode. Ingen kode? InPost UK's app viser den under Tracking → Receiving, og dens Remote Opening åbner boksen uden kode; i Italien virker appens "Apri a distanza" inden for omkring 70 meter fra boksen.
 
 | Hvor | Tid til at hente den |
 | --- | --- |
 | Britisk boks eller butik | 3 dage med en påmindelse 24 timer før udløb. Ingen forlængelse. |
-| Polen | Tjek appen InPost Mobile eller InPosts polske site. InPosts kontovilkår oplister forlængelse af en Paczkomat-afhentning blandt sine tjenester. |
+| Polen | Tjek appen InPost Mobile eller InPosts polske site. InPosts kontovilkår oplister forlængelse af en Paczkomat-afhentning blandt tjenesterne. |
 | Italien | Som regel omkring 3 dage; datoen står i InPosts e-mail. Forlænges sjældent. |
 | Portugal | 5 kalenderdage for indenrigspakker, selvom InPosts sider også siger 8. |
 
 Derefter går den tilbage til afsenderen; InPost Italien opkræver intet af dig for det, og i Storbritannien kommer en eventuel refusion fra butikken. Kan du ikke nå det? InPost UK og Italien foreslår at dele din kode med en, der kan.
 
-**Boks fuld eller ude af drift.** InPost UK kan sende pakken til en nærliggende InPost Locker eller Shop og fortælle dig hvor; InPost Portugal mailer og sms'er dig for at vente på, at stedet åbner igen, eller vælge et andet, og kan vælge et tæt på dit hjem, hvis du ikke svarer. InPosts sporingstjeneste kan vise `Stored Parcel - Temporary Parcel Locker`: pakken venter i en nærliggende boks med samme kode og flyttes videre til den, du valgte, hvis den ikke hentes der til tiden (`The storage period has expired`).
+**Boks fuld eller ude af drift.** InPost UK kan sende pakken til en nærliggende InPost Locker eller Shop og fortælle dig hvor; InPost Portugal mailer og sms'er dig og beder dig vente på, at stedet åbner igen, eller vælge et andet, og kan vælge et tæt på dit hjem, hvis du ikke svarer. InPosts sporingstjeneste kan vise `Stored Parcel - Temporary Parcel Locker`: pakken venter i en nærliggende boks med samme kode og flyttes videre til den, du valgte, hvis den ikke hentes der til tiden (`The storage period has expired`).
 
 **Hjemmelevering i Storbritannien** kører mandag til lørdag kl. 7–21 med et 2-timers vindue i appen, når chaufføren kører ud. For i stedet at sende en berettiget pakke til en boks trykker du på "Manage my parcel" og derefter "Deliver to Locker" i InPost-appen. Gik du glip af den? Tjek først sporingen for en nabo eller dit sikre sted; ellers lægger InPost den i en nærliggende InPost Locker, hvis der er en, eller forsøger igen næste arbejdsdag.
 
 **Ændring af stedet uden for Storbritannien.** I Polen oplister InPosts kontovilkår ændringer og omdirigeringer blandt appens tjenester. InPost Portugal kan ikke ændre stedet, når pakken først er i netværket, selvom sporingen eller appen InPost Iberia kan tilbyde det afhængigt af status. InPost Italiens FAQ henviser til et link i dets e-mails til at sende en hjemmelevering til en boks eller et InPost Point, mens et andet svar der siger, at dette ikke kan lade sig gøre.
 
-## InPost-sporing opdaterer ikke, er forsinket eller bortkommet
+## InPost-sporing opdaterer ikke, pakken er forsinket eller bortkommet
 
 **Storbritannien.** Internationale pakker kan tage op til en uge at nå InPost, og sporingen flytter sig måske ikke før da. Ingen opdatering i 72 timer efter InPost har modtaget den? Kontakt Customer Care. Refusioner håndteres af forhandleren eller markedspladsen, siger InPost. Se [hvorfor sporingen holder op med at opdatere](guide:tracking-not-updating).
 
 **Polen.** UKE, den polske tilsynsmyndighed, giver disse generelle regler for enhver postoperatør, og InPost står i dens register over postoperatører. Afsenderen kan klage (reklamacja), og det kan du også, så snart pakken når dig, eller afsenderen overdrager kravet. Klag inden for 12 måneder fra indlevering og inden for 7 dage ved skjult skade; påtal synlig skade, når du modtager pakken. Operatøren svarer inden for 30 dage, ellers regnes klagen for accepteret.
 
-**Italien og Portugal.** InPost Italien tager imod bortkomne eller forsinkede pakker pr. telefon og sender dig til butikken ved beskadiget indhold; vilkårene nævner AGCOM, Italiens kommunikationstilsyn, til tvister. InPost Portugal accepterer et forsinkelseskrav, når en pakke tager mere end 5 dage fra afsendelsesbeskeden, og et tabskrav efter 30 dage.
+**Italien og Portugal.** InPost Italien tager imod henvendelser om bortkomne eller forsinkede pakker pr. telefon og sender dig til butikken ved beskadiget indhold; vilkårene nævner AGCOM, Italiens kommunikationstilsyn, til tvister. InPost Portugal accepterer et forsinkelseskrav, når en pakke tager mere end 5 dage fra afsendelsesbeskeden, og et tabskrav efter 30 dage.
 
 ## InPost kundeservice og telefonnummer
 

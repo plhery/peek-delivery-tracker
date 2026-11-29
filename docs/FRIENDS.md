@@ -12,9 +12,9 @@ Three switches control:
 - **Passport stats**, on for a new profile: delivered count, average journey (rounded up
   to whole days) and earned Passport stamps.
 - **Countries**, under Passport stats and only with it: each country the owner's parcels
-  went through, with how many, without days or order. On for a new profile; a profile made
-  before the switch keeps it off until its owner turns it on. An app that doesn't know the
-  switch leaves it as it is.
+  went through, with how many, without days or order. The apps turn it on for a new profile;
+  a profile made before the switch, or by an app that doesn't know it, starts with it off until
+  its owner turns it on. Such an app leaves it as it is when it saves the profile again.
 - **"A parcel arrived this week"**, off for a new profile: a coarse signal with no parcel
   or exact time.
 

@@ -20186,6 +20186,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "ru": [
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-otslezhivanie",
+      "title": "Отслеживание BRT: номера, статусы и недоставка посылок",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-otslezhivanie",
@@ -20264,6 +20272,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание CTT Express: статусы, пункты Collectt, связь",
       "name": "CTT Express",
       "color": "#df0024"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-otslezhivanie",
+      "title": "Отслеживание Vinted Go: статусы, постаматы и контакты",
+      "name": "Vinted Go",
+      "color": "#004654"
     },
     {
       "id": "amazon-logistics",
@@ -20442,6 +20458,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-otslezhivanie",
+      "title": "Отслеживание DHLink: номера, статусы и кто доставляет",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "straightship",
       "catalog": "straightship",
       "slug": "straightship-otslezhivanie",
@@ -20464,6 +20488,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание SPX Express Brazil: заказы Shopee и статусы",
       "name": "SPX Express Brazil",
       "color": "#ee4d2d"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-otslezhivanie",
+      "title": "Отслеживание Pengyou: номера PY, статусы и куда писать",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "mtscn",
@@ -20514,6 +20546,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fe9b00"
     },
     {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-otslezhivanie",
+      "title": "Отслеживание WanbExpress: номера WNB…YQ и кто доставляет",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
       "id": "gzyl",
       "catalog": "gzyl",
       "slug": "gzyl-otslezhivanie",
@@ -20536,6 +20576,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание HYWL: номера TRK и отметки Huiyi Logistics",
       "name": "Huiyi Logistics",
       "color": "#0b8f91"
+    },
+    {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-otslezhivanie",
+      "title": "Отслеживание YWE (YanwenExpress): номера, статусы, помощь",
+      "name": "YWE",
+      "color": "#055aa1"
     },
     {
       "id": "zto",
@@ -20568,6 +20616,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Отслеживание ePost Global: номера EPG, статусы и доставка",
       "name": "ePost Global",
       "color": "#27967a"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-otslezhivanie",
+      "title": "Отслеживание India Post: номера Speed Post и статусы",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "aras-kargo",

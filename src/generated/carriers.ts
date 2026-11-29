@@ -23086,6 +23086,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ef3026"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-pakket-volgen",
+      "title": "InPost pakket volgen: nummers, statussen en pakketkluis",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-pakket-volgen",
@@ -23520,6 +23528,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-spara-paket",
+      "title": "Spåra InPost: nummer, statusar och paketbox",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-spara-paket",
@@ -23770,6 +23786,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-spor-pakke",
+      "title": "Spor InPost: numre, statusser og afhentning i pakkeboks",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sporing",
@@ -23988,6 +24012,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-sporing",
+      "title": "Spor InPost: numre, statuser og henting i pakkeboks",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "seur",
       "catalog": "seur",
       "slug": "seur-sporing",
@@ -24180,6 +24212,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress paketin seuranta: YT-numerot, tilat ja toimitus",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-paketin-seuranta",
+      "title": "InPost seuranta: numerot, tilat ja automaattinouto",
+      "name": "InPost",
+      "color": "#ffcc05"
     },
     {
       "id": "seur",
@@ -26652,6 +26692,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GLS відстеження посилки в Німеччині: статуси, ParcelShop",
       "name": "GLS Germany",
       "color": "#ffdd00"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-vidstezhennia",
+      "title": "Відстеження InPost: номери, статуси й поштомати",
+      "name": "InPost",
+      "color": "#ffcc05"
     },
     {
       "id": "chronopost",

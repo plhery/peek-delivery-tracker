@@ -10,14 +10,14 @@ Pengyou (捧友, 深圳市捧友供应链有限公司, nel logo inglese Shenzhen
 
 ## Numero di tracciamento Pengyou: com'è fatto
 
-Pengyou non pubblica alcun formato ufficiale e nessuna pagina pubblica mostra per intero un codice Pengyou. La struttura che [Peek](/) associa a Pengyou è composta da tre lettere, nove cifre e `PY` finale (14 caratteri). Con cifre inventate:
+Pengyou non pubblica alcun formato ufficiale e nessuna pagina pubblica mostra per intero un codice Pengyou. La struttura principale che [Peek](/) associa a Pengyou è composta da tre lettere, nove cifre e `PY` finale (14 caratteri). Con cifre inventate:
 
 | Numero | Cos'è |
 | --- | --- |
 | `ZXA246813576PY` | `ZXA`, nove cifre e `PY`: una serie a cui risponde il tracker di Pengyou e che Peek riconosce subito. |
 | `ZZZ999999980PY` | Tre lettere diverse da `ZXA`, nove cifre e `PY`: lo schema associato a Pengyou (corrispondenza debole finché il tracker non risponde). |
-| `AMS482917367YQ` | `AMS`, nove cifre (con cifra di controllo) e `YQ`: un altro schema che Peek verifica presso Pengyou. |
 | `ZZZ24681357PY` | Solo otto cifre: non rispetta quello schema. Controlla se manca una cifra. |
+| `AMS482917367YQ` | `AMS`, nove cifre (con cifra di controllo) e `YQ`: un altro schema che Peek verifica presso Pengyou. |
 | `RR246813576PY` | Due lettere, nove cifre e `PY`: un numero postale internazionale, non di Pengyou. |
 
 Minuscole e spazi non fanno differenza quando incolli il codice in Peek.

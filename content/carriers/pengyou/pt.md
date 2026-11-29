@@ -10,14 +10,14 @@ A Pengyou (捧友, 深圳市捧友供应链有限公司), que escreve o nome ing
 
 ## Número de seguimento Pengyou: como é
 
-A Pengyou não publica nenhum formato de numeração e nenhuma página pública mostra um número completo da Pengyou. A estrutura que o [Peek](/) associa à Pengyou tem três letras, nove algarismos e termina em `PY` (14 caracteres). Com algarismos inventados:
+A Pengyou não publica nenhum formato de numeração e nenhuma página pública mostra um número completo da Pengyou. A estrutura principal que o [Peek](/) associa à Pengyou tem três letras, nove algarismos e termina em `PY` (14 caracteres). Com algarismos inventados:
 
 | Número | O que é |
 | --- | --- |
 | `ZXA246813576PY` | `ZXA`, nove algarismos e `PY`: uma série a que o rastreador da Pengyou responde e que o Peek identifica de imediato. |
 | `ZZZ999999980PY` | Outras três letras, nove algarismos e `PY`: a estrutura associada à Pengyou (correspondência fraca enquanto o rastreador não responder). |
-| `AMS482917367YQ` | `AMS`, nove algarismos (com dígito de controlo) e `YQ`: outro formato que o Peek consulta na Pengyou. |
 | `ZZZ24681357PY` | Apenas oito algarismos: não corresponde a essa estrutura. Verifica se falta um dígito. |
+| `AMS482917367YQ` | `AMS`, nove algarismos (com dígito de controlo) e `YQ`: outro formato que o Peek consulta na Pengyou. |
 | `RR246813576PY` | Duas letras, nove algarismos e `PY`: um número postal internacional, não da Pengyou. |
 
 Minúsculas e espaços não importam quando colas o número no Peek.

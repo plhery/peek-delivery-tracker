@@ -10,13 +10,13 @@ Pengyou (捧友, 深圳市捧友供应链有限公司), which writes its English
 
 ## Pengyou tracking number: what it looks like
 
-Pengyou publishes no number format, and no public page shows a whole Pengyou number. The layout Peek links to Pengyou is three letters, nine digits and PY. With invented digits:
+Pengyou publishes no number format, and no public page shows a whole Pengyou number. The main layout Peek links to Pengyou is three letters, nine digits and PY. With invented digits:
 
 | Number | What it is |
 | --- | --- |
-| `ZZZ999999980PY` | Three letters, nine digits and PY: the layout Peek links to Pengyou. |
-| `AMS482917367YQ` | AMS, nine digits (with check digit) and YQ: another layout Peek checks at Pengyou. |
+| `ZZZ999999980PY` | Three letters, nine digits and PY: the main layout Peek links to Pengyou. |
 | `ZZZ00000001PY` | Only eight digits: not that layout. Check for a missing digit. |
+| `AMS482917367YQ` | AMS, nine digits (with check digit) and YQ: another layout Peek checks at Pengyou. |
 | `RR482910576PY` | Two letters, nine digits and PY: an international postal number, not Pengyou's. |
 
 Lower case and spaces don't matter when you paste the number into Peek.

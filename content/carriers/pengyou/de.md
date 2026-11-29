@@ -10,14 +10,14 @@ Pengyou (捧友, 深圳市捧友供应链有限公司, im englischen Logo *Shenz
 
 ## Pengyou-Sendungsnummer: wie sie aufgebaut ist
 
-Pengyou veröffentlicht kein Nummernformat, und auf keiner öffentlichen Seite ist eine vollständige Pengyou-Nummer zu sehen. Das Muster, das [Peek](/) mit Pengyou verknüpft, besteht aus drei Buchstaben, neun Ziffern und der Endung `PY` (14 Zeichen). Mit erfundenen Ziffern:
+Pengyou veröffentlicht kein Nummernformat, und auf keiner öffentlichen Seite ist eine vollständige Pengyou-Nummer zu sehen. Das Hauptmuster, das [Peek](/) mit Pengyou verknüpft, besteht aus drei Buchstaben, neun Ziffern und der Endung `PY` (14 Zeichen). Mit erfundenen Ziffern:
 
 | Nummer | Was das ist |
 | --- | --- |
 | `ZXA246813576PY` | `ZXA`, neun Ziffern und `PY`: eine Nummernserie, auf die Pengyous eigener Tracker antwortet und die Peek sofort erkennt. |
 | `ZZZ999999980PY` | Drei andere Buchstaben, neun Ziffern und `PY`: das Pengyou zugeordnete Muster (nur eine schwache Übereinstimmung, bis der Tracker antwortet). |
-| `AMS482917367YQ` | `AMS`, neun Ziffern (mit Prüfziffer) und `YQ`: ein weiteres Muster, das Peek bei Pengyou abfragt. |
 | `ZZZ24681357PY` | Nur acht Ziffern: passt nicht zu diesem Aufbau. Prüfe, ob eine Ziffer fehlt. |
+| `AMS482917367YQ` | `AMS`, neun Ziffern (mit Prüfziffer) und `YQ`: ein weiteres Muster, das Peek bei Pengyou abfragt. |
 | `RR246813576PY` | Zwei Buchstaben, neun Ziffern und `PY`: eine internationale Postsendungsnummer, nicht von Pengyou. |
 
 Kleinschreibung und Leerzeichen spielen keine Rolle, wenn du die Nummer in Peek einfügst.

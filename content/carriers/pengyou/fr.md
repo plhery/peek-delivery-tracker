@@ -10,14 +10,14 @@ Pengyou (捧友, 深圳市捧友供应链有限公司), qui écrit son nom angla
 
 ## Numéro de suivi Pengyou : à quoi il ressemble
 
-Pengyou ne publie aucun format de numéro et aucune page publique ne montre un numéro Pengyou complet. La structure que [Peek](/) rattache à Pengyou comprend trois lettres, neuf chiffres et `PY` (14 caractères). Avec des chiffres inventés :
+Pengyou ne publie aucun format de numéro et aucune page publique ne montre un numéro Pengyou complet. La structure principale que [Peek](/) rattache à Pengyou comprend trois lettres, neuf chiffres et `PY` (14 caractères). Avec des chiffres inventés :
 
 | Numéro | Ce que c'est |
 | --- | --- |
 | `ZXA246813576PY` | `ZXA`, neuf chiffres et `PY` : une série à laquelle le suivi de Pengyou répond et que Peek identifie immédiatement. |
 | `ZZZ999999980PY` | Trois autres lettres, neuf chiffres et `PY` : le format rattaché à Pengyou (correspondance faible tant que le suivi n'a pas répondu). |
-| `AMS482917367YQ` | `AMS`, neuf chiffres (avec clé de contrôle) et `YQ` : un autre format que Peek vérifie chez Pengyou. |
 | `ZZZ24681357PY` | Huit chiffres seulement : ce n'est pas ce format. Vérifie s'il manque un chiffre. |
+| `AMS482917367YQ` | `AMS`, neuf chiffres (avec clé de contrôle) et `YQ` : un autre format que Peek vérifie chez Pengyou. |
 | `RR246813576PY` | Deux lettres, neuf chiffres et `PY` : un numéro postal international, pas un numéro Pengyou. |
 
 Les minuscules et les espaces n'ont aucune importance lorsque tu colles le numéro dans Peek.

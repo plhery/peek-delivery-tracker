@@ -10,14 +10,14 @@ Pengyou (捧友, 深圳市捧友供应链有限公司), que en el logotipo de su
 
 ## Número de seguimiento de Pengyou: cómo es
 
-Pengyou no publica ninguna guía sobre el formato de sus códigos, ni muestra ningún número completo de ejemplo en sus páginas públicas. La estructura que [Peek](/) vincula a Pengyou consta de tres letras, nueve cifras y la terminación `PY` (14 caracteres en total). Con cifras inventadas:
+Pengyou no publica ninguna guía sobre el formato de sus códigos, ni muestra ningún número completo de ejemplo en sus páginas públicas. La estructura principal que [Peek](/) vincula a Pengyou consta de tres letras, nueve cifras y la terminación `PY` (14 caracteres en total). Con cifras inventadas:
 
 | Número | Qué es |
 | --- | --- |
 | `ZXA482910576PY` | `ZXA`, nueve cifras y `PY`: una serie que responde en el propio rastreador de Pengyou y que Peek identifica al instante. |
 | `QXB482910573PY` | Tres letras distintas de `ZXA`, nueve cifras y `PY`: el formato general asociado a Pengyou (coincidencia débil hasta comprobar el rastreador). |
-| `AMS482917367YQ` | `AMS`, nueve cifras (con dígito de control) y `YQ`: otro formato que Peek consulta en Pengyou. |
 | `QXB48291057PY` | Solo ocho cifras: no encaja con ese formato. Revisa si falta algún dígito. |
+| `AMS482917367YQ` | `AMS`, nueve cifras (con dígito de control) y `YQ`: otro formato que Peek consulta en Pengyou. |
 | `RR482910576PY` | Dos letras, nueve cifras y `PY`: un número postal internacional estándar, no de Pengyou. |
 
 Las minúsculas y los espacios intermedios no importan cuando pegas el código en Peek.

@@ -10,14 +10,14 @@ Pengyou (捧友, 深圳市捧友供应链有限公司), które w logo swojej str
 
 ## Numer śledzenia Pengyou: jak wygląda
 
-Pengyou nie publikuje oficjalnego formatu numeracji, a na żadnej publicznej stronie nie widnieje pełny przykładowy numer Pengyou. Układ, który [Peek](/) przypisuje do Pengyou, składa się z trzech liter, dziewięciu cyfr oraz końcówki `PY` (14 znaków). Z wymyślonymi cyframi:
+Pengyou nie publikuje oficjalnego formatu numeracji, a na żadnej publicznej stronie nie widnieje pełny przykładowy numer Pengyou. Główny układ, który [Peek](/) przypisuje do Pengyou, składa się z trzech liter, dziewięciu cyfr oraz końcówki `PY` (14 znaków). Z wymyślonymi cyframi:
 
 | Numer | Co oznacza |
 | --- | --- |
 | `ZXA246813576PY` | `ZXA`, dziewięć cyfr i `PY`: seria, na którą odpowiada wyszukiwarka Pengyou i którą Peek rozpoznaje od razu. |
 | `ZZZ999999980PY` | Trzy inne litery, dziewięć cyfr i `PY`: ogólny układ powiązany z Pengyou (słabe dopasowanie do czasu odpowiedzi wyszukiwarki). |
-| `AMS482917367YQ` | `AMS`, dziewięć cyfr (z cyfrą kontrolną) i `YQ`: kolejny układ sprawdzany przez Peek w Pengyou. |
 | `ZZZ24681357PY` | Tylko osiem cyfr: nie pasuje do tego układu. Sprawdź, czy nie brakuje jednej cyfry. |
+| `AMS482917367YQ` | `AMS`, dziewięć cyfr (z cyfrą kontrolną) i `YQ`: kolejny układ sprawdzany przez Peek w Pengyou. |
 | `RR246813576PY` | Dwie litery, dziewięć cyfr i `PY`: międzynarodowy numer pocztowy, a nie numer Pengyou. |
 
 Małe litery i spacje nie mają znaczenia, gdy wklejasz numer do Peek.

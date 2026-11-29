@@ -10,13 +10,13 @@ A Pengyou (捧友, 深圳市捧友供应链有限公司), que escreve seu nome e
 
 ## Código de rastreamento Pengyou: como ele é
 
-A Pengyou não publica formato de código, e nenhuma página pública exibe um código completo. O padrão que o Peek associa à Pengyou consiste em três letras, nove dígitos e PY. Com dígitos inventados:
+A Pengyou não publica formato de código, e nenhuma página pública exibe um código completo. O padrão principal que o Peek associa à Pengyou consiste em três letras, nove dígitos e PY. Com dígitos inventados:
 
 | Código | O que é |
 | --- | --- |
 | `ZZZ482910573PY` | Três letras, nove dígitos e PY: formato que o Peek associa à Pengyou. |
-| `AMS482917367YQ` | AMS, nove dígitos (com dígito verificador) e YQ: outro formato que o Peek consulta na Pengyou. |
 | `ZZZ48291057PY` | Apenas oito dígitos: não segue esse formato. Confira se falta um dígito. |
+| `AMS482917367YQ` | AMS, nove dígitos (com dígito verificador) e YQ: outro formato que o Peek consulta na Pengyou. |
 | `RR482910576PY` | Duas letras, nove dígitos e PY: número postal internacional, não da Pengyou. |
 
 Letras minúsculas e espaços não fazem diferença ao colar o código no Peek.

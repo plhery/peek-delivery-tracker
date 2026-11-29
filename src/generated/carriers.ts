@@ -24170,6 +24170,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-sledovanie-zasielok",
+      "title": "J&T Express China sledovanie: 极兔速递 čísla, stavy, kontakt",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-sledovanie-zasielky",
@@ -24306,6 +24314,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Ozon csomagkövetés: rendelésszámok és státuszok magyarul",
       "name": "Ozon",
       "color": "#005bff"
+    },
+    {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-csomagkovetes",
+      "title": "J&T Express China követés: 极兔速递 számok, állapotok, kapcsolat",
+      "name": "J&T Express China",
+      "color": "#e62019"
     },
     {
       "id": "xinghe-freight",
@@ -24550,6 +24566,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ea0029"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-urmarire-colet",
+      "title": "J&T Express China urmărire: 极兔速递 numere, statusuri, contact",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-urmarire-colet",
@@ -24686,6 +24710,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ePost Global проследяване: EPG номера и кой доставя",
       "name": "ePost Global",
       "color": "#27967a"
+    },
+    {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-prosledyavane-na-pratka",
+      "title": "J&T Express China проследяване: 极兔速递 номера и статуси",
+      "name": "J&T Express China",
+      "color": "#e62019"
     },
     {
       "id": "xinghe-freight",
@@ -24858,6 +24890,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00474f"
     },
     {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-entopismos-dematos",
+      "title": "J&T Express China εντοπισμός: 极兔速递 αριθμοί και καταστάσεις",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-entopismos-dematos",
@@ -24970,6 +25010,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Pošta Rusije (Russian Post) praćenje: RU i 80 brojevi",
       "name": "Russian Post",
       "color": "#1928dc"
+    },
+    {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-pracenje-posiljke",
+      "title": "J&T Express China praćenje: 极兔速递 brojevi, statusi, kontakt",
+      "name": "J&T Express China",
+      "color": "#e62019"
     },
     {
       "id": "m-one",

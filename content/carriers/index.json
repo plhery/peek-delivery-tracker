@@ -221,7 +221,7 @@
   { "id": "dpd-be", "catalog": "dpd-be", "name": "DPD Belgium", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "nl", "zh", "pt-br"] },
   { "id": "packlink", "catalog": "packlink", "name": "Packlink", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "sto", "catalog": "sto", "name": "STO Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk"] },
-  { "id": "j-and-t-cn", "catalog": "j-and-t-cn", "name": "J&T Express China", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru"] },
+  { "id": "j-and-t-cn", "catalog": "j-and-t-cn", "name": "J&T Express China", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "sk", "hu", "ro", "bg", "el", "hr"] },
   { "id": "tforce-freight", "catalog": "tforce-freight", "name": "TForce Freight", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "andreani", "catalog": "andreani", "name": "Andreani", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "mainfreight", "catalog": "mainfreight", "name": "Mainfreight", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },

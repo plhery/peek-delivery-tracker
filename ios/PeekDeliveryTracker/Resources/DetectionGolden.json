@@ -85566,6 +85566,14 @@
     "candidates": []
   },
   {
+    "input": "ALS99999999981",
+    "carrier": "alibaba-com-logistics",
+    "confidence": "high",
+    "candidates": [
+      "alibaba-com-logistics"
+    ]
+  },
+  {
     "input": "AM010009836",
     "carrier": "unknown",
     "confidence": "low",
@@ -124220,6 +124228,14 @@
     "confidence": "low",
     "candidates": [
       "tiptop"
+    ]
+  },
+  {
+    "input": "YHGJWL9999S998",
+    "carrier": "yinghui",
+    "confidence": "high",
+    "candidates": [
+      "yinghui"
     ]
   },
   {

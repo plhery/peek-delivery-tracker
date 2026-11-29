@@ -77555,6 +77555,61 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": []
+  },
+  "alibaba-com-logistics": {
+    "displayName": "Alibaba.com Logistics",
+    "aliases": [
+      "Alibaba.com Logistics",
+      "阿里巴巴国际站物流服务",
+      "阿里巴巴國際站物流服務"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#FF6A00",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://logistics.alibaba.com/",
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^ALS\\d{11}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://track.alibaba.com/"
+  },
+  "yinghui": {
+    "displayName": "Yinghui International",
+    "aliases": [
+      "Yinghui",
+      "英荟国际",
+      "英薈國際",
+      "深圳市英荟国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#01B1EC",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "yinghui"
+    },
+    "trackingUrlTemplate": "https://www.yinghuiguoji.com/",
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^YHGJWL\\d{4}S\\d{3}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://yinghui.kingtrans.net/WebTrack"
   }
 } as const;
 
@@ -79958,7 +80013,9 @@ export const CARRIER_IDS = [
   "changwooair",
   "homecourier",
   "shengtongscm",
-  "yuansuhy"
+  "yuansuhy",
+  "alibaba-com-logistics",
+  "yinghui"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -15526,6 +15526,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#8cbe1e"
     },
     {
+      "id": "an-post",
+      "catalog": "an-post",
+      "slug": "rastreamento-an-post",
+      "title": "Rastreamento An Post: status, alfândega e contato",
+      "name": "An Post",
+      "color": "#00a76a"
+    },
+    {
       "id": "vinted-go",
       "catalog": "vinted-go",
       "slug": "rastreamento-vinted-go",
@@ -16134,6 +16142,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e4002b"
     },
     {
+      "id": "purolator",
+      "catalog": "purolator",
+      "slug": "rastreamento-purolator",
+      "title": "Rastreamento Purolator: PIN, status e entregas perdidas",
+      "name": "Purolator",
+      "color": "#da291c"
+    },
+    {
+      "id": "intelcom",
+      "catalog": "intelcom",
+      "slug": "rastreamento-intelcom-dragonfly",
+      "title": "Rastreamento Intelcom / Dragonfly: códigos e status",
+      "name": "Intelcom / Dragonfly",
+      "color": "#13a58f"
+    },
+    {
       "id": "canpar",
       "catalog": "canpar",
       "slug": "canpar-tracking",
@@ -16486,6 +16510,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "metropolitan-warehouse",
+      "catalog": "metropolitan-warehouse",
+      "slug": "rastreamento-metropolitan-warehouse",
+      "title": "Rastreamento Metropolitan Warehouse (MWD): entrega de móveis",
+      "name": "Metropolitan Warehouse & Delivery",
+      "color": "#0062b7"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "rastreamento-topyou",
@@ -16788,6 +16820,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreamento CDEK (СДЭК): números de pedido e status",
       "name": "CDEK",
       "color": "#00b33c"
+    },
+    {
+      "id": "forza-delivery",
+      "catalog": "forza-delivery",
+      "slug": "rastreamento-forza-delivery",
+      "title": "Rastreamento Forza Delivery: número de guía e status",
+      "name": "Forza Delivery Express",
+      "color": "#ea5c1d"
     },
     {
       "id": "quantium-solutions",
@@ -21420,6 +21460,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e4002b"
     },
     {
+      "id": "purolator",
+      "catalog": "purolator",
+      "slug": "purolator-kuaidi-chaxun",
+      "title": "Purolator 快递查询：PIN 单号、状态与未签收处理",
+      "name": "Purolator",
+      "color": "#da291c"
+    },
+    {
       "id": "intelcom",
       "catalog": "intelcom",
       "slug": "intelcom-dragonfly-kuaidi-chaxun",
@@ -22090,6 +22138,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "CDEK（СДЭК）物流查询：订单号与状态含义",
       "name": "CDEK",
       "color": "#00b33c"
+    },
+    {
+      "id": "forza-delivery",
+      "catalog": "forza-delivery",
+      "slug": "forza-delivery-kuaidi-chaxun",
+      "title": "Forza Delivery 快递查询：FD 运单号、状态与客服",
+      "name": "Forza Delivery Express",
+      "color": "#ea5c1d"
     },
     {
       "id": "quantium-solutions",

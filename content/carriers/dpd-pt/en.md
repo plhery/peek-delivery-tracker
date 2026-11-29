@@ -3,10 +3,10 @@ title: DPD Portugal tracking: statuses, Pickup points and contact
 description: Track a DPD Portugal parcel with your 14-digit number: Portuguese statuses in English, Predict time window, 2,300 Pickup points & 72h lockers, and 21 854 6001.
 slug: dpd-portugal-tracking
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
-Track a DPD Portugal parcel across mainland Portugal, Madeira and the Azores by pasting your 14-digit parcel number (often starting `0955` to `0988`) in the box above or on [tracking.dpd.pt/track-and-trace](https://tracking.dpd.pt/track-and-trace). Part of Geopost, DPD Portugal offers Predict one-hour delivery windows, about 2,300 Pickup shops and lockers (a locker, open around the clock, holds a parcel 72 hours), and customer support on 21 854 6001 or via its 24/7 chatbot Maria.
+Track a DPD Portugal parcel across mainland Portugal, Madeira and the Azores by pasting your 14-digit parcel number (often starting `0955` to `0988`) in the box above or on [tracking.dpd.pt/pt](https://tracking.dpd.pt/pt). Part of Geopost, DPD Portugal offers Predict one-hour delivery windows, about 2,300 Pickup shops and lockers (a locker, open around the clock, holds a parcel 72 hours), and customer support on 21 854 6001 or via its 24/7 chatbot Maria.
 
 ## DPD Portugal tracking number: where to find it
 
@@ -75,7 +75,7 @@ DPD's tracker opens in Portuguese, with English and French versions. Peek shows 
 
 **From outside the EU.** Since 1 July 2021, DPD notes, VAT is due on all commercial goods imported into the EU; under €150, the seller charged it at checkout (IOSS) or the customs declarant collects it from you. See [customs](guide:customs).
 
-**Complaints.** DPD's site links Portugal's official complaints book, the [Livro de Reclamações](https://www.livroreclamacoes.pt/inicio).
+**Complaints.** DPD's site links Portugal's official complaints book, the [Livro de Reclamações](https://www.livroreclamacoes.pt/Inicio/).
 
 ## DPD Portugal contact number and customer service
 
@@ -120,7 +120,7 @@ Yes, to the door or to a Pickup point in 2 to 5 days.
 Call 21 854 6001 (+351 21 854 6001 from abroad, Mon–Fri 8:30am–7:30pm and Sat 9am–1pm Lisbon time), message DPD's 24/7 chatbot Maria on dpd.pt, or use the contact form with your 14-digit parcel number.
 
 :::sources
-- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/track-and-trace) – tracking, English and French versions, not-found message, wordings
+- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/pt) – tracking, English and French versions, not-found message, wordings
 - [DPD Portugal: Track and Trace](https://www.dpd.com/pt/pt/receber-encomenda/track-trace/) – 14-digit number or reference
 - [DPD Portugal: Where do I find the parcel number?](https://www.dpd.com/pt/en/faq/where-do-i-find-the-parcel-number/) – email, notice card, Pickup receipt
 - [DPD Portugal: Inseri um número de referência incorreto](https://www.dpd.com/pt/pt/faq/inseri-um-numero-de-referencia-incorreto-o-que-posso-fazer/) – check the number, ask the sender

@@ -3,10 +3,10 @@ title: DPD Portugal Sendungsverfolgung: Status, Pickup & Kontakt
 description: DPD-Portugal-Paket verfolgen: 14-stellige Nummer, portugiesische Status, Predict, Pickup-Shops und Locker, Reklamationen und Kontakte.
 slug: dpd-portugal-sendungsverfolgung
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
-DPD Portugal ist der portugiesische Paketdienst von Geopost, derselben Unternehmensgruppe wie [Chronopost](carrier:chronopost) und [SEUR](carrier:seur). Er liefert auf dem portugiesischen Festland sowie auf Madeira und den Azoren. Verfolge dein Paket mit seiner 14-stelligen Nummer im [Track & Trace](https://tracking.dpd.pt/track-and-trace) von DPD oder füge die Nummer oben ins Feld ein.
+DPD Portugal ist der portugiesische Paketdienst von Geopost, derselben Unternehmensgruppe wie [Chronopost](carrier:chronopost) und [SEUR](carrier:seur). Er liefert auf dem portugiesischen Festland sowie auf Madeira und den Azoren. Verfolge dein Paket mit seiner 14-stelligen Nummer im [Track & Trace](https://tracking.dpd.pt/pt) von DPD oder füge die Nummer oben ins Feld ein.
 
 ## DPD Portugal Sendungsnummer: wo du sie findest
 
@@ -75,7 +75,7 @@ Das Tracking von DPD öffnet auf Portugiesisch und bietet auch Englisch und Fran
 
 **Aus Ländern außerhalb der EU.** DPD weist darauf hin, dass seit dem 1. Juli 2021 auf alle gewerblichen Einfuhren in die EU Mehrwertsteuer anfällt; unter 150 € hat der Verkäufer sie im Checkout erhoben (IOSS) oder der Zollanmelder zieht sie bei dir ein. Siehe [Zoll](guide:customs).
 
-**Beschwerden.** DPDs Website verlinkt das offizielle portugiesische Beschwerdebuch, das [Livro de Reclamações](https://www.livroreclamacoes.pt/inicio).
+**Beschwerden.** DPDs Website verlinkt das offizielle portugiesische Beschwerdebuch, das [Livro de Reclamações](https://www.livroreclamacoes.pt/Inicio/).
 
 ## DPD Portugal Kontakt und Kundenservice
 
@@ -118,7 +118,7 @@ Nein. Aus Sicherheitsgründen gibt DPD keine Pakete in seinen Verteilzentren aus
 Ja. DPD Portugal liefert auf die Inseln, nach Hause oder an einen Pickup-Punkt, in 2 bis 5 Tagen.
 
 :::sources
-- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/track-and-trace) – Sendungsverfolgung, englische und französische Version, Nicht-gefunden-Meldung, Status
+- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/pt) – Sendungsverfolgung, englische und französische Version, Nicht-gefunden-Meldung, Status
 - [DPD Portugal: Track and Trace](https://www.dpd.com/pt/pt/receber-encomenda/track-trace/) – 14-stellige Nummer oder Referenz
 - [DPD Portugal: Where do I find the parcel number?](https://www.dpd.com/pt/en/faq/where-do-i-find-the-parcel-number/) – E-Mail, Benachrichtigungskarte, Pickup-Beleg
 - [DPD Portugal: Inseri um número de referência incorreto](https://www.dpd.com/pt/pt/faq/inseri-um-numero-de-referencia-incorreto-o-que-posso-fazer/) – Nummer prüfen, Absender fragen

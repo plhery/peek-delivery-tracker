@@ -3,10 +3,10 @@ title: Rastreamento DPD Portugal: códigos, status e pontos Pickup
 description: Rastreie encomendas da DPD Portugal: código de 14 dígitos, status explicados, Predict, pontos e lockers Pickup, ilhas, reclamações e contato.
 slug: rastreamento-dpd-portugal
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
-A DPD Portugal é a transportadora portuguesa da Geopost, grupo logístico por trás da DPD e da [Chronopost](carrier:chronopost). Ela entrega encomendas em Portugal continental, na Madeira e nos Açores. Você pode rastrear um volume no [Track & Trace](https://tracking.dpd.pt/track-and-trace) da DPD usando o código de 14 dígitos, ou colar o código na caixa acima.
+A DPD Portugal é a transportadora portuguesa da Geopost, grupo logístico por trás da DPD e da [Chronopost](carrier:chronopost). Ela entrega encomendas em Portugal continental, na Madeira e nos Açores. Você pode rastrear um volume no [Track & Trace](https://tracking.dpd.pt/pt) da DPD usando o código de 14 dígitos, ou colar o código na caixa acima.
 
 ## Código de rastreamento DPD Portugal: onde encontrar
 
@@ -75,7 +75,7 @@ O rastreador abre em português, com versões em inglês e francês. O Peek exib
 
 **Fora da UE.** Desde 1º de julho de 2021, lembra a DPD, o IVA incide sobre toda importação comercial para a UE; abaixo de €150, a loja cobra no checkout (IOSS) ou o declarante aduaneiro cobra de você. Veja [alfândega](guide:customs).
 
-**Reclamações.** O site da DPD dá acesso direto ao [Livro de Reclamações](https://www.livroreclamacoes.pt/inicio) oficial de Portugal.
+**Reclamações.** O site da DPD dá acesso direto ao [Livro de Reclamações](https://www.livroreclamacoes.pt/Inicio/) oficial de Portugal.
 
 ## Telefone e atendimento da DPD Portugal
 
@@ -116,7 +116,7 @@ Não. A DPD não entrega encomendas presencialmente em seus centros de distribui
 Sim. A DPD Portugal entrega nas ilhas, em domicílio ou em ponto Pickup, em 2 a 5 dias.
 
 :::sources
-- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/track-and-trace) – rastreamento, inglês/francês, mensagem não encontrada e status
+- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/pt) – rastreamento, inglês/francês, mensagem não encontrada e status
 - [DPD Portugal: Track and Trace](https://www.dpd.com/pt/pt/receber-encomenda/track-trace/) – código de 14 dígitos ou referência
 - [DPD Portugal: Where do I find the parcel number?](https://www.dpd.com/pt/en/faq/where-do-i-find-the-parcel-number/) – e-mail, cartão de aviso e recibo Pickup
 - [DPD Portugal: Inseri um número de referência incorreto](https://www.dpd.com/pt/pt/faq/inseri-um-numero-de-referencia-incorreto-o-que-posso-fazer/) – conferir código e contatar remetente

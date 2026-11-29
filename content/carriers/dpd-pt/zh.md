@@ -3,10 +3,10 @@ title: DPD Portugal 葡萄牙快递查询：14 位单号、状态与自提点
 description: 查询葡萄牙 DPD Portugal 包裹：14 位运单号格式、葡语物流状态中文解读、Predict 预约派送、Pickup 自提点与快递柜、理赔及客服。
 slug: dpd-portugal-kuaidi-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
-DPD Portugal 是 Geopost 集团（DPD 与 [Chronopost](carrier:chronopost) 背后的包裹物流集团）在葡萄牙的快递运营商，派送范围覆盖葡萄牙本土、马德拉群岛和亚速尔群岛。你可以凭 14 位单号在 DPD 官方 [Track & Trace 页面](https://tracking.dpd.pt/track-and-trace)查询，或直接将单号粘贴到上方输入框。
+DPD Portugal 是 Geopost 集团（DPD 与 [Chronopost](carrier:chronopost) 背后的包裹物流集团）在葡萄牙的快递运营商，派送范围覆盖葡萄牙本土、马德拉群岛和亚速尔群岛。你可以凭 14 位单号在 DPD 官方 [Track & Trace 页面](https://tracking.dpd.pt/pt)查询，或直接将单号粘贴到上方输入框。
 
 ## DPD Portugal 运单号在哪里找？
 
@@ -75,7 +75,7 @@ DPD 官方查询页默认显示葡萄牙语，另提供英语和法语切换。P
 
 **来自欧盟境外：** DPD 注明自 2021 年 7 月 1 日起，进口至欧盟的所有商业货物均须缴纳增值税；150 欧元以下由卖家在结账时通过 IOSS 代收，或由清关申报方向收件人收取。另见[海关清关指南](guide:customs)（英文）。
 
-**官方投诉簿：** DPD 网站提供葡萄牙官方消费者投诉簿 [Livro de Reclamações](https://www.livroreclamacoes.pt/inicio) 的入口链接。
+**官方投诉簿：** DPD 网站提供葡萄牙官方消费者投诉簿 [Livro de Reclamações](https://www.livroreclamacoes.pt/Inicio/) 的入口链接。
 
 ## DPD Portugal 客服电话与联系渠道
 
@@ -116,7 +116,7 @@ DPD 网站表示，揽收后葡萄牙本土次个工作日送达，马德拉与�
 派送。DPD Portugal 会把包裹送货上门或送到岛上的 Pickup 自提点，时效为 2 至 5 天。
 
 :::sources
-- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/track-and-trace) – 查件页、英法语切换、未找到提示与状态词
+- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/pt) – 查件页、英法语切换、未找到提示与状态词
 - [DPD Portugal: Track and Trace](https://www.dpd.com/pt/pt/receber-encomenda/track-trace/) – 14 位单号与参考号
 - [DPD Portugal: Where do I find the parcel number?](https://www.dpd.com/pt/en/faq/where-do-i-find-the-parcel-number/) – 邮件、通知卡与自提点小票
 - [DPD Portugal: Inseri um número de referência incorreto](https://www.dpd.com/pt/pt/faq/inseri-um-numero-de-referencia-incorreto-o-que-posso-fazer/) – 核对单号与联系寄件人

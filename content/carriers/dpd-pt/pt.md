@@ -3,10 +3,10 @@ title: DPD Portugal rastreio: estados, pontos Pickup e contactos
 description: Rastreio DPD Portugal: número de 14 algarismos, estados, janela Predict de 1 hora, pontos Pickup (conta com 7 dias úteis), cacifos (72h) e contacto 21 854 6001.
 slug: dpd-portugal-rastreio
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
-A DPD Portugal (do grupo Geopost, o mesmo da [Chronopost](carrier:chronopost)) entrega no continente, na Madeira e nos Açores; no serviço nacional, segundo a DPD, no dia útil seguinte à recolha no continente e em 2 a 5 dias nas ilhas. Escreve o número de 14 algarismos ou a referência no [Track & Trace](https://tracking.dpd.pt/track-and-trace) ou cola-o no topo desta página; mais abaixo encontras o significado dos estados, a janela Predict de 1 hora, os pontos Pickup (cerca de 2.300, entre lojas e cacifos) e os cacifos DPD, reclamações e o contacto 21 854 6001.
+A DPD Portugal (do grupo Geopost, o mesmo da [Chronopost](carrier:chronopost)) entrega no continente, na Madeira e nos Açores; no serviço nacional, segundo a DPD, no dia útil seguinte à recolha no continente e em 2 a 5 dias nas ilhas. Escreve o número de 14 algarismos ou a referência no [Track & Trace](https://tracking.dpd.pt/pt) ou cola-o no topo desta página; mais abaixo encontras o significado dos estados, a janela Predict de 1 hora, os pontos Pickup (cerca de 2.300, entre lojas e cacifos) e os cacifos DPD, reclamações e o contacto 21 854 6001.
 
 ## Número de rastreio DPD: onde o encontrar
 
@@ -75,7 +75,7 @@ O Track & Trace abre em português e também tem versão inglesa e francesa. Cad
 
 **Vinda de fora da UE.** A DPD lembra que, desde 1 de julho de 2021, todos os bens comerciais importados para a UE pagam IVA. Abaixo de 150 €, ou o vendedor já o cobrou na compra (IOSS), ou o declarante aduaneiro cobra-o a ti. Vê o guia da [alfândega](guide:customs).
 
-**Reclamar.** O site da DPD tem ligação para o [Livro de Reclamações](https://www.livroreclamacoes.pt/inicio) eletrónico. Para um litígio de consumo, a DPD indica centros de arbitragem como o CNIACC, de âmbito nacional, e os centros regionais.
+**Reclamar.** O site da DPD tem ligação para o [Livro de Reclamações](https://www.livroreclamacoes.pt/Inicio/) eletrónico. Para um litígio de consumo, a DPD indica centros de arbitragem como o CNIACC, de âmbito nacional, e os centros regionais.
 
 ## DPD Portugal contactos: telefone e apoio ao cliente
 
@@ -118,7 +118,7 @@ Para particulares, liga 21 854 6001 (segunda a sexta 8h30–19h30, sábado 9h–
 Sim. A DPD Portugal entrega na Madeira e nos Açores, em casa ou num ponto Pickup, em 2 a 5 dias.
 
 :::sources
-- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/track-and-trace) – rastreio, versões inglesa e francesa, número desconhecido, descrições dos estados
+- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/pt) – rastreio, versões inglesa e francesa, número desconhecido, descrições dos estados
 - [DPD Portugal: Track and Trace](https://www.dpd.com/pt/pt/receber-encomenda/track-trace/) – número de 14 algarismos ou referência
 - [DPD Portugal: Onde encontro o número da encomenda?](https://www.dpd.com/pt/pt/faq/onde-encontro-o-numero-da-encomenda/) – email, aviso de passagem
 - [DPD Portugal: Where do I find the parcel number?](https://www.dpd.com/pt/en/faq/where-do-i-find-the-parcel-number/) – talão do ponto Pickup

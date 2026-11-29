@@ -3,10 +3,10 @@ title: Śledzenie DPD Portugal: statusy, punkty Pickup i kontakt
 description: Śledź paczkę DPD Portugal: 14-cyfrowy numer, portugalskie statusy, Predict, punkty Pickup i automaty paczkowe, reklamacje oraz kontakt.
 slug: sledzenie-dpd-portugal
 published: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
-DPD Portugal to portugalski przewoźnik paczek z grupy Geopost, do której należą także [Chronopost](carrier:chronopost) i [SEUR](carrier:seur). Doręcza przesyłki w Portugalii kontynentalnej, na Maderze i na Azorach. Paczkę sprawdzisz po 14-cyfrowym numerze w systemie [Track & Trace](https://tracking.dpd.pt/track-and-trace) DPD albo wklejając numer w pole powyżej.
+DPD Portugal to portugalski przewoźnik paczek z grupy Geopost, do której należą także [Chronopost](carrier:chronopost) i [SEUR](carrier:seur). Doręcza przesyłki w Portugalii kontynentalnej, na Maderze i na Azorach. Paczkę sprawdzisz po 14-cyfrowym numerze w systemie [Track & Trace](https://tracking.dpd.pt/pt) DPD albo wklejając numer w pole powyżej.
 
 ## Numer przesyłki DPD Portugal: gdzie go znaleźć
 
@@ -75,7 +75,7 @@ Jeśli DPD odpowiada `Não encontrámos resultados para …` („nie znaleziono 
 
 **Spoza UE.** DPD przypomina, że od 1 lipca 2021 r. VAT obejmuje wszystkie towary handlowe sprowadzane do UE; poniżej 150 € sprzedawca naliczył go przy zakupie (IOSS) albo pobiera go zgłaszający celny. Zobacz [cło](guide:customs).
 
-**Skargi.** Strona DPD linkuje oficjalną portugalską księgę skarg — [Livro de Reclamações](https://www.livroreclamacoes.pt/inicio).
+**Skargi.** Strona DPD linkuje oficjalną portugalską księgę skarg — [Livro de Reclamações](https://www.livroreclamacoes.pt/Inicio/).
 
 ## Kontakt i obsługa klienta DPD Portugal
 
@@ -118,7 +118,7 @@ Nie. Ze względów bezpieczeństwa DPD nie wydaje przesyłek w centrach dystrybu
 Tak. DPD Portugal doręcza na wyspy, pod drzwi lub do punktu Pickup, w 2 do 5 dni.
 
 :::sources
-- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/track-and-trace) – śledzenie, wersje angielska i francuska, komunikat braku wyników, statusy
+- [DPD Portugal: Track & Trace](https://tracking.dpd.pt/pt) – śledzenie, wersje angielska i francuska, komunikat braku wyników, statusy
 - [DPD Portugal: Track and Trace](https://www.dpd.com/pt/pt/receber-encomenda/track-trace/) – 14-cyfrowy numer lub referencja
 - [DPD Portugal: Where do I find the parcel number?](https://www.dpd.com/pt/en/faq/where-do-i-find-the-parcel-number/) – e-mail, awizo, potwierdzenie z punktu Pickup
 - [DPD Portugal: Inseri um número de referência incorreto](https://www.dpd.com/pt/pt/faq/inseri-um-numero-de-referencia-incorreto-o-que-posso-fazer/) – sprawdzenie numeru, kontakt z nadawcą

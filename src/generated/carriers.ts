@@ -25598,6 +25598,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffc600"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-sledenje-posiljki",
+      "title": "Juxi Express sledenje: številke JXC, dostava in pomoč",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sledenje-posiljke",
@@ -25742,6 +25750,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "APC Overnight sekimas: numeriai, būsenos ir pristatymas",
       "name": "APC Overnight",
       "color": "#243269"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-siuntos-sekimas",
+      "title": "Juxi Express sekimas: JXC numeriai, pristatymas ir pagalba",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "jcex",
@@ -25946,6 +25962,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-sutijuma-izsekosana",
+      "title": "Juxi Express izsekošana: JXC numuri, piegāde un palīdzība",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sutijuma-izsekosana",
@@ -26098,6 +26122,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-paki-jalgimine",
+      "title": "Juxi Express paki jälgimine: JXC numbrid, tarne ja abi",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "dhlink",
@@ -26542,6 +26574,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express Germany praćenje: JTDE brojevi i statusi",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-pracenje-posiljke",
+      "title": "Juxi Express praćenje: JXC brojevi, isporuka i pomoć",
+      "name": "Juxi Express",
+      "color": "#e2393c"
     },
     {
       "id": "dhlink",

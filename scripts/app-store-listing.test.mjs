@@ -25,6 +25,13 @@ describe('the listing files', () => {
     assert.match(english.description, /^Where’s my parcel\?[\s\S]+Their names belong to their owners\.$/);
   });
 
+  it('keep out of What’s New the characters App Store Connect refuses there', () => {
+    // It answers 409 to "<" and ">", which it reads as markup, and to "ʻ" (U+02BB, the ʻokina).
+    for (const listing of listings) {
+      assert.doesNotMatch(listing.whatsNew, /[<>ʻ]/u, `${listing.locale} What’s New`);
+    }
+  });
+
   it('serve the App Store locales: parcels in the U.K., packages in the U.S.', () => {
     assert.deepEqual(listings.map(listing => listing.locale), LOCALES);
     const [gb, us] = ['en-GB', 'en-US'].map(locale => listings.find(listing => listing.locale === locale));

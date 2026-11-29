@@ -25150,6 +25150,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-sporing",
+      "title": "China Post sporing: nummer, statuser og hvem som leverer",
+      "name": "China Post",
+      "color": "#006d46"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sporing",
@@ -25472,6 +25480,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-paketin-seuranta",
+      "title": "China Post seuranta: numerot, tilat ja toimittaja",
+      "name": "China Post",
+      "color": "#006d46"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-paketin-seuranta",
@@ -25792,6 +25808,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX sledování zásilek: čísla JCZ, stavy a kdo doručuje",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-sledovani-zasilek",
+      "title": "China Post sledování: číslo, stavy a kdo doručuje",
+      "name": "China Post",
+      "color": "#006d46"
     },
     {
       "id": "dhlink",
@@ -26388,6 +26412,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX csomagkövetés: JCZ számok, állapotok és ki kézbesít",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-csomagkovetes",
+      "title": "China Post csomagkövetés: szám, státuszok és kézbesítés",
+      "name": "China Post",
+      "color": "#006d46"
     },
     {
       "id": "dhlink",
@@ -27090,6 +27122,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-prosledyavane-na-pratka",
+      "title": "China Post проследяване: номер, статуси и кой доставя",
+      "name": "China Post",
+      "color": "#006d46"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-prosledyavane",
@@ -27450,6 +27490,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Εντοπισμός JCEX: αριθμοί JCZ, καταστάσεις και παράδοση",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "china-post",
+      "catalog": "china-post",
+      "slug": "china-post-entopismos-dematos",
+      "title": "China Post εντοπισμός: αριθμός, καταστάσεις και παράδοση",
+      "name": "China Post",
+      "color": "#006d46"
     },
     {
       "id": "dhlink",

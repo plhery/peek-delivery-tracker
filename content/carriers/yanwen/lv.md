@@ -66,17 +66,17 @@ Rezultātu lapā katrs skenējums rāda savu GMT nobīdi.
 
 **Iestrēdzis dienām ilgi.** Tiklīdz sūtījums ir pie vietējā pārvadātāja, pārbaudi vietējā pārvadātāja paša izsekošanu ar „Last Mile Tracking“ numuru. Vairāk sadaļā [kāpēc izsekošana pārstāj atjaunoties](guide:tracking-not-updating).
 
-**Piegādāts, bet tā nav.** Piegādi veica vietējais pārvadātājs, tāpēc sāc ar to, pēc tam vērsies veikalā. Skat. [piegādāts, bet nav saņemts](guide:delivered-not-received).
+**Piegādāts, bet sūtījuma nav.** Piegādi veica vietējais pārvadātājs, tāpēc sāc ar to, pēc tam vērsies veikalā. Skat. [piegādāts, bet nav saņemts](guide:delivered-not-received).
 
 **Pazudis, bojāts vai atgriezts.** Yanwen nepublicē pretenziju iesniegšanas kārtību, termiņu vai kompensāciju saņēmējiem. Tās vietnes ir paredzētas pārdevējiem, un līgums ar Yanwen ir veikalam vai tirdzniecības platformai, tāpēc lūdz tai naudas atmaksu vai jaunu sūtījumu. `Exception` un `Returned` ir Yanwen kategorijas šiem gadījumiem.
 
-**Vecāki sūtījumi.** Pavadzīmes pēc gada pazūd no pašapkalpošanās izsekošanas; Yanwen paziņojumā teikts, ka darbinieks tās uzticības tālrunī joprojām var tās pārbaudīt.
+**Vecāki sūtījumi.** Pavadzīmes pēc gada pazūd no pašapkalpošanās izsekošanas; Yanwen paziņojumā teikts, ka darbinieks pa klientu apkalpošanas tālruni joprojām var tās sameklēt.
 
 ## Yanwen kontakttālrunis un klientu serviss
 
 Yanwen norāda šādus kanālus:
 
-- **Uzticības tālrunis**: 400-108-5656, no pirmdienas līdz sestdienai, no 9:00 līdz 18:00, saskaņā ar tās ķīniešu kontaktu lapu. 400 numurs ir Ķīnas servisa numurs; Yanwen nenorāda, vai tas darbojas no ārzemēm un kādas valodas tiek runātas.
+- **Klientu apkalpošanas tālrunis**: 400-108-5656, no pirmdienas līdz sestdienai, no 9:00 līdz 18:00, saskaņā ar tās ķīniešu kontaktu lapu. 400 numurs ir Ķīnas servisa numurs; Yanwen nenorāda, vai tas darbojas no ārzemēm un kādas valodas tiek runātas.
 - **E-pasts**: marketing@yw56.com.cn, vienīgā adrese tās angļu vietnē. Yanwen to nesauc par atbalsta adresi.
 - **Citi kanāli**: tiešsaistes čats yw56.com.cn apakšējā labajā stūrī, klientu portāls un WeChat konts — viss ķīniešu valodā un paredzēts pārdevējiem.
 - **Pēdējā jūdze ASV**: YanwenExpress klientu atbalsta lapā nav norādīts ne tālruņa numurs, ne e-pasta adrese.
@@ -114,12 +114,12 @@ Jā. Yanwen ir 1998. gadā Pekinā dibināts loģistikas uzņēmums, kas 2015. g
 Yanwen nepublicē piegādes termiņus saņēmējiem, tāpēc vadies pēc piegādes prognozes, ko veikals vai tirdzniecības platforma rāda tavam pasūtījumam. Pašapkalpošanās izsekošana aptver pēdējā gada pavadzīmes; par sūtījumiem no Ķīnas kopumā skat. [sūtījuma no Ķīnas izsekošana](guide:tracking-from-china).
 
 :::sources
-- [Yanwen: YW Tracking](https://track.yw56.com.cn/en/index) – izsekošanas vietne, valodas, rezultātu kolonnas, kategorijas, piezīmju lodziņš, uzticības tālrunis
+- [Yanwen: YW Tracking](https://track.yw56.com.cn/en/index) – izsekošanas vietne, valodas, rezultātu kolonnas, kategorijas, piezīmju lodziņš, klientu apkalpošanas tālrunis
 - [Yanwen: 燕文追踪 (izsekošana, ķīniešu val.)](https://track.yw56.com.cn/) – skenējumi angļu valodā, China Post paziņojums
-- [Yanwen: YANWEN EXPRESS home page](https://www.yw56.com.cn/en/) – uzņēmums, 1998 Pekina, pēdējā jūdze ar vietējiem pārvadātājiem, uzticības tālrunis, e-pasts
+- [Yanwen: YANWEN EXPRESS home page](https://www.yw56.com.cn/en/) – uzņēmums, 1998 Pekina, pēdējā jūdze ar vietējiem pārvadātājiem, klientu apkalpošanas tālrunis, e-pasts
 - [Yanwen: Company Profile](https://www.yw56.com.cn/webfile/Profile/) – AliExpress un eBay
-- [Yanwen: Contact Us](https://www.yw56.com.cn/webfile/ContactUs/) – uzticības tālrunis, e-pasts
-- [Yanwen: 联系我们 (kontakti)](https://www.yw56.com.cn/webfile/联系我们/) – uzticības tālruņa darba laiks, produktu līnijas caur Royal Mail, Yodel, Hermes, Evri
+- [Yanwen: Contact Us](https://www.yw56.com.cn/webfile/ContactUs/) – klientu apkalpošanas tālrunis, e-pasts
+- [Yanwen: 联系我们 (kontakti)](https://www.yw56.com.cn/webfile/联系我们/) – klientu apkalpošanas tālruņa darba laiks, produktu līnijas caur Royal Mail, Yodel, Hermes, Evri
 - [Yanwen: 关于官方快件查询入口及服务的通告 (oficiālie izsekošanas kanāli)](https://www.yw56.com.cn/webfile/ANNOUNCEMENTS/2025/06-30/7345353199651393536.html) – 100 numuri, viena gada ierobežojums, meklēšana pa tālruni, čats, portāls, WeChat
 - [YanwenExpress: home page](https://www.yanwenexpress.com/) – pēdējās jūdzes piegāde ASV
 - [YanwenExpress: Customer support](https://www.yanwenexpress.com/contactus.html) – nav tālruņa numura vai e-pasta adreses

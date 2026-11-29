@@ -6,7 +6,7 @@ published: 2026-10-11
 updated: 2026-11-27
 ---
 
-Številka za sledenje z dvema črkama (pogosto `UL` ali `UK`), 9 števkami in `YP` na koncu — ali `BYS` ter 9 števkami — pripada podjetju Yanwen, kitajskemu logističnemu podjetju, ustanovljenemu v Pekingu leta 1998, ki pošilja spletna naročila v tujino in jih za zadnjo miljo preda lokalnemu prevozniku. Svojemu paketu slediš na spletni strani Yanwen, [track.yw56.com.cn](https://track.yw56.com.cn/en/index), ali v zgornjem polju; številko prejmeš od trgovine ali tržnice v podatkih o pošiljanju tvojega naročila.
+Številka za sledenje z dvema črkama (pogosto `UL` ali `UK`), 9 števkami in `YP` na koncu — ali `BYS` ter 9 števkami — pripada Yanwenu, kitajskemu logističnemu podjetju, ustanovljenemu v Pekingu leta 1998, ki pošilja spletna naročila v tujino in jih za zadnjo miljo preda lokalnemu prevozniku. Svojemu paketu slediš na spletni strani Yanwen, [track.yw56.com.cn](https://track.yw56.com.cn/en/index), ali v zgornjem polju; številko prejmeš od trgovine ali tržnice v podatkih o pošiljanju tvojega naročila.
 
 ## Številka za sledenje Yanwen: kako je videti
 
@@ -76,7 +76,7 @@ Na strani z rezultati vsako skeniranje prikazuje svoj časovni zamik GMT.
 
 Yanwen navaja te kanale:
 
-- **Telefonska linija**: 400-108-5656, od ponedeljka do sobote, od 9.00 do 18.00, po kitajski kontaktni strani. Številka 400 je kitajska servisna številka; Yanwen ne navaja, ali deluje iz tujine in kateri jeziki se govorijo.
+- **Telefonska linija**: 400-108-5656, od ponedeljka do sobote, od 9.00 do 18.00, po navedbah njegove kitajske kontaktne strani. Številka 400 je kitajska servisna številka; Yanwen ne navaja, ali deluje iz tujine in kateri jeziki se govorijo.
 - **E-pošta**: marketing@yw56.com.cn, edini naslov na njegovi angleški strani. Yanwen ga ne imenuje naslov za podporo.
 - **Drugi kanali**: spletni klepet spodaj desno na yw56.com.cn, portal za stranke in račun WeChat, vse v kitajščini in namenjeno prodajalcem.
 - **Zadnja milja v ZDA**: stran za podporo strankam YanwenExpress ne prikazuje telefonske številke niti e-poštnega naslova.

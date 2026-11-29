@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { GET, POST } from '../../app/api/packages/route';
+import { forgetAppNotices } from './appNotices';
 import { SupabaseAuthenticator } from './auth';
 import * as observability from './observability';
 import { SupabaseClient, SupabaseError, SupabaseServiceClient, SupabaseUserClient } from './supabase';
@@ -41,6 +42,43 @@ it('records that the account read its parcels, which keeps them on the full sche
   expect((await response.json()).packages).toMatchObject([{ id: parcel.id }]);
   expect(read).toHaveBeenCalledExactlyOnceWith(true);
   expect(recorded).toHaveBeenCalledOnce();
+});
+
+it('gives an app that shows notices the one aimed at it, beside the parcels, and a browser none', async () => {
+  vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockResolvedValue([parcel]);
+  vi.spyOn(SupabaseUserClient.prototype, 'recordOpened').mockResolvedValue(undefined);
+  const texts = [{ language: 'en', text: 'Parcels open again in the next update.' }, { language: 'fr', text: 'Les colis s’ouvrent à nouveau dans la prochaine mise à jour.' }];
+  const notices = vi.spyOn(SupabaseServiceClient.prototype, 'appNotices').mockResolvedValue([{
+    id: '55000000-0000-4000-a000-0000000000aa', texts, button: 'website', websitePath: '/', platforms: ['iphone', 'ipad'],
+    versions: ['1.1.20'], minBuild: 7272, maxBuild: 7272, startsAt: Date.now() - 60_000, endsAt: Date.now() + 60_000,
+  }]);
+  try {
+    expect(await (await list()).json()).not.toHaveProperty('notice');
+    expect(notices).not.toHaveBeenCalled();
+    const answer = await (await list('', { 'X-Peek-App': 'iphone 1.1.20 7272' })).json();
+    expect(answer.packages).toMatchObject([{ id: parcel.id }]);
+    expect(answer.notice).toEqual({ id: '55000000-0000-4000-a000-0000000000aa', texts, button: 'website', url: 'https://delivery.example/' });
+    expect(await (await list('', { 'X-Peek-App': 'mac 1.1.20 7272' })).json()).not.toHaveProperty('notice');
+    expect(notices).toHaveBeenCalledOnce();
+  } finally {
+    forgetAppNotices();
+  }
+});
+
+it('still lists the parcels when the notices cannot be read', async () => {
+  vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockResolvedValue([parcel]);
+  vi.spyOn(SupabaseUserClient.prototype, 'recordOpened').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseServiceClient.prototype, 'appNotices').mockRejectedValue(new SupabaseError('down'));
+  vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
+  try {
+    const response = await list('', { 'X-Peek-App': 'android 1.4.0 104' });
+    expect(response.status).toBe(200);
+    const answer = await response.json();
+    expect(answer.packages).toMatchObject([{ id: parcel.id }]);
+    expect(answer).not.toHaveProperty('notice');
+  } finally {
+    forgetAppNotices();
+  }
 });
 
 it('does not record a read from an app or page out of sight', async () => {

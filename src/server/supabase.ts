@@ -6,6 +6,7 @@ import type { ApiGiftWords, ApiNativePushTransport, ApiTwinNumbers } from '../ge
 import { ALL_NOTIFICATION_STAGES } from '../lib/notificationPresets';
 import type { TrackingEvent } from '../types';
 import { EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types';
+import type { StoredAppNotice } from './appNotices';
 import type { AssistantClient } from './assistants/clients';
 import type { SyncQueue } from './metrics';
 import { SCOPES, type Scope } from './assistants/settings';
@@ -158,6 +159,43 @@ export const SUPPORT_CASE_REVISION = ['configured_carrier', 'direct_verified_car
 /** A PostgREST `in` list of text values, each quoted with its quotes and backslashes escaped: a comma stays within it. */
 function quotedList(values: readonly string[]): string {
   return `in.(${values.map((value) => `"${value.replace(/["\\]/g, '\\$&')}"`).join(',')})`;
+}
+
+/** The apps' languages, as they name them, in the order a notice's texts are served. */
+const APP_NOTICE_LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'pt-br', 'ru', 'zh'];
+
+/** A row of `app_notices()`, or null when it is not one the apps can show. */
+function storedAppNotice(row: JsonObject): StoredAppNotice | null {
+  const set = isRecord(row.texts) ? row.texts : {};
+  if (typeof row.id !== 'string' || Object.entries(set).some(([language, text]) => !APP_NOTICE_LANGUAGES.includes(language)
+    || typeof text !== 'string' || text.trim() === '')) return null;
+  const texts = APP_NOTICE_LANGUAGES.flatMap((language) => {
+    const text = set[language];
+    return typeof text === 'string' ? [{ language, text }] : [];
+  });
+  if (texts[0]?.language !== 'en') return null;
+  const startsAt = Date.parse(String(row.starts_at));
+  const endsAt = Date.parse(String(row.ends_at));
+  const strings = (value: unknown) => Array.isArray(value) && value.every((item) => typeof item === 'string') ? value as string[] : null;
+  const build = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) ? value : null;
+  const platforms = strings(row.platforms);
+  const versions = row.versions == null ? null : strings(row.versions);
+  // Never a wider aim than the one set.
+  if (!platforms || versions?.length === 0 || (row.versions != null && !versions)) return null;
+  if ((row.min_build != null && build(row.min_build) === null) || (row.max_build != null && build(row.max_build) === null)) return null;
+  if (!Number.isFinite(startsAt) || !Number.isFinite(endsAt)) return null;
+  return {
+    id: row.id,
+    texts,
+    button: row.button === 'update' || row.button === 'website' ? row.button : null,
+    websitePath: typeof row.website_path === 'string' ? row.website_path : null,
+    platforms,
+    versions,
+    minBuild: build(row.min_build),
+    maxBuild: build(row.max_build),
+    startsAt,
+    endsAt,
+  };
 }
 
 function rows(value: unknown): JsonObject[] {
@@ -3177,6 +3215,14 @@ export class SupabaseServiceClient extends SupabaseClient {
       method: 'POST',
       body: [{ token: session.token, opened_at: time(session.openedAt), checked_at: time(session.checkedAt), refused_at: time(session.refusedAt) }],
       prefer: 'resolution=merge-duplicates,return=minimal',
+    });
+  }
+
+  /** The notices showing now or within the hour, the newest first (app_notices, appNotices.ts). A malformed one is left out. */
+  async appNotices(): Promise<StoredAppNotice[]> {
+    return rows(await this.request('/rest/v1/rpc/app_notices', { method: 'POST', body: {} })).flatMap((row) => {
+      const notice = storedAppNotice(row);
+      return notice ? [notice] : [];
     });
   }
 

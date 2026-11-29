@@ -77514,6 +77514,9 @@
               "type": "boolean",
               "default": false
             }
+          },
+          {
+            "$ref": "#/components/parameters/PeekApp"
           }
         ],
         "responses": {
@@ -79180,6 +79183,9 @@
               "type": "boolean",
               "default": false
             }
+          },
+          {
+            "$ref": "#/components/parameters/PeekApp"
           }
         ],
         "responses": {
@@ -81314,6 +81320,16 @@
         "schema": {
           "type": "string",
           "pattern": "^[2-9A-HJ-NP-Za-km-z]{12}$"
+        }
+      },
+      "PeekApp": {
+        "name": "X-Peek-App",
+        "in": "header",
+        "required": false,
+        "description": "The app that sends the request, for the notice aimed at it: `<platform> <version> <build>`, with platform iphone, ipad, mac or android, such as `iphone 1.1.22 7400`. Only an app that shows notices sends it.",
+        "schema": {
+          "type": "string",
+          "pattern": "^(iphone|ipad|mac|android) [0-9]{1,4}(\\.[0-9]{1,4}){1,3} [0-9]{1,9}$"
         }
       }
     },
@@ -85179,6 +85195,57 @@
           }
         }
       },
+      "AppNoticeText": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "language",
+          "text"
+        ],
+        "description": "A notice's text in one language: one or two short sentences.",
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "The language, as the apps name languages: en, fr, de, es, it, pl, pt, pt-br, ru or zh."
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "AppNotice": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "texts"
+        ],
+        "description": "A notice the server sets for a while, shown at the top of the parcel list by the apps it is aimed at (their platform, version and build, from X-Peek-App). It never blocks the list. The reader can hide it; another notice has another id.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The notice's own id: a hidden notice stays hidden by it."
+          },
+          "texts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/AppNoticeText"
+            },
+            "description": "The notice in each language it was set in, English always among them. The app shows its own language's, else English's."
+          },
+          "button": {
+            "type": "string",
+            "description": "The notice's button, if any: `update` opens the app's store page, `website` opens `url`. An app shows no button for a value it does not know."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The page of the site the `website` button opens. Absent otherwise."
+          }
+        }
+      },
       "PackageListResponse": {
         "type": "object",
         "additionalProperties": false,
@@ -85191,6 +85258,10 @@
             "items": {
               "$ref": "#/components/schemas/PackageRow"
             }
+          },
+          "notice": {
+            "$ref": "#/components/schemas/AppNotice",
+            "description": "A notice for the app the request comes from (X-Peek-App), when one is aimed at it. Absent otherwise."
           }
         }
       },
@@ -86984,6 +87055,10 @@
           "checkQueued": {
             "type": "boolean",
             "description": "Reading the link queued a check of the parcel, or found one queued or under way: its answer lands within seconds. Absent otherwise."
+          },
+          "notice": {
+            "$ref": "#/components/schemas/AppNotice",
+            "description": "A notice for the app the request comes from (X-Peek-App), when one is aimed at it. Absent otherwise."
           }
         }
       },

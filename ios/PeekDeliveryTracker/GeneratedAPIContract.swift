@@ -5077,8 +5077,21 @@ struct AddPackageFileResponse: Codable, Equatable, Hashable, Sendable {
     var package: Parcel
 }
 
+struct AppNoticeText: Codable, Equatable, Hashable, Sendable {
+    var language: String
+    var text: String
+}
+
+struct AppNotice: Codable, Equatable, Hashable, Sendable, Identifiable {
+    var id: UUID
+    var texts: [AppNoticeText]
+    var button: String? = nil
+    var url: String? = nil
+}
+
 struct PackageListResponse: Codable, Equatable, Hashable, Sendable {
     var packages: [Parcel]
+    var notice: AppNotice? = nil
 }
 
 struct CreatePackageResponse: Codable, Equatable, Hashable, Sendable {
@@ -5717,6 +5730,7 @@ struct PublicParcelResponse: Codable, Equatable, Hashable, Sendable {
     var link: ParcelLink
     var package: PublicPackage
     var checkQueued: Bool? = nil
+    var notice: AppNotice? = nil
 }
 
 struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {

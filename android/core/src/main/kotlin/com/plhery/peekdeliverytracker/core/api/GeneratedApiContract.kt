@@ -5034,8 +5034,23 @@ data class AddPackageFileResponse(
 )
 
 @Serializable
+data class AppNoticeText(
+    val language: String,
+    val text: String,
+)
+
+@Serializable
+data class AppNotice(
+    val id: UUID,
+    val texts: List<AppNoticeText>,
+    val button: String? = null,
+    val url: String? = null,
+)
+
+@Serializable
 data class PackageListResponse(
     val packages: List<Parcel>,
+    val notice: AppNotice? = null,
 )
 
 @Serializable
@@ -5572,6 +5587,7 @@ data class PublicParcelResponse(
     val link: ParcelLink,
     @SerialName("package") val parcel: PublicPackage,
     val checkQueued: Boolean? = null,
+    val notice: AppNotice? = null,
 )
 
 @Serializable

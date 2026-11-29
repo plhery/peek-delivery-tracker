@@ -13,6 +13,7 @@ import { withEventPlaces } from '../../../src/server/eventPlaces';
 import { replaceHalfTyped } from '../../../src/server/halfTypedParcels';
 import { servedOwnParcel, withUsualPlaces } from '../../../src/server/usualPlace';
 import { clientInputs, withSuggestedInputs } from '../../../src/server/suggestedInputs';
+import { loadAppNotices, peekApp, servedAppNotice } from '../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../src/server/carrierOutages';
 import { captureOperationalError } from '../../../src/server/observability';
 import { SupabaseError } from '../../../src/server/supabase';
@@ -34,9 +35,12 @@ export const GET = apiRoute(async (context) => {
   const search = new URL(context.request.url).searchParams;
   const includeArchived = search.get('includeArchived') === 'true';
   const client = requireUserClient(context);
+  const service = requireService(context);
+  const app = peekApp(context.request);
   const [packages] = await Promise.all([
     client.listPackages(includeArchived),
-    loadCarrierOutages(requireService(context)),
+    loadCarrierOutages(service),
+    loadAppNotices(service, app),
     // The parcels are still readable when this fails; the next read records it.
     search.get('hidden') === 'true' ? undefined : client.recordOpened().catch((error: unknown) => {
       if (!(error instanceof SupabaseError)) throw error;
@@ -46,7 +50,8 @@ export const GET = apiRoute(async (context) => {
   const inputs = clientInputs(context.request);
   const served = packages.map((row) => withEventPlaces(withSuggestedInputs(row, inputs), { destination: true }));
   // With its archived parcels, the list holds every delivery the usual town is worked out from.
-  return json({ packages: await withUsualPlaces(client, served, { complete: includeArchived }) });
+  const notice = servedAppNotice(app, context.request);
+  return json({ packages: await withUsualPlaces(client, served, { complete: includeArchived }), ...(notice ? { notice } : {}) });
 }, { serviceRequired: true });
 
 export const POST = apiRoute(async (context) => {

@@ -79978,8 +79978,21 @@ export interface ApiAddPackageFileResponse {
   "package": ApiPackageRow;
 }
 
+export interface ApiAppNoticeText {
+  "language": string;
+  "text": string;
+}
+
+export interface ApiAppNotice {
+  "id": string;
+  "texts": Array<ApiAppNoticeText>;
+  "button"?: string;
+  "url"?: string;
+}
+
 export interface ApiPackageListResponse {
   "packages": Array<ApiPackageRow>;
+  "notice"?: ApiAppNotice;
 }
 
 export interface ApiCreatePackageResponse {
@@ -80393,6 +80406,7 @@ export interface ApiPublicParcelResponse {
   "link": ApiParcelLink;
   "package": ApiPublicPackage;
   "checkQueued"?: boolean;
+  "notice"?: ApiAppNotice;
 }
 
 export interface ApiPublicLookupRequest {

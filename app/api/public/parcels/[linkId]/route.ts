@@ -17,6 +17,7 @@ import {
   parcelAlerts,
   publicParcelResponse,
 } from '../../../../../src/server/publicParcels';
+import { loadAppNotices, peekApp, servedAppNotice } from '../../../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../../../src/server/carrierOutages';
 import { SupabaseError } from '../../../../../src/server/supabase';
 import { isOpenedParcelSyncDue, isTrackingSyncDue } from '../../../../../src/server/trackingSync';
@@ -63,9 +64,10 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
   const service = requireService(context);
   const query = new URL(context.request.url).searchParams;
   const hidden = query.get('hidden') === 'true';
+  const app = peekApp(context.request);
   const [found] = await Promise.all([isParcelLinkId(linkId)
     ? service.publicParcel(linkId, ownerKeyHash(context.request.headers.get('x-parcel-key')), !hidden)
-    : null, loadCarrierOutages(service)]);
+    : null, loadCarrierOutages(service), loadAppNotices(service, app)]);
   if (!found) {
     recordPublicParcelRead('not_found');
     return unavailable();
@@ -92,7 +94,12 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
     }
   }
   recordPublicParcelRead('ok');
-  return json({ ...publicParcelResponse(found, parcelAlerts(service), { inputs: clientInputs(context.request) }), ...(checkQueued ? { checkQueued } : {}) } satisfies ApiPublicParcelResponse);
+  const notice = servedAppNotice(app, context.request);
+  return json({
+    ...publicParcelResponse(found, parcelAlerts(service), { inputs: clientInputs(context.request) }),
+    ...(checkQueued ? { checkQueued } : {}),
+    ...(notice ? { notice } : {}),
+  } satisfies ApiPublicParcelResponse);
 }, {
   authenticated: false,
   serviceRequired: true,

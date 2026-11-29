@@ -678,6 +678,18 @@ See [OBSERVABILITY.md](OBSERVABILITY.md) for verification monitoring.
   run; while they run a job, its `locked_by` ends in `:readers`, and its `sync_job_completed`
   line says `lane: readers`. `SYNC_READER_LANE=off` switches it off from
   the next start: those checks then wait for the run, as before ([ROUTING.md](ROUTING.md)).
+- **App notices**: a notice at the top of the parcel list in the iPhone, Mac and Android apps,
+  such as "iPhone and iPad, build 7272 only: an update is on its way". Nothing shows unless
+  one is set, on the maintainer's go each time. Write `notice.json` (its fields are in
+  [`scripts/app-notice.mjs`](../scripts/app-notice.mjs)), run `node scripts/app-notice.mjs
+  preview notice.json`, read every language and who it shows to, then pipe `set notice.json
+  <code>` to production's psql: the code is the preview's, and changes with anything in the
+  notice. `end <id>` ends one, `list` lists the recent ones. Each server reads them once a
+  minute. The wording is one or two short sentences, in each of the apps' ten languages;
+  English shows where one is missing. A notice is never changed: end it and set another,
+  which readers who hid the first see again. One shows for 48 hours unless its `hours` says
+  otherwise, 30 days at most. Only apps that send `X-Peek-App` get one, in the parcel list
+  and in a link's parcel (`contracts/openapi.json`).
 - **Backups**: back up Postgres independently and regularly test restoring Auth, parcels,
   events and push tables together.
 - **Secrets**: rotate anything exposed. New VAPID keys invalidate all browser subscriptions.

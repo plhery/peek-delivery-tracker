@@ -11,6 +11,7 @@ import { PATCH as carrierChanged } from '../../app/api/public/parcels/[linkId]/c
 import { AMAZON_ACCOUNT_MESSAGE } from '../lib/amazon';
 import * as amazon from './amazonShippingEligibility';
 import { HttpError } from './api';
+import { forgetAppNotices } from './appNotices';
 import { SupabaseAuthenticator } from './auth';
 import * as background from './background';
 import * as linkPostcodes from './linkPostcodes';
@@ -117,9 +118,9 @@ function lookup(body: unknown, ip = nextIp(), headers: Record<string, string> = 
     method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': ip, ...headers }, body: JSON.stringify(body),
   }), { params: Promise.resolve({}) });
 }
-function open(id = linkId, key?: string, ip = nextIp()) {
+function open(id = linkId, key?: string, ip = nextIp(), headers: Record<string, string> = {}) {
   return read(new NextRequest(`https://delivery.example/api/public/parcels/${id}`, {
-    headers: { 'x-real-ip': ip, ...(key === undefined ? {} : { 'x-parcel-key': key }) },
+    headers: { 'x-real-ip': ip, ...(key === undefined ? {} : { 'x-parcel-key': key }), ...headers },
   }), route(id));
 }
 /** `key` null sends no owner key. */
@@ -515,6 +516,25 @@ describe('looking up a parcel without an account', () => {
 describe('reading a parcel link', () => {
   const find = (link: JsonObject = {}, parcel: JsonObject = {}) => vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel')
     .mockResolvedValue({ link: storedLink(link), package: storedPackage(parcel) });
+
+  it('gives an app that shows notices the one aimed at it, and a browser none', async () => {
+    find();
+    const texts = [{ language: 'en', text: 'An update is on its way.' }];
+    const notices = vi.spyOn(SupabaseServiceClient.prototype, 'appNotices').mockResolvedValue([{
+      id: '51000000-0000-4000-a000-0000000000aa', texts, button: 'update', websitePath: null, platforms: ['android'],
+      versions: null, minBuild: null, maxBuild: null, startsAt: Date.now() - 60_000, endsAt: Date.now() + 60_000,
+    }]);
+    try {
+      const browser = await (await open()).json();
+      expect(browser).not.toHaveProperty('notice');
+      expect(notices).not.toHaveBeenCalled();
+      const android = await (await open(linkId, undefined, nextIp(), { 'x-peek-app': 'android 1.4.0 104' })).json();
+      expect(android.notice).toEqual({ id: '51000000-0000-4000-a000-0000000000aa', texts, button: 'update' });
+      expect(await (await open(linkId, undefined, nextIp(), { 'x-peek-app': 'iphone 1.1.22 7400' })).json()).not.toHaveProperty('notice');
+    } finally {
+      forgetAppNotices();
+    }
+  });
 
   it('shows the owner the whole number and only the carrier details a link may show', async () => {
     const found = find({ owner: true });

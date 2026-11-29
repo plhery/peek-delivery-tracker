@@ -24,7 +24,7 @@ Vinted Go ei avalda oma numbrite vormingut. Need on kujud, mida Peeki vedajate n
 Kaht asja on lihtne segi ajada:
 
 - **Jälgimislink.** Jälgimisnupp viib lehele kujul `vintedgo.com/en/tracking/1700000000000001`. See link on kindlaim märk, et pakk kuulub Vinted Go-le.
-- **Väljastuskood.** See ei ole jälgimisnumber: see saabub e-postiga (ja võimalusel SMS-iga), kui pakk on valmis, ning algab alati suurtähega.
+- **Väljastuskood.** See ei ole jälgimisnumber: see saabub e-postiga (ja võib-olla ka SMS-iga), kui pakk on valmis, ning algab alati suurtähega.
 
 Ei leia numbrit üldse? Vaata [kuidas leida oma jälgimisnumber](guide:find-tracking-number). Saadeti muu vedajaga? [Vintedi jälgimine](guide:vinted-orders) katab kõik Vintedi kasutatavad vedajad.
 
@@ -81,7 +81,7 @@ Suhtled Vintediga, mitte Vinted Go-ga: Vintedi klienditeenindus tegeleb kadunud 
 Seisuga 25. oktoober 2026 ei paku Vinted Go ostjatele e-posti ega vormi ning selle telefoniliin on mõeldud abiks pakiautomaadi juures.
 
 - **Tellimuse probleemid** (hilinemine, kadumine, kahjustus, vale ese): Vintedi tugi sinu Vintedi konto tellimuse juurest.
-- **Mure pakiautomaadi juures** Prantsusmaal, Belgias, Hollandis või Hispaanias: vajuta automaadi avalehel nuppu „?“, et näha Vinted Go tugitelefoni ja lahtiolekuaegu. Hollandi ja Belgia kohta annab Vinted Go KKK ka numbri: +31 20 793 2587 inglise keeles (ja prantsuse keeles Belgia jaoks).
+- **Mure pakiautomaadi juures** Prantsusmaal, Belgias, Hollandis või Hispaanias: vajuta automaadi avalehel nuppu „?“, et näha Vinted Go tugitelefoni ja selle tööaega. Hollandi ja Belgia kohta annab Vinted Go KKK ka numbri: +31 20 793 2587 inglise keeles (ja prantsuse keeles Belgia jaoks).
 - **Mure pakiautomaadi juures Portugalis:** vajuta automaadil „Obter ajuda“ ja skaneeri QR-kood telefoniga. See avab reaalajas vestluse Vinted Go toega iga päev kell 7.00–22.00 kohaliku aja järgi.
 
 Vinted hoiatab, et andmepüük saabub ka SMS-iga; prantsuskeelne abi palub andmepüügikirjad edastada aadressile phishing@vinted.com.

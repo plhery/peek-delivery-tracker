@@ -23664,6 +23664,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-spara-paket",
+      "title": "Spåra Pengyou: PY-nummer, skanningar och vem du frågar",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "mtscn",
       "catalog": "mtscn",
       "slug": "meiteshun-spara-paket",
@@ -23946,6 +23954,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-spor-pakke",
+      "title": "Spor Pengyou: PY-numre, scanninger og hvem du spørger",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-spor-pakke",
@@ -24154,6 +24170,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DHLink sporing: numre, statuser og hvem som leverer",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-sporing",
+      "title": "Pengyou sporing: PY-numre, skanninger og hvem du spør",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "mtscn",
@@ -24372,6 +24396,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express -paketin seuranta: YT-numerot, tilat ja tuki",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-paketin-seuranta",
+      "title": "Pengyou-seuranta: PY-numerot, skannaukset ja keneltä kysyä",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "jrt",
@@ -24598,6 +24630,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledování DHLink: čísla, stavy a kdo doručuje",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-sledovani-zasilek",
+      "title": "Sledování Pengyou: čísla PY, skeny a koho se zeptat",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "js-express",
@@ -27228,6 +27268,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express відстеження: YT номери, статуси та контакти",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-vidstezhennia",
+      "title": "Відстеження Pengyou: номери PY, сканування й контакти",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "mtscn",

@@ -240,7 +240,7 @@ class FriendsStoreTests {
     }
 
     @Test
-    fun theDemosSaveTakesTheCountriesSentOrKeepsThoseStoredOnAtFirst() = runTest {
+    fun theDemosSaveTakesTheCountriesSentOrKeepsThoseStored() = runTest {
         val store = FriendsStore(FakeClient())
         store.configure(demo = true)
         val parcels = listOf(deliveredIn("FR", "2026-03-02T10:00:00Z"))
@@ -258,10 +258,11 @@ class FriendsStoreTests {
         save(true)
         assertEquals(true, store.snapshot?.profile?.shareCountries)
         assertEquals(listOf(FriendCountry("FR", 1)), store.snapshot?.ownCard?.stats?.countries)
-        // With no profile stored, as after Disable, a save without them turns them on.
+        // With no profile stored, as after Disable, a save without them leaves them off, as the server does.
         store.act(FriendsActionRequest(FriendsAction.Disable), parcels)
         save(null)
-        assertEquals(true, store.snapshot?.profile?.shareCountries)
+        assertNull(store.snapshot?.profile?.shareCountries)
+        assertNull(store.snapshot?.ownCard?.stats?.countries)
     }
 
     @Test

@@ -46,6 +46,9 @@ internal object Store {
     @Suppress("UNUSED_PARAMETER")
     fun standardIntegrity(context: Context): StandardIntegrity? = null
 
+    /** No "Rate Peek" in Settings: Google Play's page rates Play's copies, and this build asks for no rating. */
+    const val rates = false
+
     /** No label scanner: ML Kit's barcode model is Google's. */
     val scanner: LabelScanner = NoLabelScanner
 

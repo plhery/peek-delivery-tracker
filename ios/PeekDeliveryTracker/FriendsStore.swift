@@ -139,9 +139,9 @@ final class FriendsStore: ObservableObject {
                 switch request.action {
                 case .saveProfile:
                     guard let name = request.nickname, let stats = request.shareStats, let arrival = request.shareArrival else { return nil }
-                    // Left out, the countries keep their stored choice, as the server does; a new profile shares them.
+                    // Left out, the countries keep their stored choice, as the server does.
                     local.profile = FriendProfile(nickname: name.trimmingCharacters(in: .whitespacesAndNewlines), shareStats: stats, shareArrival: arrival,
-                                                  shareCountries: request.shareCountries ?? local.profile?.shareCountries ?? true)
+                                                  shareCountries: request.shareCountries ?? local.profile?.shareCountries)
                 case .disable: local = FriendsSnapshot(friends: [])
                 case .removeFriend: local.friends.removeAll { $0.id == request.friendID }
                 default: errorKey = "friends.demoInvites"; return nil

@@ -60,6 +60,7 @@ import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.NotificationPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.platform.PlayListing
+import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.Recreation
@@ -117,7 +118,7 @@ class SettingsTest {
     @After
     fun forgetAppearance() {
         AppearanceStore.of(compose.activity).set(AppAppearance.DEFAULT)
-        PlayListing.listed = false
+        PlayListing.listed = Store.rates
         shadowOf(compose.activity.application).checkActivities(false)
     }
 
@@ -1116,9 +1117,10 @@ class SettingsTest {
         assertEquals(source.privacyUrl, started()?.dataString)
     }
 
-    /** Until Peek's page on Google Play is public, only its testers could open it: no "Rate Peek". */
+    /** Without the row ([PlayListing.listed]), as in F-Droid's build: no "Rate Peek". */
     @Test
     fun theRateRowWaitsForThePlayListing() {
+        PlayListing.listed = false
         show()
         open()
         assertTrue(exists(SETTINGS_HOME_PAGE))

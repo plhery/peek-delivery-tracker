@@ -16,11 +16,8 @@ object PlayListing {
     /** The Play Store app, which takes `market://` addresses (other stores may too, without Peek). */
     const val STORE_PACKAGE = "com.android.vending"
 
-    /**
-     * Whether Peek's page on Google Play is public. Until it is, only the closed test's testers can open it, and
-     * Settings has no "Rate Peek": set it to true in the release that goes public. Tests set it either way.
-     */
-    var listed: Boolean = false
+    /** Whether Settings has "Rate Peek": in Google Play's build, never in F-Droid's ([Store.rates]). Tests set it either way. */
+    var listed: Boolean = Store.rates
 
     fun storeUri(packageName: String): String = "market://details?id=$packageName"
 

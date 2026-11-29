@@ -40,6 +40,9 @@ internal object Store {
     @Composable
     fun pushRoute(localizer: Localizer): String? = null
 
+    /** Settings' "Rate Peek", which opens Peek's page on Google Play ([PlayListing]). */
+    const val rates = true
+
     /** A notice's Update: Peek's page on Google Play ([PlayListing]). */
     fun openUpdate(context: Context, elsewhere: UriHandler) = PlayListing.open(context, elsewhere)
 }

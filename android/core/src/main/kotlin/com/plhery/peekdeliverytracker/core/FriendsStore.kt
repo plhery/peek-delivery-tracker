@@ -154,8 +154,8 @@ class FriendsStore(private val client: FriendsClient) {
                         val name = request.nickname ?: return null
                         val stats = request.shareStats ?: return null
                         val arrival = request.shareArrival ?: return null
-                        // A save that leaves the countries out keeps what is stored, on at first.
-                        val countries = request.shareCountries ?: local.profile?.shareCountries ?: true
+                        // A save that leaves the countries out keeps what is stored, as the server does.
+                        val countries = request.shareCountries ?: local.profile?.shareCountries
                         local = local.copy(profile = FriendProfile(name.trimmingWhitespacesAndNewlines(), stats, arrival, countries))
                     }
                     FriendsAction.Disable -> local = FriendsSnapshot(friends = emptyList())

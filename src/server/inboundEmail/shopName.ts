@@ -126,10 +126,35 @@ function named(pattern: RegExp, text: string, whole = false): string {
 
 /**
  * A shop's own name as its emails sign them, tidied as a name a carrier's email gives: "EXAMPLE® SHOP AG" is
- * "Example Shop". A name that is only signs and legal forms stays as it was.
+ * "Example Shop", and "Team Example" from example.com is "Example". A name that is only signs and legal forms stays as
+ * it was. `origin` is the address that wrote the email.
  */
-export function shopNameOf(sender: string): string {
-  return tidy(sender) || sender;
+export function shopNameOf(sender: string, origin = ''): string {
+  const shop = withoutTeam(sender, origin);
+  return tidy(shop) || shop;
+}
+
+/**
+ * A shop that signs as its team ("Team Example", "The Example Team", "Dein Example-Team", "L'équipe Example") is the
+ * shop. Only when its address's domain holds the rest of the name and not the team word: "Team Example" writing from
+ * teamexample.com is a shop of that name.
+ */
+const TEAM_NAMES = [
+  /^(?:(?:the|your|dein|ihr|euer|das|het|jouw|uw)\s+)?(.+?)(?:\s+|-)team$/iu,
+  /^(?:team|l['’]\s?[ée]quipe(?:\s+de)?|[ée]quipe|equipa|el\s+equipo\s+de|equipo|il\s+team\s+di|zesp[oó][lł])\s+(.+)$/iu,
+];
+
+function withoutTeam(sender: string, origin: string): string {
+  const compact = (text: string) => text.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+  // Each part of the domain on its own: a "team." mail subdomain is no part of the shop's name.
+  const parts = (origin.split('@')[1] ?? '').split('.').map(compact);
+  for (const pattern of TEAM_NAMES) {
+    const rest = pattern.exec(sender.trim())?.[1]?.trim() ?? '';
+    const shop = compact(rest);
+    if (!shop || parts.some((part) => part.includes(`team${shop}`) || part.includes(`${shop}team`))) continue;
+    if (parts.some((part) => part.includes(shop))) return rest;
+  }
+  return sender;
 }
 
 /**

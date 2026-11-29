@@ -86,3 +86,33 @@ describe('a shop\'s own name, as its emails sign them', () => {
     expect(shopNameOf(sender)).toBe(shop);
   });
 });
+
+describe('a shop that signs as its team', () => {
+  it.each([
+    ['Team Example', 'notice@example.co.uk', 'Example'],
+    ['The Example Team', 'no-reply@mail.example.com', 'Example'],
+    ['Dein Example-Team', 'service@example.de', 'Example'],
+    ['Das Example Shop Team', 'info@example-shop.de', 'Example Shop'],
+    ["L'équipe Exemple", 'contact@exemple.fr', 'Exemple'],
+    ['Équipe Ébène', 'bonjour@ebene.fr', 'Ébène'],
+    ['Il team di Esempio', 'ciao@esempio.it', 'Esempio'],
+    ['TEAM EXAMPLE', 'notice@example.com', 'Example'],
+    ['Team Example', 'hello@team.example.nl', 'Example'],
+  ])('reads "%s" from %s as "%s"', (sender, origin, shop) => {
+    expect(shopNameOf(sender, origin)).toBe(shop);
+  });
+
+  it.each([
+    // A shop named so: its domain holds the team word.
+    ['Team Example', 'hello@teamexample.com'],
+    ['Example Team', 'hello@example-team.de'],
+    // A domain that is not the shop's, or none: nothing says the rest is the shop.
+    ['Team Example', 'news@mailer.invalid'],
+    ['Team Example', ''],
+    // A word that only starts like a prefix ("The").
+    ['Thermo Team', 'info@rmo.com'],
+    ['Teamwork Example', 'info@example.com'],
+  ])('keeps "%s" from "%s"', (sender, origin) => {
+    expect(shopNameOf(sender, origin)).toBe(sender);
+  });
+});

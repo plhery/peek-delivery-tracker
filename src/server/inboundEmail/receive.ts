@@ -198,7 +198,7 @@ export async function receiveInboundMail(
   // its "Follow package" link): it is kept only when they add a parcel, and is ignored when they name none.
   const linksOnly = !carriers.length && !delivered && !shippingSubject(mail.subject);
   const ignored = async (reason: string) => {
-    await service.recordInboundMail(userId, 'ignored', 0, null, shopNameOf(mail.sender));
+    await service.recordInboundMail(userId, 'ignored', 0, null, shopNameOf(mail.sender, mail.origin));
     return finish('ignored', reason);
   };
   if (linksOnly && !mail.trackingLinks.length) return ignored('subject');
@@ -209,7 +209,7 @@ export async function receiveInboundMail(
     await service.recordInboundMail(userId, 'limited', 0);
     return finish('limited', claim.scope ?? 'account');
   }
-  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender);
+  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender, mail.origin);
   // A seller's notice tells of a parcel the reader sent: still followed, its name says so.
   const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
   let waiting = false;

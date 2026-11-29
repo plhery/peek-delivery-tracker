@@ -1,9 +1,9 @@
 ---
 title: SkyPostal 物流查询：SKAMZUS 与 SP 单号、状态与客服
-description: 查询美国发往拉美的 SkyPostal 包裹：了解 SKAMZUS 与 SP…BR 单号、迈阿密枢纽与海关状态码及各国客服邮箱。
+description: 查询美国发往拉美的 SkyPostal 包裹：了解 SKAMZUS 与 SP…BR 单号、迈阿密枢纽、海关状态码及在线客服支持表单。
 slug: skypostal-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 **SkyPostal** 是一家总部位于美国迈阿密的美国本土及美拉跨境包裹派送网络，由 Albert P. 与 A.J. Hernandez 创立（[skypostal.com](https://www.skypostal.com/)）。SkyPostal 依托位于佛罗里达州迈阿密的主要美国出口枢纽，为包括 Amazon、Temu 和 eBay 在内的大型零售商与电商平台承运发往巴西、墨西哥、哥伦比亚、秘鲁、厄瓜多尔、智利和哥斯达黎加的电商包裹，负责出口与进口清关，并将末端派送交由拉美当地合作承运商完成。你可以在 [tracking.skypostal.com](https://tracking.skypostal.com/) 查询，或直接将 SkyPostal 单号或追踪链接粘贴到上方输入框。
@@ -42,25 +42,21 @@ SkyPostal 为每个节点附带 3 位字母事件代码，涵盖电子预清关�
 
 经由 SkyPostal 从美国发往拉美的跨境包裹对海关与税号合规要求严格：
 
-- **买家税号（`TIC` / `HTI`）：** SkyPostal 会记录收到买家税号（`TAX ID COLLECTED`）及因税号异常导致的暂扣（`HOLD FOR PROBLEMATIC TAX ID`）。若轨迹显示 `HTI`，请联系卖家，或附完整追踪单号发送邮件至对应国家的 SkyPostal 客服邮箱。详见 [包裹被海关扣留指南](guide:customs)（英文）。
+- **买家税号（`TIC` / `HTI`）：** SkyPostal 会记录收到买家税号（`TAX ID COLLECTED`）及因税号异常导致的暂扣（`HOLD FOR PROBLEMATIC TAX ID`）。若轨迹显示 `HTI`，请联系卖家，或附上完整追踪单号在 [SkyPostal 支持页面](https://www.skypostal.com/support/) 提交表单。详见 [包裹被海关扣留指南](guide:customs)（英文）。
 - **当地末端派送：** 一旦出现 `CCH`（清关放行）和 `TTC`（移交当地承运商），即由当地承运商负责投递，SkyPostal 追踪器也会同步列出合作商的扫描节点及城镇名称。
 
 ## SkyPostal 包裹延误、暂扣或丢失
 
 - **迈阿密与目的国海关之间的静默期：** 集运包裹在 `FDP`（航班起飞）、`ATC`（抵达目的国）与 `CCH`（清关放行）之间常会暂停更新，以等待清关查验。参阅 [物流为何停止更新](guide:tracking-not-updating)（英文）。
-- **地址有误（`ICA`）或拒收（`DRF`）：** 请先联系下单平台（Amazon、Temu、eBay 等）申请补发或退款；如果包裹仍在当地暂扣，可附完整追踪单号给对应国家的 SkyPostal 客服邮箱发信。另见 [显示已送达却未收到](guide:delivered-not-received)（英文）、[包裹丢失](guide:lost-parcel)（英文）、[包裹破损](guide:damaged-parcel)（英文） 和 [退回寄件人](guide:returned-to-sender)（英文）。
+- **地址有误（`ICA`）或拒收（`DRF`）：** 请先联系下单平台（Amazon、Temu、eBay 等）申请补发或退款；如果包裹仍在当地暂扣，可附上完整追踪单号在 [skypostal.com/support/](https://www.skypostal.com/support/) 提交收件人表单。另见 [显示已送达却未收到](guide:delivered-not-received)（英文）、[包裹丢失](guide:lost-parcel)（英文）、[包裹破损](guide:damaged-parcel)（英文） 和 [退回寄件人](guide:returned-to-sender)（英文）。
 
-## SkyPostal 客服与各国支持邮箱
+## SkyPostal 客服与在线支持表单
 
-在 [SkyPostal 客户服务](https://www.skypostal.com/customer-service) 页面中，SkyPostal 要求终端收件人**通过邮件**联系团队，并务必附上完整追踪单号及咨询详情（公布回复时效为 **3–5 个工作日**）：
+在 [SkyPostal 追踪与支持](https://www.skypostal.com/support/) 页面中，SkyPostal 改为通过两份在线表单受理收件人咨询（不再公开各国直连邮箱），并承诺由对应国家团队在 **24 小时内**回复（支持英语、西班牙语或葡萄牙语）：
 
-- **巴西：** `Brazilcs@skypostal.com`
-- **墨西哥：** `Mexicocs@skypostal.com`
-- **哥伦比亚：** `Colombiacs@skypostal.com`
-- **秘鲁：** `Perucs@skypostal.com`
-- **厄瓜多尔：** `Ecuadorcs@skypostal.com`
-- **其他国家：** `customerservice@skypostal.com`
-- **美国总部：** *SkyPostal*, 2990 NW 75th Ave, Miami, FL 33122, United States（[skypostal.com/about-us](https://www.skypostal.com/about-us)）。
+- **派送问题表单（*Request Help With a Delivery*）：** 用于延误、未送达、破损或退件包裹（需填写单号、姓名、邮箱与目的国：巴西、哥伦比亚、秘鲁、厄瓜多尔、墨西哥、哥斯达黎加或其他）。
+- **其他咨询表单（*Questions or Something Else*）：** 用于修改收件地址、清关与税费、退货或一般问题。
+- **美国总部：** 佛罗里达州迈阿密（[skypostal.com/about/](https://www.skypostal.com/about/)）。
 
 > 请警惕要求点击陌生网站紧急缴税以放行拉美进口包裹的虚假 WhatsApp 或短信。任何真实税费请通过电商平台订单页或官方国家海关/邮政门户核实。参阅 [防范快递诈骗短信](guide:delivery-scam-texts)（英文）。
 
@@ -88,16 +84,16 @@ Peek 读取 SkyPostal 的追踪器，展示对应阶段（“已生成面单”�
 
 ### `HTI`（`HOLD FOR PROBLEMATIC TAX ID`）是什么意思？
 
-表示目的国海关发现收件人税号缺失或不匹配（例如巴西的 CPF 或墨西哥的 RFC）。请联系发货商家，并致信 [skypostal.com/customer-service](https://www.skypostal.com/customer-service) 所列的对应国家 SkyPostal 客服邮箱。
+表示目的国海关发现收件人税号缺失或不匹配（例如巴西的 CPF 或墨西哥的 RFC）。请联系发货商家，并附上完整追踪单号在 [skypostal.com/support/](https://www.skypostal.com/support/) 提交咨询表单。
 
 ### 如何联系 SkyPostal 客服？
 
-请附完整追踪单号发送邮件至目的国对应邮箱（`Brazilcs@`、`Mexicocs@`、`Colombiacs@`、`Perucs@`、`Ecuadorcs@` 或 `customerservice@skypostal.com`）；SkyPostal 公布回复时间为 3–5 个工作日。
+请在 [skypostal.com/support/](https://www.skypostal.com/support/) 使用派送问题或一般咨询表单，填写追踪单号与目的国（支持英语、西班牙语或葡萄牙语）；SkyPostal 公布由对应国家团队在 24 小时内回复。
 
 :::sources
 - [SkyPostal: Official Website](https://www.skypostal.com/) – 美国本土与拉美跨境物流、迈阿密总部
-- [SkyPostal: About Us](https://www.skypostal.com/about-us) – 公司历程与拉美私营派送网络
-- [SkyPostal: Customer Service](https://www.skypostal.com/customer-service) – 各国收件人客服邮箱（巴西、墨西哥、哥伦比亚、秘鲁、厄瓜多尔与通用）、Amazon/Temu/eBay 合作说明与 3–5 个工作日回复时效（Peek 帮助链接）
+- [SkyPostal: About](https://www.skypostal.com/about/) – 公司历程、迈阿密总部与拉美私营派送网络
+- [SkyPostal: Support and Package Tracking](https://www.skypostal.com/support/) – 按国家分流在线收件人表单（巴西、哥伦比亚、秘鲁、厄瓜多尔、墨西哥、哥斯达黎加与其他）、Amazon/Temu/eBay 合作说明、西语/葡语支持与 24 小时回复时效
 - [SkyPostal: Tracking Portal](https://tracking.skypostal.com/) – 公开单票追踪页面
 - [Universal Parcel Scraper: skypostal](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/skypostal) – `SKAMZUS` 与 `SP...BR` 识别规则、`tracking.skypostal.com` 链接规则、3 位事件代码映射（`DRC`–`DEL`、`DTP`、`HTI`）与扫描时区处理
 :::

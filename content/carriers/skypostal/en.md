@@ -1,9 +1,9 @@
 ---
 title: SkyPostal tracking: SKAMZUS & SP codes, statuses & support
-description: Track a SkyPostal parcel from the US to Latin America: SKAMZUS and SP...BR codes, Miami hub and customs scan codes (CEN, HTI, DEL) and country support emails.
+description: Track a SkyPostal parcel from the US to Latin America: SKAMZUS and SP...BR codes, Miami hub and customs scan codes (CEN, HTI, DEL) and recipient support.
 slug: skypostal-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 **SkyPostal** is a Miami-headquartered US domestic and cross-border Latin America parcel delivery network founded by Albert P. and A.J. Hernandez ([skypostal.com](https://www.skypostal.com/)). Operating through its main US export hub in Miami, Florida, SkyPostal moves e-commerce parcels for major retailers and marketplaces — including Amazon, Temu and eBay — into Brazil, Mexico, Colombia, Peru, Ecuador, Chile and Costa Rica, clearing export and import customs and handing off final doorstep delivery to regional Latin American partners. You can check a shipment on [tracking.skypostal.com](https://tracking.skypostal.com/) or paste your SkyPostal tracking number or link into the box above.
@@ -42,25 +42,21 @@ Note that `DTP` (*Delivered from airline to operator*) simply means the airline 
 
 Cross-border shipments moving from the United States into Latin America through SkyPostal rely on strict customs and tax-ID compliance:
 
-- **Buyer tax ID (`TIC` / `HTI`):** SkyPostal's scans record when the buyer's tax ID is collected (`TAX ID COLLECTED`) and when a parcel is held over it (`HOLD FOR PROBLEMATIC TAX ID`). If tracking shows `HTI`, ask the seller, or email SkyPostal's support address for your country with your full tracking number. See [parcels held at customs](guide:customs).
+- **Buyer tax ID (`TIC` / `HTI`):** SkyPostal's scans record when the buyer's tax ID is collected (`TAX ID COLLECTED`) and when a parcel is held over it (`HOLD FOR PROBLEMATIC TAX ID`). If tracking shows `HTI`, ask the seller, or submit a request on [SkyPostal's support page](https://www.skypostal.com/support/) with your full tracking number. See [parcels held at customs](guide:customs).
 - **Local last-mile delivery:** once `CCH` (*Customs cleared*) and `TTC` (*Tendered to local carrier*) appear, a local carrier delivers the parcel, and SkyPostal's tracker lists its scans with the partner's town.
 
 ## SkyPostal parcel delayed, held or missing
 
 - **Quiet gaps between Miami and destination customs:** tracking often pauses between `FDP` (`FLIGHT DEPARTED`), `ATC` (`ARRIVED IN COUNTRY`) and `CCH` (`CUSTOMS CLEARED`) while consolidated shipments clear customs inspection. See [why tracking stops updating](guide:tracking-not-updating).
-- **Address errors (`ICA`) or refused deliveries (`DRF`):** contact your online marketplace (Amazon, Temu, eBay, etc.) first for reshipment or refund, and email SkyPostal's dedicated country support address with your full tracking number if the parcel is still held locally. See [delivered but not received](guide:delivered-not-received), [lost parcel](guide:lost-parcel), [damaged parcel](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
+- **Address errors (`ICA`) or refused deliveries (`DRF`):** contact your online marketplace (Amazon, Temu, eBay, etc.) first for reshipment or refund, and use the recipient forms on [skypostal.com/support/](https://www.skypostal.com/support/) with your full tracking number if the parcel is still held locally. See [delivered but not received](guide:delivered-not-received), [lost parcel](guide:lost-parcel), [damaged parcel](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
 
-## SkyPostal customer service and country support emails
+## SkyPostal customer service and recipient support
 
-On [SkyPostal Customer Service](https://www.skypostal.com/customer-service), SkyPostal asks final recipients to contact the team **by email** and always include their full tracking number and inquiry details (published response time: **3–5 business days**):
+On [SkyPostal Tracking & Support](https://www.skypostal.com/support/), SkyPostal handles recipient enquiries through two online support forms rather than direct email addresses, with replies from your country's team promised **within 24 hours** (you can write in English, Spanish or Portuguese):
 
-- **Brazil:** `Brazilcs@skypostal.com`
-- **Mexico:** `Mexicocs@skypostal.com`
-- **Colombia:** `Colombiacs@skypostal.com`
-- **Peru:** `Perucs@skypostal.com`
-- **Ecuador:** `Ecuadorcs@skypostal.com`
-- **All other countries:** `customerservice@skypostal.com`
-- **US headquarters:** *SkyPostal*, 2990 NW 75th Ave, Miami, FL 33122, United States ([skypostal.com/about-us](https://www.skypostal.com/about-us)).
+- **Delivery help form (*Request Help With a Delivery*):** for late, missing, damaged or returned parcels (requires your tracking number, name, email address and destination country — Brazil, Colombia, Peru, Ecuador, Mexico, Costa Rica or Other).
+- **General questions form (*Questions or Something Else*):** for a change of delivery address, customs, duties or taxes, returns or general questions.
+- **US headquarters:** Miami, Florida ([skypostal.com/about/](https://www.skypostal.com/about/)).
 
 > Beware of fake WhatsApp or SMS messages demanding an urgent tax payment through an unfamiliar website to release a Latin America import. Verify any real customs tax directly through your marketplace order page or official national customs/postal portal. See [delivery scam texts](guide:delivery-scam-texts).
 
@@ -88,16 +84,16 @@ It does not mean your parcel was delivered to your house. `DTP` means the airlin
 
 ### What does `HTI` (`HOLD FOR PROBLEMATIC TAX ID`) mean?
 
-Destination customs flagged a missing or mismatched recipient tax ID (such as CPF in Brazil or RFC in Mexico). Contact your retailer and email the country-specific SkyPostal support address listed on [skypostal.com/customer-service](https://www.skypostal.com/customer-service).
+Destination customs flagged a missing or mismatched recipient tax ID (such as CPF in Brazil or RFC in Mexico). Contact your retailer and submit a request on [skypostal.com/support/](https://www.skypostal.com/support/) with your full tracking number.
 
 ### How do I contact SkyPostal customer service?
 
-Email the destination desk (`Brazilcs@`, `Mexicocs@`, `Colombiacs@`, `Perucs@`, `Ecuadorcs@`, or `customerservice@skypostal.com`) with your tracking number; SkyPostal states replies take 3–5 business days.
+Use the recipient delivery help or general questions form on [skypostal.com/support/](https://www.skypostal.com/support/) with your tracking number and destination country (English, Spanish or Portuguese); SkyPostal states your country's team replies within 24 hours.
 
 :::sources
 - [SkyPostal: Official Website](https://www.skypostal.com/) – US domestic and Latin America cross-border shipping, Miami FL headquarters
-- [SkyPostal: About Us](https://www.skypostal.com/about-us) – company history and Latin America private delivery network
-- [SkyPostal: Customer Service](https://www.skypostal.com/customer-service) – recipient support emails by country (Brazil, Mexico, Colombia, Peru, Ecuador, general), Amazon/Temu/eBay partner note and 3–5 business day response time (help URL linked by Peek)
+- [SkyPostal: About](https://www.skypostal.com/about/) – company history, Miami headquarters and Latin America private delivery network
+- [SkyPostal: Support and Package Tracking](https://www.skypostal.com/support/) – online recipient delivery help and general questions forms by country (Brazil, Colombia, Peru, Ecuador, Mexico, Costa Rica, Other), Amazon/Temu/eBay partner note, Spanish/Portuguese support and 24-hour response time
 - [SkyPostal: Tracking Portal](https://tracking.skypostal.com/) – public single-parcel tracker
 - [Universal Parcel Scraper: skypostal](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/skypostal) – `SKAMZUS` and `SP...BR` detection rules, `tracking.skypostal.com` link rules, 3-letter event code map (`DRC`–`DEL`, `DTP`, `HTI`) and the scan clocks
 :::

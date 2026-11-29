@@ -26944,6 +26944,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#6aae66"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-urmarire-colet",
+      "title": "YTO Express urmărire colet: numere YT, statusuri și contact",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-urmarire-colet",
@@ -27280,6 +27288,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Straightship проследяване: STRTD номера, статуси и доставка",
       "name": "Straightship",
       "color": "#6aae66"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-prosledyavane-na-pratka",
+      "title": "YTO Express проследяване: YT номера, статуси и контакт",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "eushipments",
@@ -27660,6 +27676,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#6aae66"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-entopismos-dematos",
+      "title": "YTO Express εντοπισμός: αριθμοί YT, καταστάσεις, επικοινωνία",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-parakolouthisi",
@@ -27974,6 +27998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#6aae66"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-pracenje-posiljke",
+      "title": "YTO Express praćenje pošiljke: YT brojevi, statusi i kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-pracenje-posiljke",
@@ -28278,6 +28310,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledenje Straightship: številke STRTD, statusi in dostava",
       "name": "Straightship",
       "color": "#6aae66"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-sledenje-posiljki",
+      "title": "YTO Express sledenje pošiljki: YT številke, statusi in stik",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "pengyou",

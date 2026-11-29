@@ -23158,6 +23158,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-pakket-volgen",
+      "title": "Allegro One pakket volgen: One Box, One Punkt & Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "postnord",
       "catalog": "postnord",
       "slug": "postnord-pakket-volgen",
@@ -23536,6 +23544,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-spara-paket",
+      "title": "Spåra Allegro One: One Box, One Punkt och One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "postnord",
       "catalog": "postnord",
       "slug": "postnord-spara-paket",
@@ -23778,6 +23794,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-spor-pakke",
+      "title": "Spor Allegro One: One Box, One Punkt og One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "postnord",
       "catalog": "postnord",
       "slug": "postnord-spor-pakke",
@@ -23972,6 +23996,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62337"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-sporing",
+      "title": "Spor Allegro One: One Box, One Punkt og One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "postnord",
       "catalog": "postnord",
       "slug": "postnord-sporing",
@@ -24132,6 +24164,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO France -seuranta: GFFR-numerot, tilat ja apu",
       "name": "GOFO France",
       "color": "#fc4c02"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-paketin-seuranta",
+      "title": "Allegro One seuranta: One Box, One Punkt ja One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "postnord",
@@ -26292,6 +26332,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження GOFO France: номери GFFR, статуси і допомога",
       "name": "GOFO France",
       "color": "#fc4c02"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-vidstezhennia",
+      "title": "Відстеження Allegro One: One Box, One Punkt і One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "meest",

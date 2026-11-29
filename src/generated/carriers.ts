@@ -23786,6 +23786,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-spor-pakke",
+      "title": "Cainiao sporing: numre, statusser og kundeservice",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-spor-pakke",
@@ -24012,6 +24020,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-sporing",
+      "title": "Cainiao sporing: numre, statuser og kundeservice",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-sporing",
@@ -24212,6 +24228,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress paketin seuranta: YT-numerot, tilat ja toimitus",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-paketin-seuranta",
+      "title": "Cainiao-seuranta: numerot, tilat ja asiakaspalvelu",
+      "name": "Cainiao",
+      "color": "#e62e04"
     },
     {
       "id": "inpost",
@@ -24440,6 +24464,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-sledovani-zasilek",
+      "title": "Sledování Cainiao: čísla, stavy a kontakty",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-sledovani-zasilek",
@@ -24592,6 +24624,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie YunExpress: YT čísla, stavy a kto doručuje",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-sledovanie-zasielok",
+      "title": "Sledovanie Cainiao: čísla, stavy a kontakty",
+      "name": "Cainiao",
+      "color": "#e62e04"
     },
     {
       "id": "inpost",

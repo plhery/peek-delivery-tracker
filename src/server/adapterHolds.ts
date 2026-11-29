@@ -9,7 +9,7 @@ import type { SupabaseServiceClient } from './supabase';
  * deploy takes up the ones still running instead of asking again what they held off: the
  * direct step's rest after a check only a browser passes, USPS's outage pause, Correios's read
  * window, iMile's day without asking Cainiao about a number, Veho's rest of a browser it refused
- * an attestation. Loading drops the holds that ended. A hold's key can hold a tracking number:
+ * an attestation, DHL Express's pause of an API key, kept under a hash of the key. Loading drops the holds that ended. A hold's key can hold a tracking number:
  * nothing here logs it. The adapters carry on without the store when it fails.
  */
 export function adapterHoldStore(

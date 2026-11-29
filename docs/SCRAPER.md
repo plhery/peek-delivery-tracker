@@ -48,7 +48,8 @@ The adapters' pauses and pacing outlive a deploy the same way: the server hands
 service-role only. The scraper saves each hold as it starts (a direct step's rest after a
 check only a browser passes, as MailAmericas' browser check imposes; USPS's outage pause;
 Correios's read window; iMile's day without asking Cainiao about a number; Veho's rest of a
-browser it refused an attestation) and takes up those still running at start; each start
+browser it refused an attestation; DHL Express's pause of an API key the API refused or rate-limited,
+kept under a hash of the key) and takes up those still running at start; each start
 deletes the ones that ended. An iMile hold's key is a tracking number, so the table stays out
 of logs. Without it, the holds live in the process as before.
 

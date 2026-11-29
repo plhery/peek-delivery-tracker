@@ -23822,6 +23822,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#043a82"
     },
     {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-pakket-volgen",
+      "title": "Meiteshun pakket volgen: AMTS-nummers, scans en hulp",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
       "id": "cttyex",
       "catalog": "cttyex",
       "slug": "cttyex-tracking",
@@ -24474,6 +24482,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#043a82"
     },
     {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-spor-pakke",
+      "title": "Meiteshun sporing: AMTS-numre, skanninger og kontakt",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-spor-pakke",
@@ -25054,6 +25070,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#043a82"
     },
     {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-paketin-seuranta",
+      "title": "Meiteshun seuranta: AMTS-numerot, tapahtumat ja tuki",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-lahetyksen-seuranta",
@@ -25336,6 +25360,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#043a82"
     },
     {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-sledovani-zasilek",
+      "title": "Meiteshun sledování: čísla AMTS, skeny a kontakty",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
       "id": "jrt",
       "catalog": "jrt",
       "slug": "jrt-sledovani-zasilky",
@@ -25592,6 +25624,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Pengyou: čísla PY, skeny a koho sa opýtať",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-sledovanie-zasielok",
+      "title": "Meiteshun sledovanie: čísla AMTS, skeny a kontakty",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
     },
     {
       "id": "jrt",
@@ -27114,6 +27154,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Pengyou praćenje: PY brojevi, skenovi i koga pitati",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-pracenje-posiljke",
+      "title": "Meiteshun praćenje: AMTS brojevi, skenovi i kontakt",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
     },
     {
       "id": "huaya-express",

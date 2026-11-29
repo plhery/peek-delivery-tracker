@@ -35,7 +35,7 @@ SEUR-jeva spletna stran za sledenje je v španščini in angleščini. Spodnji s
 | `RECOGIDA NO REALIZADA: CLIENTE CERRADO O AUSENTE. SE PUEDE REPROGRAMAR UNA NUEVA FECHA DE RECOGIDA.` | Kurir ga ni mogel prevzeti: pošiljatelj je bil zaprt ali odsoten. To ni neuspela dostava vam: Peek še vedno prikazuje »Label created«. |
 | `LA RECOGIDA HA SIDO REALIZADA.` | Kurir je prevzel paket: ima ga SEUR. |
 | `EL ENVÍO HA SIDO DEPOSITADO EN UN PUNTO SEUR PICKUP.` | Pošiljatelj ga je oddal na točki SEUR Pickup, kjer ga SEUR prevzame. |
-| `EL ENVÍO HA SIDO RECEPCIONADO EN LAS INSTALACIONES DE ORIGEN DE SEUR. COMIENZA EL TRÁNSITO A DESTINO` | SEUR ga je prejel v svojem izhodnem depojnem centru in je na poti. |
+| `EL ENVÍO HA SIDO RECEPCIONADO EN LAS INSTALACIONES DE ORIGEN DE SEUR. COMIENZA EL TRÁNSITO A DESTINO` | SEUR ga je prejel v svojem izhodnem depoju in je na poti. |
 | `EL ENVÍO ESTÁ EN TRÁNSITO. PRÓXIMAMENTE LLEGARÁ A LAS INSTALACIONES DE DESTINO.` | Na poti v depo, ki dostavlja na vašem območju. |
 | `EN ENVÍO HA SIDO RECEPCIONADO EN LAS INSTALACIONES DE DESTINO. PRONTO SALDRÁ A REPARTO.` | V depoju, ki dostavlja na vašem območju, pri čemer dostavna vožnja še sledi: še ni na dostavi, zato Peek prikazuje »In transit« (*EN ENVÍO* je SEUR-jev zapis). |
 | `EL ENVÍO SERÁ ENTREGADO EN LA FECHA CONCERTADA. ACTUALIZAREMOS LA SITUACIÓN.` | Dogovorjen je bil dan dostave. |

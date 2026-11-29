@@ -68,15 +68,15 @@ Märgitud kohale toimetatuks, aga pole sinu käes? Kui jälgimine ütleb `EL ENV
 
 ## SEUR-i klienditeenindus
 
-SEUR-i klienditeeninduseks ava miSEUR-i tugiala aadressil seur.com.
+SEUR-i klienditeenindusega ühenduse võtmiseks ava miSEUR-i tugiala aadressil seur.com.
 
-> Veebruaris 2021 hoiatas Hispaania riiklik küberturvalisuse instituut INCIBE SEUR-i nime kasutavate võlts-SMS-ide eest: link viis SEUR-i saidi koopiale, mis küsis kaardiandmete varastamiseks väikest makset. Selle nõuanne: ära ava linki, trüki paki kontrollimiseks SEUR-i aadress ise brauserisse ja kui oled oma kaardiandmed sisestanud, võta võimalikult kiiresti ühendust oma pangaga.
+> 2021. aasta veebruaris hoiatas Hispaania riiklik küberturvalisuse instituut INCIBE SEUR-i nime kasutavate võlts-SMS-ide eest: link viis SEUR-i saidi koopiale, mis küsis kaardiandmete varastamiseks väikest makset. Selle nõuanne: ära ava linki, trüki paki kontrollimiseks SEUR-i aadress ise brauserisse ja kui oled oma kaardiandmed sisestanud, võta võimalikult kiiresti ühendust oma pangaga.
 
 ## SEUR-i pakkide jälgimine Peekiga
 
-[Peek](/) küsib 21-kohaliste numbrite kohta otse SEUR-ilt. 14 numbri puhul küsib see korraga tõenäolistelt vedajatelt, Hispaania lugejatele SEUR-ilt esimesena. Näed „Checking tracking services…“ ja seejärel „SEUR has this parcel.“, kui pakki tunneb ainult SEUR; muul juhul vajuta „Change“ ja vali SEUR. Tee sama 7-kohalise numbriga: SEUR taaskasutab neid, seega Peek ei küsi sellise kohta SEUR-ilt omal algatusel. Töötab ka miSEUR-i või reaalajas jälgimise link parameetriga `tracking=` ning postiindeksit pole vaja. 21-kohalist numbrit, mille 13.–15. number on `000`, peetakse [Australia Posti](carrier:australia-post) omaks: vali SEUR nupuga „Change“.
+[Peek](/) küsib 21-kohaliste numbrite kohta otse SEUR-ilt. 14-kohaliste numbrite puhul küsib see korraga tõenäolistelt vedajatelt, Hispaania lugejatele SEUR-ilt esimesena. Näed „Checking tracking services…“ ja seejärel „SEUR has this parcel.“, kui pakki tunneb ainult SEUR; muul juhul vajuta „Change“ ja vali SEUR. Tee sama 7-kohalise numbriga: SEUR taaskasutab neid, seega Peek ei küsi sellise kohta SEUR-ilt omal algatusel. Töötab ka miSEUR-i või reaalajas jälgimise link parameetriga `tracking=` ning postiindeksit pole vaja. 21-kohalist numbrit, mille 13.–15. number on `000`, peetakse [Australia Posti](carrier:australia-post) omaks: vali SEUR nupuga „Change“.
 
-Peek näitab olekut, ajalugu ja kaalu. SEUR ei anna oma skaneeringutele asukohta, seega ei ilmu kaardile midagi. Olekud jäävad SEUR-i hispaania keelde; kättetoimetatud kuvatakse kui „Delivered“. Peek jätab välja pakkide arvu, saatja, saaja ning kättetoimetamise PIN- ja QR-koodi. SEUR-i skaneerimisaegadel pole usaldusväärset ajavööndit, seega loeb Peek neid Madridi ajas ja näitab SEUR-i enda ajalugu. Mitmepakilisi saadetisi jälgitakse ainult teiste jälgimisteenuste kaudu. Saad teavituse, kui olek muutub.
+Peek näitab olekut, ajalugu ja kaalu. SEUR ei anna oma skaneeringutele asukohta, seega ei ilmu kaardile midagi. Olekud jäävad SEUR-i hispaania keelde; kättetoimetatud kuvatakse kui „Delivered“. Peek jätab välja pakkide arvu, saatja, saaja ning kättetoimetamise PIN- ja QR-koodi. SEUR-i skaneerimisaegadel pole usaldusväärset ajavööndit, seega loeb Peek neid Madridi ajas ja näitab SEUR-i enda ajalugu. Mitmepakilisi saadetisi jälgitakse ainult teiste jälgimisteenuste kaudu. Saad lasta end teavitada, kui olek muutub.
 
 ## Küsimused SEUR-i jälgimise kohta
 
@@ -96,6 +96,6 @@ Mitte päris: SEUR on üks Geoposti kontserni tarnebrände DPD kõrval.
 - [Geopost: Who we are](https://www.geopost.com/en/about-us/who-we-are/) – SEUR kontserni tarnebrändide seas koos DPD-ga
 - [Geopost: SEUR](https://www.geopost.com/en/about-us/our-companies-and-partners/seur/) – kiirvedu Hispaanias, Pickup kauplused ja pakiautomaadid
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – müüja vastutab kahjustuste eest kuni kauba kättesaamiseni
-- [INCIBE: Circulan SMS fraudulentos que suplantan a SEUR (hispaania keeles)](https://www.incibe.es/ciudadania/avisos/circulan-sms-fraudulentos-que-suplantan-seur-que-no-te-enganen) – veebruari 2021 hoiatus: võlts-SMS, väike makse, kaardiandmed, aadressi käsitsi sisestamine, pangaga ühenduse võtmine
+- [INCIBE: Circulan SMS fraudulentos que suplantan a SEUR (hispaania keeles)](https://www.incibe.es/ciudadania/avisos/circulan-sms-fraudulentos-que-suplantan-seur-que-no-te-enganen) – 2021. aasta veebruari hoiatus: võlts-SMS, väike makse, kaardiandmed, aadressi käsitsi sisestamine, pangaga ühenduse võtmine
 - [Universal Parcel Scraper: SEUR](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seur) – otsing ilma kontota, jälgimine hispaania ja inglise keeles, numbrikujud, olekud ja etapid, vastus „ei leitud“, tugileht, mida Peek loeb
 :::

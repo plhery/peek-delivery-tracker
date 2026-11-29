@@ -2,7 +2,7 @@
   {"id": "quickpac", "catalog": "quickpac", "name": "Quickpac", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "cs", "sl"]},
   { "id": "planzer", "catalog": "planzer", "name": "Planzer", "languages": ["en", "de", "fr", "it", "es", "pt", "pl"] },
   { "id": "colis-prive", "catalog": "colis-prive", "name": "Colis Privé", "languages": ["en", "fr", "nl", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "brt", "catalog": "brt", "name": "BRT", "languages": ["en", "it", "de", "fr", "es", "pl", "pt", "zh", "pt-br"] },
+  { "id": "brt", "catalog": "brt", "name": "BRT", "languages": ["en", "it", "de", "fr", "es", "pl", "pt", "zh", "pt-br", "uk", "sv", "da", "nb", "cs"] },
   { "id": "correos-express", "catalog": "correos-express", "name": "Correos Express", "languages": ["en", "es", "pt", "fr", "de", "it", "pl", "zh", "pt-br", "cs", "nb", "nl"] },
   { "id": "nacex", "catalog": "nacex", "name": "NACEX", "languages": ["en", "es", "pt", "fr", "de", "it", "pl", "zh", "pt-br", "nl"] },
   { "id": "yunexpress", "catalog": "yunexpress", "name": "YunExpress", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "zh", "pt-br", "uk", "ro", "sv", "sl", "lt", "lv", "et", "sr", "sk", "hu", "bg", "el", "hr", "nl", "da", "nb", "fi", "cs"] },

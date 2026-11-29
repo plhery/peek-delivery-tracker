@@ -23472,6 +23472,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "sv": [
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-spara-paket",
+      "title": "Spåra BRT: nummer, statusar och missade leveranser",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-spara-paket",
@@ -23690,6 +23698,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "da": [
     {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-spor-pakke",
+      "title": "BRT sporing: numre, statusser og missede leveringer",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-spor-pakke",
@@ -23851,6 +23867,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "nb": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-sporing",
+      "title": "BRT sporing: numre, statuser og missede leveringer",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "correos-express",
       "catalog": "correos-express",
@@ -24174,6 +24198,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledování Quickpac: 18místné číslo, stavy a kontakt",
       "name": "Quickpac",
       "color": "#ed1c24"
+    },
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-sledovani-zasilek",
+      "title": "Sledování BRT: čísla, stavy a nezastižené doručení",
+      "name": "BRT",
+      "color": "#dc0032"
     },
     {
       "id": "correos-express",
@@ -25973,6 +26005,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
     }
   ],
   "uk": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-vidstezhennia",
+      "title": "Відстеження BRT: номери, статуси і пропущена доставка",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
     {
       "id": "yunexpress",
       "catalog": "yunexpress",

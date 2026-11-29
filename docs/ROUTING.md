@@ -223,7 +223,7 @@ A failed source waits before it is retried for that parcel:
 | Transport, a bot check met by a carrier's own adapter (`challenge`), a missing input its owner can give, and `no_history` (a provider answered but has nothing, or the carrier lists the parcel without scans or does not know it yet; either answered with a reused number's earlier parcel); a passing not found (below) | 15 min | 6 h |
 | Other verification, schema, or a number or input the source refuses (`invalid_input`), as one it does not issue or one it finds several parcels under; not found by a carrier's own adapter | 1 h | 6 h |
 | A number a universal provider refuses (`invalid_input`), sent no postcode | 1 h, then 2 h, then 4 h | 24 h |
-| A carrier's own adapter asking for an input no field gives for the number | 6 h, then 12 h | 24 h |
+| A carrier's own adapter asking for an input no field gives for the number, or holding the number but withholding its scans (`tracking_withheld`, as ORLEN Paczka's error 1004) | 6 h, then 12 h | 24 h |
 | Not found by a universal provider, or by a carrier a provider named that the parcel is neither filed under nor confirmed for | 24 h | 24 h |
 | `no_history` from a universal provider for a number nothing has answered for yet | 45 min, then 4 h, then 12 h | 24 h |
 
@@ -965,7 +965,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   For those carriers, and for one that knew the number or gave no answer, the next check
   waits 1, 2, 4, then 6 hours, since a parcel appears once it is handed over. After six
   misses the wait is a day, but the carrier the number points to is still asked every 6
-  hours. For a number nobody
+  hours. One whose lookup found the scans withheld (`tracking_withheld`) waits 6 h, then
+  12 h, then a day, as its own failure would. For a number nobody
   has seen, a wait that would outlast its hourly checks ends an hour before they do, half
   an hour after the ask at the soonest: the last of them asks the carriers again, those
   ranked first among them, before the checks slow down or a lookup leaves the schedule.
@@ -1078,6 +1079,7 @@ A parcel often changes carrier at the border. The origin history is always kept.
   asking for an input the probe cannot give it (anything but those postcodes, as SwiftX's
   recipient phone digits, which a parcel keeps for its own carrier alone) is asked again after
   6 h, then 12 h, then daily, whatever the origin's news, and 5 min after a refresh by hand.
+  So is one that withholds its scans (`tracking_withheld`).
   A partner that does not know the item yet, or answers inconclusively, is not
   reported as `provider_failed`; its network failures and server errors still are.
 - A parcel filed under a carrier only universal providers track has no origin adapter to name

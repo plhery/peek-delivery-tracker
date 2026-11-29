@@ -8,11 +8,20 @@ import { PLACEHOLDER_NUMBER } from '../lib/messages';
  * source answered, but may not prove absence, so the adapter raises these as
  * inconclusive with these reasons. A regional tracker that does not list the item
  * (DHL eCommerce's Webtrack, `webtrack_not_found`) is no such answer: the carrier's
- * global one may know it.
+ * global one may know it. Nor is one that withholds the item's scans (WITHHELD_REASON)
+ * a failure: it answered, and answers the same until something changes.
  */
 export const UNKNOWN_ITEM_REASONS: ReadonlySet<string> = new Set([
-  'status_api_not_found', 'portal_not_found', 'no_history', 'webtrack_no_history',
+  'status_api_not_found', 'portal_not_found', 'no_history', 'webtrack_no_history', 'tracking_withheld',
 ]);
+
+/**
+ * A carrier's tracking that holds the number but shows no scan for it: ORLEN Paczka's error 1004 (a wrong
+ * number, a parcel already collected or an Allegro one), MaltaPost's untrackable items, an item type
+ * Slovenská pošta or PIN AG does not track. Asking again soon gets the same answer, so routing waits
+ * longer before it does (trackingRouting.ts).
+ */
+export const WITHHELD_REASON = 'tracking_withheld';
 
 /**
  * A carrier's tracking that places the parcel with its group's unit in another

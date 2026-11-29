@@ -703,6 +703,26 @@ describe('persistent tracking routing', () => {
       routing = { ...routing, failures: { [carrier]: { ...failure, retry_at: time.toISOString() } } };
     }
   });
+  it.each([
+    ['holds the number but withholds its scans', 'tracking_withheld',
+      ['2026-09-10T18:00:00.000Z', '2026-09-11T00:00:00.000Z', '2026-09-11T12:00:00.000Z', '2026-09-11T12:00:00.000Z']],
+    ['does not know the item yet', 'portal_not_found',
+      ['2026-09-10T12:15:00.000Z', '2026-09-10T12:30:00.000Z', '2026-09-10T13:00:00.000Z', '2026-09-10T14:00:00.000Z']],
+  ])('waits for a carrier that %s, an answer without history', async (_label, reason, waits) => {
+    let routing: JsonObject = state({ configured_carrier: 'orlen-paczka' });
+    for (const wait of waits) {
+      const { router, direct, universal } = setup();
+      direct.mockRejectedValue(new IndeterminateError('ORLEN Paczka', 'No tracking for this number', { reason }));
+      universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+      const failed = await router.fetch(parcel({ carrier: 'orlen-paczka', carrier_data: { routing } }), false)
+        .catch((error: { routing: JsonObject }) => ({ result: { routing: error.routing } }));
+      routing = failed.result.routing as JsonObject;
+      const failure = (routing as { failures: Record<string, JsonObject> }).failures['orlen-paczka']!;
+      expect(failure).toMatchObject({ kind: 'no_history', retry_at: wait });
+      expect(failure.withheld === true).toBe(reason === 'tracking_withheld');
+      routing = { ...routing, failures: { 'orlen-paczka': { ...failure, retry_at: time.toISOString() } } };
+    }
+  });
   it('records a named carrier\'s answer behind the provider\'s delivered stage it sets aside', async () => {
     const { router, direct, universal } = setup();
     universal.mockResolvedValue({ ...history(), discovered_carrier: 'ups', current_stage: 'delivered', status: 'delivered' });
@@ -1758,6 +1778,20 @@ describe('persistent tracking routing', () => {
       // Its lookup is recorded as one without history.
       expect(mark).toHaveBeenCalledWith('dpd', verdict);
       expect(unmark).not.toHaveBeenCalled();
+    });
+    it('asks a carrier that knows the number but withholds its scans again after 6 h, 12 h, then daily', async () => {
+      let probes: JsonObject = {};
+      for (const [count, wait] of [[1, '2026-09-10T18:00:00.000Z'], [2, '2026-09-11T00:00:00.000Z'],
+        [3, '2026-09-11T12:00:00.000Z'], [4, '2026-09-11T12:00:00.000Z']] as const) {
+        const { router, direct, recognize } = setup();
+        recognize.mockImplementation(knows('dpd'));
+        direct.mockRejectedValue(new IndeterminateError('DPD', 'No tracking for this number', { reason: 'tracking_withheld' }));
+        const saved = { routing: state({ last_event_at: '2026-09-10T10:00:00Z', candidate_probes: probes }) };
+        const result = await router.fetch(parcel({ tracking_number: swissDpd, carrier_data: saved }), false);
+        expect(result.result.routing).toMatchObject({ candidate_probes: { dpd: { count, known: true, retry_at: wait } }, failures: {} });
+        const dpd = (result.result.routing as { candidate_probes: Record<string, JsonObject> }).candidate_probes.dpd!;
+        probes = { dpd: { ...dpd, retry_at: time.toISOString() } };
+      }
     });
     describe('a label the only answer for a number nobody else tracks', () => {
       const preAdvice = (carrier: string): RoutedResult => ({ ...directValue(carrier), result: { status: 'pending', current_stage: 'registered',

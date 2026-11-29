@@ -7200,12 +7200,15 @@ describe('TrackingSyncService', () => {
     expect(parcel.carrier_data).toMatchObject({ delivery_probe: { at: '2026-09-10T22:40:00.000Z', origin_update: originUpdate, misses: 1 } });
   });
 
-  it('asks a partner that wants an input nobody can give after 6 h, then 12 h, then daily, whatever the origin\'s news', async () => {
+  it.each([
+    ['wants an input nobody can give', () => new InputRequiredError('SwiftX', 'recipient verification')],
+    ['withholds its scans', () => new IndeterminateError('SwiftX', 'No tracking for this item', { reason: 'tracking_withheld' })],
+  ])('asks a partner that %s after 6 h, then 12 h, then daily, whatever the origin\'s news', async (_, refusal) => {
     const client = fakeClient();
     let now = new Date('2026-09-10T10:00:00Z');
     let originUpdate = '2026-09-09T10:00:00+02:00';
     const adapter = { fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => {
-      if (carrier === 'swiftx') throw new InputRequiredError('SwiftX', 'recipient verification');
+      if (carrier === 'swiftx') throw refusal();
       return { status: 'in_transit', delivery_carrier: 'swiftx', delivery_tracking_number: 'SWX000000000000000001', last_update: originUpdate,
         timezone: 'Europe/Paris', events: [{ time: originUpdate, description: 'In transit', stage: 'in_transit' }] };
     }) };

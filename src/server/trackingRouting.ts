@@ -1,7 +1,7 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefusal, trackingFailureCode, UNKNOWN_ITEM_REASONS } from './trackingFailure';
+import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefusal, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
 import { appInputField, detectCarrierMatch } from '../lib/carriers';
@@ -87,11 +87,12 @@ export interface RoutedResult {
 /**
  * `holder`: the carrier the failure says holds the number's record (RECORD_HOLDERS). `listed`: the carrier's own
  * answer without history lists the shipment, booked or labelled without a scan, or holds only the steps it wrote
- * ahead of their time (KNOWN_REASONS), so it knows the number.
+ * ahead of their time (KNOWN_REASONS), so it knows the number. `withheld`: the carrier's own answer holds the number
+ * but withholds its scans (WITHHELD_REASON), and is asked again 6 h on, then daily.
  */
 interface Failure {
   count: number; retry_at: string; kind: RoutingFailureKind; user_error?: string; abstained?: true; wrong_number?: true; holder?: string;
-  listed?: true;
+  listed?: true; withheld?: true;
   /** A carrier's own "not found" right after it answered for the number: a passing miss, not an answer (`fail`). */
   passing?: true;
 }
@@ -1144,17 +1145,19 @@ export class TrackingRouter {
       // answers the same until it scans the parcel: 6 h, then daily.
       const unanswerable = !universalSource && kind === 'input_required' && AUTOMATIC_CARRIER_IDS.has(provider)
         && activeRequirements(provider, number).length === 0;
+      // So does one that holds the number but withholds its scans (ORLEN Paczka's error 1004): 6 h, then daily.
+      const withheld = !universalSource && kind === 'no_history' && carrierErrorReason(error) === WITHHELD_REASON;
       // A carrier's bot check comes and goes, as a lost connection does: its own adapter is asked again
       // as soon, and the wait still doubles while every read meets one. A provider's refusal holds an hour.
       const hourly = ['verification', 'schema', 'invalid_input', 'not_found'].includes(kind) && !passing
         && !(kind === 'verification' && !universalSource && carrierErrorKind(error) === 'challenge');
-      const base = daily ? DAY : unanswerable ? 6 * HOUR : hourly ? HOUR : 15 * 60_000;
+      const base = daily ? DAY : unanswerable || withheld ? 6 * HOUR : hourly ? HOUR : 15 * 60_000;
       // A provider that refused the number itself again, sent no postcode, refuses it the same way until the number
       // changes: past three failures in a row (1 h, 2 h, 4 h for refusals), it waits a day.
       const refused = universalSource && kind === 'invalid_input' && previous?.kind === 'invalid_input' && !providerPostcode && count > 3;
       const userError = trackingFailureCode(error);
       const wait = unanswered ? UNANSWERED_PROVIDER_WAITS[Math.min(count, UNANSWERED_PROVIDER_WAITS.length) - 1]!
-        : refused ? DAY : Math.min(daily || unanswerable ? DAY : 6 * HOUR, base * 2 ** (count - 1));
+        : refused ? DAY : Math.min(daily || unanswerable || withheld ? DAY : 6 * HOUR, base * 2 ** (count - 1));
       const retryAt = now().getTime() + Math.max(retryAfterMs, wait);
       const unseen = kind === 'no_history' || (kind === 'not_found' && !daily);
       const abstained = kind === 'verification' && ABSTAINED_REASONS.has(carrierErrorReason(error) ?? '');
@@ -1163,8 +1166,8 @@ export class TrackingRouter {
       const listed = !universalSource && kind === 'no_history' && KNOWN_REASONS.has(carrierErrorReason(error) ?? '');
       const failure: Failure = { count, kind, ...(userError ? { user_error: userError } : {}), ...(abstained ? { abstained: true as const } : {}),
         ...(wrongNumber ? { wrong_number: true as const } : {}), ...(holder && holder !== provider ? { holder } : {}),
-        ...(listed ? { listed: true as const } : {}), ...(passing ? { passing: true as const } : {}),
-        retry_at: iso(unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
+        ...(listed ? { listed: true as const } : {}), ...(withheld ? { withheld: true as const } : {}),
+        ...(passing ? { passing: true as const } : {}), retry_at: iso(unseen ? Math.max(now().getTime() + retryAfterMs, beforeHourlyEnd(retryAt)) : retryAt) };
       state.failures[provider] = failure;
       // A provider sent the parcel's own postcode that asks for one all the same asks its owner to check it, in the
       // carrier's field. One sent the postcode given it in a field of its own beside the parcel's asks nothing.
@@ -1914,6 +1917,8 @@ export class TrackingRouter {
       // A carrier that knows the number and needs no input gets a full
       // lookup, adopted only on real progress (a pre-advice is not enough), or on its label
       // alone at the end of a check nothing else answered with more (labelAnswer).
+      // Those whose lookup found the scans withheld (WITHHELD_REASON) are probed as their failure would be asked.
+      const withheldScans = new Set<string>();
       for (const outcome of outcomes) {
         if (outcome.needsInput || settleRecognition([outcome], now()).carrier !== outcome.carrier) continue;
         const failure = state.failures[outcome.carrier];
@@ -1927,6 +1932,7 @@ export class TrackingRouter {
           if (state.candidate_probes) delete state.candidate_probes[outcome.carrier];
           return persistResult(value, outcome.carrier);
         }
+        if (state.failures[outcome.carrier] !== failure && state.failures[outcome.carrier]?.withheld) withheldScans.add(outcome.carrier);
         // Not adopted: the parcel's own schedule, not the carrier's failure.
         if (failure) state.failures[outcome.carrier] = failure;
         else delete state.failures[outcome.carrier];
@@ -1954,7 +1960,8 @@ export class TrackingRouter {
       // Nothing adopted: the carrier the number points to (its format's or a preferred rule's, or the only one
       // recognition asks) is asked again after 1, 2, 4, then 6 hours, as a parcel's own carrier is asked before its
       // first scan, since a parcel shows up once it is handed over; so is a carrier that knew the number or gave no
-      // answer, daily after six misses, and by the last hourly check of a number nobody has seen. Any other carrier
+      // answer, daily after six misses, and by the last hourly check of a number nobody has seen; one that knew it but
+      // withheld its scans after 6, 12, then 24 hours. Any other carrier
       // that said it does not know the number is asked again a day on, or once the number or what points to a carrier
       // changes: asked at every check, such carriers almost never knew the number later. From the third miss in a row,
       // each doubles that wait (MISS_DOUBLINGS): asked daily, they almost never knew it after the first few. Its first miss
@@ -1983,7 +1990,8 @@ export class TrackingRouter {
         const missWait = misses === 1 ? addedToday && !previous?.asked_as ? FIRST_MISS_WAIT : DAY
           : DAY * 2 ** Math.min(misses - 2, MISS_DOUBLINGS);
         state.candidate_probes = { ...state.candidate_probes, [carrier]: {
-          count, retry_at: iso(missed ? now().getTime() + missWait : beforeHourlyEnd(now().getTime() + Math.min(longest, HOUR * 2 ** (count - 1)))),
+          count, retry_at: iso(missed ? now().getTime() + missWait : beforeHourlyEnd(now().getTime() + (withheldScans.has(carrier)
+            ? Math.min(DAY, 6 * HOUR * 2 ** (count - 1)) : Math.min(longest, HOUR * 2 ** (count - 1))))),
           ...(known ? { known: true as const } : {}),
           ...(answered ? {} : { unanswered: true as const }),
           ...(missed ? { asked_as: askedAs } : {}),

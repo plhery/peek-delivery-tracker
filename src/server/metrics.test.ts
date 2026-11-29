@@ -156,6 +156,9 @@ describe('prometheus carrier metrics', () => {
     expect(metrics.stepOutcome('indeterminate', new Error('wrapped', { cause: unknown }))).toBe('no_history');
     expect(metrics.stepOutcome('indeterminate', new IndeterminateError('ukrposhta', 'Unknown', { reason: 'status_api_not_found' })))
       .toBe('no_history');
+    // ORLEN Paczka holding the number without showing its scans.
+    expect(metrics.stepOutcome('indeterminate', new IndeterminateError('orlen-paczka', 'No tracking', { reason: 'tracking_withheld' })))
+      .toBe('no_history');
     expect(metrics.stepOutcome('indeterminate', new IndeterminateError('seur', 'Outage page', { reason: 'maintenance_page' })))
       .toBe('indeterminate');
     expect(metrics.stepOutcome('indeterminate', new IndeterminateError('seur'))).toBe('indeterminate');

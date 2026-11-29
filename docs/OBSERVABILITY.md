@@ -769,8 +769,9 @@ Key JSON events:
   `attempt_id` of the check whose lookup they belong to. Lookups outside a check, such as
   carrier recognition, have none. A `tracking_scrape` `outcome` is `success`, `error`, `paced`
   (our own pacing refused the lookup before any request: no failure), or an answer about the number: `not_found`, `no_history` (a provider has no scans for it
-  yet, or a carrier's tracking does not know the item or lists it without a scan: an
-  inconclusive answer with a reason in `UNKNOWN_ITEM_REASONS`, `src/server/trackingFailure.ts`),
+  yet, or a carrier's tracking does not know the item, lists it without a scan or withholds its
+  scans (`tracking_withheld`): an inconclusive answer with a reason in `UNKNOWN_ITEM_REASONS`,
+  `src/server/trackingFailure.ts`),
   `input_required`, `invalid_input` or `handed_off` (the carrier places the parcel with its
   group's unit in another country, which the next step asks: a reason in `HANDED_OFF_REASONS`).
   A carrier's empty result, as FedEx's "could not locate the shipment", which the scraper counts a
@@ -1187,8 +1188,8 @@ counts from the next one. `increase()` then still sees an event that happens onc
 container.
 A step or lookup `outcome`, and a fallback's `reason`, is `ok` or the scraper's error kind
 (`not_found`, `rate_limited`, `transport`…). A provider with no history for the number yet,
-or a carrier's tracking that does not know the item, is `no_history` rather than
-`indeterminate`, as routing and health monitoring count it. A step that hands the parcel to
+or a carrier's tracking that does not know the item or withholds its scans (`tracking_withheld`),
+is `no_history` rather than `indeterminate`, as routing and health monitoring count it. A step that hands the parcel to
 the group's unit abroad (DPD Germany placing it in France) is `handed_off`, which the
 dashboard's failure panels leave out.
 

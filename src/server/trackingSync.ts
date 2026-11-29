@@ -1,5 +1,5 @@
 import 'server-only';
-import { answeredWithoutNews, carrierErrorReason, deferredTrackingFailure, NO_NEW_SCANS, PLACEHOLDER_NUMBER, selfPacedRefusal, trackingFailureCode } from './trackingFailure';
+import { answeredWithoutNews, carrierErrorReason, deferredTrackingFailure, NO_NEW_SCANS, PLACEHOLDER_NUMBER, selfPacedRefusal, trackingFailureCode, WITHHELD_REASON } from './trackingFailure';
 import { NUMBER_UNKNOWN, REFUSED_NUMBER } from '../lib/messages';
 import { CarrierError, carrierErrorKind, classifyStage, IndeterminateError, inferStage, stageSource, resultStage, resultHasUpdate, CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
 export { classifyStage, inferStage, stageSource, resultStage, resultHasUpdate } from 'universal-parcel-scraper';
@@ -246,8 +246,8 @@ const DELIVERY_PROBE_SHORT_INTERVAL_MS = 5 * 60 * 1_000;
 const DELIVERY_PROBE_MAX_INTERVAL_MS = 6 * 60 * 60 * 1_000;
 /**
  * A partner asking for an input the probe cannot give it (anything but its brand's postcode: SwiftX's recipient
- * phone digits) answers the same until it scans the parcel. It is asked again after this, doubling with each
- * such answer up to a day, whatever news the origin has.
+ * phone digits) answers the same until it scans the parcel, as does one that withholds its scans (WITHHELD_REASON).
+ * It is asked again after this, doubling with each such answer up to a day, whatever news the origin has.
  */
 const DELIVERY_PROBE_WITHHELD_INTERVAL_MS = 6 * 60 * 60 * 1_000;
 const DELIVERY_PROBE_WITHHELD_MAX_INTERVAL_MS = 24 * 60 * 60 * 1_000;
@@ -279,7 +279,7 @@ interface DeliveryProbe extends JsonObject {
   held?: true;
   /** The probes in a row that found nothing while the origin (Cainiao for Swiss Post) had no news. */
   misses?: number;
-  /** The partner asked for an input no reader can give for the number (DELIVERY_PROBE_WITHHELD_INTERVAL_MS). */
+  /** The partner asked for an input no reader can give for the number, or withheld its scans (DELIVERY_PROBE_WITHHELD_INTERVAL_MS). */
   withheld?: true;
 }
 
@@ -3974,7 +3974,8 @@ export class TrackingSyncService {
       const originUpdate = typeof origin.last_update === 'string' ? origin.last_update : previousProbe?.origin_update ?? null;
       const sinceProbe = previousProbe ? this.now().getTime() - Date.parse(previousProbe.at) : Number.NaN;
       const misses = previousProbe?.misses ?? 1;
-      // A partner that withheld the parcel behind an input nobody can give is not asked again on the origin's news.
+      // A partner that withheld the parcel, behind an input nobody can give or by showing no scan, is not asked again on the
+      // origin's news.
       const withheld = previousProbe?.withheld === true;
       // While the origin is down, the saved partner alone can show the delivery: its gap does not grow.
       const gap = byHand || previousProbe?.announced ? DELIVERY_PROBE_SHORT_INTERVAL_MS
@@ -4053,9 +4054,10 @@ export class TrackingSyncService {
           fallbackError = errorType(error);
           // The probe gives a partner no input but a postcode (fetchHandoff): a partner asking for
           // another (no field its catalog lists, or SwiftX's recipient phone digits, which a parcel keeps for its
-          // own carrier alone) answers the same until it scans the parcel.
-          if (carrierErrorKind(error) === 'input_required'
-            && !activeRequirements(candidate.carrier, candidate.number).some(({ field }) => field === 'postcode')) {
+          // own carrier alone) answers the same until it scans the parcel, as does one that withholds its scans.
+          if ((carrierErrorKind(error) === 'input_required'
+            && !activeRequirements(candidate.carrier, candidate.number).some(({ field }) => field === 'postcode'))
+            || carrierErrorReason(error) === WITHHELD_REASON) {
             probe.withheld = true;
           }
           if (selfPacedRefusal(error)) {

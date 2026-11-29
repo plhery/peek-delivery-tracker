@@ -23134,6 +23134,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-pakket-volgen",
+      "title": "JD Logistics pakket volgen: JD-nummers, statussen en contact",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "zto",
       "catalog": "zto",
       "slug": "zto-express-pakket-volgen",
@@ -23440,6 +23448,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "TopYou sporing: TYZR-numre, statusser og levering",
       "name": "TopYou",
       "color": "#045cd7"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-sporing",
+      "title": "JS Express-sporing: JSE…YQ-numre, skanninger og levering",
+      "name": "JS Express",
+      "color": "#fe9b00"
     },
     {
       "id": "cne",
@@ -24450,6 +24466,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-entopismos-dematos",
+      "title": "JRT εντοπισμός δέματος: αριθμοί JRT…MM, πτήσεις και DHL",
+      "name": "JRT",
+      "color": "#023053"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-entopismos-dematos",
@@ -24622,6 +24646,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffc600"
     },
     {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-sledenje-posiljki",
+      "title": "JS Express sledenje pošiljki: številke JSE…YQ in dostava",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-sledenje-posiljki",
@@ -24686,6 +24718,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "APC Overnight sekimas: numeriai, būsenos ir pristatymas",
       "name": "APC Overnight",
       "color": "#243269"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-siuntos-sekimas",
+      "title": "JCEX siuntos sekimas: JCZ numeriai, būsenos ir pristatymas",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "wanbexpress",
@@ -24834,6 +24874,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-paki-jalgimine",
+      "title": "JRT paki jälgimine: JRT…MM numbrid, lennud ja DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "xinghe-freight",
@@ -25094,6 +25142,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "CTTYEX praćenje: CTTY brojevi, skenovi i pekinško vreme",
       "name": "CTTYEX",
       "color": "#0068AC"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-pracenje-posiljke",
+      "title": "JRT praćenje pošiljke: JRT…MM brojevi, letovi i DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "correos-chile",

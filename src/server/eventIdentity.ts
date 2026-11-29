@@ -1963,11 +1963,19 @@ export interface DatedObservations {
  * timed scan of that step (`toldOnDay`), one to one: a scan new to the parcel
  * takes the copy's row over, unless `matches.absorbed` deletes it, and a copy
  * of a scan the carrier holds already is absorbed, or left out of the batch.
+ *
+ * The earlier carrier's relays of the batch (`matches.relays`, `relayedScans`)
+ * date a sighting no scan of the batch dates: a provider seen giving WANB's
+ * words for GOFO's failed delivery, which WANB relays in those words. The
+ * sighting goes, or stays out of the batch, and the relay keeps its own row.
  */
 export function datedObservations(
   events: readonly JsonObject[],
   stored: readonly JsonObject[],
-  matches: { reused: ReadonlyMap<string, string>; skipped: ReadonlyMap<string, string>; absorbed?: ReadonlySet<string> },
+  matches: {
+    reused: ReadonlyMap<string, string>; skipped: ReadonlyMap<string, string>; absorbed?: ReadonlySet<string>;
+    relays?: readonly JsonObject[];
+  },
 ): DatedObservations {
   const dated: DatedObservations = { reused: new Map(), absorbed: new Set(), skipped: new Set() };
   const storedIds = new Set(stored.map(identity));
@@ -1977,6 +1985,7 @@ export function datedObservations(
   const dates = (row: JsonObject) => !['', 'app'].includes(sourceOf(identity(row))) && !observedOnly(row)
     && Number.isFinite(instantOf(row));
   const scans = events.filter(dates);
+  const relays = (matches.relays ?? []).filter(dates);
   const rows = stored.filter((row) => dates(row) && !held.has(identity(row)));
   const sightings = [...stored, ...events.filter((event) => !storedIds.has(identity(event)))]
     .filter((row) => observedOnly(row) && !['', 'app'].includes(sourceOf(identity(row))) && wordingOf(row) !== '');
@@ -1985,10 +1994,13 @@ export function datedObservations(
     const clocked = /T\d{2}:\d{2}/.test(localTimeOf(sighting));
     const kept = storedIds.has(id);
     if (!kept && !clocked) continue;
-    const matching = (clocked ? [...scans, ...rows] : scans).filter((scan) => stageOf(scan) === stageOf(sighting)
+    const dating = (scan: JsonObject) => stageOf(scan) === stageOf(sighting)
       && wordingOf(scan) === wordingOf(sighting) && codesAgree(scan, sighting)
       && (placeOf(scan) === placeOf(sighting) || !placeOf(scan) || !placeOf(sighting))
-      && instantOf(scan) <= instantOf(sighting) && showsClock(localTimeOf(sighting), instantOf(scan)));
+      && instantOf(scan) <= instantOf(sighting) && showsClock(localTimeOf(sighting), instantOf(scan));
+    const byScans = (clocked ? [...scans, ...rows] : scans).filter(dating);
+    // A relay is not of the batch: it dates the sighting, and takes no row over.
+    const matching = byScans.length > 0 ? byScans : relays.filter(dating);
     if (new Set(matching.map(identity)).size !== 1) continue;
     const scan = identity(matching[0]!);
     // A sighting the batch writes again is left out, so its stored row can go.

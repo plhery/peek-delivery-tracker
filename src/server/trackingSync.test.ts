@@ -6588,6 +6588,32 @@ describe('TrackingSyncService', () => {
     expect(saved).toHaveLength(3);
   });
 
+  it('drops a provider’s undated sighting of the failed delivery the origin relays in its words at a handoff', async () => {
+    const client = fakeClient();
+    const door = { location: 'Example Town', stage: 'failed_attempt' };
+    const adapter = { fetch: vi.fn()
+      .mockResolvedValueOnce({ status: 'failed_attempt', last_update: '2026-01-11T12:36:11Z',
+        delivery_carrier: 'gofo', delivery_tracking_number: 'GFUS01000000000001', events: [
+          { time: '2026-01-10T10:00:00Z', description: 'Left the sorting center', location: 'Lviv', stage: 'in_transit' },
+          { time: '2026-01-11T12:36:11Z', description: 'Delivery failed: recipient absent', ...door },
+        ] })
+      .mockResolvedValueOnce({ status: 'failed_attempt', last_update: '2026-01-11T12:36:11Z', events: [
+        { time: '2026-01-11T12:36:11Z', description: 'Delivery attempted', ...door },
+      ] }) };
+    // When the parcel was added, a day later, a universal provider gave the origin's words without a time: stored at
+    // that check, it would stand as a second failed delivery above the carriers' own.
+    const sighting = { provider_event_id: 'unknown:sighting', occurred_at: '2026-01-12T10:39:47.790Z', ...door,
+      description: 'Delivery failed: recipient absent', universal_provider: 'Ship24', observed_without_provider_timestamp: true };
+    await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-01-12T13:32:36Z'))
+      .syncPackage({ id: 'relayed-failure', carrier: 'nova-poshta', tracking_number: '59500000000012', current_stage: 'failed_attempt',
+        [STORED_EVENT_IDENTITIES]: [sighting] });
+    expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['nova-poshta', 'gofo']);
+    const [, , rows, , deleted] = client.applyTrackingSync.mock.calls.at(-1)! as unknown as [JsonObject, JsonObject, JsonObject[], string[], string[]];
+    expect(rows.map((row) => [String(row.provider_event_id).split(':')[0], row.description])).toEqual(expect.arrayContaining([
+      ['nova-poshta', 'Left the sorting center'], ['nova-poshta', 'Delivery failed: recipient absent'], ['gofo', 'Delivery attempted']]));
+    expect(deleted).toEqual(['unknown:sighting']);
+  });
+
   it('lets the delivery scan take over a universal copy at a handoff when one carrier keeps the minute and the other the second', async () => {
     const hub = { location: 'Springfield Gardens, NY', stage: 'in_transit' };
     const handoff = async (relayAt: string, scanAt: string, copy: JsonObject) => {

@@ -2399,11 +2399,23 @@ describe('a stage change the sync saw without a time', () => {
     time: '2026-09-22T19:09:00+01:00', ...values });
   const none = { reused: new Map<string, string>(), skipped: new Map<string, string>() };
   /** Each sighting a scan dates: the scan that takes its row over, or `absorbed`. */
-  const dating = (events: JsonObject[], stored: JsonObject[] = [sighting], matches = none) => {
+  const dating = (events: JsonObject[], stored: JsonObject[] = [sighting], matches: Parameters<typeof datedObservations>[2] = none) => {
     const found = datedObservations(events, stored, matches);
     return [...[...found.reused].map(([scanId, row]) => [row, scanId]), ...[...found.absorbed].map((row) => [row, 'absorbed']),
       ...[...found.skipped].map((row) => [row, 'skipped'])];
   };
+
+  it('is dated by the earlier carrier\'s relay that no scan of the batch dates, and gives the relay no row', () => {
+    // A provider's sighting in the words the earlier carrier relays the delivery carrier's scan in.
+    const universal = { ...sighting, provider_event_id: 'unknown:observed', universal_provider: 'Ship24' };
+    const relays = { ...none, relays: [dated({ provider_event_id: 'wanbexpress:relay' })] };
+    expect(dating([], [universal], relays)).toEqual([['unknown:observed', 'absorbed']]);
+    expect(dating([], [universal])).toEqual([]);
+    // A scan of the batch dating it comes first, and takes its row over.
+    expect(dating([dated()], [universal], relays)).toEqual([['unknown:observed', 'dpd-uk:registered']]);
+    // A relay in other words dates nothing.
+    expect(dating([], [universal], { ...none, relays: [dated({ provider_event_id: 'wanbexpress:relay', description: 'Registered' })] })).toEqual([]);
+  });
 
   it('is the scan one source dates with the same stage, wording, code and place', () => {
     expect(dating([dated()])).toEqual([['dpd-uk:observed', 'dpd-uk:registered']]);

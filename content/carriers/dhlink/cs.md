@@ -40,10 +40,10 @@ Výsledek ukazuje stav (`In transit`, `Delivered`), kódy země původu a cílov
 | `Package departed from the warehouse`, `The package has sent from the warehouse` | Balík opustil sklad. |
 | `Warehouse scanning bagging`, `Master airway bill number received`, `Leave the warehouse` | Na některých linkách: sklad linky v Číně zabalil balík do pytle na let, dorazil hlavní letecký nákladní list a balík opustil sklad. Peek ukazuje „In transit“. |
 | `Customs export clearance completed`, `Package handed over to airline` | Čínská vývozní celnice jej propustila, pak jej převzala letecká společnost. |
-| `Flight departure`, `The flight has taken off` | Odletělo z Číny. |
-| `Shipment Departed From Original Country at …` | Totéž: opustilo Čínu. |
+| `Flight departure`, `The flight has taken off` | Odletěl z Číny. |
+| `Shipment Departed From Original Country at …` | Totéž: opustil Čínu. |
 | `Departed from airport of origin` | Let opustil Čínu („In transit“ v Peeku). |
-| `The flight has arrived and the board is being dismantled` | Přistálo; palety se rozebírají. |
+| `The flight has arrived and the board is being dismantled` | Přistál; palety se rozebírají. |
 | `Dismantling the board` | Totéž: paleta se rozebírá na příletovém letišti („In transit“ v Peeku). |
 | `Shipment has arriveved at destination Country at …` | Ve vaší zemi. Pravopis pochází od DHLink. |
 | `Arrived to … hub`, `Linehaul transit; Parcel has entered the linehaul network.` | Po letu uzel partnera v Evropě označený kódem na místě teček a pak jeho dálková přeprava. Na lince do jihovýchodní Evropy jsou to řádky Pacticu z jeho uzlu v Maďarsku (kód HU). Peek ukazuje „In transit“. |
@@ -58,7 +58,7 @@ Americké linky přidávají skeny uzlů jako `Arrived at Origin Hub` a `Departe
 
 ## Kdo doručuje balíky DHLink
 
-Web DHLink je psaný pro prodejce a nejmenuje partnery poslední míle podle zemí. Kdo doručuje, ukazuje jeho sledování. Na amerických linkách jeden sken říká, že balík šel k „UPS/USPS/Fedex“, aniž by uvedl ke komu; následující řádky patří tomuto dopravci, například [USPS](carrier:usps). Některé americké linky končí u [GOFO Express](carrier:gofo) nebo SwiftX, jejichž číslo se zobrazí jako „Last Leg No.“ (vlastní sledování GOFO najde jím doručované balíky DHgate i podle jejich čísla DHLink, FC a 13 číslic); ve Švýcarsku může toto číslo patřit [DPD Switzerland](carrier:dpd-ch). Balíky přepravované China Post si ponechávají číslo CN až do konce: viz [China Post](carrier:china-post) o tom, kdo je doručuje ve vaší zemi.
+Web DHLink je psaný pro prodejce a nejmenuje partnery poslední míle podle zemí. Kdo doručuje, ukazuje jeho sledování. Na amerických linkách jeden sken říká, že balík šel k „UPS/USPS/Fedex“, aniž by uvedl ke kterému; následující řádky patří tomuto dopravci, například [USPS](carrier:usps). Některé americké linky končí u [GOFO Express](carrier:gofo) nebo SwiftX, jejichž číslo se zobrazí jako „Last Leg No.“ (vlastní sledování GOFO najde jím doručované balíky DHgate i podle jejich čísla DHLink, FC a 13 číslic); ve Švýcarsku může toto číslo patřit [DPD Switzerland](carrier:dpd-ch). Balíky přepravované China Post si ponechávají číslo CN až do konce: viz [China Post](carrier:china-post) o tom, kdo je doručuje ve vaší zemi.
 
 Jakmile znáte dopravce a jeho číslo, podrobnosti v cílové zemi najdete v jeho vlastním sledování a platí jeho pravidla pro pokusy o doručení, oznámení a vyzvednutí: viz [zmeškané doručení](guide:missed-delivery). Od 1. listopadu 2026 vybírá EU manipulační poplatek 2 € za druh zboží u online objednávek ze zemí mimo EU; hradí jej prodejce nebo doručující dopravce a může jej přenést na vás při placení nebo před doručením. O clech a dalších poplatcích za zboží z Číny viz [balíky zadržené na celnici](guide:customs).
 

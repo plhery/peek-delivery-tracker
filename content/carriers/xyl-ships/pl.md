@@ -3,20 +3,21 @@ title: Śledzenie XYL-Ships: numery NUDE i XLWL oraz statusy
 description: Śledź paczkę XYL-Ships (FXYL) z Chin: formaty NUDE i XLWL, znaczenie statusów, przerwy w skanach, cło w UE i do kogo się zwrócić.
 slug: sledzenie-xyl-ships
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 XYL-Ships (XYL-ships International Logistics, spotykane też jako FXYL) to chiński operator logistyki transgranicznej z uprawnieniami agenta sprzedaży frachtu lotniczego uznawanymi przez chiński urząd lotnictwa cywilnego (CAAC) oraz IATA. Oprócz komercyjnego frachtu lotniczego, morskiego, kolejowego i drogowego przewozi pojedyncze małe paczki e-commerce z Chin do krajów docelowych i przekazuje je lokalnej poczcie lub kurierowi do końcowego doręczenia. Przesyłkę możesz sprawdzić przez przycisk „Track Order” na [xylships.com](https://xylships.com/) albo wkleić numer w pole powyżej.
 
 ## Numery śledzenia XYL-Ships: formaty NUDE i XLWL
 
-Numer przesyłki znajdziesz w e-mailu z potwierdzeniem nadania ze sklepu albo w historii zamówień. Małe paczki XYL-Ships mają zwykle 16- lub 17-znakowy kod alfanumeryczny zaczynający się od `NUDE` lub `XLWL` i kończący na `EX` lub `EXP`:
+Numer przesyłki znajdziesz w e-mailu z potwierdzeniem nadania ze sklepu albo w historii zamówień. Małe paczki XYL-Ships mają zwykle 16- lub 17-znakowy kod alfanumeryczny zaczynający się od `NUDE`, `XLWL` lub `FXLP` i kończący na `EX`, `EXP` lub `DH`:
 
 | Format (zmyślony) | Co to jest |
 | --- | --- |
 | `NUDE4829173640EX` | `NUDE`, 10 cyfr i `EX`. |
 | `XLWL4829173640EX` | `XLWL`, 10 cyfr i `EX`. |
 | `XLWL4829173640EXP` | `XLWL`, 10 cyfr i `EXP`. |
+| `FXLP4829173640DH` | `FXLP`, 10 cyfr i `DH`. |
 
 Ponieważ te kody są charakterystyczne dla XYL-Ships, nie kolidują z kodami poczt narodowych. Jeśli sklep podał zamiast tego międzynarodowy kod pocztowy S10 (dwie litery, dziewięć cyfr i dwuliterowy kod kraju, np. `CN`) lub numer innego kuriera, sprawdź [formaty numerów przesyłek](guide:tracking-number-formats), aby ustalić przewoźnika.
 
@@ -73,7 +74,7 @@ Ponieważ XYL-Ships współpracuje z nadawcami biznesowymi zamiast prywatnych od
 
 ## Śledzenie paczki XYL-Ships w Peek
 
-[Peek](/) rozpoznaje numery `NUDE` (`NUDE` + 10 cyfr + `EX`) oraz `XLWL` (`XLWL` + 10 cyfr + `EX` lub `EXP`) jako XYL-Ships automatycznie, z wysoką pewnością. Ponieważ XYL-Ships nie ma w Peek dedykowanych linków śledzenia, wklej sam numer zamiast adresu URL; gdyby trzeba było wybrać przewoźnika ręcznie, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki i wybierz XYL-Ships (wyszukanie „FXYL” też go znajdzie).
+[Peek](/) rozpoznaje numery `NUDE` (`NUDE` + 10 cyfr + `EX`), `XLWL` (`XLWL` + 10 cyfr + `EX` lub `EXP`) oraz `FXLP` (`FXLP` + 10 cyfr + `DH`) jako XYL-Ships automatycznie, z wysoką pewnością. Ponieważ XYL-Ships nie ma w Peek dedykowanych linków śledzenia, wklej sam numer zamiast adresu URL; gdyby trzeba było wybrać przewoźnika ręcznie, stuknij „Zmień” podczas dodawania lub „Zmień przewoźnika” na ekranie paczki i wybierz XYL-Ships (wyszukanie „FXYL” też go znajdzie).
 
 Peek odczytuje bezpośrednio strumień JSON XYL-Ships i wyświetla etap („W transporcie”, „W doręczeniu” lub „Dostarczona”), angielskie opisy skanów XYL-Ships, lokalizację skanu gdy jest podana oraz znaczniki czasu z jawną strefą czasową (przeliczone na czas twojego urządzenia). Peek odrzuca adresy nadawcy i odbiorcy oraz wewnętrzne referencje klienta. Nie pokazuje przewidywanej daty, wagi, numeru lokalnego przewoźnika ani zdjęcia doręczenia.
 
@@ -103,5 +104,5 @@ Po przybyciu do kraju docelowego XYL-Ships przekazuje paczki lokalnemu partnerow
 
 :::sources
 - [XYL-Ships International Logistics](https://xylships.com/) – kwalifikacje lotnicze CAAC i IATA, fracht lotniczy/morski/kolejowy/drogowy i małe paczki transgraniczne e-commerce, opcja Track Order oraz e-mail `fzxyl9527@163.com`
-- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – rozpoznawanie formatów `NUDE` i `XLWL`, alias FXYL, integracja JSON, mapowanie statusów angielskich, odrzucane pola i częstotliwość odświeżania
+- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – rozpoznawanie formatów `NUDE`, `XLWL` i `FXLP`, alias FXYL, integracja JSON, mapowanie statusów angielskich, odrzucane pola i częstotliwość odświeżania
 :::

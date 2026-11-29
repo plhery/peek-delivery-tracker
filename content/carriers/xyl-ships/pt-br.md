@@ -3,20 +3,21 @@ title: Rastreamento XYL-Ships: códigos NUDE e XLWL e status
 description: Rastreie um pacote da XYL-Ships (FXYL) da China: formatos NUDE e XLWL, significado de cada status no trânsito e na entrega, pausas sem atualização e quem contatar.
 slug: rastreamento-xyl-ships
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 A XYL-Ships (XYL-ships International Logistics, também vista como FXYL) é uma provedora chinesa de logística internacional com qualificações de agência de vendas de carga aérea reconhecidas pela Administração de Aviação Civil da China (CAAC) e pela IATA. Além de frete aéreo, marítimo, ferroviário e rodoviário comercial, movimenta pequenos pacotes individuais de e-commerce internacional da China para o exterior e os entrega a parceiros postais ou transportadoras locais para a etapa final. Você pode consultar um pacote pela opção "Track Order" em [xylships.com](https://xylships.com/) ou colar o código de rastreamento na caixa acima.
 
 ## Códigos de rastreamento da XYL-Ships: formatos NUDE e XLWL
 
-Procure o código de rastreamento no e-mail de envio da loja online ou na página de histórico de pedidos. Pequenos pacotes da XYL-Ships costumam trazer um código alfanumérico de 16 ou 17 caracteres começando com `NUDE` ou `XLWL` e terminando em `EX` ou `EXP`:
+Procure o código de rastreamento no e-mail de envio da loja online ou na página de histórico de pedidos. Pequenos pacotes da XYL-Ships costumam trazer um código alfanumérico de 16 ou 17 caracteres começando com `NUDE`, `XLWL` ou `FXLP` e terminando em `EX`, `EXP` ou `DH`:
 
 | Formato (inventado) | O que é |
 | --- | --- |
 | `NUDE4829173640EX` | `NUDE`, 10 dígitos e `EX`. |
 | `XLWL4829173640EX` | `XLWL`, 10 dígitos e `EX`. |
 | `XLWL4829173640EXP` | `XLWL`, 10 dígitos e `EXP`. |
+| `FXLP4829173640DH` | `FXLP`, 10 dígitos e `DH`. |
 
 Como esses códigos são exclusivos da XYL-Ships, eles não se confundem com códigos de barras postais nacionais. Se a loja lhe enviou um código de rastreamento postal internacional S10 (duas letras, nove dígitos e duas letras de país, como `CN`) ou um código específico de outra transportadora, confira [formatos de código de rastreamento](guide:tracking-number-formats) para ver qual empresa o emitiu.
 
@@ -73,7 +74,7 @@ Como a XYL-Ships atende empresas remetentes e não destinatários individuais, c
 
 ## Como rastrear um pacote da XYL-Ships no Peek
 
-O [Peek](/) reconhece códigos `NUDE` (`NUDE` + 10 dígitos + `EX`) e `XLWL` (`XLWL` + 10 dígitos + `EX` ou `EXP`) como XYL-Ships automaticamente, com alta confiança. Como a XYL-Ships não usa URLs próprias de rastreamento no Peek, cole o código em si em vez de um link; se precisar escolher a transportadora manualmente, toque em "Trocar" ao adicionar ou "Trocar transportadora" na tela do pacote e escolha XYL-Ships (buscar por "FXYL" também encontra).
+O [Peek](/) reconhece códigos `NUDE` (`NUDE` + 10 dígitos + `EX`), `XLWL` (`XLWL` + 10 dígitos + `EX` ou `EXP`) e `FXLP` (`FXLP` + 10 dígitos + `DH`) como XYL-Ships automaticamente, com alta confiança. Como a XYL-Ships não usa URLs próprias de rastreamento no Peek, cole o código em si em vez de um link; se precisar escolher a transportadora manualmente, toque em "Trocar" ao adicionar ou "Trocar transportadora" na tela do pacote e escolha XYL-Ships (buscar por "FXYL" também encontra).
 
 O Peek lê diretamente o feed JSON de rastreamento da XYL-Ships e mostra a etapa ("Em trânsito", "Saiu para entrega" ou "Entregue"), os textos em inglês da XYL-Ships, a localidade da leitura quando informada e horários com deslocamento explícito de fuso horário (exibidos no fuso do seu aparelho). O Peek omite endereços de remetente e destinatário e referências internas do cliente, e não mostra data prevista, peso, número da transportadora local nem foto de entrega.
 
@@ -103,5 +104,5 @@ A XYL-Ships transfere os pacotes para uma parceira local de transporte ou para o
 
 :::sources
 - [XYL-Ships International Logistics](https://xylships.com/) – qualificações de agência aérea CAAC e IATA, frete aéreo/marítimo/ferroviário/rodoviário e pequenos pacotes internacionais de e-commerce, acesso Track Order e e-mail `fzxyl9527@163.com`
-- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – detecção dos formatos `NUDE` e `XLWL`, alias FXYL, integração com o rastreador JSON, mapeamento dos status em inglês, campos omitidos e frequência de atualização
+- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – detecção dos formatos `NUDE`, `XLWL` e `FXLP`, alias FXYL, integração com o rastreador JSON, mapeamento dos status em inglês, campos omitidos e frequência de atualização
 :::

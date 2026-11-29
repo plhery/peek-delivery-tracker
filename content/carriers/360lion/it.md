@@ -3,19 +3,20 @@ title: Tracciamento 360Lion: codici WSH e AR, stati e contatti
 description: Traccia un pacco 360Lion Express dalla Cina all’America Latina o agli USA: numeri WSH e AR, codici di scansione, consegna locale, pause e aiuto.
 slug: tracciamento-360lion
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 360Lion (*360Lion Express*, in cinese *纬狮物流 / 纬狮物联网*) è un operatore cinese di logistica e-commerce transfrontaliera fondato nel 2015 con sede a Shenzhen e filiali e centri operativi a Shanghai, Canton, Dongguan, Yiwu e Hong Kong. È specializzato in linee aeree dedicate per piccoli pacchi, spedizioni FBA/FBM e magazzini esteri dalla Cina verso l’America Latina e gli Stati Uniti (Messico, Cile, Perù, Brasile, Colombia, Ecuador, Argentina, Uruguay, Bolivia, Paraguay, El Salvador, Costa Rica, Guatemala, Venezuela, Panama e USA) per venditori su Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart e Falabella. Puoi controllare una spedizione sul [portale di tracciamento 360Lion](https://toms.360lion.com/track) o su [360lion.com/en/](https://www.360lion.com/en/) (fino a 50 codici alla volta), oppure incollare il codice nel campo qui sopra.
 
 ## Codici di tracciamento 360Lion: formati WSH e AR
 
-Cerca il numero di spedizione nella pagina ordini del marketplace o nell’e-mail di conferma spedizione. I pacchi 360Lion usano di solito due formati:
+Cerca il numero di spedizione nella pagina ordini del marketplace o nell’e-mail di conferma spedizione. I pacchi 360Lion usano di solito tre formati:
 
 | Formato (inventato) | Che cos’è |
 | --- | --- |
 | `WSHMX4829173640YQ` | Lettera di vettura della linea dedicata 360Lion: `WSH`, codice paese di destinazione di due lettere (per esempio `MX` per il Messico), 10 cifre e `YQ`. |
 | `AR4829173640` | `AR` seguito da 10 cifre (usato sui pacchi diretti in Argentina). Condivide questo formato con [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) e [Aramex New Zealand](carrier:aramex-nz). |
+| `JTC482917364058` | `JTC` seguito da 12 cifre (usato sui pacchi diretti in Colombia). |
 
 Se il tuo ordine verso Brasile o Messico usa il codice a barre di un altro corriere — come `AJ` per [Anjun Logistics](carrier:anjun), `8880` per [J&T Express Brazil](carrier:j-and-t-br) o `JMX` per [J&T Express Mexico](carrier:j-and-t-mx) — consulta [formati dei numeri di tracciamento](guide:tracking-number-formats).
 
@@ -66,7 +67,7 @@ Recapiti pubblicati sulla [pagina Contatti di 360Lion](https://www.360lion.com/?
 
 ## Traccia un pacco 360Lion con Peek
 
-[Peek](/) interroga automaticamente 360Lion quando inserisci un codice `WSH...YQ` (come `WSHMX4829173640YQ`, cifre inventate) — dove 360Lion è l’unico candidato — oppure un codice `AR` + 10 cifre (come `AR4829173640`), per cui Peek interroga 360Lion insieme a [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) e [Aramex New Zealand](carrier:aramex-nz) e mostra «360Lion ha questo pacco.» quando 360Lion risponde. Incollare un link `toms.360lion.com/track?trackNumber=` seleziona direttamente 360Lion; altrimenti tocca «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella scheda del pacco e scegli 360Lion (lo trovi anche cercando «360Lion Express», «WSH» o «纬狮物流»).
+[Peek](/) interroga automaticamente 360Lion quando inserisci un codice `WSH...YQ` (come `WSHMX4829173640YQ`, cifre inventate) o un codice `JTC` + 12 cifre (`JTC482917364058`) — dove 360Lion è l’unico candidato — oppure un codice `AR` + 10 cifre (come `AR4829173640`), per cui Peek interroga 360Lion insieme a [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) e [Aramex New Zealand](carrier:aramex-nz) e mostra «360Lion ha questo pacco.» quando 360Lion risponde. Incollare un link `toms.360lion.com/track?trackNumber=` seleziona direttamente 360Lion; altrimenti tocca «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella scheda del pacco e scegli 360Lion (lo trovi anche cercando «360Lion Express», «WSH» o «纬狮物流»).
 
 Peek legge direttamente il tracker di 360Lion e mostra la fase («Etichetta creata», «Preso in carico», «In transito», «In dogana», «Restituito al mittente» o «Consegnato»), il testo di ogni scansione (quello del corriere locale quando 360Lion lo inoltra, altrimenti l’inglese di 360Lion), la località come nome di paese o codice aeroporto di tre lettere, il paese di destinazione e l’ora di consegna. Ogni scansione porta il fuso orario del luogo, come `+8` in Cina e `-3` in Argentina, e viene mostrata sull’orologio del tuo dispositivo. Peek esclude la barra di avanzamento del sito, il paese di origine, il contatore dei giorni e la prova di consegna; il tracker di 360Lion non fornisce data prevista, nome servizio né peso.
 
@@ -102,5 +103,5 @@ Chiedi prima al venditore o al marketplace per protezione acquisti e rimborsi. P
 - [360Lion: Dedicated Small Parcels](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – servizio B2C transfrontaliero piccoli pacchi
 - [360Lion: FAQ & Terms](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – condizioni per venditori, articoli vietati e reclami venditore entro 30 giorni
 - [360Lion: Tracking Portal](https://toms.360lion.com/track) – portale pubblico di tracciamento
-- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – rilevamento `WSH` e `AR`, regole link `toms.360lion.com`, codici `WSO`/`WSD`, fusi orari espliciti, campi esclusi e URL di aiuto
+- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – rilevamento `WSH`, `AR` e `JTC`, regole link `toms.360lion.com`, codici `WSO`/`WSD`, fusi orari espliciti, campi esclusi e URL di aiuto
 :::

@@ -3,20 +3,21 @@ title: Suivi XYL-Ships : numéros NUDE et XLWL, statuts et aide
 description: Suis un colis XYL-Ships (FXYL) depuis la Chine : formats NUDE et XLWL, signification des statuts, délais silencieux, douane UE et qui contacter.
 slug: suivi-xyl-ships
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 XYL-Ships (XYL-ships International Logistics, aussi appelé FXYL) est un prestataire chinois de logistique transfrontalière titulaire d’agréments d’agence de fret aérien reconnus par l’Administration de l’aviation civile de Chine (CAAC) et l’IATA. Aux côtés du fret aérien, maritime, ferroviaire et routier commercial, l’entreprise achemine des petits colis e-commerce individuels depuis la Chine vers l’étranger avant de les confier à une poste ou un transporteur local pour la livraison finale. Tu peux vérifier un colis via l’option « Track Order » sur [xylships.com](https://xylships.com/), ou coller ton numéro de suivi dans le champ ci-dessus.
 
 ## Numéros de suivi XYL-Ships : formats NUDE et XLWL
 
-Cherche ton numéro de suivi dans l’e-mail d’expédition de la boutique ou sur ta page de commande. Les petits colis XYL-Ships portent généralement un code alphanumérique de 16 ou 17 caractères commençant par `NUDE` ou `XLWL` et se terminant par `EX` ou `EXP` :
+Cherche ton numéro de suivi dans l’e-mail d’expédition de la boutique ou sur ta page de commande. Les petits colis XYL-Ships portent généralement un code alphanumérique de 16 ou 17 caractères commençant par `NUDE`, `XLWL` ou `FXLP` et se terminant par `EX`, `EXP` ou `DH` :
 
 | Format (inventé) | Ce que c’est |
 | --- | --- |
 | `NUDE4829173640EX` | `NUDE`, 10 chiffres et `EX`. |
 | `XLWL4829173640EX` | `XLWL`, 10 chiffres et `EX`. |
 | `XLWL4829173640EXP` | `XLWL`, 10 chiffres et `EXP`. |
+| `FXLP4829173640DH` | `FXLP`, 10 chiffres et `DH`. |
 
 Comme ces codes sont propres à XYL-Ships, ils ne se confondent pas avec les codes-barres des postes nationales. Si le vendeur t’a plutôt fourni un code postal international S10 (deux lettres, neuf chiffres et deux lettres de pays comme `CN`) ou un code d’un autre transporteur, consulte [les formats de numéros de suivi](guide:tracking-number-formats) pour identifier l’expéditeur.
 
@@ -73,7 +74,7 @@ Comme XYL-Ships traite avec des expéditeurs professionnels plutôt qu’avec de
 
 ## Suivre un colis XYL-Ships avec Peek
 
-[Peek](/) reconnaît automatiquement les numéros `NUDE` (`NUDE` + 10 chiffres + `EX`) et `XLWL` (`XLWL` + 10 chiffres + `EX` ou `EXP`) comme appartenant à XYL-Ships, avec un haut niveau de confiance. Comme XYL-Ships n’utilise pas d’URL de suivi dédiée dans Peek, colle directement le numéro plutôt qu’un lien ; si tu dois choisir le transporteur à la main, appuie sur « Changer » à l’ajout ou « Changer de transporteur » sur la fiche du colis puis choisis XYL-Ships (rechercher « FXYL » le trouve aussi).
+[Peek](/) reconnaît automatiquement les numéros `NUDE` (`NUDE` + 10 chiffres + `EX`), `XLWL` (`XLWL` + 10 chiffres + `EX` ou `EXP`) et `FXLP` (`FXLP` + 10 chiffres + `DH`) comme appartenant à XYL-Ships, avec un haut niveau de confiance. Comme XYL-Ships n’utilise pas d’URL de suivi dédiée dans Peek, colle directement le numéro plutôt qu’un lien ; si tu dois choisir le transporteur à la main, appuie sur « Changer » à l’ajout ou « Changer de transporteur » sur la fiche du colis puis choisis XYL-Ships (rechercher « FXYL » le trouve aussi).
 
 Peek lit directement le flux JSON de XYL-Ships et affiche l’étape (« En transit », « En livraison » ou « Livré »), les libellés de scan en anglais de XYL-Ships, le lieu du scan lorsque le flux l’indique et des horodatages munis d’un décalage horaire explicite (affichés à l’heure de ton appareil). Peek retire les adresses d’expéditeur et de destinataire ainsi que les références client internes. Il n’affiche ni date estimée, ni poids, ni numéro du transporteur local, ni photo de livraison.
 
@@ -103,5 +104,5 @@ XYL-Ships remet les colis à un partenaire de transport ou à une poste locale a
 
 :::sources
 - [XYL-Ships International Logistics](https://xylships.com/) – agréments d’agence aérienne CAAC et IATA, fret aérien/maritime/ferroviaire/routier et petits colis e-commerce transfrontaliers, lien Track Order et e-mail `fzxyl9527@163.com`
-- [Universal Parcel Scraper : xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – détection des formats `NUDE` et `XLWL`, alias FXYL, intégration JSON, correspondance des statuts anglais, champs ignorés et rythme de vérification
+- [Universal Parcel Scraper : xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – détection des formats `NUDE`, `XLWL` et `FXLP`, alias FXYL, intégration JSON, correspondance des statuts anglais, champs ignorés et rythme de vérification
 :::

@@ -3,20 +3,21 @@ title: Urmărire XYL-Ships: numere NUDE și XLWL și statusuri
 description: Urmărește un colet XYL-Ships (FXYL) din China: formate de numere NUDE și XLWL, semnificația statusurilor de tranzit și livrare, pauze și cui să te adresezi.
 slug: xyl-ships-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 XYL-Ships (XYL-ships International Logistics, întâlnit și ca FXYL) este un furnizor chinez de logistică transfrontalieră care deține calificări de agenție de vânzări pentru transport aerian recunoscute de Administrația Aviației Civile din China (CAAC) și IATA. Pe lângă transportul comercial aerian, maritim, feroviar și rutier de marfă, transportă colete mici individuale de comerț electronic din China către destinații internaționale și le predă partenerilor poștali sau de curierat locali pentru livrarea finală. Poți verifica un colet prin opțiunea „Track Order” de pe [xylships.com](https://xylships.com/) sau poți lipi numărul de urmărire în caseta de mai sus.
 
 ## Numere de urmărire XYL-Ships: formatele NUDE și XLWL
 
-Verifică e-mailul de expediere al magazinului online sau pagina de istoric al comenzilor pentru numărul de urmărire. Coletele mici XYL-Ships poartă de obicei un cod alfanumeric de 16 sau 17 caractere care începe cu `NUDE` sau `XLWL` și se termină cu `EX` sau `EXP`:
+Verifică e-mailul de expediere al magazinului online sau pagina de istoric al comenzilor pentru numărul de urmărire. Coletele mici XYL-Ships poartă de obicei un cod alfanumeric de 16 sau 17 caractere care începe cu `NUDE`, `XLWL` sau `FXLP` și se termină cu `EX`, `EXP` sau `DH`:
 
 | Format (inventat) | Ce este |
 | --- | --- |
 | `NUDE4829173640EX` | `NUDE`, 10 cifre și `EX`. |
 | `XLWL4829173640EX` | `XLWL`, 10 cifre și `EX`. |
 | `XLWL4829173640EXP` | `XLWL`, 10 cifre și `EXP`. |
+| `FXLP4829173640DH` | `FXLP`, 10 cifre și `DH`. |
 
 Deoarece aceste coduri sunt specifice XYL-Ships, ele nu intră în conflict cu codurile de bare ale poștelor naționale. Dacă magazinul ți-a dat în schimb un număr poștal internațional S10 (două litere, nouă cifre și două litere de țară, precum `CN`) sau codul unui alt curier, consultă [formate de numere de urmărire (în engleză)](guide:tracking-number-formats) pentru a vedea cărui transportator îi aparține.
 
@@ -73,7 +74,7 @@ Deoarece XYL-Ships lucrează cu expeditori comerciali, nu cu destinatari individ
 
 ## Urmărește un colet XYL-Ships cu Peek
 
-[Peek](/) recunoaște automat, cu încredere ridicată, numerele de urmărire `NUDE` (`NUDE` + 10 cifre + `EX`) și `XLWL` (`XLWL` + 10 cifre + `EX` sau `EXP`) ca aparținând XYL-Ships. Deoarece XYL-Ships nu folosește în Peek URL-uri de urmărire specifice transportatorului, lipește numărul de urmărire în sine, nu un link; dacă trebuie vreodată să alegi manual transportatorul, apasă „Change” la adăugare sau „Change carrier” pe ecranul coletului și selectează XYL-Ships (îl găsești și căutând „FXYL”).
+[Peek](/) recunoaște automat, cu încredere ridicată, numerele de urmărire `NUDE` (`NUDE` + 10 cifre + `EX`), `XLWL` (`XLWL` + 10 cifre + `EX` sau `EXP`) și `FXLP` (`FXLP` + 10 cifre + `DH`) ca aparținând XYL-Ships. Deoarece XYL-Ships nu folosește în Peek URL-uri de urmărire specifice transportatorului, lipește numărul de urmărire în sine, nu un link; dacă trebuie vreodată să alegi manual transportatorul, apasă „Change” la adăugare sau „Change carrier” pe ecranul coletului și selectează XYL-Ships (îl găsești și căutând „FXYL”).
 
 Peek citește direct fluxul JSON de urmărire al XYL-Ships și afișează etapa („In transit”, „Out for delivery” sau „Delivered”), descrierile de scanare în engleză ale XYL-Ships, locația scanării atunci când fluxul include una și marcajele de timp cu decalaje explicite de fus orar (afișate în fusul orar al dispozitivului tău). Peek elimină câmpurile de adresă ale expeditorului și destinatarului și referințele interne ale clienților. Nu afișează dată estimată, greutate, numărul transportatorului local sau fotografie de livrare.
 
@@ -103,5 +104,5 @@ XYL-Ships transferă coletele unui partener local de transport sau unui serviciu
 
 :::sources
 - [XYL-Ships International Logistics](https://xylships.com/) – calificări CAAC și IATA de agenție de vânzări pentru transport aerian, servicii aeriene/maritime/feroviare/rutiere și colete mici individuale transfrontaliere, câmp Track Order și adresa de contact fzxyl9527@163.com
-- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – detectarea formatelor `NUDE` și `XLWL`, alias FXYL, integrare tracker JSON, maparea statusurilor live în engleză, câmpuri eliminate și ritm de actualizare
+- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – detectarea formatelor `NUDE`, `XLWL` și `FXLP`, alias FXYL, integrare tracker JSON, maparea statusurilor live în engleză, câmpuri eliminate și ritm de actualizare
 :::

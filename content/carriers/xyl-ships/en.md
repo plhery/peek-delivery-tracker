@@ -3,20 +3,21 @@ title: XYL-Ships tracking: NUDE and XLWL numbers and statuses
 description: Track an XYL-Ships (FXYL) parcel from China: NUDE and XLWL tracking number shapes, what each transit and delivery status means, quiet gaps and who to ask.
 slug: xyl-ships-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 XYL-Ships (XYL-ships International Logistics, also seen as FXYL) is a Chinese cross-border logistics provider holding air transport sales agency qualifications recognised by the Civil Aviation Administration of China (CAAC) and IATA. Alongside commercial air, sea, rail and road freight, it moves cross-border single-item e-commerce small parcels from China to international destinations and hands them over to local postal or courier partners for final delivery. You can look up a parcel via the "Track Order" option on [xylships.com](https://xylships.com/), or paste your tracking number into the box above.
 
 ## XYL-Ships tracking numbers: NUDE and XLWL formats
 
-Check your online store's dispatch email or order-history page for the tracking number. XYL-Ships small parcels commonly carry a 16- or 17-character alphanumeric code starting with `NUDE` or `XLWL` and ending in `EX` or `EXP`:
+Check your online store's dispatch email or order-history page for the tracking number. XYL-Ships small parcels commonly carry a 16- or 17-character alphanumeric code starting with `NUDE`, `XLWL` or `FXLP` and ending in `EX`, `EXP` or `DH`:
 
 | Format (invented) | What it is |
 | --- | --- |
 | `NUDE4829173640EX` | `NUDE`, 10 digits and `EX`. |
 | `XLWL4829173640EX` | `XLWL`, 10 digits and `EX`. |
 | `XLWL4829173640EXP` | `XLWL`, 10 digits and `EXP`. |
+| `FXLP4829173640DH` | `FXLP`, 10 digits and `DH`. |
 
 Because these codes are distinctive to XYL-Ships, they do not collide with national postal barcodes. If your shop instead gave you an S10 international postal code (two letters, nine digits and two country letters such as `CN`) or a courier-specific code, check [tracking number formats](guide:tracking-number-formats) to see which carrier owns it.
 
@@ -73,7 +74,7 @@ Because XYL-Ships works with business shippers rather than individual retail rec
 
 ## Track an XYL-Ships parcel with Peek
 
-[Peek](/) recognises `NUDE` (`NUDE` + 10 digits + `EX`) and `XLWL` (`XLWL` + 10 digits + `EX` or `EXP`) tracking numbers as XYL-Ships automatically, with high confidence. Because XYL-Ships does not use carrier-specific tracking URLs in Peek, paste the tracking number itself rather than a link; if you ever need to pick the carrier manually, tap "Change" while adding or "Change carrier" on the parcel screen and choose XYL-Ships (searching "FXYL" finds it too).
+[Peek](/) recognises `NUDE` (`NUDE` + 10 digits + `EX`), `XLWL` (`XLWL` + 10 digits + `EX` or `EXP`) and `FXLP` (`FXLP` + 10 digits + `DH`) tracking numbers as XYL-Ships automatically, with high confidence. Because XYL-Ships does not use carrier-specific tracking URLs in Peek, paste the tracking number itself rather than a link; if you ever need to pick the carrier manually, tap "Change" while adding or "Change carrier" on the parcel screen and choose XYL-Ships (searching "FXYL" finds it too).
 
 Peek reads XYL-Ships' JSON tracking feed directly and shows the stage ("In transit", "Out for delivery" or "Delivered"), XYL-Ships' English scan descriptions, the scan location when the feed includes one, and timestamps carrying explicit time-zone offsets (displayed in your device's time zone). Peek drops sender and recipient address fields and internal customer references. It shows no expected date, weight, local carrier's number or delivery photo.
 
@@ -103,5 +104,5 @@ XYL-Ships transfers parcels to a local transportation partner or postal service 
 
 :::sources
 - [XYL-Ships International Logistics](https://xylships.com/) – CAAC and IATA air transport sales agency qualifications, air/sea/rail/road and cross-border single-item small-parcel services, Track Order entry and contact email `fzxyl9527@163.com`
-- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – `NUDE` and `XLWL` format detection, FXYL alias, JSON tracker integration, live English status mapping, dropped fields and refresh cadence
+- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – `NUDE`, `XLWL` and `FXLP` format detection, FXYL alias, JSON tracker integration, live English status mapping, dropped fields and refresh cadence
 :::

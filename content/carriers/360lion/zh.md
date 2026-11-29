@@ -3,19 +3,20 @@ title: 纬狮物流（360Lion）单号查询：WSH 与 AR 格式、轨迹与客�
 description: 查询纬狮物流（360Lion）中国发往拉美和美国的跨境包裹：WSH 与 AR 单号规则、WSO/WSD 轨迹含义、末端派送交接、清关停滞及客服指南。
 slug: 360lion-wuliu-chaxun
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 360Lion（*360Lion Express*，中文名*纬狮物流* / *纬狮物联网*）是一家创立于 2015 年、总部位于深圳的中国跨境电商物流服务商，在上海、广州、东莞、义乌和香港设有分支机构与操作中心。公司主营从中国发往拉丁美洲及美国（覆盖墨西哥、智利、秘鲁、巴西、哥伦比亚、厄瓜多尔、阿根廷、乌拉圭、玻利维亚、巴拉圭、萨尔瓦多、哥斯达黎加、危地马拉、委内瑞拉、巴拿马和美国）的空运专线小包、FBA/FBM 头程货运及海外仓业务，服务于 Mercado Libre、Amazon、AliExpress、Shopee、SHEIN、Temu、TikTok Shop、Walmart 和 Falabella 等平台的卖家。你可以在 [360Lion 网站查询入口](https://toms.360lion.com/track) 或 [360lion.com/en/](https://www.360lion.com/en/) 一次查询最多 50 个单号，也可以直接把运单号粘贴到上方查询框中。
 
 ## 纬狮物流（360Lion）单号格式：WSH 与 AR
 
-运单号可在电商平台订单详情页或发货确认邮件中找到。360Lion 包裹常见以下两种单号形态（以下均为虚构示例）：
+运单号可在电商平台订单详情页或发货确认邮件中找到。360Lion 包裹常见以下三种单号形态（以下均为虚构示例）：
 
 | 单号（虚构） | 归属与说明 |
 | --- | --- |
 | `WSHMX4829173640YQ` | 360Lion 跨境专线运单号：`WSH` 加两位目的国代码（例如 `MX` 代表墨西哥）、10 位数字并以 `YQ` 结尾。 |
 | `AR4829173640` | `AR` 加 10 位数字（用于发往阿根廷的包裹）。该形态与 [Colis Privé](carrier:colis-prive)、[Aramex Australia](carrier:aramex-au) 和 [Aramex New Zealand](carrier:aramex-nz) 共享。 |
+| `JTC482917364058` | `JTC` 加 12 位数字（用于发往哥伦比亚的包裹）。 |
 
 如果你的订单发往巴西或墨西哥并带有其他承运商的条码——例如[安骏物流（Anjun Logistics）](carrier:anjun)的 `AJ`、J&T Express Brazil 的 `8880` 或 J&T Express Mexico 的 `JMX`——请参阅[运单号格式说明](guide:tracking-number-formats)（英文）。
 
@@ -66,7 +67,7 @@ updated: 2026-11-24
 
 ## 使用 Peek 追踪 360Lion 包裹
 
-在 [Peek](/) 输入 `WSH…YQ` 单号（如虚构示例 `WSHMX4829173640YQ`）时，360Lion 是唯一匹配候选，Peek 会自动查询；输入 `AR` 加 10 位数字（如 `AR4829173640`）时，Peek 会同时向 360Lion 以及 [Colis Privé](carrier:colis-prive)、[Aramex Australia](carrier:aramex-au) 和 [Aramex New Zealand](carrier:aramex-nz) 核实，并在 360Lion 返回结果时显示“360Lion 有这个包裹的记录。”。直接粘贴 `toms.360lion.com/track?trackNumber=` 链接也会立刻选中 360Lion；如需手动选择，可在添加时点击“更换”或在包裹页点击“更换快递公司”（搜索“360Lion Express”、“WSH”或“纬狮物流”均可找到）。
+在 [Peek](/) 输入 `WSH…YQ` 单号（如虚构示例 `WSHMX4829173640YQ`）或 `JTC` 加 12 位数字（`JTC482917364058`）时，360Lion 是唯一匹配候选，Peek 会自动查询；输入 `AR` 加 10 位数字（如 `AR4829173640`）时，Peek 会同时向 360Lion 以及 [Colis Privé](carrier:colis-prive)、[Aramex Australia](carrier:aramex-au) 和 [Aramex New Zealand](carrier:aramex-nz) 核实，并在 360Lion 返回结果时显示“360Lion 有这个包裹的记录。”。直接粘贴 `toms.360lion.com/track?trackNumber=` 链接也会立刻选中 360Lion；如需手动选择，可在添加时点击“更换”或在包裹页点击“更换快递公司”（搜索“360Lion Express”、“WSH”或“纬狮物流”均可找到）。
 
 Peek 直接读取 360Lion 的追踪接口，展示标准中文阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“已退回寄件人”或“已签收”）、每条扫描文案（若 360Lion 透传末端快递原文则显示该原文，否则显示 360Lion 英文）、国家名称或机场三字码形式的地点、目的地国家及签收时间。每条扫描均带有当地时区偏移（例如中国为 `+8`、阿根廷为 `-3`），Peek 会自动换算成你设备的本地时间。Peek 不展示网站进度条、始发国、在途天数统计及签收凭证；360Lion 追踪系统本身不提供预计送达日期、服务名称或重量信息。
 
@@ -102,5 +103,5 @@ Peek 直接读取 360Lion 的追踪接口，展示标准中文阶段（“已生
 - [360Lion 专线小包服务](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – 跨境 B2C 小包业务介绍
 - [360Lion 常见问题与条款](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – 商业卖家承运规则、禁运品与 30 天卖家索赔流程
 - [360Lion 运单查询系统](https://toms.360lion.com/track) – 公开运单追踪查询页
-- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – `WSH` 与 `AR` 格式识别、`toms.360lion.com` 链接规则、`WSO`/`WSD` 代码映射、时区偏移、过滤字段及帮助链接
+- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – `WSH`、`AR` 与 `JTC` 格式识别、`toms.360lion.com` 链接规则、`WSO`/`WSD` 代码映射、时区偏移、过滤字段及帮助链接
 :::

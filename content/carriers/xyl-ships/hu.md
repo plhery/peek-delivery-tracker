@@ -3,20 +3,21 @@ title: XYL-Ships nyomkövetés: NUDE és XLWL számok, státuszok
 description: Kövess nyomon egy Kínából érkező XYL-Ships (FXYL) csomagot: NUDE és XLWL számformátumok, szállítási és kézbesítési státuszok, szünetek és kihez fordulj.
 slug: xyl-ships-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 Az XYL-Ships (XYL-ships International Logistics, FXYL néven is szerepel) egy kínai határokon átnyúló logisztikai szolgáltató, amely a Kínai Polgári Légiközlekedési Hatóság (CAAC) és az IATA által elismert légi fuvarozási értékesítési ügynökségi jogosultsággal rendelkezik. A kereskedelmi légi, tengeri, vasúti és közúti teherszállítás mellett egyedi e-kereskedelmi kiscsomagokat szállít Kínából nemzetközi célállomásokra, és a végső kézbesítéshez átadja őket helyi postai vagy futárpartnereknek. A csomagot a [xylships.com](https://xylships.com/) „Track Order” menüpontjában keresheted meg, vagy illeszd be a nyomkövetési számot a fenti mezőbe.
 
 ## XYL-Ships nyomkövetési számok: NUDE és XLWL formátumok
 
-A nyomkövetési számot az online áruház feladási e-mailjében vagy a rendelési előzmények oldalán találod. Az XYL-Ships kiscsomagjai jellemzően 16 vagy 17 karakteres alfanumerikus kódot viselnek, amely `NUDE` vagy `XLWL` betűkkel kezdődik, és `EX` vagy `EXP` végződéssel zárul:
+A nyomkövetési számot az online áruház feladási e-mailjében vagy a rendelési előzmények oldalán találod. Az XYL-Ships kiscsomagjai jellemzően 16 vagy 17 karakteres alfanumerikus kódot viselnek, amely `NUDE`, `XLWL` vagy `FXLP` betűkkel kezdődik, és `EX`, `EXP` vagy `DH` végződéssel zárul:
 
 | Formátum (kitalált) | Mi ez |
 | --- | --- |
 | `NUDE4829173640EX` | `NUDE`, 10 számjegy és `EX`. |
 | `XLWL4829173640EX` | `XLWL`, 10 számjegy és `EX`. |
 | `XLWL4829173640EXP` | `XLWL`, 10 számjegy és `EXP`. |
+| `FXLP4829173640DH` | `FXLP`, 10 számjegy és `DH`. |
 
 Mivel ezek a kódok az XYL-Ships saját formátumai, nem ütköznek a nemzeti postai vonalkódokkal. Ha az üzlet ehelyett S10 nemzetközi postai azonosítót (két betű, kilenc számjegy és két országkód-betű, például `CN`) vagy egy másik futárcég kódját adta meg, nézd meg a [nyomkövetési számformátumok (angol nyelven)](guide:tracking-number-formats) útmutatót, hogy melyik fuvarozóhoz tartozik.
 
@@ -73,7 +74,7 @@ Mivel az XYL-Ships üzleti feladókkal dolgozik, nem egyéni lakossági címzett
 
 ## XYL-Ships csomag nyomon követése a Peekkel
 
-A [Peek](/) automatikusan, nagy biztonsággal felismeri XYL-Ships küldeményként a `NUDE` (`NUDE` + 10 számjegy + `EX`) és `XLWL` (`XLWL` + 10 számjegy + `EX` vagy `EXP`) nyomkövetési számokat. Mivel az XYL-Ships nem használ fuvarozóspecifikus nyomkövetési URL-eket a Peekben, a link helyett magát a nyomkövetési számot illeszd be; ha valaha kézzel kell kiválasztanod a fuvarozót, hozzáadáskor koppints a „Change”, a csomag képernyőjén pedig a „Change carrier” gombra, és válaszd az XYL-Ships lehetőséget (az „FXYL” keresés is megtalálja).
+A [Peek](/) automatikusan, nagy biztonsággal felismeri XYL-Ships küldeményként a `NUDE` (`NUDE` + 10 számjegy + `EX`), `XLWL` (`XLWL` + 10 számjegy + `EX` vagy `EXP`) és `FXLP` (`FXLP` + 10 számjegy + `DH`) nyomkövetési számokat. Mivel az XYL-Ships nem használ fuvarozóspecifikus nyomkövetési URL-eket a Peekben, a link helyett magát a nyomkövetési számot illeszd be; ha valaha kézzel kell kiválasztanod a fuvarozót, hozzáadáskor koppints a „Change”, a csomag képernyőjén pedig a „Change carrier” gombra, és válaszd az XYL-Ships lehetőséget (az „FXYL” keresés is megtalálja).
 
 A Peek közvetlenül olvassa az XYL-Ships JSON nyomkövetési adatait, és megjeleníti a szakaszt („In transit”, „Out for delivery” vagy „Delivered”), az XYL-Ships angol nyelvű szkennelési leírásait, a szkennelés helyét, ha az adatfolyam tartalmazza, valamint a pontos időzóna-eltolással ellátott időbélyegeket (az eszközöd időzónájában megjelenítve). A Peek elhagyja a feladó és a címzett címmezőit és a belső ügyfél-hivatkozásokat. Nem mutat várható dátumot, súlyt, helyi fuvarozói számot vagy kézbesítési fotót.
 
@@ -103,5 +104,5 @@ Az XYL-Ships a célországi átvétel után egy helyi szállítmányozó partner
 
 :::sources
 - [XYL-Ships International Logistics](https://xylships.com/) – CAAC és IATA légi fuvarozási értékesítési ügynökségi jogosultságok, légi/tengeri/vasúti/közúti és határokon átnyúló egyedi kiscsomag-szolgáltatások, Track Order felület és fzxyl9527@163.com kapcsolati e-mail
-- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – `NUDE` és `XLWL` formátumfelismerés, FXYL álnév, JSON követő integráció, élő angol státuszleképezés, elhagyott mezők és frissítési gyakoriság
+- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – `NUDE`, `XLWL` és `FXLP` formátumfelismerés, FXYL álnév, JSON követő integráció, élő angol státuszleképezés, elhagyott mezők és frissítési gyakoriság
 :::

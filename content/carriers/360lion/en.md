@@ -3,19 +3,20 @@ title: 360Lion tracking: WSH and AR codes, statuses and contacts
 description: Track a 360Lion Express parcel from China to Latin America or the US: WSH and AR numbers, scan codes, last-mile handoff, quiet transit gaps and support.
 slug: 360lion-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 360Lion (*360Lion Express*, Chinese *纬狮物流 / 纬狮物联网*) is a Chinese cross-border e-commerce logistics provider founded in 2015 and headquartered in Shenzhen, with branches and operating centres in Shanghai, Guangzhou, Dongguan, Yiwu and Hong Kong. It specialises in dedicated small-parcel air lines, FBA/FBM freight forwarding and overseas warehousing from China to Latin America and the United States (covering Mexico, Chile, Peru, Brazil, Colombia, Ecuador, Argentina, Uruguay, Bolivia, Paraguay, El Salvador, Costa Rica, Guatemala, Venezuela, Panama and the US) for merchants on platforms such as Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart and Falabella. You can look up shipments on [360Lion's tracking portal](https://toms.360lion.com/track) or [360lion.com/en/](https://www.360lion.com/en/) (up to 50 numbers at once), or paste your tracking number into the box above.
 
 ## 360Lion tracking numbers: WSH and AR formats
 
-Check your online marketplace order screen or dispatch confirmation email for the tracking number. 360Lion parcels commonly appear in two shapes:
+Check your online marketplace order screen or dispatch confirmation email for the tracking number. 360Lion parcels commonly appear in three shapes:
 
 | Format (invented) | What it is |
 | --- | --- |
 | `WSHMX4829173640YQ` | 360Lion dedicated-line waybill: `WSH`, a two-letter destination country code (for example `MX` for Mexico), 10 digits and `YQ`. |
 | `AR4829173640` | `AR` followed by 10 digits (used on parcels bound for Argentina). Shares this shape with [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz). |
+| `JTC482917364058` | `JTC` followed by 12 digits (used on parcels bound for Colombia). |
 
 If your order ships into Brazil or Mexico under another carrier's barcode — such as `AJ` for [Anjun Logistics](carrier:anjun), `8880` for [J&T Express Brazil](carrier:j-and-t-br) or `JMX` for [J&T Express Mexico](carrier:j-and-t-mx) — see [tracking number formats](guide:tracking-number-formats).
 
@@ -66,7 +67,7 @@ Contacts published on [360Lion's Contact Us page](https://www.360lion.com/?m=hom
 
 ## Track a 360Lion parcel with Peek
 
-[Peek](/) checks 360Lion automatically when you enter a `WSH...YQ` code (such as `WSHMX4829173640YQ`, digits invented) — where 360Lion is the sole candidate — or an `AR` + 10-digit code (such as `AR4829173640`), where Peek checks 360Lion alongside [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz) and shows "360Lion has this parcel." when 360Lion answers. Pasting a `toms.360lion.com/track?trackNumber=` link selects 360Lion directly; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select 360Lion (searching "360Lion Express", "WSH" or "纬狮物流" finds it too).
+[Peek](/) checks 360Lion automatically when you enter a `WSH...YQ` code (such as `WSHMX4829173640YQ`, digits invented) or a `JTC` + 12-digit code (`JTC482917364058`) — where 360Lion is the sole candidate — or an `AR` + 10-digit code (such as `AR4829173640`), where Peek checks 360Lion alongside [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz) and shows "360Lion has this parcel." when 360Lion answers. Pasting a `toms.360lion.com/track?trackNumber=` link selects 360Lion directly; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select 360Lion (searching "360Lion Express", "WSH" or "纬狮物流" finds it too).
 
 Peek reads 360Lion's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Returned to sender" or "Delivered"), each scan's wording (the last-mile carrier's own where 360Lion relays it, otherwise 360Lion's English), the place as a country name or a three-letter airport code, the destination country and the delivery time. Each scan comes with its place's offset, such as `+8` in China and `-3` in Argentina, and shows on your device's clock. Peek leaves out the site's progress rail, the origin country, the transit-day counter and the proof of delivery; 360Lion's tracker gives no expected delivery date, service name or weight.
 
@@ -102,5 +103,5 @@ Ask the seller or marketplace first for buyer protection and refunds. You can al
 - [360Lion: Dedicated Small Parcels](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – cross-border B2C parcel service
 - [360Lion: FAQ & Terms](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – seller transport terms, prohibited items and 30-day seller claim process
 - [360Lion: Tracking Portal](https://toms.360lion.com/track) – public tracking portal
-- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – `WSH` and `AR` format detection, `toms.360lion.com` link rules, `WSO`/`WSD` scan codes, explicit time-zone offsets, dropped fields and help URL
+- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – `WSH`, `AR` and `JTC` format detection, `toms.360lion.com` link rules, `WSO`/`WSD` scan codes, explicit time-zone offsets, dropped fields and help URL
 :::

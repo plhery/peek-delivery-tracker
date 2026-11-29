@@ -3,20 +3,21 @@ title: XYL-Ships（FXYL）物流查询：NUDE与XLWL单号及状态
 description: 查询 XYL-Ships（FXYL）从中国发出的跨境小包：NUDE 与 XLWL 单号格式、各运输与派送节点含义、静默期原因及联系卖家建议。
 slug: xyl-ships-fxyl-wuliu-chaxun
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 XYL-Ships（XYL-ships International Logistics，常写作 FXYL）是一家持有中国民用航空局（CAAC）与国际航空运输协会（IATA）航空运输销售代理资质的中国跨境物流服务商。除商业空运、海运、铁路和公路货运外，它还承接从中国发往海外的跨境电商单件小包业务，并在目的国交由当地邮政或快递合作伙伴完成末端派送。你可以通过 [xylships.com](https://xylships.com/) 上的“Track Order”入口查询包裹，或将单号粘贴至上方查询框。
 
 ## XYL-Ships 单号格式：NUDE 与 XLWL 规则
 
-请先在网购店铺的发货邮件或订单历史页面中查找物流单号。XYL-Ships 的跨境小包通常使用 16 位或 17 位字母数字组合，以 `NUDE` 或 `XLWL` 开头，并以 `EX` 或 `EXP` 结尾（以下均为虚构示例）：
+请先在网购店铺的发货邮件或订单历史页面中查找物流单号。XYL-Ships 的跨境小包通常使用 16 位或 17 位字母数字组合，以 `NUDE`、`XLWL` 或 `FXLP` 开头，并以 `EX`、`EXP` 或 `DH` 结尾（以下均为虚构示例）：
 
 | 虚构示例 | 格式说明 |
 | --- | --- |
 | `NUDE4829173640EX` | `NUDE` 加 10 位数字再加 `EX`。 |
 | `XLWL4829173640EX` | `XLWL` 加 10 位数字再加 `EX`。 |
 | `XLWL4829173640EXP` | `XLWL` 加 10 位数字再加 `EXP`。 |
+| `FXLP4829173640DH` | `FXLP` 加 10 位数字再加 `DH`。 |
 
 由于这些前缀具有很强的辨识度，不会与各国邮政条码冲突。如果店铺给你的实际上是 S10 万国邮联单号（两位字母加 9 位数字加两位国家代码，如 `CN`）或其他快递公司的专属编号，可参阅[快递单号格式对照](guide:tracking-number-formats)（英文）确认归属承运商。
 
@@ -73,7 +74,7 @@ XYL-Ships 的追踪轨迹以英文发布，记录包裹从中国始发分拣中�
 
 ## 使用 Peek 追踪 XYL-Ships 包裹
 
-[Peek](/) 能高置信度自动识别 `NUDE`（`NUDE` + 10 位数字 + `EX`）与 `XLWL`（`XLWL` + 10 位数字 + `EX` 或 `EXP`）两种 XYL-Ships 单号。由于 Peek 不支持解析 XYL-Ships 的网页链接，请直接粘贴纯单号；如需手动指定承运商，可在添加包裹时点击“更换”，或在包裹详情页点击“更换快递公司”，选择 XYL-Ships（搜索“FXYL”同样可以找到）。
+[Peek](/) 能高置信度自动识别 `NUDE`（`NUDE` + 10 位数字 + `EX`）、`XLWL`（`XLWL` + 10 位数字 + `EX` 或 `EXP`）以及 `FXLP`（`FXLP` + 10 位数字 + `DH`）等 XYL-Ships 单号。由于 Peek 不支持解析 XYL-Ships 的网页链接，请直接粘贴纯单号；如需手动指定承运商，可在添加包裹时点击“更换”，或在包裹详情页点击“更换快递公司”，选择 XYL-Ships（搜索“FXYL”同样可以找到）。
 
 Peek 直接读取 XYL-Ships 的 JSON 追踪接口，展示映射后的物流阶段（“运输中”、“派送中”、“已签收”）、XYL-Ships 的英文轨迹原文、接口提供的扫描地点，以及带明确时区偏移的时间戳（会自动换算成你的设备时区显示）。Peek 会自动剔除寄件人与收件人地址及内部客户参考号；此外，Peek 不显示预计送达日期、包裹重量、本地转单号或签收照片。
 
@@ -101,5 +102,5 @@ XYL-Ships International Logistics 是一家拥有中国民航（CAAC）和 IATA 
 
 :::sources
 - [XYL-Ships International Logistics 网站](https://xylships.com/) – CAAC 与 IATA 航空运输销售代理资质、空海铁陆运及跨境电商单件小包业务、Track Order 查询入口与页脚联系邮箱 `fzxyl9527@163.com`
-- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – `NUDE` 与 `XLWL` 格式识别、FXYL 别名、JSON 追踪接口对接、英文轨迹阶段映射、敏感字段过滤及刷新频率规则
+- [Universal Parcel Scraper: xyl-ships](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xyl-ships) – `NUDE`、`XLWL` 与 `FXLP` 格式识别、FXYL 别名、JSON 追踪接口对接、英文轨迹阶段映射、敏感字段过滤及刷新频率规则
 :::

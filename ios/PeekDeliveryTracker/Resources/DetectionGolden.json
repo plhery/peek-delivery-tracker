@@ -14285,6 +14285,48 @@
     ]
   },
   {
+    "input": "1011492446",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "cargus",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "gls-es"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
+    "input": "1011542244",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "cargus",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "gls-es"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "1011666459390202",
     "carrier": "unknown",
     "confidence": "low",
@@ -20379,6 +20421,20 @@
     ]
   },
   {
+    "input": "1305381949208",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "correos-chile",
+      "yunda",
+      "korea-post",
+      "econt",
+      "ozon-logistics",
+      "paquetexpress"
+    ]
+  },
+  {
     "input": "130588970990E700123136",
     "carrier": "estafeta",
     "confidence": "high",
@@ -22540,6 +22596,27 @@
       "gls-de",
       "gls-ch",
       "postlogistics"
+    ]
+  },
+  {
+    "input": "1508980929",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "cargus",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "gls-es"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -33202,6 +33279,25 @@
     ]
   },
   {
+    "input": "2210535690",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "22119921922917",
     "carrier": "unknown",
     "confidence": "low",
@@ -37047,6 +37143,25 @@
     ]
   },
   {
+    "input": "2609125701",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "2609226XH5",
     "carrier": "unknown",
     "confidence": "low",
@@ -37945,6 +38060,25 @@
       "dpd-nl",
       "dpd-de",
       "chronopost"
+    ]
+  },
+  {
+    "input": "2710121539",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -40601,6 +40735,25 @@
     "asked": [
       "brt",
       "colis-prive"
+    ]
+  },
+  {
+    "input": "3000215662",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -84562,6 +84715,12 @@
     ]
   },
   {
+    "input": "A20241029007257",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "A219410813-1",
     "carrier": "unknown",
     "confidence": "low",
@@ -86620,6 +86779,18 @@
     ]
   },
   {
+    "input": "B0002823871",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dtdc",
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it"
+    ]
+  },
+  {
     "input": "B0111626-5604",
     "carrier": "unknown",
     "confidence": "low",
@@ -88037,6 +88208,21 @@
     "confidence": "high",
     "candidates": [
       "ekart"
+    ]
+  },
+  {
+    "input": "BT1525256727",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
+    ],
+    "asked": [
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
     ]
   },
   {
@@ -92501,6 +92687,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "CW210248623",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it"
+    ]
   },
   {
     "input": "CW545691123FR",
@@ -103464,6 +103661,12 @@
   },
   {
     "input": "KJET3254146NG9BT",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "KJT0000000032987",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
@@ -118196,6 +118399,21 @@
     ],
     "asked": [
       "fermopoint"
+    ]
+  },
+  {
+    "input": "ST1034038254",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
+    ],
+    "asked": [
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
     ]
   },
   {

@@ -77317,6 +77317,249 @@
       "linkRules": [],
       "detectionRules": [],
       "trackingSearchUrl": "https://www.szxpwl.com/track.html"
+    },
+    "adiexpress": {
+      "displayName": "ADIExpress",
+      "aliases": [
+        "ADI Express",
+        "安达易",
+        "安达易国际速递"
+      ],
+      "countries": [
+        "FR",
+        "CN"
+      ],
+      "color": "#39c00d",
+      "selectable": true,
+      "timezone": "Europe/Paris",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "adiexpress"
+      },
+      "trackingUrlTemplate": "https://etrackie.com/?order_no={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "adiexpress.fr"
+          ],
+          "pathPattern": "^/$",
+          "params": [
+            "_order_no_"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.adiexpress.fr/"
+    },
+    "auod": {
+      "displayName": "AUOD",
+      "aliases": [
+        "AUOD Express",
+        "澳德物流",
+        "澳德快递"
+      ],
+      "countries": [
+        "AU",
+        "CN"
+      ],
+      "color": "#2178f1",
+      "selectable": true,
+      "timezone": "Australia/Sydney",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "auod"
+      },
+      "trackingUrlTemplate": "https://www.auodexpress.com/user.html#/way-search/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "auodexpress.com"
+          ],
+          "pathPattern": "^/user\\.html$",
+          "fragment": "^/way-search/([A-Za-z0-9]{6,30})/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.auodexpress.com/user.html#/way-search"
+    },
+    "bgy": {
+      "displayName": "BGY",
+      "aliases": [
+        "泉州跨进通",
+        "包裹云",
+        "泉州包裹云供应链"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ee7931",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bgy"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "bovo": {
+      "displayName": "Bovo",
+      "aliases": [
+        "Bovo Kargo",
+        "BOVO Teknoloji"
+      ],
+      "countries": [
+        "TR"
+      ],
+      "color": "#009e81",
+      "selectable": true,
+      "timezone": "Europe/Istanbul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bovo"
+      },
+      "trackingUrlTemplate": "https://panel.bovo.com.tr/kargo-takip?tracking_number={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "panel.bovo.com.tr"
+          ],
+          "pathPattern": "^/kargo-takip/?$",
+          "params": [
+            "tracking_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://panel.bovo.com.tr/kargo-takip"
+    },
+    "boxinda": {
+      "displayName": "Boxinda Logistics",
+      "aliases": [
+        "博信达物流",
+        "博信达",
+        "北京博信达物流"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1f8fb8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "boxinda"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://b.lqserver.com:8089/tms/tracking/"
+    },
+    "changwooair": {
+      "displayName": "Changwoo Air",
+      "aliases": [
+        "CWA",
+        "昌宇国际",
+        "昌宇国际快递",
+        "창우"
+      ],
+      "countries": [
+        "CN",
+        "KR"
+      ],
+      "color": "#3e2b8c",
+      "selectable": true,
+      "timezone": "Asia/Seoul",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "changwooair"
+      },
+      "linkRules": [
+        {
+          "domains": [
+            "changwooair.com"
+          ],
+          "pathPattern": "^/Home/Tracking$",
+          "params": [
+            "BL_NO"
+          ]
+        }
+      ],
+      "detectionRules": []
+    },
+    "homecourier": {
+      "displayName": "Home Courier",
+      "aliases": [
+        "如家国际快递",
+        "如家快递",
+        "Home Courier Canada"
+      ],
+      "countries": [
+        "CA",
+        "CN"
+      ],
+      "color": "#d7141a",
+      "selectable": true,
+      "timezone": "America/Toronto",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "homecourier"
+      },
+      "trackingUrlTemplate": "https://homecourier.ca/tracking/?tnum={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "homecourier.ca"
+          ],
+          "pathPattern": "^/tracking/$",
+          "params": [
+            "tnum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://homecourier.ca/tracking/"
+    },
+    "shengtongscm": {
+      "displayName": "Shengtong International",
+      "aliases": [
+        "盛通国际",
+        "盛通快递",
+        "STIL",
+        "Shengtong International Logistics"
+      ],
+      "countries": [
+        "CN",
+        "KH"
+      ],
+      "color": "#1f5fa8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shengtongscm"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "yuansuhy": {
+      "displayName": "Yuansu Freight",
+      "aliases": [
+        "鸢速货运",
+        "鸢速物流",
+        "Yuansu"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#98bf21",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yuansuhy"
+      },
+      "linkRules": [],
+      "detectionRules": []
     }
   },
   "servers": [
@@ -83937,7 +84180,16 @@
           "gdjida56",
           "ikyi",
           "rensu56",
-          "szxpwl"
+          "szxpwl",
+          "adiexpress",
+          "auod",
+          "bgy",
+          "bovo",
+          "boxinda",
+          "changwooair",
+          "homecourier",
+          "shengtongscm",
+          "yuansuhy"
         ]
       },
       "Stage": {

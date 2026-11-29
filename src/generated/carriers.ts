@@ -23110,6 +23110,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#eedc00"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-pakket-volgen",
+      "title": "SEUR tracking: nummers, statussen en Pickup-punten",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "ctt-express",
       "catalog": "ctt-express",
       "slug": "ctt-express-pakket-volgen",
@@ -23512,6 +23520,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-spara-paket",
+      "title": "SEUR spårning: nummer, statusar och Pickup-ombud",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
       "slug": "orlen-paczka-spara-paket",
@@ -23762,6 +23778,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-spor-pakke",
+      "title": "SEUR sporing: numre, statusser og Pickup-steder",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
       "slug": "orlen-paczka-sporing",
@@ -23964,6 +23988,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-sporing",
+      "title": "SEUR sporing: numre, statuser og Pickup-steder",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-sporing",
@@ -24148,6 +24180,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress paketin seuranta: YT-numerot, tilat ja toimitus",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-paketin-seuranta",
+      "title": "SEUR seuranta: numerot, tilat ja Pickup-pisteet",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "orlen-paczka",
@@ -26620,6 +26660,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження Chronopost: номери, статуси та пункти Pickup",
       "name": "Chronopost",
       "color": "#0056a7"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-vidstezhennia",
+      "title": "Відстеження SEUR: номери, статуси та пункти Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "yanwen",

@@ -19,6 +19,7 @@ struct PeekDeliveryTrackerApp: App {
     #endif
 
     init() {
+        CrashReports.start()
         let localizer = Localizer(sharedClockDefaults: DeviceClock.sharedDefaults())
         let session = SessionStore(configuration: .current)
         let parcels = ParcelStore(

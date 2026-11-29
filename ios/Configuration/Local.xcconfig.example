@@ -17,3 +17,5 @@ SDT_EMAIL_OTP_ENABLED = YES
 SDT_OIDC_PROVIDER =
 SDT_OIDC_NAME =
 // Example: SDT_OIDC_PROVIDER = custom:authentik, SDT_OIDC_NAME = Authentik
+// Optional crash reports: the app's Sentry DSN (docs/OBSERVABILITY.md). Write its "//" as "/$()/".
+SDT_CRASH_REPORTS_DSN =

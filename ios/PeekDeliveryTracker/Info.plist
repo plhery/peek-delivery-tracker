@@ -79,6 +79,8 @@
 	<string>$(SDT_APP_ATTEST_ENABLED)</string>
 	<key>SDTAppGroupIdentifier</key>
 	<string>$(SDT_APP_GROUP_IDENTIFIER)</string>
+	<key>SDTCrashReportsDSN</key>
+	<string>$(SDT_CRASH_REPORTS_DSN)</string>
 	<key>SDTEmailOTPEnabled</key>
 	<string>$(SDT_EMAIL_OTP_ENABLED)</string>
 	<key>SDTOIDCProvider</key>

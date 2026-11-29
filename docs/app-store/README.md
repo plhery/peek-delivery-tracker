@@ -47,6 +47,8 @@ and [PRIVACY.md](../../PRIVACY.md). Nothing is used for tracking.
 - Linked to the user, for app functionality and analytics: Coarse Location (each parcel's
   country hint and postcode) and Product Interaction (when the apps last loaded the
   parcels). What Umami collects of both is not linked.
+- Not linked to the user, for app functionality: Crash Data (the app's crash reports,
+  [OBSERVABILITY.md](../OBSERVABILITY.md)).
 
 ## App Review
 

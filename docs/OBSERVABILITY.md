@@ -1157,6 +1157,38 @@ not reported: its stack is not the site's. A real issue's frames should show the
 original source; a source map processing error on the event means Sentry could not
 fetch the scripts or their maps.
 
+### App crash reports
+
+The iPhone, iPad and Mac app report their crashes to the same project with Sentry's Cocoa
+SDK (`ios/PeekDeliveryTracker/CrashReports.swift`), and nothing else: no caught errors,
+hangs, sessions, tracing, breadcrumbs, screenshots or view hierarchies. The SDK writes a
+crash down on the device and sends it the next time the app opens. A new crash is a new
+issue in `production`, so the alerts above notify it.
+
+- **Which builds**: only one whose `ios/Configuration/Local.xcconfig` sets
+  `SDT_CRASH_REPORTS_DSN` to the project's DSN, its `//` written `/$()/`. Release builds
+  report to `production`. A Debug build reports to `development`, and only when launched
+  with `-PeekCrashReports YES`. Tests never start the SDK.
+- **What a report keeps** (`scrubbed`, covered by `CrashReportsTests`): the exceptions,
+  threads and loaded images, with paths from the `.app` on and no registers; the device's
+  model, family and architecture; the system's name, version and build; the app's version
+  and build. An exception's message stays only when it is the SDK's mach or signal code,
+  one of Swift's own runtime messages (`Fatal error: Index out of range`) or the SDK's
+  diagnosis of a bad memory access (`Stack overflow`): a message written in the app, or an
+  exception's reason, could quote a parcel. `sendDefaultPii` is off, so the report carries
+  no installation id and Sentry keeps no IP address. Sentry would still place the report by
+  the connection's address; the report's empty place (`user.geo`) stops it.
+- **Symbols**: `scripts/upload-app-symbols.sh` sends an archive's dSYMs to Sentry, so
+  frames name the app's functions. `scripts/upload-ios-app.sh` runs it when
+  `SENTRY_AUTH_TOKEN` and `SENTRY_PROJECT` are set; run it by hand for a Mac archive.
+- **Privacy answers**: Crash Data, not linked to the user, for app functionality
+  ([docs/app-store](app-store/README.md)).
+
+To check: a Debug build launched with `-PeekCrashReports YES -PeekCrashTest stackOverflow`
+(or `unwrapNil`) crashes two seconds after launch. Launched again with
+`-PeekCrashReports YES`, it sends the report, and the issue appears with
+`sdk.name:sentry.cocoa` and `environment:development`.
+
 ## Metrics
 
 Expected JD browser-matcher abstentions remain in the scheduled health samples and

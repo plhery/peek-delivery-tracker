@@ -24,5 +24,7 @@ SDT_FIREBASE_PROJECT_ID =
 SDT_FIREBASE_APP_ID =
 SDT_FIREBASE_API_KEY =
 SDT_FIREBASE_SENDER_ID =
+// Crash reports go to Sentry only when Local.xcconfig sets the app's DSN (docs/OBSERVABILITY.md).
+SDT_CRASH_REPORTS_DSN =
 
 #include? "Local.xcconfig"

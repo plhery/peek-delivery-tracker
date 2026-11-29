@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 25 November 2026
+Effective: 29 November 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -103,6 +103,10 @@ using Peek involves.
   fragment or a parcel link's id, your browser's user agent and your IP
   address. It goes through the service's own server, without your cookies, and
   with keys and tokens taken out of the message.
+- When the iPhone, iPad or Mac app crashes, a Sentry crash report, sent the next
+  time the app opens: where in the app's code it stopped, the device's model,
+  and the versions of its system and of the app. It carries no parcel, account
+  or name, and Sentry keeps neither your IP address nor a place with it.
 
 ## Why and where data is processed
 

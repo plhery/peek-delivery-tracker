@@ -64,6 +64,15 @@ PLIST
 xcodebuild -exportArchive -archivePath "$archive" -exportPath "$out/export" \
   -exportOptionsPlist "$out/ExportOptions.plist" "${auth[@]}"
 
+if [ -n "$(setting SDT_CRASH_REPORTS_DSN)" ]; then
+  if [ -n "${SENTRY_AUTH_TOKEN:-}" ] && [ -n "${SENTRY_PROJECT:-}" ]; then
+    "$root/scripts/upload-app-symbols.sh" "$archive" ||
+      echo "The dSYMs did not reach Sentry; run scripts/upload-app-symbols.sh $archive" >&2
+  else
+    echo "Crash reports need this build's dSYMs: run scripts/upload-app-symbols.sh $archive" >&2
+  fi
+fi
+
 if [ "$destination" = upload ]; then
   echo "Uploaded build $build. App Store Connect emails when it has been processed for TestFlight."
 else

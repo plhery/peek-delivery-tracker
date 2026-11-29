@@ -25392,6 +25392,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#001e60"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-paketin-seuranta",
+      "title": "GOFO Express seuranta: tilat, kuvat ja asiakaspalvelu",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-paketin-seuranta",
@@ -25690,6 +25698,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063a9"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-sledovani-zasilek",
+      "title": "GOFO Express sledování: stavy, fotky a zákaznická podpora",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-sledovani-zasilek",
@@ -25954,6 +25970,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Latvijas Pasts: čísla, stavy a balíkomaty",
       "name": "Latvijas Pasts",
       "color": "#0c72ba"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-sledovanie-zasielok",
+      "title": "GOFO Express sledovanie: stavy, fotky a podpora",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "j-and-t-de",
@@ -26236,6 +26260,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Foxpost csomagkövetés: státuszok, nyitókód, átvétel",
       "name": "Foxpost",
       "color": "#b70100"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-csomagkovetes",
+      "title": "GOFO Express csomagkövetés: státuszok, fotók és támogatás",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "magyar-posta",
@@ -26592,6 +26624,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e4a50e"
     },
     {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-urmarire-colet",
+      "title": "GOFO Express urmărire: statusuri, fotografii și suport",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germania-urmarire-colet",
@@ -26904,6 +26944,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на пратка Еконт — номера, офиси и Еконтомат",
       "name": "Econt",
       "color": "#234182"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-prosledyavane-na-pratka",
+      "title": "GOFO Express проследяване: статуси, снимки и поддръжка",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "j-and-t-de",
@@ -27242,6 +27290,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Εντοπισμός Whistl: ποιος παραδίδει το δέμα σας",
       "name": "Whistl",
       "color": "#fd4f00"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-entopismos-dematos",
+      "title": "GOFO Express εντοπισμός: καταστάσεις, φωτό, υποστήριξη",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
     },
     {
       "id": "j-and-t-de",

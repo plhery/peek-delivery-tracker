@@ -119,6 +119,9 @@ function itemAbove(lines: readonly string[], index: number, bareQuantity: boolea
     blank = 0;
     if (LABELLED_QUANTITY.test(line) || BARE_QUANTITY.test(line)) return null;
     if (PRODUCT_CODE.test(line)) continue;
+    // "Item: <name>" on its own line names the item the quantity counts.
+    const inline = inlineItem(line, excluded);
+    if (inline) return variants.length ? { name: inline, variant: cut(variants.join(', '), MOST_VARIANT_LENGTH) } : { name: inline };
     const variant = VARIANT_LINE.exec(line);
     if (variant) {
       const value = clean(variant[1]!, MOST_VARIANT_LENGTH, excluded, true);
@@ -142,8 +145,17 @@ function itemAbove(lines: readonly string[], index: number, bareQuantity: boolea
 const ITEM_WORDS = String.raw`item|item\s+name|product|product\s+name|article|nom\s+de\s+l'article|artikel|artikelname|produkt|produktname|articolo|artículo|artigo|przedmiot`;
 /** "Item name:" alone on its line, as a table prints its label: the item's name is the next line. */
 const ITEM_LABEL = new RegExp(String.raw`^(?:${ITEM_WORDS})\s*[:：]$`, 'iu');
+/** "Item name: <name>" on one line: the name of the item a quantity below counts. */
+const ITEM_INLINE = new RegExp(String.raw`^(?:${ITEM_WORDS})\s*[:：]\s*(\S.*)$`, 'iu');
 /** How far below a label its item's quantity can stand. */
 const ITEM_BLOCK = 6;
+
+/** The name after an item label on the same line, unless it is a code or a count: "Article: AB-1234", "Item: 1 of 2". */
+function inlineItem(line: string, excluded: readonly string[]): string | null {
+  const value = ITEM_INLINE.exec(line)?.[1]?.trim();
+  if (!value || /^\S*\d\S*$/u.test(value) || !/\p{L}{3}/u.test(value)) return null;
+  return clean(value, MOST_NAME_LENGTH, excluded);
+}
 
 /**
  * The item a table names under its label, one of it ("Item name:", then the name), when no quantity below counts it:

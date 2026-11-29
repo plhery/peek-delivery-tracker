@@ -70,6 +70,15 @@ describe('emailNoteOf', () => {
     expect(emailNoteOf('', lines('Item: Example desk lamp', 'Package size: Small'))).toBeNull();
   });
 
+  it('names the item a quantity counts after its label on the same line, never a heading above it', () => {
+    const order = lines('Your order', '', 'Item: Example desk lamp', 'Colour: Black', 'Quantity: 2', 'Price: £12.99');
+    expect(emailNoteOf('', order)?.items).toEqual([{ name: 'Example desk lamp', quantity: 2, variant: 'Black' }]);
+    expect(emailNoteOf('', lines('Order summary', 'Artikel: Beispiel Lampe', 'Menge: 1'))?.items).toEqual([{ name: 'Beispiel Lampe', quantity: 1 }]);
+    // A code or a count after the label names no item: the name is looked for above, as before.
+    expect(emailNoteOf('', lines('Example desk lamp', 'Article: AB-1234', 'Quantity: 1'))?.items).toEqual([{ name: 'Example desk lamp', quantity: 1 }]);
+    expect(emailNoteOf('', lines('Example desk lamp', 'Item: 1 of 2', 'Quantity: 1'))?.items).toEqual([{ name: 'Example desk lamp', quantity: 1 }]);
+  });
+
   it('keeps each item to its own lines', () => {
     const note = emailNoteOf('', lines('> Example lamp E27', '>', '> Menge: 1', '>', '> Example cable 2 m', '>', '> Menge: 3'));
     expect(note?.items.map(itemLine)).toEqual(['1 × Example lamp E27', '3 × Example cable 2 m']);

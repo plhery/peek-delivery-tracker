@@ -100,7 +100,7 @@ Vlastní doručovací síť Allegro v rámci Allegro Delivery: výdejní boxy On
 
 ### Jak otevřít Allegro One Box k vyzvednutí zásilky?
 
-Zadej kód pro vyzvednutí zaslaný e-mailem, SMS nebo v aplikaci (samotný nebo s tvým telefonním číslem), naskenuj QR kód nebo otevři schránku přímo z aplikace Allegro.
+Zadej kód pro vyzvednutí zaslaný e-mailem, SMS nebo v aplikaci (samotný nebo se svým telefonním číslem), naskenuj QR kód nebo otevři schránku přímo z aplikace Allegro.
 
 ### Kolik stojí doručení s Allegro One?
 

@@ -25099,7 +25099,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-prosledyavane",
-      "title": "Проследяване на Allegro One: One Box, Punkt и Kurier",
+      "title": "Проследяване на Allegro One: One Box, One Punkt и One Kurier",
       "name": "Allegro One",
       "color": "#006d57"
     },
@@ -25293,7 +25293,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-parakolouthisi",
-      "title": "Παρακολούθηση Allegro One: One Box, One Punkt & Kurier",
+      "title": "Παρακολούθηση Allegro One: One Box, One Punkt και One Kurier",
       "name": "Allegro One",
       "color": "#006d57"
     },

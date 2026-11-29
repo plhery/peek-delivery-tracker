@@ -54,7 +54,7 @@ Niektoré riadky vyzerajú horšie, než v skutočnosti sú. `Parcel may be deli
 
 **Oznámenie o vyzdvihnutí.** Keď zásielka dorazí do boxu alebo výdajného miesta, Allegro alebo jeho partner ti e-mailom, SMS alebo upozornením v aplikácii Allegro oznámi, kde a dokedy si ju máš vyzdvihnúť.
 
-**Pri One Boxe** zadaj kód na vyzdvihnutie, sám alebo s tvojím telefónnym číslom, použi QR kód poslaný cez SMS či e-mail, alebo otvor schránku v aplikácii Allegro. **V One Punkte** uveď číslo zásielky a kód na vyzdvihnutie.
+**Pri One Boxe** zadaj kód na vyzdvihnutie, samotný alebo so svojím telefónnym číslom, použi QR kód poslaný cez SMS či e-mail, alebo otvor schránku v aplikácii Allegro. **V One Punkte** uveď číslo zásielky a kód na vyzdvihnutie.
 
 **Ako dlho čaká.** Allegro dáva 2 kalendárne dni (48 hodín) v One Boxe a 2 pracovné dni v One Punkte. Pri vybraných boxoch a výdajných miestach ti Allegro môže za osobitných podmienok povoliť predĺženie lehoty; stav potom znie `Time for pick-up has been extended`. Ak si ju nevyzdvihneš včas, zásielka sa vráti predajcovi.
 
@@ -100,7 +100,7 @@ Vlastná doručovacia sieť Allegro v rámci Allegro Delivery: balíkové boxy O
 
 ### Ako otvorím Allegro One Box na vyzdvihnutie zásielky?
 
-Zadaj kód na vyzdvihnutie zaslaný e-mailom, SMS alebo v aplikácii (sám alebo s tvojím telefónnym číslom), naskenuj QR kód alebo otvor schránku priamo z aplikácie Allegro.
+Zadaj kód na vyzdvihnutie zaslaný e-mailom, SMS alebo v aplikácii (samotný alebo so svojím telefónnym číslom), naskenuj QR kód alebo otvor schránku priamo z aplikácie Allegro.
 
 ### Koľko stojí doručenie s Allegro One?
 

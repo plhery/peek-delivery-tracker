@@ -60,7 +60,7 @@ Unele rânduri arată mai rău decât sunt în realitate. `Parcel may be deliver
 
 **Locker plin sau închis?** Allegro poate pune coletul în alt locker pe o rază de 3 km (6 km în zonele rurale) și te anunță unde și până când să îl ridici.
 
-**One Kurier** livrează la adresa comandată în orașe selectate. Allegro îți poate permite să redirecționezi un colet de curier o dată, dacă dimensiunea permite, către un locker sau punct care acceptă redirecționări în cadrul filialei care îl livrează. Ceri asta în aplicația Allegro sau pe allegro.pl de la predare până când este predat pentru livrare; adaugă o zi lucrătoare, iar coletele cu plata ramburs nu pot fi redirecționate. Dacă nu este nimeni acasă, curierul lasă un aviz (`Notice`): ridică coletul în 48 de ore de unde indică sau aranjează o nouă livrare cu plată.
+**One Kurier** livrează la adresa comandată în orașe selectate. Allegro îți poate permite să redirecționezi un colet de curier o dată, dacă dimensiunea permite, către un locker sau punct care acceptă redirecționări în cadrul filialei care îl livrează. Ceri asta în aplicația Allegro sau pe allegro.pl de la predare până când este predat pentru livrare; adaugă o zi lucrătoare, iar coletele cu plata ramburs nu pot fi redirecționate. Dacă nu este nimeni acasă, curierul lasă un aviz (`Notice`): ridică coletul în 48 de ore de la locul indicat în aviz sau aranjează o nouă livrare cu plată.
 
 ## Colet Allegro One întârziat, pierdut sau deteriorat
 

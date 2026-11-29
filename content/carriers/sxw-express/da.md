@@ -88,7 +88,7 @@ Peek tilbageholder ethvert trin dateret efter det øjeblik, den tjekker, og ethv
 
 Bortset fra overdragelserne til GOFO Express og Swiss Post ovenfor bliver Peek hos SXW's sporing. Hvis sælgeren giver dig det leverende firmas nummer, tilføj det i Peek som en egen pakke.
 
-Mens du har pakken åben, eller på dens leveringsdag med beskeder slået til, tjekker Peek op til hvert 10. minut; ellers, og når pakken er blevet stille, hver time. Den kan give dig besked om hver scanning, kun vigtige trin eller kun leveringen. "Important steps" dækker told, problemer, leveringsrunden, mislykkede leveringer, afhentning, leveringen og returer, så ingen af trinnene i tabellen ovenfor udløser én, inklusive `Customs declaration completed`. "Delivery only" dækker leveringsrunden og leveringen. Peek kan ikke kontakte SXW Express eller sælgeren for dig.
+Mens du har pakken åben, eller på dens leveringsdag med beskeder slået til, tjekker Peek op til hvert 10. minut; ellers, og når pakken er blevet stille, hver time. Den kan give dig besked om hver scanning, kun vigtige trin eller kun leveringen. "Important steps" dækker told, problemer, leveringsrunden, mislykkede leveringer, afhentning, leveringen og returer, så ingen af trinnene i tabellen ovenfor udløser en besked, inklusive `Customs declaration completed`. "Delivery only" dækker leveringsrunden og leveringen. Peek kan ikke kontakte SXW Express eller sælgeren for dig.
 
 ## Spørgsmål om sporing med SXW Express
 

@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-泰嘉物流（Take Send / Takesend Logistics，全称深圳市泰嘉物流有限公司）成立于 2009 年，总部位于深圳，在深圳、广州、义乌设有自营网点并在香港开展业务，为跨境电商卖家提供邮政渠道、国际快递、各国专线小包及泰嘉云仓代发服务。把 15 位 `TS` 开头的运单号粘贴到上方查询框即可跟踪包裹。泰嘉物流的 Kingtrans K5 查询页运行在纯 HTTP 地址（`k5.takesend.com`）上，Peek 会直接替你读取英文轨迹、正确换算中国与目的国时间，并在记录中给出合作尾程单号时自动衔接当地派送商。
+泰嘉物流（Take Send / Takesend Logistics，全称深圳市泰嘉物流有限公司）成立于 2009 年，总部位于深圳，在深圳、广州、义乌设有自营网点并在香港开展业务，为跨境电商卖家提供邮政渠道、国际快递、各国专线小包及泰嘉云仓代发服务。把 15 位 `TS` 开头的运单号粘贴到上方查询框即可跟踪包裹。泰嘉物流的 Kingtrans K5 查询页运行在纯 HTTP 地址（`k5.takesend.com`）上，Peek 会直接替你读取英文轨迹、正确换算中国与目的国时间，并在记录中给出 Peek 能识别的合作尾程单号时自动衔接当地派送商。
 
 ## 泰嘉物流（Take Send）单号格式：单号长什么样
 
@@ -64,7 +64,7 @@ Peek 自动向泰嘉物流核验的单号为 15 位字符：以 `TS` 开头，�
 
 - **停在 `The Item is at the shippers warehouse`、`Shipment information received` 或 `Forecast has been received`。** 泰嘉只收到了电子预报，包裹尚未入库扫描；若几天仍无 `Enter the distribution center` 记录，请联系卖家确认发货情况。
 - **停在 `Depart from facility to service provider` 或 `Export customs declaration completed`。** 货物正在干线排仓或国际飞行途中，大促旺季海外分拣中心容易拥堵数日。参见 [物流为什么停止更新](guide:tracking-not-updating) 和 [中国直邮包裹跟踪指南](guide:tracking-from-china)。
-- **状态显示 `Alert`、`No Update`、`Enquiry` 或 `Case close`。** `Alert` 表示清关或派送异常（Peek 显示为“需要留意”）；`No Update`、`Enquiry` 和 `Case close` 属于系统内部跟进状态，包裹超期未到请联系卖家。
+- **状态显示 `Alert`、`No Update`、`Enquiry` 或 `Case close`。** `Alert` 表示包裹出现异常，但不说明原因（Peek 显示为“需要留意”）；`No Update`、`Enquiry` 和 `Case close` 属于系统内部跟进状态，包裹超期未到请联系卖家。
 - **显示已签收但未收到、丢件、破损或退回。** 先查看 Peek 是否显示了尾程派送商（“由 …… 派送”），或向卖家索取当地快递名称与单号。发货合同在卖家与泰嘉之间，退款、补发与索赔请直接联系卖家或交易平台。参见 [显示已签收但未收到](guide:delivered-not-received)、[包裹丢失怎么办](guide:lost-parcel)、[包裹破损怎么办](guide:damaged-parcel) 和 [包裹退回寄件人](guide:returned-to-sender)。
 
 ## 泰嘉物流客服电话与联系方式

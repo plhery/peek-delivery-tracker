@@ -54,7 +54,7 @@ Depending on the route, Quick Fort's tracker outputs scans in **English** or **F
 
 ## Delivery times, local carriers and customs
 
-According to [Quick Fort's services page](https://www.quick-fort.com/cms/c/services), reference transit times are **2–7 business days** for international express, **3–8 days** for international air freight, **same day or next day** for Mainland–Hong Kong lines, **1–3 days** for domestic intercity lines, and by sailing schedule for ocean freight (FCL/LCL). Reference windows begin once goods enter the warehouse and receive a collection scan, excluding destination public holidays, port or customs inspections, and recipient-side delays.
+According to Quick Fort's [home](https://www.quick-fort.com/) and [services](https://www.quick-fort.com/cms/c/services) pages, reference transit times are **2–7 business days** for international express, **3–8 days** for international air freight, **same day or next day** for Mainland–Hong Kong lines, **1–3 days** for domestic intercity lines, and by sailing schedule for ocean freight (FCL/LCL). Reference windows begin once goods enter the warehouse and receive a collection scan, excluding destination public holidays, port or customs inspections, and recipient-side delays.
 
 **Who delivers locally.** Quick Fort lists hubs in South China (Shenzhen and Hong Kong), East China (Shanghai and Ningbo), Southeast Asia (Singapore and Bangkok), the Middle East (Dubai), Europe (Rotterdam and Hamburg) and the Americas (Los Angeles and New York), with overseas partner agents handling destination clearance and last-mile delivery. Neither Quick Fort's site nor its tracker identifies the specific local courier or gives a local tracking number, so delivery attempts and pickup rules depend on the delivering carrier. Ask the seller which local courier is handling final delivery and whether it has a separate tracking number.
 
@@ -105,7 +105,7 @@ Peek treats `QFT` plus twelve digits as a low-confidence shape and doesn't probe
 
 ### Why are my Quick Fort tracking updates in French or English?
 
-Quick Fort's tracker outputs scans in French on some European lines and in English on others. Peek reads both languages and maps every step to the same standard stages.
+Quick Fort's tracker shows some parcels' scans in French and others' in English, as the network carrying the parcel writes them. Peek reads both languages and maps every step to the same standard stages.
 
 ### Who delivers Quick Fort parcels in my country?
 

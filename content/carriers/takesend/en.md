@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Track a Take Send (泰嘉物流, 深圳市泰嘉物流有限公司, Takesend Logistics, founded in Shenzhen in 2009) parcel by pasting its 15-character `TS` tracking number in the box above. Take Send is a Chinese cross-border e-commerce freight forwarder operating from Shenzhen, Guangzhou, Yiwu and Hong Kong across postal channels, international express and dedicated parcel lines. Take Send's own Kingtrans tracking page runs over plain HTTP (`k5.takesend.com`), so Peek reads it for you directly, translates destination-country clocks cleanly and hands off to the delivering partner when Take Send's record names one.
+Track a Take Send (泰嘉物流, 深圳市泰嘉物流有限公司, Takesend Logistics, founded in Shenzhen in 2009) parcel by pasting its 15-character `TS` tracking number in the box above. Take Send is a Chinese cross-border e-commerce freight forwarder operating from Shenzhen, Guangzhou, Yiwu and Hong Kong across postal channels, international express and dedicated parcel lines. Peek reads Take Send's own Kingtrans tracking page (`k5.takesend.com`, over plain HTTP) directly, dates scans abroad on their country's clock and follows the delivering partner when Take Send's record names a number Peek recognises.
 
 ## Take Send tracking number: what it looks like
 
@@ -64,7 +64,7 @@ When Take Send's tracking record includes a partner's tracking number in its tra
 
 - **Stuck on `The Item is at the shippers warehouse`, `Shipment information received` or `Forecast has been received`.** Take Send has only received the electronic forecast; the parcel hasn't reached its distribution centre yet. Ask the seller if no `Enter the distribution center` scan appears after a few days.
 - **No updates after `Depart from facility to service provider` or `Export customs declaration completed`.** Wait through the flight and destination arrival scan; peak-season backlogs can pause updates for several days at destination hubs. See [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
-- **Tracker shows `Alert`, `No Update`, `Enquiry` or `Case close`.** `Alert` flags a delivery or customs exception ("Needs attention" in Peek). `No Update`, `Enquiry` or `Case close` are internal case statuses on Take Send's tracker — contact the seller if the parcel is overdue.
+- **Tracker shows `Alert`, `No Update`, `Enquiry` or `Case close`.** `Alert` flags a problem with the parcel ("Needs attention" in Peek), without saying which. `No Update`, `Enquiry` or `Case close` are internal case statuses on Take Send's tracker — contact the seller if the parcel is overdue.
 - **Delivered but not received, lost, damaged or returned.** Check whether a partner courier took over final delivery (Peek shows `"Delivery with …"` when Take Send's record names one) or ask the seller for the local courier's number. Because the seller is Take Send's client, refunds, claims and reshipments go through the seller or marketplace. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel), [damaged parcels](guide:damaged-parcel) and [returned to sender](guide:returned-to-sender).
 
 ## Take Send contact number and customer service

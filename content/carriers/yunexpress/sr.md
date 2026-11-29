@@ -56,7 +56,7 @@ YunExpress avionom šalje pakete iz Kine, carini ih i potom ih predaje lokalnom 
 
 **Ujedinjeno Kraljevstvo i Irska.** YunExpress je 2016. pokrenuo posebnu liniju za Ujedinjeno Kraljevstvo, ali njegove stranice ne navode dostavnog partnera u Ujedinjenom Kraljevstvu ili Irskoj, ni kancelariju ni telefonsku liniju za tamošnje primaoce: za dostavu pitajte prevoznika navedenog u vašem praćenju. Jedna od njegovih linija dostavlja širom Ujedinjenog Kraljevstva, uključujući ostrva u njegovom sastavu, ali ne i na spoljna ostrva poput Džersija i Gernzija. Njegove stranice kupcima u Ujedinjenom Kraljevstvu ne govore ništa o PDV-u ili carini; pogledajte [šta možete platiti](guide:customs).
 
-**SAD.** Kineski sajt YunExpressa prodavcima nudi uslugu poslednje milje, CIRRO-E-COMMERCE, ne navodeći koje pakete prevozi. Godine 2020. pokrenuo je i liniju „US Standard Postal Service”, ali ne kaže koji lokalni prevoznik dostavlja određeni paket u SAD. Neke istorije praćenja u SAD prikazuju [GOFO](carrier:gofo) kao dostavljača: njihova skeniranja prenosi GOFO, dostavljač poslednje milje naveden u njima, a sopstveno praćenje GOFO-a prepoznaje te pakete po istom broju YT.
+**SAD.** Kineski sajt YunExpressa prodavcima nudi uslugu poslednje milje, CIRRO-E-COMMERCE, ne navodeći koje pakete prevozi. Godine 2020. YunExpress je pokrenuo i liniju „US Standard Postal Service”, ali ne kaže koji lokalni prevoznik dostavlja određeni paket u SAD. Neke istorije praćenja u SAD prikazuju [GOFO](carrier:gofo) kao dostavljača: njihova skeniranja prosleđena su od GOFO-a, dostavljača poslednje milje navedenog u njima, a sopstveno praćenje GOFO-a prepoznaje te pakete po istom broju YT.
 
 YunExpress primaocima ne govori ništa o pokušajima dostave, obaveštenjima, rokovima čuvanja ili promeni termina; za to proverite lokalnog prevoznika navedenog u praćenju.
 
@@ -106,7 +106,7 @@ U okrugu Longgang u Šendženu u Kini. Ne navodi kancelariju za primaoce u Ujedi
 
 ### Koliko dugo traje dostava YunExpressa?
 
-Prema sopstvenim procenama YunExpressa za prodavce, Standard Express traje 3 do 5 radnih dana do Ujedinjenog Kraljevstva, 5 do 8 do SAD, 8 do 10 do Kanade i 4 do 7 do Australije. Priority Express, pokrenut 2024. i pokriva Ujedinjeno Kraljevstvo i SAD, navodi istih 3 do 5 dana do Ujedinjenog Kraljevstva, izuzev udaljenih poštanskih brojeva, i 5 do 8 do SAD. Stranica proizvoda na kineskom za drugu liniju navodi 5 do 8 radnih dana do Ujedinjenog Kraljevstva, 6 do 10 do Irske i 8 do 15 do SAD. Obično ne možete znati koju je liniju prodavac izabrao, a carinske kontrole dodaju vreme.
+Prema sopstvenim procenama YunExpressa za prodavce, Standard Express traje 3 do 5 radnih dana do Ujedinjenog Kraljevstva, 5 do 8 do SAD, 8 do 10 do Kanade i 4 do 7 do Australije. Priority Express, pokrenut 2024. za Ujedinjeno Kraljevstvo i SAD, navodi istih 3 do 5 dana do Ujedinjenog Kraljevstva, izuzev udaljenih poštanskih brojeva, i 5 do 8 do SAD. Stranica proizvoda na kineskom za drugu liniju navodi 5 do 8 radnih dana do Ujedinjenog Kraljevstva, 6 do 10 do Irske i 8 do 15 do SAD. Obično ne možete znati koju je liniju prodavac izabrao, a carinske kontrole dodaju vreme.
 
 :::sources
 - [YunExpress: Track & Trace Platform, Yuntrack](https://www.yuntrack.com/) – sajt za praćenje YunExpressa, YT brojevi, samo engleski, Feedback

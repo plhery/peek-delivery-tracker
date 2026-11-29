@@ -6,7 +6,7 @@ published: 2026-10-10
 updated: 2026-11-27
 ---
 
-„YunExpress“ (dar rašoma „Yun Express“) yra Šendženo logistikos vežėjas, stovintis už sekimo numerių, prasidedančių `YT` — įskaitant `YT2` ir `YT22` — po kurių eina 16 skaitmenų (iš viso 18 simbolių), kuriais naudojasi „Amazon“, „Temu“, „SHEIN“ ir „AliExpress“ pardavėjai. Sekite `YT` siuntą svetainėje [yuntrack.com](https://www.yuntrack.com/), paties „YunExpress“ sekimo platformoje, arba įklijuokite numerį į laukelį viršuje. „YunExpress“ nemini SMS ar el. laiškų gavėjams, todėl paieškokite parduotuvės siuntimo el. laiške arba savo užsakymo puslapyje.
+„YunExpress“ (dar rašoma „Yun Express“) yra Šendženo logistikos vežėjas, stovintis už sekimo numerių, prasidedančių `YT` — įskaitant `YT2` ir `YT22` — po kurių eina 16 skaitmenų (iš viso 18 simbolių). Juo naudojasi „Amazon“, „Temu“, „SHEIN“ ir „AliExpress“ pardavėjai. Sekite `YT` siuntą svetainėje [yuntrack.com](https://www.yuntrack.com/), paties „YunExpress“ sekimo platformoje, arba įklijuokite numerį į laukelį viršuje. „YunExpress“ nemini SMS ar el. laiškų gavėjams, todėl paieškokite parduotuvės siuntimo el. laiške arba savo užsakymo puslapyje.
 
 ## „YunExpress“ sekimo numeris: YT ir 16 skaitmenų
 
@@ -39,11 +39,11 @@ Nerandate parduotuvės žinutėse? Žr., [kaip rasti sekimo numerį](guide:find-
 | `Customs inspection - Import` | Atrinkta muitinės patikrai. |
 | `Clearance processing completed - Import` | Muitinės procedūros baigtos. |
 | `Delivered to local carrier` | Perduota pristatančiam vežėjui, ne jums. |
-| `Item accepted` | Perduota iš to vežėjo: jis priėmė siuntą iš „YunExpress“. Perdavimas, o ne pristatymas jums. |
+| `Item accepted` | Persiųsta iš to vežėjo: jis priėmė siuntą iš „YunExpress“. Perdavimas, o ne pristatymas jums. |
 | `Arrived at GOFO Regional Destination Facility` | Pasiekė „GOFO“ — paskutinės mylios vežėją, įvardytą nuskaityme. |
 | `The driver is out for delivery` | Išvežta pristatyti su kurjeriu. |
-| `Your parcel is out for delivery.` | Perduota iš „J&T Express Australia“ siuntai į Australiją: išvežta pristatyti su kurjeriu. Gali baigtis „J&T“ klientų aptarnavimo numeriu. |
-| `Item is out for delivery` | Perduota iš vežėjo, nurodyto `Item accepted`: išvežta pristatyti su kurjeriu. |
+| `Your parcel is out for delivery.` | Persiųsta iš „J&T Express Australia“ siuntai į Australiją: išvežta pristatyti su kurjeriu. Gali baigtis „J&T“ klientų aptarnavimo numeriu. |
+| `Item is out for delivery` | Persiųsta iš vežėjo, nurodyto `Item accepted`: išvežta pristatyti su kurjeriu. |
 | `Delivered by Mailbox` | Jūsų pašto dėžutėje. |
 
 `Transit` reiškia, kad siunta kelyje; naujausias nuskaitymas nurodo etapą. „YunExpress“ nepaaiškina skirtuko `Alert`, skirto siuntoms su problema: perskaitykite po juo esančią eilutę ir kreipkitės į parduotuvę, jei niekas nesikeičia.
@@ -56,7 +56,7 @@ Po `Delivered to local carrier` seka paties vietinio vežėjo eilutės, taip pat
 
 **Jungtinė Karalystė ir Airija.** „YunExpress“ 2016 m. pradėjo specialią JK liniją, tačiau jos puslapiuose nenurodytas nė vienas pristatymo partneris JK ar Airijoje, taip pat joks biuras ar telefono linija ten esantiems gavėjams: dėl pristatymo klauskite sekime nurodyto vežėjo. Viena iš jos linijų pristato visoje JK, įskaitant jai priklausančias salas, bet ne į užjūrio salas, tokias kaip Džersis ir Gernsis. Jos puslapiuose JK pirkėjams nieko nesakoma apie PVM ar muitą; žr., [ką gali tekti mokėti](guide:customs).
 
-**JAV.** Kinų kalba veikiančioje „YunExpress“ svetainėje pardavėjams siūloma paskutinės mylios paslauga „CIRRO-E-COMMERCE“, nenurodant, kurias siuntas ji gabena. 2020 m. ji taip pat paleido liniją „US Standard Postal Service“, bet nenurodo, kuris vietinis vežėjas pristato konkrečią JAV siuntą. Kai kuriose JAV istorijose matyti, kad pristato [GOFO](carrier:gofo): jų nuskaitymai persiunčiami iš „GOFO“ — juose įvardyto paskutinės mylios vežėjo — ir paties „GOFO“ sekimas tas siuntas atpažįsta pagal tą patį YT numerį.
+**JAV.** Kinų kalba veikiančioje „YunExpress“ svetainėje pardavėjams siūloma paskutinės mylios paslauga „CIRRO-E-COMMERCE“, nenurodant, kurias siuntas ji gabena. 2020 m. „YunExpress“ taip pat paleido liniją „US Standard Postal Service“, bet nenurodo, kuris vietinis vežėjas pristato konkrečią JAV siuntą. Kai kuriose JAV istorijose matyti, kad pristato [GOFO](carrier:gofo): jų nuskaitymai persiunčiami iš „GOFO“ — juose įvardyto paskutinės mylios vežėjo — ir paties „GOFO“ sekimas tas siuntas atpažįsta pagal tą patį YT numerį.
 
 „YunExpress“ gavėjams nieko nesako apie pristatymo bandymus, pranešimus, saugojimo terminus ar pristatymo perkėlimą; dėl jų tikrinkite sekime įvardytą vietinį vežėją.
 
@@ -72,7 +72,7 @@ Pažymėta kaip pristatyta, bet jos nėra? Sekimo puslapis gali pasiūlyti prist
 
 ## „YunExpress“ kontaktai ir klientų aptarnavimas
 
-2026 m. spalį „YunExpress“ nenurodė jokio telefono numerio, formos ar biuro gavėjams JK, Airijoje ar JAV. Ji nurodė tik:
+2026 m. spalį „YunExpress“ nenurodė jokio telefono numerio, formos ar biuro gavėjams JK, Airijoje ar JAV. Tačiau ji nurodė:
 
 - **El. paštą** info@yunexpress.com, pažymėtą kaip „Customer Service“ yunexpress.com poraštėje, nuo 8:00 iki 23:00 be laiko juostos. Nenurodoma, ar aptarnaujami gavėjai; pagrindiniame puslapyje siūloma „Human experts with rapid responses (EN/CN)“.
 - **Telefoną** 400-8575-500 svetainėje yunexpress.cn — žemyninės Kinijos numeris; nenurodoma, ar veikia iš užsienio.

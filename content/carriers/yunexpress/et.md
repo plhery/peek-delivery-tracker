@@ -56,7 +56,7 @@ YunExpress lennutab pakid Hiinast välja, laseb need tollist läbi ja annab seej
 
 **Ühendkuningriik ja Iirimaa.** YunExpress avas 2016. aastal eraldi Ühendkuningriigi liini, kuid selle lehed ei nimeta ühtegi tarnepartnerit Ühendkuningriigis ega Iirimaal ega ühtegi kontorit või telefoniliini sealsetele saajatele: tarne osas küsi jälgimises nimetatud vedajalt. Üks selle liinidest toimetab kogu Ühendkuningriiki, sealhulgas selle koosseisu kuuluvatele saartele, kuid mitte välissaartele nagu Jersey ja Guernsey. Selle lehed ei ütle Ühendkuningriigi ostjatele midagi käibemaksu ega tollimaksu kohta; vaata, [mida võid pidada maksma](guide:customs).
 
-**USA.** YunExpressi hiinakeelne sait pakub müüjatele viimase miili teenust CIRRO-E-COMMERCE, ütlemata, milliseid pakke see veab. 2020. aastal avas see ka liini „US Standard Postal Service“, kuid ei ütle, milline kohalik vedaja konkreetse USA paki kohale toimetab. Mõned USA ajalood näitavad kohaletoimetajana [GOFO-t](carrier:gofo): nende skaneeringud on edastatud GOFO-lt, neis nimetatud viimase miili vedajalt, ja GOFO enda jälgimine tunneb neid pakke sama YT-numbri järgi.
+**USA.** YunExpressi hiinakeelne sait pakub müüjatele viimase miili teenust CIRRO-E-COMMERCE, ütlemata, milliseid pakke see veab. 2020. aastal avas YunExpress ka liini „US Standard Postal Service“, kuid ei ütle, milline kohalik vedaja konkreetse USA paki kohale toimetab. Mõned USA ajalood näitavad kohaletoimetajana [GOFO-t](carrier:gofo): nende skaneeringud on edastatud GOFO-lt, neis nimetatud viimase miili vedajalt, ja GOFO enda jälgimine tunneb neid pakke sama YT-numbri järgi.
 
 YunExpress ei ütle saajatele midagi tarnekatsete, teadete, hoiuaegade ega ümberplaneerimise kohta; nende jaoks vaata jälgimises nimetatud kohalikku vedajat.
 

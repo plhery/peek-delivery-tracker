@@ -24120,6 +24120,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e73547"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-pakket-volgen",
+      "title": "iMile pakket volgen: nummers, statussen en bezorgers",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "postnl",
       "catalog": "spring-gds",
       "slug": "postnl-pakket-volgen",
@@ -24490,6 +24498,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-spara-paket",
+      "title": "iMile spårning: nummer, statusar och vem som levererar",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "postnl",
       "catalog": "spring-gds",
       "slug": "postnl-spara-paket",
@@ -24852,6 +24868,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-spor-pakke",
+      "title": "iMile sporing: numre, statusser og hvem der leverer",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-spor-pakke",
@@ -25164,6 +25188,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post sporing: nummer, statuser og hvem som leverer",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-sporing",
+      "title": "iMile sporing: numre, statuser og hvem som leverer",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",
@@ -25496,6 +25528,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-paketin-seuranta",
+      "title": "iMile seuranta: numerot, tilat ja kuka toimittaa",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-paketin-seuranta",
@@ -25824,6 +25864,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledování China Post: číslo, stavy a kdo doručuje",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-sledovani-zasilek",
+      "title": "iMile sledování: čísla, stavy a kdo doručuje",
+      "name": "iMile",
+      "color": "#0032a0"
     },
     {
       "id": "dhlink",

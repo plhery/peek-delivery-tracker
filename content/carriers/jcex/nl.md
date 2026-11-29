@@ -3,18 +3,18 @@ title: JCEX-tracking: JCZ-nummers, statussen en wie bezorgt
 description: Volg een JCEX-pakket uit China: hoe een JCZ-vrachtbriefnummer eruitziet, wat elke status betekent, wie in jouw land bezorgt en wie je vraagt als het vastloopt.
 slug: jcex-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 JCEX (佳成国际, Jiacheng International Logistics) is een logistiek bedrijf in Hangzhou, China, dat pakketten voor webwinkels naar het buitenland verstuurt en ze voor het laatste stuk overdraagt aan een vervoerder in jouw land, zoals [USPS](carrier:usps) in de Verenigde Staten of Colissimo in Frankrijk. Volg het nummer op de tracker van JCEX, [track.jcex.com](https://track.jcex.com/), of in het vak hierboven. De winkel geeft het nummer bij de verzendgegevens van je bestelling.
 
 ## JCEX-trackingnummer: hoe het eruitziet
 
-JCEX publiceert geen nummerformaat. De vrachtbriefnummers beginnen met JCZ en eindigen op DH. Met verzonnen cijfers:
+JCEX publiceert geen nummerformaat. De vrachtbriefnummers beginnen met JCZ en eindigen op DH of IN. Met verzonnen cijfers:
 
 | Nummer | Wat het is |
 | --- | --- |
-| `JCZ1234567890DH` | JCZ, 10 cijfers en DH: een vrachtbriefnummer van JCEX. |
+| `JCZ1234567890DH` | JCZ, 10 cijfers en DH (of IN, zoals `JCZ1234567890IN`): een vrachtbriefnummer van JCEX. |
 | `JCZ123456789DH` | Maar 9 cijfers: een verkeerd getypt nummer, niet de vorm van JCEX. |
 
 Kleine letters en spaties maken in Peek niet uit. De tracker van JCEX accepteert tot 100 nummers tegelijk, gescheiden door komma's.
@@ -78,7 +78,7 @@ De contactpagina noemt ook vestigingen in heel China, bedoeld voor verkopers, en
 
 ## Een JCEX-pakket volgen met Peek
 
-[Peek](/) noemt JCEX direct bij een `JCZ…DH`-nummer, een vorm die geen enkele andere vervoerder in zijn catalogus deelt. Een track.jcex.com-link met `?nums=` en het nummer kan ook worden geplakt. Peek volgt alleen de JCZ-vrachtbriefnummers van JCEX: vraag voor een bestelnummer de verkoper om het vrachtbriefnummer.
+[Peek](/) noemt JCEX direct bij een `JCZ…DH`- of `JCZ…IN`-nummer, een vorm die geen enkele andere vervoerder in zijn catalogus deelt. Een track.jcex.com-link met `?nums=` en het nummer kan ook worden geplakt. Peek volgt alleen de JCZ-vrachtbriefnummers van JCEX: vraag voor een bestelnummer de verkoper om het vrachtbriefnummer.
 
 Peek leest de eigen tracking van JCEX en toont de status, de geschiedenis met de plaats van elke scan op een kaart, het bezorgtijdstip en het land van bestemming. Het toont de Engelse tekst van een regel waar JCEX die heeft, en de regels van de bezorgende vervoerder zoals die ze schreef, behalve exacte overeenkomsten zoals `Delivered`, die in de eigen woorden van Peek verschijnen. `Arrive at the delivery point` en de overdracht aan het depot tellen als onderweg, niet als klaar om op te halen of bezorgd. Het tijdstip van elke scan wordt gelezen op de klok die JCEX opgeeft, die van China of van jouw land, en getoond in je eigen tijdzone. Regels die na de opvraging zijn gedateerd, en de tijdlijn die JCEX soms tot aan de overdracht vooruit schrijft, zijn geen scans: Peek laat ze weg uit de scans en toont een regel die JCEX herhaalt één keer. Een vooruit geschreven regel telt nooit als scan: hij verandert geen status of verwachte datum en stuurt geen melding. De geschiedenis opent dan met "Other sites may show more steps, but they’re only predictions." totdat het pakket is bezorgd of teruggestuurd, en "Show them" toont deze regels in het grijs, elk met "Predicted for" en de dag.
 

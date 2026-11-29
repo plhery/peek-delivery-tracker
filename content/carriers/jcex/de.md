@@ -3,18 +3,18 @@ title: JCEX Sendungsverfolgung: JCZ-Nummern, Status & Zusteller
 description: JCEX-Paket aus China verfolgen: wie eine JCZ-Nummer aussieht, was jeder Status bedeutet, wer in deinem Land zustellt und wen du bei Problemen fragst.
 slug: jcex-sendungsverfolgung
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 JCEX (佳成国际, Jiacheng International Logistics) ist ein Logistikunternehmen in Hangzhou, China, das Pakete für Onlinehändler ins Ausland verschickt und sie dort für die letzte Meile an einen lokalen Paketdienst übergibt — etwa an [USPS](carrier:usps) in den USA oder an Colissimo in Frankreich. Du verfolgst die Nummer im JCEX-Tracker unter [track.jcex.com](https://track.jcex.com/) oder direkt im Feld oben. Den Code bekommst du vom Shop in den Versanddetails deiner Bestellung.
 
 ## JCEX-Sendungsnummer: wie sie aussieht
 
-JCEX veröffentlicht kein eigenes Nummernformat. Seine Frachtbriefnummern beginnen mit `JCZ` und enden auf `DH`. Mit erfundenen Ziffern:
+JCEX veröffentlicht kein eigenes Nummernformat. Seine Frachtbriefnummern beginnen mit `JCZ` und enden auf `DH` oder `IN`. Mit erfundenen Ziffern:
 
 | Nummer | Was es ist |
 | --- | --- |
-| `JCZ4829105736DH` | `JCZ`, 10 Ziffern und `DH`: ein JCEX-Frachtbrief. |
+| `JCZ4829105736DH` | `JCZ`, 10 Ziffern und `DH` (oder `IN`, wie `JCZ4829105736IN`): ein JCEX-Frachtbrief. |
 | `JCZ482910573DH` | Nur 9 Ziffern: ein Tippfehler, kein JCEX-Format. |
 
 Groß- und Kleinschreibung sowie Leerzeichen spielen in Peek keine Rolle. Der JCEX-Tracker nimmt bis zu 100 Nummern auf einmal an, getrennt durch Kommas.
@@ -78,7 +78,7 @@ Die Kontaktseite führt außerdem Niederlassungen in China auf, die sich an Hän
 
 ## Ein JCEX-Paket mit Peek verfolgen
 
-[Peek](/) erkennt JCEX sofort an einer `JCZ…DH`-Nummer, die kein anderer Paketdienst im Katalog teilt. Auch ein Link zu track.jcex.com mit `?nums=` und der Nummer lässt sich direkt einfügen. Peek verfolgt nur JCEXs JCZ-Frachtbriefnummern; bei einer Bestellnummer frag den Verkäufer nach dem Frachtbrief.
+[Peek](/) erkennt JCEX sofort an einer `JCZ…DH`- oder `JCZ…IN`-Nummer, die kein anderer Paketdienst im Katalog teilt. Auch ein Link zu track.jcex.com mit `?nums=` und der Nummer lässt sich direkt einfügen. Peek verfolgt nur JCEXs JCZ-Frachtbriefnummern; bei einer Bestellnummer frag den Verkäufer nach dem Frachtbrief.
 
 Peek liest JCEXs eigenes Tracking aus und zeigt den Status, den Verlauf mit dem Ort jedes Scans auf einer Karte, die Zustellzeit und das Zielland. Wo JCEX einen englischen Text liefert, zeigt Peek diesen an, und die Zeilen des zustellenden Paketdienstes so, wie er sie geschrieben hat — abgesehen von genauen Treffern wie `Delivered`, die in Peeks eigenen Worten erscheinen. `Arrive at the delivery point` und die Übergabe ans Depot zählen als unterwegs, nicht als abholbereit oder zugestellt. Jede Scan-Zeit wird nach der Uhrzeit gelesen, die JCEX ihr mitgibt (chinesische Zeit oder Zeit deines Landes), und in deiner eigenen Zeitzone angezeigt. Einträge mit einem Datum nach der Abfrage sowie vorab eingetragene Zeitpläne, die JCEX manchmal bis zur Übergabe vorausfüllt, sind keine Scans: Peek schließt sie aus den Scans aus und zeigt wiederholte JCEX-Zeilen nur einmal. Eine vorausdatierte JCEX-Zeile zählt nie als Scan: Sie ändert weder Status noch voraussichtliches Datum und löst keine Benachrichtigung aus. Der Verlauf beginnt dann, bis das Paket zugestellt oder zurückgesendet ist, mit „Andere Seiten zeigen vielleicht mehr Schritte, aber das sind nur Vorhersagen.“, und über „Anzeigen“ erscheinen diese Einträge ausgegraut mit „Vorhergesagt für“ und ihrem Tag.
 

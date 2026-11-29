@@ -3,18 +3,18 @@ title: Tracciamento JCEX: codici JCZ, stati e chi consegna
 description: Traccia un pacco JCEX dalla Cina: com’è fatto il codice JCZ, cosa significano gli stati, chi consegna nel tuo paese e chi contattare in caso di blocco.
 slug: tracciamento-jcex
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 JCEX (佳成国际, Jiacheng International Logistics) è una società logistica di Hangzhou, in Cina, che spedisce pacchi all’estero per venditori online e li affida a un corriere del tuo paese per l’ultimo tratto, come [USPS](carrier:usps) negli Stati Uniti o Colissimo in Francia. Traccia il codice sul sito di JCEX, [track.jcex.com](https://track.jcex.com/), oppure nel riquadro qui sopra. Te lo fornisce il negozio nei dettagli di spedizione dell’ordine.
 
 ## Numero di tracciamento JCEX: com’è fatto
 
-JCEX non pubblica alcun formato per i suoi codici. Le sue lettere di vettura iniziano con JCZ e terminano con DH. Con cifre inventate:
+JCEX non pubblica alcun formato per i suoi codici. Le sue lettere di vettura iniziano con JCZ e terminano con DH o IN. Con cifre inventate:
 
 | Codice | Che cos’è |
 | --- | --- |
-| `JCZ1234567890DH` | JCZ, 10 cifre e DH: una lettera di vettura JCEX. |
+| `JCZ1234567890DH` | JCZ, 10 cifre e DH (o IN, come `JCZ1234567890IN`): una lettera di vettura JCEX. |
 | `JCZ123456789DH` | Solo 9 cifre: codice digitato male, non corrisponde al formato JCEX. |
 
 In Peek lettere minuscole e spazi non contano. Il sito di JCEX accetta fino a 100 codici alla volta, separati da virgole.
@@ -78,7 +78,7 @@ La pagina dei contatti elenca anche filiali in tutta la Cina rivolte ai venditor
 
 ## Seguire un pacco JCEX con Peek
 
-[Peek](/) identifica subito JCEX da un numero `JCZ…DH`, formato che nessun altro corriere del suo catalogo condivide. Puoi incollare anche un link di track.jcex.com contenente `?nums=` e il codice. Peek traccia soltanto le lettere di vettura JCZ di JCEX: se hai un numero d’ordine, chiedi la lettera di vettura al venditore.
+[Peek](/) identifica subito JCEX da un numero `JCZ…DH` o `JCZ…IN`, formato che nessun altro corriere del suo catalogo condivide. Puoi incollare anche un link di track.jcex.com contenente `?nums=` e il codice. Peek traccia soltanto le lettere di vettura JCZ di JCEX: se hai un numero d’ordine, chiedi la lettera di vettura al venditore.
 
 Peek legge il tracciamento diretto di JCEX e mostra lo stato, la cronologia con il luogo di ogni scansione su una mappa, l’ora di consegna e il paese di destinazione. Mostra il testo inglese della riga quando JCEX lo fornisce e le righe del corriere locale così come le ha scritte, tranne corrispondenze esatte come `Delivered`, che appaiono nelle parole di Peek. `Arrive at the delivery point` e il passaggio al deposito contano come «In transito», non come pronto per il ritiro o consegnato. L’orario di ogni scansione viene letto nel fuso orario fornito da JCEX, quello della Cina o del tuo paese, e mostrato nel tuo fuso orario. Le righe datate dopo la consultazione e la sequenza che JCEX a volte scrive in anticipo fino al passaggio di mano non sono scansioni: Peek le esclude dalle scansioni e mostra una sola volta le righe ripetute da JCEX. Una riga scritta in anticipo da JCEX non vale mai come scansione: non cambia stato né data prevista e non invia notifiche. La cronologia si apre quindi con «Altri siti possono mostrare più passaggi, ma sono solo previsioni.» finché il pacco non è consegnato o restituito, e «Mostrali» elenca quelle righe, in grigio, ciascuna con «Previsto per» e il relativo giorno.
 

@@ -3,18 +3,18 @@ title: Suivi colis JCEX : numéros JCZ, statuts et livraison
 description: Suivre un colis JCEX venu de Chine : à quoi ressemble un numéro JCZ, ce que veut dire chaque statut, qui livre en France et qui contacter s'il bloque.
 slug: jcex-suivi-colis
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 JCEX (佳成国际, Jiacheng International Logistics) est une société de logistique de Hangzhou, en Chine, qui expédie à l'étranger les colis de vendeurs en ligne et les remet à un transporteur de ton pays pour la livraison finale — comme Colissimo en France ou [USPS](carrier:usps) aux États-Unis. Suis le numéro sur le suivi de JCEX, [track.jcex.com](https://track.jcex.com/), ou dans le champ ci-dessus. C'est la boutique qui le fournit dans les informations d'expédition de ta commande.
 
 ## Numéro de suivi JCEX : à quoi il ressemble
 
-JCEX ne publie aucun format officiel de numéro. Ses numéros de bordereau commencent par `JCZ` et finissent par `DH`. Avec des chiffres inventés :
+JCEX ne publie aucun format officiel de numéro. Ses numéros de bordereau commencent par `JCZ` et finissent par `DH` ou `IN`. Avec des chiffres inventés :
 
 | Numéro | Ce que c'est |
 | --- | --- |
-| `JCZ4829105736DH` | `JCZ`, 10 chiffres et `DH` : un bordereau JCEX. |
+| `JCZ4829105736DH` | `JCZ`, 10 chiffres et `DH` (ou `IN`, comme `JCZ4829105736IN`) : un bordereau JCEX. |
 | `JCZ482910573DH` | Seulement 9 chiffres : un numéro mal saisi, pas un format JCEX. |
 
 Minuscules et espaces ne gênent pas Peek. Le suivi de JCEX accepte jusqu'à 100 numéros à la fois, séparés par des virgules.
@@ -78,7 +78,7 @@ Sa page de contact liste aussi des agences à travers la Chine, destinées aux v
 
 ## Suivre un colis JCEX avec Peek
 
-[Peek](/) reconnaît JCEX immédiatement à un numéro `JCZ…DH`, qu'aucun autre transporteur de son catalogue ne partage. Tu peux aussi coller un lien track.jcex.com avec `?nums=` suivi du numéro. Peek ne suit que les bordereaux JCZ de JCEX : si tu n'as qu'un numéro de commande, demande le bordereau au vendeur.
+[Peek](/) reconnaît JCEX immédiatement à un numéro `JCZ…DH` ou `JCZ…IN`, qu'aucun autre transporteur de son catalogue ne partage. Tu peux aussi coller un lien track.jcex.com avec `?nums=` suivi du numéro. Peek ne suit que les bordereaux JCZ de JCEX : si tu n'as qu'un numéro de commande, demande le bordereau au vendeur.
 
 Peek lit le suivi officiel de JCEX et affiche le statut, l'historique avec le lieu de chaque scan sur une carte, l'heure de livraison et le pays de destination. Il affiche le texte anglais d'une ligne quand JCEX en donne un, et les lignes du transporteur local telles qu'il les a rédigées, sauf les correspondances exactes comme `Delivered`, qui apparaissent dans les mots de Peek. `Arrive at the delivery point` et la remise au dépôt comptent comme en transit, pas comme prêts à être retirés ni livrés. Chaque heure de scan est lue sur le fuseau que lui donne JCEX (heure de Chine ou de ton pays) et affichée dans ton fuseau horaire. Les lignes datées après la consultation, ainsi que la chronologie que JCEX préremplit parfois jusqu'à la remise, ne sont pas des scans : Peek les exclut des scans et n'affiche qu'une fois une ligne répétée par JCEX. Une ligne préremplie par JCEX ne compte jamais comme un scan : elle ne change ni le statut ni la date prévue et n'envoie aucune alerte. L'historique s'ouvre alors, jusqu'à la livraison ou au retour du colis, sur « D’autres sites affichent peut-être plus d’étapes, mais ce ne sont que des prévisions. », et « Les voir » les liste en grisé, chacune avec « Prévu pour » et son jour.
 

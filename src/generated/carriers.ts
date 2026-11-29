@@ -23150,6 +23150,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "ozon-logistics",
+      "catalog": "ozon-logistics",
+      "slug": "ozon-logistics-pakket-volgen",
+      "title": "Ozon pakket volgen: bestelnummers en statussen uitgelegd",
+      "name": "Ozon",
+      "color": "#005bff"
+    },
+    {
       "id": "dpd-be",
       "catalog": "dpd-be",
       "slug": "dpd-belgie-volgen",
@@ -23330,6 +23338,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
   ],
   "da": [
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-sporing",
+      "title": "Evri sporing: statuser, ParcelShops og mislykket levering",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
       "slug": "orlen-paczka-sporing",
@@ -23360,6 +23376,22 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DAO Track & Trace: find din pakke, daoSHOP og natlevering",
       "name": "DAO",
       "color": "#e30613"
+    },
+    {
+      "id": "ukrposhta",
+      "catalog": "ukrposhta",
+      "slug": "ukrposhta-sporing",
+      "title": "Ukrposhta sporing: Ukraine Post-numre, statuser og told",
+      "name": "Ukrposhta",
+      "color": "#ffbe0c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-sporing",
+      "title": "JCEX sporing: JCZ-numre, statuser og hvem der leverer",
+      "name": "JCEX",
+      "color": "#0080cc"
     },
     {
       "id": "china-post",
@@ -23556,6 +23588,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Matkahuollon seuranta: lähetystunnus, nouto ja tilat",
       "name": "Matkahuolto",
       "color": "#001e60"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-paketin-seuranta",
+      "title": "YTO Express -paketin seuranta: YT-numerot, tilat ja tuki",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "jrt",
@@ -24330,6 +24370,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-entopismos-dematos",
+      "title": "Εντοπισμός JCEX: αριθμοί JCZ, καταστάσεις και παράδοση",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
       "id": "mtscn",
       "catalog": "mtscn",
       "slug": "meiteshun-entopismos-dematos",
@@ -24632,6 +24680,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GZYL sūtījuma izsekošana: YL…YQ numurs un statusi",
       "name": "GZYL",
       "color": "#4e79e1"
+    },
+    {
+      "id": "ozon-logistics",
+      "catalog": "ozon-logistics",
+      "slug": "ozon-logistics-sutijuma-sekosana",
+      "title": "Ozon sūtījuma sekošana: numuri, statusi un saņemšana",
+      "name": "Ozon",
+      "color": "#005bff"
     },
     {
       "id": "xinghe-freight",

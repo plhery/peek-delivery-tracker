@@ -744,6 +744,9 @@ final class ParcelLinkTests: XCTestCase {
         ])
         for request in requests {
             XCTAssertEqual(request.value(forHTTPHeaderField: "X-Peek-Inputs"), "phoneDigits", request.url?.path ?? "")
+            // And the app, which the server serves its notice to.
+            let app = request.value(forHTTPHeaderField: "X-Peek-App") ?? ""
+            XCTAssertNotNil(app.range(of: #"^(iphone|ipad|mac) \d+(\.\d+)+ \d+$"#, options: .regularExpression), request.url?.path ?? "")
         }
         XCTAssertEqual(URLRequest.peekInputs, "phoneDigits")
     }

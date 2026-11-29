@@ -67,9 +67,81 @@ extension URLRequest {
     /// apps from before it reject an answer with an input they don't know.
     static let peekInputs = "phoneDigits"
 
-    /// Names `peekInputs` to the service, on every request to Peek's API, signed in or not.
+    /// Names `peekInputs` to the service, on every request to Peek's API, signed in or not, and the app
+    /// (`AppNotices.header`), which the server serves its notice to.
     mutating func namePeekInputs() {
         setValue(Self.peekInputs, forHTTPHeaderField: "X-Peek-Inputs")
+        if let app = AppNotices.header { setValue(app, forHTTPHeaderField: AppNotices.headerName) }
+    }
+}
+
+/// The notice the server sets at the top of the parcel list (`AppNotice`), served to the apps that name themselves in
+/// `X-Peek-App`. The account's list and a guest's parcel reads carry it, and the last of them to answer says which
+/// notice shows, or that none does (`ParcelStore.appNotice`). Its reader hides one by its id, which the device keeps; the
+/// server never changes a notice, so another one has another id and shows.
+enum AppNotices {
+    static let headerName = "X-Peek-App"
+
+    /// What the server reads in `X-Peek-App` (contracts/openapi.json), for the platforms this app runs on.
+    private static let pattern = "^(iphone|ipad|mac) [0-9]{1,4}(\\.[0-9]{1,4}){1,3} [0-9]{1,9}$"
+
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var named: String?
+
+    /// `X-Peek-App` for this app, from launch on (`nameApp()`); nil before, or for a version the server would not read.
+    static var header: String? { lock.withLock { named } }
+
+    /// Names the app once at launch, as the platform is read on the main actor.
+    @MainActor static func nameApp() {
+        let value = header(platform: DeliveryAnalytics.Platform.current, version: AppConfiguration.version, build: AppConfiguration.build)
+        lock.withLock { named = value }
+    }
+
+    /// `<platform> <version> <build>`, or nil when the server would not read it, and so serve no notice.
+    static func header(platform: DeliveryAnalytics.Platform, version: String, build: String) -> String? {
+        let value = "\(platform.rawValue) \(version) \(build)"
+        return value.range(of: pattern, options: .regularExpression) != nil ? value : nil
+    }
+
+    /// The notice in `language`, else in English; nil when it has neither, and so nothing to show. Plain text.
+    static func text(_ notice: AppNotice, language: AppLanguage) -> String? {
+        func text(_ code: String) -> String? {
+            notice.texts.first { $0.language == code }?.text.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+        }
+        return text(language.rawValue) ?? text(AppLanguage.en.rawValue)
+    }
+
+    enum Button: Equatable {
+        /// "appNotice.update": the app's page in the App Store (`AppConfiguration.storeURL`).
+        case update
+        /// "appNotice.website" with the `site`'s name: the page at `url`.
+        case website(URL, site: String)
+    }
+
+    /// The notice's button: none for a value the app does not know, or a page that isn't https.
+    static func button(_ notice: AppNotice) -> Button? {
+        switch notice.button {
+        case "update": return .update
+        case "website":
+            guard let url = notice.url.flatMap(URL.init(string:)), url.scheme == "https", let host = url.host()?.nonEmpty else { return nil }
+            return .website(url, site: host.hasPrefix("www.") ? String(host.dropFirst(4)) : host)
+        default: return nil
+        }
+    }
+
+    /// The device keeps the ids of the notices its reader hid. A notice lasts 30 days at most and few are ever set: the
+    /// latest hidden are the only ones that can come back.
+    static let hiddenKey = "sdt.appNoticeHidden.v1"
+    static let hiddenKept = 20
+
+    static func hidden(in defaults: UserDefaults) -> [UUID] {
+        (defaults.stringArray(forKey: hiddenKey) ?? []).compactMap(UUID.init(uuidString:))
+    }
+
+    /// Hides the notice for good, on this device.
+    static func hide(_ id: UUID, in defaults: UserDefaults) {
+        let kept = hidden(in: defaults).filter { $0 != id }.suffix(hiddenKept - 1) + [id]
+        defaults.set(kept.map(\.uuidString), forKey: hiddenKey)
     }
 }
 
@@ -274,8 +346,12 @@ final class DeliveryAPIClient {
 
     /// `hidden`: read with no window on screen, as the menu bar reads it, so the service doesn't count it as a look.
     func listPackages(hidden: Bool = false) async throws -> [Parcel] {
-        let response: PackageListResponse = try await request("/api/packages?includeArchived=true\(hidden ? "&hidden=true" : "")")
-        return response.packages
+        try await packageList(hidden: hidden).packages
+    }
+
+    /// The account's list, with the notice the server sets at its top, if any (`AppNotices`).
+    func packageList(hidden: Bool = false) async throws -> PackageListResponse {
+        try await request("/api/packages?includeArchived=true\(hidden ? "&hidden=true" : "")")
     }
 
     /// `typedNumber`: the number as typed, from `CarrierDetectionRequest.typedNumber(_:for:)`. `lookupCountry`: a country

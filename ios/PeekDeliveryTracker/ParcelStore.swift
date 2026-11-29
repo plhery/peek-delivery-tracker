@@ -63,6 +63,12 @@ final class ParcelStore: ObservableObject {
     /// The server is down for maintenance: the list keeps what it shows under a calm notice instead of an error, and
     /// asks again by itself until the server answers. Nothing signs out or forgets a parcel for it.
     @Published private(set) var serverDown: MaintenanceNotice?
+    /// The notice the server sets at the top of the list (`AppNotices`), from the last list or guest parcel read that
+    /// answered, unless its reader hid it on this device. A failed read keeps it; it lives in memory only.
+    @Published private(set) var appNotice: AppNotice?
+    private var heardNotice: AppNotice?
+    /// Where the hidden notices' ids are kept; tests give their own.
+    var appNoticeDefaults: UserDefaults = .standard
     /// When the list shown was last read from the server: saved beside the account's saved list, and a guest's
     /// parcels' last answer. Nil when this device never read it.
     @Published private(set) var listReadAt: Date?
@@ -257,6 +263,23 @@ final class ParcelStore: ObservableObject {
             .dropFirst(2)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] in MainActor.assumeIsolated { self?.saveShownUnits() } }
+        self.device.heard = { [weak self] notice in
+            guard let self, self.isGuest else { return }
+            self.heard(notice)
+        }
+    }
+
+    /// The notice an answer carries, or none, which takes the one shown away.
+    private func heard(_ notice: AppNotice?) {
+        heardNotice = notice
+        let shown = notice.flatMap { AppNotices.hidden(in: appNoticeDefaults).contains($0.id) ? nil : $0 }
+        if appNotice != shown { appNotice = shown }
+    }
+
+    /// The × on the notice: it stays hidden on this device, and another notice shows.
+    func hideAppNotice(_ id: UUID) {
+        AppNotices.hide(id, in: appNoticeDefaults)
+        heard(heardNotice)
     }
 
     /// The widgets' days are worded for the midnights of the time zone the app published them in: in a new zone, the
@@ -276,6 +299,7 @@ final class ParcelStore: ObservableObject {
         refreshTask?.cancel()
         refreshTask = nil
         noteUp()
+        heard(nil)
         pendingMutations.removeAll()
         pendingJobIDs.removeAll()
         seenHere.removeAll()
@@ -745,7 +769,8 @@ final class ParcelStore: ObservableObject {
             guard revision == mutationRevision, sequence == loadSequence, pendingMutations.isEmpty else { return .skipped }
             holdingDeliverySurfaces = false
             showingSavedParcels = false
-            let next = seenAsHere(read)
+            heard(read.notice)
+            let next = seenAsHere(read.packages)
             let changed = next != parcels
             if changed {
                 parcels = next
@@ -1876,9 +1901,10 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    private func list(hidden: Bool = false) async throws -> [Parcel] {
-        if isDemo { return demo.list() }
-        return try await api.listPackages(hidden: hidden)
+    /// The demo's list has no notice.
+    private func list(hidden: Bool = false) async throws -> PackageListResponse {
+        if isDemo { return PackageListResponse(packages: demo.list()) }
+        return try await api.packageList(hidden: hidden)
     }
 
     private func upsert(_ parcel: Parcel) {

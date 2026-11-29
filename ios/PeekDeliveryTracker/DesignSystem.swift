@@ -747,6 +747,62 @@ struct MaintenanceBanner: View {
     }
 }
 
+/// The notice the server sets at the top of the parcel list (`AppNotices`), in the maintenance banner's shape: its
+/// button under the text, and an × that hides it on this device. Its text is shown as it comes, with no Markdown.
+struct AppNoticeBanner: View {
+    let text: String
+    let buttonTitle: String?
+    let closeLabel: String
+    let action: () -> Void
+    let hide: () -> Void
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: "info.circle").font(.subheadline.weight(.semibold)).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 10) {
+                Text(verbatim: text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                if let buttonTitle {
+                    // A capsule on one line; at the largest text sizes its words wrap inside rounded corners.
+                    Button(action: action) {
+                        Text(buttonTitle)
+                            .font(.footnote.weight(.medium))
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .frame(minHeight: 34)
+                            .background(Brand.paper, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+                            .contentShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("deliveries.appNotice.button")
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(Brand.ink)
+        .padding(.leading, 16)
+        // Room for the ×, which sits in the corner.
+        .padding(.trailing, 44)
+        .padding(.vertical, 12)
+        .background(Brand.yellowSoft, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(alignment: .topTrailing) {
+            Button(action: hide) {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.semibold))
+                    // It keeps to its corner, which the text leaves free.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .foregroundStyle(Brand.ink)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(closeLabel)
+            .accessibilityIdentifier("deliveries.appNotice.hide")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("deliveries.appNotice")
+    }
+}
+
 struct NoticeBanner: View {
     let symbol: String
     let title: String

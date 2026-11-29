@@ -142,8 +142,20 @@ struct AppConfiguration: Sendable {
         #endif
     }()
 
+    /// The App Store's page for Peek, which a notice's Update opens (`AppNotices`); a Mac opens the Mac App Store's.
+    static let storeURL: URL = {
+        #if os(macOS)
+        URL(string: "macappstore://apps.apple.com/app/id6823615370")!
+        #else
+        URL(string: "https://apps.apple.com/app/id6823615370")!
+        #endif
+    }()
+
     /// The app's version, as the App Store shows it.
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+
+    /// The build's number: `1` from Xcode, the release's own once it is archived.
+    static let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
 
     /// A mail to Peek. Its subject names the version it is about, and nothing else goes with it.
     static func feedbackURL(version: String = version) -> URL {

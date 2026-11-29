@@ -771,6 +771,33 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertFalse(calls.all.dropFirst(3).contains { $0.contains("22222222222C") })
     }
 
+    /// The server's notice comes with a parcel's read: the last read that answered says which shows, or that none does,
+    /// and a round that reads nothing says nothing of it.
+    func testAGuestsReadsCarryTheServersNotice() async throws {
+        let id = UUID()
+        var now = Date(timeIntervalSince1970: 1_800_000_000)
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [ownLookup("22222222222A", id, checkedAt: now)]
+        let notice = AppNotice(id: UUID(), texts: [AppNoticeText(language: "en", text: "An update is on its way.")], button: "update")
+        final class Served: @unchecked Sendable { var answer: PublicParcelResponse? }
+        let served = Served()
+        served.answer = PublicParcelResponse(link: link("22222222222A"), package: package(id), notice: notice)
+        let device = DeviceParcels(client: client(Calls(), read: { _ in served.answer }), storage: storage, now: { now })
+        var heard: [AppNotice?] = []
+        device.heard = { heard.append($0) }
+
+        try await device.refresh()
+        XCTAssertTrue(heard.isEmpty, "Nothing was due")
+        now += DeviceParcels.fresh + 1
+        try await device.refresh()
+        XCTAssertEqual(heard, [notice])
+        served.answer = PublicParcelResponse(link: link("22222222222A"), package: package(id))
+        now += DeviceParcels.fresh + 1
+        try await device.refresh()
+        XCTAssertEqual(heard, [notice, nil])
+    }
+
     // MARK: - A lookup the service forgot
 
     /// A lookup of this iPhone's own, on file with its key and its notifications on.

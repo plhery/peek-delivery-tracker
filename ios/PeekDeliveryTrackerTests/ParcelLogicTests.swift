@@ -4032,6 +4032,135 @@ final class SessionIsolationTests: XCTestCase {
         client = nil
         XCTAssertNil(retainedSession)
     }
+
+    // MARK: - The server's notice at the top of the list
+
+    private func appNotice(_ id: UUID = UUID(), texts: [(String, String)] = [("en", "Update Peek.")], button: String? = nil, url: String? = nil) -> AppNotice {
+        AppNotice(id: id, texts: texts.map { AppNoticeText(language: $0.0, text: $0.1) }, button: button, url: url)
+    }
+
+    func testTheAppNamesItselfAsTheServerReadsIt() {
+        XCTAssertEqual(AppNotices.header(platform: .iphone, version: "1.1.22", build: "7400"), "iphone 1.1.22 7400")
+        XCTAssertEqual(AppNotices.header(platform: .ipad, version: "2.0", build: "1"), "ipad 2.0 1")
+        XCTAssertEqual(AppNotices.header(platform: .mac, version: "1.1.22.1", build: "1"), "mac 1.1.22.1 1")
+        // A version the server would not read: it would serve no notice, so none is asked for.
+        XCTAssertNil(AppNotices.header(platform: .iphone, version: "1.1.22-beta", build: "1"))
+        XCTAssertNil(AppNotices.header(platform: .iphone, version: "1", build: "1"))
+        XCTAssertNil(AppNotices.header(platform: .iphone, version: "1.1.22", build: ""))
+        XCTAssertNil(AppNotices.header(platform: .iphone, version: "1.1.22", build: "7.4"))
+    }
+
+    func testTheNoticeIsReadInTheAppsLanguageElseInEnglish() {
+        let notice = appNotice(texts: [("en", "Update Peek."), ("fr", "Mettez Peek à jour."), ("pt-br", "Atualize o Peek."), ("de", "  ")])
+        XCTAssertEqual(AppNotices.text(notice, language: .fr), "Mettez Peek à jour.")
+        XCTAssertEqual(AppNotices.text(notice, language: .ptBR), "Atualize o Peek.")
+        XCTAssertEqual(AppNotices.text(notice, language: .pt), "Update Peek.")
+        XCTAssertEqual(AppNotices.text(notice, language: .ru), "Update Peek.")
+        XCTAssertEqual(AppNotices.text(notice, language: .de), "Update Peek.")
+        XCTAssertNil(AppNotices.text(appNotice(texts: [("fr", "Seulement en français.")]), language: .it))
+    }
+
+    @MainActor func testANoticesButtonShowsOnlyForAValueTheAppKnows() {
+        XCTAssertEqual(AppNotices.button(appNotice(button: "update")), .update)
+        XCTAssertEqual(AppNotices.button(appNotice(button: "website", url: "https://www.peektracker.com/help")),
+                       .website(URL(string: "https://www.peektracker.com/help")!, site: "peektracker.com"))
+        XCTAssertEqual(AppNotices.button(appNotice(button: "website", url: "https://peektracker.com/")),
+                       .website(URL(string: "https://peektracker.com/")!, site: "peektracker.com"))
+        XCTAssertNil(AppNotices.button(appNotice(button: "website")))
+        XCTAssertNil(AppNotices.button(appNotice(button: "website", url: "javascript:alert(1)")))
+        XCTAssertNil(AppNotices.button(appNotice(button: "website", url: "http://peektracker.com/")))
+        XCTAssertNil(AppNotices.button(appNotice(button: "survey", url: "https://peektracker.com/")))
+        XCTAssertNil(AppNotices.button(appNotice()))
+        let localizer = Localizer()
+        localizer.language = .en
+        XCTAssertEqual(localizer.text("appNotice.update"), "Update")
+        XCTAssertEqual(localizer.text("appNotice.website", ["site": "peektracker.com"]), "Open peektracker.com")
+        XCTAssertEqual(AppConfiguration.storeURL.absoluteString, "https://apps.apple.com/app/id6823615370")
+    }
+
+    func testTheLatestHiddenNoticesAreKept() throws {
+        let suite = "AppNoticeTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let ids = (1...25).map { _ in UUID() }
+        ids.forEach { AppNotices.hide($0, in: defaults) }
+        let kept = AppNotices.hidden(in: defaults)
+        XCTAssertEqual(kept, Array(ids.suffix(AppNotices.hiddenKept)))
+        // Hidden again, one goes to the end and isn't kept twice.
+        AppNotices.hide(ids[10], in: defaults)
+        XCTAssertEqual(AppNotices.hidden(in: defaults).filter { $0 == ids[10] }.count, 1)
+        XCTAssertEqual(AppNotices.hidden(in: defaults).last, ids[10])
+    }
+
+    /// The notice comes with the account's list: the next list without one takes it away, a failed read keeps it, one the
+    /// app can't read still loads the parcels, the × hides it for good on this device, and signing out ends it.
+    @MainActor func testTheAccountsListCarriesTheServersNotice() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        let suite = "AppNoticeTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        store.appNoticeDefaults = defaults
+        let parcel = parcel()
+        let first = appNotice(button: "update"), second = appNotice()
+        func list(_ notice: AppNotice?) throws -> Data { try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [parcel], notice: notice)) }
+
+        respond(try list(first))
+        await store.load()
+        XCTAssertEqual(store.appNotice, first)
+
+        offline()
+        await store.load()
+        XCTAssertEqual(store.appNotice, first, "A failed read keeps it")
+
+        respond(try list(nil))
+        await store.load()
+        XCTAssertNil(store.appNotice)
+
+        let unreadable = String(decoding: try list(nil), as: UTF8.self).dropLast() + #","notice":{"id":"x","texts":"?"}}"#
+        respond(Data(unreadable.utf8))
+        await store.load()
+        XCTAssertEqual(store.parcels.map(\.id), [parcel.id])
+        XCTAssertNil(store.appNotice)
+
+        respond(try list(first))
+        await store.load()
+        store.hideAppNotice(first.id)
+        XCTAssertNil(store.appNotice)
+        await store.load()
+        XCTAssertNil(store.appNotice, "Hidden, it stays hidden")
+        let next = self.store(session, transport)
+        next.appNoticeDefaults = defaults
+        await next.load()
+        XCTAssertNil(next.appNotice, "and after a relaunch")
+        respond(try list(second))
+        await store.load()
+        XCTAssertEqual(store.appNotice, second)
+
+        session.forceSignOut()
+        XCTAssertNil(store.appNotice)
+    }
+
+    /// The demo, which the App Store's pictures show, has no notice.
+    @MainActor func testTheDemoHasNoNotice() async throws {
+        let suite = "AppNoticeTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://session.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "session.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        defer { session.forceSignOut() }
+        session.enterDemo()
+        let store = ParcelStore(configuration: demo, session: session, localizer: Localizer())
+        store.setDeliveryLiveActivitiesEnabled(false)
+        await store.load()
+        XCTAssertFalse(store.parcels.isEmpty)
+        XCTAssertNil(store.appNotice)
+    }
     @MainActor func testAppAttestRefusalOfASignedInRequestKeepsTheSession() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }

@@ -437,6 +437,9 @@ final class DeviceParcels {
     /// The postcodes its lookups were given, kept apart from the parcels.
     let postcodes: PostcodeMemory
     private let now: () -> Date
+    /// Hears the notice the server sets at the top of the list (`AppNotices`), or none, from each parcel read that
+    /// answered; the store shows the last one heard.
+    var heard: (AppNotice?) -> Void = { _ in }
     private var entries: [DeviceParcel]
     /// The owner keys of this iPhone's own parcels. One without its entry is a parcel whose last answer
     /// was lost or couldn't be read: it is read again with its key, never forgotten for it.
@@ -652,6 +655,7 @@ final class DeviceParcels {
                 // Someone else's parcel is theirs to check: it is read as on screen.
                 let response = try await client.read(entry.linkID, key, key == nil && mode == .byHand ? .shown : mode)
                 contacted = true
+                if let response { heard(response.notice) }
                 if response?.checkQueued == true { checking.insert(entry.linkID) } else { checking.remove(entry.linkID) }
                 guard let index = entries.firstIndex(where: { $0.linkID == entry.linkID }) else { continue }
                 if let response {
@@ -707,6 +711,7 @@ final class DeviceParcels {
         for (linkID, key) in keys where !entries.contains(where: { $0.linkID == linkID }) {
             let response = try await client.read(linkID, key, mode)
             contacted = true
+            if let response { heard(response.notice) }
             // Forgotten, followed or let go meanwhile.
             guard keys[linkID] == key, !entries.contains(where: { $0.linkID == linkID }) else { continue }
             guard let response, response.link.id == linkID, response.link.role == .owner else {

@@ -267,6 +267,7 @@ private struct DeliveryListView: View {
     @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.keyboardInFront) private var inFront
+    @Environment(\.openURL) private var openURL
 
     @Namespace private var parcelTransition
     @State private var navigation = DeliveriesNavigation()
@@ -856,6 +857,7 @@ private struct DeliveryListView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 10) {
+                        if let notice = store.appNotice { appNotice(notice) }
                         if !store.parcels.isEmpty { listOverview(layout) }
                         if showingSearch { searchControls }
                         if hasCustomView { filterChips }
@@ -1031,6 +1033,32 @@ private struct DeliveryListView: View {
     private var accountButton: some View {
         AccountToolbarButton { showingAccount = true }
             .environment(\.keyboardInFront, keyboardFree)
+    }
+
+    /// The server's notice, above everything else in the list, the empty list's welcome included.
+    @ViewBuilder
+    private func appNotice(_ notice: AppNotice) -> some View {
+        if let text = AppNotices.text(notice, language: localizer.language) {
+            let button = AppNotices.button(notice)
+            AppNoticeBanner(
+                text: text,
+                buttonTitle: button.map {
+                    switch $0 {
+                    case .update: localizer.text("appNotice.update")
+                    case let .website(_, site): localizer.text("appNotice.website", ["site": site])
+                    }
+                },
+                closeLabel: localizer.text("common.close"),
+                action: {
+                    switch button {
+                    case .update: openURL(AppConfiguration.storeURL)
+                    case let .website(url, _): sitePage = SitePage(url: url)
+                    case nil: break
+                    }
+                },
+                hide: { withAnimation(reduceMotion ? nil : .snappy) { store.hideAppNotice(notice.id) } }
+            )
+        }
     }
 
     private func listOverview(_ layout: DeliveryListLayout) -> some View {

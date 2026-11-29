@@ -59,7 +59,7 @@ GOFO sekimas taip pat skirsto siuntas į plačias kategorijas. `Alerte` yra GOFO
 
 ## GOFO France klientų aptarnavimas
 
-GOFO France pagalbos puslapis yra jos prancūziškoje svetainėje gofo.com, o Peek į jį nukreipia nuoroda „Get help from GOFO France“, kai praeina keturios dienos be naujo skenavimo prieš siuntai išvykstant pristatymui. Pagal 2026 m. lapkričio 10 d. duomenis gavėjams buvo nurodyta:
+GOFO France pagalbos puslapis yra prancūziškoje GOFO svetainėje gofo.com, o Peek į jį nukreipia nuoroda „Get help from GOFO France“, kai praeina keturios dienos be naujo skenavimo prieš siuntai išvykstant pristatymui. Pagal 2026 m. lapkričio 10 d. duomenis gavėjams buvo nurodyta:
 
 - **Telefonas:** +33 9 70 70 90 65, pirmadieniais–penktadieniais 9:00–18:00, išskyrus švenčių dienas;
 - **El. paštas:** cs@fr.gofo.com.

@@ -6,7 +6,7 @@ published: 2026-10-11
 updated: 2026-11-20
 ---
 
-GOFO France ir paku pārvadātāja GOFO Francijas tīkls, kuram ir tīkli vairākās valstīs, un tas piegādā sūtījumus Francijā. Peek pārvadātāju sarakstā tas pazīstams arī kā CIRRO Parcel France. Tā izsekošanas numuri sākas ar `GFFR` vai `CIFR`: izsekojiet numuru GOFO Francijas izsekošanas lapā, vietnē gofo.com vai ielīmējiet to augšējā lodziņā. Vēl nav numura? Skatiet [kā atrast izsekošanas numuru](guide:find-tracking-number).
+GOFO France ir Francijas tīkls, kas pieder GOFO, paku pārvadātājam ar tīkliem vairākās valstīs, un tas piegādā sūtījumus Francijā. Peek pārvadātāju sarakstā tas pazīstams arī kā CIRRO Parcel France. Tā izsekošanas numuri sākas ar `GFFR` vai `CIFR`: izsekojiet numuru GOFO Francijas izsekošanas lapā, vietnē gofo.com vai ielīmējiet to augšējā lodziņā. Vēl nav numura? Skatiet [kā atrast izsekošanas numuru](guide:find-tracking-number).
 
 ## GOFO izsekošanas numurs: kā tas izskatās
 
@@ -53,13 +53,13 @@ GOFO izsekošana sūtījumus iedala arī plašās kategorijās. `Alerte` ir GOFO
 
 **Kavējas.** Saskaņā ar ES patērētāju noteikumiem veikalam jāpiegādā 30 dienu laikā, ja vien neesat vienojušies par citu laiku. Ja tas to neizdara, dodiet tam saprātīgu papildu termiņu; ja paiet arī tas, varat atcelt pasūtījumu un saņemt atpakaļ naudu.
 
-**Atzīmēts `Livré`, bet tā nav.** Vispirms apskatiet piegādes pierādījumu GOFO izsekošanas lapā: tur teikts, kur sūtījums atstāts, reizēm ar fotoattēlu (Peek to nerāda). Pārbaudiet pastkastīti, pajautājiet kaimiņiem vai ēkas pārvaldniekam, tad ātri ziņojiet GOFO; jūsu mājas vai ēkas ārpuses un ieejas fotoattēli var paātrināt izmeklēšanu, taču nav obligāti. Par jūsu pasūtījuma piegādi atbild veikals: veikala pienākums ir sazināties ar pārvadātāju un pierādīt, ka sūtījums ir piegādāts, un, ja tas to nespēj, nosūtīt preci vēlreiz vai atmaksāt naudu. Vairāk sadaļā [piegādāts, bet nav saņemts](guide:delivered-not-received).
+**Atzīmēts `Livré`, bet sūtījuma nav.** Vispirms apskatiet piegādes pierādījumu GOFO izsekošanas lapā: tur teikts, kur sūtījums atstāts, reizēm ar fotoattēlu (Peek to nerāda). Pārbaudiet pastkastīti, pajautājiet kaimiņiem vai ēkas pārvaldniekam, tad ātri ziņojiet GOFO; jūsu mājas vai ēkas ārpuses un ieejas fotoattēli var paātrināt izmeklēšanu, taču nav obligāti. Par jūsu pasūtījuma piegādi atbild veikals: veikala pienākums ir sazināties ar pārvadātāju un pierādīt, ka sūtījums ir piegādāts, un, ja tas to nespēj, nosūtīt preci vēlreiz vai atmaksāt naudu. Vairāk sadaļā [piegādāts, bet nav saņemts](guide:delivered-not-received).
 
 **Bojāts.** Veikals atbild par jebkādiem bojājumiem no nosūtīšanas brīža līdz sūtījuma saņemšanai, pat ja tie radušies pārvadāšanas laikā. Kad iespējams, pārbaudiet sūtījumu kurjera klātbūtnē. Vairāk sadaļā [bojāti sūtījumi](guide:damaged-parcel).
 
 ## GOFO France klientu apkalpošana
 
-GOFO France palīdzības lapa atrodas tās Francijas vietnē gofo.com, un Peek uz to ved ar „Get help from GOFO France“, kad paiet četras dienas bez jauna skenējuma, pirms sūtījums dodas piegādē. Uz 2026. gada 10. novembri saņēmējiem tika norādīti šādi kontakti:
+GOFO France palīdzības lapa atrodas GOFO Francijas vietnē gofo.com, un Peek uz to ved ar „Get help from GOFO France“, kad paiet četras dienas bez jauna skenējuma, pirms sūtījums dodas piegādē. Uz 2026. gada 10. novembri saņēmējiem tika norādīti šādi kontakti:
 
 - **Tālrunis:** +33 9 70 70 90 65, no pirmdienas līdz piektdienai plkst. 9.00–18.00, izņemot svētku dienas;
 - **E-pasts:** cs@fr.gofo.com.

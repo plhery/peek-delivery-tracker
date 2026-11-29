@@ -45,7 +45,7 @@ Praćenje GOFO-a razvrstava pošiljke i u široke kategorije. `Alerte` je proble
 
 ## GOFO pošiljka kasni, propuštena je, izgubljena ili oštećena
 
-**Koliko traje?** GOFO navodi da se pošiljka obično isporučuje za tri do pet radnih dana nakon dolaska u Francusku i jedan do dva radna dana pošto praćenje pokaže „En cours de livraison” (GOFO-ov izraz, ne status Peeka); GOFO ne može da da tačno vreme isporuke. Pošiljka van EU prvo mora da prođe carinu: dok nije zavedena u skladištu GOFO-a, njeno praćenje se možda neće pomerati. Za carine, PDV i naknadu za obradu od 2 € po vrsti proizvoda koja važi od 1. novembra 2026., pogledajte [pošiljke zadržane na carini](guide:customs).
+**Koliko traje?** GOFO navodi da se pošiljka obično isporučuje za tri do pet radnih dana nakon dolaska u Francusku i jedan do dva radna dana pošto praćenje pokaže „En cours de livraison” (GOFO-ov izraz, ne status Peeka); GOFO ne može da da tačno vreme isporuke. Pošiljka iz zemalja van EU prvo mora da prođe carinu: dok nije zavedena u skladištu GOFO-a, njeno praćenje se možda neće pomerati. Za carine, PDV i naknadu za obradu od 2 € po vrsti proizvoda koja važi od 1. novembra 2026., pogledajte [pošiljke zadržane na carini](guide:customs).
 
 **Ne pomera se.** Peek nastavlja da pita GOFO. Ako prođu četiri dana bez novog skeniranja pre nego što pošiljka krene na isporuku, stranica pošiljke u Peeku to navodi i vodi na stranicu za pomoć GOFO Francea („Get help from GOFO France”). GOFO traži da ga kontaktirate ako se u Francuskoj ili EU ništa ne menja duže od pet radnih dana. Pogledajte i [zašto praćenje prestaje da se ažurira](guide:tracking-not-updating).
 

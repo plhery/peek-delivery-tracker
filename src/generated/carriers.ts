@@ -25436,6 +25436,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-pracenje-posiljke",
+      "title": "Allegro One praćenje: One Box, One Punkt i One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "posti",
       "catalog": "posti",
       "slug": "posti-pracenje-posiljke",
@@ -25622,6 +25630,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-sledenje-posiljki",
+      "title": "Allegro One sledenje: One Box, One Punkt in One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "box-now",
       "catalog": "box-now",
       "slug": "box-now-sledenje-posiljke",
@@ -25758,6 +25774,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO France sekimas: GFFR numeriai, būsenos, pagalba",
       "name": "GOFO France",
       "color": "#fc4c02"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-siuntos-sekimas",
+      "title": "Allegro One sekimas: One Box, One Punkt ir One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "omniva",
@@ -25962,6 +25986,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ee7532"
     },
     {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-sutijuma-izsekosana",
+      "title": "Allegro One izsekošana: One Box, One Punkt un One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
       "id": "omniva",
       "catalog": "omniva",
       "slug": "omniva-sutijumu-izsekosana",
@@ -26122,6 +26154,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO France jälgimine: GFFR-numbrid, staatused, abi",
       "name": "GOFO France",
       "color": "#fc4c02"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-paki-jalgimine",
+      "title": "Allegro One jälgimine: One Box, One Punkt ja One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "posti",
@@ -26582,6 +26622,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje GOFO France: brojevi GFFR, statusi i pomoć",
       "name": "GOFO France",
       "color": "#fc4c02"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-pracenje-posiljke",
+      "title": "Allegro One praćenje: One Box, One Punkt i One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
     },
     {
       "id": "hrvatska-posta",

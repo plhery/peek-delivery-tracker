@@ -77293,6 +77293,26 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.1008656.com/index.aspx?id=90875"
+  },
+  "szxpwl": {
+    "displayName": "Xingpeng Logistics",
+    "aliases": [
+      "兴鹏物流",
+      "深圳市兴鹏物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#0089e1",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "szxpwl"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.szxpwl.com/track.html"
   }
 } as const;
 
@@ -79686,7 +79706,8 @@ export const CARRIER_IDS = [
   "pengyuntong",
   "gdjida56",
   "ikyi",
-  "rensu56"
+  "rensu56",
+  "szxpwl"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

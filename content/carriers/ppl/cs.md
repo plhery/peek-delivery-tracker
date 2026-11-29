@@ -16,7 +16,7 @@ Podle nápovědy PPL zadáváte do sledování 11místné číslo zásilky. Co j
 | --- | --- |
 | `24829173640` | Číslo zásilky PPL: 11 číslic, žádná písmena. |
 
-U vyhledávání PPL píše: „Číslo zásilky nebo SmartPIN jsme vám zaslali na email, který jste uvedli obchodníkovi. Případně vám jej mohl zaslat obchodník sám.“ Když zprávu nenajdete, podívejte se do spamu. PPL vám pošle e-mail, jakmile zásilku převezme do přepravy, a SMS a e-mail, když je připravená k vyzvednutí. Pokud máte jen SmartPIN, sledujte zásilku na ppl.cz: Peek potřebuje číslo zásilky.
+PPL vám pošle e-mail, jakmile zásilku převezme do přepravy, a SMS a e-mail, když je připravená k vyzvednutí. Pokud máte jen SmartPIN, sledujte zásilku na ppl.cz: Peek potřebuje číslo zásilky.
 
 Jedenáct číslic mají i čísla některých jiných dopravců, například GLS v Německu, Rakousku nebo Polsku. Samotná délka tedy nedokazuje, že zásilku veze PPL: podívejte se, kterého dopravce jmenuje e-mail z e-shopu.
 
@@ -120,7 +120,7 @@ Ne úplně. PPL je český přepravce, který od března 2006 patří do skupiny
 
 :::sources
 - [PPL: Zákaznický servis](https://www.ppl.cz/zakaznicky-servis) – číslo, PIN, změna doručení na výdejní místo, nezastižení, úložní doby, dobírka, výdejní místa, poškození, stížnosti, podvodné dobírky, chatbot
-- [PPL: Vyhledat zásilku](https://www.ppl.cz/) – kde je číslo, SmartPIN, česká znění stavů, nenalezená zásilka
+- [PPL: Vyhledat zásilku](https://www.ppl.cz/) – SmartPIN, česká znění stavů, nenalezená zásilka
 - [PPL: Reklamace zásilky](https://www.ppl.cz/?form=claim) – reklamační formulář
 - [PPL: Změna dispozic](https://www.ppl.cz/?form=change-delivery) – změna doručení s číslem zásilky a PINem
 - [PPL: Mobilní aplikace mojePPL](https://www.ppl.cz/mobilni-aplikace) – funkce aplikace
@@ -130,7 +130,7 @@ Ne úplně. PPL je český přepravce, který od března 2006 patří do skupiny
 - [PPL: Produktové podmínky](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_produktove_podminky_platne_od_1_11_2026_ef69a1cd30.pdf) – doručovací doba, okno 2 hodiny, jeden pokus, další pokus jako doplňková služba
 - [PPL: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – podvodné dobírky, falešné stránky a SMS, policie
 - [PPL: O nás](https://www.ppl.cz/o-nas) – DHL Group, e-mail
-- [PPL: Mezinárodní přeprava](https://www.ppl.cz/produkty) – Evropa s DHL
+- [PPL: Produkty a služby](https://www.ppl.cz/produkty) – Evropa s DHL
 - [PPL: Řešení sporů](https://www.ppl.cz/reseni-sporu) – ČTÚ a ČOI
 - [ČTÚ: Reklamace služeb elektronických komunikací a poštovních služeb](https://ctu.gov.cz/reklamace-sluzeb-ek-ps) – námitka do 1 měsíce
 - [ČTÚ: Jaké spory ČTÚ řeší](https://ctu.gov.cz/resene-spory-ctu) – poplatek 100 Kč

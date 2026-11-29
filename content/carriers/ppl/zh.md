@@ -111,7 +111,7 @@ Parcelshop 是在营业时间内提供包裹自提的门店；Parcelbox 是全�
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – Parcelshop、快递柜、保管期、Parcelbox 延期、可转交 PIN 码
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – 应用功能
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL 集团、公司邮箱
-- [PPL CZ: International transport](https://www.ppl.cz/en/products) – 联合 DHL 全欧派送
+- [PPL CZ: Products and services](https://www.ppl.cz/en/products) – 联合 DHL 全欧派送
 - [PPL CZ: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – 假网店、未订购货到付款包裹、仅警方可止付（捷克语）
 - [PPL CZ: Prodlužte si úložní dobu v PPL boxu](https://www.ppl.cz/novinka-prodluzte-si-ulozni-dobu-v-ppl-boxu-klidne-na-tyden) – Parcelbox 延期 2、4 或 6 天，最多 30 天（捷克语）
 - [PPL CZ: Oblíbené výdejní místo](https://www.ppl.cz/oblibene-vydejni-misto-ppl) – 常用自提点（捷克语）

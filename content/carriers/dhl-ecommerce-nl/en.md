@@ -101,7 +101,7 @@ In the Netherlands DHL delivers Monday to Saturday, so Saturday yes. In Belgium 
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – postcode, delivery days, missed delivery to a ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – renamed from DHL Parcel
+- [DHL eCommerce: DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – renamed from DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – number from DHL or the shop
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – card with code, other attempt, 11.59 PM
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – yellow card, ServicePoint and locker 5 days

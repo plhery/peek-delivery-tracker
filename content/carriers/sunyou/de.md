@@ -110,6 +110,7 @@ Nein: SunYou nennt nur die chinesische Hotline +86 4006075388 und die E-Mail-Adr
 
 :::sources
 - [SunYou: Sunyou Package Tracking](https://www.sypost.net/) – Tracking-Seite, Sprachen, Nummerneingabe, Hotline, E-Mail, Status, Nummer des Paketdiensts vor Ort, Scans und Zusteller
+- [SunYou: Sprachdatei der Tracking-Seite](https://www.sypost.net/de/language.js) – deutsche Status und Scans
 - [SunYou: 联系我们 (Kontakt)](https://www.sypost.com/views/contact.html) – Hotline, E-Mail, Beschwerden
 - [SunYou: 顺邮宝专线 (allgemeine Linie)](https://www.sypost.com/views/services-1.html) – Briefpost nur bis zur Post im Zielland verfolgbar, Laufzeiten, Entschädigung für Händler
 - [SunYou: 顺速宝专线 (Handelslinie)](https://www.sypost.com/views/services-2.html) – Paketdienste vor Ort, Länder, Laufzeiten

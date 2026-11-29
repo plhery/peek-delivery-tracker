@@ -6,7 +6,7 @@ published: 2026-11-23
 updated: 2026-11-29
 ---
 
-SpeedPAK 是 eBay 联合橙联（Orange Connex）专为中国发往海外的跨境订单打造的官方物流服务（参见 [eBay SpeedPAK 官方介绍](https://export.ebay.com/en/services-tools/ebay-speedpak/)）。在橙联查件系统上读到的 SpeedPAK 运单号均为 28 位字符，以 `ES`、`EE` 或 `EX` 开头——你可以直接粘贴到上方查询框，或前往橙联追踪页 `www.orangeconnex.com/tracking` 查询。在 eBay 买家端，单号直接显示在「Purchase history（购买记录）」对应商品旁边的链接中。
+SpeedPAK 是 eBay 联合橙联（Orange Connex）为中国等多个国家发往海外的跨境订单打造的官方物流服务（参见 [eBay SpeedPAK 官方介绍](https://export.ebay.com/en/services-tools/ebay-speedpak/)）。在橙联查件系统上读到的 SpeedPAK 运单号均为 28 位字符，以 `ES`、`EE` 或 `EX` 开头——你可以直接粘贴到上方查询框，或前往橙联追踪页 `www.orangeconnex.com/tracking` 查询。在 eBay 买家端，单号直接显示在「Purchase history（购买记录）」对应商品旁边的链接中。
 
 ## SpeedPAK 单号格式：28 位 `ES`/`EE`/`EX` 编码
 

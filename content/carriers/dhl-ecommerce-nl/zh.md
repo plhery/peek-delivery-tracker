@@ -101,7 +101,7 @@ Peek 查询时不带邮编，因此 DHL 接口不会返回收件人、地址、�
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – 邮编要求、派送日、未妥投转自提点与 My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – 由 DHL Parcel 更名说明
+- [DHL eCommerce: DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – 由 DHL Parcel 更名说明
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – 单号来源
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – 黄色通知卡、重新预约与 23:59 截止时间
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – 黄色卡、自提点与快递柜 5 天保管期

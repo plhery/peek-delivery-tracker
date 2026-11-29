@@ -110,9 +110,9 @@ A Geniki refere que toda a comunicação eletrónica oficial parte exclusivament
 - [Geniki Taxydromiki: General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – segunda tentativa, 6 meses para reclamar, 2 dias úteis para reservas
 - [Geniki Taxydromiki: Ερωτήσεις και Απαντήσεις (FAQ)](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – prazos Grécia/Chipre/Bulgária, contacto de agência, prazo de 20 dias para indemnização
 - [Geniki Taxydromiki: Υπηρεσίες Κύπρου (Serviços em Chipre)](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP em Chipre, prazos Grécia–Chipre (1–2 dias úteis), entrega sábado até às 14:00
-- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker e parceiros internacionais
+- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker e parceiros internacionais
 - [Geniki Taxydromiki: Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – centro de atendimento, horários, formulário, sede e escritórios em Chipre, Bulgária e Roménia
-- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/ypovoli-paraponon/) – campos do formulário de reclamações
+- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/en/complaint-submission/) – campos do formulário de reclamações
 - [Geniki Taxydromiki: Attempted Fraud](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – SMS, e-mails e mensagens Viber falsas, endereços oficiais @taxydromiki.gr
 - [Geniki Taxydromiki: Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – localizador de lojas
 - [Geniki Taxydromiki: Automated Lockers Network](https://taxydromiki.com/en/lockers/) – localizador de cacifos na Grécia e Chipre

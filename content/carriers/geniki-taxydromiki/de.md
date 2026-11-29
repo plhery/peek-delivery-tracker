@@ -110,9 +110,9 @@ Laut Betrugswarnung versendet Geniki offizielle E-Mails ausschließlich über Ad
 - [Geniki Taxydromiki: General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – zweiter Zustellversuch, 6 Monate Reklamationsfrist, 2 Werktage Vorbehalt
 - [Geniki Taxydromiki: Ερωτήσεις και Απαντήσεις (FAQ)](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – Laufzeiten Griechenland/Zypern/Bulgarien, Kontakt zur Filiale, 20-Tage-Frist für Entschädigung
 - [Geniki Taxydromiki: Υπηρεσίες Κύπρου (Zypern-Dienste)](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP in Zypern, Laufzeit Griechenland–Zypern (1–2 Werktage), Samstagszustellung bis 14:00 Uhr
-- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker und Auslandspartner
+- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker und Auslandspartner
 - [Geniki Taxydromiki: Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – Callcenter, Zeiten, Formular, Zentrale, Büros in Zypern, Bulgarien und Rumänien
-- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/ypovoli-paraponon/) – Felder des Beschwerdeformulars
+- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/en/complaint-submission/) – Felder des Beschwerdeformulars
 - [Geniki Taxydromiki: Attempted Fraud](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – gefälschte SMS, E-Mails und Viber-Nachrichten, offizielle @taxydromiki.gr-Adressen
 - [Geniki Taxydromiki: Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – Filialfinder
 - [Geniki Taxydromiki: Automated Lockers Network](https://taxydromiki.com/en/lockers/) – Packstationsfinder für Griechenland und Zypern

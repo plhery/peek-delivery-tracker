@@ -109,7 +109,7 @@ Non esattamente: PPL è un corriere ceco entrato in DHL Group (divisione DHL eCo
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – PPL shop (7 giorni), PPL box (72 h, 24/7, carta), locker partner / AlzaBox (48 h), PIN trasferibile
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – funzioni dell’app
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL Group dal 2006, e-mail info@ppl.cz, riduzione stagionale giacenza
-- [PPL CZ: International transport](https://www.ppl.cz/en/products) – spedizioni europee con DHL
+- [PPL CZ: Products and services](https://www.ppl.cz/en/products) – spedizioni europee con DHL
 - [PPL CZ: Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ e ČOI
 - [PPL CZ: Contact form](https://www.ppl.cz/en/contact-form) – modulo di contatto
 - [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – riduzione giacenza dal 1° ottobre al 31 gennaio

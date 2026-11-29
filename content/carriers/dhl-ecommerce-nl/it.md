@@ -103,7 +103,7 @@ Al massimo 5 giorni nei Paesi Bassi; in Belgio 14 giorni di calendario presso un
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – codice postale, giorni di consegna, deviazione al ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – cambio nome da DHL Parcel
+- [DHL eCommerce: DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – cambio nome da DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – codice da DHL o dal negozio
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – biglietto con codice, nuovo tentativo, 23:59
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – biglietto giallo, ServicePoint e armadietto 5 giorni

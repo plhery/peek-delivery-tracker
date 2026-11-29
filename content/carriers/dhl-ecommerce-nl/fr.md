@@ -124,7 +124,7 @@ En Belgique, 14 jours calendrier dans un point bpost et 5 jours calendrier dans 
 - [DHL eCommerce Belgique : Phishing par SMS ou e-mail](https://www.dhlecommerce.be/fr/phishing) – faux messages, adresses d'envoi, signalement
 - [DHL eCommerce : Traductions du suivi (fr-BE)](https://api-gw.dhlparcel.nl/translations/fr_BE.json) – libellés français des statuts
 - [DHL eCommerce : Traductions du suivi (en-NL)](https://api-gw.dhlparcel.nl/translations/en_NL.json) – libellés anglais, 15 minutes
-- [DHL eCommerce : Consumer](https://www.dhlecommerce.nl/en) – changement de nom
+- [DHL eCommerce : DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – changement de nom
 - [DHL eCommerce : Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – Pays-Bas, lundi au samedi, effet du code postal
 - [DHL eCommerce : Can I still make changes to the delivery?](https://www.dhlecommerce.nl/en/consumer/support/receiving/can-i-still-make-changes-delivery) – options, trois changements
 - [DHL eCommerce : Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – ServicePoint et Locker 5 jours

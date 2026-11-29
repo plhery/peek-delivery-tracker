@@ -103,7 +103,7 @@ Como máximo 5 días en los Países Bajos; en Bélgica, 14 días naturales en un
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – código postal, días de reparto, desvío a ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – cambio de nombre de DHL Parcel
+- [DHL eCommerce: DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – cambio de nombre de DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – número enviado por DHL o la tienda
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – tarjeta con código, nuevo intento, 23:59
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – tarjeta amarilla, ServicePoint y taquilla 5 días

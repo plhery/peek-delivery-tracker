@@ -103,7 +103,7 @@ W Holandii najwyżej 5 dni; w Belgii 14 dni kalendarzowych w punkcie bpost i 5 d
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – kod pocztowy, dni doręczeń, przekazanie do ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – zmiana nazwy z DHL Parcel
+- [DHL eCommerce: DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – zmiana nazwy z DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – numer od DHL lub sklepu
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – awizo z kodem, ponowna próba, 23:59
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – żółte awizo, ServicePoint i automat 5 dni

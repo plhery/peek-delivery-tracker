@@ -109,7 +109,7 @@ Pas exactement : PPL est un transporteur tchèque qui appartient au groupe DHL (
 - [PPL CZ : Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – PPL shop (7 jours), PPL box (72 h, 24 h/24, carte), consignes tierces / AlzaBox (48 h), PIN transférable
 - [PPL CZ : mojePPL](https://www.ppl.cz/en/mobile-app) – fonctionnalités de l’application
 - [PPL CZ : About us](https://www.ppl.cz/en/about-us) – groupe DHL depuis 2006, e-mail info@ppl.cz, raccourcissement saisonnier de la garde
-- [PPL CZ : International transport](https://www.ppl.cz/en/products) – livraisons en Europe via DHL
+- [PPL CZ : Products and services](https://www.ppl.cz/en/products) – livraisons en Europe via DHL
 - [PPL CZ : Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ et ČOI
 - [PPL CZ : Contact form](https://www.ppl.cz/en/contact-form) – formulaire de contact
 - [PPL CZ : Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – raccourcissement de la garde du 1er octobre au 31 janvier

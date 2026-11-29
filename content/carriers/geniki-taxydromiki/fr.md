@@ -110,9 +110,9 @@ Geniki indique que toutes ses communications électroniques officielles provienn
 - [Geniki Taxydromiki : General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – seconde tentative, réclamation sous 6 mois, réserves sous 2 jours ouvrés
 - [Geniki Taxydromiki : Ερωτήσεις και Απαντήσεις (FAQ)](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – délais Grèce/Chypre/Bulgarie, contact agence, délai de 20 jours pour demande d’indemnisation
 - [Geniki Taxydromiki : Υπηρεσίες Κύπρου (Services à Chypre)](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP à Chypre, délais Grèce–Chypre (1–2 jours ouvrés) et livraison le samedi jusqu’à 14 h
-- [Geniki Taxydromiki : Basic Greek Services](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker et partenaires internationaux
+- [Geniki Taxydromiki : Basic Greek Services](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, Door 2 Locker et partenaires internationaux
 - [Geniki Taxydromiki : Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – centre d’appels, horaires, formulaire, siège social, bureaux Chypre, Bulgarie et Roumanie
-- [Geniki Taxydromiki : Complaint Submission](https://taxydromiki.com/ypovoli-paraponon/) – champs du formulaire de réclamation
+- [Geniki Taxydromiki : Complaint Submission](https://taxydromiki.com/en/complaint-submission/) – champs du formulaire de réclamation
 - [Geniki Taxydromiki : Attempted Fraud](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – faux SMS, e-mails et messages Viber, adresses officielles en @taxydromiki.gr
 - [Geniki Taxydromiki : Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – localisateur d’agences
 - [Geniki Taxydromiki : Automated Lockers Network](https://taxydromiki.com/en/lockers/) – localisateur de consignes en Grèce et à Chypre

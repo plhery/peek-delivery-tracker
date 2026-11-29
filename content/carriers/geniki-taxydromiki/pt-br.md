@@ -109,12 +109,12 @@ info@taxydromiki.gr. Trate como golpe qualquer e-mail vindo de endereço que nã
 - [Geniki Taxydromiki: Track](https://taxydromiki.com/en/track/) – voucher, idioma do rastreamento, aviso de não encontrado apenas em grego
 - [Geniki Taxydromiki: Consumer Obligations Charter](https://taxydromiki.com/en/consumer-obligations-charter/) – número SYDETA, licença EETT, entrega, morador adulto, tentativas, mudança de endereço, entrega sem assinatura pelo remetente, armários 48 horas, ressalvas, seis meses, prazos de entrega, reclamações
 - [Geniki Taxydromiki: General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – segunda tentativa, reclamações em seis meses, dois dias úteis
-- [Geniki Taxydromiki: Frequently Asked Questions](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – prazos na Grécia e em Chipre, contato com a loja, pedido em 20 dias
+- [Geniki Taxydromiki: Frequently Asked Questions](https://taxydromiki.com/en/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – prazos na Grécia e em Chipre, contato com a loja, pedido em 20 dias
 - [Geniki Taxydromiki: Ερωτήσεις και Απαντήσεις](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – pedido de indenização em 20 dias
-- [Geniki Taxydromiki: Services in Cyprus](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP em Chipre, prazos Grécia–Chipre
-- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, parceiros no exterior
+- [Geniki Taxydromiki: Services in Cyprus](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP em Chipre, prazos Grécia–Chipre
+- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, parceiros no exterior
 - [Geniki Taxydromiki: Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – central telefônica, horários, e-mail, formulário, sede, escritório em Chipre
-- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/ypovoli-paraponon/) – campos do formulário de reclamação
+- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/en/complaint-submission/) – campos do formulário de reclamação
 - [Geniki Taxydromiki: Attempted Fraud Using the Brand Name Geniki Taxydromiki](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – SMS, e-mail e Viber falsos, endereços oficiais de e-mail
 - [Geniki Taxydromiki: Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – localizador de lojas
 - [Geniki Taxydromiki: Automated Lockers Network](https://taxydromiki.com/en/lockers/) – localizador de armários, armários BOX NOW e Geniki

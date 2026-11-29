@@ -109,7 +109,7 @@ Niezupełnie: PPL to czeski przewoźnik należący od 2006 roku do grupy DHL (dz
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – PPL shop (7 dni), PPL box (72 godz., 24/7, karta), automaty partnerskie / AlzaBox (48 godz.), przekazywalny PIN
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – funkcje aplikacji
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – grupa DHL od 2006 r., e-mail info@ppl.cz, sezonowe skracanie przechowywania
-- [PPL CZ: International transport](https://www.ppl.cz/en/products) – doręczenia europejskie przez DHL
+- [PPL CZ: Products and services](https://www.ppl.cz/en/products) – doręczenia europejskie przez DHL
 - [PPL CZ: Dispute resolution](https://www.ppl.cz/en/dispute-resolution) – ČTÚ i ČOI
 - [PPL CZ: Contact form](https://www.ppl.cz/en/contact-form) – formularz kontaktowy
 - [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – skrócenie przechowywania od 1 października do 31 stycznia

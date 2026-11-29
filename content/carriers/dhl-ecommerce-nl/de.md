@@ -107,7 +107,7 @@ Nein — auf den Verbraucherseiten nennt DHL weder für die Niederlande noch fü
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – Postleitzahl, Liefertage, Umleitung an ServicePoint, My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – Umbenennung von DHL Parcel
+- [DHL eCommerce: DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – Umbenennung von DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – Nummer von DHL oder dem Shop
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – Karte mit Code, neuer Versuch, 23:59 Uhr
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – gelbe Karte, ServicePoint und Paketstation 5 Tage

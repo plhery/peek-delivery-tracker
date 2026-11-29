@@ -113,12 +113,12 @@ Call +30 210 4851100 in Greece (Mon–Fri 08:00–20:00, Sat 09:00–14:00 Greek
 - [Geniki Taxydromiki: Track](https://taxydromiki.com/en/track/) – voucher, tracking language, Greek-only not-found notice
 - [Geniki Taxydromiki: Consumer Obligations Charter](https://taxydromiki.com/en/consumer-obligations-charter/) – SYDETA number, EETT licence, delivery, adult household member, attempts, address change, signature-free delivery for senders, lockers 48 hours, reservations, six months, delivery times, claims, complaints
 - [Geniki Taxydromiki: General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – second attempt, six-month claims, two working days
-- [Geniki Taxydromiki: Frequently Asked Questions](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – delivery days in Greece and Cyprus, contacting a store, 20-day request
+- [Geniki Taxydromiki: Frequently Asked Questions](https://taxydromiki.com/en/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – delivery days in Greece and Cyprus, contacting a store, 20-day request
 - [Geniki Taxydromiki: Ερωτήσεις και Απαντήσεις](https://taxydromiki.com/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – 20-day compensation request
-- [Geniki Taxydromiki: Services in Cyprus](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP in Cyprus, Greece–Cyprus delivery times
-- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, partners abroad
+- [Geniki Taxydromiki: Services in Cyprus](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP in Cyprus, Greece–Cyprus delivery times
+- [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, partners abroad
 - [Geniki Taxydromiki: Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – call centre, hours, email, form, head office, Cyprus office
-- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/ypovoli-paraponon/) – complaint form fields
+- [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/en/complaint-submission/) – complaint form fields
 - [Geniki Taxydromiki: Attempted Fraud Using the Brand Name Geniki Taxydromiki](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – fake SMS, email and Viber messages, official email addresses
 - [Geniki Taxydromiki: Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – store finder
 - [Geniki Taxydromiki: Automated Lockers Network](https://taxydromiki.com/en/lockers/) – locker finder, BOX NOW and Geniki lockers

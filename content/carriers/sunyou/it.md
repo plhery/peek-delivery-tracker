@@ -108,6 +108,7 @@ No: SunYou indica solo il numero cinese +86 4006075388 e l'email mto@sypost.com.
 
 :::sources
 - [SunYou: Sunyou Package Tracking](https://www.sypost.net/) – sito di tracciamento, lingue, numeri accettati, telefono, email, stati, numero del corriere locale, scansioni e corrieri
+- [SunYou: file delle lingue del tracking](https://www.sypost.net/it/language.js) – stati e scansioni in italiano
 - [SunYou: 联系我们 (contatti)](https://www.sypost.com/views/contact.html) – telefono, email, reclami
 - [SunYou: 顺邮宝专线 (linea generale)](https://www.sypost.com/views/services-1.html) – posta ordinaria tracciata fino alla posta di arrivo, tempi, rimborsi ai venditori
 - [SunYou: 顺速宝专线 (linea commerciale)](https://www.sypost.com/views/services-2.html) – corrieri locali, Paesi tra cui l'Italia, tempi

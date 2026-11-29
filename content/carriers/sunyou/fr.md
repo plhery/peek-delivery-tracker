@@ -108,6 +108,7 @@ C'est possible : SunYou affiche le logo d'Amazon parmi ses plateformes partenair
 
 :::sources
 - [SunYou : Sunyou Package Tracking](https://www.sypost.net/) – site de suivi, langues, saisie du numéro, téléphone, e-mail
+- [SunYou : fichier de langue du suivi](https://www.sypost.net/fr/language.js) – statuts et étapes en français
 - [SunYou : Search.js du suivi](https://www.sypost.net/track/Scripts/Search.js) – statuts du résumé, numéro du transporteur, Copy Link
 - [SunYou : 联系我们 (contact)](https://www.sypost.com/views/contact.html) – téléphone, e-mail, réclamations
 - [SunYou : 顺邮宝专线 (ligne générale)](https://www.sypost.com/views/services-1.html) – suivi du courrier ordinaire, délais, indemnisation des vendeurs

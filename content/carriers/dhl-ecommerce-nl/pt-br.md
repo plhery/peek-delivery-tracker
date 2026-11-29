@@ -101,7 +101,7 @@ No máximo 5 dias na Holanda; na Bélgica, 14 dias corridos em um ponto bpost e 
 
 :::sources
 - [DHL eCommerce: Track and trace](https://www.dhlecommerce.nl/en/consumer/track-and-trace) – código postal, dias de entrega, entrega em ServicePoint e My DHL
-- [DHL eCommerce: Consumer](https://www.dhlecommerce.nl/en) – mudança de nome de DHL Parcel
+- [DHL eCommerce: DHL Parcel is now DHL eCommerce](https://www.dhlecommerce.nl/en/name-change) – mudança de nome de DHL Parcel
 - [DHL eCommerce: Track your parcel](https://www.dhlecommerce.nl/en/consumer/support/receiving/track-your-parcel) – código enviado pela DHL ou pela loja
 - [DHL eCommerce: Not at home](https://www.dhlecommerce.nl/en/consumer/faq/receiving/not-home) – cartão com código, nova tentativa e limite das 23h59
 - [DHL eCommerce: Change delivery](https://www.dhlecommerce.nl/en/consumer/change-delivery) – cartão amarelo, ServicePoint e locker por 5 dias

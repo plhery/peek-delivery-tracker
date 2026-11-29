@@ -111,7 +111,7 @@ Não exatamente: a PPL é uma transportadora tcheca que faz parte do DHL Group d
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – Parcelshops, armários, prazos de guarda, prorrogação em Parcelbox, PIN transferível
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – recursos do aplicativo
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL Group, e-mail da empresa
-- [PPL CZ: International transport](https://www.ppl.cz/en/products) – entregas pela Europa com a DHL
+- [PPL CZ: Products and services](https://www.ppl.cz/en/products) – entregas pela Europa com a DHL
 - [PPL CZ: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – lojas falsas, encomendas não solicitadas com pagamento na entrega, só a polícia pode barrar o pagamento (em tcheco)
 - [PPL CZ: Prodlužte si úložní dobu v PPL boxu](https://www.ppl.cz/novinka-prodluzte-si-ulozni-dobu-v-ppl-boxu-klidne-na-tyden) – prorrogação de Parcelbox em 2, 4 ou 6 dias, até 30 dias (em tcheco)
 - [PPL CZ: Oblíbené výdejní místo](https://www.ppl.cz/oblibene-vydejni-misto-ppl) – ponto de retirada favorito (em tcheco)

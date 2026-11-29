@@ -115,7 +115,7 @@ PPL CZ is a Czech carrier in DHL Group since 2006 with its own 11-digit tracker.
 - [PPL CZ: Pick-up points](https://www.ppl.cz/en/what-are-pickup-points) – Parcelshops, boxes, holding times, Parcelbox extension, transferable PIN
 - [PPL CZ: mojePPL](https://www.ppl.cz/en/mobile-app) – app features
 - [PPL CZ: About us](https://www.ppl.cz/en/about-us) – DHL Group, company email
-- [PPL CZ: International transport](https://www.ppl.cz/en/products) – delivery across Europe with DHL
+- [PPL CZ: Products and services](https://www.ppl.cz/en/products) – delivery across Europe with DHL
 - [PPL CZ: Přepravce PPL varuje](https://www.ppl.cz/ppl-varuje-pred-podvodnymi-zasilkami) – fake shops, unordered cash-on-delivery parcels, only the police can stop the payment (in Czech)
 - [PPL CZ: Prodlužte si úložní dobu v PPL boxu](https://www.ppl.cz/novinka-prodluzte-si-ulozni-dobu-v-ppl-boxu-klidne-na-tyden) – Parcelbox extension by 2, 4 or 6 days, up to 30 days (in Czech)
 - [PPL CZ: Oblíbené výdejní místo](https://www.ppl.cz/oblibene-vydejni-misto-ppl) – favourite pickup point (in Czech)

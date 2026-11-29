@@ -99,7 +99,7 @@ Um código de 12 caracteres começado por `ASD` coincide com a numeração da Co
 - [Asendia: Shopper Support](https://www.asendia.com/shopper-support) – função da Asendia, envios sem rastreio, tentativas, reclamações pela loja, assistente Ask Asendia e alfândega
 - [Asendia: FAQ](https://www.asendia.com/contact/faq) – La Poste e Swiss Post, 17 países, mais de 220 destinos, parceiros locais, duas ou três tentativas e hiatos entre leituras
 - [Asendia: Customs Clearance Solutions](https://www.asendia.com/customs-clearance-solutions-for-global-retail) – modelos DDP/DTP vs DAP/DDU, pedido separado de encargos, IOSS e direito de 3 € desde julho de 2026
-- [Asendia España: Servicios de despacho de aduanas](https://www.asendia.es/soluciones-de-despacho-de-aduanas) – portal seguro da Asendia para DDU/DAP e retenção até 30 dias
+- [Asendia España: Soluciones de despacho de aduanas](https://www.asendia.es/soluciones-de-despacho-de-aduanas) – portal seguro da Asendia para DDU/DAP e retenção até 30 dias
 - [Asendia: Fraud Protection](https://www.asendia.com/fraud-protection) – domínio @asendia.com, domínios falsos e ausência de links de pagamento por e-mail
 - [Asendia: Track](https://track.asendia.com/track) – portal oficial de seguimento da Asendia
 - [Asendia USA: A1 Tracking](https://a1.asendiausa.com/tracking/) – portal norte-americano em inglês

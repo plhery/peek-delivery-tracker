@@ -6,11 +6,11 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Track an **Apple Express** courier or e-commerce delivery across Canada and the United States by pasting your `APPL` tracking number, 13-digit reference, 8- or 9-digit order number, or an Apple Express / SprintStar tracking link in the box above. Established in 1985 and headquartered in Mississauga, Ontario with a US office in Miami, Florida, Apple Express provides same-day, next-day, ground, air and last-mile delivery for retail, IT and healthcare shippers across more than 360 North American warehouses. You can also check status directly on [track.appleexpress.com](https://track.appleexpress.com/), or let [Peek](/) monitor every scan automatically.
+Track an **Apple Express** courier or e-commerce delivery across Canada and the United States by pasting your `APPL` tracking number, 13-digit reference, 8- or 9-digit order number, or an Apple Express / SprintStar tracking link in the box above. Established in 1985, with offices in Mississauga, Ontario and Miami, Florida, Apple Express provides same-day, next-day, ground, air and last-mile delivery for retail, IT and healthcare shippers across more than 360 North American warehouses. You can also check status directly on [track.appleexpress.com](https://track.appleexpress.com/), or let [Peek](/) monitor every scan automatically.
 
 ## Apple Express tracking number: shapes and where to find it
 
-Apple Express assigns its own 8- or 9-digit order numbers and also lets you track shipments using shipper references — including `APPL` references, 13-digit marketplace references (such as Canadian Temu orders) and `CACAINIAO` references. All examples below are invented:
+Apple Express assigns its own 8- or 9-digit order numbers and also lets you track shipments using shipper references — including `APPL` references, 13-digit shipper references and `CACAINIAO` references. All examples below are invented:
 
 | Example (invented) | What it is |
 | --- | --- |
@@ -20,9 +20,9 @@ Apple Express assigns its own 8- or 9-digit order numbers and also lets you trac
 | `CACAINIAO48291736051` | `CACAINIAO` plus 11 digits: marketplace reference that auto-detects as [Cainiao](carrier:cainiao). If Apple Express is delivering it, click "Change" and pick **Apple Express**. |
 | `APPL482917360514` | Only 12 digits after `APPL`: missing one digit — double-check your shipping email or order page. |
 
-Peek also recognises tracking URLs straight away from `track.appleexpress.com/orderNumber/…`, `track.appleexpress.com/reference/…`, `goapple.appleexpress.com` (`OrderNo=…`) and `sprintstar.ca` (`Orderno=…`, Apple Express's residential brand). Spaces, hyphens and letter case do not matter when pasting.
+Peek also recognises tracking URLs straight away from `track.appleexpress.com/orderNumber/…`, `track.appleexpress.com/reference/…`, `goapple.appleexpress.com` (`OrderNo=…`) and `sprintstar.ca` (`Orderno=…`). Spaces, hyphens and letter case do not matter when pasting.
 
-**Where to find the number.** Look in the retailer's dispatch email, SMS notification or marketplace order page (including Temu and cross-border Canadian e-commerce orders). When you look up a parcel by a shipper reference, Peek also displays Apple Express's underlying 8- or 9-digit order number under "Apple Express tracks this as". Still stuck? See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+**Where to find the number.** Look in the retailer's dispatch email, SMS notification or marketplace order page. When you look up a parcel by a shipper reference, Peek also displays Apple Express's underlying 8- or 9-digit order number under "Apple Express tracks this as". Still stuck? See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## What Apple Express tracking statuses mean
 
@@ -42,14 +42,14 @@ Apple Express's tracking API returns English scan descriptions (and older Sprint
 
 **Notification rows don't move the stage.** Apple Express logs administrative messages such as `Pending Delivery Notification Sent`, `Delivery Instructions Added`, `Delivery Notification Sent` and `Delivery Exception Notification Sent` alongside physical scans. Peek preserves the preceding scan's stage for these notice rows so they never overwrite your parcel's real status.
 
-**Clocks, estimates and privacy filtering.** When Apple Express gives an `Estimated Delivery:` date (other than `"To Be Determined"`), Peek shows it under "Expected: …" until the parcel is delivered or returned. Scans stamped `ET` or `PT` are converted to your device's time zone; scans without a stated time zone stay in local wall-clock time. Peek keeps depot town and province names, strips any location containing digits (to remove street addresses and postcodes), and omits pickup/delivery towns, delivery instructions, cancellation names/reasons, proof-of-delivery photos or signatures, weight and dimensions.
+**Clocks, estimates and privacy filtering.** When Apple Express gives an `Estimated Delivery:` date (other than `"To Be Determined"`), Peek shows it under "Expected: …" until the parcel is delivered or returned. Scans stamped `ET` or `PT` are converted to your device's time zone; scans without a stated time zone stay in local wall-clock time. Peek keeps depot town and province names, strips any location containing digits (to remove street addresses and postcodes), and omits pickup/delivery towns, delivery instructions, cancellation names/reasons and proof-of-delivery photos or signatures.
 
 ## Apple Express delivery services and coverage
 
 According to Apple Express's official [About Us](https://www.appleexpress.com/about-us/), [Same Day](https://www.appleexpress.com/transportation/same-day/), [Next Day and Ground](https://www.appleexpress.com/transportation/next-day-and-ground/) and [Reverse Logistics](https://www.appleexpress.com/transportation/reverse-logistics/) pages:
 
 - **Company background and network:** Founded in 1985 as a local courier, Apple Express launched 24/7 service in 1987, expanded nationwide across Canada between 1991 and 1996, entered the US market in 2005, and operates more than 360 warehouses across Canada and the United States serving retail, IT and healthcare clients. It participates in the TSA Indirect Air Carrier (IAC) Program and the Transport Canada Air Cargo Security Program.
-- **Local and same-day delivery:** Offers four local tiers — **`Non-Stop`** (pickup within 30 minutes and delivered non-stop), **`90 Minute`** and **`120 Minute`** (pickup and delivery within 90 or 120 minutes, within 35 kilometres of order placement) and **`Same Day`** (pickup and delivery within regular business hours).
+- **Local and same-day delivery:** Offers four local tiers — **`Non-Stop`** (pickup within 30 minutes and delivered non-stop), **`90 Minute`** and **`120 Minute`** (pickup and delivery within 90 or 120 minutes of the order, within 35 kilometres) and **`Same Day`** (pickup and delivery within regular business hours).
 - **Next Day, Ground and Air (`Next Flight Out`):** **`Next Day`** delivers by the end of the next business day across most points in North America; **`Ground Delivery`** covers routine North American shipments in **1 to 5 days**; **`Next Flight Out`** puts urgent freight on the first available commercial flight with pickup in 30 to 60 minutes, customs clearance and document preparation.
 - **Reverse logistics:** Collects returns across Canada and the US during normal and after-hours windows, including on-site `SmartCourier` de-installation and asset-tag capture for business accounts.
 - **Cross-border customs into Canada:** For international parcels entering Canada, the Canada Border Services Agency (CBSA) notes that imported items generally owe 5% GST (or 13% HST in participating provinces) plus any applicable duty unless exempt — exemptions cover goods worth CAN$20 or less and gifts from family or friends abroad worth CAN$60 or less. See [parcels held at customs](guide:customs).
@@ -65,7 +65,7 @@ According to Apple Express's official [About Us](https://www.appleexpress.com/ab
 
 As read on Apple Express's [Contact](https://www.appleexpress.com/contact/) page on 28 November 2026:
 
-- **Canada head office:** `5400 Explorer Drive, Mississauga, ON L4W 5H8` — Telephone `905-602-9499`, Toll-Free `1-888-641-2142`.
+- **Canada:** `5400 Explorer Drive, Mississauga, ON L4W 5H8` — Telephone `905-602-9499`, Toll-Free `1-888-641-2142`.
 - **United States office:** `1715 N.W. 84th Avenue, Miami, FL 33126` — Telephone `305-599-0291`, Toll-Free `1-888-672-7753`.
 - **Online tracking and multi-order search:** [track.appleexpress.com](https://track.appleexpress.com/) (supports single and multi-order tracking).
 
@@ -77,7 +77,7 @@ As read on Apple Express's [Contact](https://www.appleexpress.com/contact/) page
 
 Peek queries Apple Express's tracking API (`trackapi.appleexpress.com`) directly. It displays the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Delivered", "Returned to sender", "Needs attention"), up to 100 scans newest first, the canonical 8- or 9-digit order number ("Apple Express tracks this as") when tracked by reference, and the expected delivery day ("Expected: …") when Apple Express provides one. Use "Open the Apple Express website" to open `track.appleexpress.com` directly, or "Get help from Apple Express" to reach Apple Express's contact page.
 
-When Apple Express has no scans yet, Peek shows "Waiting for Apple Express" and keeps checking; after two days without a record, it shows "Check the tracking number". While you view the parcel or on delivery day with notifications on, Peek checks Apple Express directly up to every 10 minutes — and every 2 minutes from 6 a.m. local time once it is out for delivery — falling back to every 15 minutes when tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). If a parcel stays without updates for four days in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Apple Express.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Apple Express."
+When Apple Express has no scans yet, Peek shows "Waiting for Apple Express" and keeps checking; after two days without a record, it shows "Check the tracking number". While you view the parcel or on delivery day with notifications on, Peek checks Apple Express directly up to every 10 minutes — and every 2 minutes from 6 a.m. local time once it is out for delivery — falling back to every 15 minutes when tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). If a parcel stays without updates for four days in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Apple Express.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Apple Express." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Apple Express yet. Tracking starts when they do."
 
 Notifications can be set to "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot add buzzer codes, reschedule deliveries or view proof-of-delivery photos.
 
@@ -89,7 +89,7 @@ A 17-character code starting with `APPL` followed by 13 digits (such as the inve
 
 ### Why did I get a SprintStar tracking link for an Apple Express parcel?
 
-SprintStar (`sprintstar.ca`) is Apple Express's residential delivery brand and uses Apple Express order numbers. Pasting a `sprintstar.ca` link into Peek opens the parcel directly under **Apple Express**.
+SprintStar's tracking links (`sprintstar.ca`) carry Apple Express order numbers. Pasting a `sprintstar.ca` link into Peek opens the parcel directly under **Apple Express**.
 
 ### Does `Parcel Received, Out for Delivery Soon` mean my parcel is on the truck?
 
@@ -101,11 +101,11 @@ The driver arrived at your building and could not gain entry without a buzzer or
 
 ### How can I reach Apple Express customer support in Canada or the US?
 
-In Canada, call `905-602-9499` or toll-free `1-888-641-2142` (Mississauga, ON head office). In the United States, call `305-599-0291` or toll-free `1-888-672-7753` (Miami, FL office), or use the contact form at [appleexpress.com/contact](https://www.appleexpress.com/contact/).
+In Canada, call `905-602-9499` or toll-free `1-888-641-2142` (Mississauga, ON office). In the United States, call `305-599-0291` or toll-free `1-888-672-7753` (Miami, FL office), or use the contact form at [appleexpress.com/contact](https://www.appleexpress.com/contact/).
 
 :::sources
 - [Apple Express: Order Tracking](https://track.appleexpress.com/) – single and multi-order tracking portal
-- [Apple Express: Contact](https://www.appleexpress.com/contact/) – Mississauga, ON head office (`905-602-9499`, `1-888-641-2142`) and Miami, FL US office (`305-599-0291`, `1-888-672-7753`)
+- [Apple Express: Contact](https://www.appleexpress.com/contact/) – Mississauga, ON office (`905-602-9499`, `1-888-641-2142`) and Miami, FL US office (`305-599-0291`, `1-888-672-7753`)
 - [Apple Express: About Us](https://www.appleexpress.com/about-us/) – founded 1985, 24/7 service 1987, Canada-wide expansion 1991–1996, US expansion 2005, healthcare/IT/retail focus
 - [Apple Express: Same Day](https://www.appleexpress.com/transportation/same-day/) – Non-Stop (30 min pickup), 90/120 Minute (within 35 km), Same Day, Next Flight Out (30–60 min pickup, customs clearance), TSA IAC & Transport Canada Air Cargo Security Program
 - [Apple Express: Next Day and Ground](https://www.appleexpress.com/transportation/next-day-and-ground/) – Next Day across most of North America, Ground Delivery 1–5 days

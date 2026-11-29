@@ -103,7 +103,7 @@ Europejski portal `track.asendia.com` wymaga kodu pocztowego miejsca dostawy, ab
 - [Asendia: Shopper Support](https://www.asendia.com/shopper-support) – rola Asendii, przesyłki nierejestrowane, reklamacje przez sklep, asystent Ask Asendia i cło
 - [Asendia: FAQ](https://www.asendia.com/contact/faq) – ponad 220 kierunków, partnerzy ostatniej mili, dwie lub trzy próby doręczenia i przerwy między skanami
 - [Asendia: Customs Clearance Solutions](https://www.asendia.com/customs-clearance-solutions-for-global-retail) – modele DDP/DTP oraz DAP/DDU, IOSS i cło 3 EUR od lipca 2026 r.
-- [Asendia España: Servicios de despacho de aduanas](https://www.asendia.es/soluciones-de-despacho-de-aduanas) – bezpieczny portal Asendia dla DDU/DAP i wstrzymanie paczki do 30 dni
+- [Asendia España: Soluciones de despacho de aduanas](https://www.asendia.es/soluciones-de-despacho-de-aduanas) – bezpieczny portal Asendia dla DDU/DAP i wstrzymanie paczki do 30 dni
 - [Asendia: Track](https://track.asendia.com/track) – oficjalny portal śledzenia przesyłek Asendia
 - [Asendia USA: A1 Tracking](https://a1.asendiausa.com/tracking/) – amerykański system śledzenia w języku angielskim
 - [Poczta Polska: Zmiany w opłatach od 1 lipca 2026 r.](https://www.poczta-polska.pl/news/zmiany-w-oplatach-dla-przesylek-spoza-unii-europejskiej-od-1-lipca-2026-r/) – cło 3 EUR za rodzaj produktu do 150 EUR, zwolnienie prezentów do 45 EUR i pobór należności

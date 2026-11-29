@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Track a **FedEx International Connect (FIC)** cross-border parcel — formerly known as **P2P Mailing / P2P TrakPak** — by pasting your 20-character FIC tracking number or `fictracking.fedex.com` link in the box above. FedEx International Connect handles international e-commerce parcels exported from the UK and other hubs and hands them to local postal or courier partners for final delivery. You can look up a shipment directly on [fictracking.fedex.com](https://fictracking.fedex.com/) or let [Peek](/) check FIC automatically and follow the local partner's scans when FIC links to a recognised partner carrier's tracker.
+Track a **FedEx International Connect (FIC)** cross-border parcel by pasting your 20-character FIC tracking number or `fictracking.fedex.com` link in the box above. FedEx International Connect handles international e-commerce parcels exported from the UK and other hubs and hands them to local postal or courier partners for final delivery. You can look up a shipment directly on [fictracking.fedex.com](https://fictracking.fedex.com/) or let [Peek](/) check FIC automatically and follow the local partner's scans when FIC links to a recognised partner carrier's tracker.
 
 ## FedEx International Connect tracking number: format and differences from standard FedEx
 
@@ -30,11 +30,11 @@ FIC's tracking page lists scans newest first in uppercase English, usually paire
 | --- | --- | --- | --- |
 | `218` | `LABEL CREATED` / `EXPECTED FROM <shipper>` | The shipper has created the label or announced the parcel; FedEx does not yet have it. | "Label created" |
 | `218` / `198` | `DEPARTED CLIENT` / `DEPARTED <shipper>` / `ACCEPTED AT FEDEX PROCESSING CENTRE` | FedEx has collected or received the parcel into its processing network. | "Received by carrier" |
-| `102` / `200` / `210` / `211` | `ARRIVED AT FEDEX PROCESS CENTRE` / `OUTBOUND EXPORT CUSTOMS CLEARED` / `PROCESSED INTERNATIONAL FREIGHT DEPOT` | Export sorting and outbound customs clearance before international dispatch. | "In transit" |
+| `102` / `200` / `210` / `211` | `ARRIVED AT FEDEX PROCESS CENTRE` / `OUTBOUND EXPORT CUSTOMS CLEARED` / `RECEIVED INTERNATIONAL FREIGHT DEPOT` / `PROCESSED INTERNATIONAL FREIGHT DEPOT` | Export sorting and outbound customs clearance before international dispatch. | "In transit" |
 | `248` / `249` / `247` | `DEPARTED INTERNATIONAL FREIGHT DEPOT` / `DEPARTED TO DESTINATION COUNTRY` / `ARRIVAL AT DESTINATION HUB` | International line-haul departure and arrival in the destination country. | "In transit" |
 | `204` / `432` | `ARRIVED IN COUNTRY / NON EU PRESENTED TO CUSTOMS` / `RECEIVED INTO CUSTOMS` | Presented to destination customs for inspection or duty assessment. | "At customs" |
 | `433` | `CUSTOMS CLEARED` | Customs has released the shipment for onward local delivery. | "In transit" |
-| `203` / `212` / `201` / `206` | `TRANSFERRED TO PARTNER CARRIER` / `RECEIVED BY PARTNER CARRIER` / `ARRIVED AT DELIVERY DEPOT` | Handed over to the local postal or courier partner for last-mile delivery. | "In transit" |
+| `203` / `212` / `201` / `206` | `TRANSFERRED TO PARTNER CARRIER` / `RECEIVED BY PARTNER CARRIER` / `ARRIVED AT DELIVERY DEPOT` / `ARRIVED AT DELIVERY OFFICE` | Handed over to the local postal or courier partner for last-mile delivery. | "In transit" |
 | `340` | `OUT FOR DELIVERY` | Out on the local partner's delivery route today. | "Out for delivery" |
 | — | `DELIVERED` | Delivery has been completed. | "Delivered" |
 
@@ -55,7 +55,7 @@ More in [parcels held at customs](guide:customs).
 
 - **No record found (`Sorry we have no record of your reference on file at this time`):** FIC has no shipment record under that 20-character number yet. Confirm all 20 characters with the retailer or check again later.
 - **Quiet after `DEPARTED TO DESTINATION COUNTRY` or `TRANSFERRED TO PARTNER CARRIER`:** Cross-border transit and customs queues commonly pause scans for several days. See [tracking that isn't updating](guide:tracking-not-updating).
-- **Online-order delivery rights in England, Scotland and Wales:** Citizens Advice says the seller is responsible for getting your order to you and should chase the courier; if an item left somewhere you did not agree to goes missing, the seller must sort it out.
+- **Online-order delivery rights in England:** Citizens Advice says the seller is responsible for getting your order to you and should chase the courier; if an item left somewhere you did not agree to goes missing, the seller must sort it out.
 - **Online-order delivery rights in Ireland:** The CCPC says that without a specific agreed delivery date, your order must arrive within **30 days** of purchase. If it doesn't, agree a new delivery date with the business; if that passes too (or the business refuses/cannot deliver), you are entitled to a full refund, and the seller remains responsible until you or someone you nominate has physical possession.
 - **Scam payment texts and emails:** Citizens Advice warns that a message asking you to pay to receive or reschedule a parcel via a link is usually a scam; Revenue likewise states it never sends emails or SMS with payment links for customs duty or the Union handling fee. In the UK, GOV.UK advises forwarding suspicious texts to **`7726`** for free and suspicious emails to `report@phishing.gov.uk`. See [delivery scam texts](guide:delivery-scam-texts), [delivered but not received](guide:delivered-not-received) and [lost parcels](guide:lost-parcel).
 
@@ -65,7 +65,7 @@ Paste your 20-character FIC number (such as the invented `FEX4829GB17360514289`)
 
 Peek connects directly to `fictracking.fedex.com`, showing the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), weight in kg, destination country and up to 100 deduplicated scans newest first. When FIC's `"View More Tracking"` button points to a recognised local carrier's own tracker for the listed partner number, Peek automatically follows final delivery with that local carrier while preserving FIC's export leg under "Earlier journey". Use "Open the FedEx International Connect website" to open the FIC tracking page directly, or "Get help from FedEx International Connect" to visit FedEx UK customer support.
 
-When FIC has no record yet, Peek shows "Waiting for FedEx International Connect" and keeps checking; after two days without a record, it shows "Check the tracking number". While you view the parcel or on delivery day with notifications enabled, Peek checks FIC directly up to every 10 minutes — and every 2 minutes from 6 a.m. local time once it is out for delivery — falling back to every 15 minutes when tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking FedEx International Connect.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking FedEx International Connect."
+When FIC has no record yet, Peek shows "Waiting for FedEx International Connect" and keeps checking; after two days without a record, it shows "Check the tracking number". While you view the parcel or on delivery day with notifications enabled, Peek checks FIC directly up to every 10 minutes — and every 2 minutes from 6 a.m. local time once it is out for delivery — falling back to every 15 minutes when tracking services fill in. Otherwise it checks hourly (every 3 hours without an account when unread for an hour with notifications off, or every 6 hours after 7 quiet days in "Label created"). After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking FedEx International Connect.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking FedEx International Connect." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to FedEx International Connect yet. Tracking starts when they do."
 
 Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot pay customs charges, change delivery addresses or file retailer claims.
 
@@ -73,7 +73,7 @@ Notifications support "Every scan", "Important steps" or "Delivery only". Peek m
 
 ### What is a FedEx International Connect (FIC) tracking number?
 
-An FIC tracking number is a 20-character cross-border code made of three shipper letters, four digits, a two-letter origin country code and eleven digits (such as the invented `FEX4829GB17360514289`). It was previously used under the **P2P Mailing / P2P TrakPak** name and is separate from standard 12-, 15- and 20-digit all-numeric [FedEx](carrier:fedex) numbers.
+An FIC tracking number is a 20-character cross-border code made of three shipper letters, four digits, a two-letter origin country code and eleven digits (such as the invented `FEX4829GB17360514289`). It is separate from standard 12-, 15- and 20-digit all-numeric [FedEx](carrier:fedex) numbers.
 
 ### Why won't my order reference work in Peek's FIC tracker?
 
@@ -95,7 +95,7 @@ Treat payment links in unexpected texts or emails with caution. Citizens Advice 
 - [FedEx International Connect: Tracking Portal](https://fictracking.fedex.com/) – search by FIC tracking number, Carrier Local tracking number or Order Reference number
 - [GOV.UK: Tax and customs for goods sent from abroad](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – courier VAT/duty bill, ~3-week hold, return to sender
 - [GOV.UK: Report internet scams and phishing](https://www.gov.uk/report-suspicious-emails-websites-phishing) – forward suspicious texts to `7726` and emails to `report@phishing.gov.uk`
-- [Citizens Advice: If something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – seller responsibility, unagreed safe-place deliveries, scam payment link warning (England, Scotland and Wales)
+- [Citizens Advice: If something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – seller responsibility, unagreed safe-place deliveries, scam payment link warning (England)
 - [CCPC: Your consumer rights if your order is not delivered](https://www.ccpc.ie/consumer-advice/consumer-rights/buying-goods/non-delivery-of-goods) – 30-day delivery rule, new date, full refund, seller responsibility until physical possession (Ireland)
 - [Revenue: Buying goods from outside the EU](https://www.revenue.ie/en/customs/individuals/buying-online-personal/outside-eu.aspx) – €3 customs duty per distinct product type up to €150 from 1 July 2026, checkout vs courier collection
 - [Revenue: Union Handling Fee, what does this mean for consumers?](https://www.revenue.ie/en/customs/individuals/union-handling-fee/what-does-this-mean.aspx) – €2 Union handling fee from 1 November 2026, non-refundable, scam email/SMS warning

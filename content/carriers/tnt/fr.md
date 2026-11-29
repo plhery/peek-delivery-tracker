@@ -137,7 +137,8 @@ Pour un envoi national, le titulaire du compte TNT, en général l'expéditeur. 
 - [TNT France : Nous contacter](https://www.tnt.fr/public/contact/index.do) – FedEx Express FR, formulaire
 - [TNT France : Trouver le bon interlocuteur (janvier 2021)](https://www.tnt.fr/Telechargements/FEDEXTrouverleboninterlocuteur.pdf) – retard, douane, litige, droits et taxes
 - [TNT France : Agences TNT & commerçants partenaires](https://www.tnt.fr/public/geolocalisation/index.do) – agences et commerçants
-- [Douane : Droit de douane forfaitaire de 3 euros (10/07/2026)](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € par ligne d'article, 150 €, envois entre particuliers
+- [Douane : Mesures e-commerce européennes (24/11/2026)](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € par article, 150 €
+- [Douane : Petits colis : ce qui change pour vos achats en ligne](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) – envois entre particuliers, franchise de 45 €
 - [Douane : IMPORT-EXPORT, quels changements ? (7 septembre 2026)](https://www.douane.gouv.fr/actualites/import-export-quels-changements-sont-attendre-dans-les-prochaines-semaines) – 1er juillet 2026, frais de traitement européens au 1er novembre 2026
 - [Douane : Nos conseils avant d'acheter sur internet](https://www.douane.gouv.fr/fiche/nos-conseils-avant-dacheter-sur-internet) – TVA dès le premier euro, payer puis contester
 - [Douane : Mon colis est bloqué](https://www.douane.gouv.fr/fiche/mon-colis-est-bloque) – « bloqué en douane », faux SMS

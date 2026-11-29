@@ -65,7 +65,7 @@ updated: 2026-11-23
 
 ## 用 Peek 跟踪驹隙物流包裹
 
-粘贴绝大多数 `JXC` + 2 位字母 + 10 位数字 + `YQ` 单号（如虚构单号 `JXCAB4829105736YQ`）时，[Peek](/) 会按单号格式立即认出驹隙物流。只有当 `JXC` 后紧跟 `YI`、`ZO`、`US` 或 `ZI` 时，因为 [驼飞侠（DHLink）](carrier:dhlink) 也会使用相同号段，Peek 只询问 DHLink、不询问驹隙，若你确认是驹隙发货，只需在添加页点击「更换」或在详情页点击「更换快递公司」手动选定 Juxi Express。查询无需账号、邮编或手机号。
+粘贴 `JXC` + 2 位字母 + 10 位数字 + `YQ` 单号（如虚构单号 `JXCAB4829105736YQ`）时，[Peek](/) 会按单号格式立即认出驹隙物流。由于 [驼飞侠（DHLink）](carrier:dhlink) 也会使用 `JXC` 后紧跟 `YI`、`ZO`、`US` 或 `ZI` 的号段，添加后 Peek 还会向 DHLink 核查每个 `JXC` 单号：DHLink 有记录就改由 DHLink 跟踪，否则按驹隙物流跟踪。查询无需账号、邮编或手机号。
 
 由于驹隙物流网站首页的查件按钮已失效且没有自有查件后台，Peek 会通过第三方物流追踪服务获取并展示规范化阶段（「已生成面单」「已揽收」「运输中」「清关中」「派送中」「派送未成功」「待取件」「已签收」「已退回寄件人」等）及完整历史（可能略滞后于当地尾程快递）。一旦第三方服务同步出目的国尾程快递商及尾程单号，只要 Peek 支持直连该尾程商，Peek 就会同步向尾程商查询并在其出现更新扫描后自动接力切换、保留原有历史。
 
@@ -81,7 +81,7 @@ updated: 2026-11-23
 
 ### 驹隙物流没有网站查件页，该在哪里查包裹？
 
-直接粘贴到上方 Peek 查询框即可（遇到 `JXCYI/JXCZO/JXCUS/JXCZI` 开头时 Peek 只问 DHLink，可点「更换」手动选驹隙）；驹隙的英德小包页面也指向 17TRACK（代码 `SHJX`）。移交当地快递后可直接用尾程单号在当地快递网站查询。
+直接粘贴到上方 Peek 查询框即可（添加后 Peek 还会向 DHLink 核查 `JXC` 单号，DHLink 有记录就改由 DHLink 跟踪）；驹隙的英德小包页面也指向 17TRACK（代码 `SHJX`）。移交当地快递后可直接用尾程单号在当地快递网站查询。
 
 ### 驹隙物流包裹在收件国由谁派送？
 
@@ -108,5 +108,5 @@ updated: 2026-11-23
 - [GOV.UK：海外来件税费与关税（英文）](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – 英国邮局/快递税单与 3 周代保管期
 - [European Commission：欧盟海关改革（英文）](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 3 欧元关税、自 2026 年 11 月 1 日起 2 欧元欧盟统一处理费
 - [European Commission：3 欧元关税与欧盟统一处理费指南（英文，PDF）](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 欧元处理费与 3 欧元关税同样按每类商品计、不论价值
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – JXC…YQ 单号规则、SHJX 代码、与 DHLink 共享前缀优先级、无官方查件后台时的第三方追踪及尾程接力逻辑
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – JXC…YQ 单号规则、SHJX 代码、所有 JXC 单号识别为驹隙并向 DHLink 核查、无官方查件后台时的第三方追踪及尾程接力逻辑
 :::

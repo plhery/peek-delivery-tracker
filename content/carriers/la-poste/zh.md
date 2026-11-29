@@ -96,7 +96,7 @@ La Poste 集团公布数据显示，2025 年有 41% 的 Colissimo 包裹在寄�
 - [Le Médiateur du Groupe La Poste: Foire aux questions](https://mediateur.groupelaposte.com/pages/foire-aux-questions) – 免费调解、需先走两级投诉、满两个月及一年时限
 - [Service-Public.fr: Service consommateur de La Poste](https://lannuaire.service-public.gouv.fr/centres-contact/R11647) – 3631 服务时间与资费、国际客服电话与邮寄地址
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 天送达规则、额外宽限期、退款、商家承担破损责任及由卖家或承运商代收 3 欧元关税
-- [Douane: Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 自 2026 年 7 月 1 日起货值 150 欧元及以下按商品类别征收 3 欧元固定关税
+- [Douane: Petits colis : ce qui change pour vos achats en ligne](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) – 自 2026 年 7 月 1 日起货值 150 欧元及以下按商品类别征收 3 欧元固定关税
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 11 月 1 日起按商品类别征收 2 欧元欧盟处理费
 - [Douane: Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – 承运商（点名 La Poste）在派送时收取税费及其自有清关手续费说明
 - [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – La Poste 绝不通过短信或邮件索要取件费用、phishing@laposte.fr 与 33700 举报渠道

@@ -91,7 +91,7 @@ Juxi ne donne aucun contact, formulaire ou bureau pour les destinataires en Belg
 
 ## Suivre un colis Juxi Express avec Peek
 
-[Peek](/) reconnaît tout de suite un numéro Juxi Express de forme JXC, sauf quand les deux lettres après JXC sont YI, ZO, US ou ZI : le suivi de DHLink, la plateforme logistique de DHgate, connaît aussi certains de ces numéros-là. Quand tu en ajoutes un, Peek affiche « Vérification des services de suivi… » et interroge DHLink ; si DHLink le connaît, Peek affiche « DHLink a ce colis. » et le suit là-bas. Si personne ne le connaît encore, le colis affiche « Probablement DHLink » pendant que Peek continue de vérifier. Pour le suivre comme colis Juxi Express, touche « Changer » et choisis Juxi Express sous « Correspond à ce numéro ». Il n'y a pas de lien de suivi Juxi à coller, et il ne faut ni compte, ni code postal, ni numéro de téléphone. Si ton numéro n'a pas cette forme, colle-le quand même : Peek suit plus de 4 500 transporteurs.
+[Peek](/) reconnaît tout de suite un numéro Juxi Express de forme JXC. Comme le suivi de DHLink, la plateforme logistique de DHgate, connaît aussi certains numéros avec YI, ZO, US ou ZI après JXC, Peek interroge aussi DHLink pour chaque numéro JXC une fois ajouté : si DHLink le connaît, Peek le suit là-bas ; sinon, il le suit comme colis Juxi Express. Il n'y a pas de lien de suivi Juxi à coller, et il ne faut ni compte, ni code postal, ni numéro de téléphone. Si ton numéro n'a pas cette forme, colle-le quand même : Peek suit plus de 4 500 transporteurs.
 
 Juxi n'a plus de page de suivi que Peek pourrait lire : le bouton « 在线追踪 » (suivi en ligne) de son site n'ouvre plus rien. Peek suit donc les colis Juxi via des services de suivi et affiche le statut et l'historique qu'ils ont, dans leur formulation ; les libellés exacts qu'il connaît, comme `Delivered`, s'affichent avec ses propres mots en français. Cet historique peut être en retard sur celui du transporteur local, et pour certains colis il n'y a encore rien.
 
@@ -107,7 +107,7 @@ C'est un transitaire basé à Shanghai (démarré en 2016, officiellement créé
 
 ### Où suivre un colis Juxi Express (numéro JXC…YQ) ?
 
-Directement dans le champ ci-dessus (ou sur 17TRACK sous SHJX), car le bouton « 在线追踪 » du site de Juxi n'ouvre plus aucun suivi. Pour les numéros commençant par `JXCYI`, `JXCZO`, `JXCUS` ou `JXCZI`, Peek n'interroge que DHLink, dont le suivi en connaît certains : pour suivre un tel colis comme un colis Juxi, touche « Changer » et choisis Juxi Express. Une fois le relais pris, suis aussi le numéro du transporteur local.
+Directement dans le champ ci-dessus (ou sur 17TRACK sous SHJX), car le bouton « 在线追踪 » du site de Juxi n'ouvre plus aucun suivi. Une fois un numéro JXC ajouté, Peek interroge aussi DHLink, dont le suivi connaît certains numéros commençant par `JXCYI`, `JXCZO`, `JXCUS` ou `JXCZI`, et suit le colis chez DHLink si DHLink le connaît. Une fois le relais pris, suis aussi le numéro du transporteur local.
 
 ### Qui livre un colis Juxi Express en France et en Belgique ?
 
@@ -138,5 +138,5 @@ Juxi ne donne aucun contact pour les destinataires en France ou en Belgique et n
 - [Douane : Nos conseils avant d'acheter sur internet](https://www.douane.gouv.fr/fiche/nos-conseils-avant-dacheter-sur-internet) – TVA dès le premier euro, taux normal de 20 %, IOSS, frais de dossier du transporteur
 - [Douane : IMPORT-EXPORT : quels changements sont à attendre dans les prochaines semaines ?](https://www.douane.gouv.fr/actualites/import-export-quels-changements-sont-attendre-dans-les-prochaines-semaines) – taxe « petits colis » remplacée par le droit forfaitaire de 3 € le 1er juillet 2026
 - [Commission européenne : EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – frais de traitement de 2 € par article depuis le 1er novembre 2026
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – forme JXC, SHJX, le nom de Juxi chez 17TRACK, seul DHLink interrogé pour les numéros JXCYI, JXCZO, JXCUS et JXCZI, plus de suivi Juxi, suivi via des services de suivi, ce que Peek affiche
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – forme JXC, SHJX, le nom de Juxi chez 17TRACK, chaque numéro JXC reconnu comme Juxi Express et DHLink interrogé aussi, plus de suivi Juxi, suivi via des services de suivi, ce que Peek affiche
 :::

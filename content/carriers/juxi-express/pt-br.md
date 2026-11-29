@@ -76,7 +76,7 @@ A Juxi não divulga contato, formulário nem escritório para destinatários for
 
 ## Como rastrear encomendas da Juxi Express no Peek
 
-O [Peek](/) identifica a Juxi Express na hora em códigos no formato `JXC`. Só quando as duas letras após `JXC` forem `YI`, `ZO`, `US` ou `ZI` o formato não basta, pois o rastreador da [DHLink](carrier:dhlink) também reconhece parte desses números. Ao adicionar um código assim, o Peek mostra "Consultando serviços de rastreamento…" e consulta a DHLink; quando a DHLink reconhece o código, exibe "DHLink está com esta encomenda." e acompanha lá. Se ninguém ainda listar o pacote, mostra "Provavelmente DHLink" enquanto segue verificando. Para acompanhar como Juxi Express, toque em "Trocar" e selecione Juxi Express em "Compatível com este código". Não há link próprio da Juxi para colar, e não precisa de conta, CEP nem telefone.
+O [Peek](/) identifica a Juxi Express na hora em códigos no formato `JXC`. Como o rastreador da [DHLink](carrier:dhlink) também reconhece parte dos números com `YI`, `ZO`, `US` ou `ZI` após `JXC`, o Peek consulta também a DHLink para cada código `JXC` depois de adicionado: quando a DHLink reconhece o código, acompanha lá; caso contrário, acompanha como Juxi Express. Não há link próprio da Juxi para colar, e não precisa de conta, CEP nem telefone.
 
 A Juxi não tem mais página própria de rastreamento que o Peek possa ler: o botão de rastreamento na página inicial não abre nenhum sistema. Por isso, o Peek acompanha pacotes da Juxi por serviços de rastreamento, exibindo o status e o histórico que eles guardam, nas palavras deles. Esse histórico pode ficar atrás do rastreamento da transportadora local e, para alguns pacotes, ainda não há nada.
 
@@ -92,7 +92,7 @@ Enquanto o Peek acompanha por serviços de rastreamento, verifica de hora em hor
 
 ### Onde posso rastrear um pacote da Juxi Express?
 
-Na caixa acima, pois a Juxi não tem mais rastreador próprio. O Peek reconhece códigos `JXC` como da Juxi, exceto os que trazem `YI`, `ZO`, `US` ou `ZI` logo após `JXC`: para estes, consulta apenas a DHLink, já que ela reconhece parte deles; para acompanhar como Juxi, toque em "Trocar" ao adicionar e selecione Juxi Express. Em sua linha de pequenos pacotes para Reino Unido e Alemanha, a Juxi aponta o 17TRACK, onde aparece como SHJX. Quando a transportadora local receber o pacote, você também pode rastrear lá com o código dela.
+Na caixa acima, pois a Juxi não tem mais rastreador próprio. O Peek reconhece códigos `JXC` como da Juxi e, depois de adicionados, consulta também a DHLink, que reconhece parte dos que trazem `YI`, `ZO`, `US` ou `ZI` logo após `JXC`; quando a DHLink reconhece o código, acompanha lá. Em sua linha de pequenos pacotes para Reino Unido e Alemanha, a Juxi aponta o 17TRACK, onde aparece como SHJX. Quando a transportadora local receber o pacote, você também pode rastrear lá com o código dela.
 
 ### Quem entrega pacotes da Juxi Express?
 
@@ -119,5 +119,5 @@ Depende da linha escolhida pelo vendedor. A Juxi indica 5 a 8 dias na linha do R
 - [GOV.UK: Tax and customs for goods sent from abroad: Tax and duty](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – cobrança da Royal Mail ou transportadora, guarda de cerca de 3 semanas e devolução
 - [Comissão Europeia: Reforma aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – imposto aduaneiro temporário de € 3 por tipo de produto até € 150 desde 1º de julho de 2026 e taxa de manuseio da UE de € 2 desde 1º de novembro de 2026
 - [Comissão Europeia: Orientação sobre o imposto de € 3 e a taxa de manuseio da União (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – taxa de € 2 por tipo de produto assim como os € 3, qualquer que seja o valor, cobrada pela alfândega do declarante, que pode repassar ao comprador na venda
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato dos códigos JXC, SHJX como o 17TRACK identifica a Juxi, apenas a DHLink consultada para códigos JXCYI, JXCZO, JXCUS e JXCZI, rastreador da DHLink respondendo a alguns códigos JXC de uma linha para os EUA, nenhum rastreador da Juxi restante, como o Peek acompanha pacotes da Juxi por serviços de rastreamento
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato dos códigos JXC, SHJX como o 17TRACK identifica a Juxi, todo código JXC reconhecido como Juxi Express e a DHLink consultada também, rastreador da DHLink respondendo a alguns códigos JXC de uma linha para os EUA, nenhum rastreador da Juxi restante, como o Peek acompanha pacotes da Juxi por serviços de rastreamento
 :::

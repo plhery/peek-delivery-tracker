@@ -3,18 +3,19 @@ title: M-ONE Sendungsverfolgung (Milšped ONE): Status & Hilfe
 description: M-ONE-Paket (Milšped ONE) in Serbien verfolgen: Sendungsnummer, serbische Status erklärt, verpasste Zustellungen, Paketautomaten und Kontakt.
 slug: m-one-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 M-ONE, auch Milšped ONE geschrieben, ist ein 2020 gegründeter serbischer Paketdienst der Milšped Group. Er stellt Pakete für Unternehmen und Onlineshops an jede Adresse in Serbien zu – über ein landesweites Verteilnetz, Paketautomaten und Paketshops. Verfolge ein Paket im Bereich „TRACK“ auf [m-one.rs](https://m-one.rs/en) oder füge die Nummer oben in das Feld ein. Die Nummer kommt vom Shop oder Absender.
 
 ## M-ONE-Sendungsnummer
 
-M-ONE nennt sie Barcode-Nummer. Im Eingabefeld des Trackers steht „Order number“: Gib dort die Barcode-Nummer des Pakets ein. Peeks M-ONE-Abfrage akzeptiert zwei Formate (erfundene Nummern):
+M-ONE nennt sie Barcode-Nummer. Im Eingabefeld des Trackers steht „Order number“: Gib dort die Barcode-Nummer des Pakets ein. Peeks M-ONE-Abfrage akzeptiert diese Formate (erfundene Nummern):
 
 | Nummer | Was sie ist |
 | --- | --- |
 | `AA482917367RS` | Zwei Buchstaben, neun Ziffern und `RS`: das [internationale Postformat](guide:tracking-number-formats) mit serbischem Ländercode. Die neunte Ziffer ist eine Prüfziffer. |
+| `RS4829173640581` | `RS` und 13 Ziffern, M-ONEs eigenes Nummernformat. |
 | `RS482917364058` | `RS` und 12 Ziffern, ein weiteres Format, das M-ONEs eigener Tracker zeigt. |
 
 Pošta Srbije nutzt dasselbe Postformat, daher stammt eine Nummer mit Endung `RS` nicht immer von M-ONE: Prüfe den Namen des Paketdienstes in deiner Versandmail. Gar keine Nummer? Siehe [Sendungsnummer finden](guide:find-tracking-number).
@@ -84,7 +85,7 @@ In der Fußzeile von m-one.rs finden sich M-ONEs Allgemeine Geschäftsbedingunge
 
 [Peek](/) erkennt das Postformat – zwei Buchstaben, neun Ziffern und `RS` mit gültiger Prüfziffer –, doch das Format allein nennt M-ONE noch nicht. Peek fragt bei Pošta Srbije, M-ONE und [Chronopost](carrier:chronopost) an: Du siehst „Tracking-Dienste werden geprüft…“, dann „M-ONE hat dieses Paket.“, sobald M-ONE die Nummer kennt. Noch nicht gefunden? Dann erscheint „Bei … noch nicht gefunden. Peek prüft nach dem Hinzufügen weiter.“ Bei falscher Prüfziffer wird kein Dienst gefragt: Vergleiche die Nummer mit deiner Versandnachricht.
 
-Eine Nummer mit Anfang `C`, `E`, `L` oder `R`, Endung `RS` und gültiger Prüfziffer ordnet Peek anhand der Form [Pošta Srbije](carrier:posta-srbije) zu. Stammt dein Paket von M-ONE, wähle über „Ändern“ „M-ONE“. Bei `RS` und 12 Ziffern erkennt Peek keinen Dienst automatisch – wähle auch dort „M-ONE“ über „Ändern“. Ein Link zu M-ONEs Tracker mit einer Nummer beider Formate hinter `?` (`m-one.rs/en?…`) lässt sich ebenfalls einfügen und erkennt M-ONE sofort.
+Eine Nummer mit Anfang `C`, `E`, `L` oder `R`, Endung `RS` und gültiger Prüfziffer ordnet Peek anhand der Form [Pošta Srbije](carrier:posta-srbije) zu. Stammt dein Paket von M-ONE, wähle über „Ändern“ „M-ONE“. Bei `RS` und 13 Ziffern erkennt Peek M-ONE sofort unter „Erkannter Paketdienst“. Bei `RS` und 12 Ziffern erkennt Peek keinen Dienst automatisch – wähle dort „M-ONE“ über „Ändern“. Ein Link zu M-ONEs Tracker mit einer Nummer dieser Formate hinter `?` (`m-one.rs/en?…`) lässt sich ebenfalls einfügen und erkennt M-ONE sofort.
 
 Peek liest M-ONEs eigenen Tracker aus. Du erhältst Status und Verlauf im serbischen Wortlaut von M-ONE, das Depot, wenn ein Scan eines nennt, und das Paketgewicht. Da M-ONE Zeiten ohne Zeitzone ausgibt, liest Peek sie in serbischer Zeit und zeigt sie in der Zeitzone deines Geräts. M-ONEs Tracker nennt weder ein voraussichtliches Lieferdatum noch einen Abholpunkt, Viber-/SMS-Abholcode oder Namen eines Unterzeichners, daher zeigt Peek nichts davon an, und auch den Namen des Absenders lässt es weg. Den Namen des Empfängers, wenn M-ONE ihn nennt, zeigt Peek nur dir unter „Empfänger“, nie über einen geteilten Link. Ein unter M-ONE gespeichertes Paket zeigt „Warten auf M-ONE“, bis M-ONE die Nummer kennt, und Peek prüft weiter.
 

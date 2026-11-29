@@ -3,18 +3,19 @@ title: Seguimento M-ONE (Milšped ONE): estados, entrega e ajuda
 description: Acompanha uma encomenda M-ONE (Milšped ONE) na Sérvia: formato do número, significado dos estados sérvios, entregas falhadas, cacifos e contactos.
 slug: seguimento-m-one
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 A M-ONE, também escrita Milšped ONE, é uma transportadora sérvia fundada em 2020 e integrada no Milšped Group. Entrega encomendas de empresas e lojas online em qualquer morada da Sérvia através da sua rede nacional de distribuição, cacifos automáticos e lojas parceiras. Acompanha uma encomenda na secção «TRACK» de [m-one.rs](https://m-one.rs/en) ou cola o número na caixa acima. O número vem da loja ou do remetente.
 
 ## Número de seguimento M-ONE
 
-A M-ONE chama-lhe número de código de barras («barcode number»). A caixa do site indica «Order number»: introduz aí o número de código de barras da encomenda. A consulta da M-ONE no Peek aceita dois formatos (números inventados):
+A M-ONE chama-lhe número de código de barras («barcode number»). A caixa do site indica «Order number»: introduz aí o número de código de barras da encomenda. A consulta da M-ONE no Peek aceita estes formatos (números inventados):
 
 | Número | O que é |
 | --- | --- |
 | `AA482917367RS` | Duas letras, nove dígitos e `RS`, o [formato postal internacional](guide:tracking-number-formats) com o código da Sérvia. O nono dígito é um dígito de controlo. |
+| `RS4829173640581` | `RS` e 13 dígitos, o formato próprio da M-ONE. |
 | `RS482917364058` | `RS` e 12 dígitos, outro formato apresentado pelo seguimento próprio da M-ONE. |
 
 A Pošta Srbije usa o mesmo formato postal, pelo que um número terminado em `RS` nem sempre é da M-ONE: verifica o nome na mensagem de envio. Sem número? Vê [como encontrar um número de seguimento](guide:find-tracking-number).
@@ -84,7 +85,7 @@ Os documentos no rodapé de m-one.rs incluem os termos gerais da M-ONE e um form
 
 O [Peek](/) reconhece o formato postal — duas letras, nove dígitos e `RS` com dígito de controlo válido —, mas a forma sozinha não identifica a M-ONE. O Peek pergunta à Pošta Srbije, à M-ONE e à [Chronopost](carrier:chronopost): vês «A verificar serviços de seguimento…» e depois «M-ONE tem esta encomenda.» quando a M-ONE a conhece. Se ainda não constar, aparece «Ainda não encontrada em …. O Peek continua a verificar depois de adicionares.» Com dígito de controlo errado nenhuma transportadora é consultada: compara o número com a tua mensagem de envio.
 
-Um número começado por `C`, `E`, `L` ou `R`, terminado em `RS` e com dígito de controlo válido é atribuído pela forma à [Pošta Srbije](carrier:posta-srbije). Se o teu veio da M-ONE, escolhe «M-ONE» em «Alterar». O Peek não atribui transportadora a `RS` e 12 dígitos, portanto escolhe também «M-ONE» em «Alterar». Também podes colar uma ligação para o seguimento da M-ONE com um número de qualquer um dos formatos após `?` (`m-one.rs/en?…`), que identifica logo a M-ONE.
+Um número começado por `C`, `E`, `L` ou `R`, terminado em `RS` e com dígito de controlo válido é atribuído pela forma à [Pošta Srbije](carrier:posta-srbije). Se o teu veio da M-ONE, escolhe «M-ONE» em «Alterar». Para `RS` e 13 dígitos, o Peek identifica logo a M-ONE em «Transportadora detetada». O Peek não atribui transportadora a `RS` e 12 dígitos, portanto escolhe aí «M-ONE» em «Alterar». Também podes colar uma ligação para o seguimento da M-ONE com um número de qualquer um destes formatos após `?` (`m-one.rs/en?…`), que identifica logo a M-ONE.
 
 O Peek lê o seguimento próprio da M-ONE. Recebes o estado e o histórico nas palavras sérvias da M-ONE, o depósito quando um registo o indica e o peso da encomenda. Como a M-ONE indica horas sem fuso horário, o Peek lê-as na hora da Sérvia e mostra-as no fuso do teu dispositivo. O site da M-ONE não indica data prevista de entrega, ponto de levantamento, código de cacifo Viber/SMS nem quem assinou, pelo que o Peek não mostra nenhum deles e omite o nome do remetente. O nome do destinatário, quando a M-ONE o indica, só tu o vês, em «Destinatário», nunca numa ligação partilhada. Uma encomenda associada à M-ONE mostra «À espera de M-ONE» até a M-ONE conhecer o número, e o Peek continua a verificar.
 

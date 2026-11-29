@@ -3,18 +3,19 @@ title: Śledzenie M-ONE (Milšped ONE): statusy, dostawa i pomoc
 description: Śledź przesyłkę M-ONE (Milšped ONE) w Serbii: numer śledzenia, znaczenie serbskich statusów, nieudane doręczenia, automaty paczkowe i kontakt.
 slug: sledzenie-m-one
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 M-ONE, zapisywana również jako Milšped ONE, to serbska firma kurierska założona w 2020 roku i należąca do Milšped Group. Doręcza paczki firm i sklepów internetowych pod każdy adres w Serbii poprzez własną ogólnokrajową sieć dystrybucji, automaty paczkowe i punkty odbioru. Przesyłkę sprawdzisz w sekcji „TRACK” na [m-one.rs](https://m-one.rs/en) albo po wklejeniu numeru w pole powyżej. Numer przekazuje sklep lub nadawca.
 
 ## Numer śledzenia M-ONE
 
-M-ONE nazywa go numerem kodu kreskowego („barcode number”). Pole wyszukiwania ma etykietę „Order number” — wpisz tam numer kodu kreskowego paczki. Wyszukiwanie M-ONE w Peek obsługuje dwa formaty (numery wymyślone):
+M-ONE nazywa go numerem kodu kreskowego („barcode number”). Pole wyszukiwania ma etykietę „Order number” — wpisz tam numer kodu kreskowego paczki. Wyszukiwanie M-ONE w Peek obsługuje te formaty (numery wymyślone):
 
 | Numer | Co to jest |
 | --- | --- |
 | `AA482917367RS` | Dwie litery, dziewięć cyfr i `RS`: [międzynarodowy format pocztowy](guide:tracking-number-formats) z kodem Serbii. Dziewiąta cyfra to cyfra kontrolna. |
+| `RS4829173640581` | `RS` i 13 cyfr — własny format numerów M-ONE. |
 | `RS482917364058` | `RS` i 12 cyfr — drugi format wyświetlany we własnym systemie M-ONE. |
 
 Pošta Srbije używa tego samego formatu pocztowego, więc numer zakończony na `RS` nie zawsze należy do M-ONE: sprawdź nazwę przewoźnika w wiadomości o wysyłce. Brak numeru? Zobacz [jak znaleźć numer śledzenia](guide:find-tracking-number).
@@ -84,7 +85,7 @@ Dokumenty w stopce m-one.rs obejmują ogólne warunki M-ONE oraz formularz wnios
 
 [Peek](/) rozpoznaje format pocztowy — dwie litery, dziewięć cyfr i `RS` z poprawną cyfrą kontrolną — ale sam kształt nie wskazuje jeszcze M-ONE. Peek pyta Pošta Srbije, M-ONE i [Chronopost](carrier:chronopost): pojawia się „Sprawdzanie usług śledzenia…”, a potem „M-ONE ma tę przesyłkę.”, gdy M-ONE zna numer. Jeśli jeszcze go nie ma, widać „Jeszcze nie znaleziono u: …. Peek będzie sprawdzać dalej po dodaniu.” Przy błędnej cyfrze kontrolnej żaden przewoźnik nie jest odpytywany — porównaj numer z wiadomością o wysyłce.
 
-Numer zaczynający się od `C`, `E`, `L` lub `R`, zakończony na `RS` z poprawną cyfrą kontrolną jest przypisywany po kształcie do [Pošta Srbije](carrier:posta-srbije). Jeśli twoja paczka jedzie z M-ONE, wybierz „M-ONE” przyciskiem „Zmień”. Dla `RS` i 12 cyfr Peek nie przypisuje żadnego przewoźnika, więc tam również wybierz „M-ONE” przez „Zmień”. Można też wkleić link do systemu M-ONE z numerem dowolnego z obu formatów po `?` (`m-one.rs/en?…`), który od razu wskazuje M-ONE.
+Numer zaczynający się od `C`, `E`, `L` lub `R`, zakończony na `RS` z poprawną cyfrą kontrolną jest przypisywany po kształcie do [Pošta Srbije](carrier:posta-srbije). Jeśli twoja paczka jedzie z M-ONE, wybierz „M-ONE” przyciskiem „Zmień”. Dla `RS` i 13 cyfr Peek od razu rozpoznaje M-ONE jako „Wykryty przewoźnik”. Dla `RS` i 12 cyfr Peek nie przypisuje żadnego przewoźnika, więc tam wybierz „M-ONE” przez „Zmień”. Można też wkleić link do systemu M-ONE z numerem dowolnego z tych formatów po `?` (`m-one.rs/en?…`), który od razu wskazuje M-ONE.
 
 Peek odczytuje własny system M-ONE. Dostajesz status i historię w serbskim brzmieniu M-ONE, oddział, jeśli skan go podaje, oraz wagę paczki. Ponieważ M-ONE podaje godziny bez strefy czasowej, Peek odczytuje je w czasie serbskim i wyświetla w strefie twojego urządzenia. System M-ONE nie podaje przewidywanej daty dostawy, punktu odbioru, kodu do automatu z Vibera/SMS-a ani podpisu odbiorcy, więc Peek nie pokazuje żadnej z tych informacji i pomija imię i nazwisko nadawcy. Imię i nazwisko odbiorcy, gdy M-ONE je podaje, widzisz tylko ty, pod „Odbiorca”, nigdy w udostępnionym linku. Paczka przypisana do M-ONE pokazuje „Oczekiwanie na przewoźnika M-ONE”, dopóki M-ONE nie zna numeru, a Peek sprawdza dalej.
 

@@ -3,18 +3,19 @@ title: Rastreamento M-ONE (Milšped ONE): status, entrega e ajuda
 description: Rastreie encomendas da M-ONE (Milšped ONE) na Sérvia: formato do código, significado dos status em sérvio, entrega não realizada, lockers, indenizações e contatos.
 slug: m-one-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 A M-ONE, também chamada de Milšped ONE, é uma transportadora sérvia fundada em 2020 e integrante do Milšped Group. Ela entrega encomendas de empresas e lojas virtuais em qualquer endereço da Sérvia por meio de sua própria rede nacional de distribuição, armários de encomendas (lockers) e pontos de retirada. Rastreie uma encomenda na seção "TRACK" em [m-one.rs](https://m-one.rs/en) ou cole o código na caixa acima. O número é fornecido pela loja ou pelo remetente.
 
 ## Código de rastreamento da M-ONE
 
-A M-ONE chama o código de número do código de barras. O campo do rastreador exibe "Order number": digite ali o código de barras da encomenda. A consulta da M-ONE no Peek aceita dois formatos (números inventados):
+A M-ONE chama o código de número do código de barras. O campo do rastreador exibe "Order number": digite ali o código de barras da encomenda. A consulta da M-ONE no Peek aceita estes formatos (números inventados):
 
 | Código | O que é |
 | --- | --- |
 | `AA482917367RS` | Duas letras, nove dígitos e `RS`, o [formato postal internacional](guide:tracking-number-formats) com o código da Sérvia. O último dígito é verificador. |
+| `RS4829173640581` | `RS` seguido de 13 dígitos, o padrão próprio da M-ONE. |
 | `RS482917364058` | `RS` seguido de 12 dígitos, outro padrão exibido pelo próprio rastreador da M-ONE. |
 
 O Pošta Srbije utiliza o mesmo formato postal, portanto um número terminado em `RS` nem sempre pertence à M-ONE: verifique o nome na sua mensagem de envio. Não encontrou código algum? Veja [como encontrar um código de rastreamento](guide:find-tracking-number).
@@ -84,7 +85,7 @@ No rodapé de m-one.rs constam os termos gerais da M-ONE e o formulário de pedi
 
 O [Peek](/) reconhece o formato postal de duas letras, nove dígitos e `RS` com dígito verificador válido, mas o formato sozinho não identifica a M-ONE. O Peek consulta Pošta Srbije, M-ONE e [Chronopost](carrier:chronopost): aparece "Consultando serviços de rastreamento…" e depois "M-ONE está com esta encomenda." quando a M-ONE reconhece o código. Se ainda não constar, exibe "Ainda não encontrada em …. O Peek continua verificando depois que você adicionar." Com dígito verificador incorreto, nenhuma transportadora é consultada: confira o código na mensagem de envio.
 
-Códigos iniciados por `C`, `E`, `L` ou `R`, terminados em `RS` e com dígito verificador válido são identificados como [Pošta Srbije](carrier:posta-srbije) pelo formato. Se o seu veio pela M-ONE, selecione "M-ONE" em "Trocar". O Peek não identifica transportadora pelo formato `RS` com 12 dígitos, então escolha "M-ONE" em "Trocar" nesse caso também. Links do rastreador da M-ONE com qualquer um dos formatos após `?` (`m-one.rs/en?…`) também podem ser colados e já identificam a M-ONE.
+Códigos iniciados por `C`, `E`, `L` ou `R`, terminados em `RS` e com dígito verificador válido são identificados como [Pošta Srbije](carrier:posta-srbije) pelo formato. Se o seu veio pela M-ONE, selecione "M-ONE" em "Trocar". Para `RS` com 13 dígitos, o Peek identifica a M-ONE imediatamente em "Transportadora detectada". O Peek não identifica transportadora pelo formato `RS` com 12 dígitos, então escolha "M-ONE" em "Trocar" nesse caso. Links do rastreador da M-ONE com qualquer um destes formatos após `?` (`m-one.rs/en?…`) também podem ser colados e já identificam a M-ONE.
 
 O Peek consulta o rastreador próprio da M-ONE, exibindo o status e o histórico no texto em sérvio da transportadora, o depósito quando indicado e o peso do pacote. A M-ONE envia horários sem fuso horário: o Peek interpreta no fuso da Sérvia e exibe no relógio do seu aparelho. Como o rastreador da M-ONE não informa dia previsto de entrega nem ponto de retirada, o Peek não exibe nenhum dos dois. O nome do remetente é omitido; o nome do destinatário, quando fornecido pela M-ONE, aparece em "Destinatário" na sua página da encomenda, nunca em links compartilhados. Um volume cadastrado na M-ONE mostra "Aguardando M-ONE" até a transportadora reconhecer o código, e o Peek segue consultando.
 

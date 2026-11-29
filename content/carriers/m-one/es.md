@@ -3,18 +3,19 @@ title: Seguimiento M-ONE (Milšped ONE): estados, entrega y ayuda
 description: Sigue un paquete de M-ONE (Milšped ONE) en Serbia: formato del número, significado de los estados serbios, entregas fallidas, taquillas y contacto.
 slug: seguimiento-m-one
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 M-ONE, también escrita Milšped ONE, es una empresa serbia de mensajería fundada en 2020 y perteneciente a Milšped Group. Entrega paquetes de empresas y tiendas online en cualquier dirección de Serbia mediante su propia red de distribución nacional, taquillas automáticas y puntos de recogida. Sigue un paquete en la sección «TRACK» de [m-one.rs](https://m-one.rs/en) o pega el número en el cuadro de arriba. El número lo facilita la tienda o el remitente.
 
 ## Número de seguimiento de M-ONE
 
-M-ONE lo llama número de código de barras («barcode number»). El campo de su rastreador dice «Order number»: introduce ahí el número de código de barras del paquete. La consulta de M-ONE en Peek admite dos formatos (números inventados):
+M-ONE lo llama número de código de barras («barcode number»). El campo de su rastreador dice «Order number»: introduce ahí el número de código de barras del paquete. La consulta de M-ONE en Peek admite estos formatos (números inventados):
 
 | Número | Qué es |
 | --- | --- |
 | `AA482917367RS` | Dos letras, nueve dígitos y `RS`: el [formato postal internacional](guide:tracking-number-formats) con el código de Serbia. El noveno dígito es un dígito de control. |
+| `RS4829173640581` | `RS` y 13 dígitos, el formato propio de M-ONE. |
 | `RS482917364058` | `RS` y 12 dígitos, otro formato que muestra el propio rastreador de M-ONE. |
 
 Pošta Srbije usa el mismo formato postal, por lo que un número acabado en `RS` no siempre es de M-ONE: comprueba el nombre del transportista en tu mensaje de envío. ¿Sin número? Consulta [cómo encontrar un número de seguimiento](guide:find-tracking-number).
@@ -84,7 +85,7 @@ En el pie de página de m-one.rs están las condiciones generales de M-ONE y un 
 
 [Peek](/) reconoce el formato postal —dos letras, nueve dígitos y `RS` con dígito de control válido—, pero la forma por sí sola no identifica a M-ONE. Peek pregunta a Pošta Srbije, M-ONE y [Chronopost](carrier:chronopost): ves «Comprobando servicios de seguimiento…» y después «M-ONE tiene este paquete.» cuando M-ONE lo reconoce. Si aún no aparece, ves «Aún no aparece en …. Peek seguirá comprobando cuando lo añadas.» Si el dígito de control es erróneo no se consulta a ningún transportista: compáralo con tu mensaje de envío.
 
-Un número que empieza por `C`, `E`, `L` o `R`, termina en `RS` y tiene dígito de control válido se asigna a [Pošta Srbije](carrier:posta-srbije) por su formato. Si el tuyo es de M-ONE, elige «M-ONE» en «Cambiar». Peek no identifica ningún transportista para `RS` seguido de 12 dígitos, así que elige «M-ONE» con «Cambiar» también en ese caso. También puedes pegar un enlace al rastreador de M-ONE con un número de cualquiera de ambos formatos tras `?` (`m-one.rs/en?…`), que identifica M-ONE al instante.
+Un número que empieza por `C`, `E`, `L` o `R`, termina en `RS` y tiene dígito de control válido se asigna a [Pošta Srbije](carrier:posta-srbije) por su formato. Si el tuyo es de M-ONE, elige «M-ONE» en «Cambiar». Para `RS` seguido de 13 dígitos, Peek identifica a M-ONE al instante en «Transportista detectado». Peek no identifica ningún transportista para `RS` seguido de 12 dígitos, así que elige «M-ONE» con «Cambiar» en ese caso. También puedes pegar un enlace al rastreador de M-ONE con un número de cualquiera de estos formatos tras `?` (`m-one.rs/en?…`), que identifica M-ONE al instante.
 
 Peek lee directamente el rastreador de M-ONE. Obtienes el estado y el historial en las palabras serbias de M-ONE, el depósito cuando un escaneo lo indica y el peso del paquete. Como M-ONE da sus horas sin zona horaria, Peek las interpreta en hora de Serbia y las muestra en la zona horaria de tu dispositivo. El rastreador de M-ONE no ofrece fecha prevista de entrega, punto de recogida, código de taquilla de Viber/SMS ni firmante, así que Peek no muestra ninguno de ellos y omite el nombre del remitente. El nombre del destinatario, cuando M-ONE lo da, solo lo ves tú, en «Destinatario», nunca en un enlace compartido. Un paquete guardado en M-ONE muestra «Esperando a M-ONE» hasta que M-ONE conoce el número, y Peek sigue comprobando.
 

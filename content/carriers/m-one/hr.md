@@ -3,18 +3,19 @@ title: Praćenje M-ONE (Milšped ONE): statusi, dostava i kontakt
 description: Pratite M-ONE (Milšped ONE) paket u Srbiji: brojevi pošiljki, značenje statusa na srpskom, propuštene dostave, paketomati, prigovori i kontakti.
 slug: m-one-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 M-ONE, također pisan kao Milšped ONE, srpska je kurirska služba osnovana 2020. godine i dio grupacije Milšped Group. Dostavlja pakete za tvrtke i internetske trgovine na bilo koju adresu u Srbiji, putem vlastite distribucijske mreže diljem zemlje, paketomata i paket-trgovina. Pratite paket u odjeljku „TRACK“ na [m-one.rs](https://m-one.rs/en), ili zalijepite broj u polje iznad. Broj dobivate od trgovine ili pošiljatelja.
 
 ## Broj za praćenje M-ONE
 
-M-ONE ga naziva brojem barkoda. U polju za praćenje na stranici piše „Order number“: ondje upišite broj barkoda paketa. Peekova provjera za M-ONE prihvaća dva oblika (izmišljeni brojevi):
+M-ONE ga naziva brojem barkoda. U polju za praćenje na stranici piše „Order number“: ondje upišite broj barkoda paketa. Peekova provjera za M-ONE prihvaća ove oblike (izmišljeni brojevi):
 
 | Broj | Što je to |
 | --- | --- |
 | `AA482917367RS` | Dva slova, devet znamenki i `RS`, [međunarodni poštanski format (na engleskom)](guide:tracking-number-formats) s kodom Srbije. Posljednja znamenka je kontrolna. |
+| `RS4829173640581` | `RS` i 13 znamenki, vlastiti oblik broja M-ONE. |
 | `RS482917364058` | `RS` i 12 znamenki, još jedan oblik koji prikazuje vlastito praćenje M-ONE. |
 
 Pošta Srbije koristi isti poštanski format, pa broj koji završava na `RS` ne pripada uvijek M-ONE-u: provjerite naziv u poruci o slanju. Nemate uopće broj? Pogledajte [kako pronaći broj za praćenje (na engleskom)](guide:find-tracking-number).
@@ -84,7 +85,7 @@ Dokumenti u podnožju stranice m-one.rs uključuju opće uvjete M-ONE-a i obraza
 
 [Peek](/) prepoznaje poštanski oblik, dva slova, devet znamenki i `RS` s valjanom kontrolnom znamenkom, ali sam oblik ne imenuje M-ONE. Peek istodobno pita Poštu Srbije, M-ONE i [Chronopost](carrier:chronopost): vidjet ćete „Checking tracking services…“, a zatim „M-ONE has this parcel.“ kad M-ONE prepozna broj. Ako još nije pronađen, vidjet ćete „Not found at … yet. Peek will keep checking after you add it.“. S pogrešnom kontrolnom znamenkom nijedan prijevoznik se ne pita: usporedite broj s porukom o slanju.
 
-Broj koji počinje sa `C`, `E`, `L` ili `R`, završava na `RS` i ima valjanu kontrolnu znamenku Peek po obliku odmah imenuje kao [Pošta Srbije](carrier:posta-srbije). Ako je vaš stigao preko M-ONE-a, odaberite „M-ONE“ putem „Change“. Peek ne imenuje nijednog prijevoznika za `RS` i 12 znamenki, pa i tada odaberite „M-ONE“ putem „Change“. Zalijepiti možete i poveznicu na praćenje M-ONE s brojem bilo kojeg od ta dva oblika nakon `?` (m-one.rs/en?…), što odmah imenuje M-ONE.
+Broj koji počinje sa `C`, `E`, `L` ili `R`, završava na `RS` i ima valjanu kontrolnu znamenku Peek po obliku odmah imenuje kao [Pošta Srbije](carrier:posta-srbije). Ako je vaš stigao preko M-ONE-a, odaberite „M-ONE“ putem „Change“. Za `RS` i 13 znamenki Peek odmah imenuje M-ONE pod „Detected carrier“. Peek ne imenuje nijednog prijevoznika za `RS` i 12 znamenki, pa tada odaberite „M-ONE“ putem „Change“. Zalijepiti možete i poveznicu na praćenje M-ONE s brojem bilo kojeg od tih oblika nakon `?` (m-one.rs/en?…), što odmah imenuje M-ONE.
 
 Peek čita vlastito praćenje M-ONE-a. Dobivate status i povijest izvornim srpskim riječima M-ONE-a, depo kad ga skeniranje navede i težinu paketa. M-ONE daje vremena bez vremenske zone. Peek ih čita po srpskom vremenu i prikazuje u vremenskoj zoni vašeg uređaja. Praćenje M-ONE-a ne navodi očekivani dan dostave ni odredišno mjesto preuzimanja, pa Peek ne prikazuje nijedno. Ime pošiljatelja izostavlja se; ime primatelja, kad ga M-ONE navede, prikazuje se pod „Recipient“ na vašoj stranici paketa, a nikad na podijeljenoj poveznici. Paket zaveden pod M-ONE prikazuje „Waiting for M-ONE“ dok M-ONE ne prepozna broj, a Peek nastavlja provjeravati.
 

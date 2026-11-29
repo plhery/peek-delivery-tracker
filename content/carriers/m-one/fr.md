@@ -3,18 +3,19 @@ title: Suivi M-ONE (Milšped ONE) : statuts, livraison et aide
 description: Suivre un colis M-ONE (Milšped ONE) en Serbie : format du numéro, signification des statuts serbes, livraisons manquées, consignes et contacts.
 slug: suivi-m-one
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 M-ONE, aussi appelée Milšped ONE, est une société serbe de messagerie fondée en 2020 et rattachée à Milšped Group. Elle livre les colis d’entreprises et de boutiques en ligne à toute adresse en Serbie via son propre réseau de distribution national, ses consignes automatiques et ses points relais. Suis un colis dans la rubrique « TRACK » sur [m-one.rs](https://m-one.rs/en), ou colle le numéro dans le champ ci-dessus. Le numéro est fourni par la boutique ou l’expéditeur.
 
 ## Numéro de suivi M-ONE
 
-M-ONE l’appelle numéro de code-barres (« barcode number »). Le champ de son suivi indique « Order number » : saisis-y le numéro de code-barres du colis. Le suivi M-ONE de Peek accepte deux formats (numéros inventés) :
+M-ONE l’appelle numéro de code-barres (« barcode number »). Le champ de son suivi indique « Order number » : saisis-y le numéro de code-barres du colis. Le suivi M-ONE de Peek accepte ces formats (numéros inventés) :
 
 | Numéro | Ce que c’est |
 | --- | --- |
 | `AA482917367RS` | Deux lettres, neuf chiffres et `RS`, le [format postal international](guide:tracking-number-formats) avec le code de la Serbie. Le neuvième chiffre est une clé de contrôle. |
+| `RS4829173640581` | `RS` suivi de 13 chiffres, le format propre à M-ONE. |
 | `RS482917364058` | `RS` suivi de 12 chiffres, un autre format affiché par le suivi propre de M-ONE. |
 
 Pošta Srbije utilise le même format postal, si bien qu’un numéro finissant par `RS` ne vient pas toujours de M-ONE : vérifie le nom du transporteur dans ton message d’expédition. Aucun numéro ? Consulte [comment trouver un numéro de suivi](guide:find-tracking-number).
@@ -84,7 +85,7 @@ Les documents en bas de page de m-one.rs incluent les conditions générales de 
 
 [Peek](/) reconnaît le format postal — deux lettres, neuf chiffres et `RS` avec une clé de contrôle valide — mais cette forme seule ne suffit pas à nommer M-ONE. Peek interroge Pošta Srbije, M-ONE et [Chronopost](carrier:chronopost) : tu vois « Vérification des services de suivi… », puis « M-ONE a ce colis. » lorsque M-ONE connaît le numéro. S’il n’y est pas encore, tu vois « Pas encore trouvé chez …. Peek continuera de vérifier après l’ajout. ». Avec une clé de contrôle erronée, aucun transporteur n’est interrogé : compare le numéro avec ton message d’expédition.
 
-Un numéro commençant par `C`, `E`, `L` ou `R`, finissant par `RS` avec une clé valide est attribué à [Pošta Srbije](carrier:posta-srbije) d’après sa forme. Si le tien vient de M-ONE, choisis « M-ONE » avec « Changer ». Peek ne nomme aucun transporteur pour `RS` suivi de 12 chiffres : choisis là aussi « M-ONE » avec « Changer ». Un lien vers le suivi de M-ONE contenant un numéro de l’une ou l’autre forme après `?` (`m-one.rs/en?…`) peut aussi être collé et nomme aussitôt M-ONE.
+Un numéro commençant par `C`, `E`, `L` ou `R`, finissant par `RS` avec une clé valide est attribué à [Pošta Srbije](carrier:posta-srbije) d’après sa forme. Si le tien vient de M-ONE, choisis « M-ONE » avec « Changer ». Pour `RS` suivi de 13 chiffres, Peek nomme aussitôt M-ONE sous « Transporteur détecté ». Peek ne nomme aucun transporteur pour `RS` suivi de 12 chiffres : choisis là « M-ONE » avec « Changer ». Un lien vers le suivi de M-ONE contenant un numéro de l’un de ces formats après `?` (`m-one.rs/en?…`) peut aussi être collé et nomme aussitôt M-ONE.
 
 Peek lit le suivi propre de M-ONE. Tu obtiens le statut et l’historique dans les mots serbes de M-ONE, le dépôt quand un scan en nomme un, et le poids du colis. M-ONE donnant ses horaires sans fuseau, Peek les lit à l’heure serbe et les affiche dans le fuseau de ton appareil. Le suivi de M-ONE n’indique ni date de livraison prévue, ni point de retrait, ni code de consigne Viber/SMS, ni nom de signataire : Peek n’en affiche donc aucun, et il exclut le nom de l’expéditeur. Le nom du destinataire, quand M-ONE le donne, n’apparaît que pour toi, sous « Destinataire », jamais sur un lien partagé. Un colis classé sous M-ONE affiche « En attente de M-ONE » tant que M-ONE ne connaît pas le numéro, et Peek continue de vérifier.
 

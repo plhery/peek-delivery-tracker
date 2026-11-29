@@ -3,18 +3,19 @@ title: Tracciamento M-ONE (Milšped ONE): stati, consegna e aiuto
 description: Traccia un pacco M-ONE (Milšped ONE) in Serbia: numero di tracciamento, significato degli stati serbi, consegne mancate, locker, reclami e contatti.
 slug: tracciamento-m-one
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 M-ONE, scritta anche Milšped ONE, è un corriere serbo fondato nel 2020 e parte di Milšped Group. Consegna pacchi di aziende e negozi online a qualsiasi indirizzo in Serbia attraverso la propria rete nazionale di distribuzione, i parcel locker e i parcel shop. Traccia un pacco nella sezione «TRACK» di [m-one.rs](https://m-one.rs/en) oppure incolla il numero nella casella qui sopra. Il codice arriva dal negozio o dal mittente.
 
 ## Numero di tracciamento M-ONE
 
-M-ONE lo chiama numero di codice a barre («barcode number»). Nel tracker la casella indica «Order number»: inserisci lì il codice a barre del pacco. La ricerca M-ONE di Peek accetta due formati (codici inventati):
+M-ONE lo chiama numero di codice a barre («barcode number»). Nel tracker la casella indica «Order number»: inserisci lì il codice a barre del pacco. La ricerca M-ONE di Peek accetta questi formati (codici inventati):
 
 | Numero | Cos’è |
 | --- | --- |
 | `AA482917367RS` | Due lettere, nove cifre e `RS`: il [formato postale internazionale](guide:tracking-number-formats) con il codice della Serbia. La nona cifra è una cifra di controllo. |
+| `RS4829173640581` | `RS` e 13 cifre, il formato proprio di M-ONE. |
 | `RS482917364058` | `RS` e 12 cifre, un altro formato mostrato dal tracker di M-ONE. |
 
 Pošta Srbije usa lo stesso formato postale, quindi un codice che finisce in `RS` non è sempre di M-ONE: controlla il nome del corriere nel messaggio di spedizione. Nessun numero? Vedi [come trovare un numero di tracciamento](guide:find-tracking-number).
@@ -84,7 +85,7 @@ I documenti a piè di pagina su m-one.rs includono le condizioni generali M-ONE 
 
 [Peek](/) riconosce il formato postale — due lettere, nove cifre e `RS` con cifra di controllo valida — ma la forma da sola non identifica M-ONE. Peek interroga Pošta Srbije, M-ONE e [Chronopost](carrier:chronopost): vedi «Verifica dei servizi di tracciamento…», poi «M-ONE ha questo pacco.» quando M-ONE riconosce il numero. Se non c’è ancora, appare «Non ancora trovato presso …. Peek continuerà a controllare dopo l’aggiunta.» Con una cifra di controllo errata nessun corriere viene interrogato: confronta il numero con il messaggio di spedizione.
 
-Un numero che inizia con `C`, `E`, `L` o `R`, termina in `RS` e ha cifra di controllo valida viene attribuito dalla forma a [Pošta Srbije](carrier:posta-srbije). Se il tuo viene da M-ONE, scegli «M-ONE» con «Cambia». Peek non attribuisce alcun corriere a `RS` seguito da 12 cifre: anche lì scegli «M-ONE» con «Cambia». Puoi incollare anche un link al tracker M-ONE con un codice di entrambi i formati dopo `?` (`m-one.rs/en?…`), che identifica subito M-ONE.
+Un numero che inizia con `C`, `E`, `L` o `R`, termina in `RS` e ha cifra di controllo valida viene attribuito dalla forma a [Pošta Srbije](carrier:posta-srbije). Se il tuo viene da M-ONE, scegli «M-ONE» con «Cambia». Per `RS` seguito da 13 cifre, Peek identifica subito M-ONE sotto «Corriere rilevato». Peek non attribuisce alcun corriere a `RS` seguito da 12 cifre: lì scegli «M-ONE» con «Cambia». Puoi incollare anche un link al tracker M-ONE con un codice di uno di questi formati dopo `?` (`m-one.rs/en?…`), che identifica subito M-ONE.
 
 Peek legge il tracker proprio di M-ONE. Ottieni stato e cronologia nelle parole serbe di M-ONE, il deposito quando una scansione lo indica e il peso del pacco. M-ONE fornisce gli orari senza fuso orario: Peek li legge sull’ora serba e li mostra nel fuso del tuo dispositivo. Il tracker M-ONE non dà giorno di consegna previsto, punto di ritiro, codice locker Viber/SMS né firmatario, quindi Peek non mostra nessuno di questi dati e omette il nome del mittente. Il nome del destinatario, quando M-ONE lo indica, lo vedi solo tu, sotto «Destinatario», mai in un link condiviso. Un pacco registrato sotto M-ONE mostra «In attesa di M-ONE» finché M-ONE non conosce il codice, e Peek continua a controllare.
 

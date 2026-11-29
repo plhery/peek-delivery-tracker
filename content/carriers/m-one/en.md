@@ -3,18 +3,19 @@ title: M-ONE tracking (Milšped ONE): statuses, delivery and help
 description: Track an M-ONE (Milšped ONE) parcel in Serbia: the number, what the Serbian statuses mean, missed deliveries, parcel lockers, claims and contacts.
 slug: m-one-tracking
 published: 2026-11-03
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 M-ONE, also written Milšped ONE, is a Serbian courier founded in 2020 and part of Milšped Group. It delivers parcels for businesses and online shops to any address in Serbia, through its own distribution network across the country, parcel lockers and parcel shops. Track a parcel in the "TRACK" section of [m-one.rs](https://m-one.rs/en), or paste the number in the box above. The number comes from the shop or the sender.
 
 ## M-ONE tracking number
 
-M-ONE calls it the barcode number. Its tracker's box says "Order number": enter the parcel's barcode number there. Peek's M-ONE lookup takes two shapes (invented numbers):
+M-ONE calls it the barcode number. Its tracker's box says "Order number": enter the parcel's barcode number there. Peek's M-ONE lookup takes these shapes (invented numbers):
 
 | Number | What it is |
 | --- | --- |
 | `AA482917367RS` | Two letters, nine digits and `RS`, the [international postal format](guide:tracking-number-formats) with Serbia's code. The last digit is a check digit. |
+| `RS4829173640581` | `RS` and 13 digits, M-ONE's own number shape. |
 | `RS482917364058` | `RS` and 12 digits, another shape M-ONE's own tracker shows. |
 
 Pošta Srbije uses the same postal format, so a number ending in `RS` is not always M-ONE's: check the name in your shipping message. No number at all? See [how to find a tracking number](guide:find-tracking-number).
@@ -84,7 +85,7 @@ The documents at the foot of m-one.rs include M-ONE's general terms and a compen
 
 [Peek](/) recognises the postal shape, two letters, nine digits and `RS` with a valid check digit, but the shape alone doesn't name M-ONE. Peek asks Pošta Srbije, M-ONE and [Chronopost](carrier:chronopost): you see "Checking tracking services…", then "M-ONE has this parcel." when M-ONE knows the number. If not yet, you see "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit, no carrier is asked: compare the number with your shipping message.
 
-A number starting with `C`, `E`, `L` or `R`, ending in `RS` and with a valid check digit is named [Pošta Srbije](carrier:posta-srbije) from its shape. If yours came from M-ONE, pick "M-ONE" with "Change". Peek names no carrier from `RS` and 12 digits, so pick "M-ONE" with "Change" there too. A link to M-ONE's tracker with a number of either shape after `?` (m-one.rs/en?…) can be pasted as well, and names M-ONE.
+A number starting with `C`, `E`, `L` or `R`, ending in `RS` and with a valid check digit is named [Pošta Srbije](carrier:posta-srbije) from its shape. If yours came from M-ONE, pick "M-ONE" with "Change". For `RS` and 13 digits, Peek names M-ONE straight away under "Detected carrier". Peek names no carrier from `RS` and 12 digits, so pick "M-ONE" with "Change" there. A link to M-ONE's tracker with any of these shapes after `?` (m-one.rs/en?…) can be pasted as well, and names M-ONE.
 
 Peek reads M-ONE's own tracker. You get the status and the history in M-ONE's Serbian words, the depot where a scan names one, and the parcel's weight. M-ONE gives its times without a time zone. Peek reads them on Serbian time and shows them in your device's time zone. M-ONE's tracker gives no expected delivery day and no pickup point, so Peek shows neither. The sender's name is left out; the recipient's name, when M-ONE gives it, shows under "Recipient" on your own parcel page, never on a shared link. A parcel filed under M-ONE shows "Waiting for M-ONE" until M-ONE knows the number, and Peek keeps checking.
 

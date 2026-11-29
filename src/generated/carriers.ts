@@ -25398,6 +25398,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-sledenje-posiljke",
+      "title": "Sledenje GOFO France: številke GFFR, statusi, pomoč",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "box-now",
       "catalog": "box-now",
       "slug": "box-now-sledenje-posiljke",
@@ -25486,6 +25494,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics sekimas: TBA kodai, Locker ir pagalba",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-siuntos-sekimas",
+      "title": "GOFO France sekimas: GFFR numeriai, būsenos, pagalba",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "omniva",
@@ -25634,6 +25650,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-sutijuma-izsekosana",
+      "title": "GOFO France izsekošana: GFFR numuri, statusi, palīdzība",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "speedpak",
       "catalog": "speedpak",
       "slug": "speedpak-sutijuma-sekosana",
@@ -25754,6 +25778,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics paki jälgimine: kust vaadata ja mida teha",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-paki-jalgimine",
+      "title": "GOFO France jälgimine: GFFR-numbrid, staatused, abi",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "posti",
@@ -26134,6 +26166,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics praćenje: gde proveriti i šta učiniti",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-pracenje-posiljke",
+      "title": "Praćenje GOFO France: brojevi GFFR, statusi i pomoć",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "hrvatska-posta",

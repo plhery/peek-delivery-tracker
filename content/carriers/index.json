@@ -355,5 +355,8 @@
   { "id": "yypost", "catalog": "yypost", "name": "YYpost", "languages": ["en", "zh"] },
   { "id": "fsqh", "catalog": "fsqh", "name": "Foshan Qianhe", "languages": ["en", "zh"] },
   { "id": "meso-global", "catalog": "meso-global", "name": "Meso-global", "languages": ["en", "zh"] },
-  { "id": "qlgj", "catalog": "qlgj", "name": "Qilin International", "languages": ["en", "zh"] }
+  { "id": "qlgj", "catalog": "qlgj", "name": "Qilin International", "languages": ["en", "zh"] },
+  { "id": "mailamericas", "catalog": "mailamericas", "name": "MailAmericas", "languages": ["en", "es", "pt-br"] },
+  { "id": "aramex", "catalog": "aramex", "name": "Aramex", "languages": ["en"] },
+  { "id": "veho", "catalog": "veho", "name": "Veho", "languages": ["en"] }
 ]

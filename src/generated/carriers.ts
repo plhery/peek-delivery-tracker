@@ -2864,6 +2864,30 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Qilin International (QLGJ) tracking: QL…YQ numbers & help",
       "name": "Qilin International",
       "color": "#1F6BD6"
+    },
+    {
+      "id": "mailamericas",
+      "catalog": "mailamericas",
+      "slug": "mailamericas-tracking",
+      "title": "MailAmericas tracking: ML/MMXQP numbers, customs & help",
+      "name": "MailAmericas",
+      "color": "#76bd1d"
+    },
+    {
+      "id": "aramex",
+      "catalog": "aramex",
+      "slug": "aramex-tracking",
+      "title": "Aramex tracking: 11-digit numbers, pickup & help",
+      "name": "Aramex",
+      "color": "#dc291e"
+    },
+    {
+      "id": "veho",
+      "catalog": "veho",
+      "slug": "veho-tracking",
+      "title": "Veho tracking: VH numbers, delivery PIN, SMS & help",
+      "name": "Veho",
+      "color": "#e84931"
     }
   ],
   "de": [
@@ -12736,6 +12760,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Seguimiento Celeritas: referencia, estados y recogida",
       "name": "Celeritas",
       "color": "#009aab"
+    },
+    {
+      "id": "mailamericas",
+      "catalog": "mailamericas",
+      "slug": "mailamericas-seguimiento",
+      "title": "Seguimiento MailAmericas: códigos ML/MMXQP, aduana y ayuda",
+      "name": "MailAmericas",
+      "color": "#76bd1d"
     }
   ],
   "pt": [
@@ -17532,6 +17564,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Rastreio Atual Cargas: encomendas, nova entrega e contato",
       "name": "Atual Cargas",
       "color": "#0d3b70"
+    },
+    {
+      "id": "mailamericas",
+      "catalog": "mailamericas",
+      "slug": "mailamericas-rastreamento",
+      "title": "Rastreio MailAmericas: códigos ML/MMXQP, alfândega e ajuda",
+      "name": "MailAmericas",
+      "color": "#76bd1d"
     }
   ],
   "pl": [

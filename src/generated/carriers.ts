@@ -25208,6 +25208,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-siuntu-sekimas",
+      "title": "YTO Express siuntų sekimas: YT numeriai, būsenos, kontaktai",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "wanbexpress",
       "catalog": "wanbexpress",
       "slug": "wanbexpress-siuntos-sekimas",
@@ -25314,6 +25322,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-sutijuma-izsekosana",
+      "title": "YTO Express izsekošana: YT numuri, statusi un kontakti",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-sutijuma-sekosana",
@@ -25386,6 +25402,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-paki-jalgimine",
+      "title": "YTO Express jälgimine: YT numbrid, staatused ja kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "jrt",
@@ -25566,6 +25590,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-vidstezhennia",
+      "title": "YTO Express відстеження: YT номери, статуси та контакти",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
       "id": "mtscn",
       "catalog": "mtscn",
       "slug": "meiteshun-vidstezhennia",
@@ -25694,6 +25726,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express Germany praćenje: JTDE brojevi i statusi",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-pracenje-posiljke",
+      "title": "YTO Express praćenje: YT brojevi, statusi i kontakt",
+      "name": "YTO Express",
+      "color": "#4d148c"
     },
     {
       "id": "cttyex",

@@ -23374,6 +23374,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-pakket-volgen",
+      "title": "Straightship volgen: STRTD-nummers, statussen en bezorging",
+      "name": "Straightship",
+      "color": "#6aae66"
+    },
+    {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-pakket-volgen",
@@ -23662,6 +23670,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Spåra DHLink: nummer, statusar och vem som levererar",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-spara-paket",
+      "title": "Spåra Straightship: STRTD-nummer, statusar och leverans",
+      "name": "Straightship",
+      "color": "#6aae66"
     },
     {
       "id": "pengyou",
@@ -23962,6 +23978,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-spor-pakke",
+      "title": "Spor Straightship: STRTD-numre, statusser og levering",
+      "name": "Straightship",
+      "color": "#6aae66"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-spor-pakke",
@@ -24188,6 +24212,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-sporing",
+      "title": "Straightship sporing: STRTD-numre, statuser og levering",
+      "name": "Straightship",
+      "color": "#6aae66"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-sporing",
@@ -24412,6 +24444,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DHLink-seuranta: numerot, tilat ja kuka toimittaa",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-paketin-seuranta",
+      "title": "Straightship-seuranta: STRTD-numerot, tilat ja toimitus",
+      "name": "Straightship",
+      "color": "#6aae66"
     },
     {
       "id": "yto",
@@ -27396,6 +27436,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження DHLink: номери, статуси й хто доставляє",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-vidstezhennia",
+      "title": "Відстеження Straightship: номери STRTD, статуси й доставка",
+      "name": "Straightship",
+      "color": "#6aae66"
     },
     {
       "id": "yto",

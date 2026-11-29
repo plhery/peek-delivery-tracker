@@ -3,7 +3,7 @@ title: Kuehne+Nagel 物流追踪：单号格式、节点状态与清关说明
 description: 使用参考号或 myKN 链接追踪 Kuehne+Nagel（德迅）海运、空运及陆运货件：单号格式、路线节点含义、海关清关与联系方式。
 slug: kuehne-nagel-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 Kuehne+Nagel（德迅）是全球领先的物流服务商之一，在近 100 个国家/地区的近 1,300 个网点拥有近 92,000 名员工。其业务涵盖海运、空运和陆运货运，用户可通过 [myKN 公开追踪门户](https://mykn.kuehne-nagel.com/public-tracking/)查询所有运输方式的货件。
@@ -16,6 +16,7 @@ Peek 接受长度为 6 至 35 位、包含字母和数字（至少含 1 位数�
 
 - **`RWM` 后接 9 位数字**（共 12 位，如 `RWM482917360`）——Kuehne+Nagel 陆运货件单号，Peek 会直接识别为 Kuehne+Nagel 专属格式。
 - **`RAPI` 后接 8 位数字**（共 12 位，如 `RAPI48291736`）——Kuehne+Nagel 追踪单号，Peek 同样直接识别为 Kuehne+Nagel 专属格式。
+- **`NTG` 后接 9 位数字**（共 12 位，如 `NTG482917360`）——Kuehne+Nagel 追踪单号；由于 3 位字母加 9 位数字也符合 Purolator 和 [TNT Australia](carrier:tnt-au)，Peek 会优先向 Kuehne+Nagel 及这两家承运商查询。
 - **2 位数字 + `A` + 9 位数字**（共 12 位，如 `26A482917360`）——陆运货件单号。该格式同时符合 [Australia Post](carrier:australia-post) 与 [Colis Privé](carrier:colis-prive)，因此 Peek 会依次向 Australia Post、Colis Privé 与 Kuehne+Nagel 查询（在瑞士和德国会将 Kuehne+Nagel 排在第二顺位）。
 
 对于空运和海运货件，托运人还可能提供不在上述三种格式之内的 Kuehne+Nagel 运单号、分提单号（house bill of lading）或客户参考号。如果粘贴 `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` 链接，Peek 会提取参考编号并直接交给 Kuehne+Nagel 查询。如需对比更多货运与快递网络的单号规则，请参阅[单号格式指南](guide:tracking-number-formats)（英文）。
@@ -54,7 +55,7 @@ myKN 页面上展示的计划节点日期属于预计时间，而非已实际完
 
 ## 使用 Peek 追踪 Kuehne+Nagel
 
-将 `RWM`、`RAPI` 单号或 `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` 链接粘贴至 [Peek](/) 时，Peek 会立即识别 Kuehne+Nagel。对于 `26A...` 单号，Peek 会依次询问前述承运商，在 Kuehne+Nagel 确认后显示“Kuehne+Nagel 有这个包裹的记录。”若运单号或客户参考号不符合以上三种格式，请在添加时点击**更换**，或在追踪页面点击**更换快递公司**手动选择 Kuehne+Nagel。
+将 `RWM`、`RAPI` 单号或 `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` 链接粘贴至 [Peek](/) 时，Peek 会立即识别 Kuehne+Nagel。对于 `NTG...` 或 `26A...` 单号，Peek 会依次询问前述承运商，在 Kuehne+Nagel 确认后显示“Kuehne+Nagel 有这个包裹的记录。”若运单号或客户参考号不符合以上格式，请在添加时点击**更换**，或在追踪页面点击**更换快递公司**手动选择 Kuehne+Nagel。
 
 Peek 通过开源的 [universal-parcel-scraper Kuehne+Nagel 适配器](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel)直接读取 Kuehne+Nagel 公开货件检索、路线节点及运输通知。Peek 仅记录已实际达成的节点（忽略计划预测日期），并在接口返回时展示总重量（千克）及目的地国家。当系统通过客户参考号检索到货件时，Peek 会在“Kuehne+Nagel 记录的单号为”下方一并列出 Kuehne+Nagel 自有单号；若同一参考号同时匹配多票货件，Peek 无法判断哪一票属于你。当扫描系统提供时区偏移量时，Peek 会直接保留该准确时刻；否则按扫描地点时区解析（如汉堡按柏林时间、巴塞尔按苏黎世时间），无地点的扫描沿用相邻记录时区，其余默认苏黎世时间，并全部以你的设备时钟呈现。
 

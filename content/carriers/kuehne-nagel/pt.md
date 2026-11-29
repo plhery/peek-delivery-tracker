@@ -3,7 +3,7 @@ title: Rastreio Kuehne+Nagel: números, estados e entregas
 description: Acompanha envios rodoviários, aéreos e marítimos Kuehne+Nagel por referência ou ligação myKN: formatos de códigos, etapas, alfândega e contactos.
 slug: rastreio-kuehne-nagel
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 A Kuehne+Nagel é um dos principais operadores logísticos mundiais, com cerca de 92 000 colaboradores em quase 1 300 locais em perto de 100 países. Transporta carga marítima, aérea e rodoviária, e o seu [rastreio público myKN](https://mykn.kuehne-nagel.com/public-tracking/) consulta envios de qualquer modo de transporte.
@@ -16,6 +16,7 @@ O Peek aceita referências Kuehne+Nagel de 6 a 35 letras e dígitos com pelo men
 
 - **`RWM` seguido de 9 dígitos** (12 carateres no total, como `RWM482917360`) — número de rastreio de um envio rodoviário Kuehne+Nagel, reconhecido pelo Peek exclusivamente como da Kuehne+Nagel.
 - **`RAPI` seguido de 8 dígitos** (12 carateres no total, como `RAPI48291736`) — número de rastreio Kuehne+Nagel, também reconhecido exclusivamente como próprio.
+- **`NTG` seguido de 9 dígitos** (12 carateres no total, como `NTG482917360`) — número de rastreio Kuehne+Nagel; como 3 letras e 9 dígitos também encaixam em [Purolator](carrier:purolator) e [TNT Australia](carrier:tnt-au), o Peek consulta primeiro a Kuehne+Nagel a par deles.
 - **2 dígitos, `A` e 9 dígitos** (12 carateres no total, como `26A482917360`) — número de envio rodoviário. Este formato encaixa igualmente em [Australia Post](carrier:australia-post) e [Colis Privé](carrier:colis-prive), pelo que o Peek consulta Australia Post, Colis Privé e Kuehne+Nagel por ordem (Kuehne+Nagel em segundo lugar na Suíça e na Alemanha).
 - **`NTG` seguido de 9 dígitos** (12 carateres no total, como `NTG482917360`) — número de rastreio próprio de um envio Kuehne+Nagel. Este formato encaixa igualmente em [Colis Privé](carrier:colis-prive), [Purolator](carrier:purolator) e TNT Australia: o Peek consulta as quatro e segue a encomenda com a que conhece o número.
 
@@ -55,7 +56,7 @@ As datas planeadas apresentadas no myKN são previsões e não registos efetivos
 
 ## Seguir a Kuehne+Nagel com o Peek
 
-Quando colas um número `RWM` ou `RAPI`, ou uma ligação `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, no Peek, o Peek reconhece logo a Kuehne+Nagel. Para um número `26A...`, o Peek consulta os transportadores acima por ordem e mostra «Kuehne+Nagel tem esta encomenda.» assim que a Kuehne+Nagel responde. Para uma guia ou referência de cliente fora destes formatos, seleciona Kuehne+Nagel em **Alterar** ao adicionar ou **Alterar transportadora** no ecrã de rastreio.
+Quando colas um número `RWM` ou `RAPI`, ou uma ligação `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, no Peek, o Peek reconhece logo a Kuehne+Nagel. Para um número `NTG...` ou `26A...`, o Peek consulta os transportadores acima por ordem e mostra «Kuehne+Nagel tem esta encomenda.» assim que a Kuehne+Nagel responde. Para uma guia ou referência de cliente fora destes formatos, seleciona Kuehne+Nagel em **Alterar** ao adicionar ou **Alterar transportadora** no ecrã de rastreio.
 
 O Peek lê diretamente a pesquisa pública de envios, os marcos de percurso e os avisos de transporte da Kuehne+Nagel através do [adaptador aberto Kuehne+Nagel do universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel). Regista apenas marcos efetivamente concluídos (ignorando previsões planeadas) e lê o peso total em quilogramas e o país de destino quando fornecidos. Quando a pesquisa encontra o envio por uma referência de cliente, o Peek indica o número interno da Kuehne+Nagel junto do teu sob «Kuehne+Nagel segue a encomenda com o número»; quando uma referência corresponde a vários envios, o Peek não consegue saber qual é o teu. Se o sistema de leitura indicar o desfasamento em relação a UTC, o Peek preserva esse instante exato; caso contrário, data o registo no fuso horário do local (hora de Berlim para Hamburgo, hora de Zurique para Basileia), um registo sem local no fuso do registo vizinho ou, na falta dele, na hora de Zurique, e mostra tudo na hora do teu dispositivo.
 

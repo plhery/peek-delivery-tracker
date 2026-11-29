@@ -3,7 +3,7 @@ title: Kuehne+Nagel tracking — numbers, statuses, and delivery
 description: Track Kuehne+Nagel road, air, and sea shipments by reference or myKN link. Check number formats, milestone meanings, customs steps, and contact options.
 slug: kuehne-nagel-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Kuehne+Nagel is one of the world's leading logistics providers, with close to 92,000 employees at almost 1,300 sites in close to 100 countries. It moves sea, air and road freight, and its [myKN public tracker](https://mykn.kuehne-nagel.com/public-tracking/) looks up shipments of every mode.
@@ -16,6 +16,7 @@ Peek takes Kuehne+Nagel references of 6 to 35 letters and digits, with at least 
 
 - **`RWM` followed by 9 digits** (12 characters total, such as `RWM482917360`) — a Kuehne+Nagel road shipment's tracking number, which Peek recognises as Kuehne+Nagel's alone.
 - **`RAPI` followed by 8 digits** (12 characters total, such as `RAPI48291736`) — a Kuehne+Nagel tracking number, which Peek also recognises as Kuehne+Nagel's alone.
+- **`NTG` followed by 9 digits** (12 characters total, such as `NTG482917360`) — a Kuehne+Nagel tracking number; because 3 letters and 9 digits also fit [Purolator](carrier:purolator) and [TNT Australia](carrier:tnt-au), Peek checks Kuehne+Nagel first alongside them.
 - **2 digits, `A`, and 9 digits** (12 characters total, such as `26A482917360`) — a road shipment's tracking number. The shape fits [Australia Post](carrier:australia-post) and [Colis Privé](carrier:colis-prive) too, so Peek asks Australia Post, Colis Privé and Kuehne+Nagel in turn (Kuehne+Nagel second in Switzerland and Germany).
 
 For air and sea freight, shippers may also send a Kuehne+Nagel waybill, house bill of lading, or customer reference that falls outside those three patterns. If you paste a tracking link from `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, Peek extracts the reference and routes it directly to Kuehne+Nagel. For a broader look at how carrier numbers compare across freight and parcel networks, see the [tracking number formats guide](guide:tracking-number-formats).
@@ -54,7 +55,7 @@ Planned milestone dates shown on myKN are forecasts rather than achieved scans. 
 
 ## Tracking Kuehne+Nagel with Peek
 
-When you paste a `RWM` or `RAPI` number or a `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` link into Peek, Peek recognizes Kuehne+Nagel at once. For a `26A...` number, Peek asks the carriers above in turn and shows "Kuehne+Nagel has this parcel." once Kuehne+Nagel answers. For a waybill or customer reference without these shapes, pick Kuehne+Nagel using **Change** while adding the parcel or **Change carrier** on the tracking screen.
+When you paste a `RWM` or `RAPI` number or a `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` link into Peek, Peek recognizes Kuehne+Nagel at once. For an `NTG...` or `26A...` number, Peek asks the carriers above in turn and shows "Kuehne+Nagel has this parcel." once Kuehne+Nagel answers. For a waybill or customer reference without these shapes, pick Kuehne+Nagel using **Change** while adding the parcel or **Change carrier** on the tracking screen.
 
 Peek reads Kuehne+Nagel's public shipment search, route milestones and transport notices directly through the open-source [universal-parcel-scraper Kuehne+Nagel adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel). It records achieved milestones only (ignoring planned forecast dates) and reads the total weight in kilograms and the destination country when returned. When the search finds the shipment under a customer reference, Peek lists Kuehne+Nagel's own tracking number beside yours, under "Kuehne+Nagel tracks this as"; when a reference matches several shipments, Peek can't tell which one is yours. A scan's time comes with its offset when the scanning system knows it, and Peek keeps that instant. Otherwise Peek dates the scan on its place's zone (Berlin time for Hamburg, Zurich time for Basel), a scan without a place on its neighbour's, else on Zurich time, and shows every scan on your device's clock.
 

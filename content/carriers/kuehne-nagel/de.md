@@ -3,7 +3,7 @@ title: Kühne+Nagel Sendungsverfolgung — Nummern und Status
 description: Kühne+Nagel Sendungsverfolgung (myKN) für Land-, Luft- und Seefracht: RWM-, RAPI- und 26A-Nummern, 90-Tage-Fenster, Zoll, Freight handover und Kontakt.
 slug: kuehne-nagel-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Um eine See-, Luft- oder Landverkehrsfracht von **Kühne+Nagel** (fast 92.000 Mitarbeiter an fast 1.300 Standorten in fast 100 Ländern) zu verfolgen, gib deine `RWM`-, `RAPI`- oder `26A`-Sendungsnummer, deinen Frachtbrief (AWB/B/L), deine Kundenreferenz oder einen myKN-Link oben ein — oder suche auf [myKN Public Tracking](https://mykn.kuehne-nagel.com/public-tracking/). Die öffentliche Abfrage zeigt alle Sendungen der letzten 90 Tage samt Strecken-Meilensteinen, Zoll- und Dokumentenmeldungen.
@@ -14,6 +14,7 @@ Peek nimmt Kühne+Nagel-Referenzen mit 6 bis 35 Buchstaben und Ziffern an, darun
 
 - **`RWM` gefolgt von 9 Ziffern** (12 Zeichen, z. B. `RWM482917360`) — die Sendungsnummer einer Kühne+Nagel-Straßensendung; Peek ordnet sie allein Kühne+Nagel zu.
 - **`RAPI` gefolgt von 8 Ziffern** (12 Zeichen, z. B. `RAPI48291736`) — eine Kühne+Nagel-Sendungsnummer, die Peek ebenfalls allein Kühne+Nagel zuordnet.
+- **`NTG` gefolgt von 9 Ziffern** (12 Zeichen, z. B. `NTG482917360`) — eine Kühne+Nagel-Sendungsnummer; da 3 Buchstaben und 9 Ziffern auch zu [Purolator](carrier:purolator) und [TNT Australia](carrier:tnt-au) passen, fragt Peek Kühne+Nagel neben ihnen als Erstes ab.
 - **2 Ziffern, `A` und 9 Ziffern** (12 Zeichen, z. B. `26A482917360`) — die Sendungsnummer einer Straßensendung. Die Form passt auch zu [Australia Post](carrier:australia-post) und [Colis Privé](carrier:colis-prive); Peek fragt daher nacheinander Australia Post, Colis Privé und Kühne+Nagel (in der Schweiz und in Deutschland Kühne+Nagel an zweiter Stelle).
 
 Bei Luft- und Seefracht geben Absender häufig zusätzlich Luftfrachtbrief-Nummern (AWB), Konnossementsnummern oder eigene Bestellreferenzen an. Fügst du einen Tracking-Link von `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` ein, liest Peek die Nummer direkt aus und ordnet sie Kühne+Nagel zu. Einen allgemeinen Überblick über Aufbau und Präfixe anderer Anbieter findest du im [Ratgeber zu Sendungsnummern](guide:tracking-number-formats).
@@ -52,7 +53,7 @@ Auf myKN gezeigte geplante Termine sind Prognosen und noch keine tatsächlichen 
 
 ## Kühne+Nagel mit Peek verfolgen
 
-Fügst du eine `RWM`- oder `RAPI`-Nummer oder einen `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`-Link ein, erkennt Peek Kühne+Nagel sofort. Bei einer `26A...`-Nummer fragt Peek die oben genannten Paketdienste nacheinander und zeigt „Kuehne+Nagel hat dieses Paket.“, sobald Kühne+Nagel antwortet. Bei einem Frachtbrief oder einer Kundenreferenz ohne diese Formen wählst du Kühne+Nagel beim Hinzufügen über **Ändern** oder später über **Paketdienst ändern** aus.
+Fügst du eine `RWM`- oder `RAPI`-Nummer oder einen `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`-Link ein, erkennt Peek Kühne+Nagel sofort. Bei einer `NTG...`- oder `26A...`-Nummer fragt Peek die oben genannten Paketdienste nacheinander und zeigt „Kuehne+Nagel hat dieses Paket.“, sobald Kühne+Nagel antwortet. Bei einem Frachtbrief oder einer Kundenreferenz ohne diese Formen wählst du Kühne+Nagel beim Hinzufügen über **Ändern** oder später über **Paketdienst ändern** aus.
 
 Peek ruft die öffentliche myKN-Suche, die Strecken-Meilensteine und die Informationsmeldungen direkt über den quelloffenen [universal-parcel-scraper Kühne+Nagel-Adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel) ab. Dabei übernimmt Peek ausschließlich tatsächlich erreichte Meilensteine (keine bloßen Plantermine) und liest bei Verfügbarkeit das Gewicht in Kilogramm und das Zielland aus. Findet die Suche die Sendung unter einer Kundenreferenz, zeigt Peek die eigene Kühne+Nagel-Sendungsnummer neben deiner unter „Kuehne+Nagel führt die Sendung unter“; passt eine Referenz zu mehreren Sendungen, kann Peek deine nicht bestimmen. Kennt das scannende System die Zeitzone, kommt die Uhrzeit mit ihrem Versatz, und Peek übernimmt den genauen Zeitpunkt. Sonst datiert Peek den Scan nach der Zeitzone seines Orts (Berliner Zeit für Hamburg, Zürcher Zeit für Basel), einen Scan ohne Ort nach der Zeitzone des Nachbarscans, sonst nach Zürcher Zeit, und zeigt alle auf der Uhr deines Geräts.
 

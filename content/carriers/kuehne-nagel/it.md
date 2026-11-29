@@ -3,7 +3,7 @@ title: Tracciamento Kuehne+Nagel: numeri, stati e consegne
 description: Traccia spedizioni strada, aria e mare Kuehne+Nagel per riferimento o link myKN: formati dei codici, tappe, passaggi doganali e opzioni di contatto.
 slug: tracciamento-kuehne-nagel
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 Kuehne+Nagel è uno dei principali operatori logistici al mondo, con quasi 92.000 dipendenti in quasi 1.300 sedi in circa 100 paesi. Movimenta merci via mare, aria e strada e il suo [tracciamento pubblico myKN](https://mykn.kuehne-nagel.com/public-tracking/) consente di consultare spedizioni di ogni modalità.
@@ -16,6 +16,7 @@ Peek accetta riferimenti Kuehne+Nagel da 6 a 35 lettere e cifre, con almeno una 
 
 - **`RWM` seguito da 9 cifre** (12 caratteri in totale, come `RWM482917360`) — numero di tracciamento stradale Kuehne+Nagel, che Peek riconosce come esclusivo di Kuehne+Nagel.
 - **`RAPI` seguito da 8 cifre** (12 caratteri in totale, come `RAPI48291736`) — numero di tracciamento Kuehne+Nagel, anch’esso riconosciuto come esclusivo di Kuehne+Nagel.
+- **`NTG` seguito da 9 cifre** (12 caratteri in totale, come `NTG482917360`) — numero di tracciamento Kuehne+Nagel; poiché 3 lettere e 9 cifre coincidono anche con [Purolator](carrier:purolator) e [TNT Australia](carrier:tnt-au), Peek interroga Kuehne+Nagel per primo insieme a loro.
 - **2 cifre, `A` e 9 cifre** (12 caratteri in totale, come `26A482917360`) — numero di spedizione stradale. La forma coincide anche con [Australia Post](carrier:australia-post) e [Colis Privé](carrier:colis-prive), quindi Peek interroga in ordine Australia Post, Colis Privé e Kuehne+Nagel (Kuehne+Nagel per secondo in Svizzera e Germania).
 - **`NTG` seguito da 9 cifre** (12 caratteri in totale, come `NTG482917360`) — numero di tracciamento interno di una spedizione Kuehne+Nagel. La forma coincide anche con [Colis Privé](carrier:colis-prive), [Purolator](carrier:purolator) e TNT Australia: Peek li interroga tutti e quattro e segue il pacco con quello che conosce il numero.
 
@@ -55,7 +56,7 @@ Le date pianificate mostrate su myKN sono stime e non scansioni effettive. Per c
 
 ## Tracciare Kuehne+Nagel con Peek
 
-Quando incolli un numero `RWM` o `RAPI` o un link `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` in Peek, Peek riconosce subito Kuehne+Nagel. Per un numero `26A...`, Peek interroga i corrieri sopra elencati a turno e mostra «Kuehne+Nagel ha questo pacco.» non appena Kuehne+Nagel risponde. Per una lettera di vettura o un riferimento cliente fuori da questi schemi, seleziona Kuehne+Nagel tramite **Cambia** quando aggiungi il pacco oppure **Cambia corriere** nella pagina di tracciamento.
+Quando incolli un numero `RWM` o `RAPI` o un link `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` in Peek, Peek riconosce subito Kuehne+Nagel. Per un numero `NTG...` o `26A...`, Peek interroga i corrieri sopra elencati a turno e mostra «Kuehne+Nagel ha questo pacco.» non appena Kuehne+Nagel risponde. Per una lettera di vettura o un riferimento cliente fuori da questi schemi, seleziona Kuehne+Nagel tramite **Cambia** quando aggiungi il pacco oppure **Cambia corriere** nella pagina di tracciamento.
 
 Peek interroga direttamente la ricerca pubblica, le tappe di percorso e gli avvisi di trasporto di Kuehne+Nagel tramite l’[adattatore open source Kuehne+Nagel di universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel). Registra solo le tappe realmente raggiunte (ignorando le date previste) e legge il peso totale in chilogrammi e il paese di destinazione quando disponibili. Quando la ricerca trova la spedizione con un riferimento cliente, Peek affianca il numero interno di Kuehne+Nagel sotto «Kuehne+Nagel lo traccia con il numero»; quando un riferimento corrisponde a più spedizioni, Peek non può sapere qual è la tua. Se il sistema di scansione indica lo scarto da UTC, Peek conserva quell’istante esatto; altrimenti data la scansione nel fuso del luogo (ora di Berlino per Amburgo, ora di Zurigo per Basilea), una scansione senza luogo nel fuso della scansione vicina, altrimenti sull’ora di Zurigo, e mostra ogni scansione con l’ora del tuo dispositivo.
 

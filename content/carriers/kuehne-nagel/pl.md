@@ -3,7 +3,7 @@ title: Śledzenie Kuehne+Nagel: numery, statusy i doręczenia
 description: Śledź przesyłki drogowe, lotnicze i morskie Kuehne+Nagel po numerze referencyjnym lub linku myKN: formaty kodów, etapy, odprawa celna i kontakt.
 slug: sledzenie-kuehne-nagel
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 Kuehne+Nagel to jeden z czołowych światowych operatorów logistycznych, zatrudniający blisko 92 000 osób w prawie 1 300 lokalizacjach w niemal 100 krajach. Obsługuje fracht morski, lotniczy i drogowy, a jego [publiczna wyszukiwarka myKN](https://mykn.kuehne-nagel.com/public-tracking/) pozwala sprawdzać przesyłki każdego rodzaju.
@@ -16,6 +16,7 @@ Peek przyjmuje referencje Kuehne+Nagel złożone z 6 do 35 liter i cyfr (z co na
 
 - **`RWM` i 9 cyfr** (łącznie 12 znaków, np. `RWM482917360`) — numer przesyłki drogowej Kuehne+Nagel, który Peek rozpoznaje jako należący wyłącznie do Kuehne+Nagel.
 - **`RAPI` i 8 cyfr** (łącznie 12 znaków, np. `RAPI48291736`) — numer śledzenia Kuehne+Nagel, również rozpoznawany jako wyłączny.
+- **`NTG` i 9 cyfr** (łącznie 12 znaków, np. `NTG482917360`) — numer śledzenia Kuehne+Nagel; ponieważ 3 litery i 9 cyfr pasują też do [Purolator](carrier:purolator) i [TNT Australia](carrier:tnt-au), Peek pyta Kuehne+Nagel w pierwszej kolejności obok nich.
 - **2 cyfry, `A` i 9 cyfr** (łącznie 12 znaków, np. `26A482917360`) — numer przesyłki drogowej. Ten schemat pasuje również do [Australia Post](carrier:australia-post) i [Colis Privé](carrier:colis-prive), dlatego Peek pyta kolejno Australia Post, Colis Privé i Kuehne+Nagel (w Szwajcarii i Niemczech Kuehne+Nagel jako drugi).
 - **`NTG` i 9 cyfr** (łącznie 12 znaków, np. `NTG482917360`) — własny numer śledzenia przesyłki Kuehne+Nagel. Ten schemat pasuje również do [Colis Privé](carrier:colis-prive), [Purolator](carrier:purolator) i TNT Australia: Peek pyta wszystkich czterech przewoźników i śledzi przesyłkę u tego, który zna numer.
 
@@ -55,7 +56,7 @@ Planowane daty widoczne w myKN to prognozy, a nie wykonane skany. Ogólne wskaz�
 
 ## Śledzenie Kuehne+Nagel w Peek
 
-Gdy wkleisz numer `RWM` lub `RAPI` albo link `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` do Peek, Peek od razu rozpoznaje Kuehne+Nagel. Dla numeru `26A...` Peek odpytuje kolejno powyższych przewoźników, a gdy Kuehne+Nagel odpowie, wyświetla „Kuehne+Nagel ma tę przesyłkę.” Dla listu przewozowego lub referencji klienta spoza tych wzorców wybierz Kuehne+Nagel przez **Zmień** podczas dodawania przesyłki lub **Zmień przewoźnika** na ekranie śledzenia.
+Gdy wkleisz numer `RWM` lub `RAPI` albo link `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` do Peek, Peek od razu rozpoznaje Kuehne+Nagel. Dla numeru `NTG...` lub `26A...` Peek odpytuje kolejno powyższych przewoźników, a gdy Kuehne+Nagel odpowie, wyświetla „Kuehne+Nagel ma tę przesyłkę.” Dla listu przewozowego lub referencji klienta spoza tych wzorców wybierz Kuehne+Nagel przez **Zmień** podczas dodawania przesyłki lub **Zmień przewoźnika** na ekranie śledzenia.
 
 Peek odczytuje bezpośrednio publiczną wyszukiwarkę przesyłek, etapy trasy oraz komunikaty transportowe Kuehne+Nagel przez otwartoźródłowy [adapter Kuehne+Nagel w universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel). Zapisuje wyłącznie osiągnięte etapy (pomijając planowane prognozy) i pobiera łączną wagę w kilogramach oraz kraj docelowy, gdy są podane. Gdy wyszukiwarka znajdzie przesyłkę po referencji klienta, Peek podaje własny numer śledzenia Kuehne+Nagel obok Twojego jako „Kuehne+Nagel śledzi przesyłkę pod numerem”; jeśli referencja pasuje do kilku przesyłek, Peek nie rozpozna, która jest Twoja. Gdy system skanujący podaje przesunięcie UTC, Peek zachowuje ten dokładny moment; w przeciwnym razie przypisuje skan do strefy czasowej miejsca (czas berliński dla Hamburga, zuryski dla Bazylei), skan bez miejsca do strefy sąsiedniego skanu, a w ostateczności do czasu Zurychu, i wyświetla wszystko w czasie Twojego urządzenia.
 

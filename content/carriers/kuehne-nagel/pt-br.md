@@ -3,7 +3,7 @@ title: Rastreamento Kuehne+Nagel: códigos, status e entrega
 description: Rastreie cargas rodoviárias, aéreas e marítimas da Kuehne+Nagel por referência ou link myKN: formatos de código, status, alfândega e contato.
 slug: kuehne-nagel-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 A Kuehne+Nagel é uma das maiores operadoras logísticas do mundo, com quase 92.000 funcionários em quase 1.300 unidades espalhadas por cerca de 100 países. Ela movimenta cargas marítimas, aéreas e rodoviárias, e seu [rastreador público myKN](https://mykn.kuehne-nagel.com/public-tracking/) consulta remessas de todos os modais.
@@ -16,6 +16,7 @@ O Peek aceita referências Kuehne+Nagel de 6 a 35 letras e dígitos, com pelo me
 
 - **`RWM` seguido de 9 dígitos** (12 caracteres ao todo, como `RWM482917360`) — número de rastreamento de carga rodoviária da Kuehne+Nagel, reconhecido pelo Peek exclusivamente como Kuehne+Nagel.
 - **`RAPI` seguido de 8 dígitos** (12 caracteres ao todo, como `RAPI48291736`) — número de rastreamento da Kuehne+Nagel, também reconhecido exclusivamente como Kuehne+Nagel.
+- **`NTG` seguido de 9 dígitos** (12 caracteres ao todo, como `NTG482917360`) — número de rastreamento da Kuehne+Nagel; como 3 letras e 9 dígitos também correspondem a Purolator e [TNT Australia](carrier:tnt-au), o Peek consulta a Kuehne+Nagel primeiro junto com eles.
 - **2 dígitos, `A` e 9 dígitos** (12 caracteres ao todo, como `26A482917360`) — número de rastreamento rodoviário. O formato também é compatível com [Australia Post](carrier:australia-post) e [Colis Privé](carrier:colis-prive), então o Peek consulta Australia Post, Colis Privé e Kuehne+Nagel em sequência (colocando a Kuehne+Nagel em segundo lugar na Suíça e na Alemanha).
 
 Para carga aérea e marítima, remetentes também podem informar um conhecimento Kuehne+Nagel, *house bill of lading* ou referência de cliente fora desses três padrões. Ao colar um link de `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, o Peek extrai a referência e direciona diretamente para a Kuehne+Nagel. Para comparar códigos de outras redes de carga e encomendas, veja o [guia de formatos de código de rastreamento](guide:tracking-number-formats).
@@ -54,7 +55,7 @@ Datas planejadas exibidas no myKN são previsões, não leituras efetivamente co
 
 ## Rastreando Kuehne+Nagel com o Peek
 
-Ao colar um código `RWM`, `RAPI` ou um link `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` no [Peek](/), a Kuehne+Nagel é reconhecida imediatamente. Para códigos `26A...`, o Peek consulta as transportadoras citadas acima em sequência e exibe "Kuehne+Nagel está com esta encomenda." quando ela responde. Para conhecimentos ou referências de cliente sem esses formatos, selecione Kuehne+Nagel em **Trocar** ao adicionar ou **Trocar transportadora** na tela de rastreamento.
+Ao colar um código `RWM`, `RAPI` ou um link `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` no [Peek](/), a Kuehne+Nagel é reconhecida imediatamente. Para códigos `NTG...` ou `26A...`, o Peek consulta as transportadoras citadas acima em sequência e exibe "Kuehne+Nagel está com esta encomenda." quando ela responde. Para conhecimentos ou referências de cliente sem esses formatos, selecione Kuehne+Nagel em **Trocar** ao adicionar ou **Trocar transportadora** na tela de rastreamento.
 
 O Peek lê diretamente a busca pública de remessas, os marcos da rota e os avisos de transporte da Kuehne+Nagel por meio do [adaptador open-source Kuehne+Nagel do universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel). Ele registra apenas marcos concluídos (ignorando datas previstas) e lê o peso total em quilogramas e o país de destino quando retornados. Quando a busca localiza a carga por uma referência de cliente, o Peek mostra o código próprio da Kuehne+Nagel ao lado do seu, em "Kuehne+Nagel rastreia com o código"; se a referência corresponder a várias remessas, o Peek não consegue distinguir qual é a sua. Quando o sistema emissor informa o fuso horário, o Peek preserva esse instante exato; caso contrário, aplica o fuso da localidade (Berlim para Hamburgo, Zurique para Basileia), usa o fuso vizinho quando não há local ou o horário de Zurique por padrão, exibindo tudo no relógio do seu dispositivo.
 

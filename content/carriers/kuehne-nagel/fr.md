@@ -3,7 +3,7 @@ title: Suivi Kuehne+Nagel : numéros, statuts, douane et livraison
 description: Suis un envoi route, air ou mer Kuehne+Nagel par référence ou lien myKN : formats de numéros, jalons, étapes douanières et options de contact.
 slug: suivi-kuehne-nagel
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 Kuehne+Nagel est l’un des principaux prestataires logistiques mondiaux, avec près de 92 000 collaborateurs répartis sur presque 1 300 sites dans près de 100 pays. Le groupe achemine du fret maritime, aérien et routier, et son [suivi public myKN](https://mykn.kuehne-nagel.com/public-tracking/) permet de consulter les envois de tous les modes.
@@ -16,6 +16,7 @@ Peek accepte les références Kuehne+Nagel de 6 à 35 lettres et chiffres conten
 
 - **`RWM` suivi de 9 chiffres** (12 caractères au total, comme `RWM482917360`) — un numéro de suivi d’envoi routier Kuehne+Nagel, que Peek reconnaît comme appartenant exclusivement à Kuehne+Nagel.
 - **`RAPI` suivi de 8 chiffres** (12 caractères au total, comme `RAPI48291736`) — un numéro de suivi Kuehne+Nagel, que Peek reconnaît aussi comme appartenant exclusivement à Kuehne+Nagel.
+- **`NTG` suivi de 9 chiffres** (12 caractères au total, comme `NTG482917360`) — un numéro de suivi Kuehne+Nagel ; comme 3 lettres et 9 chiffres correspondent aussi à [Purolator](carrier:purolator) et [TNT Australia](carrier:tnt-au), Peek interroge Kuehne+Nagel en premier à leurs côtés.
 - **2 chiffres, `A` et 9 chiffres** (12 caractères au total, comme `26A482917360`) — un numéro de suivi routier. Ce format correspond également à [Australia Post](carrier:australia-post) et [Colis Privé](carrier:colis-prive) : Peek interroge donc Australia Post, Colis Privé et Kuehne+Nagel à tour de rôle (Kuehne+Nagel en deuxième position en Suisse et en Allemagne).
 - **`NTG` suivi de 9 chiffres** (12 caractères au total, comme `NTG482917360`) — le numéro de suivi propre d’un envoi Kuehne+Nagel. Ce format correspond aussi à [Colis Privé](carrier:colis-prive), [Purolator](carrier:purolator) et TNT Australia : Peek interroge les quatre et suit le colis chez celui qui connaît le numéro.
 
@@ -55,7 +56,7 @@ Les dates prévisionnelles affichées sur myKN sont des estimations et non des s
 
 ## Suivre Kuehne+Nagel avec Peek
 
-Lorsque tu colles un numéro `RWM` ou `RAPI`, ou un lien `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, dans Peek, Peek reconnaît Kuehne+Nagel immédiatement. Pour un numéro `26A...`, Peek interroge à tour de rôle les transporteurs ci-dessus et affiche « Kuehne+Nagel a ce colis. » dès que Kuehne+Nagel répond. Pour une lettre de voiture ou une référence client d’un autre format, choisis Kuehne+Nagel via **Changer** à l’ajout du colis ou **Changer de transporteur** sur l’écran de suivi.
+Lorsque tu colles un numéro `RWM` ou `RAPI`, ou un lien `mykn.kuehne-nagel.com/public-tracking/shipments?query=...`, dans Peek, Peek reconnaît Kuehne+Nagel immédiatement. Pour un numéro `NTG...` ou `26A...`, Peek interroge à tour de rôle les transporteurs ci-dessus et affiche « Kuehne+Nagel a ce colis. » dès que Kuehne+Nagel répond. Pour une lettre de voiture ou une référence client d’un autre format, choisis Kuehne+Nagel via **Changer** à l’ajout du colis ou **Changer de transporteur** sur l’écran de suivi.
 
 Peek lit directement la recherche publique d’envois, les jalons d’itinéraire et les avis transport de Kuehne+Nagel via l’[adaptateur Kuehne+Nagel open source de universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel). Il n’enregistre que les jalons effectivement réalisés (en ignorant les dates prévisionnelles planifiées) et récupère le poids total en kilogrammes ainsi que le pays de destination lorsqu’ils sont renvoyés. Lorsque la recherche trouve l’envoi via une référence client, Peek affiche le numéro de suivi propre de Kuehne+Nagel à côté du tien sous « Kuehne+Nagel le suit sous le numéro » ; lorsqu’une référence correspond à plusieurs envois, Peek ne peut pas déterminer lequel est le tien. L’heure d’un scan inclut son décalage UTC lorsque le système de scan le connaît, et Peek conserve cet instant exact. Sinon, Peek date le scan sur le fuseau horaire de son lieu (heure de Berlin pour Hambourg, heure de Zurich pour Bâle), un scan sans lieu sur celui du scan voisin, sinon sur l’heure de Zurich, et affiche chaque scan à l’heure de ton appareil.
 

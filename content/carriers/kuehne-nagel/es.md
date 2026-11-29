@@ -3,7 +3,7 @@ title: Seguimiento Kuehne+Nagel: números, estados y entregas
 description: Sigue envíos terrestres, aéreos y marítimos de Kuehne+Nagel por referencia o enlace myKN: formatos de códigos, hitos, aduanas y opciones de contacto.
 slug: seguimiento-kuehne-nagel
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 Kuehne+Nagel es uno de los principales operadores logísticos mundiales, con cerca de 92.000 empleados en casi 1.300 sedes de alrededor de 100 países. Gestiona carga marítima, aérea y terrestre, y su [localizador público myKN](https://mykn.kuehne-nagel.com/public-tracking/) consulta envíos de todos los modos.
@@ -16,6 +16,7 @@ Peek admite referencias de Kuehne+Nagel de 6 a 35 letras y dígitos con al menos
 
 - **`RWM` seguido de 9 dígitos** (12 caracteres en total, como `RWM482917360`) — número de seguimiento de un envío por carretera de Kuehne+Nagel, que Peek identifica exclusivamente como de Kuehne+Nagel.
 - **`RAPI` seguido de 8 dígitos** (12 caracteres en total, como `RAPI48291736`) — número de seguimiento de Kuehne+Nagel que Peek también identifica exclusivamente como propio.
+- **`NTG` seguido de 9 dígitos** (12 caracteres en total, como `NTG482917360`) — número de seguimiento de Kuehne+Nagel; como 3 letras y 9 dígitos también coinciden con [Purolator](carrier:purolator) y [TNT Australia](carrier:tnt-au), Peek consulta primero a Kuehne+Nagel junto con ellos.
 - **2 dígitos, `A` y 9 dígitos** (12 caracteres en total, como `26A482917360`) — número de un envío terrestre. Este patrón coincide también con [Australia Post](carrier:australia-post) y [Colis Privé](carrier:colis-prive), de modo que Peek pregunta a Australia Post, Colis Privé y Kuehne+Nagel por orden (Kuehne+Nagel en segundo lugar en Suiza y Alemania).
 - **`NTG` seguido de 9 dígitos** (12 caracteres en total, como `NTG482917360`) — número de seguimiento propio de un envío de Kuehne+Nagel. Este patrón coincide también con [Colis Privé](carrier:colis-prive), [Purolator](carrier:purolator) y TNT Australia: Peek pregunta a los cuatro y sigue el paquete con el que conoce el número.
 
@@ -55,7 +56,7 @@ Las fechas planificadas mostradas en myKN son previsiones y no escaneos realizad
 
 ## Seguir Kuehne+Nagel con Peek
 
-Cuando pegas un número `RWM` o `RAPI` o un enlace `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` en Peek, Peek reconoce a Kuehne+Nagel al instante. Con un número `26A...`, Peek consulta por orden a los transportistas anteriores y muestra «Kuehne+Nagel tiene este paquete.» cuando Kuehne+Nagel responde. Para una carta de porte o referencia de cliente con otro formato, selecciona Kuehne+Nagel con **Cambiar** al añadir el paquete o **Cambiar transportista** en la pantalla de seguimiento.
+Cuando pegas un número `RWM` o `RAPI` o un enlace `mykn.kuehne-nagel.com/public-tracking/shipments?query=...` en Peek, Peek reconoce a Kuehne+Nagel al instante. Con un número `NTG...` o `26A...`, Peek consulta por orden a los transportistas anteriores y muestra «Kuehne+Nagel tiene este paquete.» cuando Kuehne+Nagel responde. Para una carta de porte o referencia de cliente con otro formato, selecciona Kuehne+Nagel con **Cambiar** al añadir el paquete o **Cambiar transportista** en la pantalla de seguimiento.
 
 Peek consulta directamente la búsqueda pública de envíos, los hitos de ruta y los avisos de transporte de Kuehne+Nagel mediante el [adaptador abierto de Kuehne+Nagel en universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel). Solo registra hitos realmente alcanzados (ignorando fechas previstas) y lee el peso total en kilogramos y el país de destino cuando aparecen. Si la búsqueda localiza el envío mediante una referencia de cliente, Peek muestra el número propio de Kuehne+Nagel junto al tuyo bajo «Kuehne+Nagel lo sigue con el número»; si una referencia coincide con varios envíos, Peek no puede saber cuál es el tuyo. Cuando el sistema de escaneo conoce el desfase UTC, Peek mantiene ese instante exacto; en caso contrario fecha el escaneo en la zona horaria del lugar (hora de Berlín para Hamburgo, hora de Zúrich para Basilea), un escaneo sin lugar en la del escaneo contiguo, si no en hora de Zúrich, y muestra cada escaneo en la hora de tu dispositivo.
 

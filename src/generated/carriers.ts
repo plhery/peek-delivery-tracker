@@ -24368,6 +24368,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-sledovani-zasilek",
+      "title": "SEUR sledování zásilky: čísla, stavy a místa Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "packeta",
       "catalog": "packeta",
       "slug": "packeta-sledovani-zasilky",
@@ -24512,6 +24520,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie zásielok InPost: čísla, stavy a vyzdvihnutie",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-sledovanie-zasielok",
+      "title": "SEUR sledovanie zásielky: čísla, stavy a miesta Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "packeta",
@@ -24690,6 +24706,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Poste Italiane csomagkövetés: számok, állapotok, átvétel",
       "name": "Poste Italiane",
       "color": "#eedc00"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-csomagkovetes",
+      "title": "SEUR csomagkövetés: számok, státuszok és Pickup pontok",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "packeta",
@@ -24900,6 +24924,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire Chronopost: numere, statusuri și puncte Pickup",
       "name": "Chronopost",
       "color": "#0056a7"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-urmarire-colet",
+      "title": "Urmărire SEUR: numere, statusuri și puncte Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "packeta",
@@ -25160,6 +25192,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-prosledyavane-na-pratka",
+      "title": "Проследяване на SEUR: номера, статуси и пунктове Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "4px",
       "catalog": "four-px",
       "slug": "4px-tracking",
@@ -25352,6 +25392,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση InPost: αριθμοί, καταστάσεις και θυρίδες",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-parakolouthisi",
+      "title": "Παρακολούθηση SEUR: αριθμοί, καταστάσεις και Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "amazon-logistics",

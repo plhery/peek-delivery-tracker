@@ -19,7 +19,7 @@
   {"id": "chronopost", "catalog": "chronopost", "name": "Chronopost", "languages": ["en", "fr", "pt", "de", "es", "it", "pl", "zh", "pt-br", "ru", "uk", "ro", "nl"]},
   { "id": "relais-colis", "catalog": "relais-colis", "name": "Relais Colis", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "poste-italiane", "catalog": "poste-italiane", "name": "Poste Italiane", "languages": ["en", "it", "de", "fr", "es", "pt", "pl", "zh", "pt-br", "nl", "hu"] },
-  { "id": "seur", "catalog": "seur", "name": "SEUR", "languages": ["en", "es", "pt", "fr", "de", "it", "pl", "zh", "pt-br", "ru", "sl", "lt", "lv", "et", "sr"] },
+  { "id": "seur", "catalog": "seur", "name": "SEUR", "languages": ["en", "es", "pt", "fr", "de", "it", "pl", "zh", "pt-br", "ru", "sl", "lt", "lv", "et", "sr", "cs", "sk", "hu", "ro", "bg", "el"] },
   {"id": "mrw", "catalog": "mrw", "name": "MRW", "languages": ["en", "es", "pt", "fr", "de", "it", "pl", "zh", "pt-br", "ru"]},
   { "id": "ctt", "catalog": "ctt", "name": "CTT", "languages": ["en", "pt", "es", "fr", "de", "it", "pl", "zh", "pt-br"] },
   { "id": "packeta", "catalog": "packeta", "name": "Packeta", "languages": ["en", "pl", "cs", "sk", "hu", "ro", "de", "fr", "es", "it", "pt", "zh", "pt-br"] },

@@ -152,7 +152,7 @@
   { "id": "spx-br", "catalog": "spx-br", "name": "SPX Express Brazil", "languages": ["en", "pt-br", "fr", "de", "es", "it", "pt", "pl", "zh"] },
   { "id": "eushipments", "catalog": "eushipments", "name": "euShipments", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "bg", "zh", "pt-br"] },
   { "id": "mhi", "catalog": "mhi", "name": "MHI", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "pengyou", "catalog": "pengyou", "name": "Pengyou", "languages": ["en", "es", "fr", "de", "it", "pt", "pl", "zh", "pt-br", "sk", "hu", "ro", "bg", "el", "hr", "uk", "sv", "da", "nb", "fi", "cs"] },
+  { "id": "pengyou", "catalog": "pengyou", "name": "Pengyou", "languages": ["en", "es", "fr", "de", "it", "pt", "pl", "zh", "pt-br", "sk", "hu", "ro", "bg", "el", "hr", "uk", "sv", "da", "nb", "fi", "cs", "sl", "lt", "lv", "et", "sr"] },
   { "id": "linhan", "catalog": "linhan", "name": "LinHan International", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "mtscn", "catalog": "mtscn", "name": "Meiteshun Logistics", "languages": ["en", "pt", "es", "de", "fr", "it", "pl", "zh", "pt-br", "nb", "ru", "bg", "el", "hu", "ro", "uk", "sv"] },
   { "id": "cttyex", "catalog": "cttyex", "name": "CTTYEX", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "sr"] },

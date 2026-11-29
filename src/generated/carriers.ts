@@ -26382,6 +26382,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-sledenje-posiljke",
+      "title": "Sledenje Pengyou: številke PY, skeni in koga vprašati",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "js-express",
       "catalog": "js-express",
       "slug": "js-express-sledenje-posiljki",
@@ -26590,6 +26598,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express siuntų sekimas: YT numeriai, būsenos, kontaktai",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-siuntu-sekimas",
+      "title": "Pengyou siuntų sekimas: PY numeriai, skenavimai ir kontaktai",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "wanbexpress",
@@ -26818,6 +26834,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4d148c"
     },
     {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-sutijuma-izsekosana",
+      "title": "Pengyou izsekošana: PY numuri, skenējumi un kam jautāt",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-sutijuma-sekosana",
@@ -27010,6 +27034,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express jälgimine: YT numbrid, staatused ja kontakt",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-paki-jalgimine",
+      "title": "Pengyou paki jälgimine: PY numbrid, skannid ja kontaktid",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "jrt",
@@ -27526,6 +27558,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express praćenje: YT brojevi, statusi i kontakt",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-pracenje-posiljke",
+      "title": "Pengyou praćenje: PY brojevi, skenovi i koga pitati",
+      "name": "Pengyou",
+      "color": "#043a82"
     },
     {
       "id": "cttyex",

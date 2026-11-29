@@ -25758,6 +25758,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-sledenje-posiljki",
+      "title": "SEUR sledenje pošiljki: številke, statusi in Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-sledenje-posiljki",
@@ -25902,6 +25910,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost sekimas: numeriai, statusai ir paštomatai",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-siuntos-sekimas",
+      "title": "SEUR siuntos sekimas: numeriai, būsenos ir Pickup punktai",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "orlen-paczka",
@@ -26130,6 +26146,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-sutijuma-izsekosana",
+      "title": "SEUR sūtījuma izsekošana: numuri, statusi un Pickup punkti",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
       "id": "dpd-pl",
       "catalog": "dpd-pl",
       "slug": "dpd-pl-sutijuma-sekosana",
@@ -26330,6 +26354,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost paki jälgimine: numbrid, staatused ja pakiautomaat",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-paki-jalgimine",
+      "title": "SEUR paki jälgimine: numbrid, olekud ja Pickup punktid",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "yanwen",
@@ -26814,6 +26846,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri praćenje paketa: statusi, ParcelShop i dostava",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-pracenje-posiljke",
+      "title": "SEUR praćenje pošiljke: brojevi, statusi i Pickup lokacije",
+      "name": "SEUR",
+      "color": "#0063b3"
     },
     {
       "id": "yanwen",

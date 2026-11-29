@@ -47,7 +47,11 @@
  * So does such a row, placed or not, up to 14 whole hours away, when it tells
  * the new carrier's words in its stage from a place that does not conflict
  * (WanB Express tells J&T Australia's scans two hours early, placed in the
- * state; DHLink reads GOFO's US scans on Beijing's clock).
+ * state; DHLink reads GOFO's US scans on Beijing's clock). Once such a pair
+ * shows the clock, the earlier carrier's other rows on it, to the second, go
+ * under the new carrier's row there in any stage and words, from a place that
+ * does not conflict (DHLink's "Shipment has delivered" beside GOFO's
+ * "Delivered, Door/Yard.", 14 hours early).
  *
  * The earlier carrier also publishes some of its own scans late, after the
  * new carrier's later ones are stored (trackingSync.ts asks it again for a day
@@ -251,18 +255,26 @@ export function relayCopies(row: JsonObject): Map<string, string> {
     return scan && copy.at > scan.at && copy.at - scan.at <= EXCHANGE_WINDOW_MS && !wholeHours(copy.at, scan.at)
       ? [{ copy, scan, gap: copy.at - scan.at }] : [];
   });
+  const worded = (copy: Scan, scan: Scan) => twinHours(copy.at, scan.at, WORDED_TWIN_HOURS) && copy.stage === scan.stage
+    && told(copy.text) !== '' && told(copy.text) === told(scan.text) && !placesConflict(copy.words, scan.words);
   const twins = scans.filter((copy) => copy.source === earlier && copy.at % MINUTE_MS !== 0)
     .flatMap((copy) => scans.filter((scan) => scan.source === current
-      && ((!copy.placed && twinHours(copy.at, scan.at)) || (twinHours(copy.at, scan.at, WORDED_TWIN_HOURS)
-        && copy.stage === scan.stage && told(copy.text) !== '' && told(copy.text) === told(scan.text)
-        && !placesConflict(copy.words, scan.words))))
+      && ((!copy.placed && twinHours(copy.at, scan.at)) || worded(copy, scan)))
+      .map((scan) => ({ copy, scan, gap: Math.abs(scan.at - copy.at) })));
+  // The clocks those in the same words show: the earlier carrier's other rows read on one of them, to the second, tell the
+  // new carrier's scan there in words and a stage of their own (DHLink's "Shipment has delivered" for GOFO's "Delivered").
+  const seconds = (at: number) => Math.floor(at / SECOND_MS);
+  const clocks = new Set(twins.filter(({ copy, scan }) => worded(copy, scan)).map(({ copy, scan }) => seconds(scan.at) - seconds(copy.at)));
+  const clocked = clocks.size === 0 ? [] : scans.filter((copy) => copy.source === earlier && copy.at % MINUTE_MS !== 0)
+    .flatMap((copy) => scans.filter((scan) => scan.source === current && clocks.has(seconds(scan.at) - seconds(copy.at))
+      && !placesConflict(copy.words, scan.words))
       .map((scan) => ({ copy, scan, gap: Math.abs(scan.at - copy.at) })));
   const paired = new Set<string>();
   // Of pairs as close, the new carrier's scan, then those telling the same words, then the same stage, so that each copy
   // goes under its own scan: a third carrier's row of that scan pairs with it after (otherCarrierCopies).
   const unlike = ({ copy, scan }: (typeof candidates)[number]) => (copy.text === scan.text ? 0 : 2) + (copy.stage === scan.stage ? 0 : 1);
   const other = ({ scan }: (typeof candidates)[number]) => scan.source === current ? 0 : 1;
-  for (const list of [candidates, minutes, exchanged, twins]) {
+  for (const list of [candidates, minutes, exchanged, twins, clocked]) {
     const apart = ({ copy, scan }: (typeof candidates)[number]) => Math.abs(scan.at - copy.at);
     list.sort((a, b) => a.gap - b.gap || apart(a) - apart(b) || other(a) - other(b) || unlike(a) - unlike(b) || a.copy.at - b.copy.at
       || a.copy.id.localeCompare(b.copy.id) || a.scan.id.localeCompare(b.scan.id));

@@ -398,6 +398,48 @@ describe('relayCopies', () => {
     ]))).toEqual(new Map());
   });
 
+  it('pairs the earlier carrier\'s other rows on the clock its rows in the new carrier\'s words show, in any stage and words', () => {
+    // DHLink reads GOFO's US scans on Beijing's clock, 13 hours early in Indiana and 14 in Missouri, and tells some in its own words.
+    const told = (id: string, source: string, stage: string, at: string, description: string, location: string) =>
+      ({ ...scan(id, source, stage, at), description, location });
+    const parcel = (tracking_events: object[]) => ({
+      carrier: 'dhlink', carrier_data: { original_carrier: 'dhlink', active_tracking_carrier: 'gofo' }, tracking_events,
+    });
+    const twins = [
+      told('loaded-early', 'dhlink', 'in_transit', '2026-11-21T10:54:45Z', 'Loaded on Vehicle', 'Lebanon, US'),
+      told('loaded', 'gofo', 'in_transit', '2026-11-21T23:54:45Z', 'Loaded on Vehicle', 'Lebanon, IN'),
+      told('round-early', 'dhlink', 'out_for_delivery', '2026-11-22T00:57:41Z', 'Out for Delivery', 'Saint Louis, US'),
+      told('round', 'gofo', 'out_for_delivery', '2026-11-22T14:57:41Z', 'Out for Delivery', 'Saint Louis, MO'),
+    ];
+    const own = [
+      told('picked-early', 'dhlink', 'in_transit', '2026-11-21T06:43:12Z', 'Package picked up by last-mile carrier', 'Lebanon, US'),
+      told('arrived', 'gofo', 'in_transit', '2026-11-21T19:43:12Z', 'Arrived at GOFO Regional Hub', 'Lebanon, IN'),
+      told('handed-early', 'dhlink', 'out_for_delivery', '2026-11-20T14:15:54Z', 'Out for Delivery', 'Lebanon, US'),
+      told('handed', 'gofo', 'in_transit', '2026-11-21T03:15:54Z', 'In Transit to Next Facility', 'Lebanon, IN'),
+      told('delivered-early', 'dhlink', 'delivered', '2026-11-22T05:28:37Z', 'Shipment has delivered', 'Saint Louis, US'),
+      told('delivered', 'gofo', 'delivered', '2026-11-22T19:28:37Z', 'Delivered, Door/Yard.', 'Saint Louis, MO'),
+    ];
+    expect(relayCopies(parcel([...twins, ...own]))).toEqual(new Map([
+      ['loaded-early', 'loaded'], ['round-early', 'round'],
+      ['picked-early', 'arrived'], ['handed-early', 'handed'], ['delivered-early', 'delivered'],
+    ]));
+    // Without a row in the new carrier's words on that clock, they are two scans each.
+    expect(relayCopies(parcel(own))).toEqual(new Map());
+    expect(relayCopies(parcel([...twins.slice(0, 2), ...own])))
+      .toEqual(new Map([['loaded-early', 'loaded'], ['picked-early', 'arrived'], ['handed-early', 'handed']]));
+    // Another clock, a second off, a place that conflicts, or on a minute's first second: two scans.
+    expect(relayCopies(parcel([...twins,
+      told('twelve', 'dhlink', 'in_transit', '2026-11-23T01:10:00.5Z', 'Sorted', 'Lebanon, US'),
+      told('twelve-scan', 'gofo', 'in_transit', '2026-11-23T13:10:00Z', 'Arrived at GOFO Delivery Station', 'Lebanon, IN'),
+      told('off', 'dhlink', 'in_transit', '2026-11-24T01:10:06Z', 'Sorted', 'Lebanon, US'),
+      told('off-scan', 'gofo', 'in_transit', '2026-11-24T14:10:05Z', 'Arrived at GOFO Delivery Station', 'Lebanon, IN'),
+      told('there', 'dhlink', 'in_transit', '2026-11-25T01:10:05Z', 'Sorted', 'Paris, FR'),
+      told('there-scan', 'gofo', 'in_transit', '2026-11-25T14:10:05Z', 'Arrived at GOFO Delivery Station', 'Saint Louis, MO'),
+      told('minute', 'dhlink', 'in_transit', '2026-11-26T01:10:00Z', 'Sorted', 'Lebanon, US'),
+      told('minute-scan', 'gofo', 'in_transit', '2026-11-26T14:10:00Z', 'Arrived at GOFO Delivery Station', 'Lebanon, IN'),
+    ]))).toEqual(new Map([['loaded-early', 'loaded'], ['round-early', 'round']]));
+  });
+
   it('pairs with a universal provider\'s row of the new leg, and only in a parcel that was handed over', () => {
     const rows = [
       scan('in-france', 'unknown', 'in_transit', '2026-10-06T05:18:36Z'),

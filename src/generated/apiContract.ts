@@ -13308,7 +13308,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Sao_Paulo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "loggi"
+      "adapter": "loggi",
+      "browserRecognitionRank": 130
     },
     "linkRules": [
       {
@@ -13321,7 +13322,8 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^(?=[A-Z0-9]*[A-Z])[A-Z0-9]{8}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^[A-Z]{4}\\d[A-Z]{7}\\d$",

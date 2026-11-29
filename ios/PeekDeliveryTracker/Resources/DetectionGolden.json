@@ -111621,6 +111621,19 @@
     "candidates": []
   },
   {
+    "input": "PLT999999998",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "purolator",
+      "tnt-au"
+    ],
+    "asked": [
+      "tnt-au",
+      "purolator"
+    ]
+  },
+  {
     "input": "PN00019954019",
     "carrier": "unknown",
     "confidence": "low",

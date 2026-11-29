@@ -3,7 +3,7 @@ title: Suivi Poșta Română : numéros RO, statuts et douane
 description: Suis un envoi Poșta Română : format RO, sens des statuts roumains, colis de l'étranger, frais de douane, réclamations et contacts.
 slug: suivi-posta-romana
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) assure le service postal universel en Roumanie et dessert chaque ville et village du pays. Suis un envoi sur sa page [Track & Trace](https://www.posta-romana.ro/en/track-trace.html) ou colle le numéro dans le champ ci-dessus. Chaque poste ne fournit d'informations que pour sa propre partie du trajet, si bien que le suivi de Poșta Română couvre uniquement la Roumanie : un colis venant d'une boutique à l'étranger apparaît d'abord sur le suivi de la poste d'envoi, puis sur celui de Poșta Română dès son arrivée en Roumanie. Tu ne trouves pas ton numéro ? Consulte [comment trouver un numéro de suivi](guide:find-tracking-number).
@@ -69,7 +69,7 @@ Coordonnées publiées par Poșta Română :
 
 - **Téléphone :** 021 9393, du lundi au vendredi, de 8 h 00 à 20 h 00, heure de Roumanie. Appel au tarif normal.
 - **E-mail :** suportclienti@ro.post.
-- **Réclamations :** en ligne via le formulaire interne ou le [formulaire de réclamation internationale](https://www.posta-romana.ro/en/reclamatii-externe.html), au guichet d'un bureau de poste ou par courrier avec accusé de réception. Poșta Română ne prend pas de réclamations par téléphone ni via son formulaire d'assistance client.
+- **Réclamations :** en ligne via le formulaire interne ou le [formulaire de réclamation internationale](https://www.posta-romana.ro/reclamatii-externe.html), au guichet d'un bureau de poste ou par courrier avec accusé de réception. Poșta Română ne prend pas de réclamations par téléphone ni via son formulaire d'assistance client.
 
 Poșta Română ne demande jamais de coordonnées bancaires, de numéros de carte ou de codes PIN, ni de paiement en ligne pour des frais de livraison. Voir [SMS d'arnaque à la livraison](guide:delivery-scam-texts).
 
@@ -111,7 +111,7 @@ Pour les achats en ligne, oui. Les commandes jusqu'à 150 € supportent un droi
 - [Poșta Română : Ajutor (copie archivée)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – services suivis, périmètre de chaque poste, indemnisation en bureau de poste, déclarations en douane, TVA 21 %, frais de présentation et de courtage, bureau d'échange, retours sans données, paiement, déclaration par soi-même
 - [Poșta Română : Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – droit de 3 € par article depuis le 1er juillet 2026, EORI pour les cadeaux
 - [Poșta Română : Termeni și condiții](https://www.posta-romana.ro/a119/termeni-de-utilizare/termeni-si-conditii.html) – service universel, livraison partout en Roumanie, norme Z+5, garde de 5 jours, responsabilité, règles de réclamation
-- [Poșta Română : International complaint](https://www.posta-romana.ro/en/reclamatii-externe.html) – qui peut réclamer, motifs de réclamation
+- [Poșta Română : International complaint](https://www.posta-romana.ro/reclamatii-externe.html) – qui peut réclamer, motifs de réclamation
 - [Poșta Română : Contact](https://www.posta-romana.ro/contact.html) – téléphone, e-mail, horaires, pas de réclamation par téléphone ni via le formulaire d'assistance
 - [Commission européenne : réforme douanière de l'UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – droit de 3 €, taxe de traitement de 2 €
 - [Commission européenne : orientations sur le droit de 3 € et la taxe de traitement de l'Union (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – calcul par article, définition d'un article

@@ -3,7 +3,7 @@ title: Śledzenie Poșta Română: numery RO, statusy i cło
 description: Śledź przesyłkę Poșta Română: format RO, rumuńskie statusy po polsku, paczki z zagranicy, opłaty celne, reklamacje i kontakt.
 slug: sledzenie-posta-romana
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) świadczy powszechne usługi pocztowe w Rumunii i doręcza przesyłki do każdego miasta i wsi w kraju. Śledź przesyłkę na jej stronie [Track & Trace](https://www.posta-romana.ro/en/track-trace.html) albo wklej numer w polu powyżej. Każda poczta podaje informacje tylko ze swojego odcinka trasy, więc śledzenie Poșta Română obejmuje wyłącznie Rumunię: paczka z zagranicznego sklepu najpierw pojawia się u poczty nadania, a w Poșta Română dopiero po dotarciu do Rumunii. Nie możesz znaleźć numeru? Zobacz [jak znaleźć numer śledzenia](guide:find-tracking-number).
@@ -69,7 +69,7 @@ Kanały kontaktu Poșta Română:
 
 - **Telefon:** 021 9393, od poniedziałku do piątku 8:00–20:00 czasu rumuńskiego. Opłata jak za zwykłe połączenie.
 - **E-mail:** suportclienti@ro.post.
-- **Reklamacje:** online przez formularz krajowy lub [formularz reklamacji międzynarodowej](https://www.posta-romana.ro/en/reclamatii-externe.html), w okienku pocztowym lub pocztą za potwierdzeniem odbioru. Poșta Română nie przyjmuje reklamacji telefonicznie ani przez ogólny formularz wsparcia.
+- **Reklamacje:** online przez formularz krajowy lub [formularz reklamacji międzynarodowej](https://www.posta-romana.ro/reclamatii-externe.html), w okienku pocztowym lub pocztą za potwierdzeniem odbioru. Poșta Română nie przyjmuje reklamacji telefonicznie ani przez ogólny formularz wsparcia.
 
 Poșta Română nie prosi o dane bankowe, numery kart ani kody PIN ani o płatność online za opłaty doręczeniowe. Zobacz [fałszywe SMS-y o paczkach](guide:delivery-scam-texts).
 
@@ -111,7 +111,7 @@ Przy zakupach online tak. Zamówienia do 150 € objęte są cłem 3 € za pozy
 - [Poșta Română: Ajutor (kopia archiwalna)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – usługi śledzone, zakres poszczególnych poczt, odszkodowanie na każdej poczcie, zgłoszenia celne, VAT 21%, opłaty za przedstawienie i obsługę celną, urząd wymiany, zwroty bez danych, płatność, samodzielne zgłoszenie
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – cło 3 € za pozycję od 1 lipca 2026, EORI dla prezentów
 - [Poșta Română: Termeni și condiții](https://www.posta-romana.ro/a119/termeni-de-utilizare/termeni-si-conditii.html) – usługa powszechna, doręczenia w całej Rumunii, Z+5, 5 dni przechowywania, odpowiedzialność, zasady reklamacji
-- [Poșta Română: International complaint](https://www.posta-romana.ro/en/reclamatii-externe.html) – kto może reklamować, powody reklamacji
+- [Poșta Română: International complaint](https://www.posta-romana.ro/reclamatii-externe.html) – kto może reklamować, powody reklamacji
 - [Poșta Română: Contact](https://www.posta-romana.ro/contact.html) – telefon, e-mail, godziny, bez reklamacji telefonicznych ani przez formularz wsparcia
 - [Komisja Europejska: reforma celna UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – cło 3 €, opłata manipulacyjna 2 €
 - [Komisja Europejska: wytyczne w sprawie cła 3 € i unijnej opłaty manipulacyjnej (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – stawka za pozycję, definicja pozycji

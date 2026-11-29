@@ -3,7 +3,7 @@ title: Poșta Română Sendungsverfolgung: RO-Nummern und Zoll
 description: Poșta Română Sendung verfolgen: RO-Nummernformat, rumänische Status erklärt, Pakete aus dem Ausland, Zollgebühren, Reklamationen und Kontakt.
 slug: posta-romana-sendungsverfolgung
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) erbringt den Universaldienst für Post in Rumänien und liefert in jede Stadt und jedes Dorf des Landes. Verfolge eine Sendung auf ihrer [Track-&-Trace-Seite](https://www.posta-romana.ro/en/track-trace.html) oder füge die Nummer oben ein. Jede Post zeigt nur ihren eigenen Abschnitt des Weges, sodass das Tracking von Poșta Română ausschließlich Rumänien abdeckt: Ein Paket aus einem ausländischen Shop erscheint zunächst bei der Absenderpost und erst nach Ankunft in Rumänien bei Poșta Română. Du findest deine Nummer nicht? Siehe [Sendungsnummer finden](guide:find-tracking-number).
@@ -69,7 +69,7 @@ Kontaktwege von Poșta Română:
 
 - **Telefon:** 021 9393, Montag bis Freitag von 8:00 bis 20:00 Uhr rumänischer Zeit. Anrufe zum Normaltarif.
 - **E-Mail:** suportclienti@ro.post.
-- **Reklamationen:** online über das nationale oder das [internationale Reklamationsformular](https://www.posta-romana.ro/en/reclamatii-externe.html), am Postschalter oder per Post mit Rückschein. Poșta Română nimmt keine Reklamationen telefonisch oder über das allgemeine Supportformular an.
+- **Reklamationen:** online über das nationale oder das [internationale Reklamationsformular](https://www.posta-romana.ro/reclamatii-externe.html), am Postschalter oder per Post mit Rückschein. Poșta Română nimmt keine Reklamationen telefonisch oder über das allgemeine Supportformular an.
 
 Poșta Română fragt niemals nach Bankdaten, Kartennummern oder PINs und verlangt keine Online-Zahlung für Zustellgebühren. Siehe [Fake-SMS zu Paketen](guide:delivery-scam-texts).
 
@@ -111,7 +111,7 @@ Bei Online-Bestellungen ja. Für Bestellungen bis 150 € fallen 3 € EU-Zoll p
 - [Poșta Română: Ajutor (archivierte Kopie)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – verfolgbare Dienste, Zuständigkeit der Postdienste, Entschädigung in jeder Postfiliale, Zollanmeldungen, 21 % MwSt., Gestellungs- und Abwicklungsgebühr, Auswechslungsamt, Rücksendungen ohne Daten, Zahlung, Selbstverzollung
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – 3 € Zoll je Artikel seit 1. Juli 2026, EORI für Geschenke
 - [Poșta Română: Termeni și condiții](https://www.posta-romana.ro/a119/termeni-de-utilizare/termeni-si-conditii.html) – Universaldienst, Zustellung überall in Rumänien, Z+5, 5 Tage Lagerfrist, Haftung, Reklamationsregeln
-- [Poșta Română: International complaint](https://www.posta-romana.ro/en/reclamatii-externe.html) – wer reklamieren kann, Reklamationsgründe
+- [Poșta Română: International complaint](https://www.posta-romana.ro/reclamatii-externe.html) – wer reklamieren kann, Reklamationsgründe
 - [Poșta Română: Contact](https://www.posta-romana.ro/contact.html) – Telefon, E-Mail, Zeiten, keine Reklamationen per Telefon oder Supportformular
 - [Europäische Kommission: EU-Zollreform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € Zoll, 2 € Bearbeitungsgebühr
 - [Europäische Kommission: Leitfaden zu 3 € Zoll und Unions-Bearbeitungsgebühr (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – pro Artikel, Definition eines Artikels

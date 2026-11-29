@@ -3,7 +3,7 @@ title: Tracking Poșta Română: codici RO, stati e dogana
 description: Traccia una spedizione Poșta Română: formato RO, stati in rumeno spiegati, pacchi dall'estero, dazi e tasse doganali, reclami e contatti.
 slug: tracking-posta-romana
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-29
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) fornisce il servizio postale universale in Romania e consegna in ogni città e villaggio del paese. Traccia una spedizione sulla sua pagina [Track & Trace](https://www.posta-romana.ro/en/track-trace.html) o incolla il codice nel riquadro in alto. Ogni operatore postale fornisce informazioni solo per la propria parte di viaggio, quindi il tracker di Poșta Română copre solo la Romania: un pacco da un negozio estero compare prima sul sito delle poste mittenti e su quello di Poșta Română appena entra in Romania. Non trovi il codice? Vedi [come trovare il codice di tracciamento](guide:find-tracking-number).
@@ -69,7 +69,7 @@ Canali di Poșta Română:
 
 - **Telefono:** 021 9393, dal lunedì al venerdì, dalle 8:00 alle 20:00 ora rumena. Chiamata a tariffa ordinaria.
 - **Email:** suportclienti@ro.post.
-- **Reclami:** online con il modulo interno o il [modulo di reclamo internazionale](https://www.posta-romana.ro/en/reclamatii-externe.html), allo sportello di un ufficio postale oppure per posta con ricevuta di ritorno. Poșta Română non accetta reclami per telefono né tramite il modulo di supporto generico.
+- **Reclami:** online con il modulo interno o il [modulo di reclamo internazionale](https://www.posta-romana.ro/reclamatii-externe.html), allo sportello di un ufficio postale oppure per posta con ricevuta di ritorno. Poșta Română non accetta reclami per telefono né tramite il modulo di supporto generico.
 
 Poșta Română non chiede mai dati bancari, numeri di carta o PIN, né pagamenti online per spese di consegna. Vedi [SMS truffa sulle consegne](guide:delivery-scam-texts).
 
@@ -111,7 +111,7 @@ Per gli acquisti online, sì. Gli ordini fino a 150 € prevedono un dazio di 3 
 - [Poșta Română: Ajutor (copia archiviata)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – servizi tracciabili, competenza di ogni operatore, indennizzo in qualsiasi ufficio postale, dichiarazioni doganali, IVA al 21%, diritti di presentazione e di intermediazione, ufficio di scambio, resi senza dati, pagamento, dichiarazione autonoma
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – dazio di 3 € per articolo dal 1° luglio 2026, EORI per regali
 - [Poșta Română: Termeni și condiții](https://www.posta-romana.ro/a119/termeni-de-utilizare/termeni-si-conditii.html) – servizio universale, consegna in tutta la Romania, standard Z+5, giacenza di 5 giorni, responsabilità, regole sui reclami
-- [Poșta Română: International complaint](https://www.posta-romana.ro/en/reclamatii-externe.html) – chi può reclamare, motivi di reclamo
+- [Poșta Română: International complaint](https://www.posta-romana.ro/reclamatii-externe.html) – chi può reclamare, motivi di reclamo
 - [Poșta Română: Contact](https://www.posta-romana.ro/contact.html) – telefono, email, orari, nessun reclamo per telefono o dal modulo di assistenza
 - [Commissione europea: riforma doganale UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – dazio di 3 €, tariffa di gestione di 2 €
 - [Commissione europea: guida sul dazio di 3 € e la tariffa di gestione dell'Unione (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – per articolo, definizione di articolo

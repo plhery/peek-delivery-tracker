@@ -3,7 +3,7 @@ title: Rastreamento Poșta Română: códigos RO, status e alfândega
 description: Rastreie envios da Poșta Română: formato de códigos RO, status em romeno explicados, encomendas do exterior, taxas aduaneiras, reclamações e telefone.
 slug: posta-romana-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 A Poșta Română (Compania Națională Poșta Română, CNPR) opera o serviço postal universal da Romênia e realiza entregas em todas as cidades e vilas do país. Acompanhe um envio na [página Track & Trace](https://www.posta-romana.ro/en/track-trace.html) ou cole o número na caixa acima. Cada correio informa apenas o trecho dentro do próprio país, portanto o rastreador da Poșta Română cobre somente a Romênia: uma encomenda vinda de uma loja no exterior aparece primeiro no rastreador do correio de origem e passa a aparecer na Poșta Română quando chega à Romênia. Não encontra seu código? Veja [como encontrar seu código de rastreamento](guide:find-tracking-number).
@@ -69,7 +69,7 @@ Canais da Poșta Română:
 
 - **Telefone:** `021 9393`, de segunda a sexta, das 8h às 20h (horário da Romênia). Chamadas cobradas na tarifa normal.
 - **E-mail:** `suportclienti@ro.post`.
-- **Reclamações:** online pelo formulário interno ou [formulário de reclamação internacional](https://www.posta-romana.ro/en/reclamatii-externe.html), no balcão de uma agência postal ou por carta com aviso de recebimento. A Poșta Română não aceita reclamações por telefone nem pelo formulário comum de Suporte ao Cliente.
+- **Reclamações:** online pelo formulário interno ou [formulário de reclamação internacional](https://www.posta-romana.ro/reclamatii-externe.html), no balcão de uma agência postal ou por carta com aviso de recebimento. A Poșta Română não aceita reclamações por telefone nem pelo formulário comum de Suporte ao Cliente.
 
 A Poșta Română não pede dados bancários, números de cartão ou senhas, nem pagamento online de taxas de entrega. Veja [golpes de SMS de entrega](guide:delivery-scam-texts).
 
@@ -111,7 +111,7 @@ Em compras online, sim. Pedidos de até €150 pagam €3 de imposto aduaneiro p
 - [Poșta Română: Ajutor (cópia arquivada)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – serviços rastreáveis, cobertura de cada correio, indenização em qualquer agência, declarações aduaneiras, IVA de 21%, taxas de apresentação e despacho, centro de intercâmbio, devolução sem dados, pagamento e autodeclaração
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – imposto de €3 por item desde 1º de julho de 2026 e EORI para presentes
 - [Poșta Română: Termeni și condiții](https://www.posta-romana.ro/a119/termeni-de-utilizare/termeni-si-conditii.html) – serviço universal, entrega em toda a Romênia, Z+5, guarda de 5 dias, responsabilidade e regras de reclamação
-- [Poșta Română: International complaint](https://www.posta-romana.ro/en/reclamatii-externe.html) – quem pode reclamar e motivos aceitos
+- [Poșta Română: International complaint](https://www.posta-romana.ro/reclamatii-externe.html) – quem pode reclamar e motivos aceitos
 - [Poșta Română: Contact](https://www.posta-romana.ro/contact.html) – telefone, e-mail, horários e restrição de reclamações por telefone ou formulário comum
 - [Comissão Europeia: Reforma Aduaneira da UE](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – imposto de €3 e taxa de manuseio de €2
 - [Comissão Europeia: Orientação sobre o imposto aduaneiro de €3 e taxa de manuseio da União (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – cobrança por item e definição de item

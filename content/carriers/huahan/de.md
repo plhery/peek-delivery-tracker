@@ -3,7 +3,7 @@ title: HuaHan Logistics Sendungsverfolgung: HHW…YQ & Zusteller
 description: HuaHan Logistics (华翰物流) Paket aus China verfolgen: Aufbau der HHW…YQ-Nummer, Bedeutung aller Scans, lokaler Zusteller, Zoll und Tracking in Peek.
 slug: huahan-logistics-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 HuaHan Logistics (华翰物流, auch HuaHan Express oder 华翰速递) ist ein chinesischer Logistikdienstleister für den grenzüberschreitenden Onlinehandel, der Pakete per Luftfracht oder über den Postweg aus China ausfliegt und sie im Zielland an einen lokalen Paketdienst für die letzte Meile übergibt. Wenn ein Online-Shop deine Bestellung mit HuaHan verschickt hat, erkennst du die Sendung an einer Nummer, die mit `HHW` beginnt und mit `YQ` endet – füge sie einfach oben in das Suchfeld ein. HuaHans öffentlicher Tracker unter [hh-exp.cn/WebTrack/CargoTrack.html](https://www.hh-exp.cn/WebTrack/CargoTrack.html) zeigt bei vielen Sendungen auch den lokalen Zustelldienst sowie dessen eigene Sendungsnummer an.
@@ -172,6 +172,6 @@ An den Online-Shop oder Marktplatz, bei dem du gekauft hast – der Händler hat
 - [Europäische Kommission: Territorial Scope (auf Englisch)](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – Helgoland und Büsingen außerhalb des Zoll- und Mehrwertsteuergebiets der EU
 - [DHL: Fragen zu Kosten bei der Zollabfertigung](https://www.dhl.de/de/privatkunden/hilfe-kundenservice/themen/international/zoll/fragen-zu-kosten.html) – 7,50 € brutto Auslagepauschale der Deutschen Post in Deutschland, Ausnahmen und Bezahlung bei Zustellung oder in der Filiale
 - [DHL: Sicherheitshinweise](https://www.dhl.de/de/toolbar/footer/sicherheitshinweise.html) – keine Zahlungs- oder Datenabfragen per SMS durch DHL und Meldeadresse phishing@dhl.com
-- [BAZG: Empfangen von Briefen und Paketen](https://www.bazg.admin.ch/bazg/de/home/information-private/interneteinkauf--post--und-kuriersendungen/einfuhr-in-die-schweiz/empfangen-von-briefen-und-paketen.html) – Verzicht auf Zoll- und Einfuhrsteuerbeträge bis jeweils 5 CHF in der Schweiz sowie gesonderte Verzollungsgebühren der Transporteure
+- [BAZG: Empfangen von Briefen und Paketen](https://www.bazg.admin.ch/de/empfangen-von-briefen-und-paketen) – Verzicht auf Zoll- und Einfuhrsteuerbeträge bis jeweils 5 CHF in der Schweiz sowie gesonderte Verzollungsgebühren der Transporteure
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `HHW…YQ`-Format, Rechenaufgabe, Codes und Scan-Wortlaute von HuaHan, China Post, Landmark Global/bpost, DPD, Sameday, DHL, CTT Express und USPS, Uhrzeiten und Übergabe an den lokalen Zusteller
 :::

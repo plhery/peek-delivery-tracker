@@ -3,7 +3,7 @@ title: Poșta Română 罗马尼亚邮政追踪：单号格式、状态与关税
 description: 追踪罗马尼亚邮政（Poșta Română）包裹：RO 单号格式、罗马尼亚语状态含义、国际来件与海关税费、投诉理赔及客服电话。
 slug: posta-romana-tracking
 published: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 罗马尼亚邮政（Poșta Română，全称 Compania Națională Poșta Română / CNPR）是罗马尼亚的普遍邮政服务运营商，派送网络覆盖全国每一个城镇与乡村。你可在其 [Track & Trace 页面](https://www.posta-romana.ro/en/track-trace.html)查询邮件，或将单号粘贴到上方输入框中。各国邮政仅提供本国境内的物流记录，因此 Poșta Română 追踪器只涵盖罗马尼亚境内段：海外网购包裹会先显示在发件国邮政的追踪系统中，抵达罗马尼亚后才出现在 Poșta Română 页面上。找不到单号？请参阅[如何找到你的追踪单号](guide:find-tracking-number)（英文）。
@@ -69,7 +69,7 @@ Poșta Română 的联系渠道如下：
 
 - **电话：** `021 9393`，罗马尼亚时间周一至周五 8:00–20:00（按普通市话计费）。
 - **电子邮箱：** `suportclienti@ro.post`。
-- **正式投诉：** 通过国内或[国际在线投诉表单](https://www.posta-romana.ro/en/reclamatii-externe.html)、邮局柜台或带回执的挂号信提交。Poșta Română 不通过电话或普通客服表单受理投诉。
+- **正式投诉：** 通过国内或[国际在线投诉表单](https://www.posta-romana.ro/reclamatii-externe.html)、邮局柜台或带回执的挂号信提交。Poșta Română 不通过电话或普通客服表单受理投诉。
 
 Poșta Română 不会要求客户透露银行信息、卡号或密码，也不会要求在线支付派送费。详见[快递诈骗短信防范指南](guide:delivery-scam-texts)（英文）。
 
@@ -111,7 +111,7 @@ Peek 直接读取 Poșta Română 自己的追踪数据，保留罗马尼亚语�
 - [Poșta Română: Ajutor（存档副本）](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – 可追踪服务、各国邮政分段追踪、任意邮局索赔、报关要求、21% 增值税、呈报费与代理费、互换局、无数据退运、缴费方式及自行申报
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – 自 2026 年 7 月 1 日起每项商品 3 欧元关税及礼品 EORI 要求
 - [Poșta Română: Termeni și condiții](https://www.posta-romana.ro/a119/termeni-de-utilizare/termeni-si-conditii.html) – 普遍邮政服务、全境派送、Z+5 时效、5 天保管期、责任限额与投诉规则
-- [Poșta Română: International complaint](https://www.posta-romana.ro/en/reclamatii-externe.html) – 投诉人资格与受理原因
+- [Poșta Română: International complaint](https://www.posta-romana.ro/reclamatii-externe.html) – 投诉人资格与受理原因
 - [Poșta Română: Contact](https://www.posta-romana.ro/contact.html) – 电话、邮箱、工作时间及不受理电话/普通表单投诉说明
 - [欧盟委员会：欧盟海关改革](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 欧元关税与 2 欧元欧盟处理费
 - [欧盟委员会：3 欧元关税与欧盟处理费指南（PDF）](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 按项计费及“商品项”定义

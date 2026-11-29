@@ -3,7 +3,7 @@ title: Poșta Română tracking: numbers, statuses and customs
 description: Track a Poșta Română item: what an RO number looks like, what each Romanian status means, parcels from abroad, customs fees, complaints and who to call.
 slug: posta-romana-tracking
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 Poșta Română (Compania Națională Poșta Română, CNPR) provides Romania's universal postal service and delivers to every town and village in the country. Track an item on its [Track & Trace page](https://www.posta-romana.ro/en/track-trace.html), or paste the number in the box above. Each post gives information only for its own part of the journey, so Poșta Română's tracker covers Romania only: a parcel from a shop abroad shows on the sending post's tracker first, and on Poșta Română's once it reaches Romania. Can't find your number? See [how to find a tracking number](guide:find-tracking-number).
@@ -69,7 +69,7 @@ Poșta Română's channels:
 
 - **Phone:** 021 9393, Monday to Friday, 8am to 8pm Romanian time. Calls are charged at the normal rate.
 - **Email:** suportclienti@ro.post.
-- **Complaints:** online with the internal or [international complaint form](https://www.posta-romana.ro/en/reclamatii-externe.html), at a post office counter, or by post with confirmation of receipt. Poșta Română doesn't take complaints by phone or through its Customer Support form.
+- **Complaints:** online with the internal or [international complaint form](https://www.posta-romana.ro/reclamatii-externe.html), at a post office counter, or by post with confirmation of receipt. Poșta Română doesn't take complaints by phone or through its Customer Support form.
 
 Poșta Română doesn't ask customers for bank details, card numbers or PINs, or for an online payment of delivery fees. See [delivery scam texts](guide:delivery-scam-texts).
 
@@ -111,7 +111,7 @@ For online orders, yes. Orders up to €150 carry a €3 customs duty per item, 
 - [Poșta Română: Ajutor (archived copy)](https://web.archive.org/web/20260713182410/https://www.posta-romana.ro/ajutor.html) – trackable services, posts covering their own part, compensation at any post office, customs declarations, 21% VAT, presentation and brokerage fees, exchange office, returns without data, payment, declaring yourself
 - [Poșta Română: Modificări vamale începând cu 01.07.2026](https://www.posta-romana.ro/a2050/servicii-destinatari/informatii-utile/intrebari-frecvente/modificari-vamale-incepand-cu-01072026.html) – €3 duty per item from 1 July 2026, EORI for gifts
 - [Poșta Română: Termeni și condiții](https://www.posta-romana.ro/a119/termeni-de-utilizare/termeni-si-conditii.html) – universal service, delivery everywhere in Romania, Z+5, 5-day hold, liability, complaint rules
-- [Poșta Română: International complaint](https://www.posta-romana.ro/en/reclamatii-externe.html) – who can complain, complaint reasons
+- [Poșta Română: International complaint](https://www.posta-romana.ro/reclamatii-externe.html) – who can complain, complaint reasons
 - [Poșta Română: Contact](https://www.posta-romana.ro/contact.html) – phone, email, hours, no complaints by phone or through the support form
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty, €2 handling fee
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – per item, what an item is

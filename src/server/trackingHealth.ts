@@ -203,6 +203,11 @@ export function healthMessage(incident: JsonObject): { title: string; nextSteps:
       nextSteps: 'The carrier\'s three latest lookups answered through its browser step or a provider, the direct failures that left a parcel without an answer are under the threshold, and none came in two hours. The direct step may still fail on every check; unanswered checks open a new incident when at least 10 of them are also a fifth of the day\'s direct checks.',
       impact: 'This describes one direct transport. The carrier\'s lookups answer.' };
   }
+  if (incident.state === 'closed' && incident.reason === 'quiet') {
+    return { title: `${scope} closed: ${subject} answered and has not failed for six hours`,
+      nextSteps: `Its latest ${refresh ? 'refresh' : 'lookup'} answered, nothing failed for six hours and the day's failures are under the threshold, but it was not checked often enough for the three answers in a row a recovery needs. A new run of failures opens a new incident.`,
+      impact: refresh ? 'Scheduled shipment refreshes answer again.' : 'This describes one provider, which answers again.' };
+  }
   if (incident.state === 'closed') {
     return { title: `${scope} closed without a recent check: ${subject}`,
       nextSteps: 'Nothing was checked for 24 hours, so no recovery was observed. If it should still be checked, find out why it is not; fresh failures open a new incident.',

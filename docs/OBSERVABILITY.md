@@ -800,9 +800,10 @@ Key JSON events:
   A `provider_clock_offset` line also has `scan_id`, the `provider_event_id` of the stored
   row whose scan came on two clocks: the row a provider's copy repeats, or the copy's own;
 - `tracking_health_incident`: a health incident opened, still fails six hours on (warning,
-  info for a direct step's), recovered, or closed once it had no sample in 24 hours, the carrier
-  answers without its direct step, every check its direct step failed in 24 hours still
-  answered, or its lookups answer and no check went unanswered for 2 hours (info), with its
+  info for a direct step's), recovered, or closed once it had no sample in 24 hours, its latest
+  lookup or refresh answered with no failure for 6 hours and a day under the threshold (a provider asked
+  too rarely for three answers in a row), the carrier answers without its direct step, every check its
+  direct step failed in 24 hours still answered, or its lookups answer and no check went unanswered for 2 hours (info), with its
   `kind`, `subject`, `title`, `failures` and `attempts` (for a direct step's, the unanswered
   checks among all its checks of the day);
 - `carrier_rest_started`: USPS refused 5 lookups in a row and scheduled checks rest it (`streak`,
@@ -1206,7 +1207,7 @@ dashboard's failure panels leave out.
 | `tracking_routing_signal_total` (signal, carrier, subject) | Routing signals for the review: `subject` is the carrier the signal is about, `uncatalogued` for a name a provider gave |
 | `tracking_provider_budget_spent_total` (provider) | A universal provider spent its budget of answers without history, at most once in 30 minutes ([ROUTING.md](ROUTING.md)): the budget at work. A provider that finds nothing for hours is **Peek source finding no parcels** |
 | `tracking_sync_anomaly_total` (carrier, anomaly) | Suspicious decisions of checks, by anomaly code |
-| `tracking_health_incident_total` (kind, subject, state) | Health incidents that opened or still fail six hours on (`open`), `recovered`, or `closed` with no sample in 24 hours, a direct step the carrier has not run for six hours, or direct failures whose checks all answered (a direct failure whose check answered counts toward no incident) |
+| `tracking_health_incident_total` (kind, subject, state) | Health incidents that opened or still fail six hours on (`open`), `recovered`, or `closed` with no sample in 24 hours, quiet for 6 hours after an answer, a direct step the carrier has not run for six hours, or direct failures whose checks all answered (a direct failure whose check answered counts toward no incident) |
 | `scheduled_sync_gave_way_total` (to) | Scheduled runs that stopped for an `account`'s or a `lookup`'s check queued ahead of them, with the readers' lane on only one it does not take. Routine while lookups are opened and added: the parcels a stopped run left keep their place in the next, the longest due first. Whether checks fall behind shows in `scheduled_sync_overdue_seconds` |
 | `scheduled_sync_due` (kind) | Parcels the latest scheduled run found due when it started: an `account`'s, a `lookup`, or an `unfollowed` lookup filed under no carrier and followed by nobody. A kind shows no value when the run could not list it, or when no run has started for 15 minutes |
 | `scheduled_sync_overdue_seconds` (kind) | How long the longest-waiting of those parcels had been due, to the minute. A lookup checked late shows here before its check. A parcel whose wait for its sources' turn a scraper release ended has been due since the server started |

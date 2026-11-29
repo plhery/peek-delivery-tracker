@@ -346,6 +346,9 @@ describe('tracking health evidence', () => {
     expect(healthMessage({ subject: 'australia-post', kind: 'direct', state: 'closed', reason: 'answered' })).toMatchObject({
       title: 'Direct tracking closed: australia-post lookups answer through another step',
       nextSteps: expect.stringContaining('three latest lookups answered') });
+    expect(healthMessage({ subject: 'yunda', kind: 'provider', state: 'closed', reason: 'quiet' })).toMatchObject({
+      title: 'Provider lookups closed: yunda answered and has not failed for six hours',
+      nextSteps: expect.stringContaining('latest lookup answered') });
     expect(healthMessage({ subject: 'jd-logistics', kind: 'provider', state: 'closed', reason: 'verification_abstained' }))
       .toMatchObject({ title: expect.stringContaining('review signals'), impact: expect.stringContaining('No successful lookup or recovery'),
         nextSteps: expect.stringContaining('other lookup failures still open incidents') });

@@ -576,4 +576,45 @@ begin
   assert pg_temp.health_sample('run-answered',false)='[]', 'An answer ends the run';
 end;
 $$;
+-- An incident whose cause was fixed closes once quiet: its latest sample answered, nothing failed for six hours and a
+-- provider's day is under half failures. A provider asked a few times a day never gives three answers in a row.
+do $$
+declare result jsonb; quiet jsonb;
+begin
+  insert into public.tracking_health_incidents(kind, subject, active, last_notified_at)
+    select kind, subject, true, now() - interval '9 hours'
+    from (values ('provider','quiet-rare'),('provider','quiet-recent'),('provider','quiet-rate'),('provider','quiet-failing'),
+      ('refresh','quiet-refresh')) incident(kind, subject);
+  insert into public.tracking_health_samples(attempt_id, kind, subject, healthy, details, observed_at)
+    select gen_random_uuid(), 'provider', subject, false, '{"category":"indeterminate"}'::jsonb, now() - make_interval(hours => 8 + 3 * h)
+    from unnest(array['quiet-rare','quiet-recent','quiet-failing']) subject, generate_series(1, 4) h
+    union all
+    select gen_random_uuid(), 'provider', 'quiet-rate', false, '{"category":"indeterminate"}'::jsonb, now() - make_interval(hours => 8, mins => m)
+    from generate_series(1, 12) m
+    union all
+    select gen_random_uuid(), 'provider', subject, true, '{"category":"not_found","reason":"portal_not_found"}'::jsonb, now() - interval '7 hours'
+    from unnest(array['quiet-rare','quiet-recent','quiet-rate']) subject
+    union all
+    select gen_random_uuid(), 'provider', 'quiet-rate', true, '{"category":"ok"}'::jsonb, now() - interval '7 hours 1 minute'
+    union all
+    select gen_random_uuid(), 'provider', 'quiet-recent', false, '{"category":"indeterminate"}'::jsonb, now() - interval '5 hours'
+    union all
+    select gen_random_uuid(), 'provider', 'quiet-recent', true, '{"category":"ok"}'::jsonb, now() - interval '4 hours'
+    union all
+    select gen_random_uuid(), 'provider', 'quiet-failing', true, '{"category":"shared_quota"}'::jsonb, now() - interval '7 hours'
+    union all
+    select gen_random_uuid(), 'refresh', 'quiet-refresh', healthy, '{}'::jsonb, now() - make_interval(hours => h)
+    from (values (false, 9), (false, 8), (true, 7)) sample(healthy, h);
+  result := pg_temp.health_sample('quiet-elsewhere',true);
+  assert (select count(*) from jsonb_array_elements(result) n where n->>'subject' like 'quiet-%')=2,
+    'Only the quiet incidents close: a failure five hours ago, a day over half failures or a failure as the latest answer keep theirs';
+  quiet := pg_temp.notice(result,'provider','quiet-rare');
+  assert quiet->>'state'='closed' and quiet->>'reason'='quiet' and (quiet->>'failures')::int=4 and (quiet->>'attempts')::int=4,
+    'A provider answering once after its failures, with none for six hours, closes as quiet';
+  assert pg_temp.notice(result,'refresh','quiet-refresh')->>'reason'='quiet', 'So does a refresh incident';
+  perform public.ack_tracking_health(array(select (n->>'id')::uuid from jsonb_array_elements(result) n));
+  assert (select count(*) from public.tracking_health_incidents where subject like 'quiet-%' and active)=3;
+  assert pg_temp.health_sample('quiet-rare',false)='[]', 'One failure after the answer opens nothing again';
+end;
+$$;
 rollback;

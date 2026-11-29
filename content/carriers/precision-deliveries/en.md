@@ -1,12 +1,12 @@
 ---
 title: Precision Deliveries tracking: ASL numbers, statuses, help
-description: Track a Precision Deliveries (ASL Distribution / Fastfrate Group) parcel in Canada: ASL numbers, status meanings, 7-day delivery, hubs and 1-877-827-5070.
+description: Track a Precision Deliveries (Fastfrate Group) parcel in Canada: ASL numbers, status meanings, 7-day delivery, hubs and 1-877-827-5070.
 slug: precision-deliveries-tracking
 published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Track a Precision Deliveries parcel across Canada by pasting its `ASL` tracking number (or `track.precisiondeliveries.com` link) into the box above. Formerly known as ASL Distribution and operating as part of Consolidated Fastfrate Inc. (**Fastfrate Group**, headquartered in Woodbridge, Ontario), Precision Deliveries handles more than 110,000 packages daily across Canada with over 1,000 drivers delivering B2B and B2C e-commerce orders seven days a week. You can look up a shipment on [track.precisiondeliveries.com](https://track.precisiondeliveries.com/) or follow it in Peek with automatic updates.
+Track a Precision Deliveries parcel across Canada by pasting its `ASL` tracking number (or `track.precisiondeliveries.com` link) into the box above. Operating as part of Consolidated Fastfrate Inc. (**Fastfrate Group**, headquartered in Woodbridge, Ontario), Precision Deliveries handles more than 110,000 packages daily across Canada with over 1,000 drivers delivering B2B and B2C e-commerce orders seven days a week. You can look up a shipment on [track.precisiondeliveries.com](https://track.precisiondeliveries.com/) or follow it in Peek with automatic updates.
 
 ## Precision Deliveries tracking number: what it looks like
 
@@ -49,7 +49,7 @@ According to Precision Deliveries' [homepage](https://precisiondeliveries.com/),
 
 ## Precision Deliveries parcel stuck, delayed or missing
 
-- **Not found (`No item was found`).** Precision Deliveries has no shipment record under that parcel ID yet. Verify the characters (for example `ASL` followed by ten digits) with the seller, or check again later.
+- **Not found (`No Shipment Found`).** Precision Deliveries has no shipment record under that parcel ID yet. Verify the characters (for example `ASL` followed by ten digits) with the seller, or check again later.
 - **Stuck on `Manifest Scan`.** The retailer created the shipping manifest, but Precision Deliveries has not scanned the parcel into a terminal yet. Contact the seller if no `First Mile Inbound` or `Received at Terminal` scan follows.
 - **No updates after `Received at Terminal`.** Line-haul transfers between Canadian hubs or peak-season volumes can create short pauses before `Out for Delivery`. See [why tracking stops updating](guide:tracking-not-updating).
 - **Marked `Delivered - Safe location` or `Delivered - Mailroom/Mailbox` but not found.** Check porches, side doors, parcel rooms, building lobbies and mailboxes first, then check Precision's tracking page and contact the retailer for a replacement or refund. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel) and [lost parcels](guide:lost-parcel).
@@ -73,7 +73,7 @@ For online orders (such as Amazon or Shopify purchases), contact the retailer fi
 
 Peek queries Precision Deliveries' API directly and displays the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), up to 100 scan events, the expected delivery date (`edd`) while the parcel is open, and delivery time once delivered. To protect privacy, Peek omits recipient and shipper details, driver/route fields, GPS coordinates and proof-of-delivery photos. Tap "Open the Precision Deliveries website" to view the shipment on `track.precisiondeliveries.com`, or "Get help from Precision Deliveries" to open Precision's contact page.
 
-While Precision has no scans for your parcel ID yet, Peek shows "Waiting for Precision Deliveries" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Precision Deliveries." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Precision Deliveries."
+While Precision has no scans for your parcel ID yet, Peek shows "Waiting for Precision Deliveries" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Precision Deliveries." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Precision Deliveries." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Precision Deliveries yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot redirect deliveries or file claims with Precision.
 
@@ -81,7 +81,7 @@ You can choose notifications for "Every scan", "Important steps" or "Delivery on
 
 ### What is Precision Deliveries (and why does my tracking number start with `ASL`)?
 
-Precision Deliveries (part of Canada's Fastfrate Group) previously operated under the name **ASL Distribution Services**, which is why its standard parcel tracking numbers start with `ASL` followed by ten digits.
+Precision Deliveries is part of Canada's Fastfrate Group, which also runs **ASL Distribution Services**, a warehousing and fulfillment company; Precision's standard parcel tracking numbers start with `ASL` followed by ten digits.
 
 ### Does Precision Deliveries deliver on weekends?
 
@@ -103,5 +103,7 @@ Call `1-877-827-5070` (Oakville hub `905-829-3242`) or submit a support message 
 - [Precision Deliveries: Home & About Us](https://precisiondeliveries.com/about/) – part of Consolidated Fastfrate Inc. (Fastfrate Group), 110,000+ packages daily across Canada, 1,000+ drivers delivering 7 days a week, 99.25% on-time performance, Woodbridge ON headquarters
 - [Precision Deliveries: Ecommerce & Expedited Parcel](https://precisiondeliveries.com/freight-solutions/final-mile-shipping/ecommerce-final-mile/) – final-mile e-commerce delivery, same-day/next-day options, real-time tracking and POD capture
 - [Precision Deliveries: Contact](https://precisiondeliveries.com/contact/) – Canadian hub locations across ON, QC and MB, toll-free `1-877-827-5070`, Oakville `905-829-3242`, online Customer Support / Service Issue form
+- [Precision Deliveries: Tracking](https://track.precisiondeliveries.com/) – `No Shipment Found` for a parcel ID it has no record of
+- [ASL Distribution Services](https://asldistribution.com/) – Fastfrate Group's warehousing and fulfillment company
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^ASL\d{10}$` detection rule, `track.precisiondeliveries.com/<number>` link rule, EDI & Amazon scan code mapping, expected delivery date (`edd`), Canadian time-zone offset parsing and excluded PII/POD/GPS fields
 :::

@@ -6,11 +6,11 @@ published: 2026-11-28
 updated: 2026-11-29
 ---
 
-Track an SFC Service (SendFromChina / 三态速递) parcel by pasting its `SFC` tracking number into the box above. Operating from Shenzhen since 2007 under SFC Holdings Co., Ltd. (ChiNext: `301558`), SFC Service ships cross-border e-commerce parcels, crowdfunding rewards and dropshipping orders from China to more than 220 countries and regions via over 100 dedicated air and last-mile channels. You can check a shipment on [sendfromchina.com/track](https://www.sendfromchina.com/track) (up to 100 numbers at once) or paste it into Peek to follow the China export leg and, when SFC names a destination partner and tracking number Peek recognises, the local courier too.
+Track an SFC Service (SendFromChina / 三态速递) parcel by pasting its `SFC` tracking number into the box above. Operating from Shenzhen since 2007 under SFC Holdings Co., Ltd. (ChiNext: `301558`), SFC Service ships cross-border e-commerce parcels, crowdfunding rewards and dropshipping orders from China to more than 220 countries and regions via over 100 self-built channels. You can check a shipment on [sendfromchina.com/track](https://www.sendfromchina.com/track) (up to 100 numbers at once) or paste it into Peek to follow the China export leg and, when SFC names a destination partner and tracking number Peek recognises, the local courier too.
 
 ## SFC Service tracking number: what it looks like
 
-SFC Service issues two main `SFC`-prefixed formats, plus longer partner numbers on some channels. With invented characters:
+SFC Service issues two main `SFC`-prefixed formats, plus numeric partner numbers on some channels. With invented characters:
 
 | Number | What it is |
 | --- | --- |
@@ -21,7 +21,7 @@ SFC Service issues two main `SFC`-prefixed formats, plus longer partner numbers 
 
 Spaces, dashes and lower case don't matter when you paste the number into Peek.
 
-**Where to find it.** The merchant or marketplace (such as AliExpress, Shopify, Amazon, eBay, Walmart, SHEIN, Allegro or a Kickstarter/crowdfunding campaign) sends the `SFC` number once the order is processed at SFC's warehouse. If you don't have a number yet, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+**Where to find it.** The merchant or marketplace (such as AliExpress, Shopify, Amazon, eBay, Walmart, SHEIN, Allegro or a Kickstarter/crowdfunding campaign) sends the `SFC` number once it has passed the shipment details to SFC. If you don't have a number yet, see [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## SFC Service tracking statuses explained
 
@@ -52,7 +52,7 @@ When SFC's summary status flags `Pick Up` (code 5), `Returned` (code 4) or `Deli
 According to SFC Service's [English homepage](https://www.sendfromchina.com/), [About](https://www.sendfromchina.com/about), [Help](https://www.sendfromchina.com/help), [Contact Us](https://www.sendfromchina.com/contact-us) and [Chinese homepage](https://www.sfcservice.com/):
 
 - **Global coverage since 2007:** SFC operates 71,649.88 m² of warehouse space with capacity above 500,000 daily parcels, more than 100 self-built channels and dedicated lines to over 30 countries across North America, Latin America, Europe, Asia, Australia/New Zealand, the Middle East and South Africa, reaching 220+ countries and regions overall.
-- **Marketplace & fulfilment channels:** Recognised or recommended logistics partner for platforms including Amazon, Shopify, Walmart, AliExpress, eBay, Allegro, Kaufland.de, SHEIN, Fnac, Cdiscount and Mercado Libre, plus China warehousing (30 days free storage listed on the English contact page), dropshipping, crowdfunding/board-game fulfilment and express services via [DHL Express](carrier:dhl-express) and [UPS](carrier:ups).
+- **Marketplace & fulfilment channels:** Recognised or recommended logistics partner for platforms including Amazon, Shopify, Walmart, AliExpress, eBay, Allegro and Kaufland.de, with platform sections for SHEIN, Fnac, Cdiscount and Mercado Libre sellers, plus China warehousing (30 days free storage listed on the English contact page), dropshipping, crowdfunding/board-game fulfilment and express services via [DHL Express](carrier:dhl-express) and [UPS](carrier:ups).
 - **Last-mile handoff:** SFC does not deliver directly to doors outside China; it hands parcels to local postal and courier partners. When SFC posts `Last mile courier=>[courier]. Tracking No.: [number]` with a partner and matching number Peek recognises, Peek follows that final leg too.
 - **Customs and import charges:** Depending on the merchant's shipping channel and destination country, import VAT, customs duties or handling fees may be collected at checkout or on arrival. See [parcels held at customs](guide:customs) and [tracking a parcel from China](guide:tracking-from-china).
 
@@ -81,7 +81,7 @@ If you are a retail buyer waiting on an online order, contact the seller first �
 
 Peek queries SFC Service directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered", "Returned to sender"), up to 100 English scan lines, destination country and last-mile handoff ("Delivery with …" or "Announced to …, not received yet") when SFC publishes `Last mile courier=>…` with a recognised partner and matching tracking number. Peek filters out estimated-flight placeholder rows, strips embedded phone numbers and bracketed driver/recipient contact details from relayed scans, deduplicates repeated `Delivery notice` lines and shows no expected delivery date because SFC provides none. Tap "Get help from SFC Service" to open SFC's contact page, or check [sendfromchina.com/track](https://www.sendfromchina.com/track) directly.
 
-While SFC has no scans for your number yet, Peek shows "Waiting for SFC Service" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking SFC Service." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking SFC Service."
+While SFC has no scans for your number yet, Peek shows "Waiting for SFC Service" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking SFC Service." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking SFC Service." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to SFC Service yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot redirect your parcel or handle claims with SFC.
 

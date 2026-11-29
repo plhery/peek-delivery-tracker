@@ -44,7 +44,7 @@ Other final-mile delivery or delivery-attempt wordings returned by destination p
 According to OMGO Express's [homepage](https://omgoexpress.cn/), [Terms of Service](https://omgoexpress.cn/terms-of-service/) and [Privacy Policy](https://omgoexpress.cn/privacy-policy/):
 
 - **Multi-partner cross-border network:** OMGO Express connects cross-border shipments from China with international logistics and postal partners — its homepage lists tracking links for [YunExpress](carrier:yunexpress), [SunYou](carrier:sunyou), [Yanwen](carrier:yanwen), [SFC](carrier:sfc), [CNE](carrier:cne), [4PX](carrier:4px), [China Post](carrier:china-post), [FedEx](carrier:fedex), [Wanb Express](carrier:wanbexpress), [HuaHan Logistics](carrier:huahan), [USPS](carrier:usps) and [Cainiao](carrier:cainiao).
-- **Reference estimates & external factors:** OMGO's Terms of Service note that transit estimates are for reference only and actual delivery times vary with customs inspections, weather, public holidays, carrier handovers and incomplete address details. See [parcels held at customs](guide:customs) and [tracking a parcel from China](guide:tracking-from-china).
+- **Reference estimates & external factors:** OMGO's Terms of Service note that transit estimates are for reference only and actual delivery times vary with customs inspections, weather, public holidays, carrier delays and incorrect or incomplete shipping information. See [parcels held at customs](guide:customs) and [tracking a parcel from China](guide:tracking-from-china).
 
 ## OMGO Express parcel not found, stuck or missing
 
@@ -59,7 +59,7 @@ As read on 28 November 2026, OMGO Express's [Terms of Service](https://omgoexpre
 - **Support email:** `support@omgoexpress.com` (listed in OMGO Express's Terms of Service and Privacy Policy; the website footer on `omgoexpress.cn` links `support@omgoexpress.cn`).
 - **Official tracker:** [omgoexpress.cn/track-package/](https://omgoexpress.cn/track-package/) (supports entering multiple tracking numbers separated by Enter).
 
-For online orders, contact the store you purchased from first — OMGO's Terms direct shipment disputes, losses and delays to the seller or relevant delivering carrier alongside OMGO support.
+For online orders, contact the store you purchased from first — OMGO's Terms direct shipment disputes, losses and delays to the relevant carrier or OMGO's support team.
 
 ## Track an OMGO Express parcel with Peek
 
@@ -67,7 +67,7 @@ Paste your 17-character `OMGO` tracking number (for example `OMGO4829173605142`,
 
 Peek displays the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered", etc.), up to 100 scan events in OMGO's newest-first order and the destination country where returned — omitting internal invoice references. OMGO provides no expected delivery date. Tap "Open the OMGO website" to open `omgoexpress.cn/track-package/`.
 
-While OMGO has no scans for your number yet, Peek shows "Waiting for OMGO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking OMGO." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking OMGO."
+While OMGO has no scans for your number yet, Peek shows "Waiting for OMGO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking OMGO." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking OMGO." A parcel still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to OMGO yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot redirect parcels or resolve seller disputes.
 

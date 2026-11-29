@@ -43,7 +43,7 @@ PTT's tracking service returns movement rows in Turkish with the PTT branch/prov
 | `İADE` | Being returned to the sender (typically followed by the reason, such as `Tanınmıyor`). | "Returned to sender" |
 | `TESLİM EDİLDİ` / `Gonderi teslim edildi (Gelen)` | Delivered and signed for. | "Delivered" |
 
-**Times and details.** PTT returns local wall-clock timestamps (`dd/MM/yyyy HH:mm:ss`) with no UTC offset. Peek also reads the parcel weight (converted from grams to kg), the holding PTT branch when awaiting pickup, and the masked recipient name for the signed-in owner where PTT provides it (omitting sender name, postage and internal office codes).
+**Times and details.** PTT returns local wall-clock timestamps (`dd/MM/yyyy HH:mm:ss`) with no UTC offset. Peek also reads the parcel weight (converted from grams to kg), the holding PTT branch when awaiting pickup, and the masked recipient name for the signed-in owner where PTT provides it (omitting sender name, postage and the accepting and delivering offices).
 
 ## Delivery rules, Kargomat lockers, customs and inquiry deadlines
 
@@ -58,7 +58,7 @@ According to PTT's [Domestic Cargo](https://www.ptt.gov.tr/kargo-ptt-yurt-ici-ka
 ## PTT parcel stuck, delayed or missing
 
 - **Not found (`Girilen barkoda ait hareket bulunmamaktadır`).** PTT has no movement records for that barcode yet (for inbound foreign parcels, PTT only records scans after the shipment reaches Turkey). Verify the 13 characters with the sender or check again later.
-- **`Haber kağıdı bırakıldı` / `PTT İŞYERİNDE` / `KARGOMATA BIRAKILDI`.** Check your door/mailbox for the notice slip or SMS PIN and collect with valid photo ID before the holding window expires (**3 days** for Kargomat).
+- **`Haber kağıdı bırakıldı` / `PTT İŞYERİNDE` / `KARGOMATA BIRAKILDI`.** Check your door/mailbox for the notice slip or SMS PIN and collect with valid ID before the holding window expires (**3 days** for Kargomat).
 - **Lost, delayed or damaged parcel.** For international inbound/outbound items with no scan progression, request an inquiry form (*haber isteme formu*) via `444 1 788`, `info@ptt.gov.tr` or any PTT branch (within 6 months for Posta Kolisi, 4 months for APG, 30 days for Turpex). For online store purchases, contact the seller too. See [why tracking stops updating](guide:tracking-not-updating), [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
 ## PTT contact number and customer service
@@ -67,7 +67,7 @@ As read on 28 November 2026, PTT's [Contact](https://www.ptt.gov.tr/iletisim-bil
 
 - **24/7 PTT Call Centre (Turkey):** `444 1 788` (calling triggers an SMS link for **WhatsApp Support** as well).
 - **Email & social support:** `info@ptt.gov.tr` (inquiries), X (Twitter) `@PTT_DestekEkibi`, Live Chat (*Canlı Destek*) on `ptt.gov.tr`, and online request/complaint form via [ptt.gov.tr/iletisim-bilgileri](https://www.ptt.gov.tr/iletisim-bilgileri).
-- **Accessibility SMS line (hearing/speech impaired):** `0312 309 59 13` (plus sign-language video call form on the Contact page).
+- **Accessibility SMS line (hearing/speech impaired):** `0312 309 59 13` (plus a video call form on the Contact page).
 - **Headquarters:** Posta ve Telgraf Teşkilatı A.Ş. Genel Müdürlüğü, Şehit Teğmen Kalmaz Cad. No: 2, 06050 Ulus / Ankara, Turkey (Fax `+90 312 309 51 44`, KEP `ptt@hs01.kep.tr`).
 - **Official tracker & branch locator:** [ptt.gov.tr](https://www.ptt.gov.tr/) and [enyakinptt.ptt.gov.tr](https://enyakinptt.ptt.gov.tr/).
 
@@ -77,9 +77,9 @@ As read on 28 November 2026, PTT's [Contact](https://www.ptt.gov.tr/iletisim-bil
 - **A `TR` S10 code:** Paste your code (for example `RR482917367TR` or `CP482917367TR`, both invented). Peek recognises the international postal format and queries PTT first, confirming "PTT has this parcel." once PTT lists scans.
 - **A 13-digit numeric PTT barcode or foreign inbound S10 code:** Paste it into Peek; for a 13-digit numeric barcode, tap "Change" (or "Change carrier") and choose **PTT** (searching `PTT Kargo` or `Turkish Post` also finds it).
 
-Peek queries PTT's tracking service directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Needs attention", "Returned to sender", "Delivered"), full Turkish scan history with PTT office/country and local wall clocks, parcel weight (kg) and the holding PTT office when awaiting pickup. PTT provides no expected delivery date. Tap "Open the PTT website" to open `ptt.gov.tr`, or "Get help from PTT" to open PTT's contact page.
+Peek queries PTT's tracking service directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Needs attention", "Returned to sender", "Delivered"), full Turkish scan history with PTT office/country and local wall clocks, parcel weight (kg) and the holding PTT office when awaiting pickup. PTT provides no expected delivery date. Tap "Open the PTT website" to open `ptt.gov.tr`, or "Contact PTT support" in the ••• menu to open PTT's contact page.
 
-While PTT has no scans for your barcode yet, Peek shows "Waiting for PTT" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking PTT." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking PTT."
+While PTT has no scans for your barcode yet, Peek shows "Waiting for PTT" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking PTT." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking PTT." A parcel still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to PTT yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot resend Kargomat PINs, pay customs charges or file postal inquiries for you.
 

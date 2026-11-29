@@ -14,8 +14,8 @@ Jetpak tracks shipments using an air waybill (AWB) / consignment number or a dir
 
 | Input | What it is |
 | --- | --- |
-| `https://my.jetpak.com/app/en/track/awb/4829173605` | Full Jetpak AWB tracking URL with a two-letter language code (`/app/en/track/awb/<number>`, `/app/sv/track/awb/<number>`, etc.): Peek selects Jetpak straight away and extracts the AWB number automatically. |
-| `4829173605` | Bare Jetpak AWB / consignment number: because Jetpak AWB formats overlap with other carriers, Peek does not lock bare numbers to Jetpak automatically — tap "Change" and choose Jetpak (or search `Budakuten` for Swedish road bookings). |
+| `https://my.jetpak.com/app/en/track/awb/9994829173` | Full Jetpak AWB tracking URL with a two-letter language code (`/app/en/track/awb/<number>`, `/app/sv/track/awb/<number>`, etc.): Peek selects Jetpak straight away and extracts the AWB number automatically. |
+| `9994829173` | Bare Jetpak booking reference: Jetpak's tracker says these start with `JET` or `999`, and Peek has no number rule for Jetpak, so it does not lock bare numbers to Jetpak automatically — tap "Change" and choose Jetpak (or search `Budakuten` for Swedish road bookings). |
 
 Spaces and dashes don't matter when you paste the number into Peek.
 
@@ -56,12 +56,12 @@ As read on 28 November 2026, Jetpak's [Contact Jetpak](https://jetpak.com/contac
 
 ## Track a Jetpak shipment with Peek
 
-- **A Jetpak tracking link:** Paste a `my.jetpak.com/app/en/track/awb/<number>` (or other two-letter language code such as `/app/sv/track/awb/<number>`) link — for example `https://my.jetpak.com/app/en/track/awb/4829173605`, invented — into [Peek](/). Peek selects Jetpak straight away and extracts the AWB number.
-- **A bare AWB number:** Paste the number into Peek; because bare AWB formats overlap with other carriers, Peek shows "Checking tracking services…". Tap "Change" (or "Change carrier" on the parcel screen) and select Jetpak.
+- **A Jetpak tracking link:** Paste a `my.jetpak.com/app/en/track/awb/<number>` (or other two-letter language code such as `/app/sv/track/awb/<number>`) link — for example `https://my.jetpak.com/app/en/track/awb/9994829173`, invented — into [Peek](/). Peek selects Jetpak straight away and extracts the AWB number.
+- **A bare AWB number:** Paste the number into Peek; Peek has no number rule for Jetpak, so it doesn't pick Jetpak by itself. Tap "Change" (or "Change carrier" on the parcel screen) and select Jetpak.
 
 Peek follows Jetpak via universal tracking providers and maps returned milestones to standard stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"). Tap "Open the Jetpak website" to open your AWB directly on `my.jetpak.com`, or "Get help from Jetpak" to open Jetpak's FAQ page.
 
-While no scans have been published yet, Peek shows "Waiting for Jetpak" and keeps checking; after two days not found, Peek shows "Check the tracking number". Because Jetpak runs through universal tracking providers, Peek checks hourly (every 3 hours once its newest scan is a day old, and up to every 15 minutes when out for delivery today; without an account, unopened for a day and without alerts, every 6 hours, or daily once the newest scan is over 14 days old). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Jetpak." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Jetpak."
+While no scans have been published yet, Peek shows "Waiting for Jetpak" and keeps checking; after two days not found, Peek shows "Check the tracking number". Because Jetpak runs through universal tracking providers, Peek checks hourly (every 3 hours once its newest scan is a day old, and up to every 15 minutes when out for delivery today; without an account, unopened for a day and without alerts, every 6 hours, or daily once the newest scan is over 14 days old). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Jetpak." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Jetpak." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Jetpak yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot cancel orders, book airport pickup or submit claims on your behalf.
 
@@ -93,5 +93,6 @@ Jetpak customer service is open 24/7: Sweden `+46 077 570 00 00` (`kundservice@j
 - [Jetpak: Transport Guide](https://jetpak.com/help/transport-guide/) – 3-step packaging guidelines (soft inside, hard shell, no rattle)
 - [Jetpak: Claim](https://jetpak.com/help/claim/) – written claim deadlines (14 days damage/partial loss, 21 days delay, 120 days total loss), packaging retention rule
 - [Jetpak: Contact Jetpak (EN / SV)](https://jetpak.com/contact-us/contact-jetpak/) – 24/7 phone numbers and emails for Sweden, Norway, Denmark, Finland and Europe, Arlanda head office address
+- [Jetpak: Track](https://my.jetpak.com/app/en/track) – booking reference field: starts with `JET` or `999`
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – universal tracking mode (`adapter: "universal"`), empty `detectionRules`, `my.jetpak.com/app/<lang>/track/awb/` link rule, tracking and help URLs
 :::

@@ -14,8 +14,8 @@ Jetpak använder ett sändnings- eller AWB-nummer samt direkta spårningslänkar
 
 | Vad du klistrar in | Vad det är |
 | --- | --- |
-| `https://my.jetpak.com/app/sv/track/awb/4829173605` | Fullständig Jetpak-spårningslänk med tvåbokstavs språkkod (`/app/sv/track/awb/<nummer>`, `/app/en/track/awb/<nummer>` osv.): Peek väljer Jetpak direkt och läser ut numret automatiskt. |
-| `4829173605` | Enbart AWB- eller sändningsnummer: eftersom formatet kan sammanfalla med andra transportörer låser Peek det inte automatiskt till Jetpak — tryck på "Change" och välj Jetpak (du hittar den även genom att söka på `Budakuten`). |
+| `https://my.jetpak.com/app/sv/track/awb/9994829173` | Fullständig Jetpak-spårningslänk med tvåbokstavs språkkod (`/app/sv/track/awb/<nummer>`, `/app/en/track/awb/<nummer>` osv.): Peek väljer Jetpak direkt och läser ut numret automatiskt. |
+| `9994829173` | Enbart bokningsreferens: Jetpaks spårningssida anger att den börjar med `JET` eller `999`, och Peek har ingen nummerregel för Jetpak, så Peek låser den inte automatiskt till Jetpak — tryck på "Change" och välj Jetpak (du hittar den även genom att söka på `Budakuten`). |
 
 Mellanslag och bindestreck spelar ingen roll när du klistrar in numret i Peek.
 
@@ -55,14 +55,14 @@ Enligt uppgifter lästa 28 november 2026 på Jetpaks sidor för [kontakt](https:
 
 ## Spåra en Jetpak-sändning med Peek
 
-- **Med en Jetpak-spårningslänk:** Klistra in en länk med tvåbokstavs språkkod som `my.jetpak.com/app/sv/track/awb/<nummer>` eller `/app/en/track/awb/<nummer>` (till exempel påhittat `https://my.jetpak.com/app/sv/track/awb/4829173605`) i [Peek](/). Peek väljer Jetpak direkt och läser ut AWB-numret automatiskt.
-- **Med enbart AWB-nummer:** Klistra in numret i Peek; eftersom formatet kan överlappa med andra transportörer visar Peek "Checking tracking services…". Tryck på "Change" (eller "Change carrier" på paketsidan) och välj Jetpak.
+- **Med en Jetpak-spårningslänk:** Klistra in en länk med tvåbokstavs språkkod som `my.jetpak.com/app/sv/track/awb/<nummer>` eller `/app/en/track/awb/<nummer>` (till exempel påhittat `https://my.jetpak.com/app/sv/track/awb/9994829173`) i [Peek](/). Peek väljer Jetpak direkt och läser ut AWB-numret automatiskt.
+- **Med enbart AWB-nummer:** Klistra in numret i Peek; Peek har ingen nummerregel för Jetpak och väljer därför inte Jetpak av sig självt. Tryck på "Change" (eller "Change carrier" på paketsidan) och välj Jetpak.
 
 Peeks gränssnitt är på engelska.
 
 Peek följer Jetpak via universella spårningstjänster och översätter händelserna till standardsteg ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivery attempted", "Delivered", "Needs attention", "Returned to sender"). Tryck på "Open the Jetpak website" för att öppna ditt AWB-nummer direkt på `my.jetpak.com`, eller "Get help from Jetpak" för Jetpaks FAQ-sida.
 
-Medan inga skanningar ännu finns visar Peek "Waiting for Jetpak" och fortsätter fråga; efter två dagar utan träff visas "Check the tracking number". Eftersom Jetpak spåras via universella spårningstjänster kollar Peek varje timme (var tredje timme när senaste skanningen är över ett dygn gammal, och upp till var 15:e minut när försändelsen är ute för leverans idag; utan konto, oöppnad i ett dygn och utan aviseringar var sjätte timme, eller dagligen när senaste skanningen är över 14 dagar gammal). Går en försändelse på "Label created", "Received by carrier" eller "In transit" fyra dagar utan ny skanning flaggar Peek datumet — till exempel "No tracking update since Mon 12 Oct" — och visar "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Jetpak." Efter mer än tre veckor utan uppdatering visas "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Jetpak."
+Medan inga skanningar ännu finns visar Peek "Waiting for Jetpak" och fortsätter fråga; efter två dagar utan träff visas "Check the tracking number". Eftersom Jetpak spåras via universella spårningstjänster kollar Peek varje timme (var tredje timme när senaste skanningen är över ett dygn gammal, och upp till var 15:e minut när försändelsen är ute för leverans idag; utan konto, oöppnad i ett dygn och utan aviseringar var sjätte timme, eller dagligen när senaste skanningen är över 14 dagar gammal). Går en försändelse på "Label created", "Received by carrier" eller "In transit" fyra dagar utan ny skanning flaggar Peek datumet — till exempel "No tracking update since Mon 12 Oct" — och visar "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Jetpak." Efter mer än tre veckor utan uppdatering visas "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Jetpak." En försändelse som fortfarande står på "Label created" får ingen av de två anteckningarna: Peek skriver "The sender hasn’t handed it to Jetpak yet. Tracking starts when they do."
 
 Du kan välja aviseringar för "Every scan", "Important steps" eller "Delivery only". Peek bevakar bara spårningsstatus och kan inte avboka uppdrag, ordna flygplatshämtning eller skicka in reklamationer åt dig.
 
@@ -93,5 +93,6 @@ Ring `077-570 00 00` (öppet dygnet runt, året runt; växel `08-555 85 220`) el
 - [Jetpak: FAQ (SV / EN)](https://jetpak.com/se/hjalp/faq/) – Jetpak Direct 1-timmesgaranti, 60 min stad / 3 h Sverige / 4 h Norden, flygplatshämtning, kvittens, avbokning, varuförsäkring (1 %, minst 100 kr, max 1 000 000 kr), tull (4 signerade fakturor), 50 kg och `120 × 80 × 80 cm`, torrisundantag
 - [Jetpak: Reklamation](https://jetpak.com/se/hjalp/reklamation/) – skriftliga frister (14 dagar skada/partiell förlust, 21 dagar försening, 120 dagar total förlust) och krav på att spara förpackningen
 - [Jetpak: Kontakt & Kontakta Jetpak (SV / EN)](https://jetpak.com/se/kontakt/) – telefonnummer och e-post dygnet runt för Sverige, Norge, Danmark, Finland och Europa, huvudkontor på Arlanda
+- [Jetpak: Spåra](https://my.jetpak.com/app/sv/track) – fältet Bokningsreferens: börjar med `JET` eller `999`
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – universella spårningstjänster (`adapter: "universal"`), inga egna `detectionRules`, `my.jetpak.com/app/<språk>/track/awb/`-länkregel, spårnings- och hjälplänkar
 :::

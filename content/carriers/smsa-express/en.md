@@ -14,13 +14,13 @@ SMSA Express airway bill numbers are 12 digits, commonly starting with `21`, `22
 
 | Number | What it is |
 | --- | --- |
-| `294829173605` | 12 digits starting with `29` (or `21`, `22`, `23`): SMSA Express's common airway bill pattern. Because several European couriers also use 12 digits, Peek probes SMSA Express automatically only when you look up from Saudi Arabia; from other countries, tap "Change" and choose SMSA Express under "Fits this number". |
+| `294829173605` | 12 digits starting with `29` (or `21`, `22`, `23`): SMSA Express's common airway bill pattern. Because several European couriers also use 12 digits, Peek asks SMSA Express first when you look up from Saudi Arabia, and from other countries once the other carriers the number fits have missed it; if it is still not matched, tap "Change" and choose SMSA Express under "Fits this number". |
 | `29482917360` | Only 11 digits: one digit short of a 12-digit SMSA airway bill. Check the seller's dispatch message for a missing digit. |
 | Other 12-digit SMSA airway bill | SMSA's tracker accepts any valid 12-digit airway bill; if yours doesn't start with `21`, `22`, `23` or `29`, tap "Change" and pick SMSA Express manually. |
 
 Spaces and dashes don't matter when you paste the number into Peek.
 
-**Where to find it.** The merchant sends your 12-digit airway bill in your dispatch confirmation, or SMSA texts you when the parcel enters its network. If SMSA shows `#<number> This tracking number is not found, please check again later or contact the sender.`, SMSA has no record for that airway bill yet — check again later or verify the 12 digits with the sender. See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+**Where to find it.** The merchant sends your 12-digit airway bill in your dispatch confirmation. If SMSA shows `#<number> This tracking number is not found, please check again later or contact the sender.`, SMSA has no record for that airway bill yet — check again later or verify the 12 digits with the sender. See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## SMSA Express tracking statuses explained
 
@@ -40,7 +40,7 @@ SMSA Express publishes English milestones (and Arabic on its Arabic portal). Pee
 | `Arrived Delivery Facility` | Reached the local SMSA delivery depot serving your address. | "In transit" |
 | `Out for Delivery` | Loaded with your local SMSA courier for delivery today. | "Out for delivery" |
 | `Attempted Delivery - Consignee No Response` | Courier attempted delivery but could not reach the recipient. | "Delivery attempted" |
-| `Delivered` | Delivered to the recipient (on SMSA's page, followed by `Signed by:` and the recipient name). | "Delivered" |
+| `Delivered` | Delivered to the recipient (on SMSA's page, followed by `Signed by:` and the signer's name). | "Delivered" |
 
 **Times.** SMSA's app tracking service returns scan times with explicit UTC offsets, which Peek converts to your device's clock; when Peek falls back to SMSA's public web page, scans stay on the local wall clock of the scanning station without an explicit time zone.
 
@@ -57,15 +57,15 @@ According to SMSA Express's [About Us](https://www.smsaexpress.com/about-us), [S
 ## SMSA Express parcel delayed, held or missing
 
 - **Not found (`This tracking number is not found`).** SMSA has no record for that airway bill yet. Check again later or verify all 12 digits with the sender.
-- **Held at customs or missing invoice.** Respond promptly if SMSA contacts you for duty payment or recipient ID/invoice details, or ask the merchant to supply the commercial invoice. See [why tracking stops updating](guide:tracking-not-updating).
-- **Missed delivery (`Attempted Delivery - Consignee No Response`).** Contact SMSA via `8001242999`, `+966 920009999` or `@smsacare` to arrange redelivery or branch collection before the 5-business-day retention window expires.
+- **Held at customs or missing invoice.** Respond promptly if SMSA contacts you for duty payment, customs information or invoice details, or ask the merchant to supply the commercial invoice. See [why tracking stops updating](guide:tracking-not-updating).
+- **Missed delivery (`Attempted Delivery - Consignee No Response`).** Contact SMSA via `8001242999`, `+966 920009999` or `@smsacare`.
 - **Claims and complaints.** You can file a complaint through any SMSA customer support channel and receive a complaint reference number. For lost, damaged or non-delivered online purchases, also contact the seller directly. See [delivered but not received](guide:delivered-not-received), [damaged parcels](guide:damaged-parcel), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
 ## SMSA Express contact number and customer service
 
 As read on 28 November 2026, SMSA Express's [Contact Us](https://www.smsaexpress.com/sa/contact-us) and [FAQ](https://www.smsaexpress.com/sa/faq) pages list:
 
-- **Phone (Saudi Arabia):** Toll-free `8001242999`; unified / international `+966 920009999` (fax `+966 11 4160565`).
+- **Phone (Saudi Arabia):** Toll-free `8001242999`; `+966 920009999` (fax `+966 11 4160565`).
 - **Email:** `info@smsaexpress.com`.
 - **Social media:** X (`@smsacare`), Facebook / Instagram / LinkedIn (`smsaexpress`).
 - **Online contact form & FAQ:** [smsaexpress.com/sa/contact-us](https://www.smsaexpress.com/sa/contact-us) and [smsaexpress.com/sa/faq](https://www.smsaexpress.com/sa/faq).
@@ -74,12 +74,12 @@ As read on 28 November 2026, SMSA Express's [Contact Us](https://www.smsaexpress
 
 ## Track an SMSA Express parcel with Peek
 
-- **A 12-digit number starting with `21`, `22`, `23` or `29`:** Paste your number (for example `294829173605`, invented) into [Peek](/). Because other couriers share 12-digit layouts, Peek shows "Checking tracking services…" — probing SMSA Express automatically when you track from Saudi Arabia — and confirms "SMSA Express has this parcel." once SMSA returns scans. If you are checking from outside Saudi Arabia or SMSA has no scans yet, tap "Change" and choose SMSA Express under "Fits this number" (or use "Change carrier" later).
+- **A 12-digit number starting with `21`, `22`, `23` or `29`:** Paste your number (for example `294829173605`, invented) into [Peek](/). Because other couriers share 12-digit layouts, Peek shows "Checking tracking services…" — asking SMSA Express first when you track from Saudi Arabia, and after the other carriers elsewhere — and confirms "SMSA Express has this parcel." once SMSA returns scans. If SMSA has no scans yet, tap "Change" and choose SMSA Express under "Fits this number" (or use "Change carrier" later).
 - **An SMSA tracking link:** Pasting a `smsaexpress.com/sa/trackingdetails?tracknumbers=…` link (or `/Track.aspx?tracknumbers=…`) selects SMSA Express straight away.
 
 Peek queries SMSA Express's English app tracking service first (falling back to SMSA's English web page) and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered"), up to 300 scan events with locations and times, the expected delivery date (`Expected Delivery Date`), the shipment weight in kilograms (`Shipment Weight`), the destination country (`To`) and, for the signed-in owner when the app service answers, the recipient name. Peek strips any embedded phone numbers from scan descriptions. Tap "Open the SMSA Express website" to open your airway bill directly on `smsaexpress.com`, or "Get help from SMSA Express" to open SMSA's contact page.
 
-While SMSA Express has no scans for your airway bill yet, Peek shows "Waiting for SMSA Express" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking SMSA Express." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking SMSA Express."
+While SMSA Express has no scans for your airway bill yet, Peek shows "Waiting for SMSA Express" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking SMSA Express." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking SMSA Express." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to SMSA Express yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek tracks status only and cannot collect customs fees, reschedule delivery or lodge claims with SMSA.
 

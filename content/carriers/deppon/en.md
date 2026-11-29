@@ -16,7 +16,7 @@ Deppon Express's standard e-commerce and heavy-parcel waybill numbers start with
 | --- | --- |
 | `DPK482917360514` | `DPK` followed by 12 digits (15 characters total): Deppon Express's standard waybill format. Peek detects Deppon straight away. |
 | `DPK48291736051` | Only 11 digits after `DPK`: one digit short of Deppon's 15-character format. Check your order confirmation or shipping label for a missing digit. |
-| 8–20 character Deppon waybill | Older numeric or freight waybills without the `DPK` prefix: paste the number into Peek, tap "Change" and choose Deppon (searching `德邦` or `Deppon Express` also finds it). |
+| 8–20 character Deppon waybill | Numeric or freight waybills without the `DPK` prefix: paste the number into Peek, tap "Change" and choose Deppon (searching `德邦` or `Deppon Express` also finds it). |
 
 Spaces, dashes and lower case don't matter when you paste the number into Peek.
 
@@ -40,9 +40,9 @@ Deppon's tracking API returns Chinese scan descriptions alongside operation code
 
 According to Deppon's [homepage](https://www.deppon.com/), [Company Profile](https://www.deppon.com/aboutdp/detail?menu=COMPANY_PROFILE), [Products & Services](https://www.deppon.com/productsInfo?source=footer&menu=PRODUCTS&pos=KD), [Heavy Express (`大件特快`)](https://www.deppon.com/product125/detail/DJTK?source=home) and [Shipping Standards](https://www.deppon.com/forbidden?source=footer&menu=FORBIDDEN) pages:
 
-- **Heavy-parcel & LTL freight focus:** Founded in 1996, Deppon is known across China for heavy shipments — **`大件快递`** (heavy parcels over **3 kg**), **`大件标快`** and **`大件特快`** (focused on **15 kg+** freight with air-and-rail inter-provincial next-day delivery, priority transfers, upstairs delivery, airport pickup and warehouse drop-off), plus **`精准卡航`** (air-like speed at road-freight pricing), **`精准大票`** and dedicated charter trucks (**`德邦专车`**).
+- **Heavy-parcel & LTL freight focus:** Founded in 1996, Deppon is known across China for heavy shipments — **`大件快递`** (heavy parcels over **3 kg**), **`大件标快`** and **`大件特快`** for **15 kg+** freight (`大件特快` with air-and-rail transport, inter-provincial delivery as fast as the next day, priority transfers, upstairs delivery, airport pickup and warehouse drop-off), plus **`精准卡航`** (air-like speed at road-freight pricing), **`精准大票`** and dedicated charter trucks (**`德邦专车`**).
 - **Small-parcel express tiers:** Includes **`小件标快`** (standard small parcel), **`小件特快`** (high-value time-sensitive), **`特快当日`** (**6–12 hour** same-day even on long-distance lanes), **`特快次日`** (next-day inter-provincial) and **`特快专递`** (nationwide **48-hour** air express).
-- **Value-added options & prohibited items:** Value-added options include cash on delivery (`代收货款`), signed receipt return (`签单返回`), insured transport (`保价运输`) and protective packaging (`安全包装`). Deppon's [Shipping Standards](https://www.deppon.com/forbidden?source=footer&menu=FORBIDDEN) prohibit weapons, explosives, compressed/flammable gases and liquids, oxidisers, toxins, radioactive/corrosive materials, counterfeits and contraband under Chinese postal and aviation law.
+- **Value-added options & prohibited items:** Value-added options include cash on delivery (`代收货款`), signed receipt return (`签单返回`), insured transport (`保价运输`) and protective packaging (`安全包装`). Deppon's [Shipping Standards](https://www.deppon.com/forbidden?source=footer&menu=FORBIDDEN) prohibit weapons, explosives, compressed/flammable gases and liquids, oxidisers, toxins, radioactive/corrosive materials, counterfeits and contraband under Chinese law.
 - **Cross-border / Taiwan customs:** Shipments crossing into Taiwan or overseas clear customs (`清关中`) — see [parcels held at customs](guide:customs) and [tracking a parcel from China](guide:tracking-from-china).
 
 ## Deppon parcel not found, delayed or missing
@@ -55,7 +55,7 @@ According to Deppon's [homepage](https://www.deppon.com/), [Company Profile](htt
 
 As read on 28 November 2026, Deppon's [homepage](https://www.deppon.com/) and [Order Track](https://www.deppon.com/orderTrack) pages list:
 
-- **National customer hotline (China):** `95353` (international dial `+86 21 95353` or local area code + `95353`).
+- **National customer hotline (China):** `95353`.
 - **Official tracker & mini-programs:** [deppon.com/orderTrack](https://www.deppon.com/orderTrack) (domestic & international waybill tracking), plus Deppon's WeChat Official Account, WeChat Mini Program and Alipay Mini Program.
 - **Headquarters:** Building 1, 316 Xuxiang Road, Xujing Town, Qingpu District, Shanghai, China (`德邦物流股份有限公司`).
 
@@ -66,7 +66,7 @@ As read on 28 November 2026, Deppon's [homepage](https://www.deppon.com/) and [O
 
 Peek queries Deppon's tracking service directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), up to 100 newest-first Chinese scan events and operation codes while stripping personal names and mobile numbers for privacy. Deppon supplies no expected delivery date; you can also look up your waybill directly on [deppon.com/orderTrack](https://www.deppon.com/orderTrack).
 
-While Deppon has no scans for your waybill yet, Peek shows "Waiting for Deppon" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Deppon." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Deppon."
+While Deppon has no scans for your waybill yet, Peek shows "Waiting for Deppon" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Deppon." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Deppon." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Deppon yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot arrange upstairs delivery, change addresses or file damage claims.
 
@@ -78,7 +78,7 @@ You can choose notifications for "Every scan", "Important steps" or "Delivery on
 
 ### What services does Deppon Express offer for heavy vs small parcels?
 
-Deppon specialises in heavy parcels (`大件快递` over 3 kg and `大件标快` / `大件特快` for 15 kg+ freight, with options like upstairs delivery and airport pickup) alongside standard small-parcel express including `特快当日` (6–12 hours), `特快次日` (next-day inter-provincial) and `特快专递` (48-hour air express).
+Deppon specialises in heavy parcels (`大件快递` over 3 kg and `大件标快` / `大件特快` for 15 kg+ freight, the latter with options like upstairs delivery and airport pickup) alongside standard small-parcel express including `特快当日` (6–12 hours), `特快次日` (next-day inter-provincial) and `特快专递` (48-hour air express).
 
 ### What does `库存中` or `代收点签收` mean on Deppon tracking?
 

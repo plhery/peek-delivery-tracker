@@ -21,7 +21,7 @@ updated: 2026-11-29
 
 粘贴单号时，空格、连字符和字母大小写都不影响识别。
 
-**在哪里找单号。** 卖家或平台（如速卖通、Shopify、亚马逊、eBay、沃尔玛、SHEIN、Allegro 或众筹项目方）在三态仓打单后会把 `SFC` 单号发到你的订单页或发货邮件。如果暂时找不到单号，请参阅 [如何找到你的快递单号](guide:find-tracking-number) 和 [快递单号格式指南](guide:tracking-number-formats)。
+**在哪里找单号。** 卖家或平台（如速卖通、Shopify、亚马逊、eBay、沃尔玛、SHEIN、Allegro 或众筹项目方）向三态速递提交发货信息后会把 `SFC` 单号发到你的订单页或发货邮件。如果暂时找不到单号，请参阅 [如何找到你的快递单号](guide:find-tracking-number) 和 [快递单号格式指南](guide:tracking-number-formats)。
 
 ## SFC Service 英文物流状态是什么意思
 
@@ -52,7 +52,7 @@ SFC Service 的查询接口返回英文节点，覆盖深圳入仓、中国出�
 根据三态速递 [中文主页及关于我们](https://www.sfcservice.com/) 与 [英文站](https://www.sendfromchina.com/) 公布的信息：
 
 - **仓储与航线规模：** 自 2007 年起运营，仓库总面积 **71,649.88 ㎡**，日处理能力超 **50 万件**，注册会员超 **10 万**，拥有 **100+** 自建物流渠道及覆盖北美、拉美、欧洲、亚洲、澳新、中东与南非 **30+** 国家的专线，通达全球 **220+** 国家和地区。
-- **合作平台与业务：** 为亚马逊、Shopify、沃尔玛、速卖通、eBay、Allegro、Kaufland.de、SHEIN、Fnac、Cdiscount、Mercado Libre 等平台认可或推荐承运商，同时提供国内仓储（英文站标明 30 天免仓租）、一件代发、桌游及众筹履约以及 [DHL Express](carrier:dhl-express)、[UPS](carrier:ups) 商业快递渠道。
+- **合作平台与业务：** 为亚马逊、Shopify、沃尔玛、速卖通、eBay、Allegro、Kaufland.de 等平台认可或推荐承运商，并设有 SHEIN、Fnac、Cdiscount、Mercado Libre 等平台专区，同时提供国内仓储（英文站标明 30 天免仓租）、一件代发、桌游及众筹履约以及 [DHL Express](carrier:dhl-express)、[UPS](carrier:ups) 商业快递渠道。
 - **尾程衔接：** 包裹出境清关后由目的国当地邮政或快递完成末端投递。当 SFC 返回 `Last mile courier=>[courier]. Tracking No.: [number]` 且其中承运商和单号与订单记录一致、可被 Peek 识别时，Peek 会同步追踪末端行程。
 - **海关与税费：** 税费是否已预缴取决于卖家所选渠道及目的国规定。清关查验与税费规则见 [包裹海关扣留与清关指南](guide:customs) 与 [中国直邮包裹跟踪指南](guide:tracking-from-china)。
 
@@ -82,7 +82,7 @@ SFC Service 的查询接口返回英文节点，覆盖深圳入仓、中国出�
 
 Peek 直接查询 SFC Service 接口，将扫描整理为标准阶段（“已生成面单”“已揽收”“运输中”“清关中”“派送中”“待取件”“已签收”“已退回寄件人”），展示最多 100 条英文扫描记录与目的国，并在出现 `Last mile courier=>…` 且承运商与单号与订单记录一致、可被 Peek 识别时衔接海外尾程（显示“由 …… 派送”或“…… 已收到预报，尚未收到包裹”）。Peek 会自动过滤航班预计时间占位行、剔除转发记录括号中的电话号码和派送员/收件人联系信息，并合并重复的 `Delivery notice`；由于 SFC 接口不返回预计送达日期，Peek 不显示预计送达时间。点击“向 SFC Service 寻求帮助”可打开 SFC 联系页面，或直接前往 [sendfromchina.com/track](https://www.sendfromchina.com/track) 查看。
 
-当三态速递尚未录入扫描记录时，Peek 显示“等待 SFC Service 更新”并持续查询；两天后仍查不到则提示“请检查运单号”。你在查看包裹或派送当天开启通知时，Peek 最快每 10 分钟查询一次（当天进入派送中且在承运商时钟 06:00 之后最快每 2 分钟一次），其余时间每小时一次（不登录账户、一小时未打开且未开通知时每 3 小时一次；停在“已生成面单”7 天无更新时每 6 小时一次）。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。Peek 会持续向 SFC Service 查询。”；超过三周无新动态时则提示“已超过三周没有新动态。如果还没收到，请联系卖家。Peek 会持续向 SFC Service 查询。”
+当三态速递尚未录入扫描记录时，Peek 显示“等待 SFC Service 更新”并持续查询；两天后仍查不到则提示“请检查运单号”。你在查看包裹或派送当天开启通知时，Peek 最快每 10 分钟查询一次（当天进入派送中且在承运商时钟 06:00 之后最快每 2 分钟一次），其余时间每小时一次（不登录账户、一小时未打开且未开通知时每 3 小时一次；停在“已生成面单”7 天无更新时每 6 小时一次）。若处于“已生成面单”“已揽收”或“运输中”的包裹连续四天没有新扫描，Peek 会提示“自10月12日周一起没有物流更新”及“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。Peek 会持续向 SFC Service 查询。”；超过三周无新动态时则提示“已超过三周没有新动态。如果还没收到，请联系卖家。Peek 会持续向 SFC Service 查询。”仍停在“已生成面单”的包裹不显示这两条提示，而是显示“寄件人还没有把包裹交给 SFC Service，交寄后就会开始跟踪。”
 
 通知选项支持“每次扫描”“重要环节”或“仅派送当天”。Peek 仅监测物流状态，无法替你改派地址或向三态速递发起理赔。
 
@@ -110,7 +110,7 @@ Peek 直接查询 SFC Service 接口，将扫描整理为标准阶段（“已�
 
 :::sources
 - [三态速递：中文首页](https://www.sfcservice.com/) – 深圳三态现代物流有限公司（三态股份 `301558`）、71,649.88 ㎡ 仓储、日处理超 50 万件、10 万+ 会员、100+ 自建渠道、30+ 国家专线、220+ 国家和地区、主流平台合作、DHL/UPS 国际快递、`0755-2639 3003 转分机2`、`sales.sfc@sfcservice.com`、`market@sfcservice.com`、微信公众号 `三态速递`
-- [SFC Service: About & Track (EN)](https://www.sendfromchina.com/about) – 自 2007 年运营、SFC Holdings Co., Ltd.（`301558`）、深圳总部地址
+- [SFC Service: About (EN)](https://www.sendfromchina.com/about) – 自 2007 年运营、SFC Holdings Co., Ltd.（`301558`）、深圳总部地址
 - [SFC Service: Track (EN)](https://www.sendfromchina.com/track) – 批量查询最多 100 单
 - [SFC Service: Contact Us (EN)](https://www.sendfromchina.com/contact-us) – 30 天免仓租、`+86 (755) 2639-3003`（分机 810/802）、深圳南山总部地址及在线咨询表
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^SFC\d[A-Z]{2}\d{13,14}$` 与 `^SFC[A-Z]{2}\d{10}YQ$` 识别规则、10–30 位纯数字手动查询、英文节点及汇总码映射、`Last mile courier=>` 尾程提取、预计航班过滤、联系方式剔除与本地时钟

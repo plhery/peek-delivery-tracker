@@ -1,6 +1,6 @@
 ---
 title: APC Postal Logistics tracking: statuses, customs and help
-description: Track an APC Postal Logistics parcelConnect shipment: 22-character and 15-digit formats, status meanings, local carrier handoff, DDP/DDU customs and support.
+description: Track an APC Postal Logistics parcelConnect shipment: 22-character and 15–16-character formats, status meanings, local carrier handoff, DDP/DDU customs and support.
 slug: apc-postal-logistics-tracking
 published: 2026-11-28
 updated: 2026-11-29
@@ -10,7 +10,7 @@ Track an APC Postal Logistics shipment by pasting your tracking number into the 
 
 ## APC Postal Logistics tracking number: what it looks like
 
-APC Postal Logistics uses two distinctive alphanumeric formats containing a 5-digit prefix followed by `P` or `A`, as well as 16-digit partner numbers. With invented characters:
+APC Postal Logistics uses two distinctive alphanumeric formats containing a 5-digit prefix followed by `P` or `A`, as well as 16-digit numeric codes. With invented characters:
 
 | Number | What it is |
 | --- | --- |
@@ -49,8 +49,8 @@ APC Postal Logistics displays English milestones covering US facility consolidat
 
 According to APC Postal Logistics' [homepage](https://www.apc-pli.com/), [About Us](https://www.apc-pli.com/about-us), [eCommerce](https://www.apc-pli.com/cross-border-shipping-ecommerce) and [FAQ](https://www.apc-pli.com/faq) pages:
 
-- **Three US processing facilities:** APC operates three US processing facilities (its leadership page lists offices in East Rutherford NJ, Los Angeles CA and Baltimore MD) and exports parcels within **24 hours of receipt** to more than **200 countries** via `parcelConnect™` Priority and Expedited options.
-- **Why tracking starts in the United States:** Because APC is a US-based cross-border consolidator, international orders first travel to an APC US hub before flying overseas — a common question addressed directly on APC's consumer tracking support page.
+- **Three US processing facilities:** APC operates three US processing facilities (its leadership page lists offices in East Rutherford NJ, Los Angeles CA and Baltimore MD) and exports parcels within **24 hours of receipt** to more than **200 countries** via priority and expedited options.
+- **Why tracking starts in the United States:** Because APC is a US-based cross-border consolidator, international orders first travel to an APC US hub before flying overseas — one of the topics on APC's consumer tracking support form.
 - **Last-mile delivery partner:** APC does not deliver parcels to your door itself outside its consolidation network; once cleared at the destination, your national post or a local courier completes delivery. When APC publishes a `finalMileCarrier` or partner link Peek recognises alongside the local tracking number (stripping [USPS](carrier:usps) routing-barcode ZIP prefixes where applicable), Peek follows the local carrier automatically alongside APC.
 - **DDP vs DDU customs and taxes:** Merchants choose either **Delivered Duty Paid (DDP)** — where duties and taxes are calculated at checkout via APC's `LandIT!™` platform — or **Delivered Duty Unpaid (DDU)**, where you pay import VAT, customs duties or a local clearance fee before release. See [parcels held at customs](guide:customs) for how import charges work.
 
@@ -59,7 +59,7 @@ According to APC Postal Logistics' [homepage](https://www.apc-pli.com/), [About 
 - **Stuck on `Label created.`** The merchant created the shipping label, but the parcel has not yet reached APC's US processing centre. Ask the seller if no `Arrived at APC.` scan appears after several working days.
 - **No updates after `Departed airport.` or `With local carrier.`** International air consolidation and destination customs processing frequently leave multi-day gaps before the local carrier scans the parcel. See [why tracking stops updating](guide:tracking-not-updating).
 - **Customs duty/tax payment required.** For DDU shipments, the local postal service or customs broker notifies you if duty or VAT must be paid before delivery; APC's consumer tracking support form also includes a "Duty and Tax Payment" option.
-- **Address change, wrong country, missing or returned parcel.** APC's consumer tracking support form covers "My tracking stopped", "My address has changed", "My parcel has been returned to shipper" and "Tracking shows my package is in the wrong country", and APC also links to its Service Alerts page for international delivery disruptions. For refunds, reshipments or U-PIC insurance claims on online orders, contact the merchant directly. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
+- **Address change, wrong country, missing or returned parcel.** APC's consumer tracking support form covers "My tracking stopped", "My address has changed", "My parcel has been returned to shipper" and "Tracking shows my package is in the wrong country", and APC also links to its Service Alerts page for international delivery disruptions. For refunds or reshipments on online orders, contact the merchant directly. See [delivered but not received](guide:delivered-not-received), [lost parcels](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
 ## APC Postal Logistics contact and consumer tracking support
 
@@ -79,7 +79,7 @@ For online purchases, contact the retailer first for replacements or refunds —
 
 Peek queries APC Postal Logistics' tracking API directly and displays the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered"), the destination country, APC's expected delivery date window while the parcel is still open, and last-mile handoff ("Delivery with …" or "Announced to …, not received yet") when APC reports a destination carrier Peek recognises alongside the local tracking number. Tap "Open the APC Postal Logistics website" to open your parcel directly on `tracking.apc-pli.com`, or "Get help from APC Postal Logistics" to open APC's consumer tracking support page.
 
-While APC has no scans for your number yet, Peek shows "Waiting for APC Postal Logistics" and keeps checking (APC returns the same error message for unknown numbers, unreceived labels and temporary lookup failures, so Peek also checks tracking services; if a parcel listed at APC has no scans after two days and nothing else answers, Peek shows "Check the tracking number"). Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking APC Postal Logistics." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking APC Postal Logistics."
+While APC has no scans for your number yet, Peek shows "Waiting for APC Postal Logistics" and keeps checking (APC returns the same error message for unknown numbers, unreceived labels and temporary lookup failures, so Peek also checks tracking services). Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking APC Postal Logistics." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking APC Postal Logistics." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to APC Postal Logistics yet. Tracking starts when they do."
 
 You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek tracks delivery progress only and cannot edit your delivery address or collect customs payments.
 
@@ -106,10 +106,10 @@ That depends on how the seller shipped it. Under **DDP** (`LandIT!™`), duties 
 Use the online form at [apc-pli.com/consumer-tracking-support](https://www.apc-pli.com/consumer-tracking-support) and select the matching issue category, and contact the retailer you bought from if you need an address fix, replacement or refund.
 
 :::sources
-- [APC Postal Logistics: Home](https://www.apc-pli.com/) – founded in 2001, `parcelConnect™`, `MagTrac`, `LandIT!™`, US consolidation and shipping to 200+ countries
-- [APC Postal Logistics: About Us](https://www.apc-pli.com/about-us) – three US facilities, leadership offices in East Rutherford NJ, Los Angeles CA and Baltimore MD
-- [APC Postal Logistics: eCommerce](https://www.apc-pli.com/cross-border-shipping-ecommerce) – `parcelConnect™` Priority and Expedited DDP/DDU services, 24-hour export from receipt across three US processing facilities, `LandIT!™` checkout duty/tax calculation, U-PIC insurance
+- [APC Postal Logistics: Home](https://www.apc-pli.com/) – 20+ years in business and 200+ markets served
+- [APC Postal Logistics: About Us](https://www.apc-pli.com/about-us) – founded in 2001, `parcelConnect`, three US facilities, leadership offices in East Rutherford NJ, Los Angeles CA and Baltimore MD
+- [APC Postal Logistics: eCommerce](https://www.apc-pli.com/cross-border-shipping-ecommerce) – `parcelConnect™` integrations, priority and expedited DDP/DDU services, 24-hour export from receipt across three US processing facilities, `LandIT!™` checkout duty/tax calculation
 - [APC Postal Logistics: Consumer Tracking Support](https://www.apc-pli.com/consumer-tracking-support) – recipient tracking support categories (stopped/missing tracking, address change, returned parcel, US transit, wrong country, duty/tax payment) and Service Alerts
-- [APC Postal Logistics: FAQ](https://www.apc-pli.com/faq) – service overview and international parcel FAQs
+- [APC Postal Logistics: FAQ](https://www.apc-pli.com/faq) – shipping to over 200 countries, `LandIT!™` duties and taxes at checkout, `MagTrac` international mail tracking
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^\d{5}P\d{16}$` and `^\d{5}A\d{9,10}$` detection rules, 16-digit manual acceptance, `tracking.apc-pli.com/<number>` link rule, status code mapping, expected delivery window, `finalMileCarrier` handoff with USPS barcode prefix stripping, UTC vs local wall-clock handling and address-level place redaction
 :::

@@ -77615,6 +77615,229 @@
         }
       ],
       "trackingSearchUrl": "https://yinghui.kingtrans.net/WebTrack"
+    },
+    "ahgbwl": {
+      "displayName": "Shunshanfa Logistics",
+      "aliases": [
+        "顺善发物流",
+        "无锡顺善发供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0f8b4d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ahgbwl"
+      },
+      "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=rOPbM4rH3HB9GgJweZ2fvA%3D%3D&unit={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/Pub/UnitListDetail$",
+          "query": "^(?=(?:.*&)?companyid=rOPbM4rH3HB9GgJweZ2fvA==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+        },
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/wx/waybillquery/?$",
+          "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=rOPbM4rH3HB9GgJweZ2fvA==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=rOPbM4rH3HB9GgJweZ2fvA%3D%3D"
+    },
+    "jiachi56": {
+      "displayName": "Jiachi Logistics",
+      "aliases": [
+        "嘉驰物流",
+        "深圳市嘉驰物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ff613e",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jiachi56"
+      },
+      "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=1WB%2FT7X%2FvcOOPd%2F8KEO01A%3D%3D&unit={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/Pub/UnitListDetail$",
+          "query": "^(?=(?:.*&)?companyid=1WB/T7X/vcOOPd/8KEO01A==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+        },
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/wx/waybillquery/?$",
+          "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=1WB/T7X/vcOOPd/8KEO01A==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=1WB%2FT7X%2FvcOOPd%2F8KEO01A%3D%3D"
+    },
+    "posta-bez-hranic": {
+      "displayName": "Pošta bez hranic",
+      "aliases": [
+        "Posta bez hranic",
+        "FROGGATE"
+      ],
+      "countries": [
+        "CZ",
+        "AT",
+        "BG",
+        "DE",
+        "HU",
+        "LT",
+        "RO"
+      ],
+      "color": "#0CA64D",
+      "selectable": true,
+      "timezone": "Europe/Prague",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "posta-bez-hranic"
+      },
+      "trackingUrlTemplate": "https://tracking.postabezhranic.cz/detail-{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.postabezhranic.cz"
+          ],
+          "path": "^/detail-(\\d{3,5}-[A-Za-z0-9]{3,15})/?$"
+        },
+        {
+          "domains": [
+            "postabezhranic.cz"
+          ],
+          "pathPattern": "^/sledovani\\.php$",
+          "params": [
+            "sledovani"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.postabezhranic.cz/",
+      "helpUrl": "https://www.postabezhranic.cz/"
+    },
+    "purolator-freight": {
+      "displayName": "Purolator Freight",
+      "countries": [
+        "CA"
+      ],
+      "color": "#da291c",
+      "selectable": true,
+      "timezone": "America/Toronto",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "purolator-freight"
+      },
+      "trackingUrlTemplate": "https://freight.purolator.com/scripts/cgiip.exe/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "freight.purolator.com",
+            "purolatorfreight.com"
+          ],
+          "pathPattern": "^(?:/scripts/cgiip\\.exe)?/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "freight.purolator.com",
+            "purolatorfreight.com"
+          ],
+          "pathPattern": "^/scripts/cgiip\\.exe/(?:facts|main-frame|proalert|protracexml)\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        },
+        {
+          "domains": [
+            "freight.purolator.com",
+            "purolatorfreight.com"
+          ],
+          "pathPattern": "^/scripts/cgiip\\.exe/protrace\\.htm$",
+          "params": [
+            "wpronumb"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://freight.purolator.com/scripts/cgiip.exe/protrace.htm",
+      "helpUrl": "https://freight.purolator.com/contactus.htm"
+    },
+    "runbail": {
+      "displayName": "Runbai International Logistics",
+      "aliases": [
+        "润百国际物流",
+        "Runbai",
+        "润百",
+        "润百特货"
+      ],
+      "countries": [
+        "CN",
+        "BR"
+      ],
+      "color": "#1d2088",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "runbail"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "zhongbang": {
+      "displayName": "Zhongbang Logistics",
+      "aliases": [
+        "众邦物流",
+        "昆山众邦物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ff613e",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zhongbang"
+      },
+      "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=jgxQlnsGL3NtPq0gLRsLWA%3D%3D&unit={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/Pub/UnitListDetail$",
+          "query": "^(?=(?:.*&)?companyid=jgxQlnsGL3NtPq0gLRsLWA==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+        },
+        {
+          "domains": [
+            "wx.lqfast.com"
+          ],
+          "pathPattern": "^/wx/waybillquery/?$",
+          "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=jgxQlnsGL3NtPq0gLRsLWA==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=jgxQlnsGL3NtPq0gLRsLWA%3D%3D"
     }
   },
   "servers": [
@@ -84246,7 +84469,13 @@
           "shengtongscm",
           "yuansuhy",
           "alibaba-com-logistics",
-          "yinghui"
+          "yinghui",
+          "ahgbwl",
+          "jiachi56",
+          "posta-bez-hranic",
+          "purolator-freight",
+          "runbail",
+          "zhongbang"
         ]
       },
       "Stage": {

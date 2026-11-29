@@ -12717,6 +12717,22 @@
     ]
   },
   {
+    "input": "1000003",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
+    ]
+  },
+  {
+    "input": "1000006",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
+    ]
+  },
+  {
     "input": "1000017524936",
     "carrier": "unknown",
     "confidence": "low",
@@ -20777,6 +20793,21 @@
     ],
     "asked": [
       "packeta"
+    ]
+  },
+  {
+    "input": "13376-25051763",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-fr",
+      "correos-chile",
+      "delhivery",
+      "yunda",
+      "korea-post",
+      "econt",
+      "ozon-logistics",
+      "paquetexpress"
     ]
   },
   {
@@ -35172,6 +35203,14 @@
     ]
   },
   {
+    "input": "2400001",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
+    ]
+  },
+  {
     "input": "240000337",
     "carrier": "unknown",
     "confidence": "low",
@@ -42817,6 +42856,26 @@
     ],
     "asked": [
       "packeta"
+    ]
+  },
+  {
+    "input": "31865454",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
+    ]
+  },
+  {
+    "input": "31865915",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
     ]
   },
   {
@@ -52155,6 +52214,12 @@
       "brt",
       "colis-prive"
     ]
+  },
+  {
+    "input": "4728-bb267563",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "474-60-00017-0",
@@ -69611,6 +69676,25 @@
     ]
   },
   {
+    "input": "7411535326",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "741650181991",
     "carrier": "unknown",
     "confidence": "low",
@@ -69635,6 +69719,25 @@
     ]
   },
   {
+    "input": "7419573642",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "7424011191396",
     "carrier": "unknown",
     "confidence": "low",
@@ -69649,6 +69752,25 @@
     ],
     "asked": [
       "fan-courier"
+    ]
+  },
+  {
+    "input": "7424067549",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -73494,6 +73616,25 @@
     ]
   },
   {
+    "input": "8069634189",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "807-833-5136",
     "carrier": "unknown",
     "confidence": "low",
@@ -73514,6 +73655,25 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie"
+    ]
+  },
+  {
+    "input": "8071968161",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -84814,6 +84974,14 @@
     "confidence": "low",
     "candidates": [
       "australia-post"
+    ]
+  },
+  {
+    "input": "A892121603792356",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "royal-mail"
     ]
   },
   {

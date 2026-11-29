@@ -16173,7 +16173,7 @@
       "detectionRules": [
         {
           "pattern": "^AT\\d{10}TH$",
-          "confidence": "low"
+          "confidence": "high"
         }
       ]
     },
@@ -24247,7 +24247,8 @@
         },
         {
           "pattern": "^JCHSG\\d{13}$",
-          "confidence": "low"
+          "confidence": "low",
+          "preferred": true
         }
       ],
       "trackingSearchUrl": "https://www.js-exp.com/index.php?catid=19",
@@ -64624,7 +64625,7 @@
       "detectionRules": [
         {
           "pattern": "^DHHL\\d{8}CN$",
-          "confidence": "low"
+          "confidence": "high"
         }
       ],
       "trackingSearchUrl": "https://starintlship.top/waybill-tracking/",

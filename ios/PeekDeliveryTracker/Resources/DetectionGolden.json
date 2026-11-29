@@ -86575,12 +86575,9 @@
   },
   {
     "input": "AT9999999980TH",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "thhy",
+    "confidence": "high",
     "candidates": [
-      "thhy"
-    ],
-    "asked": [
       "thhy"
     ]
   },
@@ -93714,8 +93711,8 @@
   },
   {
     "input": "DHHL99999980CN",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "starintlship",
+    "confidence": "high",
     "candidates": [
       "starintlship"
     ]
@@ -101772,7 +101769,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "jch",
+      "js-express",
+      "jch"
+    ],
+    "preferred": [
       "js-express"
     ],
     "asked": [
@@ -101785,7 +101785,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "jch",
+      "js-express",
+      "jch"
+    ],
+    "preferred": [
       "js-express"
     ],
     "asked": [

@@ -16168,7 +16168,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^AT\\d{10}TH$",
-        "confidence": "low"
+        "confidence": "high"
       }
     ]
   },
@@ -24242,7 +24242,8 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^JCHSG\\d{13}$",
-        "confidence": "low"
+        "confidence": "low",
+        "preferred": true
       }
     ],
     "trackingSearchUrl": "https://www.js-exp.com/index.php?catid=19",
@@ -64619,7 +64620,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^DHHL\\d{8}CN$",
-        "confidence": "low"
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://starintlship.top/waybill-tracking/",

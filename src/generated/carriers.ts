@@ -25374,6 +25374,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffc600"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-sledenje-posiljke",
+      "title": "Sledenje DHLink pošiljke: številke, statusi, dostava",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "js-express",
       "catalog": "js-express",
       "slug": "js-express-sledenje-posiljki",
@@ -25486,6 +25494,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post siuntos sekimas: numeriai, būsenos ir pristatymas",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-siuntos-sekimas",
+      "title": "DHLink siuntos sekimas: numeriai, būsenos ir pristatymas",
+      "name": "DHLink",
+      "color": "#143167"
     },
     {
       "id": "yto",
@@ -25626,6 +25642,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-sutijuma-izsekosana",
+      "title": "DHLink sūtījuma izsekošana: numuri, statusi, piegāde",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-sutijuma-izsekosana",
@@ -25730,6 +25754,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-paki-jalgimine",
+      "title": "DHLink paki jälgimine: numbrid, staatused ja tarne",
+      "name": "DHLink",
+      "color": "#143167"
     },
     {
       "id": "yto",
@@ -26094,6 +26126,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express Germany praćenje: JTDE brojevi i statusi",
       "name": "J&T Express Germany",
       "color": "#e60000"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-pracenje-posiljke",
+      "title": "Praćenje DHLink pošiljke: brojevi, statusi i isporuka",
+      "name": "DHLink",
+      "color": "#143167"
     },
     {
       "id": "yto",

@@ -6,7 +6,7 @@ published: 2026-11-22
 updated: 2026-11-29
 ---
 
-DPD Portugal est le transporteur de colis de Geopost au Portugal, le même groupe que [Chronopost](carrier:chronopost) et [SEUR](carrier:seur). Il livre au Portugal continental, à Madère et aux Açores. Pour suivre ton colis, saisis son numéro à 14 chiffres sur le [Track & Trace](https://tracking.dpd.pt/pt) de DPD ou colle-le dans la case ci-dessus.
+DPD Portugal est le transporteur de colis de Geopost au Portugal, le même groupe que [Chronopost](carrier:chronopost) et [SEUR](carrier:seur). Il livre au Portugal continental, à Madère et aux Açores. Pour suivre ton colis, saisis son numéro à 14 chiffres sur le [Track & Trace](https://tracking.dpd.pt/fr) de DPD ou colle-le dans la case ci-dessus.
 
 ## Numéro de suivi DPD Portugal : où le trouver
 
@@ -118,7 +118,7 @@ Non. Pour des raisons de sécurité, DPD ne remet pas les colis dans ses centres
 Oui. DPD Portugal livre sur les îles, à domicile ou en point Pickup, en 2 à 5 jours.
 
 :::sources
-- [DPD Portugal : Track & Trace](https://tracking.dpd.pt/pt) – suivi, versions anglaise et française, message introuvable, statuts
+- [DPD Portugal : Track & Trace](https://tracking.dpd.pt/fr) – suivi, versions anglaise et française, message introuvable, statuts
 - [DPD Portugal : Track and Trace](https://www.dpd.com/pt/pt/receber-encomenda/track-trace/) – numéro à 14 chiffres ou référence
 - [DPD Portugal : Where do I find the parcel number?](https://www.dpd.com/pt/en/faq/where-do-i-find-the-parcel-number/) – e-mail, avis de passage, reçu Pickup
 - [DPD Portugal : Inseri um número de referência incorreto](https://www.dpd.com/pt/pt/faq/inseri-um-numero-de-referencia-incorreto-o-que-posso-fazer/) – vérifier le numéro, contacter l'expéditeur

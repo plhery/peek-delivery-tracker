@@ -5092,6 +5092,11 @@ struct AppNotice: Codable, Equatable, Hashable, Sendable, Identifiable {
 struct PackageListResponse: Codable, Equatable, Hashable, Sendable {
     var packages: [Parcel]
     var notice: AppNotice? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case packages
+        case notice
+    }
 }
 
 struct CreatePackageResponse: Codable, Equatable, Hashable, Sendable {
@@ -5731,6 +5736,13 @@ struct PublicParcelResponse: Codable, Equatable, Hashable, Sendable {
     var package: PublicPackage
     var checkQueued: Bool? = nil
     var notice: AppNotice? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case link
+        case package
+        case checkQueued
+        case notice
+    }
 }
 
 struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {
@@ -6573,6 +6585,14 @@ extension CarrierDetectionResponse {
     }
 }
 
+extension PackageListResponse {
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        packages = try values.decode([Parcel].self, forKey: .packages)
+        notice = try? values.decodeIfPresent(AppNotice.self, forKey: .notice)
+    }
+}
+
 extension ParcelLink {
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -6623,6 +6643,16 @@ extension PublicPackage {
         carrierOutage = try values.decodeIfPresent(CarrierOutage.self, forKey: .carrierOutage)
         destinationPlace = try values.decodeIfPresent(EventPlace.self, forKey: .destinationPlace)
         newsAt = try values.decodeIfPresent(String.self, forKey: .newsAt)
+    }
+}
+
+extension PublicParcelResponse {
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        link = try values.decode(ParcelLink.self, forKey: .link)
+        package = try values.decode(PublicPackage.self, forKey: .package)
+        checkQueued = try values.decodeIfPresent(Bool.self, forKey: .checkQueued)
+        notice = try? values.decodeIfPresent(AppNotice.self, forKey: .notice)
     }
 }
 

@@ -506,9 +506,10 @@ function swiftBaseType(schema, parentSchemaName, propertyName) {
  * What the apps read leniently: a hint one of them cannot read, such as a kind of call or an input newer than the app,
  * is left out, never the parcel, the link, the answer or the list it came in. Peek AI's estimate is a hint beside the
  * carrier's; an input that may find the parcel (`inputSuggested`) is one the server sends only to the apps that ask
- * for it (`X-Peek-Inputs`), and the next one added stays unread by the apps before it.
+ * for it (`X-Peek-Inputs`), and the next one added stays unread by the apps before it. A notice the server sets
+ * (`AppNotice`) never stops the list it comes with.
  */
-const lenientSchemas = new Set(['PeekAi']);
+const lenientSchemas = new Set(['PeekAi', 'AppNotice']);
 const lenientProperties = new Set([
   'CarrierDetectionResponse.inputSuggested',
   'ParcelLink.inputSuggested',

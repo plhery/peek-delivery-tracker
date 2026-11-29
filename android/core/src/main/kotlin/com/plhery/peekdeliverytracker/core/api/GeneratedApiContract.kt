@@ -5050,7 +5050,7 @@ data class AppNotice(
 @Serializable
 data class PackageListResponse(
     val packages: List<Parcel>,
-    val notice: AppNotice? = null,
+    @Serializable(with = LenientAppNoticeSerializer::class) val notice: AppNotice? = null,
 )
 
 @Serializable
@@ -5587,7 +5587,7 @@ data class PublicParcelResponse(
     val link: ParcelLink,
     @SerialName("package") val parcel: PublicPackage,
     val checkQueued: Boolean? = null,
-    val notice: AppNotice? = null,
+    @Serializable(with = LenientAppNoticeSerializer::class) val notice: AppNotice? = null,
 )
 
 @Serializable
@@ -6485,6 +6485,8 @@ enum class ProviderInputNeededField(val rawValue: String) {
         fun fromRawValue(rawValue: String): ProviderInputNeededField? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
+
+object LenientAppNoticeSerializer : KSerializer<AppNotice?> by LenientSerializer(AppNotice.serializer())
 
 object LenientCarrierDetectionInputSuggestedSerializer : KSerializer<CarrierDetectionInputSuggested?> by LenientSerializer(CarrierDetectionInputSuggested.serializer())
 

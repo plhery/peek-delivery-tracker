@@ -24144,6 +24144,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#045cd7"
     },
     {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-spara-paket",
+      "title": "JRT spårning: JRT…MM-nummer, flygskanningar och DHL",
+      "name": "JRT",
+      "color": "#023053"
+    },
+    {
       "id": "thhy",
       "catalog": "thhy",
       "slug": "tianhui-hengyuan-spara-paket",
@@ -24442,6 +24450,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#045cd7"
     },
     {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-spor-pakke",
+      "title": "JRT sporing: JRT…MM-numre, flyskanninger og DHL",
+      "name": "JRT",
+      "color": "#023053"
+    },
+    {
       "id": "js-express",
       "catalog": "js-express",
       "slug": "js-express-sporing",
@@ -24456,6 +24472,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Spor WanbExpress: WNB…YQ-numre, statusser og levering",
       "name": "WanbExpress",
       "color": "#da381b"
+    },
+    {
+      "id": "gzyl",
+      "catalog": "gzyl",
+      "slug": "gzyl-spor-pakke",
+      "title": "GZYL sporing: YL…YQ-numre, skanninger og hvem du spørger",
+      "name": "GZYL",
+      "color": "#4e79e1"
     },
     {
       "id": "cne",
@@ -24722,6 +24746,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "WanbExpress sporing: WNB…YQ-numre, statuser og levering",
       "name": "WanbExpress",
       "color": "#da381b"
+    },
+    {
+      "id": "gzyl",
+      "catalog": "gzyl",
+      "slug": "gzyl-sporing",
+      "title": "GZYL sporing: YL…YQ-numre, skanninger og hvem du spør",
+      "name": "GZYL",
+      "color": "#4e79e1"
     },
     {
       "id": "jd-logistics",
@@ -25480,6 +25512,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Pengyou: čísla PY, skeny a koho sa opýtať",
       "name": "Pengyou",
       "color": "#043a82"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-sledovanie-zasielok",
+      "title": "JRT sledovanie: čísla JRT…MM, letecké skeny a DHL",
+      "name": "JRT",
+      "color": "#023053"
     },
     {
       "id": "wanbexpress",
@@ -28544,6 +28584,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#da381b"
     },
     {
+      "id": "gzyl",
+      "catalog": "gzyl",
+      "slug": "gzyl-pracenje-posiljke",
+      "title": "GZYL praćenje: YL…YQ brojevi, skeniranja i kome se javiti",
+      "name": "GZYL",
+      "color": "#4e79e1"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-pracenje-posiljke",
@@ -28574,6 +28622,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje pošiljki M-ONE (Milšped ONE) — statusi i kontakt",
       "name": "M-ONE",
       "color": "#024da0"
+    },
+    {
+      "id": "xinghe-freight",
+      "catalog": "xinghe-freight",
+      "slug": "xinghe-freight-pracenje-posiljke",
+      "title": "Xinghe Freight praćenje: GZXH…YQ brojevi i skeniranja",
+      "name": "Xinghe Freight",
+      "color": "#0e3a6b"
     },
     {
       "id": "sxw-express",

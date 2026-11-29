@@ -23150,6 +23150,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ef2637"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-pakket-volgen",
+      "title": "GOFO France volgen: GFFR-nummers, statussen en hulp",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "postnord",
       "catalog": "postnord",
       "slug": "postnord-pakket-volgen",
@@ -23488,6 +23496,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#db3830"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-spara-paket",
+      "title": "Spåra GOFO France: GFFR-nummer, statusar och hjälp",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "postnord",
       "catalog": "postnord",
       "slug": "postnord-spara-paket",
@@ -23690,6 +23706,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#db3830"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-spor-pakke",
+      "title": "GOFO France sporing: GFFR-numre, statusser og hjælp",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "postnord",
       "catalog": "postnord",
       "slug": "postnord-spor-pakke",
@@ -23836,6 +23860,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-sporing",
+      "title": "GOFO France sporing: GFFR-numre, statuser og hjelp",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "landmark-global",
       "catalog": "landmark-global",
       "slug": "landmark-global-sporing",
@@ -23980,6 +24012,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Vinted Go -paketin seuranta: koodit, automaatit ja apu",
       "name": "Vinted Go",
       "color": "#004654"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-paketin-seuranta",
+      "title": "GOFO France -seuranta: GFFR-numerot, tilat ja apu",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "postnord",
@@ -25884,6 +25924,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Відстеження DHL eCommerce Iberia: статуси та ServicePoint",
       "name": "DHL eCommerce Iberia",
       "color": "#ffcc00"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-vidstezhennia",
+      "title": "Відстеження GOFO France: номери GFFR, статуси і допомога",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "meest",

@@ -24970,6 +24970,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-parakolouthisi",
+      "title": "Παρακολούθηση Amazon Logistics: πού να δείτε και επικοινωνία",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
+    },
+    {
       "id": "asendia",
       "catalog": "asendia",
       "slug": "asendia-tracking",
@@ -25156,6 +25164,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#004654"
     },
     {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-pracenje-posiljke",
+      "title": "Amazon Logistics praćenje: gdje provjeriti i što učiniti",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
+    },
+    {
       "id": "posti",
       "catalog": "posti",
       "slug": "posti-pracenje-posiljke",
@@ -25300,6 +25316,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledenje YunExpress: YT številke, statusi in kdo dostavlja",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-sledenje-posiljke",
+      "title": "Sledenje Amazon Logistics: kje pogledati in kaj storiti",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
     },
     {
       "id": "box-now",
@@ -25514,6 +25538,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-sutijuma-izsekosana",
+      "title": "Amazon Logistics izsekošana: kur skatīties un ko darīt",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
+    },
+    {
       "id": "speedpak",
       "catalog": "speedpak",
       "slug": "speedpak-sutijuma-sekosana",
@@ -25618,6 +25650,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YunExpress paki jälgimine: YT numbrid, staatused ja tarne",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-paki-jalgimine",
+      "title": "Amazon Logistics paki jälgimine: kust vaadata ja mida teha",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
     },
     {
       "id": "posti",
@@ -25966,6 +26006,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri praćenje paketa: statusi, ParcelShop i dostava",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-pracenje-posiljke",
+      "title": "Amazon Logistics praćenje: gde proveriti i šta učiniti",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
     },
     {
       "id": "hrvatska-posta",

@@ -25694,6 +25694,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-sledenje-posiljki",
+      "title": "InPost sledenje: številke, statusi in prevzem v paketomatu",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-sledenje-posiljki",
@@ -25822,6 +25830,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Cainiao sekimas: numeriai, būsenos ir kontaktai",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-siuntos-sekimas",
+      "title": "InPost sekimas: numeriai, statusai ir paštomatai",
+      "name": "InPost",
+      "color": "#ffcc05"
     },
     {
       "id": "orlen-paczka",
@@ -26034,6 +26050,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-sutijuma-izsekosana",
+      "title": "InPost izsekošana: numuri, statusi un pakomāti",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
       "id": "dpd-pl",
       "catalog": "dpd-pl",
       "slug": "dpd-pl-sutijuma-sekosana",
@@ -26218,6 +26242,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Cainiao jälgimine: numbrid, staatused ja kontaktid",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-paki-jalgimine",
+      "title": "InPost paki jälgimine: numbrid, staatused ja pakiautomaat",
+      "name": "InPost",
+      "color": "#ffcc05"
     },
     {
       "id": "yanwen",
@@ -26678,6 +26710,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DPD Švajcarska praćenje pošiljke: statusi, dostava, kontakt",
       "name": "DPD Switzerland",
       "color": "#dc0032"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-pracenje-posiljke",
+      "title": "InPost praćenje: brojevi, statusi i preuzimanje u paketomatu",
+      "name": "InPost",
+      "color": "#ffcc05"
     },
     {
       "id": "evri",

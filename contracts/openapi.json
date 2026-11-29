@@ -88184,6 +88184,11 @@
             "type": "boolean",
             "const": true,
             "description": "Only when the user keeps a private note on the parcel. get_parcel gives the note itself."
+          },
+          "hasEmailNote": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only when Peek kept what an email the user forwarded lists for the parcel (its items, the shop's order number, a pickup or return code, the days to return), as the parcel's page shows it above the note. get_parcel gives it as emailNote."
           }
         }
       },

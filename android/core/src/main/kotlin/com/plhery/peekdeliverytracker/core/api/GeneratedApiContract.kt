@@ -5975,6 +5975,7 @@ data class TokenParcel(
     val archived: Boolean,
     val addedAt: String,
     val hasNote: Boolean? = null,
+    val hasEmailNote: Boolean? = null,
 )
 
 @Serializable

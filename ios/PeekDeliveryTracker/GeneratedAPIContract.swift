@@ -6085,6 +6085,7 @@ struct TokenParcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var archived: Bool
     var addedAt: String
     var hasNote: Bool? = nil
+    var hasEmailNote: Bool? = nil
 }
 
 struct TokenPostcodeAsk: Codable, Equatable, Hashable, Sendable {

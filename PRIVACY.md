@@ -63,8 +63,9 @@ using Peek involves.
   When an email names exactly one of your parcels, the items, order number,
   pickup or return code and days to return that Peek's rules read in it, never
   names, addresses, phone numbers, prices or links, are kept with that parcel
-  and shown to you alone, on its page and in your data export, until you remove
-  them or the parcel is deleted; the switch for it in Settings stops this for
+  and shown to you alone, on its page, in your data export and through an
+  assistant you allow to see your parcels, until you remove them or the parcel
+  is deleted; the switch for it in Settings stops this for
   later emails.
 - When you connect an assistant or make a personal token: its name, the site
   or app it answers to, what you allowed it (to see your parcels, to add
@@ -130,7 +131,10 @@ ChatGPT, receives what you allowed it: your parcels' names, senders, carriers,
 tracking numbers, statuses, expected days, pickup points and scans, whose places
 can name the delivery town and its postcode, never the recipient's name or the
 postcode or phone digits you gave. Of your private note on a parcel it receives
-the text and the names of its photos and PDFs, never the files themselves. Its provider's own privacy terms then apply to what it receives.
+the text and the names of its photos and PDFs, never the files themselves.
+When it opens a parcel, it also receives what Peek kept from your emails about
+that parcel: the items, order number, pickup or return code and days to return.
+Its provider's own privacy terms then apply to what it receives.
 Home Assistant, connected through Peek's integration, and a tool you give a personal token receive the same.
 
 To check and improve how it reads the emails you forward, Peek may send some of

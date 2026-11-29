@@ -572,7 +572,9 @@ Key server modules:
     in `package_email_notes`, never in the owner's note: the server writes it
     (`set_package_email_note`), and only while `inbound_mailboxes.email_notes` is on. The
     owner reads it under their own token, embedded as `email_note` like the note, so it goes
-    in the export and never on links, widgets, emails or notifications. Removing it
+    in the export and never on links, widgets, emails or notifications. An assistant's
+    `get_parcel` gives it as `emailNote` beside the note, and `list_parcels` and
+    `GET /api/parcels` only say there is one (`hasEmailNote`). Removing it
     (`remove_package_email_note`, `remove_email_note` on `PATCH /api/packages/{id}`, with the
     note itself for Keep in my note) keeps an empty row, so a later email writes nothing. It
     follows the delivery leg when two legs join, and goes with the parcel.
@@ -715,6 +717,9 @@ Key server modules:
     still follow every scan.
     `get_parcel` lists each scan once, as the journal does: a row served under another
     (`relay_of`) gives its other words as `also`.
+  - The server's `version` (`serverInfo`) versions what the tools take and answer, and
+    `TokenParcel` in the contract: a minor step for a field added, a major one for a field
+    removed or changed.
   - `list_parcels` takes a status (on the way, needing the user, expected today or in the
     next seven days, delivered whether archived or not, archived, all), an order (expected
     day, delivery, latest scan, added) and a search over the name, shop, carrier, number and

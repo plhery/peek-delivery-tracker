@@ -72,7 +72,7 @@ function displayReference(parcel: { carrier: string; trackingNumber: string }): 
  * A parcel as a tool describes it: what an assistant needs to answer, without the recipient's name or postcode, and
  * without Peek AI's estimate when the account switched it off (`showPeekAi`).
  */
-function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date.now(), noted = false): ApiTokenParcel {
+function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date.now(), noted?: AssistantNote): ApiTokenParcel {
   const latest = currentEvent(parcel.events, parcel.returnHeld);
   const delivered = latest?.stage === 'delivered' ? latest : null;
   const ask = postcodeAsk(parcel);
@@ -97,8 +97,9 @@ function parcelSummary(parcel: ParcelWithEvents, showPeekAi: boolean, now = Date
     sender: parcel.senderName ?? null,
     archived: Boolean(parcel.archivedAt),
     addedAt: parcel.createdAt,
-    // A list says only that the user wrote a note or added a file; get_parcel reads them.
-    ...(noted ? { hasNote: true } : {}),
+    // A list says only that the user wrote a note or added a file, or that an email left its block; get_parcel reads them.
+    ...(noted?.note || noted?.files.length ? { hasNote: true } : {}),
+    ...(noted?.emailNote ? { hasEmailNote: true } : {}),
   };
 }
 
@@ -244,10 +245,7 @@ export async function listParcels(
     total: parcels.length,
     status,
     sort,
-    parcels: parcels.slice(0, query.limit ?? 20).map((parcel) => {
-      const note = notes.get(parcel.id);
-      return parcelSummary(parcel, showPeekAi, now, Boolean(note && (note.note || note.files.length)));
-    }),
+    parcels: parcels.slice(0, query.limit ?? 20).map((parcel) => parcelSummary(parcel, showPeekAi, now, notes.get(parcel.id))),
   };
 }
 
@@ -540,7 +538,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   // Peek, as the app's do.
   const title = assistantServerTitle();
   const server = new McpServer(
-    { name: serverName(title), title, version: '1.0.0' },
+    // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
+    // or changed (docs/ARCHITECTURE.md).
+    { name: serverName(title), title, version: '1.1.0' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
@@ -867,7 +867,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     description: 'The user\'s parcels in Peek, with each one\'s status, expected delivery day (expectedDelivery), delivery '
       + 'time once delivered (deliveredAt) and latest scan, and, when Peek has a strong hint and the account shows it, '
       + 'Peek AI\'s own estimate of when it will come (peekAi): Peek\'s, not the carrier\'s, so say it as Peek AI\'s. '
-      + 'hasNote says the user keeps a private note on the parcel, which get_parcel gives. needsAttention says why a '
+      + 'hasNote says the user keeps a private note on the parcel, and hasEmailNote that Peek kept what an email the user '
+      + 'forwarded to Peek lists for it, such as its items; get_parcel gives both. needsAttention says why a '
       + 'parcel needs the user; postcode_needed and postcode_refused come with postcodeAsk, which says who needs the '
       + 'delivery postcode and how to give it. '
       + 'Choose the status, sort and search that answer the question, '
@@ -898,7 +899,10 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     title: 'Get a parcel',
     description: 'One of the user\'s parcels: its status, expected delivery day, pickup point and the carrier\'s scans, newest first. Each scan is listed once: '
       + 'when another carrier told it in other words, those come as also. note is the user\'s own private note on the parcel, '
-      + 'and files the names and types of the photos and PDFs on it. postcodeAsk, when there, says a tracking service or '
+      + 'and files the names and types of the photos and PDFs on it. emailNote is what an email the user forwarded to Peek '
+      + 'lists for the parcel, which the user sees above their note: the items with their quantity and size or colour '
+      + '(variant), the shop\'s order number, a pickup code, a return code and the days the shop gives to send it back '
+      + '(returnDays); its names and codes are the email\'s own words. postcodeAsk, when there, says a tracking service or '
       + 'the carrier needs the delivery postcode to look the parcel up, and how to give it with change_carrier.',
     inputSchema: z.object({ parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number') }),
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -909,7 +913,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     ]);
     if (!row) return refusal('No such parcel in this Peek account.');
     const parcel = asParcel(row);
-    const { note, files } = assistantNote(row);
+    const { note, files, emailNote } = assistantNote(row);
     // Each scan once, as the journal lists it: another carrier's copy of a scan, its repeat or its notice is that scan,
     // and its words come as `also` when they are other words.
     const { listed, relays } = withRelays(parcel.events);
@@ -924,7 +928,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         ...also.length ? { also } : {},
       };
     });
-    return answer({ ...parcelSummary(parcel, showPeekAi), note, files, history });
+    return answer({ ...parcelSummary(parcel, showPeekAi), note, files, emailNote, history });
   }));
 
   server.registerTool('find_carriers', {

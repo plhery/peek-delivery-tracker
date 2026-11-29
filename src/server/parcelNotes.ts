@@ -17,8 +17,11 @@ import { isRecord, type JsonObject } from './types';
  * emails said (migration 20261128190000_email_notes), which the owner's policy hides once removed.
  */
 export const NOTE_EMBED = 'package_notes(body),package_files(id,name,content_type,size,width,height,created_at),package_email_notes(note)';
-/** What an assistant reads of a parcel's note: its text and the files' names and types. */
-export const ASSISTANT_NOTE_EMBED = 'package_notes(body),package_files(name,content_type,created_at)';
+/**
+ * What an assistant reads of a parcel's note: its text, the files' names and types, and what the emails said, which the
+ * service role reads whether removed or not, so `assistantNote` leaves a removed one out.
+ */
+export const ASSISTANT_NOTE_EMBED = 'package_notes(body),package_files(name,content_type,created_at),package_email_notes(note,removed)';
 
 export const PACKAGE_FILE_TYPES: readonly ApiPackageFileType[] = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 export const MAX_NOTE_LENGTH = 1_000;
@@ -161,10 +164,34 @@ export function withExportedNote(row: JsonObject): JsonObject {
   };
 }
 
+/** What the emails said of a parcel as an assistant is told it: the owner's block, in the tools' camelCase. */
+export interface AssistantEmailNote {
+  items: Array<{ name: string; quantity: number; variant?: string }>;
+  order?: string;
+  pickupCode?: string;
+  returnDays?: number;
+  returnCode?: string;
+}
+
 /** What an assistant is told of a parcel's note, read with `ASSISTANT_NOTE_EMBED`. */
 export interface AssistantNote {
   note: string | null;
   files: Array<{ name: string; type: ApiPackageFileType }>;
+  emailNote: AssistantEmailNote | null;
+}
+
+function assistantEmailNote(value: unknown): AssistantEmailNote | null {
+  const stored = Array.isArray(value) ? value[0] : value;
+  // The owner's policy hides a removed block; the service role's read must too.
+  const served = isRecord(stored) && stored.removed !== true ? servedEmailNote(stored) : null;
+  if (!served) return null;
+  return {
+    items: served.items,
+    ...(served.order ? { order: served.order } : {}),
+    ...(served.pickup_code ? { pickupCode: served.pickup_code } : {}),
+    ...(served.return_days ? { returnDays: served.return_days } : {}),
+    ...(served.return_code ? { returnCode: served.return_code } : {}),
+  };
 }
 
 export function assistantNote(row: JsonObject): AssistantNote {
@@ -174,6 +201,7 @@ export function assistantNote(row: JsonObject): AssistantNote {
       .filter((file) => typeof file.name === 'string' && PACKAGE_FILE_TYPES.includes(file.content_type as ApiPackageFileType))
       .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
       .map((file) => ({ name: String(file.name), type: file.content_type as ApiPackageFileType })),
+    emailNote: assistantEmailNote(row.package_email_notes),
   };
 }
 

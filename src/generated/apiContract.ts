@@ -80655,6 +80655,7 @@ export interface ApiTokenParcel {
   "archived": boolean;
   "addedAt": string;
   "hasNote"?: boolean;
+  "hasEmailNote"?: boolean;
 }
 
 export interface ApiTokenPostcodeAsk {

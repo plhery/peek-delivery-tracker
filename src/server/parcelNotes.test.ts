@@ -138,11 +138,24 @@ describe('an assistant\'s parcel', () => {
     expect(assistantNote(storedRow)).toEqual({
       note: 'Size 42, return by Friday',
       files: [{ name: 'Receipt.jpg', type: 'image/jpeg' }, { name: 'Invoice.pdf', type: 'application/pdf' }],
+      emailNote: null,
     });
-    expect(assistantNote({ package_notes: null, package_files: [] })).toEqual({ note: null, files: [] });
+    expect(assistantNote({ package_notes: null, package_files: [] })).toEqual({ note: null, files: [], emailNote: null });
     expect(hasNote(storedRow)).toBe(true);
     expect(hasNote({ package_notes: null, package_files: [{ id: photoId }] })).toBe(true);
     expect(hasNote({ package_notes: [], package_files: [] })).toBe(false);
     expect(hasNote({})).toBe(false);
+  });
+
+  it('reads what the emails said in the tools\' words, never one the owner removed', () => {
+    const note = { items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }, { name: '', quantity: 1 }], order: 'EX-4821', pickupCode: '4821', returnDays: 30, returnCode: 'R12345', extra: 'x' };
+    expect(assistantNote({ package_email_notes: { note, removed: false } }).emailNote).toEqual({
+      items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }], order: 'EX-4821', pickupCode: '4821', returnDays: 30, returnCode: 'R12345',
+    });
+    expect(assistantNote({ package_email_notes: [{ note: { items: [], pickupCode: '4821' }, removed: false }] }).emailNote).toEqual({ items: [], pickupCode: '4821' });
+    // The service role reads a removed row too: its policy hides it from the owner, and so does the assistant's read.
+    for (const nothing of [null, [], { note, removed: true }, [{ note, removed: true }], { note: {}, removed: true }, { note: { items: [], order: 'EX-4821' } }]) {
+      expect(assistantNote({ package_email_notes: nothing }).emailNote).toBeNull();
+    }
   });
 });

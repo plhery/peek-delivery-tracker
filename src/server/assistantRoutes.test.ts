@@ -281,7 +281,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.0.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.1.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -542,6 +542,30 @@ describe('the MCP endpoint', () => {
       id: noted.id, note: 'Return by Friday, size 42', files: [{ name: 'Receipt.jpg', type: 'image/jpeg' }],
     });
     expect(JSON.stringify(read)).not.toMatch(/api\/files|package_notes|package_files/);
+  });
+
+  it('says which parcels an email left its block on, and gives the block in get_parcel beside the note, never a removed one', async () => {
+    const block = { items: [{ name: 'Synthetic wool socks', quantity: 2, variant: 'Forest Green' }], order: 'EX-4821', pickupCode: '4821', returnDays: 30 };
+    const emailed = { ...stored(24, 'in_transit'), package_notes: null, package_files: [], package_email_notes: { note: block, removed: false } };
+    const removed = { ...stored(25, 'in_transit'), package_notes: null, package_files: [], package_email_notes: { note: block, removed: true } };
+    const plain = { ...stored(26, 'in_transit'), package_notes: null, package_files: [], package_email_notes: null };
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([emailed, removed, plain]);
+    vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (id) => [emailed, removed, plain].find((row) => row.id === id) ?? null);
+    const secret = connect(['parcels:read']);
+
+    const listed = await call(secret, 'list_parcels');
+    const parcels = listed.result!.structuredContent!.parcels as Array<Record<string, unknown>>;
+    expect(Object.fromEntries(parcels.map((parcel) => [parcel.id, [parcel.hasEmailNote ?? false, parcel.hasNote ?? false]])))
+      .toEqual({ [emailed.id]: [true, false], [removed.id]: [false, false], [plain.id]: [false, false] });
+    // A list says there is a block, never what it says, and finds no parcel by its words.
+    expect(JSON.stringify(listed)).not.toMatch(/socks|EX-4821|4821/);
+    expect((await call(secret, 'list_parcels', { search: 'socks' })).result!.structuredContent!.total).toBe(0);
+
+    const read = async (row: { id: string }) => (await call(secret, 'get_parcel', { parcel: row.id })).result!.structuredContent!;
+    expect(await read(emailed)).toMatchObject({ id: emailed.id, note: null, files: [], emailNote: block });
+    expect(await read(removed)).toMatchObject({ emailNote: null });
+    expect(JSON.stringify(await read(removed))).not.toMatch(/socks|EX-4821/);
+    expect(await read(plain)).toMatchObject({ emailNote: null });
   });
 
   it('answers "my latest delivered parcel", "what arrives this week" and "the one from a shop" in one call each', async () => {

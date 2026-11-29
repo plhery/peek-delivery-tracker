@@ -15,7 +15,7 @@ SHENGAO waybills are 14 characters long: `SA`, ten digits and `GJ`. With an inve
 :::anatomy SA 4829173605 GJ
 - SA | SHENGAO (`盛傲`) prefix
 - 4829173605 | Ten-digit shipment serial
-- GJ | International (`国际`) suffix
+- GJ | Suffix
 :::
 
 | Number or link | What it is | How Peek recognises it |
@@ -59,13 +59,13 @@ According to SHENGAO's website (`shengaoguojiwuliu.com`) and company profile:
 
 ## Contacting SHENGAO
 
-SHENGAO's corporate site (`shengaoguojiwuliu.com`) serves commercial shippers and does not publish a corporate landline or recipient support email (only a personal mobile number, omitted here). For delivery enquiries, refunds, replacements or missing-parcel claims on an online order, contact the store or marketplace where you purchased the item.
+SHENGAO's corporate site (`shengaoguojiwuliu.com`) serves commercial shippers and does not publish a corporate landline or recipient support email. For delivery enquiries, refunds, replacements or missing-parcel claims on an online order, contact the store or marketplace where you purchased the item.
 
 ## Tracking SHENGAO with Peek
 
-Peek queries SHENGAO's Hualei tracker directly (`shengaoguojiwuliu.com:8082`) and reads the current stage, scan history with locations and provider codes, service name, destination country and canonical tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date or separate partner tracking number because SHENGAO's feed provides none.
+Peek queries SHENGAO's Hualei tracker directly (`shengaoguojiwuliu.com:8082`) and shows the current stage, scan history with locations, destination country and canonical tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date or separate partner tracking number because SHENGAO's feed provides none.
 
-While SHENGAO doesn't list scans for your number yet, Peek shows "Waiting for SHENGAO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking SHENGAO." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking SHENGAO."
+While SHENGAO doesn't list scans for your number yet, Peek shows "Waiting for SHENGAO" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock), and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking SHENGAO." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking SHENGAO." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to SHENGAO yet."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact SHENGAO for you.
 

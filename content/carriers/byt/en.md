@@ -58,16 +58,16 @@ According to [byt56.com.cn](https://www.byt56.com.cn/):
 
 ## Contacting BYT
 
-Published corporate contact on [byt56.com.cn](https://www.byt56.com.cn/) (read 2026-11-29):
+Contact published on [byt56.com.cn](https://www.byt56.com.cn/):
 
 - **Shanghai hotline:** `021-67766171` (from abroad `+86 21-67766171`; Chinese-language B2B office line).
 - **Online orders:** For refunds, replacements, missing parcels or carrier claims, contact the online store or marketplace where you placed your order first.
 
 ## Tracking BYT with Peek
 
-Peek queries BYT's HTTPS tracking backend directly (`tms.byt56.com.cn`) and displays the current stage, cleaned scan history with locations and provider codes, service name, destination country, canonical tracking number and — when BYT's transfer field or vendor-change scan gives one Peek recognises — the delivery partner and onward tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date because BYT's tracker provides none.
+Peek queries BYT's HTTPS tracking backend directly (`tms.byt56.com.cn`) and displays the current stage, cleaned scan history with locations, destination country, canonical tracking number and — when BYT's transfer field or vendor-change scan gives one Peek recognises — the delivery partner and onward tracking number. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date because BYT's tracker provides none.
 
-While BYT doesn't list scans for your number yet, Peek shows "Waiting for BYT" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking BYT." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking BYT."
+While BYT doesn't list scans for your number yet, Peek shows "Waiting for BYT" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise (every 3 hours without an account, unopened for an hour and without alerts; every 6 hours after 7 days with no update on "Label created"). If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking BYT." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking BYT." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to BYT yet."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact BYT for you.
 

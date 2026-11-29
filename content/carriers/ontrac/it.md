@@ -3,7 +3,7 @@ title: Tracciamento OnTrac: codici, stati e mancate consegne
 description: Traccia un pacco OnTrac o LaserShip negli USA: formati C, D, LX e 1LS, significato degli stati, tentativi falliti, ritardi e assistenza via chat Wink.
 slug: tracciamento-ontrac
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 OnTrac è un corriere statunitense dell'ultimo miglio che consegna ordini e-commerce per rivenditori e marchi in `35` Stati USA e a Washington, D.C. (`70 %` della popolazione statunitense), e dalla fusione del 2021 include LaserShip. Puoi seguire una spedizione su [ontrac.com/tracking](https://www.ontrac.com/tracking/) inserendo il numero di tracciamento oppure incollandolo direttamente nel campo qui sopra.
@@ -74,7 +74,7 @@ Per riconoscere eventuali messaggi contraffatti, consulta [SMS truffa sulle cons
 
 ## Tracciare i pacchi OnTrac con Peek
 
-[Peek](/) riconosce subito OnTrac («Corriere rilevato») per i codici `C1` e `D10` con cifra di controllo valida, per i codici LaserShip `LX` e `1LS` e per i link `ontrac.com` contenenti `number=`. Per gli altri `C` o `D` validi a 14 cifre mostra «Verifica dei servizi di tracciamento…» e poi «OnTrac ha questo pacco.». Per un riferimento `AD` a 9 cifre, tocca «Cambia» e scegli OnTrac: OnTrac trova il pacco e Peek mostra anche il suo codice OnTrac («OnTrac lo traccia con il numero») (prima della prima scansione appare «In attesa di OnTrac»).
+[Peek](/) riconosce subito OnTrac («Corriere rilevato») per i codici `C1` e `D10` con cifra di controllo valida, per i codici LaserShip `1LS` e per i link `ontrac.com` contenenti `number=`. Per i codici LaserShip `LX` (formato condiviso con GLS Italy e TNT Italy) e per gli altri `C` o `D` validi a 14 cifre, interroga OnTrac, mostra «Verifica dei servizi di tracciamento…» e poi «OnTrac ha questo pacco.». Per un riferimento `AD` a 9 cifre, tocca «Cambia» e scegli OnTrac: OnTrac trova il pacco e Peek mostra anche il suo codice OnTrac («OnTrac lo traccia con il numero») (prima della prima scansione appare «In attesa di OnTrac»).
 
 Peek legge il servizio JSON di OnTrac e mostra stato, scansioni con città e Stato USA sulla mappa (fino alle 100 più recenti), consegna stimata, ora di consegna, peso e dimensioni, escludendo destinatario, firma e foto di consegna. Quando l'evento include il fuso orario, l'istante viene convertito nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»); senza fuso, Peek la legge sull'ora dello Stato USA della scansione e la converte allo stesso modo. `Order has been transferred to another carrier` resta «In transito» su Peek senza passaggi successivi, poiché OnTrac non indica il corriere subentrante.
 

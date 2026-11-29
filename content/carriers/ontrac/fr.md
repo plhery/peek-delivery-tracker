@@ -3,7 +3,7 @@ title: Suivi OnTrac : numéros, statuts et livraisons manquées
 description: Suis un colis OnTrac ou LaserShip aux États-Unis : formats de numéros C, D, LX et 1LS, sens des statuts, absences, retards et assistance Wink.
 slug: suivi-ontrac
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 OnTrac est un transporteur américain du dernier kilomètre qui livre les commandes e-commerce pour les grandes enseignes et marques dans `35` États américains et à Washington, D.C. (`70 %` de la population des États-Unis), et qui regroupe LaserShip depuis leur fusion en 2021. Tu peux suivre un colis sur [ontrac.com/tracking](https://www.ontrac.com/tracking/) avec ton numéro de suivi, ou le coller directement dans le champ ci-dessus.
@@ -74,7 +74,7 @@ Pour éviter les faux messages imitant une alerte de livraison, consulte [reconn
 
 ## Suivre un colis OnTrac avec Peek
 
-[Peek](/) reconnaît immédiatement OnTrac (« Transporteur détecté ») pour les numéros `C1` et `D10` validés par la clé de contrôle d'OnTrac, les codes LaserShip `LX` et `1LS`, ainsi que les liens `ontrac.com` comportant `number=`. Pour les autres codes `C` ou `D` à 14 chiffres valides, Peek affiche « Vérification des services de suivi… » puis « OnTrac a ce colis. » dès qu'OnTrac renvoie des scans. Pour une référence expéditeur `AD` à 9 chiffres, appuie sur « Changer » et choisis OnTrac : OnTrac retrouve le colis et Peek affiche aussi son numéro OnTrac (« OnTrac le suit sous le numéro ») (avant le premier scan, l'envoi affiche « En attente de OnTrac »).
+[Peek](/) reconnaît immédiatement OnTrac (« Transporteur détecté ») pour les numéros `C1` et `D10` validés par la clé de contrôle d'OnTrac, les codes LaserShip `1LS`, ainsi que les liens `ontrac.com` comportant `number=`. Pour les codes LaserShip `LX` (format partagé avec GLS Italy et TNT Italy) et les autres codes `C` ou `D` à 14 chiffres valides, Peek interroge OnTrac, affiche « Vérification des services de suivi… » puis « OnTrac a ce colis. » dès qu'OnTrac renvoie des scans. Pour une référence expéditeur `AD` à 9 chiffres, appuie sur « Changer » et choisis OnTrac : OnTrac retrouve le colis et Peek affiche aussi son numéro OnTrac (« OnTrac le suit sous le numéro ») (avant le premier scan, l'envoi affiche « En attente de OnTrac »).
 
 Peek interroge directement le service JSON d'OnTrac et affiche l'état, chaque scan avec sa ville et son État sur la carte (jusqu'aux 100 plus récents), la date de livraison prévue, l'heure de livraison, le poids et les dimensions, tout en omettant le destinataire, la signature et la photo de livraison. Lorsqu'OnTrac fournit un décalage horaire, l'heure est convertie dans le fuseau de ton appareil (« Heures dans ton fuseau horaire : … ») ; sinon, Peek la lit sur l'heure de l'État de l'étape et la convertit de même. `Order has been transferred to another carrier` reste « En transit » dans Peek, sans suivi ultérieur puisque OnTrac ne nomme pas le transporteur relais.
 

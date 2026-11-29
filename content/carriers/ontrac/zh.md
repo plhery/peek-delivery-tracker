@@ -3,7 +3,7 @@ title: OnTrac 快递查询：单号、物流状态与派送未成功
 description: 查询美国 OnTrac 与 LaserShip 快递包裹：了解单号格式、英文物流状态含义、派送时段、派送未成功怎么办、包裹延误丢件步骤与客服联系途径。
 slug: ontrac-kuaidi-chaxun
 published: 2026-11-25
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 OnTrac 是一家美国末端派送快递公司，在 35 个州和华盛顿哥伦比亚特区为零售商与品牌派送网购订单；自 2021 年合并以来，LaserShip 也已并入其中。你可以在 [ontrac.com/tracking](https://www.ontrac.com/tracking/) 输入快递单号查询包裹，或直接把单号粘贴到上方查询框中。单号由商家提供，通常显示在订单页面或发货通知邮件里。
@@ -82,7 +82,7 @@ OnTrac 未公布可供拨打的客服电话，也没有客服邮箱。
 
 ## 使用 Peek 追踪 OnTrac 包裹
 
-对于以 `C1` 或 `D10` 开头且通过 OnTrac 校验位的单号，以及 LaserShip 的 `LX` 类和 `1LS` 单号，[Peek](/) 会直接识别为 OnTrac。对于其他以 `C` 或 `D` 开头、后接 14 位数字的单号，Peek 会向 OnTrac 查询，OnTrac 查得到时便认定为 OnTrac。Peek 不识别 OnTrac 的 `LS` 和 `BN` 单号，即使通过“更换”手动选择 OnTrac 也会提示不匹配：此类单号请直接在 ontrac.com 查询。以 `AD` 开头的发货方参考号默认会推荐给 GLS Italy；此时通过“更换”手动选择 OnTrac，就能查到包裹，Peek 还会一并显示 OnTrac 自有单号（“OnTrac 记录的单号为”）。包含单号的 ontrac.com 查件链接也可直接粘贴使用。
+对于以 `C1` 或 `D10` 开头且通过 OnTrac 校验位的单号，以及 LaserShip 的 `1LS` 单号，[Peek](/) 会直接识别为 OnTrac。对于 LaserShip 的 `LX` 类单号（该格式与 GLS Italy 和 TNT Italy 共用）以及其他以 `C` 或 `D` 开头、后接 14 位数字的单号，Peek 会向 OnTrac 查询，OnTrac 查得到时便认定为 OnTrac。Peek 不识别 OnTrac 的 `LS` 和 `BN` 单号，即使通过“更换”手动选择 OnTrac 也会提示不匹配：此类单号请直接在 ontrac.com 查询。以 `AD` 开头的发货方参考号默认会推荐给 GLS Italy；此时通过“更换”手动选择 OnTrac，就能查到包裹，Peek 还会一并显示 OnTrac 自有单号（“OnTrac 记录的单号为”）。包含单号的 ontrac.com 查件链接也可直接粘贴使用。
 
 Peek 会直接读取 OnTrac 查件页面背后的物流接口，展示当前状态、每条扫描记录及其城市和州在地图上的位置、预计送达日期、签收时间、包裹重量与尺寸。时间均精确到具体时刻，但不会显示收件人姓名、签收签名与妥投照片。状态文案保留 OnTrac 原文。出现 `Order has been transferred to another carrier` 时，Peek 会将其保持在运输中状态而非已签收；由于 OnTrac 未说明下一家快递公司，Peek 无法继续追踪后续段。在你打开包裹页面期间，或在派送当天开启提醒时，只要 OnTrac 自己的查件系统正常响应，Peek 最高每 10 分钟检查一次，在 OnTrac 扫描进入派送当天当地时间早上 6 点起每 2 分钟一次（经由 17TRACK 等物流查询服务时，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次）；其余时间每小时检查一次，并可在状态变化时推送通知。连续两天没有新动态后（若包裹仍停留在“已生成面单”或“已揽收”则为 12 小时后），Peek 改为每小时检查一次。
 

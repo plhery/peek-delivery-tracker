@@ -3,7 +3,7 @@ title: OnTrac tracking: numbers, statuses and missed deliveries
 description: Track an OnTrac or LaserShip parcel in the US: what the tracking number looks like, what OnTrac's statuses mean, missed deliveries, delays and how to get help.
 slug: ontrac-tracking
 published: 2026-10-15
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 OnTrac is a US last-mile carrier that delivers online orders for retailers and brands in 35 states and Washington, D.C., and since its 2021 merger it includes LaserShip. Track a parcel on [ontrac.com/tracking](https://www.ontrac.com/tracking/) with the tracking number, or paste it in the box above. The number comes from the shop: it's on your order page or in the shipment notification email.
@@ -82,7 +82,7 @@ OnTrac lists no phone line to call and no customer email.
 
 ## Tracking OnTrac parcels with Peek
 
-[Peek](/) names OnTrac at once for numbers starting `C1` or `D10` that pass OnTrac's check digit, and for LaserShip's `LX`-style and `1LS` numbers. For other `C` or `D` numbers with 14 digits, Peek asks OnTrac and names it when OnTrac knows the number. Peek doesn't recognise OnTrac's `LS` and `BN` numbers, and refuses them for OnTrac if you pick it with "Change": track those on ontrac.com. An `AD` shipper reference is offered to GLS Italy; pick OnTrac with "Change", and OnTrac finds the parcel; Peek also shows OnTrac's own number ("OnTrac tracks this as"). A link from ontrac.com with the number in it works too.
+[Peek](/) names OnTrac at once for numbers starting `C1` or `D10` that pass OnTrac's check digit, and for LaserShip's `1LS` numbers. For LaserShip's `LX`-style numbers (whose shape is shared with GLS Italy and TNT Italy) and for other `C` or `D` numbers with 14 digits, Peek asks OnTrac and names it when OnTrac knows the number. Peek doesn't recognise OnTrac's `LS` and `BN` numbers, and refuses them for OnTrac if you pick it with "Change": track those on ontrac.com. An `AD` shipper reference is offered to GLS Italy; pick OnTrac with "Change", and OnTrac finds the parcel; Peek also shows OnTrac's own number ("OnTrac tracks this as"). A link from ontrac.com with the number in it works too.
 
 Peek reads the tracking service behind OnTrac's page and shows the status, each scan with its town and state on a map, the expected delivery, the delivery time, the weight and the dimensions. Times are exact. It leaves out the recipient, the signature and the delivery photo. Statuses appear as OnTrac writes them. `Order has been transferred to another carrier` stays in transit in Peek rather than delivered, and as OnTrac names no next carrier, Peek can't follow the parcel there. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day OnTrac scans the parcel out for delivery, while OnTrac's own tracking answers (through tracking services such as 17TRACK, every 15 minutes); otherwise hourly. It can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly.
 

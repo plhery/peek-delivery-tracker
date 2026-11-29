@@ -3,7 +3,7 @@ title: FedEx suivi : numéro, statuts et livraison manquée
 description: Suivre un colis FedEx : le numéro à 12 chiffres, le sens de « Delivery exception » et des autres scans, les frais de douane et tes droits si le colis se perd.
 slug: fedex-suivi-colis
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-11-29
 ---
 
 Pour suivre ton colis, colle le numéro de suivi FedEx, ou un lien de suivi FedEx, dans le champ ci-dessus. Le suivi de FedEx lui-même se trouve sur fedex.com.
@@ -88,7 +88,7 @@ Ce premier scan veut seulement dire que l'expéditeur a transmis à FedEx les do
 Ça peut l'être. Cybermalveillance.gouv.fr signale de faux SMS et e-mails au nom de transporteurs, qui annoncent un problème de livraison ou des frais à payer (frais de port, TVA, frais de douane) et renvoient vers un faux site qui demande ta carte bancaire. Ne clique pas sur le lien : vérifie le vrai suivi toi-même, sur fedex.com ou dans Peek, ou contacte directement le transporteur. En France, signale le SMS au 33700 (gratuit). Plus d'infos dans [arnaque colis par SMS](guide:delivery-scam-texts).
 
 :::sources
-- [Douane : Droit de douane forfaitaire de 3 euros sur les ventes à distance de biens importés](https://www.douane.gouv.fr/fiche/droit-de-douane-forfaitaire-de-3-euros-sur-les-ventes-distance-de-biens-importes) – 3 € par type de produit jusqu'à 150 €, en vigueur depuis le 1er juillet 2026
+- [Douane : Mesures e-commerce européennes](https://www.douane.gouv.fr/fiche/mesures-e-commerce-europeennes) – 3 € par type de produit jusqu'à 150 €, en vigueur depuis le 1er juillet 2026
 - [Douane : Vous achetez sur internet](https://www.douane.gouv.fr/demarche/vous-achetez-sur-internet) – taxes demandées à la réception par le transporteur (FedEx cité), ses frais de dédouanement
 - [Your Europe : Expédition et livraison](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm) – 3 € par type de produit dans l'UE, perçu par le vendeur ou le transporteur, responsabilité du commerçant jusqu'à la réception
 - [Commission européenne : EU customs reform (en anglais)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 3 € par type de produit jusqu'à 150 € depuis le 1er juillet 2026, frais de traitement de 2 € depuis le 1er novembre 2026

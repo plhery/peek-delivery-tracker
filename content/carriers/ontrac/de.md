@@ -3,7 +3,7 @@ title: OnTrac Sendungsverfolgung: Nummern, Status und Hilfe
 description: OnTrac- oder LaserShip-Paket in den USA verfolgen: Nummernformate C, D, LX und 1LS, Bedeutung aller Status, Fehlversuche, Verzögerungen und Wink-Chat.
 slug: ontrac-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 OnTrac ist ein US-amerikanischer Zustelldienst für die letzte Meile, der Online-Bestellungen für Händler und Marken in `35` US-Bundesstaaten sowie Washington, D.C. (`70 %` der US-Bevölkerung) ausliefert und seit der Fusion 2021 auch LaserShip umfasst. Verfolge dein Paket auf [ontrac.com/tracking](https://www.ontrac.com/tracking/) mit der Sendungsnummer oder füge sie direkt oben in das Suchfeld ein.
@@ -74,7 +74,7 @@ Wie du gefälschte Benachrichtigungen erkennst, zeigt [Gefälschte Paket-SMS erk
 
 ## OnTrac-Pakete mit Peek verfolgen
 
-[Peek](/) erkennt OnTrac sofort („Erkannter Paketdienst“) bei `C1`- und `D10`-Nummern mit gültiger Prüfziffer, bei LaserShip-Codes mit `LX` und `1LS` sowie bei `ontrac.com`-Links mit `number=`. Bei anderen gültigen 14-ziffrigen `C`- oder `D`-Nummern zeigt Peek „Tracking-Dienste werden geprüft…“ und nach Antwort „OnTrac hat dieses Paket.“. Für eine `AD`-Absenderreferenz wählst du OnTrac über „Ändern“ aus, woraufhin OnTrac das Paket findet und Peek zusätzlich OnTracs eigene Sendungsnummer zeigt („OnTrac führt die Sendung unter“) (vor dem ersten Scan steht dort „Warten auf OnTrac“).
+[Peek](/) erkennt OnTrac sofort („Erkannter Paketdienst“) bei `C1`- und `D10`-Nummern mit gültiger Prüfziffer, bei LaserShip-Codes mit `1LS` sowie bei `ontrac.com`-Links mit `number=`. Bei LaserShip-Codes mit `LX` (deren Format auch GLS Italy und TNT Italy nutzen) und anderen gültigen 14-ziffrigen `C`- oder `D`-Nummern fragt Peek OnTrac ab, zeigt „Tracking-Dienste werden geprüft…“ und nach Antwort „OnTrac hat dieses Paket.“. Für eine `AD`-Absenderreferenz wählst du OnTrac über „Ändern“ aus, woraufhin OnTrac das Paket findet und Peek zusätzlich OnTracs eigene Sendungsnummer zeigt („OnTrac führt die Sendung unter“) (vor dem ersten Scan steht dort „Warten auf OnTrac“).
 
 Peek liest den JSON-Dienst hinter `ontrac.com` aus und zeigt Status, jeden Scan mit Ort und US-Bundesstaat auf der Karte (bis zu 100 Einträge), das voraussichtliche Lieferdatum, Lieferzeitpunkt, Gewicht und Maße – ohne Empfängerdaten, Unterschrift oder Zustellfoto. Enthält ein Scanzeitpunkt einen UTC-Offset, rechnet Peek ihn in deine Gerätezeitzone um („Uhrzeiten in deiner Zeitzone: …“); ohne Offset liest Peek die Uhrzeit auf der Uhr des US-Bundesstaats des Scans und rechnet sie ebenso um. `Order has been transferred to another carrier` bleibt in Peek „Unterwegs“ statt zugestellt; mangels Angabe des Folgezustellers kann Peek ihm nicht folgen.
 

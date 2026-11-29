@@ -24630,6 +24630,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0e3a6b"
     },
     {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-urmarire-colet",
+      "title": "SXW Express urmărire colet: numere SXW, scanări și livrare",
+      "name": "SXW Express",
+      "color": "#003876"
+    },
+    {
       "id": "fan-courier-international",
       "catalog": "fan-courier-international",
       "slug": "fan-courier-international-urmarire-awb",
@@ -24792,6 +24800,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#1e6ee2"
     },
     {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-prosledyavane-na-pratka",
+      "title": "SXW Express проследяване: SXW номера, сканове и доставка",
+      "name": "SXW Express",
+      "color": "#003876"
+    },
+    {
       "id": "fan-courier-international",
       "catalog": "fan-courier-international",
       "slug": "fan-courier-international-tracking",
@@ -24952,6 +24968,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Εντοπισμός Xinghe Freight: αριθμός GZXH…YQ και καταστάσεις",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-entopismos-dematos",
+      "title": "SXW Express εντοπισμός: αριθμοί SXW, σαρώσεις και παράδοση",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ],
   "hr": [
@@ -25082,6 +25106,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight praćenje pošiljke: GZXH…YQ broj i statusi",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-pracenje-posiljke",
+      "title": "SXW Express praćenje: SXW brojevi, skenovi i tko dostavlja",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ],
   "sl": [
@@ -25132,6 +25164,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Xinghe Freight sledenje: številke GZXH…YQ in statusi",
       "name": "Xinghe Freight",
       "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-sledenje-posiljki",
+      "title": "SXW Express sledenje: SXW številke, skeni in kdo dostavlja",
+      "name": "SXW Express",
+      "color": "#003876"
     }
   ],
   "lt": [

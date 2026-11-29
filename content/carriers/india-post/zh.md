@@ -3,7 +3,7 @@ title: India Post 印度邮政查询：Speed Post 单号与状态
 description: 查询印度邮政 India Post 与 Speed Post 包裹：IN 国际单号格式、物流状态说明、投递时效、海外衔接追踪、投诉理赔及客服热线。
 slug: india-post-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 India Post（印度邮政部 Department of Posts）是印度的国家邮政机构，据其公布拥有 164,999 家邮局，是全球规模最大的邮政网络。印度境内提供 Speed Post、挂号信及 India Post Parcel 服务，国际业务涵盖 EMS（International Speed Post）、可追踪小包和航空包裹。你可以在 [indiapost.gov.in](https://www.indiapost.gov.in/) 的查询框中查件（需输入验证码），或直接把单号粘贴到上方输入框中。India Post 将其称为 article barcode number（邮件条码号）；网购订单请向卖家获取。
@@ -115,7 +115,7 @@ India Post 的标准时效为大都市间 1 至 3 天、全国其他地区 4 至
 - [India Post: Speed Post](https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpost) – OTP、时效标准、短信通知与赔付规则
 - [India Post: 24/48 Speed Post FAQs](https://www.indiapost.gov.in/speedpost/faqs) – 六大都市次日达、OTP 与延误退邮资
 - [India Post: India Post Parcel](https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel) – 印度国内邮政包裹说明
-- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/mailservices/international) – 国际服务与出口商 DDP 选项
+- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – 国际服务与出口商 DDP 选项
 - [India Post: International services](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – EMS、国际可追踪小包、航空包裹限重与赔付
 - [India Post: News and Updates](https://www.indiapost.gov.in/media/newsandupdates) – 各国线路暂停与恢复通告
 - [India Post: File a Complaint](https://www.indiapost.gov.in/grievance-redressal/file-a-complaint) – 在线投诉与升级申诉说明

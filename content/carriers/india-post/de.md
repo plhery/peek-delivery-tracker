@@ -3,7 +3,7 @@ title: India Post Sendungsverfolgung: Speed-Post-Nummer und Status
 description: Sendung von India Post oder Speed Post verfolgen: Aufbau der IN-Nummer, Bedeutung der Statusmeldungen, Zustellung in Deutschland, Österreich und der Schweiz.
 slug: india-post-sendungsverfolgung
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 India Post ist das Department of Posts, der staatliche Postdienst **Indiens**, der nach eigenen Angaben 164.999 Postämter betreibt – das größte Postnetz der Welt. Innerhalb Indiens befördert India Post unter anderem Speed Post, Einschreiben und India Post Parcel; ins Ausland gehen EMS (International Speed Post), verfolgbare Kleinpakete (International Tracked Packet) und Luftpostpakete. Eine Sendung lässt sich auf [indiapost.gov.in](https://www.indiapost.gov.in/) verfolgen, wo ein CAPTCHA abgefragt wird, oder direkt oben im Suchfeld. India Post nennt den Code *article barcode number* – bei einer Online-Bestellung bekommst du ihn vom Verkäufer.
@@ -119,7 +119,7 @@ Innerhalb Indiens liegt der Richtwert von India Post bei 1 bis 3 Tagen zwischen 
 - [India Post: Speed Post](https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpost) – OTP, Laufzeitstandards, SMS bei Speed Post Parcel, Haftung
 - [India Post: 24/48 Speed Post FAQs](https://www.indiapost.gov.in/speedpost/faqs) – Zustellung am nächsten Tag in sechs Metropolen, OTP, Portoerstattung
 - [India Post: India Post Parcel](https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel) – India Post Parcel
-- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/mailservices/international) – Auslandsprodukte, DDP für Exporteure
+- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – Auslandsprodukte, DDP für Exporteure
 - [India Post: International services](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – EMS, International Tracked Packet, Luftpostpakete, Entschädigungsgrenzen
 - [India Post: News and Updates](https://www.indiapost.gov.in/media/newsandupdates) – Länderhinweise zu Aussetzungen und Wiederaufnahmen
 - [India Post: File a Complaint](https://www.indiapost.gov.in/grievance-redressal/file-a-complaint) – Online-Beschwerde und Eskalation über DPG

@@ -3,7 +3,7 @@ title: Morning Global sporing: BR…MG-numre, statuser og kontakt
 description: Spor en Morning Global (MG)-pakke: BR…MG-numre, statuser som Handed Over for Delivery, lokale leveringspartnere og kontakt med kundeservice.
 slug: morning-global-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 Morning Global (MG), grunnlagt i 1987, er den internasjonale divisjonen til Morning Express Group, et budfirma i Hongkong som sender pakker for nettbutikker og markedsplasser til over 220 destinasjoner. Det overlater vanligvis pakken til en lokal partner i landet ditt for endelig levering. Lim inn sporingsnummeret du fikk fra butikken (for eksempel et `BR…MG`-nummer) i feltet over, eller skriv det inn på Morning Globals [Trace & Track-side](https://www.morninglobal.com/trace-track/).
@@ -14,7 +14,7 @@ Morning Global publiserer ikke noe nummerformat. Peeks katalog kjenner én form 
 
 | Nummer | Hva det er |
 | --- | --- |
-| `BR482910573MG` | BR, ni sifre og MG: et Morning Global-nummer. Det samme oppsettet passer også for internasjonale forsendelsesnumre, så Peek sjekker nummeret hos Morning Global før det navngir det. |
+| `BR482910573MG` | BR (eller BS, som `BS482910573MG`), ni sifre og MG: et Morning Global-nummer. Det samme oppsettet passer også for internasjonale forsendelsesnumre, så Peek sjekker nummeret hos Morning Global før det navngir det. |
 | `BR48291057MG` | Bare åtte sifre: ikke Morning Globals form. Peek peker ikke på Morning Global. Se etter et manglende siffer. |
 
 Små bokstaver, mellomrom og bindestreker spiller ingen rolle i Peek. Morning Globals sporing tar opptil 20 numre om gangen, adskilt med komma.
@@ -96,7 +96,7 @@ Morning Global oppgir ingen åpningstider. Sporingen ber deg oppgi sporingsnumme
 
 ## Spor en Morning Global-pakke med Peek
 
-[Peek](/) navngir ikke Morning Global ut fra et BR…MG-nummer alene. Lim det inn likevel: Peek følger over 4 500 transportører. Det sjekker nummeret ("Checking tracking services…") og sier "Morning Global has this parcel." når Morning Globals sporing kjenner det. En www.morninglobal.com-sporingslenke med `tracking_number=` eller `ydh=` legger pakken under Morning Global med én gang ("Detected carrier"). Hvis Peek ikke finner den, trykk på "Change" og velg Morning Global under "Fits this number" eller "All carriers", eller bruk "Change carrier" på en pakke du allerede har lagt til.
+[Peek](/) navngir ikke Morning Global ut fra et BR…MG- eller BS…MG-nummer alene. Lim det inn likevel: Peek følger over 4 500 transportører. Det sjekker nummeret ("Checking tracking services…") og sier "Morning Global has this parcel." når Morning Globals sporing kjenner det. En www.morninglobal.com-sporingslenke med `tracking_number=` eller `ydh=` legger pakken under Morning Global med én gang ("Detected carrier"). Hvis Peek ikke finner den, trykk på "Change" og velg Morning Global under "Fits this number" eller "All carriers", eller bruk "Change carrier" på en pakke du allerede har lagt til.
 
 Peek leser Morning Globals egen sporing med nummeret alene, uten postnummer. Det viser statusen, hver linje med stedet sitt, mottakerlandet og leveringstidspunktet. Det leser tiden for en linje etter UTC-forskyvningen som står ved landet, eller for en linje uten forskyvning etter klokka på stedet, en nabolinjes sted eller Hongkong, og viser alle tider i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den. Det utelater avsenderland, `Estimated Delivery`, vekt, kolli, `Reference` og feltet `Signed By`, så det viser ingen forventet leveringsdato.
 

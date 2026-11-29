@@ -3,7 +3,7 @@ title: Suivi Morning Global : numéros BR…MG, statuts et contacts
 description: Suis un colis Morning Global depuis Hong Kong ou la Chine continentale : format BR…MG, statuts, livraison locale, douane UE et contacts.
 slug: suivi-morning-global
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Morning Global (MG), fondé en 1987, est la branche internationale de Morning Express Group, un groupe de messagerie basé à Hong Kong. Il expédie des colis à l'international pour des boutiques en ligne et des places de marché, dispose de bureaux à Hong Kong et à travers la Chine continentale, et confie généralement la remise finale à un partenaire dans ton pays. Suis le numéro communiqué par la boutique sur la [page Trace & Track de Morning Global](https://www.morninglobal.com/trace-track/), en anglais, ou colle-le dans le champ ci-dessus.
@@ -14,7 +14,7 @@ Morning Global ne publie pas le format de ses numéros. Le catalogue de Peek con
 
 | Numéro (inventé) | Ce que c'est |
 | --- | --- |
-| `BR482910573MG` | `BR`, neuf chiffres et `MG` : un numéro Morning Global. Ce format correspondant aussi au gabarit des envois postaux, Peek vérifie d'abord auprès de Morning Global avant de le nommer (et si le neuvième chiffre valide la clé de contrôle postale, comme `BR482910576MG`, Peek interroge à la fois Morning Global et [Chronopost](carrier:chronopost)). |
+| `BR482910573MG` | `BR` (ou `BS`, comme `BS482910573MG`), neuf chiffres et `MG` : un numéro Morning Global. Ce format correspondant aussi au gabarit des envois postaux, Peek vérifie d'abord auprès de Morning Global avant de le nommer (et si le neuvième chiffre valide la clé de contrôle postale, comme `BR482910576MG`, Peek interroge à la fois Morning Global et [Chronopost](carrier:chronopost)). |
 | `BR48291057MG` | Huit chiffres seulement : ce n'est pas le format de Morning Global et Peek ne l'y rattache pas. Vérifie s'il manque un chiffre. |
 
 Minuscules, espaces et tirets n'ont pas d'importance dans Peek. Le traceur de Morning Global accepte jusqu'à 20 numéros à la fois, séparés par des virgules.
@@ -84,7 +84,7 @@ Pour les demandes liées à un envoi sur la [page Contact de Morning Global](htt
 
 ## Suivre un colis Morning Global avec Peek
 
-[Peek](/) ne désigne pas Morning Global sur la seule forme d'un numéro `BR…MG`, mais suit plus de 3 500 transporteurs : colle le numéro, Peek affiche « Vérification des services de suivi… » puis « Morning Global a ce colis. » dès que le traceur de Morning Global le connaît. Un lien `www.morninglobal.com` contenant `tracking_number=` ou `ydh=` classe immédiatement l'envoi sous Morning Global (« Transporteur détecté »). Sinon, touche « Changer » et choisis Morning Global sous « Correspond à ce numéro » ou « Tous les transporteurs » (ou « Changer de transporteur » sur un colis déjà enregistré).
+[Peek](/) ne désigne pas Morning Global sur la seule forme d'un numéro `BR…MG` ou `BS…MG`, mais suit plus de 3 500 transporteurs : colle le numéro, Peek affiche « Vérification des services de suivi… » puis « Morning Global a ce colis. » dès que le traceur de Morning Global le connaît. Un lien `www.morninglobal.com` contenant `tracking_number=` ou `ydh=` classe immédiatement l'envoi sous Morning Global (« Transporteur détecté »). Sinon, touche « Changer » et choisis Morning Global sous « Correspond à ce numéro » ou « Tous les transporteurs » (ou « Changer de transporteur » sur un colis déjà enregistré).
 
 Peek lit directement le traceur de Morning Global sans code postal : il affiche le statut, chaque étape avec son lieu, le pays de destination et l'heure de livraison, lit l'heure selon le décalage UTC indiqué à côté du pays (et sans décalage, selon l'horloge du lieu, d'une étape voisine ou de Hong Kong) et convertit le tout dans le fuseau de ton appareil (« Heures dans ton fuseau horaire : … »). Il écarte l'origine, `Estimated Delivery`, le poids, le nombre de pièces, `Reference` et `Signed By` (aucune date de livraison prévue n'est affichée), et suit l'envoi sur Morning Global jusqu'au bout sans interroger la poste de ton pays.
 

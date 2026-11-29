@@ -3,7 +3,7 @@ title: Rastreamento India Post: códigos Speed Post e status
 description: Rastreie envios da India Post ou Speed Post: formato do código IN, significado dos status, prazos, encomendas internacionais, reclamações e telefone.
 slug: rastreamento-india-post
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 A India Post (Department of Posts) é o serviço postal nacional da Índia, com 164.999 agências — segundo ela, a maior rede postal do mundo. Dentro da Índia, opera Speed Post, correspondência registrada e India Post Parcel; para o exterior, EMS (International Speed Post), pacotes rastreados e encomendas aéreas. Rastreie na caixa em [indiapost.gov.in](https://www.indiapost.gov.in/), que exige CAPTCHA, ou cole o código na caixa acima. A India Post chama o número de article barcode number; em compras online, peça ao vendedor.
@@ -115,7 +115,7 @@ O padrão da India Post é de 1 a 3 dias entre metrópoles e 4 a 5 dias para o r
 - [India Post: Speed Post](https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpost) – OTP, prazos padrão, SMS do Speed Post Parcel e indenizações
 - [India Post: 24/48 Speed Post FAQs](https://www.indiapost.gov.in/speedpost/faqs) – entrega no dia seguinte em seis metrópoles, OTP e reembolsos
 - [India Post: India Post Parcel](https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel) – India Post Parcel
-- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/mailservices/international) – serviços internacionais e DDP para exportadores
+- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – serviços internacionais e DDP para exportadores
 - [India Post: International services](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – EMS, pacotes rastreados, encomendas aéreas e indenizações
 - [India Post: News and Updates](https://www.indiapost.gov.in/media/newsandupdates) – avisos de suspensão e retomada por país
 - [India Post: File a Complaint](https://www.indiapost.gov.in/grievance-redressal/file-a-complaint) – registro de reclamações e escalonamento

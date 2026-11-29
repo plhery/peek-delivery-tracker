@@ -3,7 +3,7 @@ title: Śledzenie Morning Global: numery BR…MG, statusy i kontakt
 description: Śledź przesyłkę Morning Global z Hongkongu lub Chin kontynentalnych: format BR…MG, znaczenie angielskich statusów, odprawa celna UE i kontakt.
 slug: sledzenie-morning-global
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Morning Global (MG), założone w 1987 roku, to międzynarodowe ramię hongkońskiej grupy kurierskiej Morning Express Group. Wysyła paczki za granicę dla sklepów internetowych i platform zakupowych, ma biura w Hongkongu oraz w całych Chinach kontynentalnych, a doręczenie końcowe powierza zazwyczaj partnerowi w twoim kraju. Sprawdź numer przekazany przez sklep na angielskiej [stronie Trace & Track Morning Global](https://www.morninglobal.com/trace-track/) albo wklej go w polu powyżej.
@@ -14,7 +14,7 @@ Morning Global nie publikuje wzoru swoich numerów. Katalog Peek zna jeden ukła
 
 | Numer (przykładowy) | Co oznacza |
 | --- | --- |
-| `BR482910573MG` | `BR`, dziewięć cyfr i `MG`: numer Morning Global. Ponieważ taki sam układ mają międzynarodowe przesyłki pocztowe, przed wskazaniem przewoźnika Peek odpytuje najpierw Morning Global (a gdy dziewiąta cyfra przechodzi też pocztową cyfrę kontrolną, jak w `BR482910576MG`, Peek pyta zarówno Morning Global, jak i [Chronopost](carrier:chronopost)). |
+| `BR482910573MG` | `BR` (lub `BS`, jak `BS482910573MG`), dziewięć cyfr i `MG`: numer Morning Global. Ponieważ taki sam układ mają międzynarodowe przesyłki pocztowe, przed wskazaniem przewoźnika Peek odpytuje najpierw Morning Global (a gdy dziewiąta cyfra przechodzi też pocztową cyfrę kontrolną, jak w `BR482910576MG`, Peek pyta zarówno Morning Global, jak i [Chronopost](carrier:chronopost)). |
 | `BR48291057MG` | Tylko osiem cyfr: to nie jest format Morning Global i Peek go tam nie kieruje. Sprawdź, czy nie zginęła jedna cyfra. |
 
 Małe litery, spacje i myślniki są w Peek ignorowane. Wyszukiwarka Morning Global przyjmuje naraz do 20 numerów rozdzielonych przecinkami.
@@ -84,7 +84,7 @@ W sprawach przesyłek na [stronie kontaktowej Morning Global](https://www.mornin
 
 ## Śledzenie przesyłki Morning Global w Peek
 
-Sam kształt `BR…MG` nie wystarcza, by [Peek](/) od razu wskazał Morning Global, ale aplikacja śledzi ponad 3 500 przewoźników: wklej numer, zobaczysz „Sprawdzanie usług śledzenia…” i „Morning Global ma tę przesyłkę.”, gdy wyszukiwarka Morning Global ją rozpozna. Link z `www.morninglobal.com` zawierający `tracking_number=` lub `ydh=` od razu zapisuje paczkę pod Morning Global („Wykryty przewoźnik”). W przeciwnym razie stuknij „Zmień” i wybierz Morning Global w sekcji „Pasują do numeru” lub „Wszyscy przewoźnicy” (albo „Zmień przewoźnika” przy dodanej paczce).
+Sam kształt `BR…MG` lub `BS…MG` nie wystarcza, by [Peek](/) od razu wskazał Morning Global, ale aplikacja śledzi ponad 3 500 przewoźników: wklej numer, zobaczysz „Sprawdzanie usług śledzenia…” i „Morning Global ma tę przesyłkę.”, gdy wyszukiwarka Morning Global ją rozpozna. Link z `www.morninglobal.com` zawierający `tracking_number=` lub `ydh=` od razu zapisuje paczkę pod Morning Global („Wykryty przewoźnik”). W przeciwnym razie stuknij „Zmień” i wybierz Morning Global w sekcji „Pasują do numeru” lub „Wszyscy przewoźnicy” (albo „Zmień przewoźnika” przy dodanej paczce).
 
 Peek odczytuje wyszukiwarkę Morning Global bez kodu pocztowego: pokazuje status, każdy krok z miejscem, kraj docelowy i czas doręczenia, odczytuje godzinę według przesunięcia UTC przy kodzie kraju (a bez niego według zegara miejsca, sąsiedniego wpisu lub Hongkongu) i przelicza wszystko na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”). Pomija miejsce nadania, `Estimated Delivery`, wagę, liczbę sztuk, `Reference` oraz `Signed By` (nie wyświetla prognozowanej daty dostawy) i śledzi przesyłkę w Morning Global do końca bez odpytywania poczty w twoim kraju.
 

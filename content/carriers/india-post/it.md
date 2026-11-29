@@ -3,7 +3,7 @@ title: Tracciamento India Post e Speed Post: numeri, stati e dogana
 description: Traccia una spedizione India Post o Speed Post: formato del codice in IN, significato degli stati, consegna con Poste Italiane o Posta Svizzera e dogana.
 slug: tracciamento-india-post
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 India Post è il Department of Posts, il servizio postale pubblico dell'**India**, che dichiara sul proprio sito 164.999 uffici postali: la rete postale più estesa al mondo, afferma. All'interno dell'India gestisce Speed Post, posta raccomandata e India Post Parcel; verso l'estero spedisce EMS (International Speed Post), piccoli pacchi tracciati (International Tracked Packet) e pacchi aerei. Puoi seguire una spedizione sul portale [indiapost.gov.in](https://www.indiapost.gov.in/), che richiede un CAPTCHA, oppure incollare il codice nel riquadro qui sopra. India Post lo chiama *article barcode number* (numero del codice a barre dell'invio); per un acquisto online, chiedilo al venditore.
@@ -119,7 +119,7 @@ Il numero verde `1800 266 6868` (dall'India): operatori dalle 8:00 alle 20:00 or
 - [India Post: Speed Post](https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpost) – OTP, standard di resa, SMS per Speed Post Parcel e indennizzi
 - [India Post: 24/48 Speed Post FAQs](https://www.indiapost.gov.in/speedpost/faqs) – consegna il giorno successivo in sei metropoli, OTP e rimborsi
 - [India Post: India Post Parcel](https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel) – India Post Parcel
-- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/mailservices/international) – servizi internazionali e opzione DDP per gli esportatori
+- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – servizi internazionali e opzione DDP per gli esportatori
 - [India Post: International services](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – EMS, International Tracked Packet, pacchi aerei e massimali di rimborso
 - [India Post: News and Updates](https://www.indiapost.gov.in/media/newsandupdates) – avvisi di sospensione e riattivazione per Paese
 - [India Post: File a Complaint](https://www.indiapost.gov.in/grievance-redressal/file-a-complaint) – reclami online ed escalation al DPG

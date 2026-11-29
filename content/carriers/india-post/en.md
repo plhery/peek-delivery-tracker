@@ -3,7 +3,7 @@ title: India Post tracking: Speed Post numbers and statuses
 description: Track an India Post or Speed Post parcel: 13-character IN barcode numbers, status meanings, Speed Post standards, international tracking and 1800 266 6868.
 slug: india-post-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 India Post (the Department of Posts, with 164,999 post offices) runs domestic Speed Post, registered mail and India Post Parcel plus international EMS, tracked packets and air parcels. Track your 13-character article barcode number ending in `IN` on [indiapost.gov.in](https://www.indiapost.gov.in/) or paste it in the box above; below are status meanings, Speed Post's service standards, overseas handover and toll-free care (1800 266 6868).
@@ -119,7 +119,7 @@ Call toll-free 1800 266 6868 (agents 8am–8pm India time; automated 24/7 except
 - [India Post: Speed Post](https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpost) – OTP, service standards, Speed Post Parcel SMS, compensation
 - [India Post: 24/48 Speed Post FAQs](https://www.indiapost.gov.in/speedpost/faqs) – next-day metros, OTP, refunds
 - [India Post: India Post Parcel](https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel) – India Post Parcel
-- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/mailservices/international) – services abroad, DDP for exporters
+- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – services abroad, DDP for exporters
 - [India Post: International services](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – EMS, tracked packets, air parcels, compensation
 - [India Post: News and Updates](https://www.indiapost.gov.in/media/newsandupdates) – country notices
 - [India Post: File a Complaint](https://www.indiapost.gov.in/grievance-redressal/file-a-complaint) – complaints, escalation

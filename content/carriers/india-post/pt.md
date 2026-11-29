@@ -3,7 +3,7 @@ title: Seguimento India Post e Speed Post: números e estados
 description: Segue um envio da India Post ou Speed Post: formato do código terminado em IN, significado dos estados, entrega pelos CTT ou Correios, alfândega e contactos.
 slug: seguimento-india-post
 published: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-29
 ---
 
 A India Post é o Department of Posts, o serviço postal público da **Índia**, com 164 999 estações de correio — a maior rede postal do mundo, segundo a própria página oficial. Dentro da Índia opera o Speed Post, o correio registado e o India Post Parcel; para o estrangeiro envia EMS (International Speed Post), pequenos pacotes com seguimento (International Tracked Packet) e encomendas aéreas. Podes seguir um objeto em [indiapost.gov.in](https://www.indiapost.gov.in/), que pede um CAPTCHA, ou colar o número na caixa acima. A India Post chama-lhe *article barcode number* (número de código de barras do objeto); numa compra online, pede-o ao vendedor.
@@ -117,7 +117,7 @@ O `1800 266 6868` (gratuito na Índia): atendimento humano das 8h00 às 20h00 ho
 - [India Post: Speed Post](https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpost) – OTP, padrões de entrega, SMS do Speed Post Parcel e indemnizações
 - [India Post: 24/48 Speed Post FAQs](https://www.indiapost.gov.in/speedpost/faqs) – entrega no dia seguinte em seis metrópoles, OTP e reembolsos
 - [India Post: India Post Parcel](https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel) – India Post Parcel
-- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/mailservices/international) – serviços internacionais e opção DDP para exportadores
+- [India Post: International Mail](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – serviços internacionais e opção DDP para exportadores
 - [India Post: International services](https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices) – EMS, International Tracked Packet, encomendas aéreas e limites de compensação
 - [India Post: News and Updates](https://www.indiapost.gov.in/media/newsandupdates) – avisos de suspensão e retoma por país
 - [India Post: File a Complaint](https://www.indiapost.gov.in/grievance-redressal/file-a-complaint) – reclamações online e recurso para o DPG

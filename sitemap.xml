@@ -5361,7 +5361,7 @@
 <xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-11-28</lastmod>
+<lastmod>2026-11-29</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/de/carriers</loc>
@@ -5421,7 +5421,7 @@
 <xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-11-27</lastmod>
+<lastmod>2026-11-29</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/pt/carriers</loc>
@@ -5451,7 +5451,7 @@
 <xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-11-27</lastmod>
+<lastmod>2026-11-28</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/pl/carriers</loc>
@@ -5496,7 +5496,7 @@
 <xhtml:link rel="alternate" hreflang="ru" href="https://peektracker.com/ru/carriers" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers" />
-<lastmod>2026-11-28</lastmod>
+<lastmod>2026-11-29</lastmod>
 </url>
 <url>
 <loc>https://peektracker.com/carriers/quickpac-tracking</loc>
@@ -52244,6 +52244,240 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/liuchen-tracking" />
 <xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/liuchen-liuchen-wuliu-chaxun" />
 <xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/liuchen-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/shipentegra-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/shipentegra-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/shipentegra-tracking" />
+<lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/apc-postal-logistics-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/apc-postal-logistics-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/apc-postal-logistics-tracking" />
+<lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/celeritas-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/celeritas-tracking" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/celeritas-seguimiento" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/celeritas-tracking" />
+<lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/es/carriers/celeritas-seguimiento</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/celeritas-tracking" />
+<xhtml:link rel="alternate" hreflang="es" href="https://peektracker.com/es/carriers/celeritas-seguimiento" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/celeritas-tracking" />
+<lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/relay-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/relay-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/relay-tracking" />
+<lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/sfc-service-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/sfc-service-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/sfc-santai-sudi-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/sfc-service-tracking" />
+<lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/sfc-santai-sudi-wuliu-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/sfc-service-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/sfc-santai-sudi-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/sfc-service-tracking" />
+<lastmod>2026-11-29</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/naqel-express-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/naqel-express-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/naqel-express-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/smsa-express-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/smsa-express-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/smsa-express-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/trans-o-flex-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/trans-o-flex-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/trans-o-flex-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/trans-o-flex-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/de/carriers/trans-o-flex-sendungsverfolgung</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/trans-o-flex-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/trans-o-flex-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/trans-o-flex-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/direct-freight-express-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/direct-freight-express-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/direct-freight-express-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/mandae-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/mandae-tracking" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreio-mandae" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/mandae-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/pt-br/carriers/rastreio-mandae</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/mandae-tracking" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreio-mandae" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/mandae-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/ubi-smart-parcel-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/ubi-smart-parcel-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/ubi-litong-zhineng-baoguo-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/ubi-smart-parcel-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/ubi-litong-zhineng-baoguo-wuliu-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/ubi-smart-parcel-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/ubi-litong-zhineng-baoguo-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/ubi-smart-parcel-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/precision-deliveries-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/precision-deliveries-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/precision-deliveries-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/bh-posta-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/bh-posta-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/bh-posta-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/jetpak-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetpak-tracking" />
+<xhtml:link rel="alternate" hreflang="sv" href="https://peektracker.com/sv/carriers/jetpak-sparning" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetpak-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/sv/carriers/jetpak-sparning</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/jetpak-tracking" />
+<xhtml:link rel="alternate" hreflang="sv" href="https://peektracker.com/sv/carriers/jetpak-sparning" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/jetpak-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/atual-cargas-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/atual-cargas-tracking" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreio-atual-cargas" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/atual-cargas-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/pt-br/carriers/rastreio-atual-cargas</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/atual-cargas-tracking" />
+<xhtml:link rel="alternate" hreflang="pt-BR" href="https://peektracker.com/pt-br/carriers/rastreio-atual-cargas" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/atual-cargas-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/ptt-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/ptt-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/ptt-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/starintlship-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/starintlship-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/starintlship-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/starintlship-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/starintlship-wuliu-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/starintlship-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/starintlship-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/starintlship-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/omgo-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/omgo-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/omgo-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/omgo-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/omgo-wuliu-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/omgo-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/omgo-wuliu-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/omgo-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/hainan-airlines-cargo-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/hainan-airlines-cargo-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/haihang-huoyun-yundan-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/hainan-airlines-cargo-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/haihang-huoyun-yundan-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/hainan-airlines-cargo-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/haihang-huoyun-yundan-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/hainan-airlines-cargo-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/j-and-t-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/j-and-t-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/j-and-t-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/deppon-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/deppon-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/debang-kuaidi-danhao-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/deppon-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/zh/carriers/debang-kuaidi-danhao-chaxun</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/deppon-tracking" />
+<xhtml:link rel="alternate" hreflang="zh" href="https://peektracker.com/zh/carriers/debang-kuaidi-danhao-chaxun" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/deppon-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/postlogistics-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/postlogistics-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/postlogistics-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/postlogistics-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/de/carriers/postlogistics-sendungsverfolgung</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/postlogistics-tracking" />
+<xhtml:link rel="alternate" hreflang="de" href="https://peektracker.com/de/carriers/postlogistics-sendungsverfolgung" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/postlogistics-tracking" />
+<lastmod>2026-11-28</lastmod>
+</url>
+<url>
+<loc>https://peektracker.com/carriers/neighbour-express-tracking</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://peektracker.com/carriers/neighbour-express-tracking" />
+<xhtml:link rel="alternate" hreflang="x-default" href="https://peektracker.com/carriers/neighbour-express-tracking" />
 <lastmod>2026-11-28</lastmod>
 </url>
 <url>

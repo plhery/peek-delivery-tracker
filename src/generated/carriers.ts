@@ -24998,6 +24998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-urmarire-colet",
+      "title": "Urmărire Cainiao: numere, statusuri și contact",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "gls-de",
       "catalog": "gls-de",
       "slug": "gls-de-urmarire-colet",
@@ -25296,6 +25304,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-prosledyavane",
+      "title": "Проследяване на Cainiao: номера, статуси и контакти",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-prosledyavane",
@@ -25512,6 +25528,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση YunExpress: YT αριθμοί, καταστάσεις, παράδοση",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-parakolouthisi",
+      "title": "Παρακολούθηση Cainiao: αριθμοί, καταστάσεις, επικοινωνία",
+      "name": "Cainiao",
+      "color": "#e62e04"
     },
     {
       "id": "inpost",
@@ -25740,6 +25764,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#008284"
     },
     {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-pracenje-posiljke",
+      "title": "Praćenje Cainiao pošiljke: brojevi, statusi i kontakt",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
       "id": "dpd-ch",
       "catalog": "dpd",
       "slug": "dpd-switzerland-pracenje-posiljke",
@@ -25956,6 +25988,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledenje YunExpress: YT številke, statusi in kdo dostavlja",
       "name": "YunExpress",
       "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-sledenje-posiljke",
+      "title": "Sledenje Cainiao: številke, statusi in stik",
+      "name": "Cainiao",
+      "color": "#e62e04"
     },
     {
       "id": "inpost",

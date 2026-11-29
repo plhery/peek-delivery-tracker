@@ -347,5 +347,9 @@
   { "id": "kazpost", "catalog": "kazpost", "name": "Kazpost", "languages": ["en", "ru"] },
   { "id": "whatsship", "catalog": "whatsship", "name": "WhatsShip", "languages": ["en"] },
   { "id": "dongdu", "catalog": "dongdu", "name": "Dongdu Logistics", "languages": ["en", "zh"] },
-  { "id": "zecheng", "catalog": "zecheng", "name": "Zecheng International Logistics", "languages": ["en", "zh"] }
+  { "id": "zecheng", "catalog": "zecheng", "name": "Zecheng International Logistics", "languages": ["en", "zh"] },
+  { "id": "intel-valley", "catalog": "intel-valley", "name": "Intel-Valley", "languages": ["en", "zh"] },
+  { "id": "shengao", "catalog": "shengao", "name": "SHENGAO", "languages": ["en", "zh"] },
+  { "id": "byt", "catalog": "byt", "name": "BYT", "languages": ["en", "zh"] },
+  { "id": "pwb", "catalog": "pwb", "name": "PWB", "languages": ["en", "zh"] }
 ]

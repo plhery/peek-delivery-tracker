@@ -2800,6 +2800,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Zecheng International Logistics tracking: ZCGJ numbers",
       "name": "Zecheng International Logistics",
       "color": "#0b467e"
+    },
+    {
+      "id": "intel-valley",
+      "catalog": "intel-valley",
+      "slug": "intel-valley-tracking",
+      "title": "Intel-Valley tracking: IV numbers, statuses & contact",
+      "name": "Intel-Valley",
+      "color": "#00a3ff"
+    },
+    {
+      "id": "shengao",
+      "catalog": "shengao",
+      "slug": "shengao-tracking",
+      "title": "SHENGAO tracking: SA…GJ numbers, statuses & help",
+      "name": "SHENGAO",
+      "color": "#084485"
+    },
+    {
+      "id": "byt",
+      "catalog": "byt",
+      "slug": "byt-tracking",
+      "title": "BYT (BYT56) tracking: 17-char BYT numbers & hand-offs",
+      "name": "BYT",
+      "color": "#51a7e8"
+    },
+    {
+      "id": "pwb",
+      "catalog": "pwb",
+      "slug": "pwb-tracking",
+      "title": "PWB (Paiwanbang) tracking: PWB…CN numbers & help",
+      "name": "PWB",
+      "color": "#2da0f8"
     }
   ],
   "de": [
@@ -22866,6 +22898,38 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "择诚国际物流单号查询：ZCGJ 单号格式、专线服务与状态说明",
       "name": "Zecheng International Logistics",
       "color": "#0b467e"
+    },
+    {
+      "id": "intel-valley",
+      "catalog": "intel-valley",
+      "slug": "intel-valley-zhigu-wuliu-chaxun",
+      "title": "智谷供应链（Intel-Valley）单号查询：IV 格式、状态与电话",
+      "name": "Intel-Valley",
+      "color": "#00a3ff"
+    },
+    {
+      "id": "shengao",
+      "catalog": "shengao",
+      "slug": "shengao-wuliu-chaxun",
+      "title": "盛傲物流（SHENGAO）单号查询：SA…GJ 格式与状态说明",
+      "name": "SHENGAO",
+      "color": "#084485"
+    },
+    {
+      "id": "byt",
+      "catalog": "byt",
+      "slug": "byt-baiyoutong-wuliu-chaxun",
+      "title": "BYT（佰邮通 / BYT56）单号查询：17 位 BYT 单号与转单",
+      "name": "BYT",
+      "color": "#51a7e8"
+    },
+    {
+      "id": "pwb",
+      "catalog": "pwb",
+      "slug": "pwb-paiwanbang-wuliu-chaxun",
+      "title": "派万邦（PWB）单号查询：PWB…CN 格式、状态与说明",
+      "name": "PWB",
+      "color": "#2da0f8"
     }
   ],
   "nl": [

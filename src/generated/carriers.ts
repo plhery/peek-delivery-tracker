@@ -24512,6 +24512,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#004654"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-sledovani-zasilek",
+      "title": "Sledování GOFO France: čísla GFFR, stavy a pomoc",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-sledovani-zasilek",
@@ -24696,6 +24704,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie DPD UK: stavy, odberné miesta Pickup a kontakt",
       "name": "DPD UK",
       "color": "#dc0032"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-sledovanie-zasielok",
+      "title": "Sledovanie GOFO France: čísla GFFR, stavy a pomoc",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "allegro-one",
@@ -24898,6 +24914,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Vinted Go nyomkövetés: állapotok, automaták és segítség",
       "name": "Vinted Go",
       "color": "#004654"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-nyomkovetes",
+      "title": "GOFO France nyomkövetés: GFFR számok, állapotok",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "allegro-one",
@@ -25448,6 +25472,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#004654"
     },
     {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-prosledyavane",
+      "title": "Проследяване на GOFO France: GFFR номера и статуси",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-prosledyavane",
@@ -25680,6 +25712,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση Amazon Logistics: πού να δείτε και επικοινωνία",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-parakolouthisi",
+      "title": "Παρακολούθηση GOFO France: αριθμοί GFFR και βοήθεια",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "asendia",
@@ -25930,6 +25970,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics praćenje: gdje provjeriti i što učiniti",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-pracenje-posiljke",
+      "title": "Praćenje GOFO France: brojevi GFFR, statusi i pomoć",
+      "name": "GOFO France",
+      "color": "#fc4c02"
     },
     {
       "id": "allegro-one",

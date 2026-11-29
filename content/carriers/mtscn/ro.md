@@ -3,7 +3,7 @@ title: Urmărire Meiteshun (MTSCN): cod AMTS…FS și statusuri
 description: Urmărește un colet Meiteshun Logistics (MTSCN / 美特顺) din Shenzhen: formatul AMTS…FS, de ce Delivered poate fi planificat dinainte, livrarea locală și contact.
 slug: meiteshun-urmarire-colet
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Meiteshun Logistics (MTSCN, 深圳市美特顺物流有限公司) este un expeditor transfrontalier din Shenzhen, China, ale cărui scrisori de trăsură au formatul `AMTS`, nouă cifre și `FS`. Lipește codul tău `AMTS…FS` în caseta de mai sus pentru a urmări comanda și a filtra pașii scriși în avans: sistemul de urmărire Meiteshun scrie întreaga cronologie a coletului — inclusiv `Delivered` — chiar la crearea comenzii, astfel încât o linie `Delivered` de pe pagina sa nu dovedește singură că coletul a ajuns.
@@ -75,7 +75,7 @@ Pentru orice problemă legată de comandă, întreabă mai întâi vânzătorul,
 
 ## Urmărește un colet Meiteshun cu Peek
 
-[Peek](/) recunoaște codul Meiteshun după formă: `AMTS`, nouă cifre și `FS`, format pe care niciun alt curier din catalog nu îl folosește. Poți lipi și un link către sistemul Meiteshun care conține `documentCode=` și numărul sau referința vânzătorului. Peek nu poate recunoaște o referință de vânzător după formă: lipește-o totuși (Peek urmărește peste 4.500 de curieri), apasă „Change” și alege Meiteshun Logistics (funcționează și căutarea `美特顺` sau `MTSCN`), ori folosește „Change carrier” pe un colet deja adăugat. Peek va afișa și codul `AMTS` al comenzii. Totuși, Peek elimină cratimele atât la tastare, cât și din linkuri, deci verifică o referință cu cratime direct pe pagina Meiteshun.
+[Peek](/) recunoaște codul Meiteshun după formă: `AMTS`, nouă cifre și `FS`, format pe care niciun alt curier din catalog nu îl folosește. Poți lipi și un link către sistemul Meiteshun care conține `documentCode=` și numărul sau referința vânzătorului. Pentru o referință de 22 de caractere care începe cu `N20` (dată, oră și șapte cifre), Peek întreabă direct Meiteshun și îl alege dacă o cunoaște. Pentru alte referințe de vânzător, Peek nu le poate recunoaște după formă: lipește-o totuși (Peek urmărește peste 4.500 de curieri), apasă „Change” și alege Meiteshun Logistics (funcționează și căutarea `美特顺` sau `MTSCN`), ori folosește „Change carrier” pe un colet deja adăugat. Peek va afișa și codul `AMTS` al comenzii. Totuși, Peek elimină cratimele atât la tastare, cât și din linkuri, deci verifică o referință cu cratime direct pe pagina Meiteshun.
 
 Peek citește direct sistemul Meiteshun și arată statusul, fiecare scanare cu locul ei și țara de destinație. Scanările apar așa cum le scrie Meiteshun: `Customs clearanceisin progress` contează ca vamă, iar `package is on the way` ca în tranzit, nu în curs de livrare. Peek păstrează orașul tău din pașii locali și omite codul poștal. Orele sunt citite după ora Beijingului și afișate în fusul orar al dispozitivului tău. Peek omite numele, adresa, greutatea, taxele, semnătura și dovada de livrare pe care le poate conține înregistrarea Meiteshun și nu arată o dată estimată de livrare, deoarece Meiteshun nu oferă una.
 

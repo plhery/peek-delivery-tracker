@@ -3,7 +3,7 @@ title: Meiteshun tracking: AMTS numbers, scans and who to ask
 description: Track a Meiteshun Logistics (MTSCN / 美特顺) parcel from Shenzhen: AMTS…FS numbers, why Delivered can be predicted in advance, last-mile hand-over and contact.
 slug: meiteshun-tracking
 published: 2026-10-28
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Meiteshun Logistics (MTSCN, 深圳市美特顺物流有限公司) is a cross-border forwarder in Shenzhen, China, whose waybills run `AMTS`, nine digits and `FS`. Paste your `AMTS…FS` number in the box above to track your order and filter out advance-written steps: Meiteshun's tracker writes a parcel's entire timeline—including `Delivered`—at order creation, so a `Delivered` line on its page does not by itself prove your parcel arrived.
@@ -75,7 +75,7 @@ For anything about your order, ask the seller first: it booked the parcel with M
 
 ## Track a Meiteshun parcel with Peek
 
-[Peek](/) recognises a Meiteshun number by its shape: AMTS, nine digits and FS, which no other carrier in its catalog uses. A link to Meiteshun's tracker with `documentCode=` and the number or the seller's reference in it can be pasted too. Peek can't tell a seller's reference by its shape: paste it all the same, as Peek follows more than 4,500 carriers, then press "Change" and pick Meiteshun Logistics (typing 美特顺 or MTSCN finds it too), or use "Change carrier" on a parcel you already added. Peek then shows the order's AMTS number too. Peek drops dashes, though, typed or in a link, so look up a reference with dashes on Meiteshun's own tracker.
+[Peek](/) recognises a Meiteshun number by its shape: AMTS, nine digits and FS, which no other carrier in its catalog uses. A link to Meiteshun's tracker with `documentCode=` and the number or the seller's reference in it can be pasted too. For a 22-character reference starting `N20` (date, time and seven digits), Peek asks Meiteshun directly and picks it when Meiteshun knows it. Peek can't tell any other seller's reference by its shape: paste it all the same, as Peek follows more than 4,500 carriers, then press "Change" and pick Meiteshun Logistics (typing 美特顺 or MTSCN finds it too), or use "Change carrier" on a parcel you already added. Peek then shows the order's AMTS number too. Peek drops dashes, though, typed or in a link, so look up a reference with dashes on Meiteshun's own tracker.
 
 Peek reads Meiteshun's own tracker and shows the status, each scan with its place, and the destination country. Scans show as Meiteshun writes them: `Customs clearanceisin progress` counts as customs, and `package is on the way` as in transit, not out for delivery. Peek keeps your town from the steps in your country and leaves out the postcode. Scan times are read on Beijing time and shown in your device's time zone. Peek leaves out the names, address, weight, fees, signature and proof of delivery Meiteshun's record can hold, and shows no expected delivery date: Meiteshun gives none.
 

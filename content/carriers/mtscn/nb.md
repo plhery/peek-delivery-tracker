@@ -3,7 +3,7 @@ title: Meiteshun-sporing (MTSCN): AMTS…FS-nummer og statuser
 description: Spor en pakke fra Meiteshun Logistics (MTSCN / 美特顺) fra Shenzhen: AMTS…FS-format, hvorfor Delivered skrives på forhånd, lokal levering og kontakt.
 slug: meiteshun-sporing
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Meiteshun Logistics (MTSCN, 深圳市美特顺物流有限公司) er en grensekryssende speditør i Shenzhen i Kina med fraktbrev som består av `AMTS`, ni siffer og `FS`. Lim inn `AMTS…FS`-nummeret ditt i feltet over for å spore bestillingen og filtrere bort forhåndsskrevne trinn: Meiteshun sin sporing legger inn hele pakkens tidslinje — inkludert `Delivered` — allerede når ordren opprettes, så en `Delivered`-linje på siden deres beviser ikke alene at pakken har kommet frem.
@@ -75,7 +75,7 @@ For alt som gjelder bestillingen din bør du spørre selgeren først, siden selg
 
 ## Spor en Meiteshun-pakke med Peek
 
-[Peek](/) gjenkjenner et Meiteshun-nummer direkte på formen: `AMTS`, ni siffer og `FS`, som ingen annen transportør i katalogen bruker. En lenke til Meiteshuns sporing med `documentCode=` og nummeret eller referansen fungerer også. En selgerreferanse har ingen unik form, men du kan lime den inn likevel — Peek følger over 4 500 transportører — og velge Meiteshun Logistics via «Change» (søk på `美特顺` eller `MTSCN`) eller «Change carrier» på en allerede lagt til pakke; da viser Peek også ordrens `AMTS`-nummer. Merk at Peek fjerner bindestreker, så referanser med bindestrek må søkes opp direkte på Meiteshuns sporing.
+[Peek](/) gjenkjenner et Meiteshun-nummer direkte på formen: `AMTS`, ni siffer og `FS`, som ingen annen transportør i katalogen bruker. En lenke til Meiteshuns sporing med `documentCode=` og nummeret eller referansen fungerer også. For en 22-tegns referanse som begynner med `N20` (dato, klokkeslett og sju siffer), spør Peek Meiteshun direkte og velger den når Meiteshun kjenner den. Andre selgerreferanser har ingen unik form, men du kan lime den inn likevel — Peek følger over 4 500 transportører — og velge Meiteshun Logistics via «Change» (søk på `美特顺` eller `MTSCN`) eller «Change carrier» på en allerede lagt til pakke; da viser Peek også ordrens `AMTS`-nummer. Merk at Peek fjerner bindestreker, så referanser med bindestrek må søkes opp direkte på Meiteshuns sporing.
 
 Peek leser Meiteshuns egen sporing og viser status, hver skanning med sted og mottakerland. Tekstene vises slik Meiteshun skriver dem: `Customs clearanceisin progress` teller som toll («At customs») og `package is on the way` som «In transit», ikke ute til levering. Peek beholder byen fra trinn i landet ditt og utelater postnummeret. Tider leses på Peking-tid og vises i din egen tidssone. Peek utelater navn, adresse, vekt, gebyrer, signatur og leveringsbevis og viser ingen forventet leveringsdato siden Meiteshun ikke oppgir noen.
 

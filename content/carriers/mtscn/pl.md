@@ -3,7 +3,7 @@ title: Śledzenie Meiteshun (MTSCN): numery AMTS i statusy
 description: Śledź paczkę Meiteshun Logistics (美特顺) z Shenzhen: jak wygląda numer AMTS…FS, co znaczą etapy i dlaczego status Delivered bywa wpisany z wyprzedzeniem.
 slug: meiteshun-sledzenie
 published: 2026-11-18
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Meiteshun Logistics (美特顺物流, 深圳市美特顺物流有限公司, w katalogach występujący też pod skrótem MTSCN) to spedytor z Shenzhen w Chinach. Jego numery zaczynają się od `AMTS` i kończą na `FS`: jeśli sklep, w którym złożyłeś zamówienie, przekazał ci taki kod, wklej go w pole powyżej. Historię Meiteshun czytaj jednak z rezerwą – system tej firmy potrafi zapisać całą trasę przesyłki, łącznie z doręczeniem (`Delivered`), już w chwili utworzenia zamówienia, więc sam wpis o doręczeniu nie stanowi dowodu, że paczka faktycznie dotarła.
@@ -77,7 +77,7 @@ W każdej sprawie dotyczącej zamówienia napisz najpierw do sprzedawcy, który 
 
 ## Śledzenie paczki Meiteshun w Peek
 
-[Peek](/) od razu rozpoznaje numer Meiteshun po układzie `AMTS`, dziewięciu cyfrach i `FS`, którego nie używa żaden inny przewoźnik w katalogu. Możesz też wkleić link do strony śledzenia Meiteshun z parametrem `documentCode=` zawierającym numer przesyłki albo referencję sprzedawcy. Samej referencji sklepu Peek nie rozpozna po kształcie: wklej ją mimo to (Peek śledzi ponad 4500 przewoźników), po czym naciśnij zmianę przewoźnika i wybierz Meiteshun Logistics (wyszukiwarka znajduje też `美特顺` oraz `MTSCN`) albo użyj opcji „Zmień przewoźnika” na karcie dodanej już paczki – Peek wyświetli wtedy również przypisany numer `AMTS`. Pamiętaj jednak, że Peek usuwa myślniki z wpisanego tekstu i z linku, dlatego referencję zawierającą myślniki sprawdź bezpośrednio na stronie śledzenia Meiteshun.
+[Peek](/) od razu rozpoznaje numer Meiteshun po układzie `AMTS`, dziewięciu cyfrach i `FS`, którego nie używa żaden inny przewoźnik w katalogu. Możesz też wkleić link do strony śledzenia Meiteshun z parametrem `documentCode=` zawierającym numer przesyłki albo referencję sprzedawcy. Dla 22-znakowej referencji zaczynającej się od `N20` (data, godzina i siedem cyfr) Peek odpytuje bezpośrednio Meiteshun i wybiera go, gdy ten ją rozpozna. Innej referencji sklepu Peek nie rozpozna po kształcie: wklej ją mimo to (Peek śledzi ponad 4500 przewoźników), po czym naciśnij zmianę przewoźnika i wybierz Meiteshun Logistics (wyszukiwarka znajduje też `美特顺` oraz `MTSCN`) albo użyj opcji „Zmień przewoźnika” na karcie dodanej już paczki – Peek wyświetli wtedy również przypisany numer `AMTS`. Pamiętaj jednak, że Peek usuwa myślniki z wpisanego tekstu i z linku, dlatego referencję zawierającą myślniki sprawdź bezpośrednio na stronie śledzenia Meiteshun.
 
 Peek odczytuje własny system Meiteshun i pokazuje aktualny etap, każdy krok z miejscowością oraz kraj docelowy. Zdarzenia wyświetlają się w brzmieniu Meiteshun: `Customs clearanceisin progress` zaliczane jest do odprawy celnej („W urzędzie celnym”), natomiast `package is on the way` do transportu („W transporcie”), a nie wydania do doręczenia. Z kroków w kraju docelowym Peek zachowuje nazwę miejscowości, odrzucając kod pocztowy. Godziny odczytywane są według czasu pekińskiego i pokazywane w strefie czasowej twojego urządzenia („Godziny w twojej strefie czasowej: …”). Peek pomija imiona i nazwiska, adres, wagę, opłaty, podpis i dowód doręczenia, które mogą znajdować się w rekordzie, oraz nie pokazuje przewidywanej daty dostawy, ponieważ Meiteshun jej nie podaje.
 

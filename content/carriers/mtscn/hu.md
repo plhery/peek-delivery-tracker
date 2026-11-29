@@ -3,7 +3,7 @@ title: Meiteshun (MTSCN) csomagkövetés: AMTS szám és státuszok
 description: Kövesd a Meiteshun Logistics (MTSCN / 美特顺) csomagodat Sencsenből: AMTS…FS formátum, miért lehet előre ütemezett a Delivered, helyi kézbesítés és kapcsolat.
 slug: meiteshun-csomagkovetes
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 A Meiteshun Logistics (MTSCN, 深圳市美特顺物流有限公司) egy sencseni (Kína) nemzetközi szállítmányozó, amelynek fuvarlevelei az `AMTS`, kilenc számjegy és `FS` formátumot követik. Illeszd be az `AMTS…FS` számot a fenti mezőbe a rendelésed nyomon követéséhez és az előre megírt lépések kiszűréséhez: a Meiteshun nyomkövetője a rendelés létrehozásakor előre felírja a csomag teljes idővonalát — a `Delivered` bejegyzést is beleértve —, így az oldalán látható `Delivered` sor önmagában még nem bizonyítja, hogy a csomag megérkezett.
@@ -75,7 +75,7 @@ A rendeléseddel kapcsolatos minden kérdéssel először az eladóhoz fordulj, 
 
 ## Meiteshun csomag követése a Peekkel
 
-A [Peek](/) alakjáról felismeri a Meiteshun számát: `AMTS`, kilenc számjegy és `FS`, amelyet a katalógusában más fuvarozó nem használ. A Meiteshun nyomkövetőjének `documentCode=` részt és a számot vagy eladói referenciát tartalmazó hivatkozása is beilleszthető. Az eladói referenciát a Peek alak alapján nem ismeri fel: illeszd be mégis, mert a Peek több mint 4 500 fuvarozót követ, majd nyomd meg a „Change” gombot és válaszd a Meiteshun Logistics lehetőséget (a `美特顺` vagy `MTSCN` keresés is megtalálja), vagy használd a „Change carrier” gombot egy már hozzáadott csomagnál. Ekkor a Peek a rendelés `AMTS` számát is megmutatja. A Peek azonban eltávolítja a kötőjeleket mind gépeléskor, mind linkből, ezért a kötőjeles referenciát közvetlenül a Meiteshun oldalán ellenőrizd.
+A [Peek](/) alakjáról felismeri a Meiteshun számát: `AMTS`, kilenc számjegy és `FS`, amelyet a katalógusában más fuvarozó nem használ. A Meiteshun nyomkövetőjének `documentCode=` részt és a számot vagy eladói referenciát tartalmazó hivatkozása is beilleszthető. A `N20` kezdetű, 22 karakteres referencia (dátum, időpont és hét számjegy) esetén a Peek közvetlenül megkérdezi a Meiteshunt, és ha ismeri, kiválasztja. Más eladói referenciát a Peek alak alapján nem ismer fel: illeszd be mégis, mert a Peek több mint 4 500 fuvarozót követ, majd nyomd meg a „Change” gombot és válaszd a Meiteshun Logistics lehetőséget (a `美特顺` vagy `MTSCN` keresés is megtalálja), vagy használd a „Change carrier” gombot egy már hozzáadott csomagnál. Ekkor a Peek a rendelés `AMTS` számát is megmutatja. A Peek azonban eltávolítja a kötőjeleket mind gépeléskor, mind linkből, ezért a kötőjeles referenciát közvetlenül a Meiteshun oldalán ellenőrizd.
 
 A Peek a Meiteshun saját nyomkövetőjét olvassa, és megjeleníti a státuszt, minden beolvasást a helyével, valamint a célországot. A sorok a Meiteshun megfogalmazásában jelennek meg: a `Customs clearanceisin progress` vámként, a `package is on the way` pedig úton lévőként (nem kiszállítás alattként) számít. A Peek megtartja a városodat a célországbeli lépésekből, az irányítószámot elhagyja. Az időpontokat pekingi idő szerint olvassa, és az eszközöd időzónájában mutatja. Kihagyja a Meiteshun rekordjában esetleg szereplő neveket, címet, súlyt, díjakat, aláírást és kézbesítési igazolást, és nem mutat várható kézbesítési dátumot, mert a Meiteshun nem ad meg ilyet.
 

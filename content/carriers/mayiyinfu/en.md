@@ -3,7 +3,7 @@ title: Mayi Yinfu tracking: MY numbers, flight lines and DHL
 description: Track a Mayi Yinfu (蚂蚁银服) parcel from China: MY…US and MYYF…CN numbers, Chinese flight statuses in English, scripted forecasts, DHL handover and contacts.
 slug: mayi-yinfu-tracking
 published: 2026-10-28
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 Mayi Yinfu (蚂蚁银服) is the short name of 广东蚂蚁银服国际物流有限公司, a forwarder in Guangdong, mainland China, that flies express and small parcels abroad and hands them to a local courier — Deutsche Post DHL into Europe. Paste your `MY…US` (14 characters) or `MYYF…CN` tracking number in the box above, or enter it in the `快递查询` (parcel lookup) box on `mayiyinfu.com.cn`, which opens Mayi Yinfu's tracker; after customs, the tracker shows the delivering company's number.
@@ -73,7 +73,7 @@ Mayi Yinfu's site, in Chinese only, gives one phone number, +86 13705996996, a m
 
 ## Track a Mayi Yinfu parcel with Peek
 
-Paste an MY…US number into [Peek](/) and it goes straight to Mayi Yinfu: no other carrier in Peek's catalog uses that layout. For an MYYF…CN number, Peek asks Mayi Yinfu whether it knows it, and follows it there when it does. A link to Mayi Yinfu's tracker with `documentCode=` and the number or the seller's reference in it goes straight to Mayi Yinfu too. A reference you type has no shape to go by, but Peek follows more than 4,500 carriers: add it anyway, press "Change" and pick Mayi Yinfu (typing 蚂蚁银服 or MYYF finds it too), or use "Change carrier" on a parcel you already added. Peek then shows the MY number under "Mayi Yinfu tracks this as". Peek drops dashes, though, so look up a reference with dashes in Mayi Yinfu's own box.
+Paste an MY…US or MYYF…CN number into [Peek](/) and it goes straight to Mayi Yinfu: no other carrier in Peek's catalog uses either layout. A link to Mayi Yinfu's tracker with `documentCode=` and the number or the seller's reference in it goes straight to Mayi Yinfu too. A reference you type has no shape to go by, but Peek follows more than 4,500 carriers: add it anyway, press "Change" and pick Mayi Yinfu (typing 蚂蚁银服 or MYYF finds it too), or use "Change carrier" on a parcel you already added. Peek then shows the MY number under "Mayi Yinfu tracks this as". Peek drops dashes, though, so look up a reference with dashes in Mayi Yinfu's own box.
 
 Peek shows each line in Mayi Yinfu's words with its place, and the destination country when given; a flight line with the day it expects shows as its step alone, in English, such as "The first leg has departed". The first lines show as "Label created", `已入库,到达收货点` as "Received by carrier", `航班落地，拆板清关…` as "At customs", the delivery-vehicle and delivered lines as "Out for delivery" and "Delivered", and the other known lines as "In transit". The lines that run ahead, and a line Mayi Yinfu's record shows was written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a line, are forecasts, not scans: they don't change the parcel's status. The history then opens with "Other sites may show more steps, but they’re only predictions.", with those steps greyed behind "Show them". A line dated after Peek's check waits until then. Lines in mainland China, and DHL's copied lines placed in a country once DHL's number is in the record, are read on Beijing time; the others on the clock of where the parcel was, as best Peek can tell. Names, address, postcodes, weight, fees, signature and proof of delivery stay out, and there's no expected delivery date.
 

@@ -3,7 +3,7 @@ title: Mayi Yinfu Sendungsverfolgung: MY-Nummern, Flüge und DHL
 description: Mayi-Yinfu-Paket (蚂蚁银服) aus Festlandchina verfolgen: Nummern MY…US und MYYF…CN, Flugstatus, vorab eingetragene Zeilen und Übergabe an DHL in Europa.
 slug: mayi-yinfu-sendungsverfolgung
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Mayi Yinfu (`蚂蚁银服`) ist der Kurzname von `广东蚂蚁银服国际物流有限公司` (*Mayi Yinfu International Logistics*), einem Logistikweiterleiter in der Provinz Guangdong in Festlandchina für internationale Kleinpakete und Expresssendungen. Seine Sendungsnummern bestehen aus `MY`, zehn Ziffern und `US` (oder `MYYF`, acht Ziffern und `CN`): Füge deine oben in das Feld ein oder gib sie im Feld `快递查询` auf `mayiyinfu.com.cn` ein. Mayi Yinfu fliegt Pakete in deine Zielregion und übergibt sie dort an einen Zustelldienst – nach Europa an Deutsche Post [DHL](carrier:dhl).
@@ -60,7 +60,7 @@ Die rein chinesischsprachige Website `mayiyinfu.com.cn` nennt lediglich eine Mob
 
 ## Mayi-Yinfu-Pakete mit Peek verfolgen
 
-Fügst du eine `MY…US`-Nummer oder einen Link `mayiyinfu.com.cn/trackIndex.htm` mit `documentCode=` in [Peek](/) ein, wird sofort Mayi Yinfu gesetzt („Erkannter Paketdienst“). Bei `MYYF…CN` zeigt Peek „Tracking-Dienste werden geprüft…“ und nach Treffer „Mayi Yinfu hat dieses Paket.“. Für eine bindestrichfreie Händlerreferenz wählst du Mayi Yinfu über „Ändern“ (`蚂蚁银服` oder `MYYF` finden ihn ebenfalls; Referenzen mit Bindestrichen suchst du direkt auf `mayiyinfu.com.cn`, da Peek Bindestriche entfernt).
+Fügst du eine `MY…US`- oder `MYYF…CN`-Nummer oder einen Link `mayiyinfu.com.cn/trackIndex.htm` mit `documentCode=` in [Peek](/) ein, wird sofort Mayi Yinfu gesetzt („Erkannter Paketdienst“). Für eine bindestrichfreie Händlerreferenz wählst du Mayi Yinfu über „Ändern“ (`蚂蚁银服` oder `MYYF` finden ihn ebenfalls; Referenzen mit Bindestrichen suchst du direkt auf `mayiyinfu.com.cn`, da Peek Bindestriche entfernt).
 
 **Scans, Uhrzeiten und vorab eingetragene Schritte.** Nennt eine Flugzeile einen noch bevorstehenden Tag, zeigt Peek nur den englischen Schritt (etwa `The first leg has departed`) ohne das Zukunftsdatum und lässt Namen, Adressen, Postleitzahlen, Gewicht, Gebühren und Fotos weg (kein voraussichtliches Lieferdatum; das bloße Kürzel `SZ`, nach ISO Eswatini, wird als Ort geleert). Scans mit Länderkürzel `CN` (Festlandchina) sowie kopierte englische DHL-Zeilen mit Ländercode – sobald DHL zugeordnet ist – liest Peek als Pekinger Zeit (`UTC+8`) und rechnet sie in deine Gerätezeitzone um („Uhrzeiten in deiner Zeitzone: …“); übrige Zeilen behalten ihre Ortszeit. Zeilen, die mehr als 12 Stunden vor ihrer angegebenen Uhrzeit angelegt wurden oder mehr als 6 Stunden davor in derselben Sekunde wie eine solche Zeile, gelten wie die `CO_C_CR`-Zeilen als Prognose: Sie zählen nicht als Scan und ändern den Status nicht. Der Verlauf beginnt dann mit „Andere Seiten zeigen vielleicht mehr Schritte, aber das sind nur Vorhersagen.“, die Schritte stehen ausgegraut hinter „Anzeigen“. Eine Zeile mit einer Uhrzeit nach Peeks Abfrage erscheint erst, wenn diese Zeit vorbei ist.
 

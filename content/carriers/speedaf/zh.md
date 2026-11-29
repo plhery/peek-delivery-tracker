@@ -3,7 +3,7 @@ title: 速达非（Speedaf Express）快递查询：单号、状态与客服
 description: 查询速达非（Speedaf Express）从中国发往尼日利亚、肯尼亚、加纳、巴基斯坦或阿联酋的包裹：单号格式、各状态含义、派送尝试与联系方式。
 slug: speedaf-tracking
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 速达非（Speedaf Express）成立于 2019 年，是一家从中国仓库空运包裹至非洲、中东、巴基斯坦及部分欧洲国家并自建尾程派送网络的快递公司。你可以在 [speedaf.com](https://www.speedaf.com/cn-en/send-parcel) 的“Track”页面、速达非客户端 App 或上方查询框输入运单号查件。运单号可在商家的发货详情中找到。
@@ -105,7 +105,7 @@ updated: 2026-11-24
 
 ## 使用 Peek 跟踪速达非包裹
 
-当单号以 NG、GH、KE、UG、RW、ZM、ZA、EG、MA、SA、AE、PK、KZ、MU、RE、MV 或 TR 开头、后接 9 位数字加 R 或 E 时，[Peek](/) 会按格式识别为 Speedaf。若这些代码或 IE 后接的是 12 位数字，光靠格式不足以定夺，Peek 会向 Speedaf 查询：界面显示“正在查询物流服务…”，如果 Speedaf 有这个单号的记录，随后显示“Speedaf 有这个包裹的记录。”Peek 未收录瑞士、阿尔巴尼亚、黑山或塞尔维亚的专属格式：遇到这些国家或其他不匹配的号码，点击“更换”选择“Speedaf”即可。粘贴带 `tradeNo=` 参数的 speedaf.com 链接，无论其中是什么单号，都会按 Speedaf 读取。Peek 会把单号转为大写发送，因此输入小写也没问题。
+当单号以 NG、GH、KE、UG、RW、ZM、ZA、EG、MA、SA、AE、PK、KZ、MU、RE、MV 或 TR 开头、后接 9 位数字加 R 或 E 时，[Peek](/) 会按格式识别为 Speedaf。若这些代码、CV 或 IE 后接的是 12 位数字，光靠格式不足以定夺，Peek 会向 Speedaf 查询：界面显示“正在查询物流服务…”，如果 Speedaf 有这个单号的记录，随后显示“Speedaf 有这个包裹的记录。”Peek 未收录瑞士、阿尔巴尼亚、黑山或塞尔维亚的专属格式：遇到这些国家或其他不匹配的号码，点击“更换”选择“Speedaf”即可。粘贴带 `tradeNo=` 参数的 speedaf.com 链接，无论其中是什么单号，都会按 Speedaf 读取。Peek 会把单号转为大写发送，因此输入小写也没问题。
 
 Peek 读取速达非网站数据，显示状态、轨迹、目的地国家和签收时间。每条扫描按所在网点时间读取（中国仓库按中国时间，抵达后按目的地国时间），再换算为你设备的时区；在 peektracker.com 以及 iPhone 和 Android App 中，轨迹末尾会注明“时间按你所在的时区显示：”及对应时区名称。速达非仅在文本中提及站点，因此没有地图，也不提供预计送达日期。如果速达非识别该单但尚无扫描（如部分较旧包裹），Peek 会显示“等待 Speedaf 更新”（对尚未归入 Speedaf 的 12 位单号则显示“等待 Speedaf 的首次扫描”）并继续查询。若归入 Speedaf 的单号两天后仍无任何记录且无其他来源响应，Peek 会提示“两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。”并改为每天检查一次，自你添加起满一周后改为每周检查一次。
 

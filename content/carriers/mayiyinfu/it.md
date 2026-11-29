@@ -3,7 +3,7 @@ title: Tracciamento Mayi Yinfu: codici MY, voli e consegna DHL
 description: Traccia un pacco Mayi Yinfu (蚂蚁银服) dalla Cina continentale: numeri MY…US e MYYF…CN, stati dei voli, tappe scritte in anticipo e passaggio a DHL in Europa.
 slug: tracciamento-mayi-yinfu
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Mayi Yinfu (`蚂蚁银服`) è il nome breve di `广东蚂蚁银服国际物流有限公司` (*Mayi Yinfu International Logistics*), uno spedizioniere del Guangdong nella Cina continentale che invia piccoli pacchi e spedizioni espresse all'estero. I suoi codici di tracciamento sono formati da `MY`, dieci cifre e `US` (oppure `MYYF`, otto cifre e `CN`): incolla il tuo nel riquadro qui sopra o inseriscilo nella casella `快递查询` su `mayiyinfu.com.cn`. Mayi Yinfu trasporta i colli per via aerea fino alla tua regione e li affida poi al corriere locale — verso l'Europa, Deutsche Post [DHL](carrier:dhl).
@@ -60,7 +60,7 @@ Il sito `mayiyinfu.com.cn`, interamente in cinese, riporta un solo numero di cel
 
 ## Tracciare un pacco Mayi Yinfu con Peek
 
-Incolla un codice `MY…US` o un link `mayiyinfu.com.cn/trackIndex.htm` con `documentCode=` in [Peek](/): viene assegnato subito a Mayi Yinfu («Corriere rilevato»). Con un codice `MYYF…CN`, Peek mostra «Verifica dei servizi di tracciamento…» e «Mayi Yinfu ha questo pacco.» non appena il tracker risponde. Per un riferimento del venditore senza trattini, tocca «Cambia» e scegli Mayi Yinfu (trovabile anche cercando `蚂蚁银服` o `MYYF`; poiché Peek rimuove i trattini, cerca i riferimenti coi trattini direttamente su `mayiyinfu.com.cn`).
+Incolla un codice `MY…US` o `MYYF…CN`, o un link `mayiyinfu.com.cn/trackIndex.htm` con `documentCode=`, in [Peek](/): viene assegnato subito a Mayi Yinfu («Corriere rilevato»). Per un riferimento del venditore senza trattini, tocca «Cambia» e scegli Mayi Yinfu (trovabile anche cercando `蚂蚁银服` o `MYYF`; poiché Peek rimuove i trattini, cerca i riferimenti coi trattini direttamente su `mayiyinfu.com.cn`).
 
 **Scansioni, fusi orari e tappe scritte in anticipo.** Quando una riga di volo include un giorno futuro previsto, Peek mostra solo il passaggio in inglese (come `The first leg has departed`) senza la data non ancora raggiunta, ed esclude nomi, indirizzi, CAP, peso, importi e foto (non c'è data di consegna stimata; la sigla isolata `SZ`, che nello standard ISO è l'Eswatini, viene rimossa dal luogo). Le scansioni collocate nella Cina continentale (`CN`) — e le righe inglesi copiate da DHL con codice Paese una volta collegata DHL — sono lette sull'ora di Pechino (`UTC+8`) e convertite nel tuo fuso («Orari nel tuo fuso orario: …»); le altre mantengono l'ora locale. Le righe scritte oltre 12 ore prima dell'orario indicato, o oltre 6 ore prima nello stesso secondo di una riga simile, sono trattate come previsioni, come le righe `CO_C_CR`: non contano come scansioni e non cambiano lo stato. La cronologia si apre allora con «Altri siti possono mostrare più passaggi, ma sono solo previsioni.», con quei passaggi in grigio dietro «Mostrali». Una riga datata dopo il controllo di Peek compare solo passata quell'ora.
 

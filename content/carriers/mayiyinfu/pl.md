@@ -3,7 +3,7 @@ title: Śledzenie Mayi Yinfu: numery MY, loty i doręczenie DHL
 description: Śledź paczkę Mayi Yinfu (蚂蚁银服) z Chin kontynentalnych: numery MY…US i MYYF…CN, statusy lotnicze, wpisy z wyprzedzeniem oraz przejęcie przez DHL w Europie.
 slug: sledzenie-mayi-yinfu
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Mayi Yinfu (`蚂蚁银服`) to skrócona nazwa firmy `广东蚂蚁银服国际物流有限公司` (*Mayi Yinfu International Logistics*), spedytora z prowincji Guangdong w Chinach kontynentalnych wysyłającego za granicę drobne paczki i przesyłki ekspresowe. Jej numery śledzenia składają się z `MY`, dziesięciu cyfr i `US` (albo `MYYF`, ośmiu cyfr i `CN`): wklej swój numer w polu u góry strony lub wpisz go w okienku `快递查询` na `mayiyinfu.com.cn`. Mayi Yinfu transportuje przesyłki samolotem do twojego regionu i przekazuje je lokalnemu doręczycielowi — do Europy jest to Deutsche Post [DHL](carrier:dhl).
@@ -60,7 +60,7 @@ Chińskojęzyczna strona `mayiyinfu.com.cn` podaje wyłącznie jeden numer komó
 
 ## Śledzenie przesyłek Mayi Yinfu w Peek
 
-Wklej numer `MY…US` lub link `mayiyinfu.com.cn/trackIndex.htm` z `documentCode=` w [Peek](/), a od razu zostanie przypisany do Mayi Yinfu („Wykryty przewoźnik”). Dla numeru `MYYF…CN` Peek pokaże „Sprawdzanie usług śledzenia…”, a po potwierdzeniu — „Mayi Yinfu ma tę przesyłkę.”. Dla referencji zamówienia bez myślników wybierz Mayi Yinfu przyciskiem „Zmień” (wyszukasz go także po `蚂蚁银服` lub `MYYF`; ponieważ Peek usuwa myślniki, referencje z myślnikami wpisuj bezpośrednio na `mayiyinfu.com.cn`).
+Wklej numer `MY…US` albo `MYYF…CN`, lub link `mayiyinfu.com.cn/trackIndex.htm` z `documentCode=`, w [Peek](/), a od razu zostanie przypisany do Mayi Yinfu („Wykryty przewoźnik”). Dla referencji zamówienia bez myślników wybierz Mayi Yinfu przyciskiem „Zmień” (wyszukasz go także po `蚂蚁银服` lub `MYYF`; ponieważ Peek usuwa myślniki, referencje z myślnikami wpisuj bezpośrednio na `mayiyinfu.com.cn`).
 
 **Skany, zegary i etapy zapisane z wyprzedzeniem.** Gdy wiersz lotniczy podaje oczekiwany przyszły dzień, Peek wyświetla sam angielski opis kroku (np. `The first leg has departed`) bez nieosiągniętej daty, pomijając nazwiska, adresy, kody pocztowe, wagę, opłaty i zdjęcia (brak prognozowanej daty dostawy; sam skrót `SZ`, oznaczający w normie ISO Eswatini, jest czyszczony z pola miejsca). Skany oznaczone `CN` (Chiny kontynentalne) — oraz skopiowane angielskie wiersze DHL z kodem kraju po przypięciu DHL — są odczytywane w czasie pekińskim (`UTC+8`) i przeliczane na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”); pozostałe zachowują czas lokalny. Wpisy utworzone ponad 12 godzin przed podaną w nich godziną lub ponad 6 godzin przed nią w tej samej sekundzie co taki wpis traktowane są, jak wiersze `CO_C_CR`, jako prognozy: nie liczą się jako skany i nie zmieniają statusu. Historia zaczyna się wtedy od „Inne strony mogą pokazywać więcej etapów, ale to tylko prognozy.”, a te etapy są wyszarzone pod „Pokaż”. Wpis z godziną późniejszą niż sprawdzenie Peek pojawia się dopiero po tej godzinie.
 

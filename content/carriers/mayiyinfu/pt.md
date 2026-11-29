@@ -3,7 +3,7 @@ title: Seguimento Mayi Yinfu: números MY, voos e entrega DHL
 description: Segue uma encomenda Mayi Yinfu (蚂蚁银服) vinda da China continental: números MY…US e MYYF…CN, linhas de voo, etapas antecipadas e passagem para a DHL na Europa.
 slug: seguimento-mayi-yinfu
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-29
 ---
 
 Mayi Yinfu (`蚂蚁银服`) é o nome curto da `广东蚂蚁银服国际物流有限公司` (*Mayi Yinfu International Logistics*), um transitário de Guangdong, na China continental, que expede pequenos pacotes e encomendas expresso para o estrangeiro. Os seus números de seguimento são compostos por `MY`, dez algarismos e `US` (ou `MYYF`, oito algarismos e `CN`): cola o teu na caixa acima ou escreve-o no campo `快递查询` em `mayiyinfu.com.cn`. A Mayi Yinfu transporta os volumes de avião até à tua região e entrega-os a uma transportadora local — para a Europa, a Deutsche Post [DHL](carrier:dhl).
@@ -60,7 +60,7 @@ O site `mayiyinfu.com.cn`, apenas em chinês, indica unicamente um número de te
 
 ## Seguir uma encomenda Mayi Yinfu com o Peek
 
-Cola um número `MY…US` ou uma ligação `mayiyinfu.com.cn/trackIndex.htm` com `documentCode=` no [Peek](/): fica logo atribuído à Mayi Yinfu («Transportadora detetada»). Num número `MYYF…CN`, o Peek mostra «A verificar serviços de seguimento…» e depois «Mayi Yinfu tem esta encomenda.». Para uma referência do vendedor sem traços, toca em «Alterar» e escolhe a Mayi Yinfu (`蚂蚁银服` ou `MYYF` também a encontram; como o Peek remove traços, pesquisa referências com traços diretamente em `mayiyinfu.com.cn`).
+Cola um número `MY…US` ou `MYYF…CN`, ou uma ligação `mayiyinfu.com.cn/trackIndex.htm` com `documentCode=`, no [Peek](/): fica logo atribuído à Mayi Yinfu («Transportadora detetada»). Para uma referência do vendedor sem traços, toca em «Alterar» e escolhe a Mayi Yinfu (`蚂蚁银服` ou `MYYF` também a encontram; como o Peek remove traços, pesquisa referências com traços diretamente em `mayiyinfu.com.cn`).
 
 **Leituras, relógios e etapas escritas com antecedência.** Quando uma linha de voo anuncia um dia futuro esperado, o Peek mostra apenas a etapa em inglês (como `The first leg has departed`) sem o dia ainda por chegar, e omite nomes, moradas, códigos postais, peso, taxas e fotos (sem data prevista de entrega; a sigla isolada `SZ`, código ISO de Essuatíni, é limpa do local). As leituras na China continental (`CN`) — e as linhas inglesas copiadas da DHL com código de país assim que a DHL assume o registo — são lidas na hora de Pequim (`UTC+8`) e convertidas para o teu fuso («Horas no teu fuso horário: …»); as restantes mantêm a hora local. Qualquer linha gravada mais de 12 horas antes da hora que exibe, ou mais de 6 horas antes no mesmo segundo que uma linha assim, é tratada como previsão, tal como as linhas `CO_C_CR`: não conta como leitura nem altera o estado. O histórico abre então com «Outros sites podem mostrar mais passos, mas são apenas previsões.», com esses passos a cinzento atrás de «Ver». Uma linha datada depois da verificação do Peek só aparece passada essa hora.
 

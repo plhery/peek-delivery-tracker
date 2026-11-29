@@ -3,7 +3,7 @@ title: Rastreamento Speedaf Express: códigos, status e contatos
 description: Rastreie um pacote da Speedaf Express da China para Nigéria, Quênia, Gana, Paquistão ou EAU: formatos de código, status, tentativas de entrega e contatos.
 slug: rastreamento-speedaf
 published: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-29
 ---
 
 A Speedaf Express (速达非) é uma rede de entregas fundada em 2019 que transporta encomendas por via aérea de seus armazéns na China para a África, o Oriente Médio, o Paquistão e alguns países europeus, fazendo ela mesma a entrega final. Rastreie uma encomenda em "Track" no site [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), no aplicativo de clientes da Speedaf ou na caixa acima. O código fica nos dados de envio da loja.
@@ -105,7 +105,7 @@ A Central de Ajuda da Speedaf acrescenta telefones para os demais países da lis
 
 ## Como rastrear um pacote da Speedaf no Peek
 
-O [Peek](/) identifica a Speedaf pelo formato quando o código começa com NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV ou TR seguido de 9 dígitos e R ou E. Quando traz 12 dígitos após um desses códigos ou IE, o formato sozinho não basta: o Peek consulta a Speedaf mostrando "Consultando serviços de rastreamento…" e depois "Speedaf está com esta encomenda." se ela reconhecer o código. O Peek não tem formato próprio para Suíça, Albânia, Montenegro ou Sérvia: nesses casos, ou em códigos fora desses padrões, escolha "Speedaf" em "Trocar". Um link de speedaf.com com `tradeNo=` identifica a Speedaf qualquer que seja o número. O Peek envia o número em maiúsculas, então pode digitar em minúsculas.
+O [Peek](/) identifica a Speedaf pelo formato quando o código começa com NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV ou TR seguido de 9 dígitos e R ou E. Quando traz 12 dígitos após um desses códigos, CV ou IE, o formato sozinho não basta: o Peek consulta a Speedaf mostrando "Consultando serviços de rastreamento…" e depois "Speedaf está com esta encomenda." se ela reconhecer o código. O Peek não tem formato próprio para Suíça, Albânia, Montenegro ou Sérvia: nesses casos, ou em códigos fora desses padrões, escolha "Speedaf" em "Trocar". Um link de speedaf.com com `tradeNo=` identifica a Speedaf qualquer que seja o número. O Peek envia o número em maiúsculas, então pode digitar em minúsculas.
 
 O Peek lê o rastreamento próprio da Speedaf: status, histórico, país de destino e horário de entrega. Cada evento traz o relógio da unidade (horário da China nos armazéns e depois do seu país), e o Peek converte para o fuso do seu aparelho; em peektracker.com e nos aplicativos para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" e o nome dele. A Speedaf só cita unidades dentro dos textos, então não há mapa, e ela não dá previsão de entrega. Se a Speedaf reconhece o número mas não mostra leituras (como em alguns pacotes mais antigos), o Peek exibe "Aguardando Speedaf" — ou "Aguardando a primeira movimentação de Speedaf" em códigos de 12 dígitos não atribuídos à Speedaf — e segue verificando. Se um pacote atribuído à Speedaf continuar sem leitura após dois dias e nenhum outro serviço responder, o Peek mostra "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." e passa a verificar diariamente (semanalmente após uma semana da adição).
 

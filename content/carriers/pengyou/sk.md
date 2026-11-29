@@ -6,7 +6,7 @@ published: 2026-10-28
 updated: 2026-11-29
 ---
 
-Pengyou (捧友, 深圳市捧友供应链有限公司), ktorá svoje anglické meno uvádza ako Shenzhen Pony Supply Chain Co., Ltd, je špeditér zo Šen-čenu, ktorého linky letecky prepravujú balíky do Európy a Spojených štátov pre vývozcov, iných špeditérov a internetových predajcov. Ak chcete sledovať balík, zadajte jeho číslo do poľa 运单查询 (vyhľadanie prepravného listu) na webe Pengyou, szpy56.com, alebo do poľa vyššie. Číslo vám dá obchod, ktorý vašu objednávku odoslal, spolu s údajmi o doručení.
+Pengyou (捧友, 深圳市捧友供应链有限公司), ktorá svoje anglické meno uvádza ako Shenzhen Pony Supply Chain Co., Ltd, je špeditér zo Šen-čenu, ktorého linky letecky prepravujú balíky do Európy a Spojených štátov pre vývozcov, iných špeditérov a internetových predajcov. Ak chcete sledovať balík, zadajte jeho číslo do poľa 运单查询 (vyhľadanie prepravného listu) na webe Pengyou, szpy56.com, alebo do poľa vyššie. Číslo vám dá obchod, ktorý vašu objednávku odoslal, spolu s údajmi o odoslaní.
 
 ## Sledovacie číslo Pengyou: ako vyzerá
 
@@ -61,7 +61,7 @@ Ak vás niekto požiada o úhradu dovozných poplatkov pri balíku poslanom so z
 Ako je uvedené na szpy56.com, iba v čínštine:
 
 - **Telefón**: 181 2470 1707 a 188 7908 6605, dve čínske mobilné čísla (+86 zo zahraničia), uvedené ako nepretržitá infolinka (全天24小时咨询热线). Jazyky nie sú uvedené.
-- **QQ**: 2853292077, oficiálny servisný QQ (官方服务QQ), ktorý otvára odkaz 在线客服咨询 (online zákaznícka podpora).
+- **QQ**: 2853292077, oficiálny servisný QQ (官方服务QQ), ktorý sa otvorí cez odkaz 在线客服咨询 (online zákaznícka podpora).
 - **WeChat**: QR kód oficiálneho účtu (官方微信二维码).
 
 Pengyou neuvádza žiadnu e-mailovú ani poštovú adresu. Ohľadom čohokoľvek k vašej objednávke sa obráťte na predajcu.

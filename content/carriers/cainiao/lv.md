@@ -6,7 +6,7 @@ published: 2026-10-11
 updated: 2026-11-17
 ---
 
-Cainiao ir Alibaba loģistikas grupa: tā nosūta sūtījumus uz ārzemēm pārdevējiem tādās platformās kā AliExpress, un tās izsekošanas vietne [global.cainiao.com](https://global.cainiao.com/) seko tikai Cainiao un AliExpress sūtījumiem. Ievadiet numuru tur vai augšējā lodziņā. Vietnē AliExpress numurs atrodams sadaļā My Orders: atrodiet pasūtījumu un noklikšķiniet uz Tracking.
+Cainiao ir Alibaba loģistikas grupa: tā nosūta uz ārzemēm tādu platformu kā AliExpress pārdevēju sūtījumus, un tās izsekošanas vietne [global.cainiao.com](https://global.cainiao.com/) seko tikai Cainiao un AliExpress sūtījumiem. Ievadiet numuru tur vai augšējā lodziņā. Vietnē AliExpress numurs atrodams sadaļā My Orders: atrodiet pasūtījumu un noklikšķiniet uz Tracking.
 
 ## Cainiao izsekošanas numurs: kā tas izskatās
 
@@ -60,7 +60,7 @@ Spānijā, kur Cainiao ir savs tīkls un tā norāda [Ecoscooting](carrier:ecosc
 
 **Ļoti kavējas vai pazudis.** Cainiao lūdz pagaidīt līdz vēlākajam solītajam piegādes datumam. Pēc tam AliExpress pasūtījumam dodieties uz Customer Service (sadaļā Help) vai Disputes&Reports vietnē AliExpress. Neviena Cainiao prasību veidlapa saņēmējiem netika atrasta: atmaksas notiek caur AliExpress vai pārdevēju.
 
-**Piegādāts, bet tā nav.** Cainiao iesaka sazināties ar sūtītāju vai pārvadātāju. AliExpress sūtījumiem tā lapa var jautāt „Did you receive it?“ un dot saiti uz Help Center. Vairāk sadaļā [piegādāts, bet nav saņemts](guide:delivered-not-received).
+**Piegādāts, bet sūtījuma nav.** Cainiao iesaka sazināties ar sūtītāju vai pārvadātāju. AliExpress sūtījumiem tā lapa var jautāt „Did you receive it?“ un dot saiti uz Help Center. Vairāk sadaļā [piegādāts, bet nav saņemts](guide:delivered-not-received).
 
 **Atgriezts.** `Unclaimed` un `Storage term expired` nozīmē, ka neviens to laikus neizņēma, `Unsuccessful delivery` — neskaidru adresi vai tālruņa numuru. Jautājiet pārdevējam, kas notiek tālāk.
 

@@ -6,7 +6,7 @@ published: 2026-10-11
 updated: 2026-11-17
 ---
 
-Cainiao yra Alibaba logistikos grupė: ji siunčia siuntas į užsienį pardavėjams tokiose platformose kaip AliExpress, o jos sekimo svetainė [global.cainiao.com](https://global.cainiao.com/) seka tik Cainiao ir AliExpress siuntas. Įveskite numerį ten arba aukščiau esančiame laukelyje. AliExpress svetainėje numeris yra skiltyje My Orders: raskite užsakymą ir spustelėkite Tracking.
+Cainiao yra Alibaba logistikos grupė: ji siunčia į užsienį tokių platformų kaip AliExpress pardavėjų siuntas, o jos sekimo svetainė [global.cainiao.com](https://global.cainiao.com/) seka tik Cainiao ir AliExpress siuntas. Įveskite numerį ten arba aukščiau esančiame laukelyje. AliExpress svetainėje numeris yra skiltyje My Orders: raskite užsakymą ir spustelėkite Tracking.
 
 ## Cainiao sekimo numeris: kaip jis atrodo
 
@@ -77,7 +77,7 @@ Ispanijoje Ecoscooting DUK nurodo +34 912 15 93 69, nemokamą liniją +34 800 00
 
 ## Sekite Cainiao siuntą su Peek
 
-[Peek](/) šias siuntas rodo kaip „AliExpress / Cainiao“. Jis iškart atpažįsta DOFR, CNFR, CNG ir AP numerius; dėl LP numerių ir kitų Cainiao nuorodų, tokių kaip CNUSUP, CNBR ar CNMEX, klausia Cainiao tarp tikėtinų vežėjų. Vieni įvesti pašto siuntų numeriai nukreipiami į paštą, išskyrus besibaigiančius TY, MI, XX arba GO, dėl kurių paklausiama ir Cainiao. Kitiems pašto siuntų numeriams įklijuokite global.cainiao.com nuorodą su `mailNoList=`, kuri pasiekia Cainiao nepriklausomai nuo numerio. Jis neatpažįsta nuorodų iš track.cainiao.com ar AliExpress užsakymų.
+[Peek](/) šias siuntas rodo kaip „AliExpress / Cainiao“. Jis iškart atpažįsta DOFR, CNFR, CNG ir AP numerius; dėl LP numerių ir kitų Cainiao nuorodų, tokių kaip CNUSUP, CNBR ar CNMEX, klausia Cainiao tarp tikėtinų vežėjų. Pašto siuntų numeriai, įvesti be nuorodos, nukreipiami į paštą, išskyrus besibaigiančius TY, MI, XX arba GO, dėl kurių paklausiama ir Cainiao. Kitiems pašto siuntų numeriams įklijuokite global.cainiao.com nuorodą su `mailNoList=`, kuri pasiekia Cainiao nepriklausomai nuo numerio. Jis neatpažįsta nuorodų iš track.cainiao.com ar AliExpress užsakymų.
 
 AliExpress kartais pateikia jums paties pristatančio vežėjo numerį, pavyzdžiui, SDA numerį siuntai į Italiją, kol siuntą vis dar turi Cainiao. Kai kurioms iš šių formų Peek klausia Cainiao šalia to vežėjo. Jei jį žino abu, siunta lieka po AliExpress / Cainiao, o pristatančio vežėjo skenavimai prisijungia prie istorijos, kai tik jis praneša apie siuntą.
 
@@ -95,7 +95,7 @@ Cainiao yra Alibaba logistikos grupė, įkurta 2013 m. ir įsikūrusi Hangdžou,
 
 ### Kiek laiko Cainiao užtrunka pristatyti?
 
-Tai priklauso nuo siuntimo būdo. Cainiao pažadai pardavėjams, o ne jūsų užsakymo data: Premium trunka 5–10 kalendorinių dienų į didelės paklausos šalis, tokias kaip Ispanija, Nyderlandai, Jungtinė Karalystė ir Belgija; Standard 10–18 dienų į pagrindines šalis (greičiausiai 7 po paėmimo į Jungtinę Karalystę, Prancūziją ar Vokietiją); Economy 20–45.
+Tai priklauso nuo siuntimo būdo. Cainiao pažadai pardavėjams, o ne jūsų užsakymo data: Premium trunka 5–10 kalendorinių dienų į didelės paklausos šalis, tokias kaip Ispanija, Nyderlandai, Jungtinė Karalystė ir Belgija; Standard 10–18 dienų į pagrindines šalis (greičiausiu atveju 7 po paėmimo į Jungtinę Karalystę, Prancūziją ar Vokietiją); Economy 20–45.
 
 ### Kiek laiko Cainiao laiko siuntas?
 

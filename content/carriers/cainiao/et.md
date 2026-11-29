@@ -6,7 +6,7 @@ published: 2026-10-11
 updated: 2026-11-17
 ---
 
-Cainiao on Alibaba logistikakontsern: see saadab pakke välismaale selliste platvormide nagu AliExpress müüjatele ning selle jälgimissait [global.cainiao.com](https://global.cainiao.com/) jälgib ainult Cainiao ja AliExpressi pakke. Sisesta number sinna või ülalolevasse kasti. AliExpressis asub number jaotises My Orders: leia tellimus ja klõpsa Tracking.
+Cainiao on Alibaba logistikakontsern: see saadab välismaale selliste platvormide nagu AliExpress müüjate pakke ning selle jälgimissait [global.cainiao.com](https://global.cainiao.com/) jälgib ainult Cainiao ja AliExpressi pakke. Sisesta number sinna või ülalolevasse kasti. AliExpressis asub number jaotises My Orders: leia tellimus ja klõpsa Tracking.
 
 ## Cainiao jälgimisnumber: kuidas see välja näeb
 

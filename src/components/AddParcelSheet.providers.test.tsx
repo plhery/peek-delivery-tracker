@@ -86,7 +86,7 @@ describe('GLS carrier lookup', () => {
     render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput="123456589018" />, { wrapper: servingGuides });
     const button = screen.getByRole('button', { name: /^add parcel$/i });
     const postcode = await screen.findByRole('textbox', { name: /^Delivery postcode/ });
-    expect(carrierLine(/^GLS Germany has this parcel/)).toBeInTheDocument();
+    expect(carrierLine(/^GLS has this parcel/)).toBeInTheDocument();
     expect(button).toBeDisabled();
     await user.type(postcode, '8000');
     expect(button).toBeEnabled();
@@ -103,7 +103,7 @@ describe('GLS carrier lookup', () => {
     await waitFor(() => expect(lookupCarrier).toHaveBeenCalledOnce());
     await pickCarrier(user, carrierLine(/^Detect automatically/), 'UPS');
     finish({ trackingNumber: '123456589018', carrier: 'gls-de' });
-    expect(await screen.findByText('GLS Germany knows this number.')).toBeInTheDocument();
+    expect(await screen.findByText('GLS knows this number.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /^add parcel$/i }));
     expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'ups' }));
   });

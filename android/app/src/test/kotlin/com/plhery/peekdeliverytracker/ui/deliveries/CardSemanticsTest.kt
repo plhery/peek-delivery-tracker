@@ -228,7 +228,7 @@ class CardSemanticsTest {
     fun aProbableCarrierIsNamedAsProbable() {
         val parcel = DemoCards.probable()
         compose.setContent { CardHost { ParcelPassCard(parcel, notice = null, onOpen = {}) } }
-        assertEquals("Probably GLS Germany, Desk lamp 💡, Waiting for the carrier", button().label())
+        assertEquals("Probably GLS, Desk lamp 💡, Waiting for the carrier", button().label())
     }
 
     @Test

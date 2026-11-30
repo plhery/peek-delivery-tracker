@@ -2165,7 +2165,7 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.myhermes.de/service/fragen/empfangen/wo-ist-meine-sendung.html"
   },
   "gls-de": {
-    "displayName": "GLS Germany",
+    "displayName": "GLS",
     "color": "#ffdd00",
     "selectable": true,
     "timezone": "Europe/Berlin",
@@ -2240,6 +2240,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "aliases": [
+      "GLS Germany",
       "General Logistics Systems",
       "GLS Group"
     ],
@@ -56715,7 +56716,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Helsinki",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "a2b-fi"
     },
     "trackingUrlTemplate": "https://a2bfi.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -57065,7 +57066,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Helsinki",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "enset"
     },
     "trackingUrlTemplate": "https://ensetfi.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -78793,7 +78794,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ausdirect"
     },
     "trackingUrlTemplate": "https://ausdirect.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78848,7 +78849,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gox"
     },
     "trackingUrlTemplate": "https://gxgj.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78879,7 +78880,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hst-express"
     },
     "trackingUrlTemplate": "https://hst56.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78911,7 +78912,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "huawei-yinxiang"
     },
     "trackingUrlTemplate": "https://hwyx.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -79006,7 +79007,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "make-fly"
     },
     "trackingUrlTemplate": "https://mkf.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -79145,7 +79146,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "aiya"
     },
     "trackingUrlTemplate": "https://aygj.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -79313,7 +79314,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "knl"
     },
     "trackingUrlTemplate": "https://cje56.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -79492,7 +79493,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yuex"
     },
     "trackingUrlTemplate": "https://yx.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [

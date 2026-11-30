@@ -340,7 +340,7 @@ test('keeps the card\u2019s map clear of a second carrier\u2019s mark', async ({
   await expect(detail).toHaveCount(0);
 
   await page.getByRole('button', { name: /^(?:Next up: )?Ceramic lamp —/ }).click();
-  const marks = detail.getByRole('button', { name: 'Change carrier from GLS Germany. Delivery with Swiss Post' }).locator('.carrier-mark');
+  const marks = detail.getByRole('button', { name: 'Change carrier from GLS. Delivery with Swiss Post' }).locator('.carrier-mark');
   await expect(marks).toHaveCount(2);
   await settled();
   // The first mark stands where it does on any card; the second mark is under the first.

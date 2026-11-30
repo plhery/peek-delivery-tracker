@@ -286,7 +286,7 @@ describe('ChangeCarrierSheet', () => {
       expect(save(sheet)).toBeDisabled();
       // Another carrier's field starts from the last postcode given; the parcel's comes back with its carrier.
       const carrier = within(sheet).getByRole('button', { name: /^Carrier / });
-      await pickCarrier(user, carrier, 'GLS Germany');
+      await pickCarrier(user, carrier, 'GLS');
       expect(postcodeField(sheet)).toHaveValue('8000');
       await pickCarrier(user, carrier, 'GLS Switzerland');
       expect(postcodeField(sheet)).toHaveValue('3000');

@@ -208,7 +208,7 @@ test('shows still frames under reduced motion', async ({ page }) => {
 });
 
 test('shows a parcel handed from one carrier to another with both marks, its map clear of the second', async ({ page, isMobile }) => {
-  // Two shared links to the same journey: handed from GLS Germany to Swiss Post, and with GLS Germany alone.
+  // Two shared links to the same journey: handed from GLS to Swiss Post, and with GLS alone.
   await page.addInitScript(() => {
     const at = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
     const stops = [['Amsterdam', 'NL', 52.37, 4.9], ['Köln', 'DE', 50.94, 6.96], ['Basel', 'CH', 47.56, 7.59], ['Bern', 'CH', 46.95, 7.45]] as const;
@@ -279,7 +279,7 @@ test('shows a parcel handed from one carrier to another with both marks, its map
   // Each carrier's website stands under its own number, below the card.
   await expect(card.getByRole('link')).toHaveCount(0);
   const section = page.locator('.peekp-number');
-  for (const carrier of ['Swiss Post', 'GLS Germany']) {
+  for (const carrier of ['Swiss Post', 'GLS']) {
     const website = section.getByRole('link', { name: new RegExp(`^Open the ${carrier}.* website$`) });
     await expect(website).toHaveCount(1);
     await expect(website.locator('xpath=preceding-sibling::*[1]').getByRole('button')).toHaveAccessibleName(`Copy tracking number — ${carrier}`);

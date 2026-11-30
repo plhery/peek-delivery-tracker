@@ -124,14 +124,14 @@ test('adds a parcel from tracking text', async ({ page }) => {
   await expect(burst).toHaveCount(0);
 });
 
-test('accepts a Swiss postcode for GLS Germany and leaves unknown carriers to detection', async ({ page }) => {
+test('accepts a Swiss postcode for GLS and leaves unknown carriers to detection', async ({ page }) => {
   await page.getByRole('button', { name: 'Add a parcel' }).click();
   const sheet = page.getByRole('dialog', { name: 'Add a parcel' });
   await sheet.getByLabel(/^Name/).fill('Cross-border GLS parcel');
   await sheet.getByLabel('Tracking number or link').fill('123456789018');
   await expect(sheet.getByRole('button', { name: /^Detect automatically/ })).toBeVisible();
   await sheet.getByLabel('Tracking number or link').fill('https://gls-group.eu/DE/de/paketverfolgung?match=123456789018');
-  await expect(sheet.getByText('GLS Germany', { exact: true })).toBeVisible();
+  await expect(sheet.getByText('GLS', { exact: true })).toBeVisible();
   const add = sheet.getByRole('button', { name: 'Add parcel' });
   // The required field starts from the postcode the demo's DPD parcel was given.
   const postcode = sheet.getByLabel(/^Delivery postcode/);
@@ -144,7 +144,7 @@ test('accepts a Swiss postcode for GLS Germany and leaves unknown carriers to de
   await expect(sheet).toBeHidden();
   await page.getByRole('button', { name: /^(?:Next up: )?Cross-border GLS parcel —/ }).click();
   const detail = page.getByRole('dialog', { name: 'Cross-border GLS parcel' });
-  await detail.getByRole('button', { name: 'Change carrier from GLS Germany' }).click();
+  await detail.getByRole('button', { name: 'Change carrier from GLS' }).click();
   const edit = page.getByRole('dialog', { name: 'Change carrier', exact: true });
   await expect(edit.getByLabel(/^Delivery postcode/)).toHaveValue('8000');
   await edit.getByLabel(/^Delivery postcode/).fill('1201');

@@ -131,7 +131,7 @@ class TalkBackScreensTest {
                 "Paste a number, a link or a whole email.",
                 "Paste a number, link or message, Tracking number or link [button]",
                 "Paste and track [button]",
-                "Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS Germany and thousands more carriers",
+                "Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS and thousands more carriers",
             ),
         )
     }
@@ -153,7 +153,7 @@ class TalkBackScreensTest {
                 "Chronopost, Birthday gift 🎁, At customs, Peek AI: by Sat 31 Oct [button]",
                 "FedEx, Belgian chocolate 🍫, Out for delivery, Peek AI: by 16:00 [button]",
                 "DPD Switzerland, expected tomorrow, Trail weekend kit 🏕️, Received by carrier [button]",
-                "GLS Germany, expected Sat 31 Oct, Moon lamp 🌙, In transit [button]",
+                "GLS, expected Sat 31 Oct, Moon lamp 🌙, In transit [button]",
                 "An Post, An Post says Sun 1 Nov, 35mm film rolls 🎞️, Label created [button]",
                 "Deliveries [tab, selected]",
                 "Passport [tab]",

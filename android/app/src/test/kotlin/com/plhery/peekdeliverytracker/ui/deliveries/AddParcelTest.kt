@@ -1050,7 +1050,7 @@ class AddParcelTest {
         compose.onAllNodesWithTag(carrierPickerRowTag(CarrierId.GlsDe)).onFirst().performClick()
         settle()
         assertFalse(exists(ADD_PICKER))
-        assertEquals("GLS Germany, ${text("add.line.chosen")}, ${text("add.line.change")}", description(ADD_CARRIER))
+        assertEquals("GLS, ${text("add.line.chosen")}, ${text("add.line.change")}", description(ADD_CARRIER))
     }
 
     @Test

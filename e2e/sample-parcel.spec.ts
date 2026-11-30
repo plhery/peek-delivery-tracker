@@ -22,7 +22,7 @@ test('shows one parcel as a pasted number would, says it is a sample, and keeps 
   await expect(note(page)).toBeVisible();
   await expect(status(page)).toHaveText('In transit');
   await expect(page.locator('.peekp-card__name')).toHaveText('Moon lamp 🌙');
-  await expect(page.getByLabel('GLS Germany', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('GLS', { exact: true })).toBeVisible();
   await expect(page.getByText('DEMOGLS20260001', { exact: true }).first()).toBeVisible();
   await expect(page).toHaveTitle(/^Moon lamp 🌙 · In transit/);
   // A sample is not a parcel of this device: it is neither forgotten nor kept.

@@ -2426,6 +2426,29 @@ value class CarrierId(val rawValue: String) {
         val SmurfsExpress = CarrierId("smurfs-express")
         val Unieuro = CarrierId("unieuro")
         val BruneiPost = CarrierId("brunei-post")
+        val BoxSupplyChain = CarrierId("box-supply-chain")
+        val Changjun = CarrierId("changjun")
+        val Chuangzhan = CarrierId("chuangzhan")
+        val Chuanshanjia = CarrierId("chuanshanjia")
+        val EFunLogistics = CarrierId("e-fun-logistics")
+        val EcgExpress = CarrierId("ecg-express")
+        val Ecgo = CarrierId("ecgo")
+        val EmaLogistics = CarrierId("ema-logistics")
+        val Fanglian = CarrierId("fanglian")
+        val Gorto = CarrierId("gorto")
+        val Hanbang = CarrierId("hanbang")
+        val HongxingExpress = CarrierId("hongxing-express")
+        val Hosto = CarrierId("hosto")
+        val Jiahao = CarrierId("jiahao")
+        val Lanjing = CarrierId("lanjing")
+        val Lezhong = CarrierId("lezhong")
+        val OctopusLogistics = CarrierId("octopus-logistics")
+        val Ppex = CarrierId("ppex")
+        val Saiyascm = CarrierId("saiyascm")
+        val Wanmeng = CarrierId("wanmeng")
+        val Xxz365 = CarrierId("xxz365")
+        val Yuanzk = CarrierId("yuanzk")
+        val Yunant = CarrierId("yunant")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -4788,6 +4811,29 @@ value class CarrierId(val rawValue: String) {
             SmurfsExpress,
             Unieuro,
             BruneiPost,
+            BoxSupplyChain,
+            Changjun,
+            Chuangzhan,
+            Chuanshanjia,
+            EFunLogistics,
+            EcgExpress,
+            Ecgo,
+            EmaLogistics,
+            Fanglian,
+            Gorto,
+            Hanbang,
+            HongxingExpress,
+            Hosto,
+            Jiahao,
+            Lanjing,
+            Lezhong,
+            OctopusLogistics,
+            Ppex,
+            Saiyascm,
+            Wanmeng,
+            Xxz365,
+            Yuanzk,
+            Yunant,
         )
     }
 }

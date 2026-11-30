@@ -2429,6 +2429,29 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let smurfsExpress = CarrierID(rawValue: "smurfs-express")
     static let unieuro = CarrierID(rawValue: "unieuro")
     static let bruneiPost = CarrierID(rawValue: "brunei-post")
+    static let boxSupplyChain = CarrierID(rawValue: "box-supply-chain")
+    static let changjun = CarrierID(rawValue: "changjun")
+    static let chuangzhan = CarrierID(rawValue: "chuangzhan")
+    static let chuanshanjia = CarrierID(rawValue: "chuanshanjia")
+    static let eFunLogistics = CarrierID(rawValue: "e-fun-logistics")
+    static let ecgExpress = CarrierID(rawValue: "ecg-express")
+    static let ecgo = CarrierID(rawValue: "ecgo")
+    static let emaLogistics = CarrierID(rawValue: "ema-logistics")
+    static let fanglian = CarrierID(rawValue: "fanglian")
+    static let gorto = CarrierID(rawValue: "gorto")
+    static let hanbang = CarrierID(rawValue: "hanbang")
+    static let hongxingExpress = CarrierID(rawValue: "hongxing-express")
+    static let hosto = CarrierID(rawValue: "hosto")
+    static let jiahao = CarrierID(rawValue: "jiahao")
+    static let lanjing = CarrierID(rawValue: "lanjing")
+    static let lezhong = CarrierID(rawValue: "lezhong")
+    static let octopusLogistics = CarrierID(rawValue: "octopus-logistics")
+    static let ppex = CarrierID(rawValue: "ppex")
+    static let saiyascm = CarrierID(rawValue: "saiyascm")
+    static let wanmeng = CarrierID(rawValue: "wanmeng")
+    static let xxz365 = CarrierID(rawValue: "xxz365")
+    static let yuanzk = CarrierID(rawValue: "yuanzk")
+    static let yunant = CarrierID(rawValue: "yunant")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -4791,6 +4814,29 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .smurfsExpress,
         .unieuro,
         .bruneiPost,
+        .boxSupplyChain,
+        .changjun,
+        .chuangzhan,
+        .chuanshanjia,
+        .eFunLogistics,
+        .ecgExpress,
+        .ecgo,
+        .emaLogistics,
+        .fanglian,
+        .gorto,
+        .hanbang,
+        .hongxingExpress,
+        .hosto,
+        .jiahao,
+        .lanjing,
+        .lezhong,
+        .octopusLogistics,
+        .ppex,
+        .saiyascm,
+        .wanmeng,
+        .xxz365,
+        .yuanzk,
+        .yunant,
     ]
 
     init(from decoder: Decoder) throws {

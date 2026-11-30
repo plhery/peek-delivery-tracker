@@ -15628,7 +15628,7 @@
       "timezone": "America/New_York",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "ward-trucking"
       },
       "trackingUrlTemplate": "https://wardtlctools.com/wardtrucking/traceshipment/create?pro={trackingNumber}",
       "linkRules": [
@@ -32112,10 +32112,10 @@
       ],
       "color": "#004da9",
       "selectable": true,
-      "timezone": "America/Los_Angeles",
+      "timezone": "America/Chicago",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "hercules-freight"
       },
       "linkRules": [
         {
@@ -78015,6 +78015,673 @@
         }
       ],
       "trackingSearchUrl": "https://www.posbru.com.bn/"
+    },
+    "box-supply-chain": {
+      "displayName": "BOX Supply Chain",
+      "aliases": [
+        "BOX",
+        "博克斯供应链",
+        "深圳市博克斯供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e97c05",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://www.boxexpress.com.cn/tracking?q={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.boxexpress.com.cn",
+            "boxexpress.com.cn"
+          ],
+          "pathPattern": "^/(?:zh-CN/)?tracking/?$",
+          "params": [
+            "q"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.boxexpress.com.cn/tracking",
+      "helpUrl": "https://www.boxexpress.com.cn/contact"
+    },
+    "changjun": {
+      "displayName": "Changjun International",
+      "aliases": [
+        "YWCJ",
+        "畅骏国际",
+        "义乌畅骏国际物流有限公司",
+        "义乌畅骏国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#015aaa",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://ywcj.rtb56.com/track_query.aspx?track_number={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ywcj.rtb56.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ywcj.rtb56.com/track_query.aspx",
+      "helpUrl": "https://www.ywcjgj.com/contact/"
+    },
+    "chuangzhan": {
+      "displayName": "Chuangzhan International",
+      "aliases": [
+        "CZGJ",
+        "创展国际",
+        "广州创展国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#f1ce65",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://czgj.t6soft.com/track?waybillnumber={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "czgj.t6soft.com"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "waybillnumber"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://czgj.t6soft.com/track"
+    },
+    "chuanshanjia": {
+      "displayName": "Chuanshanjia Logistics",
+      "aliases": [
+        "SZCSJWL",
+        "川山甲物流",
+        "深圳市川山甲物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#116699",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://api.szcsjwl.cn/index/tracknumber/track?nos={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "api.szcsjwl.cn"
+          ],
+          "pathPattern": "^/index/tracknumber/track/?$",
+          "params": [
+            "nos"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://api.szcsjwl.cn/index/tracknumber/track"
+    },
+    "e-fun-logistics": {
+      "displayName": "E-FUN Logistics",
+      "aliases": [
+        "亿方物流",
+        "深圳市亿方国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0e88bb",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://shyf.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "shyf.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://shyf.kingtrans.cn/WebTrack"
+    },
+    "ecg-express": {
+      "displayName": "ECG Express",
+      "aliases": [
+        "ECG",
+        "易通全球",
+        "深圳市易通全球国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#78b6e5",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://ecg.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ecg.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ecg.kingtrans.cn/WebTrack"
+    },
+    "ecgo": {
+      "displayName": "ECGO Logistics",
+      "aliases": [
+        "ECGO",
+        "ECGO Logistics Co., Ltd."
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#3b52a2",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://ecgo.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ecgo.kingtrans.net"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ecgo.kingtrans.net/WebTrack"
+    },
+    "ema-logistics": {
+      "displayName": "EMA Logistics",
+      "aliases": [
+        "EMA",
+        "易玛出海",
+        "易玛物流",
+        "广州易玛国际供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0181d7",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://ema56.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ema56.kingtrans.net"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.ema56.com/",
+      "helpUrl": "https://www.ema56.com/?contact/"
+    },
+    "fanglian": {
+      "displayName": "Fanglian International Logistics",
+      "aliases": [
+        "FLGJ",
+        "方联国际物流"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ffb600",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://flqq.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "flqq.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://flqq.kingtrans.cn/WebTrack"
+    },
+    "gorto": {
+      "displayName": "GORTO Logistics",
+      "aliases": [
+        "GORTO",
+        "国润通物流",
+        "深圳市国润通物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0072ad",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://grtexp.nextsls.com/tracking/app#/tracking",
+      "helpUrl": "https://www.china-grt.com/contact.html"
+    },
+    "hanbang": {
+      "displayName": "Hanbang Supply Chain",
+      "aliases": [
+        "HBGYL",
+        "瀚邦供应链",
+        "深圳瀚邦供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#009688",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://www.hbgyl.site/index/tracknumber/track?nos={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.hbgyl.site"
+          ],
+          "pathPattern": "^/index/tracknumber/track/?$",
+          "params": [
+            "nos"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.hbgyl.site/index/tracknumber/track"
+    },
+    "hongxing-express": {
+      "displayName": "Hongxing Yuntong",
+      "aliases": [
+        "HONGXING",
+        "鸿兴运通",
+        "深圳市鸿兴运通国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ff6600",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://hxyt.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "hxyt.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hxyt.kingtrans.cn/WebTrack"
+    },
+    "hosto": {
+      "displayName": "HOSTO Logistics",
+      "aliases": [
+        "HOSTO",
+        "豪速通",
+        "深圳市豪速通物流科技有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ff5522",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hasuto.nextsls.com/tracking/app#/tracking"
+    },
+    "jiahao": {
+      "displayName": "Jiahao International",
+      "aliases": [
+        "JIAHAO",
+        "嘉昊国际",
+        "广州市嘉昊国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#127884",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://jiahao.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "jiahao.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://jiahao.kingtrans.cn/WebTrack"
+    },
+    "lanjing": {
+      "displayName": "LANJING Logistics",
+      "aliases": [
+        "LANJING",
+        "Blue Whale Cross-Border Logistics",
+        "蓝鲸跨境物流",
+        "深圳市蓝鲸跨境物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0292c0",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://lanjex.nextsls.com/tracking/app#/tracking"
+    },
+    "lezhong": {
+      "displayName": "Lezhong Logistics",
+      "aliases": [
+        "LZFBA",
+        "乐众物流",
+        "浙江乐众物流科技有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0735aa",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://www.lzfba.cn/track.html?c={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.lzfba.cn"
+          ],
+          "pathPattern": "^/track\\.html$",
+          "params": [
+            "c"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.lzfba.cn/track.html",
+      "helpUrl": "https://www.lzfba.cn/aboutus/contact"
+    },
+    "octopus-logistics": {
+      "displayName": "Octopus Cross-Border Logistics",
+      "aliases": [
+        "Octopus",
+        "八爪鱼跨境电商物流",
+        "八爪鱼国际物流",
+        "八爪鱼跨境电商物流（深圳）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0b69d4",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://bzy.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bzy.kingtrans.net"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bzy.kingtrans.net/WebTrack"
+    },
+    "ppex": {
+      "displayName": "PPEX",
+      "aliases": [
+        "品牌运通",
+        "深圳市品牌运通国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#f39801",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://szppyt.nextsls.com/tracking/app#/tracking",
+      "helpUrl": "https://www.pyt56.com/contact.html"
+    },
+    "saiyascm": {
+      "displayName": "Saiya Supply Chain",
+      "aliases": [
+        "Saiyascm",
+        "塞亚供应链",
+        "上海塞亚供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#409eff",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://saiyax.nextsls.com/tracking/app#/tracking",
+      "helpUrl": "https://www.syascm.com/p-contact.html"
+    },
+    "wanmeng": {
+      "displayName": "Wanmeng Supply Chain",
+      "aliases": [
+        "WM Supply Chain",
+        "万盟供应链",
+        "深圳市万盟供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0071bd",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=6682886a73f0425df76f636d",
+      "helpUrl": "https://www.wmengscm.com/contact"
+    },
+    "xxz365": {
+      "displayName": "XXZ365",
+      "aliases": [
+        "先行者国际物流"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#283593",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://szpene.nextsls.com/tracking/app#/tracking"
+    },
+    "yuanzk": {
+      "displayName": "Yuanzk",
+      "aliases": [
+        "YZK",
+        "源之康",
+        "深圳市源之康有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#213780",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://www.yzk56.com/index/tracknumber/track?nos={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.yzk56.com"
+          ],
+          "pathPattern": "^/index/tracknumber/track/?$",
+          "params": [
+            "nos"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.yzk56.com/index/tracknumber/track"
+    },
+    "yunant": {
+      "displayName": "Yunant Logistics",
+      "aliases": [
+        "YUNANT",
+        "云蚁物流"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#002fa7",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://www.yunant56.com/track?nos={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.yunant56.com",
+            "yunant56.com"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "nos",
+            "no"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.yunant56.com/track"
     }
   },
   "servers": [
@@ -84658,7 +85325,30 @@
           "stonewzealand",
           "smurfs-express",
           "unieuro",
-          "brunei-post"
+          "brunei-post",
+          "box-supply-chain",
+          "changjun",
+          "chuangzhan",
+          "chuanshanjia",
+          "e-fun-logistics",
+          "ecg-express",
+          "ecgo",
+          "ema-logistics",
+          "fanglian",
+          "gorto",
+          "hanbang",
+          "hongxing-express",
+          "hosto",
+          "jiahao",
+          "lanjing",
+          "lezhong",
+          "octopus-logistics",
+          "ppex",
+          "saiyascm",
+          "wanmeng",
+          "xxz365",
+          "yuanzk",
+          "yunant"
         ]
       },
       "Stage": {

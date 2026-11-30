@@ -22,7 +22,7 @@ Amazon Logistics е собствената мрежа на Amazon за дост�
 | `TBC000000000000` | `TBC` и 12 цифри. |
 | `TBM000000000000` | `TBM` и 12 цифри. |
 | `TBAU000000000` | `TBAU` и 9 цифри: номер от Amazon в Австралия. |
-| `UK0000000000` | Европейски код на държава и 10 цифри (`UK`, `GB`, `IE`, `FR`, `DE` и други). |
+| `UK0000000000` | Европейски код на държава и 10 цифри (`UK`, `IE`, `FR`, `DE` и други). |
 
 Два подвеждащи примера. Номер на поръчка като `000-0000000-0000000` не е номер за проследяване. И две други букви, последвани от 10 цифри, като `US0000000000`, не са формат на Amazon Logistics. Изобщо нямате номер? Вижте [как да намерите номера си за проследяване](guide:find-tracking-number).
 
@@ -56,7 +56,7 @@ Amazon Logistics е собствената мрежа на Amazon за дост�
 
 [Peek](/) не може да проследи или запази пратка на Amazon Logistics: Amazon показва статуса, историята и снимката ѝ само във вашия акаунт. Поставете един от тези номера или връзка track.amazon и Peek първо проверява публичния тракер Amazon Shipping на Amazon. Ако Amazon отговори, това е пратка на [Amazon Shipping](carrier:amazon-shipping) или покупка извън Amazon, която Amazon превозва за продавача, и Peek я следи: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ако Amazon вече не дава историята ѝ, тя може да остане като референция.
 
-Иначе Peek казва „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ и предлага „Open my Amazon orders“, който отваря историята на поръчките в сайта, към който сочи номерът: amazon.co.uk за `UK` и `GB`, amazon.ie за `IE`, amazon.com за `TBA`, amazon.com.au за `TBAU`. Ако проверката не може да се изпълни, докоснете „Check again“. Номер на поръчка получава „That looks like an Amazon order number“.
+Иначе Peek казва „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ и предлага „Open my Amazon orders“, който отваря историята на поръчките в сайта, към който сочи номерът: amazon.co.uk за `UK`, amazon.ie за `IE`, amazon.com за `TBA`, amazon.com.au за `TBAU`. Ако проверката не може да се изпълни, докоснете „Check again“. Номер на поръчка получава „That looks like an Amazon order number“.
 
 ## Въпроси за Amazon Logistics
 

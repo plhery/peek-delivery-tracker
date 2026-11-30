@@ -1,6 +1,6 @@
 ---
 title: Amazon Logistics -seuranta: mistä katsoa ja mitä tehdä
-description: Seuraa Amazon Logistics -tilaustasi Your Orders -sivulla: TBA- ja UK/DE/FR-numerot, Amazon Map Tracking, Amazon Lockerit (3 päivää), A-to-z ja tuki.
+description: Seuraa Amazon Logistics -tilaustasi Your Orders -sivulla: TBA- ja UK/DE/FR-numerot, Amazon Map Tracking, Amazon Lockerit (3 päivää) ja Counterit, A-to-z ja tuki.
 slug: amazon-logistics-paketin-seuranta
 published: 2026-10-11
 updated: 2026-11-27
@@ -22,7 +22,7 @@ Nämä ovat muodot, jotka Peek tunnistaa Amazon Logisticsiksi:
 | `TBC000000000000` | `TBC` ja 12 numeroa. |
 | `TBM000000000000` | `TBM` ja 12 numeroa. |
 | `TBAU000000000` | `TBAU` ja 9 numeroa: numero Amazonilta Australiassa. |
-| `UK0000000000` | Eurooppalainen maatunnus ja 10 numeroa (`UK`, `GB`, `IE`, `FR`, `DE` ja muita). |
+| `UK0000000000` | Eurooppalainen maatunnus ja 10 numeroa (`UK`, `IE`, `FR`, `DE` ja muita). |
 
 Kaksi samankaltaista muotoa. Tilausnumero, kuten `000-0000000-0000000`, ei ole seurantakoodi. Eivätkä kaksi muuta kirjainta ja 10 numeroa, kuten `US0000000000`, ole Amazon Logistics -muotoa. Eikö numeroa löydy lainkaan? Katso [miten löydät seurantakoodisi](guide:find-tracking-number).
 
@@ -56,7 +56,7 @@ Amazonin asiakaspalvelu käsittelee tilauksiasi koskevat kysymykset. Sivustolla 
 
 [Peek](/) ei voi seurata tai tallentaa Amazon Logistics -pakettia: Amazon näyttää sen tilan, historian ja kuvan vain tililläsi. Liitä jokin näistä numeroista tai track.amazon-linkki, niin Peek tarkistaa ensin Amazonin julkisen Amazon Shipping -seurannan. Jos Amazon vastaa, kyseessä on [Amazon Shipping](carrier:amazon-shipping) -paketti tai Amazonin ulkopuolella tehty ostos, jonka Amazon kuljettaa myyjän puolesta, ja Peek seuraa sitä: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Jos Amazon ei enää anna sen historiaa, se voi jäädä viitteeksi.
 
-Muuten Peek sanoo "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." ja tarjoaa painikkeen "Open my Amazon orders", joka avaa tilaushistorian numeron osoittamalla sivustolla: amazon.co.uk koodeille `UK` ja `GB`, amazon.ie koodille `IE`, amazon.com koodille `TBA`, amazon.com.au koodille `TBAU`. Jos tarkistusta ei voi ajaa, napauta "Check again". Tilausnumero saa vastauksen "That looks like an Amazon order number".
+Muuten Peek sanoo "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." ja tarjoaa painikkeen "Open my Amazon orders", joka avaa tilaushistorian numeron osoittamalla sivustolla: amazon.co.uk koodille `UK`, amazon.ie koodille `IE`, amazon.com koodille `TBA`, amazon.com.au koodille `TBAU`. Jos tarkistusta ei voi ajaa, napauta "Check again". Tilausnumero saa vastauksen "That looks like an Amazon order number".
 
 ## Kysymyksiä Amazon Logisticsista
 

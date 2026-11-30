@@ -22,7 +22,7 @@ Ezeket a formátumokat ismeri fel a Peek Amazon Logisticsként:
 | `TBC000000000000` | `TBC` és 12 számjegy. |
 | `TBM000000000000` | `TBM` és 12 számjegy. |
 | `TBAU000000000` | `TBAU` és 9 számjegy: az Amazon száma Ausztráliában. |
-| `UK0000000000` | Európai országkód és 10 számjegy (`UK`, `GB`, `IE`, `FR`, `DE` és mások). |
+| `UK0000000000` | Európai országkód és 10 számjegy (`UK`, `IE`, `FR`, `DE` és mások). |
 
 Két hasonló forma. Egy olyan rendelésszám, mint `000-0000000-0000000`, nem nyomkövetési szám. És két más betű, amelyet 10 számjegy követ — például `US0000000000` — sem Amazon Logistics-formátum. Egyáltalán nincs számod? Nézd meg, [hogyan találhatod meg a nyomkövetési számodat](guide:find-tracking-number).
 
@@ -56,7 +56,7 @@ A rendeléseiddel kapcsolatos kérdéseket az Amazon ügyfélszolgálata kezeli.
 
 A [Peek](/) nem tud Amazon Logistics csomagot követni vagy elmenteni: az Amazon csak a fiókodban mutatja annak állapotát, előzményeit és fotóját. Illeszd be ezen számok egyikét vagy egy track.amazon linket, és a Peek először az Amazon nyilvános Amazon Shipping követőjét ellenőrzi. Ha az Amazon válaszol, az egy [Amazon Shipping](carrier:amazon-shipping) csomag, vagy egy Amazonon kívüli eladás, amelyet az Amazon szállít az eladó helyett, és a Peek követi: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Ha az Amazon már nem adja ki az előzményeit, hivatkozásként megmaradhat.
 
-Ellenkező esetben a Peek azt írja: „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.”, és felkínálja az „Open my Amazon orders” gombot, amely megnyitja a rendelési előzményeket a szám által jelzett oldalon: amazon.co.uk a `UK` és `GB`, amazon.ie az `IE`, amazon.com a `TBA`, amazon.com.au a `TBAU` számokhoz. Ha az ellenőrzés nem fut le, koppints a „Check again” gombra. Rendelésszámra a „That looks like an Amazon order number” üzenet jelenik meg.
+Ellenkező esetben a Peek azt írja: „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.”, és felkínálja az „Open my Amazon orders” gombot, amely megnyitja a rendelési előzményeket a szám által jelzett oldalon: amazon.co.uk a `UK`, amazon.ie az `IE`, amazon.com a `TBA`, amazon.com.au a `TBAU` számokhoz. Ha az ellenőrzés nem fut le, koppints a „Check again” gombra. Rendelésszámra a „That looks like an Amazon order number” üzenet jelenik meg.
 
 ## Kérdések az Amazon Logisticsról
 

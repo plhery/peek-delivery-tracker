@@ -1,0 +1,11 @@
+#!/bin/sh
+# Before a push to main: the pushed commit's migrations each have a number of their own (scripts/test-migrations.sh),
+# which CI would otherwise find only after the push, with every deploy stopped behind it.
+zero=0000000000000000000000000000000000000000
+root=$(git rev-parse --show-toplevel) || exit 1
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = refs/heads/main ] && [ "$local_sha" != "$zero" ]; then
+    bash "$root/scripts/test-migrations.sh" --numbers "$local_sha" || exit 1
+  fi
+done
+exit 0

@@ -26,7 +26,8 @@ first error. CI applies the full history to a clean Postgres 16 and runs the RLS
 assertions. To do the same locally, point `TEST_DATABASE_URL` at a disposable database and
 run `scripts/test-migrations.sh`. It first refuses two migrations with the same number
 (the timestamp before the first `_`), even without a database: give the newer one a later
-number before it is applied.
+number before it is applied. With `git config core.hooksPath .githooks`, set once per clone, a
+push to `main` runs that check on the pushed commit first (`.githooks/pre-push`).
 
 **Upgrades.** Migrations are append-only and written to be compatible with the running
 version. Apply new ones **before** deploying the server that needs them. Deploy the

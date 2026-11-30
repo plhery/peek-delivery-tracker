@@ -4,6 +4,23 @@ set -euo pipefail
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 database_url=${TEST_DATABASE_URL:-}
 
+# `--numbers [commit]` runs only the first check, on that commit's migrations (the pre-push hook's, .githooks).
+numbers_only=0
+numbers_of=
+if [[ "${1:-}" == --numbers ]]; then
+  numbers_only=1
+  numbers_of=${2:-}
+fi
+
+# The migrations' file names: the working tree's, or the commit's.
+migration_names() {
+  if [[ -n "$numbers_of" ]]; then
+    git -C "$repo_root" ls-tree --name-only "$numbers_of" supabase/migrations/ | sed 's#.*/##' | grep '\.sql$' || true
+  else
+    find "$repo_root/supabase/migrations" -maxdepth 1 -type f -name '*.sql' -exec basename {} \;
+  fi
+}
+
 # Each migration has a number of its own: two sessions picking the same one leave the order between them to the
 # rest of the name. These pairs were applied before the check, under their names.
 applied_pairs=" 20260911120000 20260912090000 20261106110000 20261110170000 "
@@ -11,13 +28,15 @@ shared=0
 while read -r count number; do
   if (( count > 2 )) || [[ "$applied_pairs" != *" $number "* ]]; then
     echo "Migrations share the number $number; give the newer one a later number:" >&2
-    find "$repo_root/supabase/migrations" -maxdepth 1 -type f -name "${number}_*.sql" -exec basename {} \; | sort >&2
+    migration_names | grep "^${number}_" | sort >&2
     shared=1
   fi
-done < <(find "$repo_root/supabase/migrations" -maxdepth 1 -type f -name '*.sql' -exec basename {} \; \
-  | cut -d_ -f1 | sort | uniq -c | awk '$1 > 1')
+done < <(migration_names | cut -d_ -f1 | sort | uniq -c | awk '$1 > 1')
 if (( shared )); then
   exit 1
+fi
+if (( numbers_only )); then
+  exit 0
 fi
 
 # The dry run and the apply wrap each migration in a transaction of their own (docs/DEPLOYMENT.md), as this script

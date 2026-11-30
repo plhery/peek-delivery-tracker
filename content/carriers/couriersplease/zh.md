@@ -54,7 +54,7 @@ CouriersPlease 说明，`In transit to regional delivery centre` 并不一定表
 
 **自提点。** CouriersPlease 与 HUBBED 合作，在全澳拥有超过 3,000 个自提点，可通过[自提点查询页](https://www.couriersplease.com.au/resources/find-a-collection-point)查找。转交确认最长可能需要 24 小时，请等到显示 `Ready for collection` 再前往。领取需出示取件 PIN、有效带照片身份证件和住址证明。包裹一般保留 7 天。运输条款从发出 PIN 起算这 7 天，之后还会在最近网点多保留 5 天，再退回寄件人。若未收到 PIN，可在 [HUBBED](https://hubbed.com/getpin/) 申请补发。
 
-**重新派送。** 使用托运单号或通知卡号在[重新派送页面](https://www.couriersplease.com.au/book/redelivery)预约。链接自派送尝试起 6 个工作日内有效，重新派送通常在 1 至 2 个工作日内完成。每件包裹可免费预约一次重新派送；若再次失败，网点一般最多保留 6 个工作日后可能退回。帮助中心指出，已转送自提点的包裹不能改回上门重新派送，必须前往自提；不过 CouriersPlease 收件指南仍写着 6 天内可约重派，预约前请先询问客服。
+**重新派送。** 使用托运单号或通知卡号在[重新派送页面](https://www.couriersplease.com.au/book/redelivery)预约。链接自派送尝试起 6 个工作日内有效，重新派送通常在 1 至 2 个工作日内完成。每件包裹只能预约一次重新派送；若再次失败，网点一般最多保留 6 个工作日后可能退回。帮助中心指出，已转送自提点的包裹不能改回上门重新派送，必须前往自提；不过 CouriersPlease 收件指南仍写着 6 天内可约重派，预约前请先询问客服。
 
 **Delivery Choices（派送选项）。** 如果寄件人提供了你的邮箱和手机号，CouriersPlease 通知中的链接可让你要求签收、就近自提、放邻居处、更改地址或延后几天派送。除该链接外，只有寄件人可以改寄新地址。
 
@@ -84,7 +84,7 @@ Peek 直接读取 CouriersPlease 官网查询数据，按 CouriersPlease 原文�
 
 当你打开 Peek 中的包裹页面，或在派送当天开启通知时，Peek 最高每 10 分钟查询一次；在 CouriersPlease 扫描出 `Onboard for delivery` 的当天，自 CouriersPlease 最新扫描所在州当地时间早上 6 点起，只要 CouriersPlease 官网查询页正常响应，Peek 每 2 分钟查询一次。其他时间每小时查询一次。停留在“已生成面单”或“已揽收”满 12 小时，或两天没有任何新动态后，无论如何均每小时查询一次；停留在“已生成面单”满七天后每 6 小时查询一次。当 CouriersPlease 官网查询页无响应而 Peek 仅通过第三方物流查询服务追踪时，每小时查询一次，满一天无新扫描后每 3 小时一次，派送当天最高每 15 分钟查询一次。
 
-当最新扫描已过去四天且包裹仍处于“已生成面单”、“已揽收”或“运输中”时，Peek 会标出最新扫描日期，例如“自10月12日周一起没有物流更新”。包裹页面会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。Peek 会持续向 CouriersPlease 查询。”，并提供指向 CouriersPlease 帮助中心的“向 CouriersPlease 寻求帮助”链接。超过三周没有新扫描时，页面会提示“已超过三周没有新动态。如果还没收到，请联系卖家。Peek 会持续向 CouriersPlease 查询。”
+当最新扫描已过去四天且包裹仍处于“已生成面单”、“已揽收”或“运输中”时，Peek 会标出最新扫描日期，例如“自10月12日周一起没有物流更新”。包裹页面会提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”，并提供指向 CouriersPlease 帮助中心的“向 CouriersPlease 寻求帮助”链接。超过三周没有新扫描时，页面会提示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 
 Peek 支持按“每次扫描”、“重要环节”或“仅派送当天”发送通知。如需重新派送、补发 PIN 或理赔，请联系 CouriersPlease 或商家。
 

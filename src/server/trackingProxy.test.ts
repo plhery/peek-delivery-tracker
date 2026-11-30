@@ -25,6 +25,21 @@ describe('tracking proxy scope', () => {
     } finally { direct.mockRestore(); via.mockRestore(); }
   });
 
+  it('carries plain HTTP only to a routed tracker that answers on nothing else', async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValue(new Response(''));
+    await trackingProxyFetcher({ TRACKING_PROXY_ROUTES: '{"rapidposte.poste.tn":"http://proxy.example","tracking.example":"http://proxy.example"}' },
+      fetcher)!('http://rapidposte.poste.tn/fr/Item_Events.asp');
+    const { dispatcher } = fetcher.mock.calls[0]![1] as RequestInit & { dispatcher: Dispatcher };
+    const via = vi.spyOn(ProxyAgent.prototype, 'dispatch').mockReturnValue(true);
+    try {
+      const dispatch = (origin: string) => dispatcher.dispatch({ origin, path: '/', method: 'GET' }, {});
+      dispatch('http://rapidposte.poste.tn');
+      expect(via).toHaveBeenCalledTimes(1);
+      expect(() => dispatch('http://tracking.example')).toThrow('require HTTPS');
+      expect(() => dispatch('ws://rapidposte.poste.tn')).toThrow('require HTTPS');
+    } finally { via.mockRestore(); }
+  });
+
   it('follows a redirect from direct to proxied egress without forwarding authorization', async () => {
     const direct = new MockAgent();
     const proxied = new MockAgent();

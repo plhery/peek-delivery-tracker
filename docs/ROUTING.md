@@ -81,7 +81,8 @@ The server can route each tracking hostname through its country's egress using
 provider that refuses the server's own address whatever it is sent (ParcelsApp's bare
 `NO_DATA`) goes through one of these egresses too.
 `TRACKING_US_PROXY_URL` with `TRACKING_US_PROXY_HOSTS` remains supported; the two settings must
-name separate hosts. Configured destinations require HTTPS. Credentials stay in runtime
+name separate hosts. Configured destinations require HTTPS, except La Poste Tunisienne's tracker,
+whose certificate chain is incomplete and which its adapter reads over plain HTTP. Credentials stay in runtime
 settings; requests to other carriers and the browser service stay direct. A proxy that
 answers the tunnel with a gateway error (502, 503, 504) has sent nothing to the host: the
 request goes through it once more. A lookup the proxy refused fails as a transport error whose

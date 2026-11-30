@@ -3,6 +3,11 @@ import type { Socket } from 'node:net';
 import { Dispatcher, getGlobalDispatcher, ProxyAgent } from 'undici';
 
 const HOST = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/;
+/**
+ * Routed tracking hosts whose tracker answers only over plain HTTP, which their routes may carry unencrypted: the
+ * lookups are read-only. La Poste Tunisienne's HTTPS certificate chain is incomplete, so its adapter reads HTTP.
+ */
+const PLAIN_HTTP_HOSTS: ReadonlySet<string> = new Set(['rapidposte.poste.tn']);
 /** undici's error when the proxy answers the tunnel with another status than 200: it sent nothing to the host. */
 const TUNNEL_REFUSED = /^Proxy response \((\d{3})\) !== 200 when HTTP Tunneling$/;
 
@@ -85,7 +90,8 @@ export function trackingProxyFetcher(env: Readonly<Record<string, string | undef
   function destination(origin: URL, direct: Dispatcher) {
     const route = routes.get(origin.hostname);
     if (!route) return direct;
-    if (origin.protocol !== 'https:') throw new TypeError('Proxied tracking requests require HTTPS');
+    const plain = origin.protocol === 'http:' && PLAIN_HTTP_HOSTS.has(origin.hostname);
+    if (origin.protocol !== 'https:' && !plain) throw new TypeError('Proxied tracking requests require HTTPS');
     let agent = dispatchers.get(route.key);
     if (!agent) {
       agent = new ProxyAgent({ uri: route.uri, token: route.token });

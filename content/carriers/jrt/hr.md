@@ -100,7 +100,7 @@ Na liniji za Europu vlastiti retci JRT-a su po pekinškom vremenu: 17:00 ondje j
 
 **Čekanje leta.** Redak o letu daje dan za koji je let rezerviran, a `航班延误，预计…号飞出 Flight delayed, estimated departure on …` daje novi dan. Ako taj dan prođe bez retka o polasku, javite prodavatelju.
 
-**Ništa nakon `已交服务商`, `Delivery to final service provider` ili `已交仓`.** Dio JRT-a je gotov. Ako njegov sustav ne kopira skeniranja DHL-a, UPS-a, FedExa ili J&T Express Mexica, ili Peek ne prikazuje broj DHL-a ili FedExa, sljedeći koraci su na praćenju dostavne tvrtke: zatražite taj broj od prodavatelja. Više u [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating) i [praćenje pošiljke iz Kine](guide:tracking-from-china).
+**Ništa nakon `已交服务商`, `Delivery to final service provider` ili `已交仓`.** Dio JRT-a je gotov. Ako njegov sustav ne kopira skeniranja DHL-a, UPS-a, FedExa ili J&T Express Mexica, a ni Peek ne prikazuje broj DHL-a ili FedExa, sljedeći koraci su na praćenju dostavne tvrtke: zatražite taj broj od prodavatelja. Više u [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating) i [praćenje pošiljke iz Kine](guide:tracking-from-china).
 
 **Ništa nije pronađeno.** Za broj koji ne poznaje, JRT-ov sustav prikazuje jedan rezultat s brojem kao referencom i svim ostalim stupcima praznima. Peek taj odgovor tumači kao nepronađen: prikazuje „Waiting for JRT“, a dva dana kasnije „Check the tracking number“. Usporedite broj s porukom prodavatelja, znak po znak.
 

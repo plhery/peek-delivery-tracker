@@ -100,7 +100,7 @@ Linijoje į Europą pačios JRT eilutės nurodomos Pekino laiku: 17:00 ten žiem
 
 **Laukiama skrydžio.** Skrydžio eilutė nurodo dieną, kuriai skrydis rezervuotas, o `航班延误，预计…号飞出 Flight delayed, estimated departure on …` — naują dieną. Jei ta diena praeina be išvykimo eilutės, praneškite pardavėjui.
 
-**Nieko po `已交服务商`, `Delivery to final service provider` arba `已交仓`.** JRT dalis baigta. Jei jo sistema nekopijuoja DHL, UPS, FedEx ar J&T Express Mexico skenų arba Peek nerodo DHL ar FedEx numerio, tolesni žingsniai matomi pristatančios įmonės sekime: paprašykite to numerio pardavėjo. Daugiau — [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating) ir [siuntos iš Kinijos sekimas](guide:tracking-from-china).
+**Nieko po `已交服务商`, `Delivery to final service provider` arba `已交仓`.** JRT dalis baigta. Jei jo sistema nekopijuoja DHL, UPS, FedEx ar J&T Express Mexico skenų ir Peek nerodo DHL ar FedEx numerio, tolesni žingsniai matomi pristatančios įmonės sekime: paprašykite to numerio pardavėjo. Daugiau — [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating) ir [siuntos iš Kinijos sekimas](guide:tracking-from-china).
 
 **Nieko nerasta.** Nežinomam numeriui JRT sekimo sistema parodo vieną rezultatą su numeriu kaip nuoroda ir visais kitais tuščiais stulpeliais. Peek tą atsakymą laiko nerastu: rodo „Waiting for JRT“, o po dviejų dienų — „Check the tracking number“. Patikrinkite numerį su pardavėjo žinute, simbolis po simbolio.
 
@@ -132,7 +132,7 @@ JRT yra 厦门今日通商贸有限公司 (Xiamen Jinritong) — ekspeditorius S
 
 ### Kodėl JRT rašo „delivered“, nors mano siunta neatvyko?
 
-Dėl JRT angliškų vertimų: `Cargo delivered to airport` reiškia, kad JRT atidavė siuntą skrydžiui, o `Delivered to service provider` arba `Delivery to final service provider` — perdavimą vietiniam vežėjui. Nei vienas nereiškia pristatymo jums, ir Peek juos palieka kaip „In transit“.
+Dėl JRT angliškų vertimų: `Cargo delivered to airport` reiškia, kad JRT atidavė siuntą skrydžiui, o `Delivered to service provider` arba `Delivery to final service provider` — perdavimą vietiniam vežėjui. Nė vienas nereiškia pristatymo jums, ir Peek juos palieka kaip „In transit“.
 
 ### Kas pristato JRT siuntas Europoje, JAV ir Meksikoje?
 

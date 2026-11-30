@@ -1553,6 +1553,10 @@ class CarrierCatalog private constructor(
             if (carrier == CarrierId.Cdl && foundationMatches(normalized, "^[0-9]{10}$")) {
                 linkNumber = "${normalized.take(9)}-${normalized.takeLast(1)}"
             }
+            // Orian's page finds a house number only with the hyphen before its last digit.
+            if (carrier == CarrierId.Orian && foundationMatches(normalized, "^[0-9]{10}$")) {
+                linkNumber = "${normalized.take(9)}-${normalized.takeLast(1)}"
+            }
             // GOFO France's page keeps a shipper reference's hyphens.
             if (carrier == CarrierId.GofoFr) {
                 linkNumber = if (foundationMatches(normalized, "^PK[0-9]{20}$")) {

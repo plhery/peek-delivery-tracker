@@ -2536,6 +2536,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if carrier == .cdl, normalized.range(of: "^[0-9]{10}$", options: .regularExpression) != nil {
             linkNumber = "\(normalized.prefix(9))-\(normalized.suffix(1))"
         }
+        // Orian's page finds a house number only with the hyphen before its last digit.
+        if carrier == .orian, normalized.range(of: "^[0-9]{10}$", options: .regularExpression) != nil {
+            linkNumber = "\(normalized.prefix(9))-\(normalized.suffix(1))"
+        }
         // GOFO France's page keeps a shipper reference's hyphens.
         if carrier == .gofoFr {
             linkNumber = normalized.range(of: "^PK[0-9]{20}$", options: .regularExpression) != nil

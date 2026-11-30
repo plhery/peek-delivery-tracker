@@ -148,6 +148,10 @@ class CarrierCatalogTests {
         }
         assertEquals("https://apps.cdldelivers.com/Tracking-Page/track?id=123456789-0", link(CarrierId.Cdl, "1234567890"))
         assertEquals(
+            "https://tracking-ecom.orian.com/CargoTracking/public-tracking/search?searchKey=123456789-0",
+            link(CarrierId.Orian, "1234567890"),
+        )
+        assertEquals(
             "https://www.gofo.com/fr/tracking-results/?id=PK-1234567890123456789-0",
             link(CarrierId.GofoFr, "PK12345678901234567890"),
         )

@@ -67,6 +67,8 @@ final class CarrierCatalogTests: XCTestCase {
             return try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .en).first).url.absoluteString
         }
         XCTAssertEqual(try link(.cdl, "1234567890"), "https://apps.cdldelivers.com/Tracking-Page/track?id=123456789-0")
+        XCTAssertEqual(try link(.orian, "1234567890"),
+                       "https://tracking-ecom.orian.com/CargoTracking/public-tracking/search?searchKey=123456789-0")
         XCTAssertEqual(try link(.gofoFr, "PK12345678901234567890"),
                        "https://www.gofo.com/fr/tracking-results/?id=PK-1234567890123456789-0")
         XCTAssertEqual(try link(.ecoscooting, "ESP28001123400000000001"),

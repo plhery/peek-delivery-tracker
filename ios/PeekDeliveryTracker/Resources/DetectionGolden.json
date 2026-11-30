@@ -6796,6 +6796,21 @@
     ]
   },
   {
+    "input": "0155981800",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ]
+  },
+  {
     "input": "015750676972097",
     "carrier": "unknown",
     "confidence": "low",
@@ -15283,6 +15298,36 @@
     ]
   },
   {
+    "input": "1022518674",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-express",
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "acs-courier",
+      "box-now",
+      "cargus",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "geniki-taxydromiki",
+      "gls-es"
+    ],
+    "preferred": [
+      "dhl-express"
+    ],
+    "asked": [
+      "dhl-express",
+      "acs-courier",
+      "geniki-taxydromiki",
+      "packeta"
+    ]
+  },
+  {
     "input": "10227260836",
     "carrier": "unknown",
     "confidence": "low",
@@ -20159,6 +20204,36 @@
     ]
   },
   {
+    "input": "1280450323",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-express",
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "acs-courier",
+      "box-now",
+      "cargus",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "geniki-taxydromiki",
+      "gls-es"
+    ],
+    "preferred": [
+      "dhl-express"
+    ],
+    "asked": [
+      "dhl-express",
+      "acs-courier",
+      "geniki-taxydromiki",
+      "packeta"
+    ]
+  },
+  {
     "input": "128080927796",
     "carrier": "unknown",
     "confidence": "low",
@@ -20998,6 +21073,28 @@
       "dpd-de",
       "chronopost",
       "dpd-uk"
+    ]
+  },
+  {
+    "input": "13511024658",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-ch",
+      "gls-fr",
+      "gls-de",
+      "old-dominion",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -29608,6 +29705,34 @@
     ]
   },
   {
+    "input": "2003955321",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-express",
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "acs-courier",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "geniki-taxydromiki"
+    ],
+    "preferred": [
+      "dhl-express"
+    ],
+    "asked": [
+      "dhl-express",
+      "acs-courier",
+      "geniki-taxydromiki",
+      "packeta"
+    ]
+  },
+  {
     "input": "20044609182161",
     "carrier": "unknown",
     "confidence": "low",
@@ -37212,6 +37337,14 @@
     ]
   },
   {
+    "input": "261178828",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie"
+    ]
+  },
+  {
     "input": "26120307",
     "carrier": "unknown",
     "confidence": "low",
@@ -43511,6 +43644,14 @@
       "austrian-post",
       "inpost",
       "ciblex"
+    ]
+  },
+  {
+    "input": "3232076",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
     ]
   },
   {
@@ -53759,6 +53900,29 @@
     "candidates": []
   },
   {
+    "input": "50002263675",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-ch",
+      "gls-fr",
+      "gls-de",
+      "coordinadora",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "ppl"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics",
+      "ppl"
+    ]
+  },
+  {
     "input": "500051784806",
     "carrier": "unknown",
     "confidence": "low",
@@ -54307,6 +54471,30 @@
       "acs-courier",
       "geniki-taxydromiki",
       "packeta"
+    ]
+  },
+  {
+    "input": "50211037059",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-ch",
+      "gls-fr",
+      "gls-de",
+      "coordinadora",
+      "dhl-ecommerce-pl",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "ppl"
+    ],
+    "asked": [
+      "dhl-ecommerce-pl",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
     ]
   },
   {
@@ -55368,6 +55556,34 @@
       "japan-post",
       "brt",
       "colis-prive"
+    ]
+  },
+  {
+    "input": "5090428906",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-express",
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "acs-courier",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "geniki-taxydromiki"
+    ],
+    "preferred": [
+      "dhl-express"
+    ],
+    "asked": [
+      "dhl-express",
+      "acs-courier",
+      "geniki-taxydromiki",
+      "packeta"
     ]
   },
   {
@@ -60272,6 +60488,25 @@
     ]
   },
   {
+    "input": "6000046116",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "600011852",
     "carrier": "unknown",
     "confidence": "low",
@@ -61715,6 +61950,36 @@
     ],
     "asked": [
       "aras-kargo"
+    ]
+  },
+  {
+    "input": "60850316232139",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd",
+      "mondial-relay",
+      "chronopost",
+      "ciblex",
+      "seur",
+      "brt",
+      "best-express-my",
+      "dhl-ecommerce-uk",
+      "dpd-be",
+      "dpd-de",
+      "dpd-hu",
+      "dpd-nl",
+      "dpd-pt",
+      "dpd-uk",
+      "gls-nl",
+      "jadlog"
+    ],
+    "asked": [
+      "dpd-be",
+      "dpd",
+      "dpd-nl",
+      "dpd-de",
+      "chronopost"
     ]
   },
   {
@@ -68469,6 +68734,25 @@
     ]
   },
   {
+    "input": "7102881126",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "71049265579798",
     "carrier": "unknown",
     "confidence": "low",
@@ -68675,6 +68959,25 @@
       "dpd-nl",
       "dpd-de",
       "chronopost"
+    ]
+  },
+  {
+    "input": "7128361841",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -70175,6 +70478,16 @@
     ]
   },
   {
+    "input": "76002589",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
+    ]
+  },
+  {
     "input": "760135915575222",
     "carrier": "unknown",
     "confidence": "low",
@@ -70220,6 +70533,34 @@
       "dpd",
       "dpd-nl",
       "dpd-de"
+    ]
+  },
+  {
+    "input": "7632306091",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl-express",
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "acs-courier",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "geniki-taxydromiki"
+    ],
+    "preferred": [
+      "dhl-express"
+    ],
+    "asked": [
+      "dhl-express",
+      "acs-courier",
+      "geniki-taxydromiki",
+      "packeta"
     ]
   },
   {
@@ -87732,6 +88073,54 @@
     ]
   },
   {
+    "input": "BCEBD1468162981YQ",
+    "carrier": "bluecare-express",
+    "confidence": "high",
+    "candidates": [
+      "bluecare-express"
+    ]
+  },
+  {
+    "input": "BCEBY4908029800YQ",
+    "carrier": "bluecare-express",
+    "confidence": "high",
+    "candidates": [
+      "bluecare-express"
+    ]
+  },
+  {
+    "input": "BCECN1126209454YQ",
+    "carrier": "bluecare-express",
+    "confidence": "high",
+    "candidates": [
+      "bluecare-express"
+    ]
+  },
+  {
+    "input": "BCECV6699904312YQ",
+    "carrier": "bluecare-express",
+    "confidence": "high",
+    "candidates": [
+      "bluecare-express"
+    ]
+  },
+  {
+    "input": "BCEDE6772087549YQ",
+    "carrier": "bluecare-express",
+    "confidence": "high",
+    "candidates": [
+      "bluecare-express"
+    ]
+  },
+  {
+    "input": "BCELD7570110904YQ",
+    "carrier": "bluecare-express",
+    "confidence": "high",
+    "candidates": [
+      "bluecare-express"
+    ]
+  },
+  {
     "input": "BCLU2388WBC86217",
     "carrier": "unknown",
     "confidence": "none",
@@ -95329,6 +95718,17 @@
     ]
   },
   {
+    "input": "EG044177885GH",
+    "carrier": "intl-post",
+    "confidence": "high",
+    "candidates": [
+      "intl-post"
+    ],
+    "asked": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "EG100124135PA",
     "carrier": "intl-post",
     "confidence": "high",
@@ -97557,6 +97957,19 @@
     ],
     "asked": [
       "c-chez-vous"
+    ]
+  },
+  {
+    "input": "FHT742259568",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "purolator",
+      "tnt-au"
+    ],
+    "asked": [
+      "tnt-au",
+      "purolator"
     ]
   },
   {
@@ -113965,6 +114378,17 @@
     ]
   },
   {
+    "input": "RF006896458LK",
+    "carrier": "intl-post",
+    "confidence": "high",
+    "candidates": [
+      "intl-post"
+    ],
+    "asked": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "RF038017031BE",
     "carrier": "bpost",
     "confidence": "high",
@@ -118614,6 +119038,61 @@
     "confidence": "high",
     "candidates": [
       "australia-post"
+    ]
+  },
+  {
+    "input": "ST44202508016",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
+    ]
+  },
+  {
+    "input": "ST44202508058",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
+    ]
+  },
+  {
+    "input": "ST55202405010",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
+    ]
+  },
+  {
+    "input": "ST55202405011",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
+    ]
+  },
+  {
+    "input": "ST55202405850",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
     ]
   },
   {

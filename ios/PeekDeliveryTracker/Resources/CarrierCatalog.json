@@ -51511,7 +51511,7 @@
       "timezone": "America/Los_Angeles",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "total-transportation"
       },
       "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/tot.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
       "linkRules": [
@@ -77833,6 +77833,95 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://wx.lqfast.com/wx/waybillquery/#/?companyid=jgxQlnsGL3NtPq0gLRsLWA%3D%3D"
+    },
+    "bluecare-express": {
+      "displayName": "Bluecare Express",
+      "aliases": [
+        "Bluecare",
+        "Bluecare Express Ltd"
+      ],
+      "countries": [
+        "GB",
+        "US"
+      ],
+      "color": "#2A6DD9",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bluecare-express"
+      },
+      "trackingUrlTemplate": "https://www.bluecare.express/Tracking?trackingReference={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bluecare.express",
+            "www.bluecare.express"
+          ],
+          "pathPattern": "^/Tracking/?$",
+          "params": [
+            "trackingReference"
+          ]
+        }
+      ],
+      "detectionRules": [
+        {
+          "pattern": "^BCE[A-Z]{2}\\d{10}YQ$",
+          "confidence": "high"
+        }
+      ],
+      "trackingSearchUrl": "https://www.bluecare.express/",
+      "helpUrl": "https://www.bluecare.express/Home/Contact"
+    },
+    "fandaguoji": {
+      "displayName": "Fardar International",
+      "aliases": [
+        "颿达国际",
+        "颿达国际快递",
+        "Fardar",
+        "Fardar Worldwide",
+        "FDE",
+        "深圳市颿达国际物流有限公司"
+      ],
+      "countries": [
+        "CN",
+        "HK",
+        "TW",
+        "VN",
+        "ID"
+      ],
+      "color": "#0B5BE1",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fandaguoji"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "stonewzealand": {
+      "displayName": "Stone New Zealand",
+      "aliases": [
+        "新西兰申通快递",
+        "申通快递(新西兰)",
+        "申通新西兰",
+        "NZSTO",
+        "STO New Zealand"
+      ],
+      "countries": [
+        "NZ",
+        "CN"
+      ],
+      "color": "#F39800",
+      "selectable": true,
+      "timezone": "Pacific/Auckland",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "stonewzealand"
+      },
+      "linkRules": [],
+      "detectionRules": []
     }
   }
 }

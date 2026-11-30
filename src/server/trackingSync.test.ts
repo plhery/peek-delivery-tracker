@@ -6194,7 +6194,7 @@ describe('TrackingSyncService', () => {
       expect(refreshes()).toEqual([expect.objectContaining({ subject: 'posti', healthy: false })]);
     });
 
-    it('takes the delivery the earlier carrier relayed during the outage at the next answered check', async () => {
+    it('takes the delivery the earlier carrier relayed during the outage, and keeps it at the next answered check', async () => {
       const { answers, sync, parcel } = handedOver(() => Promise.reject(new NoHistoryError('17TRACK', 'No history')));
       expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
       answers.delivery = Object.assign(new Error('Bad gateway'), { status: 502 });
@@ -6202,12 +6202,42 @@ describe('TrackingSyncService', () => {
       answers.origin = { ...origin0, status: 'delivered', current_stage: 'delivered', last_update: delivered.time,
         events: [delivered, ...origin0.events!] };
       expect(await sync('2026-01-15T12:00:00Z')).toEqual(['posti', 'la-poste']);
-      // The failure stands while the delivery carrier is down.
-      expect(parcel().current_stage).toBe('in_transit');
+      // The failure stands while the delivery carrier is down, but the delivery is the parcel's stage and summary, as
+      // the apps headline it from the rows: the notification of its row reads it.
+      expect(parcel()).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered',
+        carrier_data: { routing: { last_event_at: '2026-01-12T10:00:00.000Z' } } });
       // It answers again with its stale announcement, the earlier carrier not due for 3 h.
       answers.delivery = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-01-12T10:00:00Z', events: announced };
       expect(await sync('2026-01-15T13:00:00Z')).toEqual(['posti']);
       expect(parcel()).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered' });
+    });
+
+    it('takes the return the earlier carrier relayed during the outage, without the day the delivery was expected', async () => {
+      const { answers, sync, parcel } = handedOver(() => Promise.reject(new NoHistoryError('17TRACK', 'No history')));
+      expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
+      Object.assign(parcel(), { expected_delivery: '2026-01-16' });
+      answers.delivery = Object.assign(new Error('Bad gateway'), { status: 502 });
+      const returned = { time: '2026-01-15T11:00:00Z', description: 'Returned to the sender', stage: 'returned' };
+      answers.origin = { ...origin0, status: 'exception', current_stage: 'returned', last_update: returned.time,
+        events: [returned, ...origin0.events!] };
+      expect(await sync('2026-01-15T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(parcel()).toMatchObject({ current_stage: 'returned', last_status_text: 'Returned to the sender', expected_delivery: null });
+    });
+
+    it('leaves the stage to the partner while the earlier carrier only relays a scan in transit, or its delivery before the partner\'s scans', async () => {
+      const { answers, sync, parcel } = handedOver(() => Promise.reject(new NoHistoryError('17TRACK', 'No history')));
+      expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
+      const summary = parcel().last_status_text;
+      answers.delivery = Object.assign(new Error('Bad gateway'), { status: 502 });
+      const later = { time: '2026-01-15T11:00:00Z', description: 'Arrived in Finland', stage: 'in_transit' };
+      answers.origin = { ...origin0, last_update: later.time, events: [later, ...origin0.events!] };
+      expect(await sync('2026-01-15T12:00:00Z')).toEqual(['posti', 'la-poste']);
+      expect(parcel()).toMatchObject({ current_stage: 'in_transit', last_status_text: summary });
+      // A delivery dated before the partner's newest scan is no news of where the parcel is.
+      const before = { time: '2026-01-12T09:30:00Z', description: 'Delivered', stage: 'delivered' };
+      answers.origin = { ...origin0, status: 'delivered', current_stage: 'delivered', last_update: later.time, events: [later, before, ...origin0.events!] };
+      expect(await sync('2026-01-15T15:30:00Z')).toEqual(['posti', 'la-poste']);
+      expect(parcel().current_stage).toBe('in_transit');
     });
 
     it('takes the delivery the earlier carrier relayed during the outage when a provider then answers with it', async () => {
@@ -6222,7 +6252,7 @@ describe('TrackingSyncService', () => {
       answers.origin = { ...origin0, status: 'delivered', current_stage: 'delivered', last_update: delivered.time,
         events: [delivered, ...origin0.events!] };
       expect(await sync('2026-01-15T12:00:00Z')).toEqual(['posti', 'la-poste']);
-      expect(parcel().current_stage).toBe('in_transit');
+      expect(parcel().current_stage).toBe('delivered');
       // The delivery carrier still down, a provider tells the same delivery, no newer than the earlier carrier's row.
       provider = { status: 'delivered', current_stage: 'delivered', tracking_provider: '17TRACK', last_update: delivered.time,
         events: [{ ...delivered, description: 'Delivered, in mailbox' },

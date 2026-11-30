@@ -2768,13 +2768,20 @@ export class TrackingSyncService {
       return 'superseded';
     };
     // A check whose sources all failed saves the earlier carrier's follow-up (`outage`) with its own values: the
-    // scans new to the parcel, the copies they absorb, and when that carrier was asked. Stage and summary stay.
+    // scans new to the parcel, the copies they absorb, and when that carrier was asked. Stage and summary stay, but
+    // for the delivery or return it brings (`endInOutage`), which they take as at an answered check.
     const besideFailure = (values: JsonObject): { values: JsonObject; added: JsonObject[]; absorbed: string[] } => {
       const earlier = outage.earlier;
       if (!earlier) return { values, added: [], absorbed: [] };
       const { events: added, absorbed } = earlierScansInOutage(parcel, earlier);
       const data = isRecord(values.carrier_data) ? values.carrier_data : isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
-      return { values: { ...values, carrier_data: { ...data, earlier_checked_at: earlier.at } }, added, absorbed };
+      const end = endInOutage(parcel, added, now);
+      return { values: { ...values, carrier_data: { ...data, earlier_checked_at: earlier.at }, ...end ? {
+        current_stage: end.stage,
+        last_status_text: String(end.description ?? '').trim() || parcel.last_status_text || null,
+        // A parcel on its way back to the sender has no delivery to expect.
+        ...end.stage === 'returned' ? { expected_delivery: null } : {},
+      } : {} }, added, absorbed };
     };
 
     if (unsupported) {
@@ -4279,6 +4286,19 @@ function earlierScansInOutage(parcel: JsonObject, earlier: EarlierInOutage): { e
     return !known.has(id) && !matches.reused.has(id) && !matches.skipped.has(id) && !dated.reused.has(id) && !dated.skipped.has(id);
   });
   return { events: added, absorbed: added.length ? [...new Set([...shared.absorbed, ...dated.absorbed])] : [] };
+}
+
+/**
+ * The earlier carrier's delivery or return among the scans a check whose sources all failed stores, which takes the
+ * parcel's stage and summary as it does at an answered check (`earlierLead`): newer than the partner's newest scan
+ * (the watermark, which the earlier carrier's later scans leave there), once the partner has moved the parcel. The
+ * apps headline it from the rows at once, and its notification then reads the stage it brings. The earlier carrier's
+ * other scans lead at the next answered check.
+ */
+function endInOutage(parcel: JsonObject, added: readonly JsonObject[], now: Date): JsonObject | null {
+  const lead = earlierLead(added, Date.parse(String(routingState(parcel).last_event_at ?? '')), String(parcel.current_stage ?? 'pending'),
+    now, storedAheadOfCheck(storedEventIdentities(parcel)));
+  return lead && ['delivered', 'returned'].includes(String(lead.stage)) ? lead : null;
 }
 
 /**

@@ -1135,8 +1135,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
   partner's answer every 3 h, for up to 14 days after the handoff. A partner whose lookup fails
   stops none of this: the origin is asked as it would have been, the partner's stored rows and
   the parcel's stage judging whether the partner still only announces the parcel. Its scans new
-  to the parcel are stored with the failure, which changes nothing else (the stage, summary and
-  watermark stay), and a scan that would take a stored row over waits for an answered check. A
+  to the parcel are stored with the failure, which keeps the stage, summary and watermark, except for
+  a delivery or return that would lead (below): the stage and status line take it at once, as the apps
+  headline it from the rows. A scan that would take a stored row over waits for an answered check. A
   provider answering in the partner's place takes the origin's scans as the partner would. Its scans join the history; its failures and its clock do not touch
   the parcel's summary or freshness watermark, and a stage it reports without a time adds no
   row stamped at observation time. One exception: when its newest dated scan in a stage is more
@@ -1147,10 +1148,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   next answer without it is older and leaves them. Its delivery or return does so as soon as it is
   newer, once the partner has moved the parcel past its acceptance: it relays an end the partner's
   lookup does not show yet (JS Express and DHL eCommerce relay USPS's delivery hours before USPS's
-  lookup). A partner's delivery or return stands. Such a
+  lookup). A partner's delivery or return stands. Another such
   scan stored with a failure, past the watermark, sets them at the next answered check, though
-  the origin is not asked then (its relayed delivery while the partner was down), and a provider
-  answering for the partner with that delivery or return takes it too. A scan of the origin's that reaches the parcel
+  the origin is not asked then (its scan in transit, a day past the partner's, while the partner was
+  down), and a provider answering for the partner with a delivery or return the failure stored keeps it. A scan of the origin's that reaches the parcel
   after a later one announces no push or link alert
   ([`relayCopies.ts`](../src/server/relayCopies.ts)); one newer than everything stored does.
 - After the handoff the origin often goes on telling the partner's scans in its own

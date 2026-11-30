@@ -1,6 +1,6 @@
 import { recognitionCandidates } from 'universal-parcel-scraper';
 import { describe, expect, it } from 'vitest';
-import { rerouteAskable, rerouteCarrier } from './redetection';
+import { newDeliveryPartner, rerouteAskable, rerouteCarrier } from './redetection';
 import { catalogRules, opensBrowser, recognizers } from './trackingRouting';
 import type { JsonObject } from './types';
 
@@ -344,5 +344,24 @@ describe('a carrier whose answer was set aside without movement or on local cloc
     expect(await lead(item('poste-italiane', 'local_clock', { tracking_number: 'EY123456785IT' }))).toEqual({ carrier: 'poste-italiane', rank: 0 });
     // YunExpress's still are.
     expect(await lead(item('yunexpress', 'local_clock'))).not.toEqual({ carrier: 'yunexpress', rank: 0 });
+  });
+});
+
+describe('the delivery partner a release hands a parcel over to', () => {
+  // A synthetic Emirates Post parcel bound for Algeria, whose stored answer named no partner before Algérie Poste took such parcels.
+  const bound = (values: JsonObject = {}, data: JsonObject = {}): JsonObject => ({ carrier: 'emirates-post',
+    tracking_number: 'CP123456785AE', current_stage: 'in_transit', ...values, carrier_data: { destination_country: 'DZ', ...data } });
+
+  it('is the partner its last answer now names, while the parcel never asked it', () => {
+    expect(newDeliveryPartner(bound())).toBe('algerie-poste');
+    expect(newDeliveryPartner(bound({}, { delivery_probe: { carrier: 'algerie-poste', at: '2026-11-01T10:00:00Z', misses: 3 } }))).toBeNull();
+    expect(newDeliveryPartner(bound({}, { delivery_probe: { carrier: 'another-post', at: '2026-11-01T10:00:00Z', misses: 3 } })))
+      .toBe('algerie-poste');
+  });
+
+  it('is none for a finished parcel, one handed over already, or one no partner takes', () => {
+    expect(newDeliveryPartner(bound({ current_stage: 'delivered' }))).toBeNull();
+    expect(newDeliveryPartner(bound({}, { original_carrier: 'emirates-post', active_tracking_carrier: 'algerie-poste' }))).toBeNull();
+    expect(newDeliveryPartner(bound({ tracking_number: 'RR123456785AE' }))).toBeNull();
   });
 });

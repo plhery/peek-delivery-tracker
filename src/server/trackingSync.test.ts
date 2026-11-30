@@ -4853,10 +4853,32 @@ describe('TrackingSyncService', () => {
     await expect(service.queueRedetections()).resolves.toBe(2);
     expect(client.listRedetectionCandidates).toHaveBeenCalledExactlyOnceWith(new Date('2026-08-10T10:00:00Z'), catalogRules(), undefined);
     expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'owned', userId: 'a', background: true }], [{ packageId: 'lookup', userId: null, background: true }]]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 2, waiting: 0 });
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 2, handoffs: 0, waiting: 0 });
     // The same catalog is not looked at twice.
     await expect(service.queueRedetections()).resolves.toBe(0);
     expect(client.listRedetectionCandidates).toHaveBeenCalledOnce();
+  });
+
+  it('queues one check per parcel and delivery partner for an open parcel a release hands over to a partner it never asked', async () => {
+    // Synthetic Emirates Post parcels bound for Algeria, last checked under older rules: nobody waits for them.
+    const parcel = (id: string, data: JsonObject = {}) => ({ id, user_id: null, carrier: 'emirates-post', tracking_number: 'CP123456785AE',
+      current_stage: 'in_transit', last_synced_at: '2026-09-01T10:00:00Z', sync_status: 'success',
+      carrier_data: { destination_country: 'DZ', routing: { version: 1, configured_carrier: 'emirates-post', failures: {},
+        probe_cursor: 0, discovery_cursor: 0, rules: 'older' }, ...data } });
+    const claimed = new Set(['noted:algerie-poste']);
+    const client = { ...fakeClient(),
+      listRedetectionCandidates: vi.fn().mockResolvedValue([parcel('quiet'), parcel('noted'),
+        parcel('probed', { delivery_probe: { carrier: 'algerie-poste', at: '2026-09-01T10:00:00Z', misses: 2 } })]),
+      claimHandoffRecheck: vi.fn(async (id: string, carrier: string) => !claimed.has(`${id}:${carrier}`)
+        && Boolean(claimed.add(`${id}:${carrier}`))),
+      enqueueSyncJob: vi.fn().mockResolvedValue({ id: 'job' }) };
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn() }, null,
+      () => new Date('2026-09-09T10:00:00Z'));
+    await expect(service.queueRedetections()).resolves.toBe(1);
+    expect(client.claimHandoffRecheck.mock.calls).toEqual([['quiet', 'algerie-poste'], ['noted', 'algerie-poste']]);
+    expect(client.enqueueSyncJob.mock.calls).toEqual([[{ packageId: 'quiet', userId: null, background: true }]]);
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 1, handoffs: 1, waiting: 0 });
   });
 
   it('queues the checks 50 at a time, the most likely to change first, and one in its cooldown once it ends', async () => {
@@ -4877,7 +4899,7 @@ describe('TrackingSyncService', () => {
     const queued = () => client.enqueueSyncJob.mock.calls.map(([job]) => job.packageId);
     await expect(service.queueRedetections()).resolves.toBe(50);
     expect(queued()).toEqual(['refused', ...Array.from({ length: 49 }, (_, index) => `due-${index}`)]);
-    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 50, waiting: 3 });
+    expect(logged).toHaveBeenCalledWith('tracking_redetections_queued', { queued: 50, handoffs: 0, waiting: 3 });
     // The rest wait until that batch's checks are done.
     now = new Date('2026-09-09T10:30:00Z');
     await expect(service.queueRedetections()).resolves.toBe(0);

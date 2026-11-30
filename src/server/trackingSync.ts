@@ -66,7 +66,7 @@ import { isRecord, type JsonObject } from './types';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import { UNIVERSAL_SOURCES, universalPlan, type UniversalSource } from 'universal-parcel-scraper';
 import { catalogRules, clearConfirmation, detectionExpects, directCarrier, earlierParcelRows, FRESHNESS_WINDOW_MS, hasRoutingProgress, minimumInterval, quietUntil, rereadStage, RoutingDeferred, routingFailure, routingState, TrackingRouter, usable, withoutEarlierParcel, type RoutedResult } from './trackingRouting';
-import { REDETECTION_WINDOW_MS, rerouteAskable } from './redetection';
+import { newDeliveryPartner, REDETECTION_WINDOW_MS, rerouteAskable } from './redetection';
 import { upuHistory } from './upuHistory';
 import { ALERTED_UNSEEN_MS, NUMBER_UNKNOWN_AFTER_MS, sparseLookupRecheck, unansweredProbeTurn, UNSEEN_HOURLY_MS, unseenFor, unseenIntervalHours, unseenRecheckDue } from './unseenLookup';
 import { collectedPickupPoint } from './collectedPickupPoint';
@@ -1961,8 +1961,8 @@ export class TrackingSyncService {
    * listed them yet, the parcels still to check, the most likely to change first,
    * with when each one's cooldown ends, and the batch queued last.
    */
-  #redetections: { rules: string; listed: boolean; waiting: Array<{ packageId: string; userId: string | null; dueAt: number }>;
-    batch: string[] } | null = null;
+  #redetections: { rules: string; listed: boolean;
+    waiting: Array<{ packageId: string; userId: string | null; dueAt: number; partner: string | null }>; batch: string[] } | null = null;
   /**
    * The lookups of the scheduled run that last stopped for another check, and when its time is up
    * (performance.now()): the run queued again, when this process runs it, takes them over until then.
@@ -2257,7 +2257,9 @@ export class TrackingSyncService {
    * brought the number's detection rule, the name a provider gives or the carrier's
    * adapter, whose link nobody opens any more, of each unfiled one the release
    * taught a carrier to recognize, and of each delivered or returned unfiled one for a
-   * carrier a provider named that it never asked (redetection.ts). The checks
+   * carrier a provider named that it never asked (redetection.ts). So is each open parcel whose last answer the
+   * release hands over to a delivery partner it never asked, once per parcel and partner (newDeliveryPartner),
+   * however long ago anyone waited for it. The checks
    * most likely to change the parcel's answer go first, 50 at a time: the next batch
    * waits until the last one's checks are done. A parcel still in its cooldown is queued by the first run after it ends.
    * Returns how many checks were queued; they wait behind every other job, a lookup's
@@ -2270,22 +2272,25 @@ export class TrackingSyncService {
     if (redetections.listed && !redetections.waiting.length) return 0;
     const now = this.now().getTime();
     let queued = 0;
+    let handoffs = 0;
     try {
       if (!redetections.listed) {
-        const leads: Array<{ packageId: string; userId: string | null; dueAt: number; rank: number }> = [];
+        const leads: Array<{ packageId: string; userId: string | null; dueAt: number; rank: number; partner: string | null }> = [];
         // Every page, however many parcels the catalog points elsewhere.
         for (let before: string | undefined, more = true; more;) {
           const candidates = await this.client.listRedetectionCandidates(new Date(now - REDETECTION_WINDOW_MS), rules, before);
           for (const parcel of candidates) {
             const lead = await rerouteAskable(parcel, rules, now);
-            if (!lead) continue;
             // A parcel filed under no carrier is checked for a carrier it never asked, or one the
             // release taught its number's shape. Asking again the carriers it asked rarely finds
             // more: its schedule does that, and opening the link of a lookup that left it.
-            if (lead.rank === 2 && ['unknown', 'intl-post'].includes(String(parcel.carrier))) continue;
+            const reroute = lead && !(lead.rank === 2 && ['unknown', 'intl-post'].includes(String(parcel.carrier))) ? lead : null;
+            const partner = reroute ? null : newDeliveryPartner(parcel);
+            if (!reroute && !partner) continue;
             const dueAt = trackingSyncDueAt(parcel);
             if (dueAt === Infinity) continue;
-            leads.push({ packageId: String(parcel.id), userId: typeof parcel.user_id === 'string' ? parcel.user_id : null, dueAt, rank: lead.rank });
+            leads.push({ packageId: String(parcel.id), userId: typeof parcel.user_id === 'string' ? parcel.user_id : null, dueAt,
+              rank: reroute?.rank ?? 1, partner });
           }
           const last = candidates.at(-1)?.created_at;
           more = candidates.length === REDETECTION_PAGE && typeof last === 'string';
@@ -2293,7 +2298,7 @@ export class TrackingSyncService {
         }
         // Listed newest first; the sort keeps that order within a rank.
         redetections.waiting = leads.sort((a, b) => a.rank - b.rank)
-          .map(({ packageId, userId, dueAt }) => ({ packageId, userId, dueAt }));
+          .map(({ packageId, userId, dueAt, partner }) => ({ packageId, userId, dueAt, partner }));
         redetections.listed = true;
       }
       if (redetections.batch.length && await this.client.packageSyncJobsPending(redetections.batch)) return 0;
@@ -2301,16 +2306,19 @@ export class TrackingSyncService {
       for (const parcel of [...redetections.waiting]) {
         if (queued >= MAX_REDETECTIONS) break;
         if (parcel.dueAt > now) continue;
-        await this.client.enqueueSyncJob({ packageId: parcel.packageId, userId: parcel.userId, background: true });
         redetections.waiting.splice(redetections.waiting.indexOf(parcel), 1);
+        // One check per parcel and delivery partner: a later release finds the same partner while the check could not ask it.
+        if (parcel.partner && !await this.client.claimHandoffRecheck(parcel.packageId, parcel.partner)) continue;
+        await this.client.enqueueSyncJob({ packageId: parcel.packageId, userId: parcel.userId, background: true });
         redetections.batch.push(parcel.packageId);
         queued += 1;
+        if (parcel.partner) handoffs += 1;
       }
     } catch (error) {
       signal?.throwIfAborted();
       captureOperationalError(error, { component: 'tracking', operation: 'queue_redetections' });
     }
-    if (queued > 0) logOperationalEvent('tracking_redetections_queued', { queued, waiting: redetections.waiting.length });
+    if (queued > 0) logOperationalEvent('tracking_redetections_queued', { queued, handoffs, waiting: redetections.waiting.length });
     return queued;
   }
 

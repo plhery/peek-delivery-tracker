@@ -1605,6 +1605,18 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
+   * Notes that a release checks the parcel for `carrier`, a delivery partner its last answer now hands it over to:
+   * true the first time, false once noted (newDeliveryPartner).
+   */
+  async claimHandoffRecheck(packageId: string, carrier: string): Promise<boolean> {
+    return rows(await this.request('/rest/v1/handoff_rechecks?select=package_id', {
+      method: 'POST',
+      body: { package_id: packageId, carrier },
+      prefer: 'resolution=ignore-duplicates,return=representation',
+    })).length > 0;
+  }
+
+  /**
    * The open parcels nobody is waiting for: no notification can reach anyone
    * about them, and neither their account's apps nor one of their links were
    * opened since `openedSince`. They come in pages by id until one adds none:

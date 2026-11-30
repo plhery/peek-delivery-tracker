@@ -1,9 +1,10 @@
 import 'server-only';
-import { recognitionCandidates } from 'universal-parcel-scraper';
+import { deliveryHandoff, recognitionCandidates, type CarrierResult } from 'universal-parcel-scraper';
 import { universalCarrierHints } from 'universal-parcel-scraper/app';
 import { detectCarrierMatch } from '../lib/carriers';
 import { AUTOMATIC_CARRIER_IDS, requiredRequirements } from './carriers';
 import { localClockCarrier } from './directLocalHistory';
+import { normalizedLookupCountry } from './lookupCountry';
 import { refusesNumber } from './numberRefusal';
 import { refusedNumberCode } from './trackingFailure';
 import { asNewAs, catalogRules, directCarrier, opensBrowser, recognizers, releaseLapses, routingState, serviceFailure } from './trackingRouting';
@@ -176,4 +177,20 @@ export async function rerouteAskable(parcel: JsonObject, rules = catalogRules(),
     refused.add(lead.carrier);
   }
   return null;
+}
+
+/**
+ * The delivery partner the scraper's rules now hand an open parcel over to, read from its last answer, when the parcel
+ * never asked it: a release that brings a handoff (Algérie Poste for the parcels other posts send to Algeria) reaches the
+ * parcels nobody checks any more, whose own check would ask it. Null for a delivered or returned parcel, one handed over
+ * already, or one whose last delivery probe asked that partner. queueRedetections checks such a parcel once per partner.
+ */
+export function newDeliveryPartner(parcel: JsonObject): string | null {
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  if (['delivered', 'returned'].includes(String(parcel.current_stage)) || data.original_carrier) return null;
+  const partner = deliveryHandoff(String(parcel.carrier), String(parcel.tracking_number ?? ''), data as CarrierResult,
+    normalizedLookupCountry(data.lookup_country_hint))?.carrier;
+  const probed = isRecord(data.delivery_probe) ? data.delivery_probe.carrier : undefined;
+  return partner && AUTOMATIC_CARRIER_IDS.has(partner) && partner !== probed && partner !== data.active_tracking_carrier
+    ? partner : null;
 }

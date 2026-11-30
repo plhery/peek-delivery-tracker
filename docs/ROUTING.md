@@ -1035,7 +1035,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   keep the scheduled cadence; they are recorded with the `release` trigger. Asking for the
   parcel's check moves a queued one up. Only parcels filed under no carrier, or showing a
   provider's history, are looked at. A lookup nobody follows any more gets this one check,
-  unless the schedule keeps it as one filed under no carrier.
+  unless the schedule keeps it as one filed under no carrier. Any other open parcel of those 30 days whose
+  last answer the new catalog hands over to a delivery partner it never asked (a destination post the
+  scraper now proposes) is queued too, once per parcel and partner (`handoff_rechecks`), however long ago
+  anyone waited for it: its own check asks that partner. The run logs how many it queued (`handoffs`).
 
 ## Handoffs (two carriers)
 

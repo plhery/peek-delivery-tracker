@@ -79543,6 +79543,37 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [],
     "trackingSearchUrl": "https://www.zy100-express.com/",
     "helpUrl": "https://www.zy100-express.com/cms/c/contactus"
+  },
+  "accufrate": {
+    "displayName": "accuFRATE",
+    "aliases": [
+      "accuFRATE, Inc.",
+      "accufRATE"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#891313",
+    "selectable": true,
+    "timezone": "America/Los_Angeles",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "accufrate"
+    },
+    "trackingUrlTemplate": "https://app.accufrate.com/common/trackShipment.aspx?trackNo={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.accufrate.com"
+        ],
+        "pathPattern": "^/common/trackshipment\\.aspx$",
+        "params": [
+          "trackNo"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.accufrate.com/tracking"
   }
 } as const;
 
@@ -82014,7 +82045,8 @@ export const CARRIER_IDS = [
   "xiangcheng",
   "yme",
   "yuex",
-  "zhong-yuan-express"
+  "zhong-yuan-express",
+  "accufrate"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

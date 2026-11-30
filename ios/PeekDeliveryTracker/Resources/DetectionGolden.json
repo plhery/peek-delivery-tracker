@@ -26736,6 +26736,27 @@
     "candidates": []
   },
   {
+    "input": "1840753494",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "cargus",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "gls-es"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "1842852",
     "carrier": "unknown",
     "confidence": "low",
@@ -34020,6 +34041,21 @@
       "dpd",
       "dpd-nl",
       "dpd-de"
+    ]
+  },
+  {
+    "input": "223-0578299",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie"
     ]
   },
   {
@@ -47435,6 +47471,12 @@
     ]
   },
   {
+    "input": "379297",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "37DDNQ",
     "carrier": "unknown",
     "confidence": "none",
@@ -51162,6 +51204,25 @@
     ],
     "asked": [
       "fan-courier"
+    ]
+  },
+  {
+    "input": "441651582",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tnt",
+      "dpd-ie",
+      "tforce-freight",
+      "xpo-ltl"
+    ],
+    "preferred": [
+      "tnt"
+    ],
+    "asked": [
+      "tnt",
+      "tforce-freight",
+      "xpo-ltl"
     ]
   },
   {
@@ -101754,6 +101815,18 @@
   },
   {
     "input": "I614131056",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post",
+      "rl-carriers"
+    ],
+    "asked": [
+      "rl-carriers"
+    ]
+  },
+  {
+    "input": "I636324282",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [

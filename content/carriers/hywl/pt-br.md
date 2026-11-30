@@ -81,7 +81,7 @@ As próprias etapas da HYWL vão até a entrega: `Dispatching` e depois `Deliver
 
 **`Delivered`, mas não chegou nada.** Confira primeiro o horário da etapa: se ainda está no futuro, a etapa não aconteceu. Se já passou, avise o vendedor e pergunte qual empresa entregou. Veja [consta como entregue, mas não recebi](guide:delivered-not-received).
 
-**Perdido ou devolvido.** O vendedor contratou o envio com a HYWL, então o vendedor ou o marketplace é quem deve providenciar reembolso ou um novo pacote. Veja [encomendas perdidas](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender).
+**Perdido ou devolvido.** O vendedor contratou o envio com a HYWL, então é ao vendedor, ou ao marketplace, que você deve pedir reembolso ou um novo pacote. Veja [encomendas perdidas](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender).
 
 ## Telefone de contato e atendimento da HYWL
 

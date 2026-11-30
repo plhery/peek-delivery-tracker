@@ -63,7 +63,7 @@ A JCEX não publica regras sobre tentativas de entrega, avisos, pontos de levant
 
 **Sem atualizações.** A JCEX não indica ao fim de quanto tempo uma encomenda passa a `运输过久`. Se nada mexer, pergunta ao vendedor, que contratou o envio e pode contactar a JCEX. Sabe mais em [porque o seguimento deixa de atualizar](guide:tracking-not-updating) e [seguir encomendas da China](guide:tracking-from-china); para retenções aduaneiras ou encargos de importação, que na UE incluem agora uma taxa de tratamento de 2 € por tipo de produto (em vigor desde 1 de novembro de 2026), consulta [encomendas retidas na alfândega](guide:customs).
 
-**Entregue mas não chegou.** Verifica se a linha de entrega vem da transportadora final e não do traspasse da JCEX. Se vier dela, consulta [entregue mas não recebida](guide:delivered-not-received).
+**Entregue mas não chegou.** Verifica se a linha de entrega vem da transportadora final e não da passagem da JCEX. Se vier dela, consulta [entregue mas não recebida](guide:delivered-not-received).
 
 ## Número de contacto e apoio ao cliente da JCEX
 
@@ -80,7 +80,7 @@ A sua página de contacto lista ainda delegações por toda a China, destinadas 
 
 O [Peek](/) identifica logo a JCEX a partir de um número `JCZ…DH` ou `JCZ…IN`, um formato que nenhuma outra transportadora no catálogo partilha. Também podes colar uma ligação de track.jcex.com com `?nums=` e o número. O Peek segue apenas números de guia JCZ da JCEX: para um número de pedido, pede a guia ao vendedor.
 
-O Peek lê o seguimento próprio da JCEX e mostra o estado, o histórico com o local de cada registo num mapa, a hora da entrega e o país de destino. Mostra o texto em inglês de cada linha quando a JCEX o fornece e as linhas da transportadora final tal como esta as escreveu, exceto correspondências exatas como `Delivered`, que surgem nas palavras do Peek. `Arrive at the delivery point` e a entrega no depósito contam como em trânsito, não como pronta para levantamento ou entregue. A hora de cada registo é lida no relógio indicado pela JCEX, o da China ou o do teu país, e apresentada no teu fuso horário. As linhas datadas após a consulta e o calendário que a JCEX por vezes escreve antecipadamente até ao traspasse não são registos: o Peek deixa-as de fora dos registos e mostra apenas uma vez uma linha que a JCEX repita. Uma linha escrita antecipadamente pela JCEX nunca conta como registo: não altera nenhum estado nem data prevista e não envia alertas. O histórico abre então com "Outros sites podem mostrar mais passos, mas são apenas previsões." até a encomenda ser entregue ou devolvida, e "Ver" lista essas linhas, a cinzento, cada uma com "Previsto para" e o respetivo dia.
+O Peek lê o seguimento próprio da JCEX e mostra o estado, o histórico com o local de cada registo num mapa, a hora da entrega e o país de destino. Mostra o texto em inglês de cada linha quando a JCEX o fornece e as linhas da transportadora final tal como esta as escreveu, exceto correspondências exatas como `Delivered`, que surgem nas palavras do Peek. `Arrive at the delivery point` e a entrega no depósito contam como em trânsito, não como pronta para levantamento ou entregue. A hora de cada registo é lida no relógio indicado pela JCEX, o da China ou o do teu país, e apresentada no teu fuso horário. As linhas datadas após a consulta e o calendário que a JCEX por vezes escreve antecipadamente até à passagem não são registos: o Peek deixa-as de fora dos registos e mostra apenas uma vez uma linha que a JCEX repita. Uma linha escrita antecipadamente pela JCEX nunca conta como registo: não altera nenhum estado nem data prevista e não envia alertas. O histórico abre então com "Outros sites podem mostrar mais passos, mas são apenas previsões." até a encomenda ser entregue ou devolvida, e "Ver" lista essas linhas, a cinzento, cada uma com "Previsto para" e o respetivo dia.
 
 Como a JCEX não identifica a transportadora final e o Peek não lê o segundo número, o Peek segue o número da JCEX até ao fim em vez de mudar para a USPS ou a Colissimo, cujos registos chegam pelo histórico da JCEX. Não mostra data prevista de entrega, serviço nem comprovativo de entrega para a JCEX.
 
@@ -109,7 +109,7 @@ Nos históricos para os EUA lidos no rastreador da JCEX, a entrega foi feita pel
 Na sua linha de pequenas encomendas, a JCEX indica aos vendedores 13 a 16 dias úteis para os Estados Unidos, 8 a 11 para o Reino Unido e 9 a 13 para a Europa. A referência a seguir é a estimativa que a loja deu para a tua encomenda.
 
 :::sources
-- [JCEX: 全球轨迹查询平台 (seguimento)](https://track.jcex.com/) – rastreador apenas em chinês, até 100 números, etiquetas de resumo e notas, textos dos registos, transportadoras finais observadas, segundo número vazio, traspasse registado como entregue
+- [JCEX: 全球轨迹查询平台 (seguimento)](https://track.jcex.com/) – rastreador apenas em chinês, até 100 números, etiquetas de resumo e notas, textos dos registos, transportadoras finais observadas, segundo número vazio, passagem registada como entregue
 - [JCEX: 联系我们 (contacto)](https://www.jcex.com/bangzhuzhongxin/lianxiwomen/index.html) – linha direta, e-mail, horário, sede, delegações
 - [JCEX: 佳成国际物流 (página inicial)](https://www.jcex.com/) – e-mail de reclamações, apoio ao cliente no WeChat, horário, participação da Huamao
 - [JCEX: 佳成介绍 (sobre)](https://www.jcex.com/guanyujiacheng/jiachengjieshao/index.html) – fundada em 2000, vendedores de comércio eletrónico transfronteiriço, Huamao 2021
@@ -118,5 +118,5 @@ Na sua linha de pequenas encomendas, a JCEX indica aos vendedores 13 a 16 dias �
 - [JCEX: 国际快递与快运 (expresso e carga)](https://www.jcex.com/chanpinyufuwu/guojikuaiyun/1438101270410715138.html) – entregue pelos correios ou transportadoras comerciais
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – taxa de tratamento da União de 2 € desde 1 de novembro de 2026
 - [European Commission: Guidance on the 3 EUR customs duty and Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € por tipo de produto vendido à distância, qualquer que seja o valor
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek mostra, formato do número, linhas de armazém e traspasse, textos dos registos, linhas retransmitidas da USPS e da Colissimo, linhas escritas antecipadamente
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek mostra, formato do número, linhas de armazém e passagem, textos dos registos, linhas retransmitidas da USPS e da Colissimo, linhas escritas antecipadamente
 :::

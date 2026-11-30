@@ -51,7 +51,7 @@ Palautettavana oleva paketti voidaan yhä skannata varikolla ja lähettää uude
 
 ## Straightship-toimitus Kanadassa: kuka paketin tuo
 
-Straightshipin seuranta on tarkoitettu Kanadaan: sen otsikko on "Canada B2C Shipment Tracking". Straightship kertoo oman toimitusverkostonsa kattavan 95% Kanadan väestöstä yli 85 toimituskeskuksella, ja jakelurivi lupaa toimituksen ennen klo 21. Se toimittaa myös kiinalaiselle logistiikkayritykselle [JS Express](carrier:js-express): JS Expressin seuranta näyttää Straightshipin skannaukset Kanadassa, ja kun JS Expressin tietueessa on `STRTD`- tai `STRCA`-numero, Peek kysyy myös Straightshipiltä.
+Straightshipin seuranta on tarkoitettu Kanadaan: sen otsikko on "Canada B2C Shipment Tracking". Straightship kertoo oman toimitusverkostonsa kattavan 95% Kanadan väestöstä yli 85 toimituskeskuksella, ja jakelurivi lupaa toimituksen ennen klo 21. Se toimittaa perille myös kiinalaisen logistiikkayrityksen [JS Express](carrier:js-express) paketteja: JS Expressin seuranta näyttää Straightshipin skannaukset Kanadassa, ja kun JS Expressin tietueessa on `STRTD`- tai `STRCA`-numero, Peek kysyy myös Straightshipiltä.
 
 Paketeille, jotka se tuo Kanadaan Yhdysvalloista, Straightship tarjoaa eri vaihtoehtoja viimeisen mailin kuljettajiksi: oman verkostonsa, [Canada Postin](carrier:canada-post) tai [UPS:n](carrier:ups) sekä englanninkielisellä sivullaan [Purolatorin](carrier:purolator), mutta kiinankielisellä sivullaan FedExin. Valinta riippuu lähetyksestä. Straightship kertoo palvelun toimittavan 6–10 päivässä ja tullaavan 24 tunnissa. Sen seuranta näyttää vain Straightshipin omat varikot eikä nimeä muuta kuljetusyhtiötä tai toista numeroa.
 

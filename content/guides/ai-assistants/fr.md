@@ -107,7 +107,7 @@ Il ne peut jamais supprimer un colis : ça, tu le fais dans Peek. Pour le reste,
 
 | Autorisation sur l'écran de Peek | Ce que l'assistant peut alors faire |
 | --- | --- |
-| « Voir tes colis : où chacun se trouve, quand il est prévu, son historique, ta note et ce que Peek a gardé de tes e-mails » | Lister tes colis, et en ouvrir un avec ses scans, ta note et ce que Peek a gardé de tes e-mails |
+| « Voir tes colis : où chacun se trouve, quand il est prévu, son historique, ta note et ce que Peek a gardé de tes e-mails » | Lister tes colis, et en ouvrir un avec ses scans, ta note et ce que Peek a gardé de tes e-mails |
 | « Ajouter des colis à partir des numéros de suivi que tu lui donnes » | Ajouter des colis |
 | « Changer le nom, le transporteur ou les notifications de tes colis, et les archiver ou les restaurer » | Renommer un colis, changer son transporteur, couper ou réactiver ses notifications ou les e-mails de Peek, et l'archiver ou le restaurer |
 

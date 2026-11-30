@@ -76,7 +76,7 @@ Regarde sous « Derniers e-mails » : chaque e-mail indique ce qu'il a donné.
 | « Déjà dans tes livraisons : nom de la boutique ajouté » | Pareil, et le colis sans nom a pris celui de la boutique. Un nom que tu as donné reste |
 | « Déjà livré : pas ajouté » | L'objet dit qu'il a été livré. Une livraison ratée, ou une livraison en point de retrait ou en consigne, compte comme en route |
 | « En attente de l’expédition par la boutique » | Son lien vers la page de suivi de la boutique ne nomme encore aucun colis. Peek ajoute le colis dès que la boutique l'expédie |
-| « Pas un e-mail d’expédition : non lu » | Son objet ne contient de mot d'expédition dans aucune langue, il ne vient pas d'un transporteur, et aucun lien ne nomme un colis : une newsletter, une facture. Peek ne lit que ses liens et n'en garde rien. Plusieurs à la suite tiennent sur une ligne |
+| « Pas un e-mail d’expédition : non lu » | Son objet ne contient de mot d'expédition dans aucune langue, il ne vient pas d'un transporteur, et aucun lien ne nomme un colis : une newsletter, une facture. Peek ne lit que ses liens et n'en garde rien. Plusieurs à la suite tiennent sur une ligne |
 | « Non lu : limite du jour atteinte » | Une limite quotidienne est atteinte : sur les e-mails envoyés à ton adresse (par jour UTC), ou sur les colis que ton compte ajoute, par e-mail ou à la main. À partir de la moitié de la limite d'e-mails, la page affiche combien tu en as utilisé |
 | « Non ajouté : tes livraisons sont pleines » | Ton compte contient 50 colis actifs, 500 avec les colis archivés |
 

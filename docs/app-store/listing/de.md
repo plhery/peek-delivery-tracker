@@ -71,7 +71,7 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Wenn sich Peek unerwartet schließt, sendet die App beim nächsten Öffnen einen Absturzbericht, damit wir den Fehler schneller beheben können. Er enthält, wo die App stehen geblieben ist, das Modell deines Geräts und die System- und App-Version, nie deine Pakete, Sendungsnummern oder deinen Namen.
-• Bei einem Paket, das der Absender noch nicht an den Zusteller übergeben hat, steht jetzt nur noch ein kurzer Satz.
-• Wurde in einer Sendungsnummer eine Ziffer doppelt getippt, schlägt Peek jetzt die wohl gemeinte Nummer vor, mit einer Taste, um sie zu verfolgen.
+• Erfasst ein Zusteller zwei Updates mit derselben Uhrzeit, übernimmt Peek jetzt seine Reihenfolge, sodass das neueste oben steht.
+• Fast 100 weitere Zusteller sind jetzt in Peeks Liste, die meisten davon Spediteure, die aus China versenden.
+• Im Reisepass bewegen sich die Briefmarken jetzt flüssiger, wenn du sie drückst oder ihre Details öffnest.
 ```

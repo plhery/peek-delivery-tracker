@@ -71,7 +71,7 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Si Peek se cierra de forma inesperada, ahora envía un informe del fallo la próxima vez que lo abras, para que podamos corregirlo antes. Indica dónde se detuvo la app, el modelo de tu dispositivo y las versiones del sistema y de la app, nunca tus paquetes, números de seguimiento ni tu nombre.
-• Un paquete que el remitente aún no ha entregado al transportista lo dice ahora en una sola frase.
-• Si un número de seguimiento tiene una cifra escrita dos veces, Peek ahora sugiere el número que seguramente querías, con un botón para seguirlo.
+• Cuando un transportista registra dos actualizaciones con la misma hora, Peek ahora respeta su orden, así que la más reciente aparece arriba.
+• Casi 100 transportistas más están ahora en la lista de Peek, la mayoría transitarios que envían desde China.
+• En Pasaporte, los sellos se mueven con más suavidad al pulsarlos o abrir sus detalles.
 ```

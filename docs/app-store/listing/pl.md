@@ -71,7 +71,7 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Gdy Peek nieoczekiwanie się zamknie, przy następnym uruchomieniu wyśle raport o awarii, żebyśmy mogli szybciej naprawić błąd. Raport zawiera miejsce, w którym aplikacja się zatrzymała, model urządzenia oraz wersje systemu i aplikacji. Nie zawiera przesyłek, numerów przesyłek ani imienia i nazwiska.
-• Przy przesyłce, której nadawca jeszcze nie przekazał przewoźnikowi, widać teraz tylko jedno krótkie zdanie.
-• Gdy w numerze przesyłki jakaś cyfra jest wpisana dwa razy, Peek podpowiada teraz numer, o który prawdopodobnie chodziło, z przyciskiem do jego śledzenia.
+• Gdy przewoźnik zapisze dwie aktualizacje o tej samej godzinie, Peek zachowuje teraz jego kolejność, więc najnowsza jest na górze.
+• Na liście Peeka jest teraz prawie 100 nowych przewoźników, w większości spedytorów wysyłających z Chin.
+• W Paszporcie znaczki poruszają się płynniej, gdy je naciskasz lub otwierasz ich szczegóły.
 ```

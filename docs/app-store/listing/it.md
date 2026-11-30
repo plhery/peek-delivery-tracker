@@ -71,7 +71,7 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Se Peek si chiude all’improvviso, ora invia un rapporto sull’arresto anomalo alla successiva apertura, così possiamo correggere il problema prima. Indica dove si è fermata l’app, il modello del tuo dispositivo e le versioni del sistema e dell’app, mai i tuoi pacchi, i numeri di tracciamento o il tuo nome.
-• Un pacco che il mittente non ha ancora affidato al corriere ora lo dice in una sola frase.
-• Se in un numero di tracciamento una cifra è stata digitata due volte, Peek ora suggerisce il numero che probabilmente intendevi, con un pulsante per tracciarlo.
+• Quando un corriere registra due aggiornamenti con lo stesso orario, Peek ora ne rispetta l’ordine, così il più recente è in cima.
+• Quasi 100 corrieri in più sono ora nell’elenco di Peek, per lo più spedizionieri che inviano dalla Cina.
+• In Passaporto, i francobolli si muovono in modo più fluido quando li premi o ne apri i dettagli.
 ```

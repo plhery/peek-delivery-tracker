@@ -73,7 +73,7 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• If Peek closes unexpectedly, it now sends a crash report the next time you open it, so we can fix the problem sooner. The report says where in the app it stopped, your device’s model and the system and app versions, never your parcels, tracking numbers or name.
-• A parcel the sender hasn’t handed to the carrier yet now says so in one short sentence.
-• If a tracking number has a digit typed twice, Peek now suggests the number you probably meant, with a button to track it.
+• When a carrier logs two updates with the same time, Peek now keeps them in the carrier’s order, so the latest one is on top.
+• Nearly 100 more carriers are now on Peek’s list, most of them forwarders that ship from China.
+• In Passport, stamps move more smoothly when you press them or open their details.
 ```

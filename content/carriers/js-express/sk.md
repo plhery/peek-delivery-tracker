@@ -6,7 +6,7 @@ published: 2026-11-29
 updated: 2026-11-29
 ---
 
-JS Express (急速国际, aj JS EXP) je čínska logistická spoločnosť pre cezhraničné e-shopy, ktorú v Su-čou prevádzkuje 急创速供应链管理（苏州）有限公司. Ak obchod poslal vašu objednávku cez JS Express, číslo sa začína na JSE a končí na YQ: vložte ho do poľa vyššie. JS Express dostane zásielku z Číny a kuriér vo vašej krajine ju doručí: história ukazuje USPS, GOFO alebo SpeedX v USA, Straightship v Kanade, Yodel v Spojenom kráľovstve, DHL, iMile alebo J&T Express v Nemecku, Colissimo vo Francúzsku a CTT Express v Španielsku, a na niektorých linkách FedEx.
+JS Express (急速国际, aj JS EXP) je čínska logistická spoločnosť pre cezhraničné e-shopy, ktorú v Su-čou prevádzkuje 急创速供应链管理（苏州）有限公司. Ak obchod poslal vašu objednávku cez JS Express, číslo sa začína na JSE a končí na YQ: vložte ho do poľa vyššie. JS Express vyvezie zásielku z Číny a kuriér vo vašej krajine ju doručí: história ukazuje USPS, GOFO alebo SpeedX v USA, Straightship v Kanade, Yodel v Spojenom kráľovstve, DHL, iMile alebo J&T Express v Nemecku, Colissimo vo Francúzsku a CTT Express v Španielsku, a na niektorých linkách FedEx.
 
 ## Sledovacie číslo JS Express: ako vyzerá
 
@@ -39,7 +39,7 @@ Stránka JS Express uvádza každý sken ako čas, miesto v 【zátvorkách】 a
 | `Arrive at transit center` | V tranzitnom centre JS Express v Číne medzi triedením a odchodom. | „In transit“ |
 | `Item departed from origin.`, `Arrive at international airport to abroad` | Na ceste von, potom na letisku v Číne. | „In transit“ |
 | `Arrived at export center`, `Exports Center Sorting and Packing`, `Arrived at Origin Port` | Na niektorých linkách medzi predchádzajúcimi dvoma: exportné centrum v Číne vytriedi a zabalí zásielku, potom dorazí do prístavu odchodu z Číny. | „In transit“ |
-| `Shipment arrived at facility and measured.`, `Depart from facility to service provider.` | Zariadenie v Číne zásielku odváži a zmeria a pošle ďalej na linku, ktorá ju odletí. | „In transit“ |
+| `Shipment arrived at facility and measured.`, `Depart from facility to service provider.` | Zariadenie v Číne zásielku odváži a zmeria a pošle ďalej na linku, ktorá ju prepraví lietadlom. | „In transit“ |
 | `Start on-site transportation and shipment` | Na letisku v Číne po príjazde: začala sa manipulácia na mieste pred prepustením čínskou vývoznou colnicou. | „In transit“ |
 | `Released From Export Customs` | Čínska vývozná colnica je hotová. Nie colnica vašej krajiny. | „In transit“ |
 | `DEPART ORIGIN AIRPORT`, `Departure from the original airport`, `Item Flight departure`, `Initial landing`, `Connecting flights flight takeoff` | Let odletel, niekedy s medzipristátím a nadväzujúcim letom. | „In transit“ |
@@ -69,7 +69,7 @@ Stránka JS Express uvádza každý sken ako čas, miesto v 【zátvorkách】 a
 
 ## Kto doručuje zásielky JS Express
 
-**Spojené štáty.** História JS Express ukazuje doručovanie cez [USPS](carrier:usps) so skenmi USPS až po doručenie, alebo [GOFO](carrier:gofo) so skenmi GOFO od triediaceho centra po rozvoz, alebo [SpeedX](carrier:speedx), ktorého skeny ho nemenuje. Keď má zásielku USPS, prijíma USPS žiadosť o pátranie Missing Mail od odosielateľa alebo príjemcu od 7 dní po podaní.
+**Spojené štáty.** História JS Express ukazuje doručovanie cez [USPS](carrier:usps) so skenmi USPS až po doručenie, alebo [GOFO](carrier:gofo) so skenmi GOFO od triediaceho centra po rozvoz, alebo [SpeedX](carrier:speedx), ktorého skeny ho nemenujú. Keď má zásielku USPS, prijíma USPS žiadosť o pátranie Missing Mail od odosielateľa alebo príjemcu od 7 dní po podaní.
 
 **Kanada.** Časť zásielok JS Express doručuje kanadský kuriér [Straightship](carrier:straightship); jeho skeny sa zobrazujú v histórii JS Express.
 

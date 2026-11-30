@@ -1,6 +1,6 @@
 ---
 title: JS Express seuranta: JSE…YQ-numerot, skannaukset ja jakelu
-description: Seuraa JS Express (急速国际) -pakettia Kiinasta: miltä JSE…YQ-numero näyttää, mitä skannaukset tarkoittavat ja kuka toimittaa Yhdysvalloissa ja Euroopassa.
+description: Seuraa JS Express (急速国际) -pakettia Kiinasta: miltä JSE…YQ-numero näyttää, mitä skannaukset tarkoittavat ja kuka toimittaa Yhdysvalloissa, Kanadassa ja muualla.
 slug: js-express-paketin-seuranta
 published: 2026-11-29
 updated: 2026-11-29

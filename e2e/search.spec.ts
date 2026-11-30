@@ -28,13 +28,14 @@ const guideLanguages = GUIDE_LANGUAGES.filter((language) => language !== 'en');
 const questions: Record<string, string> = {
   de: 'Wo ist mein Paket?', fr: 'Où est mon colis\u202f?', it: 'Dov’è il mio pacco?',
   es: '¿Dónde está mi paquete?', pt: 'Onde está a minha encomenda?', 'pt-br': 'Cadê minha encomenda?', pl: 'Gdzie jest moja paczka?',
-  ru: 'Где моя посылка?', zh: '我的包裹到哪儿了？',
+  ru: 'Где моя посылка?', zh: '我的包裹到哪儿了？', uk: 'Де моя посилка?',
 };
 /** What Peek is, as each language's title ends. */
 const taglines: Record<string, string> = {
   en: 'Universal Package & Parcel Tracker', de: 'Universelle Paketverfolgung', fr: 'Suivi de colis universel', it: 'Tracciamento pacchi universale',
   es: 'Seguimiento universal de paquetes', pt: 'Seguimento universal de encomendas', 'pt-br': 'Rastreamento universal de encomendas',
   pl: 'Uniwersalne śledzenie przesyłek', ru: 'Универсальный трекер посылок и отправлений', zh: '一站式快递包裹跟踪',
+  uk: 'Універсальний трекер посилок і відправлень',
 };
 /** The landing's title in a language: the question it answers, then what Peek is. */
 const titleIn = (language: string) => `Peek — ${language === 'en' ? 'Where’s my parcel?' : questions[language]} ${taglines[language]}`;

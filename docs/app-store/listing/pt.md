@@ -73,4 +73,5 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ```text
 • Se o Peek fechar inesperadamente, envia agora um relatório de erro da próxima vez que o abrires, para corrigirmos o problema mais depressa. Diz onde a app parou, o modelo do teu dispositivo e as versões do sistema e da app, nunca as tuas encomendas, números de seguimento nem o teu nome.
 • Uma encomenda que o remetente ainda não entregou à transportadora diz agora isso numa só frase.
+• Se um número de seguimento tiver um algarismo escrito duas vezes, o Peek sugere agora o número que provavelmente querias, com um botão para o seguir.
 ```

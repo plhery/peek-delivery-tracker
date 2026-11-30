@@ -73,4 +73,5 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ```text
 • Se Peek si chiude all’improvviso, ora invia un rapporto sull’arresto anomalo alla successiva apertura, così possiamo correggere il problema prima. Indica dove si è fermata l’app, il modello del tuo dispositivo e le versioni del sistema e dell’app, mai i tuoi pacchi, i numeri di tracciamento o il tuo nome.
 • Un pacco che il mittente non ha ancora affidato al corriere ora lo dice in una sola frase.
+• Se in un numero di tracciamento una cifra è stata digitata due volte, Peek ora suggerisce il numero che probabilmente intendevi, con un pulsante per tracciarlo.
 ```

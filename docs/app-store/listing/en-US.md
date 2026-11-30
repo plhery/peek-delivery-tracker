@@ -75,4 +75,5 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ```text
 • If Peek closes unexpectedly, it now sends a crash report the next time you open it, so we can fix the problem sooner. The report says where in the app it stopped, your device’s model and the system and app versions, never your packages, tracking numbers or name.
 • A package the sender hasn’t handed to the carrier yet now says so in one short sentence.
+• If a tracking number has a digit typed twice, Peek now suggests the number you probably meant, with a button to track it.
 ```

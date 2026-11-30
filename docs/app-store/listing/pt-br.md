@@ -73,4 +73,5 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ```text
 • Se o Peek fechar inesperadamente, ele agora envia um relatório de falha na próxima vez que você abrir o app, para corrigirmos o problema mais rápido. O relatório mostra onde o app parou, o modelo do seu aparelho e as versões do sistema e do app, nunca suas encomendas, códigos de rastreamento ou seu nome.
 • Uma encomenda que o remetente ainda não entregou à transportadora agora diz isso em uma frase só.
+• Se um código de rastreamento tiver um dígito digitado duas vezes, o Peek agora sugere o código que você provavelmente quis dizer, com um botão para rastreá-lo.
 ```

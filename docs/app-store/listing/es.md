@@ -73,4 +73,5 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ```text
 • Si Peek se cierra de forma inesperada, ahora envía un informe del fallo la próxima vez que lo abras, para que podamos corregirlo antes. Indica dónde se detuvo la app, el modelo de tu dispositivo y las versiones del sistema y de la app, nunca tus paquetes, números de seguimiento ni tu nombre.
 • Un paquete que el remitente aún no ha entregado al transportista lo dice ahora en una sola frase.
+• Si un número de seguimiento tiene una cifra escrita dos veces, Peek ahora sugiere el número que seguramente querías, con un botón para seguirlo.
 ```

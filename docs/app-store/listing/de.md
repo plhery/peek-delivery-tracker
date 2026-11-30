@@ -73,4 +73,5 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ```text
 • Wenn sich Peek unerwartet schließt, sendet die App beim nächsten Öffnen einen Absturzbericht, damit wir den Fehler schneller beheben können. Er enthält, wo die App stehen geblieben ist, das Modell deines Geräts und die System- und App-Version, nie deine Pakete, Sendungsnummern oder deinen Namen.
 • Bei einem Paket, das der Absender noch nicht an den Zusteller übergeben hat, steht jetzt nur noch ein kurzer Satz.
+• Wurde in einer Sendungsnummer eine Ziffer doppelt getippt, schlägt Peek jetzt die wohl gemeinte Nummer vor, mit einer Taste, um sie zu verfolgen.
 ```

@@ -75,4 +75,5 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ```text
 • Si Peek se ferme de façon inattendue, l’app envoie désormais un rapport de plantage à sa prochaine ouverture, pour qu’on puisse corriger le problème plus vite. Il indique où l’app s’est arrêtée, le modèle de ton appareil et les versions du système et de l’app, jamais tes colis, tes numéros de suivi ni ton nom.
 • Un colis que l’expéditeur n’a pas encore remis au transporteur l’indique désormais en une seule phrase.
+• Si un numéro de suivi contient un chiffre tapé deux fois, Peek propose désormais le numéro que tu voulais sans doute saisir, avec un bouton pour le suivre.
 ```

@@ -36727,7 +36727,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Tallinn",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cargobus"
     },
     "trackingUrlTemplate": "https://cargobusee.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -50836,7 +50836,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Copenhagen",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "brink-transport"
     },
     "trackingUrlTemplate": "https://brinkdk.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -55238,7 +55238,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Tallinn",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jet-express-ee"
     },
     "trackingUrlTemplate": "https://portal.kuller.ee/opter/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -56746,7 +56746,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "a3-transport"
     },
     "trackingUrlTemplate": "https://a3transportno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -56831,7 +56831,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "apollo-budbiler"
     },
     "trackingUrlTemplate": "https://apollono.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -56862,7 +56862,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "bla-kurer"
     },
     "trackingUrlTemplate": "https://blakurerno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -57303,7 +57303,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hss-transport"
     },
     "trackingUrlTemplate": "https://hssno.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -57334,7 +57334,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hurtig-gutta"
     },
     "trackingUrlTemplate": "https://hurtigguttano.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -57415,7 +57415,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "itide"
     },
     "trackingUrlTemplate": "https://itideno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -57477,7 +57477,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kurer-as"
     },
     "trackingUrlTemplate": "https://opter.kurer.no/opter/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -57528,7 +57528,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Stockholm",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "lillebil"
     },
     "trackingUrlTemplate": "https://kundportal.lillebil.se/opter/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -57581,7 +57581,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "meyership"
     },
     "trackingUrlTemplate": "https://kundeportal.meyership.no/ms/opter/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -57823,7 +57823,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "quick-transport"
     },
     "trackingUrlTemplate": "https://quickno.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -57875,7 +57875,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Stockholm",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sandahls"
     },
     "trackingUrlTemplate": "https://portal.sandahlsbolagen.se/opter/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -57942,7 +57942,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Stockholm",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "smafrakt"
     },
     "trackingUrlTemplate": "https://smafraktse.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -58107,7 +58107,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "trobud"
     },
     "trackingUrlTemplate": "https://trobudno.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -59107,7 +59107,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Stockholm",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "alfta-frakt"
     },
     "trackingUrlTemplate": "https://alftafraktse.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59139,7 +59139,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "bergen-transport-sentral"
     },
     "trackingUrlTemplate": "https://bergentsno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59257,7 +59257,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "eek-logistikk"
     },
     "trackingUrlTemplate": "https://eek.driftcentral.net/opter/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59289,7 +59289,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "em-distribusjon"
     },
     "trackingUrlTemplate": "https://emdno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59342,7 +59342,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hadeland-bud"
     },
     "trackingUrlTemplate": "https://hadelandbudno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59372,7 +59372,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "loadmaster-no"
     },
     "trackingUrlTemplate": "https://loadmasterno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59451,7 +59451,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sped-trans"
     },
     "trackingUrlTemplate": "https://amp.andmork.com/opter/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59483,7 +59483,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "svenns-transport"
     },
     "trackingUrlTemplate": "https://svennsno.opter.cloud/TT?keyword={trackingNumber}",
     "linkRules": [
@@ -59546,7 +59546,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tromso-budbil-sentral"
     },
     "trackingUrlTemplate": "https://tbsno.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -59626,7 +59626,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Stockholm",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "varubud"
     },
     "trackingUrlTemplate": "https://varubudse.opter.cloud/tt?keyword={trackingNumber}",
     "linkRules": [
@@ -79128,6 +79128,421 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.gdwse.com/track.html"
+  },
+  "aiya": {
+    "displayName": "AIYA International",
+    "aliases": [
+      "AIYA",
+      "艾丫国际",
+      "艾丫国际货运",
+      "浙江艾丫国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1b6ddb",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://aygj.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "aygj.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://aygj.kingtrans.net/WebTrack"
+  },
+  "chengtian": {
+    "displayName": "Chengtian International",
+    "aliases": [
+      "CTGJ",
+      "诚天国际",
+      "诚天国际供应链",
+      "诚天国际供应链（深圳）有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#e60012",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.233trans.com/query",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.233trans.com/query",
+    "helpUrl": "https://www.233trans.com/contact"
+  },
+  "europarcel": {
+    "displayName": "Europarcel",
+    "aliases": [
+      "EuroParcel",
+      "Europarcel International Service"
+    ],
+    "countries": [
+      "AU"
+    ],
+    "color": "#dd3333",
+    "selectable": true,
+    "timezone": "Australia/Perth",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://europarcel.com.au/parcel-tracking/?ext_number={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "europarcel.com.au",
+          "www.europarcel.com.au"
+        ],
+        "pathPattern": "^/parcel-tracking/?$",
+        "params": [
+          "ext_number"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://europarcel.com.au/parcel-tracking/",
+    "helpUrl": "https://europarcel.com.au/contact/"
+  },
+  "hualihang": {
+    "displayName": "Hualihang Supply Chain",
+    "aliases": [
+      "HLH",
+      "Hulihang",
+      "华利航",
+      "深圳市华利航供应链有限公司"
+    ],
+    "countries": [
+      "CN",
+      "HK"
+    ],
+    "color": "#f04e1d",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://hlh.itdida.com/itdida-flash/website/landing"
+  },
+  "hx-express": {
+    "displayName": "HX Express",
+    "aliases": [
+      "汇翔国际快递",
+      "汇翔跨境物流",
+      "汇翔国际货运",
+      "广州汇翔国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN",
+      "SG",
+      "MY",
+      "VN",
+      "PH",
+      "ID",
+      "TH"
+    ],
+    "color": "#0064c8",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.hx-ep.com/",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.hx-ep.com/"
+  },
+  "istore-isend": {
+    "displayName": "iStore iSend",
+    "aliases": [
+      "iStoreiSend",
+      "Store & Send Logistics",
+      "Store & Send Logistics Sdn. Bhd."
+    ],
+    "countries": [
+      "MY",
+      "SG",
+      "TH"
+    ],
+    "color": "#028db1",
+    "selectable": true,
+    "timezone": "Asia/Kuala_Lumpur",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://istoreisend.com/tracking-page/",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://istoreisend.com/tracking-page/"
+  },
+  "knl": {
+    "displayName": "KNL",
+    "aliases": [
+      "KNL-CN",
+      "Chuanri International",
+      "川日国际",
+      "川日物流",
+      "川日国际物流（深圳）有限公司"
+    ],
+    "countries": [
+      "CN",
+      "JP"
+    ],
+    "color": "#df1f29",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://cje56.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "cje56.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://cje56.kingtrans.net/WebTrack"
+  },
+  "more-logistics": {
+    "displayName": "More Logistics",
+    "aliases": [
+      "More Logistics Limited",
+      "茂业国际物流",
+      "茂业国际物流有限公司",
+      "茂业物流",
+      "广州茂业货运代理有限公司"
+    ],
+    "countries": [
+      "HK",
+      "CN"
+    ],
+    "color": "#ff5555",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.gzmywl.com/p/tracking?t={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.gzmywl.com"
+        ],
+        "pathPattern": "^/p/tracking/?$",
+        "params": [
+          "t"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.gzmywl.com/p/tracking"
+  },
+  "myline": {
+    "displayName": "Myline",
+    "aliases": [
+      "Myline56"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#2a476d",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.myline56.com/",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.myline56.com/"
+  },
+  "wings-express": {
+    "displayName": "Wings Express",
+    "aliases": [
+      "WEX",
+      "Wings International Logistics",
+      "WEX - Wings Express"
+    ],
+    "countries": [
+      "PK"
+    ],
+    "color": "#3f517e",
+    "selectable": true,
+    "timezone": "Asia/Karachi",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://tracking.wex.com.pk/track?awb_numbers={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "tracking.wex.com.pk"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "awb_numbers"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.wex.com.pk/track",
+    "helpUrl": "https://www.wex.com.pk/contact.php"
+  },
+  "xiangcheng": {
+    "displayName": "Xiangcheng International Logistics",
+    "aliases": [
+      "湘诚国际",
+      "湘诚国际物流",
+      "上海湘诚国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#2d5193",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.xcexp.cn/search_order.aspx?trackNumber={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.xcexp.cn"
+        ],
+        "pathPattern": "^/search_order\\.aspx$",
+        "params": [
+          "trackNumber"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.xcexp.cn/search_order.aspx"
+  },
+  "yme": {
+    "displayName": "YME",
+    "aliases": [
+      "YM Trans",
+      "运盟",
+      "运盟集团",
+      "运盟（广州）国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN",
+      "RU",
+      "BY",
+      "KZ"
+    ],
+    "color": "#fca952",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.ym-trans.com/search/index.html",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.ym-trans.com/search/index.html"
+  },
+  "yuex": {
+    "displayName": "YUEX Logistics",
+    "aliases": [
+      "YUEX",
+      "悦翔国际",
+      "深圳市悦翔国际货运代理有限公司",
+      "Shenzhen YUEX International Transport"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#2366a9",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://yx.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "yx.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://yx.kingtrans.net/WebTrack"
+  },
+  "zhong-yuan-express": {
+    "displayName": "Zhong Yuan International Express",
+    "aliases": [
+      "ZY",
+      "中远快运",
+      "中远国际快运",
+      "中远国际快运有限公司",
+      "中遠國際快運有限公司",
+      "Zhong Yuan International Express Co., Limited"
+    ],
+    "countries": [
+      "HK",
+      "CN"
+    ],
+    "color": "#ff6600",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.zy100-express.com/search_kuai_di/search/orderid/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.zy100-express.com",
+          "zy100-express.com"
+        ],
+        "path": "^/search_kuai_di/search/orderid/([^/?#]+)/?$"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.zy100-express.com/",
+    "helpUrl": "https://www.zy100-express.com/cms/c/contactus"
   }
 } as const;
 
@@ -81585,7 +82000,21 @@ export const CARRIER_IDS = [
   "polar-air-cargo",
   "shengyu",
   "tarom-cargo",
-  "wse-logistics"
+  "wse-logistics",
+  "aiya",
+  "chengtian",
+  "europarcel",
+  "hualihang",
+  "hx-express",
+  "istore-isend",
+  "knl",
+  "more-logistics",
+  "myline",
+  "wings-express",
+  "xiangcheng",
+  "yme",
+  "yuex",
+  "zhong-yuan-express"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

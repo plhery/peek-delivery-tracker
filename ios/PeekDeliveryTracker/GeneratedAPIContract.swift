@@ -2469,6 +2469,20 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let shengyu = CarrierID(rawValue: "shengyu")
     static let taromCargo = CarrierID(rawValue: "tarom-cargo")
     static let wseLogistics = CarrierID(rawValue: "wse-logistics")
+    static let aiya = CarrierID(rawValue: "aiya")
+    static let chengtian = CarrierID(rawValue: "chengtian")
+    static let europarcel = CarrierID(rawValue: "europarcel")
+    static let hualihang = CarrierID(rawValue: "hualihang")
+    static let hxExpress = CarrierID(rawValue: "hx-express")
+    static let istoreIsend = CarrierID(rawValue: "istore-isend")
+    static let knl = CarrierID(rawValue: "knl")
+    static let moreLogistics = CarrierID(rawValue: "more-logistics")
+    static let myline = CarrierID(rawValue: "myline")
+    static let wingsExpress = CarrierID(rawValue: "wings-express")
+    static let xiangcheng = CarrierID(rawValue: "xiangcheng")
+    static let yme = CarrierID(rawValue: "yme")
+    static let yuex = CarrierID(rawValue: "yuex")
+    static let zhongYuanExpress = CarrierID(rawValue: "zhong-yuan-express")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -4871,6 +4885,20 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .shengyu,
         .taromCargo,
         .wseLogistics,
+        .aiya,
+        .chengtian,
+        .europarcel,
+        .hualihang,
+        .hxExpress,
+        .istoreIsend,
+        .knl,
+        .moreLogistics,
+        .myline,
+        .wingsExpress,
+        .xiangcheng,
+        .yme,
+        .yuex,
+        .zhongYuanExpress,
     ]
 
     init(from decoder: Decoder) throws {

@@ -63083,7 +63083,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/London",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "palletonline"
     },
     "trackingUrlTemplate": "https://palletonline.co.uk/track?tn={trackingNumber}",
     "linkRules": [

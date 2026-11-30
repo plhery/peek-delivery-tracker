@@ -251,14 +251,18 @@ extension Parcel {
     }
 
     /// Newest first; scans of one instant by delivery progress, then in the order their source
-    /// listed them (`tieOrder`, a scan without one after those with one), then by id.
+    /// listed them (`tieOrder`, a scan without one after those with one), then by id. Customs and
+    /// in transit go by the source's order before their progress: a source that lists a clearance
+    /// and the leg after it in one second says which came last (the web's `laterAtOneInstant`).
     static func eventPrecedes(_ lhs: TrackingEvent, _ rhs: TrackingEvent) -> Bool {
         let left = DateParser.date(lhs.occurredAt)?.timeIntervalSince1970 ?? 0
         let right = DateParser.date(rhs.occurredAt)?.timeIntervalSince1970 ?? 0
         if left == right {
-            if lhs.stage != rhs.stage { return lhs.stage.eventOrder > rhs.stage.eventOrder }
+            let rank = { (stage: TrackingStage) in (stage == .customs ? TrackingStage.inTransit : stage).eventOrder }
+            if rank(lhs.stage) != rank(rhs.stage) { return rank(lhs.stage) > rank(rhs.stage) }
             let (leftTie, rightTie) = (max(lhs.tieOrder ?? -1, -1), max(rhs.tieOrder ?? -1, -1))
             if leftTie != rightTie { return leftTie > rightTie }
+            if lhs.stage != rhs.stage { return lhs.stage.eventOrder > rhs.stage.eventOrder }
             return lhs.id.uuidString > rhs.id.uuidString
         }
         return left > right

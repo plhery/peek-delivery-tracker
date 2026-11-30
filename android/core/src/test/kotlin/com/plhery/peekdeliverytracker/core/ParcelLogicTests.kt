@@ -948,6 +948,33 @@ class ParcelLogicTests {
     }
 
     @Test
+    fun aClearanceAndAScanInTransitOfOneInstantReadInTheOrderTheirSourceListedThem() {
+        val packageId = UUID.randomUUID()
+        val at = "2026-11-28T19:55:00Z"
+        // AliExpress lists "clearance started" (customs), then "clearance complete" (in transit), in one minute.
+        val started = event(packageId, TrackingStage.Customs, at).copy(id = UUID.fromString("ffffffff-0000-4000-8000-000000000001"), tieOrder = 0)
+        val complete = event(packageId, TrackingStage.InTransit, at).copy(id = UUID.fromString("00000000-0000-4000-8000-000000000001"), tieOrder = 1)
+        assertEquals(TrackingStage.InTransit, makeParcel(id = packageId, events = listOf(started, complete)).currentStage)
+        // The leg, then the clearance, keeps the clearance last; without the source's order, the clearance stays last.
+        assertEquals(TrackingStage.Customs, makeParcel(id = packageId, events = listOf(started.copy(tieOrder = 1), complete.copy(tieOrder = 0))).currentStage)
+        assertEquals(TrackingStage.Customs, makeParcel(id = packageId, events = listOf(started.copy(tieOrder = null), complete.copy(tieOrder = null))).currentStage)
+    }
+
+    @Test
+    fun otherStagesOfOneInstantGoByProgressOverTheirSourcesListing() {
+        val packageId = UUID.randomUUID()
+        val at = "2026-11-20T09:00:00Z"
+        // FedEx, SXW Express and Spring GDS list an acceptance after the scan in transit; Spring GDS a scan in transit after the round.
+        listOf(TrackingStage.Accepted to TrackingStage.InTransit, TrackingStage.InTransit to TrackingStage.OutForDelivery).forEach { (listedLast, moved) ->
+            val first = event(packageId, moved, at).copy(id = UUID.fromString("00000000-0000-4000-8000-000000000001"), tieOrder = 0)
+            val last = event(packageId, listedLast, at).copy(id = UUID.fromString("ffffffff-0000-4000-8000-000000000001"), tieOrder = 1)
+            val parcel = makeParcel(id = packageId, events = listOf(last, first))
+            assertEquals(listOf(first.id, last.id), parcel.sortedEvents.map { it.id })
+            assertEquals(moved, parcel.currentStage)
+        }
+    }
+
+    @Test
     fun generatedRequestModelsEncodeApiFieldNamesAndEnumValues() {
         val packageRequest = CreatePackageRequest(
             trackingNumber = "99.34.123456.99999980",

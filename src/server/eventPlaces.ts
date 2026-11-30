@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { SCHEDULED_DELIVERIES } from '../lib/carriers';
-import { currentScan, EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
+import { currentScan, EVENT_STAGE_ORDER, laterAtOneInstant, tieOrder } from '../lib/stages';
 import { recordPeekAiServed, recordPlaceCountryImplausible } from './metrics';
 import { captureOperationalError } from './observability';
 import { CARRIER_DEFINITIONS, classifyWording, RECIPIENT_ACTIONS, recipientAction, type CarrierId } from 'universal-parcel-scraper';
@@ -146,11 +146,10 @@ const SERVICE_DATA = ['add_recognition_pending', DIRECT_HISTORY, 'delivery_probe
  */
 const SERVED_APART = ['planned', 'written_ahead'];
 
-/** Served scans newest first, those of one instant by delivery progress, then in their source's order (`tie_order`). */
+/** Served scans newest first, those of one instant as `laterAtOneInstant` orders them. */
 function newestFirst(left: JsonObject, right: JsonObject): number {
   return (Date.parse(String(right.occurred_at)) || 0) - (Date.parse(String(left.occurred_at)) || 0)
-    || EVENT_STAGE_ORDER.indexOf(String(right.stage)) - EVENT_STAGE_ORDER.indexOf(String(left.stage))
-    || tieOrder(right.tie_order) - tieOrder(left.tie_order);
+    || laterAtOneInstant({ stage: left.stage, tie: left.tie_order }, { stage: right.stage, tie: right.tie_order });
 }
 
 /**
@@ -211,31 +210,55 @@ function restatedSightings(events: readonly JsonObject[]): Set<string> {
 }
 
 /**
- * A delivery or return stored over an hour before its own time, which no carrier re-dated (`retimed_from`): a step
+ * Whether a row was stored over an hour before its own time, and no carrier re-dated it (`retimed_from`): a step
  * written ahead, or a clock read in the wrong zone. It never set the parcel's stage, then or once its time passed
- * (futureScans.ts), so it is served without a stage, in its own words: no app takes it for the parcel's current step,
- * its delivery or its postmark.
+ * (futureScans.ts).
  */
-function withoutEndingAhead(event: JsonObject): JsonObject {
-  return ['delivered', 'returned'].includes(String(event.stage)) && !event.retimed_from && typeof event.stored_at === 'string'
-    && datedAfterCheck(event.occurred_at, 'UTC', new Date(event.stored_at)) ? { ...event, stage: 'pending' } : event;
+function storedAhead(event: JsonObject): boolean {
+  return !event.retimed_from && typeof event.stored_at === 'string' && datedAfterCheck(event.occurred_at, 'UTC', new Date(event.stored_at));
+}
+
+/**
+ * A row stored ahead of its time (`storedAhead`) is served without a stage, in its own words, as the server reads it: no
+ * app takes it for the parcel's current step, its delivery or its postmark, then or once its time has passed.
+ */
+function withoutStageAhead(event: JsonObject): JsonObject {
+  return event.stage !== 'pending' && storedAhead(event) ? { ...event, stage: 'pending' } : event;
+}
+
+/**
+ * The parcel's stored stage (`current_stage`) on its newest scan when that scan has none (a status code its adapter
+ * doesn't map yet, as UPS's "receiver asked for another day" was) and the scans in a stage would tell another: the
+ * summary of the answer that brought it gave the stage, and the apps would headline an older scan's. Not over a
+ * delivery or a return, nor on a row stored ahead of its time (`storedAhead`), whose stage the server never takes.
+ */
+function withStoredStage(row: JsonObject, shown: JsonObject[]): JsonObject[] {
+  const stored = typeof row.current_stage === 'string' && row.current_stage !== 'pending'
+    && EVENT_STAGE_ORDER.includes(row.current_stage) ? row.current_stage : null;
+  if (!stored) return shown;
+  const ordered = shown.filter((event) => !isOwnRow(event)).sort(newestFirst);
+  const newest = ordered[0];
+  if (newest?.stage !== 'pending' || storedAhead(newest) || newest.observed === true) return shown;
+  const current = currentScan(ordered.filter((event) => event.stage !== 'pending'))?.stage;
+  if (current === stored || current === 'delivered' || current === 'returned') return shown;
+  return shown.map((event) => event === newest ? { ...event, stage: stored } : event);
 }
 
 /**
  * The scans of a stored package row its timeline shows: without a provider's copies of its carrier's scans, a
  * sighting a scan already tells (`restatedSightings`) or a twin of a scan in La Poste's other wording (`wordingTwins`),
- * then as `timeline` keeps them, and a delivery or return stored ahead of its time without its stage
- * (`withoutEndingAhead`). A placeholder number's scans are other people's shipments merged under it: only Peek's own
- * rows are shown.
+ * then as `timeline` keeps them; a row stored ahead of its time without its stage (`withoutStageAhead`), and the
+ * newest scan in the parcel's stored stage when it has none (`withStoredStage`). A placeholder number's scans are other
+ * people's shipments merged under it: only Peek's own rows are shown.
  */
 export function shownEvents(row: JsonObject): JsonObject[] {
   const copied = providerCopies(row);
   const placeholder = placeholderNumber(row);
-  const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).map(withoutEndingAhead) : [];
+  const events = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).map(withoutStageAhead) : [];
   const restated = restatedSightings(events);
   const kept = events.filter((event) => !copied.has(String(event.id)) && !restated.has(String(event.id)));
   const twins = wordingTwins(kept);
-  return timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event))));
+  return withStoredStage(row, timeline(kept.filter((event) => !twins.has(String(event.id)) && (!placeholder || isOwnRow(event)))));
 }
 
 /**
@@ -765,8 +788,7 @@ function placedEvents(row: JsonObject): JsonObject {
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
   try {
     const ordered = [...events].sort((a, b) => String(a.occurred_at).localeCompare(String(b.occurred_at))
-      || EVENT_STAGE_ORDER.indexOf(String(a.stage)) - EVENT_STAGE_ORDER.indexOf(String(b.stage))
-      || tieOrder(a.tie_order) - tieOrder(b.tie_order));
+      || laterAtOneInstant({ stage: b.stage, tie: b.tie_order }, { stage: a.stage, tie: a.tie_order }));
     const destination = typeof carrierData.destination_country === 'string' ? carrierData.destination_country : null;
     const carriers = [carrierData.active_tracking_carrier, row.carrier].filter((carrier): carrier is string => typeof carrier === 'string');
     const locate = (where: readonly JsonObject[]) => placesForEvents(where.map((event) => typeof event.location === 'string' ? event.location : null), {

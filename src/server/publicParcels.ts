@@ -17,7 +17,7 @@ import type {
   ApiSyncStatus,
   ApiTrackingEventRow,
 } from '../generated/apiContract';
-import { EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
+import { laterAtOneInstant, tieOrder } from '../lib/stages';
 import { clientNetwork, clientSite, json } from './api';
 import { appleAppIds } from './appleAppLinks';
 import { appFollowsLinks } from './appStoreRelease';
@@ -444,8 +444,7 @@ export function giftEvents(
   destinationCountry: string | null,
 ): ApiTrackingEventRow[] {
   const journey = [...events].sort((a, b) => eventTime(a) - eventTime(b)
-    || EVENT_STAGE_ORDER.indexOf(a.stage) - EVENT_STAGE_ORDER.indexOf(b.stage)
-    || tieOrder(a.tie_order) - tieOrder(b.tie_order)
+    || laterAtOneInstant({ stage: b.stage, tie: b.tie_order }, { stage: a.stage, tie: a.tie_order })
     || a.id.localeCompare(b.id));
   const origin = journey.find((event) => event.place)?.place?.country ?? null;
   const abroad = origin === null ? -1 : journey.findIndex((event) => event.place && event.place.country !== origin);

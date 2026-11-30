@@ -310,15 +310,19 @@ fun Parcel.Companion.trackingChanged(from: List<Parcel>, to: List<Parcel>): Bool
 
 /**
  * Newest first; scans of one instant by delivery progress, then in the order their source listed
- * them (`tieOrder`, a scan without one after those with one), then by id.
+ * them (`tieOrder`, a scan without one after those with one), then by id. Customs and in transit
+ * go by the source's order before their progress: a source that lists a clearance and the leg
+ * after it in one second says which came last (the web's `laterAtOneInstant`).
  */
 fun Parcel.Companion.eventPrecedes(lhs: TrackingEvent, rhs: TrackingEvent): Boolean {
     val left = DateParser.date(lhs.occurredAt) ?: Instant.EPOCH
     val right = DateParser.date(rhs.occurredAt) ?: Instant.EPOCH
     if (left == right) {
-        if (lhs.stage != rhs.stage) return lhs.stage.eventOrder > rhs.stage.eventOrder
+        val rank = { stage: TrackingStage -> (if (stage == TrackingStage.Customs) TrackingStage.InTransit else stage).eventOrder }
+        if (rank(lhs.stage) != rank(rhs.stage)) return rank(lhs.stage) > rank(rhs.stage)
         val (leftTie, rightTie) = (lhs.tieOrder ?: -1).coerceAtLeast(-1) to (rhs.tieOrder ?: -1).coerceAtLeast(-1)
         if (leftTie != rightTie) return leftTie > rightTie
+        if (lhs.stage != rhs.stage) return lhs.stage.eventOrder > rhs.stage.eventOrder
         return lhs.id.uuidString > rhs.id.uuidString
     }
     return left > right

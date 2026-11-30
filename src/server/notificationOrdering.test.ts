@@ -143,7 +143,9 @@ it("announces the newest of one instant and stage in its source's order, not by 
   expect([arrived, departed].sort(compareNotificationEvents)[0]).toBe(departed);
   expect([departed, arrived].sort(compareNotificationEvents)[0]).toBe(departed);
   // Delivery progress still comes first, and a scan stored before the order loses to one with it.
-  expect([{ ...arrived, stage: 'customs' }, departed].sort(compareNotificationEvents)[0]).toMatchObject({ stage: 'customs' });
+  expect([{ ...arrived, stage: 'out_for_delivery' }, departed].sort(compareNotificationEvents)[0]).toMatchObject({ stage: 'out_for_delivery' });
+  // A clearance and a scan in transit go by their source's order: the clearance listed first came first.
+  expect([{ ...arrived, stage: 'customs' }, departed].sort(compareNotificationEvents)[0]).toBe(departed);
   const stored = { ...departed, tie_order: 0 };
   expect([{ ...arrived, tie_order: null }, stored].sort(compareNotificationEvents)[0]).toBe(stored);
 });

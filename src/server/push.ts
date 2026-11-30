@@ -1,5 +1,5 @@
 import { generatedScans } from '../lib/generatedTrack';
-import { carriesBack, EVENT_STAGE_ORDER, returnUnderWay, tieOrder } from '../lib/stages';
+import { carriesBack, laterAtOneInstant, returnUnderWay } from '../lib/stages';
 import 'server-only';
 
 import { connect, constants as http2Constants } from 'node:http2';
@@ -776,8 +776,7 @@ export function compareNotificationEvents(left: JsonObject, right: JsonObject): 
     return Number.isFinite(value) ? value : 0;
   };
   return timestamp(right, 'occurred_at') - timestamp(left, 'occurred_at')
-    || EVENT_STAGE_ORDER.indexOf(stringField(right, 'stage')) - EVENT_STAGE_ORDER.indexOf(stringField(left, 'stage'))
-    || tieOrder(right.tie_order) - tieOrder(left.tie_order)
+    || laterAtOneInstant({ stage: stringField(left, 'stage'), tie: left.tie_order }, { stage: stringField(right, 'stage'), tie: right.tie_order })
     || timestamp(right, 'event_created_at') - timestamp(left, 'event_created_at')
     || stringField(right, 'event_id').localeCompare(stringField(left, 'event_id'));
 }

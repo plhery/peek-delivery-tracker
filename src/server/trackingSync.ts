@@ -7,7 +7,7 @@ import { AMAZON_HISTORY_EXPIRED, requiresAmazonAccount } from '../lib/amazon';
 import { normalizeTrackingNumber } from '../lib/carriers';
 import { isLocale } from '../lib/locale';
 import { carrierAdapter } from './carriers';
-import { currentScan, EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
+import { currentScan, laterAtOneInstant, type InstantScan } from '../lib/stages';
 
 import { createHash } from 'node:crypto';
 import { DateTime } from 'luxon';
@@ -370,9 +370,7 @@ export function earlierLead(
     && !(isRecord(event.raw_data) && event.raw_data.observed_without_provider_timestamp === true)
     && !datedAfterCheck(event.occurred_at, 'UTC', now)
     && !storedAhead.has(scanKey(isRecord(event.raw_data) ? event.raw_data.time : undefined, event.description)));
-  const tie = (event: JsonObject) => tieOrder(isRecord(event.raw_data) ? event.raw_data.tie_order : undefined);
-  const [newest] = [...scans].sort((left, right) => at(right) - at(left)
-    || EVENT_STAGE_ORDER.indexOf(String(right.stage)) - EVENT_STAGE_ORDER.indexOf(String(left.stage)) || tie(right) - tie(left));
+  const [newest] = [...scans].sort((left, right) => at(right) - at(left) || laterAtOneInstant(instantScan(left), instantScan(right)));
   if (!newest) return null;
   const end = ['delivered', 'returned'].includes(String(newest.stage)) && !EARLY_STAGES.includes(partnerStage ?? 'pending');
   return at(newest) - partnerAt > (end ? 0 : EARLIER_LEAD_MS) ? newest : null;
@@ -1024,12 +1022,14 @@ function waitsForPostcode(parcel: JsonObject, now: Date): boolean {
  */
 const RETURN_HOLDING_SUMMARIES: ReadonlySet<string> = new Set(['in_transit', 'customs', 'exception']);
 
-/** Scans newest first, those of one instant by delivery progress, then in their source's order (`tie_order`). */
+/** Scans newest first, those of one instant as `laterAtOneInstant` orders them. */
 function newestScanFirst(left: JsonObject, right: JsonObject): number {
-  const tie = (event: JsonObject) => tieOrder(isRecord(event.raw_data) ? event.raw_data.tie_order : undefined);
-  return String(right.occurred_at).localeCompare(String(left.occurred_at))
-    || EVENT_STAGE_ORDER.indexOf(String(right.stage)) - EVENT_STAGE_ORDER.indexOf(String(left.stage))
-    || tie(right) - tie(left);
+  return String(right.occurred_at).localeCompare(String(left.occurred_at)) || laterAtOneInstant(instantScan(left), instantScan(right));
+}
+
+/** A stored row as `laterAtOneInstant` orders it, its source's order kept with what was stored of it. */
+function instantScan(event: JsonObject): InstantScan {
+  return { stage: event.stage, tie: isRecord(event.raw_data) ? event.raw_data.tie_order : undefined };
 }
 
 /**

@@ -84,11 +84,43 @@ describe('sortEventsDesc / latestEvent', () => {
     expect(sortEventsDesc([arrived, departed])).toEqual([departed, arrived]);
     expect(sortEventsDesc([departed, arrived])).toEqual([departed, arrived]);
     expect(currentEvent([arrived, departed])).toBe(departed);
-    // Delivery progress still decides first; a scan stored before the order goes after those with one, then the id decides.
+    // A scan stored before the order goes after those with one, customs among scans in transit; then progress, then the id.
     const customs = makeEvent({ id: 'c', stage: 'customs', occurredAt: at });
     const unordered = makeEvent({ id: 'b', stage: 'in_transit', occurredAt: at });
-    expect(sortEventsDesc([unordered, arrived, departed, customs]).map((event) => event.id)).toEqual(['c', 'a', 'z', 'b']);
+    expect(sortEventsDesc([unordered, arrived, departed, customs]).map((event) => event.id)).toEqual(['a', 'z', 'c', 'b']);
     expect(sortEventsDesc([unordered, makeEvent({ id: 'd', stage: 'in_transit', occurredAt: at })]).map((event) => event.id)).toEqual(['d', 'b']);
+    // Delivery progress decides over the listing for any other stage.
+    const out = makeEvent({ id: 'o', stage: 'out_for_delivery', occurredAt: at });
+    expect(sortEventsDesc([departed, out]).map((event) => event.id)).toEqual(['o', 'a']);
+  });
+
+  it('orders a clearance and a scan in transit of one instant as their source listed them', () => {
+    const at = '2026-11-28T19:55:00.000Z';
+    // AliExpress lists "clearance started" (customs), then "clearance complete" (in transit), in one minute.
+    const started = makeEvent({ id: 'z', stage: 'customs', occurredAt: at, tieOrder: 0 });
+    const complete = makeEvent({ id: 'a', stage: 'in_transit', occurredAt: at, tieOrder: 1 });
+    expect(sortEventsDesc([started, complete])).toEqual([complete, started]);
+    expect(currentStage([started, complete])).toBe('in_transit');
+    // A source that lists the leg, then the clearance, keeps the clearance last.
+    const leg = makeEvent({ id: 'b', stage: 'in_transit', occurredAt: at, tieOrder: 0 });
+    const held = makeEvent({ id: 'y', stage: 'customs', occurredAt: at, tieOrder: 1 });
+    expect(currentStage([leg, held])).toBe('customs');
+    // Without the source's order, the clearance stays last, as before.
+    expect(currentStage([makeEvent({ id: 'b', stage: 'in_transit', occurredAt: at }), makeEvent({ id: 'a', stage: 'customs', occurredAt: at })]))
+      .toBe('customs');
+  });
+
+  it.each([
+    ['FedEx', 'accepted', 'in_transit'],
+    ['SXW Express', 'accepted', 'in_transit'],
+    ['Spring GDS', 'accepted', 'in_transit'],
+    ['Spring GDS', 'in_transit', 'out_for_delivery'],
+  ] as const)('keeps %s\'s %s listed after %s of one instant behind it', (_carrier, listedLast, moved) => {
+    const at = '2026-11-20T09:00:00.000Z';
+    const first = makeEvent({ id: 'a', stage: moved, occurredAt: at, tieOrder: 0 });
+    const last = makeEvent({ id: 'z', stage: listedLast, occurredAt: at, tieOrder: 1 });
+    expect(sortEventsDesc([last, first])).toEqual([first, last]);
+    expect(currentStage([first, last])).toBe(moved);
   });
 
   it('latestEvent returns null for no events', () => {

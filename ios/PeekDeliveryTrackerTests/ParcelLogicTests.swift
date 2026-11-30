@@ -1157,6 +1157,39 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(parcel.currentEvent?.id, departed)
     }
 
+    func testOneInstantsClearanceAndScanInTransitReadInTheirSourcesOrderOtherStagesByProgress() throws {
+        let packageID = UUID()
+        let first = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
+        let last = UUID(uuidString: "FFFFFFFF-0000-4000-8000-000000000001")!
+        let parcel = { (firstStage: String, lastStage: String, ordered: Bool) throws -> Parcel in
+            let event = { (id: UUID, stage: String, tieOrder: Int) in
+                """
+                {"id": "\(id.uuidString)", "package_id": "\(packageID.uuidString)", "stage": "\(stage)",
+                 "description": "Tied", "location": null, "occurred_at": "2026-11-28T19:55:00Z"\(ordered ? ", \"tie_order\": \(tieOrder)" : "")}
+                """
+            }
+            let json = """
+            {"packages": [{
+              "id": "\(packageID.uuidString)", "tracking_number": "TIETEST0002", "label": "Tied", "carrier": "aliexpress",
+              "created_at": "2026-11-20T10:00:00Z", "expected_delivery": null, "last_status_text": null, "last_synced_at": null,
+              "sync_status": "ok", "sync_error": null, "tracking_url": null, "dpd_postcode": null, "archived_at": null,
+              "notifications_muted": false,
+              "tracking_events": [\(event(last, lastStage, 1)), \(event(first, firstStage, 0))]
+            }]}
+            """
+            return try XCTUnwrap(JSONDecoder.deliveryTracker.decode(PackageListResponse.self, from: Data(json.utf8)).packages.first)
+        }
+        // AliExpress lists "clearance started" (customs), then "clearance complete" (in transit), in one minute.
+        XCTAssertEqual(try parcel("customs", "in_transit", true).currentStage, .inTransit)
+        // The leg, then the clearance, keeps the clearance last; without the source's order, the clearance stays last.
+        XCTAssertEqual(try parcel("in_transit", "customs", true).currentStage, .customs)
+        XCTAssertEqual(try parcel("customs", "in_transit", false).currentStage, .customs)
+        // FedEx, SXW Express and Spring GDS list an acceptance after the scan in transit; Spring GDS a scan in transit after the round.
+        XCTAssertEqual(try parcel("in_transit", "accepted", true).sortedEvents.map(\.id), [first, last])
+        XCTAssertEqual(try parcel("in_transit", "accepted", true).currentStage, .inTransit)
+        XCTAssertEqual(try parcel("out_for_delivery", "in_transit", true).currentStage, .outForDelivery)
+    }
+
     func testGeneratedRequestModelsEncodeAPIFieldNamesAndEnumValues() throws {
         let packageRequest = CreatePackageRequest(
             trackingNumber: "99.34.123456.99999980",

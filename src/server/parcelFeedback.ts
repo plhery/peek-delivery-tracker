@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
+import { laterAtOneInstant } from '../lib/stages';
 import { shownEvents, shownStage, withoutPlaceholderAnswers } from './eventPlaces';
 import { recordParcelFeedback } from './metrics';
 import { logOperationalEvent } from './observability';
@@ -37,8 +37,7 @@ function cut(value: unknown, limit: number): string | null {
 export function shownParcel(row: JsonObject): JsonObject {
   const events = shownEvents(row)
     .sort((a, b) => Date.parse(String(b.occurred_at)) - Date.parse(String(a.occurred_at))
-      || EVENT_STAGE_ORDER.indexOf(String(b.stage)) - EVENT_STAGE_ORDER.indexOf(String(a.stage))
-      || tieOrder(b.tie_order) - tieOrder(a.tie_order)
+      || laterAtOneInstant({ stage: a.stage, tie: a.tie_order }, { stage: b.stage, tie: b.tie_order })
       || String(b.id).localeCompare(String(a.id)));
   row = withoutPlaceholderAnswers(row);
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};

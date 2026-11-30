@@ -733,6 +733,7 @@ describe('a gift on its way', () => {
         scan('pending', null), scan('accepted', 'Hamburg, DE'), scan('in_transit', 'Zürich, CH'), scan('failed_attempt', 'Zürich, CH'),
         scan('pending', 'Zürich, CH'),
       ),
+      parcel: { current_stage: 'failed_attempt' },
       shown: [
         blurredIn('DE', 'Germany', 'accepted'), kept('in_transit', 'Zürich, CH', 'city Zürich'),
         kept('failed_attempt', 'Zürich, CH', 'city Zürich'), kept('pending', 'Zürich, CH', 'city Zürich'),

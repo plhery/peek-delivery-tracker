@@ -916,7 +916,13 @@ number, which no carrier tracks.
   picks, the status line it saves and the scan an alert announces, even where the carrier's
   summary names another of them. In one stage they read in the order their source listed them, the scraper's
   `tie_order` stored in the row's raw data and served as `tie_order`, then by id; a row
-  stored before the order goes after those with one until its next check rewrites it.
+  stored before the order goes after those with one until its next check rewrites it. Customs
+  and in transit read alike, by that order before their progress: a source that lists a
+  clearance and then the leg after it in one second has the leg last (`laterAtOneInstant`, and
+  `eventPrecedes` in the iPhone and Android apps). When the newest scan has no stage (a status
+  code its adapter doesn't map yet) and the scans in a stage tell another than the parcel's
+  stored stage, short of a delivery or a return, that scan is served in the stored stage, which
+  the answer's summary gave, so the apps headline what the server stored.
 - **A carrier's planned steps**: some carriers list steps before they happen (a script of
   the whole route written when the order is made, a scan entered at its planned time). The
   scraper holds them out of the scans and names them (`planned_events`). The router keeps

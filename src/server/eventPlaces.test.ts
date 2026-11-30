@@ -417,6 +417,40 @@ describe('withEventPlaces', () => {
     expect(JSON.stringify(withoutEventSources({ id: 'parcel', tracking_events: [retimed] }))).not.toContain('retimed_from');
   });
 
+  it('serves any scan stored over an hour before its own time in no stage, once its time has passed too', () => {
+    const stored = (id: string, stage: string, occurredAt: string, extra: object = {}) => ({ ...event(id, null, occurredAt), stage,
+      provider_event_id: `la-poste:${id}`, stored_at: '2026-11-19T12:38:00+00:00', ...extra });
+    const serve = (events: object[]) => (withEventPlaces({ id: 'parcel', carrier: 'la-poste', current_stage: 'accepted', tracking_events: events }) as
+      { tracking_events: { id: string; stage: string }[] }).tracking_events;
+    const stages = (events: object[]) => Object.fromEntries(serve(events).map(({ id, stage }) => [id, stage]));
+    const accepted = stored('1', 'accepted', '2026-11-19T08:00:00+00:00');
+    // A scan in transit dated two hours after it was stored never took the parcel's stage: the apps don't headline it.
+    expect(stages([accepted, stored('2', 'in_transit', '2026-11-19T14:40:00+00:00')])).toEqual({ 1: 'accepted', 2: 'pending' });
+    // A clock 22 minutes fast, and a scan its carrier re-dated, keep their stage.
+    expect(stages([accepted, stored('3', 'in_transit', '2026-11-19T13:00:00+00:00')])).toEqual({ 1: 'accepted', 3: 'in_transit' });
+    expect(stages([accepted, stored('4', 'in_transit', '2026-11-19T14:40:00+00:00', { retimed_from: '2026-11-19 10:00' })]))
+      .toEqual({ 1: 'accepted', 4: 'in_transit' });
+  });
+
+  it('heads with the stored stage when the newest scan has none and the scans in a stage tell another', () => {
+    const scan = (id: string, stage: string, occurredAt: string, extra: object = {}) => ({ ...event(id, null, occurredAt), stage,
+      provider_event_id: `ups:${id}`, stored_at: '2026-11-18T20:05:00+00:00', ...extra });
+    const stages = (current: string | null, events: object[]) => Object.fromEntries((withEventPlaces({ id: 'parcel', carrier: 'ups',
+      current_stage: current, tracking_events: events }) as { tracking_events: { id: string; stage: string }[] }).tracking_events
+      .map(({ id, stage }) => [id, stage]));
+    // UPS's "receiver asked for another day", not mapped yet, after a problem: the answer's summary put the parcel in transit.
+    const problem = scan('1', 'exception', '2026-11-18T18:50:00+00:00');
+    const asked = scan('2', 'pending', '2026-11-18T20:00:00+00:00');
+    expect(stages('in_transit', [problem, asked])).toEqual({ 1: 'exception', 2: 'in_transit' });
+    // Not when the scans in a stage tell the stored stage, without one, or over a delivery.
+    expect(stages('exception', [problem, asked])).toEqual({ 1: 'exception', 2: 'pending' });
+    expect(stages(null, [problem, asked])).toEqual({ 1: 'exception', 2: 'pending' });
+    expect(stages('in_transit', [scan('3', 'delivered', '2026-11-18T18:50:00+00:00'), asked])).toEqual({ 3: 'delivered', 2: 'pending' });
+    // Nor on a scan stored ahead of its time, or on an older scan without a stage.
+    expect(stages('in_transit', [problem, scan('4', 'pending', '2026-11-18T23:00:00+00:00')])).toEqual({ 1: 'exception', 4: 'pending' });
+    expect(stages('in_transit', [scan('5', 'pending', '2026-11-18T17:00:00+00:00'), problem])).toEqual({ 5: 'pending', 1: 'exception' });
+  });
+
   it('leaves packages without scans untouched', () => {
     const row = { id: 'parcel', carrier: 'swiss-post', tracking_events: [] };
     expect(withEventPlaces(row)).toBe(row);

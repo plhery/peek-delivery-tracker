@@ -69,16 +69,30 @@ export function tieOrder(value: unknown): number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : -1;
 }
 
+/** A scan of one instant, as `laterAtOneInstant` orders it: its stage and its place in its source's listing (`tie_order`). */
+export interface InstantScan { stage: unknown; tie: unknown }
+
+/**
+ * How two scans of one instant are ordered, positive when `right` came later: by delivery progress, then in the order
+ * their source listed them (`tie_order`). Customs and in transit go by that order before their progress: a source that
+ * lists a clearance and the leg after it, or that leg and a clearance after it, in one second says which came last.
+ * Elsewhere the stage says it, over a source that lists an acceptance after the parcel moved on.
+ */
+export function laterAtOneInstant(left: InstantScan, right: InstantScan): number {
+  const progress = (stage: unknown) => EVENT_STAGE_ORDER.indexOf(String(stage));
+  const rank = (stage: unknown) => progress(stage === 'customs' ? 'in_transit' : stage);
+  return rank(right.stage) - rank(left.stage) || tieOrder(right.tie) - tieOrder(left.tie) || progress(right.stage) - progress(left.stage);
+}
+
 /** What ordering a scan needs: the server's rows and the apps' events both have it. */
 type OrderedScan = Pick<TrackingEvent, 'id' | 'stage' | 'occurredAt' | 'tieOrder'>;
 
-/** Newest first, then delivery progress, then the order the scans' source listed them in, then stable event identity. */
+/** Newest first, scans of one instant as `laterAtOneInstant` orders them, then stable event identity. */
 export function sortEventsDesc<T extends OrderedScan>(events: readonly T[]): T[] {
   return [...events].sort((a, b) => {
     const timestamp = (value: string) => Date.parse(value) || 0;
     return timestamp(b.occurredAt) - timestamp(a.occurredAt)
-      || EVENT_STAGE_ORDER.indexOf(b.stage) - EVENT_STAGE_ORDER.indexOf(a.stage)
-      || tieOrder(b.tieOrder) - tieOrder(a.tieOrder)
+      || laterAtOneInstant({ stage: a.stage, tie: a.tieOrder }, { stage: b.stage, tie: b.tieOrder })
       || b.id.localeCompare(a.id);
   });
 }

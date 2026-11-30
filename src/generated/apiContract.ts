@@ -77970,6 +77970,46 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://tracking.unieuro.it/"
+  },
+  "brunei-post": {
+    "displayName": "Brunei Post",
+    "aliases": [
+      "Posbru",
+      "Posbru Sdn. Bhd.",
+      "Pos Brunei"
+    ],
+    "countries": [
+      "BN"
+    ],
+    "color": "#d71920",
+    "selectable": true,
+    "timezone": "Asia/Brunei",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "brunei-post",
+      "recognitionRank": 51
+    },
+    "trackingUrlTemplate": "https://bn.postglobal.online/vpo/tracking?ic={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "bn.postglobal.online"
+        ],
+        "pathPattern": "^/vpo/tracking$",
+        "params": [
+          "ic"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^[A-Z]{2}\\d{9}BN$",
+        "confidence": "low",
+        "checksum": "s10",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://www.posbru.com.bn/"
   }
 } as const;
 
@@ -80386,7 +80426,8 @@ export const CARRIER_IDS = [
   "fandaguoji",
   "stonewzealand",
   "smurfs-express",
-  "unieuro"
+  "unieuro",
+  "brunei-post"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -195,19 +195,29 @@ function sourceOf(event: JsonObject): string {
  * (Swiss Post's summary read a poste restante scan as a missed delivery while the scan's code had no stage, and the
  * words made it ready for pickup). The scan, no later than the sighting and in the same words, tells it, once a later
  * scan shows the stage passed. A sighting in the scan's stage is the sync's to date (`datedObservations`), and one in
- * Peek's stand-in words names no scan.
+ * Peek's stand-in words names no scan. An announcement or acceptance seen while the source's own scans, no later and
+ * listed since, had already moved the parcel further goes too, once the parcel has moved on (AliExpress's summary still
+ * awaiting the seller's dispatch at the add, beside its acceptance of the day before): it is no step back. A new label
+ * after a problem, a return or a delivery is, and stays.
  */
 function restatedSightings(events: readonly JsonObject[]): Set<string> {
   const words = (event: JsonObject) => String(event.description ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US');
   const time = (event: JsonObject) => Date.parse(String(event.occurred_at));
   const scans = events.filter((event) => !sighted(event) && !['', 'app'].includes(sourceOf(event)) && Number.isFinite(time(event)));
   const worded = (event: JsonObject) => !['', UNWORDED_STEP.toLocaleLowerCase('en-US')].includes(words(event));
-  return new Set(events.filter((sighting) => sighted(sighting) && worded(sighting) && !['', 'app'].includes(sourceOf(sighting))
+  const progress = (stage: unknown) => EVENT_STAGE_ORDER.indexOf(String(stage));
+  const passed = (scan: JsonObject, sighting: JsonObject) => EARLY_SIGHTINGS.has(String(sighting.stage))
+    && PASSED_BY.has(String(scan.stage)) && progress(scan.stage) > progress(sighting.stage);
+  return new Set(events.filter((sighting) => sighted(sighting) && !['', 'app'].includes(sourceOf(sighting))
     && scans.some((scan) => time(scan) > time(sighting))
-    && scans.some((scan) => sourceOf(scan) === sourceOf(sighting) && scan.stage !== sighting.stage
-      && words(scan) === words(sighting) && time(scan) <= time(sighting)))
+    && scans.some((scan) => sourceOf(scan) === sourceOf(sighting) && time(scan) <= time(sighting)
+      && ((worded(sighting) && scan.stage !== sighting.stage && words(scan) === words(sighting)) || passed(scan, sighting))))
     .map((sighting) => String(sighting.id)));
 }
+
+/** The stages of a sighting a scan of its source can leave behind (`restatedSightings`), and the stages that do. */
+const EARLY_SIGHTINGS: ReadonlySet<string> = new Set(['registered', 'accepted']);
+const PASSED_BY: ReadonlySet<string> = new Set(['accepted', 'in_transit', 'customs']);
 
 /**
  * Whether a row was stored over an hour before its own time, and no carrier re-dated it (`retimed_from`): a step

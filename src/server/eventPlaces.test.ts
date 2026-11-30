@@ -1465,6 +1465,27 @@ it('leaves out a sighting a scan of its source tells in another stage, once the 
   expect(exported.tracking_events).toHaveLength(3);
 });
 
+it('leaves out an early sighting its source\'s own scans show the parcel past, once the parcel has moved on', () => {
+  const at = (id: string, source: string, stage: string, occurredAt: string, extra: Record<string, unknown> = {}) => ({
+    ...event(id, null, occurredAt), provider_event_id: `${source}:${id}`, stage, description: `Step ${id}`, ...extra,
+  });
+  // AliExpress's summary still awaited the seller's dispatch at the add, and listed the acceptance of the day before later.
+  const accepted = at('accepted', 'aliexpress', 'accepted', '2026-11-22T04:45:00+00:00');
+  const sighting = at('seen', 'aliexpress', 'registered', '2026-11-23T00:45:00+00:00', { observed: true });
+  const moved = at('moved', 'aliexpress', 'in_transit', '2026-11-23T07:50:00+00:00');
+  const shown = (tracking_events: object[]) => (withEventPlaces({ id: 'parcel', carrier: 'aliexpress', tracking_events }) as {
+    tracking_events: Array<Record<string, unknown>>;
+  }).tracking_events.map((row) => row.id);
+  expect(shown([accepted, sighting, moved])).toEqual(['accepted', 'moved']);
+  // The newest row stays the parcel's news; another source's scan says nothing of this one's summary, and a new label
+  // after a problem, a return or a delivery starts over.
+  expect(shown([accepted, sighting])).toEqual(['accepted', 'seen']);
+  expect(shown([{ ...accepted, provider_event_id: 'unknown:accepted' }, sighting, moved])).toEqual(['accepted', 'seen', 'moved']);
+  expect(shown([{ ...accepted, stage: 'returned' }, sighting, moved])).toEqual(['accepted', 'seen', 'moved']);
+  // Nor does a scan after it.
+  expect(shown([{ ...accepted, occurred_at: '2026-11-23T01:00:00+00:00' }, sighting, moved])).toEqual(['accepted', 'seen', 'moved']);
+});
+
 describe('withoutEventSources', () => {
   it('keeps every stored row, Peek\'s own included, without its source', () => {
     const row = { id: 'parcel', tracking_events: [

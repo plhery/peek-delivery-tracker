@@ -25,7 +25,7 @@ Ostale mreže GOFO-a prate isti obrazac s vlastitim kodom zemlje iza `GF` ili `C
 
 ## Statusi praćenja GOFO-a: što znače francuske riječi
 
-Peek čita francusko praćenje GOFO-a, pa se skeniranja prikazuju na francuskom tekstu GOFO-a bez obzira na vaš jezik. Uobičajeni statusi redoslijedom kojim pošiljka prolazi kroz njih:
+Peek čita francusko praćenje GOFO-a, pa se skeniranja prikazuju francuskim riječima GOFO-a bez obzira na vaš jezik. Uobičajeni statusi redoslijedom kojim pošiljka prolazi kroz njih:
 
 | GOFO navodi | Što to znači za vas |
 | --- | --- |
@@ -49,7 +49,7 @@ Praćenje GOFO-a razvrstava pošiljke i u široke kategorije. `Alerte` je proble
 
 **Ne pomiče se.** Peek nastavlja pitati GOFO. Ako prođu četiri dana bez novog skeniranja prije nego što pošiljka krene na dostavu, stranica pošiljke u Peeku to navodi i vodi na stranicu za pomoć GOFO Francea („Get help from GOFO France“). GOFO traži da ga kontaktirate ako se u Francuskoj ili EU-u ništa ne mijenja dulje od pet radnih dana. Pogledajte i [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
 
-**Propuštena dostava.** Nakon `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek prikazuje „Delivery attempted“; neuspjeli pokušaj s drugim razlogom iza `motif :` prikazuje se kao „Needs attention“. GOFO obavlja do tri pokušaja dostave; ako ne uspiju, čuva pošiljku u svom skladištu 14 dana: kontaktirajte ga u tom roku da dogovorite novu dostavu ili se pošiljka vraća pošiljatelju. GOFO ne nudi preuzimanje na paketomatu ili u poslovnici, promjenu datuma dostave ni povrat na zahtjev: da biste vratili pošiljku koju više ne želite, obratite se trgovini. Kada niste kod kuće, vozač može ostaviti pošiljku i u vašem poštanskom sandučiću ili kod susjeda: javite GOFO-u unaprijed ako to ne želite. Za promjenu adrese upotrijebite obrazac poslan s adrese cs@fr.gofo.com prije nego što se pošiljka preda vozaču; ako ga niste dobili ili je poveznica istekla, brzo kontaktirajte GOFO. Pogledajte [propuštena dostava](guide:missed-delivery) za ono što treba provjeriti.
+**Propuštena dostava.** Nakon `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek prikazuje „Delivery attempted“; neuspjeli pokušaj s drugim razlogom iza `motif :` prikazuje se kao „Needs attention“. GOFO obavlja do tri pokušaja dostave; ako ne uspiju, čuva pošiljku u svom skladištu 14 dana: kontaktirajte ga u tom roku da dogovorite novu dostavu ili se pošiljka vraća pošiljatelju. GOFO ne nudi mjesto preuzimanja, promjenu datuma dostave ni povrat na zahtjev: da biste vratili pošiljku koju više ne želite, obratite se trgovini. Kada niste kod kuće, vozač može ostaviti pošiljku i u vašem poštanskom sandučiću ili kod susjeda: javite GOFO-u unaprijed ako to ne želite. Za promjenu adrese upotrijebite obrazac poslan s adrese cs@fr.gofo.com prije nego što se pošiljka preda vozaču; ako ga niste dobili ili je poveznica istekla, brzo kontaktirajte GOFO. Pogledajte [propuštena dostava](guide:missed-delivery) za ono što treba provjeriti.
 
 **Kašnjenje.** Prema potrošačkim pravilima EU-a trgovina mora dostaviti u roku od 30 dana osim ako ste dogovorili drugi rok. Ako to ne učini, dajte joj dodatan, razuman rok; ako i taj istekne, možete otkazati narudžbu i dobiti povrat novca.
 

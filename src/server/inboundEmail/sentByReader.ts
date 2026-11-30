@@ -56,6 +56,10 @@ const PHRASES: readonly string[] = [
   String.raw`покупателю`,
   String.raw`ваш\s+покупатель`,
   String.raw`вы\s+(?:отправили|продали)`,
+  // uk
+  String.raw`покупцеві|покупцю|до\s+(?:вашого\s+)?покупця`,
+  String.raw`ваш\s+покупець`,
+  String.raw`ви\s+(?:відправили|продали)`,
   // nl
   String.raw`(?:naar|aan)\s+(?:de|je|uw)\s+koper`,
   String.raw`(?:je|uw)\s+koper`,
@@ -73,6 +77,7 @@ const NOT_YET_IT = notYet(String.raw`una\s+volta\s+che|quando|non\s+appena|appen
 const NOT_YET_PT = notYet(String.raw`assim\s+que|quando|logo\s+que|depois\s+que|uma\s+vez\s+que|se`, String.raw`(?:a\s+)?`);
 const NOT_YET_PL = notYet(String.raw`gdy(?:\s+tylko)?|kiedy|jak\s+tylko|po\s+tym\s+jak|jesli|jezeli`, String.raw`(?:twoj\s+)?`);
 const NOT_YET_RU = notYet(String.raw`как\s+только|когда|после\s+того\s+как|если`, String.raw`(?:ваш\s+)?`);
+const NOT_YET_UK = notYet(String.raw`як\s+тільки|коли|після\s+того\s+як|якщо`, String.raw`(?:ваше\s+)?`);
 const NOT_YET_NL = notYet('zodra|als|wanneer|nadat|indien|tot');
 /** German puts the verb second: "Nach Eingang Ihrer Rücksendung erhalten Sie den Kaufpreis zurück" is no return received. */
 const NO_VERB_AFTER = String.raw`(?!\s+(?:sie|du|ihr|wir|ist|sind|wurde|worden|wird|werden|hat|haben)(?![\p{L}\p{N}]))`;
@@ -120,6 +125,10 @@ const RETURNS: readonly string[] = [
   String.raw`${NOT_YET_RU}ваш\s+возврат\s+(?:оформлен|принят|зарегистрирован|получен|в\s+пути|доставлен)`,
   String.raw`${NOT_YET_RU}(?:мы\s+получили|спасибо\s+за)\s+(?:ваш\s+)?возврат(?!\s+(?:денег|средств))`,
   String.raw`${NOT_YET_RU}возврат\s+(?:оформлен|принят|зарегистрирован|получен)`,
+  // uk
+  String.raw`${NOT_YET_UK}ваше\s+повернення\s+(?:оформлено|прийнято|зареєстровано|отримано|[ву]\s+дорозі|доставлено)`,
+  String.raw`${NOT_YET_UK}(?:ми\s+отримали|дякуємо\s+за)\s+(?:ваше\s+)?повернення(?!\s+(?:коштів|грошей))`,
+  String.raw`${NOT_YET_UK}повернення\s+(?:оформлено|прийнято|зареєстровано|отримано)`,
   // nl
   String.raw`${NOT_YET_NL}(?:je|uw)\s+(?:retour|retourzending|retourpakket)\s+(?:is|werd|wordt)\s+(?:\S+\s+){0,3}?(?:ontvangen|aangemeld|geregistreerd|bevestigd|onderweg|afgegeven|verwerkt|goedgekeurd)`,
   String.raw`${NOT_YET_NL}wij?\s+hebben\s+(?:je|uw)\s+(?:retour|retourzending|retourpakket)\s+(?:\S+\s+){0,2}?ontvangen`,

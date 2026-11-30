@@ -44,6 +44,11 @@ const SENT: Record<string, [string, string][]> = {
     ['Посылка в пути', 'Ваша посылка в пути к покупателю. Трек-номер 0000000000'],
     ['Отправление', 'Вы отправили посылку через Example Post.'],
   ],
+  uk: [
+    ['Посилка в дорозі', 'Ваша посилка прямує до покупця. Трек-номер 0000000000'],
+    ['Відправлення', 'Ви відправили посилку через Example Post.'],
+    ['Товар продано', 'Надішліть товар своєму покупцеві до п’ятниці.'],
+  ],
   zh: [['包裹已寄出', '你的包裹已寄给买家，运单号 0000000000']],
   nl: [['Je pakket is onderweg', 'Je pakket is onderweg naar de koper.']],
 };
@@ -83,6 +88,10 @@ const RETURNED: Record<string, [string, string][]> = {
     ['Example Shop', 'Dziękujemy za zwrot. Paczka zwrotna została nadana.'],
   ],
   ru: [['Возврат оформлен', 'Ваш возврат оформлен. Трек-номер 0000000000']],
+  uk: [
+    ['Повернення оформлено', 'Ваше повернення оформлено. Трек-номер 0000000000'],
+    ['Example Shop', 'Дякуємо за повернення. Ми отримали вашу посилку.'],
+  ],
   zh: [['退货已寄出', '您的退货已寄出，运单号 0000000000']],
   nl: [['Retour ontvangen', 'We hebben je retourzending in goede orde ontvangen.']],
 };
@@ -99,6 +108,7 @@ const RECEIVED: [string, string][] = [
   ['Il tuo ordine è stato spedito', 'Protezione dell’acquirente inclusa.'],
   ['Twoja paczka jest w drodze', 'Sprzedający wysłał paczkę. Ochrona Kupującego.'],
   ['Ваш заказ отправлен', 'Продавец отправил ваш заказ. Защита покупателя.'],
+  ['Ваше замовлення відправлено', 'Продавець відправив ваше замовлення. Захист покупця.'],
   ['您的包裹已发货', '卖家已发货。买家保障。'],
   ['Je pakket is onderweg', 'De verkoper heeft je pakket verzonden. Kopersbescherming.'],
   // A carrier's email to the recipient once the sender has made the label.
@@ -122,6 +132,7 @@ const RETURN_RULES: [string, string][] = [
   ['Encomenda enviada', 'Devoluções grátis. Devolução ao remetente.'],
   ['Zwrot pieniędzy', 'Otrzymaliśmy zwrot pieniędzy. Darmowy zwrot. Zwrot do nadawcy.'],
   ['Заказ отправлен', 'Бесплатный возврат. Мы получили возврат денег. Возврат отправителю.'],
+  ['Замовлення відправлено', 'Безкоштовне повернення. Ми отримали повернення коштів. Повернення відправникові.'],
   ['订单已发货', '7天无理由退货。退货政策。'],
   ['Je pakket komt eraan', 'Gratis retourneren. Je pakket gaat retour afzender.'],
   // What the shop does once a return arrives, said before any return.
@@ -136,6 +147,8 @@ const RETURN_RULES: [string, string][] = [
   ['Twoja paczka jest w drodze', 'Gdy twój zwrot został przyjęty, zwrócimy pieniądze.'],
   ['Je bestelling is verzonden', 'Je pakket is onderweg. Zodra je retour is ontvangen, betalen we je terug.'],
   ['Ваш заказ отправлен', 'Ваша посылка в пути. Как только ваш возврат получен, мы вернём деньги.'],
+  ['Ваше замовлення відправлено', 'Ваша посилка в дорозі. Як тільки ваше повернення отримано, ми повернемо гроші.'],
+  ['Ваше замовлення відправлено', 'Коли повернення отримано, ми повернемо кошти.'],
 ];
 
 describe('sentByReader', () => {

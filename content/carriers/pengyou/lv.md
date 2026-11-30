@@ -23,7 +23,7 @@ Mazajiem burtiem un atstarpēm nav nozīmes, ielīmējot numuru lietotnē Peek.
 
 **Kur to atrast.** Pengyou vietne sauc sevi par piegādes speciālistu neatkarīgiem interneta veikaliem, kas pārdod Eiropā un ASV (欧美独立站运输专家). Izņemot meklēšanas lodziņu, nekas vietnē nav adresēts saņēmējiem. Ja nevarat atrast numuru, skatiet, [kā atrast savu izsekošanas numuru](guide:find-tracking-number).
 
-**Veikala atsauce.** Pengyou izsekotājs atrod pasūtījumu arī pēc pārdevēja pašas atsauces.
+**Veikala atsauce.** Pengyou izsekotājs atrod pasūtījumu arī pēc pārdevēja paša atsauces.
 
 ## Pengyou izsekošanas statusu skaidrojums
 
@@ -92,7 +92,7 @@ Lodziņā 运单查询 (pavadzīmes meklēšana) vietnes szpy56.com sākumlapā,
 
 ### Cik ilgu laiku aizņem Pengyou piegāde?
 
-Pengyou nepublicē piegādes termiņus. Vadāties pēc veikala aplēses jūsu pasūtījumam, nevis pēc iepriekš ierakstīto soļu datumiem.
+Pengyou nepublicē piegādes termiņus. Vadieties pēc veikala aplēses jūsu pasūtījumam, nevis pēc iepriekš ierakstīto soļu datumiem.
 
 ### Ar ko sazināties par pazudušu Pengyou paku?
 

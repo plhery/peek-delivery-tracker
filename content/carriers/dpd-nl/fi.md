@@ -10,7 +10,7 @@ DPD Netherlands on DPD (Nederland) B.V., DPD-yhtiö, joka toimittaa paketit Alan
 
 ## DPD Alankomaat -seurantanumero: mistä sen löytää
 
-DPD kutsuu sitä pakettinumeroksi (parcel number). Se löytyy DPD:n lähettämästä sähköpostista, ja DPD:n seuranta, myDPD, yhteydenottolomake ja puhelinlinja kysyvät sitä kaikkia.
+DPD kutsuu sitä pakettinumeroksi (parcel number). Se löytyy DPD:n lähettämästä sähköpostista, ja DPD:n seuranta, myDPD, yhteydenottolomake ja puhelinlinja kysyvät kaikki sitä.
 
 | Numero (keksitty) | Mikä se on |
 | --- | --- |
@@ -18,7 +18,7 @@ DPD kutsuu sitä pakettinumeroksi (parcel number). Se löytyy DPD:n lähettämä
 
 DPD:n seuranta hyväksyy myös viitenumeron, kuten kuljettajan poissaoloilmoituksessa olevan numeron. Peek ei hyväksy sitä: se tarvitsee 14-numeroisen pakettinumeron.
 
-Neljätoista numeroa ei ole yksin DPD Netherlandsin muoto. Myös muiden maiden DPD-yhtiöt käyttävät sitä, kuten [DPD Germany](carrier:dpd-de), [DPD UK](carrier:dpd-uk) ja [DPD France](carrier:dpd-fr), samoin kuin SEUR, BRT ja Chronopost. Jos kaupan sähköpostissa mainitaan sen sijaan [PostNL](carrier:postnl) tai [DHL eCommerce Netherlands](carrier:dhl-ecommerce-nl), numero kuuluu heille. Eikö numeroa ole lainkaan? Katso [miten löydät seurantanumerosi](guide:find-tracking-number) (englanniksi).
+Neljätoista numeroa ei ole yksin DPD Netherlandsin muoto. Myös muiden maiden DPD-yhtiöt käyttävät sitä, kuten [DPD Germany](carrier:dpd-de), [DPD UK](carrier:dpd-uk) ja [DPD France](carrier:dpd-fr), samoin kuin SEUR, BRT ja Chronopost. Jos kaupan sähköpostissa mainitaan sen sijaan [PostNL](carrier:postnl) tai [DHL eCommerce Netherlands](carrier:dhl-ecommerce-nl), numero kuuluu niille. Eikö numeroa ole lainkaan? Katso [miten löydät seurantanumerosi](guide:find-tracking-number) (englanniksi).
 
 ## Mitä DPD Netherlandsin seurantatilat tarkoittavat
 

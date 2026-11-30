@@ -41,7 +41,7 @@ BRT:n seuranta osoitteessa vas.brt.it avautuu italiaksi, ja siitä voi vaihtaa e
 | `NOTICE OF ATTEMPTED DELIVERY` | Ei toimitettu: ketään ei ollut paikalla, joten kuriiri jätti ilmoituksen. |
 | `UNKNOWN/INCOMPLETE CONSIGNEE` | Ei toimitettu: vastaanottajaa tai osoitetta ei löytynyt. |
 | `TURMOIL` | Julkinen mielenosoitus viivästyttää sitä toistaiseksi. |
-| `PATRONAL HOLIDAY` | Kohdepaikkakunnan suojeluspyhimyksen juhlapäivä pysäyttää sen päiväksi ennen kuin se ehtii jakelutoimipisteeseen. Toimitusta ei yritetä. |
+| `PATRONAL HOLIDAY` | Kohdepaikkakunnan suojeluspyhimyksen juhlapäivä pysäyttää sen päiväksi, ennen kuin se ehtii jakelutoimipisteeseen. Toimitusta ei yritetä. |
 | `DELIVERED` | Toimitettu. |
 | `ARRIVED AT BRT-fermopoint` | Odottaa sinua BRT-fermopoint-noutopisteessä. |
 | `COLLECTED AT BRT-fermopoint` | Noudettu fermopoint-pisteestä. |

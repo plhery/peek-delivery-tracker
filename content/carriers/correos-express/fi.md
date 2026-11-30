@@ -77,7 +77,7 @@ Sopimus on lähettäjällä, yleensä kaupalla; Correos Express ohjaa vastaanott
 Kuten Correos Expressin sivuilla luki 9. lokakuuta 2026 (ei mitään englanniksi):
 
 - **Espanja:** 900 122 333, ei julkaistuja aukioloaikoja; Espanjan CNMC:n mukaan puhelut 900-numeroihin ovat maksuttomia matkapuhelimista ja lankapuhelimista. Seuranta näyttää myös toisen numeron, 913 277 020. Lisäksi on [asiakaspalvelulomake](https://www.correosexpress.es/es/atencion-al-cliente/contacto/atencion-al-cliente), joka kysyy lähetysnumeroa ja postinumeroasi, sekä [@Cex_responde](https://x.com/Cex_responde) X:ssä.
-- **Portugali:** 229 762 810 lankapuheluhinnalla, maanantaista perjantaihin klo 08:30–19:00. Vastaanottajat voivat myös kirjoittaa osoitteeseen destinatarioscep@correosexpress.com.
+- **Portugali:** 229 762 810 lankapuheluhinnalla, maanantaista perjantaihin klo 8.30–19.00. Vastaanottajat voivat myös kirjoittaa osoitteeseen destinatarioscep@correosexpress.com.
 
 > Correos Express sanoo, ettei se koskaan pyydä pankkitietoja tai kirjautumistietoja eikä sillä ole maksullista 807-linjaa; jos epäröit, soita numeroon 900 122 333. Vuonna 2022 Espanjan viranomainen INCIBE varoitti "CORREOS EXPRESS" -nimellä lähetetyistä huijaustekstiviesteistä, joissa pyydettiin pientä tullimaksua epäonnistuneen toimituksen jälkeen. Älä avaa linkkiä.
 
@@ -103,7 +103,7 @@ Kyllä, Espanjasta Internacional Express -palvelulla, joka kattaa yli 180 maata 
 
 ### Mihin aikaan Correos Express toimittaa?
 
-Toimitusajat riippuvat lähettäjän varaamasta palvelusta: Paq 10 saapuu ennen klo 10:00 ja Paq 14 viimeistään klo 14:00. Seurannan arvioitu aikaikkuna perustuu aiempiin toimituksiin postinumeroalueellasi ja voi muuttua kuljettajan reitin mukaan.
+Toimitusajat riippuvat lähettäjän varaamasta palvelusta: Paq 10 saapuu ennen klo 10.00 ja Paq 14 viimeistään klo 14.00. Seurannan arvioitu aikaikkuna perustuu aiempiin toimituksiin postinumeroalueellasi ja voi muuttua kuljettajan reitin mukaan.
 
 ### Voinko ottaa yhteyttä Correos Expressiin englanniksi?
 

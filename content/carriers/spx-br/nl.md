@@ -43,7 +43,7 @@ SPX schrijft zijn tracking in het Portugees; sommige regels eindigen met de plaa
 | `Pedido entregue` | Bezorgd. | "Delivered" |
 | `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Gaat terug naar de verkoper; de langere regel voegt alleen "even geduld" toe. | "Returned to sender" |
 | `Pedido devolvido` | Teruggestuurd naar de verkoper. | "Returned to sender" |
-| `Pedido descartado` | Na een mislukte bezorging is het pakket vernietigd: het werd noch bezorgd noch teruggestuurd naar de verkoper. Vraag Shopee ernaar. | "Needs attention" |
+| `Pedido descartado` | Na een mislukte bezorging is het pakket afgevoerd: het werd noch bezorgd noch teruggestuurd naar de verkoper. Vraag Shopee ernaar. | "Needs attention" |
 
 Sommige pakketten krijgen in plaats daarvan regels van de eigen bezorgvloot van SPX, beginnend met `Seu pacote`, waaronder `Seu pacote foi recebido pelo centro de triagem` (bij een sorteercentrum), `Seu pacote foi recebido pelo centro de distribuição` (bij het centrum dat bij jou bezorgt), `Seu pacote está sendo entregue pelo entregador` (onderweg voor bezorging met eerst zijn hub; op zichzelf, verstuurd op de dag dat de bestelling is aangemaakt, geldt het als onderweg) en `Seu pacote foi entregue` (bezorgd). Peek toont hiervoor dezelfde fasen, zoals "Out for delivery".
 
@@ -97,7 +97,7 @@ Shopee zegt dat je niet rechtstreeks contact kunt opnemen met de vervoerder over
 
 ## Volg een SPX Express-pakket met Peek
 
-[Peek](/) herkent SPX Express Brazil direct bij een `BR`-nummer met 12 cijfers en een laatste cijfer of letter. Een trackinglink van spx.com.br (`/track?` of `/detail/` met het nummer) herkent SPX ook, zelfs wanneer een sms-bericht hem zonder `https://` weergeeft. De SPX-opzoekfunctie van Peek accepteert alleen `BR`-nummers, geen bestelnummers van Shopee.
+[Peek](/) herkent SPX Express Brazil direct bij een `BR`-nummer met 12 cijfers en een laatste cijfer of letter. Ook bij een trackinglink van spx.com.br (`/track?` of `/detail/` met het nummer) herkent Peek SPX, zelfs wanneer een sms-bericht hem zonder `https://` weergeeft. De SPX-opzoekfunctie van Peek accepteert alleen `BR`-nummers, geen bestelnummers van Shopee.
 
 Peek leest dezelfde tracking uit als spx.com.br en toont de status, de eigen regels van SPX (in het Portugees, enkele in het Engels), de plaats die SPX vermeldt voor scans in zijn centra, hubs en havens, en het bezorgtijdstip. Het toont ook enkele regels die de pagina van SPX verbergt, zoals `Seu pedido chegou ao último centro logístico` (aangekomen bij het laatste logistieke centrum) of een mislukte ophaling bij de verkoper ("Label created"). Wanneer de mislukte ophaling na `Pedido postado …` komt, vond deze plaats bij het afgiftepunt: het pakket blijft daar en Peek toont "Received by carrier". Er is geen verwachte bezorgdatum, gewicht, afhaalpunt of bezorgpartner. Op een gedeelde link toont de bezorgregel alleen "Delivered", zonder de naam van degene die het pakket aannam. De bestelling, het trefwoord, de Agência-pincode en terugbetalingen blijven in de Shopee-app.
 

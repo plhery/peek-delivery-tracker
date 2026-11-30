@@ -1,6 +1,6 @@
 ---
 title: Отслеживание Shouwu: номера SWECN…YQ и доставка
-description: Отследите посылку Shouwu International (守务国际) из Китая: формат номера SWECN…YQ, значения статусов и кто доставляет в Великобритании, США и ЕС.
+description: Отследите посылку Shouwu International (守务国际) из Китая: формат номера SWECN…YQ, значения статусов и кто доставляет в Великобритании и США.
 slug: shouwu-otslezhivanie
 published: 2026-11-29
 updated: 2026-11-29

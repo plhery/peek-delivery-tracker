@@ -55,7 +55,7 @@ Se o rastreador exibir `Der von Ihnen angegebene Barcode ist uns nicht bekannt.`
 
 **Retirada.** Como serviço extra, você pode retirar remessas na filial da nox, onde ela as guarda para você.
 
-**Comprovante.** Quando não há ninguém, a nox fotografa o volume e o local onde foi deixado, guardando as fotos como prova. A nox pode compartilhar uma foto caso a caso com quem demonstrar interesse legítimo, mas não há direito legal automático a ela.
+**Comprovante.** Quando não há ninguém, a nox fotografa o volume e o local onde foi deixado, guardando as fotos como prova. A nox pode compartilhar uma foto caso a caso com quem demonstrar interesse legítimo, mas não há direito legal a ela.
 
 **Fora da Alemanha.** A nox atua em outros 20 países europeus por meio de empresas irmãs e parceiros. Envios ao exterior exigem acordo prévio do remetente com a nox, e as regras de reclamação podem variar por país.
 
@@ -92,7 +92,7 @@ O Peek lê o status, o texto em alemão e o horário (no horário da Alemanha) d
 
 Dia e noite, enquanto você está com a remessa aberta no Peek, ou no dia da entrega com as notificações ativadas, o Peek verifica até a cada 10 minutos, ou a cada 2 a partir das 6:00 no horário da Alemanha no dia em que a nox escaneia a remessa como saiu para entrega, enquanto o próprio rastreador da nox responder (por serviços de rastreamento, a cada 15 minutos). Depois de dois dias sem novidades (12 horas enquanto a remessa continuar em "Etiqueta criada" ou "Recebida pela transportadora"), o Peek verifica de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada".
 
-Quando a leitura mais recente tem quatro dias e a remessa continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia daquela leitura, como "Sem atualizações desde Seg 12 Out". A página da remessa mostra então "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana. O Peek continua consultando nox." A nox não tem página de ajuda no Peek, então o aviso não traz link de ajuda. Depois de três semanas sem nova leitura, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor. O Peek continua consultando nox."
+Quando a leitura mais recente tem quatro dias e a remessa continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia daquela leitura, como "Sem atualizações desde Seg 12 Out". A página da remessa mostra então "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." A nox não tem página de ajuda no Peek, então o aviso não traz link de ajuda. Depois de três semanas sem nova leitura, exibe "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 O Peek pode notificar você em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Ele não pode configurar seu local de entrega nem abrir reclamação por você.
 

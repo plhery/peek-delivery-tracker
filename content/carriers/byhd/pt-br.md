@@ -52,7 +52,7 @@ O rastreador da BYHD exibe o código da empresa que entrega no seu país, mas n�
 
 **Nada encontrado.** Para um código desconhecido, o rastreador da BYHD mostra um resultado com o código em 参考号 (referência) e todos os outros campos vazios. O Peek trata essa resposta como código desconhecido: mostra "Aguardando BYHD" e continua verificando e, dois dias após a primeira resposta assim, pede para conferir o código, escolher outra transportadora ou excluir a encomenda. Compare o código também com a mensagem do vendedor, caractere por caractere.
 
-**Extraviado, danificado ou devolvido.** A BYHD não publica processo de reclamação e sua página de aviso legal está vazia. O vendedor contratou o pacote com a BYHD, então peça reembolso ou novo envio ao vendedor ou ao marketplace. Veja [encomendas perdidas](guide:lost-parcel), [devolvida ao remetente](guide:returned-to-sender) e [consta como entregue, mas não recebi](guide:delivered-not-received).
+**Extraviado, danificado ou devolvido.** A BYHD não publica processo de reclamação e sua página de aviso legal está vazia. O vendedor contratou o envio com a BYHD, então peça reembolso ou novo envio ao vendedor ou ao marketplace. Veja [encomendas perdidas](guide:lost-parcel), [devolvida ao remetente](guide:returned-to-sender) e [consta como entregue, mas não recebi](guide:delivered-not-received).
 
 ## Telefone de contato e atendimento da BYHD
 

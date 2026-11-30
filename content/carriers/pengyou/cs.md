@@ -6,7 +6,7 @@ published: 2026-10-28
 updated: 2026-11-29
 ---
 
-Pengyou (捧友, 深圳市捧友供应链有限公司), která své anglické jméno uvádí jako Shenzhen Pony Supply Chain Co., Ltd, je speditér ze Šen-čenu, jehož linky letecky přepravují balíky do Evropy a Spojených států pro vývozce, jiné speditéry a internetové prodejce. Chcete-li balík sledovat, zadejte jeho číslo do pole 运单查询 (vyhledání přepravního listu) na webu Pengyou, szpy56.com, nebo do pole výše. Číslo vám poskytne obchod, který objednávku odeslal, spolu s údaji o doručení.
+Pengyou (捧友, 深圳市捧友供应链有限公司), která své anglické jméno uvádí jako Shenzhen Pony Supply Chain Co., Ltd, je speditér ze Šen-čenu, jehož linky letecky přepravují balíky do Evropy a Spojených států pro vývozce, jiné speditéry a internetové prodejce. Chcete-li balík sledovat, zadejte jeho číslo do pole 运单查询 (vyhledání přepravního listu) na webu Pengyou, szpy56.com, nebo do pole výše. Číslo vám poskytne obchod, který objednávku odeslal, spolu s údaji o odeslání.
 
 ## Sledovací číslo Pengyou: jak vypadá
 
@@ -19,7 +19,7 @@ Pengyou nezveřejňuje formát čísel a žádná veřejná stránka neukazuje c
 | `AMS482917367YQ` | AMS, devět číslic (s kontrolní číslicí) a YQ: další tvar, který Peek u Pengyou ověřuje. |
 | `RR482910576PY` | Dvě písmena, devět číslic a PY: mezinárodní poštovní podací číslo, nikoli Pengyou. |
 
-Na malých písmenech a mezerách při vkládání čísla do Peeka nezáleží.
+Na malých písmenech a mezerách při vkládání čísla do Peeku nezáleží.
 
 **Kde ho najít.** Web Pengyou označuje společnost za specialistu na přepravu pro nezávislé e-shopy prodávající do Evropy a USA (欧美独立站运输专家). Kromě vyhledávacího pole není na webu nic zaměřeného na příjemce. Pokud číslo nemůžete najít, podívejte se, [jak najít sledovací číslo](guide:find-tracking-number).
 
@@ -52,7 +52,7 @@ Pokud vás někdo požádá o zaplacení dovozních poplatků u balíku zaslané
 
 **Kroky, které vypadají příliš pravidelně.** Jde o časovou osu zapsanou předem, nikoli o skeny. Pokud několik dní nenásleduje žádný skutečný sken, zeptejte se prodejce, zda byl balík předán.
 
-**Zaseknuté po Šen-čenu.** Pokud se historie zastaví na `Shenzhen Processing Center has received it` nebo krátce poté, zeptejte se prodejce, zda ve vaší zemi doručuje jiný dopravce, a pokud ano, vyžádejte si jeho číslo, které můžete do Peeka přidat jako samostatný balík. Více v [proč se sledování přestává aktualizovat](guide:tracking-not-updating) a [sledování balíku z Číny](guide:tracking-from-china).
+**Zaseknuté po Šen-čenu.** Pokud se historie zastaví na `Shenzhen Processing Center has received it` nebo krátce poté, zeptejte se prodejce, zda ve vaší zemi doručuje jiný dopravce, a pokud ano, vyžádejte si jeho číslo, které můžete do Peeku přidat jako samostatný balík. Více v [proč se sledování přestává aktualizovat](guide:tracking-not-updating) a [sledování balíku z Číny](guide:tracking-from-china).
 
 **Ztraceno, poškozeno nebo vráceno.** Pengyou nezveřejňuje žádný reklamační postup ani podmínky pro příjemce: její stránky s profilem společnosti a kontakty jsou prázdné. Balík u Pengyou objednal prodejce, takže o vrácení peněz nebo nový balík požádejte prodejce nebo tržiště. Viz [ztracené balíky](guide:lost-parcel), [vráceno odesílateli](guide:returned-to-sender) a [doručeno, ale neobdrženo](guide:delivered-not-received).
 
@@ -61,12 +61,12 @@ Pokud vás někdo požádá o zaplacení dovozních poplatků u balíku zaslané
 Jak je uvedeno na szpy56.com, pouze v čínštině:
 
 - **Telefon**: 181 2470 1707 a 188 7908 6605, dvě čínská mobilní čísla (+86 ze zahraničí), uvedená jako nepřetržitá infolinka (全天24小时咨询热线). Jazyky nejsou uvedeny.
-- **QQ**: 2853292077, oficiální servisní QQ (官方服务QQ), které otevírá odkaz 在线客服咨询 (online zákaznická podpora).
+- **QQ**: 2853292077, oficiální servisní QQ (官方服务QQ), které se otevře přes odkaz 在线客服咨询 (online zákaznická podpora).
 - **WeChat**: QR kód oficiálního účtu (官方微信二维码).
 
 Pengyou neuvádí žádnou e-mailovou ani poštovní adresu. Ohledně čehokoli týkajícího se vaší objednávky se obraťte na prodejce.
 
-## Sledování balíku Pengyou pomocí Peeka
+## Sledování balíku Pengyou pomocí Peeku
 
 [Peek](/) okamžitě pojmenuje Pengyou u čísla začínajícího na ZXA, což je řada, na kterou vlastní sledování Pengyou odpovídá. U jiných písmen, nebo u `AMS`, devíti číslic (splňujících kontrolní číslici) a `YQ`, si nemůže být jistý číslem Pengyou jen podle tvaru: obojí jsou jen slabé shody. Přesto číslo vložte: Peek sleduje více než 4 500 dopravců. Zatímco ho přidáváte, zeptá se Peek sledování Pengyou („Checking tracking services…“) a zobrazí „Pengyou has this parcel.“, když sledování číslo zná. Jinak stiskněte „Change“ a vyberte Pengyou (najdete ho i zadáním 捧友), případně použijte „Change carrier“ u balíku, který jste už přidali. Stejně postupujte u reference prodejce: Peek pak zobrazí i vlastní sledovací číslo objednávky. Žádný sledovací odkaz Pengyou k vložení neexistuje, protože její sledování používá formulář.
 
@@ -88,7 +88,7 @@ Protože platforma Pengyou dokáže zapsat celou časovou osu balíku předem a�
 
 ### Kde mohu sledovat balík Pengyou?
 
-V poli 运单查询 (vyhledání přepravního listu) na domovské stránce szpy56.com, které přijme až 10 čísel, jedno na řádek, a otevře sledování Pengyou. Nebo číslo vložte do Peeka a vyberte Pengyou, pokud ho Peek sám nepojmenuje.
+V poli 运单查询 (vyhledání přepravního listu) na domovské stránce szpy56.com, které přijme až 10 čísel, jedno na řádek, a otevře sledování Pengyou. Nebo číslo vložte do Peeku a vyberte Pengyou, pokud ho Peek sám nepojmenuje.
 
 ### Jak dlouho trvá doručení s Pengyou?
 

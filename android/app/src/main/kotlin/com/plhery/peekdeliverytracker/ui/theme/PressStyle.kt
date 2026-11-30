@@ -23,7 +23,9 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.MotionCurve
+import com.plhery.peekdeliverytracker.core.Point
 import com.plhery.peekdeliverytracker.core.Spring
+import com.plhery.peekdeliverytracker.core.UnitCurve
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -82,11 +84,11 @@ data class PressStyle(
             animation = MotionCurve.SpringCurve(Spring(duration = 0.22, bounce = 0.15)),
         )
 
-        /** `PassportPressStyle`: the passport's stamps and cards, on `.spring(response: 0.3, dampingFraction: 0.75)`. */
+        /** `PassportPressStyle`: the passport's stamps and cards, over 200 ms on `PassportMotion.press`, as the web's `--spring`. */
         val Passport: PressStyle = PressStyle(
             scale = 0.975f,
             opacity = 0.94f,
-            animation = MotionCurve.SpringCurve(Spring(duration = 0.3, bounce = 0.25)),
+            animation = MotionCurve.Timing(UnitCurve.bezier(Point(0.22, 1.0), Point(0.36, 1.0)), duration = 0.2),
         )
 
         /**

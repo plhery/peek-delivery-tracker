@@ -335,6 +335,15 @@ final class PassportTests: XCTestCase {
         XCTAssertEqual(PassportMotion.fade(200), 1)
     }
 
+    func testAPressAndAPopoverMoveOnTheWebsCurvesNotOnSprings() {
+        // The web's --spring, which its buttons give way on, and its popover's opening curve, a little past full size.
+        let points = { (curve: CubicBezier) in [curve.x1, curve.y1, curve.x2, curve.y2] }
+        XCTAssertEqual(points(PassportMotion.press), [0.22, 1, 0.36, 1])
+        XCTAssertEqual(points(PassportMotion.popover), [0.3, 1.3, 0.45, 1])
+        XCTAssertGreaterThan(PassportMotion.popover(0.5), 1)
+        XCTAssertEqual(PassportMotion.popover(1), 1)
+    }
+
     func testANewCountryThatAddsARowGrowsThePageAndItsNeighboursGiveWay() {
         typealias Nudge = PassportMotion.Landing.Nudge
         // One opening the third row of two: the page grows first, from two rows, and the stamp above it gives way at its

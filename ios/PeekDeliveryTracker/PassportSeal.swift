@@ -126,6 +126,9 @@ enum PassportMotion {
     static let settle = CubicBezier(0.2, 0.8, 0.3, 1)
     static let move = CubicBezier(0.3, 0, 0.2, 1)
     static let flip = CubicBezier(0.22, 0.8, 0.2, 1)
+    /// A press, as the web's buttons give way (`--spring`), and a popover opening a little past its size and back.
+    static let press = CubicBezier(0.22, 1, 0.36, 1)
+    static let popover = CubicBezier(0.3, 1.3, 0.45, 1)
     /// A page turns in this long.
     static let flipDuration: Double = 420
 

@@ -36,12 +36,15 @@ class PressStyleTest {
             assertEquals(-0.025f, brightness)
             assertSpring(Motion.snappy(duration = 0.22), animation)
         }
-        // PassportPressStyle: scaleEffect 0.975, opacity 0.94, spring(response: 0.3, dampingFraction: 0.75).
+        // PassportPressStyle: scaleEffect 0.975, opacity 0.94, 200 ms on the web's --spring curve, cubic-bezier(.22,1,.36,1):
+        // curves only, no springs, so the passport moves alike on the three.
         with(PressStyle.Passport) {
             assertEquals(0.975f, scale)
             assertEquals(0.94f, opacity)
             assertEquals(0f, brightness)
-            assertSpring(Motion.springWithResponse(response = 0.3, dampingFraction = 0.75), animation)
+            val timing = animation as MotionCurve.Timing
+            assertEquals(0.2, timing.duration, 0.0)
+            assertEquals(listOf(0.22, 1.0, 0.36, 1.0), with(timing.curve) { listOf(startControlPoint.x, startControlPoint.y, endControlPoint.x, endControlPoint.y) })
         }
         // FirstOpenHeroStyle: brightness -0.02, easeOut(duration: 0.18).
         with(PressStyle.FirstOpenHero) {

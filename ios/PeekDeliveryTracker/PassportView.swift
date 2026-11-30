@@ -769,8 +769,10 @@ struct PassportView: View {
         touchCount += 1
         // Only a stamp's details count as opening a stamp: never the cover, the times or the countries.
         if case .milestone = id, expandedCard != id { DeliveryAnalytics.shared.action("stamp-open") }
-        withAnimation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86)) {
-            expandedCard = expandedCard == id ? nil : id
+        // As the web's popover: it opens in 420 ms, a little past its size and back, and closes in 160 ms.
+        let opening = expandedCard != id
+        withAnimation(reduceMotion ? nil : opening ? PassportMotion.popover.animation(420) : .easeIn(duration: 0.16)) {
+            expandedCard = opening ? id : nil
         }
     }
 }
@@ -867,7 +869,7 @@ struct PassportPressStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.975 : 1)
             .opacity(configuration.isPressed ? 0.94 : 1)
-            .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.75), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : PassportMotion.press.animation(200), value: configuration.isPressed)
     }
 }
 

@@ -30846,7 +30846,8 @@
         "OCS",
         "Overseas Courier Service",
         "OCS Worldwide",
-        "OCS Japan"
+        "OCS Japan",
+        "OCS Middle East"
       ],
       "countries": [
         "JP"
@@ -79580,6 +79581,281 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://www.accufrate.com/tracking"
+    },
+    "fits-cargo": {
+      "displayName": "Fits Cargo",
+      "aliases": [
+        "EightD",
+        "Fits Air Cargo",
+        "FitsAir Cargo",
+        "Fits Air"
+      ],
+      "countries": [
+        "LK"
+      ],
+      "color": "#032a5e",
+      "selectable": true,
+      "timezone": "Asia/Colombo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://eightd.net/track-shipments"
+    },
+    "huiyangda": {
+      "displayName": "Huiyangda International Logistics",
+      "aliases": [
+        "HYD",
+        "HYD Logistics",
+        "汇洋达物流",
+        "汇洋达国际物流",
+        "深圳市汇洋达国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#6b78a9",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://api.szhydo.cn/index/tracknumber/track?nos={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "api.szhydo.cn"
+          ],
+          "pathPattern": "^/index/tracknumber/track/?$",
+          "params": [
+            "nos"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://api.szhydo.cn/index/tracknumber/track"
+    },
+    "reliable-logistics": {
+      "displayName": "Reliable Logistics",
+      "aliases": [
+        "Reliable ShipEzee",
+        "ShipEzee",
+        "Reliable Logistics, Inc."
+      ],
+      "countries": [
+        "CA"
+      ],
+      "color": "#ef4f24",
+      "selectable": true,
+      "timezone": "America/Toronto",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://shipezee.com/tracking?tracknbr={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "shipezee.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "tracknbr"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://shipezee.com/tracking"
+    },
+    "s7-cargo": {
+      "displayName": "S7 Cargo",
+      "aliases": [
+        "S7 Airlines Cargo",
+        "Siberia Airlines Cargo"
+      ],
+      "countries": [
+        "RU"
+      ],
+      "color": "#97ba1e",
+      "selectable": true,
+      "timezone": "Asia/Novosibirsk",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [
+        {
+          "domains": [
+            "cargo.s7.ru"
+          ],
+          "pathPattern": "^/cargo-tracking/?$",
+          "params": [
+            "number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cargo.s7.ru/cargo-tracking"
+    },
+    "shennuo": {
+      "displayName": "Shennuo International",
+      "aliases": [
+        "NUO",
+        "沈诺国际",
+        "广州沈诺国际货运代理有限公司",
+        "Guangzhou Shennuo International Freight Forwarding"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#609ee9",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://nuo.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "nuo.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://nuo.kingtrans.cn/WebTrack"
+    },
+    "silk-way-west": {
+      "displayName": "Silk Way West Airlines",
+      "aliases": [
+        "Silk Way West",
+        "Silk Way Airlines Cargo",
+        "SWW"
+      ],
+      "countries": [
+        "AZ"
+      ],
+      "color": "#051d42",
+      "selectable": true,
+      "timezone": "Asia/Baku",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [
+        {
+          "domains": [
+            "sww.enxt.solutions"
+          ],
+          "path": "^/enxt/iframe/track-and-trace/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.silkwaywest.com/e-services/shipment-tracking/"
+    },
+    "solitair": {
+      "displayName": "SolitAir",
+      "aliases": [
+        "SolitAir Express Air Cargo",
+        "SolitAir Express"
+      ],
+      "countries": [
+        "AE"
+      ],
+      "color": "#0131ff",
+      "selectable": true,
+      "timezone": "Asia/Dubai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://flighttracker.solitairholding.com/v2/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "flighttracker.solitairholding.com"
+          ],
+          "path": "^/v2/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://flighttracker.solitairholding.com/"
+    },
+    "tap-cargo": {
+      "displayName": "TAP Air Cargo",
+      "aliases": [
+        "TAP Cargo",
+        "TAP Air Portugal Cargo"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#397213",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.tapcargo.com/pt"
+    },
+    "td-truck": {
+      "displayName": "TD Truck",
+      "aliases": [
+        "TDT Freight",
+        "TD Truck NZ"
+      ],
+      "countries": [
+        "NZ"
+      ],
+      "color": "#1f2a44",
+      "selectable": true,
+      "timezone": "Pacific/Auckland",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://help.tdtruck.co.nz/track/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "help.tdtruck.co.nz"
+          ],
+          "path": "^/track/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://help.tdtruck.co.nz/"
+    },
+    "ural-airlines-cargo": {
+      "displayName": "Ural Airlines Cargo",
+      "aliases": [
+        "Ural Airlines",
+        "Уральские авиалинии"
+      ],
+      "countries": [
+        "RU"
+      ],
+      "color": "#d32f2f",
+      "selectable": true,
+      "timezone": "Asia/Yekaterinburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cargo.uralairlines.ru/services/tracking/"
     }
   },
   "servers": [
@@ -86278,7 +86554,17 @@
           "yme",
           "yuex",
           "zhong-yuan-express",
-          "accufrate"
+          "accufrate",
+          "fits-cargo",
+          "huiyangda",
+          "reliable-logistics",
+          "s7-cargo",
+          "shennuo",
+          "silk-way-west",
+          "solitair",
+          "tap-cargo",
+          "td-truck",
+          "ural-airlines-cargo"
         ]
       },
       "Stage": {

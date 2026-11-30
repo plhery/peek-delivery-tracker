@@ -97520,6 +97520,14 @@
     ]
   },
   {
+    "input": "ET2619801001834688",
+    "carrier": "yunexpress",
+    "confidence": "high",
+    "candidates": [
+      "yunexpress"
+    ]
+  },
+  {
     "input": "ET81001199916",
     "carrier": "unknown",
     "confidence": "low",

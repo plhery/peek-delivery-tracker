@@ -2491,6 +2491,32 @@ value class CarrierId(val rawValue: String) {
         val TapCargo = CarrierId("tap-cargo")
         val TdTruck = CarrierId("td-truck")
         val UralAirlinesCargo = CarrierId("ural-airlines-cargo")
+        val Airmia = CarrierId("airmia")
+        val Bolai = CarrierId("bolai")
+        val Bsb = CarrierId("bsb")
+        val Dajuxing = CarrierId("dajuxing")
+        val Fujie = CarrierId("fujie")
+        val Gaohangda = CarrierId("gaohangda")
+        val HengyuanJiayun = CarrierId("hengyuan-jiayun")
+        val Huicheng = CarrierId("huicheng")
+        val JifeiLogistics = CarrierId("jifei-logistics")
+        val Jintaida = CarrierId("jintaida")
+        val Junya = CarrierId("junya")
+        val Kuashisu = CarrierId("kuashisu")
+        val Meijie = CarrierId("meijie")
+        val Meisheng = CarrierId("meisheng")
+        val Mingyang = CarrierId("mingyang")
+        val Rheymah = CarrierId("rheymah")
+        val Sanmuzi = CarrierId("sanmuzi")
+        val TongdaSupplyChain = CarrierId("tongda-supply-chain")
+        val Wanjingda = CarrierId("wanjingda")
+        val Wanxiangyi = CarrierId("wanxiangyi")
+        val Weijie = CarrierId("weijie")
+        val XingyaoLianchang = CarrierId("xingyao-lianchang")
+        val Yifei = CarrierId("yifei")
+        val YwSupplyChain = CarrierId("yw-supply-chain")
+        val ZdExpress = CarrierId("zd-express")
+        val ZhongyunTongda = CarrierId("zhongyun-tongda")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -4918,6 +4944,32 @@ value class CarrierId(val rawValue: String) {
             TapCargo,
             TdTruck,
             UralAirlinesCargo,
+            Airmia,
+            Bolai,
+            Bsb,
+            Dajuxing,
+            Fujie,
+            Gaohangda,
+            HengyuanJiayun,
+            Huicheng,
+            JifeiLogistics,
+            Jintaida,
+            Junya,
+            Kuashisu,
+            Meijie,
+            Meisheng,
+            Mingyang,
+            Rheymah,
+            Sanmuzi,
+            TongdaSupplyChain,
+            Wanjingda,
+            Wanxiangyi,
+            Weijie,
+            XingyaoLianchang,
+            Yifei,
+            YwSupplyChain,
+            ZdExpress,
+            ZhongyunTongda,
         )
     }
 }

@@ -4168,6 +4168,10 @@
         {
           "pattern": "^YT\\d{16}$",
           "confidence": "high"
+        },
+        {
+          "pattern": "^ET\\d{16}$",
+          "confidence": "high"
         }
       ],
       "trackingUrlTemplate": "https://www.yuntrack.com/parcelTracking?id={trackingNumber}",
@@ -25687,6 +25691,7 @@
         "nox NachtExpress",
         "NOX Nachtexpress",
         "nox Germany",
+        "NOX Night Time Express",
         "Innight Express",
         "TNT Innight",
         "nox Belgium N.V."
@@ -56495,7 +56500,7 @@
       "timezone": "Asia/Hong_Kong",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "extrans"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -78834,7 +78839,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "feijiang"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -78948,7 +78953,7 @@
       "timezone": "Africa/Johannesburg",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "jkj-express"
       },
       "trackingUrlTemplate": "https://jkjexpress.pperfect.com/?w={trackingNumber}",
       "linkRules": [
@@ -78981,7 +78986,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "lianhang"
       },
       "trackingUrlTemplate": "https://api.szlxgyl.com/index/tracknumber/track?nos={trackingNumber}",
       "linkRules": [
@@ -79066,7 +79071,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "shengyu"
       },
       "trackingUrlTemplate": "https://api.shengyugj.com/index/tracknumber/track?nos={trackingNumber}",
       "linkRules": [
@@ -79621,7 +79626,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "huiyangda"
       },
       "trackingUrlTemplate": "https://api.szhydo.cn/index/tracknumber/track?nos={trackingNumber}",
       "linkRules": [
@@ -79716,7 +79721,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "shennuo"
       },
       "trackingUrlTemplate": "https://nuo.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
       "linkRules": [
@@ -79856,6 +79861,825 @@
       "linkRules": [],
       "detectionRules": [],
       "trackingSearchUrl": "https://cargo.uralairlines.ru/services/tracking/"
+    },
+    "airmia": {
+      "displayName": "Airmia",
+      "aliases": [
+        "航美供应链",
+        "深圳市航美供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#00a0e9",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "airmia"
+      },
+      "trackingUrlTemplate": "http://www.airmia.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.airmia.cn"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.airmia.cn:8082/trackIndex.htm"
+    },
+    "bolai": {
+      "displayName": "Bolai Logistics",
+      "aliases": [
+        "BLKJ",
+        "博莱物流",
+        "博莱科技",
+        "博莱信息科技有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e60013",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bolai"
+      },
+      "trackingUrlTemplate": "http://119.45.11.136:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "119.45.11.136"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://119.45.11.136:8082/trackIndex.htm"
+    },
+    "bsb": {
+      "displayName": "BSB",
+      "aliases": [
+        "八十八链",
+        "福州市八十八链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#24509a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bsb"
+      },
+      "trackingUrlTemplate": "http://www.bsbtt.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.bsbtt.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.bsbtt.com:8082/trackIndex.htm"
+    },
+    "dajuxing": {
+      "displayName": "Dajuxing International",
+      "aliases": [
+        "DJX",
+        "大巨星",
+        "深圳大巨星国际供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#f22645",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dajuxing"
+      },
+      "trackingUrlTemplate": "http://175.178.206.162:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "175.178.206.162"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://175.178.206.162:8082/trackIndex.htm"
+    },
+    "fujie": {
+      "displayName": "Fujie International",
+      "aliases": [
+        "FJEX",
+        "孚界国际",
+        "孚界国际货运运输有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#24509a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fujie"
+      },
+      "trackingUrlTemplate": "http://www.fujexp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.fujexp.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.fujexp.com:8082/trackIndex.htm"
+    },
+    "gaohangda": {
+      "displayName": "Gaohangda",
+      "aliases": [
+        "GHD",
+        "高航达",
+        "高航达货物代理"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#f44336",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gaohangda"
+      },
+      "trackingUrlTemplate": "http://120.24.208.92:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "120.24.208.92"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://120.24.208.92:8082/trackIndex.htm"
+    },
+    "hengyuan-jiayun": {
+      "displayName": "Hengyuan Jiayun Supply Chain",
+      "aliases": [
+        "HYJY",
+        "恒元嘉运",
+        "广州恒元嘉运供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#084485",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hengyuan-jiayun"
+      },
+      "trackingUrlTemplate": "http://www.hyjy-exp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.hyjy-exp.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.hyjy-exp.com:8082/trackIndex.htm"
+    },
+    "huicheng": {
+      "displayName": "Huicheng International Logistics",
+      "aliases": [
+        "HC Logistics",
+        "慧诚国际",
+        "深圳慧诚国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#143288",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "huicheng"
+      },
+      "trackingUrlTemplate": "http://106.52.137.245:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "106.52.137.245"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://106.52.137.245:8082/trackIndex.htm"
+    },
+    "jifei-logistics": {
+      "displayName": "Jifei Logistics",
+      "aliases": [
+        "极飞物流",
+        "广州极飞国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#da291c",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jifei-logistics"
+      },
+      "trackingUrlTemplate": "http://114.132.42.52:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "114.132.42.52"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://114.132.42.52:8082/trackIndex.htm"
+    },
+    "jintaida": {
+      "displayName": "Jintaida International Logistics",
+      "aliases": [
+        "JTD"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#047ecb",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jintaida"
+      },
+      "trackingUrlTemplate": "http://193.112.202.177:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "193.112.202.177"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://193.112.202.177:8082/trackIndex.htm"
+    },
+    "junya": {
+      "displayName": "Junya Supply Chain",
+      "aliases": [
+        "Junya",
+        "骏亚",
+        "广州骏亚供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0488ec",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "junya"
+      },
+      "trackingUrlTemplate": "http://193.112.163.140:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "193.112.163.140"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://193.112.163.140:8082/trackIndex.htm"
+    },
+    "kuashisu": {
+      "displayName": "Kuashisu",
+      "aliases": [
+        "KSS",
+        "跨时速",
+        "深圳市跨时速货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#003a9b",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "kuashisu"
+      },
+      "trackingUrlTemplate": "http://www.kss56.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.kss56.cn"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.kss56.cn:8082/trackIndex.htm"
+    },
+    "meijie": {
+      "displayName": "Meijie Supply Chain",
+      "aliases": [
+        "美捷",
+        "广州美捷供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#00cc66",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "meijie"
+      },
+      "trackingUrlTemplate": "https://www.meijie56.cn/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.meijie56.cn"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.meijie56.cn/trackIndex.htm"
+    },
+    "meisheng": {
+      "displayName": "Meisheng International",
+      "aliases": [
+        "MSGJ",
+        "美胜国际",
+        "深圳市美胜国际供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#24509a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "meisheng"
+      },
+      "trackingUrlTemplate": "http://www.meishengguoji.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.meishengguoji.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.meishengguoji.com:8082/trackIndex.htm"
+    },
+    "mingyang": {
+      "displayName": "Mingyang International",
+      "aliases": [
+        "明扬国际",
+        "中山市明扬国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#146ab2",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mingyang"
+      },
+      "trackingUrlTemplate": "http://www.zsmy56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.zsmy56.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.zsmy56.com:8082/trackIndex.htm"
+    },
+    "rheymah": {
+      "displayName": "Rheymah",
+      "aliases": [
+        "RHM",
+        "卉马国际",
+        "深圳卉马国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#004a8a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rheymah"
+      },
+      "trackingUrlTemplate": "http://49.232.81.9:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "49.232.81.9"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://49.232.81.9:8082/trackIndex.htm"
+    },
+    "sanmuzi": {
+      "displayName": "Sanmuzi International Logistics",
+      "aliases": [
+        "SMZ",
+        "三木子",
+        "三木子国际物流",
+        "深圳市三木子国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0047ab",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sanmuzi"
+      },
+      "trackingUrlTemplate": "http://43.139.105.190:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "43.139.105.190"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://43.139.105.190:8082/trackIndex.htm"
+    },
+    "tongda-supply-chain": {
+      "displayName": "Tongda Supply Chain",
+      "aliases": [
+        "TDE",
+        "通达供应链",
+        "深圳市通达供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0076db",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tongda-supply-chain"
+      },
+      "trackingUrlTemplate": "http://erp.sztdgyl.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "erp.sztdgyl.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://erp.sztdgyl.com:8082/trackIndex.htm"
+    },
+    "wanjingda": {
+      "displayName": "Wanjingda International Logistics",
+      "aliases": [
+        "WJD",
+        "万境达",
+        "深圳万境达国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#24509a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wanjingda"
+      },
+      "trackingUrlTemplate": "http://www.wjdgj.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.wjdgj.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.wjdgj.com:8082/trackIndex.htm"
+    },
+    "wanxiangyi": {
+      "displayName": "Wanxiangyi International",
+      "aliases": [
+        "WXY",
+        "万祥驿",
+        "湖州市万祥驿国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0475cc",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wanxiangyi"
+      },
+      "trackingUrlTemplate": "http://139.224.82.224:8888/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "139.224.82.224"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://139.224.82.224:8888/WebTrack"
+    },
+    "weijie": {
+      "displayName": "Weijie International",
+      "aliases": [
+        "WJ Logistics",
+        "威捷国际",
+        "广州威捷国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#00448b",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "weijie"
+      },
+      "trackingUrlTemplate": "http://www.weijie-56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.weijie-56.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.weijie-56.com:8082/trackIndex.htm"
+    },
+    "xingyao-lianchang": {
+      "displayName": "Xingyao Lianchang International Logistics",
+      "aliases": [
+        "XYLC",
+        "星耀联畅",
+        "莆田市星耀联畅国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#084485",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "xingyao-lianchang"
+      },
+      "trackingUrlTemplate": "http://www.xylc88.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.xylc88.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.xylc88.com:8082/trackIndex.htm"
+    },
+    "yifei": {
+      "displayName": "Yifei International",
+      "aliases": [
+        "亿飞",
+        "莆田市亿飞国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0167ae",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yifei"
+      },
+      "trackingUrlTemplate": "http://www.yf-exprss.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.yf-exprss.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.yf-exprss.com:8082/trackIndex.htm"
+    },
+    "yw-supply-chain": {
+      "displayName": "YW Supply Chain",
+      "countries": [
+        "CN"
+      ],
+      "color": "#f67524",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yw-supply-chain"
+      },
+      "trackingUrlTemplate": "http://120.79.77.94:8888/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "120.79.77.94"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://120.79.77.94:8888/WebTrack"
+    },
+    "zd-express": {
+      "displayName": "ZD Express",
+      "aliases": [
+        "洲道速递"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#f36800",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zd-express"
+      },
+      "trackingUrlTemplate": "http://118.24.145.30:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "118.24.145.30"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://118.24.145.30:8082/trackIndex.htm"
+    },
+    "zhongyun-tongda": {
+      "displayName": "Zhongyun Tongda Cross-border Logistics",
+      "aliases": [
+        "ASGYL",
+        "中运通达",
+        "广州中运通达跨境物流科技有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#cc0001",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zhongyun-tongda"
+      },
+      "trackingUrlTemplate": "http://www.gdasgyl.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.gdasgyl.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.gdasgyl.com:8082/trackIndex.htm"
     }
   },
   "servers": [
@@ -86564,7 +87388,33 @@
           "solitair",
           "tap-cargo",
           "td-truck",
-          "ural-airlines-cargo"
+          "ural-airlines-cargo",
+          "airmia",
+          "bolai",
+          "bsb",
+          "dajuxing",
+          "fujie",
+          "gaohangda",
+          "hengyuan-jiayun",
+          "huicheng",
+          "jifei-logistics",
+          "jintaida",
+          "junya",
+          "kuashisu",
+          "meijie",
+          "meisheng",
+          "mingyang",
+          "rheymah",
+          "sanmuzi",
+          "tongda-supply-chain",
+          "wanjingda",
+          "wanxiangyi",
+          "weijie",
+          "xingyao-lianchang",
+          "yifei",
+          "yw-supply-chain",
+          "zd-express",
+          "zhongyun-tongda"
         ]
       },
       "Stage": {

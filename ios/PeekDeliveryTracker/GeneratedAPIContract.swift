@@ -2494,6 +2494,32 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let tapCargo = CarrierID(rawValue: "tap-cargo")
     static let tdTruck = CarrierID(rawValue: "td-truck")
     static let uralAirlinesCargo = CarrierID(rawValue: "ural-airlines-cargo")
+    static let airmia = CarrierID(rawValue: "airmia")
+    static let bolai = CarrierID(rawValue: "bolai")
+    static let bsb = CarrierID(rawValue: "bsb")
+    static let dajuxing = CarrierID(rawValue: "dajuxing")
+    static let fujie = CarrierID(rawValue: "fujie")
+    static let gaohangda = CarrierID(rawValue: "gaohangda")
+    static let hengyuanJiayun = CarrierID(rawValue: "hengyuan-jiayun")
+    static let huicheng = CarrierID(rawValue: "huicheng")
+    static let jifeiLogistics = CarrierID(rawValue: "jifei-logistics")
+    static let jintaida = CarrierID(rawValue: "jintaida")
+    static let junya = CarrierID(rawValue: "junya")
+    static let kuashisu = CarrierID(rawValue: "kuashisu")
+    static let meijie = CarrierID(rawValue: "meijie")
+    static let meisheng = CarrierID(rawValue: "meisheng")
+    static let mingyang = CarrierID(rawValue: "mingyang")
+    static let rheymah = CarrierID(rawValue: "rheymah")
+    static let sanmuzi = CarrierID(rawValue: "sanmuzi")
+    static let tongdaSupplyChain = CarrierID(rawValue: "tongda-supply-chain")
+    static let wanjingda = CarrierID(rawValue: "wanjingda")
+    static let wanxiangyi = CarrierID(rawValue: "wanxiangyi")
+    static let weijie = CarrierID(rawValue: "weijie")
+    static let xingyaoLianchang = CarrierID(rawValue: "xingyao-lianchang")
+    static let yifei = CarrierID(rawValue: "yifei")
+    static let ywSupplyChain = CarrierID(rawValue: "yw-supply-chain")
+    static let zdExpress = CarrierID(rawValue: "zd-express")
+    static let zhongyunTongda = CarrierID(rawValue: "zhongyun-tongda")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -4921,6 +4947,32 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .tapCargo,
         .tdTruck,
         .uralAirlinesCargo,
+        .airmia,
+        .bolai,
+        .bsb,
+        .dajuxing,
+        .fujie,
+        .gaohangda,
+        .hengyuanJiayun,
+        .huicheng,
+        .jifeiLogistics,
+        .jintaida,
+        .junya,
+        .kuashisu,
+        .meijie,
+        .meisheng,
+        .mingyang,
+        .rheymah,
+        .sanmuzi,
+        .tongdaSupplyChain,
+        .wanjingda,
+        .wanxiangyi,
+        .weijie,
+        .xingyaoLianchang,
+        .yifei,
+        .ywSupplyChain,
+        .zdExpress,
+        .zhongyunTongda,
     ]
 
     init(from decoder: Decoder) throws {

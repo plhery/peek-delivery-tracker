@@ -797,7 +797,13 @@ function placedEvents(row: JsonObject): JsonObject {
       carriers,
       points: where.map((event) => eventPoint(event.point)),
       // Paperwork filed where the parcel is not, such as customs at the destination's office, gets no place; the scan keeps its text.
-      stages: ordered.map((event) => typeof event.stage === 'string' ? event.stage : null),
+      // A copy served under another carrier's scan (`relay_of`) is placed in that scan's stage: its own can be stale (SXW's
+      // copies of Australia Post's pre-advice, stored in transit at Melbourne while the parcel was still in China).
+      stages: ordered.map((event) => {
+        const lead = relays.get(String(event.id));
+        const stage = lead !== undefined ? byId.get(lead)?.stage ?? event.stage : event.stage;
+        return typeof stage === 'string' ? stage : null;
+      }),
       times: ordered.map((event) => typeof event.occurred_at === 'string' ? event.occurred_at : null),
     });
     const places = locate(ordered);

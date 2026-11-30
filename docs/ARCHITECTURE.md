@@ -73,7 +73,9 @@ Key server modules:
   when the API returns a parcel, telling it the parcel's destination and carriers ([README](https://github.com/plhery/universal-parcel-scraper/blob/main/places/README.md)).
   It also passes each scan's stage and time, so paperwork filed where the parcel is not,
   such as a customs clearance at the destination's office while the parcel is still
-  abroad, gets no place. The timeline keeps the scan's text, and the map skips it.
+  abroad, gets no place. The timeline keeps the scan's text, and the map skips it. An earlier
+  carrier's copy served under another carrier's scan (`relay_of`) goes in that scan's stage, so a
+  copy of a pre-advice stored in transit stays off the map as the pre-advice does.
   A carrier's scan whose text names no place the resolver finds, such as its own office,
   and that has no point, is placed where a provider's copy of it the timeline leaves out
   says ([providerCopies.ts](../src/server/providerCopies.ts)): a copy of that scan alone,

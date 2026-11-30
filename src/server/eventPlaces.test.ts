@@ -532,6 +532,30 @@ describe('withEventPlaces', () => {
       .some((scan) => 'relay_of' in scan)).toBe(false);
   });
 
+  it('places an earlier carrier\'s copy folded under the partner\'s scan in that scan\'s stage', () => {
+    // SXW's copy of Australia Post's pre-advice, stored in transit at Melbourne while the parcel is still in China,
+    // would place the pre-advice there and send the route to Melbourne and back.
+    const scan = (id: string, source: string, stage: string, location: string, occurredAt: string) => ({
+      ...event(id, location, occurredAt), stage, provider_event_id: `${source}:${id}`,
+    });
+    const row = {
+      id: 'parcel', carrier: 'sxw-express',
+      carrier_data: { original_carrier: 'sxw-express', active_tracking_carrier: 'australia-post', destination_country: 'AU' },
+      tracking_events: [
+        scan('departed', 'sxw-express', 'in_transit', 'GUANGZHOU', '2026-11-01T09:00:00+00:00'),
+        scan('notice', 'australia-post', 'registered', 'MELBOURNE VIC', '2026-11-01T05:00:00+00:00'),
+        scan('copy', 'sxw-express', 'in_transit', 'MELBOURNE VIC', '2026-11-01T05:00:00+00:00'),
+        scan('sorted', 'sxw-express', 'in_transit', 'SHENZHEN', '2026-11-01T02:00:00+00:00'),
+      ],
+    };
+    const served = (withEventPlaces(row) as { tracking_events: { id: string; relay_of?: string; place: places.EventPlace | null }[] })
+      .tracking_events;
+    expect(served.find(({ id }) => id === 'copy')?.relay_of).toBe('notice');
+    expect(served.map(({ id, place }) => [id, place?.country ?? null])).toEqual([
+      ['departed', 'CN'], ['notice', null], ['copy', null], ['sorted', 'CN'],
+    ]);
+  });
+
   it('serves a relay pair under the row that says where the scan was', () => {
     const scan = (id: string, source: string, occurredAt: string, location: string | null, description = 'Scan') => ({
       ...event(id, location, occurredAt), description, provider_event_id: `${source}:${id}`,

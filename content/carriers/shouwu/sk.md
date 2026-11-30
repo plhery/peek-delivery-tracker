@@ -104,7 +104,7 @@ Sledovanie Shouwu neposkytuje meno ani číslo kuriéra nad rámec toho, čo mô
 
 ## Balík Shouwu neprichádza alebo sledovanie stojí
 
-**`Not Found`.** Shouwu uvádza štyri dôvody: balík ešte neprevzalo, ešte ho nenaskenovalo, číslo je nesprávne alebo bol balík podaný tak dávno, že jeho sledovanie zmizlo. Spracovanie zvyčajne trvá niekoľko dní. Peek zobrazuje „Waiting for Shouwu International“ a ďalej kontroluje. Ak Shouwu číslo nepozná ani po dvoch dňoch a nič iné naň neodpovedalo, Peek ukáže „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Skontrolujte číslo znak po znaku; ak ani po niekoľkých dňoch nič nepríde, spýtajte sa predajcu.
+**`Not Found`.** Shouwu uvádza štyri dôvody: balík ešte neprevzalo, ešte ho nenaskenovalo, číslo je nesprávne alebo bol balík podaný tak dávno, že jeho sledovanie zmizlo. Podľa Shouwu spracovanie zvyčajne trvá niekoľko dní. Peek zobrazuje „Waiting for Shouwu International“ a ďalej kontroluje. Ak Shouwu číslo nepozná ani po dvoch dňoch a nič iné naň neodpovedalo, Peek ukáže „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Skontrolujte číslo znak po znaku; ak ani po niekoľkých dňoch nič nepríde, spýtajte sa predajcu.
 
 **Zaseknuté na `Preparing`, `Shipment information received` alebo `Carrier received the shipment`.** Shouwu balík ešte nemá alebo ho ešte neodoslalo zo skladu. Spýtajte sa predajcu, kedy bol odovzdaný.
 
@@ -130,7 +130,7 @@ Peek preberá fázu balíka zo stavu Shouwu ako v tabuľkách vyššie a zobrazu
 
 Keďže kuriér nie je uvedený, Peek neukazuje riadok „Delivery with“ a neodovzdáva balík kuriérovi, a to ani keď história preberá riadky iMile. Ak máte číslo kuriéra, pridajte si ho do Peeku ako samostatný balík.
 
-Kým máte balík otvorený alebo v deň očakávaného doručenia so zapnutými upozorneniami, Peek kontroluje až každých 10 minút a od 6:00 miestneho času v deň, keď ide balík na rozvoz, až každé 2 minúty, pokiaľ odpovedá vlastné sledovanie Shouwu; inak každú hodinu. Cez sledovacie služby kontroluje každú hodinu, každé 3 hodiny po pokojnom dni a až každých 15 minút v deň očakávaného doručenia za rovnakej podmienky. Po dvoch dňoch bez noviniek (po 12 hodinách, kým balík stále ukazuje „Label created“ alebo „Received by carrier“) Peek kontroluje každú hodinu. Môže vás upozorňovať na každý sken, len dôležité kroky (doručenie, výdaj, colnica, neúspešné pokusy a vratky) alebo „Delivery only“. Nemôže za vás kontaktovať Shouwu ani predajcu.
+Kým máte balík otvorený alebo v deň doručenia so zapnutými upozorneniami, Peek kontroluje až každých 10 minút a od 6:00 miestneho času v deň, keď ide balík na rozvoz, až každé 2 minúty, pokiaľ odpovedá vlastné sledovanie Shouwu; inak každú hodinu. Cez sledovacie služby kontroluje každú hodinu, každé 3 hodiny po pokojnom dni a až každých 15 minút v deň doručenia za rovnakej podmienky. Po dvoch dňoch bez noviniek (po 12 hodinách, kým balík stále ukazuje „Label created“ alebo „Received by carrier“) Peek kontroluje každú hodinu. Môže vás upozorňovať na každý sken, len dôležité kroky (doručenie, výdaj, colnica, neúspešné pokusy a vratky) alebo „Delivery only“. Nemôže za vás kontaktovať Shouwu ani predajcu.
 
 ## Otázky k sledovaniu Shouwu
 

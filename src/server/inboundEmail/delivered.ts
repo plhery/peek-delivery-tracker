@@ -1,7 +1,7 @@
 import 'server-only';
 
 /**
- * Whether an email's subject says its parcel was delivered, in the ten languages of the mail filter
+ * Whether an email's subject says its parcel was delivered, in the eleven languages of the mail filter
  * (shared/email-filter.json). Such an email comes once the parcel is there, too late for following it to help.
  *
  * Only the past counts. "Will be delivered", "wird zugestellt" and "sera livré" speak of a parcel still on its way,
@@ -89,6 +89,13 @@ const WORDINGS: Record<string, Wording> = {
     after: String.raw`за\s+\d+\p{L}*|в\s+течение|завтра|через|до\s+\d+\p{L}*`,
     pickup: String.raw`пункт\p{L}*|постамат\p{L}*|почтомат\p{L}*|пвз|отделени\p{L}*|выдач\p{L}*`,
     transit: String.raw`отправлен[аоы]?|в\s+пути|передан[аоы]?\s+в\s+доставку|подтвержд\p{L}*`,
+  },
+  uk: {
+    done: String.raw`доставлен(?:[аоіе]|ий)?|вручен(?:[аоіе]|ий)?`,
+    before: String.raw`буде|будуть|не|бути|може|можуть|скоро|незабаром|має|мають|повинна|повинен|завтра`,
+    after: String.raw`за\s+\d+\p{L}*|протягом|завтра|через|до\s+\d+\p{L}*`,
+    pickup: String.raw`пункт\p{L}*|поштомат\p{L}*|відділенн\p{L}*|видач\p{L}*`,
+    transit: String.raw`відправлен(?:[аоі]|ий)|надіслан(?:[аоі]|ий)|[ву]\s+дорозі|передан(?:[аоі]|ий)\s+(?:кур\p{L}*|на\s+доставку)|підтвердж\p{L}*`,
   },
 };
 

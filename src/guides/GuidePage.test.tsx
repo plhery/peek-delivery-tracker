@@ -139,7 +139,7 @@ describe('the guides’ own page', () => {
 
 describe('what stands around a guides page', () => {
   const addresses = { en: '/guides/held-at-customs', de: '/de/guides/paket-beim-zoll', fr: '/fr/guides/colis-en-douane', it: '/it/guides/pacco-in-dogana', es: '/es/guides/paquete-en-aduanas', pt: '/pt/guides/encomenda-na-alfandega', pl: '/pl/guides/paczka-w-urzedzie-celnym' };
-  const names = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', es: 'Español', pt: 'Português', 'pt-br': 'Português (Brasil)', pl: 'Polski', ru: 'Русский', zh: '简体中文' };
+  const names = { en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', es: 'Español', pt: 'Português', 'pt-br': 'Português (Brasil)', pl: 'Polski', ru: 'Русский', zh: '简体中文', uk: 'Українська' };
 
   it('leads to the tracker above, and below to all guides, all carriers, the notice, the code and the page in every language', () => {
     render(<GuideFrame locale="fr" t={t('fr', fr)} addresses={addresses} languageNames={names} screen="guides/fr/customs" site={PEEK_SITE}><p>The page</p></GuideFrame>);

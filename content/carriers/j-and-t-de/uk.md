@@ -23,7 +23,7 @@ J&T Express Germany (J&T Express Germany GmbH, Франкфурт-на-Майн�
 
 Трекер J&T приймає до 10 номерів за один пошук, розділених пробілами або комами.
 
-**Схожі номери.** Мережі J&T в інших країнах мають власні трекери й формати номерів: `JTUK` і 12 цифр — це [J&T Express UK](carrier:j-and-t-uk), `JTAU` і 12 цифр — [J&T Express Australia](carrier:j-and-t-au), `JTE` і 12 цифр — [J&T Express Middle East](carrier:j-and-t-middle-east), а `JT` із 13 цифрами використовує J&T у Південно-Східній Азії та в Китаї ([J&T Express China](carrier:j-and-t-cn)). Лише `JTDE` належить німецькій мережі. Якщо трекер J&T відповідає `Keine Abfrageergebnisse` (`No tracking records yet` англійською), або Peek продовжує показувати «Waiting for J&T Express Germany», звірте номер із листом магазину чи запитайте в магазину.
+**Схожі номери.** Мережі J&T в інших країнах мають власні трекери й формати номерів: `JTUK` і 12 цифр — це J&T Express UK, `JTAU` і 12 цифр — J&T Express Australia, `JTE` і 12 цифр — J&T Express Middle East, а `JT` із 13 цифрами використовує J&T у Південно-Східній Азії та в Китаї ([J&T Express China](carrier:j-and-t-cn)). Лише `JTDE` належить німецькій мережі. Якщо трекер J&T відповідає `Keine Abfrageergebnisse` (`No tracking records yet` англійською), або Peek продовжує показувати «Waiting for J&T Express Germany», звірте номер із листом магазину чи запитайте в магазину.
 
 ## Пояснення статусів відстеження J&T Express Germany
 

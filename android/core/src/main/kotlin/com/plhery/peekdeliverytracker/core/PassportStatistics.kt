@@ -340,7 +340,7 @@ object TrackingLocation {
     private val chinaNames = mapOf(
         AppLanguage.En to "China", AppLanguage.De to "China", AppLanguage.Fr to "Chine", AppLanguage.It to "Cina",
         AppLanguage.Es to "China", AppLanguage.Pt to "China", AppLanguage.PtBr to "China", AppLanguage.Pl to "Chiny",
-        AppLanguage.Ru to "Китай", AppLanguage.Zh to "中国",
+        AppLanguage.Ru to "Китай", AppLanguage.Zh to "中国", AppLanguage.Uk to "Китай",
     )
 
     /** Each region's names in every language, as its `locale` gives them, keyed by their NFC folded form. */
@@ -495,12 +495,12 @@ object TrackingLocation {
     }
 
     /**
-     * A letter in a script other than Latin and the one each language is written in: a Russian reader's Cyrillic, a
-     * Chinese reader's characters.
+     * A letter in a script other than Latin and the one each language is written in: a Russian or Ukrainian reader's
+     * Cyrillic, a Chinese reader's characters.
      */
     private val foreignLetters: Map<AppLanguage, Pattern> = AppLanguage.entries.associateWith { language ->
         val own = when (language) {
-            AppLanguage.Ru -> "\\p{script=Cyrillic}"
+            AppLanguage.Ru, AppLanguage.Uk -> "\\p{script=Cyrillic}"
             AppLanguage.Zh -> "\\p{script=Han}"
             else -> ""
         }

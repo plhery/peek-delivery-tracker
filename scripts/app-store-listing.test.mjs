@@ -10,7 +10,7 @@ import {
 const listings = loadListings();
 const notes = reviewNotes(readFileSync(new URL('../docs/app-store/README.md', import.meta.url), 'utf8'));
 const english = parseListing(readFileSync(new URL('../docs/app-store/listing/en-GB.md', import.meta.url), 'utf8'), 'en-GB.md');
-const LOCALES = ['de-DE', 'en-GB', 'en-US', 'es-ES', 'fr-FR', 'it', 'pl', 'pt-BR', 'pt-PT', 'ru', 'zh-Hans'];
+const LOCALES = ['de-DE', 'en-GB', 'en-US', 'es-ES', 'fr-FR', 'it', 'pl', 'pt-BR', 'pt-PT', 'ru', 'uk', 'zh-Hans'];
 
 describe('the listing files', () => {
   it('give each language every field', () => {

@@ -46,7 +46,7 @@ W PACZCE ZNAJDZIESZ TEŻ
 • Skaner kodów kreskowych
 • Udostępnianie numeru lub linku śledzenia z dowolnej aplikacji prosto do Peeka
 • Jasny i ciemny motyw
-• Polski, angielski, niemiecki, francuski, włoski, hiszpański, portugalski, brazylijski portugalski, rosyjski i chiński uproszczony
+• Polski, angielski, niemiecki, francuski, włoski, hiszpański, portugalski, brazylijski portugalski, rosyjski, chiński uproszczony i ukraiński
 
 PRYWATNIE I Z OTWARTYM KODEM
 Peek nie wyświetla reklam i nie sprzedaje danych. Sam rysuje swoje mapy: żaden serwis z mapami nie widzi, którędy jadą twoje paczki. O paczce śledzonej bez konta zapomina 30 dni po jej doręczeniu. Pobierz swoje dane albo usuń konto w aplikacji, kiedy chcesz. Każda linijka kodu jest na GitHubie: github.com/plhery/peek-delivery-tracker
@@ -54,4 +54,4 @@ Peek nie wyświetla reklam i nie sprzedaje danych. Sam rysuje swoje mapy: żaden
 Peek jest niezależny od przewoźników, których dane odczytuje. Ich nazwy należą do odpowiednich właścicieli.
 ```
 
-(2039 characters)
+(2050 characters)

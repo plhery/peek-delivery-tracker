@@ -36,6 +36,9 @@ object FoundationDurations {
     /** French spells out hours and days after a no-break space, and minutes after a space. */
     private const val NBSP = "\u00A0"
 
+    /** Ukrainian abbreviates every unit after a narrow no-break space. */
+    private const val NNBSP = "\u202F"
+
     private val words: Map<AppLanguage, Words> = mapOf(
         AppLanguage.En to Words(
             day = unit("d", "day", "days"), hour = unit("h", "hour", "hours"), minute = unit("m", "minute", "minutes"),
@@ -73,6 +76,11 @@ object FoundationDurations {
         AppLanguage.Zh to Words(
             day = Unit({ "天" }, { "天" }), hour = Unit({ "小时" }, { "小时" }), minute = Unit({ "分钟" }, { "分钟" }),
             shortJoin = "", fullJoin = "",
+        ),
+        AppLanguage.Uk to Words(
+            day = unit("${NNBSP}д", "${NNBSP}д", "день", "дні", "днів"), hour = unit("${NNBSP}г", "${NNBSP}г", "година", "години", "годин"),
+            minute = unit("${NNBSP}хв", "${NNBSP}хв", "хвилина", "хвилини", "хвилин"),
+            fullJoin = " і ",
         ),
     )
 

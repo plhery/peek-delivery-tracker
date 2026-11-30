@@ -97,7 +97,7 @@ describe('explicit origin countries', () => {
   it('writes every time as the iPhone does, in every language', () => {
     // What Foundation writes on the iPhone, abbreviated, which Android's FoundationDurations matches too.
     const rows = readFileSync(path.join(__dirname, '../../android/core/src/test/resources/ios-durations.tsv'), 'utf8').trim().split('\n').slice(1);
-    expect(rows).toHaveLength(160);
+    expect(rows).toHaveLength(176);
     for (const [language, seconds, abbreviated] of rows.map((row) => row.split('\t'))) {
       expect(`${language} ${seconds} ${formatJourneyDuration(Number(seconds) * 1000, language)}`).toBe(`${language} ${seconds} ${abbreviated}`);
     }

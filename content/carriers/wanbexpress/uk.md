@@ -43,7 +43,7 @@ WanbExpress (Wanb Express, WanBang Express або WANB) — китайський
 | `Custom clearance completed` | Ввізна митниця пропустила посилку. | «In transit» |
 | `Parcel received by in JFK01.` | WanbExpress фіксує це як приймання на останній етап. Формулювання не називає, хто саме прийняв. | «In transit» |
 | `Your package is being prepared by the sender and will be handed over to us soon`, `Your parcel will soon be handed over to us! It is being prepared by the sender.`, `Order information received. We're expecting your parcel to arrive with us.` | Повідомлення партнера його власними словами, передане без коду WanbExpress: посилку йому ще не передали. | «Label created» або пізніший етап, якщо інше сканування вже просунуло посилку |
-| `In transit along Poste Italiane’s logistic network` | Прямує до вас логістичною мережею перевізника, що доставляє, тут — [Poste Italiane](carrier:poste-italiane). | «In transit» |
+| `In transit along Poste Italiane’s logistic network` | Прямує до вас логістичною мережею перевізника, що доставляє, тут — Poste Italiane. | «In transit» |
 | `Parcel is out for delivery.` | На маршруті доставки. | «Out for delivery» |
 | `Consignee absent, Consignee could not be found.` | Під час спроби доставки партнера нікого не знайшли. | «Delivery attempted» |
 | `Placed in Parcelshop/Parcel locker` | Після невдалої спроби партнер залишив посилку в пункті видачі або поштоматі, щоб ви її забрали. | «Ready for pickup» |

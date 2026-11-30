@@ -6,7 +6,7 @@ import org.junit.Test
 
 /** ExtensionLocalizerTests.swift: the language the widget and share extension speak, and what they show for a missing key. */
 class ExtensionLocalizerTests {
-    private val available: Set<String> = setOf("en", "de", "fr", "it", "es", "pt", "pt-br", "pl", "ru", "zh")
+    private val available: Set<String> = setOf("en", "de", "fr", "it", "es", "pt", "pt-br", "pl", "ru", "zh", "uk")
 
     private fun language(saved: String? = null, preferred: List<String> = emptyList()): String =
         ExtensionLocalizer.languageCode(saved, preferred, available)

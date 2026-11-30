@@ -446,7 +446,7 @@ enum TrackingLocation {
     // Apple calls CN "China mainland" in every language, never what carriers or the web write.
     private static let chinaNames: [AppLanguage: String] = [
         .en: "China", .de: "China", .fr: "Chine", .it: "Cina", .es: "China", .pt: "China", .ptBR: "China", .pl: "Chiny",
-        .ru: "Китай", .zh: "中国",
+        .ru: "Китай", .zh: "中国", .uk: "Китай",
     ]
 
     private static let countryNames: [String: String] = {
@@ -596,10 +596,10 @@ enum TrackingLocation {
         return written.country == nil ? placedCode(location, placedIn: placed) ?? written : written
     }
 
-    /// A letter in a script other than Latin and the one each language is written in: a Russian reader's Cyrillic,
-    /// a Chinese reader's characters.
+    /// A letter in a script other than Latin and the one each language is written in: a Russian or Ukrainian
+    /// reader's Cyrillic, a Chinese reader's characters.
     private static let foreignLetters: [AppLanguage: NSRegularExpression] = Dictionary(uniqueKeysWithValues: AppLanguage.allCases.map { language in
-        let own = language == .ru ? "\\p{Script=Cyrillic}" : language == .zh ? "\\p{Script=Han}" : ""
+        let own = language == .ru || language == .uk ? "\\p{Script=Cyrillic}" : language == .zh ? "\\p{Script=Han}" : ""
         return (language, try! NSRegularExpression(pattern: "(?![\\p{Script=Latin}\(own)])\\p{L}"))
     })
 

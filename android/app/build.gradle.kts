@@ -331,7 +331,7 @@ val systemStrings = tasks.register<SystemStrings>("systemStrings") {
     qualifiers.putAll(
         mapOf(
             "en" to "", "de" to "de", "fr" to "fr", "it" to "it", "es" to "es", "pt" to "pt", "pt-br" to "pt-rBR",
-            "pl" to "pl", "ru" to "ru", "zh" to "b+zh+Hans",
+            "pl" to "pl", "ru" to "ru", "zh" to "b+zh+Hans", "uk" to "uk",
         ),
     )
     outputDirectory.set(layout.buildDirectory.dir("generated/systemStrings"))

@@ -3,7 +3,7 @@ import XCTest
 
 /// The language the widget and share extension speak, and what they show for a missing key.
 final class ExtensionLocalizerTests: XCTestCase {
-    private let available: Set<String> = ["en", "de", "fr", "it", "es", "pt", "pt-br", "pl", "ru", "zh"]
+    private let available: Set<String> = ["en", "de", "fr", "it", "es", "pt", "pt-br", "pl", "ru", "zh", "uk"]
 
     private func language(saved: String? = nil, preferred: [String] = []) -> String {
         ExtensionLocalizer.languageCode(saved: saved, preferred: preferred, available: available)

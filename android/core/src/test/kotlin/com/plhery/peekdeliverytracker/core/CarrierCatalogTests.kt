@@ -1444,7 +1444,7 @@ class CarrierCatalogTests {
     @Test
     fun externalTrackingSitesUseSupportedLanguages() {
         var parcel = parcel("993412345699999980", "Parcel", CarrierId.SwissPost, "2026-09-07T13:00:00Z", syncStatus = SyncStatus.Unsupported)
-        for (language in listOf(AppLanguage.Es, AppLanguage.Pt, AppLanguage.PtBr, AppLanguage.Pl, AppLanguage.Ru, AppLanguage.Zh)) {
+        for (language in listOf(AppLanguage.Es, AppLanguage.Pt, AppLanguage.PtBr, AppLanguage.Pl, AppLanguage.Ru, AppLanguage.Zh, AppLanguage.Uk)) {
             val url = catalog.trackingLinks(parcel, language).first().url
             assertEquals("en", query(url, "lang"))
         }
@@ -1477,8 +1477,9 @@ class CarrierCatalogTests {
             AppLanguage.Es to "Operador postal desconocido", AppLanguage.Pt to "Operador postal desconhecido",
             AppLanguage.Pl to "Nieznany operator pocztowy", AppLanguage.PtBr to "Operador postal desconhecido",
             AppLanguage.Ru to "Unknown postal carrier", AppLanguage.Zh to "Unknown postal carrier",
+            AppLanguage.Uk to "Unknown postal carrier",
         )
-        val sites = mapOf(AppLanguage.PtBr to "pt", AppLanguage.Ru to "en", AppLanguage.Zh to "en")
+        val sites = mapOf(AppLanguage.PtBr to "pt", AppLanguage.Ru to "en", AppLanguage.Zh to "en", AppLanguage.Uk to "en")
         for (language in AppLanguage.entries) {
             for (savedUrl in listOf(null, "https://www.post.ch/swisspost-tracking?formattedParcelCodes=RA123456785IR")) {
                 parcel = parcel.copy(trackingUrl = savedUrl)

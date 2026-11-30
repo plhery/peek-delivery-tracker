@@ -289,18 +289,20 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.text("time.daysAgo", ["count": 1]), "1 dzień temu")
     }
 
-    /// Polish and Russian whole counts take CLDR's forms; Russian's `one` also counts 21, 31 and 101.
-    func testCountFormsInPolishAndRussian() {
+    /// Polish, Russian and Ukrainian whole counts take CLDR's forms; Russian's and Ukrainian's `one` also counts 21, 31 and 101.
+    func testCountFormsInPolishRussianAndUkrainian() {
         let russian: [Double: String] = [1: "one", 2: "few", 4: "few", 5: "many", 11: "many", 12: "many", 21: "one", 22: "few",
                                          0: "many", 101: "one", 111: "many", 1.5: "other"]
-        for (count, form) in russian {
-            XCTAssertEqual(Localizer.countForm(count, in: .ru), form, "ru \(count)")
+        for language in [AppLanguage.ru, .uk] {
+            for (count, form) in russian {
+                XCTAssertEqual(Localizer.countForm(count, in: language), form, "\(language.rawValue) \(count)")
+            }
         }
         let polish: [Double: String] = [1: "one", 2: "few", 5: "many", 12: "many", 21: "many", 22: "few", 0: "many", 1.5: "other"]
         for (count, form) in polish {
             XCTAssertEqual(Localizer.countForm(count, in: .pl), form, "pl \(count)")
         }
-        for language in AppLanguage.allCases where language != .pl && language != .ru {
+        for language in AppLanguage.allCases where ![.pl, .ru, .uk].contains(language) {
             XCTAssertEqual(Localizer.countForm(1, in: language), "one", language.rawValue)
             for count in [0, 2, 5, 21, 22, 1.5] {
                 XCTAssertEqual(Localizer.countForm(count, in: language), "other", "\(language.rawValue) \(count)")

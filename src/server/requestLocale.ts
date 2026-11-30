@@ -10,9 +10,10 @@ import pl from '../../shared/locales/pl.json';
 import ptBr from '../../shared/locales/pt-br.json';
 import pt from '../../shared/locales/pt.json';
 import ru from '../../shared/locales/ru.json';
+import uk from '../../shared/locales/uk.json';
 import zh from '../../shared/locales/zh.json';
 
-const MESSAGES: Record<Exclude<Locale, 'en'>, Messages> = { de, fr, it, es, pt, 'pt-br': ptBr, pl, ru, zh };
+const MESSAGES: Record<Exclude<Locale, 'en'>, Messages> = { de, fr, it, es, pt, 'pt-br': ptBr, pl, ru, zh, uk };
 
 /** The messages of a language, for what the server writes itself: a link preview's title and image. */
 export function messagesFor(locale: Locale): Messages {

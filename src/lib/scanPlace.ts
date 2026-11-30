@@ -15,8 +15,8 @@ function placedCode(location: string, placed: string | null | undefined): { coun
   return code && code[2] === placed ? { country: placed, place: code[1] } : null;
 }
 
-/** The script a reader of each language reads besides Latin: a Russian reader's Cyrillic, a Chinese reader's characters. */
-const OWN_SCRIPT: Partial<Record<Locale, string>> = { ru: '\\p{Script=Cyrillic}', zh: '\\p{Script=Han}' };
+/** The script a reader of each language reads besides Latin: a Russian or Ukrainian reader's Cyrillic, a Chinese reader's characters. */
+const OWN_SCRIPT: Partial<Record<Locale, string>> = { ru: '\\p{Script=Cyrillic}', uk: '\\p{Script=Cyrillic}', zh: '\\p{Script=Han}' };
 const foreignLetters = new Map<Locale | undefined, RegExp>();
 
 /** CTT's site code and office ahead of its place ("1234567 - (CDP) 3045 - Coimbra 3045"). */

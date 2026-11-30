@@ -46,10 +46,10 @@ test('says what the notice is aimed at, and what the wording rules ask', () => {
   assert.equal(aimedAt(notice()), 'iPhone and iPad, build 7272 only');
   assert.equal(aimedAt(notice({ platforms: ['android'], minBuild: undefined, maxBuild: undefined })), 'Android, every version');
   assert.equal(aimedAt(notice({ versions: ['1.1.20'], minBuild: 7300, maxBuild: undefined })), 'iPhone and iPad, version 1.1.20, build 7300 and later');
-  assert.deepEqual(wordingWarnings(notice({ texts: Object.fromEntries(['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'pt-br', 'ru', 'zh']
+  assert.deepEqual(wordingWarnings(notice({ texts: Object.fromEntries(['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'pt-br', 'ru', 'zh', 'uk']
     .map((language) => [language, 'Version 1.1.20 has a fault. An update is on its way.'])) })), []);
   const warnings = wordingWarnings(notice({ texts: { en: 'One. Two. Three.', zh: '一。二。三。' }, button: 'update' }));
-  assert.match(warnings[0], /No text in fr, de, es, it, pl, pt, pt-br, ru: those apps show the English/);
+  assert.match(warnings[0], /No text in fr, de, es, it, pl, pt, pt-br, ru, uk: those apps show the English/);
   assert.match(warnings.join('\n'), /texts\.en has 3 sentences/);
   assert.match(warnings.join('\n'), /texts\.zh has 3 sentences/);
   assert.match(warnings.join('\n'), /only once the fixed build is out there/);

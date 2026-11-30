@@ -85076,7 +85076,8 @@
                 "pt-br",
                 "pl",
                 "ru",
-                "zh"
+                "zh",
+                "uk"
               ]
             }
           }
@@ -89659,7 +89660,7 @@
         "properties": {
           "language": {
             "type": "string",
-            "description": "The language, as the apps name languages: en, fr, de, es, it, pl, pt, pt-br, ru or zh."
+            "description": "The language, as the apps name languages: en, fr, de, es, it, pl, pt, pt-br, ru, zh or uk."
           },
           "text": {
             "type": "string"
@@ -90330,7 +90331,8 @@
           "pt-br",
           "pl",
           "ru",
-          "zh"
+          "zh",
+          "uk"
         ]
       },
       "NativePushDeviceRequest": {

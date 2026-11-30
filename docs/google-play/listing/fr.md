@@ -46,7 +46,7 @@ AUSSI DANS LE COLIS
 • Un lecteur de codes-barres
 • Le partage d’un numéro ou d’un lien de suivi depuis n’importe quelle app, directement dans Peek
 • Thèmes clair et sombre
-• Français, anglais, allemand, italien, espagnol, portugais, portugais du Brésil, polonais, russe et chinois simplifié
+• Français, anglais, allemand, italien, espagnol, portugais, portugais du Brésil, polonais, russe, chinois simplifié et ukrainien
 
 VIE PRIVÉE ET OPEN SOURCE
 Peek n’affiche aucune pub et ne vend aucune donnée. Il dessine ses propres cartes : aucun service de cartographie ne voit le trajet de tes colis. Sans compte, un colis est oublié 30 jours après son arrivée. Télécharge tes données ou supprime ton compte depuis l’app, quand tu veux. Chaque ligne de code est sur GitHub : github.com/plhery/peek-delivery-tracker
@@ -54,4 +54,4 @@ Peek n’affiche aucune pub et ne vend aucune donnée. Il dessine ses propres ca
 Peek est indépendant des transporteurs qu’il consulte. Leurs noms appartiennent à leurs propriétaires respectifs.
 ```
 
-(2266 characters)
+(2277 characters)

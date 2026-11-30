@@ -240,19 +240,19 @@ class CoreParityTests {
         val expected = mapOf(
             "2026-09-12T12:00:00Z" to listOf(
                 "Sat 12 Sep", "Sa 12. Sept", "sam 12 sept", "sab 12 set", "sáb 12 sept", "sábado 12 set", "sáb 12 set", "sob 12 wrz",
-                "Сб 12 сент", "9月12日周六",
+                "Сб 12 сент", "9月12日周六", "сб 12 вер",
             ),
             "2026-05-04T12:00:00Z" to listOf(
                 "Mon 4 May", "Mo 4. Mai", "lun 4 mai", "lun 4 mag", "lun 4 may", "segunda 4 mai", "seg 4 mai", "pon 4 maj", "Пн 4 мая",
-                "5月4日周一",
+                "5月4日周一", "пн 4 трав",
             ),
             "2026-03-01T12:00:00Z" to listOf(
                 "Sun 1 Mar", "So 1. März", "dim 1 mars", "dom 1 mar", "dom 1 mar", "domingo 1 mar", "dom 1 mar", "niedz 1 mar",
-                "Вс 1 марта", "3月1日周日",
+                "Вс 1 марта", "3月1日周日", "нд 1 бер",
             ),
             "2026-06-17T12:00:00Z" to listOf(
                 "Wed 17 Jun", "Mi 17. Juni", "mer 17 juin", "mer 17 giu", "mié 17 jun", "quarta 17 jun", "qua 17 jun", "śr 17 cze",
-                "Ср 17 июня", "6月17日周三",
+                "Ср 17 июня", "6月17日周三", "ср 17 черв",
             ),
         )
         for ((value, texts) in expected) {
@@ -273,19 +273,19 @@ class CoreParityTests {
             at(10, 30, 15, 5) to listOf(
                 "Oct 30, 2026 at 15:05", "30. Okt. 2026, 15:05", "30 oct. 2026 à 15:05", "30 ott 2026, 15:05", "30 oct 2026, 15:05",
                 "30/10/2026, 15:05", "30 de out. de 2026, 15:05", "30 paź 2026 o 15:05", "30 окт. 2026\u202Fг., 15:05",
-                "2026年10月30日 15:05",
+                "2026年10月30日 15:05", "30 жовт. 2026\u202Fр., 15:05",
             ),
             at(5, 3, 9, 45) to listOf(
                 "May 3, 2026 at 09:45", "3. Mai 2026, 09:45", "3 mai 2026 à 09:45", "3 mag 2026, 09:45", "3 may 2026, 09:45",
-                "3/05/2026, 09:45", "3 de mai. de 2026, 09:45", "3 maj 2026 o 09:45", "3 мая 2026\u202Fг., 09:45", "2026年5月3日 09:45",
+                "3/05/2026, 09:45", "3 de mai. de 2026, 09:45", "3 maj 2026 o 09:45", "3 мая 2026\u202Fг., 09:45", "2026年5月3日 09:45", "3 трав. 2026\u202Fр., 09:45",
             ),
             at(9, 1, 0, 0) to listOf(
                 "Sep 1, 2026 at 00:00", "1. Sept. 2026, 00:00", "1 sept. 2026 à 00:00", "1 set 2026, 00:00", "1 sept 2026, 00:00",
-                "1/09/2026, 00:00", "1 de set. de 2026, 00:00", "1 wrz 2026 o 00:00", "1 сент. 2026\u202Fг., 00:00", "2026年9月1日 00:00",
+                "1/09/2026, 00:00", "1 de set. de 2026, 00:00", "1 wrz 2026 o 00:00", "1 сент. 2026\u202Fг., 00:00", "2026年9月1日 00:00", "1 вер. 2026\u202Fр., 00:00",
             ),
             at(3, 1, 12, 30) to listOf(
                 "Mar 1, 2026 at 12:30", "1. März 2026, 12:30", "1 mars 2026 à 12:30", "1 mar 2026, 12:30", "1 mar 2026, 12:30",
-                "1/03/2026, 12:30", "1 de mar. de 2026, 12:30", "1 mar 2026 o 12:30", "1 марта 2026\u202Fг., 12:30", "2026年3月1日 12:30",
+                "1/03/2026, 12:30", "1 de mar. de 2026, 12:30", "1 mar 2026 o 12:30", "1 марта 2026\u202Fг., 12:30", "2026年3月1日 12:30", "1 бер. 2026\u202Fр., 12:30",
             ),
         )
         for ((date, texts) in expected) {
@@ -344,48 +344,48 @@ class CoreParityTests {
     fun eachLanguagesTableHoldsWhatFoundationWrites() {
         val tables = AppLanguage.entries.map { FormatData.language(it) }
         fun symbols(code: String) = tables.map { it.currencySymbols[code] ?: code }
-        assertEquals(listOf("Sun", "So.", "dim.", "dom", "dom", "domingo", "dom.", "niedz.", "Вс", "周日"), tables.map { it.weekdays[0] })
-        assertEquals(listOf("Sat", "Sa.", "sam.", "sab", "sáb", "sábado", "sáb.", "sob.", "Сб", "周六"), tables.map { it.weekdays[6] })
-        assertEquals(listOf("Mar", "März", "mars", "mar", "mar", "mar.", "mar.", "mar", "марта", "3月"), tables.map { it.months[2] })
-        assertEquals(listOf("Sep", "Sept.", "sept.", "set", "sept", "set.", "set.", "wrz", "сент.", "9月"), tables.map { it.months[8] })
-        assertEquals(listOf("", ".", "", "", "", "", "", "", "", ""), tables.map { it.dayPeriod })
+        assertEquals(listOf("Sun", "So.", "dim.", "dom", "dom", "domingo", "dom.", "niedz.", "Вс", "周日", "нд"), tables.map { it.weekdays[0] })
+        assertEquals(listOf("Sat", "Sa.", "sam.", "sab", "sáb", "sábado", "sáb.", "sob.", "Сб", "周六", "сб"), tables.map { it.weekdays[6] })
+        assertEquals(listOf("Mar", "März", "mars", "mar", "mar", "mar.", "mar.", "mar", "марта", "3月", "бер."), tables.map { it.months[2] })
+        assertEquals(listOf("Sep", "Sept.", "sept.", "set", "sept", "set.", "set.", "wrz", "сент.", "9月", "вер."), tables.map { it.months[8] })
+        assertEquals(listOf("", ".", "", "", "", "", "", "", "", "", ""), tables.map { it.dayPeriod })
         assertEquals(
             listOf(
                 "MMM d, y 'at' h:mm\u202Fa", "d. MMM y, H:mm", "d MMM y 'à' H:mm", "d MMM y, H:mm", "d MMM y, H:mm", "d/MM/y, H:mm",
-                "d 'de' MMM 'de' y, H:mm", "d MMM y 'o' H:mm", "d MMM y\u202F'г'., H:mm", "y年M月d日 H:mm",
+                "d 'de' MMM 'de' y, H:mm", "d MMM y 'o' H:mm", "d MMM y\u202F'г'., H:mm", "y年M月d日 H:mm", "d MMM y\u202F'р'., H:mm",
             ),
             tables.map { it.dateTime },
         )
         assertEquals(listOf("AM", "PM"), tables[0].dayPeriods)
-        assertEquals(listOf(".", ",", ",", ",", ",", ",", ",", ",", ",", "."), tables.map { it.money.decimal })
+        assertEquals(listOf(".", ",", ",", ",", ",", ",", ",", ",", ",", ".", ","), tables.map { it.money.decimal })
         assertEquals(
-            listOf(",", ".", "\u202F", ".", ".", "\u00A0", ".", "\u00A0", "\u00A0", ","),
+            listOf(",", ".", "\u202F", ".", ".", "\u00A0", ".", "\u00A0", "\u00A0", ",", "\u00A0"),
             tables.map { it.money.group },
         )
-        assertEquals(listOf(4, 4, 4, 5, 5, 5, 4, 5, 4, 4), tables.map { it.money.groupingFrom })
-        assertEquals(List(10) { "-" }, tables.map { it.money.minus })
-        assertEquals(List(8) { "NaN" } + listOf("не\u00A0число", "NaN"), tables.map { it.money.nan })
-        assertEquals(listOf(true, false, false, false, false, false, true, false, false, true), tables.map { it.currencyFirst })
-        // Brazilian Portuguese keeps every symbol from what follows it, infinity and NaN too ("€ NaN").
-        assertEquals(List(6) { "€" } + listOf("€\u00A0") + List(3) { "€" }, symbols("EUR"))
+        assertEquals(listOf(4, 4, 4, 5, 5, 5, 4, 5, 4, 4, 4), tables.map { it.money.groupingFrom })
+        assertEquals(List(11) { "-" }, tables.map { it.money.minus })
+        assertEquals(List(8) { "NaN" } + listOf("не\u00A0число", "NaN", "NaN"), tables.map { it.money.nan })
+        assertEquals(listOf(true, false, false, false, false, false, true, false, false, true, false), tables.map { it.currencyFirst })
+        // Brazilian Portuguese keeps every symbol from what follows it, infinity and NaN too ("€ NaN"). Ukrainian writes most codes.
+        assertEquals(List(6) { "€" } + listOf("€\u00A0") + List(3) { "€" } + listOf("EUR"), symbols("EUR"))
         assertEquals(
-            listOf("\$", "\$", "\$US", "USD", "US\$", "US\$", "US\$\u00A0", "USD", "\$", "US\$"),
+            listOf("\$", "\$", "\$US", "USD", "US\$", "US\$", "US\$\u00A0", "USD", "\$", "US\$", "USD"),
             symbols("USD"),
         )
-        assertEquals(listOf("£", "£", "£GB", "£", "GBP", "£", "£\u00A0", "GBP", "£", "£"), symbols("GBP"))
-        assertEquals(listOf("¥", "¥", "JPY", "JPY", "JPY", "JP¥", "JP¥\u00A0", "JPY", "¥", "JP¥"), symbols("JPY"))
-        assertEquals(listOf("PLN", "PLN", "PLN", "PLN", "PLN", "PLN", "PLN\u00A0", "zł", "PLN", "PLN"), symbols("PLN"))
-        assertEquals(listOf("RUB", "RUB", "RUB", "RUB", "RUB", "RUB", "RUB\u00A0", "RUB", "₽", "RUB"), symbols("RUB"))
-        assertEquals(listOf("CN¥", "CN¥", "CNY", "CN¥", "CNY", "CN¥", "CN¥\u00A0", "CNY", "CN¥", "¥"), symbols("CNY"))
+        assertEquals(listOf("£", "£", "£GB", "£", "GBP", "£", "£\u00A0", "GBP", "£", "£", "GBP"), symbols("GBP"))
+        assertEquals(listOf("¥", "¥", "JPY", "JPY", "JPY", "JP¥", "JP¥\u00A0", "JPY", "¥", "JP¥", "¥"), symbols("JPY"))
+        assertEquals(listOf("PLN", "PLN", "PLN", "PLN", "PLN", "PLN", "PLN\u00A0", "zł", "PLN", "PLN", "PLN"), symbols("PLN"))
+        assertEquals(listOf("RUB", "RUB", "RUB", "RUB", "RUB", "RUB", "RUB\u00A0", "RUB", "₽", "RUB", "RUB"), symbols("RUB"))
+        assertEquals(listOf("CN¥", "CN¥", "CNY", "CN¥", "CNY", "CN¥", "CN¥\u00A0", "CNY", "CN¥", "¥", "CNY"), symbols("CNY"))
         assertEquals(
-            listOf("\u200E⃁\u00A0") + List(5) { "⃁" } + listOf("⃁\u00A0", "⃁", "⃁", "⃁"),
+            listOf("\u200E⃁\u00A0") + List(5) { "⃁" } + listOf("⃁\u00A0", "⃁", "⃁", "⃁", "⃁"),
             symbols("SAR"),
         )
         assertEquals(setOf("XAF", "XCG", "XOF", "XPF"), tables[0].spacedSymbols)
         assertEquals(setOf("XAF", "XCG", "XOF", "XPF"), tables[9].spacedSymbols)
-        assertEquals(List(10) { "" }, tables.map { it.distances.decimal })
+        assertEquals(List(11) { "" }, tables.map { it.distances.decimal })
         assertEquals(
-            listOf(" km", " km", "\u202Fkm", " km", " km", " km", " km", " km", " км", "公里"),
+            listOf(" km", " km", "\u202Fkm", " km", " km", " km", " km", " km", " км", "公里", " км"),
             tables.map { it.kilometres },
         )
         assertEquals(161, FormatData.currencyCodes.size)

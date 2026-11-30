@@ -88,6 +88,12 @@ const COPY: Record<Locale, Record<`${AppNotice}_${'title' | 'body'}`, string>> =
     fixed_title: '{{site}} исправлен',
     fixed_body: 'Обновите {{site}} в App Store, чтобы снова открывать посылки.',
   },
+  uk: {
+    bug_title: 'Помилка в цій версії {{site}}',
+    bug_body: 'Застосунок закривається, коли ви відкриваєте посилку. Виправлення вже готується, ми повідомимо, щойно воно вийде.',
+    fixed_title: '{{site}} виправлено',
+    fixed_body: 'Оновіть {{site}} в App Store, щоб знову відкривати посилки.',
+  },
   zh: {
     bug_title: '这个版本的 {{site}} 有错误',
     bug_body: '打开包裹时应用会退出。修复版本正在路上，一发布我们就通知你。',

@@ -39,8 +39,8 @@ translating the rest.
 - A scan or planned step location written in a script other than Latin shows the town the
   server placed it in, by the name the scraper's place reader gives it, with its flag and
   country: "深圳市" reads "🇨🇳 Shenzhen, China", and one placed only in a country shows the
-  country. A reader keeps the script of their own language as written (Cyrillic in Russian,
-  Chinese characters in Chinese), and a location placed nowhere keeps its text. The web,
+  country. A reader keeps the script of their own language as written (Cyrillic in Russian and
+  Ukrainian, Chinese characters in Chinese), and a location placed nowhere keeps its text. The web,
   both apps and notifications do this at display time (`romanisesPlace` in
   [`scanPlace.ts`](../src/lib/scanPlace.ts), `notificationPlace` in
   [`push.ts`](../src/server/push.ts)); the stored scans keep the carrier's words.

@@ -76,6 +76,7 @@ const loaders: Record<Exclude<Locale, 'en'>, () => Promise<{ default: Messages }
   pl: () => import('../shared/locales/pl.json'),
   ru: () => import('../shared/locales/ru.json'),
   zh: () => import('../shared/locales/zh.json'),
+  uk: () => import('../shared/locales/uk.json'),
 };
 const dictionaries = new Map<Locale, Messages>([['en', en]]);
 

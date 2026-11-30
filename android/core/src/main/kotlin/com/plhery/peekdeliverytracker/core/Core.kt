@@ -140,7 +140,7 @@ internal fun uuid(uuidString: String): UUID? {
 
 /** `pt` is European Portuguese and `zh` Simplified Chinese, as on the web. */
 enum class AppLanguage(val rawValue: String) {
-    En("en"), De("de"), Fr("fr"), It("it"), Es("es"), Pt("pt"), PtBr("pt-br"), Pl("pl"), Ru("ru"), Zh("zh");
+    En("en"), De("de"), Fr("fr"), It("it"), Es("es"), Pt("pt"), PtBr("pt-br"), Pl("pl"), Ru("ru"), Zh("zh"), Uk("uk");
 
     val id: String get() = rawValue
     val locale: Locale get() = ExtensionLocalizer.locale(rawValue)
@@ -152,7 +152,7 @@ enum class AppLanguage(val rawValue: String) {
     val catalogLanguage: AppLanguage
         get() = when (this) {
             PtBr -> Pt
-            Ru, Zh -> En
+            Ru, Zh, Uk -> En
             else -> this
         }
 
@@ -168,6 +168,7 @@ enum class AppLanguage(val rawValue: String) {
             Pl -> "Polski"
             Ru -> "Русский"
             Zh -> "简体中文"
+            Uk -> "Українська"
         }
 
     companion object {
@@ -863,18 +864,18 @@ class Localizer(
         private const val PASSED_ESTIMATE_DAYS = 7L
 
         /**
-         * `countForm(_:in:)`: the form a count takes, as the web picks it (`translateMessage`): a whole count in Polish
-         * or Russian takes CLDR's `one`, `few` or `many`, any other count `one` for exactly 1 and `other` otherwise.
-         * Russian's `one` also counts 21, 31 and 101, so its copy writes the number.
+         * `countForm(_:in:)`: the form a count takes, as the web picks it (`translateMessage`): a whole count in Polish,
+         * Russian or Ukrainian takes CLDR's `one`, `few` or `many`, any other count `one` for exactly 1 and `other`
+         * otherwise. Russian's and Ukrainian's `one` also counts 21, 31 and 101, so their copy writes the number.
          */
         internal fun countForm(count: Double, language: AppLanguage): String {
             if (count == 1.0) return "one"
             val whole = count.isFinite() && count >= 0 && kotlin.math.truncate(count) == count
-            if ((language != AppLanguage.Pl && language != AppLanguage.Ru) || !whole) return "other"
-            // 2–4 take the few form, except 12–14; in Russian 1 takes the one form, except 11.
+            if ((language != AppLanguage.Pl && language != AppLanguage.Ru && language != AppLanguage.Uk) || !whole) return "other"
+            // 2–4 take the few form, except 12–14; in Russian and Ukrainian 1 takes the one form, except 11.
             val last = count % 10
             val lastTwo = count % 100
-            if (language == AppLanguage.Ru && last == 1.0 && lastTwo != 11.0) return "one"
+            if ((language == AppLanguage.Ru || language == AppLanguage.Uk) && last == 1.0 && lastTwo != 11.0) return "one"
             return if (last in 2.0..4.0 && lastTwo !in 12.0..14.0) "few" else "many"
         }
 

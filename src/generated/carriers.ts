@@ -23428,6 +23428,328 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#1F6BD6"
     }
   ],
+  "uk": [
+    {
+      "id": "brt",
+      "catalog": "brt",
+      "slug": "brt-vidstezhennia",
+      "title": "Відстеження BRT: номери, статуси і пропущена доставка",
+      "name": "BRT",
+      "color": "#dc0032"
+    },
+    {
+      "id": "yunexpress",
+      "catalog": "yunexpress",
+      "slug": "yunexpress-vidstezhennia",
+      "title": "Відстеження YunExpress: номери YT, статуси та доставка",
+      "name": "YunExpress",
+      "color": "#008284"
+    },
+    {
+      "id": "cainiao",
+      "catalog": "aliexpress",
+      "slug": "cainiao-tracking",
+      "title": "Відстеження Cainiao: номери, статуси та контакти",
+      "name": "Cainiao",
+      "color": "#e62e04"
+    },
+    {
+      "id": "gls-de",
+      "catalog": "gls-de",
+      "slug": "gls-vidstezhennia-posylky-nimechchyna",
+      "title": "GLS відстеження посилки в Німеччині: статуси, ParcelShop",
+      "name": "GLS Germany",
+      "color": "#ffdd00"
+    },
+    {
+      "id": "inpost",
+      "catalog": "inpost",
+      "slug": "inpost-vidstezhennia",
+      "title": "Відстеження InPost: номери, статуси й поштомати",
+      "name": "InPost",
+      "color": "#ffcc05"
+    },
+    {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-vidstezhennia",
+      "title": "Відстеження Chronopost: номери, статуси та пункти Pickup",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
+      "id": "seur",
+      "catalog": "seur",
+      "slug": "seur-vidstezhennia",
+      "title": "Відстеження SEUR: номери, статуси та пункти Pickup",
+      "name": "SEUR",
+      "color": "#0063b3"
+    },
+    {
+      "id": "yanwen",
+      "catalog": "yanwen",
+      "slug": "yanwen-vidstezhennia",
+      "title": "Відстеження Yanwen: формат UL…YP і хто доставляє",
+      "name": "Yanwen",
+      "color": "#8cbe1e"
+    },
+    {
+      "id": "vinted-go",
+      "catalog": "vinted-go",
+      "slug": "vinted-go-vidstezhennia",
+      "title": "Відстеження Vinted Go: статуси, поштомати і підтримка",
+      "name": "Vinted Go",
+      "color": "#004654"
+    },
+    {
+      "id": "amazon-logistics",
+      "catalog": "amazon-logistics",
+      "slug": "amazon-logistics-vidstezhennia",
+      "title": "Відстеження Amazon Logistics: коди TBA, Locker і чат",
+      "name": "Amazon Logistics",
+      "color": "#ff9900"
+    },
+    {
+      "id": "dhl-ecommerce-es",
+      "catalog": "dhl-ecommerce-es",
+      "slug": "dhl-ecommerce-iberia-vidstezhennia",
+      "title": "Відстеження DHL eCommerce Iberia: статуси та ServicePoint",
+      "name": "DHL eCommerce Iberia",
+      "color": "#ffcc00"
+    },
+    {
+      "id": "gofo-fr",
+      "catalog": "gofo-fr",
+      "slug": "gofo-france-vidstezhennia",
+      "title": "Відстеження GOFO France: номери GFFR, статуси і допомога",
+      "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "allegro-one",
+      "catalog": "allegro-one",
+      "slug": "allegro-one-vidstezhennia",
+      "title": "Відстеження Allegro One: One Box, One Punkt і One Kurier",
+      "name": "Allegro One",
+      "color": "#006d57"
+    },
+    {
+      "id": "meest",
+      "catalog": "meest",
+      "slug": "meest-vidstezhennia-posylky",
+      "title": "Meest відстеження посилки: номер, статуси, отримання",
+      "name": "Meest",
+      "color": "#0061af"
+    },
+    {
+      "id": "nova-poshta",
+      "catalog": "nova-poshta",
+      "slug": "nova-poshta-vidstezhennia",
+      "title": "Нова пошта відстеження: номер ЕН, статуси, зберігання",
+      "name": "Nova Poshta",
+      "color": "#e30613"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-tracking",
+      "title": "Відстеження Econt: номер відправлення, статуси й офіси",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
+      "id": "lietuvos-pastas",
+      "catalog": "lietuvos-pastas",
+      "slug": "lietuvos-pastas-tracking",
+      "title": "Відстеження Lietuvos paštas: номери, статуси й поштомати",
+      "name": "Lietuvos paštas",
+      "color": "#fedd00"
+    },
+    {
+      "id": "ukrposhta",
+      "catalog": "ukrposhta",
+      "slug": "vidstezhennya-ukrposhta",
+      "title": "Відстеження Укрпошта — трек-номери, статуси та митниця",
+      "name": "Ukrposhta",
+      "color": "#ffbe0c"
+    },
+    {
+      "id": "gofo",
+      "catalog": "gofo",
+      "slug": "gofo-express-tracking",
+      "title": "Відстеження GOFO Express: статуси, фото та підтримка",
+      "name": "GOFO Express",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "j-and-t-de",
+      "catalog": "j-and-t-de",
+      "slug": "jt-express-germany-vidstezhennia",
+      "title": "J&T Express Germany відстеження: номери JTDE і статуси",
+      "name": "J&T Express Germany",
+      "color": "#e60000"
+    },
+    {
+      "id": "juxi-express",
+      "catalog": "juxi-express",
+      "slug": "juxi-express-tracking",
+      "title": "Відстеження Juxi Express: номери JXC, доставка й допомога",
+      "name": "Juxi Express",
+      "color": "#e2393c"
+    },
+    {
+      "id": "jcex",
+      "catalog": "jcex",
+      "slug": "jcex-vidstezhennia",
+      "title": "JCEX відстеження: номери JCZ, статуси і хто доставляє",
+      "name": "JCEX",
+      "color": "#0080cc"
+    },
+    {
+      "id": "imile",
+      "catalog": "imile",
+      "slug": "imile-vidstezhennia",
+      "title": "Відстеження iMile: трек-номери, статуси та контакти",
+      "name": "iMile",
+      "color": "#0032a0"
+    },
+    {
+      "id": "dhlink",
+      "catalog": "dhlink",
+      "slug": "dhlink-vidstezhennia",
+      "title": "Відстеження DHLink: номери, статуси й хто доставляє",
+      "name": "DHLink",
+      "color": "#143167"
+    },
+    {
+      "id": "straightship",
+      "catalog": "straightship",
+      "slug": "straightship-vidstezhennia",
+      "title": "Відстеження Straightship: номери STRTD, статуси й доставка",
+      "name": "Straightship",
+      "color": "#6aae66"
+    },
+    {
+      "id": "yto",
+      "catalog": "yto",
+      "slug": "yto-express-vidstezhennia",
+      "title": "YTO Express відстеження: YT номери, статуси та контакти",
+      "name": "YTO Express",
+      "color": "#4d148c"
+    },
+    {
+      "id": "pengyou",
+      "catalog": "pengyou",
+      "slug": "pengyou-vidstezhennia",
+      "title": "Відстеження Pengyou: номери PY, сканування й контакти",
+      "name": "Pengyou",
+      "color": "#043a82"
+    },
+    {
+      "id": "mtscn",
+      "catalog": "mtscn",
+      "slug": "meiteshun-vidstezhennia",
+      "title": "Відстеження Meiteshun (MTSCN): номер AMTS…FS і статуси",
+      "name": "Meiteshun Logistics",
+      "color": "#f89f3b"
+    },
+    {
+      "id": "topyou",
+      "catalog": "topyou",
+      "slug": "topyou-vidstezhennia",
+      "title": "Відстеження TopYou: номери TYZR, статуси і доставка",
+      "name": "TopYou",
+      "color": "#045cd7"
+    },
+    {
+      "id": "jrt",
+      "catalog": "jrt",
+      "slug": "jrt-vidstezhennia",
+      "title": "Відстеження JRT: номер JRT…MM, статуси та місцева доставка",
+      "name": "JRT",
+      "color": "#023053"
+    },
+    {
+      "id": "js-express",
+      "catalog": "js-express",
+      "slug": "js-express-vidstezhennia",
+      "title": "Відстеження JS Express: номери JSE…YQ, статуси, доставка",
+      "name": "JS Express",
+      "color": "#fe9b00"
+    },
+    {
+      "id": "wanbexpress",
+      "catalog": "wanbexpress",
+      "slug": "wanbexpress-vidstezhennia",
+      "title": "Відстеження WanbExpress: номери WNB…YQ, статуси й доставка",
+      "name": "WanbExpress",
+      "color": "#da381b"
+    },
+    {
+      "id": "gzyl",
+      "catalog": "gzyl",
+      "slug": "gzyl-vidstezhennia",
+      "title": "Відстеження GZYL: номер YL…YQ, статуси та контакти",
+      "name": "GZYL",
+      "color": "#4e79e1"
+    },
+    {
+      "id": "huahan",
+      "catalog": "huahan",
+      "slug": "huahan-vidstezhennia",
+      "title": "Відстеження HuaHan Logistics: номери HHW…YQ і доставка",
+      "name": "HuaHan Logistics",
+      "color": "#0069e8"
+    },
+    {
+      "id": "cdek",
+      "catalog": "cdek",
+      "slug": "cdek-vidstezhennia",
+      "title": "Відстеження CDEK (СДЭК): номери замовлень і статуси",
+      "name": "CDEK",
+      "color": "#00b33c"
+    },
+    {
+      "id": "sto",
+      "catalog": "sto",
+      "slug": "sto-vidstezhennia",
+      "title": "Відстеження STO Express (申通快递): номери і статуси",
+      "name": "STO Express",
+      "color": "#ff6700"
+    },
+    {
+      "id": "j-and-t-cn",
+      "catalog": "j-and-t-cn",
+      "slug": "jt-express-china-vidstezhennia",
+      "title": "J&T Express China відстеження: 极兔速递 номери та статуси",
+      "name": "J&T Express China",
+      "color": "#e62019"
+    },
+    {
+      "id": "xinghe-freight",
+      "catalog": "xinghe-freight",
+      "slug": "xinghe-freight-vidstezhennia",
+      "title": "Відстеження Xinghe Freight: номер GZXH…YQ і статуси",
+      "name": "Xinghe Freight",
+      "color": "#0e3a6b"
+    },
+    {
+      "id": "sxw-express",
+      "catalog": "sxw-express",
+      "slug": "sxw-express-vidstezhennia",
+      "title": "SXW Express відстеження: номери SXW, скани і хто доставляє",
+      "name": "SXW Express",
+      "color": "#003876"
+    },
+    {
+      "id": "nova-global",
+      "catalog": "nova-global",
+      "slug": "vidstezhennia-nova-global",
+      "title": "Відстеження Nova Global: коди NPG і NGUS, митниця, контакти",
+      "name": "Nova Global",
+      "color": "#da291c"
+    }
+  ],
   "nl": [
     {
       "id": "colis-prive",
@@ -28308,328 +28630,6 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#d61b22"
     }
   ],
-  "uk": [
-    {
-      "id": "brt",
-      "catalog": "brt",
-      "slug": "brt-vidstezhennia",
-      "title": "Відстеження BRT: номери, статуси і пропущена доставка",
-      "name": "BRT",
-      "color": "#dc0032"
-    },
-    {
-      "id": "yunexpress",
-      "catalog": "yunexpress",
-      "slug": "yunexpress-vidstezhennia",
-      "title": "Відстеження YunExpress: номери YT, статуси та доставка",
-      "name": "YunExpress",
-      "color": "#008284"
-    },
-    {
-      "id": "cainiao",
-      "catalog": "aliexpress",
-      "slug": "cainiao-tracking",
-      "title": "Відстеження Cainiao: номери, статуси та контакти",
-      "name": "Cainiao",
-      "color": "#e62e04"
-    },
-    {
-      "id": "gls-de",
-      "catalog": "gls-de",
-      "slug": "gls-vidstezhennia-posylky-nimechchyna",
-      "title": "GLS відстеження посилки в Німеччині: статуси, ParcelShop",
-      "name": "GLS Germany",
-      "color": "#ffdd00"
-    },
-    {
-      "id": "inpost",
-      "catalog": "inpost",
-      "slug": "inpost-vidstezhennia",
-      "title": "Відстеження InPost: номери, статуси й поштомати",
-      "name": "InPost",
-      "color": "#ffcc05"
-    },
-    {
-      "id": "chronopost",
-      "catalog": "chronopost",
-      "slug": "chronopost-vidstezhennia",
-      "title": "Відстеження Chronopost: номери, статуси та пункти Pickup",
-      "name": "Chronopost",
-      "color": "#0056a7"
-    },
-    {
-      "id": "seur",
-      "catalog": "seur",
-      "slug": "seur-vidstezhennia",
-      "title": "Відстеження SEUR: номери, статуси та пункти Pickup",
-      "name": "SEUR",
-      "color": "#0063b3"
-    },
-    {
-      "id": "yanwen",
-      "catalog": "yanwen",
-      "slug": "yanwen-vidstezhennia",
-      "title": "Відстеження Yanwen: формат UL…YP і хто доставляє",
-      "name": "Yanwen",
-      "color": "#8cbe1e"
-    },
-    {
-      "id": "vinted-go",
-      "catalog": "vinted-go",
-      "slug": "vinted-go-vidstezhennia",
-      "title": "Відстеження Vinted Go: статуси, поштомати і підтримка",
-      "name": "Vinted Go",
-      "color": "#004654"
-    },
-    {
-      "id": "amazon-logistics",
-      "catalog": "amazon-logistics",
-      "slug": "amazon-logistics-vidstezhennia",
-      "title": "Відстеження Amazon Logistics: коди TBA, Locker і чат",
-      "name": "Amazon Logistics",
-      "color": "#ff9900"
-    },
-    {
-      "id": "dhl-ecommerce-es",
-      "catalog": "dhl-ecommerce-es",
-      "slug": "dhl-ecommerce-iberia-vidstezhennia",
-      "title": "Відстеження DHL eCommerce Iberia: статуси та ServicePoint",
-      "name": "DHL eCommerce Iberia",
-      "color": "#ffcc00"
-    },
-    {
-      "id": "gofo-fr",
-      "catalog": "gofo-fr",
-      "slug": "gofo-france-vidstezhennia",
-      "title": "Відстеження GOFO France: номери GFFR, статуси і допомога",
-      "name": "GOFO France",
-      "color": "#fc4c02"
-    },
-    {
-      "id": "allegro-one",
-      "catalog": "allegro-one",
-      "slug": "allegro-one-vidstezhennia",
-      "title": "Відстеження Allegro One: One Box, One Punkt і One Kurier",
-      "name": "Allegro One",
-      "color": "#006d57"
-    },
-    {
-      "id": "meest",
-      "catalog": "meest",
-      "slug": "meest-vidstezhennia-posylky",
-      "title": "Meest відстеження посилки: номер, статуси, отримання",
-      "name": "Meest",
-      "color": "#0061af"
-    },
-    {
-      "id": "nova-poshta",
-      "catalog": "nova-poshta",
-      "slug": "nova-poshta-vidstezhennia",
-      "title": "Нова пошта відстеження: номер ЕН, статуси, зберігання",
-      "name": "Nova Poshta",
-      "color": "#e30613"
-    },
-    {
-      "id": "econt",
-      "catalog": "econt",
-      "slug": "econt-tracking",
-      "title": "Відстеження Econt: номер відправлення, статуси й офіси",
-      "name": "Econt",
-      "color": "#234182"
-    },
-    {
-      "id": "lietuvos-pastas",
-      "catalog": "lietuvos-pastas",
-      "slug": "lietuvos-pastas-tracking",
-      "title": "Відстеження Lietuvos paštas: номери, статуси й поштомати",
-      "name": "Lietuvos paštas",
-      "color": "#fedd00"
-    },
-    {
-      "id": "ukrposhta",
-      "catalog": "ukrposhta",
-      "slug": "vidstezhennya-ukrposhta",
-      "title": "Відстеження Укрпошта — трек-номери, статуси та митниця",
-      "name": "Ukrposhta",
-      "color": "#ffbe0c"
-    },
-    {
-      "id": "gofo",
-      "catalog": "gofo",
-      "slug": "gofo-express-tracking",
-      "title": "Відстеження GOFO Express: статуси, фото та підтримка",
-      "name": "GOFO Express",
-      "color": "#fc4c02"
-    },
-    {
-      "id": "j-and-t-de",
-      "catalog": "j-and-t-de",
-      "slug": "jt-express-germany-vidstezhennia",
-      "title": "J&T Express Germany відстеження: номери JTDE і статуси",
-      "name": "J&T Express Germany",
-      "color": "#e60000"
-    },
-    {
-      "id": "juxi-express",
-      "catalog": "juxi-express",
-      "slug": "juxi-express-tracking",
-      "title": "Відстеження Juxi Express: номери JXC, доставка й допомога",
-      "name": "Juxi Express",
-      "color": "#e2393c"
-    },
-    {
-      "id": "jcex",
-      "catalog": "jcex",
-      "slug": "jcex-vidstezhennia",
-      "title": "JCEX відстеження: номери JCZ, статуси і хто доставляє",
-      "name": "JCEX",
-      "color": "#0080cc"
-    },
-    {
-      "id": "imile",
-      "catalog": "imile",
-      "slug": "imile-vidstezhennia",
-      "title": "Відстеження iMile: трек-номери, статуси та контакти",
-      "name": "iMile",
-      "color": "#0032a0"
-    },
-    {
-      "id": "dhlink",
-      "catalog": "dhlink",
-      "slug": "dhlink-vidstezhennia",
-      "title": "Відстеження DHLink: номери, статуси й хто доставляє",
-      "name": "DHLink",
-      "color": "#143167"
-    },
-    {
-      "id": "straightship",
-      "catalog": "straightship",
-      "slug": "straightship-vidstezhennia",
-      "title": "Відстеження Straightship: номери STRTD, статуси й доставка",
-      "name": "Straightship",
-      "color": "#6aae66"
-    },
-    {
-      "id": "yto",
-      "catalog": "yto",
-      "slug": "yto-express-vidstezhennia",
-      "title": "YTO Express відстеження: YT номери, статуси та контакти",
-      "name": "YTO Express",
-      "color": "#4d148c"
-    },
-    {
-      "id": "pengyou",
-      "catalog": "pengyou",
-      "slug": "pengyou-vidstezhennia",
-      "title": "Відстеження Pengyou: номери PY, сканування й контакти",
-      "name": "Pengyou",
-      "color": "#043a82"
-    },
-    {
-      "id": "mtscn",
-      "catalog": "mtscn",
-      "slug": "meiteshun-vidstezhennia",
-      "title": "Відстеження Meiteshun (MTSCN): номер AMTS…FS і статуси",
-      "name": "Meiteshun Logistics",
-      "color": "#f89f3b"
-    },
-    {
-      "id": "topyou",
-      "catalog": "topyou",
-      "slug": "topyou-vidstezhennia",
-      "title": "Відстеження TopYou: номери TYZR, статуси і доставка",
-      "name": "TopYou",
-      "color": "#045cd7"
-    },
-    {
-      "id": "jrt",
-      "catalog": "jrt",
-      "slug": "jrt-vidstezhennia",
-      "title": "Відстеження JRT: номер JRT…MM, статуси та місцева доставка",
-      "name": "JRT",
-      "color": "#023053"
-    },
-    {
-      "id": "js-express",
-      "catalog": "js-express",
-      "slug": "js-express-vidstezhennia",
-      "title": "Відстеження JS Express: номери JSE…YQ, статуси, доставка",
-      "name": "JS Express",
-      "color": "#fe9b00"
-    },
-    {
-      "id": "wanbexpress",
-      "catalog": "wanbexpress",
-      "slug": "wanbexpress-vidstezhennia",
-      "title": "Відстеження WanbExpress: номери WNB…YQ, статуси й доставка",
-      "name": "WanbExpress",
-      "color": "#da381b"
-    },
-    {
-      "id": "gzyl",
-      "catalog": "gzyl",
-      "slug": "gzyl-vidstezhennia",
-      "title": "Відстеження GZYL: номер YL…YQ, статуси та контакти",
-      "name": "GZYL",
-      "color": "#4e79e1"
-    },
-    {
-      "id": "huahan",
-      "catalog": "huahan",
-      "slug": "huahan-vidstezhennia",
-      "title": "Відстеження HuaHan Logistics: номери HHW…YQ і доставка",
-      "name": "HuaHan Logistics",
-      "color": "#0069e8"
-    },
-    {
-      "id": "cdek",
-      "catalog": "cdek",
-      "slug": "cdek-vidstezhennia",
-      "title": "Відстеження CDEK (СДЭК): номери замовлень і статуси",
-      "name": "CDEK",
-      "color": "#00b33c"
-    },
-    {
-      "id": "sto",
-      "catalog": "sto",
-      "slug": "sto-vidstezhennia",
-      "title": "Відстеження STO Express (申通快递): номери і статуси",
-      "name": "STO Express",
-      "color": "#ff6700"
-    },
-    {
-      "id": "j-and-t-cn",
-      "catalog": "j-and-t-cn",
-      "slug": "jt-express-china-vidstezhennia",
-      "title": "J&T Express China відстеження: 极兔速递 номери та статуси",
-      "name": "J&T Express China",
-      "color": "#e62019"
-    },
-    {
-      "id": "xinghe-freight",
-      "catalog": "xinghe-freight",
-      "slug": "xinghe-freight-vidstezhennia",
-      "title": "Відстеження Xinghe Freight: номер GZXH…YQ і статуси",
-      "name": "Xinghe Freight",
-      "color": "#0e3a6b"
-    },
-    {
-      "id": "sxw-express",
-      "catalog": "sxw-express",
-      "slug": "sxw-express-vidstezhennia",
-      "title": "SXW Express відстеження: номери SXW, скани і хто доставляє",
-      "name": "SXW Express",
-      "color": "#003876"
-    },
-    {
-      "id": "nova-global",
-      "catalog": "nova-global",
-      "slug": "vidstezhennia-nova-global",
-      "title": "Відстеження Nova Global: коди NPG і NGUS, митниця, контакти",
-      "name": "Nova Global",
-      "color": "#da291c"
-    }
-  ],
   "sr": [
     {
       "id": "brt",
@@ -28910,4 +28910,4 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
  * Peek's languages a carrier's page is written in. Each has its carriers' own page; a language without one
  * sends its readers to the English one until a carrier's page is written in it.
  */
-export const CARRIER_LOCALES: readonly Locale[] = ["en","de","fr","it","es","pt","pt-br","pl","ru","zh"];
+export const CARRIER_LOCALES: readonly Locale[] = ["en","de","fr","it","es","pt","pt-br","pl","ru","zh","uk"];

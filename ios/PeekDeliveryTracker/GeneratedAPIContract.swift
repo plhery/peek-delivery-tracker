@@ -5586,6 +5586,7 @@ enum NativePushLocale: String, Codable, CaseIterable, Hashable, Sendable, Identi
     case pl
     case ru
     case zh
+    case uk
 
     var id: String { rawValue }
 }

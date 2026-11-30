@@ -82,6 +82,7 @@ self.addEventListener('push', (event) => {
     pl: ['Nowe wieści o przesyłce', 'Stuknij, aby zobaczyć szczegóły'],
     ru: ['Новости о посылке', 'Нажмите, чтобы узнать, что нового'],
     zh: ['包裹动态', '轻点查看最新动态'],
+    uk: ['Новини про посилку', 'Натисніть, щоб побачити, що нового'],
   };
   // The language as tagLocale in src/lib/locale.ts reads it: Brazil's Portuguese apart, and no Traditional Chinese.
   const [base, ...subtags] = String(payload.lang || self.navigator?.language || 'en').toLowerCase().replaceAll('_', '-').split('-');

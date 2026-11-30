@@ -347,6 +347,7 @@ const SHORT_UNITS: Record<string, readonly [dayOne: string, day: string, hour: s
   pl: [' d.', ' dn.', 'h', 'min'],
   ru: [' д.', ' д.', ' ч', ' мин'],
   zh: ['天', '天', '小时', '分钟', ''],
+  uk: ['\u202fд', '\u202fд', '\u202fг', '\u202fхв'],
 };
 
 export function formatJourneyDuration(duration: number, languageTag: string) {

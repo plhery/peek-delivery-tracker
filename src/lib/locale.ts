@@ -1,8 +1,8 @@
 /**
  * The languages Peek speaks. Portuguese is European Portuguese, and Brazil's is a language of its own, named with
- * its country in lower case as addresses write it (`pt-br`). Chinese is Simplified Chinese.
+ * its country in lower case as addresses write it (`pt-br`). Chinese is Simplified Chinese. Ukrainian came last.
  */
-export const SUPPORTED_LOCALES = ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh'] as const;
+export const SUPPORTED_LOCALES = ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh', 'uk'] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 /** Mirrors a chosen language, so the server renders the first frame in it. */
@@ -91,7 +91,6 @@ export const PAGE_ONLY_LANGUAGES = {
   lt: { name: 'Lietuvių', preview: 'lt_LT' },
   lv: { name: 'Latviešu', preview: 'lv_LV' },
   et: { name: 'Eesti', preview: 'et_EE' },
-  uk: { name: 'Українська', preview: 'uk_UA' },
   sr: { name: 'Srpski', preview: 'sr_RS' },
 } as const satisfies Record<string, { name: string; preview: string }>;
 export type PageOnlyLanguage = keyof typeof PAGE_ONLY_LANGUAGES;

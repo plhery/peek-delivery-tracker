@@ -1474,7 +1474,7 @@ final class CarrierCatalogTests: XCTestCase {
             carrier: .swissPost, createdAt: "2026-09-07T13:00:00Z",
             syncStatus: .unsupported, notificationsMuted: false
         )
-        for language in [AppLanguage.es, .pt, .ptBR, .pl, .ru, .zh] {
+        for language in [AppLanguage.es, .pt, .ptBR, .pl, .ru, .zh, .uk] {
             let url = try XCTUnwrap(catalog.trackingLinks(for: parcel, language: language).first).url
             XCTAssertEqual(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "lang" }?.value, "en")
         }
@@ -1504,9 +1504,9 @@ final class CarrierCatalogTests: XCTestCase {
             .fr: "Transporteur postal inconnu", .it: "Corriere postale sconosciuto",
             .es: "Operador postal desconocido", .pt: "Operador postal desconhecido",
             .pl: "Nieznany operator pocztowy", .ptBR: "Operador postal desconhecido",
-            .ru: "Unknown postal carrier", .zh: "Unknown postal carrier",
+            .ru: "Unknown postal carrier", .zh: "Unknown postal carrier", .uk: "Unknown postal carrier",
         ]
-        let sites: [AppLanguage: String] = [.ptBR: "pt", .ru: "en", .zh: "en"]
+        let sites: [AppLanguage: String] = [.ptBR: "pt", .ru: "en", .zh: "en", .uk: "en"]
         for language in AppLanguage.allCases {
             for savedURL in [nil, "https://www.post.ch/swisspost-tracking?formattedParcelCodes=RA123456785IR"] as [String?] {
                 parcel.trackingURL = savedURL

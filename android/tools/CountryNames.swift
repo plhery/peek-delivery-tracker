@@ -7,7 +7,7 @@
 import Foundation
 
 // AppLanguage's codes and `locale` (`ExtensionLocalizer.locale(for:)`).
-let languages = ["en", "de", "fr", "it", "es", "pt", "pt-br", "pl", "ru", "zh"]
+let languages = ["en", "de", "fr", "it", "es", "pt", "pt-br", "pl", "ru", "zh", "uk"]
 func locale(_ language: String) -> Locale {
     switch language {
     case "pt": Locale(identifier: "pt-PT")

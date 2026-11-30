@@ -113,6 +113,7 @@ internal fun dateLocale(language: AppLanguage): Locale = Locale.forLanguageTag(
         AppLanguage.Pl -> "pl-PL"
         AppLanguage.Ru -> "ru-RU"
         AppLanguage.Zh -> "zh-CN"
+        AppLanguage.Uk -> "uk-UA"
     },
 )
 

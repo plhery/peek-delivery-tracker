@@ -1,9 +1,9 @@
 # Shared translations
 
-`en`, `de`, `fr`, `it`, `es`, `pt`, `pt-br`, `pl`, `ru` and `zh` JSON files are the source of all
-web and iOS copy.
+`en`, `de`, `fr`, `it`, `es`, `pt`, `pt-br`, `pl`, `ru`, `zh` and `uk` JSON files are the source of
+all web and iOS copy.
 
-- Add or change a key in **all ten** files, keeping `{{variable}}` placeholders.
+- Add or change a key in **all eleven** files, keeping `{{variable}}` placeholders.
 - The web imports them directly with typed keys. For iOS, run `npm run ios:resources`,
   which regenerates `Localization.json`. Don't edit the generated file or put strings in
   Swift views.
@@ -35,6 +35,11 @@ Passport collectibles are postage stamps (sellos, selos, znaczki, марки, �
   Chinese and Latin words or digits but none beside a placeholder that becomes Chinese. A 包裹
   has a 运单号; carriers are 快递公司; the statuses read as Chinese trackers write them
   (已揽收, 运输中, 派送中, 已签收, 待取件).
+- **Ukrainian** says *ви*, lowercase mid-sentence, with no Russianisms. A посилка (feminine) has a
+  трек-номер and is picked up at a пункт видачі, a поштомат or a відділення; a scan is a
+  відмітка, a carrier a служба доставки, an app a застосунок, a map a мапа, and Pip is Піп.
+  Apple's Settings app is Параметри, Peek's and Android's Налаштування. Quotes are «ялинки» and
+  the apostrophe is ’ (п’ятниця).
 
 **Parcel card.** Keep the sentences in the card short: under a parcel's status line, one short
 sentence. Cut a sentence that tells the reader nothing new and nothing they can act on ("Tracking
@@ -42,8 +47,9 @@ starts when they do" doesn't bring much info). A note doesn't add that Peek keep
 carrier: the page says when it last checked.
 
 **Counts.** A key's `.one`, `.few` and `.many` forms are picked from `count` by the language's
-CLDR rule in Polish and Russian, and `.one` for 1 in the other languages. Russian reads 21 and
-101 with `.one` too, so a Russian `.one` writes `{{count}}` wherever its other forms do.
+CLDR rule in Polish, Russian and Ukrainian, and `.one` for 1 in the other languages. Russian and
+Ukrainian read 21 and 101 with `.one` too, so their `.one` writes `{{count}}` wherever its other
+forms do.
 
 ## Tracking messages
 

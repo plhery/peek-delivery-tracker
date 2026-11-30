@@ -5,7 +5,7 @@ final class AddByEmailFilterTests: XCTestCase {
     private var filter: EmailFilter { EmailFilter.bundled }
 
     func testTheLanguagesComeInTheFilesOrder() {
-        XCTAssertEqual(filter.languages, ["en", "de", "fr", "it", "es", "pt", "nl", "pl", "ru", "zh"])
+        XCTAssertEqual(filter.languages, ["en", "de", "fr", "it", "es", "pt", "nl", "pl", "ru", "zh", "uk"])
         XCTAssertEqual(Set(filter.languages), Set(filter.words.keys))
         XCTAssertEqual(Set(filter.mainWords.keys), Set(filter.words.keys))
     }

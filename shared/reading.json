@@ -43,7 +43,7 @@
       "pattern": "^2000[0-9]{12}$"
     }
   ],
-  "numberWords": "track|parcel|shipment|sendung|paket|suivi|colis|tracciamento|spedizione|pacco|seguimiento|env[ií]o|paquete|seguimento|encomenda|rastre(?:io|amento)|pacote|śledzeni|przesyłk|paczk|трек|отслеж|посылк|отправлени|运单|快递|物流|包裹|跟踪|追踪",
+  "numberWords": "track|parcel|shipment|sendung|paket|suivi|colis|tracciamento|spedizione|pacco|seguimiento|env[ií]o|paquete|seguimento|encomenda|rastre(?:io|amento)|pacote|śledzeni|przesyłk|paczk|трек|отслеж|посылк|отправлени|відстеж|посилк|відправленн|运单|快递|物流|包裹|跟踪|追踪",
   "lookalikes": {
     "digitForLetter": { "O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "Z": "2", "A": "4", "S": "5", "G": "6", "T": "7", "B": "8" },
     "letterForDigit": { "0": "O", "1": "I", "2": "Z", "5": "S", "8": "B" }

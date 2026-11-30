@@ -22,7 +22,7 @@ class FoundationDurationsTests {
     @Test
     fun everyRowInEveryLanguageReadsAsOnTheIPhone() {
         assertEquals(AppLanguage.entries.toSet(), rows.map { it.language }.toSet())
-        assertEquals(160, rows.size)
+        assertEquals(176, rows.size)
         for (row in rows) {
             val where = "${row.language.rawValue} ${row.seconds}"
             assertEquals(where, row.abbreviated, FoundationDurations.string(row.seconds, row.language, full = false))

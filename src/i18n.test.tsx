@@ -137,6 +137,7 @@ describe('localization', () => {
       de: ['bis Fr 6. Nov', 'bis morgen'], fr: ['d’ici ven 6 nov', 'd’ici demain'], it: ['entro ven 6 nov', 'entro domani'],
       es: ['para el vie 6 nov', 'para mañana'], pt: ['até sex 6 nov', 'até amanhã'], 'pt-br': ['até sex 6 nov', 'até amanhã'],
       pl: ['do pt 6 lis', 'do jutra'], ru: ['до пт 6 нояб', 'до завтра'], zh: ['11月6日周五前', '明天前'],
+      uk: ['до пт 6 лист', 'до завтра'],
     };
     for (const [locale, [date, tomorrow]] of Object.entries(by)) {
       const words: Translate = (key, variables) => translate(locale as Locale, key, variables);
@@ -174,6 +175,7 @@ describe('localization', () => {
     expect(detectLocale(['pl-PL'])).toBe('pl');
     expect(detectLocale(['pt-BR'])).toBe('pt-br');
     expect(detectLocale(['ru-RU'])).toBe('ru');
+    expect(detectLocale(['uk-UA'])).toBe('uk');
     expect(detectLocale(['zh-CN'])).toBe('zh');
     expect(detectLocale(['zh-TW', 'fr-CH'])).toBe('fr');
     expect(detectLocale(['nl-NL'])).toBe('en');
@@ -398,6 +400,7 @@ describe('relative delivery dates', () => {
     ['pl', ['wczoraj', 'dziś', 'jutro'], '1 znaczek', '2 znaczki'],
     ['ru', ['вчера', 'сегодня', 'завтра'], '1 марка', '2 марки'],
     ['zh', ['昨天', '今天', '明天'], '1 枚邮票', '2 枚邮票'],
+    ['uk', ['вчора', 'сьогодні', 'завтра'], '1 марка', '2 марки'],
   ] as const)('supports dates and counts in %s', (locale, days, one, two) => {
     const t: Translate = (key, variables) => translate(locale, key, variables);
     const now = new Date(2026, 8, 9, 12).getTime();
@@ -429,6 +432,17 @@ describe('relative delivery dates', () => {
       .toBe(forms('обновление', 'обновления', 'обновлений'));
     expect(translate('ru', count === 1 ? 'passport.parcels.one' : 'passport.parcels.many', { count }))
       .toBe(forms('посылка', 'посылки', 'посылок'));
+  });
+
+  it.each([0, 1, 2, 4, 5, 11, 12, 14, 21, 22, 25, 101, 102, 111, 112])('declines Ukrainian quantities for %i', (count) => {
+    // Ukrainian counts as Russian does: 21 and 101 as 1, and 22 and 102 as 2.
+    const forms = (one: string, few: string, many: string) =>
+      `${count} ${[1, 21, 101].includes(count) ? one : [2, 4, 22, 102].includes(count) ? few : many}`;
+    expect(translate('uk', 'friends.stampCount', { count })).toBe(forms('марка', 'марки', 'марок'));
+    expect(translate('uk', count === 1 ? 'detail.updateCount.one' : 'detail.updateCount.many', { count }))
+      .toBe(forms('оновлення', 'оновлення', 'оновлень'));
+    expect(translate('uk', count === 1 ? 'passport.parcels.one' : 'passport.parcels.many', { count }))
+      .toBe(forms('посилка', 'посилки', 'посилок'));
   });
 
   it('runs a Chinese day on into its delivery window after a space', () => {

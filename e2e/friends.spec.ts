@@ -66,7 +66,7 @@ test('Sharing controls stay in place and preserve saved privacy preferences', as
 test('Circle and sharing fit narrow screens in all languages', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  for (const language of ['fr', 'de', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh', 'en'] as const) {
+  for (const language of ['fr', 'de', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh', 'uk', 'en'] as const) {
     await page.locator('.account-trigger').click();
     // The language is the first of the settings' choices, before the time format and the distance units.
     await page.getByRole('dialog').getByRole('combobox').first().selectOption(language);

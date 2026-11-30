@@ -47,7 +47,7 @@ const languagePage = (language: string) => import(`../app/${language}/page.tsx`)
 /** The landing in every language, as each of its addresses names them. */
 const alternates = (origin: string): Record<string, string> => ({
   en: `${origin}/`, de: `${origin}/de`, fr: `${origin}/fr`, it: `${origin}/it`, es: `${origin}/es`, pt: `${origin}/pt`, 'pt-BR': `${origin}/pt-br`,
-  pl: `${origin}/pl`, ru: `${origin}/ru`, zh: `${origin}/zh`, 'x-default': `${origin}/`,
+  pl: `${origin}/pl`, ru: `${origin}/ru`, zh: `${origin}/zh`, uk: `${origin}/uk`, 'x-default': `${origin}/`,
 });
 
 afterEach(() => { vi.unstubAllEnvs(); });
@@ -227,7 +227,7 @@ describe('public product metadata', () => {
     expect(data['@context']).toBe('https://schema.org');
     expect(data['@graph']).toEqual([
       {
-        '@type': 'WebSite', name: 'Peek', alternateName: ['Peek Tracker', 'delivery.example.test'], url: 'https://delivery.example.test/', inLanguage: ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-BR', 'pl', 'ru', 'zh'],
+        '@type': 'WebSite', name: 'Peek', alternateName: ['Peek Tracker', 'delivery.example.test'], url: 'https://delivery.example.test/', inLanguage: ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-BR', 'pl', 'ru', 'zh', 'uk'],
         publisher: { '@id': 'https://delivery.example.test/#organization' },
       },
       {
@@ -288,7 +288,7 @@ describe('public product metadata', () => {
     expect(entries.map(({ url }) => url)).toEqual([
       'https://peek.example.test/', 'https://peek.example.test/de', 'https://peek.example.test/fr', 'https://peek.example.test/it',
       'https://peek.example.test/es', 'https://peek.example.test/pt', 'https://peek.example.test/pt-br', 'https://peek.example.test/pl',
-      'https://peek.example.test/ru', 'https://peek.example.test/zh',
+      'https://peek.example.test/ru', 'https://peek.example.test/zh', 'https://peek.example.test/uk',
       ...GUIDE_LANGUAGES.map((locale) => guides()[locale]),
       ...ids.flatMap((id) => GUIDE_LANGUAGES.map((locale) => guides(id)[locale])),
       ...CARRIER_LOCALES.map((locale) => `${origin}${carrierPath(locale)}`),

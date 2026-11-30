@@ -207,6 +207,7 @@ class LocalizationTests {
             AppLanguage.Pl to listOf("Każdy skan", "Ważne etapy", "Tylko doręczenie"),
             AppLanguage.Ru to listOf("Каждая отметка", "Важные этапы", "Только доставка"),
             AppLanguage.Zh to listOf("每次扫描", "重要环节", "仅派送当天"),
+            AppLanguage.Uk to listOf("Кожна відмітка", "Важливі етапи", "Лише доставка"),
         )
         assertEquals(AppLanguage.entries.toSet(), website.keys)
         val localizer = Localizer(AppLanguage.En)
@@ -394,15 +395,16 @@ class LocalizationTests {
         )
     }
 
-    /** Polish and Russian whole counts take CLDR's forms; Russian's `one` also counts 21, 31 and 101. */
+    /** Polish, Russian and Ukrainian whole counts take CLDR's forms; Russian's and Ukrainian's `one` also counts 21, 31 and 101. */
     @Test
-    fun countFormsInPolishAndRussian() {
+    fun countFormsInPolishRussianAndUkrainian() {
         val russian = mapOf(
             0.0 to "many", 1.0 to "one", 2.0 to "few", 4.0 to "few", 5.0 to "many", 11.0 to "many", 12.0 to "many",
             14.0 to "many", 21.0 to "one", 22.0 to "few", 25.0 to "many", 101.0 to "one", 111.0 to "many", 1.5 to "other",
         )
         for ((count, form) in russian) {
             assertEquals("ru $count", form, Localizer.countForm(count, AppLanguage.Ru))
+            assertEquals("uk $count", form, Localizer.countForm(count, AppLanguage.Uk))
         }
         val polish = mapOf(
             1.0 to "one", 2.0 to "few", 5.0 to "many", 12.0 to "many", 21.0 to "many", 22.0 to "few", 0.0 to "many", 1.5 to "other",
@@ -410,7 +412,7 @@ class LocalizationTests {
         for ((count, form) in polish) {
             assertEquals("pl $count", form, Localizer.countForm(count, AppLanguage.Pl))
         }
-        for (language in AppLanguage.entries.filter { it != AppLanguage.Pl && it != AppLanguage.Ru }) {
+        for (language in AppLanguage.entries.filter { it != AppLanguage.Pl && it != AppLanguage.Ru && it != AppLanguage.Uk }) {
             assertEquals(language.rawValue, "one", Localizer.countForm(1.0, language))
             for (count in listOf(0.0, 2.0, 5.0, 21.0, 22.0, 1.5)) {
                 assertEquals("${language.rawValue} $count", "other", Localizer.countForm(count, language))
@@ -458,7 +460,7 @@ class LocalizationTests {
         assertEquals("zh-Hans", AppLanguage.Zh.locale.toLanguageTag())
         assertEquals("ru", AppLanguage.Ru.locale.toLanguageTag())
         assertEquals(
-            listOf("en", "de", "fr", "it", "es", "pt", "pt", "pl", "en", "en"),
+            listOf("en", "de", "fr", "it", "es", "pt", "pt", "pl", "en", "en", "en"),
             AppLanguage.entries.map { it.catalogLanguage.rawValue },
         )
     }

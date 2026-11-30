@@ -1198,12 +1198,12 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
 ## Copy and languages
 
 App copy is available in English, German, French, Italian, Spanish, Portuguese, Brazilian
-Portuguese, Polish, Russian and Simplified Chinese ([shared/locales](../shared/locales/README.md)).
+Portuguese, Polish, Russian, Simplified Chinese and Ukrainian ([shared/locales](../shared/locales/README.md)).
 Brazilian Portuguese is `pt-br` in addresses and stored choices and `pt-BR` in language tags; a
 browser's other Portuguese reads as European, and Traditional Chinese (`zh-Hant`, `zh-TW`,
 `zh-HK`, `zh-MO`) as no language Peek speaks, so the next one it prefers is used. The guides
-are written in the first seven; Brazilian readers get the Portuguese ones and Russian and
-Chinese readers the English ones, and so it is for the carriers' names and links, which
+are written in the first seven; Brazilian readers get the Portuguese ones and Russian, Chinese
+and Ukrainian readers the English ones, and so it is for the carriers' names and links, which
 Universal Parcel Scraper writes in those seven ([`locale.ts`](../src/lib/locale.ts)). Carrier scan text and parcel names are
 shown as-is; known app-generated timeline messages are translated
 ([LOCALIZATION.md](LOCALIZATION.md)). Errors map to localized guidance and never show raw

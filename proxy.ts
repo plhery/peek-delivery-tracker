@@ -131,14 +131,14 @@ export const config = {
     },
     // A language address, the guides, the carriers' pages and the page on connecting an assistant are always answered
     // from here, a prefetch too: this is where the page learns its language.
-    { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh)' },
+    { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh|uk)' },
     { source: '/guides/:path*' },
     { source: '/:language(de|fr|it|es|pt|pl)/guides/:path*' },
     { source: '/carriers/:path*' },
-    { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh)/carriers/:path*' },
+    { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh|uk)/carriers/:path*' },
     { source: '/assistants' },
-    { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh)/assistants' },
+    { source: '/:language(de|fr|it|es|pt|pt-br|pl|ru|zh|uk)/assistants' },
     // The languages with pages alone (`PAGE_ONLY_LANGUAGES`), written out: the matcher is read before the app runs.
-    { source: '/:language(nl|sv|da|nb|fi|cs|sk|hu|ro|bg|el|hr|sl|lt|lv|et|uk|sr)/carriers/:path*' },
+    { source: '/:language(nl|sv|da|nb|fi|cs|sk|hu|ro|bg|el|hr|sl|lt|lv|et|sr)/carriers/:path*' },
   ],
 };

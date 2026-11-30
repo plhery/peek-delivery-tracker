@@ -1,0 +1,8 @@
+/* Generated from shared/locales by npm run ios:resources. */
+"Add a parcel" = "Додати посилку";
+"Opens Peek with the tracking number ready to add. Nothing is added until you confirm." = "Відкриває Peek із трек-номером, готовим до додавання. Нічого не додається, доки ви не підтвердите.";
+"Name" = "Назва";
+"Next delivery" = "Найближча доставка";
+"Tells you which parcel comes next, without opening Peek." = "Повідомляє, яка посилка прибуде наступною, не відкриваючи Peek.";
+"Tracking number" = "Трек-номер";
+"What’s the tracking number?" = "Який трек-номер?";

@@ -375,6 +375,7 @@ test('keeps translated add-parcel guidance readable in every app language', asyn
     ['pl', 'Dodaj przesyłkę', 'Dodaj przesyłkę', 'Zamknij'],
     ['ru', 'Добавить посылку', 'Добавить посылку', 'Закрыть'],
     ['zh', '添加包裹', '添加包裹', '关闭'],
+    ['uk', 'Додати посилку', 'Додати посилку', 'Закрити'],
     ['en', 'Add a parcel', 'Add a parcel', 'Close'],
   ] as const) {
     await page.locator('.account-trigger').click();

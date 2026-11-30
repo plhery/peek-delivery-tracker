@@ -5521,6 +5521,7 @@ enum class NativePushLocale(val rawValue: String) {
     @SerialName("pl") Pl("pl"),
     @SerialName("ru") Ru("ru"),
     @SerialName("zh") Zh("zh"),
+    @SerialName("uk") Uk("uk"),
     ;
 
     companion object {

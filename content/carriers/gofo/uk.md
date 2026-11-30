@@ -21,7 +21,7 @@ GOFO Express — американська служба доставки поси
 
 Деякі посилки мають одночасно і накладну GFUS, і трек-номер CR або MGP (MGP і 13 цифр), і будь-який із них знаходить ту саму посилку. Для посилок із DHgate, які GOFO доставляє для [DHLink](carrier:dhlink), трек-номером є власний номер DHLink — `FC` і 13 цифр, — і трекер GOFO теж знаходить посилку за ним.
 
-**Схожі номери.** GOFO керує мережами в інших країнах, і кожна має власні номери: номер `GFCA` із 14 цифрами належить [GOFO Canada](carrier:gofo-ca), номери `GFFR` і `CIFR` — [GOFO France](carrier:gofo-fr), `GFIT` і `CIIT` — [GOFO Italy](carrier:gofo-it), `GFES` і `CIES` — GOFO Spain, а `GFNL` і `CINL` — GOFO Netherlands. Peek одразу їх розпізнає і відстежує через мережу відповідної країни. Номер `YT` належить [YunExpress](carrier:yunexpress), навіть якщо кінцеву доставку виконує GOFO: американський трекер GOFO приймає той самий номер, а відстеження YunExpress показує також і сканування GOFO.
+**Схожі номери.** GOFO керує мережами в інших країнах, і кожна має власні номери: номер `GFCA` із 14 цифрами належить GOFO Canada, номери `GFFR` і `CIFR` — [GOFO France](carrier:gofo-fr), `GFIT` і `CIIT` — GOFO Italy, `GFES` і `CIES` — GOFO Spain, а `GFNL` і `CINL` — GOFO Netherlands. Peek одразу їх розпізнає і відстежує через мережу відповідної країни. Номер `YT` належить [YunExpress](carrier:yunexpress), навіть якщо кінцеву доставку виконує GOFO: американський трекер GOFO приймає той самий номер, а відстеження YunExpress показує також і сканування GOFO.
 
 ## Статуси відстеження GOFO: пояснення
 

@@ -162,7 +162,7 @@ function quotedList(values: readonly string[]): string {
 }
 
 /** The apps' languages, as they name them, in the order a notice's texts are served. */
-const APP_NOTICE_LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'pt-br', 'ru', 'zh'];
+const APP_NOTICE_LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'pt-br', 'ru', 'zh', 'uk'];
 
 /** A row of `app_notices()`, or null when it is not one the apps can show. */
 function storedAppNotice(row: JsonObject): StoredAppNotice | null {

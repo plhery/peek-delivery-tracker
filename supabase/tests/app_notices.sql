@@ -42,7 +42,7 @@ declare
 begin
   if pg_temp.refused(ok) or pg_temp.refused(ok, 'update') or pg_temp.refused(ok, 'website', '/')
       or pg_temp.refused(ok, null, null, array['iphone', 'ipad', 'mac', 'android'], array['1.1.20', '1.4.0'], 7272, 7272)
-      or pg_temp.refused('{"en": "x", "pt-br": "y", "zh": "z"}') then
+      or pg_temp.refused('{"en": "x", "pt-br": "y", "zh": "z", "uk": "u"}') then
     raise exception 'A valid notice was refused';
   end if;
   if not pg_temp.refused('{"fr": "Une mise à jour arrive."}') then raise exception 'A notice needs its English text'; end if;

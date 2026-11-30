@@ -46,7 +46,7 @@ ALSO IN THE BOX
 • A barcode scanner for shipping labels
 • Sharing a number or a tracking link from any app straight into Peek
 • Light and dark themes
-• English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, and Simplified Chinese
+• English, German, French, Italian, Spanish, Portuguese, Brazilian Portuguese, Polish, Russian, Simplified Chinese, and Ukrainian
 
 PRIVATE AND OPEN SOURCE
 Peek shows no ads and sells no data. It draws its own maps, so no map service sees where your packages travel. A package followed without an account is forgotten 30 days after it arrives. Download your data or delete your account from the app, whenever you like. Every line of code is on GitHub: github.com/plhery/peek-delivery-tracker
@@ -54,4 +54,4 @@ Peek shows no ads and sells no data. It draws its own maps, so no map service se
 Peek is independent of the carriers it reads. Their names belong to their owners.
 ```
 
-(2061 characters)
+(2072 characters)

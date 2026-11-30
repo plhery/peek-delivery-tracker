@@ -101,7 +101,7 @@ describe('the app bug notices', () => {
     expect(appNoticePayload('fixed', 'en-GB')).toEqual({
       aps: { alert: { title: 'Peek is fixed', body: 'Update Peek in the App Store to open your parcels again.' }, sound: 'default' },
     });
-    for (const locale of ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh']) {
+    for (const locale of ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh', 'uk']) {
       for (const notice of ['bug', 'fixed'] as const) {
         const { title, body } = (appNoticePayload(notice, locale).aps as { alert: { title: string; body: string } }).alert;
         expect(title).toContain('Peek');

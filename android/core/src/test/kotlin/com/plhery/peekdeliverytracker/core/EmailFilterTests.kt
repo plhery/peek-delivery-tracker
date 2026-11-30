@@ -110,6 +110,6 @@ class EmailFilterTests {
 
     @Test
     fun offersTheLanguagesTheWebOffers() {
-        assertEquals(listOf("en", "de", "fr", "it", "es", "pt", "nl", "pl", "ru", "zh"), all)
+        assertEquals(listOf("en", "de", "fr", "it", "es", "pt", "nl", "pl", "ru", "zh", "uk"), all)
     }
 }

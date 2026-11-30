@@ -60,6 +60,7 @@ const dictionaryLoaders: Record<Exclude<Locale, 'en'>, () => Promise<{ default: 
   pl: () => import('../../shared/demo-locales/pl.json'),
   ru: () => import('../../shared/demo-locales/ru.json'),
   zh: () => import('../../shared/demo-locales/zh.json'),
+  uk: () => import('../../shared/demo-locales/uk.json'),
 };
 const dictionaries = new Map<Locale, DemoDictionary>([['en', {}]]);
 

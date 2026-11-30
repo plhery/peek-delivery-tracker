@@ -7,8 +7,8 @@ import {
 
 describe('language addresses', () => {
   it('gives every language but English an address of its own, and English `/`', () => {
-    expect(ADDRESS_LANGUAGES).toEqual(['de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh']);
-    expect(SUPPORTED_LOCALES.map(languagePath)).toEqual(['/', '/de', '/fr', '/it', '/es', '/pt', '/pt-br', '/pl', '/ru', '/zh']);
+    expect(ADDRESS_LANGUAGES).toEqual(['de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh', 'uk']);
+    expect(SUPPORTED_LOCALES.map(languagePath)).toEqual(['/', '/de', '/fr', '/it', '/es', '/pt', '/pt-br', '/pl', '/ru', '/zh', '/uk']);
   });
 
   it('reads the language of a language address, and of no other address', () => {
@@ -23,7 +23,7 @@ describe('language tags', () => {
   it('reads Brazil’s Portuguese, other Portuguese as Portugal’s, and Simplified Chinese but not Traditional', () => {
     const tags: [string, string | null][] = [
       ['de-CH', 'de'], ['pt-BR', 'pt-br'], ['pt_br', 'pt-br'], ['pt', 'pt'], ['pt-PT', 'pt'], ['pt-AO', 'pt'],
-      ['ru-RU', 'ru'], ['ru', 'ru'], ['zh', 'zh'], ['zh-CN', 'zh'], ['zh-Hans', 'zh'], ['zh-Hans-HK', 'zh'], ['zh-SG', 'zh'],
+      ['ru-RU', 'ru'], ['ru', 'ru'], ['uk-UA', 'uk'], ['uk', 'uk'], ['zh', 'zh'], ['zh-CN', 'zh'], ['zh-Hans', 'zh'], ['zh-Hans-HK', 'zh'], ['zh-SG', 'zh'],
       ['zh-TW', null], ['zh-HK', null], ['zh-MO', null], ['zh-Hant', null], ['zh-Hant-CN', null], ['nl-NL', null], ['', null],
     ];
     for (const [tag, locale] of tags) expect(tagLocale(tag), tag).toBe(locale);
@@ -41,12 +41,12 @@ describe('language tags', () => {
   });
 
   it('names Brazil’s Portuguese by its region where a tag is needed, and the others as their addresses do', () => {
-    expect(SUPPORTED_LOCALES.map(hrefLanguage)).toEqual(['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-BR', 'pl', 'ru', 'zh']);
-    expect(SUPPORTED_LOCALES.map(documentLanguage)).toEqual(['en', 'de', 'fr', 'it', 'es', 'pt-PT', 'pt-BR', 'pl', 'ru', 'zh-Hans']);
+    expect(SUPPORTED_LOCALES.map(hrefLanguage)).toEqual(['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-BR', 'pl', 'ru', 'zh', 'uk']);
+    expect(SUPPORTED_LOCALES.map(documentLanguage)).toEqual(['en', 'de', 'fr', 'it', 'es', 'pt-PT', 'pt-BR', 'pl', 'ru', 'zh-Hans', 'uk']);
   });
 
-  it('gives Brazil’s Portuguese the Portuguese guides and carrier names, and Russian and Chinese the English', () => {
-    expect(SUPPORTED_LOCALES.map(guideLanguage)).toEqual(['en', 'de', 'fr', 'it', 'es', 'pt', 'pt', 'pl', 'en', 'en']);
+  it('gives Brazil’s Portuguese the Portuguese guides and carrier names, and Russian, Chinese and Ukrainian the English', () => {
+    expect(SUPPORTED_LOCALES.map(guideLanguage)).toEqual(['en', 'de', 'fr', 'it', 'es', 'pt', 'pt', 'pl', 'en', 'en', 'en']);
     expect(SUPPORTED_LOCALES.map(catalogLanguage)).toEqual(SUPPORTED_LOCALES.map(guideLanguage));
   });
 });

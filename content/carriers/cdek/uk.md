@@ -14,9 +14,9 @@ CDEK називає кожне відправлення замовленням (
 
 | Номер (вигаданий) | Що це |
 | --- | --- |
-| `10482917365` | 11 цифр, що починаються на `10`: єдина форма, яку Peek пов’язує з CDEK, і лише як слабкий збіг. [GLS Germany](carrier:gls-de), [GLS Switzerland](carrier:gls-ch), [GLS France](carrier:gls-fr), [GLS Austria](carrier:gls-at), GLS Poland, PostLogistics, Coordinadora та Mainfreight також мають 11-значні номери. |
+| `10482917365` | 11 цифр, що починаються на `10`: єдина форма, яку Peek пов’язує з CDEK, і лише як слабкий збіг. [GLS Germany](carrier:gls-de), GLS Switzerland, GLS France, GLS Austria, GLS Poland, PostLogistics, Coordinadora та Mainfreight також мають 11-значні номери. |
 | `48291736548` | 11 цифр, що не починаються на `10`. Peek не пропонує для нього CDEK: перевірте номер або оберіть CDEK вручну (нижче). |
-| `RR482917367CN` | Поштовий номер з-за кордону, тут від [China Post](carrier:china-post). Peek відстежує його через ту пошту. Якщо CDEK прив’язав його до замовлення, оберіть CDEK, щоб бачити кроки CDEK. |
+| `RR482917367CN` | Поштовий номер з-за кордону, тут від China Post. Peek відстежує його через ту пошту. Якщо CDEK прив’язав його до замовлення, оберіть CDEK, щоб бачити кроки CDEK. |
 
 Не можете знайти свій номер? Дивіться [як знайти номер відстеження](guide:find-tracking-number) (англійською) та [формати номерів відстеження](guide:tracking-number-formats) (англійською).
 

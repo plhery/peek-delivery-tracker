@@ -46,7 +46,7 @@ TAMBIÉN VIENE EN LA CAJA
 • Un lector de códigos de barras
 • Compartir un número o un enlace de seguimiento con Peek directamente desde cualquier app
 • Modo claro y modo oscuro
-• Español, inglés, alemán, francés, italiano, portugués, portugués de Brasil, polaco, ruso y chino simplificado
+• Español, inglés, alemán, francés, italiano, portugués, portugués de Brasil, polaco, ruso, chino simplificado y ucraniano
 
 PRIVADO Y DE CÓDIGO ABIERTO
 Peek no muestra anuncios ni vende datos. Dibuja sus propios mapas: ningún servicio de mapas ve el trayecto de tus paquetes. Sin cuenta, un paquete se olvida 30 días después de llegar. Descarga tus datos o elimina tu cuenta desde la app cuando quieras. Todo el código está en GitHub: github.com/plhery/peek-delivery-tracker
@@ -54,4 +54,4 @@ Peek no muestra anuncios ni vende datos. Dibuja sus propios mapas: ningún servi
 Peek es independiente de los transportistas que consulta. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2150 characters)
+(2161 characters)

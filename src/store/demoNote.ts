@@ -18,6 +18,7 @@ export const DEMO_NOTE: Record<Locale, string> = {
   pl: 'Zamówienie RM-48213, zapłacone 39 €. Darmowy zwrot do 24 gru. na round-midnight.example/returns',
   ru: 'Заказ RM-48213, оплачено 39 €. Бесплатный возврат до 24 дек. на round-midnight.example/returns',
   zh: '订单 RM-48213，已付 39 €。12 月 24 日前可在 round-midnight.example/returns 免费退货',
+  uk: 'Замовлення RM-48213, сплачено 39 €. Безкоштовне повернення до 24 груд. на round-midnight.example/returns',
 };
 
 /** The demo's note in another language, when it is the demo's own text; a note someone wrote stays as it is. */

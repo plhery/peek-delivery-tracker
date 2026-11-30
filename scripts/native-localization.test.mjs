@@ -37,13 +37,17 @@ describe('Shared localization catalogs', () => {
     assert.throws(() => validateLocalizationCatalogs(value), /ru.arrival.tapToOpen.*variables/);
   });
 
-  it('makes a Russian one form write the number when its family counts, since 21 and 101 read it', () => {
+  it('makes a Russian or Ukrainian one form write the number when its family counts, since 21 and 101 read it', () => {
     const value = catalogs();
     for (const locale of locales) value[locale]['detail.updateCount.many'] = '{{count}} updates';
     value.ru['detail.updateCount.many'] = '{{count}} обновлений';
     value.ru['detail.updateCount.one'] = '1 обновление';
+    value.uk['detail.updateCount.one'] = '{{count}} оновлення';
     assert.throws(() => validateLocalizationCatalogs(value), /ru.detail.updateCount.one.*\{\{count\}\}/);
     value.ru['detail.updateCount.one'] = '{{count}} обновление';
+    value.uk['detail.updateCount.one'] = '1 оновлення';
+    assert.throws(() => validateLocalizationCatalogs(value), /uk.detail.updateCount.one.*\{\{count\}\}/);
+    value.uk['detail.updateCount.one'] = '{{count}} оновлення';
     assert.doesNotThrow(() => validateLocalizationCatalogs(value));
   });
 

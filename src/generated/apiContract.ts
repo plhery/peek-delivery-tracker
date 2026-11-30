@@ -84593,7 +84593,7 @@ export type ApiNativePushEnvironment = "development" | "production";
 
 export type ApiNativePushTransport = "apns" | "fcm" | "unifiedpush" | "inbox";
 
-export type ApiNativePushLocale = "en" | "de" | "fr" | "it" | "es" | "pt" | "pt-br" | "pl" | "ru" | "zh";
+export type ApiNativePushLocale = "en" | "de" | "fr" | "it" | "es" | "pt" | "pt-br" | "pl" | "ru" | "zh" | "uk";
 
 export interface ApiNativePushDeviceRequest {
   "token": string;

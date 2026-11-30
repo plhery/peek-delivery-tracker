@@ -287,6 +287,7 @@ class ParcelRouteTests {
             "pt-BR" to listOf("8 km", "1.200 km", "12.000 km", "1.234.500 km"),
             "ru" to listOf("8 км", "1\u00A0200 км", "12\u00A0000 км", "1\u00A0234\u00A0500 км"),
             "zh-Hans" to listOf("8公里", "1,200公里", "12,000公里", "1,234,500公里"),
+            "uk" to listOf("8 км", "1\u00A0200 км", "12\u00A0000 км", "1\u00A0234\u00A0500 км"),
         )
         for (language in AppLanguage.entries) {
             val tag = language.locale.toLanguageTag()

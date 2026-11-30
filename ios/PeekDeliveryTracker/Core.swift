@@ -179,7 +179,7 @@ extension String {
 
 enum AppLanguage: String, CaseIterable, Identifiable, Codable, Hashable {
     /// `pt` is European Portuguese and `zh` Simplified Chinese, as on the web.
-    case en, de, fr, it, es, pt, ptBR = "pt-br", pl, ru, zh
+    case en, de, fr, it, es, pt, ptBR = "pt-br", pl, ru, zh, uk
 
     var id: String { rawValue }
     var locale: Locale { ExtensionLocalizer.locale(for: rawValue) }
@@ -203,7 +203,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Codable, Hashable {
     var catalogLanguage: AppLanguage {
         switch self {
         case .ptBR: .pt
-        case .ru, .zh: .en
+        case .ru, .zh, .uk: .en
         default: self
         }
     }
@@ -220,6 +220,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Codable, Hashable {
         case .pl: "Polski"
         case .ru: "Русский"
         case .zh: "简体中文"
+        case .uk: "Українська"
         }
     }
 }

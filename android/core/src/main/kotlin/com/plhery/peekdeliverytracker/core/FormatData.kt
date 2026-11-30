@@ -65,6 +65,7 @@ internal object FormatData {
         AppLanguage.Pl -> pl
         AppLanguage.Ru -> ru
         AppLanguage.Zh -> zh
+        AppLanguage.Uk -> uk
     }
 
     private val en = Language(
@@ -292,5 +293,22 @@ internal object FormatData {
         spacedSymbols = setOf("XAF", "XCG", "XOF", "XPF"),
         distances = Digits(decimal = "", group = ",", groupingFrom = 4, minus = "-", nan = "NaN"),
         kilometres = "\u516C\u91CC",
+    )
+
+    private val uk = Language(
+        weekdays = listOf("\u043D\u0434", "\u043F\u043D", "\u0432\u0442", "\u0441\u0440", "\u0447\u0442", "\u043F\u0442", "\u0441\u0431"),
+        months = listOf("\u0441\u0456\u0447.", "\u043B\u044E\u0442.", "\u0431\u0435\u0440.", "\u043A\u0432\u0456\u0442.", "\u0442\u0440\u0430\u0432.", "\u0447\u0435\u0440\u0432.", "\u043B\u0438\u043F.", "\u0441\u0435\u0440\u043F.", "\u0432\u0435\u0440.", "\u0436\u043E\u0432\u0442.", "\u043B\u0438\u0441\u0442.", "\u0433\u0440\u0443\u0434."),
+        dayPeriod = "",
+        dateTime = "d MMM y\u202F'\u0440'., H:mm",
+        dayPeriods = listOf("\u0434\u043F", "\u043F\u043F"),
+        money = Digits(decimal = ",", group = "\u00A0", groupingFrom = 4, minus = "-", nan = "NaN"),
+        currencyFirst = false,
+        currencySymbols = mapOf(
+            "JPY" to "\u00A5", "SAR" to "\u20C1", "UAH" to "\u20B4", "XAF" to "FCFA", "XCG" to "Cg.",
+            "XOF" to "F\u202FCFA", "XPF" to "CFPF", "XXX" to "\u00A4",
+        ),
+        spacedSymbols = setOf(),
+        distances = Digits(decimal = "", group = "\u00A0", groupingFrom = 4, minus = "-", nan = "NaN"),
+        kilometres = " \u043A\u043C",
     )
 }

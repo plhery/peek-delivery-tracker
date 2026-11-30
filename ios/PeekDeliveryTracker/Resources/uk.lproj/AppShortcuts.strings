@@ -1,0 +1,5 @@
+/* Generated from shared/locales by npm run ios:resources. */
+"Add a parcel to ${applicationName}" = "Додати посилку в ${applicationName}";
+"Next delivery in ${applicationName}" = "Найближча доставка в ${applicationName}";
+"When is my next delivery in ${applicationName}" = "Коли моя наступна доставка в ${applicationName}";
+"Track a parcel with ${applicationName}" = "Відстежити посилку в ${applicationName}";

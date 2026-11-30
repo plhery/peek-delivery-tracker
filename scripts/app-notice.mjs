@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
  * Only `texts.en` and `platforms` are needed. Apple's builds and Android's are numbered apart.
  */
 
-export const LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'pt-br', 'ru', 'zh'];
+export const LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pl', 'pt', 'pt-br', 'ru', 'zh', 'uk'];
 export const PLATFORMS = ['iphone', 'ipad', 'mac', 'android'];
 const PLATFORM_NAMES = { iphone: 'iPhone', ipad: 'iPad', mac: 'Mac', android: 'Android' };
 const KEYS = new Set(['texts', 'platforms', 'versions', 'minBuild', 'maxBuild', 'button', 'path', 'hours', 'starts']);

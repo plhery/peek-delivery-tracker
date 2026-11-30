@@ -157,6 +157,7 @@ const SENT_NAME: Record<Locale, string> = {
   pl: '(wysłana przez ciebie) {{name}}',
   ru: '(вы отправили) {{name}}',
   zh: '（你寄出的）{{name}}',
+  uk: '(ви надіслали) {{name}}',
 };
 
 /**

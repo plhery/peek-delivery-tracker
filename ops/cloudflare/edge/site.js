@@ -1,9 +1,9 @@
 // What the edge guard (worker.js) needs to know about Peek.
 
-const LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh'];
+const LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'pt', 'pt-br', 'pl', 'ru', 'zh', 'uk'];
 
 // The address languages of the carriers' pages that have pages alone (src/lib/locale.ts, PAGE_ONLY_LANGUAGES).
-const PAGE_ONLY = 'nl|sv|da|nb|fi|cs|sk|hu|ro|bg|el|hr|sl|lt|lv|et|uk|sr';
+const PAGE_ONLY = 'nl|sv|da|nb|fi|cs|sk|hu|ro|bg|el|hr|sl|lt|lv|et|sr';
 
 const NOTE = {
   en: { note: 'You’re reading a saved copy of this page. Peek is down for a few minutes of maintenance, so tracking is paused.', back: 'Back around {{time}}.' },
@@ -16,6 +16,7 @@ const NOTE = {
   pl: { note: 'Czytasz zapisaną kopię tej strony. Peek ma kilkuminutową przerwę techniczną, śledzenie jest wstrzymane.', back: 'Wracamy około {{time}}.' },
   ru: { note: 'Это сохранённая копия страницы. Peek на техобслуживании несколько минут, отслеживание приостановлено.', back: 'Вернёмся примерно в {{time}}.' },
   zh: { note: '你正在阅读此页面的保存副本。Peek 正在进行几分钟的维护，包裹跟踪暂停。', back: '预计 {{time}} 左右恢复。' },
+  uk: { note: 'Це збережена копія сторінки. Peek на технічному обслуговуванні кілька хвилин, відстеження призупинено.', back: 'Повернемося приблизно о {{time}}.' },
 };
 
 const API = {
@@ -29,6 +30,7 @@ const API = {
   pl: 'Peek ma kilkuminutową przerwę techniczną. Spróbuj ponownie za chwilę.',
   ru: 'Peek на техобслуживании несколько минут. Попробуйте чуть позже.',
   zh: 'Peek 正在进行几分钟的维护，请稍后再试。',
+  uk: 'Peek на технічному обслуговуванні кілька хвилин. Спробуйте трохи згодом.',
 };
 
 function clock(iso, lang, timeZone) {
@@ -52,7 +54,7 @@ const site = {
   /** What checks the server: its answer goes out as it is, so a watcher still sees the server down. */
   healthPath: /^\/health(?:\/|$)/,
   /** The pages that are the same for everyone, written from content/: the carriers' pages and the guides. */
-  savedPages: new RegExp(`^/(?:(?:de|fr|it|es|pt|pt-br|pl|ru|zh|${PAGE_ONLY})/)?(?:carriers|guides)(?:/[a-z0-9-]+)?/?$`),
+  savedPages: new RegExp(`^/(?:(?:de|fr|it|es|pt|pt-br|pl|ru|zh|uk|${PAGE_ONLY})/)?(?:carriers|guides)(?:/[a-z0-9-]+)?/?$`),
   savedNote(lang, { planned, backAround, timeZone }) {
     const words = NOTE[lang] ?? NOTE.en;
     return planned && backAround ? `${words.note} ${words.back.replace('{{time}}', clock(backAround, lang, timeZone))}` : words.note;

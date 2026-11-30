@@ -19,13 +19,15 @@ export type Translate = (
 ) => string;
 
 export const languageTags: Record<Locale, string> = {
-  en: 'en-CH', de: 'de-CH', fr: 'fr-CH', it: 'it-CH', es: 'es-ES', pt: 'pt-PT', 'pt-br': 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', zh: 'zh-CN',
+  en: 'en-CH', de: 'de-CH', fr: 'fr-CH', it: 'it-CH', es: 'es-ES', pt: 'pt-PT', 'pt-br': 'pt-BR', pl: 'pl-PL', ru: 'ru-RU', zh: 'zh-CN', uk: 'uk-UA',
 };
 /**
  * The languages whose counts take more forms than one and the rest, with their CLDR rules: `.one`, `.few` and
- * `.many`. In Russian `.one` also counts 21, 31 and 101, so its copy writes the number.
+ * `.many`. In Russian and Ukrainian `.one` also counts 21, 31 and 101, so their copy writes the number.
  */
-const countRules: Partial<Record<Locale, Intl.PluralRules>> = { pl: new Intl.PluralRules('pl-PL'), ru: new Intl.PluralRules('ru-RU') };
+const countRules: Partial<Record<Locale, Intl.PluralRules>> = {
+  pl: new Intl.PluralRules('pl-PL'), ru: new Intl.PluralRules('ru-RU'), uk: new Intl.PluralRules('uk-UA'),
+};
 
 /** One message of a language, with its count form and its variables filled in. */
 export function translateMessage(

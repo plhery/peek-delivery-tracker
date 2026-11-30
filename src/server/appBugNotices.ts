@@ -16,7 +16,8 @@ import type { JsonObject } from './types';
  *   App Store has no fix: when it calls (path b), before a parcel's notification goes to it (c), or by the sweep
  *   (a), which reaches those found before then.
  * - `fixed`: once the App Store's live version has the fix, each one that was told, or is still on the build, is
- *   told once to update.
+ *   told to update: once by the sweep, and again when one still on the build calls as it opens, 6 hours after the
+ *   last time at the soonest (`open`). The build registers at each launch and shows a notification while open.
  *
  * A Mac, and a device whose kind is unknown (a link's alert alone does not say), is never told.
  */
@@ -25,6 +26,8 @@ export const APP_BUG = { builds: ['7272'] as readonly string[], fixedIn: '1.1.21
 
 export type AppNotice = 'bug' | 'fixed';
 export type AppNoticePath = 'a' | 'b' | 'c';
+/** How long an iPhone still on the build that opens the app waits before it is told again to update. */
+const FIXED_AGAIN_AFTER_MS = 6 * 60 * 60 * 1_000;
 export type AppNoticeSwitch = 'plain_taps' | AppNotice;
 export type AppDevice = 'iphone' | 'ipad' | 'mac' | 'android';
 /** Sends an alert to `device` (its token and environment), replacing an earlier one under `collapseId`. */
@@ -141,11 +144,15 @@ export function resetAppNoticeSwitches(): void {
 const phoneOrTablet = (row: AppDeviceBuild) => row.device === 'iphone' || row.device === 'ipad';
 const onBuggyBuild = (row: AppDeviceBuild) => APP_BUG.builds.includes(row.build);
 
+/** Sends `notice` to `row`'s device once it claims it: when it never went, or for `fixed` before `again` as well. */
 async function sendNotice(
-  client: SupabaseServiceClient, send: AppSend, row: AppDeviceBuild, notice: AppNotice, path: AppNoticePath | 'fixed',
+  client: SupabaseServiceClient, send: AppSend, row: AppDeviceBuild, notice: AppNotice, path: AppNoticePath | 'fixed' | 'open',
+  again?: string,
 ): Promise<boolean> {
   try {
-    if (!(await client.claimAppNotice(row.token, notice, path === 'fixed' ? null : path))) return false;
+    const claimed = again ? await client.claimAppNotice(row.token, notice, null, again)
+      : await client.claimAppNotice(row.token, notice, notice === 'bug' ? path : null);
+    if (!claimed) return false;
     if (notice === 'bug') row.bug_notice_at = new Date().toISOString();
     else row.fixed_notice_at = new Date().toISOString();
     // At most once: a send that fails is not tried again.
@@ -168,7 +175,20 @@ export async function sendBugNotice(
 }
 
 /**
- * Keeps the build a call came from for the token it names, and tells the device of the bug if it is due (path b).
+ * Tells an iPhone or iPad still on the build to update as it calls, once the fix is live, when it was not told in the
+ * last 6 hours (`open`): it calls as it opens, and the notice shows while it is open.
+ */
+export async function sendFixedOnOpen(
+  client: SupabaseServiceClient, send: AppSend, row: AppDeviceBuild, on: ReadonlySet<AppNoticeSwitch>, now = Date.now(),
+): Promise<boolean> {
+  if (!on.has('fixed') || !phoneOrTablet(row) || !onBuggyBuild(row) || !fixLive(now)) return false;
+  if (now - Date.parse(row.fixed_notice_at ?? '') < FIXED_AGAIN_AFTER_MS) return false;
+  return await sendNotice(client, send, row, 'fixed', 'open', new Date(now - FIXED_AGAIN_AFTER_MS).toISOString());
+}
+
+/**
+ * Keeps the build a call came from for the token it names, and tells the device of the bug if it is due (path b), or
+ * to update again once the fix is live (`open`).
  * `device` is left as it was when the call does not say. Never throws: the call goes on without it.
  */
 export async function recordAppBuild(
@@ -192,7 +212,9 @@ export async function recordAppBuild(
       ...values.deviceId ? { device_id: values.deviceId } : {},
     });
     if (!send || values.transport !== 'apns' || !onBuggyBuild(row)) return;
-    await sendBugNotice(client, send, row, 'b', await appNoticeSwitches(client));
+    const on = await appNoticeSwitches(client);
+    await sendBugNotice(client, send, row, 'b', on);
+    await sendFixedOnOpen(client, send, row, on);
   } catch (error) {
     logOperationalEvent('app_build_record_failed', { error: errorType(error) }, 'warning');
   }

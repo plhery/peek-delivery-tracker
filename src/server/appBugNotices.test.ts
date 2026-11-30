@@ -38,10 +38,10 @@ function database(rows: AppDeviceBuild[] = [], on: string[] = ['plain_taps', 'bu
     }),
     appDeviceBuilds: vi.fn(async (tokens: readonly string[], builds: readonly string[]) => [...table.values()]
       .filter((row) => tokens.includes(row.token) && builds.includes(row.build)).map((row) => ({ ...row }))),
-    claimAppNotice: vi.fn(async (token: string, notice: 'bug' | 'fixed') => {
+    claimAppNotice: vi.fn(async (token: string, notice: 'bug' | 'fixed', _path?: string | null, before?: string) => {
       const row = table.get(token);
       const column = notice === 'bug' ? 'bug_notice_at' : 'fixed_notice_at';
-      if (!row || row[column]) return false;
+      if (!row || (row[column] && !(before && Date.parse(row[column]) <= Date.parse(before)))) return false;
       row[column] = new Date().toISOString();
       return true;
     }),
@@ -130,15 +130,16 @@ describe('the app bug notices', () => {
     expect(table.get(iphoneToken)?.device).toBe('iphone');
   });
 
-  it('tell nobody while the switch is off, or once the App Store has the fix', async () => {
+  it('tell nobody while the switch is off, and of the fix, not the bug, once the App Store has it', async () => {
     const off = database([], ['plain_taps']);
     const send = vi.fn<AppSend>().mockResolvedValue();
     const values = { token: iphoneToken, transport: 'apns', environment: 'production', locale: 'fr', build: '7272', device: 'iphone' as const };
     await recordAppBuild(off.client as never, send, values);
+    expect(send).not.toHaveBeenCalled();
     resetAppNoticeSwitches();
     await live('1.1.21');
     await recordAppBuild(database().client as never, send, values);
-    expect(send).not.toHaveBeenCalled();
+    expect(send).toHaveBeenCalledExactlyOnceWith({ token: iphoneToken, environment: 'production' }, appNoticePayload('fixed', 'fr'), 'app-fixed');
     expect(off.table.get(iphoneToken)?.build).toBe('7272');
   });
 
@@ -183,6 +184,45 @@ describe('the app bug notices', () => {
     ]);
     resetAppNoticeSweep();
     expect(await sweepAppNotices(client as never, send)).toBe(0);
+  });
+});
+
+describe('an iPhone still on the build once the fix is live', () => {
+  const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+  const opens = (client: unknown, send: AppSend, row: AppDeviceBuild) => recordAppBuild(client as never, send, {
+    token: row.token, transport: 'apns', environment: 'production', locale: 'fr', build: row.build,
+  });
+
+  it('is told to update again as it opens the app, 6 h after the last notice at the soonest (open)', async () => {
+    await live('1.1.21');
+    const recent = device({ fixed_notice_at: hoursAgo(5) });
+    const due = device({ token: '34'.repeat(32), device: 'ipad', fixed_notice_at: hoursAgo(6) });
+    const never = device({ token: '78'.repeat(32), fixed_notice_at: null });
+    const mac = device({ token: macToken, device: 'mac', fixed_notice_at: hoursAgo(7) });
+    const updated = device({ token: '56'.repeat(32), build: '7369', fixed_notice_at: hoursAgo(7) });
+    const unknown = device({ token: 'ef'.repeat(32), device: null, fixed_notice_at: hoursAgo(7) });
+    const { client, table } = database([recent, due, never, mac, updated, unknown]);
+    const send = vi.fn<AppSend>().mockResolvedValue();
+    for (const row of [recent, due, never, mac, updated, unknown]) await opens(client, send, row);
+    expect(send.mock.calls.map(([target, payload, collapse]) => [target.token, payload, collapse])).toEqual([
+      ['34'.repeat(32), appNoticePayload('fixed', 'fr'), 'app-fixed'],
+      ['78'.repeat(32), appNoticePayload('fixed', 'fr'), 'app-fixed'],
+    ]);
+    expect(Date.parse(table.get('34'.repeat(32))!.fixed_notice_at!)).toBeGreaterThan(Date.parse(hoursAgo(1)));
+    expect(vi.mocked(console.log).mock.calls.flat().filter((line) => String(line).includes('"path":"open"'))).toHaveLength(2);
+    // Opened again, it waits another 6 h; the sweep never tells it twice.
+    send.mockClear();
+    await opens(client, send, due);
+    expect(await sweepAppNotices(client as never, send)).toBe(0);
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('is told nothing more while the switch is off', async () => {
+    await live('1.1.21');
+    const { client } = database([device({ fixed_notice_at: hoursAgo(7) })], ['plain_taps', 'bug']);
+    const send = vi.fn<AppSend>().mockResolvedValue();
+    await opens(client, send, device());
+    expect(send).not.toHaveBeenCalled();
   });
 });
 

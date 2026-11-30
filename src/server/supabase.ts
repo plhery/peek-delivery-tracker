@@ -1289,11 +1289,11 @@ export class SupabaseClient {
     ])}`))))).flat();
   }
 
-  /** Records a notice as sent to a token unless it already was: whether this call did. */
-  async claimAppNotice(token: string, notice: 'bug' | 'fixed', path: string | null): Promise<boolean> {
+  /** Records a notice as sent to a token unless it already was, or again for one last sent by `before`: whether this call did. */
+  async claimAppNotice(token: string, notice: 'bug' | 'fixed', path: string | null, before?: string): Promise<boolean> {
     const column = notice === 'bug' ? 'bug_notice_at' : 'fixed_notice_at';
     return rows(await this.request(`/rest/v1/app_device_builds?${query([
-      ['token', `eq.${token}`], [column, 'is.null'], ['select', 'token'],
+      ['token', `eq.${token}`], before ? ['or', `(${column}.is.null,${column}.lte."${before}")`] : [column, 'is.null'], ['select', 'token'],
     ])}`, {
       method: 'PATCH',
       body: { [column]: new Date().toISOString(), ...path ? { bug_notice_path: path } : {} },

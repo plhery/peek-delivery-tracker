@@ -920,8 +920,9 @@ Key JSON events:
   as it last knew.
 - `app_notice_sent`: an app bug notice went to a device (src/server/appBugNotices.ts), with
   its `device_id` (the account's device, when known), its `build`, the `notice` (`bug` or
-  `fixed`) and, for `bug`, the `path` that found it (`a` the sweep, `b` its call, `c` a
-  parcel's notification). `app_notice_failed` (warning) when the send failed; it is not
+  `fixed`) and the `path` that found it: for `bug`, `a` the sweep, `b` its call, `c` a
+  parcel's notification; for `fixed`, `fixed` the sweep (once), `open` its call as the app
+  opens while it is still on the build (again 6 h after the last at the soonest). `app_notice_failed` (warning) when the send failed; it is not
   tried again. `app_build_record_failed`, `app_notice_switches_failed`,
   `app_notice_sweep_failed` and `app_build_retention_failed` (warnings) when the database
   did not answer.

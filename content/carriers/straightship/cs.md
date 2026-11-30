@@ -91,7 +91,7 @@ Podle stavu z 14. listopadu 2026 Straightship uvádí:
 
 Ohledně samotné objednávky, vrácení peněz nebo vrácení zboží kontaktujte prodejce.
 
-## Sledování balíku Straightship pomocí Peeka
+## Sledování balíku Straightship pomocí Peeku
 
 [Peek](/) okamžitě rozpozná Straightship z čísla `STRTD` nebo `STRCA` ve výše uvedených tvarech, které nesdílí žádný jiný dopravce v jeho katalogu. Z čísla `STSH` to nedokáže hned, protože některá odpovídají i číslům Colis Privé: Peek se zeptá Straightship, zda balík má, a vybere jej, pokud ano. Pokud se Straightship neobjeví, klepněte na „Change“ a vyberte ho v části „Fits this number“. Vložit lze také sledovací odkaz straightship.com (`/track-your-shipment/tracking-id/` a číslo). Peek u Straightship sleduje pouze tyto tvary: pokud přes „Change“ vyberete Straightship pro jiné číslo, Peek napíše, že „doesn’t issue numbers like this one“. Pro číslo Straightship jiného tvaru použijte vlastní sledování Straightship.
 

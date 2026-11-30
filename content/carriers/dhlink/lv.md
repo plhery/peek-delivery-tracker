@@ -62,13 +62,13 @@ DHLink vietne ir rakstīta pārdevējiem un nenosauc pēdējā posma partnerus p
 
 Kad zināt pārvadātāju un tā numuru, tā paša izsekošana sniedz vietējās detaļas, un piegādes mēģinājumiem, paziņojumiem un saņemšanai attiecas tā noteikumi: skatiet [nokavēta piegāde](guide:missed-delivery). Kopš 2026. gada 1. novembra ES iekasē 2 € apstrādes maksu par produkta veidu tiešsaistes pasūtījumiem no ārpuses; to maksā pārdevējs vai piegādes pārvadātājs, un tā var tikt pārcelta uz jums apmaksas brīdī vai pirms piegādes. Par muitu un citām maksām precēm no Ķīnas skatiet [muitā aizturēti sūtījumi](guide:customs).
 
-## DHLink sūtījums neatjaunojas, pazudis vai atzīmēts kā piegādāts, bet tā nav
+## DHLink sūtījums neatjaunojas, pazudis vai atzīmēts kā piegādāts, bet sūtījuma nav
 
 **Nav atrasts.** Pārbaudiet numuru savā DHgate pasūtījumā un izmēģiniet izsekošanas numuru DHLink numura vietā. Pēdējā posma numurs DHLink lapā neko neatrod: pārbaudiet to pie attiecīgā pārvadātāja. Ja ar „Change“ izvēlējāties DHLink numuram, kuru DHLink nepazīst, Peek rāda „Waiting for DHLink“ un turpina pārbaudīt. Ja DHLink arī pēc divām dienām numuru nepazīst un nekas cits par to nav atbildējis, Peek rāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
 
 **Iestrēdzis pēc lidojuma vai muitas.** Meklējiet „Last Leg No.“ un pārbaudiet to pie šī pārvadātāja, kura skenējumi var būt jaunāki par DHLink skenējumiem. Vairāk sadaļās [kāpēc izsekošana pārstāj atjaunoties](guide:tracking-not-updating) un [sūtījuma izsekošana no Ķīnas](guide:tracking-from-china).
 
-**Piegādāts, bet tā nav, pazudis vai kavējas.** DHLink atmaksas un kompensācijas noteikumi problemātiskiem sūtījumiem ir rakstīti pārdevējiem: pārdevējs piesaka prasību DHLink, bet jūs kārtojat lietu ar pārdevēju vai DHgate. Tie izslēdz pircēja izraisīto: nokavētu piegādi, jo sūtījums netika izņemts vai parakstīts, vai neveiksmīgu muitošanu, jo pircējs laikus nepalīdzēja. Tāpēc izņemiet to, ātri atbildiet uz muitas pieprasījumiem un laikus paziņojiet pārdevējam: viņš var iesniegt prasību tikai 90 dienu laikā no sūtījuma pieteikšanas. Skatiet [piegādāts, bet nav saņemts](guide:delivered-not-received) un [pazuduši sūtījumi](guide:lost-parcel).
+**Piegādāts, bet sūtījuma nav, pazudis vai kavējas.** DHLink atmaksas un kompensācijas noteikumi problemātiskiem sūtījumiem ir rakstīti pārdevējiem: pārdevējs piesaka prasību DHLink, bet jūs kārtojat lietu ar pārdevēju vai DHgate. Tie izslēdz pircēja izraisīto: nokavētu piegādi, jo sūtījums netika izņemts vai parakstīts, vai neveiksmīgu muitošanu, jo pircējs laikus nepalīdzēja. Tāpēc izņemiet to, ātri atbildiet uz muitas pieprasījumiem un laikus paziņojiet pārdevējam: viņš var iesniegt prasību tikai 90 dienu laikā no sūtījuma pieteikšanas. Skatiet [piegādāts, bet nav saņemts](guide:delivered-not-received) un [pazuduši sūtījumi](guide:lost-parcel).
 
 ## DHLink kontakti un klientu apkalpošana
 

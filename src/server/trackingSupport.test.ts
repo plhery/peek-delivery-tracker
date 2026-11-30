@@ -196,12 +196,12 @@ describe('tracking support context', () => {
 
   it('leaves a generic postal gap undecided while the filed carrier\'s lookup failed', () => {
     const failed = (carriers: string[]) => (carrier: string) => carriers.includes(carrier);
-    expect(trackingSupportGap('RR123456785KZ', 'kazpost', null, failed(['kazpost'])))
+    expect(trackingSupportGap('RR123456785UZ', 'uzbekistan-post', null, failed(['uzbekistan-post'])))
       .toEqual({ support_gap_reason: 'generic_postal', support_gap_undecided: true });
     // Another carrier's outage changes nothing: the number is the filed carrier's to confirm.
-    expect(trackingSupportGap('RR123456785KZ', 'kazpost', null, failed(['usps'])))
+    expect(trackingSupportGap('RR123456785UZ', 'uzbekistan-post', null, failed(['usps'])))
       .toEqual({ support_gap_reason: 'generic_postal' });
-    expect(trackingSupportGap('RR123456785KZ', 'kazpost', 'kazpost', failed(['kazpost']))).toEqual({});
+    expect(trackingSupportGap('RR123456785UZ', 'uzbekistan-post', 'uzbekistan-post', failed(['uzbekistan-post']))).toEqual({});
   });
 
   it('does not report a direct-adapter gap for Royal Mail', () => {

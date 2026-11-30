@@ -170,7 +170,7 @@ export function mailReading(mail: InboundMail): MailReading {
   const carriers = carriersOfAddress(mail.origin);
   const delivered = deliveredSubject(mail.subject);
   const linksOnly = !carriers.length && !delivered && !shippingSubject(mail.subject);
-  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender, mail.origin);
+  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender, mail.origin, mail.text);
   return { carriers, delivered, linksOnly, label };
 }
 
@@ -263,7 +263,7 @@ export async function receiveInboundMail(
   const reading = mailReading(mail);
   const { carriers, linksOnly, label } = reading;
   const ignored = async (reason: string) => {
-    await service.recordInboundMail(userId, 'ignored', 0, null, shopNameOf(mail.sender, mail.origin));
+    await service.recordInboundMail(userId, 'ignored', 0, null, shopNameOf(mail.sender, mail.origin, mail.text));
     return finish('ignored', reason);
   };
   if (linksOnly && !mail.trackingLinks.length) return ignored('subject');

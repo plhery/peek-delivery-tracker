@@ -126,3 +126,30 @@ describe('a shop that signs as its team', () => {
     expect(shopNameOf(sender, origin)).toBe(sender);
   });
 });
+
+describe('a shop known only by its address', () => {
+  it.each([
+    ['Thank you for shopping at ExampleStore.', 'ExampleStore'],
+    ['Thanks for your order from Example Shop! It ships soon.', 'Example Shop'],
+    ['Thank you so much for shopping with *EXAMPLE OUTFITTERS* today', 'Example Outfitters'],
+    ['Thank you for choosing Example Shop Inc.', 'Example Shop'],
+    ["Merci d'avoir commandé chez Boutique Exemple.", 'Boutique Exemple'],
+    ['Vielen Dank für Ihre Bestellung bei Beispiel GmbH', 'Beispiel'],
+    ['Bedankt voor je bestelling bij Voorbeeld!', 'Voorbeeld'],
+    ['Gracias por tu compra en Tienda Ejemplo.', 'Tienda Ejemplo'],
+    ['Grazie per il tuo ordine su Esempio.', 'Esempio'],
+    ['Obrigado pela sua compra na Loja Exemplo.', 'Loja Exemplo'],
+    ['Dziękujemy za zakupy w sklepie Przykład.', 'Przykład'],
+  ])('reads "%s" as "%s"', (line, shop) => {
+    expect(shopNameOf('example-shop.com', 'no-reply@example-shop.com', `Your order\n${line}\nOrder summary`)).toBe(shop);
+    expect(shopNameOf('example-shop.com', 'orders@mail.example-shop.com', line)).toBe(shop);
+  });
+
+  it('keeps the domain when no thanks name a shop, and a sender\'s own name whatever its thanks say', () => {
+    for (const text of ['Thank you for shopping with us.', 'Thanks for your order! Tracking: 1Z', 'thank you for shopping at our store', ''])
+      expect(shopNameOf('example-shop.com', 'no-reply@example-shop.com', text)).toBe('example-shop.com');
+    expect(shopNameOf('Example Shop', 'no-reply@example-shop.com', 'Thank you for shopping at Other Shop.')).toBe('Example Shop');
+    // A domain that is not the address's is the name its sender gave.
+    expect(shopNameOf('example.org', 'no-reply@example-shop.com', 'Thank you for shopping at Other Shop.')).toBe('example.org');
+  });
+});

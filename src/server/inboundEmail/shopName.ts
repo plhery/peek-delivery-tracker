@@ -35,6 +35,23 @@ const SENDER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LABELS})\s*:?
  * in a sentence, "shipped from" is followed by a place. The name stands on the label's line.
  */
 const SHIPPED_FROM_LABEL = new RegExp(String.raw`(?<![\p{L}])package\s+shipped\s+from\s*:[^\S\n]*(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/**
+ * A shop's thanks for an order, which names it: "Thank you for shopping at X", "Thanks for your order from X", "Merci
+ * pour votre commande chez X", "Vielen Dank für Ihren Einkauf bei X", "Bedankt voor je bestelling bij X", "Gracias por
+ * tu compra en X", "Grazie per il tuo ordine su X", "Obrigado pela sua compra na X", "Dziękujemy za zakupy w sklepie X".
+ */
+const THANKED = new RegExp(String.raw`(?<![\p{L}])(?:`
+  + String.raw`thank(?:s|\s+you)(?:\s+so\s+much|\s+again)?\s+for\s+(?:shopping|ordering|(?:your|the)\s+(?:order|purchase))\s+(?:at|with|from|on)`
+  + String.raw`|thank(?:s|\s+you)(?:\s+so\s+much|\s+again)?\s+for\s+choosing`
+  + String.raw`|merci\s+(?:beaucoup\s+)?(?:d['’]avoir\s+(?:command[ée]|achet[ée]|fait\s+(?:vos|votre)\s+achats?)|pour\s+votre\s+(?:commande|achat)|de\s+votre\s+(?:commande|achat))\s+(?:chez|sur)`
+  + String.raw`|merci\s+(?:beaucoup\s+)?d['’]avoir\s+choisi`
+  + String.raw`|(?:vielen\s+|herzlichen\s+)?dank(?:e)?\s+f[üu]r\s+(?:ihren?|deinen?|ihre|deine)\s+(?:einkauf|bestellung)\s+(?:bei|im|auf)`
+  + String.raw`|bedankt\s+voor\s+(?:je|jouw|uw)\s+(?:bestelling|aankoop)\s+(?:bij|op)`
+  + String.raw`|gracias\s+por\s+(?:comprar|(?:tu|su)\s+(?:compra|pedido))\s+en`
+  + String.raw`|grazie\s+per\s+(?:aver\s+acquistato|il\s+(?:tuo|suo)\s+(?:ordine|acquisto)|l['’]acquisto)\s+(?:su|da|presso)`
+  + String.raw`|obrigad[oa]\s+(?:por\s+comprar|pela\s+sua\s+(?:compra|encomenda)|pelo\s+seu\s+pedido)\s+(?:na|no|em)`
+  + String.raw`|dzi[eę]kujemy\s+za\s+(?:zakupy|zakup|zam[oó]wienie)\s+(?:w|na)(?:\s+sklepie)?`
+  + String.raw`)\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** The marks a mail app's text writes around a word in bold or italics: "*Example Shop*", "_Example_". */
 const EMPHASIS = /(^|\s)[*_]+(?=\S)|(?<=\S)[*_]+(?=\s|$)/gu;
 const A_PARCEL_WORD = new RegExp(`^(?:${PARCEL_WORDS})$`, 'iu');
@@ -137,9 +154,19 @@ function named(pattern: RegExp, text: string, whole = false): string {
  * "Example Shop", and "Team Example" from example.com is "Example". A name that is only signs and legal forms stays as
  * it was. `origin` is the address that wrote the email.
  */
-export function shopNameOf(sender: string, origin = ''): string {
+export function shopNameOf(sender: string, origin = '', text = ''): string {
+  // An address without a name gives only its domain: the shop's thanks in its text say how it calls itself.
+  const thanked = text && domainOnly(sender, origin) ? named(THANKED, text.slice(0, MOST_TEXT_LENGTH)) : '';
+  if (thanked) return thanked;
   const shop = withoutTeam(sender, origin);
   return tidy(shop) || shop;
+}
+
+/** Whether the sender's name is only the domain of its address, as an address without a name is called. */
+function domainOnly(sender: string, origin: string): boolean {
+  const domain = sender.trim().toLowerCase();
+  const address = origin.trim().toLowerCase();
+  return /^[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+$/u.test(domain) && (address.endsWith(`@${domain}`) || address.endsWith(`.${domain}`));
 }
 
 /**

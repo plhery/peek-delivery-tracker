@@ -274,7 +274,7 @@ values
   ('f4000000-0000-4000-8000-00000000001b', null, true, 'GOALS0018', 'la-poste',
     'in_transit', 'ok', now() - interval '3 days', now() - interval '6 minutes',
     '{"tracking_provider": "ParcelsApp", "routing": {"set_aside": {"la-poste": {"reason": "older", "checked_at": "2026-10-08T11:00:00Z",
-      "newest": "2026-10-07T23:01:00Z", "watermark": "2026-10-08T05:46:00Z", "count": 1}}}}'),
+      "newest": "2026-10-07T23:02:20Z", "watermark": "2026-10-08T05:46:00Z", "count": 1}}}}'),
   ('f4000000-0000-4000-8000-00000000001c', null, true, 'GOALS0019', 'la-poste',
     'in_transit', 'error', now() - interval '3 days', now() - interval '2 days',
     '{"tracking_provider": "ParcelsApp", "routing": {"failures": {"la-poste": {"kind": "transport", "count": 1}}}}');
@@ -285,8 +285,8 @@ values
 
 -- A partial answer a provider filled is the carrier answering, with the provider's history
 -- kept; a parcel nobody checked for 24 h is dormant first, before the failure its last check
--- stored; an older answer the parcel already shows only knows an earlier leg, which routing
--- cannot change.
+-- stored; an older answer the parcel already shows, its newest scan there to within a minute
+-- (a provider's copy sits a minute off), only knows an earlier leg, which routing cannot change.
 do $$
 begin
   if (select array_agg(row(tracking_number, why, reason, lane)::text order by tracking_number)

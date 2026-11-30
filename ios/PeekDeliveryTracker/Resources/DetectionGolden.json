@@ -67540,6 +67540,14 @@
     ]
   },
   {
+    "input": "6A07057876114",
+    "carrier": "la-poste",
+    "confidence": "high",
+    "candidates": [
+      "la-poste"
+    ]
+  },
+  {
     "input": "6A61031888418",
     "carrier": "la-poste",
     "confidence": "high",
@@ -85970,6 +85978,18 @@
     ]
   },
   {
+    "input": "ABCD9999990",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "post-haste",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
+    ]
+  },
+  {
     "input": "ABCDE0000000017NPG",
     "carrier": "nova-global",
     "confidence": "high",
@@ -95184,8 +95204,14 @@
   {
     "input": "EBOS4699484",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "post-haste",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
+    ]
   },
   {
     "input": "EBUMSP0265440426",
@@ -98444,8 +98470,14 @@
   {
     "input": "FLOW1224685",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "post-haste",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
+    ]
   },
   {
     "input": "FLY95055646",
@@ -101395,14 +101427,18 @@
   {
     "input": "HGDGY1910830544YQ",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "hgd"
+    ]
   },
   {
     "input": "HGDGY1910856105YQ",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "hgd"
+    ]
   },
   {
     "input": "HHH1001984021YQ",
@@ -104723,8 +104759,14 @@
   {
     "input": "KMRT0185615",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "post-haste",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
+    ]
   },
   {
     "input": "KNP507956665",
@@ -114654,6 +114696,14 @@
     ]
   },
   {
+    "input": "RD1025243519HM",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "rongding"
+    ]
+  },
+  {
     "input": "RD108155709UZ",
     "carrier": "intl-post",
     "confidence": "high",
@@ -114831,6 +114881,9 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "ets-express"
+    ],
+    "asked": [
       "ets-express"
     ]
   },
@@ -121654,6 +121707,14 @@
     ]
   },
   {
+    "input": "TZTEU0000014323YQ",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tianzheng"
+    ]
+  },
+  {
     "input": "U000115753261180",
     "carrier": "unknown",
     "confidence": "low",
@@ -123974,7 +124035,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "express-ru"
+      "express-ru",
+      "post-haste",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
     ]
   },
   {
@@ -124674,6 +124740,14 @@
     "confidence": "low",
     "candidates": [
       "xuchuan-logistics"
+    ]
+  },
+  {
+    "input": "XCTY0000041427",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tengyun"
     ]
   },
   {

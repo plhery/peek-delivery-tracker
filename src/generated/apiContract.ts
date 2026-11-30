@@ -14078,7 +14078,13 @@ export const CARRIER_CAPABILITIES = {
         "query": "(?:^|&)(?:consignmentid|track|query|consignment_id_ref|consignment_id|label_number)=(?:CU\\.\\.)?([^&.]+)(?=[.&]|$)"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[A-Z]{3}[A-IK-TV-Y]\\d{7}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://posthaste.co.nz/tools/track/",
     "helpUrl": "https://help.posthaste.co.nz/category/receiving-parcels/"
   },
@@ -15281,7 +15287,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[A-Z]{3}[A-IK-TV-Y]\\d{7}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.myteamge.com/",
     "helpUrl": "https://teamglobalexp.com/help-support"
   },
@@ -28729,7 +28741,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Lisbon",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "inter-courier"
     },
     "trackingUrlTemplate": "https://intercourier.pt/pt/tracking?tracking={trackingNumber}",
     "linkRules": [
@@ -31287,10 +31299,18 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Singapore",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "rr-express-sg"
     },
     "trackingUrlTemplate": "https://tracking.frontierforce.com/tracking.aspx?cn={trackingNumber}&stid=rr",
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tracking.frontierforce.com"
+        ],
+        "pathPattern": "^/(?:tracking(?:_search)?\\.aspx|go/plm-tracking(?:_search)?)/?$",
+        "query": "^(?=(?:[^&]*&)*stid=rr(?:&|$))(?:[^&]*&)*?cn=([^&]+)"
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.rrexpress.com.sg/tracking.aspx",
     "helpUrl": "https://www.rrexpress.com.sg/contacts.aspx"
@@ -37426,7 +37446,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ets-express",
+      "recognitionRank": 678
     },
     "linkRules": [],
     "detectionRules": [
@@ -42050,11 +42071,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "topex-logistics"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tms.topex.group"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.topex.group/"
+    "trackingSearchUrl": "http://tms.topex.group/track_query.aspx",
+    "trackingUrlTemplate": "http://tms.topex.group/track_query.aspx?track_number={trackingNumber}"
   },
   "vnlin": {
     "displayName": "Vnlin",
@@ -44247,12 +44279,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "go-world-express"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "oms.goworldexpress.cn"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.goworldexpress.cn/track.html",
-    "helpUrl": "https://www.goworldexpress.cn/about/contact"
+    "trackingSearchUrl": "https://oms.goworldexpress.cn/track_query.aspx",
+    "helpUrl": "https://www.goworldexpress.cn/about/contact",
+    "trackingUrlTemplate": "https://oms.goworldexpress.cn/track_query.aspx?track_number={trackingNumber}"
   },
   "hye": {
     "displayName": "HYE International Logistics",
@@ -49726,12 +49769,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jiaying-express"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "106.52.157.110"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.jiayingex.com/track-help/",
-    "helpUrl": "https://www.jiayingex.com/contact-us/"
+    "trackingSearchUrl": "http://106.52.157.110:8082/trackIndex.htm",
+    "helpUrl": "https://www.jiayingex.com/contact-us/",
+    "trackingUrlTemplate": "http://106.52.157.110:8082/trackIndex.htm?documentCode={trackingNumber}"
   },
   "ltl-kr": {
     "displayName": "LTL KR",
@@ -50998,7 +51052,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Lisbon",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "foz-post"
     },
     "trackingUrlTemplate": "https://fozpost.com/pt/tracking?tracking={trackingNumber}",
     "linkRules": [
@@ -53462,7 +53516,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "24curier"
     },
     "linkRules": [
       {
@@ -53514,7 +53568,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "best-courier-ro"
     },
     "linkRules": [
       {
@@ -53612,7 +53666,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "curiera"
     },
     "linkRules": [
       {
@@ -53648,7 +53702,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "intelligent-logistik"
     },
     "linkRules": [
       {
@@ -53798,7 +53852,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sinapseria"
     },
     "linkRules": [
       {
@@ -55611,7 +55665,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Chisinau",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "fan-courier-md"
     },
     "linkRules": [
       {
@@ -58167,7 +58221,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xwwt"
     },
     "trackingUrlTemplate": "https://hnkh.rtb56.com/track_query.aspx?track_number={trackingNumber}",
     "linkRules": [
@@ -58720,7 +58774,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "altcamp-express"
     },
     "linkRules": [
       {
@@ -58751,7 +58805,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "fiscourier"
     },
     "linkRules": [
       {
@@ -58804,7 +58858,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kilbourne"
     },
     "linkRules": [
       {
@@ -58834,7 +58888,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "logistica-alatec"
     },
     "linkRules": [
       {
@@ -58864,7 +58918,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "maam-envios"
     },
     "linkRules": [
       {
@@ -58917,7 +58971,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "mundi-express"
     },
     "linkRules": [
       {
@@ -58947,7 +59001,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "paqline"
     },
     "linkRules": [
       {
@@ -58998,7 +59052,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "rojas-express"
     },
     "linkRules": [
       {
@@ -59051,7 +59105,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sitra-es"
     },
     "linkRules": [
       {
@@ -59083,7 +59137,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "trablisa-expres"
     },
     "linkRules": [
       {
@@ -63840,7 +63894,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Port_of_Spain",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cristao-shipping"
     },
     "trackingUrlTemplate": "https://tracking.frontierforce.com/go/plm-tracking?cn={trackingNumber}&stid=cristao",
     "linkRules": [
@@ -63848,7 +63902,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "tracking.frontierforce.com"
         ],
-        "pathPattern": "^/go/plm-tracking/?$",
+        "pathPattern": "^/(?:tracking(?:_search)?\\.aspx|go/plm-tracking(?:_search)?)/?$",
         "query": "^(?=(?:[^&]*&)*stid=cristao(?:&|$))(?:[^&]*&)*?cn=([^&]+)"
       }
     ],
@@ -65915,7 +65969,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "hgd"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [
+      {
+        "pattern": "^HGD[A-Z]{2}\\d{10}YQ$",
+        "confidence": "low"
+      }
+    ]
   },
   "hoegh-autoliners": {
     "displayName": "Höegh Autoliners",
@@ -72638,7 +72697,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Lisbon",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "class-package"
     },
     "trackingUrlTemplate": "https://classpackage.pt/pt/tracking?tracking={trackingNumber}",
     "linkRules": [
@@ -72670,7 +72729,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Lisbon",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "exigent-express"
     },
     "trackingUrlTemplate": "https://exigentexpress.pt/pt/tracking?tracking={trackingNumber}",
     "linkRules": [
@@ -72734,7 +72793,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Lisbon",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ran-express"
     },
     "trackingUrlTemplate": "https://ranexpress.pt/pt/tracking?tracking={trackingNumber}",
     "linkRules": [
@@ -73463,7 +73522,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Manila",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "raf-ph"
     },
     "trackingUrlTemplate": "https://tracking.frontierforce.com/go/plm-tracking?cn={trackingNumber}&stid=raf",
     "linkRules": [
@@ -73471,7 +73530,7 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "tracking.frontierforce.com"
         ],
-        "pathPattern": "^/go/plm-tracking/?$",
+        "pathPattern": "^/(?:tracking(?:_search)?\\.aspx|go/plm-tracking(?:_search)?)/?$",
         "query": "^(?=(?:[^&]*&)*stid=raf(?:&|$))(?:[^&]*&)*?cn=([^&]+)"
       }
     ],
@@ -78068,7 +78127,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "changjun"
     },
     "trackingUrlTemplate": "https://ywcj.rtb56.com/track_query.aspx?track_number={trackingNumber}",
     "linkRules": [
@@ -79243,7 +79302,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hualihang"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -79440,7 +79499,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xiangcheng"
     },
     "trackingUrlTemplate": "https://www.xcexp.cn/search_order.aspx?trackNumber={trackingNumber}",
     "linkRules": [
@@ -80675,6 +80734,122 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "http://www.gdasgyl.com:8082/trackIndex.htm"
+  },
+  "lion-queen": {
+    "displayName": "Lion Queen",
+    "aliases": [
+      "LIONQUEEN",
+      "威狮国际",
+      "威狮国际供应链",
+      "威狮国际跨境物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#8143be",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "lion-queen"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "rongding": {
+    "displayName": "Rongding Supply Chain",
+    "aliases": [
+      "Rongding",
+      "容鼎供应链",
+      "容鼎",
+      "杭州容鼎供应链管理有限公司",
+      "Hangzhou Rongding Supply Chain"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#0f6e8c",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "rongding"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^RD\\d{10}HM$",
+        "confidence": "low"
+      }
+    ]
+  },
+  "tengyun": {
+    "displayName": "Tengyun International",
+    "aliases": [
+      "Tengyun",
+      "Xuchang Tengyun",
+      "XCTY",
+      "许昌腾云",
+      "许昌腾云供应链",
+      "腾云供应链",
+      "许昌腾云供应链服务有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1f5fa6",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "tengyun"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^XCTY\\d{10}$",
+        "confidence": "low"
+      }
+    ]
+  },
+  "tianzheng": {
+    "displayName": "Tianzheng International Freight",
+    "aliases": [
+      "Tianzheng",
+      "TZT",
+      "天正国际物流",
+      "深圳市天正国际物流有限公司",
+      "Shenzhen Tianzheng International Logistics"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#5f99d7",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "tianzheng"
+    },
+    "trackingUrlTemplate": "https://zstz.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "zstz.kingtrans.cn"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^TZTEU\\d{10}YQ$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "https://zstz.kingtrans.cn/WebTrack"
   }
 } as const;
 
@@ -83183,7 +83358,11 @@ export const CARRIER_IDS = [
   "yifei",
   "yw-supply-chain",
   "zd-express",
-  "zhongyun-tongda"
+  "zhongyun-tongda",
+  "lion-queen",
+  "rongding",
+  "tengyun",
+  "tianzheng"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

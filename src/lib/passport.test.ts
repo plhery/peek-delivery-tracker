@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { firstScanCountry, formatJourneyDuration, passportStatistics } from './passport';
 import type { ParcelWithEvents, Stage } from '../types';
@@ -90,6 +92,15 @@ describe('explicit origin countries', () => {
   it('formats compact elapsed time in the chosen locale', () => {
     expect(formatJourneyDuration(34 * 3600_000, 'en-CH')).toBe('1d 10h');
     expect(formatJourneyDuration(90 * 60_000, 'fr-CH')).toBe('1h 30min');
+    expect(formatJourneyDuration(26 * 3600_000, 'de-CH')).toBe('1d 2h');
+  });
+  it('writes every time as the iPhone does, in every language', () => {
+    // What Foundation writes on the iPhone, abbreviated, which Android's FoundationDurations matches too.
+    const rows = readFileSync(path.join(__dirname, '../../android/core/src/test/resources/ios-durations.tsv'), 'utf8').trim().split('\n').slice(1);
+    expect(rows).toHaveLength(160);
+    for (const [language, seconds, abbreviated] of rows.map((row) => row.split('\t'))) {
+      expect(`${language} ${seconds} ${formatJourneyDuration(Number(seconds) * 1000, language)}`).toBe(`${language} ${seconds} ${abbreviated}`);
+    }
   });
 });
 

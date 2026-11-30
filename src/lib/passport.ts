@@ -332,13 +332,31 @@ export function sharedPassport(parcels: readonly ParcelWithEvents[], { countries
   };
 }
 
+/**
+ * The apps' abbreviated units, as Foundation writes them on the iPhone and Android copies them, so a journey's time reads
+ * alike on the three: a day for one and for more, an hour, a minute, each written after the number, and the join between
+ * two.
+ */
+const SHORT_UNITS: Record<string, readonly [dayOne: string, day: string, hour: string, minute: string, join?: string]> = {
+  en: ['d', 'd', 'h', 'm'],
+  de: ['d', 'd', 'h', 'min'],
+  fr: ['j', 'j', 'h', 'min'],
+  it: [' g', ' g', ' h', ' min'],
+  es: [' d', ' d', ' h', ' min'],
+  pt: [' dia', ' dias', 'h', 'min'],
+  pl: [' d.', ' dn.', 'h', 'min'],
+  ru: [' д.', ' д.', ' ч', ' мин'],
+  zh: ['天', '天', '小时', '分钟', ''],
+};
+
 export function formatJourneyDuration(duration: number, languageTag: string) {
   const totalMinutes = Math.max(1, Math.floor(duration / 60_000));
   const days = Math.floor(totalMinutes / 1440);
   const hours = Math.floor((totalMinutes % 1440) / 60);
   const minutes = totalMinutes % 60;
-  const unit = (value: number, name: 'day' | 'hour' | 'minute') => new Intl.NumberFormat(languageTag, { style: 'unit', unit: name, unitDisplay: 'narrow' }).format(value);
-  return days ? [unit(days, 'day'), hours ? unit(hours, 'hour') : ''].filter(Boolean).join(' ')
-    : hours ? [unit(hours, 'hour'), minutes ? unit(minutes, 'minute') : ''].filter(Boolean).join(' ')
-      : unit(totalMinutes, 'minute');
+  const [dayOne, day, hour, minute, join = ' '] = SHORT_UNITS[languageTag.split('-')[0].toLowerCase()] ?? SHORT_UNITS.en;
+  const one = new Intl.PluralRules(languageTag);
+  const parts = days ? [[days, one.select(days) === 'one' ? dayOne : day], [hours, hour]] as const
+    : hours ? [[hours, hour], [minutes, minute]] as const : [[totalMinutes, minute]] as const;
+  return parts.filter(([count]) => count > 0).map(([count, unit]) => `${count}${unit}`).join(join);
 }

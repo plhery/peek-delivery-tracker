@@ -19,17 +19,17 @@ Přepravní listy WanbExpress tvoří WNB, dvě písmena, deset číslic a YQ, c
 | `JSEKG4829105736YQ` | Také končí na YQ, ale začíná na JSE: číslo [JS Express](carrier:js-express). |
 | `JXCKG4829105736YQ` | JXC na začátku: číslo [Juxi Express](carrier:juxi-express). |
 
-Několik čínských speditérů končí své přepravní listy na YQ, každý s vlastními písmeny na začátku: právě WNB označuje WanbExpress. Na mezerách, pomlčkách a malých písmenech při vkládání čísla do Peeka nezáleží.
+Několik čínských speditérů končí své přepravní listy na YQ, každý s vlastními písmeny na začátku: právě WNB označuje WanbExpress. Na mezerách, pomlčkách a malých písmenech při vkládání čísla do Peeku nezáleží.
 
 **Kde ho najít.** Obchod uvede číslo v e-mailu o odeslání nebo na stránce vaší objednávky. Pokud ho nemůžete najít, podívejte se, [jak najít sledovací číslo](guide:find-tracking-number).
 
-**Sledovací odkaz.** Odkaz na sledování WanbExpress, který končí na `?trackingNumbers=` a číslem, otevře právě ten jeden balík. Číslo WNB je část za rovnítkem: zkopírujte ji odtud do Peeka.
+**Sledovací odkaz.** Odkaz na sledování WanbExpress, který končí na `?trackingNumbers=` a číslem, otevře právě ten jeden balík. Číslo WNB je část za rovnítkem: zkopírujte ji odtud do Peeku.
 
-**Druhé číslo.** Sledování WanbExpress může také zobrazit číslo, které pro balík používá doručující dopravce. Toto číslo patří jinému dopravci: vyhledejte ho v jeho sledování nebo ho vložte do Peeka jako samostatný balík.
+**Druhé číslo.** Sledování WanbExpress může také zobrazit číslo, které pro balík používá doručující dopravce. Toto číslo patří jinému dopravci: vyhledejte ho v jeho sledování nebo ho vložte do Peeku jako samostatný balík.
 
 ## Vysvětlení stavů sledování WanbExpress
 
-Skeny WanbExpress jsou v angličtině, každý s časem a někdy i místem. Zde jsou v pořadí, v jakém je uvádí kód Peeka:
+Skeny WanbExpress jsou v angličtině, každý s časem a někdy i místem. Zde jsou v pořadí, v jakém je uvádí kód Peeku:
 
 | WanbExpress uvádí | Co to znamená pro vás | Peek zobrazuje |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Pohyby dalších partnerů procházejí stejným způsobem. U balíků do Spojen
 
 Skeny WanbExpress sledují balík z Číny, přes celnici a k místnímu dopravci, který ho doručí. Sledování WanbExpress může tohoto dopravce pojmenovat, uvést jeho číslo pro balík a ukázat fotografii doručení. Peek fotografii doručení vynechává. Když dokáže rozpoznat, čí je číslo doručujícího dopravce, zobrazí „Delivery with …“ a sleduje tohoto dopravce; jinak se podívejte na sledování WanbExpress nebo se zeptejte prodejce.
 
-**Co ukazuje kód Peeka.** U balíku do Německa historie WanbExpress ukazuje doručování přes iMile a jeden sken WanbExpress zmiňuje síť Poste Italiane. U balíku do Spojeného království procházejí řádky InPostu.
+**Co ukazuje kód Peeku.** U balíku do Německa historie WanbExpress ukazuje doručování přes iMile a jeden sken WanbExpress zmiňuje síť Poste Italiane. U balíku do Spojeného království procházejí řádky InPostu.
 
 **Pokusy o doručení a vyzvednutí.** Ať doručuje kdokoli, platí jeho vlastní pravidla: kolik pokusů provede, zda zanechává oznámení, kde nedoručený balík čeká a jak dlouho. Peek nenašel žádná pravidla WanbExpress pro nic z toho. Jakmile znáte dopravce a jeho číslo, zkontrolujte jeho vlastní sledování a zeptejte se ho, jak domluvit nové doručení. Viz [zmeškané doručení](guide:missed-delivery).
 
@@ -92,7 +92,7 @@ Skeny WanbExpress sledují balík z Číny, přes celnici a k místnímu dopravc
 
 Peek nemohl zkontrolovat web WanbExpress, takže tato stránka neuvádí žádné kontaktní údaje WanbExpress. Balík u WanbExpress objednal prodejce, proto se ohledně objednávky obraťte na něj, a pokud neodpovídá, na tržiště. Ohledně samotného doručení kontaktujte doručujícího dopravce.
 
-## Sledování balíku WanbExpress pomocí Peeka
+## Sledování balíku WanbExpress pomocí Peeku
 
 [Peek](/) rozpozná číslo WanbExpress podle jeho tvaru: WNB, dvě písmena, deset číslic a YQ, který žádný jiný dopravce v jeho katalogu nepoužívá, a dotazuje se sledování WanbExpress pouze tímto číslem. Není potřeba žádný účet, PSČ ani telefonní číslo.
 
@@ -100,7 +100,7 @@ Sledování WanbExpress neodpoví, dokud Google reCAPTCHA neověří, že se pt�
 
 Ze sledování WanbExpress Peek zobrazuje stav, každý sken s jeho místem a zemi původu i cíle ze záznamu WanbExpress. Když tento záznam označí balík jako na cestě, v doručování nebo doručený, řídí se Peek podle něj, i když slova posledního skenu říkají méně. Očekávané datum doručení Peek nezobrazuje.
 
-Peek vynechává fotografie doručení a adresu příjemce, které může sledování WanbExpress ukazovat. Když sledování WanbExpress uvede číslo doručujícího dopravce a Peek rozpozná, čí je, může zobrazit „Delivery with …“ a sledovat balík v jeho sledování; jinak přidejte do Peeka také jeho číslo pro jeho vlastní skeny. Peek sleduje více než 4 500 dopravců.
+Peek vynechává fotografie doručení a adresu příjemce, které může sledování WanbExpress ukazovat. Když sledování WanbExpress uvede číslo doručujícího dopravce a Peek rozpozná, čí je, může zobrazit „Delivery with …“ a sledovat balík v jeho sledování; jinak přidejte do Peeku také jeho číslo pro jeho vlastní skeny. Peek sleduje více než 4 500 dopravců.
 
 Zatímco máte balík otevřený, nebo v den jeho doručení se zapnutými upozorněními a sledování WanbExpress odpovídá, kontroluje Peek až každých 10 minut a až každé 2 minuty od 6:00 podle času WanbExpress v den, kdy balík vyrazí na doručení (každých 5 minut, když kontrola otevře prohlížeč); jinak každou hodinu. Když místo toho odpovídají sledovací služby, kontroluje každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v ten den, dokud máte balík otevřený nebo zapnutá upozornění. Po dvou dnech bez zpráv (12 hodinách, dokud balík stále ukazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu. Může vás upozorňovat na každý sken, jen na důležité kroky nebo volbou „Delivery only“. „Important steps“ (doručení, vyzvednutí, celnice, zmeškané pokusy a vratky) pokrývá rozvozovou trasu, zmeškaný pokus a doručení, ale ne celní řádky WanbExpress, které Peek počítá jako „In transit“. Peek nemůže za vás kontaktovat WanbExpress ani prodejce.
 
@@ -108,7 +108,7 @@ Zatímco máte balík otevřený, nebo v den jeho doručení se zapnutými upozo
 
 ### Co je WanbExpress (Wanb Express / WANB)?
 
-Čínský přeshraniční dopravce, označovaný také jako Wanb Express, WanBang Express nebo WANB. V kódu Peeka začínají jeho skeny v třídicím centru v Šen-čenu, pokrývají let i celnici a pokračují skeny místního dopravce ve vaší zemi.
+Čínský přeshraniční dopravce, označovaný také jako Wanb Express, WanBang Express nebo WANB. V kódu Peeku začínají jeho skeny v třídicím centru v Šen-čenu, pokrývají let i celnici a pokračují skeny místního dopravce ve vaší zemi.
 
 ### Kde mohu sledovat balík WanbExpress WNB…YQ?
 
@@ -120,7 +120,7 @@ Vložte celé 17znakové číslo `WNB…YQ` (`WNB`, dvě písmena, deset čísli
 
 ### Kdo doručuje balíky WanbExpress v Německu, Spojeném království, Itálii nebo USA?
 
-Místní dopravce, kterého může sledování WanbExpress jmenovat spolu s druhým sledovacím číslem. Kód Peeka ukazuje iMile v Německu, řádky InPost ve Spojeném království, síť Poste Italiane v Itálii a místní tranzitní/doručovací střediska v USA; zkontrolujte sledování WanbExpress nebo se zeptejte prodejce.
+Místní dopravce, kterého může sledování WanbExpress jmenovat spolu s druhým sledovacím číslem. Kód Peeku ukazuje iMile v Německu, řádky InPost ve Spojeném království, síť Poste Italiane v Itálii a místní tranzitní/doručovací střediska v USA; zkontrolujte sledování WanbExpress nebo se zeptejte prodejce.
 
 ### Koho kontaktovat kvůli zaseknutému nebo ztracenému balíku WanbExpress?
 

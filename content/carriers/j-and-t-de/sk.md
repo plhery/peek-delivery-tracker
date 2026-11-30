@@ -42,7 +42,7 @@ Sledovanie J&T zobrazuje každý sken ako čas a jednu vetu bez miesta. Otvára 
 | `Returns have begun` | Po neúspešnom doručení je balík na ceste späť k odosielateľovi. | „Returned to sender“ |
 | `The shipment has been returned` | Vrátenie je dokončené. | „Returned to sender“ |
 
-Veta, ktorá v tejto tabuľke nie je, sa riadi pravidlami, ktoré Peek používa pre každého dopravcu; veta, ktorú Peek nerozpozná, sa zobrazí tak, ako ju zapísalo J&T, a počíta sa ako „In transit“, ak už balík nie je na rozvoze alebo za týmto bodom — vtedy stav zostáva nezmenený.
+Veta, ktorá v tejto tabuľke nie je, sa riadi pravidlami, ktoré Peek používa pre každého dopravcu; veta, ktorú Peek nerozpozná, sa zobrazí tak, ako ju zapísalo J&T, a počíta sa ako „In transit“, okrem prípadu, keď už je balík na rozvoze alebo za týmto bodom — vtedy stav zostáva nezmenený.
 
 Riadok o naložení sa môže objaviť viackrát: J&T ho zapisuje raz pre každý rozvoz. Riadok o doručení pokračuje spôsobom doručenia v zátvorkách 【】 a končí riadkom zákazníckeho servisu. Peek ten posledný riadok vynechá a spôsob doručenia ponechá bez zátvoriek iba vtedy, keď ide o jeden z týchto šiestich:
 
@@ -73,7 +73,7 @@ V históriách, ktoré uchováva kód Peeku, kuriér J&T naloží balík na rozv
 
 ## Balík J&T Express mešká, chýba alebo sa vracia
 
-Obchod si vybral J&T, takže pri online objednávke je obchod váš prvý kontakt. Podľa nemeckého práva, keď nakupujete od podnikateľa ako spotrebiteľ, riziko straty alebo poškodenia pri preprave nesie predávajúci, ak ste si dopravcu nenajali sami a predávajúci vám ho vopred nemenoval.
+Obchod si vybral J&T, takže pri online objednávke je obchod váš prvý kontakt. Podľa nemeckého práva, keď nakupujete od podnikateľa ako spotrebiteľ, riziko straty alebo poškodenia pri preprave nesie predávajúci, okrem prípadu, keď ste si dopravcu najali sami a predávajúci vám ho vopred nemenoval.
 
 **Sledovanie sa nehýbe.** J&T nezverejňuje dodacie lehoty pre príjemcov. Balík so stavom „Received by carrier“ alebo „In transit“ bez nového riadku štyri dni dostane v Peeku upozornenie s dátumom posledného riadku („No tracking update since Mon 12 Oct“) a odkaz „Get help from J&T Express Germany“. Ak sa ani potom nič nepohne, spýtajte sa obchodu alebo zavolajte so svojím číslom na infolinku J&T. Viac v sprievodcovi [keď sa sledovanie neaktualizuje](guide:tracking-not-updating).
 
@@ -103,7 +103,7 @@ Peek zobrazuje stav, každý sken s jeho presným časom a čas doručenia. J&T 
 
 Kým J&T balík nenaskenuje, Peek sa pýta ďalej a ukazuje „Waiting for J&T Express Germany“ (alebo ak J&T číslo nepozná ani po dvoch dňoch, žiadosť o jeho kontrolu). Keď je sledovanie J&T nedostupné alebo číslo nepozná, Peek sa pýta sledovacích služieb a zobrazí ich históriu ich vlastnými slovami. Ak sledovanie J&T aj sledovacie služby neskôr odpovedia bez skenu pri balíku, ktorý už nejaké má, Peek ponechá už nájdené skeny a ak to trvá, napíše „The carrier has no new scans for now. The ones already found are kept, and Peek keeps checking.“
 
-Peek kontroluje každých 10 minút a až každé 2 minúty od 6:00 miestneho času v deň, keď J&T naskenuje balík na rozvoz, pokiaľ odpovedá vlastné sledovanie J&T (cez sledovacie služby každých 15 minút). Po dvoch dňoch bez nového skenu (po 12 hodinách, kým ukazuje „Received by carrier“) kontroluje každú hodinu. Môže vás upozorňovať na „Every scan“, „Important steps“ alebo „Delivery only“. Peek za vás nemôže kontaktovať J&T ani obchod, zmeniť adresu ani objednať nové doručenie.
+Peek kontroluje až každých 10 minút a až každé 2 minúty od 6:00 miestneho času v deň, keď J&T naskenuje balík na rozvoz, pokiaľ odpovedá vlastné sledovanie J&T (cez sledovacie služby každých 15 minút). Po dvoch dňoch bez nového skenu (po 12 hodinách, kým ukazuje „Received by carrier“) kontroluje každú hodinu. Môže vás upozorňovať na „Every scan“, „Important steps“ alebo „Delivery only“. Peek za vás nemôže kontaktovať J&T ani obchod, zmeniť adresu ani objednať nové doručenie.
 
 ## Otázky k sledovaniu J&T Express Germany
 

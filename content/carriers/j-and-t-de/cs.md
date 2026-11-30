@@ -42,7 +42,7 @@ Sledování J&T zobrazuje každý sken jako čas a jednu větu bez místa. Otev�
 | `Returns have begun` | Po neúspěšném doručení je balík na cestě zpět k odesílateli. | „Returned to sender“ |
 | `The shipment has been returned` | Vrácení je dokončeno. | „Returned to sender“ |
 
-Věta, která v této tabulce není, se řídí pravidly, jež Peek používá pro každého dopravce; věta, kterou Peek nerozpozná, se zobrazí tak, jak ji napsalo J&T, a počítá se jako „In transit“, pokud už balík není na rozvozu nebo za touto fází — tehdy stav zůstává beze změny.
+Věta, která v této tabulce není, se řídí pravidly, jež Peek používá pro každého dopravce; věta, kterou Peek nerozpozná, se zobrazí tak, jak ji napsalo J&T, a počítá se jako „In transit“, ledaže už je balík na rozvozu nebo za touto fází — tehdy stav zůstává beze změny.
 
 Řádek o naložení se může objevit několikrát: J&T ho zapisuje jednou pro každý rozvoz. Řádek o doručení pokračuje způsobem doručení v závorkách 【】 a končí řádkem zákaznické podpory. Peek tento poslední řádek vynechá a způsob doručení ponechá bez závorek jen tehdy, když jde o jeden z těchto šesti:
 
@@ -73,7 +73,7 @@ V historiích, které zná kód Peeku, kurýr J&T balík naloží na rozvoz a pa
 
 ## Balík J&T Express má zpoždění, ztratil se nebo se vrací
 
-Obchod si vybral J&T, takže u internetové objednávky je prvním kontaktem obchod. Podle německého práva, když nakupujete od podnikatele jako spotřebitel, nese riziko ztráty nebo poškození při přepravě prodávající, pokud jste si dopravce neobjednali sami a prodávající vám ho předem nejmenoval.
+Obchod si vybral J&T, takže u internetové objednávky je prvním kontaktem obchod. Podle německého práva, když nakupujete od podnikatele jako spotřebitel, nese riziko ztráty nebo poškození při přepravě prodávající, ledaže jste si dopravce objednali sami a prodávající vám ho předem nejmenoval.
 
 **Sledování se nehýbe.** J&T nezveřejňuje dodací lhůty pro příjemce. Balík ve stavu „Received by carrier“ nebo „In transit“ bez nového řádku po dobu čtyř dnů dostane v Peeku upozornění s datem posledního řádku („No tracking update since Mon 12 Oct“) a odkazem „Get help from J&T Express Germany“. Pokud se ani potom nic neděje, zeptejte se obchodu nebo zavolejte se svým číslem na infolinku J&T. Více v průvodci [když se sledování neaktualizuje](guide:tracking-not-updating).
 

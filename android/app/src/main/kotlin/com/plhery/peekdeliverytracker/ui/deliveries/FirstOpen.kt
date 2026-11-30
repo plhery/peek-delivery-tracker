@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
@@ -86,6 +87,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -95,6 +97,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
@@ -636,7 +639,8 @@ private val MASTHEAD_INSET = 24.dp
 /**
  * The picture's button: it opens the sample parcel's page out of itself (`matchedTransitionSource`), its corners
  * [corners]'s (`.clipShape(corners)`), square where none are given, giving a little under the finger, read as [label]
- * alone.
+ * alone. TalkBack reads it after the question and its buttons and before the carriers ([PICTURE_READ_AT]), though it
+ * starts at the window's top: the masthead over it comes first, then the question.
  */
 private fun Modifier.samplePicture(
     scene: FirstOpenScene,
@@ -646,7 +650,14 @@ private fun Modifier.samplePicture(
     .zoomSource(FirstOpenJourney.parcelId, scene.firstOpen.zoom, corners)
     .testTag(FIRST_OPEN_PICTURE)
     .button(interactionSource = null, indication = PressStyle.FirstOpenHero, role = Role.Button, onClick = scene.state::openFirstSample)
-    .semantics { contentDescription = label }
+    .semantics {
+        contentDescription = label
+        traversalIndex = PICTURE_READ_AT
+    }
+
+/** Where TalkBack reads the picture and the carriers among the first open's words, which stay at 0, in the order they stand. */
+private const val PICTURE_READ_AT = 1f
+private const val CARRIERS_READ_AT = 2f
 
 /**
  * `RouteEngraving` of the sample parcel at its step, once the atlas is read; no zoom under two fingers. Its halo pulses
@@ -1140,7 +1151,7 @@ private fun PosterCaption(scene: FirstOpenScene, modifier: Modifier) {
  * `CarrierFleet(rolling:)`: the carriers in their own liveries, rolling by at 16 points a second while [rolling], slow
  * enough to read a name as it passes, the line twice in its lane, the second taking over where the first leaves, the
  * lane's ends fading; standing at the start otherwise. Over it, in caption, the carriers from the first to the last.
- * TalkBack reads it as the first five carriers.
+ * TalkBack reads it as the first five carriers, last of all ([CARRIERS_READ_AT]).
  */
 @Composable
 private fun CarrierFleet(rolling: Boolean, modifier: Modifier = Modifier) {
@@ -1170,7 +1181,10 @@ private fun CarrierFleet(rolling: Boolean, modifier: Modifier = Modifier) {
         }
     }
     Column(
-        modifier.fillMaxWidth().testTag(FIRST_OPEN_RIBBON).clearAndSetSemantics { contentDescription = label },
+        modifier.fillMaxWidth().testTag(FIRST_OPEN_RIBBON).clearAndSetSemantics {
+            contentDescription = label
+            traversalIndex = CARRIERS_READ_AT
+        },
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -1182,7 +1196,9 @@ private fun CarrierFleet(rolling: Boolean, modifier: Modifier = Modifier) {
 /**
  * The fleet's lane, as tall as the names and 20 at least: the line twice, 26 apart, from a lap and 42 before the lane's
  * start and [travelled] points to the right, the way the trucks face, a lap at a time; clipped to the lane, whose
- * tenth at each end fades out. The line is wider than the screen and doesn't widen it.
+ * tenth at each end fades out. The line is wider than the screen and doesn't widen it. The lines stand still in the
+ * layout and move only where they are drawn: lines placed anew at each frame would tell TalkBack ten times a second
+ * that names it can't reach have changed, as the ribbon is read whole.
  */
 @Composable
 internal fun FleetLane(fleet: List<CarrierVisualIdentity>, travelled: FloatState) {
@@ -1191,6 +1207,8 @@ internal fun FleetLane(fleet: List<CarrierVisualIdentity>, travelled: FloatState
             fleet.forEach { CarrierFleetMark(it) }
         }
     }
+    // A lap in pixels, the line and the gap after it, as last measured.
+    val lap = remember { intArrayOf(1) }
     Layout(
         content = {
             line()
@@ -1201,19 +1219,21 @@ internal fun FleetLane(fleet: List<CarrierVisualIdentity>, travelled: FloatState
             .clipToBounds()
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithContent {
-                drawContent()
+                // Read as it is drawn: the lane moves on without being composed or placed again. The trucks face
+                // right, so they roll right, mirrored right to left as the lines are.
+                val travel = (travelled.floatValue.dp.toPx() % lap[0]).roundToInt().toFloat()
+                translate(left = if (layoutDirection == LayoutDirection.Rtl) -travel else travel) { this@drawWithContent.drawContent() }
                 drawRect(FLEET_FADE, blendMode = BlendMode.DstIn)
             },
     ) { measurables, constraints ->
         val lines = measurables.map { it.measure(Constraints()) }
-        val lap = (lines.firstOrNull()?.width ?: 0) + FLEET_GAP.roundToPx()
+        lap[0] = ((lines.firstOrNull()?.width ?: 0) + FLEET_GAP.roundToPx()).coerceAtLeast(1)
         // The names grow with the text size.
         val height = constraints.constrainHeight(maxOf(FLEET_HEIGHT.roundToPx(), lines.maxOfOrNull { it.height } ?: 0))
         layout(constraints.maxWidth, height) {
-            // Read as it is placed: the lane moves on without being composed again.
-            // The trucks face right, so they roll right: from a lap back, where the second line stands as the first did.
-            val x = (-FLEET_LEAD.toPx() - lap + travelled.floatValue.dp.toPx() % lap.coerceAtLeast(1)).roundToInt()
-            lines.forEachIndexed { index, placeable -> placeable.placeRelative(x + index * lap, (height - placeable.height) / 2) }
+            // From a lap back, where the second line stands as the first did.
+            val x = -FLEET_LEAD.roundToPx() - lap[0]
+            lines.forEachIndexed { index, placeable -> placeable.placeRelative(x + index * lap[0], (height - placeable.height) / 2) }
         }
     }
 }

@@ -117,20 +117,23 @@ class TalkBackScreensTest {
         )
     }
 
-    /** The picture first, as VoiceOver reaches the iPhone's: its button starts at the window's top, under the masthead. */
+    /**
+     * The masthead, then the question and its buttons, then the picture, though its button starts at the window's top,
+     * under the masthead; the carriers last.
+     */
     @Test
     fun theFirstOpen() {
         show(AuthenticationState.Welcome, emptyList())
         assertSpoken(
             "the first open",
             listOf(
-                "Open a sample parcel [button]",
                 "Peek, Parcel Tracker",
                 "Sign in [button]",
                 "Where’s my parcel? [heading]",
                 "Paste a number, a link or a whole email.",
                 "Paste a number, link or message, Tracking number or link [button]",
                 "Paste and track [button]",
+                "Open a sample parcel [button]",
                 "Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS and thousands more carriers",
             ),
         )

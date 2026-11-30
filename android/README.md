@@ -36,7 +36,9 @@ Compose's accessibility checks: an error fails it, and the text contrast it warn
 skips these checks. On the same screens `TalkBackScreensTest` holds what TalkBack reads, in order and as it says it,
 so a pass with TalkBack on a phone only has to confirm it. A layer left unplaced under a page pushed over it (Settings
 under its pages, Change carrier's form under the picker) still reaches TalkBack on a device, though not that test, so
-its semantics are cleared while it is covered.
+its semantics are cleared while it is covered. Anything that moves at every frame moves where it is drawn, not where
+it is placed: a node placed anew at each frame tells TalkBack ten times a second that the screen has changed, even
+under cleared semantics, and keeps it busy.
 
 ## CI
 

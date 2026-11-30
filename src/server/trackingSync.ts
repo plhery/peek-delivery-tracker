@@ -504,7 +504,7 @@ function pacedBy(parcel: JsonObject): string | undefined {
  * The carrier now tracking the parcel: the one a handoff moved it to, else the one it is filed under,
  * not an earlier leg that gave the last direct answer (`active_tracking_carrier` names that one too).
  */
-function deliveringCarrier(parcel: JsonObject): string {
+export function deliveringCarrier(parcel: JsonObject): string {
   return handedTo(parcel) ?? String(parcel.carrier);
 }
 

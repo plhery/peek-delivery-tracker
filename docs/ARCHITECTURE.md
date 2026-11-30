@@ -204,7 +204,8 @@ Key server modules:
     catalog's `trackingSearchUrl`), or is left out when the carrier has none.
   - A parcel registered, accepted or in transit with no new scan for four days, or out for delivery
     on a day that has ended where its scan was (for a scan placed only by its country, where the parcel last showed in
-    a town there), else on the clock of the carrier delivering it (the server serves that
+    a town there; for one with no place, the destination's clock when the carrier delivering it doesn't serve that
+    country), else on the clock of the carrier delivering it (the server serves that
     day's end as `delivery_round_ends_at`, `src/server/deliveryRound.ts`; three days later for a China Post round,
     whose relay leaves out the destination post's attempts, while the apps' widgets and Live Activities stop treating
     it as out for delivery at the day's own end, `delivery_round_over_at`), is flagged with the day of its latest scan, links

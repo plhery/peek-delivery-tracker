@@ -70,6 +70,12 @@ describe('delivery_round_ends_at', () => {
     expect(reunion('2026-11-25T23:16:04+04:00')).toBe('2026-11-26T00:00:00+04:00');
     // A UTC instant states no clock: the carrier's stays.
     expect(reunion('2026-11-25T19:16:04Z')).toBe('2026-11-26T00:00:00+01:00');
+    // Kun Express, a forwarder that doesn't serve Czechia, states its China time for a round there that names no place:
+    // 12:35 in Prague ends at Prague's midnight, not at 17:00 there.
+    expect(withEventPlaces(row({ carrier: 'kun-express', carrier_data: { destination_country: 'CZ' }, tracking_events: [
+      { ...scan('in_transit', '2026-11-26T18:09:00Z'), provider_event_id: 'kun-express:hub' },
+      { ...scan('out_for_delivery', '2026-11-27T11:35:12Z'), provider_event_id: 'kun-express:ofd', time: '2026-11-27T19:35:12+08:00' },
+    ] })).delivery_round_ends_at).toBe('2026-11-28T00:00:00+01:00');
   });
 
   it('is left out for a parcel whose newest scan is not out for delivery, or that is archived', () => {

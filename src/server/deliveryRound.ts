@@ -6,7 +6,7 @@ import { placeTimeZone, type EventPlace } from 'universal-parcel-scraper/places'
 import type { ApiTrackingEventRow } from '../generated/apiContract';
 import { currentEvent } from '../lib/stages';
 import { toEvent } from '../store/apiRepo';
-import { deliveryDayEnd } from './trackingSync';
+import { deliveringCarrier, deliveryDayEnd } from './trackingSync';
 import { isRecord, type JsonObject } from './types';
 
 /**
@@ -56,8 +56,10 @@ const STATED_OFFSET = /T[\d:.]+(?:\+\d{2}:?\d{2}|-(?!00:?00$)\d{2}:?\d{2})$/;
  * - Otherwise, the clock of the newest scan up to it placed in a town or a region of that country, or of the
  *   destination when the scan has no place. A country with several clocks then keeps the right one: Los Angeles's,
  *   not New York's.
- * - Otherwise, the country's main clock: when the scan names that country, or when it names no place and `stated`, the
- *   time it was given, has the offset that clock keeps then (Speedaf's +04:00 in Réunion).
+ * - Otherwise, the country's main clock: when the scan names that country; when it names no place and the carrier
+ *   delivering the parcel doesn't serve that country, so that its clock is another country's (Kun Express's China time
+ *   for a round in Czechia); or when `stated`, the time it was given, has the offset that clock keeps then (Speedaf's
+ *   +04:00 in Réunion, a country Speedaf serves).
  * Null when none of these applies.
  */
 function roundZone(row: JsonObject, scan: JsonObject | undefined, served: readonly JsonObject[], stated: unknown): string | null {
@@ -77,6 +79,8 @@ function roundZone(row: JsonObject, scan: JsonObject | undefined, served: readon
   if (before) return placeTimeZone(placeOf(before)!);
   const main = placeTimeZone({ country, precision: 'country', latitude: 0, longitude: 0, name: country });
   if (own || !main) return main;
+  const homes = CARRIER_DEFINITIONS[deliveringCarrier(row) as CarrierId]?.countries ?? [];
+  if (!homes.some((home) => home.toUpperCase() === country)) return main;
   const offset = typeof stated === 'string' && STATED_OFFSET.test(stated) ? DateTime.fromISO(stated, { setZone: true }) : null;
   return offset?.isValid && offset.offset === DateTime.fromMillis(at, { zone: main }).offset ? main : null;
 }

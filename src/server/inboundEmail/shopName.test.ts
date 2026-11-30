@@ -55,6 +55,16 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'Rufen Sie 0848123456 von Montag bis Freitag an.')).toBe('');
   });
 
+  it('reads the shipper a post\'s notice labels, in bold too, and no place a sentence ships from', () => {
+    const notice = (line: string) => `Expected delivery\nTracking Number: 9400100000000000000000\n\n${line}\n\n*Expected Delivery On*`;
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: *EXAMPLE SHOP*'))).toBe('Example Shop');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Shop LLC'))).toBe('Example Shop');
+    expect(shopNamedIn('Expected delivery', notice('Package shipped from: _ABCD_'))).toBe('ABCD');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from:'))).toBe('');
+    expect(shopNamedIn('In transit', notice('Your package shipped from Exampleton, CA on Monday.'))).toBe('');
+    expect(shopNamedIn('Info', 'Absender: *Example Shop GmbH*')).toBe('Example Shop');
+  });
+
   it('reads the shop of a parcel the text calls yours', () => {
     expect(shopNamedIn('Ihre Sendung ist unterwegs zu Ihnen', 'Grüezi\nIhre Sendung von Example Shop ist unterwegs zu Ihnen.')).toBe('Example Shop');
     expect(shopNamedIn('Livraison', 'Bonjour,\nVotre colis de Example Shop SA sera livré demain.')).toBe('Example Shop');

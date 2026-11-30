@@ -30,6 +30,13 @@ const YOUR_PARCEL_FROM = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(
 const NUMBER_FROM = new RegExp(String.raw`\d{6,}\s+(?:${FROM_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** "Absender: X", "vom Auftraggeber X". */
 const SENDER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LABELS})\s*:?\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/**
+ * "Package Shipped from: X", as a post's notice labels the shipper its label names. Only with "package" and the colon:
+ * in a sentence, "shipped from" is followed by a place. The name stands on the label's line.
+ */
+const SHIPPED_FROM_LABEL = new RegExp(String.raw`(?<![\p{L}])package\s+shipped\s+from\s*:[^\S\n]*(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/** The marks a mail app's text writes around a word in bold or italics: "*Example Shop*", "_Example_". */
+const EMPHASIS = /(^|\s)[*_]+(?=\S)|(?<=\S)[*_]+(?=\s|$)/gu;
 const A_PARCEL_WORD = new RegExp(`^(?:${PARCEL_WORDS})$`, 'iu');
 /** How many places of a text are tried for one wording: the first that names somebody is taken. */
 const MOST_TRIES = 12;
@@ -117,7 +124,8 @@ function named(pattern: RegExp, text: string, whole = false): string {
   let tries = 0;
   for (const found of text.matchAll(pattern)) {
     if ((tries += 1) > MOST_TRIES) break;
-    const name = whole ? nameBetween(found[1]!) : nameAtStart(found[1]!);
+    const rest = found[1]!.replace(EMPHASIS, '$1');
+    const name = whole ? nameBetween(rest) : nameAtStart(rest);
     if (!name || !/\p{L}/u.test(name)) continue;
     return tidy(name);
   }
@@ -171,6 +179,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(YOUR_PARCEL_FROM, body),
     () => named(NUMBER_FROM, body),
     () => named(SENDER_LABEL, body),
+    () => named(SHIPPED_FROM_LABEL, body),
   ];
   for (const candidate of candidates) {
     const name = candidate();

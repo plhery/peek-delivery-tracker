@@ -80,7 +80,7 @@ WanbExpressi skaneeringud jälgivad pakki Hiinast välja, läbi tolli ja kohalik
 
 **Kinni pärast rida `Parcel arrives at Airport, Parcel Arrival`.** Pakk ootab kõige tõenäolisemalt imporditolli. EL-i (näiteks Saksamaale või Itaaliasse) saabuvatel veebist ostetud kaupadel on kuni 150 € väärtusega pakkidel 3 € tollimaks tooteliigi kohta ja alates 1. novembrist 2026 ka 2 € liidu käitlustasu tooteliigi kohta olenemata väärtusest. Kui sinult küsitakse imporditasusid, vaata [tollis kinni peetud pakid](guide:customs); kui see seisab seal kaua, anna müüjale teada. Rohkem juhendis [miks jälgimine enam ei uuene](guide:tracking-not-updating).
 
-**Midagi pärast rida `Custom clearance completed`.** Kohaletoimetaval vedajal on pakk juba käes või jõuab see kohe temani ning tema enda jälgimine võib olla WanbExpressist ees. Leia tema nimi ja number WanbExpressi jälgijast või küsi müüjalt, milline vedaja kohale toimetab ja millise numbriga.
+**Mitte midagi pärast rida `Custom clearance completed`.** Kohaletoimetaval vedajal on pakk juba käes või jõuab see kohe temani ning tema enda jälgimine võib olla WanbExpressist ees. Leia tema nimi ja number WanbExpressi jälgijast või küsi müüjalt, milline vedaja kohale toimetab ja millise numbriga.
 
 **Tarnekatse.** Pärast sellist rida nagu `<Route not completed>` otsustab kohaletoimetav vedaja, millal ta uuesti proovib ja kus pakk ootab. Küsi sellelt vedajalt, mitte WanbExpressilt.
 

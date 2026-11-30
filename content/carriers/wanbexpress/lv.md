@@ -25,7 +25,7 @@ Vairāki Ķīnas ekspeditori savas pavadzīmes beidz ar YQ, katrs ar saviem burt
 
 **Izsekošanas saite.** Saite uz WanbExpress izsekotāju, kas beidzas ar `?trackingNumbers=` un numuru, atver tieši to vienu paku. WNB numurs ir daļa aiz vienādības zīmes: nokopējiet to no turienes lietotnē Peek.
 
-**Otrs numurs.** WanbExpress izsekotājs var rādīt arī numuru, ko pakai izmanto piegādājošais pārvadātājs. Šis numurs pieder otram pārvadātājam: meklējiet to viņa izsekošanā vai ielīmējiet lietotnē Peek kā atsevišķu paku.
+**Otrs numurs.** WanbExpress izsekotājs var rādīt arī numuru, ko pakai izmanto piegādājošais pārvadātājs. Šis numurs pieder otram pārvadātājam: meklējiet to tā izsekošanā vai ielīmējiet lietotnē Peek kā atsevišķu paku.
 
 ## WanbExpress izsekošanas statusu skaidrojums
 
@@ -42,14 +42,14 @@ WanbExpress skenējumi ir angļu valodā, katrs ar laiku un reizēm arī vietu. 
 | `Parcel arrives at Airport, Parcel Arrival` | Nolaidusies jūsu valstī vai netālu no tās. Nākamā ir muita. | „In transit“ |
 | `Custom clearance completed` | Importa muita to ir laidusi cauri. | „In transit“ |
 | `Parcel received by in JFK01.` | WanbExpress to reģistrē kā pieņemšanu pēdējam posmam. Formulējumā izlaists, kas to pieņēma. | „In transit“ |
-| `Your package is being prepared by the sender and will be handed over to us soon`, `Your parcel will soon be handed over to us! It is being prepared by the sender.`, `Order information received. We're expecting your parcel to arrive with us.` | Partnera paziņojums viņa paša vārdiem, pārsūtīts bez WanbExpress koda: paka viņam vēl nav nodota. | „Label created“, vai vēlāks posms, ja kāds skenējums jau virzījis paku |
+| `Your package is being prepared by the sender and will be handed over to us soon`, `Your parcel will soon be handed over to us! It is being prepared by the sender.`, `Order information received. We're expecting your parcel to arrive with us.` | Partnera paziņojums tā paša vārdiem, pārsūtīts bez WanbExpress koda: paka tam vēl nav nodota. | „Label created“, vai vēlāks posms, ja kāds skenējums jau virzījis paku |
 | `In transit along Poste Italiane’s logistic network` | Ceļā pie jums pa piegādājošā pārvadātāja tīklu, šeit [Poste Italiane](carrier:poste-italiane). | „In transit“ |
 | `Parcel is out for delivery.` | Piegādes maršrutā. | „Out for delivery“ |
 | `Consignee absent, Consignee could not be found.` | Piegādes partnera braucienā nevienu nesastapa. | „Delivery attempted“ |
 | `Placed in Parcelshop/Parcel locker` | Pēc neveiksmīgā mēģinājuma partneris atstāja paku paku punktā vai pakomātā, lai to izņemtu. | „Ready for pickup“ |
 | `Parcel has been delivered.(Front door)` | Piegādāta. `(Front door)` pasaka, kur tā tika atstāta. | „Delivered“ |
 
-**Piegādājošā pārvadātāja skenējumi.** Pēc lidojuma WanbExpress izsekotājs pārsūta piegādājošā pārvadātāja pašus skenējumus viņa vārdiem, galvenokārt bez WanbExpress koda. Pakai uz Vāciju WanbExpress vēsture rāda [iMile](carrier:imile) piegādi, kur katra iMile rindiņa seko pēc tā centra vai stacijas nosaukuma 【iekavās】:
+**Piegādājošā pārvadātāja skenējumi.** Pēc lidojuma WanbExpress izsekotājs pārsūta piegādājošā pārvadātāja pašus skenējumus tā vārdiem, galvenokārt bez WanbExpress koda. Pakai uz Vāciju WanbExpress vēsture rāda [iMile](carrier:imile) piegādi, kur katra iMile rindiņa seko pēc tā centra vai stacijas nosaukuma 【iekavās】:
 
 | iMile raksta | Ko tas nozīmē jums | Peek rāda |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ WanbExpress skenējumi seko pakai ārā no Ķīnas, caur muitu un tālāk pie vi
 
 **Ko rāda Peek kods.** Pakai uz Vāciju WanbExpress vēsture rāda iMile piegādi, un viens WanbExpress skenējums nosauc Poste Italiane tīklu. Pakai uz Apvienoto Karalisti ienāk InPost rindiņas.
 
-**Piegādes mēģinājumi un izņemšana.** Lai kas arī piegādātu, spēkā ir viņa paša noteikumi: cik mēģinājumu tas veic, vai atstāj paziņojumu, kur gaida nepiegādātā paka un cik ilgi. Peek neatrada nevienu WanbExpress noteikumu par šo. Kad zināt pārvadātāju un tā numuru, pārbaudiet tā paša izsekošanu un jautājiet tam, kā pārplānot piegādi. Skatiet [nokavēta piegāde](guide:missed-delivery).
+**Piegādes mēģinājumi un izņemšana.** Lai kas arī piegādātu, spēkā ir paša pārvadātāja noteikumi: cik mēģinājumu tas veic, vai atstāj paziņojumu, kur gaida nepiegādātā paka un cik ilgi. Peek neatrada nevienu WanbExpress noteikumu par šo. Kad zināt pārvadātāju un tā numuru, pārbaudiet tā paša izsekošanu un jautājiet tam, kā pārplānot piegādi. Skatiet [nokavēta piegāde](guide:missed-delivery).
 
 ## WanbExpress paka nepienāk vai izsekošana iestrēgusi
 
@@ -80,7 +80,7 @@ WanbExpress skenējumi seko pakai ārā no Ķīnas, caur muitu un tālāk pie vi
 
 **Iestrēgusi pēc `Parcel arrives at Airport, Parcel Arrival`.** Visticamāk, paka gaida importa muitu. Ievedot ES (piemēram, Vācijā vai Itālijā), tiešsaistē iegādātām precēm piemēro 3 € muitas nodokli par katru preces veidu pakām līdz 150 € vērtībā un, kopš 2026. gada 1. novembra, 2 € Savienības apstrādes maksu par katru preces veidu neatkarīgi no vērtības. Ja jums prasa maksāt importa nodevas, skatiet [pakas, aizturētas muitā](guide:customs); ja tā tur stāv ilgi, paziņojiet pārdevējam. Vairāk sadaļā [kāpēc izsekošana pārstāj atjaunoties](guide:tracking-not-updating).
 
-**Nekā pēc `Custom clearance completed`.** Piegādājošajam pārvadātājam jau ir paka vai drīz tā būs, un viņa paša izsekošana var būt priekšā WanbExpress. Atrodiet tā nosaukumu un numuru WanbExpress izsekotājā vai jautājiet pārdevējam, kurš pārvadātājs piegādā un ar kādu numuru.
+**Nekā pēc `Custom clearance completed`.** Piegādājošajam pārvadātājam jau ir paka vai drīz tā būs, un tā paša izsekošana var būt priekšā WanbExpress. Atrodiet tā nosaukumu un numuru WanbExpress izsekotājā vai jautājiet pārdevējam, kurš pārvadātājs piegādā un ar kādu numuru.
 
 **Piegādes mēģinājums.** Pēc tādas rindiņas kā `<Route not completed>` piegādājošais pārvadātājs lemj, kad mēģinās vēlreiz un kur paka gaida. Jautājiet tam pārvadātājam, nevis WanbExpress.
 

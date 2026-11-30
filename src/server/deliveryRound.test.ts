@@ -34,6 +34,25 @@ describe('delivery_round_ends_at', () => {
       .toBe('2026-11-21T00:00:00-05:00');
   });
 
+  it('ends the round on the clock of the place the scan names, not on a forwarder\'s home clock', () => {
+    // JCEX keeps China's clock: its round out of a Virginia depot at 06:33 New York time ends at New York's midnight.
+    const jcex = (location: string, fields: JsonObject = {}) => withEventPlaces(row({ carrier: 'jcex', ...fields, tracking_events: [
+      { ...scan('in_transit', '2026-11-29T03:54:00Z'), provider_event_id: 'jcex:transit', location },
+      { ...scan('out_for_delivery', '2026-11-29T11:33:00Z'), provider_event_id: 'jcex:ofd', location },
+    ] }));
+    expect(jcex('Richmond, VA, US', { carrier_data: { destination_country: 'US' } }).delivery_round_ends_at).toBe('2026-11-30T00:00:00-05:00');
+    expect(jcex('Richmond, VA, US').delivery_round_over_at).toBe('2026-11-30T00:00:00-05:00');
+    // A place outside the parcel's destination is no clock for its round: the carrier's stays.
+    expect(jcex('Richmond, VA, US', { carrier_data: { destination_country: 'CA' } }).delivery_round_ends_at).toBe('2026-11-30T00:00:00+08:00');
+    // Without a place, the carrier's clock.
+    expect(jcex('').delivery_round_ends_at).toBe('2026-11-30T00:00:00+08:00');
+    // XYL's round in France at 16:50 China time, 09:50 in Paris.
+    expect(withEventPlaces(row({ carrier: 'xyl-ships', carrier_data: { destination_country: 'FR' }, tracking_events: [
+      { ...scan('in_transit', '2026-11-28T06:00:00Z'), provider_event_id: 'xyl-ships:hub', location: 'Lyon, FR' },
+      { ...scan('out_for_delivery', '2026-11-29T08:50:00Z'), provider_event_id: 'xyl-ships:ofd', location: 'Lyon, FR' },
+    ] })).delivery_round_ends_at).toBe('2026-11-30T00:00:00+01:00');
+  });
+
   it('is left out for a parcel whose newest scan is not out for delivery, or that is archived', () => {
     expect(served()).toBeUndefined();
     expect(served({ tracking_events: [...out('2026-11-20T06:10:00Z'), scan('delivered', '2026-11-20T11:00:00Z')] })).toBeUndefined();

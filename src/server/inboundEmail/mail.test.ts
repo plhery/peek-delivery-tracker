@@ -55,6 +55,16 @@ describe('reading a forwarded shipping email', () => {
     expect(mail.sender).toBe('example-shop.co.uk');
   });
 
+  it('names a sender whose display name is an address by that address\'s domain, forwarded or not', async () => {
+    const block = '---------- Forwarded message ---------\nFrom: no-reply@example-shop.com <no-reply@example-shop.com>\nDate: Fri, 27 Nov 2026';
+    const forwarded = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: 'Fwd: Your order has shipped' }, `${block}\n\nTracking: ${UPS}`));
+    expect(forwarded.sender).toBe('example-shop.com');
+    const direct = await readInboundMail(mime({ From: '"orders@mail.example-shop.com" <bounce@mailer.example.net>', Subject: 'Shipped' }, UPS));
+    expect(direct.sender).toBe('example-shop.com');
+    const named = await readInboundMail(mime({ From: '"Example Shop (orders@example-shop.com)" <orders@example-shop.com>', Subject: 'Shipped' }, UPS));
+    expect(named.sender).toBe('Example Shop (orders@example-shop.com)');
+  });
+
   it.each([
     ['Gmail', 'Fwd: Your order has shipped', '---------- Forwarded message ---------\nFrom: Example Shop <orders@example-shop.com>\nDate: Mon, 2 Nov 2026'],
     ['Apple Mail', 'Fwd: Shipped', 'Begin forwarded message:\n\nFrom: "Example Shop" <orders@example-shop.com>\nSubject: Shipped'],

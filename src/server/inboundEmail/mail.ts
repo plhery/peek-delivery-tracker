@@ -228,11 +228,21 @@ function cleanLabel(name: string): string {
   return [...words].slice(0, LABEL_LENGTH).join('').trim();
 }
 
+/**
+ * The name an address's display name gives, else its domain's. A mail app shows an address in place of a missing name
+ * ("no-reply@example.com <no-reply@example.com>"): that is no name either, and its domain stands for the shop.
+ */
+function senderName(name: string, address: string): string {
+  const label = cleanLabel(name);
+  const shown = /^(?:mailto:)?([^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)$/i.exec(label)?.[1];
+  return shown ? domainName(shown) : label || domainName(address);
+}
+
 /** "Name <address>" or a bare address, as a forwarded message's From line writes it. */
 function senderOfLine(line: string): { name: string; address: string } {
   const value = line.slice(0, MOST_LINE_LENGTH).replace(/^[\s*]+|[\s*]+$/g, '');
   const named = /^(.*?)\s*[<[]\s*(?:mailto:)?([^\s<>[\]]+@[^\s<>[\]]+)\s*[>\]]\s*$/.exec(value);
-  if (named) return { name: cleanLabel(named[1]!) || domainName(named[2]!), address: named[2]!.toLowerCase() };
+  if (named) return { name: senderName(named[1]!, named[2]!), address: named[2]!.toLowerCase() };
   const bare = /^[^\s@]+@[^\s@]+$/.exec(value.trim());
   return bare ? { name: domainName(bare[0]), address: bare[0].toLowerCase() } : { name: cleanLabel(value), address: '' };
 }
@@ -277,7 +287,7 @@ function senderOf(email: Email, text: string): { name: string; address: string }
     if (sender.name && sender.address !== from?.address.trim().toLowerCase()) return sender;
   }
   if (!from) return { name: '', address: '' };
-  return { name: cleanLabel(from.name) || domainName(from.address), address: from.address.trim().toLowerCase() };
+  return { name: senderName(from.name, from.address), address: from.address.trim().toLowerCase() };
 }
 
 /** The link as stored, written the one way the database takes: on Google's mail hosts, with no user or port. */

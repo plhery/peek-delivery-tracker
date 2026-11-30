@@ -2863,6 +2863,18 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.carrierTrackingNumber("9999990-9990", carrier: CarrierID(rawValue: "lbc-express")), "99999909990")
     }
 
+    /// An Australia Post label's linear barcode reads as its article ID, as Australia Post's label metadata example
+    /// lays it out; a failing check digit leaves it as typed.
+    func testAnAustraliaPostLabelBarcodeReadsAsItsArticleId() {
+        let article = "2JD020603601000931508"
+        XCTAssertEqual(CarrierCatalog.normalize("0199312650999998912JD020603601000931508"), article)
+        XCTAssertEqual(CarrierCatalog.normalize("01 99312650999998 91 2JD020603601000931508"), article)
+        XCTAssertEqual(catalog.detect("0199312650999998912JD020603601000931508"), catalog.detect(article))
+        for raw in ["0199312650999997912JD020603601000931508", "0199312650999998912JD020603601000931507"] {
+            XCTAssertEqual(CarrierCatalog.normalize(raw), raw)
+        }
+    }
+
     /// A label prints its SSCC behind the bracketed GS1 identifier; carriers track the twenty digits.
     func testAnSSCCTypedWithItsBracketedIdentifierReadsAsItsDigits() {
         let sscc = "00370123456789012347"

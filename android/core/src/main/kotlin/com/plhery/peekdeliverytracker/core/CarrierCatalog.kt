@@ -1284,12 +1284,14 @@ class CarrierCatalog private constructor(
 
         /** Capitals without separators. A label prints its SSCC behind the bracketed GS1 identifier,
          * "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets; other
-         * bracketed identifiers stay as typed, since (420), for one, carries a ZIP. A NO LIMIT shipment number,
+         * bracketed identifiers stay as typed, since (420), for one, carries a ZIP. An Australia Post label's whole
+         * linear barcode reads as its article ID ([australiaPostBarcodeArticleId]). A NO LIMIT shipment number,
          * P/1234/LABC/2026, reads the same without its slashes, which are dropped. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val compact = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
+            australiaPostBarcodeArticleId(compact)?.let { return it }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
             return compact
         }
@@ -1308,6 +1310,17 @@ class CarrierCatalog private constructor(
                 matches(typed, "^[0-9]{1,10}-[0-9]{1,4}$") && !matches(typed, "(^|-)0+(-|$)")
             }
             return if (kept) typed else normalize(raw)
+        }
+
+        /** The article ID an Australia Post label's linear barcode carries (`australiaPostBarcodeArticleId`): `01`, a
+         * GTIN under Australia Post's prefix `99312650`, `91` and the article ID, with both check digits holding. */
+        private fun australiaPostBarcodeArticleId(value: String): String? {
+            val matcher = CatalogExpressions.expression(
+                "^01(99312650[0-9]{6})91((?:[0-9]{2})?[A-Z0-9]{3}[0-9]{9}000[0-9]{6}|99[A-Z0-9]{3}[0-9]{9}00[0-9]{7})$",
+            )?.matcher(value)
+            if (matcher == null || !matcher.find()) return null
+            val article = matcher.group(2)
+            return if (hasGs1CheckDigit(matcher.group(1)) && isValidAustraliaPostArticleId(article)) article else null
         }
 
         /** A NO LIMIT shipment number without its slashes (`noLimitShipmentNumber`): P and a serial, L and the

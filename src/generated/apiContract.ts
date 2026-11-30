@@ -32184,7 +32184,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jerusalem",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "orian"
     },
     "trackingUrlTemplate": "https://tracking-ecom.orian.com/CargoTracking/public-tracking/search?searchKey={trackingNumber}",
     "linkRules": [
@@ -38719,7 +38719,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tusou"
     },
     "trackingUrlTemplate": "https://tusou.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -40992,7 +40992,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tuodatong"
     },
     "linkRules": [
       {
@@ -41601,11 +41601,11 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "uvan"
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://uvan.itdida.com/"
+    "trackingSearchUrl": "https://uvan.itdida.com/itdida-flash/website/landing"
   },
   "yha": {
     "displayName": "YHA Logistics",
@@ -42008,7 +42008,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "syd"
     },
     "trackingUrlTemplate": "https://sud.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -42364,7 +42364,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "bel"
     },
     "trackingUrlTemplate": "https://8256.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -45127,7 +45127,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hy-express"
     },
     "trackingUrlTemplate": "https://order.hy-express.com/track_query.aspx?track_number={trackingNumber}",
     "linkRules": [
@@ -46430,7 +46430,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yingtu"
     },
     "trackingUrlTemplate": "https://tms.yingtu56.com/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -46566,7 +46566,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gofast"
     },
     "trackingUrlTemplate": "https://gzgk.hailei2018.com/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -50703,11 +50703,11 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Berlin",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "westweg"
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://westweg.itdida.com/"
+    "trackingSearchUrl": "https://westweg.itdida.com/itdida-flash/website/landing"
   },
   "bigpost": {
     "displayName": "Big Post",
@@ -56579,7 +56579,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xinsu"
     },
     "trackingUrlTemplate": "https://xinsu.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78126,7 +78126,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "chuanshanjia"
     },
     "trackingUrlTemplate": "https://api.szcsjwl.cn/index/tracknumber/track?nos={trackingNumber}",
     "linkRules": [
@@ -78157,7 +78157,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "e-fun-logistics"
     },
     "trackingUrlTemplate": "https://shyf.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78189,7 +78189,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ecg-express"
     },
     "trackingUrlTemplate": "https://ecg.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78220,7 +78220,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ecgo"
     },
     "trackingUrlTemplate": "https://ecgo.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78253,7 +78253,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ema-logistics"
     },
     "trackingUrlTemplate": "https://ema56.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78285,7 +78285,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "fanglian"
     },
     "trackingUrlTemplate": "https://flqq.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78339,7 +78339,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hanbang"
     },
     "trackingUrlTemplate": "https://www.hbgyl.site/index/tracknumber/track?nos={trackingNumber}",
     "linkRules": [
@@ -78371,7 +78371,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hongxing-express"
     },
     "trackingUrlTemplate": "https://hxyt.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78424,7 +78424,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jiahao"
     },
     "trackingUrlTemplate": "https://jiahao.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78512,7 +78512,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "octopus-logistics"
     },
     "trackingUrlTemplate": "https://bzy.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
@@ -78628,7 +78628,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yuanzk"
     },
     "trackingUrlTemplate": "https://www.yzk56.com/index/tracknumber/track?nos={trackingNumber}",
     "linkRules": [

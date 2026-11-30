@@ -7421,9 +7421,11 @@
   },
   {
     "input": "019931265099999891D2E167947401000930806",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "australia-post",
+    "confidence": "high",
+    "candidates": [
+      "australia-post"
+    ]
   },
   {
     "input": "019999999999999999999980",

@@ -2686,6 +2686,19 @@ class CarrierCatalogTests {
         assertEquals("99999909990", CarrierCatalog.carrierTrackingNumber("9999990-9990", CarrierId("lbc-express")))
     }
 
+    /** An Australia Post label's linear barcode reads as its article ID, as Australia Post's label metadata example
+     * lays it out; a failing check digit leaves it as typed. */
+    @Test
+    fun anAustraliaPostLabelBarcodeReadsAsItsArticleId() {
+        val article = "2JD020603601000931508"
+        assertEquals(article, CarrierCatalog.normalize("0199312650999998912JD020603601000931508"))
+        assertEquals(article, CarrierCatalog.normalize("01 99312650999998 91 2JD020603601000931508"))
+        assertEquals(catalog.detect(article), catalog.detect("0199312650999998912JD020603601000931508"))
+        for (raw in listOf("0199312650999997912JD020603601000931508", "0199312650999998912JD020603601000931507")) {
+            assertEquals(raw, CarrierCatalog.normalize(raw))
+        }
+    }
+
     /** A label prints its SSCC behind the bracketed GS1 identifier; carriers track the twenty digits. */
     @Test
     fun anSSCCTypedWithItsBracketedIdentifierReadsAsItsDigits() {

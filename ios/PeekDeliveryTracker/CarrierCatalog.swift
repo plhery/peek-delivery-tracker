@@ -1548,8 +1548,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// Capitals without separators. A label prints its SSCC behind the bracketed GS1 identifier,
     /// "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets;
-    /// other bracketed identifiers stay as typed, since (420), for one, carries a ZIP. A NO LIMIT
-    /// shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped.
+    /// other bracketed identifiers stay as typed, since (420), for one, carries a ZIP. An Australia
+    /// Post label's whole linear barcode reads as its article ID (`australiaPostBarcodeArticleId`). A NO
+    /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped.
     static func normalize(_ raw: String) -> String {
         let value = raw.uppercased()
         guard let separators = expression(separatorPattern) else { return value }
@@ -1559,6 +1560,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             withTemplate: ""
         )
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
+        if let article = australiaPostBarcodeArticleId(compact) { return article }
         if compact.contains("/"), let shipment = noLimitShipmentNumber(compact) { return shipment }
         return compact
     }
@@ -1580,6 +1582,18 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// A NO LIMIT shipment number without its slashes (`noLimitShipmentNumber`): P and a serial,
     /// L and the branch's three letters, and the year.
+    /// The article ID an Australia Post label's linear barcode carries (`australiaPostBarcodeArticleId`): `01`,
+    /// a GTIN under Australia Post's prefix `99312650`, `91` and the article ID, with both check digits holding.
+    private static func australiaPostBarcodeArticleId(_ value: String) -> String? {
+        let pattern = "^01(99312650[0-9]{6})91((?:[0-9]{2})?[A-Z0-9]{3}[0-9]{9}000[0-9]{6}|99[A-Z0-9]{3}[0-9]{9}00[0-9]{7})$"
+        guard let expression = expression(pattern),
+              let match = expression.firstMatch(in: value, range: NSRange(value.startIndex..., in: value)),
+              let gtin = Range(match.range(at: 1), in: value),
+              let article = Range(match.range(at: 2), in: value) else { return nil }
+        let id = String(value[article])
+        return hasGs1CheckDigit(String(value[gtin])) && isValidAustraliaPostArticleId(id) ? id : nil
+    }
+
     private static func noLimitShipmentNumber(_ value: String) -> String? {
         guard let expression = expression("^P/?([0-9]{1,6})/?L([A-Z]{3})/?(20[0-9]{2})$"),
               let match = expression.firstMatch(in: value, range: NSRange(value.startIndex..., in: value)) else { return nil }

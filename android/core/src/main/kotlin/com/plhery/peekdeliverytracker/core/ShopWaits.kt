@@ -112,7 +112,8 @@ fun ShopWait.words(localizer: Localizer, now: Instant = AppClock.now()): ShopWai
     val until = DateParser.date(expiresAt)?.let { localizer.shortDate(it, now) } ?: expiresAt
     return ShopWaitWords(
         via = if (shop != null) localizer.text("shopWait.via", platform + ("shop" to shop)) else localizer.text("shopWait.via.unnamed", platform),
-        title = label.ifEmpty { shop ?: platformName },
+        // The demo's wait is named in the reader's language, as the demo's parcels are.
+        title = (if (id == DEMO_SHOP_WAIT_ID) localizer.text("shopWait.demoLabel") else label).ifEmpty { shop ?: platformName },
         state = when {
             expired && shop != null -> localizer.text("shopWait.expired", mapOf("shop" to shop))
             expired -> localizer.text("shopWait.expired.unnamed")

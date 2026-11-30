@@ -99,6 +99,12 @@ class ShopWaitsTests {
     // The card's words
 
     @Test
+    fun theDemosWaitIsNamedInTheReadersLanguage() {
+        assertEquals("Manteau en laine", demoShopWait(now).words(Localizer(AppLanguage.Fr), now).title)
+        assertEquals("Wool coat", wait().words(Localizer(AppLanguage.Fr), now).title)
+    }
+
+    @Test
     fun anOpenWaitSaysWhomItWaitsForAndUntilWhen() {
         val words = wait().words(Localizer(AppLanguage.En), now)
         assertEquals(

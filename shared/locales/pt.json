@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "Inicia sessão e o Peek espera por ela: verifica de poucas em poucas horas durante 14 dias.",
   "shopLink.unreadable": "O Peek não consegue ler a página de seguimento desta loja. Cola o número de seguimento do e-mail de envio.",
   "shopLink.unavailable": "A página de seguimento da loja não responde. Tenta outra vez daqui a pouco.",
+  "shopWait.demoLabel": "Casaco de lã",
   "shopWait.status": "À espera de que {{shop}} a envie",
   "shopWait.status.unnamed": "À espera de que a loja a envie",
   "shopWait.via": "{{shop}} através de {{platform}}",

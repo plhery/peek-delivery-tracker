@@ -2,6 +2,7 @@ import type { ApiShopWait } from '../../generated/apiContract';
 import { useI18n } from '../../i18n';
 import { localizedCalendarDate } from '../../lib/format';
 import { Icon } from '../Icon';
+import { DEMO_SHOP_WAIT_ID } from './useShopWaits';
 
 /**
  * The parcels the reader waits for a shop to ship: a card each, under the parcels on their way, named like the parcel
@@ -22,7 +23,8 @@ function ShopWaitCard({ wait, onRemove }: { wait: ApiShopWait; onRemove: (id: st
   const platform = wait.platform_name;
   const expired = wait.expired_at !== null;
   const until = localizedCalendarDate(new Date(wait.expires_at), languageTag);
-  const name = wait.label || shop || platform;
+  // The demo's wait is named in the reader's language, as the demo's parcels are.
+  const name = (wait.id === DEMO_SHOP_WAIT_ID ? t('shopWait.demoLabel') : wait.label) || shop || platform;
   return <article className={`parcel-card shop-wait${expired ? ' shop-wait--expired' : ''}`} data-shop-wait={wait.id} aria-label={name}>
     <span className="parcel-card__top">
       <span className="shop-wait__mark"><Icon name="storefront" />{shop ? t('shopWait.via', { shop, platform }) : t('shopWait.via.unnamed', { platform })}</span>

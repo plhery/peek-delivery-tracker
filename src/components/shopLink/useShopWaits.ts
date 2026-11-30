@@ -7,10 +7,13 @@ import { listShopWaits, removeShopWait, SHOP_WAITS_CHANGED } from '../../lib/sho
 const READ_EVERY_MS = 10 * 60_000;
 const DAY_MS = 86_400_000;
 
+/** The demo's wait's id: its card says its name in the reader's language (`shopWait.demoLabel`). */
+export const DEMO_SHOP_WAIT_ID = 'demo-shop-wait';
+
 /** The demo's wait: a coat H&M hasn't shipped yet. */
 export function demoShopWait(now = Date.now()): ApiShopWait {
   return {
-    id: 'demo-shop-wait', platform: 'parcellab', platform_name: 'parcelLab', shop_name: 'H&M', label: 'Wool coat',
+    id: DEMO_SHOP_WAIT_ID, platform: 'parcellab', platform_name: 'parcelLab', shop_name: 'H&M', label: 'Wool coat',
     created_at: new Date(now - DAY_MS).toISOString(), expires_at: new Date(now + 13 * DAY_MS).toISOString(), expired_at: null,
   };
 }

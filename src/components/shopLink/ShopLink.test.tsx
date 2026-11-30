@@ -5,6 +5,8 @@ import { AddParcelSheet } from '../AddParcelSheet';
 import { keepShopWait, readShopLink } from '../../lib/shopWaitsApi';
 import { ShopWaitCards } from './ShopWaitCards';
 import { demoShopWait } from './useShopWaits';
+import fr from '../../../shared/locales/fr.json';
+import { I18nProvider } from '../../i18n';
 
 vi.mock('../../lib/carrierDetection', () => ({ lookupCarrier: vi.fn(async () => ({ trackingNumber: '', carrier: 'unknown', asked: [] })) }));
 vi.mock('../../lib/shopWaitsApi', () => ({ readShopLink: vi.fn(), keepShopWait: vi.fn(), SHOP_WAITS_CHANGED: 'peek:shop-waits' }));
@@ -66,6 +68,16 @@ describe('a wait in the list', () => {
     expect(screen.getByText(/^Peek checks every few hours until /)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Stop waiting' }));
     expect(onRemove).toHaveBeenCalledWith(wait.id);
+  });
+
+  it('names the demo\u2019s wait in the reader\u2019s language, as the demo\u2019s parcels, and an account\u2019s as kept', () => {
+    const { unmount } = render(<I18nProvider initialLocale="fr" initialMessages={fr}>
+      <ShopWaitCards waits={[demoShopWait()]} onRemove={vi.fn()} />
+    </I18nProvider>);
+    expect(screen.getByText('Manteau en laine')).toBeInTheDocument();
+    unmount();
+    render(<ShopWaitCards waits={[{ ...demoShopWait(), id: 'kept' }]} onRemove={vi.fn()} />);
+    expect(screen.getByText('Wool coat')).toBeInTheDocument();
   });
 
   it('says plainly when 14 days passed without a parcel, and removes it', () => {

@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "登录后 Peek 会替你等待：14 天内每隔几小时查询一次。",
   "shopLink.unreadable": "Peek 读不了这家商店的物流页面。请粘贴发货邮件里的运单号。",
   "shopLink.unavailable": "商店的物流页面没有响应。请稍后再试。",
+  "shopWait.demoLabel": "羊毛大衣",
   "shopWait.status": "等待{{shop}}发货",
   "shopWait.status.unnamed": "等待商店发货",
   "shopWait.via": "{{shop}} · 经由 {{platform}}",

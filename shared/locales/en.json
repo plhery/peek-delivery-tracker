@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "Sign in, and Peek waits for it: it checks every few hours for 14 days.",
   "shopLink.unreadable": "Peek can’t read this shop’s tracking page. Paste the tracking number from the shipping email.",
   "shopLink.unavailable": "The shop’s tracking page isn’t answering. Try again in a little while.",
+  "shopWait.demoLabel": "Wool coat",
   "shopWait.status": "Waiting for {{shop}} to ship",
   "shopWait.status.unnamed": "Waiting for the shop to ship",
   "shopWait.via": "{{shop}} via {{platform}}",

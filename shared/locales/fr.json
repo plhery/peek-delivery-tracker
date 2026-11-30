@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "Connecte-toi et Peek l’attend : il vérifie toutes les quelques heures pendant 14 jours.",
   "shopLink.unreadable": "Peek ne sait pas lire la page de suivi de cette boutique. Colle le numéro de suivi de l’e-mail d’expédition.",
   "shopLink.unavailable": "La page de suivi de la boutique ne répond pas. Réessaie dans un petit moment.",
+  "shopWait.demoLabel": "Manteau en laine",
   "shopWait.status": "En attente de l’expédition par {{shop}}",
   "shopWait.status.unnamed": "En attente de l’expédition par la boutique",
   "shopWait.via": "{{shop}} via {{platform}}",

@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "Accedi e Peek lo aspetta: controlla ogni poche ore per 14 giorni.",
   "shopLink.unreadable": "Peek non riesce a leggere la pagina di tracciamento di questo negozio. Incolla il numero di tracciamento dell’email di spedizione.",
   "shopLink.unavailable": "La pagina di tracciamento del negozio non risponde. Riprova tra poco.",
+  "shopWait.demoLabel": "Cappotto di lana",
   "shopWait.status": "In attesa che {{shop}} spedisca",
   "shopWait.status.unnamed": "In attesa che il negozio spedisca",
   "shopWait.via": "{{shop}} tramite {{platform}}",

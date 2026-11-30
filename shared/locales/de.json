@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "Melde dich an, dann wartet Peek darauf: Es prüft 14 Tage lang alle paar Stunden.",
   "shopLink.unreadable": "Peek kann die Sendungsseite dieses Shops nicht lesen. Füge die Sendungsnummer aus der Versand-E-Mail ein.",
   "shopLink.unavailable": "Die Sendungsseite des Shops antwortet gerade nicht. Versuch es gleich noch einmal.",
+  "shopWait.demoLabel": "Wollmantel",
   "shopWait.status": "Warten, bis {{shop}} verschickt",
   "shopWait.status.unnamed": "Warten, bis der Shop verschickt",
   "shopWait.via": "{{shop}} über {{platform}}",

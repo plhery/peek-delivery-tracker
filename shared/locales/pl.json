@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "Zaloguj się, a Peek na nią poczeka: będzie sprawdzać co kilka godzin przez 14 dni.",
   "shopLink.unreadable": "Peek nie potrafi odczytać strony śledzenia tego sklepu. Wklej numer śledzenia z e-maila o wysyłce.",
   "shopLink.unavailable": "Strona śledzenia sklepu nie odpowiada. Spróbuj ponownie za chwilę.",
+  "shopWait.demoLabel": "Wełniany płaszcz",
   "shopWait.status": "Czekamy, aż sklep {{shop}} wyśle paczkę",
   "shopWait.status.unnamed": "Czekamy, aż sklep wyśle paczkę",
   "shopWait.via": "{{shop}} przez {{platform}}",

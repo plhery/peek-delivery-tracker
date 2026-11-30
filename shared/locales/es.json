@@ -1721,6 +1721,7 @@
   "shopLink.signIn": "Inicia sesión y Peek lo espera: comprueba cada pocas horas durante 14 días.",
   "shopLink.unreadable": "Peek no puede leer la página de seguimiento de esta tienda. Pega el número de seguimiento del correo de envío.",
   "shopLink.unavailable": "La página de seguimiento de la tienda no responde. Vuelve a intentarlo dentro de un rato.",
+  "shopWait.demoLabel": "Abrigo de lana",
   "shopWait.status": "Esperando a que {{shop}} lo envíe",
   "shopWait.status.unnamed": "Esperando a que la tienda lo envíe",
   "shopWait.via": "{{shop}} a través de {{platform}}",

@@ -131,7 +131,8 @@ struct ShopWaitCardText: Equatable {
         expired = wait.expired
         via = shop.map { localizer.text("shopWait.via", ["shop": $0, "platform": platform]) }
             ?? localizer.text("shopWait.via.unnamed", ["platform": platform])
-        title = wait.label.nonEmpty ?? shop ?? platform
+        // The demo's wait is named in the reader's language, as the demo's parcels are.
+        title = (wait.id == ShopWait.demoID ? localizer.text("shopWait.demoLabel") : wait.label).nonEmpty ?? shop ?? platform
         if expired {
             state = shop.map { localizer.text("shopWait.expired", ["shop": $0]) } ?? localizer.text("shopWait.expired.unnamed")
             hint = localizer.text("shopWait.expiredHint")

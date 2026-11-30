@@ -72,6 +72,6 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 
 ```text
 • Quando uma transportadora registra duas atualizações com o mesmo horário, o Peek agora respeita a ordem dela, e a mais recente fica no topo.
-• Quase 100 transportadoras a mais agora estão na lista do Peek, a maioria agentes de carga que enviam da China.
+• Mais de 100 novas transportadoras agora estão na lista do Peek, a maioria agentes de carga que enviam da China.
 • No Passaporte, os selos se movem de forma mais suave quando você toca neles ou abre os detalhes.
 ```

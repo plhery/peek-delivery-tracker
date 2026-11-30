@@ -72,6 +72,6 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 
 ```text
 • Quando uma transportadora regista duas atualizações com a mesma hora, o Peek respeita agora a ordem dela, e a mais recente fica em cima.
-• Quase 100 transportadoras novas estão agora na lista do Peek, na maioria transitários que enviam a partir da China.
+• Mais de 100 transportadoras novas estão agora na lista do Peek, na maioria transitários que enviam a partir da China.
 • No Passaporte, os selos movem-se de forma mais suave quando lhes tocas ou abres os detalhes.
 ```

@@ -72,6 +72,6 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 
 ```text
 • Quando un corriere registra due aggiornamenti con lo stesso orario, Peek ora ne rispetta l’ordine, così il più recente è in cima.
-• Quasi 100 corrieri in più sono ora nell’elenco di Peek, per lo più spedizionieri che inviano dalla Cina.
+• Oltre 100 corrieri in più sono ora nell’elenco di Peek, per lo più spedizionieri che inviano dalla Cina.
 • In Passaporto, i francobolli si muovono in modo più fluido quando li premi o ne apri i dettagli.
 ```

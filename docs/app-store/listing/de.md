@@ -72,6 +72,6 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 
 ```text
 • Erfasst ein Zusteller zwei Updates mit derselben Uhrzeit, übernimmt Peek jetzt seine Reihenfolge, sodass das neueste oben steht.
-• Fast 100 weitere Zusteller sind jetzt in Peeks Liste, die meisten davon Spediteure, die aus China versenden.
+• Über 100 weitere Zusteller sind jetzt in Peeks Liste, die meisten davon Spediteure, die aus China versenden.
 • Im Reisepass bewegen sich die Briefmarken jetzt flüssiger, wenn du sie drückst oder ihre Details öffnest.
 ```

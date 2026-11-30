@@ -72,6 +72,6 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 
 ```text
 • Cuando un transportista registra dos actualizaciones con la misma hora, Peek ahora respeta su orden, así que la más reciente aparece arriba.
-• Casi 100 transportistas más están ahora en la lista de Peek, la mayoría transitarios que envían desde China.
+• Más de 100 transportistas nuevos están ahora en la lista de Peek, la mayoría transitarios que envían desde China.
 • En Pasaporte, los sellos se mueven con más suavidad al pulsarlos o abrir sus detalles.
 ```

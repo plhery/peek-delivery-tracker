@@ -72,6 +72,6 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 
 ```text
 • Gdy przewoźnik zapisze dwie aktualizacje o tej samej godzinie, Peek zachowuje teraz jego kolejność, więc najnowsza jest na górze.
-• Na liście Peeka jest teraz prawie 100 nowych przewoźników, w większości spedytorów wysyłających z Chin.
+• Na liście Peeka jest teraz ponad 100 nowych przewoźników, w większości spedytorów wysyłających z Chin.
 • W Paszporcie znaczki poruszają się płynniej, gdy je naciskasz lub otwierasz ich szczegóły.
 ```

@@ -74,6 +74,6 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 
 ```text
 • Quand un transporteur enregistre deux mises à jour à la même heure, Peek respecte désormais son ordre, et la plus récente s’affiche en haut.
-• Près de 100 transporteurs de plus figurent désormais dans la liste de Peek, pour la plupart des transitaires qui expédient depuis la Chine.
+• Plus de 100 nouveaux transporteurs figurent désormais dans la liste de Peek, pour la plupart des transitaires qui expédient depuis la Chine.
 • Dans Passeport, les timbres bougent plus en douceur quand tu appuies dessus ou que tu ouvres leurs détails.
 ```

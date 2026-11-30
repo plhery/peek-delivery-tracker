@@ -6634,6 +6634,11 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low",
         "checksum": "dpd",
         "preferred": true
+      },
+      {
+        "pattern": "^\\d{14}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://tracktrace.dpd.com.pl/EN/findParcel",

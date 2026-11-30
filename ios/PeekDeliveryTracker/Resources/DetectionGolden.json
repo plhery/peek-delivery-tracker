@@ -81,7 +81,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -89,7 +90,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -97,7 +99,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -657,7 +660,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -1154,7 +1158,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -3314,7 +3319,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -4008,7 +4014,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -4300,7 +4307,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -4436,7 +4444,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -5696,7 +5705,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -6637,7 +6647,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -6707,7 +6718,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -6783,6 +6795,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -6964,7 +6977,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -7238,7 +7252,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -7696,7 +7711,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -7712,7 +7728,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -7720,7 +7737,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -7772,7 +7790,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -8016,7 +8035,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -9194,7 +9214,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -9348,6 +9369,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -9502,7 +9524,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -9510,7 +9533,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -9518,7 +9542,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -9526,7 +9551,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -9658,7 +9684,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -10322,7 +10349,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -10534,7 +10562,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -10832,7 +10861,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -11288,7 +11318,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -11388,6 +11419,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -11660,7 +11692,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -11698,7 +11731,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -11706,7 +11740,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -12020,7 +12055,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -12052,7 +12088,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -12060,7 +12097,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -12354,7 +12392,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -12362,7 +12401,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -12370,7 +12410,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -13390,7 +13431,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -13652,7 +13694,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -13908,7 +13951,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -14298,7 +14342,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -14979,7 +15024,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -15029,7 +15075,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -15588,7 +15635,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -16029,7 +16077,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -16623,6 +16672,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -17264,7 +17314,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -17707,7 +17758,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -17737,7 +17789,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -17865,7 +17918,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -17874,7 +17928,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -17902,7 +17957,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -18482,7 +18538,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -18837,7 +18894,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -18873,7 +18931,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -19619,7 +19678,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -19747,7 +19807,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -19997,7 +20058,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -20229,7 +20291,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -20798,7 +20861,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -21700,7 +21764,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -21714,7 +21779,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -21767,7 +21833,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -22095,7 +22162,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -22141,7 +22209,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -22180,7 +22249,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -22583,7 +22653,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -24752,6 +24823,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -25102,7 +25174,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -25273,7 +25346,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -25534,7 +25608,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -25708,7 +25783,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -27657,7 +27733,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -27667,6 +27744,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -27718,6 +27796,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -27994,7 +28073,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -29889,7 +29969,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -29897,7 +29978,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -29933,7 +30015,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -30371,7 +30454,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -30812,7 +30896,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -30820,7 +30905,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -31024,6 +31110,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -31119,7 +31206,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -31293,7 +31381,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -31321,7 +31410,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -31329,7 +31419,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -31624,7 +31715,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -32253,7 +32345,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -32567,7 +32660,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -33012,7 +33106,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -33506,7 +33601,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -33620,7 +33716,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -33674,7 +33771,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -33975,6 +34073,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -33994,6 +34093,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -34013,6 +34113,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -34567,7 +34668,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -34575,7 +34677,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -34726,7 +34829,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -34986,7 +35090,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -35110,6 +35215,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -35226,7 +35332,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -35469,7 +35576,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -35623,7 +35731,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -35631,7 +35740,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -35668,7 +35778,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -35734,6 +35845,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -35938,7 +36050,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -36331,7 +36444,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -36556,7 +36670,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -36715,6 +36830,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -36911,7 +37027,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -36948,7 +37065,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37039,7 +37157,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37110,7 +37229,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37180,7 +37300,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37298,7 +37419,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37377,7 +37499,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37405,7 +37528,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -37432,7 +37556,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37470,7 +37595,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37535,7 +37661,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37687,6 +37814,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -37704,7 +37832,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37712,7 +37841,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37720,7 +37850,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -37861,6 +37992,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -37907,7 +38039,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -38094,7 +38227,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -38103,6 +38237,7 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
+      "jadlog",
       "rl-carriers"
     ],
     "asked": [
@@ -38169,7 +38304,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -38177,7 +38313,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -38253,7 +38390,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -38387,7 +38525,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -38451,7 +38590,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -39436,7 +39576,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -39623,6 +39764,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -39687,7 +39829,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -39783,7 +39926,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -40205,6 +40349,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -40370,7 +40515,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -40472,6 +40618,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -41146,7 +41293,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -41357,7 +41505,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -41491,7 +41640,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -41523,7 +41673,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -41768,7 +41919,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -41827,7 +41979,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -42431,6 +42584,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -42752,7 +42906,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -43395,6 +43550,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -44237,6 +44393,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -44358,6 +44515,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -44407,7 +44565,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -44433,6 +44592,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -44639,6 +44799,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -44715,7 +44876,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -44979,6 +45141,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -45492,7 +45655,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -45612,6 +45776,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -45852,7 +46017,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -45862,6 +46028,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -46076,7 +46243,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -46084,7 +46252,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -46635,6 +46804,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -46689,7 +46859,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -47407,7 +47578,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -47509,7 +47681,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -47670,7 +47843,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -47768,7 +47942,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -47830,7 +48005,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -47911,7 +48087,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -47919,7 +48096,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -48088,7 +48266,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -48124,7 +48303,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -48780,7 +48960,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -49031,7 +49212,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -49087,7 +49269,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -49126,7 +49309,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -49142,6 +49326,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -49159,7 +49344,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -49239,7 +49425,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -49247,7 +49434,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -49588,7 +49776,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -49735,7 +49924,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -49824,7 +50014,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -49988,7 +50179,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50008,6 +50200,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50053,7 +50246,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50320,7 +50514,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50518,6 +50713,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50567,7 +50763,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50575,7 +50772,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50583,7 +50781,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50591,7 +50790,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50621,7 +50821,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50629,7 +50830,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50637,7 +50839,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50728,6 +50931,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50747,6 +50951,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50766,6 +50971,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50825,6 +51031,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50843,7 +51050,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -50872,6 +51080,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50891,6 +51100,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -50908,7 +51118,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -50992,7 +51203,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51018,7 +51230,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51100,7 +51313,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51234,6 +51448,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -51301,7 +51516,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51408,7 +51624,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51416,7 +51633,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51514,7 +51732,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51522,7 +51741,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -51817,7 +52037,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -52077,7 +52298,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -52184,6 +52406,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -52209,6 +52432,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -52890,7 +53114,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -53112,7 +53337,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -53364,7 +53590,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -53400,7 +53627,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -53464,7 +53692,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -53538,7 +53767,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -53602,7 +53832,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -53891,6 +54122,7 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
+      "jadlog",
       "rl-carriers"
     ],
     "asked": [
@@ -53913,7 +54145,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -54919,7 +55152,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -55432,7 +55666,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -55651,7 +55886,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -55861,7 +56097,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -55904,7 +56141,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -55929,7 +56167,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -56069,7 +56308,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -56470,11 +56710,21 @@
     ]
   },
   {
+    "input": "515688407",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie",
+      "jadlog"
+    ]
+  },
+  {
     "input": "515895618",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -56729,7 +56979,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -56859,6 +57110,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -56876,7 +57128,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -56884,7 +57137,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -56892,7 +57146,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -56900,7 +57155,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -57331,7 +57587,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -58365,7 +58622,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -58373,7 +58631,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -58672,6 +58931,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -58712,6 +58972,7 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
+      "jadlog",
       "rl-carriers"
     ],
     "asked": [
@@ -59022,7 +59283,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59077,6 +59339,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -59140,6 +59403,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -59438,7 +59702,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59459,7 +59724,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59467,7 +59733,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59475,7 +59742,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59483,7 +59751,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59517,6 +59786,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -59569,7 +59839,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59651,7 +59922,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59856,7 +60128,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59864,7 +60137,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59872,7 +60146,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -59881,7 +60156,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -60115,7 +60391,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -60757,7 +61034,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -61341,7 +61619,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -61424,7 +61703,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -61599,7 +61879,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -61630,7 +61911,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -61644,7 +61926,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -62568,6 +62851,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -63721,6 +64005,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -63771,7 +64056,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -64340,6 +64626,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -64804,7 +65091,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -64962,6 +65250,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -65236,7 +65525,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -65698,7 +65988,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -66506,7 +66797,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -66514,7 +66806,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -67315,7 +67608,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -68003,7 +68297,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -68410,7 +68705,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -68419,7 +68715,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -69179,7 +69476,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -69187,7 +69485,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -69361,6 +69660,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -69529,6 +69829,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -69548,6 +69849,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -69793,7 +70095,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -69801,7 +70104,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -70259,7 +70563,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -70731,6 +71036,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -73020,7 +73326,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -73779,7 +74086,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -74028,7 +74336,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -74377,7 +74686,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -74473,6 +74783,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -74859,7 +75170,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -75020,6 +75332,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -75359,7 +75672,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -75399,7 +75713,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -75415,7 +75730,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -75556,6 +75872,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -75687,6 +76004,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -75952,6 +76270,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -75989,6 +76308,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -76631,7 +76951,8 @@
     "confidence": "low",
     "candidates": [
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -76640,7 +76961,8 @@
     "confidence": "low",
     "candidates": [
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -76720,7 +77042,8 @@
     "candidates": [
       "tnt",
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -76735,7 +77058,8 @@
     "confidence": "low",
     "candidates": [
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -76799,7 +77123,8 @@
     "confidence": "low",
     "candidates": [
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -76808,7 +77133,8 @@
     "confidence": "low",
     "candidates": [
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -76952,7 +77278,8 @@
     "confidence": "low",
     "candidates": [
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -76969,7 +77296,8 @@
     "confidence": "low",
     "candidates": [
       "cargus",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -77347,7 +77675,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -77567,7 +77896,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -77585,6 +77915,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -77604,6 +77935,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -78236,7 +78568,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -78302,7 +78635,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -78787,7 +79121,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -78934,7 +79269,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -78942,7 +79278,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -79024,7 +79361,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -79708,6 +80046,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -79827,6 +80166,7 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
+      "jadlog",
       "rl-carriers"
     ],
     "asked": [
@@ -79872,7 +80212,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -79880,7 +80221,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -79890,6 +80232,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -79917,7 +80260,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -79973,7 +80317,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -80357,7 +80702,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -80365,7 +80711,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -80762,7 +81109,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -80771,7 +81119,8 @@
     "confidence": "low",
     "candidates": [
       "tnt",
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ],
     "preferred": [
       "tnt"
@@ -81212,7 +81561,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -81606,7 +81956,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -81659,7 +82010,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -81699,6 +82051,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -81716,7 +82069,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -81778,6 +82132,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -82254,7 +82609,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -82289,7 +82645,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -82592,6 +82949,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -82728,7 +83086,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -82738,6 +83097,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -82757,6 +83117,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -82832,6 +83193,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -83101,7 +83463,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -83249,7 +83612,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -83259,6 +83623,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -83276,7 +83641,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -83310,6 +83676,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -83652,7 +84019,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -83693,7 +84061,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -83860,6 +84229,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -83879,6 +84249,7 @@
     "candidates": [
       "tnt",
       "dpd-ie",
+      "jadlog",
       "tforce-freight",
       "xpo-ltl"
     ],
@@ -84149,7 +84520,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -84285,7 +84657,8 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "dpd-ie"
+      "dpd-ie",
+      "jadlog"
     ]
   },
   {
@@ -126422,6 +126795,14 @@
     "asked": [
       "latvijas-pasts",
       "chronopost"
+    ]
+  },
+  {
+    "input": "ZA900000001IT",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
     ]
   },
   {

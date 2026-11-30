@@ -430,6 +430,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^SY[A-Z]{2}\\d{9}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^SY[A-Z]{3}\\d{8}$",
+        "confidence": "high"
       }
     ],
     "aliases": [
@@ -1535,7 +1539,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^XN\\d{12}$",
+        "pattern": "^XN\\d{12}[0-9A-Z]?$",
         "confidence": "low"
       },
       {
@@ -2294,7 +2298,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?![CELR][A-Z]\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!ZC\\d{9}IT$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
+        "pattern": "^(?![CLR][A-Z]\\d{9}DE$)(?!U[A-TV-Z]\\d{9}DE$)(?!(?:[CELR][A-Z]|F[TZ])\\d{9}TW$)(?![CEL][A-Z]\\d{9}AU$)(?![CELR][A-Z]\\d{9}SK$)(?![CELR][A-Z]\\d{9}AL$)(?![CELR][A-Z]\\d{9}RS$)(?![CELR][A-Z]\\d{9}UA$)(?![CELR][A-Z]\\d{9}RU$)(?![CEGLRU][A-Z]\\d{9}KZ$)(?![CELR][A-Z]\\d{9}SI$)(?![CELR][A-Z]\\d{9}HR$)(?![CELR][A-Z]\\d{9}LV$)(?!(?:[CE][A-Z]|HC)\\d{9}LT$)(?![CELR][A-Z]\\d{9}AE$)(?!(?:C[A-UW-Z]|[ELR][A-Z])\\d{9}PL$)(?!(?:C[A-QS-UW-Z]|R[A-NP-Z]|[EL][A-Z])\\d{9}EE$)(?!AS\\d{9}US$)(?!(?:C[A-DF-UW-Z]|[ELR][A-Z])\\d{9}US$)(?![CELR][A-Z]\\d{9}IT$)(?!ZC\\d{9}IT$)(?!(?:PZ|XR|XT|XU|XW|XY))[A-Z]{2}\\d{9}(?!CA$|CH$|FR$|IN$|NL$|GB$|IE$|BE$|PT$|NZ$|SG$|JP$|KR$|TH$|HK$|MY$|CN$|NO$|BR$|ES$|SE$|DK$|AT$|MH$|CL$)(?:A[D-GILMOQ-UWXZ]|B[ABD-JL-OQ-TVWYZ]|C[ACDF-IK-ORU-Z]|D[EJKMOZ]|E[CEGHR-T]|F[I-KMOR]|G[ABD-IL-NP-UWY]|H[KMNRTU]|I[DEL-OQ-T]|J[EMOP]|K[EG-IMNPRWYZ]|L[A-CIKR-VY]|M[AC-HK-Z]|N[ACE-GILOPRUZ]|OM|P[AE-HK-NR-TWY]|QA|R[EOSUW]|S[A-EG-OR-TVX-Z]|T[CDF-HJ-ORTVWZ]|U[AGMSYZ]|V[ACEGINU]|W[FS]|Y[ET]|Z[AMW])$",
         "confidence": "high",
         "checksum": "s10"
       }
@@ -10783,6 +10787,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^AJ\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{9}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^KW\\d{13}BR$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://anjuntrack.com/trajectory"
@@ -13175,6 +13183,11 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [
+      {
+        "pattern": "^[CEGLRU][A-Z]\\d{9}KZ$",
+        "confidence": "high",
+        "checksum": "s10"
+      },
       {
         "pattern": "^[A-Z]{2}\\d{9}KZ$",
         "confidence": "low",
@@ -15962,7 +15975,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^YL738\\d{7}YQ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm"
   },
   "hywl": {
     "displayName": "Huiyi Logistics",
@@ -16030,13 +16045,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "jhgj",
       "recognitionRank": 907
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "119.29.157.172"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^JH\\d{10}CN$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://119.29.157.172:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://119.29.157.172:8082/trackIndex.htm"
   },
   "jrt": {
     "displayName": "JRT",
@@ -16079,7 +16106,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^UP\\d{16}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://106.53.64.22:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://106.53.64.22:8082/trackIndex.htm"
   },
   "ktd": {
     "displayName": "KTD",
@@ -16181,13 +16210,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "thhy",
       "recognitionRank": 987
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "134.175.221.174"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^AT\\d{10}TH$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://134.175.221.174:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://134.175.221.174:8082/trackIndex.htm"
   },
   "tsjy": {
     "displayName": "TSJY",
@@ -16920,7 +16961,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^N20\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d\\d{7}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://182.254.194.208:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://182.254.194.208:8082/trackIndex.htm"
   },
   "speedaf": {
     "displayName": "Speedaf",
@@ -22505,7 +22548,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^MYYF\\d{8}CN$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.mayiyinfu.com.cn:8082/trackIndex.htm"
   },
   "cttyex": {
     "displayName": "CTTYEX",
@@ -25948,13 +25993,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "byhd"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.byhd56.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^BYHD\\d{9}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.byhd56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.byhd56.com:8082/trackIndex.htm"
   },
   "linhan": {
     "displayName": "LinHan International",
@@ -26419,13 +26476,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yilong-logistics"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.yxhlexpress.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^YIL\\d{9}WL$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.yxhlexpress.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.yxhlexpress.com:8082/trackIndex.htm"
   },
   "codexpress": {
     "displayName": "CODExpress",
@@ -32752,7 +32821,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^SZLD\\d{10}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://tms.lingdong56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://tms.lingdong56.com:8082/trackIndex.htm"
   },
   "jcex": {
     "displayName": "JCEX",
@@ -32935,13 +33006,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "kun-express"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "1.117.249.36"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^KUN\\d{10}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://1.117.249.36:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://1.117.249.36:8082/trackIndex.htm"
   },
   "juxi-express": {
     "displayName": "Juxi Express",
@@ -33367,14 +33450,26 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yypost"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.yypostal.com"
+        ],
+        "pathPattern": "^/track\\.html$",
+        "params": [
+          "c"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^YY\\d{9}CN$",
         "confidence": "high",
         "checksum": "s10"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.yypostal.com/track.html?c={trackingNumber}",
+    "trackingSearchUrl": "http://www.yypostal.com/track.html"
   },
   "ywe": {
     "displayName": "YWE",
@@ -33613,13 +33708,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "intel-valley",
       "recognitionRank": 66
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "oms.qhzhigu.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^IV\\d{12}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://oms.qhzhigu.com/track_query.aspx",
+    "trackingSearchUrl": "http://oms.qhzhigu.com/track_query.aspx"
   },
   "stone3pl": {
     "displayName": "Stone3PL",
@@ -33792,7 +33899,17 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "pengyou",
       "recognitionRank": 67
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "120.77.149.241"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^(?!ZXA)[A-Z]{3}\\d{9}PY$",
@@ -33808,7 +33925,9 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low",
         "checksum": "s10-serial"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://120.77.149.241:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://120.77.149.241:8082/trackIndex.htm"
   },
   "pin-ag": {
     "displayName": "PIN AG",
@@ -34270,7 +34389,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^HYYT\\d{12}GZ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://193.112.176.17:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://193.112.176.17:8082/trackIndex.htm"
   },
   "quick-rabbit": {
     "displayName": "Quick Rabbit",
@@ -34620,6 +34741,15 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "documentCode"
         ]
+      },
+      {
+        "domains": [
+          "www.mesoglobal.cc"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
       }
     ],
     "detectionRules": [
@@ -34627,7 +34757,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^ZJKJ\\d{10}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.mesoglobal.cc:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.mesoglobal.cc:8082/trackIndex.htm"
   },
   "jifan": {
     "displayName": "Jifan",
@@ -34702,7 +34834,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^YB\\d{10}CN$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://119.29.254.121:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://119.29.254.121:8082/trackIndex.htm"
   },
   "fastbox": {
     "displayName": "Fastbox",
@@ -36016,7 +36150,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^GZXH(?:\\d{9}|\\d{11})YQ?$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm"
   },
   "avis-logistics": {
     "displayName": "Avis Logistics",
@@ -40871,13 +41007,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "sptexp",
       "recognitionRank": 154
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "106.52.159.115"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^SPT\\d{12}YQ$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://106.52.159.115:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://106.52.159.115:8082/trackIndex.htm"
   },
   "superb-express": {
     "displayName": "Superb Express",
@@ -42464,13 +42612,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "komon-express",
       "recognitionRank": 76
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "kmgj.rtb56.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^KOMON\\d{10}YQ$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://kmgj.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://kmgj.rtb56.com/track_query.aspx"
   },
   "pago": {
     "displayName": "PAGO Logistics",
@@ -44048,7 +44208,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cel-changda"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -55232,13 +55392,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "sxw-express"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.sxwexpress.cn"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^SXW\\d{12}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.sxwexpress.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.sxwexpress.cn:8082/trackIndex.htm"
   },
   "xuchuan-logistics": {
     "displayName": "Xuchuan International Logistics",
@@ -56715,7 +56887,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^SYD\\d{10}YQ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm"
   },
   "memphis-courier": {
     "displayName": "Memphis Courier",
@@ -63229,13 +63403,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "pwb"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.pwbpost.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^PWB\\d{9}CN$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.pwbpost.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.pwbpost.com:8082/trackIndex.htm"
   },
   "schaeflein": {
     "displayName": "Schäflein",
@@ -64770,13 +64956,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "byt"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "tms.byt56.com.cn"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^BYT\\d{14}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "https://tms.byt56.com.cn/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "https://tms.byt56.com.cn/trackIndex.htm"
   },
   "jch": {
     "displayName": "JCH",
@@ -64798,13 +64996,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "jch",
       "recognitionRank": 19
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.jch-exp.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^JCHSG\\d{13}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.jch-exp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.jch-exp.com:8082/trackIndex.htm"
   },
   "ywbz": {
     "displayName": "YWBZ Express",
@@ -64825,13 +65035,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "ywbz"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "ywbz.rtb56.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^YWBZ\\d{10}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://ywbz.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://ywbz.rtb56.com/track_query.aspx"
   },
   "gls-hu": {
     "displayName": "GLS Hungary",
@@ -64892,13 +65114,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "muser",
       "recognitionRank": 21
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "msgyl.rtb56.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^MS\\d{14}YD$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://msgyl.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://msgyl.rtb56.com/track_query.aspx"
   },
   "zhongzhou-logistics": {
     "displayName": "Zhongzhou Logistics",
@@ -64918,8 +65152,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "zhongzhou-logistics"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "zhongzhouwuliu.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://zhongzhouwuliu.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://zhongzhouwuliu.com:8082/trackIndex.htm"
   },
   "a-hartrodt": {
     "displayName": "a. hartrodt",
@@ -65123,8 +65369,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "benben"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "119.29.253.160"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://119.29.253.160:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://119.29.253.160:8082/trackIndex.htm"
   },
   "bermuda-container-line": {
     "displayName": "Bermuda Container Line",
@@ -65722,7 +65980,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^FM\\d{9}CN$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://47.111.22.87:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://47.111.22.87:8082/trackIndex.htm"
   },
   "flow-progressive-logistics": {
     "displayName": "Flow Progressive Logistics",
@@ -65968,13 +66228,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "hgd"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "139.196.154.164"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^HGD[A-Z]{2}\\d{10}YQ$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://139.196.154.164/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://www.365igo.com.cn/"
   },
   "hoegh-autoliners": {
     "displayName": "Höegh Autoliners",
@@ -66039,8 +66311,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "hua-express"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "159.75.210.47"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://159.75.210.47:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://159.75.210.47:8082/trackIndex.htm"
   },
   "ibex-express-bo": {
     "displayName": "IBEX Express",
@@ -66585,8 +66869,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "rm-logistics"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "129.211.2.64"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://129.211.2.64:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://129.211.2.64:8082/trackIndex.htm"
   },
   "rosalia-express": {
     "displayName": "Rosalia Express",
@@ -66990,8 +67286,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "tuomeida"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "114.132.187.44"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://114.132.187.44:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://114.132.187.44:8082/trackIndex.htm"
   },
   "umac-cargo": {
     "displayName": "UMAC Forwarders Express",
@@ -67174,8 +67482,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yitu"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "ytgyl.rtb56.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://ytgyl.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://ytgyl.rtb56.com/track_query.aspx"
   },
   "yuanpeng": {
     "displayName": "Yuanpeng Supply Chain",
@@ -67194,8 +67514,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yuanpeng"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.yuanpeng56.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.yuanpeng56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.yuanpeng56.com:8082/trackIndex.htm"
   },
   "ywd": {
     "displayName": "YWD",
@@ -67213,8 +67545,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "ywd"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.yiwangda.cn"
+        ],
+        "pathPattern": "^/track\\.html$",
+        "params": [
+          "c"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.yiwangda.cn/track.html?c={trackingNumber}",
+    "trackingSearchUrl": "http://www.yiwangda.cn/track.html"
   },
   "pigeonship": {
     "displayName": "PigeonShip",
@@ -68179,13 +68523,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "huiyu",
       "recognitionRank": 24
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "81.71.24.16"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^HY\\d{13}YQ$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://81.71.24.16:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://81.71.24.16:8082/trackIndex.htm"
   },
   "emo-trans": {
     "displayName": "EMO Trans",
@@ -68814,14 +69170,26 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "fsqh",
       "recognitionRank": 31
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.fsqh.hailei2018.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^QH\\d{12}FS$",
         "confidence": "low",
         "preferred": true
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.fsqh.hailei2018.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.fsqh.hailei2018.com:8082/trackIndex.htm"
   },
   "leda-express": {
     "displayName": "Leda Express",
@@ -68866,13 +69234,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "qlgj",
       "recognitionRank": 32
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.qlgj168.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^QL\\d{13}YQ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.qlgj168.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.qlgj168.com:8082/trackIndex.htm"
   },
   "coretrails": {
     "displayName": "Coretrails",
@@ -69196,8 +69576,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "gti"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "gti568.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://gti568.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://gti568.com:8082/trackIndex.htm"
   },
   "yji": {
     "displayName": "YJI",
@@ -69215,8 +69607,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yji"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "yanjin-gj.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://yanjin-gj.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://yanjin-gj.com:8082/trackIndex.htm"
   },
   "arkas": {
     "displayName": "Arkas Line",
@@ -69828,6 +70232,15 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "documentCode"
         ]
+      },
+      {
+        "domains": [
+          "www.shengaoguojiwuliu.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
       }
     ],
     "detectionRules": [
@@ -69835,7 +70248,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^SA\\d{10}GJ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.shengaoguojiwuliu.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.shengaoguojiwuliu.com:8082/trackIndex.htm"
   },
   "chengchain": {
     "displayName": "Chengchuang Supply Chain",
@@ -69865,7 +70280,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://zjcc.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://zjcc.rtb56.com/track_query.aspx"
   },
   "ed-post": {
     "displayName": "ED POST",
@@ -69896,7 +70313,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.666post.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.666post.com:8082/trackIndex.htm"
   },
   "hcrd": {
     "displayName": "HCRD",
@@ -69926,7 +70345,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.xchcrd.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.xchcrd.com:8082/trackIndex.htm"
   },
   "hdgj": {
     "displayName": "Bright East International",
@@ -69956,7 +70377,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://134.175.244.145:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://134.175.244.145:8082/trackIndex.htm"
   },
   "hhh": {
     "displayName": "Haihehui International",
@@ -69987,7 +70410,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://szhhh.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://szhhh.rtb56.com/track_query.aspx"
   },
   "hjyt": {
     "displayName": "Hengjie Yutong",
@@ -70017,7 +70442,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://120.78.64.88:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://120.78.64.88:8082/trackIndex.htm"
   },
   "hytd": {
     "displayName": "HYTD Express",
@@ -70047,7 +70474,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://159.75.218.197:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://159.75.218.197:8082/trackIndex.htm"
   },
   "jgex": {
     "displayName": "JGEX",
@@ -70078,7 +70507,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.jgex.net:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.jgex.net:8082/trackIndex.htm"
   },
   "jthq": {
     "displayName": "JTHQ",
@@ -70112,7 +70543,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^JTHQ\\d{12}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://jthq.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://jthq.rtb56.com/track_query.aspx"
   },
   "lulu-express": {
     "displayName": "luluExpress",
@@ -70142,7 +70575,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://szcxsd.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://szcxsd.rtb56.com/track_query.aspx"
   },
   "qqwy": {
     "displayName": "Global Security",
@@ -70173,7 +70608,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.qqwy56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.qqwy56.com:8082/trackIndex.htm"
   },
   "qyun": {
     "displayName": "Qyun Express",
@@ -70203,7 +70640,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://106.52.192.65:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://106.52.192.65:8082/trackIndex.htm"
   },
   "shilianxin": {
     "displayName": "Shilianxin",
@@ -70232,7 +70671,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://47.108.154.213:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://47.108.154.213:8082/trackIndex.htm"
   },
   "suocang": {
     "displayName": "Suoexpress",
@@ -70263,7 +70704,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://42.193.237.14:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://42.193.237.14:8082/trackIndex.htm"
   },
   "szctc": {
     "displayName": "CTC Supply Chain",
@@ -70294,7 +70737,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://szctc.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://szctc.rtb56.com/track_query.aspx"
   },
   "vyang": {
     "displayName": "VYANG International",
@@ -70325,7 +70770,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://43.136.110.132:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://43.136.110.132:8082/trackIndex.htm"
   },
   "wokexp": {
     "displayName": "Wokexp",
@@ -70355,7 +70802,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.wokexp.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.wokexp.cn:8082/trackIndex.htm"
   },
   "xs-express": {
     "displayName": "Xinshu Logistics",
@@ -70387,7 +70836,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://tms.xs-exp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://tms.xs-exp.com:8082/trackIndex.htm"
   },
   "zxsy": {
     "displayName": "ZXSY",
@@ -70418,7 +70869,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.zxsywl.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.zxsywl.cn:8082/trackIndex.htm"
   },
   "asl-track": {
     "displayName": "ASL Track",
@@ -70482,7 +70935,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://106.52.54.99:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://106.52.54.99:8082/trackIndex.htm"
   },
   "huayutong": {
     "displayName": "Huayutong",
@@ -70513,7 +70968,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://szhyt.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://szhyt.rtb56.com/track_query.aspx"
   },
   "jytd": {
     "displayName": "Jieyi Tongda",
@@ -70545,7 +71002,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://123.207.50.250:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://123.207.50.250:8082/trackIndex.htm"
   },
   "keke-international": {
     "displayName": "Keke International",
@@ -70575,7 +71034,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://ywkk.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://ywkk.rtb56.com/track_query.aspx"
   },
   "meitongda": {
     "displayName": "MEITONGDA",
@@ -70603,7 +71064,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://119.91.196.60:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://119.91.196.60:8082/trackIndex.htm"
   },
   "sdh-express": {
     "displayName": "Lightning Monkey",
@@ -70634,7 +71097,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://182.254.152.160:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://182.254.152.160:8082/trackIndex.htm"
   },
   "sdk-express": {
     "displayName": "SDK Express",
@@ -70663,7 +71128,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://8.129.105.101:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://8.129.105.101:8082/trackIndex.htm"
   },
   "wcxex": {
     "displayName": "WCXEX",
@@ -70702,7 +71169,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.wcxex.com/track.html?c={trackingNumber}",
+    "trackingSearchUrl": "http://www.wcxex.com/track.html"
   },
   "we-logistics": {
     "displayName": "WE Logistics",
@@ -70731,7 +71200,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://shgj.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://shgj.rtb56.com/track_query.aspx"
   },
   "xys-logistics": {
     "displayName": "XYS Logistics",
@@ -70761,7 +71232,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://szxys.rtb56.com/track_query.aspx",
+    "trackingSearchUrl": "http://szxys.rtb56.com/track_query.aspx"
   },
   "ycex": {
     "displayName": "YCEX",
@@ -70790,7 +71263,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://159.75.78.252:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://159.75.78.252:8082/trackIndex.htm"
   },
   "centex": {
     "displayName": "CENTEX",
@@ -70991,8 +71466,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "srj"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "huayu-ex.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://huayu-ex.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://huayu-ex.com/"
   },
   "unicon-express-us": {
     "displayName": "UNICON Express USA",
@@ -71074,8 +71561,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "ylexp"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "open.ylexp.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://open.ylexp.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://www.ylexp.com/"
   },
   "z1-express": {
     "displayName": "Z1 Express",
@@ -71829,7 +72328,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.ahgjgyl.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://www.ahgjgyl.com:8082/trackIndex.htm"
   },
   "gls-sk": {
     "displayName": "GLS Slovakia",
@@ -71939,13 +72440,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "sunson",
       "recognitionRank": 47
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "111.230.206.59"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^SUN\\d{12}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://111.230.206.59:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://111.230.206.59:8082/trackIndex.htm"
   },
   "tongxi": {
     "displayName": "Tongxi Supply Chain",
@@ -71983,7 +72496,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^TX\\d{16}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://1.14.133.93:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://1.14.133.93:8082/trackIndex.htm"
   },
   "gls-si": {
     "displayName": "GLS Slovenia",
@@ -72094,7 +72609,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^DYJCN\\d{10}CN$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://43.138.180.250:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://43.138.180.250:8082/trackIndex.htm"
   },
   "eudore": {
     "displayName": "Eudore",
@@ -72188,7 +72705,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^JYT\\d{10}CN$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://118.195.157.162:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://118.195.157.162:8082/trackIndex.htm"
   },
   "qinhang-transportation": {
     "displayName": "Qinhang Transportation",
@@ -72205,8 +72724,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "qinhang-transportation"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.qinhang56.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.qinhang56.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://www.qinhang56.com/"
   },
   "u-speed-express": {
     "displayName": "U-Speed Express",
@@ -74276,13 +74807,25 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "esoway",
       "recognitionRank": 87
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.esoway.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^ES\\d{10}CA$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.esoway.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://www.esoway.com/"
   },
   "eurosender": {
     "displayName": "Eurosender",
@@ -74653,8 +75196,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "jdexpressusa"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.jdexpressusa.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.jdexpressusa.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://www.jdexpressusa.com/"
   },
   "jdxexpress": {
     "displayName": "JDX Express",
@@ -75187,8 +75742,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "roh56"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.roh56.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.roh56.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://www.roh56.com/"
   },
   "saetta-verde": {
     "displayName": "Saetta Verde",
@@ -75845,8 +76412,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yhtlogistics"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.yhtlogistics.com"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://www.yhtlogistics.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "trackingSearchUrl": "http://www.yhtlogistics.com/"
   },
   "zadbano": {
     "displayName": "Zadbano",
@@ -77862,8 +78441,20 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "runbail"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "rb.hlsz56.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://rb.hlsz56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://rb.hlsz56.com:8082/trackIndex.htm"
   },
   "zhongbang": {
     "displayName": "Zhongbang Logistics",
@@ -80804,13 +81395,25 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "tengyun"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "152.136.18.179"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^XCTY\\d{10}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://152.136.18.179:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://152.136.18.179:8082/trackIndex.htm"
   },
   "tianzheng": {
     "displayName": "Tianzheng International Freight",
@@ -80850,6 +81453,115 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://zstz.kingtrans.cn/WebTrack"
+  },
+  "shengtu": {
+    "displayName": "SHENGTU",
+    "aliases": [
+      "Shengtu",
+      "JYST",
+      "嘉运晟途",
+      "嘉运晟途供应链",
+      "深圳市嘉运晟途跨境供应链有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#0b5394",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "shengtu"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^ST\\d{10}NB$",
+        "confidence": "low"
+      }
+    ]
+  },
+  "szst": {
+    "displayName": "SZST",
+    "aliases": [
+      "Sizheng Shuntu",
+      "四正顺途",
+      "四正顺途国际物流",
+      "深圳市四正顺途国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ff6900",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "szst"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^SZST\\d{10}CN$",
+        "confidence": "low"
+      }
+    ]
+  },
+  "ybdexpress": {
+    "displayName": "Ybd Express",
+    "aliases": [
+      "YBD",
+      "邮必达",
+      "邮必达供应链",
+      "宁波邮必达供应链有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1d4f91",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ybdexpress"
+    },
+    "linkRules": [],
+    "detectionRules": []
+  },
+  "zhenna": {
+    "displayName": "Zhenna Supply Chain",
+    "aliases": [
+      "Zhenna",
+      "ZNGYL",
+      "臻纳"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1b6ec2",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "zhenna"
+    },
+    "linkRules": [
+      {
+        "domains": [
+          "ywjfgj.rtb56.com"
+        ],
+        "pathPattern": "^/track_query\\.aspx$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^ZN\\d{12}$",
+        "confidence": "low"
+      }
+    ]
   }
 } as const;
 
@@ -83362,7 +84074,11 @@ export const CARRIER_IDS = [
   "lion-queen",
   "rongding",
   "tengyun",
-  "tianzheng"
+  "tianzheng",
+  "shengtu",
+  "szst",
+  "ybdexpress",
+  "zhenna"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

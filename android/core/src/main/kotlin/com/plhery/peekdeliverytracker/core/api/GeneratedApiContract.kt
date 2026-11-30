@@ -2521,6 +2521,10 @@ value class CarrierId(val rawValue: String) {
         val Rongding = CarrierId("rongding")
         val Tengyun = CarrierId("tengyun")
         val Tianzheng = CarrierId("tianzheng")
+        val Shengtu = CarrierId("shengtu")
+        val Szst = CarrierId("szst")
+        val Ybdexpress = CarrierId("ybdexpress")
+        val Zhenna = CarrierId("zhenna")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -4978,6 +4982,10 @@ value class CarrierId(val rawValue: String) {
             Rongding,
             Tengyun,
             Tianzheng,
+            Shengtu,
+            Szst,
+            Ybdexpress,
+            Zhenna,
         )
     }
 }

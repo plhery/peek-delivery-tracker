@@ -92765,6 +92765,14 @@
     ]
   },
   {
+    "input": "CP999999995KZ",
+    "carrier": "kazpost",
+    "confidence": "high",
+    "candidates": [
+      "kazpost"
+    ]
+  },
+  {
     "input": "CPA8UDS0007611",
     "carrier": "couriersplease",
     "confidence": "high",
@@ -96460,110 +96468,74 @@
   },
   {
     "input": "EL020005713KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL020406583KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL020414430KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL020418051KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL180563646KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL180811365KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL180848484KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL189064170KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "EL189065475KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
@@ -99624,38 +99596,26 @@
   },
   {
     "input": "GH227838717KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "GH228306913KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
     "input": "GH229171761KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
@@ -102651,6 +102611,14 @@
     ]
   },
   {
+    "input": "JCZ0716018213DH",
+    "carrier": "jcex",
+    "confidence": "high",
+    "candidates": [
+      "jcex"
+    ]
+  },
+  {
     "input": "JCZ1006008960DH",
     "carrier": "jcex",
     "confidence": "high",
@@ -104990,11 +104958,30 @@
     ]
   },
   {
+    "input": "KUN8888896895",
+    "carrier": "kun-express",
+    "confidence": "high",
+    "candidates": [
+      "kun-express"
+    ]
+  },
+  {
     "input": "KUN9991027071",
     "carrier": "kun-express",
     "confidence": "high",
     "candidates": [
       "kun-express"
+    ]
+  },
+  {
+    "input": "KW9999999999901BR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "anjun"
+    ],
+    "asked": [
+      "anjun"
     ]
   },
   {
@@ -116236,14 +116223,10 @@
   },
   {
     "input": "RR055993425KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
@@ -117183,14 +117166,10 @@
   },
   {
     "input": "RW056328980KZ",
-    "carrier": "intl-post",
+    "carrier": "kazpost",
     "confidence": "high",
     "candidates": [
-      "intl-post"
-    ],
-    "asked": [
-      "kazpost",
-      "chronopost"
+      "kazpost"
     ]
   },
   {
@@ -119552,6 +119531,14 @@
     ]
   },
   {
+    "input": "ST0000294078NB",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "shengtu"
+    ]
+  },
+  {
     "input": "ST1034038254",
     "carrier": "unknown",
     "confidence": "low",
@@ -120205,6 +120192,14 @@
     ]
   },
   {
+    "input": "SYAEX99999901",
+    "carrier": "sunyou",
+    "confidence": "high",
+    "candidates": [
+      "sunyou"
+    ]
+  },
+  {
     "input": "SYCA007156427",
     "carrier": "sunyou",
     "confidence": "high",
@@ -120328,6 +120323,14 @@
     "confidence": "high",
     "candidates": [
       "lingdong"
+    ]
+  },
+  {
+    "input": "SZST0000058285CN",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "szst"
     ]
   },
   {
@@ -122913,6 +122916,14 @@
     ]
   },
   {
+    "input": "UU999999995KZ",
+    "carrier": "kazpost",
+    "confidence": "high",
+    "candidates": [
+      "kazpost"
+    ]
+  },
+  {
     "input": "UUS5B60564241706199",
     "carrier": "uniuni",
     "confidence": "high",
@@ -124879,6 +124890,17 @@
     ]
   },
   {
+    "input": "XN9999999999017",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "XN999999999980",
     "carrier": "unknown",
     "confidence": "low",
@@ -126738,6 +126760,14 @@
     "confidence": "low",
     "candidates": [
       "z-leading"
+    ]
+  },
+  {
+    "input": "ZN006682030310",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "zhenna"
     ]
   },
   {

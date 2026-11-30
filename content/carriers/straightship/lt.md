@@ -51,7 +51,7 @@ Grąžinama siunta vis dar gali būti nuskaityta depe ir vėl išsiųsta pristat
 
 ## „Straightship“ pristatymas Kanadoje: kas atveža siuntą
 
-„Straightship“ sekiklis skirtas Kanadai: jo antraštė yra „Canada B2C Shipment Tracking“. „Straightship“ teigia, kad jos nuosavas pristatymo tinklas apima 95% Kanados gyventojų su daugiau nei 85 pristatymo centrais, o išvežimo pristatyti eilutė žada pristatymą iki 21 val. Ji taip pat pristato Kinijos logistikos bendrovei [JS Express](carrier:js-express): „JS Express“ sekimas rodo „Straightship“ nuskaitymus Kanadoje, o kai „JS Express“ įraše yra `STRTD` arba `STRCA` numeris, „Peek“ pasitikrina ir „Straightship“.
+„Straightship“ sekiklis skirtas Kanadai: jo antraštė yra „Canada B2C Shipment Tracking“. „Straightship“ teigia, kad jos nuosavas pristatymo tinklas apima 95% Kanados gyventojų su daugiau nei 85 pristatymo centrais, o išvežimo pristatyti eilutė žada pristatymą iki 21 val. Ji taip pat pristato Kinijos logistikos bendrovės [JS Express](carrier:js-express) siuntas: „JS Express“ sekimas rodo „Straightship“ nuskaitymus Kanadoje, o kai „JS Express“ įraše yra `STRTD` arba `STRCA` numeris, „Peek“ pasitikrina ir „Straightship“.
 
 Siuntoms, kurias įveža į Kanadą iš JAV, „Straightship“ siūlo įvairius paskutinės mylios vežėjų variantus: savo tinklą, [Canada Post](carrier:canada-post) arba [UPS](carrier:ups), taip pat [Purolator](carrier:purolator) anglų kalbos puslapyje, bet „FedEx“ kinų kalbos puslapyje. Kuris pristatys, priklauso nuo siuntos. „Straightship“ teigia, kad ši paslauga pristato per 6–10 dienų ir sutvarko muitinę per 24 valandas. Jos sekiklis rodo tik „Straightship“ depus ir nenurodo kito vežėjo ar antro numerio.
 
@@ -71,7 +71,7 @@ Kurjeriu atkeliaujančiai siuntai Kanados pasienio tarnybų agentūra (CBSA) lei
 
 ## „Straightship“ siunta neatvyksta, dingo arba grąžinta
 
-**Kas imasi veiksmų.** „Straightship“ klientai yra pardavėjai ir platformos, siunčiantys per ją, todėl gavėjams pretenzijų tvarkos neskelbia. Dėl pinigų grąžinimo ar naujos siuntos kreipkitės į parduotuvę; dėl „SHEIN“ žr. [„SHEIN“ užsakymų sekimas](guide:shein-orders).
+**Kas imasi veiksmų.** „Straightship“ klientai yra pardavėjai ir platformos, siunčiantys per ją, ir ji gavėjams pretenzijų tvarkos neskelbia. Dėl pinigų grąžinimo ar naujos siuntos kreipkitės į parduotuvę; dėl „SHEIN“ žr. [„SHEIN“ užsakymų sekimas](guide:shein-orders).
 
 **Užstrigo prieš Kanadą.** `Package information is created in the system` be jokių vėlesnių įrašų reiškia, kad siunta dar nepasiekė „Straightship“ Kanadoje. Ji gali būti pakeliui iš Azijos. Paklauskite pardavėjo, kada išsiuntė; žr. [siuntos iš Kinijos sekimas](guide:tracking-from-china).
 

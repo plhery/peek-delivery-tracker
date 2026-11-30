@@ -51,7 +51,7 @@ Tagastamisel olev pakk võidakse depoos siiski uuesti skaneerida ja uuesti kohal
 
 ## Straightshipi tarne Kanadas: kes paki toob
 
-Straightshipi jälgija on mõeldud Kanadale: selle pealkiri on „Canada B2C Shipment Tracking“. Straightship ütleb, et tema enda tarnevõrk katab 95% Kanada elanikkonnast üle 85 tarnekeskusega, ja kohaletoimetamise rida lubab tarnet enne kella 21. See toimetab kohale ka Hiina logistikaettevõttele [JS Express](carrier:js-express): JS Expressi jälgimine näitab Straightshipi skaneeringuid Kanadas, ja kui JS Expressi kirjes on `STRTD`- või `STRCA`-number, küsib Peek ka Straightshipilt.
+Straightshipi jälgija on mõeldud Kanadale: selle pealkiri on „Canada B2C Shipment Tracking“. Straightship ütleb, et tema enda tarnevõrk katab 95% Kanada elanikkonnast üle 85 tarnekeskusega, ja kohaletoimetamise rida lubab tarnet enne kella 21. See toimetab kohale ka Hiina logistikaettevõtte [JS Express](carrier:js-express) pakke: JS Expressi jälgimine näitab Straightshipi skaneeringuid Kanadas, ja kui JS Expressi kirjes on `STRTD`- või `STRCA`-number, küsib Peek ka Straightshipilt.
 
 Pakkidele, mille see toob Kanadasse USA-st, pakub Straightship erinevaid viimase miili vedajate variante: oma võrk, [Canada Post](carrier:canada-post) või [UPS](carrier:ups), lisaks [Purolator](carrier:purolator) oma ingliskeelsel lehel, aga FedEx hiinakeelsel lehel. Milline neist, sõltub saadetisest. Straightship ütleb, et see teenus toimetab kohale 6 kuni 10 päevaga ja tollib 24 tunniga. Selle jälgija näitab ainult Straightshipi enda depoosid ega nimeta muud vedajat ega teist numbrit.
 

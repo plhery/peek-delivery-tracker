@@ -51,7 +51,7 @@ Paka, kas tiek atgriezta, joprojām var tikt noskenēta noliktavā un atkal nos�
 
 ## Straightship piegāde Kanādā: kas to atved
 
-Straightship izsekotājs paredzēts Kanādai: tā virsraksts ir „Canada B2C Shipment Tracking“. Straightship norāda, ka tā paša piegādes tīkls aptver 95% Kanādas iedzīvotāju ar vairāk nekā 85 piegādes centriem, un piegādes rindiņa sola piegādi līdz plkst. 21.00. Tas piegādā arī Ķīnas loģistikas uzņēmumam [JS Express](carrier:js-express): JS Express izsekošana rāda Straightship skenējumus Kanādā, un, kad JS Express ierakstā ir `STRTD` vai `STRCA` numurs, Peek pārbauda arī Straightship.
+Straightship izsekotājs paredzēts Kanādai: tā virsraksts ir „Canada B2C Shipment Tracking“. Straightship norāda, ka tā paša piegādes tīkls aptver 95% Kanādas iedzīvotāju ar vairāk nekā 85 piegādes centriem, un piegādes rindiņa sola piegādi līdz plkst. 21.00. Tas piegādā arī Ķīnas loģistikas uzņēmuma [JS Express](carrier:js-express) sūtījumus: JS Express izsekošana rāda Straightship skenējumus Kanādā, un, kad JS Express ierakstā ir `STRTD` vai `STRCA` numurs, Peek pārbauda arī Straightship.
 
 Pakām, kuras tas ieved Kanādā no ASV, Straightship piedāvā dažādas pēdējās jūdzes pārvadātāju iespējas: savu tīklu, [Canada Post](carrier:canada-post) vai [UPS](carrier:ups), kā arī [Purolator](carrier:purolator) savā angļu lapā, bet FedEx ķīniešu lapā. Kurš tieši piegādā, atkarīgs no sūtījuma. Straightship norāda, ka šis pakalpojums piegādā 6 līdz 10 dienu laikā un atmuito 24 stundu laikā. Tā izsekotājs rāda tikai Straightship noliktavas un nenosauc citu pārvadātāju vai otru numuru.
 

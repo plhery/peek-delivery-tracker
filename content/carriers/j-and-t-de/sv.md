@@ -59,7 +59,7 @@ Ett paket lämnat hos en granne lyder alltså `Your package has been successfull
 
 ## J&T Express Germany leverans: grannar, säkra platser och foton
 
-I de historiker Peek:s kod innehåller lastar J&T:s kurir paketet för en leveransrunda och levererar det, lämnar det hos ett utlämningsställe eller rapporterar varför leveransen misslyckades. Peek:s kod visar ingen överlämning till någon annan transportör: J&T:s spårning följer paketet tills det är levererat. Chauffören vid din dörr kan arbeta för en av J&T:s franchisepartners: på J&T:s webbplats står att de söker partners i hela Tyskland vars team levererar paket.
+I de historiker Peeks kod innehåller lastar J&T:s kurir paketet för en leveransrunda och levererar det, lämnar det hos ett utlämningsställe eller rapporterar varför leveransen misslyckades. Peeks kod visar ingen överlämning till någon annan transportör: J&T:s spårning följer paketet tills det är levererat. Chauffören vid din dörr kan arbeta för en av J&T:s franchisepartners: på J&T:s webbplats står att de söker partners i hela Tyskland vars team levererar paket.
 
 **Ute för leverans.** `Your package has been loaded and is on its way to you` betyder att paketet är ute på en leveransrunda. I dessa historiker kommer den timmar före leveransen samma morgon. J&T:s spårning ger inget leveransfönster eller förväntad dag, så Peek kan inte heller visa något.
 
@@ -67,9 +67,9 @@ I de historiker Peek:s kod innehåller lastar J&T:s kurir paketet för en levera
 
 **Leveransfoto.** J&T:s integritetspolicy för leveransbevis anger att chauffören fotograferar paketet vid överlämning till dig eller på en avtalad plats, och bara tar med paketet och den behövliga delen av platsen i bild; den som råkar komma med suddas automatiskt. J&T raderar fotot sex månader efter leverans som regel, kan spara det tills en reklamation som gjorts under den tiden är avslutad och kan visa det för avsändaren för att lösa en reklamation.
 
-**Nekat eller ej hittat.** Efter `Delivery failed, customer refused to accept` lastade kuriren paketet för en ny runda nästa morgon i de historiker Peek:s kod innehåller. Kontrollera adressen på din order efter `Delivery failed because the address could not be found`. Saknas något, som lägenhetsnummer eller namnet på porttelefonen, meddela butiken direkt: den bokade leveransen med adressen du gav. J&T:s FAQ säger också att man genast ska kontakta avsändaren eller shoppingplattformen: när ett paket väl har skickats beror möjligheten att ändra adress på var det befinner sig och avsändarens regler. `Returns have begun` kan följa efter en misslyckad leverans. Se [hur du ändrar leveransadress](guide:change-delivery-address) och [missade leveranser](guide:missed-delivery).
+**Nekat eller ej hittat.** Efter `Delivery failed, customer refused to accept` lastade kuriren paketet för en ny runda nästa morgon i de historiker Peeks kod innehåller. Kontrollera adressen på din order efter `Delivery failed because the address could not be found`. Saknas något, som lägenhetsnummer eller namnet på porttelefonen, meddela butiken direkt: den bokade leveransen med adressen du gav. J&T:s FAQ säger också att man genast ska kontakta avsändaren eller shoppingplattformen: när ett paket väl har skickats beror möjligheten att ändra adress på var det befinner sig och avsändarens regler. `Returns have begun` kan följa efter en misslyckad leverans. Se [hur du ändrar leveransadress](guide:change-delivery-address) och [missade leveranser](guide:missed-delivery).
 
-**Försök och uthämtning.** J&T:s webbplats anger varken antal leveransförsök, liggetid eller leveranstider och listar inga paketombud, paketboxar eller depåer där du kan hämta ett paket. En J&T Express Germany-rad som Peek:s kod känner till säger dock att paketet lämnats på ett utlämningsställe med detaljerna i ett mejl från J&T. Fråga butiken eller titta i dina leveransmeddelanden.
+**Försök och uthämtning.** J&T:s webbplats anger varken antal leveransförsök, liggetid eller leveranstider och listar inga paketombud, paketboxar eller depåer där du kan hämta ett paket. En J&T Express Germany-rad som Peeks kod känner till säger dock att paketet lämnats på ett utlämningsställe med detaljerna i ett mejl från J&T. Fråga butiken eller titta i dina leveransmeddelanden.
 
 ## J&T Express-paket försenat, borta eller returnerat
 
@@ -93,7 +93,7 @@ J&T Express Germanys kanaler enligt [dess kontaktsida](https://www.jtexpress.de/
 - **Leveransfoton och personuppgifter:** de-dpo@jtexpress.de (från integritetspolicyn för leveransbevis).
 - **Kontor:** J&T Express Germany GmbH, Am Giener 2, 55268 Nieder-Olm. Det juridiska meddelandet anger den registrerade adressen Wiesenhüttenstraße 11, 60329 Frankfurt am Main.
 
-Vid en onlinebeställning börjar du ändå med butiken: det var den som bokade leveransen hos J&T. För en marknadsplatsorder använder du hjälpen på ordersidan. På ett paket som slutat röra sig öppnar Peek:s länk "Get help from J&T Express Germany" J&T:s kontaktsida.
+Vid en onlinebeställning börjar du ändå med butiken: det var den som bokade leveransen hos J&T. För en marknadsplatsorder använder du hjälpen på ordersidan. På ett paket som slutat röra sig öppnar Peeks länk "Get help from J&T Express Germany" J&T:s kontaktsida.
 
 ## Spåra J&T Express Germany-paket med Peek
 

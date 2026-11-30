@@ -37,7 +37,7 @@ JS Express lapa uzskaita katru skenu kā laiku, vietu 【iekavās】 un tekstu, 
 | `Domestic allocation has begun`, `Under domestic allocation` | Joprojām JS Express noliktavā Ķīnā pēc šķirošanas un pirms nosūtīšanas. | „In transit“ |
 | `Waybill Generated for` | Kurjers jūsu valstī izveidojis savu pavadzīmi, kamēr sūtījums vēl atrodas JS Express noliktavā Ķīnā. | „Label created“ vai posms, kurā sūtījums jau bija, parasti „In transit“ |
 | `Arrive at transit center` | JS Express tranzīta centrā Ķīnā starp šķirošanu un izlidošanu. | „In transit“ |
-| `Item departed from origin.`, `Arrive at international airport to abroad` | Ceļā ārpus Ķīnas, tad lidostā Ķīnā. | „In transit“ |
+| `Item departed from origin.`, `Arrive at international airport to abroad` | Ceļā prom no noliktavas, tad lidostā Ķīnā. | „In transit“ |
 | `Arrived at export center`, `Exports Center Sorting and Packing`, `Arrived at Origin Port` | Dažās līnijās starp abiem iepriekšējiem: eksporta centrs Ķīnā sašķiro un iepako sūtījumu, tad tas sasniedz izejas ostu Ķīnā. | „In transit“ |
 | `Shipment arrived at facility and measured.`, `Depart from facility to service provider.` | Punkts Ķīnā nosver un nomēra sūtījumu, tad nosūta to tālāk līnijai, kas to pārvadā pa gaisu. | „In transit“ |
 | `Start on-site transportation and shipment` | Lidostā Ķīnā pēc ierašanās tur: sākusies apstrāde uz vietas, pirms Ķīnas eksporta muita izlaiž sūtījumu. | „In transit“ |

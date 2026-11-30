@@ -49,7 +49,7 @@ EXOHU je Express One Hungary: prvý stav znamená, že existuje iba štítok. Li
 
 ## Doručenie Express One, výdajné miesta a zmeškané doručenia
 
-**Kedy príde.** Predbežné oznámenie uvádza 4-hodinový interval. V ráno doručenia príde správa s 2-hodinovým oknom, ktoré Express One označuje len za orientačné: kuriér môže prísť skôr alebo neskôr. V ten deň stránka sledovania ukazuje, koľko zastávok má kuriér ešte pred vami. Cez víkend sa nedoručuje, s výnimkou plateného sobotného doručenia pre firemných odosielateľov.
+**Kedy príde.** Predbežné oznámenie uvádza 4-hodinový interval. Ráno v deň doručenia príde správa s 2-hodinovým oknom, ktoré Express One označuje len za orientačné: kuriér môže prísť skôr alebo neskôr. V ten deň stránka sledovania ukazuje, koľko zastávok má kuriér ešte pred vami. Cez víkend sa nedoručuje, s výnimkou plateného sobotného doručenia pre firemných odosielateľov.
 
 **Zmena doručenia.** Tlačidlo „Modification“ v rannej SMS alebo e-maile umožňuje zmeniť čas či adresu alebo poslať balík do výdajného miesta či boxu, čo funguje ešte aj hodinu pred príchodom kuriéra. Zmeny sú možné len v prvý deň doručenia a iba raz. Niektoré možnosti závisia od odosielateľa (veľký balík nemôže ísť do boxu). Podmienky Express One uvádzajú, že zmena sa počíta ako pokus o doručenie a môže byť spoplatnená; blogový príspevok Express One z roku 2024 uvádza, že presmerovanie je bezplatné.
 
@@ -57,7 +57,7 @@ EXOHU je Express One Hungary: prvý stav znamená, že existuje iba štítok. Li
 
 **Zmeškané doručenie.** Podľa podmienok Express One vás informuje e-mailom alebo SMS najneskôr nasledujúci pracovný deň, pokúsi sa doručiť ešte raz bezplatne a uskladní balík najdlhšie do 5. pracovného dňa. Medzitým môžete požiadať o nový dátum alebo výdajné miesto. Po druhom neúspešnom pokuse sa balík vráti odosielateľovi; blogový príspevok z roku 2024 uvádza, že najprv čaká 5 pracovných dní v centrálnom depe v Budapešti.
 
-**Výdajné miesta a boxy.** Mnohé obchody umožňujú vybrať si výdajné miesto alebo box Exopoint pri pokladni. Stránka výdajných miest Express One uvádza, že balík čaká až týždeň, 24/7. Jej blogové príspevky sa líšia: 3 dni v EXOBOXe, 2 dni v Alzaboxe, až 7 dní vo výdajnom mieste Packeta (2025), 72 hodín v boxe (2026), 5 dní vo výdajnom mieste (2024) a nepretržite sú otvorené len boxy EXOBOX a Alzabox. Vyzdvihnutie v budapeštianskom logistickom centre (H-1239 Budapest, Európa street 12, building L1) si vyžaduje dohodnutie termínu so zákazníckym servisom.
+**Výdajné miesta a boxy.** Mnohé obchody umožňujú vybrať si výdajné miesto alebo box Exopoint pri pokladni. Stránka výdajných miest Express One uvádza, že balík čaká až týždeň, 24/7. Blogové príspevky Express One sa líšia: 3 dni v EXOBOXe, 2 dni v Alzaboxe, až 7 dní vo výdajnom mieste Packeta (2025), 72 hodín v boxe (2026), 5 dní vo výdajnom mieste (2024) a nepretržite sú otvorené len boxy EXOBOX a Alzabox. Vyzdvihnutie v budapeštianskom logistickom centre (H-1239 Budapest, Európa street 12, building L1) si vyžaduje dohodnutie termínu so zákazníckym servisom.
 
 ## Zásielka Express One mešká, je poškodená alebo stratená
 

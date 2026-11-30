@@ -85,7 +85,7 @@ Peek afișează statusul, istoricul cu depozitul fiecărei scanări, ziua estima
 
 Cât timp ai coletul deschis în Peek, sau în ziua livrării lui cu notificările pornite, Peek verifică până la fiecare 10 minute; în ziua în care DPD France îl scanează ca ieșit la livrare, de la ora 6:00 ora Franței, la fiecare 2 minute cât timp răspunde propria pagină de urmărire a DPD, sau la fiecare 5 minute când Peek trebuie să deschidă acea pagină într-un browser. În rest verifică o dată pe oră. După 12 ore cu doar „Label created“ sau „Received by carrier“, ori două zile fără noutăți, verifică o dată pe oră indiferent cum îl urmărești, și la fiecare 6 ore după șapte zile în „Label created“. Când răspund doar serviciile de urmărire, Peek verifică o dată pe oră, la fiecare 3 ore după ce trece o zi fără o scanare nouă și, în ziua livrării, până la fiecare 15 minute cât timp coletul este deschis în Peek sau are notificările pornite.
 
-Când cea mai nouă scanare are patru zile vechime și coletul este încă la „Label created“, „Received by carrier“ sau „In transit“, Peek îl marchează cu ziua acelei scanări, cum ar fi „No tracking update since Mon 12 Oct“. Pagina coletului afișează atunci „Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking DPD France.“, cu un link „Get help from DPD France“ către pagina de serviciu clienți DPD France. După trei săptămâni fără o scanare nouă, afișează „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking DPD France.“
+Când cea mai nouă scanare are patru zile vechime și coletul este încă la „Label created“, „Received by carrier“ sau „In transit“, Peek îl marchează cu ziua acelei scanări, cum ar fi „No tracking update since Mon 12 Oct“. Pagina coletului afișează atunci „Parcels often go quiet on long flights, at customs or over a weekend.“, cu un link „Get help from DPD France“ către pagina de serviciu clienți DPD France. După trei săptămâni fără o scanare nouă, afișează „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
 
 Peek te poate notifica pentru „Every scan“, „Important steps“ sau „Delivery only“.
 
@@ -116,7 +116,7 @@ Da: sună la 09 70 80 85 66 în timpul programului sau scrie prin formular ori p
 - [DPD France: Quand mon colis sera-t-il livré ?](https://www.dpd.com/fr/en/faq/quand-mon-colis-sera-t-il-livre-2/) – program, 24 până la 48 de ore, interval de 3 ore
 - [DPD France: Dois-je répondre au sms ?](https://www.dpd.com/fr/en/faq/dois-je-repondre-au-sms-que-jai-recu-pour-ma-livraison-a-domicile/) – mesaje Predict
 - [DPD France: Comment re-planifier la livraison de mon colis ?](https://www.dpd.com/fr/en/faq/comment-re-planifier-la-livraison-de-mon-colis/) – limită 23:00, aviz, depunere la punct relais
-- [DPD France: myDPD, my way](https://www.dpd.com/fr/en/receiving-parcels/) – opțiuni de livrare
+- [DPD France: Receiving parcels](https://www.dpd.com/fr/en/receiving-parcels/) – opțiuni de livrare
 - [DPD France: Livraison à domicile DPD Predict](https://www.dpd.com/fr/fr/expedier-des-colis/domicile-predict/) – opțiuni, aplicația myDPD
 - [DPD France: Pendant combien de temps mon colis est-il gardé en relais Pickup ?](https://www.dpd.com/fr/en/faq/pendant-combien-de-temps-mon-colis-est-il-garde-en-relais-pickup/) – 9 zile
 - [DPD France: Retrait en agence](https://www.dpd.com/fr/en/faq/suite-a-une-demande-de-retrait-en-agence-pendant-combien-de-temps-mon-colis-est-il-garde-en-agence-d/) – 6 zile lucrătoare

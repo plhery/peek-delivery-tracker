@@ -10,13 +10,13 @@ Pengyou (捧友, 深圳市捧友供应链有限公司), dat zijn Engelse naam sc
 
 ## Pengyou-trackingnummer: hoe het eruitziet
 
-Pengyou publiceert geen nummerformaat, en geen enkele openbare pagina toont een volledig Pengyou-nummer. Het formaat dat Peek aan Pengyou koppelt bestaat uit drie letters, negen cijfers en PY. Met verzonnen cijfers:
+Pengyou publiceert geen nummerformaat, en geen enkele openbare pagina toont een volledig Pengyou-nummer. Het hoofdformaat dat Peek aan Pengyou koppelt bestaat uit drie letters, negen cijfers en PY. Met verzonnen cijfers:
 
 | Nummer | Wat het is |
 | --- | --- |
-| `ZZZ999999980PY` | Drie letters, negen cijfers en PY: het formaat dat Peek aan Pengyou koppelt. |
-| `AMS482917367YQ` | AMS, negen cijfers (met controlecijfer) en YQ: een ander formaat dat Peek bij Pengyou controleert. |
+| `ZZZ999999980PY` | Drie letters, negen cijfers en PY: het hoofdformaat dat Peek aan Pengyou koppelt. |
 | `ZZZ00000001PY` | Slechts acht cijfers: niet dat formaat. Controleer of er een cijfer ontbreekt. |
+| `AMS482917367YQ` | AMS, negen cijfers (met controlecijfer) en YQ: een ander formaat dat Peek bij Pengyou controleert. |
 | `RR482910576PY` | Twee letters, negen cijfers en PY: een internationaal postnummer, niet dat van Pengyou. |
 
 Kleine letters en spaties maken niet uit wanneer je het nummer in Peek plakt.

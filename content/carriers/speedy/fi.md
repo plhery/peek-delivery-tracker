@@ -16,7 +16,7 @@ Löydät sen:
 
 - Speedyn viestistä, jossa on Smart Control -linkki ja joka lähetetään sähköpostilla, tekstiviestillä tai Viberissä, kun lähettäjän paketti on käsitelty;
 - Speedy Mobile -sovelluksesta;
-- osoitekortista sen yleisistä lähetystiedoista viivakoodin yhteydestä, joka sisältää pakettinumeron;
+- osoitekortin yleisten lähetystietojen osiosta, jossa on pakettinumeron sisältävä viivakoodi;
 - kaupan lähetysvahvistuksesta, jos kauppa välittää sen edelleen.
 
 Eikö numeroa ole lainkaan? Katso [miten löydät seurantanumeron](guide:find-tracking-number).
@@ -56,7 +56,7 @@ Speedyn sivusto aukeaa bulgariaksi, ja kielivalinnalla sen voi vaihtaa englannik
 - maksaa verkossa kortilla, Google Paylla tai Apple Paylla;
 - täydentää puuttuvan osoitteen, kytkeä sähköposti-ilmoitukset päälle tai kieltäytyä paketista.
 
-Speedyn usein kysyttyjen kysymysten mukaan nämä muutokset voivat viivästyttää toimitusta jopa 2 päivää. Smart Control -sivu toteaa, ettei tekstiviestien ja Viber-viestien perillemenoa "cannot be guaranteed 100%", joten anna kaupalle sähköpostiosoite ja käytä Speedy Mobile -sovellusta.
+Speedyn usein kysyttyjen kysymysten mukaan nämä muutokset voivat viivästyttää toimitusta jopa 2 päivää. Smart Control -sivu toteaa, että tekstiviestien ja Viber-viestien perillemeno "cannot be guaranteed 100%", joten anna kaupalle sähköpostiosoite ja käytä Speedy Mobile -sovellusta.
 
 **Epäonnistunut toimitus.** Kuriiri soittaa rahtikirjassa olevaan numeroon. Jos vastaat, sovitte uudesta yrityksestä tai uudelleenohjauksesta; jos et, paketti menee lähimpään Speedyn toimipisteeseen. Pyydä toista yritystä Smart Controlissa tai numeroissa 1 7001 7001 (matkapuhelin) tai 0 7001 7001 (lankapuhelin).
 
@@ -94,7 +94,7 @@ Peek näyttää tällöin tilan, historian kunkin skannauksen kaupunkineen (ja m
 
 Speedyn sanamuodot näkyvät englanniksi siten kuin Speedy ne kirjoittaa; `Delivered` näkyy Peekin omin sanoin. Kun paketti on auki Peekissä tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa jopa 10 minuutin välein. Sinä päivänä, jona Speedy skannaa sen jakeluun, Peek tarkistaa 2 minuutin välein klo 6.00 Bulgarian aikaa alkaen, kun Speedyn oma seurantapalvelu vastaa, tai 5 minuutin välein, kun kyseinen seurantapalvelu vaatii selaimen; kun vain seurantapalvelut vastaavat, 15 minuutin välein. Kahden päivän jälkeen ilman uutisia (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created".
 
-Kun uusin skannaus on neljä päivää vanha ja paketti on yhä tilassa "Label created", "Received by carrier" tai "In transit", Peek merkitsee sen kyseisen skannauksen päivällä, kuten "No tracking update since Mon 12 Oct". Paketin sivu sanoo tällöin "Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Speedy." ja näyttää "Get help from Speedy" -linkin Speedyn yhteystietosivulle. Kolmen viikon jälkeen ilman uutta skannausta se sanoo "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Speedy."
+Kun uusin skannaus on neljä päivää vanha ja paketti on yhä tilassa "Label created", "Received by carrier" tai "In transit", Peek merkitsee sen kyseisen skannauksen päivällä, kuten "No tracking update since Mon 12 Oct". Paketin sivu sanoo tällöin "Parcels often go quiet on long flights, at customs or over a weekend." ja näyttää "Get help from Speedy" -linkin Speedyn yhteystietosivulle. Kolmen viikon jälkeen ilman uutta skannausta se sanoo "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek voi ilmoittaa sinulle valinnoilla "Every scan", "Important steps" tai "Delivery only". Se ei voi pidentää noutoaikaa eikä lähettää PIN-koodiasi uudelleen.
 

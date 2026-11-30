@@ -74,7 +74,7 @@ Seisuga 21. oktoober 2026 loetleb JCEX ühe komplekti kanaleid, kõik Hiinas:
 - **WeChat**: klienditeeninduse konto, märgitud saidi jaluses samade lahtiolekuaegadega.
 - **Peakontor**: Jiacheng International, 8th floor, Building T4, Tiehui Development Centre, 520 Jiuhe Road, Shangcheng District, Hangzhou, Zhejiang, Hiina.
 
-Kontaktleht loetleb ka müüjaid teenindavaid harukontoreid üle Hiina, kuid ühtegi kontakti välismaa saajatele. Tellimuse osas küsi müüjalt; lõpliku kohaletoimetamise osas kohaletoimetavalt vedajalt.
+Kontaktleht loetleb ka müüjaid teenindavaid harukontoreid üle Hiina, kuid mitte ühtegi kontakti välismaa saajatele. Tellimuse osas küsi müüjalt; lõpliku kohaletoimetamise osas kohaletoimetavalt vedajalt.
 
 ## Jälgi JCEX pakki Peekiga
 

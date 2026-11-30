@@ -53,6 +53,25 @@ describe('delivery_round_ends_at', () => {
     ] })).delivery_round_ends_at).toBe('2026-11-30T00:00:00+01:00');
   });
 
+  it('reads a round placed by its country alone on the clock of the newest town there, or the country\'s', () => {
+    // JS Express names only the US for its round: the parcel last showed in Los Angeles, so 16:59 there ends at its midnight.
+    const us = (earlier: string) => withEventPlaces(row({ carrier: 'js-express', carrier_data: { destination_country: 'US' }, tracking_events: [
+      { ...scan('in_transit', '2026-11-27T00:08:38Z'), provider_event_id: 'js-express:hub', location: earlier },
+      { ...scan('out_for_delivery', '2026-11-30T00:59:03Z'), provider_event_id: 'js-express:ofd', location: 'US' },
+    ] })).delivery_round_ends_at;
+    expect(us('Los Angeles, CA, US')).toBe('2026-11-30T00:00:00-08:00');
+    // With no town in the US, the country's main clock.
+    expect(us('')).toBe('2026-11-30T00:00:00-05:00');
+    // Speedaf keeps France's clock but states Réunion's +04:00 for a round there that names no place.
+    const reunion = (time: string) => withEventPlaces(row({ carrier: 'speedaf', carrier_data: { destination_country: 'RE' }, tracking_events: [
+      { ...scan('in_transit', '2026-11-25T18:16:03Z'), provider_event_id: 'speedaf:hub' },
+      { ...scan('out_for_delivery', '2026-11-25T19:16:04Z'), provider_event_id: 'speedaf:ofd', time },
+    ] })).delivery_round_ends_at;
+    expect(reunion('2026-11-25T23:16:04+04:00')).toBe('2026-11-26T00:00:00+04:00');
+    // A UTC instant states no clock: the carrier's stays.
+    expect(reunion('2026-11-25T19:16:04Z')).toBe('2026-11-26T00:00:00+01:00');
+  });
+
   it('is left out for a parcel whose newest scan is not out for delivery, or that is archived', () => {
     expect(served()).toBeUndefined();
     expect(served({ tracking_events: [...out('2026-11-20T06:10:00Z'), scan('delivered', '2026-11-20T11:00:00Z')] })).toBeUndefined();

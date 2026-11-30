@@ -18,7 +18,7 @@ const RELAYED_ROUND_DAYS: Readonly<Partial<Record<string, number>>> = { 'china-p
 
 /**
  * When the round a parcel went out on is over (`delivery_round_ends_at`): the end of the day of its newest scan, out
- * for delivery, on the clock where that scan was (`roundDayEnd`), or for a carrier that relays the destination post's
+ * for delivery, on the clock where that scan was (`roundZone`), or for a carrier that relays the destination post's
  * round (`RELAYED_ROUND_DAYS`) some days later; and when that day is over (`delivery_round_over_at`).
  * The apps say the parcel has had no tracking update since that scan once the round's end has passed, whatever the
  * device's clock, and stop showing it out for delivery (widgets, Live Activities) once its day has. None unless the
@@ -33,27 +33,52 @@ export function deliveryRound(row: JsonObject, served: JsonObject): { ends: stri
   if (current?.stage !== 'out_for_delivery') return null;
   // The scans served leave out their source: the stored row has it.
   const stored = Array.isArray(row.tracking_events) ? row.tracking_events.filter(isRecord).find((scan) => scan.id === current.id) : undefined;
-  const shown = served.tracking_events.filter(isRecord).find((scan) => scan.id === current.id);
-  const over = roundDayEnd(row, current.occurredAt, shown);
+  const shown = served.tracking_events.filter(isRecord);
+  const zone = roundZone(row, shown.find((scan) => scan.id === current.id), shown, stored?.time);
+  const at = zone ? DateTime.fromISO(current.occurredAt, { zone }) : null;
+  const over = at?.isValid ? at.startOf('day').plus({ days: 1 }).toISO({ suppressMilliseconds: true }) : deliveryDayEnd(row, current.occurredAt);
   if (!over) return null;
   const days = relayedRoundDays(row, stored);
   const ends = days ? DateTime.fromISO(over, { setZone: true }).plus({ days }).toISO({ suppressMilliseconds: true }) : over;
   return { ends: ends ?? over, over };
 }
 
+/** A time stating its offset: not a "Z", a UTC instant, nor "-00:00", an unknown one. */
+const STATED_OFFSET = /T[\d:.]+(?:\+\d{2}:?\d{2}|-(?!00:?00$)\d{2}:?\d{2})$/;
+
 /**
- * When the day of the scan that took the parcel out ends where that scan was: on the clock of the place the apps show
- * for it, in the parcel's destination country when that is known; else on the clock of the carrier delivering it
- * (`deliveryDayEnd`), not on the offset the scan states, which may be the origin's. A forwarder keeps its home clock
- * (JCEX's and XYL's China time for a round in the US or in France), which would end the round in the reader's morning.
+ * The clock of the place where the scan that took the parcel out was (`scan`, as served, beside the parcel's other
+ * `served` scans), in the parcel's destination country when that is known. Its round ends at midnight there, not on
+ * the clock of the carrier delivering it (`deliveryDayEnd`), nor on the offset the scan states, which may be the
+ * origin's. A forwarder keeps its home clock (JCEX's and XYL's China time for a round in the US or in France), which
+ * would end the round in the reader's morning.
+ * - When the apps place the scan in a town or a region, that place's clock.
+ * - Otherwise, the clock of the newest scan up to it placed in a town or a region of that country, or of the
+ *   destination when the scan has no place. A country with several clocks then keeps the right one: Los Angeles's,
+ *   not New York's.
+ * - Otherwise, the country's main clock: when the scan names that country, or when it names no place and `stated`, the
+ *   time it was given, has the offset that clock keeps then (Speedaf's +04:00 in Réunion).
+ * Null when none of these applies.
  */
-function roundDayEnd(row: JsonObject, occurredAt: string, shown: JsonObject | undefined): string | null {
+function roundZone(row: JsonObject, scan: JsonObject | undefined, served: readonly JsonObject[], stated: unknown): string | null {
+  const placeOf = (event: JsonObject | undefined) => isRecord(event?.place) && typeof event.place.country === 'string'
+    ? event.place as unknown as EventPlace : null;
   const data = isRecord(row.carrier_data) ? row.carrier_data : {};
-  const place = isRecord(shown?.place) && typeof shown.place.country === 'string' ? shown.place as unknown as EventPlace : null;
   const destination = typeof data.destination_country === 'string' ? data.destination_country.toUpperCase() : '';
-  const zone = place && (!destination || place.country.toUpperCase() === destination) ? placeTimeZone(place) : null;
-  const at = zone ? DateTime.fromISO(occurredAt, { zone }) : null;
-  return at?.isValid ? at.startOf('day').plus({ days: 1 }).toISO({ suppressMilliseconds: true }) : deliveryDayEnd(row, occurredAt);
+  const own = placeOf(scan);
+  const country = own?.country.toUpperCase() ?? destination;
+  if (!scan || !country || (own && destination && country !== destination)) return null;
+  const fine = (place: EventPlace | null): place is EventPlace => place !== null && place.country.toUpperCase() === country
+    && (place.precision === 'city' || Boolean(place.region));
+  if (fine(own)) return placeTimeZone(own);
+  const at = Date.parse(String(scan.occurred_at));
+  const time = (event: JsonObject) => Date.parse(String(event.occurred_at));
+  const before = served.filter((event) => fine(placeOf(event)) && time(event) <= at).sort((a, b) => time(b) - time(a))[0];
+  if (before) return placeTimeZone(placeOf(before)!);
+  const main = placeTimeZone({ country, precision: 'country', latitude: 0, longitude: 0, name: country });
+  if (own || !main) return main;
+  const offset = typeof stated === 'string' && STATED_OFFSET.test(stated) ? DateTime.fromISO(stated, { setZone: true }) : null;
+  return offset?.isValid && offset.offset === DateTime.fromMillis(at, { zone: main }).offset ? main : null;
 }
 
 /**

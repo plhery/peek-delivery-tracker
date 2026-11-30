@@ -203,7 +203,8 @@ Key server modules:
     none when the parcel's details can't be read). The owner reads them as the carrier wrote them. A viewer's carrier link opens the carrier's page for typing a number in (the
     catalog's `trackingSearchUrl`), or is left out when the carrier has none.
   - A parcel registered, accepted or in transit with no new scan for four days, or out for delivery
-    on a day that has ended where its scan was, else on the clock of the carrier delivering it (the server serves that
+    on a day that has ended where its scan was (for a scan placed only by its country, where the parcel last showed in
+    a town there), else on the clock of the carrier delivering it (the server serves that
     day's end as `delivery_round_ends_at`, `src/server/deliveryRound.ts`; three days later for a China Post round,
     whose relay leaves out the destination post's attempts, while the apps' widgets and Live Activities stop treating
     it as out for delivery at the day's own end, `delivery_round_over_at`), is flagged with the day of its latest scan, links

@@ -6762,6 +6762,45 @@ describe('TrackingSyncService', () => {
     expect(saved.carrier).toBe('z-leading');
   });
 
+  it('asks the delivery carrier a provider names while the carrier the parcel is filed under does not know the number', async () => {
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    const store = eventStore();
+    const client = Object.assign(store.client, {
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
+    // Spee-Dee's shape takes a Super Parcel number that ParcelsApp follows to JS Express's; numbers, wording and clocks
+    // are invented.
+    const handed = { time: '2026-11-29T13:37:00Z', description: 'Handed to the delivery company', stage: 'in_transit' };
+    const provider = (...events: Array<typeof handed>): CarrierResult => ({ status: 'in_transit', current_stage: 'in_transit',
+      last_update: events[0].time, delivery_carrier: 'js-express', delivery_tracking_number: 'JSEDE4829175063YQ', events });
+    const sorted = { time: '2026-11-30T10:40:00Z', description: 'Arrived at the sorting centre', stage: 'in_transit' };
+    const adapter = { fetch: vi.fn().mockRejectedValueOnce(new CarrierError('not_found', 'spee-dee', 'Unknown parcel'))
+      .mockRejectedValueOnce(new CarrierError('not_found', 'js-express', 'Unknown parcel'))
+      .mockResolvedValueOnce({ status: 'in_transit', current_stage: 'in_transit', last_update: sorted.time, events: [sorted] }),
+    fetchUniversal: vi.fn().mockResolvedValueOnce(provider(handed))
+      .mockResolvedValue(provider({ ...sorted, description: 'Sorted' }, handed)) };
+    let saved: JsonObject = { id: 'filed-elsewhere', carrier: 'spee-dee', tracking_number: 'SP7302948165092741', current_stage: 'pending',
+      created_at: '2026-11-30T10:18:00Z', one_off: true };
+    const check = async (at: string) => {
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+        .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+      saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
+      return saved.carrier_data as JsonObject;
+    };
+    // Spee-Dee does not know the number, and JS Express not yet: the provider serves the parcel, and the ask is kept.
+    let data = await check('2026-11-30T10:18:00Z');
+    expect(adapter.fetch.mock.calls.map((call) => call.slice(0, 2)))
+      .toEqual([['spee-dee', 'SP7302948165092741'], ['js-express', 'JSEDE4829175063YQ']]);
+    expect(data.delivery_probe).toMatchObject({ carrier: 'js-express', number: 'JSEDE4829175063YQ', misses: 1 });
+    expect(saved.current_stage).toBe('in_transit');
+    // While Spee-Dee waits out its "not found", the provider's news asks JS Express, which takes the parcel over.
+    data = await check('2026-11-30T10:50:00Z');
+    expect(adapter.fetch.mock.calls.map((call) => call.slice(0, 2)).slice(2)).toEqual([['js-express', 'JSEDE4829175063YQ']]);
+    expect(data).toMatchObject({ active_tracking_carrier: 'js-express', active_tracking_number: 'JSEDE4829175063YQ',
+      original_carrier: 'spee-dee', original_tracking_number: 'SP7302948165092741' });
+    expect(saved.carrier).toBe('spee-dee');
+  });
+
   it.each([
     ['no post', 'intl-post', 'RR123456785MK'],
     // A post with no adapter of its own: Montenegro Post issued the item.

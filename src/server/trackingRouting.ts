@@ -2528,8 +2528,13 @@ export class TrackingRouter {
       // own (DPD Poland's number for a Z-Leading parcel), or the destination of a postal item, whose post
       // delivers it, whether the item is filed under no post (intl-post) or under a post with no adapter
       // (Russian Post), as a carrier's own answer does: that carrier is asked, at the gaps of a carrier's
-      // named partner, and answers for the parcel once its own scans confirm it.
-      const partner = this.options.handoff && !directCarrier(declared) && declared !== 'unknown'
+      // named partner, and answers for the parcel once its own scans confirm it. So is the partner of a parcel
+      // filed under a carrier whose adapter does not know the number (a Super Parcel number Spee-Dee's shape
+      // takes), while that carrier waits out its "not found": unless this check asked it with a partner already
+      // on record, which its own lookup asked.
+      const unknownToFiled = directCarrier(declared) && state.failures[declared]?.kind === 'not_found' && !state.failures[declared]?.passing
+        && (!attemptedDirect.has(declared) || !deliveryHandoff(declared, number, metadata as CarrierResult, countryHint));
+      const partner = this.options.handoff && (!directCarrier(declared) || unknownToFiled) && declared !== 'unknown'
         && !metadata.original_carrier && universalNumber === number && !withoutProgress
         ? deliveryHandoff(declared, number, value.result) : null;
       if (partner?.basis === 'partner' || partner?.basis === 'destination') {

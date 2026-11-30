@@ -20573,7 +20573,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Tunis",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "la-poste-tunisienne"
     },
     "linkRules": [
       {
@@ -21048,7 +21048,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Toronto",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "polaris-transport"
     },
     "trackingUrlTemplate": "https://polaristransport.com/en/trace-polaris.php?pro={trackingNumber}",
     "linkRules": [
@@ -38585,7 +38585,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jerusalem",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gcx"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -46501,7 +46501,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cupost"
     },
     "trackingUrlTemplate": "https://www.cupost.co.kr/postbox/delivery/allResult.cupost?invoice_no={trackingNumber}",
     "linkRules": [
@@ -74721,7 +74721,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Rome",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "mbe-it"
     },
     "trackingUrlTemplate": "https://www.mbe.it/it/tracking?c={trackingNumber}",
     "linkRules": [
@@ -77923,6 +77923,53 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": []
+  },
+  "smurfs-express": {
+    "displayName": "Smurf's Express",
+    "aliases": [
+      "Smurfs Express",
+      "蓝精灵速递",
+      "深圳蓝精灵速递有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1f6fd1",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "smurfs-express",
+      "recognitionRank": 677,
+      "recognitionPattern": "^LP\\d{8}$"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^LP\\d{8}$",
+        "confidence": "low"
+      }
+    ]
+  },
+  "unieuro": {
+    "displayName": "Unieuro",
+    "aliases": [
+      "Unieuro S.p.A."
+    ],
+    "countries": [
+      "IT"
+    ],
+    "color": "#f57b00",
+    "selectable": true,
+    "timezone": "Europe/Rome",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "unieuro"
+    },
+    "trackingUrlTemplate": "https://tracking.unieuro.it/?t={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.unieuro.it/"
   }
 } as const;
 
@@ -80337,7 +80384,9 @@ export const CARRIER_IDS = [
   "zhongbang",
   "bluecare-express",
   "fandaguoji",
-  "stonewzealand"
+  "stonewzealand",
+  "smurfs-express",
+  "unieuro"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

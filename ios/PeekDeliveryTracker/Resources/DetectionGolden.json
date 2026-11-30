@@ -19972,6 +19972,27 @@
     ]
   },
   {
+    "input": "1242377812",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "cargus",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "gls-es"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "124664681",
     "carrier": "unknown",
     "confidence": "low",
@@ -56146,6 +56167,16 @@
     ]
   },
   {
+    "input": "51194307",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
+    ]
+  },
+  {
     "input": "51233123",
     "carrier": "unknown",
     "confidence": "low",
@@ -61336,6 +61367,16 @@
     "asked": [
       "fedex-pl",
       "aras-kargo"
+    ]
+  },
+  {
+    "input": "60153976",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
     ]
   },
   {

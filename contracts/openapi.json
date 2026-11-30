@@ -81603,6 +81603,44 @@
       ],
       "trackingSearchUrl": "https://www.trackmyshipment.co/",
       "helpUrl": "https://support.easyship.com/"
+    },
+    "dekun-logistics": {
+      "displayName": "Dekun Logistics",
+      "aliases": [
+        "德坤物流",
+        "深圳德坤物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ffb100",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dekun-logistics"
+      },
+      "linkRules": [],
+      "detectionRules": []
+    },
+    "shengfeng-logistics": {
+      "displayName": "Shengfeng Logistics",
+      "aliases": [
+        "盛丰物流",
+        "盛丰物流集团有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#4e0e13",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shengfeng-logistics"
+      },
+      "linkRules": [],
+      "detectionRules": []
     }
   },
   "servers": [
@@ -88346,7 +88384,9 @@
           "szst",
           "ybdexpress",
           "zhenna",
-          "easyship"
+          "easyship",
+          "dekun-logistics",
+          "shengfeng-logistics"
         ]
       },
       "Stage": {

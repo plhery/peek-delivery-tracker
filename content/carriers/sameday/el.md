@@ -33,7 +33,7 @@ updated: 2026-11-29
 | `The courier will deliver the parcel soon. Additional details are available in the SAMEDAY App, email or SMS.` | Προς παράδοση, στην πόρτα σας ή σε easybox. |
 | `The parcel has arrived at the delivery point. Pickup details are available in the SAMEDAY App, email or SMS.` | Έτοιμο για παραλαβή σε easybox ή SAMEDAY point. |
 | `The parcel was redirected. As soon as it is in the courier's possession, it will be processed as requested.` | Κάποιος ζήτησε να σταλεί σε σημείο παραλαβής αντί για τη διεύθυνση. |
-| `The parcel has been successfully delivered.` | Παραδόθηκε, συμπεριλαμβανομένου του όταν το πήρατε από easybox. |
+| `The parcel has been successfully delivered.` | Παραδόθηκε· ισχύει και όταν το πήρατε από easybox. |
 
 Το «The courier will deliver the parcel soon» εμφανίζεται επίσης όταν ο διανομέας κατευθύνεται σε easybox και όχι στην πόρτα σας. Το PIN ή ο κωδικός QR παραλαβής δεν εμφανίζεται ποτέ στη σελίδα εντοπισμού, μόνο στην εφαρμογή, στο email ή στο SMS. Μια αποτυχημένη παράδοση και μια επιστροφή στον αποστολέα έχουν δικές τους γραμμές, τις οποίες το Peek κατατάσσει ως «Delivery attempted» και «Returned to sender». Μια γραμμή ανακατεύθυνσης μπορεί να εμφανιστεί πριν η Sameday παραλάβει το δέμα. Και μετά από μια γραμμή επιστροφής, το «successfully delivered» σημαίνει ότι το δέμα έφτασε στον αποστολέα.
 
@@ -75,7 +75,7 @@ updated: 2026-11-29
 
 Ενώ έχετε το δέμα ανοιχτό στο Peek, ή την ημέρα παράδοσής του με ενεργοποιημένες τις ειδοποιήσεις, το Peek ελέγχει έως και κάθε 10 λεπτά· την ημέρα που η Sameday το σαρώνει προς παράδοση, από τις 6:00 π.μ. ώρα Ρουμανίας και Βουλγαρίας, κάθε 2 λεπτά όσο απαντά η ίδια η υπηρεσία εντοπισμού της Sameday. Διαφορετικά ελέγχει κάθε ώρα. Μετά από 12 ώρες με μόνο «Label created» ή «Received by carrier», ή δύο ημέρες χωρίς νέα, ελέγχει κάθε ώρα ανεξάρτητα από το πώς το παρακολουθείτε, και κάθε 6 ώρες μετά από επτά ημέρες σε κατάσταση «Label created». Αν η υπηρεσία εντοπισμού της Sameday δεν απαντά και το Peek πρέπει να χρησιμοποιήσει υπηρεσίες εντοπισμού, ελέγχει κάθε ώρα, κάθε 3 ώρες μόλις περάσει μία ημέρα χωρίς νέα σάρωση, και την ημέρα παράδοσης έως και κάθε 15 λεπτά ενώ το δέμα είναι ανοιχτό στο Peek ή έχει ενεργοποιημένες τις ειδοποιήσεις.
 
-Όταν η νεότερη σάρωση είναι τεσσάρων ημερών και το δέμα βρίσκεται ακόμη σε «Label created», «Received by carrier» ή «In transit», το Peek το επισημαίνει με την ημέρα εκείνης της σάρωσης, όπως «No tracking update since Mon 12 Oct». Η σελίδα του δέματος αναφέρει τότε «Parcels often go quiet on long flights, at customs or over a weekend. Peek keeps asking Sameday.», με σύνδεσμο «Get help from Sameday» προς τη σελίδα επικοινωνίας του sameday.ro. Μετά από τρεις εβδομάδες χωρίς νέα σάρωση, αναφέρει «Nothing new for over three weeks. If it still hasn’t arrived, ask the seller. Peek keeps asking Sameday.»
+Όταν η νεότερη σάρωση είναι τεσσάρων ημερών και το δέμα βρίσκεται ακόμη σε «Label created», «Received by carrier» ή «In transit», το Peek το επισημαίνει με την ημέρα εκείνης της σάρωσης, όπως «No tracking update since Mon 12 Oct». Η σελίδα του δέματος αναφέρει τότε «Parcels often go quiet on long flights, at customs or over a weekend.», με σύνδεσμο «Get help from Sameday» προς τη σελίδα επικοινωνίας του sameday.ro. Μετά από τρεις εβδομάδες χωρίς νέα σάρωση, αναφέρει «Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.»
 
 Το Peek μπορεί να σας ειδοποιεί για «Every scan», «Important steps» ή «Delivery only». Δεν μπορεί να παρατείνει τη φύλαξη σε easybox ούτε να σας στείλει PIN.
 

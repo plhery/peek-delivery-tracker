@@ -104,7 +104,7 @@ Shouwus sporing giver hverken kurerens navn eller nummer ud over, hvad en skanni
 
 ## Shouwu-pakke når ikke frem eller sporing sidder fast
 
-**`Not Found`.** Shouwu giver fire grunde: det har ikke modtaget pakken endnu, ikke skannet den endnu, nummeret er forkert, eller pakken blev sendt for så længe siden, at sporingen er væk. Behandlingen tager normalt et par dage. Peek viser "Waiting for Shouwu International" og bliver ved med at tjekke. Hvis Shouwu stadig ikke kender nummeret to dage senere, og intet andet har svaret på det, viser Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Tjek nummeret tegn for tegn; hvis intet kommer efter et par dage, spørg sælgeren.
+**`Not Found`.** Shouwu giver fire grunde: det har ikke modtaget pakken endnu, ikke skannet den endnu, nummeret er forkert, eller pakken blev sendt for så længe siden, at sporingen er væk. Ifølge Shouwu tager behandlingen normalt et par dage. Peek viser "Waiting for Shouwu International" og bliver ved med at tjekke. Hvis Shouwu stadig ikke kender nummeret to dage senere, og intet andet har svaret på det, viser Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Tjek nummeret tegn for tegn; hvis intet kommer efter et par dage, spørg sælgeren.
 
 **Sidder fast på `Preparing`, `Shipment information received` eller `Carrier received the shipment`.** Shouwu har ikke pakken endnu eller har ikke sendt den af sted fra lageret. Spørg sælgeren, hvornår den blev indleveret.
 

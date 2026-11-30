@@ -19,7 +19,7 @@ import type { GivenPostcode } from '../../lib/postcodeMemory';
 const UPS = '1ZDEMO202600000001';
 const SHARED = '01234564890123'; // A shape several carriers use: the carriers are asked.
 const EXPRESS = '0000000046'; // Ten digits: DHL Express shares this shape with other carriers.
-const SHAPELESS = 'DEMO4471203'; // No carrier's shape: nobody can be asked.
+const SHAPELESS = 'DEMO447120'; // No carrier's shape: nobody can be asked.
 const AMAZON = 'TBA123476789012';
 const TYPO = 'LX1234367B5DE';
 const PICKUP = '204617'; // Six digits: a locker's or a pickup point's code.

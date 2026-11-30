@@ -108,7 +108,7 @@ test('says what is wrong with the input: no number, an order number, a check dig
 
 test('asks for the postcode a chosen carrier needs before opening the parcel', async ({ page }) => {
   await openDoor(page);
-  await field(page).fill('DEMO4471203');
+  await field(page).fill('DEMO447120');
   await page.getByRole('button', { name: 'Change', exact: true }).click();
   const picker = page.getByRole('dialog', { name: 'Carrier' });
   await picker.getByRole('combobox', { name: 'Search carriers' }).fill('GLS Switz');
@@ -122,7 +122,7 @@ test('asks for the postcode a chosen carrier needs before opening the parcel', a
   await postcode.fill('8004');
   await postcode.press('Enter');
   await expect(page).toHaveURL(parcelAddress);
-  await expect(page.getByText('DEMO4471203', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('DEMO447120', { exact: true }).first()).toBeVisible();
 });
 
 test('lists the parcels of this device, opens one already followed instead of looking it up again, and forgets them all', async ({ page }) => {
@@ -230,7 +230,7 @@ test('fits a 320 px phone in German and in the dark, in every state of the field
   await expect(page).toHaveURL(/\/$/);
 
   // The carrier's line holds its place: naming the carrier moves nothing below it.
-  await input.fill('DEMO4471203');
+  await input.fill('DEMO447120');
   await expect(page.locator('.door-line')).toContainText('Paketdienst');
   const before = await page.locator('.door-pip').boundingBox();
   await page.getByRole('button', { name: 'Ändern', exact: true }).click();

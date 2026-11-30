@@ -509,7 +509,7 @@ describe('FrontDoor', () => {
 
   it('offers the carrier picker beside the carrier line', async () => {
     const { user, field, track } = door();
-    await user.type(field, 'DEMO4471203');
+    await user.type(field, 'DEMO447120');
     await user.tab();
     await user.click(screen.getByRole('button', { name: 'Change' }));
     const picker = await screen.findByRole('dialog', { name: 'Carrier' });
@@ -520,7 +520,7 @@ describe('FrontDoor', () => {
     expect(screen.getByRole('textbox', { name: 'Delivery postcode' })).toHaveFocus();
     await user.keyboard('8004');
     await user.click(track);
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471203', carrier: 'gls-ch', dpdPostcode: '8004' }, expect.any(AbortSignal)));
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO447120', carrier: 'gls-ch', dpdPostcode: '8004' }, expect.any(AbortSignal)));
   });
 
   it('says before tracking that a carrier picked by hand issues no number like this one', async () => {
@@ -569,7 +569,7 @@ describe('FrontDoor', () => {
 
   it('hands the keyboard back to “Change” when the picker closes without a choice, in a browser that leaves a clicked button unfocused', async () => {
     const { user, field } = door();
-    await user.type(field, 'DEMO4471203');
+    await user.type(field, 'DEMO447120');
     await user.tab();
     const change = screen.getByRole('button', { name: 'Change' });
     expect(change).not.toHaveFocus();
@@ -827,10 +827,10 @@ describe('FrontDoor', () => {
 
   it('asks the carrier whose page’s box the number was typed into, even about a number of no known shape', async () => {
     mocks.detect.mockImplementation(async (trackingNumber: string) => ({ trackingNumber, carrier: 'mtscn', asked: ['mtscn'] }));
-    writeCarrierHandoff('DEMO4471203', Date.now(), { carrier: 'mtscn' });
+    writeCarrierHandoff('DEMO447120', Date.now(), { carrier: 'mtscn' });
     render(<FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} />, { wrapper: servingGuides });
-    expect(mocks.detect).toHaveBeenCalledWith('DEMO4471203', expect.any(AbortSignal), false, 'mtscn');
-    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO4471203', carrier: 'mtscn' }, expect.any(AbortSignal)));
+    expect(mocks.detect).toHaveBeenCalledWith('DEMO447120', expect.any(AbortSignal), false, 'mtscn');
+    await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'DEMO447120', carrier: 'mtscn' }, expect.any(AbortSignal)));
   });
 
   it('looks up a number typed into a carrier’s page’s box once it opens, and only that once', async () => {

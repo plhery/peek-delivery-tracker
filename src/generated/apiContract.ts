@@ -315,6 +315,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^AENM\\d{10}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^ECSC00AARO\\d{8}$",
         "confidence": "low"
       },
@@ -827,10 +831,6 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^0031\\d{27}$",
-        "confidence": "low"
-      },
-      {
-        "pattern": "^ESUS\\d{9}$",
         "confidence": "low"
       },
       {
@@ -2022,10 +2022,6 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^AHOY[A-Z0-9]{8}$",
         "confidence": "high"
-      },
-      {
-        "pattern": "^ESUS\\d{9}$",
-        "confidence": "low"
       },
       {
         "pattern": "^EEUS\\d{9}[A-Z]{2}\\d$",
@@ -17077,8 +17073,7 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^ML[A-Z]{2}\\d{7}R$",
-        "confidence": "low",
-        "preferred": true
+        "confidence": "high"
       },
       {
         "pattern": "^MMXQP\\d{9}[ENR]$",
@@ -81562,6 +81557,47 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ]
+  },
+  "easyship": {
+    "displayName": "Easyship",
+    "aliases": [
+      "EasyShip",
+      "Easyship Tracking",
+      "trackmyshipment.co"
+    ],
+    "countries": [
+      "US",
+      "HK",
+      "SG",
+      "AU",
+      "CA",
+      "GB"
+    ],
+    "color": "#1a2a36",
+    "selectable": true,
+    "timezone": "UTC",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "easyship"
+    },
+    "trackingUrlTemplate": "https://www.trackmyshipment.co/shipment-tracking/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.trackmyshipment.co",
+          "trackmyshipment.co"
+        ],
+        "path": "^/shipment-tracking/(ES[A-Z]{2}\\d{6,14})/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^ESUS\\d{9}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://www.trackmyshipment.co/",
+    "helpUrl": "https://support.easyship.com/"
   }
 } as const;
 
@@ -84078,7 +84114,8 @@ export const CARRIER_IDS = [
   "shengtu",
   "szst",
   "ybdexpress",
-  "zhenna"
+  "zhenna",
+  "easyship"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

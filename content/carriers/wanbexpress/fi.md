@@ -70,7 +70,7 @@ WanbExpressin skannaukset seuraavat pakettia ulos Kiinasta, tullin läpi ja edel
 
 **Mitä Peekin koodi näyttää.** Saksaan menevässä paketissa WanbExpressin historia näyttää iMilen jakajana, ja yksi WanbExpress-skannaus nimeää Poste Italianen verkoston. Isoon-Britanniaan menevässä paketissa InPostin rivit tulevat läpi.
 
-**Toimitusyritykset ja nouto.** Kuka tahansa toimittaa, hänen omat sääntönsä pätevät: kuinka monta yritystä tehdään, jätetäänkö ilmoituslappu, missä toimittamaton paketti odottaa ja kuinka kauan. Peek ei löytänyt WanbExpressiltä sääntöjä näistä mistään. Kun tiedät kuljetusyhtiön ja sen numeron, tarkista sen oma seuranta ja kysy siltä uuden toimituksen sopimisesta. Katso [epäonnistunut toimitus](guide:missed-delivery).
+**Toimitusyritykset ja nouto.** Toimittavan yhtiön omat säännöt pätevät: kuinka monta yritystä tehdään, jätetäänkö ilmoituslappu, missä toimittamaton paketti odottaa ja kuinka kauan. Peek ei löytänyt WanbExpressiltä sääntöjä näistä mistään. Kun tiedät kuljetusyhtiön ja sen numeron, tarkista sen oma seuranta ja kysy siltä uuden toimituksen sopimisesta. Katso [epäonnistunut toimitus](guide:missed-delivery).
 
 ## WanbExpress-paketti ei saavu tai seuranta on jumissa
 

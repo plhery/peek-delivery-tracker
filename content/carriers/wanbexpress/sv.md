@@ -78,7 +78,7 @@ WanbExpress skanningar följer paketet ut ur Kina, genom tullen och vidare till 
 
 **Fast på `Shipping Order Created.` eller `Parcel Data Received`.** Butiken har bokat försändelsen, men WanbExpress har inte skannat paketet än. Fråga butiken när den lämnade över paketet.
 
-**Fast efter `Parcel arrives at Airport, Parcel Arrival`.** Paketet väntar troligen på importtullen. In i EU (till exempel Tyskland eller Italien) gäller 3 € i tull per varuslag på paket värda upp till 150 € och, sedan den 1 november 2026, en unionshanteringsavgift på 2 € per varuslag oavsett värde. Om du blir ombedd att betala importavgifter, se [paket som hålls i tullen](guide:customs); om det ligger kvar länge, meddela säljaren. Mer i [varför spårningen slutar uppdateras](guide:tracking-not-updating).
+**Fast efter `Parcel arrives at Airport, Parcel Arrival`.** Paketet väntar troligen på importtullen. In i EU (till exempel Tyskland eller Italien) beläggs varor köpta online med 3 € i tull per varuslag på paket värda upp till 150 € och, sedan den 1 november 2026, en unionshanteringsavgift på 2 € per varuslag oavsett värde. Om du blir ombedd att betala importavgifter, se [paket som hålls i tullen](guide:customs); om det ligger kvar länge, meddela säljaren. Mer i [varför spårningen slutar uppdateras](guide:tracking-not-updating).
 
 **Inget efter `Custom clearance completed`.** Det levererande fraktbolaget har paketet eller får det snart, och dess egen spårning kan ligga före WanbExpress. Hitta dess namn och nummer i WanbExpress spårning, eller fråga säljaren vilket bolag som levererar och under vilket nummer.
 

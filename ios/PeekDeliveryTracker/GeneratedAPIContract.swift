@@ -2452,6 +2452,23 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let xxz365 = CarrierID(rawValue: "xxz365")
     static let yuanzk = CarrierID(rawValue: "yuanzk")
     static let yunant = CarrierID(rawValue: "yunant")
+    static let airAlgerieCargo = CarrierID(rawValue: "air-algerie-cargo")
+    static let airAstanaCargo = CarrierID(rawValue: "air-astana-cargo")
+    static let airzeta = CarrierID(rawValue: "airzeta")
+    static let asianaCargo = CarrierID(rawValue: "asiana-cargo")
+    static let atlasAirCargo = CarrierID(rawValue: "atlas-air-cargo")
+    static let ausdirect = CarrierID(rawValue: "ausdirect")
+    static let feijiang = CarrierID(rawValue: "feijiang")
+    static let gox = CarrierID(rawValue: "gox")
+    static let hstExpress = CarrierID(rawValue: "hst-express")
+    static let huaweiYinxiang = CarrierID(rawValue: "huawei-yinxiang")
+    static let jkjExpress = CarrierID(rawValue: "jkj-express")
+    static let lianhang = CarrierID(rawValue: "lianhang")
+    static let makeFly = CarrierID(rawValue: "make-fly")
+    static let polarAirCargo = CarrierID(rawValue: "polar-air-cargo")
+    static let shengyu = CarrierID(rawValue: "shengyu")
+    static let taromCargo = CarrierID(rawValue: "tarom-cargo")
+    static let wseLogistics = CarrierID(rawValue: "wse-logistics")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -4837,6 +4854,23 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .xxz365,
         .yuanzk,
         .yunant,
+        .airAlgerieCargo,
+        .airAstanaCargo,
+        .airzeta,
+        .asianaCargo,
+        .atlasAirCargo,
+        .ausdirect,
+        .feijiang,
+        .gox,
+        .hstExpress,
+        .huaweiYinxiang,
+        .jkjExpress,
+        .lianhang,
+        .makeFly,
+        .polarAirCargo,
+        .shengyu,
+        .taromCargo,
+        .wseLogistics,
     ]
 
     init(from decoder: Decoder) throws {

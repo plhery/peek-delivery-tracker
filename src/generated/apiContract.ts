@@ -78677,6 +78677,457 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.yunant56.com/track"
+  },
+  "air-algerie-cargo": {
+    "displayName": "Air Algérie Cargo",
+    "aliases": [
+      "Air Algerie Cargo",
+      "Air Algérie Fret",
+      "Air Algérie"
+    ],
+    "countries": [
+      "DZ"
+    ],
+    "color": "#df0c1a",
+    "selectable": true,
+    "timezone": "Africa/Algiers",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.freight.aero/tracking.asp"
+  },
+  "air-astana-cargo": {
+    "displayName": "Air Astana Cargo",
+    "aliases": [
+      "Air Astana"
+    ],
+    "countries": [
+      "KZ"
+    ],
+    "color": "#9a7b4f",
+    "selectable": true,
+    "timezone": "Asia/Almaty",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.freight.aero/tracking.asp"
+  },
+  "airzeta": {
+    "displayName": "AirZeta",
+    "aliases": [
+      "AirZeta Cargo",
+      "Air Incheon",
+      "에어제타",
+      "에어인천"
+    ],
+    "countries": [
+      "KR"
+    ],
+    "color": "#db7835",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://portal.airzetacargo.com/tracking/viewTraceAirWaybill.do"
+  },
+  "asiana-cargo": {
+    "displayName": "Asiana Cargo",
+    "aliases": [
+      "Asiana Airlines Cargo",
+      "아시아나항공 화물"
+    ],
+    "countries": [
+      "KR"
+    ],
+    "color": "#e30613",
+    "selectable": true,
+    "timezone": "Asia/Seoul",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.asianacargo.com/tracking/viewTraceAirWaybill.do"
+  },
+  "atlas-air-cargo": {
+    "displayName": "Atlas Air Cargo",
+    "aliases": [
+      "Atlas Air",
+      "Atlas Air Worldwide"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#101e40",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://jumpseat.atlasair.com/aa/tracktracehtml/TrackTrace.html"
+  },
+  "ausdirect": {
+    "displayName": "Ausdirect",
+    "aliases": [
+      "AUS Direct Freight"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#e38310",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://ausdirect.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "ausdirect.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://ausdirect.kingtrans.net/WebTrack"
+  },
+  "feijiang": {
+    "displayName": "Feijiang International",
+    "aliases": [
+      "Jfly",
+      "JFLY",
+      "飞江国际",
+      "飞江国际物流",
+      "广东飞江国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#3f3877",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://feijiang.itdida.com/"
+  },
+  "gox": {
+    "displayName": "GOX",
+    "aliases": [
+      "高迅国际",
+      "深圳高迅国际物流有限公司",
+      "Gaoxun International Logistics"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1a3263",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://gxgj.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "gxgj.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://gxgj.kingtrans.net/WebTrack"
+  },
+  "hst-express": {
+    "displayName": "HST Express",
+    "aliases": [
+      "宏世通",
+      "深圳市宏世通国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#5f99d7",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://hst56.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "hst56.kingtrans.cn"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://hst56.kingtrans.cn/WebTrack"
+  },
+  "huawei-yinxiang": {
+    "displayName": "Huawei Yinxiang",
+    "aliases": [
+      "华威印象",
+      "华威国际物流",
+      "广州华威印象网络有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#007bff",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://hwyx.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "hwyx.kingtrans.net"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://hwyx.kingtrans.net/WebTrack"
+  },
+  "jkj-express": {
+    "displayName": "JKJ Express",
+    "aliases": [
+      "JKJ"
+    ],
+    "countries": [
+      "ZA"
+    ],
+    "color": "#212971",
+    "selectable": true,
+    "timezone": "Africa/Johannesburg",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://jkjexpress.pperfect.com/?w={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "jkjexpress.pperfect.com"
+        ],
+        "pathPattern": "^/?$",
+        "params": [
+          "w"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://jkjexpress.pperfect.com/",
+    "helpUrl": "https://jkjexpress.co.za/contact/"
+  },
+  "lianhang": {
+    "displayName": "Lianhang Supply Chain",
+    "aliases": [
+      "Shenzhen Lianhang Supply Chain",
+      "联行供应链",
+      "深圳联行供应链"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#dd102f",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://api.szlxgyl.com/index/tracknumber/track?nos={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "api.szlxgyl.com"
+        ],
+        "pathPattern": "^/index/tracknumber/track/?$",
+        "params": [
+          "nos"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://api.szlxgyl.com/index/tracknumber/track"
+  },
+  "make-fly": {
+    "displayName": "Make Fly",
+    "aliases": [
+      "MKF",
+      "迈客丰",
+      "深圳迈客丰国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#689ac3",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://mkf.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "mkf.kingtrans.cn"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://mkf.kingtrans.cn/WebTrack"
+  },
+  "polar-air-cargo": {
+    "displayName": "Polar Air Cargo",
+    "aliases": [
+      "Polar Air Cargo Worldwide"
+    ],
+    "countries": [
+      "US"
+    ],
+    "color": "#003087",
+    "selectable": true,
+    "timezone": "America/New_York",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.polaraircargo.com/track-and-trace/"
+  },
+  "shengyu": {
+    "displayName": "Shengyu International Logistics",
+    "aliases": [
+      "Shengyu",
+      "SYGJ",
+      "升誉国际",
+      "升誉国际物流",
+      "深圳市升誉国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#dd102f",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://api.shengyugj.com/index/tracknumber/track?nos={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "api.shengyugj.com"
+        ],
+        "pathPattern": "^/index/tracknumber/track/?$",
+        "params": [
+          "nos"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://api.shengyugj.com/index/tracknumber/track"
+  },
+  "tarom-cargo": {
+    "displayName": "TAROM Cargo",
+    "aliases": [
+      "TAROM",
+      "Tarom Cargo"
+    ],
+    "countries": [
+      "RO"
+    ],
+    "color": "#18609f",
+    "selectable": true,
+    "timezone": "Europe/Bucharest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.freight.aero/tracking.asp"
+  },
+  "wse-logistics": {
+    "displayName": "WSE Logistics",
+    "aliases": [
+      "WSE",
+      "威速易",
+      "威速易供应链",
+      "广东威速易供应链管理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#0f9f57",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "universal"
+    },
+    "trackingUrlTemplate": "https://www.gdwse.com/track.aspx?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.gdwse.com"
+        ],
+        "pathPattern": "^/track\\.aspx$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.gdwse.com/track.html"
   }
 } as const;
 
@@ -81117,7 +81568,24 @@ export const CARRIER_IDS = [
   "wanmeng",
   "xxz365",
   "yuanzk",
-  "yunant"
+  "yunant",
+  "air-algerie-cargo",
+  "air-astana-cargo",
+  "airzeta",
+  "asiana-cargo",
+  "atlas-air-cargo",
+  "ausdirect",
+  "feijiang",
+  "gox",
+  "hst-express",
+  "huawei-yinxiang",
+  "jkj-express",
+  "lianhang",
+  "make-fly",
+  "polar-air-cargo",
+  "shengyu",
+  "tarom-cargo",
+  "wse-logistics"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

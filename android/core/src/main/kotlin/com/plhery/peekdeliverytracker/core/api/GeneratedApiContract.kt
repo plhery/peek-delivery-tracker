@@ -2449,6 +2449,23 @@ value class CarrierId(val rawValue: String) {
         val Xxz365 = CarrierId("xxz365")
         val Yuanzk = CarrierId("yuanzk")
         val Yunant = CarrierId("yunant")
+        val AirAlgerieCargo = CarrierId("air-algerie-cargo")
+        val AirAstanaCargo = CarrierId("air-astana-cargo")
+        val Airzeta = CarrierId("airzeta")
+        val AsianaCargo = CarrierId("asiana-cargo")
+        val AtlasAirCargo = CarrierId("atlas-air-cargo")
+        val Ausdirect = CarrierId("ausdirect")
+        val Feijiang = CarrierId("feijiang")
+        val Gox = CarrierId("gox")
+        val HstExpress = CarrierId("hst-express")
+        val HuaweiYinxiang = CarrierId("huawei-yinxiang")
+        val JkjExpress = CarrierId("jkj-express")
+        val Lianhang = CarrierId("lianhang")
+        val MakeFly = CarrierId("make-fly")
+        val PolarAirCargo = CarrierId("polar-air-cargo")
+        val Shengyu = CarrierId("shengyu")
+        val TaromCargo = CarrierId("tarom-cargo")
+        val WseLogistics = CarrierId("wse-logistics")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -4834,6 +4851,23 @@ value class CarrierId(val rawValue: String) {
             Xxz365,
             Yuanzk,
             Yunant,
+            AirAlgerieCargo,
+            AirAstanaCargo,
+            Airzeta,
+            AsianaCargo,
+            AtlasAirCargo,
+            Ausdirect,
+            Feijiang,
+            Gox,
+            HstExpress,
+            HuaweiYinxiang,
+            JkjExpress,
+            Lianhang,
+            MakeFly,
+            PolarAirCargo,
+            Shengyu,
+            TaromCargo,
+            WseLogistics,
         )
     }
 }

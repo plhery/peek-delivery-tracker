@@ -4,7 +4,7 @@ description: Manda un link per seguire il tuo pacco, senza account. Scegli se mo
 slug: condividere-tracking-pacco
 picture: Pip, il pacco con la faccia, porta un fiocco rosso e mostra a un'amica sorridente un telefono con il link di un pacco.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Per condividere il tracciamento di un pacco in [Peek](/), apri il pacco, tocca il suo pulsante di condivisione e manda il link che crea Peek: chi lo riceve apre la pagina del pacco senza account. Se prima attivi «Incarta come regalo», la pagina tiene nascosti il contenuto e il mittente fino alla consegna, poi mostra il tuo biglietto.
@@ -39,7 +39,7 @@ Non le serve un account: il link apre la pagina del pacco, con la scritta «Cond
 
 | Vede | Non vede mai |
 | --- | --- |
-| Stato, stima, corriere, mappa e cronologia del tracciamento | Un codice di ritiro, un PIN, chi ha firmato alla consegna, un numero civico, un CAP, cifre del telefono, o il nome o l'indirizzo del destinatario. Una consegna dice solo «Consegnato» |
+| Stato, stima, corriere, mappa e cronologia del tracciamento | Un codice di ritiro, un PIN, chi ha firmato alla consegna, un numero civico, un CAP, cifre del telefono, o il nome o l'indirizzo del destinatario. Una consegna dice solo «Consegnato». Né la tua nota privata sul pacco, né le sue foto e i suoi PDF |
 | Il numero di tracciamento, se «Mostra il numero completo» è attivo | Altrimenti solo gli ultimi caratteri, come «••• 0899», anche nel testo delle scansioni del corriere |
 | Il nome del pacco, se «Mostra il suo nome» è attivo | Altrimenti nessun nome che gli hai dato |
 
@@ -49,12 +49,12 @@ Quando c'è una stima, può anche toccare «Aggiungi al calendario». Se ha fatt
 
 ## Come condivido un pacco come regalo senza rovinare la sorpresa?
 
-Attiva «Incarta come regalo» nella finestra di condivisione prima di mandare il link. Fino alla consegna, la pagina nasconde il contenuto, chi l'ha mandato e la città da cui è partito; dopo la consegna, mostra il tuo biglietto e da parte di chi è.
+Attiva «Incarta come regalo» nella finestra di condivisione prima di mandare il link. Fino alla consegna, la pagina nasconde il contenuto, chi l'ha mandato e la città da cui è partito; dopo la consegna, mostra il tuo biglietto e da parte di chi è. Per mostrare subito il tuo biglietto e da parte di chi è, attiva «Mostralo prima della consegna»: il contenuto resta una sorpresa fino alla consegna.
 
 :::steps
 - Attiva «Incarta come regalo» | La didascalia dell'anteprima diventa «Cosa mostra il link fino alla consegna».
-- Scrivi un biglietto | Compila «Un biglietto, mostrato a consegna avvenuta», fino a 280 caratteri, e «Da parte di», fino a 60. Per svelare il contenuto alla consegna, attiva anche «Mostra il suo nome».
-- Condividi il link | Con «Condividi…» o «Copia». Le tue parole non finiscono mai nell'indirizzo del link: «Conservato in sicurezza da Peek; condiviso solo dopo la consegna.»
+- Scrivi un biglietto | Compila «Un biglietto, mostrato a consegna avvenuta», fino a 280 caratteri, e «Da parte di», fino a 60. Per svelare il contenuto alla consegna, attiva anche «Mostra il suo nome». Con «Mostralo prima della consegna» attivo, il campo del biglietto diventa «Un biglietto, mostrato subito».
+- Condividi il link | Con «Condividi…» o «Copia». Le tue parole non finiscono mai nell'indirizzo del link: «Conservato in sicurezza da Peek; condiviso solo dopo la consegna.» Con «Mostralo prima della consegna» attivo, quella riga diventa «Conservato in sicurezza da Peek. Cosa c’è dentro resta nascosto fino alla consegna.»
 :::
 
 Ecco cosa vede l'altra persona:

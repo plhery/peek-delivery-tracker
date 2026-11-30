@@ -4,7 +4,7 @@ description: Peek per Android è su Google Play, e anche nel repository F-Droid 
 slug: app-tracking-pacchi-android
 picture: Un telefono Android con il widget «Pacchi» nella schermata Home, e Pip, il pacco con la faccia, che sbircia da sopra il telefono.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek per Android è su [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), e anche nel repository F-Droid di Peek e su GitHub. Richiede Android 12 o successivo ma nessun account, e aggiunge un widget «Pacchi» alla schermata Home e «Aggiungi a Peek» al menu di condivisione.
@@ -25,7 +25,7 @@ Aggiungi a mano il repository di Peek all'app F-Droid, oppure scarica l'app da G
 - Installa Peek | Tocca il nuovo repository per vederne le app, poi installa «Peek». F-Droid non installa nulla finché non lo scegli.
 :::
 
-Oppure tocca «Apri GitHub» nella stessa pagina: nella versione più recente delle [release di Peek su GitHub](https://github.com/plhery/peek-delivery-tracker/releases), tocca il file .apk, poi lascia che il browser lo installi. Lì le release di Peek sono contrassegnate come «Pre-release».
+Oppure tocca «Apri GitHub» nella stessa pagina: nella versione più recente delle [release di Peek su GitHub](https://github.com/plhery/peek-delivery-tracker/releases), tocca il file .apk, poi lascia che il browser lo installi. Lì la release più recente è contrassegnata come «Latest».
 
 Questa versione è firmata da Peek, non da Google, quindi non può aggiornare una copia di Google Play, né il contrario: se hai Peek da Google Play, o una copia precedente dal repository o da GitHub, disinstallala prima. Gli aggiornamenti arrivano dal repository F-Droid di Peek.
 
@@ -35,6 +35,7 @@ Questa versione è firmata da Peek, non da Google, quindi non può aggiornare un
 | --- | --- | --- |
 | Servizi di Google | Firebase, ML Kit, Play Integrity | Nessuno |
 | Scanner di codici a barre | Sì | No, e nessun permesso per la fotocamera |
+| «Valuta Peek» in «Impostazioni» | Sì, apre la pagina di Peek su Google Play | No |
 | Notifiche | Tramite i servizi Google Play | Tramite un'app UnifiedPush come ntfy, oppure Peek controlla circa ogni 15 minuti |
 | Firmata e aggiornata da | Google, tramite Google Play | Peek, tramite il suo repository F-Droid |
 
@@ -97,10 +98,10 @@ Solo la versione Google Play. Tocca l'icona del codice a barre alla fine del cam
 :::sources
 - [Peek: Peek per Android](https://peektracker.com/android) – Google Play, Android 12, il repository F-Droid, GitHub, la firma
 - [Google Play: Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – la scheda dell'app
-- [Peek: app Android (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – le due versioni, contenuto e aggiornamento del widget, scorciatoie, chiavi di firma, versioni preliminari
+- [Peek: app Android (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – le due versioni, contenuto e aggiornamento del widget, scorciatoie, chiavi di firma, release contrassegnate come Latest
 - [Peek: scheda F-Droid (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – nome, quali copie precedenti disinstallare
 - [F-Droid: Come aggiungere un repo a F-Droid](https://f-droid.org/it/tutorials/add-repo/) – Impostazioni › Repository › +, poi la scelta delle app da installare
-- [Peek: release su GitHub](https://github.com/plhery/peek-delivery-tracker/releases) – i file .apk, contrassegnati come Pre-release
+- [Peek: release su GitHub](https://github.com/plhery/peek-delivery-tracker/releases) – i file .apk, la release più recente contrassegnata come Latest
 - [Peek: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – tutte le etichette di Peek citate qui
 - [Peek: manifest Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/AndroidManifest.xml) – «Aggiungi a Peek», link ai pacchi, fotocamera, backup
 - [Peek: il widget «Pacchi»](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/res/xml/parcels_widget.xml) – solo schermata Home, le sue dimensioni

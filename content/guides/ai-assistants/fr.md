@@ -4,7 +4,7 @@ description: Connecte Peek à ChatGPT, Claude ou Gemini pour savoir où sont tes
 slug: suivre-colis-chatgpt-claude-gemini
 picture: Pip, le colis avec un visage, se penche hors d'une fenêtre de discussion sur un ordinateur portable, où une question sur les colis de la semaine reçoit une courte liste en réponse.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 Tu peux suivre tes colis dans Claude, ChatGPT ou Gemini en les connectant à [Peek](/), un suivi de colis gratuit : l'assistant peut alors te dire où sont tes colis et ajouter les numéros de suivi que tu lui donnes. Il te faut un compte Peek, et chaque assistant décide qui y a droit : Claude avec n'importe quelle offre, ChatGPT avec une offre Plus, Pro, Business, Enterprise ou Edu, Gemini en anglais (aux États-Unis pour les adultes avec un compte Google personnel, ailleurs via son « Developer Mode »), et OpenClaw pour qui le fait tourner. Peek marque la fonction « Bêta » : elle peut donc encore changer.
@@ -93,9 +93,9 @@ Demande-lui avec tes propres mots, par exemple :
 - « Archive tout ce qui a été livré. »
 - « Quel est mon dernier colis livré ? »
 
-Il peut aussi repérer les colis qui demandent ton attention, comme un colis qui attend en point de retrait, et ceux prévus aujourd'hui, dans ton fuseau horaire.
+Il peut aussi repérer les colis qui demandent ton attention, comme un colis qui attend en point de retrait ou dont le transporteur a besoin du code postal de livraison, et ceux prévus aujourd'hui, dans ton fuseau horaire. Si tu lui permets de modifier tes colis, donne-lui le code postal : Peek l'enregistre pour ce colis et vérifie à nouveau ; Peek ne renvoie jamais un code postal.
 
-Pour ajouter des colis, donne-lui un numéro de suivi ou la partie d'un e-mail qui concerne l'expédition : Peek suit chaque numéro de suivi qu'il y trouve, jusqu'à 10 à la fois, et ne garde que les numéros et le nom donné, jamais le texte. Un numéro de commande n'est pas un numéro de suivi : [voici comment les distinguer](guide:find-tracking-number).
+Pour ajouter des colis, donne-lui un numéro de suivi ou la partie d'un e-mail qui concerne l'expédition : Peek suit chaque numéro de suivi qu'il y trouve, jusqu'à 10 à la fois, et ne garde que les numéros et le nom donné, jamais le texte. Un lien vers la page de suivi d'une boutique, comme « Follow package » de H&M, ajoute les colis que cette page nomme, ou fait attendre Peek jusqu'à ce que la boutique expédie. Un numéro de commande n'est pas un numéro de suivi : [voici comment les distinguer](guide:find-tracking-number).
 
 ### Commandes Amazon
 
@@ -107,7 +107,7 @@ Il ne peut jamais supprimer un colis : ça, tu le fais dans Peek. Pour le reste,
 
 | Autorisation sur l'écran de Peek | Ce que l'assistant peut alors faire |
 | --- | --- |
-| « Voir tes colis : où chacun se trouve, quand il est prévu et son historique » | Lister tes colis, et en ouvrir un avec ses scans |
+| « Voir tes colis : où chacun se trouve, quand il est prévu, son historique, ta note et ce que Peek a gardé de tes e-mails » | Lister tes colis, et en ouvrir un avec ses scans, ta note et ce que Peek a gardé de tes e-mails |
 | « Ajouter des colis à partir des numéros de suivi que tu lui donnes » | Ajouter des colis |
 | « Changer le nom, le transporteur ou les notifications de tes colis, et les archiver ou les restaurer » | Renommer un colis, changer son transporteur, couper ou réactiver ses notifications ou les e-mails de Peek, et l'archiver ou le restaurer |
 
@@ -115,7 +115,7 @@ Décoche ce que tu ne veux pas ; « Autoriser » reste grisé tant qu'aucune cas
 
 ## Que voit l'assistant, et comment le déconnecter ?
 
-Il reçoit ce que tu as autorisé : le nom de tes colis, leurs expéditeurs, transporteurs, numéros de suivi, statuts, jours prévus, points de retrait et scans. Jamais le nom du destinataire, ni le code postal ou les chiffres de téléphone que tu as donnés : un scan qui nomme le destinataire, la personne qui a signé, un code ou une porte ne lui arrive que sous forme d'étape, comme « Livré ». Le lieu d'un scan reste tel que le transporteur l'a écrit : il peut nommer la ville de livraison et son code postal. Les règles de confidentialité de son fournisseur s'appliquent ensuite. L'[avis de confidentialité](https://peektracker.com/privacy.html) de Peek indique ce qu'il conserve sur chaque assistant que tu connectes.
+Il reçoit ce que tu as autorisé : le nom de tes colis, leurs expéditeurs, transporteurs, numéros de suivi, statuts, jours prévus, points de retrait et scans, ainsi que ta note sur un colis avec le nom de ses photos et PDF, jamais les fichiers. Quand il ouvre un colis, il reçoit aussi ce que Peek a gardé de tes e-mails transférés à son sujet : les articles, le numéro de commande, le code de retrait ou de retour et les jours qui restent pour le retourner (voir [suivre ses colis depuis ses e-mails](guide:add-parcels-by-email)). Jamais le nom du destinataire, ni le code postal ou les chiffres de téléphone que tu as donnés : un scan qui nomme le destinataire, la personne qui a signé, un code ou une porte ne lui arrive que sous forme d'étape, comme « Livré ». Le lieu d'un scan reste tel que le transporteur l'a écrit : il peut nommer la ville de livraison et son code postal. Les règles de confidentialité de son fournisseur s'appliquent ensuite. L'[avis de confidentialité](https://peektracker.com/privacy.html) de Peek indique ce qu'il conserve sur chaque assistant que tu connectes.
 
 Pour déconnecter un assistant, sur le site de Peek :
 

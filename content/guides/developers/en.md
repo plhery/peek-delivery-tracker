@@ -4,7 +4,7 @@ description: Peek is open source under the AGPL-3.0. Host your own, run it local
 slug: open-source-parcel-tracking
 picture: Pip, the parcel with a face, perched on an open laptop whose terminal prints a parcel's scans line by line.
 published: 2026-11-19
-updated: 2026-11-22
+updated: 2026-11-30
 ---
 
 [Peek](/) is a free, open-source parcel tracker: its web app, API and iPhone and Android apps are on GitHub under the GNU AGPL 3.0, and its carriers are read by a separate engine, Universal Parcel Scraper, free for noncommercial use. Peek has no public API with keys, so to track parcels from your own code, use the scraper, as a command, a Node library or an HTTP server, with no account and no API key. You can also host your own Peek, or run it on your computer with made-up parcels.
@@ -19,7 +19,7 @@ To try the scraper from your terminal:
 
 ## Is Peek open source, and under what licence?
 
-Yes. Peek's code is public at [github.com/plhery/peek-delivery-tracker](https://github.com/plhery/peek-delivery-tracker), under the GNU Affero General Public License 3.0 (AGPL-3.0): the web app and API (Next.js, React, TypeScript), the native SwiftUI app for iPhone, iPad and Mac, and the Android app. A copy or modified version keeps the credit "Based on Peek by Paul-Louis Hery", with its link. [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper), which Peek installs from npm, is under the PolyForm Noncommercial License 1.0.0 from version 0.1294.0, which allows noncommercial use only; earlier versions stay under Apache 2.0. Its optional TRAWL browser image is under AGPL-3.0.
+Yes. Peek's code is public at [github.com/plhery/peek-delivery-tracker](https://github.com/plhery/peek-delivery-tracker), under the GNU Affero General Public License 3.0 (AGPL-3.0): the web app and API (Next.js, React, TypeScript), the native SwiftUI app for iPhone, iPad and Mac, and the Android app. A copy or modified version keeps the credit "Based on Peek by Paul-Louis Hery", with its link. [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper), which Peek installs from npm, is under the PolyForm Noncommercial License, which allows noncommercial use only, except its carrier catalog and tracking-number patterns, which apps bundle: those are under AGPL-3.0, like Peek. Its optional TRAWL browser image is under AGPL-3.0 too.
 
 Peek is a non-commercial project with no ads; [universal parcel tracking](guide:universal-tracker) compares it with other trackers.
 

@@ -4,7 +4,7 @@ description: Incolla un numero di tracciamento, il link di un corriere o l'inter
 slug: tracciare-pacco-senza-sapere-corriere
 picture: Pip, il pacco con la faccia, legge una lunga e-mail di spedizione incollata in un campo di ricerca, mentre tre furgoni delle consegne aspettano dietro un grande punto interrogativo.
 published: 2026-11-19
-updated: 2026-11-19
+updated: 2026-11-30
 ---
 
 Per tracciare un pacco non serve sapere il corriere: incolla il numero di tracciamento, il link di tracciamento del corriere o l'intera e-mail o SMS di spedizione nel campo di [Peek](/), e Peek trova il numero, capisce il corriere e apre la pagina del pacco. Su peektracker.com non c'è nessun account da creare, e Peek segue i pacchi di oltre 4.500 corrieri.
@@ -74,6 +74,8 @@ Sei cifre da sole ricevono «Sembra un codice di ritiro», perché un codice cos
 Nel numero potrebbe esserci un errore di battitura. Un numero nel formato postale di 13 caratteri (due lettere, nove cifre, due lettere) la cui cifra di controllo non torna riceve «La cifra di controllo di questo numero non torna.» È una domanda, non un rifiuto: alcuni corrieri usano quella forma senza cifra di controllo.
 
 Se una lettera sta dove dovrebbe esserci una cifra, o viceversa, e il suo sosia fa tornare il numero, Peek aggiunge «Forse una lettera è stata letta come una cifra.» e propone la correzione, con il carattere cambiato evidenziato: per `RR12345678SCH`, «Intendevi RR123456785CH?». Una cifra sbagliata ha troppe correzioni possibili, quindi Peek dice «Confrontalo con il messaggio di spedizione.» In entrambi i casi, «Traccia così com’è» lascia il numero invariato.
+
+Quando nessun corriere ha risposto, la pagina del pacco ricontrolla. Se il numero ha un carattere di troppo per un corriere e la sua cifra di controllo torna togliendo una di due cifre uguali una accanto all'altra, la pagina indica quel numero, con un pulsante per tracciarlo. Un numero a cui manca una cifra, o che ne ha una in più, rispetto al formato postale di 13 caratteri, e le cui forme corrette appartengono tutte a una stessa posta, riceve una nota che dice che sembra un numero di quella posta e potrebbe contenere un errore di battitura.
 
 :::sources
 - [Peek: home page](https://peektracker.com/it) – il campo, nessun account, oltre 4.500 corrieri

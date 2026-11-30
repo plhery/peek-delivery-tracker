@@ -4,7 +4,7 @@ description: Peek pour Android est sur Google Play, et aussi dans le dépôt F-D
 slug: application-suivi-colis-android
 picture: Un téléphone Android avec le widget « Colis » sur son écran d'accueil, et Pip, le colis avec un visage, qui jette un œil par-dessus le téléphone.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek pour Android est sur [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), et aussi dans le dépôt F-Droid de Peek et sur GitHub. Il demande Android 12 ou plus récent, pas de compte, et il ajoute un widget « Colis » à ton écran d'accueil et « Ajouter à Peek » à ton menu de partage.
@@ -25,7 +25,7 @@ Ajoute à la main le dépôt de Peek à l'app F-Droid, ou télécharge l'app dep
 - Installe Peek | Touche le nouveau dépôt pour voir ses apps, puis installe « Peek ». F-Droid n'installe rien tant que tu ne l'as pas choisi.
 :::
 
-Ou touche « Ouvrir GitHub » sur la même page : dans la version la plus récente des [versions de Peek sur GitHub](https://github.com/plhery/peek-delivery-tracker/releases), touche le fichier .apk, puis laisse ton navigateur l'installer. Les versions de Peek y sont marquées « Pre-release ».
+Ou touche « Ouvrir GitHub » sur la même page : dans la version la plus récente des [versions de Peek sur GitHub](https://github.com/plhery/peek-delivery-tracker/releases), touche le fichier .apk, puis laisse ton navigateur l'installer. La version la plus récente y est marquée « Latest ».
 
 Cette version est signée par Peek, pas par Google, donc elle ne peut pas mettre à jour une copie de Google Play, ni l'inverse : si tu as Peek depuis Google Play, ou une ancienne copie du dépôt ou de GitHub, désinstalle-la d'abord. Les mises à jour arrivent par le dépôt F-Droid de Peek.
 
@@ -35,6 +35,7 @@ Cette version est signée par Peek, pas par Google, donc elle ne peut pas mettre
 | --- | --- | --- |
 | Services de Google | Firebase, ML Kit, Play Integrity | Aucun |
 | Scanner de codes-barres | Oui | Non, et pas d'autorisation pour l'appareil photo |
+| « Noter Peek » dans « Réglages » | Oui, il ouvre la page de Peek sur Google Play | Non |
 | Notifications | Par les services Google Play | Par une app UnifiedPush comme ntfy, ou Peek vérifie environ toutes les 15 minutes |
 | Signée et mise à jour par | Google, via Google Play | Peek, via son dépôt F-Droid |
 
@@ -97,10 +98,10 @@ Seule la version Google Play le peut. Touche l'icône de code-barres au bout du 
 :::sources
 - [Peek : Peek pour Android](https://peektracker.com/android) – Google Play, Android 12, le dépôt F-Droid, GitHub, la signature
 - [Google Play : Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – la fiche de l'app
-- [Peek : app Android (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – les deux versions, contenu et rafraîchissement du widget, raccourcis, clés de signature, préversions
+- [Peek : app Android (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – les deux versions, contenu et rafraîchissement du widget, raccourcis, clés de signature, versions marquées Latest
 - [Peek : fiche F-Droid (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – nom, quelles copies antérieures désinstaller
 - [F-Droid : Comment ajouter un dépôt à F-Droid](https://f-droid.org/fr/tutorials/add-repo/) – Paramètres › Dépôts › +, puis le choix des apps à installer
-- [Peek : versions sur GitHub](https://github.com/plhery/peek-delivery-tracker/releases) – les fichiers .apk, marqués Pre-release
+- [Peek : versions sur GitHub](https://github.com/plhery/peek-delivery-tracker/releases) – les fichiers .apk, la plus récente marquée Latest
 - [Peek : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – chaque libellé de Peek cité ici
 - [Peek : manifeste Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/AndroidManifest.xml) – « Ajouter à Peek », liens de colis, appareil photo, sauvegardes
 - [Peek : le widget « Colis »](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/res/xml/parcels_widget.xml) – écran d'accueil seulement, ses tailles

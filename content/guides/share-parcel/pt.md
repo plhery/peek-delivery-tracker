@@ -4,7 +4,7 @@ description: Envia a alguém uma ligação para seguir a tua encomenda, sem cont
 slug: partilhar-seguimento-encomenda
 picture: O Pip, a encomenda com cara, tem uma fita vermelha e ergue um telemóvel que mostra a ligação de uma encomenda a um amigo sorridente.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Para partilhar o seguimento de uma encomenda no [Peek](/), abre a encomenda, toca no botão de partilha e envia a ligação que o Peek cria: quem a receber abre a página da encomenda sem conta. Se ativares antes «Embrulhar como presente», a página guarda segredo sobre o que vem dentro e quem a enviou até à entrega, e depois mostra a tua nota.
@@ -39,7 +39,7 @@ Não precisa de conta: a ligação abre a página da encomenda, com a indicaçã
 
 | Vê | Nunca vê |
 | --- | --- |
-| O estado, a data prevista, a transportadora, o mapa e o histórico de seguimento | Um código de levantamento, um PIN, quem assinou a receção, um número de porta, um código postal, dígitos do telefone, nem o nome ou a morada do destinatário. Uma entrega diz apenas «Entregue» |
+| O estado, a data prevista, a transportadora, o mapa e o histórico de seguimento | Um código de levantamento, um PIN, quem assinou a receção, um número de porta, um código postal, dígitos do telefone, nem o nome ou a morada do destinatário. Uma entrega diz apenas «Entregue». Nem a tua nota privada sobre a encomenda, nem as fotos e PDF dela |
 | O número de seguimento, se «Mostrar o número completo» estiver ligado | Caso contrário, só os últimos caracteres, como «••• 0899», mesmo no texto das leituras da transportadora |
 | O nome da encomenda, se «Mostrar o nome» estiver ligado | Caso contrário, nenhum nome que lhe tenhas dado |
 
@@ -49,12 +49,12 @@ Também pode usar «Adicionar ao calendário» quando há uma data prevista. Se 
 
 ## Como partilho uma encomenda como presente sem estragar a surpresa?
 
-Ativa «Embrulhar como presente» no painel de partilha antes de enviares a ligação. Até a encomenda ser entregue, a página esconde o que vem dentro, quem a enviou e a localidade de onde partiu; depois da entrega, mostra a tua nota e de quem é.
+Ativa «Embrulhar como presente» no painel de partilha antes de enviares a ligação. Até a encomenda ser entregue, a página esconde o que vem dentro, quem a enviou e a localidade de onde partiu; depois da entrega, mostra a tua nota e de quem é. Para mostrares a tua nota e de quem é logo de início, liga «Mostrar antes da entrega»: o que vem dentro continua a ser surpresa até à entrega.
 
 :::steps
 - Ativa «Embrulhar como presente» | A legenda da pré-visualização passa a ser «O que a ligação mostra até à entrega».
-- Escreve uma nota | Preenche «Uma nota, mostrada depois da entrega», até 280 caracteres, e «De», até 60. Para revelar o que vem dentro na entrega, liga também «Mostrar o nome».
-- Partilha a ligação | Com «Partilhar…» ou «Copiar». As tuas palavras nunca vão no endereço da ligação: «Guardado em segurança pelo Peek; partilhado só após a entrega.»
+- Escreve uma nota | Preenche «Uma nota, mostrada depois da entrega», até 280 caracteres, e «De», até 60. Para revelar o que vem dentro na entrega, liga também «Mostrar o nome». Com «Mostrar antes da entrega» ligado, o campo da nota passa a dizer «Uma nota, mostrada já».
+- Partilha a ligação | Com «Partilhar…» ou «Copiar». As tuas palavras nunca vão no endereço da ligação: «Guardado em segurança pelo Peek; partilhado só após a entrega.» Com «Mostrar antes da entrega» ligado, essa linha passa a dizer «Guardado em segurança pelo Peek. O que vem dentro fica escondido até à entrega.»
 :::
 
 Isto é o que a outra pessoa vê:

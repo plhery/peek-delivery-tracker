@@ -4,7 +4,7 @@ description: Przekaż e-mail o wysyłce na swój własny adres Peek, a Peek doda
 slug: sledzenie-przesylek-z-e-maila
 picture: Koperta wysuwa się ze skrzynki odbiorczej prosto na listę przesyłek w telefonie, a Pip, paczka z buzią, macha ze szczytu listy.
 published: 2026-11-19
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Przekaż e-mail o wysyłce na swój własny adres e-mail w Peek, a Peek doda przesyłkę do twoich dostaw. Ten adres znajdziesz w menu „Ustawienia” → „Dostawy” → „Dodawaj przesyłki e-mailem”. Możesz przekazać jeden e-mail ręcznie albo ustawić aplikację pocztową tak, żeby sama przekazywała e-maile o wysyłce.
@@ -19,7 +19,7 @@ Potrzebujesz konta Peek: goście, którzy śledzą przesyłki bez konta, nie dos
 - Sprawdź „Ostatnie e-maile” | Strona pokazuje pięć ostatnich e-maili, kto wysłał każdy z nich i z jakim skutkiem, np. „Dodano 2 przesyłki”.
 :::
 
-Każda przesyłka dostaje nazwę sklepu, który wysłał e-mail, uporządkowaną („EXAMPLE® SHOP AG” zmienia się w „Example Shop”), a gdy e-mail jest od przewoźnika, nazwę sklepu, dla którego według tego e-maila przewoźnik wiezie paczkę. Peek oznacza przesyłkę na liście jako nową i wysyła jedno powiadomienie, „Dodano z e-maila”, z jej nazwą i przewoźnikiem.
+Każda przesyłka dostaje nazwę sklepu, który wysłał e-mail, uporządkowaną („EXAMPLE® SHOP AG” zmienia się w „Example Shop”), a gdy e-mail jest od przewoźnika, nazwę sklepu, dla którego według tego e-maila przewoźnik wiezie paczkę. Jeśli nadawca nie podaje nazwy albo podaje tylko swój adres, przesyłka dostaje nazwę od jego domeny, chyba że e-mail dziękuje ci za zamówienie w sklepie, który wymienia z nazwy. Peek oznacza przesyłkę na liście jako nową i wysyła jedno powiadomienie, „Dodano z e-maila”, z jej nazwą i przewoźnikiem.
 
 Gdy e-mail wymienia jedną twoją przesyłkę i żadnej innej, Peek wpisuje też to, co wylicza, na przykład produkty, numer zamówienia albo kod odbioru, na górze notatki tej przesyłki, pod „Z twojego e-maila”, widoczne tylko dla ciebie i asystenta, któremu pozwalasz widzieć twoje przesyłki: „Zachowaj w mojej notatce” kopiuje to do twojej notatki, „Usuń” usuwa to na dobre, a „Dodawaj do notatki przesyłki to, co mówi e-mail” na tej samej stronie to wyłącza.
 
@@ -52,15 +52,15 @@ Masz już e-mail o wysyłce w skrzynce odbiorczej? Przekaż go ręcznie.
 
 ## Co Peek czyta w moich e-mailach i co przechowuje?
 
-Peek czyta tylko e-maile o przesyłce: takie, które mają w temacie słowo o wysyłce w którymś z języków Peek, albo takie od przewoźnika. Każdy inny e-mail, na przykład newsletter, jest pomijany: Peek go nie czyta ani nie przechowuje.
+Peek czyta e-maile o przesyłce: takie, które mają w temacie słowo o wysyłce w którymś z języków Peek, albo takie od przewoźnika. Z każdego innego e-maila, na przykład newslettera, czyta tylko linki do strony przewoźnika albo do strony śledzenia sklepu, nigdy treść, i przechowuje go tylko wtedy, gdy te linki dodadzą przesyłkę; w przeciwnym razie e-mail jest pomijany.
 
-Peek czyta temat, treść i linki e-maila, nigdy załączniki. Bierze numery przesyłek, których format wyraźnie należy do przewoźnika, tak jak przy wklejaniu tekstu, oraz każdy numer, który e-mail sam opisuje jako numer przesyłki, nigdy numer zamówienia: najwyżej 10 z jednego e-maila.
+Peek czyta temat, treść i linki e-maila, nigdy załączniki. Bierze numery przesyłek, których format wyraźnie należy do przewoźnika, tak jak przy wklejaniu tekstu, oraz każdy numer, który e-mail sam opisuje jako numer przesyłki, nigdy numer zamówienia: najwyżej 10 z jednego e-maila. Link do własnej strony śledzenia sklepu, na przykład „Follow package” H&M w parcelLab, dodaje przesyłki, które ta strona wymienia; jeśli sklep jeszcze nic nie wysłał, Peek na to czeka i sprawdza co kilka godzin przez 14 dni. Przy przewoźniku, który znajduje przesyłkę tylko z kodem pocztowym doręczenia, takim jak GLS w Niemczech, Peek bierze też kod pocztowy z adresu doręczenia podanego w e-mailu i zapisuje go przy tej przesyłce; jeśli go nie ma, prosi cię o niego.
 
 Jego [informacja o prywatności](https://peektracker.com/privacy.html) wymienia, co przechowuje:
 
 - Twój adres, to, czy chcesz dostawać powiadomienie, i liczbę e-maili z każdego dnia (przez siedem dni).
 - Dla ostatnich dwudziestu e-maili: kiedy przyszedł każdy z nich, nazwę nadawcy i to, z jakim skutkiem.
-- Każdy przeczytany e-mail, z identyfikatorem twojego konta i godziną nadejścia, żeby uczyć się lepiej czytać takie e-maile: przez 30 dni albo do nadejścia 100 nowszych.
+- Każdy przeczytany e-mail, z identyfikatorem twojego konta i godziną nadejścia, żeby uczyć się lepiej czytać takie e-maile: przez 30 dni albo do nadejścia 100 nowszych. W ciągu doby od nadejścia, gdy Peek nauczy się lepiej czytać takie e-maile, może przeczytać go ponownie, żeby dodać przesyłki, które wcześniej pominął.
 
 Pominiętego e-maila Peek nie przechowuje, tak samo jak e-maila zatrzymanego przez limit i potwierdzenia z Gmaila. Peek może wysłać część przechowywanych e-maili do firmy Anthropic w Stanach Zjednoczonych, której model AI Claude czyta je, żeby sprawdzić i poprawić odczytywanie; Anthropic przechowuje je około 30 dni.
 
@@ -75,7 +75,8 @@ Zajrzyj do sekcji „Ostatnie e-maile”: przy każdym e-mailu widać, z jakim s
 | „Już w twoich dostawach” | Już śledzisz tę przesyłkę: nigdy nie jest dodawana dwa razy |
 | „Już w twoich dostawach: dodano nazwę sklepu” | To samo, a przesyłka bez nazwy dostała nazwę sklepu. Nazwa nadana przez ciebie zostaje |
 | „Już doręczona: nie dodano” | Temat mówi, że przesyłka została doręczona. Nieudane doręczenie albo doręczenie do punktu odbioru czy automatu paczkowego liczy się jako przesyłka w drodze |
-| „To nie e-mail o wysyłce: nie przeczytano” | Temat nie ma słowa o wysyłce w żadnym języku, a e-mail nie pochodzi od przewoźnika: newsletter, rachunek. Peek go nie czyta i nie przechowuje. Kilka z rzędu zajmuje jeden wiersz |
+| „Czekamy, aż sklep wyśle paczkę” | Link do strony śledzenia sklepu nie wymienia jeszcze żadnej przesyłki. Peek doda przesyłkę, gdy sklep ją wyśle |
+| „To nie e-mail o wysyłce: nie przeczytano” | Temat nie ma słowa o wysyłce w żadnym języku, e-mail nie pochodzi od przewoźnika i żaden link w nim nie wskazuje przesyłki: newsletter, rachunek. Peek czyta tylko jego linki i niczego z niego nie przechowuje. Kilka z rzędu zajmuje jeden wiersz |
 | „Nie przeczytano: dzisiejszy limit wyczerpany” | Osiągnięto dzienny limit: e-maili na twój adres (według doby UTC) albo przesyłek dodawanych przez twoje konto, e-mailem lub ręcznie. Od połowy limitu e-maili strona pokazuje, ile już wykorzystano |
 | „Nie dodano: lista dostaw jest pełna” | Twoje konto ma 50 aktywnych przesyłek, 500 razem z zarchiwizowanymi |
 
@@ -92,11 +93,13 @@ Wybierz „Wyłącz” na dole strony „Dodawaj przesyłki e-mailem”: to usuw
 - **Wszystko:** usunięcie konta Peek usuwa adres i przechowywane e-maile.
 
 :::sources
-- [Peek: Privacy notice](https://peektracker.com/privacy.html) – co Peek przechowuje z przekazanych e-maili, jak długo i jaką rolę ma Anthropic
+- [Peek: Privacy notice](https://peektracker.com/privacy.html) – co Peek przechowuje z przekazanych e-maili, jak długo, ponowne czytanie w ciągu doby, kod pocztowy doręczenia i jaką rolę ma Anthropic
 - [Peek na GitHubie: strona „Dodawaj przesyłki e-mailem”](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – adres, ostatnie e-maile, automatyczne przekazywanie, przełączniki
 - [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – Beta, wszystkie etykiety, wyniki, uwagi o Yahoo i Proton
 - [Peek na GitHubie: poczty i słowa do filtra](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – usługi, języki, wyszukiwanie dla Gmaila bez słów typu „doręczona”
-- [Peek na GitHubie: odbiór przekazanego e-maila](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – dowolny nadawca, bez duplikatów, e-maile o doręczeniu, stare adresy
+- [Peek na GitHubie: odbiór przekazanego e-maila](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – dowolny nadawca, bez duplikatów, e-maile o doręczeniu, stare adresy, same linki z innych e-maili
+- [Peek na GitHubie: strony śledzenia sklepów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – linki parcelLab, czekanie na sklep przez 14 dni
+- [Peek na GitHubie: kod pocztowy doręczenia](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – kod pocztowy, którego potrzebuje GLS, z adresu doręczenia
 - [Peek na GitHubie: czytanie e-maila](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – wiersz „Od:” przekazanej wiadomości, temat, treść i linki, bez załączników
 - [Peek na GitHubie: numery z tekstu](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – numery, które rozpoznaje przewoźnik, numery opisane w e-mailu, 10 na e-mail, dzienny limit
 - [Peek na GitHubie: nazwy sklepów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – jak przesyłka dostaje nazwę

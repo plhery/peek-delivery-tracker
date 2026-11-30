@@ -4,7 +4,7 @@ description: Paket verfolgen ohne Paketdienst zu kennen: Sendungsnummer, Trackin
 slug: paket-verfolgen-ohne-paketdienst
 picture: Pip, das Paket mit Gesicht, liest eine lange Versandmail, die in ein Suchfeld eingefügt wurde, während hinter einem großen Fragezeichen drei Lieferwagen warten.
 published: 2026-11-19
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 Du musst nicht wissen, welcher Paketdienst dein Paket bringt: Füge die Sendungsnummer, den Tracking-Link oder die ganze Versandmail oder SMS ins Feld auf [Peek](/) ein. Peek fischt die Nummer aus dem Text, erkennt den Paketdienst an ihrer Form oder fragt die wahrscheinlichsten unter mehr als 4.500 Paketdiensten ab und öffnet die Sendungsseite — ganz ohne Konto.
@@ -74,6 +74,8 @@ Sechs Ziffern allein bekommen „Das sieht nach einem Abholcode aus“, denn ein
 Vielleicht steckt ein Tippfehler in der Nummer. Eine Nummer im 13-stelligen Postformat (zwei Buchstaben, neun Ziffern, zwei Buchstaben), deren Prüfziffer nicht aufgeht, bekommt „Die Prüfziffer dieser Nummer geht nicht auf.“ Das ist eine Frage, keine Ablehnung: Manche Paketdienste nutzen diese Form ohne Prüfziffer.
 
 Steht ein Buchstabe, wo eine Ziffer hingehört, oder umgekehrt, und geht die Nummer mit seinem Doppelgänger auf, ergänzt Peek „Vielleicht wurde ein Buchstabe als Ziffer gelesen.“ und bietet die Korrektur an, mit dem geänderten Zeichen hervorgehoben: bei `RR12345678SCH` „Meintest du RR123456785CH?“ Für eine falsche Ziffer gibt es zu viele mögliche Korrekturen, deshalb sagt Peek „Vergleiche sie mit deiner Versandnachricht.“ So oder so behält „Wie eingegeben verfolgen“ die Nummer, wie sie ist.
+
+Hat kein Paketdienst geantwortet, prüft die Seite des Pakets die Nummer noch einmal. Hat sie ein Zeichen zu viel für einen Paketdienst und geht ihre Prüfziffer auf, wenn eine von zwei gleichen, nebeneinanderstehenden Ziffern wegfällt, nennt die Seite diese Nummer, mit einem Knopf, um sie zu verfolgen. Eine Nummer, der zum 13-stelligen Postformat eine Ziffer fehlt oder die eine zu viel hat und deren korrigierte Formen alle zu einer Post gehören, bekommt einen Hinweis, dass sie nach einer Nummer dieser Post aussieht und vielleicht vertippt ist.
 
 :::sources
 - [Peek: Startseite](https://peektracker.com/de) – das Feld, kein Konto nötig, 4.500+ Paketdienste

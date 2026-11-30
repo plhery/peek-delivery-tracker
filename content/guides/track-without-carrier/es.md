@@ -4,7 +4,7 @@ description: Pega el número de seguimiento, el enlace del transportista o el co
 slug: seguir-paquete-sin-saber-transportista
 picture: Pip, el paquete con cara, lee un largo correo de envío pegado en un campo de búsqueda, mientras tres furgonetas de reparto esperan detrás de un gran signo de interrogación.
 published: 2026-11-19
-updated: 2026-11-19
+updated: 2026-11-30
 ---
 
 No necesitas saber el transportista para seguir un paquete: pega su número de seguimiento, el enlace de seguimiento del transportista o el correo o SMS de envío entero en el campo de [Peek](/), y Peek saca el número, averigua el transportista y abre la página del paquete. En peektracker.com no hay que crear ninguna cuenta, y Peek sigue paquetes de más de 4500 transportistas.
@@ -74,6 +74,8 @@ Seis cifras solas reciben «Parece un código de recogida», porque un código a
 Puede que el número tenga una errata. Un número con el formato postal de 13 caracteres (dos letras, nueve cifras, dos letras) cuyo dígito de control no cuadra recibe «El dígito de control de este número no cuadra.» Es una pregunta, no un rechazo: algunos transportistas usan esa forma sin dígito de control.
 
 Si hay una letra donde va una cifra, o al revés, y el carácter que se le parece hace cuadrar el número, Peek añade «Puede que una letra se haya leído como una cifra.» y te ofrece la corrección, con el carácter cambiado resaltado: para `RR12345678SCH`, «¿Querías decir RR123456785CH?». Una cifra equivocada tiene demasiadas correcciones posibles, así que Peek dice «Compáralo con tu mensaje de envío.» En los dos casos, «Seguir tal como está» deja el número como lo escribiste.
+
+Cuando ningún transportista ha respondido, la página del paquete vuelve a mirar. Si al número le sobra un carácter para un transportista y, quitando una de dos cifras iguales seguidas, su dígito de control cuadra, la página te propone ese número, con un botón para seguirlo. Un número al que le falta o le sobra una cifra respecto al formato postal de 13 caracteres, y cuyas formas corregidas pertenecen todas a un mismo operador postal, recibe un aviso de que parece de ese operador y puede tener una errata.
 
 :::sources
 - [Peek: página de inicio](https://peektracker.com/es) – el campo, sin cuenta, más de 4500 transportistas

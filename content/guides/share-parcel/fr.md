@@ -4,7 +4,7 @@ description: Envoie un lien pour suivre ton colis, sans compte. Choisis s'il mon
 slug: partager-suivi-colis
 picture: Pip, le colis avec un visage, porte un ruban rouge et tend à une amie souriante un téléphone qui affiche le lien d'un colis.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Pour partager le suivi d'un colis dans [Peek](/), ouvre le colis, touche son bouton de partage et envoie le lien que Peek crée : la personne qui le reçoit ouvre la page du colis sans compte. Active d'abord « Emballer en cadeau », et la page garde le contenu et l'expéditeur secrets jusqu'à la livraison, puis affiche ton mot.
@@ -39,7 +39,7 @@ Elle n'a pas besoin de compte : le lien ouvre la page du colis, marquée « Part
 
 | Elle voit | Elle ne voit jamais |
 | --- | --- |
-| Le statut, l'estimation, le transporteur, la carte et l'historique de suivi | Un code de retrait, un code PIN, qui a signé à la réception du colis, un numéro de porte, un code postal, des chiffres de téléphone, ni le nom ou l'adresse du destinataire. Une livraison indique juste « Livré » |
+| Le statut, l'estimation, le transporteur, la carte et l'historique de suivi | Un code de retrait, un code PIN, qui a signé à la réception du colis, un numéro de porte, un code postal, des chiffres de téléphone, ni le nom ou l'adresse du destinataire. Une livraison indique juste « Livré ». Ni ta note privée sur le colis, ni ses photos et PDF |
 | Le numéro de suivi, si « Afficher le numéro complet » est activé | Sinon, seulement ses derniers caractères, comme « ••• 0899 », même dans le texte des scans du transporteur |
 | Le nom du colis, si « Afficher son nom » est activé | Sinon, aucun nom que tu lui as donné |
 
@@ -49,12 +49,12 @@ Elle peut aussi toucher « Ajouter à l’agenda » quand il y a une estimation.
 
 ## Comment partager un colis en cadeau sans gâcher la surprise ?
 
-Active « Emballer en cadeau » dans la fenêtre de partage avant d'envoyer le lien. Jusqu'à la livraison, la page cache le contenu, l'expéditeur et la ville d'où le colis est parti ; une fois le colis livré, elle affiche ton mot et de qui il vient.
+Active « Emballer en cadeau » dans la fenêtre de partage avant d'envoyer le lien. Jusqu'à la livraison, la page cache le contenu, l'expéditeur et la ville d'où le colis est parti ; une fois le colis livré, elle affiche ton mot et de qui il vient. Pour afficher ton mot et de qui il vient tout de suite, active « L’afficher avant la livraison » : le contenu reste une surprise jusqu'à la livraison.
 
 :::steps
 - Active « Emballer en cadeau » | La légende de l'aperçu devient « Ce que le lien montre jusqu’à la livraison ».
-- Écris un mot | Remplis « Un mot, affiché une fois le colis livré », jusqu'à 280 caractères, et « De la part de », jusqu'à 60. Pour révéler le contenu à la livraison, active aussi « Afficher son nom ».
-- Partage le lien | Avec « Partager… » ou « Copier ». Tes mots ne figurent jamais dans l'adresse du lien : « Conservé en sécurité par Peek ; partagé seulement après la livraison. »
+- Écris un mot | Remplis « Un mot, affiché une fois le colis livré », jusqu'à 280 caractères, et « De la part de », jusqu'à 60. Pour révéler le contenu à la livraison, active aussi « Afficher son nom ». Avec « L’afficher avant la livraison » activé, le champ du mot devient « Un mot, affiché tout de suite ».
+- Partage le lien | Avec « Partager… » ou « Copier ». Tes mots ne figurent jamais dans l'adresse du lien : « Conservé en sécurité par Peek ; partagé seulement après la livraison. » Avec « L’afficher avant la livraison » activé, cette ligne devient « Conservé en sécurité par Peek. Le contenu reste caché jusqu’à la livraison. »
 :::
 
 Voici ce que voit l'autre personne :

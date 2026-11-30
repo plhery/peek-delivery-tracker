@@ -4,7 +4,7 @@ description: Peek na Androida jest w Google Play, a także we własnym repozytor
 slug: aplikacja-sledzenie-przesylek-android
 picture: Telefon z Androidem z widżetem Przesyłki na ekranie głównym i Pip, paczka z buzią, zerkający znad telefonu.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek na Androida jest w [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), a także we własnym repozytorium F-Droid Peeka i na GitHubie. Wymaga Androida 12 lub nowszego i nie wymaga konta, a do ekranu głównego dodaje widżet „Przesyłki”, do menu udostępniania zaś „Dodaj do Peeka”.
@@ -25,7 +25,7 @@ Dodaj ręcznie własne repozytorium Peeka w aplikacji F-Droid albo pobierz aplik
 - Zainstaluj Peek | Stuknij nowe repozytorium, żeby zobaczyć jego aplikacje, i zainstaluj „Peek”. F-Droid nie zainstaluje niczego, dopóki sam tego nie wybierzesz.
 :::
 
-Możesz też stuknąć „Otwórz GitHub” na tej samej stronie: w najnowszym wydaniu na stronie [wydań Peeka na GitHubie](https://github.com/plhery/peek-delivery-tracker/releases) stuknij plik .apk, a potem pozwól przeglądarce go zainstalować. Wydania Peeka mają tam oznaczenie „Pre-release”.
+Możesz też stuknąć „Otwórz GitHub” na tej samej stronie: w najnowszym wydaniu na stronie [wydań Peeka na GitHubie](https://github.com/plhery/peek-delivery-tracker/releases) stuknij plik .apk, a potem pozwól przeglądarce go zainstalować. Najnowsze wydanie ma tam oznaczenie „Latest”.
 
 Tę wersję podpisuje Peek, a nie Google, więc nie może zaktualizować kopii z Google Play ani odwrotnie: jeśli masz Peeka z Google Play albo wczesną kopię z repozytorium lub z GitHuba, najpierw ją odinstaluj. Aktualizacje przychodzą z repozytorium F-Droid Peeka.
 
@@ -35,6 +35,7 @@ Tę wersję podpisuje Peek, a nie Google, więc nie może zaktualizować kopii z
 | --- | --- | --- |
 | Usługi Google | Firebase, ML Kit, Play Integrity | Brak |
 | Skaner kodów kreskowych | Tak | Nie, i nie prosi o dostęp do aparatu |
+| „Oceń Peek” w Ustawieniach | Tak, otwiera stronę Peeka w Google Play | Nie |
 | Powiadomienia | Przez usługi Google Play | Przez aplikację UnifiedPush, taką jak ntfy, albo Peek sprawdza nowości mniej więcej co 15 minut |
 | Podpisuje i aktualizuje | Google, przez Google Play | Peek, przez swoje repozytorium F-Droid |
 
@@ -97,10 +98,10 @@ Tylko w wersji z Google Play. Stuknij ikonę kodu kreskowego na końcu pola śle
 :::sources
 - [Peek: Peek na Androida](https://peektracker.com/android) – Google Play, Android 12, repozytorium F-Droid, GitHub, podpis
 - [Google Play: Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – strona aplikacji
-- [Peek: aplikacja na Androida](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – dwie wersje, zawartość i odświeżanie widżetu, skróty, klucze podpisu, wydania wstępne
+- [Peek: aplikacja na Androida](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – dwie wersje, zawartość i odświeżanie widżetu, skróty, klucze podpisu, wydania oznaczone jako Latest
 - [Peek: wpis w F-Droid](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – nazwa, które wcześniejsze kopie odinstalować
 - [F-Droid: Jak dodać repozytorium do F-Droid](https://f-droid.org/pl/tutorials/add-repo/) – Ustawienia › Repozytoria › +, a potem wybór aplikacji do zainstalowania
-- [Peek: wydania na GitHubie](https://github.com/plhery/peek-delivery-tracker/releases) – pliki .apk z oznaczeniem Pre-release
+- [Peek: wydania na GitHubie](https://github.com/plhery/peek-delivery-tracker/releases) – pliki .apk, najnowsze wydanie z oznaczeniem Latest
 - [Peek: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – każda cytowana tu etykieta Peeka
 - [Peek: manifest Androida](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/AndroidManifest.xml) – Dodaj do Peeka, linki do przesyłek, aparat, kopie zapasowe
 - [Peek: widżet Przesyłki](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/res/xml/parcels_widget.xml) – tylko ekran główny, jego rozmiary

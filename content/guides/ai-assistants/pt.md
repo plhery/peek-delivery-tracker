@@ -4,7 +4,7 @@ description: Liga o Peek ao ChatGPT, Claude ou Gemini e pergunta onde estão as 
 slug: seguir-encomendas-chatgpt-claude-gemini
 picture: O Pip, a encomenda com cara, a espreitar de uma janela de conversa num portátil, onde uma pergunta sobre as encomendas desta semana recebe uma lista curta como resposta.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 Podes seguir as tuas encomendas no Claude, no ChatGPT ou no Gemini se os ligares ao [Peek](/), um serviço gratuito de seguimento de encomendas: o assistente pode então dizer-te onde estão as tuas encomendas e adicionar os números de seguimento que lhe deres. Precisas de uma conta Peek, e cada assistente decide quem pode: o Claude em qualquer plano, o ChatGPT num plano Plus, Pro, Business, Enterprise ou Edu, o Gemini em inglês (nos EUA para adultos com uma conta Google pessoal, noutros países através do seu «Developer Mode»), e o OpenClaw para quem o executa. O Peek marca a funcionalidade como «Beta», por isso ainda pode mudar.
@@ -93,9 +93,9 @@ Pede com as tuas palavras, por exemplo:
 - «Arquiva tudo o que já foi entregue».
 - «Qual foi a minha última encomenda entregue?»
 
-Também consegue encontrar as encomendas que precisam de ti, como uma à espera num ponto de levantamento, e as previstas para hoje, no teu fuso horário.
+Também consegue encontrar as encomendas que precisam de ti, como uma à espera num ponto de levantamento ou uma cuja transportadora precisa do código postal de entrega, e as previstas para hoje, no teu fuso horário. Se o deixares alterar as tuas encomendas, dá-lhe o código postal e o Peek guarda-o para essa encomenda e volta a verificar; o Peek nunca lhe devolve um código postal.
 
-Para adicionar encomendas, dá-lhe um número de seguimento ou a parte do e-mail sobre o envio: o Peek segue cada número de seguimento que encontrar, até 10 de cada vez, e guarda só os números e o nome indicado, nunca o texto. Um número de pedido não é um número de seguimento: [vê como os distinguir](guide:find-tracking-number).
+Para adicionar encomendas, dá-lhe um número de seguimento ou a parte do e-mail sobre o envio: o Peek segue cada número de seguimento que encontrar, até 10 de cada vez, e guarda só os números e o nome indicado, nunca o texto. Uma ligação para a página de seguimento da própria loja, como o «Follow package» da H&M, adiciona as encomendas que essa página indica, ou faz o Peek esperar até a loja a enviar. Um número de pedido não é um número de seguimento: [vê como os distinguir](guide:find-tracking-number).
 
 ### Encomendas da Amazon
 
@@ -107,7 +107,7 @@ Nunca pode apagar uma encomenda: isso fazes tu no Peek. O resto depende de ti: q
 
 | Permissão no ecrã do Peek | O que o assistente pode então fazer |
 | --- | --- |
-| «Ver as tuas encomendas: onde está cada uma, quando está prevista e o seu histórico» | Listar as tuas encomendas e abrir uma com as suas leituras |
+| «Ver as tuas encomendas: onde está cada uma, quando está prevista, o seu histórico, a tua nota e o que o Peek guardou dos teus e-mails» | Listar as tuas encomendas e abrir uma com as suas leituras, a tua nota e o que o Peek guardou dos teus e-mails |
 | «Adicionar encomendas a partir dos números de seguimento que lhe deres» | Adicionar encomendas |
 | «Alterar o nome, a transportadora ou as notificações das tuas encomendas, e arquivá-las ou restaurá-las» | Mudar o nome de uma encomenda ou a sua transportadora, desligar ou ligar as notificações dela ou os e-mails do Peek, e arquivá-la ou restaurá-la |
 
@@ -115,7 +115,7 @@ Desmarca o que não quiseres; «Permitir» fica a cinzento até haver pelo menos
 
 ## O que vê o assistente e como o desligo?
 
-Recebe o que permitiste: nomes, remetentes, transportadoras, números de seguimento, estados, dias previstos, pontos de levantamento e leituras das tuas encomendas. Nunca o nome do destinatário, nem o código postal ou os dígitos do telefone que indicaste: uma leitura que nomeia o destinatário, quem assinou, um código ou uma porta só lhe chega como a sua etapa, por exemplo «Entregue». O local de uma leitura fica como a transportadora o escreveu, por isso pode indicar a localidade de entrega e o seu código postal. Aplicam-se depois as regras de privacidade do fornecedor do assistente. O [aviso de privacidade](https://peektracker.com/privacy.html) do Peek diz o que o Peek guarda sobre cada assistente que ligas.
+Recebe o que permitiste: nomes, remetentes, transportadoras, números de seguimento, estados, dias previstos, pontos de levantamento e leituras das tuas encomendas, e a tua nota sobre uma encomenda com os nomes das fotos e PDF dela, nunca os ficheiros. Quando abre uma encomenda, recebe também o que o Peek guardou dos teus e-mails reencaminhados sobre ela: os artigos, o número do pedido, o código de levantamento ou de devolução e os dias para devolver (vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email)). Nunca o nome do destinatário, nem o código postal ou os dígitos do telefone que indicaste: uma leitura que nomeia o destinatário, quem assinou, um código ou uma porta só lhe chega como a sua etapa, por exemplo «Entregue». O local de uma leitura fica como a transportadora o escreveu, por isso pode indicar a localidade de entrega e o seu código postal. Aplicam-se depois as regras de privacidade do fornecedor do assistente. O [aviso de privacidade](https://peektracker.com/privacy.html) do Peek diz o que o Peek guarda sobre cada assistente que ligas.
 
 Para desligar um assistente, no site do Peek:
 

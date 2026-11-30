@@ -4,7 +4,7 @@ description: Suis un colis sur Peek sans compte ni mot de passe. Ce qui reste su
 slug: suivi-colis-sans-compte
 picture: Pip, le colis avec un visage, fait coucou depuis l'écran d'un téléphone, à côté d'un ordinateur portable et d'une tablette, avec une porte ouverte entre eux.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Pas besoin de compte pour suivre un colis sur [Peek](/) : recherche-le, suis-le, active ses notifications et partage-le, sans adresse e-mail ni mot de passe. Connecte-toi quand tu veux retrouver tes colis ensemble sur le site, sur iPhone, iPad, Mac et Android, ou pour les extras d'un compte, comme les e-mails de livraison et l'ajout de colis par e-mail.
@@ -35,7 +35,7 @@ Se connecter prend une minute, avec un code que Peek t'envoie par e-mail :
 
 Non. Sans compte, Peek ne stocke ni compte ni adresse e-mail : seulement le numéro de suivi, le transporteur, le code postal, le lien de suivi ou les chiffres de téléphone dont le transporteur a besoin, l'historique de suivi et un lien vers le colis.
 
-Un nom que tu donnes au colis reste sur ton appareil et n'arrive jamais chez Peek, sauf si tu partages le colis en cadeau (voir [partager le suivi d'un colis](guide:share-parcel)). Seul l'appareil qui a recherché le colis voit son numéro complet, peut l'oublier et peut le garder plus tard dans un compte. Sur le site, tes colis sont listés sous « Sur cet appareil », dont le bouton de téléchargement enregistre la liste dans un fichier.
+Un nom que tu donnes au colis reste sur ton appareil et n'arrive jamais chez Peek, sauf si tu partages le colis en cadeau (voir [partager le suivi d'un colis](guide:share-parcel)). Il en va de même pour une note privée que tu écris dessus, avec ses photos et PDF, jusqu'à ce que tu gardes le colis dans un compte. Seul l'appareil qui a recherché le colis voit son numéro complet, peut l'oublier et peut le garder plus tard dans un compte. Sur le site, tes colis sont listés sous « Sur cet appareil », dont le bouton de téléchargement enregistre la liste dans un fichier.
 
 Un compte ne coûte rien : Peek n'affiche pas de pub et ne vend pas de données. Pour voir d'abord les écrans d'un compte, Passeport et Amis compris, ouvre la [démo](https://peektracker.com/demo) et ses colis d'exemple.
 
@@ -60,11 +60,11 @@ Les apps n'ouvrent pas ces liens : sur un téléphone, le lien s'ouvre dans le n
 
 ## Que deviennent mes colis quand je me connecte ?
 
-Ils te suivent. Sur le site, la page d'un colis propose « Se connecter pour le garder » : le colis rejoint ton compte avec son nom et son historique, et la copie sur l'appareil est oubliée.
+Ils te suivent. Sur le site, la page d'un colis propose « Se connecter pour le garder » : le colis rejoint ton compte avec son nom, ta note et son historique, et la copie sur l'appareil est oubliée.
 
 Une fois que tu es connecté, le site demande « Emporter aussi ces colis ? » avec un bouton comme « Ajouter 4 colis », pour les colis que ce navigateur a recherchés. Si ton compte est plein, les autres restent sur l'appareil : « Archive ou supprime quelques colis, et Peek te les proposera de nouveau. »
 
-Les apps transfèrent d'elles-mêmes leurs colis dans le compte quand tu te connectes ; ceux qu'un compte plein refuse restent sur l'appareil, et la liste dit combien. Si tu te déconnectes plus tard, la copie du compte est effacée de cet appareil.
+Les apps transfèrent d'elles-mêmes leurs colis dans le compte quand tu te connectes ; ceux qu'un compte plein refuse restent sur l'appareil, et la liste dit combien. Sur le site et dans les apps, un colis que tu as archivé ou dont tu as coupé la cloche sur l'appareil le reste dans le compte, sauf si le compte l'avait déjà. Si tu te déconnectes plus tard, la copie du compte est effacée de cet appareil.
 
 ## Comment me connecter à Peek sans mot de passe ?
 

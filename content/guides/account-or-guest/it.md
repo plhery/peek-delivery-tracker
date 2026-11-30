@@ -4,7 +4,7 @@ description: Traccia un pacco su Peek senza account e senza password. Cosa resta
 slug: tracking-pacchi-senza-account
 picture: Pip, il pacco con la faccia, saluta dallo schermo di un telefono, con accanto un portatile e un tablet e una porta aperta tra loro.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Per tracciare un pacco su [Peek](/) non serve un account: cercalo, seguilo, attiva le sue notifiche e condividilo, senza indirizzo e-mail e senza password. Accedi quando vuoi tenere insieme i tuoi pacchi sul sito, su iPhone, iPad, Mac e Android, o per gli extra di un account, come le e-mail di consegna e l'aggiunta di pacchi via email.
@@ -35,7 +35,7 @@ Accedere richiede un minuto, con un codice che Peek ti manda via e-mail:
 
 No. Senza account, Peek non conserva nessun account e nessun indirizzo e-mail: solo il numero di tracciamento, il corriere, il CAP, il link di tracciamento o le cifre del telefono che servono al corriere, la cronologia del tracciamento e un link al pacco.
 
-Un nome che dai al pacco resta sul tuo dispositivo e non arriva mai a Peek, a meno che tu non condivida il pacco come regalo (vedi [condividere il tracciamento di un pacco](guide:share-parcel)). Solo il dispositivo che ha cercato il pacco vede il suo numero completo, può dimenticarlo e può tenerlo più avanti in un account. Sul sito, i tuoi pacchi sono elencati sotto «Su questo dispositivo», il cui pulsante di download salva la lista in un file.
+Un nome che dai al pacco resta sul tuo dispositivo e non arriva mai a Peek, a meno che tu non condivida il pacco come regalo (vedi [condividere il tracciamento di un pacco](guide:share-parcel)). Lo stesso vale per una nota privata che ci scrivi, con le sue foto e i suoi PDF, finché non tieni il pacco in un account. Solo il dispositivo che ha cercato il pacco vede il suo numero completo, può dimenticarlo e può tenerlo più avanti in un account. Sul sito, i tuoi pacchi sono elencati sotto «Su questo dispositivo», il cui pulsante di download salva la lista in un file.
 
 Un account non costa niente: Peek non mostra pubblicità e non vende dati. Per vedere prima le schermate con l'accesso, Passaporto e Amici compresi, apri la [demo](https://peektracker.com/demo) con i suoi pacchi di esempio.
 
@@ -60,11 +60,11 @@ Le app non aprono questi link: su un telefono, il link si apre nel browser. Per 
 
 ## Cosa succede ai miei pacchi quando accedo?
 
-Vengono con te. Sul sito, la pagina di un pacco propone «Accedi per tenerlo»: il pacco entra nel tuo account con il suo nome e la sua cronologia, e la copia sul dispositivo viene dimenticata.
+Vengono con te. Sul sito, la pagina di un pacco propone «Accedi per tenerlo»: il pacco entra nel tuo account con il suo nome, la tua nota e la sua cronologia, e la copia sul dispositivo viene dimenticata.
 
 Una volta fatto l'accesso, il sito chiede «Portare anche questi pacchi?» con un pulsante come «Aggiungi 4 pacchi», per i pacchi che quel browser ha cercato. Se il tuo account è pieno, gli altri restano sul dispositivo: «Archivia o elimina qualche pacco e Peek te li riproporrà.»
 
-Le app spostano da sole i loro pacchi nell'account quando accedi; quelli che un account pieno rifiuta restano sul dispositivo, e la lista dice quanti. Se più avanti esci, la copia dell'account viene cancellata da quel dispositivo.
+Le app spostano da sole i loro pacchi nell'account quando accedi; quelli che un account pieno rifiuta restano sul dispositivo, e la lista dice quanti. Sul sito e nelle app, un pacco che hai archiviato o di cui hai spento la campanella sul dispositivo resta così nell'account, a meno che l'account non lo avesse già. Se più avanti esci, la copia dell'account viene cancellata da quel dispositivo.
 
 ## Come accedo a Peek senza password?
 

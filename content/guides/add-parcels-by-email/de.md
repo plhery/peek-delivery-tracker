@@ -4,7 +4,7 @@ description: Leite eine Versandmail an deine eigene Peek-Adresse weiter, und Pee
 slug: versandmail-weiterleiten-paket-verfolgen
 picture: Ein Briefumschlag gleitet aus einem Posteingang in eine Paketliste auf einem Handy, und Pip, das Paket mit Gesicht, winkt oben aus der Liste.
 published: 2026-11-19
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Leite die Versandmail an deine eigene Peek-E-Mail-Adresse weiter, und Peek fügt das Paket deinen Sendungen hinzu. Die Adresse findest du unter „Einstellungen“ → „Sendungen“ → „Pakete per E-Mail hinzufügen“, und du kannst eine einzelne E-Mail von Hand weiterleiten oder dein Mailprogramm Versandmails von selbst weiterleiten lassen.
@@ -19,7 +19,7 @@ Dafür brauchst du ein Peek-Konto: Gäste, die Pakete ohne Konto verfolgen, beko
 - Sieh unter „Letzte E-Mails“ nach | Die Seite zeigt deine letzten fünf E-Mails, wer sie jeweils geschickt hat und was sie bewirkt haben, etwa „2 Pakete hinzugefügt“.
 :::
 
-Jedes Paket bekommt den Namen des Shops, der die E-Mail geschickt hat, aufgeräumt („EXAMPLE® SHOP AG“ wird zu „Example Shop“), oder bei der E-Mail eines Paketdienstes den Namen des Shops, für den er laut E-Mail liefert. Peek markiert es in deiner Liste als neu und schickt eine einzige Mitteilung, „Aus deiner E-Mail hinzugefügt“, mit seinem Namen und Paketdienst.
+Jedes Paket bekommt den Namen des Shops, der die E-Mail geschickt hat, aufgeräumt („EXAMPLE® SHOP AG“ wird zu „Example Shop“), oder bei der E-Mail eines Paketdienstes den Namen des Shops, für den er laut E-Mail liefert. Gibt ein Absender keinen Namen an oder nur seine Adresse, wird das Paket nach seiner Domain benannt, außer die E-Mail dankt dir für eine Bestellung bei einem Shop, den sie nennt. Peek markiert es in deiner Liste als neu und schickt eine einzige Mitteilung, „Aus deiner E-Mail hinzugefügt“, mit seinem Namen und Paketdienst.
 
 Nennt die E-Mail eines deiner Pakete und kein anderes, setzt Peek auch, was sie aufzählt, etwa die Artikel, die Bestellnummer oder einen Abholcode, oben in die Notiz dieses Pakets, unter „Aus deiner E-Mail“, nur für dich und einen Assistenten, dem du erlaubst, deine Pakete zu sehen: „In meine Notiz übernehmen“ kopiert es in deine Notiz, „Entfernen“ nimmt es für immer weg, und „Was die E-Mail sagt, zur Notiz des Pakets hinzufügen“ auf derselben Seite schaltet es aus.
 
@@ -52,15 +52,15 @@ Hast du schon eine Versandmail im Posteingang? Leite diese von Hand weiter.
 
 ## Was liest Peek in meinen E-Mails, und was speichert es?
 
-Peek liest nur E-Mails zu einem Paket: solche mit einem Versandwort im Betreff, in einer der Sprachen von Peek, oder solche von einem Paketdienst. Jede andere E-Mail, etwa ein Newsletter, wird ignoriert: weder gelesen noch gespeichert.
+Peek liest E-Mails zu einem Paket: solche mit einem Versandwort im Betreff, in einer der Sprachen von Peek, oder solche von einem Paketdienst. Von jeder anderen E-Mail, etwa einem Newsletter, liest es nur die Links zur Website eines Paketdienstes oder zur Tracking-Seite eines Shops, nie den Text, und behält sie nur, wenn diese Links ein Paket hinzufügen; sonst wird die E-Mail ignoriert.
 
-Peek liest Betreff, Text und Links einer E-Mail, nie ihre Anhänge. Es übernimmt die Sendungsnummern, deren Aufbau eindeutig zu einem Paketdienst gehört, wie wenn du Text einfügst, und jede Nummer, die die E-Mail als Sendungsnummer bezeichnet, nie eine Bestellnummer: höchstens 10 pro E-Mail.
+Peek liest Betreff, Text und Links einer E-Mail, nie ihre Anhänge. Es übernimmt die Sendungsnummern, deren Aufbau eindeutig zu einem Paketdienst gehört, wie wenn du Text einfügst, und jede Nummer, die die E-Mail als Sendungsnummer bezeichnet, nie eine Bestellnummer: höchstens 10 pro E-Mail. Ein Link zur eigenen Tracking-Seite eines Shops, etwa „Follow package“ von H&M auf parcelLab, fügt die Pakete hinzu, die diese Seite nennt; hat der Shop noch nicht verschickt, wartet Peek darauf und schaut 14 Tage lang alle paar Stunden nach. Bei einem Paketdienst, der ein Paket nur mit der Postleitzahl der Lieferadresse findet, etwa GLS in Deutschland, übernimmt Peek auch die Postleitzahl der Lieferadresse aus der E-Mail und speichert sie mit diesem Paket; steht keine darin, fragt es dich danach.
 
 Peeks [Datenschutzhinweis](https://peektracker.com/privacy.html) nennt, was gespeichert wird:
 
 - Deine Adresse, ob du die Mitteilung willst, und wie viele E-Mails an jedem Tag kamen (sieben Tage lang gespeichert).
 - Für die letzten zwanzig E-Mails: wann jede kam, der Name des Absenders und was sie bewirkt hat.
-- Jede gelesene E-Mail, mit der ID deines Kontos und der Ankunftszeit, damit Peek lernt, solche E-Mails besser zu lesen: 30 Tage lang oder bis 100 neuere angekommen sind.
+- Jede gelesene E-Mail, mit der ID deines Kontos und der Ankunftszeit, damit Peek lernt, solche E-Mails besser zu lesen: 30 Tage lang oder bis 100 neuere angekommen sind. Innerhalb eines Tages nach ihrer Ankunft kann Peek sie noch einmal lesen, sobald es solche E-Mails besser liest, um die Pakete hinzuzufügen, die es übersehen hat.
 
 Eine ignorierte E-Mail wird nicht gespeichert, eine, die ein Limit zurückgehalten hat, und die Bestätigung von Gmail ebenso wenig. Peek kann einige gespeicherte E-Mails an Anthropic in den USA schicken, dessen KI-Modell Claude sie liest, um das Auslesen zu prüfen und zu verbessern; Anthropic speichert sie etwa 30 Tage.
 
@@ -75,7 +75,8 @@ Sieh unter „Letzte E-Mails“ nach: Bei jeder E-Mail steht, was sie bewirkt ha
 | „Schon in deinen Sendungen“ | Du verfolgst dieses Paket schon: Es wird nie doppelt hinzugefügt |
 | „Schon in deinen Sendungen: Shopname ergänzt“ | Dasselbe, und das Paket ohne Namen hat den Namen des Shops bekommen. Einen Namen, den du vergeben hast, behält es |
 | „Schon zugestellt: nicht hinzugefügt“ | Laut Betreff wurde es schon zugestellt. Eine gescheiterte Zustellung oder eine Zustellung an eine Abholstelle oder einen Paketautomaten gilt als unterwegs |
-| „Keine Versand-E-Mail: nicht gelesen“ | Der Betreff hat in keiner Sprache ein Versandwort, und sie kommt nicht von einem Paketdienst: ein Newsletter, eine Rechnung. Peek liest und speichert sie nicht. Mehrere hintereinander stehen in einer Zeile |
+| „Warten, bis der Shop verschickt“ | Ihr Link zur Tracking-Seite des Shops nennt noch kein Paket. Peek fügt das Paket hinzu, sobald der Shop verschickt |
+| „Keine Versand-E-Mail: nicht gelesen“ | Der Betreff hat in keiner Sprache ein Versandwort, sie kommt nicht von einem Paketdienst, und kein Link darin nennt ein Paket: ein Newsletter, eine Rechnung. Peek liest nur ihre Links und speichert nichts davon. Mehrere hintereinander stehen in einer Zeile |
 | „Nicht gelesen: Tageslimit erreicht“ | Ein Tageslimit ist erreicht: bei den E-Mails an deine Adresse (pro Tag nach UTC) oder bei den Paketen, die dein Konto hinzufügt, per E-Mail oder von Hand. Ab der Hälfte des E-Mail-Limits zeigt die Seite, wie viele du verbraucht hast |
 | „Nicht hinzugefügt: Deine Sendungen sind voll“ | Dein Konto hat 50 aktive Pakete, 500 mit den archivierten |
 
@@ -92,11 +93,13 @@ Wähle unten in „Pakete per E-Mail hinzufügen“ den Knopf „Ausschalten“:
 - **Alles:** Löschst du dein Peek-Konto, werden die Adresse und die gespeicherten E-Mails gelöscht.
 
 :::sources
-- [Peek: Datenschutzhinweis (auf Englisch)](https://peektracker.com/privacy.html) – was Peek von weitergeleiteten E-Mails speichert, wie lange, und welche Rolle Anthropic spielt
+- [Peek: Datenschutzhinweis (auf Englisch)](https://peektracker.com/privacy.html) – was Peek von weitergeleiteten E-Mails speichert, wie lange, das erneute Lesen innerhalb eines Tages, die Postleitzahl der Lieferadresse, und welche Rolle Anthropic spielt
 - [Peek: die Seite „Pakete per E-Mail hinzufügen“](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – die Adresse, letzte E-Mails, automatisches Weiterleiten, die Schalter
 - [Peek: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – Beta, alle Beschriftungen, die Ergebnisse, die Hinweise zu Yahoo und Proton
 - [Peek: E-Mail-Dienste und Filterwörter](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – Dienste, Sprachen, die Gmail-Suche ohne Wörter für „zugestellt“
-- [Peek: eine weitergeleitete E-Mail empfangen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – jeder Absender, nichts doppelt, zugestellte Pakete, alte Adressen
+- [Peek: eine weitergeleitete E-Mail empfangen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – jeder Absender, nichts doppelt, zugestellte Pakete, alte Adressen, nur die Links bei anderen E-Mails
+- [Peek: Tracking-Seiten von Shops](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – Links von parcelLab, 14 Tage auf den Shop warten
+- [Peek: die Postleitzahl der Lieferadresse](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – die Postleitzahl, die GLS braucht, aus der Lieferadresse
 - [Peek: eine E-Mail lesen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – die „Von:“-Zeile der weitergeleiteten Nachricht, Betreff, Text und Links, keine Anhänge
 - [Peek: Nummern aus einem Text](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – Nummern, die ein Paketdienst für sich beansprucht, als Sendungsnummer bezeichnete Nummern, 10 pro E-Mail, das Tageskontingent
 - [Peek: Shopnamen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – wie ein Paket benannt wird

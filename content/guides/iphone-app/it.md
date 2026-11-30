@@ -4,7 +4,7 @@ description: L'app gratuita di Peek per iPhone, iPad e Mac traccia i pacchi senz
 slug: app-tracking-pacchi-iphone
 picture: Un iPhone con il widget «Pacchi» nella schermata Home, un iPad e un Mac dietro, e Pip, il pacco con la faccia, che saluta dal widget.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek per iPhone, iPad e Mac è un'app gratuita che traccia i pacchi di oltre 4.500 corrieri, senza bisogno di un account. Aggiungi il suo widget «Pacchi» alla schermata Home, mandale i link di tracking con «Aggiungi a Peek» dal menu di condivisione, oppure scansiona il codice a barre sull'etichetta con l'iPhone o l'iPad.
@@ -96,7 +96,7 @@ Sì. Peek ha un'app per Mac tutta sua, chiamata «Peek», per macOS 15 o success
 
 La sua icona nella barra dei menu elenca fino a cinque pacchi sotto «In arrivo», prima quelli in consegna, e il suo menu ha «Incolla numero di tracciamento» (⌘V), «Aggiungi pacco» (⌘N) e «Apri Peek». In qualsiasi app per Mac, seleziona un codice o un link di tracking e scegli **Servizi** › «Traccia con Peek» per aprirlo in «Aggiungi un pacco» di Peek.
 
-Nella finestra «Impostazioni» di Peek, «Generali» ha «Mostra nella barra dei menu», che tiene Peek aperto quando ne chiudi la finestra, e «Apri al login».
+Nella finestra «Impostazioni» di Peek, «Generali» ha «Mostra nella barra dei menu», che tiene Peek aperto quando ne chiudi la finestra: resta allora nella barra dei menu, fuori dal Dock, finché non lo riapri. Se è attivo, «Apri al login» avvia Peek anche lì, senza finestra.
 
 :::sources
 - [Peek: app per iPhone, iPad e Mac (in inglese)](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – link ai pacchi, contenuto e aggiornamento del widget, risposte di Siri, scorciatoie da tastiera, trascinamento
@@ -109,7 +109,7 @@ Nella finestra «Impostazioni» di Peek, «Generali» ha «Mostra nella barra de
 - [Peek: aggiungere un pacco](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/AddParcelView.swift) – lo scanner di codici a barre e quando compare
 - [Peek: Siri e Comandi Rapidi](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/ShortcutIntents.swift) – «Prossima consegna», «Aggiungi un pacco», le loro frasi
 - [Peek: impostazioni](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – «Aspetto», «Peek IA», «Dimentica tutti», la finestra Impostazioni del Mac
-- [Peek: barra dei menu del Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – «In arrivo», il suo menu, «Traccia con Peek»
+- [Peek: barra dei menu del Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – «In arrivo», il suo menu, «Traccia con Peek», fuori dal Dock una volta chiusa la finestra
 - [Peek: Scarica l'app](https://peektracker.com/app) – App Store per iPhone e iPad, un codice sul computer
 - [Peek: assistenza (in inglese)](https://peektracker.com/support.html) – «Dimentica tutti», nelle app per iPhone e Android
 - [Supporto Apple: Aggiungere, modificare e rimuovere widget su iPhone](https://support.apple.com/it-it/guide/iphone/iphb8f1bf206/ios) – aggiungere un widget, dalla galleria o dall'icona dell'app; «Modifica», «Aggiungi widget», «Fine»

@@ -4,7 +4,7 @@ description: L'app gratuite de Peek pour iPhone, iPad et Mac suit tes colis sans
 slug: application-suivi-colis-iphone
 picture: Un iPhone avec le widget « Colis » sur son écran d'accueil, un iPad et un Mac derrière lui, et Pip, le colis avec un visage, qui fait coucou depuis le widget.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek pour iPhone, iPad et Mac est une app gratuite qui suit les colis de plus de 4 500 transporteurs, sans avoir besoin de compte. Ajoute son widget « Colis » à ton écran d'accueil, envoie-lui des liens de suivi avec « Ajouter à Peek » dans le menu de partage, ou scanne le code-barres de l'étiquette avec ton iPhone ou ton iPad.
@@ -96,7 +96,7 @@ Oui. Peek a sa propre app Mac, nommée « Peek », pour macOS 15 ou plus récent
 
 Son icône dans la barre des menus liste jusqu'à cinq colis sous « En route », ceux en cours de livraison d'abord, et son menu propose « Coller un numéro de suivi » (⌘V), « Ajouter un colis » (⌘N) et « Ouvrir Peek ». Dans n'importe quelle app Mac, sélectionne un numéro ou un lien de suivi et choisis **Services** › « Suivre avec Peek » pour l'ouvrir dans « Ajouter un colis » de Peek.
 
-Dans la fenêtre « Réglages » de Peek, « Général » propose « Afficher dans la barre des menus », qui garde Peek ouvert quand tu fermes sa fenêtre, et « Ouvrir à l’ouverture de session ».
+Dans la fenêtre « Réglages » de Peek, « Général » propose « Afficher dans la barre des menus », qui garde Peek ouvert quand tu fermes sa fenêtre : il attend alors dans la barre des menus, hors du Dock, jusqu'à ce que tu le rouvres. Quand il est activé, « Ouvrir à l’ouverture de session » lance aussi Peek là, sans fenêtre.
 
 :::sources
 - [Peek : app iPhone, iPad et Mac (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – liens de colis, contenu et mise à jour du widget, réponses de Siri, raccourcis clavier, glisser-déposer
@@ -109,7 +109,7 @@ Dans la fenêtre « Réglages » de Peek, « Général » propose « Afficher da
 - [Peek : ajouter un colis](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/AddParcelView.swift) – le scanner de codes-barres et quand il apparaît
 - [Peek : Siri et Raccourcis](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/ShortcutIntents.swift) – « Prochaine livraison », « Ajouter un colis », leurs phrases
 - [Peek : réglages](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – « Apparence », « Peek IA », « Tout oublier », la fenêtre Réglages du Mac
-- [Peek : barre des menus du Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – « En route », son menu, « Suivre avec Peek »
+- [Peek : barre des menus du Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – « En route », son menu, « Suivre avec Peek », hors du Dock une fois la fenêtre fermée
 - [Peek : Télécharge l'app](https://peektracker.com/app) – l'App Store pour iPhone et iPad, un code sur ordinateur
 - [Peek : aide (en anglais)](https://peektracker.com/support.html) – « Tout oublier », dans les apps iPhone et Android
 - [Assistance Apple : Ajouter, modifier et supprimer des widgets sur l’iPhone](https://support.apple.com/fr-fr/guide/iphone/iphb8f1bf206/ios) – ajouter un widget, depuis la galerie ou l'icône de l'app ; « Modifier », « Ajouter un widget », « Ajouter le widget », « OK »

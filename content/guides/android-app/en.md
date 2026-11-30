@@ -4,7 +4,7 @@ description: Peek for Android is on Google Play, and also in Peek's own F-Droid 
 slug: parcel-tracker-app-android
 picture: An Android phone with the Parcels widget on its home screen, and Pip, the parcel with a face, peeking over the top of the phone.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek for Android is on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), and also in Peek's own F-Droid repository and on GitHub. It needs Android 12 or later and no account, and it adds a "Parcels" widget to your home screen and "Add to Peek" to your share sheet.
@@ -25,7 +25,7 @@ Add Peek's own repository to the F-Droid app by hand, or download the app from G
 - Install Peek | Tap the new repository to see its apps, then install "Peek". F-Droid installs nothing until you choose it.
 :::
 
-Or tap "Open GitHub" on the same page: in the newest release on [Peek's GitHub releases](https://github.com/plhery/peek-delivery-tracker/releases), tap the .apk file, then let your browser install it. Peek's releases there are marked "Pre-release".
+Or tap "Open GitHub" on the same page: in the newest release on [Peek's GitHub releases](https://github.com/plhery/peek-delivery-tracker/releases), tap the .apk file, then let your browser install it. The newest release there is marked "Latest".
 
 This build is signed by Peek, not Google, so it can't update over a Google Play copy, or the other way round: if you have Peek from Google Play, or an early copy from the repository or GitHub, uninstall it first. Updates come through Peek's F-Droid repository.
 
@@ -35,6 +35,7 @@ This build is signed by Peek, not Google, so it can't update over a Google Play 
 | --- | --- | --- |
 | Google's services | Firebase, ML Kit, Play Integrity | None |
 | Barcode scanner | Yes | No, and no camera permission |
+| "Rate Peek" in Settings | Yes, it opens Peek's Google Play page | No |
 | Notifications | Through Google Play services | Through a UnifiedPush app such as ntfy, or Peek checks about every 15 minutes |
 | Signed and updated by | Google, through Google Play | Peek, through its F-Droid repository |
 
@@ -97,10 +98,10 @@ Only the Google Play build can. Tap the barcode icon at the end of the tracking 
 :::sources
 - [Peek: Peek for Android](https://peektracker.com/android) – Google Play, Android 12, the F-Droid repository, GitHub, signing
 - [Google Play: Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – the app's listing
-- [Peek: Android app](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – the two builds, widget contents and refresh, shortcuts, signing keys, pre-releases
+- [Peek: Android app](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – the two builds, widget contents and refresh, shortcuts, signing keys, releases marked Latest
 - [Peek: F-Droid entry](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – name, which earlier copies to uninstall
 - [F-Droid: How to Add a Repo to F-Droid](https://f-droid.org/en/tutorials/add-repo/) – Settings › Repositories › +, then choosing the apps to install
-- [Peek: GitHub releases](https://github.com/plhery/peek-delivery-tracker/releases) – the .apk files, marked Pre-release
+- [Peek: GitHub releases](https://github.com/plhery/peek-delivery-tracker/releases) – the .apk files, the newest marked Latest
 - [Peek: English copy](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – every Peek label quoted here
 - [Peek: Android manifest](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/AndroidManifest.xml) – Add to Peek, parcel links, camera, backups
 - [Peek: the Parcels widget](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/res/xml/parcels_widget.xml) – home screen only, its sizes

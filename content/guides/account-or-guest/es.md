@@ -4,7 +4,7 @@ description: Sigue un paquete en Peek sin cuenta ni contraseña. Mira qué se qu
 slug: seguir-paquetes-sin-cuenta
 picture: Pip, el paquete con cara, saluda desde la pantalla de un móvil, con un portátil y una tableta al lado y una puerta abierta entre ellos.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 No necesitas cuenta para seguir un paquete en [Peek](/): búscalo, síguelo, activa sus notificaciones y compártelo, sin dirección de correo ni contraseña. Inicia sesión cuando quieras tener tus paquetes juntos en la web, el iPhone, el iPad, el Mac y Android, o los extras que añade una cuenta, como los correos de entrega y añadir paquetes por correo.
@@ -35,7 +35,7 @@ Iniciar sesión lleva un minuto, con un código que Peek te envía por correo:
 
 No. Sin cuenta, Peek no guarda ninguna cuenta ni dirección de correo: solo el número de seguimiento, el transportista, el código postal, el enlace de seguimiento o las cifras de teléfono que pida el transportista, el historial de seguimiento y un enlace al paquete.
 
-Un nombre que le pongas al paquete se queda en tu dispositivo y nunca llega a Peek, salvo que compartas el paquete como regalo (mira [cómo compartir un paquete](guide:share-parcel)). Solo el dispositivo que buscó el paquete ve su número completo, puede olvidarlo y puede guardarlo más tarde en una cuenta. En la web, tus paquetes aparecen bajo «En este dispositivo», cuyo botón de descarga guarda la lista en un archivo.
+Un nombre que le pongas al paquete se queda en tu dispositivo y nunca llega a Peek, salvo que compartas el paquete como regalo (mira [cómo compartir un paquete](guide:share-parcel)). Lo mismo pasa con una nota privada que escribas en él, con sus fotos y PDF, hasta que guardes el paquete en una cuenta. Solo el dispositivo que buscó el paquete ve su número completo, puede olvidarlo y puede guardarlo más tarde en una cuenta. En la web, tus paquetes aparecen bajo «En este dispositivo», cuyo botón de descarga guarda la lista en un archivo.
 
 Una cuenta no cuesta nada: Peek no muestra anuncios ni vende datos. Para ver antes las pantallas con sesión iniciada, Pasaporte y Amigos incluidos, abre la [demo](https://peektracker.com/demo) con sus paquetes de ejemplo.
 
@@ -60,11 +60,11 @@ Las apps no abren estos enlaces: en un móvil, el enlace se abre en el navegador
 
 ## ¿Qué pasa con mis paquetes cuando inicio sesión?
 
-Se vienen contigo. En la web, la página de un paquete ofrece «Inicia sesión para guardarlo»: el paquete se une a tu cuenta con su nombre y su historial, y la copia del dispositivo se olvida.
+Se vienen contigo. En la web, la página de un paquete ofrece «Inicia sesión para guardarlo»: el paquete se une a tu cuenta con su nombre, tu nota y su historial, y la copia del dispositivo se olvida.
 
 Una vez iniciada la sesión, la web pregunta «¿Traer también estos paquetes?», con un botón como «Añadir 4 paquetes», para los paquetes que buscó ese navegador. Si tu cuenta está llena, el resto se queda en el dispositivo: «Archiva o elimina algunos y Peek te los volverá a ofrecer.»
 
-Las apps pasan solas sus paquetes a la cuenta cuando inicias sesión; los que una cuenta llena rechace se quedan en el dispositivo, y la lista dice cuántos. Si más tarde cierras sesión, la copia de la cuenta se borra de ese dispositivo.
+Las apps pasan solas sus paquetes a la cuenta cuando inicias sesión; los que una cuenta llena rechace se quedan en el dispositivo, y la lista dice cuántos. En la web y en las apps, un paquete que archivaste o cuya campana desactivaste en el dispositivo sigue así en la cuenta, salvo que la cuenta ya lo tuviera. Si más tarde cierras sesión, la copia de la cuenta se borra de ese dispositivo.
 
 ## ¿Cómo inicio sesión en Peek sin contraseña?
 

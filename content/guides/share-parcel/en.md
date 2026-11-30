@@ -4,7 +4,7 @@ description: Send someone a link to follow your parcel, no account needed. Choos
 slug: share-parcel-tracking-link
 picture: Pip, the parcel with a face, wearing a red ribbon and holding up a phone that shows a parcel link to a smiling friend.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 To share a parcel's tracking in [Peek](/), open the parcel, tap its share button and send the link Peek makes: the person you send it to opens the parcel's page with no account. Turn on "Wrap as a gift" first, and the page keeps what's inside and who sent it a surprise until it's delivered, then shows your note.
@@ -39,7 +39,7 @@ They don't need an account: the link opens the parcel's page, marked "Shared wit
 
 | They see | They never see |
 | --- | --- |
-| Status, estimate, carrier, map and tracking history | A pickup code, a PIN, who signed for the parcel, a door number, a postcode, phone digits, or the recipient's name or address. A delivery just reads "Delivered" |
+| Status, estimate, carrier, map and tracking history | A pickup code, a PIN, who signed for the parcel, a door number, a postcode, phone digits, or the recipient's name or address. A delivery just reads "Delivered". Nor your private note on the parcel, or its photos and PDFs |
 | The tracking number, if "Show the full number" is on | Otherwise only its last few characters, such as "••• 0899", even in the carrier's scan wording |
 | The parcel's name, if "Show its name" is on | Otherwise, any name you gave it |
 
@@ -49,12 +49,12 @@ They can also "Add to calendar" when there's an estimate. If they're signed in a
 
 ## How do I share a parcel as a gift without spoiling the surprise?
 
-Turn on "Wrap as a gift" in the share sheet before you send the link. Until the parcel is delivered, the page hides what's inside, who sent it and the town it was sent from; once it's delivered, it shows your note and who it's from.
+Turn on "Wrap as a gift" in the share sheet before you send the link. Until the parcel is delivered, the page hides what's inside, who sent it and the town it was sent from; once it's delivered, it shows your note and who it's from. To show your note and who it's from right away, turn on "Show it before it’s delivered": what's inside stays a surprise until delivery.
 
 :::steps
 - Turn on "Wrap as a gift" | The preview's caption becomes "What they’ll see until it’s delivered".
-- Write a note | Fill in "A note, shown once it’s delivered", up to 280 characters, and "From", up to 60. To reveal what's inside on delivery, also turn on "Show its name".
-- Share the link | With "Share…" or "Copy". Your words never go in the link's address: "Stored securely by Peek; shared only after delivery."
+- Write a note | Fill in "A note, shown once it’s delivered", up to 280 characters, and "From", up to 60. To reveal what's inside on delivery, also turn on "Show its name". With "Show it before it’s delivered" on, the note's field reads "A note, shown right away".
+- Share the link | With "Share…" or "Copy". Your words never go in the link's address: "Stored securely by Peek; shared only after delivery." With "Show it before it’s delivered" on, that line reads "Stored securely by Peek. What’s inside stays hidden until it’s delivered."
 :::
 
 Here is what the other person sees:

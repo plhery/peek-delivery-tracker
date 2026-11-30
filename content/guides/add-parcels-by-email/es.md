@@ -4,7 +4,7 @@ description: Reenvía un correo de envío a tu propia dirección de Peek y Peek 
 slug: seguimiento-paquetes-por-correo
 picture: Un sobre sale de una bandeja de entrada y entra en una lista de paquetes en un móvil, y Pip, el paquete con cara, saluda desde lo alto de la lista.
 published: 2026-11-19
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Reenvía el correo de envío a tu propia dirección de correo de Peek, y Peek añade el paquete a tus entregas. Esa dirección está en «Ajustes» → «Entregas» → «Añadir paquetes por correo», y puedes reenviar un correo a mano o hacer que tu app de correo reenvíe sola los correos de envío.
@@ -19,7 +19,7 @@ Necesitas una cuenta de Peek: los invitados, que siguen paquetes sin cuenta, no 
 - Mira «Últimos correos» | La página muestra tus cinco últimos correos, quién envió cada uno y qué hizo, por ejemplo «2 paquetes añadidos».
 :::
 
-Cada paquete recibe el nombre de la tienda que envió el correo, retocado («EXAMPLE® SHOP AG» pasa a ser «Example Shop») o, si el correo es de un transportista, el de la tienda para la que dice llevarlo. Peek lo marca como nuevo en tu lista y envía una sola notificación, «Añadido desde tu correo», con su nombre y su transportista.
+Cada paquete recibe el nombre de la tienda que envió el correo, retocado («EXAMPLE® SHOP AG» pasa a ser «Example Shop») o, si el correo es de un transportista, el de la tienda para la que dice llevarlo. Si el remitente no da ningún nombre, o solo su dirección, el paquete toma el nombre de su dominio, salvo que el correo te agradezca un pedido en una tienda que nombra. Peek lo marca como nuevo en tu lista y envía una sola notificación, «Añadido desde tu correo», con su nombre y su transportista.
 
 Si el correo nombra uno de tus paquetes y ningún otro, Peek también pone lo que enumera, como los artículos, el número de pedido o un código de recogida, al principio de la nota de ese paquete, bajo «De tu correo», solo para ti y un asistente al que permitas ver tus paquetes: «Guardar en mi nota» lo copia en tu nota, «Quitar» lo retira para siempre y «Añadir a la nota del paquete lo que dice el correo», en la misma página, lo desactiva.
 
@@ -52,15 +52,15 @@ Para Yahoo Mail, Peek explica que los filtros de Yahoo solo pueden mover correos
 
 ## ¿Qué lee Peek en mis correos y qué guarda?
 
-Peek solo lee los correos sobre un paquete: los que tienen una palabra de envío en el asunto, en cualquiera de los idiomas de Peek, o los que vienen de un transportista. Cualquier otro correo, como un boletín, se ignora: ni se lee ni se guarda.
+Peek lee los correos sobre un paquete: los que tienen una palabra de envío en el asunto, en cualquiera de los idiomas de Peek, o los que vienen de un transportista. De cualquier otro correo, como un boletín, solo lee los enlaces a la web de un transportista o a la página de seguimiento de una tienda, nunca el texto, y solo lo guarda si esos enlaces añaden un paquete; si no, el correo se ignora.
 
-Peek lee el asunto, el texto y los enlaces de un correo, nunca sus archivos adjuntos. Toma los números de seguimiento cuyo formato pertenece claramente a un transportista, como cuando pegas un texto, y cualquier número que el correo presente como número de seguimiento, nunca un número de pedido: como mucho 10 por correo.
+Peek lee el asunto, el texto y los enlaces de un correo, nunca sus archivos adjuntos. Toma los números de seguimiento cuyo formato pertenece claramente a un transportista, como cuando pegas un texto, y cualquier número que el correo presente como número de seguimiento, nunca un número de pedido: como mucho 10 por correo. Un enlace a la página de seguimiento propia de una tienda, como «Follow package» de H&M en parcelLab, añade los paquetes que nombra esa página; si la tienda aún no lo ha enviado, Peek la espera y lo comprueba cada pocas horas durante 14 días. Para un transportista que solo encuentra un paquete con el código postal de entrega, como GLS en Alemania, Peek toma también el código postal de la dirección de entrega que da el correo y lo guarda con ese paquete; si no hay ninguno, te lo pide.
 
 Su [aviso de privacidad](https://peektracker.com/privacy.html) enumera lo que guarda:
 
 - Tu dirección, si quieres la notificación y cuántos correos llegaron cada día (esto se guarda siete días).
 - De los últimos veinte correos: cuándo llegó cada uno, el nombre del remitente y qué hizo.
-- Cada correo que lee, con el identificador de tu cuenta y la hora de llegada, para aprender a leer mejor este tipo de correos: durante 30 días, o hasta que hayan llegado 100 más recientes.
+- Cada correo que lee, con el identificador de tu cuenta y la hora de llegada, para aprender a leer mejor este tipo de correos: durante 30 días, o hasta que hayan llegado 100 más recientes. En el plazo de un día desde su llegada, cuando Peek ya lee mejor esos correos, puede volver a leerlo para añadir los paquetes que se le escaparon.
 
 No se guarda un correo ignorado, ni uno que un límite dejó sin leer, ni la confirmación de Gmail. Peek puede enviar algunos de los correos guardados a Anthropic, en Estados Unidos, cuyo modelo de IA Claude los lee para comprobar y mejorar la lectura; Anthropic los guarda unos 30 días.
 
@@ -75,7 +75,8 @@ Mira en «Últimos correos»: cada correo dice qué hizo.
 | «Ya en tus entregas» | Ya sigues ese paquete: nunca se añade dos veces |
 | «Ya en tus entregas: se ha añadido el nombre de la tienda» | Lo mismo, y el paquete sin nombre tomó el de la tienda. Un nombre que le hayas puesto tú se mantiene |
 | «Ya entregado: no se ha añadido» | El asunto dice que se entregó. Una entrega fallida, o en un punto de recogida o una taquilla, cuenta como en camino |
-| «No es un correo de envío: no leído» | El asunto no tiene ninguna palabra de envío en ningún idioma y no viene de un transportista: un boletín, una factura. Peek ni lo lee ni lo guarda. Varios seguidos ocupan una sola línea |
+| «Esperando a que la tienda lo envíe» | Su enlace a la página de seguimiento de la tienda aún no nombra ningún paquete. Peek añade el paquete en cuanto la tienda lo envía |
+| «No es un correo de envío: no leído» | El asunto no tiene ninguna palabra de envío en ningún idioma, no viene de un transportista y ningún enlace suyo nombra un paquete: un boletín, una factura. Peek solo lee sus enlaces y no guarda nada de él. Varios seguidos ocupan una sola línea |
 | «No leído: límite de hoy alcanzado» | Se alcanzó un límite diario: el de correos a tu dirección (por día UTC) o el de paquetes que añade tu cuenta, por correo o a mano. A partir de la mitad del límite de correos, la página muestra cuántos has usado |
 | «No añadido: tus entregas están llenas» | Tu cuenta tiene 50 paquetes activos, 500 contando los archivados |
 
@@ -92,11 +93,13 @@ Selecciona «Desactivar», al final de «Añadir paquetes por correo»: borra tu
 - **Todo:** al borrar tu cuenta de Peek se borran la dirección y los correos guardados.
 
 :::sources
-- [Peek: aviso de privacidad (en inglés)](https://peektracker.com/privacy.html) – lo que Peek guarda de los correos reenviados, durante cuánto tiempo y el papel de Anthropic
+- [Peek: aviso de privacidad (en inglés)](https://peektracker.com/privacy.html) – lo que Peek guarda de los correos reenviados, durante cuánto tiempo, volver a leer uno en el plazo de un día, el código postal de entrega y el papel de Anthropic
 - [Peek en GitHub: la página «Añadir paquetes por correo»](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – la dirección, los últimos correos, el reenvío automático, los interruptores
 - [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – Beta, cada etiqueta, los resultados, las notas sobre Yahoo y Proton
 - [Peek en GitHub: servicios de correo y palabras del filtro](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – servicios, idiomas, la búsqueda de Gmail sin palabras de «entregado»
-- [Peek en GitHub: recepción de un correo reenviado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – cualquier remitente, sin duplicados, correos de entrega, direcciones antiguas
+- [Peek en GitHub: recepción de un correo reenviado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – cualquier remitente, sin duplicados, correos de entrega, direcciones antiguas, solo los enlaces de otros correos
+- [Peek en GitHub: páginas de seguimiento de tiendas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – enlaces de parcelLab, esperar a la tienda durante 14 días
+- [Peek en GitHub: el código postal de entrega](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – el código postal que necesita GLS, sacado de la dirección de entrega
 - [Peek en GitHub: lectura de un correo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – la línea «De:» del mensaje reenviado, asunto, texto y enlaces, sin adjuntos
 - [Peek en GitHub: números sacados de un texto](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – números que reconoce un transportista, números etiquetados, 10 por correo, el cupo diario
 - [Peek en GitHub: nombres de tiendas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – cómo se nombra un paquete

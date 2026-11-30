@@ -4,7 +4,7 @@ description: Śledź przesyłkę w Peeku bez konta i bez hasła. Zobacz, co zost
 slug: sledzenie-przesylek-bez-konta
 picture: Pip, przesyłka z buzią, macha z ekranu telefonu, obok stoją laptop i tablet, a między nimi otwarte drzwi.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Nie potrzebujesz konta, żeby śledzić przesyłkę w [Peeku](/): wyszukaj ją, śledź, włącz jej powiadomienia i udostępnij, bez adresu e-mail i bez hasła. Zaloguj się, gdy chcesz mieć swoje przesyłki razem na stronie internetowej, iPhonie, iPadzie, Macu i Androidzie, albo dodatki, które daje konto, np. e-maile o doręczeniu i dodawanie przesyłek e-mailem.
@@ -35,7 +35,7 @@ Logowanie zajmuje minutę i wymaga kodu, który Peek wyśle ci e-mailem:
 
 Nie. Bez konta Peek nie przechowuje żadnego konta ani adresu e-mail: tylko numer przesyłki, przewoźnika, kod pocztowy, link do śledzenia lub cyfry telefonu, jeśli przewoźnik ich potrzebuje, historię śledzenia i link do przesyłki.
 
-Nazwa, którą nadasz przesyłce, zostaje na twoim urządzeniu i nigdy nie trafia do Peeka, chyba że udostępnisz przesyłkę jako prezent (zobacz [udostępnianie śledzenia przesyłki](guide:share-parcel)). Tylko urządzenie, które wyszukało przesyłkę, widzi jej cały numer, może o niej zapomnieć i może później zachować ją na koncie. Na stronie internetowej twoje przesyłki są na liście „Na tym urządzeniu”, której przycisk pobierania zapisuje listę do pliku.
+Nazwa, którą nadasz przesyłce, zostaje na twoim urządzeniu i nigdy nie trafia do Peeka, chyba że udostępnisz przesyłkę jako prezent (zobacz [udostępnianie śledzenia przesyłki](guide:share-parcel)). Tak samo jest z prywatną notatką, którą do niej napiszesz, z jej zdjęciami i plikami PDF, dopóki nie zachowasz przesyłki na koncie. Tylko urządzenie, które wyszukało przesyłkę, widzi jej cały numer, może o niej zapomnieć i może później zachować ją na koncie. Na stronie internetowej twoje przesyłki są na liście „Na tym urządzeniu”, której przycisk pobierania zapisuje listę do pliku.
 
 Konto nic nie kosztuje: Peek nie wyświetla reklam i nie sprzedaje danych. Żeby najpierw obejrzeć ekrany po zalogowaniu, łącznie z Paszportem i Znajomymi, otwórz [demo](https://peektracker.com/demo) z przykładowymi przesyłkami.
 
@@ -60,11 +60,11 @@ Aplikacje nie otwierają tych linków: na telefonie link otwiera się w przeglą
 
 ## Co dzieje się z moimi przesyłkami po zalogowaniu?
 
-Zabierasz je ze sobą. Na stronie internetowej strona przesyłki proponuje „Zaloguj się, aby ją zachować”: przesyłka trafia na twoje konto z nazwą i historią, a kopia na urządzeniu zostaje zapomniana.
+Zabierasz je ze sobą. Na stronie internetowej strona przesyłki proponuje „Zaloguj się, aby ją zachować”: przesyłka trafia na twoje konto z nazwą, twoją notatką i historią, a kopia na urządzeniu zostaje zapomniana.
 
 Po zalogowaniu strona internetowa pyta „Zabrać też te przesyłki?” i pokazuje przycisk, np. „Dodaj 4 przesyłki”, dla przesyłek wyszukanych w tej przeglądarce. Jeśli konto jest pełne, reszta zostaje na urządzeniu: „Zarchiwizuj lub usuń kilka, a Peek zaproponuje je ponownie.”
 
-Aplikacje same przenoszą swoje przesyłki na konto, gdy się zalogujesz; te, których pełne konto nie przyjmie, zostają na urządzeniu, a lista podaje, ile ich jest. Późniejsze wylogowanie usuwa kopię konta z tego urządzenia.
+Aplikacje same przenoszą swoje przesyłki na konto, gdy się zalogujesz; te, których pełne konto nie przyjmie, zostają na urządzeniu, a lista podaje, ile ich jest. Na stronie internetowej i w aplikacjach przesyłka, którą zarchiwizujesz na urządzeniu albo której dzwonek tam wyłączysz, zostaje taka również na koncie, chyba że konto już ją miało. Późniejsze wylogowanie usuwa kopię konta z tego urządzenia.
 
 ## Jak zalogować się do Peeka bez hasła?
 

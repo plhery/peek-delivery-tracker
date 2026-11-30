@@ -4,7 +4,7 @@ description: Envía a alguien un enlace para seguir tu paquete, sin cuenta. Elig
 slug: compartir-seguimiento-de-paquete
 picture: Pip, el paquete con cara, lleva un lazo rojo y sostiene en alto un móvil que enseña el enlace de un paquete a un amigo sonriente.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Para compartir el seguimiento de un paquete en [Peek](/), abre el paquete, toca su botón de compartir y envía el enlace que crea Peek: la persona que lo recibe abre la página del paquete sin cuenta. Si antes activas «Envolver como regalo», la página mantiene en secreto qué hay dentro y quién lo envía hasta que se entrega, y luego muestra tu nota.
@@ -39,7 +39,7 @@ No necesita cuenta: el enlace abre la página del paquete, con el aviso «Compar
 
 | Ve | Nunca ve |
 | --- | --- |
-| El estado, la fecha prevista, el transportista, el mapa y el historial de seguimiento | Un código de recogida, un PIN, quién firmó la entrega, un número de puerta, un código postal, cifras de teléfono, ni el nombre o la dirección del destinatario. Una entrega solo dice «Entregado» |
+| El estado, la fecha prevista, el transportista, el mapa y el historial de seguimiento | Un código de recogida, un PIN, quién firmó la entrega, un número de puerta, un código postal, cifras de teléfono, ni el nombre o la dirección del destinatario. Una entrega solo dice «Entregado». Tampoco tu nota privada del paquete, ni sus fotos y PDF |
 | El número de seguimiento, si «Mostrar el número completo» está activado | Si no, solo sus últimos caracteres, como «••• 0899», incluso en el texto de los escaneos del transportista |
 | El nombre del paquete, si «Mostrar su nombre» está activado | Si no, ningún nombre que le hayas puesto |
 
@@ -49,12 +49,12 @@ También puede usar «Añadir al calendario» cuando hay una fecha prevista. Si 
 
 ## ¿Cómo comparto un paquete como regalo sin estropear la sorpresa?
 
-Activa «Envolver como regalo» en el panel de compartir antes de enviar el enlace. Hasta que se entrega el paquete, la página oculta qué hay dentro, quién lo envía y la ciudad desde la que salió; una vez entregado, muestra tu nota y de parte de quién es.
+Activa «Envolver como regalo» en el panel de compartir antes de enviar el enlace. Hasta que se entrega el paquete, la página oculta qué hay dentro, quién lo envía y la ciudad desde la que salió; una vez entregado, muestra tu nota y de parte de quién es. Para mostrar tu nota y de parte de quién es desde el primer momento, activa «Mostrarla antes de la entrega»: qué hay dentro sigue siendo una sorpresa hasta la entrega.
 
 :::steps
 - Activa «Envolver como regalo» | El texto sobre la vista previa pasa a ser «Lo que muestra el enlace hasta la entrega».
-- Escribe una nota | Rellena «Una nota, visible cuando se entregue», de hasta 280 caracteres, y «De parte de», de hasta 60. Para desvelar qué hay dentro al entregarse, activa también «Mostrar su nombre».
-- Comparte el enlace | Con «Compartir…» o «Copiar». Tus palabras nunca van en la dirección del enlace: «Guardado de forma segura por Peek; compartido solo tras la entrega.»
+- Escribe una nota | Rellena «Una nota, visible cuando se entregue», de hasta 280 caracteres, y «De parte de», de hasta 60. Para desvelar qué hay dentro al entregarse, activa también «Mostrar su nombre». Con «Mostrarla antes de la entrega» activado, el campo de la nota dice «Una nota, visible desde ya».
+- Comparte el enlace | Con «Compartir…» o «Copiar». Tus palabras nunca van en la dirección del enlace: «Guardado de forma segura por Peek; compartido solo tras la entrega.» Con «Mostrarla antes de la entrega» activado, esa línea dice «Guardado de forma segura por Peek. Qué hay dentro sigue oculto hasta la entrega.»
 :::
 
 Esto es lo que ve la otra persona:

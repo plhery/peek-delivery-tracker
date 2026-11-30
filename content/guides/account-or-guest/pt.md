@@ -4,7 +4,7 @@ description: Segue uma encomenda no Peek sem conta nem palavra-passe. Vê o que 
 slug: seguir-encomendas-sem-conta
 picture: O Pip, a encomenda com cara, acena do ecrã de um telemóvel, com um portátil e um tablet ao lado e uma porta aberta entre eles.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Não precisas de conta para seguir uma encomenda no [Peek](/): pesquisa-a, segue-a, ativa as notificações dela e partilha-a, sem endereço de e-mail nem palavra-passe. Inicia sessão quando quiseres ter as tuas encomendas juntas no site, no iPhone, no iPad, no Mac e no Android, ou os extras que uma conta acrescenta, como os e-mails de entrega e adicionar encomendas por e-mail.
@@ -35,7 +35,7 @@ Iniciar sessão demora um minuto, com um código que o Peek te envia por e-mail:
 
 Não. Sem conta, o Peek não guarda nenhuma conta nem endereço de e-mail: só o número de seguimento, a transportadora, o código postal, a ligação de seguimento ou os dígitos do telefone de que a transportadora precise, o histórico de seguimento e uma ligação para a encomenda.
 
-Um nome que dês à encomenda fica no teu dispositivo e nunca chega ao Peek, a não ser que partilhes a encomenda como presente (vê [como partilhar uma encomenda](guide:share-parcel)). Só o dispositivo que pesquisou a encomenda vê o número completo, pode esquecê-la e pode guardá-la mais tarde numa conta. No site, as tuas encomendas aparecem em «Neste dispositivo», cujo botão de transferência guarda a lista num ficheiro.
+Um nome que dês à encomenda fica no teu dispositivo e nunca chega ao Peek, a não ser que partilhes a encomenda como presente (vê [como partilhar uma encomenda](guide:share-parcel)). O mesmo acontece com uma nota privada que escrevas nela, com as fotos e PDF, até guardares a encomenda numa conta. Só o dispositivo que pesquisou a encomenda vê o número completo, pode esquecê-la e pode guardá-la mais tarde numa conta. No site, as tuas encomendas aparecem em «Neste dispositivo», cujo botão de transferência guarda a lista num ficheiro.
 
 Uma conta não custa nada: o Peek não mostra anúncios nem vende dados. Para veres primeiro os ecrãs com sessão iniciada, Passaporte e Amigos incluídos, abre a [demonstração](https://peektracker.com/demo) com as encomendas de exemplo.
 
@@ -60,11 +60,11 @@ As apps não abrem estas ligações: num telemóvel, a ligação abre no navegad
 
 ## O que acontece às minhas encomendas quando inicio sessão?
 
-Vêm contigo. No site, a página de uma encomenda oferece «Iniciar sessão para a guardar»: a encomenda junta-se à tua conta com o nome e o histórico, e a cópia no dispositivo é esquecida.
+Vêm contigo. No site, a página de uma encomenda oferece «Iniciar sessão para a guardar»: a encomenda junta-se à tua conta com o nome, a tua nota e o histórico, e a cópia no dispositivo é esquecida.
 
 Depois de iniciares sessão, o site pergunta «Trazer também estas encomendas?», com um botão como «Adicionar 4 encomendas», para as encomendas que esse navegador pesquisou. Se a tua conta estiver cheia, as restantes ficam no dispositivo: «Arquiva ou elimina algumas e o Peek volta a perguntar.»
 
-As apps passam sozinhas as encomendas para a conta quando inicias sessão; as que uma conta cheia recusar ficam no dispositivo, e a lista diz quantas. Terminar sessão mais tarde apaga desse dispositivo a cópia da conta.
+As apps passam sozinhas as encomendas para a conta quando inicias sessão; as que uma conta cheia recusar ficam no dispositivo, e a lista diz quantas. No site e nas apps, uma encomenda que arquivaste ou cujo sino desligaste no dispositivo continua assim na conta, a não ser que a conta já a tivesse. Terminar sessão mais tarde apaga desse dispositivo a cópia da conta.
 
 ## Como inicio sessão no Peek sem palavra-passe?
 

@@ -4,7 +4,7 @@ description: Darmowa aplikacja Peek na iPhone’a, iPada i Maca śledzi przesył
 slug: aplikacja-sledzenie-przesylek-iphone
 picture: iPhone z widżetem Przesyłki na ekranie głównym, za nim iPad i Mac, a z widżetu macha Pip, paczka z buzią.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek na iPhone’a, iPada i Maca to darmowa aplikacja, która śledzi przesyłki ponad 4500 przewoźników, bez zakładania konta. Dodaj jej widżet „Przesyłki” do ekranu głównego, wysyłaj do niej linki do śledzenia przez „Dodaj do Peeka” w menu udostępniania albo zeskanuj kod kreskowy z etykiety iPhone’em lub iPadem.
@@ -96,7 +96,7 @@ Tak. Peek ma osobną aplikację na Maca o nazwie „Peek”, dla macOS 15 lub no
 
 Jego ikona na pasku menu pokazuje do pięciu przesyłek pod nagłówkiem „W drodze”, najpierw te w doręczeniu, a jej menu ma „Wklej numer śledzenia” (⌘V), „Dodaj przesyłkę” (⌘N) i „Otwórz Peek”. W dowolnej aplikacji na Macu zaznacz numer przesyłki lub link i wybierz **Usługi** › „Śledź w Peeku”, żeby otworzyć go na ekranie dodawania w Peeku.
 
-W oknie ustawień Peeka karta „Ogólne” ma „Pokazuj na pasku menu”, dzięki czemu Peek działa dalej po zamknięciu okna, oraz „Otwieraj po zalogowaniu”.
+W oknie ustawień Peeka karta „Ogólne” ma „Pokazuj na pasku menu”, dzięki czemu Peek działa dalej po zamknięciu okna: czeka wtedy na pasku menu, poza Dockiem, dopóki go znowu nie otworzysz. Gdy ta opcja jest włączona, „Otwieraj po zalogowaniu” też uruchamia Peeka właśnie tam, bez okna.
 
 :::sources
 - [Peek: aplikacja na iPhone’a, iPada i Maca](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – linki do przesyłek, zawartość i odświeżanie widżetu, odpowiedzi Siri, skróty klawiszowe, przeciąganie i upuszczanie
@@ -109,7 +109,7 @@ W oknie ustawień Peeka karta „Ogólne” ma „Pokazuj na pasku menu”, dzi�
 - [Peek: dodawanie przesyłki](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/AddParcelView.swift) – skaner kodów kreskowych i kiedy się pojawia
 - [Peek: Siri i Skróty](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/ShortcutIntents.swift) – Najbliższa dostawa, Dodaj przesyłkę, ich frazy
 - [Peek: Ustawienia](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – Wygląd, Peek AI, Zapomnij o wszystkich, okno ustawień na Macu
-- [Peek: pasek menu na Macu](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – W drodze, jego menu, Śledź w Peeku
+- [Peek: pasek menu na Macu](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – W drodze, jego menu, Śledź w Peeku, poza Dockiem po zamknięciu okna
 - [Peek: Pobierz aplikację](https://peektracker.com/app) – App Store na iPhone’a i iPada, kod na komputerze
 - [Peek: Support](https://peektracker.com/support.html) – Forget all, w aplikacjach na iPhone’a i Androida
 - [Wsparcie Apple: Dodawanie, edytowanie i usuwanie widżetów na iPhonie](https://support.apple.com/pl-pl/guide/iphone/iphb8f1bf206/ios) – dodawanie widżetu z galerii lub z ikony aplikacji; przycisk edycji, Dodaj widżet i Gotowe

@@ -4,7 +4,7 @@ description: Peek IA è la stima di Peek su quando arriverà il tuo pacco, accan
 slug: quando-arriva-il-mio-pacco
 picture: Pip, il pacco con la faccia, sbircia un telefono dove la scheda di un pacco mostra, sotto la data del corriere, una piccola scintilla e «Peek IA entro le 16:00».
 published: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Quando [Peek](/) ha un indizio forte su quando arriverà il tuo pacco, Peek IA lo dice accanto alla data del corriere, o al suo posto quando il corriere non ne dà una: «probabilmente entro le 16:00», «probabilmente oggi o domani», «forse prima» o «oggi è improbabile». È una stima di Peek, mai una promessa del corriere, e la maggior parte dei pacchi non ne mostra nessuna.
@@ -55,13 +55,13 @@ Non sempre, e Peek IA lo dice in due casi: «forse prima» quando i pacchi con s
 
 ## Pacco in consegna ma non ancora arrivato: arriva ancora oggi?
 
-Peek IA potrebbe dirtelo. «Probabilmente entro le 16:00» vuol dire che la maggior parte dei pacchi di quel corriere seguiti da Peek è arrivata entro quell'ora nel giorno di consegna; compare solo se il corriere non indica un orario e il pacco è partito prima. Tardi nella giornata, «oggi è improbabile» vuol dire che ne arrivano pochi così tardi: «Ancora in consegna a quest’ora. Con DPD, pochi arrivano così tardi.» Per alcuni corrieri non dice nulla mentre il pacco è in consegna, perché Peek non si fida delle loro scansioni «In consegna».
+Peek IA potrebbe dirtelo. «Probabilmente entro le 16:00» vuol dire che la maggior parte dei pacchi di quel corriere seguiti da Peek partiti presto in consegna, di solito prima delle 10:00, è arrivata entro quell'ora quel giorno; compare solo se il corriere non indica un orario e il pacco è partito prima di quell'orario di partenza, perché un giro che parte più tardi finisce più tardi. Sotto «Perché», il pannello può dire quanti pacchi sono, per esempio «Dei 85 pacchi DPD seguiti da Peek partiti in consegna prima delle 10:00, la maggior parte è arrivata entro le 16:00 quel giorno.» Tardi nella giornata, «oggi è improbabile» vuol dire che ne arrivano pochi così tardi: «Ancora in consegna a quest’ora. Con DPD, pochi arrivano così tardi.» Per alcuni corrieri non dice nulla mentre il pacco è in consegna, perché Peek non si fida delle loro scansioni «In consegna».
 
 Gli orari abituali di ogni corriere, e perché un furgone può essere ancora in giro alle 20, sono in [a che ora consegna il corriere](guide:delivery-times); cosa significa lo stato, in [stati della spedizione](guide:tracking-statuses).
 
 ## Il corriere non dà una data di consegna: quanto ci vorrà?
 
-Peek IA può dare un giorno o un periodo, quello di cui il suo modello è abbastanza sicuro: «probabilmente entro gio 26 nov», «probabilmente oggi o domani» (solo quando il corriere consegna domani), «probabilmente questa settimana» (entro domenica) o «probabilmente entro la fine della settimana prossima» (entro la domenica dopo).
+Peek IA può dare un giorno o un periodo, quello di cui il suo modello è abbastanza sicuro: «probabilmente entro gio 26 nov», «probabilmente oggi o domani» (solo quando il corriere consegna domani), «probabilmente questa settimana» (entro domenica) o «probabilmente entro la fine della settimana prossima» (entro la domenica dopo). Salta i giorni in cui i corrieri sono chiusi: le festività nazionali dei 19 paesi dove vanno più spesso i pacchi di Peek, e quelle proprie di un corriere, come i bank holiday in cui Royal Mail è chiusa. Le festività regionali contano ancora come giorni di consegna.
 
 Per i tempi abituali dalla Cina, vedi [tracciare un pacco dalla Cina](guide:tracking-from-china).
 
@@ -69,7 +69,7 @@ Per i tempi abituali dalla Cina, vedi [tracciare un pacco dalla Cina](guide:trac
 
 Peek IA è un modello addestrato più tabelle di regole sul server di Peek, e mostra solo i tipi di stima che ci hanno preso almeno 8 volte su 10.
 
-Il modello, un classificatore gradient boosting fatto di alberi decisionali, dà la probabilità che un pacco sia arrivato entro ciascuno dei prossimi giorni di consegna del corriere. Legge le scansioni e dove sono avvenute, il corriere, il servizio, il peso, il fuso orario e il paese di destinazione dichiarato, e se il pacco è stato cercato senza account. Le tabelle di regole contengono l'orario di consegna abituale di ogni corriere e quante volte ogni tipo di stima si è avverato.
+Il modello, un classificatore gradient boosting fatto di alberi decisionali, dà la probabilità che un pacco sia arrivato entro ciascuno dei prossimi giorni di consegna del corriere. Legge le scansioni e dove sono avvenute, il corriere, il servizio, il peso, il fuso orario e il paese di destinazione dichiarato, e se il pacco è stato cercato senza account. Le tabelle di regole contengono l'orario di consegna abituale di ogni corriere e quante volte ogni tipo di stima si è avverato. «Probabilmente oggi o domani» dopo una data del corriere mancata aspetta anche una prova di Peek stesso: compare solo quando Peek ha seguito 30 pacchi di questo tipo nell'ultimo anno e la stima si è avverata per almeno 8 su 10 degli ultimi 30, e torna a tacere se la quota scende.
 
 Il server calcola la stima ogni volta che invia i dati del pacco al tuo telefono o al tuo browser, senza chiamare alcun servizio esterno; questi si limitano a mostrarla. Solo il server di Peek ha il modello: né il modello né il codice che lo addestra sono nel [codice open source di Peek](guide:developers). Non è un chatbot.
 
@@ -88,7 +88,7 @@ Disattiva «Peek IA» in «Preferenze» nelle «Impostazioni» di Peek, oppure t
 Con un account, la scelta ti segue sugli altri dispositivi, e gli assistenti collegati smettono di ricevere la stima. Senza account, resta in quel browser o su quel dispositivo; [Usare Peek senza account](guide:account-or-guest) mette a confronto le due cose.
 
 :::sources
-- [Peek: Peek IA sul server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – i cinque indizi, 8 volte su 10, 36 ore, quando non dice nulla
+- [Peek: Peek IA sul server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – i cinque indizi, 8 volte su 10, 36 ore, quando non dice nulla, l'orario di partenza del giro, gli ultimi 30 casi, le festività
 - [Peek: le parole di Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – le parole su schede e pagine, quando scade ogni stima, «Affidabilità»
 - [Peek: la scheda e il pannello di Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – la scheda, il pannello della (i), «Mostra Peek IA»
 - [Peek: il modello](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – alberi decisionali, cosa legge, 45 e 30 giorni

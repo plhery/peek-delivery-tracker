@@ -4,7 +4,7 @@ description: Peeks kostenlose App für iPhone, iPad und Mac verfolgt Pakete ohne
 slug: sendungsverfolgung-app-iphone
 picture: Ein iPhone mit dem Widget „Pakete“ auf dem Home-Bildschirm, dahinter ein iPad und ein Mac, und Pip, das Paket mit Gesicht, winkt aus dem Widget.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek für iPhone, iPad und Mac ist eine kostenlose App, die Pakete von mehr als 4500 Paketdiensten verfolgt, ganz ohne Konto. Leg ihr Widget „Pakete“ auf deinen Home-Bildschirm, schick ihr Tracking-Links mit „Zu Peek hinzufügen“ im Teilen-Menü, oder scanne mit iPhone oder iPad den Barcode auf dem Etikett.
@@ -96,7 +96,7 @@ Ja. Peek hat eine eigene Mac-App namens „Peek“, für macOS 15 oder neuer, mi
 
 Ihr Symbol in der Menüleiste listet bis zu fünf Pakete unter „Unterwegs“, Pakete in Zustellung zuerst, und sein Menü hat „Sendungsnummer einfügen“ (⌘V), „Paket hinzufügen“ (⌘N) und „Peek öffnen“. Markiere in einer beliebigen Mac-App eine Sendungsnummer oder einen Link und wähle **Dienste** › „Mit Peek verfolgen“, um sie in Peeks „Paket hinzufügen“ zu öffnen.
 
-Im Fenster „Einstellungen“ von Peek hat „Allgemein“ den Schalter „In der Menüleiste anzeigen“, mit dem Peek weiterläuft, wenn du sein Fenster schließt, und „Beim Anmelden öffnen“.
+Im Fenster „Einstellungen“ von Peek hat „Allgemein“ den Schalter „In der Menüleiste anzeigen“, mit dem Peek weiterläuft, wenn du sein Fenster schließt: Es wartet dann in der Menüleiste, nicht im Dock, bis du es wieder öffnest. Ist der Schalter an, startet „Beim Anmelden öffnen“ Peek ebenfalls dort, ohne Fenster.
 
 :::sources
 - [Peek: App für iPhone, iPad und Mac (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – Paketlinks, Inhalt und Aktualisierung des Widgets, Siris Antworten, Tastenkürzel, Drag & Drop
@@ -109,7 +109,7 @@ Im Fenster „Einstellungen“ von Peek hat „Allgemein“ den Schalter „In d
 - [Peek: ein Paket hinzufügen](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/AddParcelView.swift) – der Barcode-Scanner und wann er erscheint
 - [Peek: Siri und Kurzbefehle](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/ShortcutIntents.swift) – „Nächste Lieferung“, „Paket hinzufügen“, ihre Sätze
 - [Peek: Einstellungen](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – „Darstellung“, „Peek AI“, „Alle vergessen“, das Einstellungsfenster des Mac
-- [Peek: Menüleiste des Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – „Unterwegs“, sein Menü, „Mit Peek verfolgen“
+- [Peek: Menüleiste des Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – „Unterwegs“, sein Menü, „Mit Peek verfolgen“, nicht mehr im Dock, sobald das Fenster zu ist
 - [Peek: Hol dir die App](https://peektracker.com/app) – App Store für iPhone und iPad, Code am Computer
 - [Peek: Hilfe (auf Englisch)](https://peektracker.com/support.html) – „Alle vergessen“, in den Apps für iPhone und Android
 - [Apple Support: Widgets auf dem iPhone hinzufügen, bearbeiten und entfernen](https://support.apple.com/de-de/guide/iphone/iphb8f1bf206/ios) – ein Widget hinzufügen, aus der Galerie oder über das App-Symbol; „Bearbeiten“, „Widget hinzufügen“, „Fertig“

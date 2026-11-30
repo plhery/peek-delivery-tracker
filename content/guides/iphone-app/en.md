@@ -4,7 +4,7 @@ description: Peek's free app for iPhone, iPad and Mac tracks parcels without an 
 slug: parcel-tracker-app-iphone
 picture: An iPhone with the Parcels widget on its Home Screen, an iPad and a Mac behind it, and Pip, the parcel with a face, waving from the widget.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Peek for iPhone, iPad and Mac is a free app that tracks parcels from more than 4,500 carriers, with no account needed. Add its "Parcels" widget to your Home Screen, send tracking links to it with "Add to Peek" in the share sheet, or scan the barcode on the label with your iPhone or iPad.
@@ -96,7 +96,7 @@ Yes. Peek has a Mac app of its own, named "Peek", for macOS 15 or later, with th
 
 Its menu bar icon lists up to five parcels under "On the way", those out for delivery first, and its menu has "Paste tracking number" (⌘V), "Add parcel" (⌘N) and "Open Peek". In any Mac app, select a tracking number or link and choose **Services** › "Track with Peek" to open it in Peek's Add.
 
-In Peek's Settings window, "General" has "Show in menu bar", which keeps Peek running when you close its window, and "Open at login".
+In Peek's Settings window, "General" has "Show in menu bar", which keeps Peek running when you close its window: it then waits in the menu bar, out of the Dock, until you open it again. With it on, "Open at login" starts Peek there too, with no window.
 
 :::sources
 - [Peek: iPhone, iPad and Mac app](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – parcel links, widget contents and refresh, Siri's answers, keyboard shortcuts, drag and drop
@@ -109,7 +109,7 @@ In Peek's Settings window, "General" has "Show in menu bar", which keeps Peek ru
 - [Peek: adding a parcel](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/AddParcelView.swift) – the barcode scanner and when it shows
 - [Peek: Siri and Shortcuts](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/ShortcutIntents.swift) – Next delivery, Add a parcel, their phrases
 - [Peek: Settings](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – Appearance, Peek AI, Forget all, the Mac's Settings window
-- [Peek: Mac menu bar](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – On the way, its menu, Track with Peek
+- [Peek: Mac menu bar](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – On the way, its menu, Track with Peek, out of the Dock once the window closes
 - [Peek: Get the app](https://peektracker.com/app) – App Store for iPhone and iPad, code on a computer
 - [Peek: Support](https://peektracker.com/support.html) – Forget all, in the iPhone and Android apps
 - [Apple Support: Add, edit and remove widgets on iPhone](https://support.apple.com/guide/iphone/add-edit-and-remove-widgets-iphb8f1bf206/ios) – adding a widget, from the gallery or the app's icon

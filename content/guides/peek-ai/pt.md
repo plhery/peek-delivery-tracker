@@ -4,7 +4,7 @@ description: O Peek IA é a estimativa do próprio Peek de quando a tua encomend
 slug: quando-chega-a-minha-encomenda
 picture: O Pip, a encomenda com cara, a espreitar um telemóvel onde o cartão de uma encomenda mostra uma pequena estrela e «Peek IA até às 16:00» por baixo da data da transportadora.
 published: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Quando o [Peek](/) tem uma pista forte sobre quando a tua encomenda vai chegar, o Peek IA di-lo ao lado da data da transportadora, ou no lugar dela quando a transportadora não indica nenhuma: «provavelmente até às 16:00», «provavelmente hoje ou amanhã», «talvez antes» ou «hoje é pouco provável». É uma estimativa do próprio Peek, nunca uma promessa da transportadora, e a maioria das encomendas não mostra nenhuma.
@@ -55,13 +55,13 @@ Nem sempre, e o Peek IA di-lo em dois casos: «talvez antes», quando as encomen
 
 ## Encomenda em distribuição mas ainda não chegou: ainda chega hoje?
 
-O Peek IA pode dizer-te. «Provavelmente até às 16:00» quer dizer que a maioria das encomendas dessa transportadora que o Peek seguiu chegou até essa hora no dia da entrega; só aparece quando a transportadora não indica hora e a encomenda saiu antes dessa hora. Ao fim do dia, «hoje é pouco provável» quer dizer que poucas chegam tão tarde: «Ainda em entrega a esta hora. Com DPD, poucas chegam tão tarde.» Com algumas transportadoras não diz nada enquanto a encomenda está em distribuição, porque o Peek não confia nas suas leituras «Em distribuição».
+O Peek IA pode dizer-te. «Provavelmente até às 16:00» quer dizer que a maioria das encomendas dessa transportadora que o Peek seguiu e que saíram para entrega cedo, normalmente antes das 10:00, chegou até essa hora nesse dia; só aparece quando a transportadora não indica hora e a encomenda saiu antes dessa hora de início, já que uma ronda de entregas que sai mais tarde acaba mais tarde. O «Porquê» da folha pode dizer quantas encomendas são, por exemplo: «Das 85 encomendas de DPD que o Peek seguiu e que saíram para entrega antes das 10:00, a maioria chegou até às 16:00 nesse dia.» Ao fim do dia, «hoje é pouco provável» quer dizer que poucas chegam tão tarde: «Ainda em entrega a esta hora. Com DPD, poucas chegam tão tarde.» Com algumas transportadoras não diz nada enquanto a encomenda está em distribuição, porque o Peek não confia nas suas leituras «Em distribuição».
 
 As horas habituais de cada transportadora, e porque é que uma carrinha ainda pode andar na rua às 20:00, estão em [a que horas chegam as encomendas](guide:delivery-times); o que quer dizer o estado, em [estados da encomenda](guide:tracking-statuses).
 
 ## A transportadora não indica data de entrega: quanto tempo vai demorar?
 
-O Peek IA pode dar um dia ou um intervalo, conforme aquilo de que o seu modelo tiver certeza suficiente: «provavelmente até qui 26 nov», «provavelmente hoje ou amanhã» (só quando a transportadora entrega amanhã), «provavelmente esta semana» (até domingo) ou «provavelmente até ao fim da próxima semana» (até ao domingo seguinte).
+O Peek IA pode dar um dia ou um intervalo, conforme aquilo de que o seu modelo tiver certeza suficiente: «provavelmente até qui 26 nov», «provavelmente hoje ou amanhã» (só quando a transportadora entrega amanhã), «provavelmente esta semana» (até domingo) ou «provavelmente até ao fim da próxima semana» (até ao domingo seguinte). Deixa de fora os dias em que as transportadoras fecham: os feriados nacionais dos 19 países para onde mais vão as encomendas do Peek, e os de cada transportadora, como os feriados em que a Royal Mail fecha. Os feriados regionais continuam a contar como dias de entrega.
 
 Para os prazos habituais das encomendas vindas da China, vê [como seguir uma encomenda da China](guide:tracking-from-china).
 
@@ -69,7 +69,7 @@ Para os prazos habituais das encomendas vindas da China, vê [como seguir uma en
 
 O Peek IA é um modelo treinado mais tabelas de regras, no próprio servidor do Peek, e só mostra os tipos de estimativa que acertaram pelo menos 8 vezes em cada 10.
 
-O modelo, um classificador de gradient boosting feito de árvores de decisão, dá a probabilidade de uma encomenda já ter chegado em cada um dos próximos dias de entrega da transportadora. Tem em conta as leituras e onde foram feitas, a transportadora, o serviço, o peso, o fuso horário e o país de destino declarado, e se a encomenda foi consultada sem conta. As tabelas de regras guardam a hora de entrega habitual de cada transportadora e quantas vezes cada tipo de estimativa se confirmou.
+O modelo, um classificador de gradient boosting feito de árvores de decisão, dá a probabilidade de uma encomenda já ter chegado em cada um dos próximos dias de entrega da transportadora. Tem em conta as leituras e onde foram feitas, a transportadora, o serviço, o peso, o fuso horário e o país de destino declarado, e se a encomenda foi consultada sem conta. As tabelas de regras guardam a hora de entrega habitual de cada transportadora e quantas vezes cada tipo de estimativa se confirmou. «Provavelmente hoje ou amanhã» depois de uma data da transportadora falhada também espera pelas provas do próprio Peek: só aparece quando o Peek já seguiu 30 encomendas destas no último ano e pelo menos 8 em cada 10 das 30 mais recentes se confirmaram, e volta a calar-se se isso baixar.
 
 O servidor calcula a estimativa sempre que envia os dados da encomenda para o teu telemóvel ou o teu navegador, sem recorrer a nenhum serviço externo; estes só a mostram. Só o servidor do Peek tem o modelo: nem o modelo nem o código que o treina estão no [código aberto do Peek](guide:developers). Não é um chatbot.
 
@@ -88,7 +88,7 @@ Desativa «Peek IA» em «Preferências», nas «Definições» do Peek, ou toca
 Com uma conta, a escolha acompanha-te nos outros dispositivos, e os assistentes ligados deixam de receber a estimativa. Sem conta, fica nesse navegador ou nesse dispositivo; [o Peek sem conta](guide:account-or-guest) compara as duas opções.
 
 :::sources
-- [Peek: o Peek IA no servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – as cinco pistas, 8 em cada 10, 36 horas, quando não diz nada
+- [Peek: o Peek IA no servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – as cinco pistas, 8 em cada 10, 36 horas, quando não diz nada, o início da ronda, os 30 casos mais recentes, feriados
 - [Peek: as palavras do Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – o que dizem os cartões e as páginas, quando acaba cada estimativa, Fiabilidade
 - [Peek: o cartão e a folha do Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – o cartão, a folha do (i), Mostrar o Peek IA
 - [Peek: o modelo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – árvores de decisão, o que lê, 45 e 30 dias

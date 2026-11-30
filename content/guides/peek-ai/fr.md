@@ -4,7 +4,7 @@ description: Peek IA est l'estimation de Peek pour l'arrivée de ton colis, à c
 slug: quand-arrive-mon-colis
 picture: Pip, le colis avec un visage, regarde un téléphone où la carte d'un colis affiche, sous la date du transporteur, une petite étincelle et « Peek IA avant 16:00 ».
 published: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Quand [Peek](/) a un indice solide sur l'arrivée de ton colis, Peek IA le dit à côté de la date du transporteur, ou à sa place quand le transporteur n'en donne pas : « probablement avant 16:00 », « probablement aujourd’hui ou demain », « peut-être plus tôt » ou « peu probable aujourd’hui ». C'est l'estimation de Peek, jamais une promesse du transporteur, et la plupart des colis n'en affichent aucune.
@@ -55,13 +55,13 @@ Pas toujours, et Peek IA le dit dans deux cas : « peut-être plus tôt » quand
 
 ## Colis en cours de livraison mais pas encore livré : arrivera-t-il aujourd'hui ?
 
-Peek IA te le dira peut-être. « Probablement avant 16:00 » veut dire que la plupart des colis de ce transporteur suivis par Peek sont arrivés avant cette heure le jour de leur livraison ; il ne s'affiche que si le transporteur ne donne pas d'heure et que le colis est parti avant. Tard dans la journée, « peu probable aujourd’hui » veut dire que peu de colis arrivent si tard : « Toujours en cours de livraison à cette heure. Chez DPD, peu de colis arrivent si tard. » Pour certains transporteurs, Peek IA ne dit rien pendant que le colis est en livraison, car Peek ne se fie pas à leurs scans « En livraison ».
+Peek IA te le dira peut-être. « Probablement avant 16:00 » veut dire que la plupart des colis de ce transporteur suivis par Peek partis tôt en livraison, en général avant 10:00, sont arrivés avant cette heure le jour même ; il ne s'affiche que si le transporteur ne donne pas d'heure et que le colis est parti avant cette heure de départ, car une tournée qui part plus tard finit plus tard. Sous « Pourquoi », le panneau peut dire combien de colis cela fait, par exemple « Sur 85 colis DPD suivis par Peek partis en livraison avant 10:00, la plupart sont arrivés avant 16:00 le jour même. » Tard dans la journée, « peu probable aujourd’hui » veut dire que peu de colis arrivent si tard : « Toujours en cours de livraison à cette heure. Chez DPD, peu de colis arrivent si tard. » Pour certains transporteurs, Peek IA ne dit rien pendant que le colis est en livraison, car Peek ne se fie pas à leurs scans « En livraison ».
 
 Les horaires habituels de chaque transporteur, et pourquoi une camionnette peut encore tourner à 20 h, sont dans [à quelle heure les colis sont livrés](guide:delivery-times) ; ce que veut dire le statut, dans [les étapes du suivi](guide:tracking-statuses).
 
 ## Le transporteur ne donne pas de date de livraison : combien de temps ça va prendre ?
 
-Peek IA peut donner un jour ou une période, selon ce dont son modèle est assez sûr : « probablement d’ici jeu 26 nov », « probablement aujourd’hui ou demain » (seulement si le transporteur livre demain), « probablement cette semaine » (d'ici dimanche) ou « probablement d’ici la fin de la semaine prochaine » (d'ici le dimanche suivant).
+Peek IA peut donner un jour ou une période, selon ce dont son modèle est assez sûr : « probablement d’ici jeu 26 nov », « probablement aujourd’hui ou demain » (seulement si le transporteur livre demain), « probablement cette semaine » (d'ici dimanche) ou « probablement d’ici la fin de la semaine prochaine » (d'ici le dimanche suivant). Il laisse de côté les jours où les transporteurs ne livrent pas : les jours fériés nationaux des 19 pays où vont le plus souvent les colis de Peek, et ceux propres à un transporteur, comme les bank holidays où Royal Mail ne travaille pas. Les jours fériés régionaux comptent toujours comme jours de livraison.
 
 Pour les délais habituels depuis la Chine, voir [suivre un colis venant de Chine](guide:tracking-from-china).
 
@@ -69,7 +69,7 @@ Pour les délais habituels depuis la Chine, voir [suivre un colis venant de Chin
 
 Peek IA est un modèle entraîné, plus des tables de règles, sur le propre serveur de Peek, et il n'affiche que les types d'estimation qui ont vu juste au moins 8 fois sur 10.
 
-Le modèle, un classifieur à gradient boosting fait d'arbres de décision, donne la probabilité qu'un colis soit arrivé d'ici chacun des prochains jours de livraison du transporteur. Il lit les scans et leur lieu, le transporteur, le service, le poids, le fuseau horaire et le pays de destination déclaré, et si le colis a été consulté sans compte. Les tables de règles contiennent l'heure de livraison habituelle de chaque transporteur et la fréquence à laquelle chaque type d'estimation s'est vérifié.
+Le modèle, un classifieur à gradient boosting fait d'arbres de décision, donne la probabilité qu'un colis soit arrivé d'ici chacun des prochains jours de livraison du transporteur. Il lit les scans et leur lieu, le transporteur, le service, le poids, le fuseau horaire et le pays de destination déclaré, et si le colis a été consulté sans compte. Les tables de règles contiennent l'heure de livraison habituelle de chaque transporteur et la fréquence à laquelle chaque type d'estimation s'est vérifié. « Probablement aujourd’hui ou demain » après une date du transporteur dépassée attend aussi la preuve de Peek lui-même : il ne s'affiche qu'une fois que Peek a suivi 30 colis de ce genre au cours de l'année écoulée et que l'estimation s'est vérifiée pour au moins 8 sur 10 des 30 derniers, et il se tait de nouveau si ce taux baisse.
 
 Le serveur calcule l'estimation chaque fois qu'il envoie les informations du colis à ton téléphone ou à ton navigateur, sans appeler aucun service extérieur ; ceux-ci ne font que l'afficher. Seul le serveur de Peek détient le modèle : ni lui ni son code d'entraînement ne sont dans [le code open source de Peek](guide:developers). Ce n'est pas un chatbot.
 
@@ -88,7 +88,7 @@ Désactive « Peek IA » sous « Préférences » dans les « Réglages » de Pe
 Avec un compte, ton choix te suit sur tes autres appareils, et les assistants connectés ne reçoivent plus l'estimation. Sans compte, il reste dans ce navigateur ou sur cet appareil ; [Utiliser Peek sans compte](guide:account-or-guest) compare les deux.
 
 :::sources
-- [Peek : Peek IA sur le serveur](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – les cinq indices, 8 fois sur 10, 36 heures, quand il ne dit rien
+- [Peek : Peek IA sur le serveur](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – les cinq indices, 8 fois sur 10, 36 heures, quand il ne dit rien, l'heure de départ de la tournée, les 30 derniers cas, les jours fériés
 - [Peek : les mots de Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – les mots des cartes et des pages, quand chaque estimation expire, « Fiabilité »
 - [Peek : la carte et le panneau Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – la carte, le panneau du (i), « Afficher Peek IA »
 - [Peek : le modèle](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – arbres de décision, ce qu'il lit, 45 et 30 jours

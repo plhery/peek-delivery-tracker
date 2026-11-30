@@ -4,7 +4,7 @@ description: Collega Peek a ChatGPT, Claude o Gemini e chiedigli dove sono i tuo
 slug: tracciare-pacchi-chatgpt-claude-gemini
 picture: Pip, il pacco con la faccia, si sporge da una finestra di chat su un portatile, dove a una domanda sui pacchi di questa settimana risponde una breve lista.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 Puoi tracciare i tuoi pacchi in Claude, ChatGPT o Gemini collegandoli a [Peek](/), un tracker di pacchi gratuito: l'assistente può poi dirti dove sono i tuoi pacchi e aggiungere i codici tracking che gli dai. Ti serve un account Peek, e ogni assistente decide chi può farlo: Claude con qualsiasi piano, ChatGPT con un piano Plus, Pro, Business, Enterprise o Edu, Gemini in inglese (negli Stati Uniti per i maggiorenni con un account Google personale, altrove tramite il suo «Developer Mode»), e OpenClaw per chi lo fa girare. Peek indica la funzione come «Beta», quindi potrebbe ancora cambiare.
@@ -93,9 +93,9 @@ Chiedi con parole tue, per esempio:
 - «Archivia tutto quello che è stato consegnato».
 - «Qual è l'ultimo pacco che mi è stato consegnato?»
 
-Può anche individuare i pacchi che hanno bisogno di te, come uno in attesa in un punto di ritiro, e quelli previsti per oggi, nel tuo fuso orario.
+Può anche individuare i pacchi che hanno bisogno di te, come uno in attesa in un punto di ritiro o uno il cui corriere ha bisogno del codice postale di consegna, e quelli previsti per oggi, nel tuo fuso orario. Se gli permetti di modificare i tuoi pacchi, dagli il codice postale: Peek lo salva per quel pacco e controlla di nuovo; Peek non rimanda mai indietro un codice postale.
 
-Per aggiungere pacchi, dagli un codice tracking o la parte dell'e-mail sulla spedizione: Peek segue ogni codice tracking che ci trova, fino a 10 alla volta, e conserva solo i codici e il nome indicato, mai il testo. Un numero d'ordine non è un codice tracking: [ecco come distinguerli](guide:find-tracking-number).
+Per aggiungere pacchi, dagli un codice tracking o la parte dell'e-mail sulla spedizione: Peek segue ogni codice tracking che ci trova, fino a 10 alla volta, e conserva solo i codici e il nome indicato, mai il testo. Un link alla pagina di tracciamento di un negozio, come «Follow package» di H&M, aggiunge i pacchi che quella pagina nomina, oppure fa aspettare Peek finché il negozio non spedisce. Un numero d'ordine non è un codice tracking: [ecco come distinguerli](guide:find-tracking-number).
 
 ### Ordini Amazon
 
@@ -107,7 +107,7 @@ Non può mai eliminare un pacco: quello lo fai tu in Peek. Il resto lo decidi tu
 
 | Permesso sulla schermata di Peek | Cosa può fare poi l'assistente |
 | --- | --- |
-| «Vedere i tuoi pacchi: dove si trova ciascuno, quando è previsto e la sua cronologia» | Elencare i tuoi pacchi, e aprirne uno con le sue scansioni |
+| «Vedere i tuoi pacchi: dove si trova ciascuno, quando è previsto, la sua cronologia, la tua nota e ciò che Peek ha tenuto delle tue e-mail» | Elencare i tuoi pacchi, e aprirne uno con le sue scansioni, la tua nota e ciò che Peek ha tenuto delle tue e-mail |
 | «Aggiungere pacchi dai numeri di tracciamento che gli dai» | Aggiungere pacchi |
 | «Cambiare il nome, il corriere o le notifiche dei tuoi pacchi, e archiviarli o ripristinarli» | Rinominare un pacco, cambiarne il corriere, disattivare o riattivare le sue notifiche o le e-mail di Peek, e archiviarlo o ripristinarlo |
 
@@ -115,7 +115,7 @@ Togli la spunta a ciò che non vuoi; «Consenti» resta grigio finché non è sp
 
 ## Cosa vede l'assistente, e come lo scollego?
 
-Riceve ciò che hai permesso: nomi, mittenti, corrieri, codici tracking, stati, giorni previsti, punti di ritiro e scansioni dei tuoi pacchi. Mai il nome del destinatario, né il codice postale o le cifre del telefono che hai indicato: una scansione che nomina il destinatario, chi ha firmato, un codice o una porta gli arriva solo come fase, per esempio «Consegnato». Il luogo di una scansione resta come l'ha scritto il corriere, quindi può indicare la località di consegna e il suo codice postale. Poi si applicano le regole sulla privacy del suo fornitore. L'[informativa sulla privacy](https://peektracker.com/privacy.html) di Peek spiega cosa conserva su ogni assistente che colleghi.
+Riceve ciò che hai permesso: nomi, mittenti, corrieri, codici tracking, stati, giorni previsti, punti di ritiro e scansioni dei tuoi pacchi, e la tua nota su un pacco con i nomi delle sue foto e dei suoi PDF, mai i file. Quando apre un pacco, riceve anche ciò che Peek ha tenuto delle e-mail che hai inoltrato su quel pacco: gli articoli, il numero d'ordine, il codice di ritiro o di reso e i giorni rimasti per il reso (vedi [tracciare i pacchi dalle tue e-mail](guide:add-parcels-by-email)). Mai il nome del destinatario, né il codice postale o le cifre del telefono che hai indicato: una scansione che nomina il destinatario, chi ha firmato, un codice o una porta gli arriva solo come fase, per esempio «Consegnato». Il luogo di una scansione resta come l'ha scritto il corriere, quindi può indicare la località di consegna e il suo codice postale. Poi si applicano le regole sulla privacy del suo fornitore. L'[informativa sulla privacy](https://peektracker.com/privacy.html) di Peek spiega cosa conserva su ogni assistente che colleghi.
 
 Per scollegare un assistente, sul sito di Peek:
 

@@ -4,7 +4,7 @@ description: Schick einen Link zu deinem Paket, ohne Konto. Wähle, ob er die ga
 slug: sendungsverfolgung-teilen
 picture: Pip, das Paket mit Gesicht, trägt eine rote Schleife und hält einer lächelnden Freundin ein Handy hin, auf dem ein Paket-Link zu sehen ist.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Um die Sendungsverfolgung eines Pakets in [Peek](/) zu teilen, öffne das Paket, tippe auf seinen Teilen-Knopf und schick den Link, den Peek erstellt: Wer ihn bekommt, öffnet die Seite des Pakets ohne Konto. Schaltest du vorher „Als Geschenk verpacken“ ein, bleibt auf der Seite bis zur Zustellung eine Überraschung, was drin ist und wer es geschickt hat; danach zeigt sie deine Nachricht.
@@ -39,7 +39,7 @@ Sie braucht kein Konto: Der Link öffnet die Seite des Pakets mit dem Hinweis �
 
 | Sie sieht | Sie sieht nie |
 | --- | --- |
-| Status, voraussichtliche Ankunft, Paketdienst, Karte und Sendungsverlauf | Einen Abholcode, eine PIN, wer für das Paket unterschrieben hat, eine Hausnummer, eine Postleitzahl, Ziffern einer Telefonnummer oder Name und Adresse des Empfängers. Eine Zustellung heißt für sie nur „Zugestellt“ |
+| Status, voraussichtliche Ankunft, Paketdienst, Karte und Sendungsverlauf | Einen Abholcode, eine PIN, wer für das Paket unterschrieben hat, eine Hausnummer, eine Postleitzahl, Ziffern einer Telefonnummer oder Name und Adresse des Empfängers. Eine Zustellung heißt für sie nur „Zugestellt“. Auch nicht deine private Notiz zum Paket oder ihre Fotos und PDFs |
 | Die Sendungsnummer, wenn „Ganze Nummer zeigen“ an ist | Sonst nur ihre letzten Zeichen, etwa „••• 0899“, auch im Wortlaut der Scans des Paketdienstes |
 | Den Namen des Pakets, wenn „Namen zeigen“ an ist | Sonst keinen Namen, den du ihm gegeben hast |
 
@@ -49,12 +49,12 @@ Gibt es eine voraussichtliche Ankunft, kann sie auch auf „In den Kalender“ t
 
 ## Wie teile ich ein Paket als Geschenk, ohne die Überraschung zu verderben?
 
-Schalte im Teilen-Fenster „Als Geschenk verpacken“ ein, bevor du den Link schickst. Bis zur Zustellung verbirgt die Seite, was drin ist, wer es geschickt hat und aus welcher Stadt es kommt; nach der Zustellung zeigt sie deine Nachricht und von wem es ist.
+Schalte im Teilen-Fenster „Als Geschenk verpacken“ ein, bevor du den Link schickst. Bis zur Zustellung verbirgt die Seite, was drin ist, wer es geschickt hat und aus welcher Stadt es kommt; nach der Zustellung zeigt sie deine Nachricht und von wem es ist. Sollen deine Nachricht und der Absender sofort zu sehen sein, schalte „Nachricht schon vor der Zustellung zeigen“ ein: Was drin ist, bleibt bis zur Zustellung eine Überraschung.
 
 :::steps
 - Schalte „Als Geschenk verpacken“ ein | Über der Vorschau steht dann „Das zeigt der Link bis zur Zustellung“.
-- Schreib eine Nachricht | Fülle „Eine Nachricht, sichtbar nach der Zustellung“ aus, bis zu 280 Zeichen, und „Von“, bis zu 60. Soll bei der Zustellung zu sehen sein, was drin ist, schalte auch „Namen zeigen“ ein.
-- Teile den Link | Mit „Teilen …“ oder „Kopieren“. Deine Worte stehen nie in der Adresse des Links: „Sicher bei Peek gespeichert; erst nach der Zustellung geteilt.“
+- Schreib eine Nachricht | Fülle „Eine Nachricht, sichtbar nach der Zustellung“ aus, bis zu 280 Zeichen, und „Von“, bis zu 60. Soll bei der Zustellung zu sehen sein, was drin ist, schalte auch „Namen zeigen“ ein. Ist „Nachricht schon vor der Zustellung zeigen“ an, heißt das Feld für die Nachricht „Eine Nachricht, sofort sichtbar“.
+- Teile den Link | Mit „Teilen …“ oder „Kopieren“. Deine Worte stehen nie in der Adresse des Links: „Sicher bei Peek gespeichert; erst nach der Zustellung geteilt.“ Ist „Nachricht schon vor der Zustellung zeigen“ an, lautet diese Zeile „Sicher bei Peek gespeichert. Was drin ist, bleibt bis zur Zustellung verborgen.“
 :::
 
 Das sieht die andere Person:

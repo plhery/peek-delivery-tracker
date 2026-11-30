@@ -4,7 +4,7 @@ description: Jak śledzić paczkę, nie znając przewoźnika: wklej numer, link 
 slug: sledzenie-przesylki-bez-znajomosci-przewoznika
 picture: Pip, paczka z buzią, czyta długi e-mail o wysyłce wklejony w pole wyszukiwania, a za wielkim znakiem zapytania czekają trzy furgonetki kurierskie.
 published: 2026-11-19
-updated: 2026-11-27
+updated: 2026-11-30
 ---
 
 Nie musisz znać nazwy kuriera ani poczty, żeby śledzić paczkę: wklej numer przesyłki, link śledzenia od przewoźnika albo cały e-mail lub SMS o wysyłce na stronie [Peeka](/). Peek sam wyłowi numer z tekstu, rozpozna przewoźnika po kształcie numeru albo sprawdzi najbardziej prawdopodobnych spośród ponad 4500 przewoźników i otworzy stronę przesyłki — bez zakładania konta.
@@ -74,6 +74,8 @@ Sześć cyfr bez niczego więcej dostaje komunikat „To wygląda na kod odbioru
 Numer może zawierać literówkę. Numer w 13-znakowym formacie pocztowym (dwie litery, dziewięć cyfr, dwie litery), którego cyfra kontrolna się nie zgadza, dostaje komunikat „Cyfra kontrolna tego numeru się nie zgadza.” To pytanie, a nie odmowa: niektórzy przewoźnicy używają tego kształtu bez cyfry kontrolnej.
 
 Jeśli w miejscu cyfry stoi litera albo odwrotnie, a podobny do niej znak sprawia, że numer się zgadza, Peek dodaje „Być może litera została odczytana jako cyfra.” i proponuje poprawkę z wyróżnionym zmienionym znakiem: dla `RR12345678SCH` „Czy chodziło o RR123456785CH?”. Błędna cyfra ma zbyt wiele możliwych poprawek, więc Peek mówi „Porównaj go z wiadomością o wysyłce.” W obu przypadkach „Śledź tak, jak wpisano” zostawia numer bez zmian.
+
+Gdy żaden przewoźnik nie odpowiedział, strona przesyłki sprawdza jeszcze raz. Jeśli numer ma o jeden znak za dużo jak na danego przewoźnika, a pominięcie jednej z dwóch takich samych cyfr stojących obok siebie sprawia, że cyfra kontrolna się zgadza, strona podaje ten numer z przyciskiem do jego śledzenia. Numer, któremu brakuje jednej cyfry do 13-znakowego formatu pocztowego albo który ma o jedną cyfrę za dużo, a którego poprawione wersje należą do jednego operatora pocztowego, dostaje uwagę, że wygląda na numer tego operatora i może zawierać literówkę.
 
 :::sources
 - [Peek: strona główna](https://peektracker.com/pl) – pole, bez konta, ponad 4500 przewoźników

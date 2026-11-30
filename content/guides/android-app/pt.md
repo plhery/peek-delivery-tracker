@@ -4,7 +4,7 @@ description: O Peek para Android está no Google Play, e também no repositório
 slug: app-seguimento-encomendas-android
 picture: Um telemóvel Android com o widget Encomendas no ecrã principal, e o Pip, a encomenda com cara, a espreitar por cima do telemóvel.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 O Peek para Android está no [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), e também no repositório F-Droid do próprio Peek e no GitHub. Precisa do Android 12 ou posterior, não pede conta e acrescenta um widget «Encomendas» ao ecrã principal e «Adicionar ao Peek» ao menu de partilha.
@@ -25,7 +25,7 @@ Adiciona à mão o repositório do próprio Peek à app F-Droid, ou descarrega a
 - Instala o Peek | Toca no repositório novo para ver as apps dele e instala «Peek». O F-Droid não instala nada até tu escolheres.
 :::
 
-Ou toca em «Abrir o GitHub» na mesma página: na versão mais recente das [versões do Peek no GitHub](https://github.com/plhery/peek-delivery-tracker/releases), toca no ficheiro .apk e deixa o teu navegador instalá-lo. Lá, as versões do Peek estão marcadas como «Pre-release».
+Ou toca em «Abrir o GitHub» na mesma página: na versão mais recente das [versões do Peek no GitHub](https://github.com/plhery/peek-delivery-tracker/releases), toca no ficheiro .apk e deixa o teu navegador instalá-lo. Lá, a versão mais recente está marcada como «Latest».
 
 Esta versão é assinada pelo Peek, não pela Google, por isso não pode atualizar por cima de uma cópia do Google Play, nem o contrário: se tens o Peek do Google Play, ou uma cópia antiga do repositório ou do GitHub, desinstala-a primeiro. As atualizações chegam pelo repositório F-Droid do Peek.
 
@@ -35,6 +35,7 @@ Esta versão é assinada pelo Peek, não pela Google, por isso não pode atualiz
 | --- | --- | --- |
 | Serviços da Google | Firebase, ML Kit, Play Integrity | Nenhum |
 | Leitor de códigos de barras | Sim | Não, e não pede autorização para a câmara |
+| «Avaliar o Peek» nas Definições | Sim, abre a página do Peek no Google Play | Não |
 | Notificações | Através dos serviços do Google Play | Através de uma app UnifiedPush como o ntfy, ou o Peek procura novidades mais ou menos de 15 em 15 minutos |
 | Assinada e atualizada por | Google, através do Google Play | Peek, através do seu repositório F-Droid |
 
@@ -97,10 +98,10 @@ Só a versão do Google Play. Toca no ícone de código de barras no fim do camp
 :::sources
 - [Peek: Peek para Android](https://peektracker.com/android) – o Google Play, Android 12, o repositório F-Droid, o GitHub, a assinatura
 - [Google Play: Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – a ficha da app
-- [Peek: app para Android (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – as duas versões, conteúdo e atualização do widget, atalhos, chaves de assinatura, versões de pré-lançamento
+- [Peek: app para Android (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – as duas versões, conteúdo e atualização do widget, atalhos, chaves de assinatura, versões marcadas como Latest
 - [Peek: entrada no F-Droid (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – nome, que cópias anteriores desinstalar
 - [F-Droid: How to Add a Repo to F-Droid (em inglês)](https://f-droid.org/en/tutorials/add-repo/) – Settings › Repositories › +, e depois escolher as apps a instalar
-- [Peek: versões no GitHub](https://github.com/plhery/peek-delivery-tracker/releases) – os ficheiros .apk, marcados como Pre-release
+- [Peek: versões no GitHub](https://github.com/plhery/peek-delivery-tracker/releases) – os ficheiros .apk, a versão mais recente marcada como Latest
 - [Peek: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – cada etiqueta do Peek citada aqui
 - [Peek: manifesto Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/AndroidManifest.xml) – Adicionar ao Peek, ligações de encomendas, câmara, cópias de segurança
 - [Peek: o widget Encomendas](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/res/xml/parcels_widget.xml) – só no ecrã principal, os tamanhos

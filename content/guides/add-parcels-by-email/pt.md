@@ -4,7 +4,7 @@ description: Reencaminha um e-mail de envio para o teu próprio endereço Peek e
 slug: seguir-encomendas-por-email
 picture: Um envelope sai de uma caixa de entrada e entra numa lista de encomendas num telemóvel, e o Pip, a encomenda com cara, acena do topo da lista.
 published: 2026-11-19
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Reencaminha o e-mail de envio para o teu próprio endereço de e-mail Peek, e o Peek adiciona a encomenda às tuas entregas. Encontras esse endereço em «Definições» → «Entregas» → «Adicionar encomendas por e-mail», e podes reencaminhar um e-mail à mão ou pôr a tua app de e-mail a reencaminhar sozinha os e-mails de envio.
@@ -19,7 +19,7 @@ Precisas de uma conta Peek: os convidados, que seguem encomendas sem conta, não
 - Vê «Últimos e-mails» | A página mostra os teus cinco últimos e-mails, quem enviou cada um e o que fez, por exemplo «2 encomendas adicionadas».
 :::
 
-Cada encomenda recebe o nome da loja que enviou o e-mail, arrumado («EXAMPLE® SHOP AG» passa a «Example Shop»), ou, num e-mail de uma transportadora, o da loja para a qual esta diz que a transporta. O Peek marca-a como nova na tua lista e envia uma única notificação, «Adicionada a partir do teu e-mail», com o nome e a transportadora.
+Cada encomenda recebe o nome da loja que enviou o e-mail, arrumado («EXAMPLE® SHOP AG» passa a «Example Shop»), ou, num e-mail de uma transportadora, o da loja para a qual esta diz que a transporta. Se o remetente não indicar nenhum nome, ou só o endereço, a encomenda recebe o nome do domínio dele, a não ser que o e-mail te agradeça um pedido feito numa loja que nomeia. O Peek marca-a como nova na tua lista e envia uma única notificação, «Adicionada a partir do teu e-mail», com o nome e a transportadora.
 
 Quando o e-mail indica uma das tuas encomendas e nenhuma outra, o Peek põe também o que ele enumera, como os artigos, o número do pedido ou um código de levantamento, no topo da nota dessa encomenda, em «Do teu e-mail», só para ti e para um assistente a quem permitas ver as tuas encomendas: «Guardar na minha nota» copia-o para a tua nota, «Remover» tira-o de vez e «Adicionar à nota da encomenda o que o e-mail diz», na mesma página, desliga-o.
 
@@ -52,15 +52,15 @@ Já tens um e-mail de envio na tua caixa de entrada? Reencaminha-o à mão.
 
 ## O que lê o Peek nos meus e-mails e o que guarda?
 
-O Peek só lê os e-mails sobre uma encomenda: os que têm uma palavra de envio no assunto, em qualquer uma das línguas do Peek, ou os que vêm de uma transportadora. Qualquer outro e-mail, como uma newsletter, é ignorado: nem é lido nem guardado.
+O Peek lê os e-mails sobre uma encomenda: os que têm uma palavra de envio no assunto, em qualquer uma das línguas do Peek, ou os que vêm de uma transportadora. De qualquer outro e-mail, como uma newsletter, só lê as ligações para o site de uma transportadora ou para a página de seguimento de uma loja, nunca o texto, e só o guarda se essas ligações adicionarem uma encomenda; caso contrário, o e-mail é ignorado.
 
-O Peek lê o assunto, o texto e as ligações de um e-mail, nunca os anexos. Fica com os números de seguimento cujo formato pertence claramente a uma transportadora, como quando colas um texto, e com qualquer número que o e-mail indique como número de seguimento, nunca um número de pedido: no máximo 10 por e-mail.
+O Peek lê o assunto, o texto e as ligações de um e-mail, nunca os anexos. Fica com os números de seguimento cujo formato pertence claramente a uma transportadora, como quando colas um texto, e com qualquer número que o e-mail indique como número de seguimento, nunca um número de pedido: no máximo 10 por e-mail. Uma ligação para a página de seguimento da própria loja, como o «Follow package» da H&M no parcelLab, adiciona as encomendas que essa página indica; se a loja ainda não a enviou, o Peek espera por ela e verifica de poucas em poucas horas durante 14 dias. Para uma transportadora que só encontra uma encomenda com o código postal de entrega, como a GLS na Alemanha, o Peek também fica com o código postal da morada de entrega que o e-mail indica e guarda-o com essa encomenda; se não houver nenhum, pede-to.
 
 O seu [aviso de privacidade](https://peektracker.com/privacy.html) lista o que guarda:
 
 - O teu endereço, se queres a notificação e quantos e-mails chegaram por dia (guardado durante sete dias).
 - Dos últimos vinte e-mails: quando chegou cada um, o nome do remetente e o que fez.
-- Cada e-mail que lê, com o identificador da tua conta e a hora de chegada, para aprender a ler melhor e-mails deste tipo: durante 30 dias, ou até chegarem 100 mais recentes.
+- Cada e-mail que lê, com o identificador da tua conta e a hora de chegada, para aprender a ler melhor e-mails deste tipo: durante 30 dias, ou até chegarem 100 mais recentes. No prazo de um dia após a chegada, quando o Peek já ler melhor esses e-mails, pode voltar a lê-lo para adicionar as encomendas que lhe escaparam.
 
 Um e-mail ignorado não é guardado, nem um retido por um limite, nem a confirmação do Gmail. O Peek pode enviar alguns dos e-mails guardados à Anthropic, nos Estados Unidos, cujo modelo de IA Claude os lê para verificar e melhorar a leitura; a Anthropic guarda-os cerca de 30 dias.
 
@@ -75,7 +75,8 @@ Vê em «Últimos e-mails»: cada e-mail diz o que fez.
 | «Já nas tuas entregas» | Já segues essa encomenda: nunca é adicionada duas vezes |
 | «Já nas tuas entregas: nome da loja adicionado» | O mesmo, e a encomenda sem nome ficou com o nome da loja. Um nome que lhe tenhas dado mantém-se |
 | «Já entregue: não adicionada» | O assunto diz que foi entregue. Uma entrega falhada, ou num ponto de levantamento ou num cacifo, conta como a caminho |
-| «Não é um e-mail de envio: não lido» | O assunto não tem nenhuma palavra de envio em nenhuma língua e não vem de uma transportadora: uma newsletter, uma fatura. O Peek nem o lê nem o guarda. Vários seguidos ocupam uma linha |
+| «À espera de que a loja a envie» | A ligação para a página de seguimento da loja ainda não indica nenhuma encomenda. O Peek adiciona a encomenda assim que a loja a enviar |
+| «Não é um e-mail de envio: não lido» | O assunto não tem nenhuma palavra de envio em nenhuma língua, não vem de uma transportadora e nenhuma ligação nele indica uma encomenda: uma newsletter, uma fatura. O Peek só lê as ligações e não guarda nada dele. Vários seguidos ocupam uma linha |
 | «Não lido: limite de hoje atingido» | Foi atingido um limite diário: o de e-mails para o teu endereço (por dia UTC) ou o de encomendas que a tua conta adiciona, por e-mail ou à mão. A partir de metade do limite de e-mails, a página mostra quantos já usaste |
 | «Não adicionada: as tuas entregas estão cheias» | A tua conta tem 50 encomendas ativas, 500 contando com as arquivadas |
 
@@ -92,11 +93,13 @@ Seleciona «Desativar», no fundo de «Adicionar encomendas por e-mail»: apaga 
 - **Tudo:** apagar a tua conta Peek apaga o endereço e os e-mails guardados.
 
 :::sources
-- [Peek: Privacy notice (em inglês)](https://peektracker.com/privacy.html) – o que o Peek guarda dos e-mails reencaminhados, durante quanto tempo e o papel da Anthropic
+- [Peek: Privacy notice (em inglês)](https://peektracker.com/privacy.html) – o que o Peek guarda dos e-mails reencaminhados, durante quanto tempo, a nova leitura no prazo de um dia, o código postal de entrega e o papel da Anthropic
 - [Peek no GitHub: a página «Adicionar encomendas por e-mail»](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AddByEmail.tsx) – o endereço, os últimos e-mails, o reencaminhamento automático, os interruptores
 - [Peek no GitHub: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – Beta, cada etiqueta, os resultados, as notas sobre o Yahoo e o Proton
 - [Peek no GitHub: serviços de e-mail e palavras do filtro](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/emailFilter.ts) – serviços, línguas, a pesquisa do Gmail sem palavras de «entregue»
-- [Peek no GitHub: receção de um e-mail reencaminhado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – qualquer remetente, sem duplicados, e-mails de entrega, endereços antigos
+- [Peek no GitHub: receção de um e-mail reencaminhado](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/receive.ts) – qualquer remetente, sem duplicados, e-mails de entrega, endereços antigos, só as ligações nos outros e-mails
+- [Peek no GitHub: páginas de seguimento das lojas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/shopWaits.ts) – ligações do parcelLab, esperar pela loja durante 14 dias
+- [Peek no GitHub: o código postal de entrega](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/deliveryPostcode.ts) – o código postal de que a GLS precisa, tirado da morada de entrega
 - [Peek no GitHub: leitura de um e-mail](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/mail.ts) – a linha «De:» da mensagem reencaminhada, assunto, texto e ligações, sem anexos
 - [Peek no GitHub: números tirados de um texto](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/parcelsFromText.ts) – números que uma transportadora reconhece, números identificados, 10 por e-mail, o limite diário
 - [Peek no GitHub: nomes das lojas](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/inboundEmail/shopName.ts) – como uma encomenda recebe o nome

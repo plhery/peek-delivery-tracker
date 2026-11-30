@@ -4,7 +4,7 @@ description: Verbinde Peek mit ChatGPT, Claude oder Gemini und frag, wo deine Pa
 slug: pakete-verfolgen-chatgpt-claude-gemini
 picture: Pip, das Paket mit Gesicht, lehnt sich aus einem Chatfenster auf einem Laptop, in dem eine Frage zu den Paketen dieser Woche mit einer kurzen Liste beantwortet wird.
 published: 2026-11-19
-updated: 2026-11-21
+updated: 2026-11-30
 ---
 
 Du kannst deine Pakete in Claude, ChatGPT oder Gemini verfolgen, wenn du sie mit [Peek](/) verbindest, einem kostenlosen Paket-Tracker: Der Assistent kann dir dann sagen, wo deine Pakete sind, und die Sendungsnummern hinzufügen, die du ihm gibst. Du brauchst ein Peek-Konto, und wer es nutzen kann, legt jeder Assistent selbst fest: Claude mit jedem Tarif, ChatGPT mit einem Plus-, Pro-, Business-, Enterprise- oder Edu-Tarif, Gemini auf Englisch (in den USA für Erwachsene mit einem privaten Google-Konto, anderswo über seinen „Developer Mode“) und OpenClaw für alle, die es selbst betreiben. Peek kennzeichnet die Funktion mit „Beta“, sie kann sich also noch ändern.
@@ -93,9 +93,9 @@ Frag in deinen eigenen Worten, zum Beispiel:
 - „Archiviere alles, was zugestellt wurde.“
 - „Welches Paket wurde bei mir zuletzt zugestellt?“
 
-Er kann auch die Pakete heraussuchen, die dich brauchen, etwa eines, das an einer Abholstelle wartet, und die, die heute erwartet werden, in deiner Zeitzone.
+Er kann auch die Pakete heraussuchen, die dich brauchen, etwa eines, das an einer Abholstelle wartet, oder eines, dessen Paketdienst die Postleitzahl der Lieferadresse braucht, und die, die heute erwartet werden, in deiner Zeitzone. Erlaubst du ihm, deine Pakete zu ändern, gib ihm die Postleitzahl, und Peek speichert sie für dieses Paket und schaut erneut nach; Peek schickt nie eine Postleitzahl zurück.
 
-Um Pakete hinzuzufügen, gib ihm eine Sendungsnummer oder den Versandteil einer E-Mail: Peek verfolgt jede Sendungsnummer, die es darin findet, bis zu 10 auf einmal, und speichert nur die Nummern und den angegebenen Namen, nie den Text. Eine Bestellnummer ist keine Sendungsnummer: [So unterscheidest du sie](guide:find-tracking-number).
+Um Pakete hinzuzufügen, gib ihm eine Sendungsnummer oder den Versandteil einer E-Mail: Peek verfolgt jede Sendungsnummer, die es darin findet, bis zu 10 auf einmal, und speichert nur die Nummern und den angegebenen Namen, nie den Text. Ein Link zur eigenen Tracking-Seite eines Shops, etwa „Follow package“ von H&M, fügt die Pakete hinzu, die diese Seite nennt, oder lässt Peek warten, bis der Shop verschickt. Eine Bestellnummer ist keine Sendungsnummer: [So unterscheidest du sie](guide:find-tracking-number).
 
 ### Amazon-Bestellungen
 
@@ -107,7 +107,7 @@ Löschen kann er nie ein Paket: Das machst du in Peek. Den Rest bestimmst du: We
 
 | Berechtigung auf Peeks Bildschirm | Was der Assistent dann tun kann |
 | --- | --- |
-| „Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird und seinen Verlauf“ | Deine Pakete auflisten und eines mit seinen Scans öffnen |
+| „Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird, seinen Verlauf, deine Notiz und was Peek aus deinen E-Mails behalten hat“ | Deine Pakete auflisten und eines mit seinen Scans, deiner Notiz und dem, was Peek aus deinen E-Mails behalten hat, öffnen |
 | „Pakete aus den Sendungsnummern hinzufügen, die du ihm gibst“ | Pakete hinzufügen |
 | „Name, Paketdienst oder Mitteilungen deiner Pakete ändern und sie archivieren oder wiederherstellen“ | Ein Paket umbenennen, seinen Paketdienst ändern, seine Mitteilungen oder Peeks E-Mails aus- oder einschalten und es archivieren oder wiederherstellen |
 
@@ -115,7 +115,7 @@ Nimm den Haken bei allem heraus, was du nicht willst; „Erlauben“ bleibt ausg
 
 ## Was sieht der Assistent, und wie trenne ich ihn?
 
-Er bekommt, was du erlaubt hast: Namen, Absender, Paketdienste, Sendungsnummern, Status, erwartete Tage, Abholstellen und Scans deiner Pakete. Nie den Namen des Empfängers und nie die Postleitzahl oder Telefonziffern, die du angegeben hast: Ein Scan, der den Empfänger, die unterschreibende Person, einen Code oder eine Tür nennt, erreicht ihn nur als Status, etwa „Zugestellt“. Der Ort eines Scans bleibt, wie der Paketdienst ihn geschrieben hat, und kann so den Zustellort mit seiner Postleitzahl nennen. Danach gelten die Datenschutzbestimmungen seines Anbieters. In Peeks [Datenschutzhinweis](https://peektracker.com/privacy.html) steht, was Peek über jeden Assistenten speichert, den du verbindest.
+Er bekommt, was du erlaubt hast: Namen, Absender, Paketdienste, Sendungsnummern, Status, erwartete Tage, Abholstellen und Scans deiner Pakete sowie deine Notiz zu einem Paket mit den Namen seiner Fotos und PDFs, nie die Dateien. Öffnet er ein Paket, bekommt er auch, was Peek aus deinen weitergeleiteten E-Mails dazu behalten hat: die Artikel, die Bestellnummer, den Abhol- oder Rücksendecode und die Tage, die für eine Rücksendung bleiben (siehe [Pakete aus deinen E-Mails verfolgen](guide:add-parcels-by-email)). Nie den Namen des Empfängers und nie die Postleitzahl oder Telefonziffern, die du angegeben hast: Ein Scan, der den Empfänger, die unterschreibende Person, einen Code oder eine Tür nennt, erreicht ihn nur als Status, etwa „Zugestellt“. Der Ort eines Scans bleibt, wie der Paketdienst ihn geschrieben hat, und kann so den Zustellort mit seiner Postleitzahl nennen. Danach gelten die Datenschutzbestimmungen seines Anbieters. In Peeks [Datenschutzhinweis](https://peektracker.com/privacy.html) steht, was Peek über jeden Assistenten speichert, den du verbindest.
 
 Um einen Assistenten zu trennen, auf Peeks Website:
 

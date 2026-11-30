@@ -4,7 +4,7 @@ description: A app grátis do Peek para iPhone, iPad e Mac segue encomendas sem 
 slug: app-seguimento-encomendas-iphone
 picture: Um iPhone com o widget Encomendas no ecrã principal, um iPad e um Mac atrás, e o Pip, a encomenda com cara, a acenar a partir do widget.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 O Peek para iPhone, iPad e Mac é uma app grátis que segue encomendas de mais de 4500 transportadoras, sem precisares de conta. Adiciona o widget «Encomendas» ao ecrã principal, envia-lhe ligações de seguimento com «Adicionar ao Peek» no menu de partilha ou lê o código de barras da etiqueta com o teu iPhone ou iPad.
@@ -96,7 +96,7 @@ Funciona. O Peek tem uma app própria para Mac, chamada «Peek», para o macOS 1
 
 O ícone na barra de menus mostra até cinco encomendas em «A caminho», primeiro as que estão em distribuição, e o menu dele tem «Colar número de seguimento» (⌘V), «Adicionar encomenda» (⌘N) e «Abrir o Peek». Em qualquer app do Mac, seleciona um número ou uma ligação de seguimento e escolhe **Serviços** › «Seguir com o Peek» para o abrir no ecrã de adicionar do Peek.
 
-Na janela de definições do Peek, «Geral» tem «Mostrar na barra de menus», que mantém o Peek aberto quando fechas a janela, e «Abrir ao iniciar sessão».
+Na janela de definições do Peek, «Geral» tem «Mostrar na barra de menus», que mantém o Peek aberto quando fechas a janela: fica então à espera na barra de menus, fora da Dock, até o voltares a abrir. Com essa opção ligada, «Abrir ao iniciar sessão» também inicia o Peek aí, sem janela.
 
 :::sources
 - [Peek: app para iPhone, iPad e Mac (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – ligações das encomendas, conteúdo e atualização do widget, respostas da Siri, atalhos de teclado, arrastar e largar
@@ -109,7 +109,7 @@ Na janela de definições do Peek, «Geral» tem «Mostrar na barra de menus», 
 - [Peek: adicionar uma encomenda](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/AddParcelView.swift) – o leitor de códigos de barras e quando aparece
 - [Peek: Siri e Atalhos](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/ShortcutIntents.swift) – Próxima entrega, Adicionar uma encomenda, as frases
 - [Peek: Definições](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/SettingsViews.swift) – Aspeto, Peek IA, Esquecer todas, a janela de definições do Mac
-- [Peek: barra de menus do Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – A caminho, o menu, Seguir com o Peek
+- [Peek: barra de menus do Mac](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/MacMenuBar.swift) – A caminho, o menu, Seguir com o Peek, fora da Dock depois de fechar a janela
 - [Peek: Obtém a app](https://peektracker.com/app) – App Store para iPhone e iPad, código num computador
 - [Peek: Support (em inglês)](https://peektracker.com/support.html) – Forget all, nas apps para iPhone e Android
 - [Suporte Apple: Adicionar, editar e remover widgets no iPhone](https://support.apple.com/pt-pt/guide/iphone/iphb8f1bf206/ios) – adicionar um widget, a partir da galeria ou do ícone da app; Editar, Adicionar widget e OK

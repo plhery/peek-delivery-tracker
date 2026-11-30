@@ -4,7 +4,7 @@ description: Track a parcel on Peek with no account and no password. See what st
 slug: track-parcels-without-account
 picture: Pip, the parcel with a face, waving from a phone screen, with a laptop and a tablet beside it and an open door between them.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 You don't need an account to track a parcel on [Peek](/): look it up, follow it, turn on its notifications and share it, with no email address and no password. Sign in when you want your parcels kept together on the website, iPhone, iPad, Mac and Android, or the extras an account adds, such as delivery emails and adding parcels by email.
@@ -35,7 +35,7 @@ Signing in takes a minute, with a code Peek emails you:
 
 No. Without one, Peek stores no account and no email address: only the tracking number, the carrier, any postcode, tracking link or phone digits the carrier needs, the tracking history and a link to the parcel.
 
-A name you give the parcel stays on your device and never reaches Peek, unless you share the parcel as a gift (see [sharing a parcel](guide:share-parcel)). Only the device that looked the parcel up sees its full number, can forget it and can keep it in an account later. On the website, your parcels are listed under "On this device", whose download button saves the list as a file.
+A name you give the parcel stays on your device and never reaches Peek, unless you share the parcel as a gift (see [sharing a parcel](guide:share-parcel)). So does a private note you write on it, with its photos and PDFs, until you keep the parcel in an account. Only the device that looked the parcel up sees its full number, can forget it and can keep it in an account later. On the website, your parcels are listed under "On this device", whose download button saves the list as a file.
 
 An account costs nothing: Peek shows no ads and sells no data. To see the signed-in screens first, Passport and Friends included, open the [demo](https://peektracker.com/demo) with its sample parcels.
 
@@ -60,11 +60,11 @@ The apps don't open these links: on a phone, the link opens in the browser. To h
 
 ## What happens to my parcels when I sign in?
 
-They come with you. On the website, a parcel's page offers "Sign in to keep it": the parcel joins your account with its name and history, and the copy on the device is forgotten.
+They come with you. On the website, a parcel's page offers "Sign in to keep it": the parcel joins your account with its name, your note and its history, and the copy on the device is forgotten.
 
 Once you're signed in, the website asks "Bring these parcels too?" with a button such as "Add 4 parcels", for the parcels that browser looked up. If your account is full, the rest stay on the device: "Archive or delete a few, and Peek will offer them again."
 
-The apps move their parcels into the account by themselves when you sign in; any a full account refuses stay on the device, and the list says how many. Signing out later clears the account's copy from that device.
+The apps move their parcels into the account by themselves when you sign in; any a full account refuses stay on the device, and the list says how many. On the website and in the apps, a parcel you archived or whose bell you turned off on the device stays so in the account, unless the account already had it. Signing out later clears the account's copy from that device.
 
 ## How do I sign in to Peek without a password?
 

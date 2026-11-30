@@ -4,7 +4,7 @@ description: Wyślij komuś link do śledzenia przesyłki, bez zakładania konta
 slug: udostepnianie-sledzenia-przesylki
 picture: Pip, przesyłka z buzią, przewiązany czerwoną wstążką, trzyma w górze telefon z linkiem do przesyłki i pokazuje go uśmiechniętemu przyjacielowi.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Żeby udostępnić śledzenie przesyłki w [Peeku](/), otwórz przesyłkę, stuknij jej przycisk udostępniania i wyślij link, który utworzy Peek: osoba, która go dostanie, otworzy stronę przesyłki bez konta. Jeśli najpierw włączysz „Zapakuj jako prezent”, strona do czasu doręczenia zachowa w tajemnicy, co jest w środku i kto to wysłał, a potem pokaże twój liścik.
@@ -39,7 +39,7 @@ Nie potrzebuje konta: link otwiera stronę przesyłki z napisem „Udostępniono
 
 | Widzi | Nigdy nie widzi |
 | --- | --- |
-| Status, przewidywaną datę, przewoźnika, mapę i historię śledzenia | Kodu odbioru, PIN-u, tego, kto pokwitował odbiór, numeru drzwi, kodu pocztowego, cyfr telefonu ani imienia, nazwiska czy adresu odbiorcy. Przy doręczeniu widnieje tylko „Dostarczona” |
+| Status, przewidywaną datę, przewoźnika, mapę i historię śledzenia | Kodu odbioru, PIN-u, tego, kto pokwitował odbiór, numeru drzwi, kodu pocztowego, cyfr telefonu ani imienia, nazwiska czy adresu odbiorcy. Przy doręczeniu widnieje tylko „Dostarczona”. Ani twojej prywatnej notatki do przesyłki, ani jej zdjęć i plików PDF |
 | Numer przesyłki, jeśli „Pokaż cały numer” jest włączone | W przeciwnym razie tylko jego ostatnie znaki, np. „••• 0899”, nawet w opisach skanów przewoźnika |
 | Nazwę przesyłki, jeśli „Pokaż nazwę” jest włączone | W przeciwnym razie żadnej nadanej przez ciebie nazwy |
 
@@ -49,12 +49,12 @@ Może też użyć „Dodaj do kalendarza”, gdy jest przewidywana data. Jeśli 
 
 ## Jak udostępnić przesyłkę jako prezent i nie zepsuć niespodzianki?
 
-Przed wysłaniem linku włącz w oknie udostępniania „Zapakuj jako prezent”. Do czasu doręczenia strona ukrywa, co jest w środku, kto to wysłał i z jakiej miejscowości; po doręczeniu pokazuje twój liścik i od kogo jest.
+Przed wysłaniem linku włącz w oknie udostępniania „Zapakuj jako prezent”. Do czasu doręczenia strona ukrywa, co jest w środku, kto to wysłał i z jakiej miejscowości; po doręczeniu pokazuje twój liścik i od kogo jest. Żeby od razu pokazać liścik i od kogo jest, włącz „Pokaż przed doręczeniem”: co jest w środku, pozostaje niespodzianką aż do doręczenia.
 
 :::steps
 - Włącz „Zapakuj jako prezent” | Podpis nad podglądem zmienia się na „Co pokazuje link do czasu doręczenia”.
-- Napisz liścik | Wypełnij „Liścik, widoczny po doręczeniu”, do 280 znaków, i „Od”, do 60. Żeby po doręczeniu zdradzić, co jest w środku, włącz też „Pokaż nazwę”.
-- Udostępnij link | Przez „Udostępnij…” albo „Kopiuj”. Twoje słowa nigdy nie trafiają do adresu linku: „Bezpiecznie przechowywane przez Peek; udostępniane dopiero po doręczeniu.”
+- Napisz liścik | Wypełnij „Liścik, widoczny po doręczeniu”, do 280 znaków, i „Od”, do 60. Żeby po doręczeniu zdradzić, co jest w środku, włącz też „Pokaż nazwę”. Przy włączonym „Pokaż przed doręczeniem” pole liściku nazywa się „Liścik, widoczny od razu”.
+- Udostępnij link | Przez „Udostępnij…” albo „Kopiuj”. Twoje słowa nigdy nie trafiają do adresu linku: „Bezpiecznie przechowywane przez Peek; udostępniane dopiero po doręczeniu.” Przy włączonym „Pokaż przed doręczeniem” ta linijka brzmi „Bezpiecznie przechowywane przez Peek. Co jest w środku, pozostaje ukryte aż do doręczenia.”
 :::
 
 Oto, co widzi druga osoba:

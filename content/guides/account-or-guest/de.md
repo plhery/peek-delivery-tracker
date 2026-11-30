@@ -4,7 +4,7 @@ description: Verfolge ein Paket mit Peek ohne Konto und Passwort. Was auf deinem
 slug: sendungsverfolgung-ohne-konto
 picture: Pip, das Paket mit Gesicht, winkt aus einem Handybildschirm, daneben ein Laptop und ein Tablet und zwischen ihnen eine offene Tür.
 published: 2026-11-19
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 Um ein Paket mit [Peek](/) zu verfolgen, brauchst du kein Konto: Frag es ab, verfolge es, schalte seine Benachrichtigungen ein und teile es, ohne E-Mail-Adresse und ohne Passwort. Melde dich an, wenn du deine Pakete auf der Website, auf iPhone, iPad, Mac und Android beisammen haben willst, oder für die Extras eines Kontos, etwa Zustell-E-Mails und das Hinzufügen von Paketen per E-Mail.
@@ -35,7 +35,7 @@ Die Anmeldung dauert eine Minute, mit einem Code, den Peek dir per E-Mail schick
 
 Nein. Ohne Konto speichert Peek kein Konto und keine E-Mail-Adresse: nur die Sendungsnummer, den Paketdienst, eine Postleitzahl, einen Sendungslink oder Ziffern einer Telefonnummer, falls der Paketdienst sie braucht, den Sendungsverlauf und einen Link zum Paket.
 
-Ein Name, den du dem Paket gibst, bleibt auf deinem Gerät und erreicht Peek nie, außer du teilst das Paket als Geschenk (siehe [die Sendungsverfolgung eines Pakets teilen](guide:share-parcel)). Nur das Gerät, das das Paket abgefragt hat, sieht seine ganze Nummer, kann es vergessen und es später in ein Konto übernehmen. Auf der Website stehen deine Pakete unter „Auf diesem Gerät“; der Download-Knopf dort speichert die Liste als Datei.
+Ein Name, den du dem Paket gibst, bleibt auf deinem Gerät und erreicht Peek nie, außer du teilst das Paket als Geschenk (siehe [die Sendungsverfolgung eines Pakets teilen](guide:share-parcel)). Dasselbe gilt für eine private Notiz, die du dazu schreibst, mit ihren Fotos und PDFs, bis du das Paket in einem Konto behältst. Nur das Gerät, das das Paket abgefragt hat, sieht seine ganze Nummer, kann es vergessen und es später in ein Konto übernehmen. Auf der Website stehen deine Pakete unter „Auf diesem Gerät“; der Download-Knopf dort speichert die Liste als Datei.
 
 Ein Konto kostet nichts: Peek zeigt keine Werbung und verkauft keine Daten. Um die Bildschirme mit Konto vorher zu sehen, Reisepass und Freunde eingeschlossen, öffne die [Demo](https://peektracker.com/demo) mit ihren Beispielpaketen.
 
@@ -60,11 +60,11 @@ Die Apps öffnen diese Links nicht: Auf einem Handy öffnet sich der Link im Bro
 
 ## Was passiert mit meinen Paketen, wenn ich mich anmelde?
 
-Sie kommen mit. Auf der Website bietet die Seite eines Pakets „Anmelden und behalten“ an: Das Paket kommt mit Namen und Verlauf in dein Konto, und die Kopie auf dem Gerät wird vergessen.
+Sie kommen mit. Auf der Website bietet die Seite eines Pakets „Anmelden und behalten“ an: Das Paket kommt mit Namen, deiner Notiz und Verlauf in dein Konto, und die Kopie auf dem Gerät wird vergessen.
 
 Sobald du angemeldet bist, fragt die Website „Diese Pakete auch mitnehmen?“ mit einem Knopf wie „4 Pakete hinzufügen“, für die Pakete, die dieser Browser abgefragt hat. Ist dein Konto voll, bleibt der Rest auf dem Gerät: „Archiviere oder lösche ein paar, dann bietet Peek sie dir wieder an.“
 
-Die Apps übernehmen ihre Pakete beim Anmelden von selbst ins Konto; Pakete, die ein volles Konto ablehnt, bleiben auf dem Gerät, und die Liste sagt, wie viele. Meldest du dich später ab, wird die Kopie des Kontos von diesem Gerät gelöscht.
+Die Apps übernehmen ihre Pakete beim Anmelden von selbst ins Konto; Pakete, die ein volles Konto ablehnt, bleiben auf dem Gerät, und die Liste sagt, wie viele. Auf der Website und in den Apps bleibt ein Paket, das du auf dem Gerät archiviert oder dessen Glocke du ausgeschaltet hast, auch im Konto so, außer das Konto hatte es schon. Meldest du dich später ab, wird die Kopie des Kontos von diesem Gerät gelöscht.
 
 ## Wie melde ich mich ohne Passwort bei Peek an?
 

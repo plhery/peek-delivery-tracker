@@ -4,7 +4,7 @@ description: Peek AI is Peek's own estimate of when your parcel will come, besid
 slug: when-will-my-parcel-arrive
 picture: Pip, the parcel with a face, peering at a phone where a parcel's card shows a small sparkle and "Peek AI by 16:00" under the carrier's date.
 published: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-30
 ---
 
 When [Peek](/) has a strong hint about when your parcel will arrive, Peek AI says so beside the carrier's date, or in its place when the carrier gives none: "likely by 16:00", "likely today or tomorrow", "maybe sooner" or "today is unlikely". It is Peek's own estimate, never a promise from the carrier, and most parcels show none.
@@ -55,13 +55,13 @@ Not always, and Peek AI says so in two cases: "maybe sooner" when parcels with s
 
 ## Package says out for delivery but not delivered yet: will it still come today?
 
-Peek AI may tell you. "Likely by 16:00" means most of that carrier's parcels Peek has followed arrived by that hour on their delivery day; it shows only when the carrier names no hour and the parcel went out before it. Late in the day, "today is unlikely" means few arrive that late: "Still out for delivery at this hour. With DPD, few arrive this late." For some carriers it says nothing while the parcel is out, because Peek doesn't trust their "out for delivery" scans.
+Peek AI may tell you. "Likely by 16:00" means most of that carrier's parcels Peek has followed that went out for delivery early, usually before 10:00, arrived by that hour that day; it shows only when the carrier names no hour and the parcel went out before that start, since a round that leaves later ends later. The sheet's "Why" can say how many parcels that is, such as "Of 85 DPD parcels Peek has followed that went out for delivery before 10:00, most arrived by 16:00 that day." Late in the day, "today is unlikely" means few arrive that late: "Still out for delivery at this hour. With DPD, few arrive this late." For some carriers it says nothing while the parcel is out, because Peek doesn't trust their "out for delivery" scans.
 
 Each carrier's usual hours, and why a van can still be out at 8 p.m., are in [what time parcels get delivered](guide:delivery-times); what the status means is in [tracking statuses](guide:tracking-statuses).
 
 ## The carrier gives no delivery date: how long will it take?
 
-Peek AI may give a day or a span, whichever its model is sure enough of: "likely by Thu 26 Nov", "likely today or tomorrow" (only when the carrier delivers tomorrow), "likely this week" (by Sunday) or "likely by the end of next week" (by the Sunday after).
+Peek AI may give a day or a span, whichever its model is sure enough of: "likely by Thu 26 Nov", "likely today or tomorrow" (only when the carrier delivers tomorrow), "likely this week" (by Sunday) or "likely by the end of next week" (by the Sunday after). It leaves out the days carriers close on: the national holidays of the 19 countries Peek's parcels go to most, and a carrier's own, such as the bank holidays Royal Mail closes on. Regional holidays still count as delivery days.
 
 For the usual times from China, see [tracking a parcel from China](guide:tracking-from-china).
 
@@ -69,7 +69,7 @@ For the usual times from China, see [tracking a parcel from China](guide:trackin
 
 Peek AI is a trained model plus rule tables on Peek's own server, and it shows only kinds of estimate that were right at least 8 times in 10.
 
-The model, a gradient-boosted classifier made of decision trees, gives the chance a parcel will have arrived by each of the carrier's coming delivery days. It reads the scans and where they happened, the carrier, service, weight, time zone and declared destination country, and whether the parcel was looked up without an account. The rule tables hold each carrier's usual delivery hour and how often each kind of estimate came true.
+The model, a gradient-boosted classifier made of decision trees, gives the chance a parcel will have arrived by each of the carrier's coming delivery days. It reads the scans and where they happened, the carrier, service, weight, time zone and declared destination country, and whether the parcel was looked up without an account. The rule tables hold each carrier's usual delivery hour and how often each kind of estimate came true. "Likely today or tomorrow" after a missed carrier date also waits for Peek's own proof: it shows only once Peek has followed 30 such parcels in the past year and at least 8 in 10 of the latest 30 came true, and it goes quiet again if that slips.
 
 The server works the estimate out each time it sends the parcel's details to your phone or browser, calling no outside service; they only show it. Only Peek's server holds the model: neither it nor its training code is in [Peek's open-source code](guide:developers). It isn't a chatbot.
 
@@ -88,7 +88,7 @@ Switch off "Peek AI" under "Preferences" in Peek's "Settings", or tap (i) on a p
 With an account, the choice follows you to your other devices, and connected assistants stop getting the estimate. Without one, it stays in that browser or on that device; [Peek without an account](guide:account-or-guest) compares the two.
 
 :::sources
-- [Peek: Peek AI on the server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – the five hints, 8 times in 10, 36 hours, when it says nothing
+- [Peek: Peek AI on the server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – the five hints, 8 times in 10, 36 hours, when it says nothing, the round's start, the latest 30 cases, holidays
 - [Peek: Peek AI's words](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – the words on cards and pages, when each estimate ends, How sure
 - [Peek: the Peek AI card and sheet](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – the card, the (i) sheet, Show Peek AI
 - [Peek: the model](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – decision trees, what it reads, 45 and 30 days

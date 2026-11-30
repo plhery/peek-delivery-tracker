@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,13 +51,16 @@ import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.ExperimentalSurfaceShadow
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
+import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.monospacedDigit
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
@@ -95,6 +99,8 @@ internal fun PassportPageLabels(name: String, labels: List<String>, dots: List<B
     val pill by animateFloatAsState(page.toFloat(), if (reduceMotion) tween(0) else tween(PILL_SLIDE, easing = PassportMove), label = "pill")
     val ring = colors.separator
     val soft = colors.yellowSoft
+    val style = type.fixed(type.scaled(13f, IosTextStyle.Footnote), FontWeight.SemiBold).sfLines()
+    val probe = LocalPassportPageLabel.current
     Row(
         modifier
             .fillMaxWidth()
@@ -131,8 +137,12 @@ internal fun PassportPageLabels(name: String, labels: List<String>, dots: List<B
                     label,
                     Modifier.padding(horizontal = 8.dp, vertical = 6.dp).clearAndSetSemantics {},
                     color = if (selected) colors.ink else colors.secondaryText,
-                    style = type.fixed(type.scaled(13f, IosTextStyle.Footnote), FontWeight.SemiBold).sfLines(),
+                    style = style,
                     textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize = MinimumScale(style.fontSize, LABEL_MINIMUM_SCALE),
+                    onTextLayout = { probe?.invoke(it) },
                 )
                 TabDot(dots.getOrElse(index) { false }, ring = null, Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 9.dp), delay = LABEL_DOT_DELAY)
             }
@@ -289,6 +299,13 @@ private fun PassportSheet(index: Int, shown: Boolean, modifier: Modifier, conten
 }
 
 private val LABEL_HEIGHT = 38.dp
+
+/** A label's `lineLimit(1)` and `minimumScaleFactor(0.7)`: one line, down to 70 %, then "…". */
+private const val LABEL_MINIMUM_SCALE = 0.7f
+
+/** Told how each page's label is laid out: the tests check that it keeps to one line, whole. */
+internal val LocalPassportPageLabel = staticCompositionLocalOf<((TextLayoutResult) -> Unit)?> { null }
+
 private const val PILL_SLIDE = 240
 private const val LABEL_DOT_DELAY = 200f
 private const val FLIP = 420

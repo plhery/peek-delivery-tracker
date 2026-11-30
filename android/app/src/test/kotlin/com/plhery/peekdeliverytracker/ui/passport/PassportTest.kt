@@ -42,6 +42,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.DpSize
@@ -115,6 +116,9 @@ class PassportTest {
     /** The screens counted, the tabs' and the deliveries'. */
     private val views = mutableListOf<String>()
 
+    /** The pages' labels as they were laid out, the latest last. */
+    private val pageLabels = mutableListOf<TextLayoutResult>()
+
     /** The app's language, which a test may change as it runs. */
     private var language by mutableStateOf(AppLanguage.En)
 
@@ -137,7 +141,7 @@ class PassportTest {
             activity = LocalActivity.current
             val density = LocalDensity.current
             val root: @Composable () -> Unit = {
-                CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+                CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale), LocalPassportPageLabel provides { pageLabels += it }) {
                     RootHost(
                         state = session, language = language, dark = false, reduceMotion = reduceMotion, onView = { views += it }, source = source,
                     )
@@ -478,6 +482,24 @@ class PassportTest {
         assertEquals("1 Country", label(PASSPORT_COUNTRIES_COUNT))
         assertFalse(exists(PASSPORT_BUSIEST_MONTH))
         assertEquals("Carriers you’ve used, Swiss Post", label(PASSPORT_CARRIERS))
+    }
+
+    /**
+     * As iOS's `lineLimit(1)` and `minimumScaleFactor(0.7)`: on a 411 dp phone at text size 2.0, each page's label
+     * keeps to one line, whole, smaller where it has to be, where it wrapped ("Coun-tries").
+     */
+    @Test
+    @Config(qualifiers = "w411dp-h914dp-xxhdpi")
+    fun atTheLargestTextThePagesLabelsShrinkToTheirLine() {
+        show(fontScale = 2f)
+        val latest = pageLabels.associateBy { it.layoutInput.text.text }
+        for (label in listOf(text("passport.pages.countries"), text("passport.stamps"), text("passport.pages.numbers"))) {
+            val layout = checkNotNull(latest[label]) { "No layout for $label" }
+            assertEquals(label, 1, layout.lineCount)
+            assertEquals("$label whole", label.length, layout.getLineEnd(0))
+            assertFalse("$label ends in an ellipsis", layout.isLineEllipsized(0))
+            assertFalse("$label clipped", layout.hasVisualOverflow)
+        }
     }
 
     /**

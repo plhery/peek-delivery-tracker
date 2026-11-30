@@ -46,7 +46,7 @@ GOFO:s skanningar är på engelska. Dessa är de statusar ett paket kan möta, u
 | `Delivered` | Chauffören levererade paketet. | "Delivered" |
 | `Delivery Exception, Business Closed` | Chauffören kunde inte leverera eftersom företaget var stängt. | "Delivery attempted" |
 | `Incorrect/Insufficient Address, Additional Details Required for Delivery.` | Adressen är fel eller ofullständig, ibland noterat dagen efter en missad leverans: paketet väntar tills någon lägger till saknade uppgifter. | "Needs attention" |
-| `Label Cancelled` | Etiketten avbröts: inget paket kommer under detta nummer. | "Needs attention" |
+| `Label Cancelled` | Etiketten makulerades: inget paket kommer under detta nummer. | "Needs attention" |
 
 GOFO:s leveransskanning kan lägga till en detalj efter kommatecknet, och dess spårningssida visar även ett beräknat leveransdatum.
 

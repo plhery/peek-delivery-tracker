@@ -30,7 +30,7 @@ GOFO's skanninger er på engelsk. Her er dem, en pakke kan møde, omtrent i ræk
 | GOFO's status | Hvad det betyder for dig | Peek viser |
 | --- | --- | --- |
 | `Shipping Label Created` | Afsenderen har oprettet etiketten. GOFO har ikke pakken endnu. | "Label created" |
-| `Pick Up Start` | GOFO er kørt ud for at hente pakken hos afsenderen; den har den ikke endnu. | "Label created" |
+| `Pick Up Start` | GOFO er kørt ud for at hente pakken hos afsenderen; det har den ikke endnu. | "Label created" |
 | `Pickup Exception, GOFO has not Received the Package from the Warehouse yet.` | GOFO har ikke modtaget pakken fra afsenderens lager endnu. | "Label created" |
 | `Pick Up Success` | GOFO hentede pakken hos afsenderen. | "Received by carrier" |
 | `Arrived at GOFO Regional Origin Hub` | Den nåede GOFO's første hub. | "Received by carrier" |
@@ -86,7 +86,7 @@ Peek læser GOFO's amerikanske sporing op til hvert 30. minut, også når pakken
 
 ## Spørgsmål om GOFO-sporing
 
-### Er GOFO Express ægte?
+### Er GOFO Express troværdigt?
 
 Ja. GOFO Express er et amerikansk pakkefirma med egen sporing, som følger pakker fra afsenderens lager gennem GOFO's hubs til dets udleveringsstationer. GOFO oplyser, at dets amerikanske netværk dækker mere end 12.000 postnumre (ZIP codes) og når 75% af befolkningen. GOFO driver også netværk i Canada, Frankrig, Italien, Spanien og Holland, hvert med egne numre.
 

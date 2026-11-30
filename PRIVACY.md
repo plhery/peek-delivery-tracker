@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 29 November 2026
+Effective: 30 November 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -479,11 +479,14 @@ nickname and choose to accept after signing in; the link is an invitation
 credential. Older invitation formats use a separately hashed acceptance token.
 
 You choose whether to share your delivered-parcel count, average journey
-rounded up to whole days, and earned Passport stamps. A separate setting, off
-by default, can show that a parcel arrived during the current week. Friends
-never receive parcel contents, labels, tracking numbers, carriers, locations,
-exact delivery times, or information about active shipments. Your email, Google
-name and photo are not part of your friend card.
+rounded up to whole days, and earned Passport stamps. When you share them, a
+separate setting, on by default for a new friend profile, also shares the
+countries your delivered parcels went through and how many went through each,
+without dates or order. Another setting, off by default, can show that a parcel
+arrived during the current week. Friends never receive parcel contents, labels,
+tracking numbers, carriers, addresses, towns or other places finer than a
+country, exact delivery times, or information about active shipments. Your
+email, Google name and photo are not part of your friend card.
 
 Preview your card before saving. Changes apply to the next refresh, at most a
 minute while Friends is open. Friend cards are not saved for offline use.

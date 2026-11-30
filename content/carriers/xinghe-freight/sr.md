@@ -109,7 +109,7 @@ Polje za praćenje na sajtu Xinghe-a direktno prosleđuje upite na GZYL-ov traga
 
 ### Ko dostavlja Xinghe Freight pošiljke u mojoj zemlji?
 
-Ni sajt Xinghe-a ni tragač ne navode lokalnog dostavnog partnera (Peek može da je preda samo Swiss Post-u u Švajcarskoj i Lihtenštajnu, kada ga zapis Xinghe-a navede). Pitajte prodavca koji lokalni prevoznik dostavlja vašu pošiljku i za njegov broj za praćenje.
+Ni sajt Xinghe-a ni tragač ne navode lokalnog dostavnog partnera (Peek može da preda pošiljku samo Swiss Post-u u Švajcarskoj i Lihtenštajnu, kada ga zapis Xinghe-a navede). Pitajte prodavca koji lokalni prevoznik dostavlja vašu pošiljku i za njegov broj za praćenje.
 
 ### Zašto Peek ne prikazuje praćenje (ili prikazuje manje koraka) za moj GZXH broj?
 

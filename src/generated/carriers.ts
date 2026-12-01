@@ -27866,6 +27866,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express εντοπισμός: αριθμοί SXW, σαρώσεις και παράδοση",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-parakolouthisi",
+      "title": "Παρακολούθηση XYL-Ships: NUDE, XLWL και καταστάσεις",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "hr": [
@@ -28196,6 +28204,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express praćenje: SXW brojevi, skenovi i tko dostavlja",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-pracenje-posiljke",
+      "title": "XYL-Ships praćenje: NUDE i XLWL brojevi i statusi",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "sl": [
@@ -28478,6 +28494,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express sledenje: SXW številke, skeni in kdo dostavlja",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-sledenje-posiljki",
+      "title": "XYL-Ships sledenje: NUDE in XLWL številke in statusi",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "lt": [
@@ -28808,6 +28832,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ZipasGo siuntų sekimas: Parcel Stars, kurjeriai ir pagalba",
       "name": "ZipasGo",
       "color": "#ffdb1c"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-siuntos-sekimas",
+      "title": "XYL-Ships siuntos sekimas: NUDE, XLWL numeriai ir būsenos",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "lv": [
@@ -29130,6 +29162,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express izsekošana: SXW numuri, skenējumi un piegāde",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-sutijuma-izsekosana",
+      "title": "XYL-Ships sūtījuma izsekošana: NUDE, XLWL un statusi",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "et": [
@@ -29452,6 +29492,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Jet Expressi saadetise jälgimine: tarneajad ja kontakt",
       "name": "Jet Express",
       "color": "#d61b22"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-paki-jalgimine",
+      "title": "XYL-Ships paki jälgimine: NUDE ja XLWL numbrid ning olekud",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "sr": [
@@ -29782,6 +29830,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express praćenje: SXW brojevi, skenovi i ko dostavlja",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-pracenje-posiljke",
+      "title": "XYL-Ships praćenje: NUDE i XLWL brojevi i statusi",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ]
 };

@@ -82453,6 +82453,326 @@
         }
       ],
       "trackingSearchUrl": "http://101.33.226.222:8082/trackIndex.htm"
+    },
+    "glex": {
+      "displayName": "GLEX",
+      "aliases": [
+        "远东国际",
+        "深圳市高保远东国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0021a3",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "glex"
+      },
+      "trackingUrlTemplate": "http://42.193.136.205:8080/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "42.193.136.205"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://42.193.136.205:8080/WebTrack"
+    },
+    "gpl-logistics": {
+      "displayName": "GPL Logistics",
+      "aliases": [
+        "全程动力物流",
+        "GPL全程动力物流",
+        "全程动力物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#56cc9d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gpl-logistics"
+      },
+      "trackingUrlTemplate": "http://qcdl.rtb56.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "qcdl.rtb56.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://qcdl.rtb56.com/track_query.aspx"
+    },
+    "huasheng-int": {
+      "displayName": "Huasheng International",
+      "aliases": [
+        "Huasheng INT",
+        "华昇国际",
+        "广州华昇国际供应链管理有限公司",
+        "广州市华昇国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#008de2",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "huasheng-int"
+      },
+      "trackingUrlTemplate": "http://dagj.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dagj.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://dagj.kingtrans.cn/WebTrack"
+    },
+    "invete": {
+      "displayName": "INVETE",
+      "aliases": [
+        "英威特",
+        "英威特物流",
+        "深圳市英威特物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#2fa4e7",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "invete"
+      },
+      "trackingUrlTemplate": "http://szywt.rtb56.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "szywt.rtb56.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://szywt.rtb56.com/track_query.aspx"
+    },
+    "jianzhan": {
+      "displayName": "Jianzhan Logistics",
+      "aliases": [
+        "剑展物流",
+        "剑展物流有限公司",
+        "苏州剑展物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#cc0000",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jianzhan"
+      },
+      "trackingUrlTemplate": "http://www.jzexp.com.cn/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.jzexp.com.cn"
+          ],
+          "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+          "params": [
+            "cno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.jzexp.com.cn/"
+    },
+    "logtt": {
+      "displayName": "LOGTT",
+      "aliases": [
+        "妥投国际"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#2f318b",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "logtt"
+      },
+      "trackingUrlTemplate": "http://order.logtt.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "order.logtt.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://order.logtt.com/track_query.aspx"
+    },
+    "qiangyan": {
+      "displayName": "Qiangyan International",
+      "aliases": [
+        "强焱国际",
+        "上海强焱国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1e69e8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "qiangyan"
+      },
+      "trackingUrlTemplate": "http://www.shqyexp.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.shqyexp.com"
+          ],
+          "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+          "params": [
+            "cno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.shqyexp.com/"
+    },
+    "shuojia": {
+      "displayName": "Shuojia Supply Chain",
+      "aliases": [
+        "SHUOJIA",
+        "硕嘉供应链",
+        "硕嘉供应链管理（上海）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#dd4814",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shuojia"
+      },
+      "trackingUrlTemplate": "http://shsj.rtb56.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "shsj.rtb56.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://shsj.rtb56.com/track_query.aspx"
+    },
+    "yuanchuan": {
+      "displayName": "Yuanchuan International Logistics",
+      "aliases": [
+        "YUANCHUAN",
+        "远传国际物流",
+        "远传物流",
+        "深圳市远传国际物流科技有限公司",
+        "深圳市远传国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1a3263",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yuanchuan"
+      },
+      "trackingUrlTemplate": "http://szyc.rtb56.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "szyc.rtb56.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://szyc.rtb56.com/track_query.aspx"
+    },
+    "zhenhang": {
+      "displayName": "Zhenhang International",
+      "aliases": [
+        "HZZH",
+        "镇航国际",
+        "镇航国际货运",
+        "杭州镇航国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#003399",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zhenhang"
+      },
+      "trackingUrlTemplate": "http://www.hzzhexp.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.hzzhexp.com"
+          ],
+          "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+          "params": [
+            "cno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.hzzhexp.com/"
     }
   }
 }

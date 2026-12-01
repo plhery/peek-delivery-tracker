@@ -2608,6 +2608,27 @@ value class CarrierId(val rawValue: String) {
         val ZhejiangYitong = CarrierId("zhejiang-yitong")
         val ZhongshengInternational = CarrierId("zhongsheng-international")
         val HanrunLogistics = CarrierId("hanrun-logistics")
+        val TwoHundredEighteenWl = CarrierId("218wl")
+        val AbujaErrands = CarrierId("abuja-errands")
+        val GlobeOneCourier = CarrierId("globe-one-courier")
+        val HaixinExpress = CarrierId("haixin-express")
+        val HoldenLogistics = CarrierId("holden-logistics")
+        val IasGhana = CarrierId("ias-ghana")
+        val JetraExpress = CarrierId("jetra-express")
+        val KaribuParcels = CarrierId("karibu-parcels")
+        val KcoLogistics = CarrierId("kco-logistics")
+        val Locqar = CarrierId("locqar")
+        val Maohong = CarrierId("maohong")
+        val MarisLogistics = CarrierId("maris-logistics")
+        val OptispeedLogistics = CarrierId("optispeed-logistics")
+        val Parcelgrid = CarrierId("parcelgrid")
+        val RollingCargo = CarrierId("rolling-cargo")
+        val ShaqExpress = CarrierId("shaq-express")
+        val StandardCargoExpress = CarrierId("standard-cargo-express")
+        val TayariCourier = CarrierId("tayari-courier")
+        val Tumaboda = CarrierId("tumaboda")
+        val Vipex = CarrierId("vipex")
+        val Yahua = CarrierId("yahua")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5152,6 +5173,27 @@ value class CarrierId(val rawValue: String) {
             ZhejiangYitong,
             ZhongshengInternational,
             HanrunLogistics,
+            TwoHundredEighteenWl,
+            AbujaErrands,
+            GlobeOneCourier,
+            HaixinExpress,
+            HoldenLogistics,
+            IasGhana,
+            JetraExpress,
+            KaribuParcels,
+            KcoLogistics,
+            Locqar,
+            Maohong,
+            MarisLogistics,
+            OptispeedLogistics,
+            Parcelgrid,
+            RollingCargo,
+            ShaqExpress,
+            StandardCargoExpress,
+            TayariCourier,
+            Tumaboda,
+            Vipex,
+            Yahua,
         )
     }
 }

@@ -2611,6 +2611,27 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let zhejiangYitong = CarrierID(rawValue: "zhejiang-yitong")
     static let zhongshengInternational = CarrierID(rawValue: "zhongsheng-international")
     static let hanrunLogistics = CarrierID(rawValue: "hanrun-logistics")
+    static let twoHundredEighteenWl = CarrierID(rawValue: "218wl")
+    static let abujaErrands = CarrierID(rawValue: "abuja-errands")
+    static let globeOneCourier = CarrierID(rawValue: "globe-one-courier")
+    static let haixinExpress = CarrierID(rawValue: "haixin-express")
+    static let holdenLogistics = CarrierID(rawValue: "holden-logistics")
+    static let iasGhana = CarrierID(rawValue: "ias-ghana")
+    static let jetraExpress = CarrierID(rawValue: "jetra-express")
+    static let karibuParcels = CarrierID(rawValue: "karibu-parcels")
+    static let kcoLogistics = CarrierID(rawValue: "kco-logistics")
+    static let locqar = CarrierID(rawValue: "locqar")
+    static let maohong = CarrierID(rawValue: "maohong")
+    static let marisLogistics = CarrierID(rawValue: "maris-logistics")
+    static let optispeedLogistics = CarrierID(rawValue: "optispeed-logistics")
+    static let parcelgrid = CarrierID(rawValue: "parcelgrid")
+    static let rollingCargo = CarrierID(rawValue: "rolling-cargo")
+    static let shaqExpress = CarrierID(rawValue: "shaq-express")
+    static let standardCargoExpress = CarrierID(rawValue: "standard-cargo-express")
+    static let tayariCourier = CarrierID(rawValue: "tayari-courier")
+    static let tumaboda = CarrierID(rawValue: "tumaboda")
+    static let vipex = CarrierID(rawValue: "vipex")
+    static let yahua = CarrierID(rawValue: "yahua")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -5155,6 +5176,27 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .zhejiangYitong,
         .zhongshengInternational,
         .hanrunLogistics,
+        .twoHundredEighteenWl,
+        .abujaErrands,
+        .globeOneCourier,
+        .haixinExpress,
+        .holdenLogistics,
+        .iasGhana,
+        .jetraExpress,
+        .karibuParcels,
+        .kcoLogistics,
+        .locqar,
+        .maohong,
+        .marisLogistics,
+        .optispeedLogistics,
+        .parcelgrid,
+        .rollingCargo,
+        .shaqExpress,
+        .standardCargoExpress,
+        .tayariCourier,
+        .tumaboda,
+        .vipex,
+        .yahua,
     ]
 
     init(from decoder: Decoder) throws {

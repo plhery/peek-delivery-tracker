@@ -69610,7 +69610,9 @@
       "displayName": "YJI",
       "aliases": [
         "延锦国际",
-        "延锦国际物流货运代理有限公司"
+        "延锦国际物流货运代理有限公司",
+        "延锦国际物流",
+        "深圳市延锦国际物流有限公司"
       ],
       "countries": [
         "CN"
@@ -84220,6 +84222,542 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://hgzx.kingtrans.cn/WebTrack"
+    },
+    "218wl": {
+      "displayName": "218 International Logistics",
+      "aliases": [
+        "218 Logistics",
+        "218物流",
+        "二一八国际物流",
+        "218国际物流",
+        "深圳市二一八国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0b5fa5",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "218wl"
+      },
+      "trackingUrlTemplate": "https://218wl.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "218wl.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://218wl.kingtrans.cn/WebTrack"
+    },
+    "abuja-errands": {
+      "displayName": "AbujaErrands",
+      "aliases": [
+        "AbujaErrands.com",
+        "ABUJAERRANDS.COM LTD",
+        "Abuja Errands"
+      ],
+      "countries": [
+        "NG"
+      ],
+      "color": "#f2620a",
+      "selectable": true,
+      "timezone": "Africa/Lagos",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://abujaerrands.com/"
+    },
+    "globe-one-courier": {
+      "displayName": "Globe One Courier Africa",
+      "aliases": [
+        "Globe One Courier Africa Ltd",
+        "Globe One Courier Limited",
+        "Globe One Courier"
+      ],
+      "countries": [
+        "KE"
+      ],
+      "color": "#3d59a8",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://globeonecourier.co.ke/"
+    },
+    "haixin-express": {
+      "displayName": "Haixin Express",
+      "aliases": [
+        "海鑫运通",
+        "海鑫运通国际物流",
+        "深圳市海鑫运通国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN",
+        "ZA"
+      ],
+      "color": "#1A5DAB",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "haixin-express"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.hxyt56.cn/postdh.php"
+    },
+    "holden-logistics": {
+      "displayName": "Holden Logistics",
+      "aliases": [
+        "Holden Logistics Company Ltd"
+      ],
+      "countries": [
+        "KE"
+      ],
+      "color": "#20aac8",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://holdenlogistics.com/t2/tracking.aspx"
+    },
+    "ias-ghana": {
+      "displayName": "IAS Ghana",
+      "aliases": [
+        "IAS (Ghana) Limited",
+        "IAS Ghana Limited"
+      ],
+      "countries": [
+        "GH"
+      ],
+      "color": "#ff0000",
+      "selectable": true,
+      "timezone": "Africa/Accra",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ecourier.iasghana.com:8051/"
+    },
+    "jetra-express": {
+      "displayName": "Jetra Express",
+      "aliases": [
+        "Jetra Express Logistics",
+        "Jetra Express Logistics Limited"
+      ],
+      "countries": [
+        "NG"
+      ],
+      "color": "#ff6b00",
+      "selectable": true,
+      "timezone": "Africa/Lagos",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://jetraexpress.com/track?tracking_id={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "jetraexpress.com"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "tracking_id"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://jetraexpress.com/track"
+    },
+    "karibu-parcels": {
+      "displayName": "Karibu Parcels",
+      "countries": [
+        "KE"
+      ],
+      "color": "#008f40",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://karibuparcels.com/#tracking"
+    },
+    "kco-logistics": {
+      "displayName": "KCO Logistics",
+      "aliases": [
+        "KCO",
+        "凯秀物流",
+        "凱秀物流",
+        "凯秀国际物流",
+        "凯秀国际物流（深圳）有限公司",
+        "前海凯秀国际物流（深圳）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e2231a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "kco-logistics"
+      },
+      "trackingUrlTemplate": "https://kco56.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "kco56.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://kco56.kingtrans.cn/WebTrack"
+    },
+    "locqar": {
+      "displayName": "LocQar",
+      "aliases": [
+        "LocQar Technologies Ltd.",
+        "LocQar Technologies"
+      ],
+      "countries": [
+        "GH"
+      ],
+      "color": "#e53845",
+      "selectable": true,
+      "timezone": "Africa/Accra",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://locqar.com/track?waybill={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "locqar.com"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "waybill"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://locqar.com/track"
+    },
+    "maohong": {
+      "displayName": "Maohong International",
+      "aliases": [
+        "茂泓国际",
+        "茂泓国际物流",
+        "义乌茂泓国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1F5FA8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "maohong"
+      },
+      "trackingUrlTemplate": "http://www.mhgj-express.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "www.mhgj-express.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.mhgj-express.com/track_query.aspx"
+    },
+    "maris-logistics": {
+      "displayName": "Maris Logistics",
+      "countries": [
+        "KE"
+      ],
+      "color": "#2e3192",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://marislogistics.co.ke/shipments/track/?tracking_number={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "marislogistics.co.ke"
+          ],
+          "pathPattern": "^/shipments/track/?$",
+          "params": [
+            "tracking_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://marislogistics.co.ke/shipments/track/"
+    },
+    "optispeed-logistics": {
+      "displayName": "Optispeed Logistics",
+      "aliases": [
+        "Optispeed"
+      ],
+      "countries": [
+        "KE",
+        "UG"
+      ],
+      "color": "#e32026",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://system.optispeed.co.ke/en/shipments/tracking?code={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "system.optispeed.co.ke"
+          ],
+          "pathPattern": "^/(?:[a-z]{2}/)?shipments/tracking/?$",
+          "params": [
+            "code"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://system.optispeed.co.ke/en/shipments/tracking/view"
+    },
+    "parcelgrid": {
+      "displayName": "ParcelGrid",
+      "aliases": [
+        "Escrow Courier Networks Limited",
+        "Escrow Courier Networks Ltd",
+        "Escrow Courier Networks",
+        "Escrow Courier",
+        "ParcelGrid Courier"
+      ],
+      "countries": [
+        "KE"
+      ],
+      "color": "#00473e",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://escrowcourier.com/track?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "escrowcourier.com"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://escrowcourier.com/track"
+    },
+    "rolling-cargo": {
+      "displayName": "Rolling Cargo",
+      "countries": [
+        "KE"
+      ],
+      "color": "#640e0e",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.rollingcargo.co.ke/tracking"
+    },
+    "shaq-express": {
+      "displayName": "ShaQ Express",
+      "aliases": [
+        "ShaQ Express Logistics",
+        "Shaq Express Delivery"
+      ],
+      "countries": [
+        "GH"
+      ],
+      "color": "#ff0030",
+      "selectable": true,
+      "timezone": "Africa/Accra",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://tracking.shaqexpress.com/packages/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.shaqexpress.com"
+          ],
+          "path": "^/packages/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.shaqexpress.com/packages"
+    },
+    "standard-cargo-express": {
+      "displayName": "Standard Cargo Express",
+      "countries": [
+        "KE"
+      ],
+      "color": "#ffd409",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://standardcargoexpress.co.ke/t2/tracking.aspx"
+    },
+    "tayari-courier": {
+      "displayName": "Tayari Courier Service",
+      "aliases": [
+        "Tayari Courier Services Ltd",
+        "Tayari Courier Services"
+      ],
+      "countries": [
+        "KE"
+      ],
+      "color": "#0e8fe0",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tayaricourier.com/index.php/component/jblogistic/?view=airwaybill&Itemid=101"
+    },
+    "tumaboda": {
+      "displayName": "TumaBoda",
+      "aliases": [
+        "Tuma Boda Limited",
+        "Tuma Boda"
+      ],
+      "countries": [
+        "KE"
+      ],
+      "color": "#089339",
+      "selectable": true,
+      "timezone": "Africa/Nairobi",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.tumaboda.co.ke/track"
+    },
+    "vipex": {
+      "displayName": "VIPex",
+      "aliases": [
+        "VIPex Company Limited",
+        "VIPex Co. Ltd"
+      ],
+      "countries": [
+        "GH"
+      ],
+      "color": "#ce1b28",
+      "selectable": true,
+      "timezone": "Africa/Accra",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://vipexparcels.com/track/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "vipexparcels.com",
+            "vipexparcel.com"
+          ],
+          "path": "^/(?:track|tracker|tracking)/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://vipexparcels.com/track/"
+    },
+    "yahua": {
+      "displayName": "Yahua International",
+      "aliases": [
+        "亚华国际",
+        "亚华国际货运",
+        "佛山市亚华国际货运代理有限公司",
+        "Foshan Yahua International Freight Forwarding"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#c8161d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yahua"
+      },
+      "trackingUrlTemplate": "https://fsyahua.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "fsyahua.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://fsyahua.kingtrans.cn/WebTrack"
     }
   },
   "servers": [
@@ -91046,7 +91584,28 @@
           "yiwu-pengyuan",
           "zhejiang-yitong",
           "zhongsheng-international",
-          "hanrun-logistics"
+          "hanrun-logistics",
+          "218wl",
+          "abuja-errands",
+          "globe-one-courier",
+          "haixin-express",
+          "holden-logistics",
+          "ias-ghana",
+          "jetra-express",
+          "karibu-parcels",
+          "kco-logistics",
+          "locqar",
+          "maohong",
+          "maris-logistics",
+          "optispeed-logistics",
+          "parcelgrid",
+          "rolling-cargo",
+          "shaq-express",
+          "standard-cargo-express",
+          "tayari-courier",
+          "tumaboda",
+          "vipex",
+          "yahua"
         ]
       },
       "Stage": {

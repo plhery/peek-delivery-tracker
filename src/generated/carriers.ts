@@ -23617,7 +23617,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-vidstezhennia",
-      "title": "China Post відстеження: номер, статуси та хто доставляє",
+      "title": "Відстеження China Post: номер, статуси та хто доставляє",
       "name": "China Post",
       "color": "#006d46"
     },

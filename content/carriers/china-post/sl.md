@@ -59,7 +59,7 @@ Zadnji skeni prihajajo od pošte vaše države, posreduje pa jih China Post, vč
 
 ## Kdo dostavlja pakete China Post v vaši državi
 
-China Post pošlje paket z letalom; v vaši državi prevzame nacionalna pošta, skozi carino do vaših vrat:
+China Post pošlje paket z letalom; v vaši državi ga prevzame nacionalna pošta, skozi carino do vaših vrat:
 
 - **Združene države**: [USPS](carrier:usps).
 - **Združeno kraljestvo**: [Royal Mail](carrier:royal-mail). Pelje paket skozi britansko carino in vam sporoči, če je treba plačati DDV ali carino. Številke EMS (ki se začnejo z E) gredo namesto tega k [Parcelforce](carrier:parcelforce), britanskemu operaterju EMS.
@@ -96,7 +96,7 @@ China Post ne pove, katere jezike govorijo. Uradna poizvedba mora priti od poši
 
 Peek bere lastno sledenje China Post. Ko China Post zahteva števke telefonske številke, Peek namesto tega poskusi javni predogled na ems.com.cn; Peek vas nikoli ne prosi zanje. Če tudi predogled zavrne in nobena sledilna storitev nima paketa, Peek pove, da je potrebnih več informacij: poiščite številko na strani China Post s štirimi števkami. China Post obiskovalcem pokaže le svoje tri najnovejše skene, zato Peek doda datum sprejema, ko ga China Post poda, in vzame popolnejšo zgodovino iz sledilnih storitev, ko jo katera ima.
 
-Prikazuje status, zgodovino z uradom vsakega skena (urad, zapisan v kitajščini, poimenovan po svojem mestu ali tako, kot je zapisan, kjer ga Peek ne more umestiti) in ciljno državo. Skeni se prikažejo v angleščini, kjer Peek pozna besedilo China Post, sicer v kitajščini. China Post svoje lastne skene časovno beleži po kitajskem času, tudi prihod v vašo državo; poznejši skeni, ki jih kopira od vaše nacionalne pošte, običajno ohranijo lokalni čas te pošte. Peek prikaže vsak sken v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z »Times are in your time zone:« in njenim imenom. China Post ne daje pričakovanega datuma dostave, teže ali prevzemnega mesta, Peek pa izpusti ime storitve, kontakte, podatke pošiljatelja in prejemnika, imena in telefonske številke kurirjev ter koordinate zemljevida.
+Prikazuje status, zgodovino z uradom vsakega skena (urad, zapisan v kitajščini, poimenovan po svojem mestu ali tako, kot je zapisan, kjer ga Peek ne more umestiti) in ciljno državo. Skeni se prikažejo v angleščini, kjer Peek pozna besedilo China Post, sicer v kitajščini. China Post svoje lastne skene časovno beleži po kitajskem času, tudi prihod v vašo državo; poznejši skeni, ki jih kopira od vaše nacionalne pošte, običajno ohranijo lokalni čas te pošte. Peek prikaže vsak sken v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z »Times are in your time zone:« in imenom časovnega pasu. China Post ne daje pričakovanega datuma dostave, teže ali prevzemnega mesta, Peek pa izpusti ime storitve, kontakte, podatke pošiljatelja in prejemnika, imena in telefonske številke kurirjev ter koordinate zemljevida.
 
 Za številko, ki se konča s `CN`, takoj ko China Post imenuje vašo državo, Peek z isto številko vpraša tudi vašo nacionalno pošto (USPS, Royal Mail, An Post, Canada Post ali Australia Post; Parcelforce za številke EMS v Združeno kraljestvo) in preklopi nanjo, ko pokaže sveže skene, pri čemer ohrani zgodovino China Post. Če China Post ne imenuje nobene države, se Peek ravna po vaši: v aplikacijah za iPhone in Android po regiji, nastavljeni v telefonu; na peektracker.com po državi, iz katere ste dodali paket.
 

@@ -67,7 +67,7 @@ China Post aizlidina paku prom; jūsu valstī to pārņem nacionālais pasts, ca
 - **Kanāda**: [Canada Post](carrier:canada-post). Meklējiet numuru tā rīkā Track; ja nekas neparādās, Canada Post lūdz panākt, lai nosūtītājs veic izmeklēšanu savas valsts pastā.
 - **Austrālija**: [Australia Post](carrier:australia-post). Tas norāda, ka sūtījumu no ārzemēm izsekošana ir atkarīga no nosūtītājvalstī izmantotā pakalpojuma un ka muita var aizņemt līdz 15 dienām.
 
-Piegādes mēģinājumi, paziņojumi un pakas glabāšanas laiks pasta nodaļā atbilst jūsu pasta noteikumiem; skatiet tā lapu un [neveiksmīga piegāde](guide:missed-delivery). Paka, kas paliek [neizņemta](guide:uncollected-parcel), atgriežas pie nosūtītāja. Muitas nodokļi, nodokļi un apstrādes maksas pakām no ārzemēm ir sadaļā [muitā aizturētas pakas](guide:customs).
+Piegādes mēģinājumi, paziņojumi un pakas glabāšanas laiks pasta nodaļā atbilst jūsu pasta noteikumiem; skatiet tā lapu un [neveiksmīga piegāde](guide:missed-delivery). Paka, kas paliek [neizņemta](guide:uncollected-parcel), atgriežas pie nosūtītāja. Muitas nodevas, nodokļi un apstrādes maksas pakām no ārzemēm ir sadaļā [muitā aizturētas pakas](guide:customs).
 
 ## China Post izsekošana neatjauninās, paka pazudusi vai atgriezta
 
@@ -100,13 +100,13 @@ Tas rāda statusu, vēsturi ar katra skenējuma nodaļu (ķīniešu valodā raks
 
 Numuram, kas beidzas ar `CN`, tiklīdz China Post nosauc jūsu valsti, Peek ar to pašu numuru jautā arī jūsu nacionālajam pastam (USPS, Royal Mail, An Post, Canada Post vai Australia Post; Parcelforce EMS numuriem uz Apvienoto Karalisti) un pārslēdzas uz to, tiklīdz tas rāda svaigus skenējumus, saglabājot China Post vēsturi. Ja China Post nenosauc valsti, Peek vadās pēc jūsu: iPhone un Android lietotnēs — pēc tālrunī iestatītā reģiona; vietnē peektracker.com — pēc valsts, no kuras pievienojāt paku.
 
-Peek pārbauda China Post reizi stundā, arī piegādes dienā. Kad jūsu pasts pārņem piegādi, Peek seko pārvadātāja, kas piegādā paku, tempam. Peek var paziņot par „Every scan“, „Important steps“ vai „Delivery only“. Tas nevar jūsu vietā sazināties ar China Post, jūsu pastu vai veikalu.
+Peek pārbauda China Post reizi stundā, arī tad, kad paka ir piegādē. Kad jūsu pasts pārņem piegādi, Peek seko pārvadātāja, kas piegādā paku, tempam. Peek var paziņot par „Every scan“, „Important steps“ vai „Delivery only“. Tas nevar jūsu vietā sazināties ar China Post, jūsu pastu vai veikalu.
 
 ## Jautājumi par China Post izsekošanu
 
 ### Kur ir mana China Post paka?
 
-Pārbaudiet jaunāko skenējumu: Ķīnas šķirošanas nodaļa iekavās (`【…】`) nozīmē, ka tā joprojām ir Ķīnā; tiklīdz parādās `到达寄达地处理中心`, tā sasniegusi jūsu valsti, un to pašu `CN` numuru varat sekot sava nacionālā pasta vietnē.
+Pārbaudiet jaunāko skenējumu: Ķīnas šķirošanas nodaļa iekavās (`【…】`) nozīmē, ka tā joprojām ir Ķīnā; tiklīdz parādās `到达寄达地处理中心`, tā sasniegusi jūsu valsti, un to pašu `CN` numuru varat izsekot sava nacionālā pasta vietnē.
 
 ### Kāpēc mana China Post izsekošana neatjauninās?
 

@@ -55,7 +55,7 @@ China Post kirjutab oma skännid hiina keeles. Kohanimed on sulgudes, siin näid
 | `【…】已妥投`, `已签收` | Kohale toimetatud. |
 | `已退回` | Saatjale tagastatud. |
 
-Viimased skännid tulevad sinu riigi postilt, mida China Post vahendab, vahel alles pärast kohaletoimetamist. Sinu oma posti jälgimisel sama numbriga on viimane etapp esimesest käest.
+Viimased skännid tulevad sinu riigi postilt ja China Post vahendab neid, vahel alles pärast kohaletoimetamist. Sinu oma posti jälgimisel sama numbriga on viimane etapp esimesest käest.
 
 ## Kes toimetab China Posti pakid kohale sinu riigis
 
@@ -96,11 +96,11 @@ China Post ei ütle, mis keeli seal räägitakse. Ametlik järelepärimine peab 
 
 Peek loeb China Posti enda jälgimist. Kui China Post küsib telefoninumbri numbreid, proovib Peek selle asemel avalikku eelvaadet lehel ems.com.cn; Peek ei küsi neid sinult kunagi. Kui ka eelvaade keeldub ja ühelgi jälgimisteenusel pakki pole, ütleb Peek, et vaja on lisateavet: otsi numbrit China Posti lehel nelja numbriga. China Post annab külastajatele ainult kolm uusimat skänni, nii et Peek lisab vastuvõtmiskuupäeva, kui China Post selle annab, ja võtab täielikuma ajaloo jälgimisteenustest, kui mõnel see olemas on.
 
-Ta näitab staatust, ajalugu iga skänni kontoriga (hiina keeles kirjutatud kontor nimetatuna linna järgi või nii, nagu kirjutatud, kui Peek ei oska seda paigutada) ja sihtriiki. Skännid ilmuvad inglise keeles, kui Peek tunneb China Posti sõnastust, muul juhul hiina keeles. China Post märgib oma skännide ajad Hiina aja järgi, isegi saabumise sinu riiki; hilisemad skännid, mille ta kopeerib sinu riiklikult postilt, säilitavad tavaliselt selle posti kohaliku aja. Peek näitab iga skänni sinu seadme ajavööndis; lehel peektracker.com ning iPhone'i ja Androidi rakendustes lõpeb ajalugu reaga „Times are in your time zone:“ ja selle nimega. China Post ei anna eeldatavat tarnekuupäeva, kaalu ega väljastuspunkti ning Peek jätab välja teenuse nime, kontaktid, saatja ja saaja andmed, kullerite nimed ja telefoninumbrid ning kaardikoordinaadid.
+Ta näitab staatust, ajalugu iga skänni kontoriga (hiina keeles kirjutatud kontor nimetatuna linna järgi või nii, nagu kirjutatud, kui Peek ei oska seda paigutada) ja sihtriiki. Skännid ilmuvad inglise keeles, kui Peek tunneb China Posti sõnastust, muul juhul hiina keeles. China Post märgib oma skännide ajad Hiina aja järgi, isegi saabumise sinu riiki; hilisemad skännid, mille ta kopeerib sinu riiklikult postilt, säilitavad tavaliselt selle posti kohaliku aja. Peek näitab iga skänni sinu seadme ajavööndis; lehel peektracker.com ning iPhone'i ja Androidi rakendustes lõpeb ajalugu reaga „Times are in your time zone:“ ja ajavööndi nimega. China Post ei anna eeldatavat tarnekuupäeva, kaalu ega väljastuspunkti ning Peek jätab välja teenuse nime, kontaktid, saatja ja saaja andmed, kullerite nimed ja telefoninumbrid ning kaardikoordinaadid.
 
 `CN`-lõpuga numbri puhul, niipea kui China Post nimetab sinu riigi, küsib Peek sama numbriga ka sinu riiklikult postilt (USPS, Royal Mail, An Post, Canada Post või Australia Post; Parcelforce Ühendkuningriiki minevate EMS-numbrite puhul) ja lülitub sellele üle, kui see näitab värskeid skänne, säilitades China Posti ajaloo. Kui China Post ei nimeta ühtegi riiki, lähtub Peek sinu omast: iPhone'i ja Androidi rakendustes telefonis seatud piirkonnast; lehel peektracker.com riigist, kust sa paki lisasid.
 
-Peek kontrollib China Posti iga tund, ka kulleriga teel olles. Kui sinu post võtab tarne üle, järgib Peek pakki kohale toimetava vedaja tempot. Peek võib sind teavitada režiimides „Every scan“, „Important steps“ või „Delivery only“. Ta ei saa sinu eest China Posti, sinu posti ega poega ühendust võtta.
+Peek kontrollib China Posti iga tund, ka siis, kui pakk on kulleriga teel. Kui sinu post võtab tarne üle, järgib Peek pakki kohale toimetava vedaja tempot. Peek võib sind teavitada režiimides „Every scan“, „Important steps“ või „Delivery only“. Ta ei saa sinu eest China Posti, sinu posti ega poega ühendust võtta.
 
 ## Küsimused China Posti jälgimise kohta
 

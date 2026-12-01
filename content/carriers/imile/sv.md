@@ -32,7 +32,7 @@ iMiles skanningar nedan har iMiles engelska formuleringar, som Peek läser dem. 
 | --- | --- |
 | `Order submitted, pending to receive.` | Säljaren har bokat leveransen. iMile har inte paketet än. |
 | `Your order has been picked up.` | iMile har hämtat det hos avsändaren. |
-| `【IST】The flight has taken off.` | Utflyget; koden är avgångsflygplatsen. |
+| `【IST】The flight has taken off.` | Har flugit ut; koden är avgångsflygplatsen. |
 | `【RUH】Flight Arrived - Waiting for customs clearance.` | Landat i eller nära ditt land, väntar på tullklarering. |
 | `Clearance Processing` | Tullen kontrollerar paketet. |
 | `【Milan center】Your order has been received.` | På iMiles första central i mottagarlandet. |
@@ -86,7 +86,7 @@ iMiles spårningssida har en vy för leveransbevis som ber dig bekräfta att du 
 
 ## iMile kontaktnummer och kundservice
 
-Enligt vad som lästes 22 oktober 2026 anger iMile dessa kanaler:
+Den 22 oktober 2026 angav iMile dessa kanaler:
 
 - **iMile Chat**: chattknappen längst ned till höger på imile.com öppnar en virtuell assistent som svarar på engelska, arabiska, spanska, italienska, portugisiska, ungerska eller tyska.
 - **Australien**: telefon +61 272 557 988, e-post customerservice-aus@imile.me och +61 423796724 endast för WhatsApp-meddelanden.

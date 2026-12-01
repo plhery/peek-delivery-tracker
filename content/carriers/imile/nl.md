@@ -68,9 +68,9 @@ De International Dropship Delivery-dienst van iMile vermeldt een "Self-owned las
 - neem om het adres te wijzigen contact op met de klantenservice "before the shipment reaches the final delivery stage", of gebruik de iMile Online Bot;
 - het bewijs van bezorging is "A photo of the delivered parcel at the drop-off location" en "A digital signature from the recipient (If applicable)".
 
-De trackingpagina van iMile heeft een weergave voor het bewijs van bezorging die je vraagt te bevestigen dat je de bevoegde gebruiker bent. Op iMile's eigen pagina voegen sommige scans onderweg voor bezorging het telefoonnummer van de chauffeur of de klantenhotline van iMile toe. Meer in [gemiste bezorging](guide:missed-delivery).
+De trackingpagina van iMile heeft een weergave voor het bewijs van bezorging die je vraagt te bevestigen dat je de bevoegde gebruiker bent. Op iMile's eigen pagina voegen sommige scans van de bezorgrit het telefoonnummer van de chauffeur of de klantenhotline van iMile toe. Meer in [gemiste bezorging](guide:missed-delivery).
 
-## iMile-pakket werkt niet bij, kwijt of retour
+## iMile-tracking werkt niet bij, pakket kwijt of retour
 
 **Nog geen tracking.** Zolang de enige regel `Order submitted, pending to receive.` is, heeft de verkoper de bezorging geboekt maar het pakket mogelijk nog niet overgedragen. Vraag de winkel wanneer het is verstuurd.
 

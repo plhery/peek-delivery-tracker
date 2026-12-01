@@ -86,7 +86,7 @@ iMiles sporingsside har en visning af leveringsbevis, der beder dig bekræfte, a
 
 ## iMile kontaktnummer og kundeservice
 
-Som læst den 22. oktober 2026 angiver iMile disse kanaler:
+Den 22. oktober 2026 angav iMile disse kanaler:
 
 - **iMile Chat**: chatknappen nederst til højre på imile.com åbner en virtuel assistent, der svarer på engelsk, arabisk, spansk, italiensk, portugisisk, ungarsk eller tysk.
 - **Australien**: hotline +61 272 557 988, e-mail customerservice-aus@imile.me og +61 423796724 kun til WhatsApp-beskeder.

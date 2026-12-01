@@ -26,13 +26,13 @@ cases ([`passport-cases.json`](../shared/passport-cases.json)).
   book lies open on two. The passport opens on the page with news, and a page's news is
   pressed in the first time it is shown.
 - **New.** What was earned since the passport was last opened is new: a line under the
-  delivered or archived card that earned it, and a dot on the Passport tab, which the Mac
-  app's tab picker does not draw. The list of seen stamps and countries stays on the device,
-  one per account, one for a guest and, in the apps, one for the demo; the first time a
-  passport is read on a device, once its parcels have loaded without an error, everything it
-  holds counts as seen. An account's have loaded once its list was read: a first read that
-  failed, even with no error shown as when the server is down, notes nothing. A list kept
-  before countries counted as news takes the countries it can see then as seen.
+  delivered or archived card that earned it, and a dot on the Passport tab. The list of seen
+  stamps and countries stays on the device, one per account, one for a guest and, in the apps,
+  one for the demo; the first time a passport is read on a device, once its parcels have
+  loaded without an error, everything it holds counts as seen. An account's have loaded once
+  its list was read: a first read that failed, even with no error shown as when the server is
+  down, notes nothing. A list kept before countries counted as news takes the countries it can
+  see then as seen.
 - **Changed numbers.** The device also keeps the numbers as it last showed them, once the
   parcels have loaded as above. One that changed since moves once when its page is shown: the
   cover's count rolls, Delivered and Countries count up, the times and the rows cross-fade. One

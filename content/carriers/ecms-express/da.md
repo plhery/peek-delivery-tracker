@@ -57,11 +57,11 @@ ECMS' sporing beder dig først om at bestå en billedkontrol ("Security verifica
 
 ## Hvem leverer pakker fra ECMS Express
 
-Til det sidste stykke siger ECMS, at det samarbejder "med betroede lokale fragtfirmaer". Sporingen kan nævne dette fragtfirma i en boks kaldet "Last Mile Delivery" som "LM Provider", med firmaets eget nummer under "LM Tracking No." og et link "Track with …". I historikkerne i Peeks kode er det lokale fragtfirma [SpeedX](carrier:speedx) i USA, hvis scanninger ECMS videresender som `Parcel in transit during last mile delivery`.
+Til det sidste stykke siger ECMS, at det samarbejder "med betroede lokale fragtfirmaer". Sporingen kan nævne dette fragtfirma i en boks kaldet "Last Mile Delivery" som "LM Provider", med firmaets eget nummer under "LM Tracking No." og et link "Track with …". I historikkerne i Peeks kode er det lokale fragtfirma i USA [SpeedX](carrier:speedx), hvis scanninger ECMS videresender som `Parcel in transit during last mile delivery`.
 
 **Hvor lang tid det tager.** ECMS siger, at det afhænger af afsendelsesland, destination og tjeneste. Fra USA angiver servicesiden 3 til 6 hverdage til Storbritannien, 3 til 11 til Canada, 3 til 8 til Australien og 4 til 8 til EU.
 
-**Leveringsforsøg og afhentning** følger det lokale fragtfirmas regler, så spørg det firma: ECMS offentliggør ingen regler for modtagere. Se [manglende levering](guide:missed-delivery).
+**Leveringsforsøg og afhentning** følger det lokale fragtfirmas regler, så spørg det firma: ECMS offentliggør ingen regler for modtagere. Se [mislykket levering](guide:missed-delivery).
 
 ## ECMS Express-pakke kommer ikke frem eller sporing sidder fast
 
@@ -94,13 +94,13 @@ ECMS' side Contact Us viser disse numre for engelsktalende lande uden tidszone f
 
 [Peek](/) genkender et ECMS-nummer ud fra formen og spørger ECMS' sporing med det. Der kræves hverken konto, postnummer eller telefonnummer.
 
-ECMS' billedkontrol er et lille regnestykke. Peek aflæser det selv og prøver, hvis det mislykkes, én gang til med et nyt billede. Svarer ECMS stadig ikke, spørger Peek i mellemtiden sporingstjenester og viser den historik, de har, med deres egne ord.
+ECMS' billedkontrol er et plus- eller minusstykke med encifrede tal. Peek aflæser det selv og prøver, hvis det mislykkes, én gang til med et nyt billede. Svarer ECMS stadig ikke, spørger Peek i mellemtiden sporingstjenester og viser den historik, de har, med deres egne ord.
 
 Peek viser statussen, hver scanning med by, region og land samt destinationslandet, nyeste først, med alle tidspunkter i din enheds tidszone; på peektracker.com og i iPhone- og Android-appsene slutter historikken med "Times are in your time zone:" og navnet på den. Den udelader butikkens reference og eventuelle betalingslinks i ECMS' optegnelse og viser hverken vægt eller forventet leveringsdato.
 
 Når ECMS' optegnelse nævner et lokalt fragtfirma, Peek kender, viser Peek "Delivery with" det firma, med dets nummer når ECMS' scanninger giver et. Så længe det firma kun har forhåndsmeldingen om pakken uden egen scanning, vises i stedet "Announced to …, not received yet". Hvis Peek læser det pågældende firmas egen sporing, spørger den også der, og så snart firmaet viser en scanning, der er mindst lige så ny som ECMS' seneste, følger Peek pakken der og beholder ECMS' scanninger. Ellers kan du tilføje "LM Tracking No." som en selvstændig pakke: Peek følger mere end 4.500 transportører.
 
-Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut fra kl. 06.00 lokal tid på den dag pakken er ude til levering, så længe ECMS' egen sporing svarer; ellers hver time. Alene via sporingstjenester er det hver time, hver 3. time efter en stille dag og op til hvert 15. minut på den dag pakken er ude til levering, mens du har den åben eller notifikationer er slået til. Når først Peek følger pakken hos det lokale fragtfirma, følger den det firmas rytme. Efter to dage uden nyt (12 timer så længe pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time. Den kan give besked om "Every scan", "Important steps" eller "Delivery only". "Important steps" dækker ECMS' toldtrin, `Return to origin`, udbringningen, `Available for pickup` og leveringen, men ikke flyvningerne eller lagerscanningerne. Peek kan ikke kontakte ECMS eller sælgeren for dig.
+Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut fra kl. 06.00 lokal tid på den dag pakken er ude til levering, så længe ECMS' egen sporing svarer; ellers hver time. Alene via sporingstjenester er det hver time, hver 3. time efter en stille dag og op til hvert 15. minut på den dag pakken er ude til levering, mens du har den åben eller notifikationer er slået til. Når først Peek følger pakken hos det lokale fragtfirma, følger den det firmas rytme. Efter to dage uden nyt (12 timer så længe pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Den kan give besked om "Every scan", "Important steps" eller "Delivery only". "Important steps" dækker ECMS' toldtrin, `Return to origin`, udbringningen, `Available for pickup` og leveringen, men ikke flyvningerne eller lagerscanningerne. Peek kan ikke kontakte ECMS eller sælgeren for dig.
 
 ## Spørgsmål om ECMS Express-sporing
 

@@ -83,7 +83,7 @@ Paskutinei atkarpai ECMS teigia bendradarbiaujanti „su patikimais vietiniais v
 
 ## ECMS Express kontaktinis numeris ir klientų aptarnavimas
 
-ECMS puslapyje Contact Us pateikti šie numeriai angliškai kalbančioms šalims, nenurodant darbo laiko juostos. Kanada ir Airija savo įrašo neturi.
+ECMS puslapyje Contact Us pateikti šie numeriai angliškai kalbančioms šalims, o darbo valandos nurodytos be laiko juostos. Kanada ir Airija savo įrašo neturi.
 
 - **Jungtinės Valstijos**: +1 626 956 5388, pirmadieniais–penktadieniais, 09:00–18:00.
 - **Jungtinė Karalystė**: 01753 528888, pirmadieniais–penktadieniais, 08:30–17:00.
@@ -94,13 +94,13 @@ ECMS puslapyje Contact Us pateikti šie numeriai angliškai kalbančioms šalims
 
 [Peek](/) atpažįsta ECMS numerį pagal jo pavidalą ir pagal jį užklausia ECMS sekimo įrankį. Paskyros, pašto kodo ar telefono numerio nereikia.
 
-ECMS paveikslėlio patikra yra paprasta sudėties užduotis. Peek ją perskaito pats ir, jei nepavyksta, pabando dar kartą su nauju paveikslėliu. Kai ECMS vis tiek neatsako, Peek tuo tarpu užklausia sekimo tarnybas ir parodo jų turimą istoriją jų pačių žodžiais.
+ECMS paveikslėlio patikra yra vienaženklių skaičių sudėties arba atimties užduotis. Peek ją perskaito pats ir, jei nepavyksta, pabando dar kartą su nauju paveikslėliu. Kai ECMS vis tiek neatsako, Peek tuo tarpu užklausia sekimo tarnybas ir parodo jų turimą istoriją jų pačių žodžiais.
 
 Peek rodo būseną, kiekvieną nuskaitymą su miestu, regionu ir šalimi bei paskirties šalį, naujausius viršuje, su visais laikais jūsų įrenginio laiko juostoje; svetainėje peektracker.com ir iPhone bei Android programėlėse istorija baigiasi užrašu „Times are in your time zone:“ ir jos pavadinimu. Jis praleidžia parduotuvės užsakymo numerį ir visas mokėjimo nuorodas iš ECMS įrašo bei nerodo svorio ar numatomos pristatymo datos.
 
 Kai ECMS įrašas nurodo vietinį vežėją, kurį Peek pažįsta, Peek rodo „Delivery with“ tą vežėją su jo numeriu, kai ECMS nuskaitymai tokį pateikia. Kol tas vežėjas turi tik pranešimą apie siuntą be savo nuskaitymo, vietoj to rodoma „Announced to …, not received yet“. Jei Peek skaito to vežėjo sekimą, užklausia ir jį, o kai tik tas vežėjas parodo nuskaitymą, bent jau tokį pat naują kaip paskutinis ECMS, Peek seka siuntą ten ir išsaugo ECMS nuskaitymus. Priešingu atveju pridėkite „LM Tracking No.“ kaip atskirą siuntą: Peek seka daugiau nei 4 500 vežėjų.
 
-Kol siuntą laikote atidarytą, arba jos pristatymo dieną įjungus pranešimus, Peek tikrina iki kas 10 minučių, o tą dieną, kai siunta išvežama pristatyti, nuo 6 val. ryto vietos laiku — iki kas 2 minutes, kol atsako pats ECMS sekimas; kitu atveju kas valandą. Vien per sekimo tarnybas tikrinama kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną, kai siunta išvežta pristatyti, kol ją laikote atidarytą arba įjungti pranešimai. Kai Peek pradeda sekti siuntą pas vietinį vežėją, laikosi to vežėjo tempo. Po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą. Jis gali pranešti pasirinkus „Every scan“, „Important steps“ arba „Delivery only“. „Important steps“ apima ECMS muitinės žingsnį, `Return to origin`, pristatymo maršrutą, `Available for pickup` ir pristatymą, bet ne skrydžius ar sandėlio nuskaitymus. Peek negali susisiekti su ECMS ar pardavėju už jus.
+Kol siuntą laikote atidarytą, arba jos pristatymo dieną įjungus pranešimus, Peek tikrina iki kas 10 minučių, o tą dieną, kai siunta išvežama pristatyti, nuo 6 val. ryto vietos laiku — iki kas 2 minutes, kol atsako pats ECMS sekimas; kitu atveju kas valandą. Vien per sekimo tarnybas tikrinama kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną, kai siunta išvežta pristatyti, kol ją laikote atidarytą arba įjungti pranešimai. Kai Peek pradeda sekti siuntą pas vietinį vežėją, laikosi to vežėjo tempo. Po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o jei siunta septynias dienas be naujienų lieka būsenos „Label created“, kas 6 valandas. Jis gali pranešti pasirinkus „Every scan“, „Important steps“ arba „Delivery only“. „Important steps“ apima ECMS muitinės žingsnį, `Return to origin`, pristatymo maršrutą, `Available for pickup` ir pristatymą, bet ne skrydžius ar sandėlio nuskaitymus. Peek negali susisiekti su ECMS ar pardavėju už jus.
 
 ## Klausimai apie ECMS Express sekimą
 

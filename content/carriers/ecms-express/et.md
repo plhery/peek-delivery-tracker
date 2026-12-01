@@ -1,6 +1,6 @@
 ---
 title: ECMS Express jälgimine: numbrid, skaneeringud ja tarne
-description: Jälgi ECMS Expressi (易客满) pakki: millised näevad välja 16-märgilised numbrid, mida skaneeringud tähendavad, kes tarnib ja kuidas ECMS-i leida.
+description: Jälgi ECMS Expressi (易客满) pakki: millised näevad välja 16-märgilised numbrid, mida skaneeringud tähendavad, kes tarnib ja kuidas ECMS-iga ühendust võtta.
 slug: ecms-express-paki-jalgimine
 published: 2026-12-01
 updated: 2026-12-01
@@ -94,13 +94,13 @@ ECMS-i leht Contact Us loetleb need numbrid ingliskeelsetele riikidele ilma kell
 
 [Peek](/) tunneb ECMS-i numbri ära selle kuju järgi ja küsib sellega ECMS-i jälgijalt. Kontot, postiindeksit ega telefoninumbrit pole vaja.
 
-ECMS-i pildikontroll on väike liitmistehe. Peek loeb selle ise välja ja kui see ebaõnnestub, proovib veel korra uue pildiga. Kui ECMS ikka ei vasta, küsib Peek vahepeal jälgimisteenustelt ja näitab nende käes olevat ajalugu nende endi sõnadega.
+ECMS-i pildikontroll on ühekohaliste arvude liitmis- või lahutamistehe. Peek loeb selle ise välja ja kui see ebaõnnestub, proovib veel korra uue pildiga. Kui ECMS ikka ei vasta, küsib Peek vahepeal jälgimisteenustelt ja näitab nende käes olevat ajalugu nende endi sõnadega.
 
 Peek näitab staatust, iga skaneeringut linna, piirkonna ja riigiga ning sihtriiki, uuemad ees, kõigi aegadega sinu seadme ajavööndis; lehel peektracker.com ning iPhone’i ja Androidi äppides lõpeb ajalugu reaga „Times are in your time zone:“ ja selle nimega. Ta jätab välja poe viitenumbri ja kõik makselingid ECMS-i kirjest ega näita kaalu ega eeldatavat tarnekuupäeva.
 
 Kui ECMS-i kirje nimetab kohalikku vedajat, keda Peek tunneb, näitab Peek „Delivery with“ seda vedajat koos tema numbriga, kui ECMS-i skaneeringud selle annavad. Kuni sel vedajal on ainult eelteade pakist ilma oma skaneeringuta, näitab ta selle asemel „Announced to …, not received yet“. Kui Peek loeb selle vedaja enda jälgijat, küsib ta ka temalt, ja niipea kui see vedaja näitab skaneeringut, mis on vähemalt sama värske kui ECMS-i viimane, jälgib Peek pakki seal ja hoiab ECMS-i skaneeringud alles. Muul juhul lisa „LM Tracking No.“ eraldi pakina: Peek jälgib üle 4500 vedaja.
 
-Kuni hoiad pakki avatuna või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel, ning päeval, mil pakk läheb kättetoimetamisele, alates kella 6.00-st kohaliku aja järgi kuni iga 2 minuti järel, seni kuni ECMS-i enda jälgija vastab; muul juhul kord tunnis. Ainult jälgimisteenuste kaudu toimub see kord tunnis, iga 3 tunni järel pärast vaikset päeva ja kuni iga 15 minuti järel kättetoimetamisele mineku päeval, kuni hoiad seda avatuna või teavitused on sisse lülitatud. Niipea kui Peek jälgib pakki kohaliku vedaja juures, järgib ta selle vedaja tempot. Pärast kaht päeva ilma uudisteta (12 tundi, kuni pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis. Ta saab sind teavitada valikutega „Every scan“, „Important steps“ või „Delivery only“. „Important steps“ hõlmab ECMS-i tollietappi, rida `Return to origin`, kättetoimetamisringi, rida `Available for pickup` ja kohaletoimetamist, mitte lende ega laoskaneeringuid. Peek ei saa sinu eest ECMS-i ega müüjaga ühendust võtta.
+Kuni hoiad pakki avatuna või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel, ning päeval, mil pakk läheb kättetoimetamisele, alates kella 6.00-st kohaliku aja järgi kuni iga 2 minuti järel, seni kuni ECMS-i enda jälgija vastab; muul juhul kord tunnis. Ainult jälgimisteenuste kaudu toimub see kord tunnis, iga 3 tunni järel pärast vaikset päeva ja kuni iga 15 minuti järel kättetoimetamisele mineku päeval, kuni hoiad seda avatuna või teavitused on sisse lülitatud. Niipea kui Peek jälgib pakki kohaliku vedaja juures, järgib ta selle vedaja tempot. Pärast kaht päeva ilma uudisteta (12 tundi, kuni pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ning kui pakk on seitse päeva ilma uudisteta olekus „Label created“, iga 6 tunni järel. Ta saab sind teavitada valikutega „Every scan“, „Important steps“ või „Delivery only“. „Important steps“ hõlmab ECMS-i tollietappi, rida `Return to origin`, kättetoimetamisringi, rida `Available for pickup` ja kohaletoimetamist, mitte lende ega laoskaneeringuid. Peek ei saa sinu eest ECMS-i ega müüjaga ühendust võtta.
 
 ## Küsimused ECMS Expressi jälgimise kohta
 

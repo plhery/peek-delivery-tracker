@@ -75,7 +75,7 @@ Pro poslední úsek ECMS uvádí, že spolupracuje „se spolehlivými místním
 
 **Doručeno, ale nic nepřišlo.** Zeptejte se místního dopravce, kde balík nechal, a pak to oznamte prodejci. Viz [doručeno, ale neobdrženo](guide:delivered-not-received).
 
-**Ztráta, poškození nebo nesprávné zboží.** Časté dotazy ECMS vás odkazují na obchod či prodejce ohledně výměny nebo vrácení peněz. Reklamaci u ECMS může podat jen odesílatel, a to písemně do 30 dnů od převzetí balíku ECMS, proto obchod kontaktujte rychle. Viz [ztracené zásilky](guide:lost-parcel).
+**Ztráta, poškození nebo nesprávné zboží.** Časté dotazy ECMS vás odkazují na obchod či prodejce ohledně výměny nebo vrácení peněz. Reklamaci u ECMS může podat jen odesílatel, a to písemně do 30 dnů od převzetí balíku společností ECMS, proto obchod kontaktujte rychle. Viz [ztracené zásilky](guide:lost-parcel).
 
 **Vráceno.** Mezi důvody ECMS uvádí zakázané či omezené položky, nesprávné nebo neúplné údaje o zásilce, celní potíže, nezaplacená cla a daně a příjemce, který nemůže dokončit celní kroky. Samotný řádek `Return to origin` není důkazem vrácení: pokud se během několika dnů neobjeví skeny místního dopravce, zeptejte se prodejce. Viz [vráceno odesílateli](guide:returned-to-sender).
 
@@ -94,13 +94,13 @@ Stránka Contact Us společnosti ECMS uvádí tato čísla pro anglicky mluvíc�
 
 [Peek](/) pozná číslo ECMS podle jeho tvaru a ptá se jím sledování ECMS. Nepotřebujete účet, poštovní směrovací číslo ani telefonní číslo.
 
-Obrázkové ověření ECMS je malý početní příklad. Peek ho přečte sám a při nezdaru to zkusí ještě jednou s novým obrázkem. Když ECMS přesto neodpoví, Peek se mezitím ptá sledovacích služeb a zobrazí historii, kterou mají, v jejich vlastním znění.
+Obrázkové ověření ECMS je příklad na sčítání nebo odčítání jednociferných čísel. Peek ho přečte sám a při nezdaru to zkusí ještě jednou s novým obrázkem. Když ECMS přesto neodpoví, Peek se mezitím ptá sledovacích služeb a zobrazí historii, kterou mají, v jejich vlastním znění.
 
 Peek ukazuje stav, každý sken s městem, regionem a zemí i cílovou zemi, nejnovější nahoře, se všemi časy v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android historie končí řádkem „Times are in your time zone:“ a jeho názvem. Vynechává referenční číslo obchodu i případné platební odkazy ze záznamu ECMS a nezobrazuje hmotnost ani očekávané datum doručení.
 
 Když záznam ECMS uvádí místního dopravce, kterého Peek zná, zobrazí Peek „Delivery with“ a tohoto dopravce, včetně jeho čísla, pokud ho skeny ECMS obsahují. Dokud má tento dopravce jen avízo o zásilce bez vlastního skenu, ukazuje místo toho „Announced to …, not received yet“. Pokud Peek čte vlastní sledování tohoto dopravce, ptá se i jeho, a jakmile ten ukáže sken alespoň tak čerstvý jako poslední sken ECMS, Peek zásilku sleduje tam a skeny ECMS si ponechá. Jinak přidejte „LM Tracking No.“ jako samostatnou zásilku: Peek sleduje více než 4 500 dopravců.
 
-Dokud máte zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek stav až každých 10 minut, a v den výjezdu zásilky na rozvoz od 6:00 místního času až každé 2 minuty, dokud odpovídá vlastní sledování ECMS; jinak každou hodinu. Přes samotné sledovací služby jde o kontrolu každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v den výjezdu na rozvoz, dokud ji máte otevřenou nebo jsou zapnutá oznámení. Jakmile Peek sleduje zásilku u místního dopravce, přebírá jeho tempo. Po dvou dnech bez novinek (po 12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu. Umí vás upozorňovat na „Every scan“, „Important steps“ nebo „Delivery only“. „Important steps“ zahrnují celní krok ECMS, `Return to origin`, rozvozovou trasu, `Available for pickup` a doručení, nikoli lety ani skladové skeny. Peek za vás nemůže kontaktovat ECMS ani prodejce.
+Dokud máte zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek stav až každých 10 minut, a v den výjezdu zásilky na rozvoz od 6:00 místního času až každé 2 minuty, dokud odpovídá vlastní sledování ECMS; jinak každou hodinu. Přes samotné sledovací služby jde o kontrolu každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v den výjezdu na rozvoz, dokud ji máte otevřenou nebo jsou zapnutá oznámení. Jakmile Peek sleduje zásilku u místního dopravce, přebírá jeho tempo. Po dvou dnech bez novinek (po 12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Umí vás upozorňovat na „Every scan“, „Important steps“ nebo „Delivery only“. „Important steps“ zahrnují celní krok ECMS, `Return to origin`, rozvozovou trasu, `Available for pickup` a doručení, nikoli lety ani skladové skeny. Peek za vás nemůže kontaktovat ECMS ani prodejce.
 
 ## Otázky ke sledování ECMS Express
 

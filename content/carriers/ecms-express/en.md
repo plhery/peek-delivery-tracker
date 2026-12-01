@@ -57,7 +57,7 @@ ECMS's tracker first asks you to pass a picture check ("Security verification").
 
 ## Who delivers ECMS Express parcels
 
-For the last leg, ECMS says it partners "with trusted local carriers". Its tracker can name that carrier in a "Last Mile Delivery" box, as "LM Provider", with the carrier's own number under "LM Tracking No." and a "Track with …" link. In the histories Peek's code holds, the local carrier is [SpeedX](carrier:speedx), in the United States, whose scans ECMS relays as `Parcel in transit during last mile delivery`.
+For the last leg, ECMS says it partners "with trusted local carriers". Its tracker can name that carrier in a "Last Mile Delivery" box, as "LM Provider", with the carrier's own number under "LM Tracking No." and a "Track with …" link. In the histories Peek's code holds, the local carrier in the United States is [SpeedX](carrier:speedx), whose scans ECMS relays as `Parcel in transit during last mile delivery`.
 
 **How long it takes.** ECMS says it depends on the origin, the destination and the service. From the United States, its service page gives 3 to 6 business days to the UK, 3 to 11 to Canada, 3 to 8 to Australia and 4 to 8 to the European Union.
 
@@ -94,13 +94,13 @@ ECMS's Contact Us page lists these numbers for English-speaking countries, with 
 
 [Peek](/) recognises an ECMS number by its shape and asks ECMS's tracker by it. No account, postcode or phone number is needed.
 
-ECMS's picture check is a small sum. Peek reads it itself and, if that fails, tries once more with a new picture. When ECMS still won't answer, Peek asks tracking services in the meantime and shows the history they hold, in their own words.
+ECMS's picture check is a one-digit addition or subtraction. Peek reads it itself and, if that fails, tries once more with a new picture. When ECMS still won't answer, Peek asks tracking services in the meantime and shows the history they hold, in their own words.
 
 Peek shows the status, each scan with its town, region and country, and the destination country, newest first, with all times in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It leaves out the shop's reference and any payment links on ECMS's record, and shows no weight or expected delivery date.
 
 When ECMS's record names a local carrier Peek knows, Peek shows "Delivery with" that carrier, with its number when ECMS's scans give one. While that carrier has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. If Peek reads that carrier's own tracker, it asks it too, and once that carrier shows a scan at least as recent as ECMS's latest, Peek follows the parcel there and keeps ECMS's scans. Otherwise, add the "LM Tracking No." as a parcel of its own: Peek follows more than 4,500 carriers.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery, while ECMS's own tracker answers; otherwise hourly. Through tracking services alone, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. Once Peek follows the parcel with the local carrier, it follows that carrier's pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly. It can notify you of "Every scan", "Important steps" or "Delivery only". "Important steps" covers ECMS's customs step, `Return to origin`, the delivery run, `Available for pickup` and the delivery, not its flights or warehouse scans. Peek can't contact ECMS or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery, while ECMS's own tracker answers; otherwise hourly. Through tracking services alone, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the out-for-delivery day while you have it open or notifications are on. Once Peek follows the parcel with the local carrier, it follows that carrier's pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". It can notify you of "Every scan", "Important steps" or "Delivery only". "Important steps" covers ECMS's customs step, `Return to origin`, the delivery run, `Available for pickup` and the delivery, not its flights or warehouse scans. Peek can't contact ECMS or the seller for you.
 
 ## Questions about ECMS Express tracking
 

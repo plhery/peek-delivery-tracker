@@ -48,7 +48,7 @@ Pagina de urmărire ECMS îți cere mai întâi să treci o verificare prin imag
 | `Local carrier has accepted package for final delivery` | Curierul local a preluat coletul. | „In transit” |
 | `Shipment is in Transit within the carrier‘s network`, `Parcel in transit during last mile delivery` | În tranzit prin rețeaua curierului local, așa cum transmite ECMS. A doua linie poate reapărea în zilele următoare. | „In transit” |
 | `Shipment is out for delivery.` | În curs de livrare. | „Out for delivery” |
-| `Available for pickup` | Curierul local păstrează coletul pentru a-l ridica. | „Ready for pickup” |
+| `Available for pickup` | Curierul local păstrează coletul ca să îl ridici. | „Ready for pickup” |
 | `Shipment delivered to customer` | Livrat. | „Delivered” |
 
 **În chineză.** Unele istorii redau acești pași în chineză, iar Peek le atribuie aceeași etapă ca echivalentelor lor în engleză: `发货预报已收到，正在等待货物到达我们的始发站仓库` (detalii primite, în așteptarea coletului), `干线航班起飞` și `干线航班已到达` (zborul a decolat, a aterizat), `货物已进入清关流程` (în vamă), `货物已清关放行` (vămit), `货物已到达目的站仓库` (la depozitul de destinație) și `货物出库前往配送中心安排最终派送` (în drum spre curierul local).
@@ -57,7 +57,7 @@ Pagina de urmărire ECMS îți cere mai întâi să treci o verificare prin imag
 
 ## Cine livrează coletele ECMS Express
 
-Pentru ultima etapă, ECMS spune că are parteneriate „cu transportatori locali de încredere”. Pagina de urmărire poate menționa acest curier într-o casetă „Last Mile Delivery”, ca „LM Provider”, cu numărul propriu al curierului sub „LM Tracking No.” și un link „Track with …”. În istoriile păstrate în codul Peek, curierul local este [SpeedX](carrier:speedx), în Statele Unite, ale cărui scanări ECMS le transmite ca `Parcel in transit during last mile delivery`.
+Pentru ultima etapă, ECMS spune că are parteneriate „cu transportatori locali de încredere”. Pagina de urmărire poate menționa acest curier într-o casetă „Last Mile Delivery”, ca „LM Provider”, cu numărul propriu al curierului sub „LM Tracking No.” și un link „Track with …”. În istoriile păstrate în codul Peek, curierul local din Statele Unite este [SpeedX](carrier:speedx), ale cărui scanări ECMS le transmite ca `Parcel in transit during last mile delivery`.
 
 **Cât durează.** ECMS spune că depinde de origine, destinație și serviciu. Din Statele Unite, pagina sa de servicii indică 3 până la 6 zile lucrătoare către Regatul Unit, 3 până la 11 către Canada, 3 până la 8 către Australia și 4 până la 8 către Uniunea Europeană.
 
@@ -94,13 +94,13 @@ Pagina Contact Us a ECMS enumeră aceste numere pentru țări vorbitoare de engl
 
 [Peek](/) recunoaște un număr ECMS după formă și interoghează pagina de urmărire ECMS cu el. Nu este nevoie de cont, cod poștal sau număr de telefon.
 
-Verificarea prin imagine a ECMS este o mică adunare. Peek o citește singur și, dacă eșuează, mai încearcă o dată cu o imagine nouă. Când ECMS tot nu răspunde, Peek întreabă între timp serviciile de urmărire și afișează istoricul pe care îl dețin acestea, cu propriile lor formulări.
+Verificarea prin imagine a ECMS este o adunare sau o scădere cu numere de o cifră. Peek o citește singur și, dacă eșuează, mai încearcă o dată cu o imagine nouă. Când ECMS tot nu răspunde, Peek întreabă între timp serviciile de urmărire și afișează istoricul pe care îl dețin acestea, cu propriile lor formulări.
 
 Peek afișează statusul, fiecare scanare cu oraș, regiune și țară, precum și țara de destinație, de la cea mai nouă, cu toate orele în fusul orar al dispozitivului tău; pe peektracker.com și în aplicațiile pentru iPhone și Android, istoricul se încheie cu „Times are in your time zone:” și numele acestuia. Omite referința magazinului și orice linkuri de plată din înregistrarea ECMS și nu afișează greutatea sau data estimată de livrare.
 
 Când înregistrarea ECMS numește un curier local pe care Peek îl cunoaște, Peek afișează „Delivery with” acel curier, cu numărul lui atunci când scanările ECMS oferă unul. Cât timp acel curier are doar anunțul coletului, fără nicio scanare proprie, afișează în schimb „Announced to …, not received yet”. Dacă Peek citește propriul sistem de urmărire al acelui curier, îl interoghează și pe el, iar odată ce acesta afișează o scanare cel puțin la fel de recentă ca ultima de la ECMS, Peek urmărește coletul acolo și păstrează scanările ECMS. Altfel, adaugă „LM Tracking No.” ca un colet separat: Peek urmărește peste 4.500 de curieri.
 
-Cât timp ai coletul deschis, sau în ziua livrării cu notificările pornite, Peek verifică până la fiecare 10 minute, și până la fiecare 2 minute de la ora 6:00 ora locală în ziua în care coletul iese la livrare, cât timp răspunde propria pagină de urmărire ECMS; altfel la fiecare oră. Doar prin servicii de urmărire, verificarea are loc la fiecare oră, la fiecare 3 ore după o zi liniștită și până la fiecare 15 minute în ziua ieșirii la livrare cât timp îl ai deschis sau notificările sunt pornite. Odată ce Peek urmărește coletul la curierul local, urmează ritmul acelui curier. După două zile fără noutăți (12 ore cât timp coletul încă afișează „Label created” sau „Received by carrier”), Peek verifică o dată pe oră. Îți poate trimite notificări pentru „Every scan”, „Important steps” sau „Delivery only”. „Important steps” acoperă etapa vamală a ECMS, `Return to origin`, ieșirea la livrare, `Available for pickup` și livrarea, nu zborurile sau scanările din depozit. Peek nu poate contacta ECMS sau vânzătorul în locul tău.
+Cât timp ai coletul deschis, sau în ziua livrării cu notificările pornite, Peek verifică până la fiecare 10 minute, și până la fiecare 2 minute de la ora 6:00 ora locală în ziua în care coletul iese la livrare, cât timp răspunde propria pagină de urmărire ECMS; altfel la fiecare oră. Doar prin servicii de urmărire, verificarea are loc la fiecare oră, la fiecare 3 ore după o zi liniștită și până la fiecare 15 minute în ziua ieșirii la livrare cât timp îl ai deschis sau notificările sunt pornite. Odată ce Peek urmărește coletul la curierul local, urmează ritmul acelui curier. După două zile fără noutăți (12 ore cât timp coletul încă afișează „Label created” sau „Received by carrier”), Peek verifică o dată pe oră, iar după șapte zile fără noutăți la „Label created”, o dată la 6 ore. Îți poate trimite notificări pentru „Every scan”, „Important steps” sau „Delivery only”. „Important steps” acoperă etapa vamală a ECMS, `Return to origin`, ieșirea la livrare, `Available for pickup` și livrarea, nu zborurile sau scanările din depozit. Peek nu poate contacta ECMS sau vânzătorul în locul tău.
 
 ## Întrebări despre urmărirea ECMS Express
 

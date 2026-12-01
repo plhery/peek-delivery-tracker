@@ -59231,11 +59231,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "paquexpress-urgente"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "paquexpressurgente.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.paquexpressurgente.com/go/seguimiento"
+    "trackingSearchUrl": "https://paquexpressurgente.factapp.es/IRIS/Seguimiento",
+    "trackingUrlTemplate": "https://paquexpressurgente.factapp.es/IRIS/Seguimiento?s={trackingNumber}"
   },
   "rojas-express": {
     "displayName": "Rojas Express",
@@ -87780,6 +87791,824 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "http://szyfd.hailei2018.com:8082/trackIndex.htm"
+  },
+  "azucourier": {
+    "displayName": "Azucourier",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "azucourier"
+    },
+    "trackingUrlTemplate": "https://azucourier.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "azucourier.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://azucourier.factapp.es/IRIS/Seguimiento"
+  },
+  "cli-express": {
+    "displayName": "Cli Express",
+    "aliases": [
+      "CLIEXPRESS"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "cli-express"
+    },
+    "trackingUrlTemplate": "https://cliexpress.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "cliexpress.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://cliexpress.factapp.es/IRIS/Seguimiento"
+  },
+  "daloto-express": {
+    "displayName": "Daloto Express",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "daloto-express"
+    },
+    "trackingUrlTemplate": "https://daloto.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "daloto.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://daloto.factapp.es/IRIS/Seguimiento"
+  },
+  "freeway-couriers": {
+    "displayName": "Freeway Couriers",
+    "countries": [
+      "ZA"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Africa/Johannesburg",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "freeway-couriers"
+    },
+    "trackingUrlTemplate": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=3401&onlyCodes=false&awbno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.couriermanager.eu"
+        ],
+        "pathPattern": "^/cscourier/Main$",
+        "query": "^(?=(?:.*&)?appcont=3401(?:&|$))(?:.*&)?awbno=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=3401"
+  },
+  "fwl-cargo": {
+    "displayName": "FWL Cargo",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "fwl-cargo"
+    },
+    "trackingUrlTemplate": "https://fwlcargo.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "fwlcargo.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://fwlcargo.factapp.es/IRIS/Seguimiento"
+  },
+  "geacargo": {
+    "displayName": "Geacargo",
+    "aliases": [
+      "Geacargo, S.L."
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "geacargo"
+    },
+    "trackingUrlTemplate": "https://geacargo.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "geacargo.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://geacargo.factapp.es/IRIS/Seguimiento"
+  },
+  "gero-group-time": {
+    "displayName": "Gero Group Time",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "gero-group-time"
+    },
+    "trackingUrlTemplate": "https://mensallera91.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "mensallera91.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://mensallera91.factapp.es/IRIS/Seguimiento"
+  },
+  "jh-courier": {
+    "displayName": "JH Courier",
+    "aliases": [
+      "JHC Info"
+    ],
+    "countries": [
+      "RO"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Bucharest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "jh-courier"
+    },
+    "trackingUrlTemplate": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=1560&onlyCodes=false&awbno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.couriermanager.eu"
+        ],
+        "pathPattern": "^/cscourier/Main$",
+        "query": "^(?=(?:.*&)?appcont=1560(?:&|$))(?:.*&)?awbno=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=1560"
+  },
+  "lastmille-express": {
+    "displayName": "Lastmille Express",
+    "aliases": [
+      "Lastmille Express Logística y Transporte"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "lastmille-express"
+    },
+    "trackingUrlTemplate": "https://empaqueta2.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "empaqueta2.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://empaqueta2.factapp.es/IRIS/Seguimiento"
+  },
+  "lm-logistica": {
+    "displayName": "LM Logística",
+    "aliases": [
+      "LM Logistica"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "lm-logistica"
+    },
+    "trackingUrlTemplate": "https://milladoiro.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "milladoiro.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://milladoiro.factapp.es/IRIS/Seguimiento"
+  },
+  "logistica-valdeorras": {
+    "displayName": "Logística Valdeorras",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "logistica-valdeorras"
+    },
+    "trackingUrlTemplate": "https://obarco.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "obarco.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://obarco.factapp.es/IRIS/Seguimiento"
+  },
+  "mandalop": {
+    "displayName": "Mandalop",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "mandalop"
+    },
+    "trackingUrlTemplate": "https://mandalop.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "mandalop.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://mandalop.factapp.es/IRIS/Seguimiento"
+  },
+  "mcm-courier": {
+    "displayName": "MCM Courier",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "mcm-courier"
+    },
+    "trackingUrlTemplate": "https://mcmcourier.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "mcmcourier.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://mcmcourier.factapp.es/IRIS/Seguimiento"
+  },
+  "mensajeria-las-rozas": {
+    "displayName": "Mensajería Las Rozas",
+    "aliases": [
+      "Mensajeria las Rosas"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "mensajeria-las-rozas"
+    },
+    "trackingUrlTemplate": "https://express360.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "express360.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://express360.factapp.es/IRIS/Seguimiento"
+  },
+  "pack-done": {
+    "displayName": "PackDone",
+    "aliases": [
+      "Pack Done"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "pack-done"
+    },
+    "trackingUrlTemplate": "https://packdone.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "packdone.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://packdone.factapp.es/IRIS/Seguimiento"
+  },
+  "qcs-ghana": {
+    "displayName": "QCS Ghana",
+    "countries": [
+      "GH"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Africa/Accra",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "qcs-ghana"
+    },
+    "trackingUrlTemplate": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=5267&onlyCodes=false&awbno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.couriermanager.eu"
+        ],
+        "pathPattern": "^/cscourier/Main$",
+        "query": "^(?=(?:.*&)?appcont=5267(?:&|$))(?:.*&)?awbno=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=5267"
+  },
+  "repack-sierra": {
+    "displayName": "Repack Sierra",
+    "aliases": [
+      "REPACKSIERRA"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "repack-sierra"
+    },
+    "trackingUrlTemplate": "https://sierra.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "sierra.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://sierra.factapp.es/IRIS/Seguimiento"
+  },
+  "ronin-envios": {
+    "displayName": "Ronin Envíos",
+    "aliases": [
+      "Ronin Envios"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ronin-envios"
+    },
+    "trackingUrlTemplate": "https://ronin.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "ronin.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://ronin.factapp.es/IRIS/Seguimiento"
+  },
+  "stack-curier": {
+    "displayName": "Stack Curier",
+    "countries": [
+      "RO"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Bucharest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "stack-curier"
+    },
+    "trackingUrlTemplate": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=310&onlyCodes=false&awbno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.couriermanager.eu"
+        ],
+        "pathPattern": "^/cscourier/Main$",
+        "query": "^(?=(?:.*&)?appcont=310(?:&|$))(?:.*&)?awbno=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=310"
+  },
+  "strongo": {
+    "displayName": "Strongo by KLG",
+    "aliases": [
+      "Strongo",
+      "KLG Strongo"
+    ],
+    "countries": [
+      "RO"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Bucharest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "strongo"
+    },
+    "trackingUrlTemplate": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=3070&onlyCodes=false&awbno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.couriermanager.eu"
+        ],
+        "pathPattern": "^/cscourier/Main$",
+        "query": "^(?=(?:.*&)?appcont=3070(?:&|$))(?:.*&)?awbno=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=3070"
+  },
+  "tamarindo-express": {
+    "displayName": "Tamarindo Express",
+    "aliases": [
+      "TamarindoExpress"
+    ],
+    "countries": [
+      "ES",
+      "CO",
+      "VE"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "tamarindo-express"
+    },
+    "trackingUrlTemplate": "https://tamarindo.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "tamarindo.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tamarindo.factapp.es/IRIS/Seguimiento"
+  },
+  "ten-mensajeria": {
+    "displayName": "TEN Mensajería Integral",
+    "aliases": [
+      "TEN Mensajería",
+      "Grupo TEN"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ten-mensajeria"
+    },
+    "trackingUrlTemplate": "https://tenmensajeria.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "tenmensajeria.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tenmensajeria.factapp.es/IRIS/Seguimiento"
+  },
+  "tme-logistics-innovation": {
+    "displayName": "TME Logistics Innovation",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "tme-logistics-innovation"
+    },
+    "trackingUrlTemplate": "https://eibar.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "eibar.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://eibar.factapp.es/IRIS/Seguimiento"
+  },
+  "transporte-urgente-jaen": {
+    "displayName": "Transporte Urgente Jaén",
+    "aliases": [
+      "Transporte Urgente Jaen"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "transporte-urgente-jaen"
+    },
+    "trackingUrlTemplate": "https://jaen.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "jaen.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://jaen.factapp.es/IRIS/Seguimiento"
+  },
+  "variney-logistica": {
+    "displayName": "Variney Logística",
+    "aliases": [
+      "Variney Logística y Servicios"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "variney-logistica"
+    },
+    "trackingUrlTemplate": "https://variney.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "variney.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://variney.factapp.es/IRIS/Seguimiento"
+  },
+  "vilaolimpica": {
+    "displayName": "Vilaolimpica",
+    "aliases": [
+      "Vila Olímpica"
+    ],
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "vilaolimpica"
+    },
+    "trackingUrlTemplate": "https://vilanova.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "vilanova.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://vilanova.factapp.es/IRIS/Seguimiento"
+  },
+  "vip-courier": {
+    "displayName": "Vip Courier",
+    "countries": [
+      "ES"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Madrid",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "vip-courier"
+    },
+    "trackingUrlTemplate": "https://vipcourier.factapp.es/IRIS/Seguimiento?s={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "vipcourier.factapp.es"
+        ],
+        "pathPattern": "^/IRIS/Seguimiento(?:\\.aspx)?/?$",
+        "params": [
+          "s"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://vipcourier.factapp.es/IRIS/Seguimiento"
+  },
+  "xd-courier": {
+    "displayName": "XD Courier",
+    "countries": [
+      "RO"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Bucharest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "xd-courier"
+    },
+    "trackingUrlTemplate": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=380&onlyCodes=false&awbno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.couriermanager.eu"
+        ],
+        "pathPattern": "^/cscourier/Main$",
+        "query": "^(?=(?:.*&)?appcont=380(?:&|$))(?:.*&)?awbno=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=380"
+  },
+  "zoom-curier": {
+    "displayName": "Zoom Curier",
+    "countries": [
+      "RO"
+    ],
+    "color": "#000000",
+    "selectable": true,
+    "timezone": "Europe/Bucharest",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "zoom-curier"
+    },
+    "trackingUrlTemplate": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=3891&onlyCodes=false&awbno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "app.couriermanager.eu"
+        ],
+        "pathPattern": "^/cscourier/Main$",
+        "query": "^(?=(?:.*&)?appcont=3891(?:&|$))(?:.*&)?awbno=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://app.couriermanager.eu/cscourier/Main?tracking=true&appcont=3891"
   }
 } as const;
 
@@ -90517,7 +91346,36 @@ export const CARRIER_IDS = [
   "zhongnan-tongda",
   "dafang-international",
   "xinshi-tongda",
-  "yingfengda-supply-chain"
+  "yingfengda-supply-chain",
+  "azucourier",
+  "cli-express",
+  "daloto-express",
+  "freeway-couriers",
+  "fwl-cargo",
+  "geacargo",
+  "gero-group-time",
+  "jh-courier",
+  "lastmille-express",
+  "lm-logistica",
+  "logistica-valdeorras",
+  "mandalop",
+  "mcm-courier",
+  "mensajeria-las-rozas",
+  "pack-done",
+  "qcs-ghana",
+  "repack-sierra",
+  "ronin-envios",
+  "stack-curier",
+  "strongo",
+  "tamarindo-express",
+  "ten-mensajeria",
+  "tme-logistics-innovation",
+  "transporte-urgente-jaen",
+  "variney-logistica",
+  "vilaolimpica",
+  "vip-courier",
+  "xd-courier",
+  "zoom-curier"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

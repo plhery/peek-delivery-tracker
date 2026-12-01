@@ -2749,6 +2749,35 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let dafangInternational = CarrierID(rawValue: "dafang-international")
     static let xinshiTongda = CarrierID(rawValue: "xinshi-tongda")
     static let yingfengdaSupplyChain = CarrierID(rawValue: "yingfengda-supply-chain")
+    static let azucourier = CarrierID(rawValue: "azucourier")
+    static let cliExpress = CarrierID(rawValue: "cli-express")
+    static let dalotoExpress = CarrierID(rawValue: "daloto-express")
+    static let freewayCouriers = CarrierID(rawValue: "freeway-couriers")
+    static let fwlCargo = CarrierID(rawValue: "fwl-cargo")
+    static let geacargo = CarrierID(rawValue: "geacargo")
+    static let geroGroupTime = CarrierID(rawValue: "gero-group-time")
+    static let jhCourier = CarrierID(rawValue: "jh-courier")
+    static let lastmilleExpress = CarrierID(rawValue: "lastmille-express")
+    static let lmLogistica = CarrierID(rawValue: "lm-logistica")
+    static let logisticaValdeorras = CarrierID(rawValue: "logistica-valdeorras")
+    static let mandalop = CarrierID(rawValue: "mandalop")
+    static let mcmCourier = CarrierID(rawValue: "mcm-courier")
+    static let mensajeriaLasRozas = CarrierID(rawValue: "mensajeria-las-rozas")
+    static let packDone = CarrierID(rawValue: "pack-done")
+    static let qcsGhana = CarrierID(rawValue: "qcs-ghana")
+    static let repackSierra = CarrierID(rawValue: "repack-sierra")
+    static let roninEnvios = CarrierID(rawValue: "ronin-envios")
+    static let stackCurier = CarrierID(rawValue: "stack-curier")
+    static let strongo = CarrierID(rawValue: "strongo")
+    static let tamarindoExpress = CarrierID(rawValue: "tamarindo-express")
+    static let tenMensajeria = CarrierID(rawValue: "ten-mensajeria")
+    static let tmeLogisticsInnovation = CarrierID(rawValue: "tme-logistics-innovation")
+    static let transporteUrgenteJaen = CarrierID(rawValue: "transporte-urgente-jaen")
+    static let varineyLogistica = CarrierID(rawValue: "variney-logistica")
+    static let vilaolimpica = CarrierID(rawValue: "vilaolimpica")
+    static let vipCourier = CarrierID(rawValue: "vip-courier")
+    static let xdCourier = CarrierID(rawValue: "xd-courier")
+    static let zoomCurier = CarrierID(rawValue: "zoom-curier")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -5431,6 +5460,35 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .dafangInternational,
         .xinshiTongda,
         .yingfengdaSupplyChain,
+        .azucourier,
+        .cliExpress,
+        .dalotoExpress,
+        .freewayCouriers,
+        .fwlCargo,
+        .geacargo,
+        .geroGroupTime,
+        .jhCourier,
+        .lastmilleExpress,
+        .lmLogistica,
+        .logisticaValdeorras,
+        .mandalop,
+        .mcmCourier,
+        .mensajeriaLasRozas,
+        .packDone,
+        .qcsGhana,
+        .repackSierra,
+        .roninEnvios,
+        .stackCurier,
+        .strongo,
+        .tamarindoExpress,
+        .tenMensajeria,
+        .tmeLogisticsInnovation,
+        .transporteUrgenteJaen,
+        .varineyLogistica,
+        .vilaolimpica,
+        .vipCourier,
+        .xdCourier,
+        .zoomCurier,
     ]
 
     init(from decoder: Decoder) throws {

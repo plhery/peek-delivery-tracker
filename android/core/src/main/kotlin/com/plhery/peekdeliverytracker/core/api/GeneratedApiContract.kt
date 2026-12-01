@@ -2746,6 +2746,35 @@ value class CarrierId(val rawValue: String) {
         val DafangInternational = CarrierId("dafang-international")
         val XinshiTongda = CarrierId("xinshi-tongda")
         val YingfengdaSupplyChain = CarrierId("yingfengda-supply-chain")
+        val Azucourier = CarrierId("azucourier")
+        val CliExpress = CarrierId("cli-express")
+        val DalotoExpress = CarrierId("daloto-express")
+        val FreewayCouriers = CarrierId("freeway-couriers")
+        val FwlCargo = CarrierId("fwl-cargo")
+        val Geacargo = CarrierId("geacargo")
+        val GeroGroupTime = CarrierId("gero-group-time")
+        val JhCourier = CarrierId("jh-courier")
+        val LastmilleExpress = CarrierId("lastmille-express")
+        val LmLogistica = CarrierId("lm-logistica")
+        val LogisticaValdeorras = CarrierId("logistica-valdeorras")
+        val Mandalop = CarrierId("mandalop")
+        val McmCourier = CarrierId("mcm-courier")
+        val MensajeriaLasRozas = CarrierId("mensajeria-las-rozas")
+        val PackDone = CarrierId("pack-done")
+        val QcsGhana = CarrierId("qcs-ghana")
+        val RepackSierra = CarrierId("repack-sierra")
+        val RoninEnvios = CarrierId("ronin-envios")
+        val StackCurier = CarrierId("stack-curier")
+        val Strongo = CarrierId("strongo")
+        val TamarindoExpress = CarrierId("tamarindo-express")
+        val TenMensajeria = CarrierId("ten-mensajeria")
+        val TmeLogisticsInnovation = CarrierId("tme-logistics-innovation")
+        val TransporteUrgenteJaen = CarrierId("transporte-urgente-jaen")
+        val VarineyLogistica = CarrierId("variney-logistica")
+        val Vilaolimpica = CarrierId("vilaolimpica")
+        val VipCourier = CarrierId("vip-courier")
+        val XdCourier = CarrierId("xd-courier")
+        val ZoomCurier = CarrierId("zoom-curier")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5428,6 +5457,35 @@ value class CarrierId(val rawValue: String) {
             DafangInternational,
             XinshiTongda,
             YingfengdaSupplyChain,
+            Azucourier,
+            CliExpress,
+            DalotoExpress,
+            FreewayCouriers,
+            FwlCargo,
+            Geacargo,
+            GeroGroupTime,
+            JhCourier,
+            LastmilleExpress,
+            LmLogistica,
+            LogisticaValdeorras,
+            Mandalop,
+            McmCourier,
+            MensajeriaLasRozas,
+            PackDone,
+            QcsGhana,
+            RepackSierra,
+            RoninEnvios,
+            StackCurier,
+            Strongo,
+            TamarindoExpress,
+            TenMensajeria,
+            TmeLogisticsInnovation,
+            TransporteUrgenteJaen,
+            VarineyLogistica,
+            Vilaolimpica,
+            VipCourier,
+            XdCourier,
+            ZoomCurier,
         )
     }
 }

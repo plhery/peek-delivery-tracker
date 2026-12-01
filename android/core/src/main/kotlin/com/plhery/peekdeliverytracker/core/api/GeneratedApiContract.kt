@@ -2960,6 +2960,36 @@ value class CarrierId(val rawValue: String) {
         val TheCourierCompany = CarrierId("the-courier-company")
         val TransportLevasse = CarrierId("transport-levasse")
         val UrgenceCourrierColisCargo = CarrierId("urgence-courrier-colis-cargo")
+        val AltimaxCourier = CarrierId("altimax-courier")
+        val AltoSystems = CarrierId("alto-systems")
+        val BestYetExpress = CarrierId("best-yet-express")
+        val BspTrans = CarrierId("bsp-trans")
+        val CmForwarding = CarrierId("cm-forwarding")
+        val ConceptFreight = CarrierId("concept-freight")
+        val ContactCartage = CarrierId("contact-cartage")
+        val CrhTransportation = CarrierId("crh-transportation")
+        val CxiTrucking = CarrierId("cxi-trucking")
+        val DedicatedDeliveryProfessionals = CarrierId("dedicated-delivery-professionals")
+        val DiversifiedTransferStorage = CarrierId("diversified-transfer-storage")
+        val DoubleDExpress = CarrierId("double-d-express")
+        val EagleAirFreight = CarrierId("eagle-air-freight")
+        val Gardewine = CarrierId("gardewine")
+        val GoXpressit = CarrierId("go-xpressit")
+        val IpsLogistics = CarrierId("ips-logistics")
+        val JaFrate = CarrierId("ja-frate")
+        val JtsExpress = CarrierId("jts-express")
+        val MinimaxExpress = CarrierId("minimax-express")
+        val MylesTransportation = CarrierId("myles-transportation")
+        val PaceMotorLines = CarrierId("pace-motor-lines")
+        val Pavxpress = CarrierId("pavxpress")
+        val RistTransport = CarrierId("rist-transport")
+        val SpecializedFreightCarriers = CarrierId("specialized-freight-carriers")
+        val SunLogistics = CarrierId("sun-logistics")
+        val TaxAir = CarrierId("tax-air")
+        val TitanFreightSystems = CarrierId("titan-freight-systems")
+        val TransCal = CarrierId("trans-cal")
+        val WayServices = CarrierId("way-services")
+        val WcsDistribution = CarrierId("wcs-distribution")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5856,6 +5886,36 @@ value class CarrierId(val rawValue: String) {
             TheCourierCompany,
             TransportLevasse,
             UrgenceCourrierColisCargo,
+            AltimaxCourier,
+            AltoSystems,
+            BestYetExpress,
+            BspTrans,
+            CmForwarding,
+            ConceptFreight,
+            ContactCartage,
+            CrhTransportation,
+            CxiTrucking,
+            DedicatedDeliveryProfessionals,
+            DiversifiedTransferStorage,
+            DoubleDExpress,
+            EagleAirFreight,
+            Gardewine,
+            GoXpressit,
+            IpsLogistics,
+            JaFrate,
+            JtsExpress,
+            MinimaxExpress,
+            MylesTransportation,
+            PaceMotorLines,
+            Pavxpress,
+            RistTransport,
+            SpecializedFreightCarriers,
+            SunLogistics,
+            TaxAir,
+            TitanFreightSystems,
+            TransCal,
+            WayServices,
+            WcsDistribution,
         )
     }
 }

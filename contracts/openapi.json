@@ -93822,6 +93822,1055 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://medexpress.dsapp.io/customer"
+    },
+    "altimax-courier": {
+      "displayName": "AltiMax Courier",
+      "countries": [
+        "CA"
+      ],
+      "color": "#26337a",
+      "selectable": true,
+      "timezone": "America/Moncton",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "altimax-courier"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/altm.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/altm\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/altm\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/altm.pol/facts.htm"
+    },
+    "alto-systems": {
+      "displayName": "Alto Systems",
+      "countries": [
+        "US"
+      ],
+      "color": "#1f3a68",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "alto-systems"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/alto.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/alto\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/alto\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/alto.pol/facts.htm"
+    },
+    "best-yet-express": {
+      "displayName": "Best Yet Express",
+      "countries": [
+        "US"
+      ],
+      "color": "#d71920",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "best-yet-express"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/btyt.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/btyt\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/btyt\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/btyt.pol/facts.htm"
+    },
+    "bsp-trans": {
+      "displayName": "BSP Trans",
+      "countries": [
+        "US"
+      ],
+      "color": "#2b2b6b",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bsp-trans"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/bspt.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/bspt\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/bspt\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/bspt.pol/facts.htm"
+    },
+    "cm-forwarding": {
+      "displayName": "C&M Forwarding",
+      "countries": [
+        "US"
+      ],
+      "color": "#1f3a68",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cm-forwarding"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/cm.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/cm\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/cm\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/cm.pol/facts.htm"
+    },
+    "concept-freight": {
+      "displayName": "Concept Freight",
+      "countries": [
+        "US"
+      ],
+      "color": "#0B2A47",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "concept-freight"
+      },
+      "linkRules": [
+        {
+          "domains": [
+            "www.conceptfreight.com"
+          ],
+          "pathPattern": "^/cgi-bin/wbprotrk/?$",
+          "params": [
+            "wbfb"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.conceptfreight.com/",
+      "helpUrl": "https://www.conceptfreight.com/"
+    },
+    "contact-cartage": {
+      "displayName": "Contact Cartage",
+      "countries": [
+        "US"
+      ],
+      "color": "#1f4e8c",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "contact-cartage"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/cci.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/cci\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/cci\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/cci.pol/facts.htm"
+    },
+    "crh-transportation": {
+      "displayName": "CRH Transportation",
+      "countries": [
+        "US"
+      ],
+      "color": "#7a1f1f",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "crh-transportation"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/crh.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/crh\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/crh\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/crh.pol/facts.htm"
+    },
+    "cxi-trucking": {
+      "displayName": "CXI Trucking",
+      "countries": [
+        "US"
+      ],
+      "color": "#1f3a68",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cxi-trucking"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/cxi.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/cxi\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/cxi\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/cxi.pol/facts.htm"
+    },
+    "dedicated-delivery-professionals": {
+      "displayName": "Dedicated Delivery Professionals",
+      "countries": [
+        "US"
+      ],
+      "color": "#D40000",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dedicated-delivery-professionals"
+      },
+      "linkRules": [
+        {
+          "domains": [
+            "my.ddpddl.com"
+          ],
+          "pathPattern": "^/cgi-bin/wbprotrk/?$",
+          "params": [
+            "wbfb"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ddpddl.com/",
+      "helpUrl": "https://ddpddl.com/"
+    },
+    "diversified-transfer-storage": {
+      "displayName": "Diversified Transfer & Storage",
+      "countries": [
+        "US"
+      ],
+      "color": "#1f3a68",
+      "selectable": true,
+      "timezone": "America/Denver",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "diversified-transfer-storage"
+      },
+      "trackingUrlTemplate": "https://tms.dtsb.com/scripts/cgiip.exe/WService=wsbroker1/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tms.dtsb.com"
+          ],
+          "pathPattern": "^/scripts/cgiip\\.exe/WService=wsbroker1/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tms.dtsb.com"
+          ],
+          "pathPattern": "^/scripts/cgiip\\.exe/WService=wsbroker1/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tms.dtsb.com/scripts/cgiip.exe/WService=wsbroker1/facts.htm"
+    },
+    "double-d-express": {
+      "displayName": "Double D Express",
+      "countries": [
+        "US"
+      ],
+      "color": "#0f4c81",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "double-d-express"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/dbde.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/dbde\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/dbde\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/dbde.pol/facts.htm"
+    },
+    "eagle-air-freight": {
+      "displayName": "Eagle Air Freight",
+      "countries": [
+        "US"
+      ],
+      "color": "#8b0000",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "eagle-air-freight"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/eafh.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/eafh\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/eafh\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/eafh.pol/facts.htm"
+    },
+    "gardewine": {
+      "displayName": "Gardewine",
+      "countries": [
+        "CA"
+      ],
+      "color": "#1f3a68",
+      "selectable": true,
+      "timezone": "America/Winnipeg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gardewine"
+      },
+      "trackingUrlTemplate": "https://gardewineweb.gardewine.com/scripts/cgiip.exe/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "gardewineweb.gardewine.com"
+          ],
+          "pathPattern": "^/scripts/cgiip\\.exe/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "gardewineweb.gardewine.com"
+          ],
+          "pathPattern": "^/scripts/cgiip\\.exe/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://gardewineweb.gardewine.com/scripts/cgiip.exe/facts.htm"
+    },
+    "go-xpressit": {
+      "displayName": "Go Xpressit",
+      "countries": [
+        "US"
+      ],
+      "color": "#e35205",
+      "selectable": true,
+      "timezone": "America/Phoenix",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "go-xpressit"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/expx.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/expx\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/expx\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/expx.pol/facts.htm"
+    },
+    "ips-logistics": {
+      "displayName": "iPS Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#0b6e4f",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ips-logistics"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/iliy.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/iliy\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/iliy\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/iliy.pol/facts.htm"
+    },
+    "ja-frate": {
+      "displayName": "JA Frate",
+      "aliases": [
+        "JA Companies"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#1c3f88",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ja-frate"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/jaf.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/jaf\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/jaf\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/jaf.pol/facts.htm"
+    },
+    "jts-express": {
+      "displayName": "JTS Express",
+      "countries": [
+        "US"
+      ],
+      "color": "#840000",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jts-express",
+        "recognitionRank": 552
+      },
+      "linkRules": [
+        {
+          "domains": [
+            "tgif.jtsexpress.com"
+          ],
+          "pathPattern": "^/cgi-bin/wbprotrk/?$",
+          "params": [
+            "wbfb"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.jtsexpress.com/shipment-tracking/",
+      "helpUrl": "https://www.jtsexpress.com/contact-us/"
+    },
+    "minimax-express": {
+      "displayName": "Minimax Express",
+      "countries": [
+        "CA"
+      ],
+      "color": "#c8102e",
+      "selectable": true,
+      "timezone": "America/Toronto",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "minimax-express"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/mnme.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/mnme\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/mnme\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/mnme.pol/facts.htm"
+    },
+    "myles-transportation": {
+      "displayName": "Myles Transportation",
+      "countries": [
+        "US"
+      ],
+      "color": "#003a70",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "myles-transportation"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/myle.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/myle\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/myle\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/myle.pol/facts.htm"
+    },
+    "pace-motor-lines": {
+      "displayName": "Pace Motor Lines",
+      "countries": [
+        "US"
+      ],
+      "color": "#ff6600",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "pace-motor-lines"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/pac.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/pac\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/pac\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/pac.pol/facts.htm"
+    },
+    "pavxpress": {
+      "displayName": "PavXpress",
+      "countries": [
+        "US"
+      ],
+      "color": "#1d3c78",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "pavxpress"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/pibb.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/pibb\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/pibb\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/pibb.pol/facts.htm"
+    },
+    "rist-transport": {
+      "displayName": "RIST Transport",
+      "countries": [
+        "US"
+      ],
+      "color": "#92012e",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rist-transport"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/hwep.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/hwep\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/hwep\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/hwep.pol/facts.htm"
+    },
+    "specialized-freight-carriers": {
+      "displayName": "Specialized Freight Carriers",
+      "countries": [
+        "US"
+      ],
+      "color": "#002a5c",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "specialized-freight-carriers"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/sfc.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/sfc\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/sfc\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/sfc.pol/facts.htm"
+    },
+    "sun-logistics": {
+      "displayName": "Sun Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#f39c12",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sun-logistics"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/snle.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/snle\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/snle\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/snle.pol/facts.htm"
+    },
+    "tax-air": {
+      "displayName": "Tax-Air",
+      "aliases": [
+        "Tax Airfreight"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#1f3a68",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tax-air"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/taxa.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/taxa\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/taxa\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/taxa.pol/facts.htm"
+    },
+    "titan-freight-systems": {
+      "displayName": "Titan Freight Systems",
+      "countries": [
+        "US"
+      ],
+      "color": "#14365d",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "titan-freight-systems"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/tfs.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/tfs\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/tfs\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/tfs.pol/facts.htm"
+    },
+    "trans-cal": {
+      "displayName": "Trans-Cal",
+      "countries": [
+        "US"
+      ],
+      "color": "#1f3a68",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "trans-cal"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/tcav.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/tcav\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/tcav\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/tcav.pol/facts.htm"
+    },
+    "way-services": {
+      "displayName": "WAY Services",
+      "countries": [
+        "US"
+      ],
+      "color": "#00539b",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "way-services"
+      },
+      "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/waym.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/waym\\.pol/boldetail\\.htm$",
+          "params": [
+            "wpro1"
+          ]
+        },
+        {
+          "domains": [
+            "tracking.carrierlogistics.com"
+          ],
+          "pathPattern": "^/scripts/waym\\.pol/facts\\.htm$",
+          "params": [
+            "pronum"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tracking.carrierlogistics.com/scripts/waym.pol/facts.htm"
+    },
+    "wcs-distribution": {
+      "displayName": "WCS Distribution",
+      "countries": [
+        "US"
+      ],
+      "color": "#A1ACBA",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wcs-distribution"
+      },
+      "linkRules": [
+        {
+          "domains": [
+            "www.wcsdistribution.com"
+          ],
+          "pathPattern": "^/cgi-bin/wbprotrk/?$",
+          "params": [
+            "wbfb"
+          ]
+        }
+      ],
+      "detectionRules": []
     }
   },
   "servers": [
@@ -101000,7 +102049,37 @@
           "t-and-t-logistics",
           "the-courier-company",
           "transport-levasse",
-          "urgence-courrier-colis-cargo"
+          "urgence-courrier-colis-cargo",
+          "altimax-courier",
+          "alto-systems",
+          "best-yet-express",
+          "bsp-trans",
+          "cm-forwarding",
+          "concept-freight",
+          "contact-cartage",
+          "crh-transportation",
+          "cxi-trucking",
+          "dedicated-delivery-professionals",
+          "diversified-transfer-storage",
+          "double-d-express",
+          "eagle-air-freight",
+          "gardewine",
+          "go-xpressit",
+          "ips-logistics",
+          "ja-frate",
+          "jts-express",
+          "minimax-express",
+          "myles-transportation",
+          "pace-motor-lines",
+          "pavxpress",
+          "rist-transport",
+          "specialized-freight-carriers",
+          "sun-logistics",
+          "tax-air",
+          "titan-freight-systems",
+          "trans-cal",
+          "way-services",
+          "wcs-distribution"
         ]
       },
       "Stage": {

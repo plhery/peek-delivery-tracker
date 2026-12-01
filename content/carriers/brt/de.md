@@ -29,7 +29,7 @@ Findet BRT nichts, ist die Nummer vielleicht vertippt oder die Sendung noch nich
 
 ## BRT Sendungsverfolgung: was die Statusmeldungen bedeuten
 
-BRTs Sendungsverfolgung auf vas.brt.it öffnet auf Italienisch und lässt sich auf Englisch, Französisch oder Deutsch umstellen. Peek liest die englische Fassung, in der die Spaltenköpfe italienisch bleiben: Data (Datum), Ora (Uhrzeit), Filiale (die BRT-Filiale, bei der du nachfragen kannst) und Evento (Ereignis). Die Meldungen unten stehen dort wörtlich so, und so zeigt sie auch Peeks Verlauf; nur jede Zustellung, auch die Abholung im BRT-fermopoint oder am Locker, heißt in Peek „Zugestellt“. Ist dein Peek auf Italienisch eingestellt, zeigt es stattdessen BRTs italienische Meldungen und eine Zustellung als „Consegnata“; hat ein Paket eine Meldung, die Peek nur auf Englisch kennt, etwa vom Locker, bleibt es auf Englisch. Rechts steht die Stufe, die Peek dafür zeigt.
+BRTs Sendungsverfolgung auf vas.brt.it öffnet auf Italienisch und lässt sich auf Englisch, Französisch oder Deutsch umstellen. Peek liest die englische Fassung, in der die Spaltenköpfe italienisch bleiben: Data (Datum), Ora (Uhrzeit), Filiale (die BRT-Filiale, bei der du nachfragen kannst) und Evento (Ereignis). Die Meldungen unten stehen dort wörtlich so. Peeks Verlauf zeigt die meisten ebenso auf Englisch, gängige aber auf Deutsch: `SHIPPING INFO SENT TO BRT` als „Sendungsdaten erhalten“, `COLLECTED` als „Vom Paketdienst abgeholt“, `DEPARTED` als „Hat das Paketzentrum verlassen“, `FOR DELIVERY` als „In Zustellung“ und jede Zustellung, auch die Abholung im BRT-fermopoint oder am Locker, als „Zugestellt“. Ist dein Peek auf Italienisch eingestellt, zeigt es stattdessen BRTs italienische Meldungen und eine Zustellung als „Consegnata“; hat ein Paket eine Meldung, die Peek nur auf Englisch kennt, etwa vom Locker, bleibt es auf Englisch. Rechts steht die Stufe, die Peek dafür zeigt.
 
 | BRT schreibt | Was es für dich heißt | In Peek |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ BRTs Sendungsverfolgung auf vas.brt.it öffnet auf Italienisch und lässt sich a
 | `DELIVERED` | Zugestellt. | „Zugestellt“ |
 | `RETURNED TO SENDER` | Es geht an den Absender zurück. | „Zurück an Absender“ |
 
-`COLLECTED` ist BRTs Abholung beim Absender, nicht deine. Kam das Paket mit Chronopost oder DPD aus dem Ausland zu BRT, ist `COLLECTED` die Übergabe an BRT; Peek zeigt dann „Unterwegs“. Der consignee in `UNKNOWN/INCOMPLETE CONSIGNEE` bist du, der Empfänger; ein unbekannter Empfänger oder eine unvollständige Adresse ist einer der Gründe, aus denen BRT ein Paket einlagert (siehe unten). Folgt `DELIVERED` auf `RETURNED TO SENDER`, ist das Paket wieder beim Absender, nicht bei dir: Die Zeile lautet dann `Delivered`, Peek zeigt aber weiter „Zurück an Absender“.
+`COLLECTED` ist BRTs Abholung beim Absender, nicht deine. Kam das Paket mit Chronopost oder DPD aus dem Ausland zu BRT, ist `COLLECTED` die Übergabe an BRT; Peek zeigt dann „Unterwegs“. Der consignee in `UNKNOWN/INCOMPLETE CONSIGNEE` bist du, der Empfänger; ein unbekannter Empfänger oder eine unvollständige Adresse ist einer der Gründe, aus denen BRT ein Paket einlagert (siehe unten). Folgt `DELIVERED` auf `RETURNED TO SENDER`, ist das Paket wieder beim Absender, nicht bei dir: Die Zeile lautet dann „Zugestellt“, Peek zeigt aber weiter „Zurück an Absender“.
 
 ## BRT-Paket nach Deutschland, Österreich oder in die Schweiz
 

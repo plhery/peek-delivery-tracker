@@ -87,7 +87,7 @@ En Belgique, Mondial Relay compte en moyenne 3 jours ouvrés après la prise en 
 
 En général, oui. Chez bpost, l'app My bpost te laisse changer tes préférences de livraison jusqu'à 5 minutes avant la livraison.
 
-Deux statuts prêtent à confusion. Chez La Poste, `Votre colis est sur son site de distribution. Nous le préparons pour le mettre en livraison.` a l'air d'une attente, mais c'est le tri pour la tournée du jour : Peek affiche « En livraison », et dans les suivis qu'il lit, la livraison ou une tentative suit le jour même. Et `L'envoi a été trié en vue de sa Distribution` (La Poste suisse) est un tri en centre de traitement, pas la camionnette.
+Deux statuts prêtent à confusion. Chez La Poste, `Votre colis est sur son site de distribution. Nous le préparons pour le mettre en livraison.` a l'air d'une attente, mais c'est le tri pour la tournée du jour : Peek affiche « En livraison », et dans les suivis qu'il lit, la livraison, une tentative ou l'arrivée en point de retrait suit le jour même, ou bien le même statut revient le lendemain quand la tournée n'a pas emporté le colis. Et `L'envoi a été trié en vue de sa Distribution` (La Poste suisse) est un tri en centre de traitement, pas la camionnette.
 
 Toujours rien le soir ? Regarde si la date a bougé : chez [Chronopost](carrier:chronopost), `Livraison reportée de 24h` veut dire que l'agence garde le colis un jour sans tenter de le livrer, puis reprend la livraison d'elle-même.
 

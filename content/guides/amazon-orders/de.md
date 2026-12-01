@@ -12,7 +12,7 @@ Die Amazon-Sendungsnummer steht nicht in den E-Mails von Amazon, sondern in dein
 ## Wo finde ich die Sendungsnummer bei Amazon?
 
 :::steps
-- Öffne „Meine Bestellungen“ | Auf der Website findest du sie oben rechts. In der Amazon-App tippst du auf das Personensymbol, dann auf „Meine Bestellungen“.
+- Öffne „Meine Bestellungen“ | Auf der Website klickst du oben rechts auf „Warenrücksendungen und Bestellungen“. In der Amazon-App tippst du auf das Personensymbol, dann auf „Meine Bestellungen“.
 - Wähle „Sendung verfolgen“ | Der Button steht neben jedem Paket, das unterwegs ist oder gerade zugestellt wurde. Kommt eine Bestellung in mehreren Paketen, hat jedes seinen eigenen.
 - Kopier die Sendungsnummer | Fett steht dort der Paketdienst, zum Beispiel DHL, und gleich darunter seine Sendungsnummer.
 - Füg sie in Peek ein | Peek erkennt den Paketdienst und verfolgt das Paket.
@@ -42,7 +42,7 @@ Auf anderen Amazon-Seiten heißen dieselben Buttons so:
 - **Amazon liefert selbst.** Dann zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern, etwa `DE1234567890`. Füg sie trotzdem in Peek ein: Peek verfolgt sie, wenn Amazons öffentliche Sendungsverfolgung sie kennt, und sagt dir, wenn nur dein Amazon-Konto sie zeigt.
 - **Die Bestellnummer,** drei Zifferngruppen wie `123-1234567-1234567`, ist nie eine Sendungsnummer.
 
-## Wie finden Claude oder ChatGPT meine Amazon-Sendungsnummern?
+## Können Claude oder ChatGPT meine Amazon-Sendungsnummern finden?
 
 Ja, an einem Computer: Der Assistent muss den Browser steuern, in dem du bei Amazon angemeldet bist. Claude macht das mit Claude in Chrome, mit einem bezahlten Claude-Tarif; ChatGPT aus einem Work-Chat in seiner Desktop-App, mit seiner Browser-Erweiterung. Auf dem Handy oder in einem Chat, der deine offenen Tabs nur lesen kann oder von seinen eigenen Servern aus surft, kommt der Assistent nicht an deine Bestellungen, und in den E-Mails von Amazon steht die Sendungsnummer nicht.
 

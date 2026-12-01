@@ -77,9 +77,9 @@ J&T Express Brazil 还提供接入巴西税务合规计划 *Programa Remessa Con
 
 ## 使用 Peek 跟踪极兔巴西包裹
 
-输入以 `8880`、`8881` 或 `99988` 开头的 15 位运单号时，[Peek](/) 会以高置信度自动识别为 J&T Express Brazil；同时也支持粘贴包含 `waybillNo=` 的 `jtexpress.com.br/trajectoryQuery` 或 `/mobile/expressTracking` 链接。如果遇到其他格式而 Peek 猜成别家，可在添加时点击“更换”或在包裹页点击“更换快递公司”选择 J&T Express Brazil（搜索“J&T Express Brasil”或“J&T Brazil”也能找到）。
+输入以 `8880`、`8881` 或 `99988` 开头的 15 位运单号时，[Peek](/) 会以高置信度自动识别为 J&T Express Brazil；同时也支持粘贴包含 `waybillNo=` 的 `jtexpress.com.br/trajectoryQuery` 或 `/mobile/expressTracking` 链接。Peek 只能就以 `888` 或 `99988` 开头的 15 位数字向 J&T Express Brazil 查询。如果这类单号被 Peek 猜成别家，可在添加时点击“更换”或在包裹页点击“更换快递公司”选择 J&T Express Brazil（搜索“J&T Express Brasil”或“J&T Brazil”也能找到）。其他格式的单号即使手动选择 J&T Express Brazil 也无济于事。
 
-Peek 直接查询 J&T Express Brazil 网站访客跟踪接口，显示当前阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”）、极兔的葡萄牙语扫描描述，以及按巴西本地时间（`America/Sao_Paulo`）解析并换算为你设备时区的时间戳。Peek 不显示预计送达日期、自提点或签收照片；当极兔记录里出现快递员姓名时，会按极兔原文以脱敏方式显示。
+Peek 直接查询 J&T Express Brazil 网站访客跟踪接口，显示当前阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”）、极兔的葡萄牙语扫描描述，以及按巴西本地时间（`America/Sao_Paulo`）解析并换算为你设备时区的时间戳。Peek 不显示预计送达日期、自提点或签收照片；当极兔记录里出现快递员姓名时，Peek 会略去该姓名及其后的联系提示。
 
 Peek 最多每 30 分钟向 J&T Express Brazil 查询一次，在你打开包裹页面时，或在派送当天且开启了通知时也是如此，手动刷新也不会提前触发；若查询失败则等待一小时再试。其余情况每小时检查一次。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，不论如何跟踪都改为每小时检查一次；若在“已生成面单”停留满七天，则每 6 小时检查一次。Peek 不会为极兔巴西询问任何物流查询服务，所有更新均来自极兔自己的查询系统。
 

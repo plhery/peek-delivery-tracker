@@ -13,7 +13,7 @@ Poste Italiane, BRT e GLS non pubblicano un orario fisso di consegna, ma puoi ri
 
 | Corriere | Dal lunedì al venerdì | Sabato | Domenica |
 | --- | --- | --- | --- |
-| [Poste Italiane](carrier:poste-italiane) (Poste Delivery Express e Standard) | Nessun orario pubblicato | No, e il sabato non conta nei giorni di consegna | Non prevista |
+| [Poste Italiane](carrier:poste-italiane) (Poste Delivery Express e Standard) | Nessun orario pubblicato | Non conta nei giorni di consegna | Non prevista |
 | Poste Delivery Business Express | Di sera dalle 18:30 alle 21:00, se il mittente lo sceglie e la tua località è coperta | Se il mittente lo sceglie, nelle località coperte | Non prevista |
 | [BRT (ex Bartolini)](carrier:brt) | Nessun orario pubblicato | Non conta nei tempi di consegna | Non conta nei tempi di consegna |
 | [GLS](carrier:gls-it) | Nessun orario pubblicato; entro le 12 con Express12Service, se il mittente lo sceglie | Con SaturdayExpressService, nei capoluoghi di provincia | Non prevista |
@@ -44,7 +44,7 @@ I tempi partono da quando il corriere ritira o accetta il pacco, non da quando o
 
 **Il sabato** dipende dal corriere e da quello che ha pagato il mittente:
 
-- **Poste Italiane:** Poste Delivery Express consegna in 1-4 giorni lavorativi e Poste Delivery Standard in 5, sempre «sabato e festivi esclusi». Il sabato a casa arriva solo un Poste Delivery Business Express con l'opzione «Consegna di Sabato», nelle località coperte dal servizio. Un Poste Delivery Business Express in giacenza, però, puoi ritirarlo all'ufficio postale anche il sabato, negli orari di apertura.
+- **Poste Italiane:** Poste Delivery Express consegna in 1-4 giorni lavorativi e Poste Delivery Standard in 5, sempre «sabato e festivi esclusi». La consegna di sabato si può chiedere come opzione solo con Poste Delivery Business Express («Consegna di Sabato»), nelle località coperte dal servizio. Un Poste Delivery Business Express in giacenza, però, puoi ritirarlo all'ufficio postale anche il sabato, negli orari di apertura.
 - **BRT:** nelle sue condizioni di contratto i tempi di consegna si fermano il sabato e la domenica.
 - **GLS:** con SaturdayExpressService consegna di sabato ad aziende, negozi e privati in tutti i capoluoghi di provincia. È un servizio che sceglie il mittente.
 - **Amazon:** i suoi corrieri consegnano i pacchi Amazon «sette giorni su sette».

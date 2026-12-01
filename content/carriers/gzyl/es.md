@@ -62,7 +62,7 @@ Cuando GZYL escribe una ciudad después de estos textos, Peek la muestra como lu
 
 Peek no sabe quién entrega los paquetes de GZYL en España ni en ningún país de América Latina: los pasos de GZYL en el país de destino no nombran ninguna empresa, y Peek no pasa el seguimiento de un paquete de GZYL a ningún correo ni a ninguna otra empresa de esos países. La única empresa de entrega a la que Peek puede pasar un paquete de GZYL es Swiss Post, el correo suizo, en Suiza y Liechtenstein.
 
-Peek no ha encontrado plazos de entrega de GZYL, ni reglas sobre intentos de entrega, puntos de recogida o cuánto tiempo se guarda un paquete: todo eso depende de la empresa que lo entrega. Pregúntale a la tienda qué empresa entrega tu pedido y con qué número de seguimiento.
+Peek no ha encontrado plazos de entrega de GZYL, ni reglas sobre intentos de entrega, puntos de recogida o cuánto tiempo se guarda un paquete: todo eso depende de la empresa que lo entrega. En la página de seguimiento de GZYL, mira las columnas 渠道转单号 (número de transferencia) y 跟踪号码 (número de seguimiento): si alguna trae un número distinto de tu YL…YQ, puede ser el de la empresa que lo entrega, y puedes añadirlo en Peek como otro paquete. Si no hay ninguno, pregúntale a la tienda qué empresa entrega tu pedido y con qué número de seguimiento.
 
 ## Paquete de GZYL que no llega o seguimiento parado
 
@@ -108,7 +108,7 @@ Puede ser parte de la previsión de GZYL: escribe de antemano buena parte del re
 
 ### ¿Quién reparte los paquetes de GZYL en España o Latinoamérica?
 
-Los pasos de GZYL no nombran a la empresa de reparto final (Peek solo puede pasar el seguimiento a Swiss Post, en Suiza y Liechtenstein). Pregunta a la tienda qué empresa entrega tu pedido y añade su número en Peek como otro paquete.
+Los pasos de GZYL no nombran a la empresa de reparto final (Peek solo puede pasar el seguimiento a Swiss Post, en Suiza y Liechtenstein). En la página de seguimiento de GZYL, mira las columnas 渠道转单号 (número de transferencia) y 跟踪号码 (número de seguimiento): si alguna trae un número distinto de tu YL…YQ, puede ser el de la empresa que lo entrega, y puedes añadirlo en Peek como otro paquete. Si no hay ninguno, pregúntale a la tienda qué empresa entrega tu pedido y añade su número en Peek como otro paquete.
 
 ### ¿Cómo contactar o reclamar un paquete de GZYL perdido o retrasado?
 

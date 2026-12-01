@@ -42,7 +42,7 @@ Yuntrack gibt es nur auf Englisch, auch mit deutsch eingestelltem Browser, und e
 | `Your parcel is out for delivery.` | Von J&T Express in Australien, bei einem Paket nach Australien: Der Fahrer bringt es heute. Manchmal folgt die Nummer des Kundendiensts von J&T. |
 | `Item is out for delivery` | Vom selben Paketdienst wie `Item accepted`: Der Fahrer ist mit dem Paket unterwegs zu dir. |
 | `Delivered by Mailbox` | In deinen Briefkasten gelegt. |
-| `POD available` | Von DPD: Der Zustellnachweis liegt vor, das Paket ist zugestellt. |
+| `POD available` | Von DPD: der Nachweis zum Scan davor. Er folgt auf die Zustellung, aber auch auf einen gescheiterten Zustellversuch; ob das Paket da ist, sagt die Zeile davor. |
 
 Am verwirrendsten ist `Delivered to local carrier`: „Delivered“ heißt hier nur, dass YunExpress das Paket an den Paketdienst im Zielland weitergegeben hat. Danach folgen dessen Zeilen, auch sie auf Englisch. Was die Status der Paketdienste vor Ort in ihrer eigenen Sendungsverfolgung bedeuten, steht unter [Sendungsstatus erklärt](guide:tracking-statuses). Steht schon früh `Sender goods issue` im Verlauf, stammt das von DPD: ein Datensatz, angelegt, während das Paket noch in China ist, und kein Problem mit deiner Ware. Übernimmt in Deutschland DHL das Paket, reicht YunExpress auch die Zeilen von DHL weiter: `The instruction data for this shipment have been provided by the sender to DHL electronically` ist nur der Datensatz bei DHL, in Peek „Etikett erstellt“; `Pick-up was successful.` die Abholung durch DHL nach der Übergabe. Dann folgen `The shipment has been processed in the parcel center of origin`, `Loaded to movement / tour vehicle` (zwischen Paketzentren, noch nicht die Zustelltour) und `The shipment has been processed in the destination parcel center`, das Paketzentrum in deiner Nähe, und `Movement / tour vehicle arrived`, das Fahrzeug an der Zustellbasis, bevor die Tour beladen wird, in Peek alle „Unterwegs“. `Not delivered-Consignee could not be reached` heißt: Die Tour hat niemanden angetroffen, in Peek „Zustellversuch“.
 
@@ -62,7 +62,7 @@ Zustellversuche, Benachrichtigungskarten, Lagerfristen oder einen neuen Termin r
 
 Für ein hängendes, verspätetes, verlorenes oder beschädigtes Paket nennt YunExpress Empfängern keine Schritte, kein Formular und keine Frist. Sein Kunde ist der Händler, der den Vertrag unterschreibt, und damit liegt auch jeder Anspruch beim Händler. Schreib also dem Shop oder Marktplatz, mit Bestellnummer und YT-Nummer. Bewegt sich tagelang nichts, lies, warum [die Sendungsverfolgung sich nicht aktualisiert](guide:tracking-not-updating).
 
-Hängt das Paket bei `Customs inspection - Import`, nennt YunExpress in seinem Blog für Händler typische Zusatzzeiten: einige Arbeitstage bis etwa eine Woche, wenn nur die Unterlagen geprüft werden, oft ein bis zwei Wochen für eine Durchleuchtung oder Beschau, manchmal mit Lager- oder Prüfgebühren, und Wochen bis über einen Monat, wenn eine Behörde die Ware genauer untersucht. YunExpress meldete am 18. Juni 2026, die EU schaffe ab dem 1. Juli 2026 die Zollfreiheit für Pakete bis 150 € ab und erhebe vorläufig einen festen Zoll von „€3 per item“. Wer ihn bei deiner Bestellung zahlt, sagt YunExpress nicht. Was in Deutschland, Österreich oder der Schweiz auf dich zukommen kann, steht unter [Paket beim Zoll](guide:customs).
+Hängt das Paket bei `Customs inspection - Import`, nennt YunExpress in seinem Blog für Händler typische Zusatzzeiten: einige Arbeitstage bis etwa eine Woche, wenn nur die Unterlagen geprüft werden, oft ein bis zwei Wochen für eine Durchleuchtung oder Beschau, manchmal mit Lager- oder Prüfgebühren, und Wochen bis über einen Monat, wenn eine Behörde die Ware genauer untersucht. Seit dem 1. Juli 2026 ist in der EU die Zollfreigrenze von 150 € für Online-Bestellungen von außerhalb der EU entfallen; bei bestimmten Sendungen erhebt der Zoll vorläufig pauschal 3 € je Ware, also je Position der Zollanmeldung, nicht je Stück. YunExpress hatte das am 18. Juni 2026 als „€3 per item“ angekündigt; wer den Zoll bei deiner Bestellung zahlt, sagt es nicht. Was in Deutschland, Österreich oder der Schweiz auf dich zukommen kann, steht unter [Paket beim Zoll](guide:customs).
 
 Mit PayPal bezahlt? Bei Händlern, die es eingerichtet haben, gibt YunExpress das Tracking an PayPal weiter, und laut YunExpress dient es dort als Beleg bei Konflikten. Welche Regeln dann gelten, steht bei PayPal.
 
@@ -100,7 +100,7 @@ YunExpress nennt auf seinen Seiten keinen festen Partner für DACH, doch in den 
 
 ### Was bedeutet „Delivered to local carrier“ im YunExpress Tracking?
 
-Es heißt nur, dass YunExpress das Paket nach der Einfuhrverzollung an den Paketdienst vor Ort übergeben hat – noch nicht, dass es bei dir zugestellt wurde. Danach folgen die Scans des lokalen Zustellers bis `Delivered` oder `POD available`.
+Es heißt nur, dass YunExpress das Paket nach der Einfuhrverzollung an den Paketdienst vor Ort übergeben hat – noch nicht, dass es bei dir zugestellt wurde. Danach folgen die Scans des lokalen Zustellers bis zur Zustellung.
 
 ### Wie erreiche ich YunExpress und wohin schicke ich eine Retoure?
 
@@ -126,4 +126,5 @@ Für Empfänger in Deutschland, Österreich und der Schweiz nennt YunExpress wed
 - [YunExpress: Contact Us](https://sg.yunexpress.com/contact/) – regionale Kontakte
 - [Deutsche Post: Mitteilungsblatt, Kapitel 4, Großempfänger, Zugänge](https://www.deutschepost.de/dam/jcr:4c156648-2f5f-4784-ad71-3fcb5c9982eb/dp-ddp-mtb-ge-zugaenge-122025.pdf) – YUN DE in Dreieich
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – was Peek liest und zeigt, DHL- und DPD-Zeilen in YunExpress-Verläufen, Uhrzeiten der Scans
+- [Zoll: Internetbestellungen](https://www.zoll.de/DE/Privatpersonen/Postsendungen-Internetbestellungen/Sendungen-aus-einem-Nicht-EU-Staat/Zoll-und-Steuern/Internetbestellungen/internetbestellungen_node.html) – Pauschalzoll von 3 € je Ware seit dem 1. Juli 2026
 :::

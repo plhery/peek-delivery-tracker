@@ -77,9 +77,9 @@ J&T Express Germany（极兔德国，*J&T Express Germany GmbH*，注册地位�
 
 在 [Peek](/) 输入 `JTDE` 单号（不限空格与大小写）会立刻识别为 J&T Express Germany（“识别出的快递公司”），仅凭单号即可直连查询；粘贴带 `?q=` 的 `www.jtexpress.de/tracking` 链接同样有效。非 `JTDE` 单号强行通过“更换”选极兔德国会提示其“不使用这种格式的单号”。
 
-Peek 展示当前阶段、精确到分钟的每条扫描（自动换算为你的设备时区，底部标注“时间按你所在的时区显示：…”）和签收时间。除上述五条以中文显示外，扫描均采用极兔英文原文；因极兔不提供地点、预计送达日和重量，Peek 不显示地图，超长历史最多保留最新 100 条。包裹页的“打开 J&T Express Germany 官网”按钮可直接打开该单号。若先前有记录但后续暂时查询为空，Peek 会保留已找到的记录并提示“快递公司暂时没有新的扫描记录。已找到的记录会保留，Peek 会继续查询。”
+Peek 展示当前阶段、精确到分钟的每条扫描（自动换算为你的设备时区，底部标注“时间按你所在的时区显示：…”）和签收时间。除上述五条以中文显示外，扫描均采用极兔英文原文；因极兔不提供地点、预计送达日和重量，Peek 不显示地图，超长历史最多保留最新 100 条。包裹页的“打开 J&T Express Germany 官网”按钮可直接打开该单号。Peek 不向聚合追踪服务查询极兔德国的包裹，所有扫描均来自极兔自己的网站。若先前有记录但后续暂时查询为空，Peek 会保留已找到的记录并提示“快递公司暂时没有新的扫描记录。已找到的记录会保留，Peek 会继续查询。”
 
-在打开包裹页面或预计派送当天开启提醒时，只要极兔网站正常响应，Peek 最高每 10 分钟检查一次，在极兔扫出派送中当天自当地时间早上 6 点起最高每 2 分钟检查一次；通过聚合追踪服务跟进时，每小时检查一次，静默满一天后改为每 3 小时一次，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次；其余时间及连续两天无更新（或“已揽收”满 12 小时）后每小时检查一次。通知预设可选“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法代你联系极兔、更改地址或预约重派。
+在打开包裹页面或预计派送当天开启提醒时，Peek 最高每 10 分钟检查一次，在极兔扫出派送中当天自当地时间早上 6 点起最高每 2 分钟检查一次；其余时间及连续两天无更新（或“已揽收”满 12 小时）后每小时检查一次。通知预设可选“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法代你联系极兔、更改地址或预约重派。
 
 ## 关于极兔德国追踪的常见问题
 
@@ -118,5 +118,5 @@ Peek 展示当前阶段、精确到分钟的每条扫描（自动换算为你的
 - [Bundesnetzagentur: 邮政仲裁常见问题](https://www.bundesnetzagentur.de/DE/Vportal/Schlichtung/Schlichtung_Post/_FAQ_Schlichtung/faqSchlichtung.html) – 免费仲裁申请与 Verbraucherservice Post
 - [Universal Parcel Scraper: J&T Express Germany](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-de) – `JTDE` 规则、链接规则、实单英文状态、六类签收方式与隐私过滤
 - [Universal Parcel Scraper: 极兔共用的查询接口](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/j-and-t-au) – 英文轨迹、精确扫描时间、最新 100 条扫描
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 不转交其他快递公司、聚合追踪服务作为后备
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 不转交其他快递公司、不向聚合追踪服务查询
 :::

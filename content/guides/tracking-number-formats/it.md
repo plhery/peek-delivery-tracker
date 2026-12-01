@@ -32,7 +32,7 @@ Ecco cosa dicono i corrieri, e lo standard postale, sui codici che incontri più
 | Corriere | Com'è fatto il codice |
 | --- | --- |
 | Poste Italiane | Poste lo chiama «codice spedizione», da scrivere senza spazi e senza trattino. Ha forme diverse: `RA` e 11 cifre, `1UW` o `3UW` e 10 lettere o cifre, `2IMA` e 10 cifre, `5P` e 11 lettere o cifre, cifre con una lettera in mezzo (codici in stile SDA), o il formato postale internazionale che finisce con `IT`. Con Poste Delivery Web è un codice di 13 caratteri, stampato in alto a destra sulla lettera di vettura |
-| [BRT (ex Bartolini)](carrier:brt) | «BRTcode» di 14 o 19 cifre, oppure «numero di spedizione» di 12 o 14 cifre |
+| [BRT (ex Bartolini)](carrier:brt) | «BRTcode» di 14 o 19 cifre, oppure «numero di spedizione» di 12, 14 o 15 cifre |
 | [GLS Italia](carrier:gls-it) | spedizione nazionale: due lettere, o una lettera e una cifra, seguite da al massimo 9 cifre, come `AB123456789` o `A1 123456789`; spedizione internazionale: 11 cifre, una per collo. Il modulo di GLS prende anche l'ID Collo, senza gli zeri iniziali e senza «GLS» finale |
 | [InPost](carrier:inpost) | il modulo «Trova il tuo pacco» accetta 8, 10, 11, 13, 15, 22, 24 o 26 cifre, oppure due formati con lettere: `LM` + 9 cifre + `IT`, o 4 lettere + 15 cifre |
 | DHL | [DHL Express](carrier:dhl-express): 10 cifre, mai lettere. DHL in Germania: da 10 a 39 caratteri |
@@ -75,7 +75,7 @@ Non c'è una lunghezza unica. Queste sono le lunghezze che i corrieri indicano s
 | 8, 15, 22, 24 o 26 cifre | InPost |
 | da 10 a 39 caratteri | DHL in Germania |
 
-Se cerchi il «codice tracking BRT di 18 cifre», sappi che BRT non ne parla: il suo campo di ricerca chiede un BRTcode di 14 o 19 cifre o un numero di spedizione di 12 o 14, e se la lunghezza non va risponde «Deve essere 14 o 19 cifre» o «Deve essere 12 o 14 cifre».
+Se cerchi il «codice tracking BRT di 18 cifre», sappi che BRT non ne parla: il riquadro di ricerca di brt.it chiede «un codice numerico di 12, 14, 15 o 19 cifre» (BRTcode di 14 o 19 cifre, numero di spedizione di 12, 14 o 15).
 
 ## Tracking che inizia con IT: che corriere è?
 
@@ -126,7 +126,7 @@ Con un pacco viaggiano anche altri numeri:
 - **Non sono codici di tracking:** il numero d'ordine, che è del negozio (DHL ricorda che il numero di spedizione non è un numero d'ordine), e il codice prenotazione ritiro di Poste, come `CP123456789`, che segue il ritiro a domicilio, non la spedizione.
 - **Nemmeno il numero di un container:** tre lettere del proprietario, una `U`, sei cifre e una cifra di controllo, come `TEMU1234565` (inventato). Indica un container marittimo, non un pacco, e nessun corriere segue un pacco con quel numero. Nel registro dei codici dei proprietari di container tenuto dal Bureau International des Containers (BIC), `TEMU` è della società di noleggio di container Textainer, non del negozio Temu. Se ne aggiungi uno e nessun corriere risponde, Peek scrive «Sembra il numero di un container marittimo. Il numero di tracciamento è nell’e-mail di spedizione o nella pagina dell’ordine.» e ti propone «Scegli il corriere».
 - **Un carattere in meno o in più:** su peektracker.com, se nessun corriere risponde a un codice `1Z` di 17 caratteri, uno in meno di quelli UPS, Peek scrive «Inizia come un numero di tracciamento di UPS, ma manca un carattere: forse c’è un errore di battitura. Confrontalo con il messaggio di spedizione.»
-- **Funziona, ma accorciato:** l'ID collo GLS. GLS chiede di togliere gli zeri iniziali e la sigla finale «GLS»: resta un numero di cifre come `12345678`.
+- **Funziona sul modulo di GLS, ma accorciato:** l'ID collo GLS. GLS chiede di togliere gli zeri iniziali e la sigla finale «GLS»: resta un numero di cifre come `12345678`. Su Peek usa invece il numero di spedizione, come `AB123456789`.
 
 Gli avvisi lasciati dal corriere, il riferimento del mittente e cosa fare se hai solo il numero d'ordine: [dove trovare il codice di tracking](guide:find-tracking-number).
 

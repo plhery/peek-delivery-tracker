@@ -7,7 +7,7 @@ published: 2026-10-17
 updated: 2026-11-27
 ---
 
-Per ritirare un pacco in un locker ti serve il codice di ritiro (PIN o QR) che il corriere manda per SMS, e-mail o app solo quando il pacco è già nella cassetta, non il codice di tracciamento. I tempi di giacenza sono brevi: circa 3 giorni nei locker InPost, 3 giorni lavorativi nei Punto Poste Locker, 3 giorni negli Amazon Locker e 8 giorni nei Locker GLS; quasi tutte le reti si aprono anche senza app, ma scaduto il termine il pacco torna automaticamente al mittente.
+Per ritirare un pacco in un locker ti serve il codice di ritiro (PIN o QR) che il corriere manda per SMS, e-mail o app solo quando il pacco è già nella cassetta, non il codice di tracciamento. I tempi di giacenza sono brevi: circa 3 giorni nei locker InPost, 3 giorni lavorativi nei Punto Poste Locker, 3 giorni negli Amazon Locker e 8 giorni nei Locker GLS; quasi tutti i locker si aprono anche senza app, ma scaduto il termine il pacco torna automaticamente al mittente.
 
 ## Come funziona la consegna in un locker?
 

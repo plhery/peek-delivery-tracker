@@ -111,39 +111,39 @@ Peek 原样展示 PostNord 的英文状态，附带每次扫描地点、寄件�
 是的，它是瑞典与丹麦的邮政包裹集团。但冒充 PostNord 名义要求支付小额费用的短信和邮件往往是诈骗信息。
 
 :::sources
-- [PostNord: Track and trace](https://tracking.postnord.com/en/) – status wordings, headlines, tracking languages
-- [PostNord: Contact PostNord](https://group.postnord.com/contact/) – customer service per country
-- [PostNord: Phishing tips](https://group.postnord.com/cybersecurity/phishing-tips/) – fake messages, payment links
-- [PostNord: The PostNord brand](https://group.postnord.com/aboutus/strategy/the-brand/) – Post Danmark and Posten AB merger
+- [PostNord: Track and trace](https://tracking.postnord.com/en/) – 状态文案、标题、追踪页语言
+- [PostNord: Contact PostNord](https://group.postnord.com/contact/) – 各国客服
+- [PostNord: Phishing tips](https://group.postnord.com/cybersecurity/phishing-tips/) – 虚假信息、付款链接
+- [PostNord: The PostNord brand](https://group.postnord.com/aboutus/strategy/the-brand/) – Post Danmark 与 Posten AB 合并
 - [PostNord: About us](https://group.postnord.com/aboutus/) – Nordic logistics
-- [PostNord Denmark: Hvor er min pakke? Track & Trace](https://kundeservice.postnord.dk/s/article/Hvor-er-min-pakke-Track-Trace-dk?language=da) – number length, ask the sender, app
-- [PostNord Denmark: Hvorfor kan jeg ikke oprette en reklamation?](https://kundeservice.postnord.dk/s/article/Hvorfor-kan-jeg-ikke-oprette-en-reklamation-dk?language=da) – number shapes, DPD parcels
-- [PostNord Denmark: Sådan henter du pakker med hentekode](https://kundeservice.postnord.dk/s/article/S%C3%A5dan-henter-du-pakker-med-hentekode?language=da) – pickup code, number in the link
-- [PostNord Denmark: I hvilke tidsrum og på hvilke dage leverer I forsendelser?](https://kundeservice.postnord.dk/s/article/I-hvilke-tidsrum-og-p%C3%A5-hvilke-dage-leverer-I-forsendelser-dk?language=da) – delivery days and hours
-- [PostNord Denmark: Jeg skal modtage en forsendelse i dag, men jeg er ikke hjemme](https://kundeservice.postnord.dk/s/article/Jeg-skal-modtage-en-forsendelse-i-dag-men-jeg-er-ikke-hjemme-dk?language=da) – missed delivery, leaving it at the door
-- [PostNord Denmark: Kan jeg udsætte leveringen?](https://kundeservice.postnord.dk/s/article/Kan-jeg-uds%C3%A6tte-leveringen-dk?language=da) – no choice of day, Opdatér levering
+- [PostNord Denmark: Hvor er min pakke? Track & Trace](https://kundeservice.postnord.dk/s/article/Hvor-er-min-pakke-Track-Trace-dk?language=da) – 单号长度、向寄件人询问、应用
+- [PostNord Denmark: Hvorfor kan jeg ikke oprette en reklamation?](https://kundeservice.postnord.dk/s/article/Hvorfor-kan-jeg-ikke-oprette-en-reklamation-dk?language=da) – 单号格式、DPD 包裹
+- [PostNord Denmark: Sådan henter du pakker med hentekode](https://kundeservice.postnord.dk/s/article/S%C3%A5dan-henter-du-pakker-med-hentekode?language=da) – 取件码、链接中的单号
+- [PostNord Denmark: I hvilke tidsrum og på hvilke dage leverer I forsendelser?](https://kundeservice.postnord.dk/s/article/I-hvilke-tidsrum-og-p%C3%A5-hvilke-dage-leverer-I-forsendelser-dk?language=da) – 派送日与派送时段
+- [PostNord Denmark: Jeg skal modtage en forsendelse i dag, men jeg er ikke hjemme](https://kundeservice.postnord.dk/s/article/Jeg-skal-modtage-en-forsendelse-i-dag-men-jeg-er-ikke-hjemme-dk?language=da) – 派送未成功、放在门口
+- [PostNord Denmark: Kan jeg udsætte leveringen?](https://kundeservice.postnord.dk/s/article/Kan-jeg-uds%C3%A6tte-leveringen-dk?language=da) – 不能选择日期、Opdatér levering
 - [PostNord Denmark: FlexChange](https://kundeservice.postnord.dk/s/article/FlexChange-dk?language=da) – delivery changes
-- [PostNord Denmark: Hvornår kan jeg hente min forsendelse i PostNord Pakkeshop?](https://kundeservice.postnord.dk/s/article/Hvorn%C3%A5r-kan-jeg-hente-min-forsendelse-i-PostNord-Pakkeshop-ex?language=da) – notices, no terminal pickup
+- [PostNord Denmark: Hvornår kan jeg hente min forsendelse i PostNord Pakkeshop?](https://kundeservice.postnord.dk/s/article/Hvorn%C3%A5r-kan-jeg-hente-min-forsendelse-i-PostNord-Pakkeshop-ex?language=da) – 通知、分拨中心不提供自提
 - [PostNord Denmark: Frist for at hente i PostNord Pakkeshop eller pakkeboks](https://kundeservice.postnord.dk/s/article/Frist-for-at-hente-i-PostNord-Pakkeshop-eller-pakkeboks-dk?language=da) – holding times
-- [PostNord Denmark: Hvor lang tid har jeg til at hente?](https://kundeservice.postnord.dk/s/article/Hvor-lang-tid-har-jeg-til-at-hente-Kan-jeg-uds%C3%A6tte-afhentningen-dk?language=da) – parcel box extension
-- [PostNord Denmark: Legitimation / ID](https://kundeservice.postnord.dk/s/article/Legitimation-ID-dk?language=da) – ID and pickup code
-- [PostNord Denmark: Sådan bestiller du til og henter i pakkeboks](https://kundeservice.postnord.dk/s/article/S%C3%A5dan-bestiller-du-til-og-henter-i-pakkeautomat-dk?language=da) – parcel boxes via the app
-- [PostNord Denmark: Jeg har brug for hjælp til at hente min pakke i pakkeboksen eller pakketårnet](https://kundeservice.postnord.dk/s/article/Jeg-har-brug-for-hj%C3%A6lp-til-at-hente-min-pakke-i-pakkeboksen-eller-pakket%C3%A5rnet-dk?language=da) – Bluetooth for parcel boxes
-- [PostNord Denmark: Kan en anden hente min forsendelse?](https://kundeservice.postnord.dk/s/article/Kan-en-anden-hente-min-forsendelse-i-en-PostNord-Pakkeshop-dk?language=da) – collecting for someone else
+- [PostNord Denmark: Hvor lang tid har jeg til at hente?](https://kundeservice.postnord.dk/s/article/Hvor-lang-tid-har-jeg-til-at-hente-Kan-jeg-uds%C3%A6tte-afhentningen-dk?language=da) – 包裹柜保管延期
+- [PostNord Denmark: Legitimation / ID](https://kundeservice.postnord.dk/s/article/Legitimation-ID-dk?language=da) – 身份证件与取件码
+- [PostNord Denmark: Sådan bestiller du til og henter i pakkeboks](https://kundeservice.postnord.dk/s/article/S%C3%A5dan-bestiller-du-til-og-henter-i-pakkeautomat-dk?language=da) – 通过应用使用包裹柜
+- [PostNord Denmark: Jeg har brug for hjælp til at hente min pakke i pakkeboksen eller pakketårnet](https://kundeservice.postnord.dk/s/article/Jeg-har-brug-for-hj%C3%A6lp-til-at-hente-min-pakke-i-pakkeboksen-eller-pakket%C3%A5rnet-dk?language=da) – 通过蓝牙开启包裹柜
+- [PostNord Denmark: Kan en anden hente min forsendelse?](https://kundeservice.postnord.dk/s/article/Kan-en-anden-hente-min-forsendelse-i-en-PostNord-Pakkeshop-dk?language=da) – 代他人领取
 - [PostNord Denmark: Kan jeg ændre adressen på forsendelsen?](https://kundeservice.postnord.dk/s/article/Kan-jeg-%C3%A6ndre-adressen-p%C3%A5-forsendelsen-dk?language=da) – wrong address
-- [PostNord Denmark: Hvis din pakke er registreret hos afsender](https://kundeservice.postnord.dk/s/article/Hvis-din-pakke-er-registreret-hos-afsender-men-der-endnu-ikke-er-opdateringer-dk?language=da) – no updates, sender traces
-- [PostNord Denmark: Reklamation](https://kundeservice.postnord.dk/s/article/Reklamation-dk?language=da) – the sender claims
+- [PostNord Denmark: Hvis din pakke er registreret hos afsender](https://kundeservice.postnord.dk/s/article/Hvis-din-pakke-er-registreret-hos-afsender-men-der-endnu-ikke-er-opdateringer-dk?language=da) – 无更新、由寄件人查件
+- [PostNord Denmark: Reklamation](https://kundeservice.postnord.dk/s/article/Reklamation-dk?language=da) – 由寄件人索赔
 - [PostNord Denmark: Min pakke er beskadiget](https://kundeservice.postnord.dk/s/article/Min-pakke-er-beskadiget-dk?language=da) – damage
-- [PostNord Denmark: Min pakke mangler indhold](https://kundeservice.postnord.dk/s/article/Min-pakke-mangler-indhold-dk?language=da) – missing contents, 7 days
-- [PostNord Denmark: Jeg har ikke modtaget min pakke](https://kundeservice.postnord.dk/s/article/Jeg-har-ikke-modtaget-min-pakke-Hvad-g%C3%B8r-jeg-dk?language=da) – delivered but not received
-- [PostNord Denmark: Hvad er moms, told og gebyr?](https://kundeservice.postnord.dk/s/article/Hvad-er-moms-told-og-gebyr-dk?language=da) – VAT, import fee, duty
-- [PostNord Denmark: Hvor lang tid tager toldbehandlingen?](https://kundeservice.postnord.dk/s/article/Hvor-lang-tid-tager-toldbehandlingen-dk?language=da) – 10 days to pay, delivery after payment
-- [PostNord Denmark: Nye EU-toldregler](https://kundeservice.postnord.dk/s/article/Nye-EU-toldregler-ex?language=da) – duty from 1 July 2026
+- [PostNord Denmark: Min pakke mangler indhold](https://kundeservice.postnord.dk/s/article/Min-pakke-mangler-indhold-dk?language=da) – 内件缺失、7 天
+- [PostNord Denmark: Jeg har ikke modtaget min pakke](https://kundeservice.postnord.dk/s/article/Jeg-har-ikke-modtaget-min-pakke-Hvad-g%C3%B8r-jeg-dk?language=da) – 显示已送达但未收到
+- [PostNord Denmark: Hvad er moms, told og gebyr?](https://kundeservice.postnord.dk/s/article/Hvad-er-moms-told-og-gebyr-dk?language=da) – 增值税、进口手续费、关税
+- [PostNord Denmark: Hvor lang tid tager toldbehandlingen?](https://kundeservice.postnord.dk/s/article/Hvor-lang-tid-tager-toldbehandlingen-dk?language=da) – 10 天内付款、付款后派送
+- [PostNord Denmark: Nye EU-toldregler](https://kundeservice.postnord.dk/s/article/Nye-EU-toldregler-ex?language=da) – 自 2026 年 7 月 1 日起征收关税
 - [PostNord Denmark: Jeg har forudbetalt moms](https://kundeservice.postnord.dk/s/article/Jeg-har-forudbetalt-moms-Hvorfor-skal-jeg-betale-igen-dk?language=da) – IOSS
-- [PostNord Denmark: Kontakt kundeservice](https://kundeservice.postnord.dk/s/article/Kontakt-kundeservice-dk-ex?language=da) – chat, form, chatbot, no phone
-- [PostNord Denmark: Chat med Kundeservice - Åbningstider](https://kundeservice.postnord.dk/s/article/Chat-med-Kundeservice-%C3%85bningstider-dk?language=da) – chat and customs desk hours
+- [PostNord Denmark: Kontakt kundeservice](https://kundeservice.postnord.dk/s/article/Kontakt-kundeservice-dk-ex?language=da) – 在线聊天、表单、聊天机器人、无电话客服
+- [PostNord Denmark: Chat med Kundeservice - Åbningstider](https://kundeservice.postnord.dk/s/article/Chat-med-Kundeservice-%C3%85bningstider-dk?language=da) – 在线聊天与海关咨询的服务时间
 - [PostNord Denmark: Driftsinformation og advarsler om fupbeskeder](https://kundeservice.postnord.dk/s/article/Driftsinformation-og-advarsler-om-fupbeskeder-dk?language=da) – scam examples
-- [Konsumentverket: Fått ett skadat paket och varor saknas](https://www.konsumentverket.se/fragor-och-svar/3221791/fatt-ett-skadat-paket-och-varor-saknas-vad-galler/) – the shop is responsible, complain in writing
-- [Konsumentverket: Försenad leverans av vara](https://www.konsumentverket.se/konsumentratt-process/forsenad-leverans-vara/) – late after 30 days
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Konsumentverket: Fått ett skadat paket och varor saknas](https://www.konsumentverket.se/fragor-och-svar/3221791/fatt-ett-skadat-paket-och-varor-saknas-vad-galler/) – 由商家负责、书面投诉
+- [Konsumentverket: Försenad leverans av vara](https://www.konsumentverket.se/konsumentratt-process/forsenad-leverans-vara/) – 超过 30 天即视为延误
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容
 :::

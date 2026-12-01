@@ -102,9 +102,9 @@ ZipasGo 条款要求在送达后 3 个自然日内书面提交索赔，并附照
 发邮件至 help@zipasgo.com（其网页未提供电话号码）。如果是卖家发出的订单，请先联系卖家。
 
 :::sources
-- [ZipasGo: Home page](https://zipasgo.com/en) – tracking box, worldwide shipping, consolidation and returns centres, platform to compare couriers, eBay, cash on delivery, return addresses, partner couriers, help@zipasgo.com
-- [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – international parcel service to every country, pickup and warehouses in Vilnius and Kaunas, "In transit" and "Delivered", customs data outside the EU, internal tracking number, Parcel Stars as the earlier name, claims and compensation (in Lithuanian)
-- [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB or MB ZipasGo, MB, carrier not go-between, partners for final delivery, times as a guide, extra charges, import duties paid by the sender, checking on receipt, 3 calendar days for claims, Lithuanian law
-- [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – Lithuanian tracker, link with `tid`
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no ZipasGo number shape or status wording, ZipasGo tracker links, Parcel Stars and Zipas as names for ZipasGo, tracking services asked, handover to a partner carrier
+- [ZipasGo: Home page](https://zipasgo.com/en) – 查询框、全球寄送、集运与退货中心、快递比价平台、eBay、货到付款、退货地址、合作快递公司、help@zipasgo.com
+- [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – 寄往所有国家的国际包裹服务、维尔纽斯与考纳斯的揽收和仓库、"In transit" 与 "Delivered"、欧盟境外的报关资料、内部单号、Parcel Stars 为曾用名、索赔与赔偿（立陶宛语）
+- [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB 或 MB ZipasGo, MB、承运人而非中介、末端派送合作伙伴、时效仅供参考、额外费用、进口关税由寄件人支付、收货时检查、3 个自然日内索赔、立陶宛法律
+- [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – 立陶宛语查询页、带 `tid` 的链接
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 无 ZipasGo 单号格式或状态文案、ZipasGo 查询页链接、Parcel Stars 与 Zipas 作为 ZipasGo 的别名、所询问的追踪服务、向合作快递公司交接
 :::

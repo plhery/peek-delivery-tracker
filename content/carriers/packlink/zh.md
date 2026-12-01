@@ -109,11 +109,11 @@ Peek 可按“每次扫描”、“重要环节”或“仅派送当天”推送
 `Expired, there is no tracking information for the last 30 days` 表示快递公司连续一个月没有返回新动态，Packlink 已停止跟踪，并不直接代表包裹丢失。请联系寄件人向 Packlink 核实。
 
 :::sources
-- [Packlink: Seguimiento envios](https://www.packlink.es/seguimiento-envios/) – tracking by the Packlink reference or the carrier's number, references starting with ES, carriers listed, Packlink PRO
-- [Packlink: ¿Y cómo funciona esto de Packlink?](https://www.packlink.es/como-funciona/) – comparing and booking carriers, labels, Packlink PRO integrations with eBay and Amazon
-- [Packlink: Teléfono Packlink](https://www.packlink.es/telefono-packlink/) – comparison site, no phone support, numbers on other websites not verified, contact form, live chat, reference in the confirmation email
-- [Packlink: Términos y Condiciones](https://www.packlink.es/terminos-condiciones/) – company in Madrid, only the person who booked can claim, home or pickup point, notices, attempts and their cost, collection deadline, refused parcels, import duties, claim deadlines, damage reservations, 30-day search
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
-- [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product whatever the value, for goods sold at a distance
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – reference shape, carriers' number shapes, status wordings and codes, Madrid time, what Peek reads from Packlink's tracking, hand-off to the carrier
+- [Packlink: Seguimiento envios](https://www.packlink.es/seguimiento-envios/) – 凭 Packlink 参考号或快递公司单号查询、以 ES 开头的参考号、所列快递公司、Packlink PRO
+- [Packlink: ¿Y cómo funciona esto de Packlink?](https://www.packlink.es/como-funciona/) – 比较并预订快递公司、面单、Packlink PRO 与 eBay 和 Amazon 的对接
+- [Packlink: Teléfono Packlink](https://www.packlink.es/telefono-packlink/) – 比价平台、无电话客服、其他网站上的号码未经核实、联系表单、在线聊天、确认邮件中的参考号
+- [Packlink: Términos y Condiciones](https://www.packlink.es/terminos-condiciones/) – 公司位于马德里、仅下单人可索赔、送货上门或自提点、通知、派送尝试及其费用、领取期限、拒收包裹、进口关税、索赔期限、破损备注、30 天排查
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 €150 以内按商品种类每类征收 €3 关税、自 2026 年 11 月 1 日起征收 €2 欧盟处理费
+- [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 不论货值按商品种类每类 €2，适用于远程销售的商品
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 参考号格式、各快递公司单号格式、状态文案与代码、马德里时间、Peek 从 Packlink 追踪中读取的内容、向快递公司的交接
 :::

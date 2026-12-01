@@ -118,12 +118,12 @@ Peek 通知可选“每次扫描”、“重要环节”或“仅派送当天”
 网站版权署名为 UAB Kautra，其公布运价适用于 UAB „Kautra“ 在维尔纽斯、考纳斯、阿利图斯、凯代尼艾、维尔卡维什基斯、普列奈、德鲁斯基宁凯和尼达运营的站点；其余城镇由合作公司运营。
 
 :::sources
-- [Siuntos autobusais: Siuntos tą pačią dieną (home page)](https://www.siuntosautobusais.lt/) – parcels by bus across Lithuania and to Europe, warning to check a seller's number or label, © UAB Kautra
-- [Siuntos autobusais: Siuntos sekimas](https://www.siuntosautobusais.lt/siuntos-lietuvoje/siuntos-sekimas/) – tracking form, parcels inside Lithuania, not-found message, check terminal hours
-- [Siuntos autobusais: Dažniausiai užduodami klausimai](https://www.siuntosautobusais.lt/dazniausiai-uzduodami-klausimai/) – "Kvito numeris", tracking by the recipient, towns without tracking data, collecting from the driver, storage and fees, ID and authorisation, SMS, Kautra terminal prices, EU delivery and times, couriers
-- [Siuntos autobusais: Taisyklės](https://www.siuntosautobusais.lt/siuntos-lietuvoje/taisykles/) – checking the packaging, sender informs the recipient, claims and deadlines, declared value, liability, when a parcel counts as lost, returns, ID, storage, 20 days
-- [Siuntos autobusais: Tarptautinės siuntos](https://www.siuntosautobusais.lt/tarptautines-siuntos/) – parcels across Europe from terminals or by courier
-- [Siuntos autobusais: Tarptautinių siuntų taisyklės](https://www.siuntosautobusais.lt/tarptautines-siuntos/tarptautiniu-siuntu-taisykles/) – duties paid by the recipient outside the EU, return or destruction if unpaid, declared-value service, €82 without it
-- [Siuntos autobusais: Terminalai Lietuvoje](https://www.siuntosautobusais.lt/kontaktai/siuntos-autobusais-terminalai-lietuvoje/) – Kautra and partner terminals, addresses, hours, phone numbers, emails
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no Siuntos autobusais number shape, link rule or status wording, Kautra as a name for it, tracking services asked
+- [Siuntos autobusais: Siuntos tą pačią dieną (home page)](https://www.siuntosautobusais.lt/) – 立陶宛全境及发往欧洲的大巴包裹、提醒核实卖家提供的单号或面单、© UAB Kautra
+- [Siuntos autobusais: Siuntos sekimas](https://www.siuntosautobusais.lt/siuntos-lietuvoje/siuntos-sekimas/) – 查询表单、立陶宛境内包裹、未查到提示、先核对站点营业时间
+- [Siuntos autobusais: Dažniausiai užduodami klausimai](https://www.siuntosautobusais.lt/dazniausiai-uzduodami-klausimai/) – "Kvito numeris"、收件人查询、无追踪数据的城镇、向司机领取、保管与费用、身份证件与授权书、短信、Kautra 站点价格、欧盟派送与时效、快递员上门服务
+- [Siuntos autobusais: Taisyklės](https://www.siuntosautobusais.lt/siuntos-lietuvoje/taisykles/) – 检查包装、寄件人告知收件人、索赔及期限、申报价值、赔偿责任、包裹何时视为丢失、退回、身份证件、保管、20 天
+- [Siuntos autobusais: Tarptautinės siuntos](https://www.siuntosautobusais.lt/tarptautines-siuntos/) – 从站点或经快递员寄往欧洲各地的包裹
+- [Siuntos autobusais: Tarptautinių siuntų taisyklės](https://www.siuntosautobusais.lt/tarptautines-siuntos/tarptautiniu-siuntu-taisykles/) – 欧盟境外由收件人缴纳关税、未缴则退回或销毁、保价服务、未保价时 €82
+- [Siuntos autobusais: Terminalai Lietuvoje](https://www.siuntosautobusais.lt/kontaktai/siuntos-autobusais-terminalai-lietuvoje/) – Kautra 及合作站点、地址、营业时间、电话号码、电子邮箱
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 无 Siuntos autobusais 单号格式、链接规则或状态文案、Kautra 作为其别名、所询问的追踪服务
 :::

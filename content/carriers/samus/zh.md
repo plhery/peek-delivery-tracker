@@ -130,14 +130,14 @@ Peek 通知可选“每次扫描”、“重要环节”或“仅派送当天”
 请在立陶宛时间周一至周五 8:00 至 17:00 拨打 +370 602 33354，或发邮件至 info@samus.lt（包裹专项查询发送至 paieska@samus.lt）。
 
 :::sources
-- [SAMUS: Laiškai ir siuntos](https://www.samus.lt/) – letters and parcels, self-service
-- [SAMUS: Kompanija](https://www.samus.lt/kompanija/) – in the Lithuanian market since 2011
-- [SAMUS: Kurjerių paslaugos](https://www.samus.lt/paslaugos/kurjeriu-paslaugos/) – letters, signed delivery, express parcels
-- [SAMUS: Parcel tracking](https://www.samus.lt/en/parcel-tracking/) – tracking form, not-found message, Lithuanian statuses
-- [SAMUS: Siuntų sekimas](https://www.samus.lt/siuntu-sekimas/) – Lithuanian tracker, link with `id`, status list
-- [SAMUS: Frequently asked questions](https://www.samus.lt/en/information/faq/) – number on the label, delivery times, extras, address change, damage, abroad, late items
-- [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – phone, emails, Vilnius pickup point, offices
-- [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – hours, delivery times, signature, notices, storage, damage, duties, claims, disputes (in Lithuanian)
-- [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – number and barcode form, barcode printed on the label
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no SAMUS number shape, postal reading of S10 numbers, tracker links, names, tracking services
+- [SAMUS: Laiškai ir siuntos](https://www.samus.lt/) – 信件与包裹、自助系统
+- [SAMUS: Kompanija](https://www.samus.lt/kompanija/) – 2011 年起进入立陶宛市场
+- [SAMUS: Kurjerių paslaugos](https://www.samus.lt/paslaugos/kurjeriu-paslaugos/) – 信件、签收派送、特快包裹
+- [SAMUS: Parcel tracking](https://www.samus.lt/en/parcel-tracking/) – 查询表单、未查到提示、立陶宛语状态
+- [SAMUS: Siuntų sekimas](https://www.samus.lt/siuntu-sekimas/) – 立陶宛语查询页、带 `id` 的链接、状态列表
+- [SAMUS: Frequently asked questions](https://www.samus.lt/en/information/faq/) – 面单上的单号、派送时效、增值服务、更改地址、破损、寄往海外、延误货件
+- [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – 电话、电子邮箱、维尔纽斯自提点、办事处
+- [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – 服务时间、派送时效、签收、通知单、保管、破损、关税、索赔、争议（立陶宛语）
+- [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – 单号与条码格式、面单上印刷的条码
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 无 SAMUS 单号格式、S10 单号按邮政规则读取、查询页链接、名称、追踪服务
 :::

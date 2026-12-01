@@ -113,16 +113,16 @@ Peek 读取中通国际自己的查询页：每条记录的地点取自中通中
 中国内地请拨打 95311，听语音提示后转接国际件查询；东南亚及韩国专线号码均列于上方联系方式部分。
 
 :::sources
-- [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – ZTO Express's international window, set up in 2014
-- [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – international window of ZTO Express, New York and Hong Kong listings
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – local delivery and service hotlines by country; 95311
-- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – own delivery companies, delivery times that differ from the Southeast Asia page, tracking from the warehouse
-- [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 and 1210, personal items and ID, tax exemption, EMS route
-- [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – warehouses in China, Hong Kong and abroad
-- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – route notes: duty, addresses, P.O. boxes, claims
-- [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – ID upload for customs
-- [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, business line, hours
+- [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – ZTO Express 的国际业务窗口、2014 年成立
+- [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – ZTO Express 的国际业务窗口、纽约与香港上市
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – 各国本地派送与服务热线；95311
+- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – 自有派送公司、与东南亚页面不一致的时效、自仓库起可追踪
+- [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 与 1210、个人物品与身份证、免税额度、EMS 渠道
+- [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – 中国内地、香港及海外仓库
+- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – 线路说明：关税、地址、邮政信箱、理赔
+- [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – 清关身份证上传
+- [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311、商务热线、服务时间
 - [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – mobile tracker
-- [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – lockers and parcel stations, appeals
-- [Universal Parcel Scraper: ZTO International](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zto-international) – number shapes, earlier numbers, scan wordings and stages, China clock, what Peek keeps
+- [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – 快递柜与驿站、申诉
+- [Universal Parcel Scraper: ZTO International](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zto-international) – 单号格式、早期单号、扫描文案及阶段、北京时间、Peek 保留的内容
 :::

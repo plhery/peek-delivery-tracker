@@ -129,6 +129,6 @@ Pitney Bowes 打印的时间采用各扫描方的本地时钟且不含时区。P
 请先联系卖家或交易平台，因为是他们预订了该运输服务。由于 Peek 无法读取 Pitney Bowes 网站，本页未列出电话或电子邮箱。
 
 :::sources
-- [Universal Parcel Scraper: Pitney Bowes](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pitney-bowes) – names, the three number shapes and what they cover, tracking links, the tracker, its wordings and their stages, Interpost's lines and clearance code, the post's relayed lines, Poste Italiane on a parcel to Italy, the overall status, clocks, weight, what Peek leaves out
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no hand-off to the delivering post, tracking services as a fallback
+- [Universal Parcel Scraper: Pitney Bowes](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pitney-bowes) – 名称、三种单号格式及其适用范围、查询链接、查询页、其措辞及对应阶段、Interpost 的记录与清关代码、邮政转发的记录、发往意大利包裹上的 Poste Italiane、整体货件状态、时钟、重量、Peek 略去的内容
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 不转交末端派送邮政、以追踪服务作为后备
 :::

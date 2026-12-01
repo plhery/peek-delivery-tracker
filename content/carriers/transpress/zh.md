@@ -124,14 +124,14 @@ Peek 无法代你联系 Transpress、商家或寄件人，也无法更改派送�
 \*5015、0700 150 50 或 02 948 07 00，办公时间为保加利亚时间周一至周五 09:00 至 18:00。物流追踪邮箱为 aftersales@transpress.bg（境内）及 international@transpress.bg（国际）。
 
 :::sources
-- [Transpress: Shipment tracking](https://transpress.bg/en/for-clien/shipment-tracking) – English tracker, "Shipment number", "Complaints" form
-- [Transpress: Проследяване на пратка](https://transpress.bg/bg/prosledjavane) – Bulgarian tracker, "Номер на пратката", link with the number
-- [Transpress: Куриерски услуги](https://transpress.bg/bg/kurierski-uslugi) – coverage, daily departures, next working day or by schedule, weekdays, Saturday delivery, extra and free services
+- [Transpress: Shipment tracking](https://transpress.bg/en/for-clien/shipment-tracking) – 英文查询页、"Shipment number"、"Complaints" 表单
+- [Transpress: Проследяване на пратка](https://transpress.bg/bg/prosledjavane) – 保加利亚语查询页、"Номер на пратката"、带单号的链接
+- [Transpress: Куриерски услуги](https://transpress.bg/bg/kurierski-uslugi) – 覆盖范围、每日发车、次一工作日或按班期送达、工作日、周六派送、增值与免费服务
 - [Transpress: Общи условия за куриерски услуги на Транспрес Деливъри ЕООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressdelivery20261101.pdf) – delivery, identity, attempts, refusal, returns, storage, customs, claims, compensation, КРС
-- [Transpress: Общи условия за куриерски услуги на ТРАНСПРЕС ООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressood20261101.pdf) – the same terms for Транспрес ООД
-- [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – the two companies' courier terms
-- [Transpress: Контакти](https://transpress.bg/bg/kontakti) – phones, hours, emails, offices, chat hours
-- [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – schedule by town
-- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – names and other names, Bulgaria, tracker address, link rule, no number shape, no wordings, tracking services only
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – tracking services, a service's carrier name matched to Transpress, links to the carrier's or the service's page
+- [Transpress: Общи условия за куриерски услуги на ТРАНСПРЕС ООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressood20261101.pdf) – Транспрес ООД 适用的相同条款
+- [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – 两家公司的快递服务条款
+- [Transpress: Контакти](https://transpress.bg/bg/kontakti) – 电话、服务时间、电子邮箱、网点、在线聊天时间
+- [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – 各城镇班期
+- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – 名称与别名、保加利亚、查询页地址、链接规则、无单号格式、无状态措辞、仅经追踪服务查询
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 追踪服务、追踪服务给出的快递公司名称匹配为 Transpress、指向快递公司或追踪服务页面的链接
 :::

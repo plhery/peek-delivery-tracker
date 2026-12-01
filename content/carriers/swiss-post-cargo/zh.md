@@ -96,11 +96,11 @@ Peek 展示当前阶段、带各扫描城镇地图标记的完整轨迹以及送
 没有实时地图。追踪页会列出每次扫描所在的城镇，瑞士邮政货运手册也仅说明会定期更新货件所在位置。
 
 :::sources
-- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – single items to whole truckloads, orders through Swiss Post Cargo Web by business customers, next working day, mountain areas, ground floor, unloading, signature, sender extras including a second delivery, regular location updates, Dintikon contact and email
-- [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – Swiss Post Cargo is Swiss Post's goods logistics, solutions for companies in Switzerland and abroad
-- [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG, 100% Swiss Post
-- [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – letters and parcels line, price, hours
-- [Swiss Post: Current fraud attempts](https://site.post.ch/en/about-us/security/phishing-and-fraud/current-fraud-attempts) – fake messages in Swiss Post's name
-- [VerkehrsRundschau: Schweizerische Post mit neuem Marktauftritt](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/logistik-schweizerische-post-fuehrt-neue-marke-ein-3626449) – Swiss Post Cargo name from 1 March 2025, PostLogistics among the first group companies to take it
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads: barcodes and references, number shapes, the English scan wordings, Track & Trace addresses, PostLogistics now trading as Swiss Post Cargo
+- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – 从单件货物到整车货运、企业客户通过 Swiss Post Cargo Web 下单、次一工作日、山区、一楼、卸货、签收、寄件人可加购的附加服务（含二次派送）、定期更新位置、Dintikon 联系方式与邮箱
+- [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – Swiss Post Cargo 是 Swiss Post 的货物物流业务、面向瑞士及海外企业的解决方案
+- [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG、Swiss Post 100% 持股
+- [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – 信件与包裹热线、资费、服务时间
+- [Swiss Post: Current fraud attempts](https://site.post.ch/en/about-us/security/phishing-and-fraud/current-fraud-attempts) – 冒充 Swiss Post 名义的虚假信息
+- [VerkehrsRundschau: Schweizerische Post mit neuem Marktauftritt](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/logistik-schweizerische-post-fuehrt-neue-marke-ein-3626449) – 自 2025 年 3 月 1 日起启用 Swiss Post Cargo 名称、PostLogistics 为首批采用该名称的集团公司之一
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容：条码与参考号、单号格式、英文扫描文案、Track & Trace 地址、PostLogistics 现以 Swiss Post Cargo 名义运营
 :::

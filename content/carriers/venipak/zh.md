@@ -104,25 +104,25 @@ Venipak 不提供预计到达日期和重量，Peek 也省略地图坐标、包�
 通常会的：Venipak 称约 98% 的包裹在次一工作日送达。住宅派送为周一至周五；周六仅在立陶宛六座城市、且寄件人提前订购时提供。
 
 :::sources
-- [Venipak: Parcel tracking](https://venipak.com/lt/en/parcel-tracking/) – form, SMS with the number, terminal advice, time window, courier's number, lockers, not at home, address change
-- [Venipak: Private customers](https://venipak.com/lt/en/private-customers/) – options, next working day, local phone numbers, pickup points, Saturday, payment, returns
-- [Venipak: Contacts (Lithuania)](https://venipak.com/lt/en/contacts/) – phone, hours, email, chat, fraud address, company
-- [Venipak: Contacts (Latvia)](https://venipak.com/lv/en/contacts/) – phone, hours, email, company
-- [Venipak: Contacts (Estonia)](https://venipak.com/ee/en/contacts/) – phone, hours, email
-- [Venipak: Claims FAQ](https://venipak.com/lt/en/faq/claims-faq/) – who claims, documents, handling times
-- [Venipak: Siuntos sekimas](https://venipak.com/lt/siuntos-sekimas/) – address change on the delivery day (Lithuanian)
-- [Venipak: Pretenzijų DUK](https://venipak.com/lt/duk/pretenziju-duk/) – claims handled within 14 calendar days (Lithuanian)
-- [Venipak: Parcel rules (Lithuania)](https://venipak.com/lt/wp-content/uploads/Venipak-parcel-delivery-rules-LT-eng.pdf) – attempts, return, handover, damage notes, claim deadline
-- [Venipak: Lockers](https://venipak.com/lt/en/lockers/) – SMS on placement, QR code
-- [Venipak: Parcel tracking (Estonia)](https://venipak.com/ee/en/parcel-tracking/) – customer ID and document number
-- [Venipak: Private customers (Latvia)](https://venipak.com/lv/en/private-customers/) – pickup point storage
-- [Venipak: BUJ (Latvia)](https://venipak.com/lv/buj/) – morning SMS with the delivery window, courier's number (Latvian)
-- [Venipak: Kā tas strādā? (Latvia)](https://venipak.com/lv/palidziba/pakomati/ka-tas-strada/) – PIN by SMS or QR code link by email (Latvian)
+- [Venipak: Parcel tracking](https://venipak.com/lt/en/parcel-tracking/) – 表单、附单号的短信、包裹在分拨站时的建议、派送时间段、快递员电话、自提柜、不在家、更改地址
+- [Venipak: Private customers](https://venipak.com/lt/en/private-customers/) – 派送选项、次一工作日、当地电话号码、自提点、周六、付款、退货
+- [Venipak: Contacts (Lithuania)](https://venipak.com/lt/en/contacts/) – 电话、服务时间、电子邮箱、在线聊天、诈骗举报邮箱、公司信息
+- [Venipak: Contacts (Latvia)](https://venipak.com/lv/en/contacts/) – 电话、服务时间、电子邮箱、公司信息
+- [Venipak: Contacts (Estonia)](https://venipak.com/ee/en/contacts/) – 电话、服务时间、电子邮箱
+- [Venipak: Claims FAQ](https://venipak.com/lt/en/faq/claims-faq/) – 由谁索赔、所需材料、处理时长
+- [Venipak: Siuntos sekimas](https://venipak.com/lt/siuntos-sekimas/) – 派送当日更改地址（立陶宛语）
+- [Venipak: Pretenzijų DUK](https://venipak.com/lt/duk/pretenziju-duk/) – 索赔在 14 个自然日内处理（立陶宛语）
+- [Venipak: Parcel rules (Lithuania)](https://venipak.com/lt/wp-content/uploads/Venipak-parcel-delivery-rules-LT-eng.pdf) – 派送尝试、退回、交接、破损记录、索赔期限
+- [Venipak: Lockers](https://venipak.com/lt/en/lockers/) – 投柜即发短信、二维码
+- [Venipak: Parcel tracking (Estonia)](https://venipak.com/ee/en/parcel-tracking/) – 客户编号与单据编号
+- [Venipak: Private customers (Latvia)](https://venipak.com/lv/en/private-customers/) – 自提点保管期
+- [Venipak: BUJ (Latvia)](https://venipak.com/lv/buj/) – 上午发送含派送时段的短信、快递员电话（拉脱维亚语）
+- [Venipak: Kā tas strādā? (Latvia)](https://venipak.com/lv/palidziba/pakomati/ka-tas-strada/) – 通过短信发送 PIN 码或通过邮件发送二维码链接（拉脱维亚语）
 - [Venipak: Fraudsters are now impersonating real couriers](https://venipak.com/lv/en/news/2025-11-13/venipak-warns-businesses-fraudsters-are-now-impersonating-real-couriers/) – fake texts
-- [Venipak Estonia: KKK](https://venipak.com/ee/kkk/) – morning SMS with the planned window (Estonian)
-- [Venipak Estonia: Kuidas see töötab](https://venipak.com/ee/abi/pakiautomaadid/kuidas-see-tootab/) – locker notice by SMS or email, PIN or QR code (Estonian)
-- [Venipak Estonia: Venipak hoiatab ettevõtteid: petturid esitlevad end kulleritena](https://venipak.com/ee/uudised/2025-11-13/venipak-hoiatab-ettevotteid-petturid-esitlevad-end-kulleritena/) – fake texts in Estonia (Estonian)
-- [Venipak Estonia: Venipaki uue äpiga saab pakiautomaadi ukse avada otse telefonist](https://venipak.com/ee/uudised/2026-10-22/venipaki-uue-apiga-saab-pakiautomaadi-ukse-avada-otse-telefonist/) – the app: parcels linked to your account, redirect to a locker (Estonian)
-- [WordPress.org: Venipak shipping for WooCommerce](https://wordpress.org/plugins/wc-venipak-shipping/) – parcel number shape
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Venipak Estonia: KKK](https://venipak.com/ee/kkk/) – 上午发送含预计时段的短信（爱沙尼亚语）
+- [Venipak Estonia: Kuidas see töötab](https://venipak.com/ee/abi/pakiautomaadid/kuidas-see-tootab/) – 通过短信或邮件发送自提柜通知、PIN 码或二维码（爱沙尼亚语）
+- [Venipak Estonia: Venipak hoiatab ettevõtteid: petturid esitlevad end kulleritena](https://venipak.com/ee/uudised/2025-11-13/venipak-hoiatab-ettevotteid-petturid-esitlevad-end-kulleritena/) – 爱沙尼亚的诈骗短信（爱沙尼亚语）
+- [Venipak Estonia: Venipaki uue äpiga saab pakiautomaadi ukse avada otse telefonist](https://venipak.com/ee/uudised/2026-10-22/venipaki-uue-apiga-saab-pakiautomaadi-ukse-avada-otse-telefonist/) – 应用：关联到你账户的包裹、改投自提柜（爱沙尼亚语）
+- [WordPress.org: Venipak shipping for WooCommerce](https://wordpress.org/plugins/wc-venipak-shipping/) – 包裹单号格式
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容
 :::

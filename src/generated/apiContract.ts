@@ -41509,7 +41509,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jy-express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -43327,7 +43327,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "senyu"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -56858,7 +56858,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yqs"
     },
     "trackingUrlTemplate": "https://tracking.nextsls.com/trace?app=686f63bc81cc2241b447ab39&numbers={trackingNumber}",
     "linkRules": [
@@ -78986,7 +78986,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gorto"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -79072,7 +79072,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hosto"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -79126,7 +79126,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "lanjing"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -79212,7 +79212,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ppex"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -79234,7 +79234,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "saiyascm"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -79256,7 +79256,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "wanmeng"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -79276,7 +79276,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xxz365"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -85417,6 +85417,70 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "http://www.szdhl.cn/"
+  },
+  "auhawk": {
+    "displayName": "Auhawk Logistics",
+    "aliases": [
+      "AU Hawk",
+      "澳鹰物流",
+      "澳鹰国际物流",
+      "澳鹰（深圳）国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#c49658",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "auhawk"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=63f6cfef73f0426c075494d3"
+  },
+  "jialin56": {
+    "displayName": "Jialin Supply Chain",
+    "aliases": [
+      "佳琳供应链",
+      "佳林寰球供应链",
+      "深圳市佳林寰球供应链有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#6d1bc5",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "jialin56"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=683e505681cc226aa02ac42b"
+  },
+  "lianyeint": {
+    "displayName": "Lianye International",
+    "aliases": [
+      "联烨国际",
+      "联烨国际供应链",
+      "联烨国际供应链管理（深圳）有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#2c2c2c",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "lianyeint"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=682c2ed981cc225f364b6001"
   }
 } as const;
 
@@ -88058,7 +88122,10 @@ export const CARRIER_IDS = [
   "shenglixin",
   "vps-logistics",
   "xhf56",
-  "yixiang-international"
+  "yixiang-international",
+  "auhawk",
+  "jialin56",
+  "lianyeint"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

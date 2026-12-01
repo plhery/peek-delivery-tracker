@@ -18,8 +18,15 @@ struct ParcelListView: View {
     @State private var sheetOver = false
     /// The stamps earned since the passport was last opened.
     @StateObject private var news = PassportNews()
+    /// The Passport tab's own dot stands on the bar (`PassportTabDot`). A bar it cannot read keeps the system's, as does
+    /// the Mac, whose toolbar tab picker does not draw it.
+    #if os(iOS)
+    @State private var tabDotPlaced = true
+    #else
+    @State private var tabDotPlaced = false
+    #endif
 
-    /// The Passport tab's dot takes the orange ink.
+    /// The system's dot, where the passport's own cannot stand, takes the orange ink.
     private static let dotColour: Void = {
         #if os(iOS)
         UITabBarItem.appearance().badgeColor = UIColor(Brand.warning)
@@ -94,8 +101,8 @@ struct ParcelListView: View {
                 PassportView()
                     .environment(\.keyboardInFront, inFront(1))
             }
-            // An empty badge is the system's dot.
-            .badge(passportDot ? Text("") : nil)
+            // An empty badge is the system's dot, where the passport's own cannot stand.
+            .badge(passportDot && !tabDotPlaced ? Text("") : nil)
             .accessibilityValue(Text(localizer.text("passport.new")), isEnabled: passportDot)
 
             Tab(localizer.text("friends.title"), systemImage: "person.2.fill", value: 2) {
@@ -105,6 +112,10 @@ struct ParcelListView: View {
                     .environment(\.keyboardInFront, inFront(2))
             }
         }
+        #if os(iOS)
+        .background(PassportTabDot(title: ExperimentalCopy(localizer: localizer).passport, shows: passportDot,
+                                   reduceMotion: reduceMotion, placed: $tabDotPlaced))
+        #endif
     }
 
     /// What the passport's news is read from: the parcels, whose they are, and whether their list has loaded.

@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import PeekDeliveryTracker
 
@@ -600,5 +601,133 @@ final class PassportTests: XCTestCase {
             notificationsMuted: false,
             trackingEvents: events
         )
+    }
+}
+
+
+@MainActor
+final class PassportTabDotTests: XCTestCase {
+    private func view(_ frame: CGRect, _ subviews: UIView...) -> UIView {
+        let view = UIView(frame: frame)
+        subviews.forEach(view.addSubview)
+        return view
+    }
+
+    private func label(_ text: String, _ frame: CGRect) -> UILabel {
+        let label = UILabel(frame: frame)
+        label.text = text
+        return label
+    }
+
+    func testOnABarThatDrawsItsItemsTwiceTheDotStandsBesideBothByTheSymbolOfTheCopyDrawnLast() throws {
+        // The iPhone's bar draws its items twice, the copy under its lens first, both through its glass, which would turn
+        // the dot black: it stands in the view that holds both, by the symbol drawn last.
+        func button() -> (UIView, UIImageView) {
+            let symbol = UIImageView(frame: CGRect(x: 34.3, y: 5.7, width: 25.3, height: 28.7))
+            let titles = view(CGRect(x: 0, y: 0, width: 94, height: 54), label("Passport", CGRect(x: 24.7, y: 35, width: 44.7, height: 12)))
+            return (view(CGRect(x: 90, y: 4, width: 94, height: 54), symbol, titles), symbol)
+        }
+        let (under, _) = button()
+        let (over, symbol) = button()
+        let others = view(CGRect(x: 4, y: 4, width: 94, height: 54), UIImageView(frame: CGRect(x: 32, y: 6, width: 29, height: 28)),
+                          label("Deliveries", CGRect(x: 22, y: 35, width: 50, height: 12)))
+        let bar = view(CGRect(x: 0, y: 0, width: 274, height: 62), view(CGRect(x: 0, y: 0, width: 274, height: 62), under),
+                       view(CGRect(x: 0, y: 0, width: 274, height: 62), others, over))
+        let target = try XCTUnwrap(PassportTabDotPlacement.target(in: [bar], title: "Passport"))
+        XCTAssertTrue(target.view === bar)
+        let corner = symbol.convert(CGPoint(x: 25.3 + 1.5, y: 2.5), to: bar)
+        XCTAssertEqual(corner.x, 90 + 34.3 + 25.3 + 1.5, accuracy: 0.001)
+        XCTAssertEqual(target.frame.midX, corner.x, accuracy: 0.001)
+        XCTAssertEqual(target.frame.midY, corner.y, accuracy: 0.001)
+        XCTAssertEqual(target.frame.size, CGSize(width: 10, height: 10))
+        XCTAssertEqual(target.mask, [])
+    }
+
+    func testOnTheIPadsBarOfWordsTheDotStandsJustAfterTheWordOutsideTheGlass() throws {
+        // The iPad's bar holds its items in a glass view, which would turn the dot black: it stands in what holds that.
+        let words = label("Passport", CGRect(x: 16, y: 8, width: 69.5, height: 20.5))
+        let item = view(CGRect(x: 0, y: 0, width: 101.5, height: 36), view(CGRect(x: 0, y: 0, width: 101.5, height: 36)), words)
+        let glass = UIVisualEffectView(effect: UIBlurEffect(style: .regular))
+        glass.frame = CGRect(x: 361.75, y: 0, width: 308.5, height: 44)
+        glass.contentView.addSubview(view(CGRect(x: 4, y: 0, width: 300.5, height: 44), view(CGRect(x: 108.5, y: 4, width: 101.5, height: 36), item)))
+        let bar = view(CGRect(x: 0, y: 32, width: 1032, height: 44), glass)
+        let target = try XCTUnwrap(PassportTabDotPlacement.target(in: [bar], title: "Passport"))
+        XCTAssertTrue(target.view === bar)
+        // Its left edge 1.5 after the word, its centre 4 under the label's top.
+        XCTAssertEqual(target.frame.minX, 361.75 + 4 + 108.5 + 16 + 69.5 + 1.5, accuracy: 0.001)
+        XCTAssertEqual(target.frame.midY, 4 + 8 + 4, accuracy: 0.001)
+        XCTAssertEqual(target.mask, [])
+    }
+
+    func testRightToLeftTheDotStandsBeforeTheSymbolAndNowhereWithoutTheTab() {
+        let symbol = UIImageView(frame: CGRect(x: 0, y: 0, width: 25, height: 28))
+        symbol.semanticContentAttribute = .forceRightToLeft
+        let target = PassportTabDotPlacement.target(on: symbol, by: CGPoint(x: 1.5, y: 2.5))
+        XCTAssertEqual(target.frame.midX, -1.5, accuracy: 0.001)
+        XCTAssertEqual(target.mask, [.flexibleRightMargin, .flexibleBottomMargin])
+
+        // No label reads the title, or the one that does is hidden: no place, and the tab keeps the system's dot.
+        let hidden = label("Passport", CGRect(x: 0, y: 0, width: 40, height: 12))
+        hidden.isHidden = true
+        XCTAssertNil(PassportTabDotPlacement.target(in: [view(.zero, label("Friends", .zero), hidden)], title: "Passport"))
+    }
+
+    func testTheDotStandsOnTheTabViewsOwnBarNotOnAScreensTitleAndGoesWithIt() async throws {
+        final class Model: ObservableObject {
+            @Published var shows = true
+            @Published var placed = false
+        }
+        struct Tabs: View {
+            @ObservedObject var model: Model
+            @State private var selection = 0
+            var body: some View {
+                TabView(selection: $selection) {
+                    // The chosen screen has a title that reads as the tab's: the dot is never put there.
+                    Tab("Deliveries", systemImage: "shippingbox.fill", value: 0) { NavigationStack { List { Text("A") }.navigationTitle("Passport") } }
+                    Tab("Passport", systemImage: "book.closed.fill", value: 1) { Color.clear }
+                    Tab("Friends", systemImage: "person.2.fill", value: 2) { Color.clear }
+                }
+                .background(PassportTabDot(title: "Passport", shows: model.shows, reduceMotion: false, placed: $model.placed))
+            }
+        }
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let model = Model()
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Tabs(model: model))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        func dots(in view: UIView) -> [PassportTabDotView] { [view as? PassportTabDotView].compactMap { $0 } + view.subviews.flatMap(dots) }
+        // The dot stands as the bar is read; `placed` is told after that update.
+        for _ in 0..<20 where dots(in: window).isEmpty || !model.placed { try await Task.sleep(for: .milliseconds(100)) }
+
+        let dot = try XCTUnwrap(dots(in: window).first)
+        XCTAssertEqual(dots(in: window).count, 1)
+        XCTAssertTrue(model.placed)
+        let bars = try XCTUnwrap(PassportTabDotPlacement.bars(in: window))
+        XCTAssertTrue(bars.contains { dot.isDescendant(of: $0) })
+        // By the symbol, or on the iPad's bar of words by the label, of the copy drawn last; beside the copies, never
+        // in one, where the bar draws two.
+        func labels(in view: UIView) -> [UILabel] { [view as? UILabel].compactMap { $0 } + view.subviews.flatMap(labels) }
+        let copies = bars.flatMap(labels).filter { $0.text == "Passport" && !$0.isHidden }
+        let label = try XCTUnwrap(copies.last)
+        let host = try XCTUnwrap(dot.superview)
+        if copies.count > 1 { XCTAssertTrue(copies.allSatisfy { $0.isDescendant(of: host) }) }
+        let symbol = [label.superview, label.superview?.superview].compactMap { $0 }.lazy
+            .compactMap { $0.subviews.first { $0 is UIImageView && !$0.isHidden } }.first
+        let corner = if let symbol {
+            symbol.convert(CGPoint(x: symbol.bounds.maxX + 1.5, y: symbol.bounds.minY + 2.5), to: host)
+        } else {
+            label.convert(CGPoint(x: label.bounds.maxX + 6.5, y: label.bounds.minY + 4), to: host)
+        }
+        // Never under the glass that would turn it the colour of the symbols.
+        XCTAssertFalse(sequence(first: host, next: \.superview).contains { $0 is UIVisualEffectView })
+        XCTAssertEqual(symbol == nil, UIDevice.current.userInterfaceIdiom == .pad)
+        XCTAssertEqual(dot.frame.midX, corner.x, accuracy: 0.5)
+        XCTAssertEqual(dot.frame.midY, corner.y, accuracy: 0.5)
+
+        model.shows = false
+        for _ in 0..<20 where !dots(in: window).isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+        XCTAssertTrue(dots(in: window).isEmpty)
+        XCTAssertTrue(model.placed)
     }
 }

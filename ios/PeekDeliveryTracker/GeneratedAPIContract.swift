@@ -2589,6 +2589,27 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let sjxExpress = CarrierID(rawValue: "sjx-express")
     static let wynnExpress = CarrierID(rawValue: "wynn-express")
     static let zhiteng = CarrierID(rawValue: "zhiteng")
+    static let seventeenPost = CarrierID(rawValue: "17post")
+    static let aoyingInternational = CarrierID(rawValue: "aoying-international")
+    static let chunhong = CarrierID(rawValue: "chunhong")
+    static let domainWide = CarrierID(rawValue: "domain-wide")
+    static let fengcai = CarrierID(rawValue: "fengcai")
+    static let fuxInternational = CarrierID(rawValue: "fux-international")
+    static let gande = CarrierID(rawValue: "gande")
+    static let gaoxiangLogistics = CarrierID(rawValue: "gaoxiang-logistics")
+    static let jiashenghong = CarrierID(rawValue: "jiashenghong")
+    static let jinyangcheng = CarrierID(rawValue: "jinyangcheng")
+    static let krexiInternational = CarrierID(rawValue: "krexi-international")
+    static let leiyiInternational = CarrierID(rawValue: "leiyi-international")
+    static let lfExpress = CarrierID(rawValue: "lf-express")
+    static let maxway = CarrierID(rawValue: "maxway")
+    static let paitongda = CarrierID(rawValue: "paitongda")
+    static let qianliniao = CarrierID(rawValue: "qianliniao")
+    static let safly = CarrierID(rawValue: "safly")
+    static let shenfengxue = CarrierID(rawValue: "shenfengxue")
+    static let yiwuPengyuan = CarrierID(rawValue: "yiwu-pengyuan")
+    static let zhejiangYitong = CarrierID(rawValue: "zhejiang-yitong")
+    static let zhongshengInternational = CarrierID(rawValue: "zhongsheng-international")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -5111,6 +5132,27 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .sjxExpress,
         .wynnExpress,
         .zhiteng,
+        .seventeenPost,
+        .aoyingInternational,
+        .chunhong,
+        .domainWide,
+        .fengcai,
+        .fuxInternational,
+        .gande,
+        .gaoxiangLogistics,
+        .jiashenghong,
+        .jinyangcheng,
+        .krexiInternational,
+        .leiyiInternational,
+        .lfExpress,
+        .maxway,
+        .paitongda,
+        .qianliniao,
+        .safly,
+        .shenfengxue,
+        .yiwuPengyuan,
+        .zhejiangYitong,
+        .zhongshengInternational,
     ]
 
     init(from decoder: Decoder) throws {

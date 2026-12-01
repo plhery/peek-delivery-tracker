@@ -2586,6 +2586,27 @@ value class CarrierId(val rawValue: String) {
         val SjxExpress = CarrierId("sjx-express")
         val WynnExpress = CarrierId("wynn-express")
         val Zhiteng = CarrierId("zhiteng")
+        val SeventeenPost = CarrierId("17post")
+        val AoyingInternational = CarrierId("aoying-international")
+        val Chunhong = CarrierId("chunhong")
+        val DomainWide = CarrierId("domain-wide")
+        val Fengcai = CarrierId("fengcai")
+        val FuxInternational = CarrierId("fux-international")
+        val Gande = CarrierId("gande")
+        val GaoxiangLogistics = CarrierId("gaoxiang-logistics")
+        val Jiashenghong = CarrierId("jiashenghong")
+        val Jinyangcheng = CarrierId("jinyangcheng")
+        val KrexiInternational = CarrierId("krexi-international")
+        val LeiyiInternational = CarrierId("leiyi-international")
+        val LfExpress = CarrierId("lf-express")
+        val Maxway = CarrierId("maxway")
+        val Paitongda = CarrierId("paitongda")
+        val Qianliniao = CarrierId("qianliniao")
+        val Safly = CarrierId("safly")
+        val Shenfengxue = CarrierId("shenfengxue")
+        val YiwuPengyuan = CarrierId("yiwu-pengyuan")
+        val ZhejiangYitong = CarrierId("zhejiang-yitong")
+        val ZhongshengInternational = CarrierId("zhongsheng-international")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5108,6 +5129,27 @@ value class CarrierId(val rawValue: String) {
             SjxExpress,
             WynnExpress,
             Zhiteng,
+            SeventeenPost,
+            AoyingInternational,
+            Chunhong,
+            DomainWide,
+            Fengcai,
+            FuxInternational,
+            Gande,
+            GaoxiangLogistics,
+            Jiashenghong,
+            Jinyangcheng,
+            KrexiInternational,
+            LeiyiInternational,
+            LfExpress,
+            Maxway,
+            Paitongda,
+            Qianliniao,
+            Safly,
+            Shenfengxue,
+            YiwuPengyuan,
+            ZhejiangYitong,
+            ZhongshengInternational,
         )
     }
 }

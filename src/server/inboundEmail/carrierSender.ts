@@ -101,6 +101,30 @@ export function carrierLink(link: string): boolean {
   return Boolean(name) && carriersOfAddress(`@${name}`).length > 0;
 }
 
+/** A name however it is written: "La Poste - Colissimo" is "La Poste / Colissimo". */
+const compactName = (name: string) => name.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+
+let carriersByName: Map<string, CarrierId[]> | undefined;
+
+/**
+ * The carriers a sender's name is one of the names of, however it is written. A carrier's email sent from a mailing
+ * tool's domain still goes by the carrier's name. A shop that also delivers goes by its own (SHOPS).
+ */
+export function carriersNamed(name: string): readonly CarrierId[] {
+  if (!carriersByName) {
+    carriersByName = new Map();
+    for (const [id, definition] of Object.entries(CARRIER_DEFINITIONS)) {
+      if (id === 'unknown') continue;
+      for (const written of [definition.displayName, ...(definition.aliases ?? []), ...Object.values(definition.displayNames ?? {})]) {
+        const key = written ? compactName(written) : '';
+        const carriers = key && ![...SHOPS].some((shop) => key.startsWith(shop)) ? carriersByName.get(key) ?? [] : null;
+        if (carriers && !carriers.includes(id as CarrierId)) carriersByName.set(key, [...carriers, id as CarrierId]);
+      }
+    }
+  }
+  return carriersByName.get(compactName(name)) ?? [];
+}
+
 /** The names the carriers go by, which their emails write where a shop's would stand. */
 export function carrierNames(carriers: readonly CarrierId[]): string[] {
   return carriers.flatMap((carrier) => {

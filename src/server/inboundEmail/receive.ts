@@ -6,9 +6,9 @@ import { HttpError } from '../api';
 import { wakeEmailAddedWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
-import { addParcelsFromText, type ParcelAddition } from '../parcelsFromText';
+import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
-import { carrierNames, carriersOfAddress } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
@@ -151,7 +151,9 @@ export async function openTo(service: SupabaseServiceClient, settings: InboundEm
 export interface MailReading {
   /**
    * The carriers whose own email it is: its numbers are theirs, and its parcels take the name of the shop it says it
-   * carries for, or none. The carrier's mailbox name ("Info", "noreply") says nothing of the parcel.
+   * carries for, or none. The carrier's mailbox name ("Info", "noreply") says nothing of the parcel. An email from
+   * another domain is theirs when it goes by their name and every number it holds is theirs, as a carrier's mailing
+   * tool sends it.
    */
   carriers: readonly CarrierId[];
   /** It says its parcel was delivered: too late for following it to help, it names one already followed, if any. */
@@ -167,15 +169,27 @@ export interface MailReading {
 }
 
 export function mailReading(mail: InboundMail): MailReading {
-  const carriers = carriersOfAddress(mail.origin);
+  const own = carriersOfAddress(mail.origin);
   const delivered = deliveredSubject(mail.subject);
-  const linksOnly = !carriers.length && !delivered && !shippingSubject(mail.subject);
+  const linksOnly = !own.length && !delivered && !shippingSubject(mail.subject);
+  const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
   const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender, mail.origin, mail.text);
   return { carriers, delivered, linksOnly, label };
 }
 
+/**
+ * The carriers an email from none of their sites writes for: those it goes by the name of, once its numbers are all
+ * theirs. A shop that shares a carrier's name keeps it for the parcels other carriers bring.
+ */
+function carriersByTheirName(mail: InboundMail, linksOnly: boolean): readonly CarrierId[] {
+  const named = carriersNamed(mail.sender);
+  if (!named.length) return [];
+  const numbers = trackingNumbersInText(readText(mail, { linksOnly }));
+  return numbers.length && numbers.every(({ match }) => named.includes(match.carrier as CarrierId)) ? named : [];
+}
+
 /** The text of an email that is read for its numbers: an email about no parcel gives its tracking links alone. */
-export function readText(mail: InboundMail, { linksOnly }: MailReading): string {
+export function readText(mail: InboundMail, { linksOnly }: Pick<MailReading, 'linksOnly'>): string {
   return linksOnly ? mail.trackingLinks.join('\n') : mail.text;
 }
 

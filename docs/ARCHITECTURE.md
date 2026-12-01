@@ -533,7 +533,10 @@ Key server modules:
     another country's ending when the name is one company's, not a word several posts use
     (`inboundEmail/carrierSender.ts`); a shop that also delivers stays a shop, and so does a
     person writing from free mail on a carrier's domain or name ("yandex.ru", "skynet.be").
-    A page on a hosting platform is not a carrier's site. A number whose shape proved no carrier is then given the sender's carrier.
+    A page on a hosting platform is not a carrier's site. An email from another domain is the
+    carrier's when its sender goes by one of the carrier's names, written however, and every
+    number it holds is that carrier's, as a carrier's mailing tool sends it; a shop that shares
+    a carrier's name keeps it for parcels other carriers bring. A number whose shape proved no carrier is then given the sender's carrier.
     When no number was read, the one number in that carrier's shape that stands without a
     label is taken, unless a phone number's line holds it. The parcel is named after the
     shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop",

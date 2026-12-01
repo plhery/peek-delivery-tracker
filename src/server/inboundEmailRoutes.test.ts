@@ -558,6 +558,19 @@ describe('an email to a forwarding address', () => {
     expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'DHL Info');
   });
 
+  it('reads an email that goes by a carrier\'s name from another domain as the carrier\'s, when its numbers are all theirs', async () => {
+    const db = account();
+    await posted(mail('"UPS" <notify@mailer.example>', 'Your parcel could not be delivered', `We could not deliver your parcel ${UPS}.`));
+    expect(db.create.mock.calls.map(([, number, label, carrier]) => [number, label, carrier])).toEqual([[UPS, '', 'ups']]);
+    expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'UPS');
+  });
+
+  it('keeps the name of a shop that shares a carrier\'s name for a parcel another carrier brings', async () => {
+    const db = account();
+    await posted(mail('"DHL" <orders@example-shop.com>', 'Shipped', `Tracking: ${UPS}`));
+    expect(db.create.mock.calls.map(([, number, label, carrier]) => [number, label, carrier])).toEqual([[UPS, 'DHL', 'ups']]);
+  });
+
   it('follows a parcel the reader sent, as a seller\'s notice tells, named so in the account\'s language', async () => {
     const db = account({ known: [DHL] });
     const auth = vi.spyOn(SupabaseServiceClient.prototype, 'getAuthAccount')

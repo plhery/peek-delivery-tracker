@@ -1,8 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
-import { carrierNames, carriersOfAddress } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress } from './carrierSender';
 import { readInboundMail } from './mail';
 import { shopNamedIn } from './shopName';
+
+describe('the carriers a sender goes by the name of', () => {
+  it('knows a carrier\'s name however its sender writes it', () => {
+    expect(carriersNamed('Royal Mail')).toEqual(['royal-mail']);
+    expect(carriersNamed('ROYAL-MAIL')).toEqual(['royal-mail']);
+    expect(carriersNamed('  ups ')).toEqual(['ups']);
+  });
+
+  it('takes a shop\'s or a person\'s name, or a carrier\'s beside other words, for none', () => {
+    expect(carriersNamed('Example Shop')).toEqual([]);
+    expect(carriersNamed('UPS Store Example')).toEqual([]);
+    // A shop that also delivers: its emails are the shop's.
+    expect(carriersNamed('AliExpress')).toEqual([]);
+    expect(carriersNamed('')).toEqual([]);
+  });
+});
 
 describe('the carriers an email address writes for', () => {
   it('knows a carrier by its own site, whatever the mail system in front of it', () => {

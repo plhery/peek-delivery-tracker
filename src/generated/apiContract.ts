@@ -84753,6 +84753,36 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://fsyahua.kingtrans.cn/WebTrack"
+  },
+  "blex56": {
+    "displayName": "Benli Supply Chain",
+    "aliases": [
+      "奔力供应链",
+      "奔力物流",
+      "深圳市奔力供应链管理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1a5fa8",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "blex56"
+    },
+    "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=6aHhr68h%2BtTc5UwgevygUA%3D%3D&unit={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/Pub/UnitListDetail$",
+        "query": "^(?=(?:.*&)?companyid=6aHhr68h[+ ]tTc5UwgevygUA==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://wx.lqfast.com/Pub/UnitCheck?CompanyId=6aHhr68h%2BtTc5UwgevygUA%3D%3D"
   }
 } as const;
 
@@ -87373,7 +87403,8 @@ export const CARRIER_IDS = [
   "tayari-courier",
   "tumaboda",
   "vipex",
-  "yahua"
+  "yahua",
+  "blex56"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

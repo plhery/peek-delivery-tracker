@@ -2840,6 +2840,11 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("P/1234/LABC2026"), "P1234LABC2026")
         XCTAssertEqual(CarrierCatalog.normalize("P/1234/LABC/1999"), "P/1234/LABC/1999")
         XCTAssertEqual(CarrierCatalog.normalize("AB/12"), "AB/12")
+        // Two typing slips: YQ typed as QY after five letters and ten digits, and a DHL licence plate without its J.
+        XCTAssertEqual(CarrierCatalog.normalize("jseaa 9999999999 qy"), "JSEAA9999999999YQ")
+        XCTAssertEqual(CarrierCatalog.normalize("JSEAA999999999QY"), "JSEAA999999999QY")
+        XCTAssertEqual(CarrierCatalog.normalize("JD000030999999999999999999"), "JJD000030999999999999999999")
+        XCTAssertEqual(CarrierCatalog.normalize("JD00003099999999999999999"), "JD00003099999999999999999")
     }
 
     /// A Tiui folio keeps its hyphens under Tiui alone; the same shape under another carrier normalizes.

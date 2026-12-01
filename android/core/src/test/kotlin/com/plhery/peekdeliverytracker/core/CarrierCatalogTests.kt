@@ -2664,6 +2664,11 @@ class CarrierCatalogTests {
         assertEquals("P1234LABC2026", CarrierCatalog.normalize("P/1234/LABC2026"))
         assertEquals("P/1234/LABC/1999", CarrierCatalog.normalize("P/1234/LABC/1999"))
         assertEquals("AB/12", CarrierCatalog.normalize("AB/12"))
+        // Two typing slips: YQ typed as QY after five letters and ten digits, and a DHL licence plate without its J.
+        assertEquals("JSEAA9999999999YQ", CarrierCatalog.normalize("jseaa 9999999999 qy"))
+        assertEquals("JSEAA999999999QY", CarrierCatalog.normalize("JSEAA999999999QY"))
+        assertEquals("JJD000030999999999999999999", CarrierCatalog.normalize("JD000030999999999999999999"))
+        assertEquals("JD00003099999999999999999", CarrierCatalog.normalize("JD00003099999999999999999"))
     }
 
     /** A Tiui folio keeps its hyphens under Tiui alone; the same shape under another carrier normalizes. */

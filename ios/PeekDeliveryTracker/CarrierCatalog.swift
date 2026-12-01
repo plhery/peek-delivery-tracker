@@ -1550,18 +1550,23 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets;
     /// other bracketed identifiers stay as typed, since (420), for one, carries a ZIP. An Australia
     /// Post label's whole linear barcode reads as its article ID (`australiaPostBarcodeArticleId`). A NO
-    /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped.
+    /// LIMIT shipment number, P/1234/LABC/2026, reads the same without its slashes, which are dropped. Two
+    /// typing slips read as the shared engine reads them: five letters, ten digits and QY is a waybill of five
+    /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped, and JD000030 and
+    /// eighteen digits is a DHL licence plate typed without the J its label prints before JD.
     static func normalize(_ raw: String) -> String {
         let value = raw.uppercased()
         guard let separators = expression(separatorPattern) else { return value }
-        let compact = separators.stringByReplacingMatches(
+        let typed = separators.stringByReplacingMatches(
             in: value,
             range: NSRange(value.startIndex..., in: value),
             withTemplate: ""
         )
+        let compact = matches(typed, pattern: "^[A-Z]{5}[0-9O]{10}QY$") ? String(typed.dropLast(2)) + "YQ" : typed
         if matches(compact, pattern: "^\\(00\\)[0-9]{18}$") { return "00" + compact.dropFirst(4) }
         if let article = australiaPostBarcodeArticleId(compact) { return article }
         if compact.contains("/"), let shipment = noLimitShipmentNumber(compact) { return shipment }
+        if matches(compact, pattern: "^JD000030[0-9]{18}$") { return "J" + compact }
         return compact
     }
 

@@ -1286,13 +1286,18 @@ class CarrierCatalog private constructor(
          * "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets; other
          * bracketed identifiers stay as typed, since (420), for one, carries a ZIP. An Australia Post label's whole
          * linear barcode reads as its article ID ([australiaPostBarcodeArticleId]). A NO LIMIT shipment number,
-         * P/1234/LABC/2026, reads the same without its slashes, which are dropped. */
+         * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Two typing slips read as the shared
+         * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
+         * and others) with its last two letters swapped, and JD000030 and eighteen digits is a DHL licence plate typed
+         * without the J its label prints before JD. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
-            val compact = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
+            val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
+            val compact = if (matches(typed, "^[A-Z]{5}[0-9O]{10}QY$")) typed.dropLast(2) + "YQ" else typed
             if (matches(compact, "^\\(00\\)[0-9]{18}$")) return "00" + compact.substring(4)
             australiaPostBarcodeArticleId(compact)?.let { return it }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
+            if (matches(compact, "^JD000030[0-9]{18}$")) return "J$compact"
             return compact
         }
 

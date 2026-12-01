@@ -100,7 +100,8 @@ it('uses a trusted visitor country for recognition, not universal preflight, wit
   }), { params: Promise.resolve({}) });
   expect(response.status).toBe(200);
   const answer = await response.json();
-  expect(answer.asked).toEqual(bothBatches(number, { countryHint: 'FR' }));
+  // The last resorts follow when none of the others knows the number.
+  expect(answer.asked).toEqual([...bothBatches(number, { countryHint: 'FR' }), ...outsideBatch(number, { countryHint: 'FR' })]);
   expect(asked()).toEqual(answer.asked);
   expect(preflightTracking).toHaveBeenCalledWith(number, expect.any(SupabaseServiceClient), expect.any(AbortSignal));
 });

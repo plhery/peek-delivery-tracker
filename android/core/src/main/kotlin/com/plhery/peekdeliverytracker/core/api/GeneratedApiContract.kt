@@ -2653,6 +2653,20 @@ value class CarrierId(val rawValue: String) {
         val Auhawk = CarrierId("auhawk")
         val Jialin56 = CarrierId("jialin56")
         val Lianyeint = CarrierId("lianyeint")
+        val AfrexExpress = CarrierId("afrex-express")
+        val AifolaExpress = CarrierId("aifola-express")
+        val Amezam = CarrierId("amezam")
+        val GlobalExpressTz = CarrierId("global-express-tz")
+        val HozacLogistics = CarrierId("hozac-logistics")
+        val HygieneCourier = CarrierId("hygiene-courier")
+        val Macspeedys = CarrierId("macspeedys")
+        val Makizto = CarrierId("makizto")
+        val MercuryExpressZm = CarrierId("mercury-express-zm")
+        val OptionCouriers = CarrierId("option-couriers")
+        val PlatinumCourier = CarrierId("platinum-courier")
+        val SatcoExpress = CarrierId("satco-express")
+        val Tinikaa = CarrierId("tinikaa")
+        val Zampost = CarrierId("zampost")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5242,6 +5256,20 @@ value class CarrierId(val rawValue: String) {
             Auhawk,
             Jialin56,
             Lianyeint,
+            AfrexExpress,
+            AifolaExpress,
+            Amezam,
+            GlobalExpressTz,
+            HozacLogistics,
+            HygieneCourier,
+            Macspeedys,
+            Makizto,
+            MercuryExpressZm,
+            OptionCouriers,
+            PlatinumCourier,
+            SatcoExpress,
+            Tinikaa,
+            Zampost,
         )
     }
 }

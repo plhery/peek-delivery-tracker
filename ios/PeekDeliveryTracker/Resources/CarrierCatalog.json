@@ -85480,6 +85480,399 @@
       "linkRules": [],
       "detectionRules": [],
       "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=682c2ed981cc225f364b6001"
+    },
+    "afrex-express": {
+      "displayName": "Afrex Express",
+      "aliases": [
+        "Afrex Group Ltd"
+      ],
+      "countries": [
+        "TZ"
+      ],
+      "color": "#f50a2d",
+      "selectable": true,
+      "timezone": "Africa/Dar_es_Salaam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://afrex.co.tz/track?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "afrex.co.tz"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "tracking",
+            "t"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://afrex.co.tz/book?section=track"
+    },
+    "aifola-express": {
+      "displayName": "Aifola Express",
+      "aliases": [
+        "Aifola Express Ltd",
+        "Aifola Express Cargo"
+      ],
+      "countries": [
+        "TZ"
+      ],
+      "color": "#d42029",
+      "selectable": true,
+      "timezone": "Africa/Dar_es_Salaam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://aifolaexpress.co.tz/track?ref={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "aifolaexpress.co.tz"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "ref"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://aifolaexpress.co.tz/track"
+    },
+    "amezam": {
+      "displayName": "AmeZam",
+      "aliases": [
+        "AmeZam Shipping"
+      ],
+      "countries": [
+        "US",
+        "CA",
+        "ZM",
+        "MW",
+        "BW",
+        "CD",
+        "ZW",
+        "NA",
+        "ZA"
+      ],
+      "color": "#4c923a",
+      "selectable": true,
+      "timezone": "Africa/Lusaka",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://amezam.com/tracking/?tracking_number={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "amezam.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "tracking_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://amezam.com/tracking/"
+    },
+    "global-express-tz": {
+      "displayName": "Global Express Logistics",
+      "aliases": [
+        "Global Emergency Medical Services Ltd",
+        "Global Express Logistics Tanzania"
+      ],
+      "countries": [
+        "TZ"
+      ],
+      "color": "#d6202b",
+      "selectable": true,
+      "timezone": "Africa/Dar_es_Salaam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://globalexpress.co.tz/tracking?number={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "globalexpress.co.tz"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://globalexpress.co.tz/tracking"
+    },
+    "hozac-logistics": {
+      "displayName": "Hozac Logistics",
+      "countries": [
+        "TZ"
+      ],
+      "color": "#faa41a",
+      "selectable": true,
+      "timezone": "Africa/Dar_es_Salaam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.hozac.co.tz/ts/track-status.php"
+    },
+    "hygiene-courier": {
+      "displayName": "Hygiene Courier",
+      "aliases": [
+        "Hygiene Couriers Ltd",
+        "Hygiene Couriers"
+      ],
+      "countries": [
+        "UG"
+      ],
+      "color": "#ec3824",
+      "selectable": true,
+      "timezone": "Africa/Kampala",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.hygienecourier.com/Track.html"
+    },
+    "macspeedys": {
+      "displayName": "MacSpeedy's",
+      "aliases": [
+        "MacSpeedy's Messengers Ltd",
+        "MacSpeedys",
+        "Mac Speedys"
+      ],
+      "countries": [
+        "ZM"
+      ],
+      "color": "#92b62e",
+      "selectable": true,
+      "timezone": "Africa/Lusaka",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.macspeedys.com/"
+    },
+    "makizto": {
+      "displayName": "Makizto",
+      "aliases": [
+        "Makizto Uganda Limited",
+        "Makizto Courier and Logistics Ltd",
+        "Makizto Courier"
+      ],
+      "countries": [
+        "UG"
+      ],
+      "color": "#f02830",
+      "selectable": true,
+      "timezone": "Africa/Kampala",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://makizto-track-and-tr-bbgb.bolt.host/#/track/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "makizto-track-and-tr-bbgb.bolt.host"
+          ],
+          "pathPattern": "^/?$",
+          "fragment": "^/track/(\\d{6})$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://makizto-track-and-tr-bbgb.bolt.host/"
+    },
+    "mercury-express-zm": {
+      "displayName": "Mercury Express Logistics",
+      "aliases": [
+        "Mecury Express Logistics",
+        "Mercury Express Zambia"
+      ],
+      "countries": [
+        "ZM"
+      ],
+      "color": "#0001fa",
+      "selectable": true,
+      "timezone": "Africa/Lusaka",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://www.mercury.co.zm/mes/index/trackshipment/?barcode=&waybill={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mercury.co.zm"
+          ],
+          "pathPattern": "^/mes/index/trackshipment/?$",
+          "params": [
+            "waybill"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.mercury.co.zm/mes/index/trackshipment/"
+    },
+    "option-couriers": {
+      "displayName": "Option Couriers",
+      "aliases": [
+        "Almko Investment Ltd",
+        "Option Couriers Tanzania"
+      ],
+      "countries": [
+        "TZ"
+      ],
+      "color": "#1b3663",
+      "selectable": true,
+      "timezone": "Africa/Dar_es_Salaam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "option-couriers"
+      },
+      "trackingUrlTemplate": "https://optioncouriers.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "optioncouriers.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://optioncouriers.pperfect.com/",
+      "helpUrl": "https://optioncouriers.co.tz/#contact-us"
+    },
+    "platinum-courier": {
+      "displayName": "Platinum Courier Services",
+      "aliases": [
+        "Platinum Motors and Courier Services",
+        "Platinum Courier"
+      ],
+      "countries": [
+        "ZM"
+      ],
+      "color": "#450a0a",
+      "selectable": true,
+      "timezone": "Africa/Lusaka",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://platinumcourier.co.zm/tracking?code={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "platinumcourier.co.zm"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "code"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://platinumcourier.co.zm/tracking"
+    },
+    "satco-express": {
+      "displayName": "SATCO Express",
+      "aliases": [
+        "SATCO"
+      ],
+      "countries": [
+        "TZ"
+      ],
+      "color": "#ff7101",
+      "selectable": true,
+      "timezone": "Africa/Dar_es_Salaam",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://satcoexpress.co.tz/track?ref={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "satcoexpress.co.tz"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "ref"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://satcoexpress.co.tz/track"
+    },
+    "tinikaa": {
+      "displayName": "Tinikaa",
+      "aliases": [
+        "Tinikaa Pick & Drop"
+      ],
+      "countries": [
+        "ZM"
+      ],
+      "color": "#0b0d10",
+      "selectable": true,
+      "timezone": "Africa/Lusaka",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://tinikaa.com/track?ref={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tinikaa.com"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "ref"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tinikaa.com/track"
+    },
+    "zampost": {
+      "displayName": "Zampost",
+      "aliases": [
+        "Zambia Postal Services Corporation",
+        "Zambia Post",
+        "Zambia Postal Services"
+      ],
+      "countries": [
+        "ZM"
+      ],
+      "color": "#da251c",
+      "selectable": true,
+      "timezone": "Africa/Lusaka",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.postglobalonline.com/postglobal/zambia/vpo/Track.aspx"
     }
   }
 }

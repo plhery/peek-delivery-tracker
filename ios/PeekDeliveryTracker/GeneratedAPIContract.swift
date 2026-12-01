@@ -2656,6 +2656,20 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let auhawk = CarrierID(rawValue: "auhawk")
     static let jialin56 = CarrierID(rawValue: "jialin56")
     static let lianyeint = CarrierID(rawValue: "lianyeint")
+    static let afrexExpress = CarrierID(rawValue: "afrex-express")
+    static let aifolaExpress = CarrierID(rawValue: "aifola-express")
+    static let amezam = CarrierID(rawValue: "amezam")
+    static let globalExpressTz = CarrierID(rawValue: "global-express-tz")
+    static let hozacLogistics = CarrierID(rawValue: "hozac-logistics")
+    static let hygieneCourier = CarrierID(rawValue: "hygiene-courier")
+    static let macspeedys = CarrierID(rawValue: "macspeedys")
+    static let makizto = CarrierID(rawValue: "makizto")
+    static let mercuryExpressZm = CarrierID(rawValue: "mercury-express-zm")
+    static let optionCouriers = CarrierID(rawValue: "option-couriers")
+    static let platinumCourier = CarrierID(rawValue: "platinum-courier")
+    static let satcoExpress = CarrierID(rawValue: "satco-express")
+    static let tinikaa = CarrierID(rawValue: "tinikaa")
+    static let zampost = CarrierID(rawValue: "zampost")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -5245,6 +5259,20 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .auhawk,
         .jialin56,
         .lianyeint,
+        .afrexExpress,
+        .aifolaExpress,
+        .amezam,
+        .globalExpressTz,
+        .hozacLogistics,
+        .hygieneCourier,
+        .macspeedys,
+        .makizto,
+        .mercuryExpressZm,
+        .optionCouriers,
+        .platinumCourier,
+        .satcoExpress,
+        .tinikaa,
+        .zampost,
     ]
 
     init(from decoder: Decoder) throws {

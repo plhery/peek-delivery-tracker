@@ -1409,7 +1409,9 @@ export function buildEvents(
   const deliveryTime = current === 'delivered' && typeof result.delivered_at === 'string'
     && /[T ]\d{2}:\d{2}/.test(result.delivered_at) ? eventTimestamp(result.delivered_at, timezone) : null;
   const explicitDelivery = deliveryTime && (!observedAt || !datedAfterCheck(deliveryTime, 'UTC', observedAt)) ? deliveryTime : null;
-  if (rows.length === 0 && current && result.last_status_text) {
+  // A summary behind the stored scans writes no row: dated at the instant of the scan it trails, it would win the tie.
+  const summaryBehind = summaryBehindStored(parcel, result, carrierId);
+  if (rows.length === 0 && current && result.last_status_text && !summaryBehind) {
     const description = String(result.last_status_text);
     const occurredAt = explicitDelivery ?? eventTimestamp(result.last_update, timezone);
     if (occurredAt) {
@@ -1453,6 +1455,7 @@ export function buildEvents(
     && !currentAlreadyTimed
     && !summaryIsWordedSetback
     && !summaryHoldsReturn
+    && !summaryBehind
   ) {
     const matchingEvent = scans.find((_, index) => stages[index] === current);
     const description = String(
@@ -3213,7 +3216,7 @@ export class TrackingSyncService {
       // A fallback that knows less is no error: what is saved stays, as with an older snapshot.
       const fallbackWithoutProgress = anomalies.includes('fallback_without_progress');
       const keepSaved = progressDisappeared || fallbackWithoutProgress || fewerStoredScans || othersProgress || reread
-        || fetched.preserveHistory === true;
+        || fetched.preserveHistory === true || summaryBehindStored(parcel, result, sourceCarrierId!);
       // Copies a universal provider read in the wrong zone must not make a result
       // look fresher, or the carrier's own reply older, than it is: neither those
       // the sync matched nor those it could not tell from the carrier's scans.
@@ -4216,6 +4219,28 @@ function providerIdentification(
   const watermark = Date.parse(String(routing.last_event_at ?? ''));
   return events.some((event) => progress(event) && Date.parse(String(event.occurred_at)) <= now.getTime() + 3_600_000)
     || stored.some((event) => progress(event) && Date.parse(String(event.occurred_at)) === watermark);
+}
+
+/**
+ * Whether an answer is the carrier's summary alone (`summary_only`: its scans call was too slow), dated at or before a
+ * stored scan that shows its stage or a further one: it says nothing new, and what is saved stays. Swiss Post's
+ * "ON_GOING_DELIVERY" reads in transit, and dated at the round's own scan it would take the parcel back.
+ */
+function summaryBehindStored(parcel: JsonObject, result: CarrierResult, carrierId: string): boolean {
+  return result.summary_only === true && !(result.events ?? []).length && storedScanReaches(
+    parcel, resultStage(result) ?? 'in_transit', eventTimestamp(result.last_update, resultTimezone(carrierId, result)));
+}
+
+/**
+ * Whether a stored scan dated at `at` or later shows `stage` or a further one: the same stage, or a stage `stageRank`
+ * ranks as far or further (any moving stage after another). A final stage is reached by its own scan alone.
+ */
+function storedScanReaches(parcel: JsonObject, stage: string, at: string | null): boolean {
+  const since = Date.parse(String(at ?? ''));
+  if (!Number.isFinite(since)) return false;
+  const rank = stageRank(stage);
+  return storedEventIdentities(parcel).some((row) => Date.parse(String(row.occurred_at ?? '')) >= since
+    && (row.stage === stage || (rank >= 0 && stageRank(String(row.stage ?? '')) >= rank)));
 }
 
 /** The stored event identities a sync loader embedded; none when the parcel came from elsewhere. */

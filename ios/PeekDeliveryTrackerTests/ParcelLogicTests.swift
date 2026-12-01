@@ -6719,11 +6719,20 @@ extension ParcelLogicTests {
                 host.didMove(toParent: container)
                 window.isHidden = false
                 defer { window.isHidden = true }
-                try await Task.sleep(for: .milliseconds(900))
                 let label = "\(mode)-\(Int(size.width))x\(Int(size.height))"
-                let heard = accessibilityLabels(host.view)
                 let picture = localizer.text("landing.pip.open")
                 let order = [localizer.text("arrival.signInTitle"), localizer.text("peek.title"), answer, picture]
+                // What VoiceOver finds, in order and where: read once the screen has come in and stands still, which
+                // takes a slow machine a few seconds.
+                let found = { self.accessibilityElements(host.view).map { "\($0.accessibilityLabel ?? "") \($0.accessibilityFrame)" } }
+                var settled: [String] = []
+                for _ in 0..<40 {
+                    try await Task.sleep(for: .milliseconds(250))
+                    let now = found()
+                    if now == settled, order.allSatisfy({ word in now.contains { $0.hasPrefix(word + " (") } }) { break }
+                    settled = now
+                }
+                let heard = accessibilityLabels(host.view)
                 let at = order.map { word in heard.firstIndex(of: word) }
                 XCTAssertEqual(at.compactMap { $0 }.count, order.count, "\(label): \(heard)")
                 XCTAssertEqual(at.compactMap { $0 }, at.compactMap { $0 }.sorted(), "\(label): \(heard)")
@@ -6734,13 +6743,31 @@ extension ParcelLogicTests {
                 if let ribbon = heard.firstIndex(where: { $0.hasPrefix("Works with") }) {
                     XCTAssertEqual(ribbon, heard.count - 1, "\(label): \(heard)")
                 }
-                // The lane rolls on, and what VoiceOver finds stands still: the same words in the same places.
-                let found = { self.accessibilityElements(host.view).map { "\($0.accessibilityLabel ?? "") \($0.accessibilityFrame)" } }
-                let before = found()
+                // What VoiceOver finds stands still: the same words in the same places.
                 try await Task.sleep(for: .milliseconds(600))
-                XCTAssertEqual(found(), before, label)
+                XCTAssertEqual(found(), settled, label)
             }
         }
+        // The fleet rolling on its own: VoiceOver finds its caption alone, read as the first five carriers, where it
+        // stands, and nothing of the lane moving under it.
+        let host = UIHostingController(rootView: CarrierFleet(rolling: true).environmentObject(localizer).frame(width: 390))
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = host
+        host.view.frame = CGRect(x: 0, y: 0, width: 390, height: 120)
+        window.isHidden = false
+        defer { window.isHidden = true }
+        let fleet = { self.accessibilityElements(host.view).map { "\($0.accessibilityLabel ?? "") \($0.accessibilityFrame)" } }
+        var rolled: [String] = []
+        for _ in 0..<20 where rolled.isEmpty {
+            try await Task.sleep(for: .milliseconds(250))
+            rolled = fleet()
+        }
+        XCTAssertEqual(rolled.count, 1, "\(rolled)")
+        XCTAssertEqual(rolled.first?.hasPrefix("Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS and thousands more carriers ("), true, "\(rolled)")
+        let frame = try XCTUnwrap(accessibilityElements(host.view).first).accessibilityFrame
+        XCTAssertTrue(window.bounds.contains(frame), "\(frame)")
+        try await Task.sleep(for: .milliseconds(600))
+        XCTAssertEqual(fleet(), rolled)
     }
 
     func testTheWelcomePictureGrowsByWhatItsWordsOutgrow() {

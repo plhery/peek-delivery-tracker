@@ -728,6 +728,8 @@ struct CarrierFleet: View {
                 .foregroundStyle(Brand.secondaryText)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+                // VoiceOver reads the fleet here, as its first five carriers, where it stands still.
+                .accessibilityLabel(localizer.text("landing.ribbon.label", ["carriers": Self.carriers.prefix(5).map(name).joined(separator: ", ")]))
             // The line is wider than the screen and must not widen it. It is as tall as the names.
             Color.clear
                 .frame(height: max(20, height))
@@ -755,11 +757,9 @@ struct CarrierFleet: View {
                         .init(color: .black, location: 0.9), .init(color: .clear, location: 1),
                     ], startPoint: .leading, endPoint: .trailing)
                 }
-                // The names moving at every frame are kept from VoiceOver, which reads the fleet as its label alone.
+                // The lane moves at every frame, and runs past the screen's edges: VoiceOver never finds it.
                 .accessibilityHidden(true)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(localizer.text("landing.ribbon.label", ["carriers": Self.carriers.prefix(5).map(name).joined(separator: ", ")]))
     }
 
     private var line: some View {

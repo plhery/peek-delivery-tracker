@@ -1,6 +1,6 @@
 ---
 title: Huaya Express csomagkövetés: HYYT-számok és hol állnak meg
-description: Kövess Huaya Express (华亚运通) csomagot Kantonból: HYYT…GZ formátum, a beolvasások jelentése, miért állnak le a frissítések az átadásnál és kontakt.
+description: Kövess Huaya Express (华亚运通) csomagot Kantonból: HYYT…GZ formátum, a beolvasások jelentése, miért állnak le a frissítések az átadásnál és kihez fordulj.
 slug: huaya-express-csomagkovetes
 published: 2026-12-01
 updated: 2026-12-01
@@ -47,7 +47,7 @@ A Huaya időpontjai időzóna nélkül érkeznek: pekingi idő szerintiek, kivé
 
 ## Ki kézbesíti a Huaya Express csomagokat
 
-A Huaya követési naplója nem nevez meg kézbesítő céget és második számot sem, eltekintve a DHL-től a Németországon át haladó vonalon másolt DHL-beolvasásokban, a J&T Expresstől a Mexikóba tartó vonalon másolt beolvasásokban, valamint az Early Birdtől a svéd sorban. A weboldala sem dönti el a kérdést: az eladóknak szóló oldalai ellentmondanak egymásnak. Az egyesült királyságbeli vonal oldala a USPS-szel végződik, az ausztráliai vonal oldala pedig az USA-ba repítteti a csomagot a USPS számára. A csomagodat az a futár kézbesíti, amelyet az eladó megnevez, ezért kérdezd meg az eladótól a futár nevét és követési számát. A behozatali díjakkal a [vámon visszatartott csomagok](guide:customs) oldal foglalkozik.
+A Huaya követési naplója nem nevez meg kézbesítő céget és második számot sem, eltekintve a DHL-től a Németországon át haladó vonalon másolt DHL-beolvasásokban, a J&T Expresstől a Mexikóba tartó vonalon másolt beolvasásokban, valamint az Early Birdtől a svéd sorban. A weboldala sem dönti el a kérdést: az eladóknak szóló oldalai ellentmondanak önmaguknak. Az egyesült királyságbeli vonal oldala a USPS-szel végződik, az ausztráliai vonal oldala pedig az USA-ba repítteti a csomagot a USPS számára. A csomagodat az a futár kézbesíti, amelyet az eladó megnevez, ezért kérdezd meg az eladótól a futár nevét és követési számát. A behozatali díjakkal a [vámon visszatartott csomagok](guide:customs) oldal foglalkozik.
 
 ## Nem érkezik meg a Huaya Express csomag vagy elakadt a követés
 
@@ -92,7 +92,7 @@ A Huaya nem tesz közzé számformátumot; a Peek által ismert fuvarlevelek 18 
 
 ### Miért állt meg a Huaya követésem az „It has been handed over to the service provider.” sornál?
 
-A Huaya szakasza véget ér, amint az országod helyi futára felveszi a csomagot a behozatali vámkezelés után. A Huaya sem ezt a futárt, sem a számát nem nevezi meg, még akkor sem, ha egy amerikai futár beolvasásait továbbítja (olykor egészen a `Delivered` állapotig); csak egy németországi DHL-vonal és egy Mexikóba tartó vonal, amelyek DHL- és J&T Express-beolvasásait másolja, valamint az Early Bird nevét említő svéd vonal árulja el, ki kézbesít. Kérdezd meg az eladótól a futárt és a számát.
+A Huaya szakasza véget ér, amint az országod helyi futára felveszi a csomagot a behozatali vámkezelés után. A Huaya sem ezt a futárt, sem a számát nem nevezi meg, még akkor sem, ha egy amerikai futár beolvasásait továbbítja (olykor egészen a `Delivered` állapotig); csak egy németországi DHL-vonal és egy Mexikóba tartó vonal, amelyeknek DHL- és J&T Express-beolvasásait másolja, valamint az Early Bird nevét említő svéd vonal árulja el, ki kézbesít. Kérdezd meg az eladótól a futárt és a számát.
 
 ### Kihez forduljak eltűnt vagy késő Huaya Express csomag esetén?
 

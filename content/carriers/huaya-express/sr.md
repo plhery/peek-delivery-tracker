@@ -32,7 +32,7 @@ Sistem praćenja Huaya ima kinesku i englesku verziju. Redovi skeniranja koje Pe
 | --- | --- |
 | `Shipping Label Created` | Postoji nalepnica prevoznika koji će ga dostaviti u vašoj zemlji: samo podaci porudžbine, Huaya još nema paket. |
 | `Shipment not yet received or processed` | Takođe red dostavnog prevoznika, prosleđen pre nego što paket stigne do sabirne tačke Huaya: taj prevoznik ima samo podatke porudžbine, a ni Huaya još nema paket. |
-| `Package received & scanned at warehouse`, `到达收货点` | Huaya ima paket u svom skladištu u Guangdžou: prvo skeniranje u njenim rukama. Kineski red kaže da je stigao na prijemnu tačku. |
+| `Package received & scanned at warehouse`, `到达收货点` | Huaya ima paket u svom skladištu u Guangdžouu: prvo skeniranje u njenim rukama. Kineski red kaže da je stigao na prijemnu tačku. |
 | `Package departed from the warehouse` | Napustio je to skladište. |
 | `Customs export clearance completed` | Kontinentalna Kina ga je oslobodila za izvoz. Uvozna provera vaše zemlje dolazi kasnije. |
 | `Package handed over to airline` | Predato avio-kompaniji za međunarodni deo puta. |
@@ -51,13 +51,13 @@ Zapis praćenja Huaya ne navodi dostavnu kompaniju ni drugi broj, osim DHL-a u s
 
 ## Paket Huaya Express ne stiže ili praćenje stoji
 
-**Poslednji red `It has been handed over to the service provider.`** Sistem praćenja Huaya posle njega možda neće dodati ništa: kasniji redovi viđeni do sada su skeniranja američkog prevoznika, od `Arrived at Origin Hub` sve do `Delivered`. Paket sada putuje pod sopstvenim brojem lokalnog prevoznika: pitajte prodavca za prevoznika i taj broj i pratite ga tamo. Pozadina u članku [praćenje paketa iz Kine](guide:tracking-from-china).
+**Poslednji red `It has been handed over to the service provider.`** Sistem praćenja Huaya posle njega možda neće dodati ništa: kasniji redovi viđeni do sada su skeniranja američkog prevoznika, od `Arrived at Origin Hub` sve do `Delivered`. Paket sada putuje pod sopstvenim brojem lokalnog prevoznika: pitajte prodavca za prevoznika i taj broj i pratite ga tamo. Više o tome u članku [praćenje paketa iz Kine](guide:tracking-from-china).
 
 **Čekanje posle reda za uvoznu carinu.** Carina je završena i paket čeka da ga preuzme lokalni prevoznik. Ako prođe nekoliko dana bez reda o predaji, javite prodavcu. Pogledajte [zašto praćenje prestaje da se ažurira](guide:tracking-not-updating).
 
 **Nema rezultata.** Peek tumači odgovor Huaya na nepoznat broj (iznad) kao da Huaya vodi pošiljku još bez skeniranja: Peek nastavlja da proverava i prikazuje „Waiting for Huaya Express”, bez zahteva da proverite broj. Zato sami proverite ono što ste ukucali prema poruci prodavca: HYYT, dvanaest cifara, GZ. Ako je tačno, a Huaya i dalje nema ništa, zamolite prodavca da potvrdi da je rezervisao paket preko Huaya.
 
-**Kasni, izgubljen je ili vraćen.** Uslovi reklamacija Huaya napisani su za prodavnice koje zakazuju kod nje, a ne za vas. Zatražite od prodavca nov paket ili povraćaj novca, a ako prodavac prestane da odgovara, otvorite spor na platformi na kojoj ste kupili. Pogledajte [izgubljeni paketi](guide:lost-parcel), [vraćeno pošiljaocu](guide:returned-to-sender) i [dostavljeno, ali nije primljeno](guide:delivered-not-received).
+**Kasni, izgubljen je ili vraćen.** Uslovi reklamacija Huaya napisani su za prodavnice koje šalju preko nje, a ne za vas. Zatražite od prodavca nov paket ili povraćaj novca, a ako prodavac prestane da odgovara, otvorite spor na platformi na kojoj ste kupili. Pogledajte [izgubljeni paketi](guide:lost-parcel), [vraćeno pošiljaocu](guide:returned-to-sender) i [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 
 ## Kontakt broj i korisnička podrška Huaya Express
 
@@ -66,7 +66,7 @@ Ono što navodi hyytgz.com, sve na kineskom:
 - **Telefon**: 18039073131, koji sajt naziva korisničkom linijom kompanije (公司服务热线). To je kineski mobilni broj: dodajte +86 kada zovete van kontinentalne Kine. Radno vreme i jezici nisu navedeni.
 - **Imejl**: 2065332407@qq.com, QQ Mail adresa označena kao imejl kompanije (公司邮箱).
 - **Formular**: stranica 投诉建议 (žalbe i predlozi) traži vaše ime, broj mobilnog telefona, imejl adresu i poruku.
-- **Lokacija**: okrug Baiyun u Guangdžou (广州市白云区), kako stoji u podnožju njenih stranica.
+- **Lokacija**: okrug Baiyun u Guangdžouu (广州市白云区), kako stoji u podnožju njenih stranica.
 
 Stranice 关于我们 (o nama) i 服务网点 (filijale) ne sadrže ništa osim naslova i nijedna stranica nije napisana za primaoce. Za sve u vezi sa vašom porudžbinom počnite od prodavnice.
 
@@ -78,7 +78,7 @@ Peek preuzima ažuriranja iz sopstvenog sistema praćenja Huaya: svaki red reči
 
 Zapis Huaya ne daje Peeku nijednu dostavnu kompaniju ni broj za dalje praćenje, pa Peek ostaje na sistemu praćenja Huaya, čija se istorija završava redom o predaji ili skeniranjima američkog prevoznika posle njega, ponekad do dostave; samo na liniji preko DHL-a u Nemačkoj ili na liniji za Meksiko ide dalje, sa skeniranjima DHL-a ili J&T Expressa koja Huaya kopira. Da biste pratili ostatak, dodajte broj lokalnog prevoznika dobijen od prodavca kao drugi paket.
 
-Peek oba carinska reda računa kao u tranzitu jer prijavljuju carinjenje a ne zadržavanje, dok kineski `航班落地，清关中` (sletelo, carinjenje u toku) vodi kao „At customs”. Tako vas od sopstvenih redova Huaya „Important steps” (dostava, preuzimanje, carina, neuspeli pokušaji i povraćaji) obaveštava samo za taj jedan, a „Delivery only” ostaje bez obaveštenja. Kopirana skeniranja DHL-a i J&T Expressa i skeniranja američkog prevoznika obaveštavaju vas kao kod svakog drugog prevoznika: dostavna ruta i dostava i pod „Delivery only”.
+Peek oba carinska reda računa kao u tranzitu jer prijavljuju carinjenje a ne zadržavanje, dok kineski `航班落地，清关中` (let je sleteo, carinjenje u toku) vodi kao „At customs”. Tako vas od sopstvenih redova Huaya „Important steps” (dostava, preuzimanje, carina, neuspeli pokušaji i povraćaji) obaveštava samo o tom jednom, a „Delivery only” ostaje bez obaveštenja. Kopirana skeniranja DHL-a i J&T Expressa i skeniranja američkog prevoznika obaveštavaju vas kao kod svakog drugog prevoznika: dostavna ruta i dostava i pod „Delivery only”.
 
 ## Pitanja o praćenju Huaya Express
 

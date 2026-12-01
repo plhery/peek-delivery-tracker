@@ -47,7 +47,7 @@ Orele Huaya vin fără fus orar: sunt pe ora Beijingului, cu excepția scanăril
 
 ## Cine livrează coletele Huaya Express
 
-Istoricul de urmărire Huaya nu numește nicio companie de livrare și niciun al doilea număr, în afară de DHL în scanările DHL pe care le copiază pe o linie prin Germania, J&T Express în scanările pe care le copiază pe o linie spre Mexic și Early Bird în linia suedeză. Nici site-ul său nu clarifică situația: paginile pentru vânzători se contrazic între ele. Pagina liniei pentru Regatul Unit se încheie cu USPS, iar pagina liniei pentru Australia trimite coletul cu avionul în SUA pentru USPS. Curierul care îți livrează coletul este cel pe care îl indică vânzătorul, așa că cere-i vânzătorului numele acelui curier și numărul lui de urmărire. Taxele de import sunt explicate în [colete reținute la vamă](guide:customs).
+Istoricul de urmărire Huaya nu numește nicio companie de livrare și niciun al doilea număr, în afară de DHL în scanările DHL pe care le copiază pe o linie prin Germania, J&T Express în scanările pe care le copiază pe o linie spre Mexic și Early Bird în linia suedeză. Nici site-ul său nu clarifică situația: paginile pentru vânzători se contrazic singure. Pagina liniei pentru Regatul Unit se încheie cu USPS, iar pagina liniei pentru Australia trimite coletul cu avionul în SUA pentru USPS. Curierul care îți livrează coletul este cel pe care îl indică vânzătorul, așa că cere-i vânzătorului numele acelui curier și numărul lui de urmărire. Taxele de import sunt explicate în [colete reținute la vamă](guide:customs).
 
 ## Colet Huaya Express care nu ajunge sau urmărire blocată
 
@@ -84,7 +84,7 @@ Peek socotește ambele linii vamale ca fiind în tranzit, deoarece raportează v
 
 ### Ce este Huaya Express (华亚运通)?
 
-Este 华亚运通国际货运代理有限公司 (Huaya Yuntong International Freight Forwarding), un expeditor din Guangzhou care livrează pentru magazine Shopify, Vova, DHgate și vânzători de pe Facebook. Site-ul său spune că folosește în principal China Post, propriile linii cu taxe incluse către SUA și Europa, linii pentru bunuri sensibile și cele patru mari companii de curierat expres.
+Este 华亚运通国际货运代理有限公司 (Huaya Yuntong International Freight Forwarding), un expeditor din Guangzhou care expediază pentru magazine Shopify, Vova, DHgate și vânzători de pe Facebook. Site-ul său spune că folosește în principal China Post, propriile linii cu taxe incluse către SUA și Europa, linii pentru bunuri sensibile și cele patru mari companii de curierat expres.
 
 ### Cum arată un număr de urmărire Huaya Express?
 

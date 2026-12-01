@@ -51,7 +51,7 @@ Zapis sledenja Huaya ne navaja dostavnega podjetja in druge številke, razen DHL
 
 ## Paket Huaya Express ne prispe ali sledenje miruje
 
-**Zadnja vrstica `It has been handed over to the service provider.`** Sledilnik Huaya za njo morda ne doda ničesar več: doslej opažene poznejše vrstice so skeniranja ameriškega prevoznika od `Arrived at Origin Hub` vse do `Delivered`. Paket zdaj potuje pod lastno številko lokalnega prevoznika: vprašajte prodajalca za prevoznika in to številko ter mu sledite tam. Ozadje v [sledenje paketu s Kitajske](guide:tracking-from-china).
+**Zadnja vrstica `It has been handed over to the service provider.`** Sledilnik Huaya za njo morda ne doda ničesar več: doslej opažene poznejše vrstice so skeniranja ameriškega prevoznika od `Arrived at Origin Hub` vse do `Delivered`. Paket zdaj potuje pod lastno številko lokalnega prevoznika: vprašajte prodajalca za prevoznika in to številko ter mu sledite tam. Več o tem v članku [sledenje paketu s Kitajske](guide:tracking-from-china).
 
 **Čakanje po vrstici za uvozno carino.** Carina je končana in paket čaka, da ga prevzame lokalni prevoznik. Če mine več dni brez vrstice o predaji, obvestite prodajalca. Glejte [zakaj se sledenje neha posodabljati](guide:tracking-not-updating).
 
@@ -92,9 +92,9 @@ Huaya ne objavlja oblike številk; tovorni listi, ki jih Peek pozna, imajo 18 zn
 
 ### Zakaj se je moje sledenje Huaya ustavilo pri »It has been handed over to the service provider.«?
 
-Del poti Huaya se konča, ko lokalni prevoznik v vaši državi po uvozni carini prevzame paket. Huaya ne imenuje niti tega prevoznika niti njegove številke, niti kadar posreduje skeniranja ameriškega prevoznika (včasih vse do `Delivered`); le linija prek DHL v Nemčiji in linija v Mehiko, katerih skeniranja DHL in J&T Express kopira, ter švedska linija, ki imenuje Early Bird, povesta, kdo dostavlja. Vprašajte prodajalca za prevoznika in njegovo številko.
+Del poti Huaya se konča, ko lokalni prevoznik v vaši državi po uvozni carini prevzame paket. Huaya ne imenuje niti tega prevoznika niti njegove številke, niti kadar posreduje skeniranja ameriškega prevoznika (včasih vse do `Delivered`); le linija prek DHL v Nemčiji in linija v Mehiko, katerih skeniranja DHL in J&T Express kopira, ter švedska linija, ki imenuje Early Bird, povedo, kdo dostavlja. Vprašajte prodajalca za prevoznika in njegovo številko.
 
-### Na koga se obrnem glede izgubljenega ali zamujenega paketa Huaya Express?
+### Na koga se obrnem glede izgubljenega ali zakasnelega paketa Huaya Express?
 
 Obrnite se na trgovino ali tržnico, kjer ste kupili: pogoji reklamacij Huaya so napisani za pošiljatelje, hyytgz.com pa navaja le kitajsko mobilno servisno linijo (`18039073131`), naslov QQ Mail (`2065332407@qq.com`) in obrazec za pritožbe, vse v kitajščini, brez ene same strani za prejemnike.
 

@@ -130,14 +130,14 @@ Não. Somente o remetente, ou quem ele autorizar, pode reclamar em até 6 meses 
 Ligue para +370 602 33354 ou escreva para info@samus.lt (paieska@samus.lt para encomendas), de segunda a sexta, das 8h às 17h no horário da Lituânia.
 
 :::sources
-- [SAMUS: Laiškai ir siuntos](https://www.samus.lt/) – letters and parcels, self-service
-- [SAMUS: Kompanija](https://www.samus.lt/kompanija/) – in the Lithuanian market since 2011
-- [SAMUS: Kurjerių paslaugos](https://www.samus.lt/paslaugos/kurjeriu-paslaugos/) – letters, signed delivery, express parcels
+- [SAMUS: Laiškai ir siuntos](https://www.samus.lt/) – cartas e encomendas, autoatendimento
+- [SAMUS: Kompanija](https://www.samus.lt/kompanija/) – no mercado lituano desde 2011
+- [SAMUS: Kurjerių paslaugos](https://www.samus.lt/paslaugos/kurjeriu-paslaugos/) – cartas, entrega com assinatura, encomendas expressas
 - [SAMUS: Parcel tracking](https://www.samus.lt/en/parcel-tracking/) – tracking form, not-found message, Lithuanian statuses
-- [SAMUS: Siuntų sekimas](https://www.samus.lt/siuntu-sekimas/) – Lithuanian tracker, link with `id`, status list
-- [SAMUS: Frequently asked questions](https://www.samus.lt/en/information/faq/) – number on the label, delivery times, extras, address change, damage, abroad, late items
-- [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – phone, emails, Vilnius pickup point, offices
-- [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – hours, delivery times, signature, notices, storage, damage, duties, claims, disputes (in Lithuanian)
-- [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – number and barcode form, barcode printed on the label
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no SAMUS number shape, postal reading of S10 numbers, tracker links, names, tracking services
+- [SAMUS: Siuntų sekimas](https://www.samus.lt/siuntu-sekimas/) – rastreador em lituano, link com `id`, lista de status
+- [SAMUS: Frequently asked questions](https://www.samus.lt/en/information/faq/) – número na etiqueta, prazos de entrega, extras, mudança de endereço, danos, exterior, envios atrasados
+- [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – telefone, e-mails, ponto de retirada em Vilnius, escritórios
+- [SAMUS: Paslaugų teikimo taisyklės](https://www.samus.lt/informacija/taisykles/) – horários, prazos de entrega, assinatura, avisos, guarda, danos, impostos aduaneiros, reclamações, disputas (em lituano)
+- [SAMUS: SAMUS API v2.12](https://api-documentation.samus.lt/) – formato do número e do código de barras, código de barras impresso na etiqueta
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ausência de formato de número da SAMUS, leitura postal de números S10, links do rastreador, nomes, serviços de rastreamento
 :::

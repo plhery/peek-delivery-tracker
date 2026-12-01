@@ -104,25 +104,25 @@ Sim, a partir do dia útil seguinte à coleta — ou até no próprio dia da ent
 Na maioria das vezes: a empresa informa que cerca de 98% dos pacotes chegam no dia útil seguinte. Entregas residenciais ocorrem de segunda a sexta; sábados apenas em seis cidades lituanas quando contratados pelo remetente.
 
 :::sources
-- [Venipak: Parcel tracking](https://venipak.com/lt/en/parcel-tracking/) – form, SMS with the number, terminal advice, time window, courier's number, lockers, not at home, address change
-- [Venipak: Private customers](https://venipak.com/lt/en/private-customers/) – options, next working day, local phone numbers, pickup points, Saturday, payment, returns
-- [Venipak: Contacts (Lithuania)](https://venipak.com/lt/en/contacts/) – phone, hours, email, chat, fraud address, company
+- [Venipak: Parcel tracking](https://venipak.com/lt/en/parcel-tracking/) – formulário, SMS com o número, orientação sobre o terminal, janela horária, número do entregador, armários, ausência em casa, mudança de endereço
+- [Venipak: Private customers](https://venipak.com/lt/en/private-customers/) – opções, dia útil seguinte, números de telefone locais, pontos de retirada, sábado, pagamento, devoluções
+- [Venipak: Contacts (Lithuania)](https://venipak.com/lt/en/contacts/) – telefone, horários, e-mail, chat, endereço para fraudes, empresa
 - [Venipak: Contacts (Latvia)](https://venipak.com/lv/en/contacts/) – phone, hours, email, company
 - [Venipak: Contacts (Estonia)](https://venipak.com/ee/en/contacts/) – phone, hours, email
-- [Venipak: Claims FAQ](https://venipak.com/lt/en/faq/claims-faq/) – who claims, documents, handling times
-- [Venipak: Siuntos sekimas](https://venipak.com/lt/siuntos-sekimas/) – address change on the delivery day (Lithuanian)
-- [Venipak: Pretenzijų DUK](https://venipak.com/lt/duk/pretenziju-duk/) – claims handled within 14 calendar days (Lithuanian)
-- [Venipak: Parcel rules (Lithuania)](https://venipak.com/lt/wp-content/uploads/Venipak-parcel-delivery-rules-LT-eng.pdf) – attempts, return, handover, damage notes, claim deadline
-- [Venipak: Lockers](https://venipak.com/lt/en/lockers/) – SMS on placement, QR code
-- [Venipak: Parcel tracking (Estonia)](https://venipak.com/ee/en/parcel-tracking/) – customer ID and document number
-- [Venipak: Private customers (Latvia)](https://venipak.com/lv/en/private-customers/) – pickup point storage
-- [Venipak: BUJ (Latvia)](https://venipak.com/lv/buj/) – morning SMS with the delivery window, courier's number (Latvian)
-- [Venipak: Kā tas strādā? (Latvia)](https://venipak.com/lv/palidziba/pakomati/ka-tas-strada/) – PIN by SMS or QR code link by email (Latvian)
+- [Venipak: Claims FAQ](https://venipak.com/lt/en/faq/claims-faq/) – quem reclama, documentos, prazos de análise
+- [Venipak: Siuntos sekimas](https://venipak.com/lt/siuntos-sekimas/) – mudança de endereço no dia da entrega (em lituano)
+- [Venipak: Pretenzijų DUK](https://venipak.com/lt/duk/pretenziju-duk/) – reclamações analisadas em até 14 dias corridos (em lituano)
+- [Venipak: Parcel rules (Lithuania)](https://venipak.com/lt/wp-content/uploads/Venipak-parcel-delivery-rules-LT-eng.pdf) – tentativas, devolução, entrega ao destinatário, registro de danos, prazo de reclamação
+- [Venipak: Lockers](https://venipak.com/lt/en/lockers/) – SMS ao depositar o pacote, QR code
+- [Venipak: Parcel tracking (Estonia)](https://venipak.com/ee/en/parcel-tracking/) – ID de cliente e número de documento
+- [Venipak: Private customers (Latvia)](https://venipak.com/lv/en/private-customers/) – guarda nos pontos de retirada
+- [Venipak: BUJ (Latvia)](https://venipak.com/lv/buj/) – SMS matinal com a janela de entrega, número do entregador (em letão)
+- [Venipak: Kā tas strādā? (Latvia)](https://venipak.com/lv/palidziba/pakomati/ka-tas-strada/) – PIN por SMS ou link do QR code por e-mail (em letão)
 - [Venipak: Fraudsters are now impersonating real couriers](https://venipak.com/lv/en/news/2025-11-13/venipak-warns-businesses-fraudsters-are-now-impersonating-real-couriers/) – fake texts
-- [Venipak Estonia: KKK](https://venipak.com/ee/kkk/) – morning SMS with the planned window (Estonian)
-- [Venipak Estonia: Kuidas see töötab](https://venipak.com/ee/abi/pakiautomaadid/kuidas-see-tootab/) – locker notice by SMS or email, PIN or QR code (Estonian)
-- [Venipak Estonia: Venipak hoiatab ettevõtteid: petturid esitlevad end kulleritena](https://venipak.com/ee/uudised/2025-11-13/venipak-hoiatab-ettevotteid-petturid-esitlevad-end-kulleritena/) – fake texts in Estonia (Estonian)
-- [Venipak Estonia: Venipaki uue äpiga saab pakiautomaadi ukse avada otse telefonist](https://venipak.com/ee/uudised/2026-10-22/venipaki-uue-apiga-saab-pakiautomaadi-ukse-avada-otse-telefonist/) – the app: parcels linked to your account, redirect to a locker (Estonian)
-- [WordPress.org: Venipak shipping for WooCommerce](https://wordpress.org/plugins/wc-venipak-shipping/) – parcel number shape
+- [Venipak Estonia: KKK](https://venipak.com/ee/kkk/) – SMS matinal com a janela prevista (em estoniano)
+- [Venipak Estonia: Kuidas see töötab](https://venipak.com/ee/abi/pakiautomaadid/kuidas-see-tootab/) – aviso do armário por SMS ou e-mail, PIN ou QR code (em estoniano)
+- [Venipak Estonia: Venipak hoiatab ettevõtteid: petturid esitlevad end kulleritena](https://venipak.com/ee/uudised/2025-11-13/venipak-hoiatab-ettevotteid-petturid-esitlevad-end-kulleritena/) – SMS falsos na Estônia (em estoniano)
+- [Venipak Estonia: Venipaki uue äpiga saab pakiautomaadi ukse avada otse telefonist](https://venipak.com/ee/uudised/2026-10-22/venipaki-uue-apiga-saab-pakiautomaadi-ukse-avada-otse-telefonist/) – o aplicativo: encomendas vinculadas à sua conta, redirecionamento para um armário (em estoniano)
+- [WordPress.org: Venipak shipping for WooCommerce](https://wordpress.org/plugins/wc-venipak-shipping/) – formato do número de volume
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
 :::

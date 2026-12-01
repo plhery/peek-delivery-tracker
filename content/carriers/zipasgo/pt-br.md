@@ -102,9 +102,9 @@ Os termos da ZipasGo exigem reclamação por escrito em até 3 dias corridos ap�
 Pelo e-mail help@zipasgo.com; o site não informa telefone. Se um vendedor enviou seu pedido, procure o vendedor primeiro.
 
 :::sources
-- [ZipasGo: Home page](https://zipasgo.com/en) – tracking box, worldwide shipping, consolidation and returns centres, platform to compare couriers, eBay, cash on delivery, return addresses, partner couriers, help@zipasgo.com
-- [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – international parcel service to every country, pickup and warehouses in Vilnius and Kaunas, "In transit" and "Delivered", customs data outside the EU, internal tracking number, Parcel Stars as the earlier name, claims and compensation (in Lithuanian)
-- [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB or MB ZipasGo, MB, carrier not go-between, partners for final delivery, times as a guide, extra charges, import duties paid by the sender, checking on receipt, 3 calendar days for claims, Lithuanian law
-- [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – Lithuanian tracker, link with `tid`
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no ZipasGo number shape or status wording, ZipasGo tracker links, Parcel Stars and Zipas as names for ZipasGo, tracking services asked, handover to a partner carrier
+- [ZipasGo: Home page](https://zipasgo.com/en) – caixa de rastreamento, envio para o mundo todo, centros de consolidação e devoluções, plataforma para comparar transportadoras, eBay, pagamento na entrega, endereços de devolução, transportadoras parceiras, help@zipasgo.com
+- [ZipasGo: D.U.K.](https://zipasgo.com/lt/duk) – serviço internacional de encomendas para todos os países, coleta e armazéns em Vilnius e Kaunas, "In transit" e "Delivered", dados alfandegários fora da UE, número de rastreamento interno, Parcel Stars como nome anterior, reclamações e indenização (em lituano)
+- [ZipasGo: Terms](https://zipasgo.com/en/terms) – Zipas, UAB ou MB ZipasGo, MB, transportadora e não intermediária, parceiros na entrega final, prazos indicativos, cobranças extras, impostos de importação pagos pelo remetente, conferência no recebimento, 3 dias corridos para reclamações, lei lituana
+- [ZipasGo: Siuntimas](https://zipasgo.com/lt/siuntimas) – rastreador em lituano, link com `tid`
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ausência de formato de número e de textos de status da ZipasGo, links do rastreador da ZipasGo, Parcel Stars e Zipas como nomes da ZipasGo, serviços de rastreamento consultados, repasse a uma transportadora parceira
 :::

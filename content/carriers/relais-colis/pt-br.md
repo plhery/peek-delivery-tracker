@@ -99,20 +99,20 @@ Não. A Relais Colis informa que, por enquanto, não entrega nos territórios ul
 :::sources
 - [Relais Colis: Suivre mon colis](https://relaiscolis.com/colis/suivre) – number length, example, not-found message
 - [Relais Colis: Comment suivre mon colis ?](https://relaiscolis.com/faq/question/comment-suivre-mon-colis) – 12 to 16 characters, search without number
-- [Relais Colis: Prévenir le destinataire](https://relaiscolis.com/faq/question/pr%C3%A9venir%20arriv%C3%A9e%20destinataire) – email or SMS, holding time
+- [Relais Colis: Prévenir le destinataire](https://relaiscolis.com/faq/question/pr%C3%A9venir%20arriv%C3%A9e%20destinataire) – e-mail ou SMS, prazo de guarda
 - [Relais Colis: Combien de jours mon colis est-il gardé ?](https://relaiscolis.com/faq/question/combien-jours-mon-colis-est-il-gard%C3%A9-relais-colis) – 7 working days
-- [Relais Colis: Comment retirer mon colis ?](https://relaiscolis.com/faq/question/comment-retirer-mon-colis) – QR code or ID
-- [Relais Colis: Colis non récupéré](https://relaiscolis.com/faq/question/personne-nest-venu-recuperer-le-colis-que-va-t-il-se-passer) – after the deadline
+- [Relais Colis: Comment retirer mon colis ?](https://relaiscolis.com/faq/question/comment-retirer-mon-colis) – QR code ou documento de identidade
+- [Relais Colis: Colis non récupéré](https://relaiscolis.com/faq/question/personne-nest-venu-recuperer-le-colis-que-va-t-il-se-passer) – após o prazo
 - [Relais Colis: Retard de livraison](https://relaiscolis.com/faq/question/que-faire-en-cas-de-retard-de-livraison) – 3 to 6 working days, who claims
 - [Relais Colis: Acheminement bloqué](https://relaiscolis.com/faq/question/acheminement-de-mon-colis-est-bloque) – 15 days
 - [Relais Colis: Colis perdu](https://relaiscolis.com/faq/question/mon-colis-est-perdu-que-faire) – lost parcels, email
 - [Relais Colis: Colis abîmé](https://relaiscolis.com/faq/question/mon-colis-est-abime-que-faire) – refusal, 3 and 5 days
-- [Relais Colis: Besoin d'aide FAQ](https://relaiscolis.com/faq) – phone, claim link
+- [Relais Colis: Besoin d'aide FAQ](https://relaiscolis.com/faq) – telefone, link de reclamação
 - [Relais Colis: Signalement fraude](https://relaiscolis.com/page/signalement-fraude) – fraud warning
 - [Relais Colis: Trouver un Relais](https://relaiscolis.com/relais/trouver) – relay finder
 - [Relais Colis: Qui sommes nous ?](https://relaiscolis.com/page/qui-sommes-nous) – history, GLS
 - [Relais Colis: Livraison à domicile](https://relaiscolis.com/faq/question/comment-suivre-mon-colis-livraison-a-domicile) – 10 to 16 characters
-- [Relais Colis: Recherche avancée](https://relaiscolis.com/colis/recherche-avancee) – search without number
+- [Relais Colis: Recherche avancée](https://relaiscolis.com/colis/recherche-avancee) – busca sem número
 - [Relais Colis: Procuration](https://relaiscolis.com/faq/question/je-ne-suis-pas-le-destinataire-du-colis-puis-je-le-recuperer-a-sa-place) – proxy
 - [Relais Colis: Relais fermé](https://relaiscolis.com/faq/question/mon-relais-colis-est-ferme-ou-est-mon-colis) – closed relay
 - [Relais Colis: Changer de relais](https://relaiscolis.com/faq/question/comment-changer-de-commercant-relais-colis) – no change

@@ -121,29 +121,29 @@ Sim, desde que tenha código de rastreamento. Para envios que você faz ao exter
 :::sources
 - [POST Luxembourg: Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) – tracking page
 - [POST Luxembourg: How can I track my items? (parcels)](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/suivre-mes-envois-colis) – trackandtrace.lu, RR, CP and LX shapes, phone
-- [POST Luxembourg: What is Track and Trace?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/track-and-trace-cest-quoi) – full number on the dispatch slip, trackable items
-- [POST Luxembourg: How can I track my items? (mail)](https://www.post.lu/en/particuliers/support/courrier/courrier/suivre/comment-suivre-mes-envois) – tracking only for registered mail and parcels
-- [POST Luxembourg: What is FollowMe?](https://www.post.lu/en/particuliers/support/courrier/courrier/suivre/followme-c-est-quoi) – FollowMe, no signature
-- [POST Luxembourg: FollowMe, pour quels envois ?](https://www.post.lu/fr/particuliers/support/courrier/courrier/suivre/followme-pour-quels-envois) – FollowMe up to 2 kg
+- [POST Luxembourg: What is Track and Trace?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/track-and-trace-cest-quoi) – número completo no comprovante de postagem, objetos rastreáveis
+- [POST Luxembourg: How can I track my items? (mail)](https://www.post.lu/en/particuliers/support/courrier/courrier/suivre/comment-suivre-mes-envois) – rastreamento apenas para correspondência registrada e encomendas
+- [POST Luxembourg: What is FollowMe?](https://www.post.lu/en/particuliers/support/courrier/courrier/suivre/followme-c-est-quoi) – FollowMe, sem assinatura
+- [POST Luxembourg: FollowMe, pour quels envois ?](https://www.post.lu/fr/particuliers/support/courrier/courrier/suivre/followme-pour-quels-envois) – FollowMe até 2 kg
 - [POST Luxembourg: When might I be notified?](https://www.post.lu/en/particuliers/support/courrier/courrier/absence/quand-puis-je-etre-avise) – delivery notice
 - [POST Luxembourg: I received a delivery notice while I was out](https://www.post.lu/en/particuliers/support/courrier/courrier/absence/avise-dans-ma-boite-aux-lettres-pendant-mes-vacances) – 15 days at a sales outlet
-- [POST Luxembourg: Your parcels delivered with PackUp](https://www.post.lu/en/particuliers/colis-courrier/packup) – PackUp Home places, stations, 24 hours a day, seven days, email, MyPost
-- [POST Luxembourg: PackUp](https://cdn.post.lu/downloads/documentations/courrier/BrochurePackup.pdf) – brochure: most stations open 24/7, Indoor stations' hours
+- [POST Luxembourg: Your parcels delivered with PackUp](https://www.post.lu/en/particuliers/colis-courrier/packup) – locais do PackUp Home, estações, 24 horas por dia, sete dias, e-mail, MyPost
+- [POST Luxembourg: PackUp](https://cdn.post.lu/downloads/documentations/courrier/BrochurePackup.pdf) – folheto: a maioria das estações funciona 24/7, horários das estações Indoor
 - [POST Luxembourg: What is PackUp?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/packup-qu-est-ce-que-c-est) – four PackUp services
 - [POST Luxembourg: How long can a parcel be kept at a PackUp Point?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/combien-de-temps-un-colis-conserve-dans-un-packup-point) – 15 days
 - [POST Luxembourg: How much does it cost to use the PackUp service?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/cout-service-packup) – free in Luxembourg, Import €6.45
-- [POST Luxembourg: I'm a PackUp client but my parcel hasn't arrived](https://www.post.lu/en/particuliers/support/colis/colis/livraison/client-packup-colis-avise) – other carriers, heavy and customs parcels
+- [POST Luxembourg: I'm a PackUp client but my parcel hasn't arrived](https://www.post.lu/en/particuliers/support/colis/colis/livraison/client-packup-colis-avise) – outras transportadoras, encomendas pesadas e sujeitas à alfândega
 - [POST Luxembourg: I ordered on Amazon and gave my PackUp address](https://www.post.lu/en/particuliers/support/colis/colis/livraison/amazon-et-adresse-packup) – full stations
 - [POST Luxembourg: Can I use PackUp with any e-commerce website?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/utiliser-packup-avec-n-importe-quel-site-marchand) – POST Courrier network
-- [POST Luxembourg: Where can I find a PackUp station?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/trouver-une-station-packup) – Find a sales outlet
+- [POST Luxembourg: Where can I find a PackUp station?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/trouver-une-station-packup) – busca "Find a sales outlet"
 - [POST Luxembourg: POST Parcel & Mail mobile app](https://www.post.lu/en/particuliers/colis-courrier/application-colis-et-courrier) – app features
-- [POST Luxembourg: What are the delivery times for parcels?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/delais-de-livraison-pour-les-colis) – two or three days, no international guarantee
-- [POST Luxembourg: Customs duties & formalities](https://www.post.lu/en/particuliers/colis-courrier/formalites-douanieres) – amounts due, €3 and €2 per item type, the example, gifts, POST handling fees, payment
+- [POST Luxembourg: What are the delivery times for parcels?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/delais-de-livraison-pour-les-colis) – dois ou três dias, sem garantia para envios internacionais
+- [POST Luxembourg: Customs duties & formalities](https://www.post.lu/en/particuliers/colis-courrier/formalites-douanieres) – valores devidos, €3 e €2 por tipo de item, o exemplo, presentes, taxas de manuseio da POST, pagamento
 - [POST Luxembourg: What compensation can I claim in the event of loss or damage?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/indemnites-perte-ou-endommagement) – €50 to €530, SecurPack
 - [POST Luxembourg: Is my parcel insured?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/mon-colis-est-il-assure) – basic insurance
 - [POST Luxembourg: Contact us](https://www.post.lu/en/particuliers/infos-aide/contactez-nous) – phone numbers, hours, form
-- [POST Luxembourg: Comment savoir où se trouve mon colis ?](https://www.post.lu/fr/particuliers/support/colis/colis/securiser-et-suivre/comment-savoir-ou-se-trouve-mon-colis) – same numbers shown as 24/7
-- [POST Luxembourg: How can I track my complaint?](https://www.post.lu/en/particuliers/support/je-demenage/demenagement-de-vos-services-post/suggestions/reclamation-comment-suivre-son-traitement) – contact form for complaints
-- [Guichet.lu: Requesting mediation services from the ILR](https://guichet.public.lu/en/citoyens/justice/voies-recours-reglement-litiges/resolution-litige-amiable/mediation-ilr.html) – free mediation, its conditions
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – status wordings, day-only scans, offices and what Peek reads
+- [POST Luxembourg: Comment savoir où se trouve mon colis ?](https://www.post.lu/fr/particuliers/support/colis/colis/securiser-et-suivre/comment-savoir-ou-se-trouve-mon-colis) – os mesmos números indicados como 24/7
+- [POST Luxembourg: How can I track my complaint?](https://www.post.lu/en/particuliers/support/je-demenage/demenagement-de-vos-services-post/suggestions/reclamation-comment-suivre-son-traitement) – formulário de contato para reclamações
+- [Guichet.lu: Requesting mediation services from the ILR](https://guichet.public.lu/en/citoyens/justice/voies-recours-reglement-litiges/resolution-litige-amiable/mediation-ilr.html) – mediação gratuita e suas condições
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – textos dos status, leituras só com data, agências e o que o Peek lê
 :::

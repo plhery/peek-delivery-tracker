@@ -125,13 +125,13 @@ Por escrito, em até 6 meses da data em que a Transpress aceitou o pacote, pelo 
 
 :::sources
 - [Transpress: Shipment tracking](https://transpress.bg/en/for-clien/shipment-tracking) – English tracker, "Shipment number", "Complaints" form
-- [Transpress: Проследяване на пратка](https://transpress.bg/bg/prosledjavane) – Bulgarian tracker, "Номер на пратката", link with the number
-- [Transpress: Куриерски услуги](https://transpress.bg/bg/kurierski-uslugi) – coverage, daily departures, next working day or by schedule, weekdays, Saturday delivery, extra and free services
+- [Transpress: Проследяване на пратка](https://transpress.bg/bg/prosledjavane) – rastreador em búlgaro, "Номер на пратката", link com o número
+- [Transpress: Куриерски услуги](https://transpress.bg/bg/kurierski-uslugi) – cobertura, saídas diárias, dia útil seguinte ou conforme calendário, dias de semana, entrega aos sábados, serviços extras e gratuitos
 - [Transpress: Общи условия за куриерски услуги на Транспрес Деливъри ЕООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressdelivery20261101.pdf) – delivery, identity, attempts, refusal, returns, storage, customs, claims, compensation, КРС
-- [Transpress: Общи условия за куриерски услуги на ТРАНСПРЕС ООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressood20261101.pdf) – the same terms for Транспрес ООД
-- [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – the two companies' courier terms
-- [Transpress: Контакти](https://transpress.bg/bg/kontakti) – phones, hours, emails, offices, chat hours
-- [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – schedule by town
-- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – names and other names, Bulgaria, tracker address, link rule, no number shape, no wordings, tracking services only
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – tracking services, a service's carrier name matched to Transpress, links to the carrier's or the service's page
+- [Transpress: Общи условия за куриерски услуги на ТРАНСПРЕС ООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressood20261101.pdf) – os mesmos termos para a Транспрес ООД
+- [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – termos dos serviços de courier das duas empresas
+- [Transpress: Контакти](https://transpress.bg/bg/kontakti) – telefones, horários, e-mails, escritórios, horário do chat
+- [Transpress: График за обслужване](https://transpress.bg/bg/za-klienti/grafik-za-obslujvane) – calendário por localidade
+- [Universal Parcel Scraper: Transpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/transpress) – nomes e nomes alternativos, Bulgária, endereço do rastreador, regra de link, sem formato de número, sem textos, apenas serviços de rastreamento
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – serviços de rastreamento, associação do nome de transportadora de um serviço à Transpress, links para a página da transportadora ou do serviço
 :::

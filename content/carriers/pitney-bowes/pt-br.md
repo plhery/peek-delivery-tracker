@@ -129,6 +129,6 @@ Trata-se da declaração de importação, que pode ser enviada horas após a sa�
 Procure primeiro o vendedor ou marketplace que contratou o envio. Como o Peek não conseguiu ler o site da Pitney Bowes, esta página não informa telefone nem e-mail.
 
 :::sources
-- [Universal Parcel Scraper: Pitney Bowes](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pitney-bowes) – names, the three number shapes and what they cover, tracking links, the tracker, its wordings and their stages, Interpost's lines and clearance code, the post's relayed lines, Poste Italiane on a parcel to Italy, the overall status, clocks, weight, what Peek leaves out
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no hand-off to the delivering post, tracking services as a fallback
+- [Universal Parcel Scraper: Pitney Bowes](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/pitney-bowes) – nomes, os três formatos de número e o que abrangem, links de rastreamento, o rastreador, seus textos e suas etapas, linhas da Interpost e código de desembaraço, as linhas repassadas do correio, Poste Italiane em uma encomenda para a Itália, o status geral, relógios, peso, o que o Peek omite
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ausência de transferência para o correio que faz a entrega, serviços de rastreamento como alternativa
 :::

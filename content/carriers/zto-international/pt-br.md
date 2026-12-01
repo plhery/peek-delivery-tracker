@@ -113,16 +113,16 @@ Significa que sua encomenda saiu de uma estação ou hub da ZTO. Não é etapa a
 Na China continental, ligue para 95311 e peça o canal internacional após o menu de voz. Os telefones dos demais países estão listados acima.
 
 :::sources
-- [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – ZTO Express's international window, set up in 2014
-- [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – international window of ZTO Express, New York and Hong Kong listings
-- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – local delivery and service hotlines by country; 95311
-- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – own delivery companies, delivery times that differ from the Southeast Asia page, tracking from the warehouse
+- [ZTO Global Logistics: Home](https://www.ztoglobal.com/) – braço internacional da ZTO Express, criado em 2014
+- [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – braço internacional da ZTO Express, listagem nas bolsas de Nova York e Hong Kong
+- [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – entrega local e centrais de atendimento por país; 95311
+- [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – empresas de entrega próprias, prazos de entrega diferentes dos da página do Sudeste Asiático, rastreamento desde o armazém
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 and 1210, personal items and ID, tax exemption, EMS route
-- [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – warehouses in China, Hong Kong and abroad
+- [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – armazéns na China, em Hong Kong e no exterior
 - [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – route notes: duty, addresses, P.O. boxes, claims
-- [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – ID upload for customs
+- [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – envio de documento de identidade para a alfândega
 - [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, business line, hours
 - [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – mobile tracker
-- [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – lockers and parcel stations, appeals
-- [Universal Parcel Scraper: ZTO International](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zto-international) – number shapes, earlier numbers, scan wordings and stages, China clock, what Peek keeps
+- [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – armários e postos de encomendas, direito de recurso
+- [Universal Parcel Scraper: ZTO International](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zto-international) – formatos de número, números anteriores, textos das leituras e etapas, horário da China, o que o Peek mantém
 :::

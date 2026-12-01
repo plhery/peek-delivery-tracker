@@ -96,11 +96,11 @@ Geralmente porque o remetente contratou o aviso de entrega (o folheto lista avis
 Não em tempo real. O rastreador mostra a cidade de cada leitura registrada, e o folheto de cargas menciona atualizações regulares sobre o andamento da remessa.
 
 :::sources
-- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – single items to whole truckloads, orders through Swiss Post Cargo Web by business customers, next working day, mountain areas, ground floor, unloading, signature, sender extras including a second delivery, regular location updates, Dintikon contact and email
-- [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – Swiss Post Cargo is Swiss Post's goods logistics, solutions for companies in Switzerland and abroad
+- [Swiss Post: Transport freight brochure](https://www.post.ch/en/-/media/post/gk/dokumente/stueckgut.pdf) – de volumes avulsos a cargas fechadas, pedidos de clientes empresariais pelo Swiss Post Cargo Web, dia útil seguinte, áreas montanhosas, térreo, descarga, assinatura, extras do remetente incluindo uma segunda entrega, atualizações regulares de localização, contato e e-mail de Dintikon
+- [Swiss Post: Logistics market](https://site.post.ch/en/about-us/company/strategy-and-value/business-activities/logistics) – a Swiss Post Cargo é a logística de mercadorias da Swiss Post, soluções para empresas na Suíça e no exterior
 - [Swiss Post: Group companies](https://site.post.ch/en/about-us/company/governance/organisation/subsidiaries) – Swiss Post Cargo CH AG, 100% Swiss Post
-- [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – letters and parcels line, price, hours
-- [Swiss Post: Current fraud attempts](https://site.post.ch/en/about-us/security/phishing-and-fraud/current-fraud-attempts) – fake messages in Swiss Post's name
-- [VerkehrsRundschau: Schweizerische Post mit neuem Marktauftritt](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/logistik-schweizerische-post-fuehrt-neue-marke-ein-3626449) – Swiss Post Cargo name from 1 March 2025, PostLogistics among the first group companies to take it
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads: barcodes and references, number shapes, the English scan wordings, Track & Trace addresses, PostLogistics now trading as Swiss Post Cargo
+- [Swiss Post: Help and contact](https://www.post.ch/en/help-and-contact) – linha telefônica de cartas e encomendas, preço, horários
+- [Swiss Post: Current fraud attempts](https://site.post.ch/en/about-us/security/phishing-and-fraud/current-fraud-attempts) – mensagens falsas em nome da Swiss Post
+- [VerkehrsRundschau: Schweizerische Post mit neuem Marktauftritt](https://www.verkehrsrundschau.de/nachrichten/transport-logistik/logistik-schweizerische-post-fuehrt-neue-marke-ein-3626449) – nome Swiss Post Cargo a partir de 1º de março de 2025, PostLogistics entre as primeiras empresas do grupo a adotá-lo
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê: códigos de barras e referências, formatos de número, os textos das leituras em inglês, endereços do Track & Trace, PostLogistics agora operando como Swiss Post Cargo
 :::

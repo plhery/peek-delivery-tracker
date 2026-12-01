@@ -118,12 +118,12 @@ Dois dias gratuitamente, sem contar fins de semana e feriados; depois, €0,30 p
 O rodapé do site indica a UAB Kautra, cujas tarifas se aplicam aos terminais operados pela UAB „Kautra“ em Vilnius, Kaunas, Alytus, Kėdainiai, Vilkaviškis, Prienai, Druskininkai e Nida; nas demais cidades, operam empresas parceiras.
 
 :::sources
-- [Siuntos autobusais: Siuntos tą pačią dieną (home page)](https://www.siuntosautobusais.lt/) – parcels by bus across Lithuania and to Europe, warning to check a seller's number or label, © UAB Kautra
-- [Siuntos autobusais: Siuntos sekimas](https://www.siuntosautobusais.lt/siuntos-lietuvoje/siuntos-sekimas/) – tracking form, parcels inside Lithuania, not-found message, check terminal hours
+- [Siuntos autobusais: Siuntos tą pačią dieną (home page)](https://www.siuntosautobusais.lt/) – encomendas de ônibus por toda a Lituânia e para a Europa, alerta para conferir o número ou a etiqueta de um vendedor, © UAB Kautra
+- [Siuntos autobusais: Siuntos sekimas](https://www.siuntosautobusais.lt/siuntos-lietuvoje/siuntos-sekimas/) – formulário de rastreamento, encomendas dentro da Lituânia, mensagem de não encontrado, conferir os horários dos terminais
 - [Siuntos autobusais: Dažniausiai užduodami klausimai](https://www.siuntosautobusais.lt/dazniausiai-uzduodami-klausimai/) – "Kvito numeris", tracking by the recipient, towns without tracking data, collecting from the driver, storage and fees, ID and authorisation, SMS, Kautra terminal prices, EU delivery and times, couriers
-- [Siuntos autobusais: Taisyklės](https://www.siuntosautobusais.lt/siuntos-lietuvoje/taisykles/) – checking the packaging, sender informs the recipient, claims and deadlines, declared value, liability, when a parcel counts as lost, returns, ID, storage, 20 days
-- [Siuntos autobusais: Tarptautinės siuntos](https://www.siuntosautobusais.lt/tarptautines-siuntos/) – parcels across Europe from terminals or by courier
-- [Siuntos autobusais: Tarptautinių siuntų taisyklės](https://www.siuntosautobusais.lt/tarptautines-siuntos/tarptautiniu-siuntu-taisykles/) – duties paid by the recipient outside the EU, return or destruction if unpaid, declared-value service, €82 without it
-- [Siuntos autobusais: Terminalai Lietuvoje](https://www.siuntosautobusais.lt/kontaktai/siuntos-autobusais-terminalai-lietuvoje/) – Kautra and partner terminals, addresses, hours, phone numbers, emails
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no Siuntos autobusais number shape, link rule or status wording, Kautra as a name for it, tracking services asked
+- [Siuntos autobusais: Taisyklės](https://www.siuntosautobusais.lt/siuntos-lietuvoje/taisykles/) – conferência da embalagem, o remetente avisa o destinatário, reclamações e prazos, valor declarado, responsabilidade, quando uma encomenda é considerada extraviada, devoluções, documento de identidade, guarda, 20 dias
+- [Siuntos autobusais: Tarptautinės siuntos](https://www.siuntosautobusais.lt/tarptautines-siuntos/) – encomendas pela Europa a partir dos terminais ou por courier
+- [Siuntos autobusais: Tarptautinių siuntų taisyklės](https://www.siuntosautobusais.lt/tarptautines-siuntos/tarptautiniu-siuntu-taisykles/) – impostos pagos pelo destinatário fora da UE, devolução ou destruição se não forem pagos, serviço de valor declarado, €82 sem ele
+- [Siuntos autobusais: Terminalai Lietuvoje](https://www.siuntosautobusais.lt/kontaktai/siuntos-autobusais-terminalai-lietuvoje/) – terminais da Kautra e de parceiros, endereços, horários, telefones, e-mails
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ausência de formato de número, regra de link ou texto de status da Siuntos autobusais, Kautra como nome alternativo, serviços de rastreamento consultados
 :::

@@ -27748,6 +27748,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-entopismos-dematos",
+      "title": "Evri εντοπισμός: καταστάσεις, ParcelShops και παραδόσεις",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-entopismos-dematos",
@@ -28126,6 +28134,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-pracenje-posiljke",
+      "title": "Evri praćenje: statusi, ParcelShopovi i propuštene dostave",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-pracenje-posiljke",
@@ -28472,6 +28488,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-sledenje-posiljki",
+      "title": "Evri sledenje: statusi, ParcelShopi in zamujene dostave",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sledenje-posiljki",
@@ -28768,6 +28792,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost sekimas: numeriai, statusai ir paštomatai",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-siuntos-sekimas",
+      "title": "Evri sekimas: būsenos, ParcelShop ir praleisti pristatymai",
+      "name": "Evri",
+      "color": "#00014d"
     },
     {
       "id": "poste-italiane",
@@ -29124,6 +29156,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-sutijuma-sekosana",
+      "title": "Evri izsekošana: statusi, ParcelShop un nokavētas piegādes",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sutijuma-sekosana",
@@ -29460,6 +29500,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost paki jälgimine: numbrid, staatused ja pakiautomaat",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-paki-jalgimine",
+      "title": "Evri jälgimine: staatused, ParcelShopid ja kättetoimetamine",
+      "name": "Evri",
+      "color": "#00014d"
     },
     {
       "id": "poste-italiane",

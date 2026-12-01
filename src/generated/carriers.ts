@@ -26910,6 +26910,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-csomagkovetes",
+      "title": "ECMS Express csomagkövetés: számok, státuszok és kézbesítés",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-csomagkovetes",
@@ -27318,6 +27326,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu urmărire colet: SWECN…YQ, statusuri și curieri",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-urmarire-colet",
+      "title": "Urmărire ECMS Express: numere, scanări și cine livrează",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",
@@ -28108,6 +28124,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-entopismos-dematos",
+      "title": "ECMS Express εντοπισμός: αριθμοί, σαρώσεις και παράδοση",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-parakolouthisi",
@@ -28444,6 +28468,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje Shouwu: SWECN…YQ brojevi, statusi i dostava",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-pracenje-posiljke",
+      "title": "ECMS Express praćenje: brojevi, skeniranja i tko dostavlja",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",
@@ -28784,6 +28816,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-sledenje-posiljki",
+      "title": "ECMS Express sledenje: številke, skeniranja in dostava",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-sledenje-posiljki",
@@ -29120,6 +29160,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu sekimas: SWECN…YQ numeriai, būsenos ir pristatymas",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-siuntos-sekimas",
+      "title": "ECMS Express sekimas: numeriai, skenavimai ir pristatymas",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",
@@ -29484,6 +29532,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-sutijuma-sekosana",
+      "title": "ECMS Express izsekošana: numuri, skenējumi un piegāde",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-sutijuma-izsekosana",
@@ -29820,6 +29876,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu jälgimine: SWECN…YQ numbrid, staatused ja tarne",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-paki-jalgimine",
+      "title": "ECMS Express jälgimine: numbrid, skaneeringud ja tarne",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",
@@ -30182,6 +30246,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu praćenje: SWECN…YQ brojevi, statusi i dostava",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-pracenje-posiljke",
+      "title": "ECMS Express praćenje: brojevi, skeniranja i ko dostavlja",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",

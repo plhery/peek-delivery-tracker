@@ -124,10 +124,10 @@ Por escrito, em até 6 meses da data em que a Transpress aceitou o pacote, pelo 
 \*5015, 0700 150 50 ou 02 948 07 00, com atendimento de segunda a sexta das 9h às 18h (horário da Bulgária). Para rastreamento, use aftersales@transpress.bg (Bulgária) ou international@transpress.bg (internacional).
 
 :::sources
-- [Transpress: Shipment tracking](https://transpress.bg/en/for-clien/shipment-tracking) – English tracker, "Shipment number", "Complaints" form
+- [Transpress: Shipment tracking](https://transpress.bg/en/for-clien/shipment-tracking) – rastreador em inglês, "Shipment number", formulário "Complaints"
 - [Transpress: Проследяване на пратка](https://transpress.bg/bg/prosledjavane) – rastreador em búlgaro, "Номер на пратката", link com o número
 - [Transpress: Куриерски услуги](https://transpress.bg/bg/kurierski-uslugi) – cobertura, saídas diárias, dia útil seguinte ou conforme calendário, dias de semana, entrega aos sábados, serviços extras e gratuitos
-- [Transpress: Общи условия за куриерски услуги на Транспрес Деливъри ЕООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressdelivery20261101.pdf) – delivery, identity, attempts, refusal, returns, storage, customs, claims, compensation, КРС
+- [Transpress: Общи условия за куриерски услуги на Транспрес Деливъри ЕООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressdelivery20261101.pdf) – entrega, identidade, tentativas, recusa, devoluções, guarda, alfândega, reclamações, indenização, КРС
 - [Transpress: Общи условия за куриерски услуги на ТРАНСПРЕС ООД](https://www.transpress.bg/web/files/richeditor/obshtiusloviyatranspressood20261101.pdf) – os mesmos termos para a Транспрес ООД
 - [Transpress: Общи условия](https://transpress.bg/bg/obshti-uslovija) – termos dos serviços de courier das duas empresas
 - [Transpress: Контакти](https://transpress.bg/bg/kontakti) – telefones, horários, e-mails, escritórios, horário do chat

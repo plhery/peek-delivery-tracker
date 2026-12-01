@@ -98,20 +98,20 @@ Não. A Relais Colis informa que, por enquanto, não entrega nos territórios ul
 
 :::sources
 - [Relais Colis: Suivre mon colis](https://relaiscolis.com/colis/suivre) – number length, example, not-found message
-- [Relais Colis: Comment suivre mon colis ?](https://relaiscolis.com/faq/question/comment-suivre-mon-colis) – 12 to 16 characters, search without number
+- [Relais Colis: Comment suivre mon colis ?](https://relaiscolis.com/faq/question/comment-suivre-mon-colis) – 12 a 16 caracteres, busca sem número
 - [Relais Colis: Prévenir le destinataire](https://relaiscolis.com/faq/question/pr%C3%A9venir%20arriv%C3%A9e%20destinataire) – e-mail ou SMS, prazo de guarda
-- [Relais Colis: Combien de jours mon colis est-il gardé ?](https://relaiscolis.com/faq/question/combien-jours-mon-colis-est-il-gard%C3%A9-relais-colis) – 7 working days
+- [Relais Colis: Combien de jours mon colis est-il gardé ?](https://relaiscolis.com/faq/question/combien-jours-mon-colis-est-il-gard%C3%A9-relais-colis) – 7 dias úteis
 - [Relais Colis: Comment retirer mon colis ?](https://relaiscolis.com/faq/question/comment-retirer-mon-colis) – QR code ou documento de identidade
 - [Relais Colis: Colis non récupéré](https://relaiscolis.com/faq/question/personne-nest-venu-recuperer-le-colis-que-va-t-il-se-passer) – após o prazo
-- [Relais Colis: Retard de livraison](https://relaiscolis.com/faq/question/que-faire-en-cas-de-retard-de-livraison) – 3 to 6 working days, who claims
-- [Relais Colis: Acheminement bloqué](https://relaiscolis.com/faq/question/acheminement-de-mon-colis-est-bloque) – 15 days
-- [Relais Colis: Colis perdu](https://relaiscolis.com/faq/question/mon-colis-est-perdu-que-faire) – lost parcels, email
-- [Relais Colis: Colis abîmé](https://relaiscolis.com/faq/question/mon-colis-est-abime-que-faire) – refusal, 3 and 5 days
+- [Relais Colis: Retard de livraison](https://relaiscolis.com/faq/question/que-faire-en-cas-de-retard-de-livraison) – 3 a 6 dias úteis, quem reclama
+- [Relais Colis: Acheminement bloqué](https://relaiscolis.com/faq/question/acheminement-de-mon-colis-est-bloque) – 15 dias
+- [Relais Colis: Colis perdu](https://relaiscolis.com/faq/question/mon-colis-est-perdu-que-faire) – encomendas perdidas, e-mail
+- [Relais Colis: Colis abîmé](https://relaiscolis.com/faq/question/mon-colis-est-abime-que-faire) – recusa, 3 e 5 dias
 - [Relais Colis: Besoin d'aide FAQ](https://relaiscolis.com/faq) – telefone, link de reclamação
 - [Relais Colis: Signalement fraude](https://relaiscolis.com/page/signalement-fraude) – fraud warning
 - [Relais Colis: Trouver un Relais](https://relaiscolis.com/relais/trouver) – relay finder
-- [Relais Colis: Qui sommes nous ?](https://relaiscolis.com/page/qui-sommes-nous) – history, GLS
-- [Relais Colis: Livraison à domicile](https://relaiscolis.com/faq/question/comment-suivre-mon-colis-livraison-a-domicile) – 10 to 16 characters
+- [Relais Colis: Qui sommes nous ?](https://relaiscolis.com/page/qui-sommes-nous) – história, GLS
+- [Relais Colis: Livraison à domicile](https://relaiscolis.com/faq/question/comment-suivre-mon-colis-livraison-a-domicile) – 10 a 16 caracteres
 - [Relais Colis: Recherche avancée](https://relaiscolis.com/colis/recherche-avancee) – busca sem número
 - [Relais Colis: Procuration](https://relaiscolis.com/faq/question/je-ne-suis-pas-le-destinataire-du-colis-puis-je-le-recuperer-a-sa-place) – proxy
 - [Relais Colis: Relais fermé](https://relaiscolis.com/faq/question/mon-relais-colis-est-ferme-ou-est-mon-colis) – closed relay
@@ -119,8 +119,8 @@ Não. A Relais Colis informa que, por enquanto, não entrega nos territórios ul
 - [Relais Colis: Domicile plutôt que relais](https://relaiscolis.com/faq/question/mon-destinataire-souhaite-recevoir-son-colis-a-domicile-plutot-que-relais-colis) – no switch
 - [Relais Colis: Rendez-vous à domicile](https://relaiscolis.com/faq/question/comment-connaitre-la-date-et-lheure-de-ma-livraison-a-domicile) – appointment
 - [Relais Colis: Absent](https://relaiscolis.com/faq/question/jetais-absente-lors-de-la-livraison-de-mon-colis-comment-replanifier-un-rendez-vous) – new appointment
-- [Relais Colis: Personne ne m'a contacté](https://relaiscolis.com/faq/question/livraison-domicile-personne-ne-ma-contacte) – the shop
-- [Relais Colis: Étranger](https://relaiscolis.com/faq/question/faites-vous-des-livraisons-dans-les-dom-tom-ou-a-letranger) – France only
+- [Relais Colis: Personne ne m'a contacté](https://relaiscolis.com/faq/question/livraison-domicile-personne-ne-ma-contacte) – a loja
+- [Relais Colis: Étranger](https://relaiscolis.com/faq/question/faites-vous-des-livraisons-dans-les-dom-tom-ou-a-letranger) – somente na França
 - [GLS France: GLS France acquiert le réseau Relais Colis](https://gls-group.com/FR/fr/relais-colis-gls/) – about 7,000 relays
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

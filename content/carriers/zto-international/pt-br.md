@@ -119,10 +119,10 @@ Na China continental, ligue para 95311 e peça o canal internacional após o men
 - [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – empresas de entrega próprias, prazos de entrega diferentes dos da página do Sudeste Asiático, rastreamento desde o armazém
 - [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 and 1210, personal items and ID, tax exemption, EMS route
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – armazéns na China, em Hong Kong e no exterior
-- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – route notes: duty, addresses, P.O. boxes, claims
+- [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – notas de rota: impostos, endereços, caixas postais, reclamações
 - [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – envio de documento de identidade para a alfândega
-- [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, business line, hours
-- [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – mobile tracker
+- [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311, linha comercial, horários
+- [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – rastreador para celular
 - [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – armários e postos de encomendas, direito de recurso
 - [Universal Parcel Scraper: ZTO International](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zto-international) – formatos de número, números anteriores, textos das leituras e etapas, horário da China, o que o Peek mantém
 :::

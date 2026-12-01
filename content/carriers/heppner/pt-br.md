@@ -116,15 +116,15 @@ Uma transportadora familiar francesa sediada em Estrasburgo, independente há um
 - [Heppner: tracking portal, French texts](https://myportal.heppner-group.com/assets/i18n/fr.json) – textos em francês por trás dos textos em inglês
 - [Heppner: Heppner Connect](https://www.heppner-group.com/en/overland-solutions/heppner-connect/) – private recipients, 30 kg, 24/7 changes, EXTENT, INHOME
 - [Heppner: Extent & Inhome](https://www.heppner-group.com/en/overland-solutions/solutions-de-messagerie-b2c/) – à noite das 18:30 às 21:00, sábado, armazenagem gratuita por 5 ou 7 dias
-- [Heppner: Track your shipments](https://www.heppner-group.com/en/overland-solutions/track-your-shipments/) – email and SMS notifications
+- [Heppner: Track your shipments](https://www.heppner-group.com/en/overland-solutions/track-your-shipments/) – notificações por e-mail e SMS
 - [Heppner: Report a loss or a damage](https://www.heppner-group.com/wp-content/uploads/2024/10/Compensation_Heppner_EN.pdf) – ressalvas, presunção de extravio, conteúdo da reclamação, e-mails
-- [Heppner: Déclarer une perte ou une avarie](https://www.heppner-group.com/wp-content/uploads/2024/10/FicheIndemnisation_Heppner_FR-2024.pdf) – 72 hours, vague reservations
+- [Heppner: Déclarer une perte ou une avarie](https://www.heppner-group.com/wp-content/uploads/2024/10/FicheIndemnisation_Heppner_FR-2024.pdf) – 72 horas, ressalvas vagas
 - [Heppner: Conditions générales de vente 2025](https://www.heppner-group.com/wp-content/uploads/2025/10/CGV-integrales-2025.pdf) – ressalvas, custos de recusa, prazo de um ano
-- [Heppner: Contactez-nous](https://www.heppner-group.com/contactez-nous/) – contact form, subjects, countries
+- [Heppner: Contactez-nous](https://www.heppner-group.com/contactez-nous/) – formulário de contato, assuntos, países
 - [Heppner: Notre réseau](https://www.heppner-group.com/reseau/) – branch finder
-- [Heppner: SAFRAM Genève](https://www.heppner-group.com/store/safram-geneve/) – address, phone, hours
-- [Heppner: SAFRAM Basel](https://www.heppner-group.com/store/safram-basel/) – address, phone, hours
-- [Heppner: SAFRAM Bardonnex](https://www.heppner-group.com/store/safram-bardonnex/) – customs office, phone, hours
+- [Heppner: SAFRAM Genève](https://www.heppner-group.com/store/safram-geneve/) – endereço, telefone, horários
+- [Heppner: SAFRAM Basel](https://www.heppner-group.com/store/safram-basel/) – endereço, telefone, horários
+- [Heppner: SAFRAM Bardonnex](https://www.heppner-group.com/store/safram-bardonnex/) – posto aduaneiro, telefone, horários
 - [Heppner: Heppner in Switzerland](https://www.heppner-group.com/en/heppner-group/heppner-in-switzerland/) – SAFRAM, Swiss branches
 - [Heppner: home page](https://www.heppner-group.com/) – quem é a Heppner, empresa familiar
 - [Heppner: Mentions légales](https://www.heppner-group.com/mentions-legales/) – empresa, sede em Estrasburgo

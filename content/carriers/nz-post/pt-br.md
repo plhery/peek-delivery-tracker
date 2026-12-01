@@ -133,24 +133,24 @@ Não. A NZ Post não localiza encomendas por nome, endereço ou telefone; peça 
 - [NZ Post: Sending within New Zealand](https://www.nzpost.co.nz/personal/sending-in-nz) – serviços com rastreamento, selos sem rastreamento, leituras do Economy
 - [NZ Post: Sending letters within NZ](https://www.nzpost.co.nz/personal/sending-in-nz/letters) – Standard Mail, cartas com rastreamento
 - [NZ Post: Sending internationally](https://www.nzpost.co.nz/personal/sending-internationally) – serviços internacionais com rastreamento
-- [NZ Post: I have Missed my Parcel](https://support.nzpost.co.nz/s/article/I-have-Missed-my-Parcel?language=en_US) – card, CTC number, 10 days
+- [NZ Post: I have Missed my Parcel](https://support.nzpost.co.nz/s/article/I-have-Missed-my-Parcel?language=en_US) – cartão de aviso, número CTC, 10 dias
 - [NZ Post: My item shows Undeliverable](https://support.nzpost.co.nz/s/article/My-item-shows-Undeliverable?language=en_US) – retirada com o cartão e documento com foto
 - [NZ Post: Redirecting your parcels using the NZ Post Tracking tool](https://support.nzpost.co.nz/s/article/Redirecting-your-parcels-using-the-NZ-Post-Tracking-tool?language=en_US) – fee, 75 km, cut-off
 - [NZ Post: Receiving](https://www.nzpost.co.nz/personal/receiving) – reentrega, redirecionamento antes do carregamento
 - [NZ Post: Choose where you want your parcels delivered](https://www.nzpost.co.nz/personal/receiving/other-ways-to-collect-parcels) – 360+ locations, Missed my parcel service
-- [NZ Post: Collect my parcel](https://www.nzpost.co.nz/personal/receiving/delivery-options/collect-my-parcel) – size, weight, 10 days, ID
+- [NZ Post: Collect my parcel](https://www.nzpost.co.nz/personal/receiving/delivery-options/collect-my-parcel) – tamanho, peso, 10 dias, documento de identidade
 - [NZ Post: Leave my parcel](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel) – autorização para deixar a encomenda, responsabilidade
 - [NZ Post: Photo on delivery](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel/photo-on-delivery) – foto da entrega, local errado
 - [NZ Post: My parcel says Delivered but I don't have it](https://support.nzpost.co.nz/s/article/My-parcel-says-Delivered-but-I-don-t-have-it?language=en_US) – verificações, indenização por meio do remetente
 - [NZ Post: My parcel is damaged](https://support.nzpost.co.nz/s/article/My-parcel-is-damaged?language=en_US) – fotos, prazos para abrir uma solicitação
-- [NZ Post: My parcel has been received with missing contents](https://support.nzpost.co.nz/s/article/My-parcel-has-been-received-with-missing-contents) – search times
+- [NZ Post: My parcel has been received with missing contents](https://support.nzpost.co.nz/s/article/My-parcel-has-been-received-with-missing-contents) – prazo da busca
 - [NZ Post: My item shows Import Duty and Tax Payable](https://support.nzpost.co.nz/s/article/My-item-shows-Import-Duty-and-Tax-Payable) – fatura, liberação, 1 a 3 dias úteis
-- [NZ Post: Is Customs holding my parcel?](https://support.nzpost.co.nz/s/article/Is-Customs-holding-my-parcel) – NZ Customs and MPI inspection
+- [NZ Post: Is Customs holding my parcel?](https://support.nzpost.co.nz/s/article/Is-Customs-holding-my-parcel) – inspeção da NZ Customs e do MPI
 - [NZ Post: Shipping in NZ](https://www.nzpost.co.nz/business/shipping-in-nz) – serviços CourierPost, entrega aos sábados, não para endereços RD
 - [NZ Post: Contact and support](https://www.nzpost.co.nz/contact-support) – telefones, horários, endereço postal
 - [NZ Post: How can we help?](https://www.nzpost.co.nz/contact-support/assistance/form) – formulários de solicitação sobre encomendas
 - [NZ Post: Scams & fraud](https://www.nzpost.co.nz/contact-support/scams-and-fraud) – SMS falsos, 7726, endereço para denúncias
 - [NZ Post: Investor centre](https://www.nzpost.co.nz/about-us/investor-centre) – state-owned enterprise
 - [NZ Customs: Duty and GST](https://www.customs.govt.nz/sending-and-receiving/duty-and-gst) – NZ$1000, GST cobrado por vendedores estrangeiros
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

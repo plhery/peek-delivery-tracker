@@ -131,18 +131,18 @@ A Quantium informa de 2 a 5 dias para Q-Sure e até 17 dias para Q-Simple (tabel
 Não durante o trajeto. A Quantium vende o Q-Simple como modalidade econômica sem rastreamento; pergunte à loja quando o pacote foi despachado.
 
 :::sources
-- [Quantium Solutions: Track Your Shipments](https://track.quantiumworldwide.com/) – the tracker, its "Tracking No." column, "No record!"
+- [Quantium Solutions: Track Your Shipments](https://track.quantiumworldwide.com/) – o rastreador, sua coluna "Tracking No.", "No record!"
 - [Quantium Solutions: Home](https://www.quantiumsolutions.com/) – presença em 10 países da Ásia-Pacífico
 - [Quantium Solutions: About Us](https://www.quantiumsolutions.com/about-us/) – o que a Quantium faz, CouriersPlease entre seus parceiros
 - [Quantium Solutions: Cross Border Shipping](https://www.quantiumsolutions.com/cross-border-shipping/) – os quatro serviços, devolução à origem
 - [Quantium Solutions: Last Mile Delivery](https://www.quantiumsolutions.com/last-mile-delivery/) – opções de entrega na Ásia
 - [Quantium Solutions: Australia Fuel Surcharges](https://www.quantiumsolutions.com/australia-fuel-surcharges/) – CouriersPlease, Australia Post eParcel
 - [Quantium Solutions: Service Impact Notice (haze)](https://www.quantiumsolutions.com/news/13/) – haze delays
-- [Quantium Solutions: Service Update (EU customs handling fee)](https://www.quantiumsolutions.com/news/14/) – €2 fee per declaration line
+- [Quantium Solutions: Service Update (EU customs handling fee)](https://www.quantiumsolutions.com/news/14/) – taxa de €2 por linha da declaração
 - [Quantium Solutions: Customer Support Form](https://www.quantiumsolutions.com/contact-support/) – o que o formulário pede, prazo de resposta
 - [Quantium Solutions: Contact Us](https://www.quantiumsolutions.com/contact-us/) – telefones e caixas de e-mail
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty, €2 handling fee
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – imposto de €3, taxa de manuseio de €2
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – o que é um item
-- [Universal Parcel Scraper: Quantium Solutions](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/quantium-solutions) – number shapes, links, wordings, clocks, fields
+- [Universal Parcel Scraper: Quantium Solutions](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/quantium-solutions) – formatos de número, links, textos, relógios, campos
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – detecção, o relógio usado para ler os horários da Quantium, transferência para o correio de destino
 :::

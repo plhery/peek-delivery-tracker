@@ -107,8 +107,8 @@ Na maioria das vezes: a empresa informa que cerca de 98% dos pacotes chegam no d
 - [Venipak: Parcel tracking](https://venipak.com/lt/en/parcel-tracking/) – formulário, SMS com o número, orientação sobre o terminal, janela horária, número do entregador, armários, ausência em casa, mudança de endereço
 - [Venipak: Private customers](https://venipak.com/lt/en/private-customers/) – opções, dia útil seguinte, números de telefone locais, pontos de retirada, sábado, pagamento, devoluções
 - [Venipak: Contacts (Lithuania)](https://venipak.com/lt/en/contacts/) – telefone, horários, e-mail, chat, endereço para fraudes, empresa
-- [Venipak: Contacts (Latvia)](https://venipak.com/lv/en/contacts/) – phone, hours, email, company
-- [Venipak: Contacts (Estonia)](https://venipak.com/ee/en/contacts/) – phone, hours, email
+- [Venipak: Contacts (Latvia)](https://venipak.com/lv/en/contacts/) – telefone, horários, e-mail, empresa
+- [Venipak: Contacts (Estonia)](https://venipak.com/ee/en/contacts/) – telefone, horários, e-mail
 - [Venipak: Claims FAQ](https://venipak.com/lt/en/faq/claims-faq/) – quem reclama, documentos, prazos de análise
 - [Venipak: Siuntos sekimas](https://venipak.com/lt/siuntos-sekimas/) – mudança de endereço no dia da entrega (em lituano)
 - [Venipak: Pretenzijų DUK](https://venipak.com/lt/duk/pretenziju-duk/) – reclamações analisadas em até 14 dias corridos (em lituano)
@@ -124,5 +124,5 @@ Na maioria das vezes: a empresa informa que cerca de 98% dos pacotes chegam no d
 - [Venipak Estonia: Venipak hoiatab ettevõtteid: petturid esitlevad end kulleritena](https://venipak.com/ee/uudised/2025-11-13/venipak-hoiatab-ettevotteid-petturid-esitlevad-end-kulleritena/) – SMS falsos na Estônia (em estoniano)
 - [Venipak Estonia: Venipaki uue äpiga saab pakiautomaadi ukse avada otse telefonist](https://venipak.com/ee/uudised/2026-10-22/venipaki-uue-apiga-saab-pakiautomaadi-ukse-avada-otse-telefonist/) – o aplicativo: encomendas vinculadas à sua conta, redirecionamento para um armário (em estoniano)
 - [WordPress.org: Venipak shipping for WooCommerce](https://wordpress.org/plugins/wc-venipak-shipping/) – formato do número de volume
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

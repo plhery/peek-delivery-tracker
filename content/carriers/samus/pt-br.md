@@ -133,7 +133,7 @@ Ligue para +370 602 33354 ou escreva para info@samus.lt (paieska@samus.lt para e
 - [SAMUS: Laiškai ir siuntos](https://www.samus.lt/) – cartas e encomendas, autoatendimento
 - [SAMUS: Kompanija](https://www.samus.lt/kompanija/) – no mercado lituano desde 2011
 - [SAMUS: Kurjerių paslaugos](https://www.samus.lt/paslaugos/kurjeriu-paslaugos/) – cartas, entrega com assinatura, encomendas expressas
-- [SAMUS: Parcel tracking](https://www.samus.lt/en/parcel-tracking/) – tracking form, not-found message, Lithuanian statuses
+- [SAMUS: Parcel tracking](https://www.samus.lt/en/parcel-tracking/) – formulário de rastreamento, mensagem de não encontrado, status em lituano
 - [SAMUS: Siuntų sekimas](https://www.samus.lt/siuntu-sekimas/) – rastreador em lituano, link com `id`, lista de status
 - [SAMUS: Frequently asked questions](https://www.samus.lt/en/information/faq/) – número na etiqueta, prazos de entrega, extras, mudança de endereço, danos, exterior, envios atrasados
 - [SAMUS: Contacts](https://www.samus.lt/en/contacts/) – telefone, e-mails, ponto de retirada em Vilnius, escritórios

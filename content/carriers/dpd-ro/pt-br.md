@@ -115,15 +115,15 @@ Sim. O rastreador da DPD tem versão em inglês, e o Peek exibe os textos em ing
 031 824 90 90 para envios dentro da Romênia e 031 824 90 32 para envios internacionais, de segunda a sexta, das 8h30 às 16h30 no horário da Romênia.
 
 :::sources
-- [DPD Romania: Where is my parcel?](https://www.dpd.com/ro/en/faq/unde-este-coletul-meu/) – waybill number, tracker
+- [DPD Romania: Where is my parcel?](https://www.dpd.com/ro/en/faq/unde-este-coletul-meu/) – código AWB, rastreador
 - [DPD Romania: My parcel has not arrived yet](https://www.dpd.com/ro/en/faq/coletul-meu-nu-a-sosit-inca-ce-este-de-facut/) – rastreador em inglês, quando ligar
 - [DPD Romania: How can I change the place or day of delivery?](https://www.dpd.com/ro/en/faq/cum-pot-schimba-locul-sau-ziua-livrarii/) – redirection
-- [DPD Romania: Contact customer service](https://www.dpd.com/ro/en/faq/contact-serviciul-clienti/) – phone, hours
+- [DPD Romania: Contact customer service](https://www.dpd.com/ro/en/faq/contact-serviciul-clienti/) – telefone, horários
 - [DPD Romania: Smart Control](https://www.dpd.com/ro/en/smart-control/) – SMS, redirecionamento gratuito, entrega sem contato
 - [DPD Romania: Home](https://www.dpd.com/ro/en/) – Smart Control options
 - [DPD Romania: DPD OOH](https://www.dpd.com/ro/en/dpd-ooh/) – collection periods, payment
-- [DPD Romania: Contact](https://www.dpd.com/ro/en/support/contact-dpd/) – phones, mailboxes, hours
-- [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 to 2 working days, card payment
+- [DPD Romania: Contact](https://www.dpd.com/ro/en/support/contact-dpd/) – telefones, caixas de e-mail, horários
+- [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 a 2 dias úteis, pagamento com cartão
 - [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – pagamento na entrega
 - [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – aplicativo, painel do destinatário
 - [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, tentativas, guarda, recusa, prazos de entrega e devolução, ANCOM
@@ -132,7 +132,7 @@ Sim. O rastreador da DPD tem versão em inglês, e o Peek exibe os textos em ing
 - [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – empresa, sede
 - [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – taxa romena sobre encomendas
 - [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – SMS e e-mails falsos
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
-- [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product whatever the value
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – imposto aduaneiro de €3 por tipo de produto até €150 desde 1º de julho de 2026, taxa de manuseio da União de €2 desde 1º de novembro de 2026
+- [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 por tipo de produto, qualquer que seja o valor
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê, textos da DPD Romania, repasse para a ACS
 :::

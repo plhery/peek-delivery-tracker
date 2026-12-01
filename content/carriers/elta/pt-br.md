@@ -122,7 +122,7 @@ Nos armários inteligentes PostBox o prazo de retirada é de 48 horas (depois o 
 - [ELTA: Επικοινωνία](https://www.elta.gr/contact) – números da central telefônica, localizador de lojas, dados da empresa
 - [ELTA: Προστατευθείτε από το Phishing](https://www.elta.gr/prosochi-sto-phishing) – alerta sobre e-mails e SMS falsos, taxas alfandegárias pagas somente nas lojas
 - [ELTA Courier: FAQ](https://www.elta-courier.gr/faq?lang=en) – duas tentativas, avisos, horário das lojas, número do voucher, alteração de endereço, reclamações por correio, telefone do departamento de indenizações
-- [ELTA Courier: Συχνές ερωτήσεις](https://www.elta-courier.gr/faq) – 11120, charged at the provider's rates
+- [ELTA Courier: Συχνές ερωτήσεις](https://www.elta-courier.gr/faq) – 11120, cobrado pelas tarifas da operadora
 - [ELTA Courier: Αναζήτηση Αποστολής](https://www.elta-courier.gr/search) – formato dos números courier, vários números, um por linha
 - [ELTA Courier: Επικοινωνία](https://www.elta-courier.gr/contact) – 210 6073000, tracking help hours, e-mail, reservation within one working day
 - [ELTA Courier: Έντυπο Αποζημίωσης](https://www.elta-courier.gr/apozimiwseis) – compensation form, e-mail, documents
@@ -131,10 +131,10 @@ Nos armários inteligentes PostBox o prazo de retirada é de 48 horas (depois o 
 - [ELTA: Εκτελωνισμός](https://www.elta.gr/ektelonismos-2) – desembaraço aduaneiro, aviso com os valores, 20 dias, documento de identidade, representante autorizado, itens não reclamados, contestações
 - [European Commission: The temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – imposto de €3, taxa de €2 sobre vendas à distância, IVA de importação via IOSS
 - [European Commission: Territorial scope of VAT and customs](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – Monte Athos dentro do território aduaneiro da UE, mas fora da área de IVA da UE
-- [ELTA: Δέματα Εσωτερικού](https://www.elta.gr/demata-esoterikou) – 3 working days, store, PostBox or home delivery
+- [ELTA: Δέματα Εσωτερικού](https://www.elta.gr/demata-esoterikou) – 3 dias úteis, loja, PostBox ou entrega em domicílio
 - [ELTA: Υπηρεσίες Ταχυμεταφορών](https://www.elta.gr/ypiresia-esoterikou-porta-porta) – serviço de courier porta a porta
 - [ELTA: Αίτηση Αναζήτησης](https://www.elta.gr/aitisi-anazitisis) – condições do pedido de busca, seis meses, 8 semanas
 - [ELTA: Αίτηση Τροποποίησης](https://www.elta.gr/aitisi-tropopoiisis) – alteração de nome ou endereço
 - [ELTA: Χάρτης Υποχρεώσεων Καταναλωτή](https://media.elta.gr/uploads/media/2025/kanonismoi/___2025.pdf) – fusão com a ELTA Courier, avisos e retirada no balcão, devoluções e itens não reclamados (seis meses), tentativas do courier e devolução em duas semanas, cartas simples rastreadas (U, LL, L, TR), reclamações
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

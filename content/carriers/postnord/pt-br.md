@@ -114,36 +114,36 @@ Sim, é o grupo postal da Suécia e da Dinamarca. Porém, mensagens pedindo pequ
 - [PostNord: Track and trace](https://tracking.postnord.com/en/) – textos dos status, títulos, idiomas do rastreamento
 - [PostNord: Contact PostNord](https://group.postnord.com/contact/) – atendimento ao cliente por país
 - [PostNord: Phishing tips](https://group.postnord.com/cybersecurity/phishing-tips/) – mensagens falsas, links de pagamento
-- [PostNord: The PostNord brand](https://group.postnord.com/aboutus/strategy/the-brand/) – Post Danmark and Posten AB merger
+- [PostNord: The PostNord brand](https://group.postnord.com/aboutus/strategy/the-brand/) – fusão da Post Danmark e da Posten AB
 - [PostNord: About us](https://group.postnord.com/aboutus/) – Nordic logistics
 - [PostNord Denmark: Hvor er min pakke? Track & Trace](https://kundeservice.postnord.dk/s/article/Hvor-er-min-pakke-Track-Trace-dk?language=da) – tamanho do número, consultar o remetente, aplicativo
-- [PostNord Denmark: Hvorfor kan jeg ikke oprette en reklamation?](https://kundeservice.postnord.dk/s/article/Hvorfor-kan-jeg-ikke-oprette-en-reklamation-dk?language=da) – number shapes, DPD parcels
+- [PostNord Denmark: Hvorfor kan jeg ikke oprette en reklamation?](https://kundeservice.postnord.dk/s/article/Hvorfor-kan-jeg-ikke-oprette-en-reklamation-dk?language=da) – formatos de número, encomendas DPD
 - [PostNord Denmark: Sådan henter du pakker med hentekode](https://kundeservice.postnord.dk/s/article/S%C3%A5dan-henter-du-pakker-med-hentekode?language=da) – código de retirada, número no link
 - [PostNord Denmark: I hvilke tidsrum og på hvilke dage leverer I forsendelser?](https://kundeservice.postnord.dk/s/article/I-hvilke-tidsrum-og-p%C3%A5-hvilke-dage-leverer-I-forsendelser-dk?language=da) – dias e horários de entrega
 - [PostNord Denmark: Jeg skal modtage en forsendelse i dag, men jeg er ikke hjemme](https://kundeservice.postnord.dk/s/article/Jeg-skal-modtage-en-forsendelse-i-dag-men-jeg-er-ikke-hjemme-dk?language=da) – entrega não realizada, deixar na porta
 - [PostNord Denmark: Kan jeg udsætte leveringen?](https://kundeservice.postnord.dk/s/article/Kan-jeg-uds%C3%A6tte-leveringen-dk?language=da) – sem escolha do dia, Opdatér levering
-- [PostNord Denmark: FlexChange](https://kundeservice.postnord.dk/s/article/FlexChange-dk?language=da) – delivery changes
+- [PostNord Denmark: FlexChange](https://kundeservice.postnord.dk/s/article/FlexChange-dk?language=da) – alterações de entrega
 - [PostNord Denmark: Hvornår kan jeg hente min forsendelse i PostNord Pakkeshop?](https://kundeservice.postnord.dk/s/article/Hvorn%C3%A5r-kan-jeg-hente-min-forsendelse-i-PostNord-Pakkeshop-ex?language=da) – avisos, sem retirada no terminal
-- [PostNord Denmark: Frist for at hente i PostNord Pakkeshop eller pakkeboks](https://kundeservice.postnord.dk/s/article/Frist-for-at-hente-i-PostNord-Pakkeshop-eller-pakkeboks-dk?language=da) – holding times
+- [PostNord Denmark: Frist for at hente i PostNord Pakkeshop eller pakkeboks](https://kundeservice.postnord.dk/s/article/Frist-for-at-hente-i-PostNord-Pakkeshop-eller-pakkeboks-dk?language=da) – prazos de guarda
 - [PostNord Denmark: Hvor lang tid har jeg til at hente?](https://kundeservice.postnord.dk/s/article/Hvor-lang-tid-har-jeg-til-at-hente-Kan-jeg-uds%C3%A6tte-afhentningen-dk?language=da) – prorrogação no armário
 - [PostNord Denmark: Legitimation / ID](https://kundeservice.postnord.dk/s/article/Legitimation-ID-dk?language=da) – documento de identidade e código de retirada
 - [PostNord Denmark: Sådan bestiller du til og henter i pakkeboks](https://kundeservice.postnord.dk/s/article/S%C3%A5dan-bestiller-du-til-og-henter-i-pakkeautomat-dk?language=da) – armários pelo aplicativo
 - [PostNord Denmark: Jeg har brug for hjælp til at hente min pakke i pakkeboksen eller pakketårnet](https://kundeservice.postnord.dk/s/article/Jeg-har-brug-for-hj%C3%A6lp-til-at-hente-min-pakke-i-pakkeboksen-eller-pakket%C3%A5rnet-dk?language=da) – Bluetooth nos armários
 - [PostNord Denmark: Kan en anden hente min forsendelse?](https://kundeservice.postnord.dk/s/article/Kan-en-anden-hente-min-forsendelse-i-en-PostNord-Pakkeshop-dk?language=da) – retirada em nome de outra pessoa
-- [PostNord Denmark: Kan jeg ændre adressen på forsendelsen?](https://kundeservice.postnord.dk/s/article/Kan-jeg-%C3%A6ndre-adressen-p%C3%A5-forsendelsen-dk?language=da) – wrong address
+- [PostNord Denmark: Kan jeg ændre adressen på forsendelsen?](https://kundeservice.postnord.dk/s/article/Kan-jeg-%C3%A6ndre-adressen-p%C3%A5-forsendelsen-dk?language=da) – endereço errado
 - [PostNord Denmark: Hvis din pakke er registreret hos afsender](https://kundeservice.postnord.dk/s/article/Hvis-din-pakke-er-registreret-hos-afsender-men-der-endnu-ikke-er-opdateringer-dk?language=da) – sem atualizações, busca pelo remetente
 - [PostNord Denmark: Reklamation](https://kundeservice.postnord.dk/s/article/Reklamation-dk?language=da) – reclamação feita pelo remetente
 - [PostNord Denmark: Min pakke er beskadiget](https://kundeservice.postnord.dk/s/article/Min-pakke-er-beskadiget-dk?language=da) – damage
-- [PostNord Denmark: Min pakke mangler indhold](https://kundeservice.postnord.dk/s/article/Min-pakke-mangler-indhold-dk?language=da) – missing contents, 7 days
+- [PostNord Denmark: Min pakke mangler indhold](https://kundeservice.postnord.dk/s/article/Min-pakke-mangler-indhold-dk?language=da) – conteúdo faltando, 7 dias
 - [PostNord Denmark: Jeg har ikke modtaget min pakke](https://kundeservice.postnord.dk/s/article/Jeg-har-ikke-modtaget-min-pakke-Hvad-g%C3%B8r-jeg-dk?language=da) – entregue mas não recebida
 - [PostNord Denmark: Hvad er moms, told og gebyr?](https://kundeservice.postnord.dk/s/article/Hvad-er-moms-told-og-gebyr-dk?language=da) – IVA, taxa de importação, imposto aduaneiro
-- [PostNord Denmark: Hvor lang tid tager toldbehandlingen?](https://kundeservice.postnord.dk/s/article/Hvor-lang-tid-tager-toldbehandlingen-dk?language=da) – 10 days to pay, delivery after payment
-- [PostNord Denmark: Nye EU-toldregler](https://kundeservice.postnord.dk/s/article/Nye-EU-toldregler-ex?language=da) – duty from 1 July 2026
+- [PostNord Denmark: Hvor lang tid tager toldbehandlingen?](https://kundeservice.postnord.dk/s/article/Hvor-lang-tid-tager-toldbehandlingen-dk?language=da) – 10 dias para pagar, entrega após o pagamento
+- [PostNord Denmark: Nye EU-toldregler](https://kundeservice.postnord.dk/s/article/Nye-EU-toldregler-ex?language=da) – imposto a partir de 1º de julho de 2026
 - [PostNord Denmark: Jeg har forudbetalt moms](https://kundeservice.postnord.dk/s/article/Jeg-har-forudbetalt-moms-Hvorfor-skal-jeg-betale-igen-dk?language=da) – IOSS
 - [PostNord Denmark: Kontakt kundeservice](https://kundeservice.postnord.dk/s/article/Kontakt-kundeservice-dk-ex?language=da) – chat, formulário, chatbot, sem telefone
 - [PostNord Denmark: Chat med Kundeservice - Åbningstider](https://kundeservice.postnord.dk/s/article/Chat-med-Kundeservice-%C3%85bningstider-dk?language=da) – horários do chat e do atendimento alfandegário
 - [PostNord Denmark: Driftsinformation og advarsler om fupbeskeder](https://kundeservice.postnord.dk/s/article/Driftsinformation-og-advarsler-om-fupbeskeder-dk?language=da) – scam examples
 - [Konsumentverket: Fått ett skadat paket och varor saknas](https://www.konsumentverket.se/fragor-och-svar/3221791/fatt-ett-skadat-paket-och-varor-saknas-vad-galler/) – a loja é responsável, reclamação por escrito
-- [Konsumentverket: Försenad leverans av vara](https://www.konsumentverket.se/konsumentratt-process/forsenad-leverans-vara/) – late after 30 days
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Konsumentverket: Försenad leverans av vara](https://www.konsumentverket.se/konsumentratt-process/forsenad-leverans-vara/) – atraso após 30 dias
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

@@ -45,7 +45,7 @@ Techlink žádný seznam svých skenů nezveřejňuje. Každý zaznamenává v a
 | `Your shipment has been processed at sorting center and ready for shipping` | Třídicí centrum ji roztřídilo pro další úsek. |
 | `Your shipment has departed from the transit origin` | Opustila toto třídicí centrum pro další úsek. |
 | `In transit, it is currently in transit to the next facility` | Je na cestě mezi dvěma pracovišti v cílové zemi. |
-| `The parcel has been successfully picked up and is being prepared for transportation.` | U zásilky do Austrálie: po letu ji od Techlink převzala společnost J&T Express Australia. Následovat může zákaznické číslo J&T. |
+| `The parcel has been successfully picked up and is being prepared for transportation.` | U zásilky do Austrálie: po letu ji od Techlink převzala společnost J&T Express Australia. Následovat může číslo zákaznického servisu J&T. |
 | `The parcel is dispatched from the transit center to the next destination` | Sken J&T Express Australia: zásilka opustila tranzitní centrum na další úsek. |
 | `The parcel arrives at the distribution center and is prepared for transport to the next destination.` | Sken J&T Express Australia: je v distribučním centru a připravuje se na další úsek. |
 

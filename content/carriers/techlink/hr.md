@@ -45,7 +45,7 @@ Techlink ne objavljuje popis svojih skeniranja. Svako bilježi na engleskom i ki
 | `Your shipment has been processed at sorting center and ready for shipping` | Taj ga je sortirni centar razvrstao za sljedeću dionicu. |
 | `Your shipment has departed from the transit origin` | Napustio je taj sortirni centar prema sljedećoj dionici. |
 | `In transit, it is currently in transit to the next facility` | Na putu je između dvaju objekata u odredišnoj zemlji. |
-| `The parcel has been successfully picked up and is being prepared for transportation.` | Za paket u Australiju: J&T Express Australia preuzeo ga je od Techlinka nakon leta. Može slijediti korisnički broj J&T-a. |
+| `The parcel has been successfully picked up and is being prepared for transportation.` | Za paket u Australiju: J&T Express Australia preuzeo ga je od Techlinka nakon leta. Može slijediti broj korisničke službe J&T-a. |
 | `The parcel is dispatched from the transit center to the next destination` | Skeniranje J&T Express Australije: napustio je tranzitni centar prema sljedećoj dionici. |
 | `The parcel arrives at the distribution center and is prepared for transport to the next destination.` | Skeniranje J&T Express Australije: u distribucijskom je centru i priprema se za sljedeću dionicu. |
 

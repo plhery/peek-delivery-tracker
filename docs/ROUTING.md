@@ -79,7 +79,10 @@ Clients show the earliest next-check eligibility; polling windows can delay the 
 The server can route each tracking hostname through its country's egress using
 `TRACKING_PROXY_ROUTES`, a private JSON object mapping exact hostnames to proxy URLs. A
 provider that refuses the server's own address whatever it is sent (ParcelsApp's bare
-`NO_DATA`) goes through one of these egresses too.
+`NO_DATA`) goes through one of these egresses too. ParcelsApp's tracking page, which carries no
+shipment, goes through the datacenter proxies of `TRACKING_DATACENTER_PROXY_URLS` when it is set,
+in turn, and its API through the route; a page or ticket they fail falls back to the route. Only the
+universal providers get that pool.
 `TRACKING_US_PROXY_URL` with `TRACKING_US_PROXY_HOSTS` remains supported; the two settings must
 name separate hosts. Configured destinations require HTTPS, except La Poste Tunisienne's tracker,
 whose certificate chain is incomplete and which its adapter reads over plain HTTP. Credentials stay in runtime
@@ -89,8 +92,9 @@ request goes through it once more. A lookup the proxy refused fails as a transpo
 health sample keeps the proxy's status (`proxy_status`) and a reason of its own:
 `proxy_payment_required` for a 402, the proxy account out of credit or traffic, which no retry
 helps, `proxy_auth_refused` for a 407, its credentials no longer accepted, and `proxy_refused`
-for any other. Each tunnel's traffic, both ways, is counted by
-routed host in `tracking_proxy_bytes_total` ([OBSERVABILITY.md](OBSERVABILITY.md)).
+for any other. Each route tunnel's traffic, both ways, is counted by
+routed host in `tracking_proxy_bytes_total` ([OBSERVABILITY.md](OBSERVABILITY.md)); a tunnel
+through the same proxy host with another login, as the datacenter pool's, is not a route's.
 
 1. **The carrier's own adapter**, when it has one. Cainiao (`aliexpress`) is an aggregator
    too, but it is only queried for AliExpress-style numbers (also beside another carrier's

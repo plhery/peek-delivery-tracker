@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { HostTrawlClient, hostAdapterEnvironment } from './adapterRegistry';
+import { HostTrawlClient, hostAdapterEnvironment, universalAdapterEnvironment } from './adapterRegistry';
 import { withTrackingAttempt } from './observability';
 
 describe('browser route configuration', () => {
@@ -49,4 +49,16 @@ it('constructs an independent host-owned datacenter route for FedEx\'s retry, an
   expect(env.trawlRoutes?.['fedex-datacenter']).not.toBe(env.trawl);
   expect(Object.keys(env.trawlRoutes ?? {})).toEqual(['fedex-datacenter']);
   expect(hostAdapterEnvironment({ FLARESOLVERR_URL: 'http://primary.test' }).trawlRoutes).toBeUndefined();
+});
+
+it('hands the universal providers the datacenter pool, once for the process, and the carriers none', () => {
+  const env = { TRACKING_DATACENTER_PROXY_URLS: 'http://fixture:example@datacenter.test:8080' };
+  const pool = universalAdapterEnvironment(env).egressPools?.datacenter;
+  expect(pool?.map((egress) => egress.id)).toEqual(['datacenter-1']);
+  // The id names neither the address nor the login.
+  expect(JSON.stringify(pool?.map((egress) => egress.id))).not.toMatch(/fixture|datacenter\.test/);
+  expect(universalAdapterEnvironment(env).egressPools?.datacenter).toBe(pool);
+  expect(hostAdapterEnvironment(env).egressPools).toBeUndefined();
+  expect(universalAdapterEnvironment({}).egressPools).toBeUndefined();
+  expect(universalAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: ' ' }).egressPools).toBeUndefined();
 });

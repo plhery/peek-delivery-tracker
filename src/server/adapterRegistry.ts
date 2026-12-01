@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { AdapterRegistry, TrawlClient, REGISTRY, type AdapterEnvironment } from 'universal-parcel-scraper/node';
+import { AdapterRegistry, TrawlClient, REGISTRY, proxyEgressPool, type AdapterEnvironment } from 'universal-parcel-scraper/node';
 import { recordTrackingProxyBytes } from './metrics';
 import { reportTrackingBrowser } from './observability';
 import { hostStepRecorder } from './stepRecorder';
@@ -55,6 +55,29 @@ export function hostAdapterEnvironment(env: Record<string, string | undefined> =
     recorder: hostStepRecorder(),
     env,
   };
+}
+
+type EgressPool = ReturnType<typeof proxyEgressPool>;
+const processPools = globalThis as typeof globalThis & { __deliveryTrackingDatacenter?: Map<string, EgressPool> };
+
+/**
+ * The process's egresses through the datacenter proxy plan (`TRACKING_DATACENTER_PROXY_URLS`), made once, as the
+ * fetcher is: each keeps its connections. Their tunnels are not routes, so the residential meter leaves them out.
+ */
+function datacenterPool(env: Record<string, string | undefined>): EgressPool {
+  const urls = env.TRACKING_DATACENTER_PROXY_URLS?.trim() ?? '';
+  const pools = processPools.__deliveryTrackingDatacenter ??= new Map();
+  if (!pools.has(urls)) pools.set(urls, proxyEgressPool(urls, 'datacenter'));
+  return pools.get(urls)!;
+}
+
+/**
+ * The universal providers' environment: the host's, with the datacenter pool ParcelsApp fetches its page through,
+ * which carries no shipment. The carriers' registry keeps the host's alone: Poste Italiane reads that pool too.
+ */
+export function universalAdapterEnvironment(env: Record<string, string | undefined> = process.env): AdapterEnvironment {
+  const pool = datacenterPool(env);
+  return { ...hostAdapterEnvironment(env), ...(pool.length ? { egressPools: { datacenter: pool } } : {}) };
 }
 
 export function createAdapterRegistry(environment: AdapterEnvironment = hostAdapterEnvironment()): AdapterRegistry {

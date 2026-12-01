@@ -24,7 +24,7 @@ import type { AdapterRegistry, Recognition, TrackingContext } from 'universal-pa
 import { trackCarrier } from 'universal-parcel-scraper/node';
 import { airportTimeZone, carrierHomeZone, dateLocalClocks, locatePlace, placeTimeZone } from 'universal-parcel-scraper/places';
 import type { StepRecord, StepRecorder } from 'universal-parcel-scraper/node';
-import { createAdapterRegistry, hostAdapterEnvironment } from './adapterRegistry';
+import { createAdapterRegistry, universalAdapterEnvironment } from './adapterRegistry';
 import { amazonAccountMessage } from './amazonGuide';
 import { normalizedLookupCountry } from './lookupCountry';
 import { preflightInputNeeded, takePreflightHistory } from './trackingPreflight';
@@ -1140,7 +1140,7 @@ export const CARRIER_LOOKUP_BUDGET_MS: Readonly<Partial<Record<string, number>>>
 
 export class CarrierTrackingAdapter implements TrackingAdapter {
   constructor(
-    readonly universal = new UniversalTracker({ environment: hostAdapterEnvironment(), providers: ['Track123', ...UNIVERSAL_SOURCES] }),
+    readonly universal = new UniversalTracker({ environment: universalAdapterEnvironment(), providers: ['Track123', ...UNIVERSAL_SOURCES] }),
     readonly registry: AdapterRegistry = createAdapterRegistry(),
     readonly recorder: StepRecorder = hostStepRecorder(),
   ) {}

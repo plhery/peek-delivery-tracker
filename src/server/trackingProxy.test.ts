@@ -108,22 +108,29 @@ describe('tracking proxy scope', () => {
     expect(fetcher.mock.lastCall![1]).toHaveProperty('dispatcher');
   });
 
-  it('counts what each tunnel to a routed host carried through its own proxies, once the tunnel closes', () => {
+  it('counts what each tunnel to a routed host carried through its own proxies and logins, once the tunnel closes', () => {
     const onBytes = vi.fn();
-    trackingProxyFetcher({ TRACKING_PROXY_ROUTES: '{"metered.example":"http://fixture:example@meter.example:8080"}' },
-      vi.fn<typeof fetch>(), onBytes);
-    // undici announces each tunnel a proxy accepted, with the CONNECT's target and the proxy's origin.
-    const tunnel = (origin: string, path: string) => {
+    trackingProxyFetcher({ TRACKING_PROXY_ROUTES: JSON.stringify({ 'metered.example': 'http://fixture:example@meter.example:8080',
+      'other.example': 'http://fixture-1:example@meter.example:8080' }) }, vi.fn<typeof fetch>(), onBytes);
+    // undici announces each tunnel a proxy accepted, with the CONNECT's target, the proxy's origin and its login.
+    const login = `Basic ${Buffer.from('fixture:example').toString('base64')}`;
+    const tunnel = (origin: string, path: string, authorization: string | null = login) => {
       const socket = Object.assign(new EventEmitter(), { bytesRead: 0, bytesWritten: 0 });
-      channel('undici:proxy:connected').publish({ socket, connectParams: { origin, path } });
+      const headers = { host: path, ...(authorization ? { 'proxy-authorization': authorization } : {}) };
+      channel('undici:proxy:connected').publish({ socket, connectParams: { origin, path, headers } });
       return socket;
     };
     const metered = tunnel('http://meter.example:8080', 'Metered.example:443');
     const otherHost = tunnel('http://meter.example:8080', 'direct.example:443');
     const otherProxy = tunnel('http://elsewhere.example:8080', 'metered.example:443');
+    // Another plan on the same proxy host, as the datacenter pool's tunnels are: another login, even another route's,
+    // or none.
+    const otherLogin = tunnel('http://meter.example:8080', 'metered.example:443', `Basic ${Buffer.from('fixture-1:example').toString('base64')}`);
+    const noLogin = tunnel('http://meter.example:8080', 'metered.example:443', null);
     Object.assign(metered, { bytesRead: 18600, bytesWritten: 3600 });
+    for (const socket of [otherLogin, noLogin]) Object.assign(socket, { bytesRead: 900 });
     expect(onBytes).not.toHaveBeenCalled();
-    for (const socket of [metered, otherHost, otherProxy]) socket.emit('close');
+    for (const socket of [metered, otherHost, otherProxy, otherLogin, noLogin]) socket.emit('close');
     expect(onBytes.mock.calls).toEqual([['metered.example', 22200]]);
   });
 

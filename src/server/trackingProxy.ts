@@ -42,16 +42,23 @@ function proxySettings(raw: string, setting: string): { key: string; uri: string
 /** Receives what a tunnel to a routed tracking host carried, both ways, once it closes. */
 export type ProxyBytesListener = (host: string, bytes: number) => void;
 
+/** A proxy as a tunnel names it: its origin and the login it was asked with, if any. */
+const proxyLogin = (origin: unknown, authorization: unknown) => `${String(origin)} ${typeof authorization === 'string' ? authorization : ''}`;
+
 /**
  * Counts each tunnel to a routed host on its socket to the proxy: the CONNECT exchange and the encrypted traffic
  * inside it, which is what a proxy billed by the byte counts. undici announces every tunnel a proxy accepts; a refused
- * one carried nothing to the host. A tunnel still open when the process ends goes uncounted.
+ * one carried nothing to the host. A tunnel still open when the process ends goes uncounted. A tunnel is its host's
+ * route's by that route's proxy origin and login: another plan on the same proxy host (the datacenter pool's,
+ * adapterRegistry.ts) logs in otherwise.
  */
-function meterTunnels(proxies: ReadonlySet<string>, hosts: ReadonlySet<string>, onBytes: ProxyBytesListener): void {
+function meterTunnels(routes: ReadonlyMap<string, string>, onBytes: ProxyBytesListener): void {
   subscribe('undici:proxy:connected', (message) => {
-    const { socket, connectParams } = (message ?? {}) as { socket?: Socket; connectParams?: { origin?: unknown; path?: unknown } };
+    const { socket, connectParams } = (message ?? {}) as {
+      socket?: Socket; connectParams?: { origin?: unknown; path?: unknown; headers?: Record<string, unknown> };
+    };
     const host = typeof connectParams?.path === 'string' ? connectParams.path.replace(/:\d+$/, '').toLowerCase() : '';
-    if (!socket || !hosts.has(host) || !proxies.has(String(connectParams?.origin))) return;
+    if (!socket || !host || routes.get(host) !== proxyLogin(connectParams?.origin, connectParams?.headers?.['proxy-authorization'])) return;
     socket.once('close', () => {
       try { onBytes(host, socket.bytesRead + socket.bytesWritten); } catch { /* Telemetry never fails a lookup. */ }
     });
@@ -85,7 +92,7 @@ export function trackingProxyFetcher(env: Readonly<Record<string, string | undef
     }
   }
   if (!routes.size) return undefined;
-  if (onBytes) meterTunnels(new Set([...routes.values()].map(route => route.uri)), new Set(routes.keys()), onBytes);
+  if (onBytes) meterTunnels(new Map([...routes].map(([host, route]) => [host, proxyLogin(route.uri, route.token)])), onBytes);
   const dispatchers = new Map<string, ProxyAgent>();
   function destination(origin: URL, direct: Dispatcher) {
     const route = routes.get(origin.hostname);

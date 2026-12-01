@@ -3,7 +3,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { carrierErrorKind, retryAfterMsOf, normalizeCarrierResult, universalPlan, type CarrierResult, type UniversalSource } from 'universal-parcel-scraper';
 import { latestResultTime } from 'universal-parcel-scraper/app';
 import { UniversalTracker, type AdapterEnvironment, type StepRecorder } from 'universal-parcel-scraper/node';
-import { hostAdapterEnvironment } from './adapterRegistry';
+import { universalAdapterEnvironment } from './adapterRegistry';
 import { foreignHistory, plausibleInputRequest, type ProviderHealth } from './trackingRouting';
 import type { ApiCarrierId } from '../generated/apiContract';
 import { providerCarrier } from './providerCarrier';
@@ -47,7 +47,7 @@ function unlessStopped(recorder: StepRecorder | undefined): StepRecorder {
   };
 }
 function preflightEnvironment(): Partial<AdapterEnvironment> {
-  const environment = hostAdapterEnvironment();
+  const environment = universalAdapterEnvironment();
   return { ...environment, recorder: unlessStopped(environment.recorder) };
 }
 /** History with a scan at a known instant: enough to answer without the other provider. */

@@ -5,7 +5,7 @@ import type { ProviderHealth } from './trackingRouting';
 import { preflightInputNeeded, preflightTracking, takePreflightHistory } from './trackingPreflight';
 // The host's telemetry: metrics, logs and Sentry.
 const telemetry = vi.hoisted(() => ({ step: vi.fn(), lookup: vi.fn() }));
-vi.mock('./adapterRegistry', () => ({ hostAdapterEnvironment: () => ({ recorder: telemetry }) }));
+vi.mock('./adapterRegistry', () => ({ universalAdapterEnvironment: () => ({ recorder: telemetry }) }));
 const health = () => ({
   acquireTrackingProvider: vi.fn<ProviderHealth['acquireTrackingProvider']>(async () => ({ token: 'synthetic-lease', retry_at: '' })),
   finishTrackingProvider: vi.fn<ProviderHealth['finishTrackingProvider']>(async () => undefined),

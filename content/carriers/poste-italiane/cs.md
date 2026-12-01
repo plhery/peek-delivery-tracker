@@ -51,7 +51,7 @@ Některé z těchto stavů matou. `In consegna` může na obrazovce zůstat i po
 
 Poste provádí dva pokusy o doručení domů. Po prvním zanechá doručovatel oznámení (avviso) a nemusíte nic dělat: následuje druhý pokus, u balíků z obchodů následující pracovní den. Po druhém je balík uložen („in giacenza“) na poště uvedené na oznámení.
 
-Oznámení nebo SMS uvádí poslední den uložení; stránky Poste uvádějí od 3 pracovních dnů (box) do 10 dnů (pošta) podle služby. Uložení je zdarma a nevyzvednutý balík se vrací odesílateli.
+Oznámení nebo SMS uvádí poslední den uložení; stránky Poste uvádějí od 3 pracovních dnů (box) do 10 (pošta) podle služby. Uložení je zdarma a nevyzvednutý balík se vrací odesílateli.
 
 **Na poště** si můžete rezervovat čas tlačítkem „Prenota“ v Cerca Spedizioni nebo na čísle 06 4526 4526. Ztratili jste oznámení? Zákaznický servis může poslat duplikát. Někdo, kdo zásilku vyzvedává za vás, potřebuje konkrétní plnou moc, svůj doklad totožnosti a kopii vašeho.
 
@@ -82,9 +82,9 @@ Kanály Poste uvedené na poste.it dne 11. října 2026:
 
 ## Sledování balíků Poste Italiane v Peeku
 
-[Peek](/) okamžitě určí Poste Italiane u kódů `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` a `5P` i u kódů Poste Delivery začínajících na `EF`, `EG`, `GF`, `JG` nebo `LF`. Číselný kód `5P`, který odpovídá i La Poste, se dotazuje u obou, pro čtenáře v Itálii nejprve u Poste Italiane; kódy ve stylu SDA se dotazují výhradně u Poste Italiane. Jiné kódy, například 12 číslic, odpovídají několika dopravcům: Peek se ptá těch, kteří daný tvar používají, včetně Poste Italiane, a tlačítko „Change“ vám umožní vybrat dopravce sami. Funguje také odkaz na poste.it končící na `#/risultati-spedizioni/` a kódem. Peek se Poste Italiane přímo ptá i na mezinárodní poštovní podací čísla končící na `IT` a okamžitě ji určí u čísel začínajících na `C`, `E`, `L` nebo `R`.
+[Peek](/) okamžitě určí Poste Italiane u kódů `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` a `5P` i u kódů Poste Delivery začínajících na `EF`, `EG`, `GF`, `JG` nebo `LF`. Na číselný kód `5P`, který odpovídá i La Poste, se Peek ptá u obou, pro čtenáře v Itálii nejprve u Poste Italiane; na kódy ve stylu SDA se ptá výhradně u Poste Italiane. Jiné kódy, například 12 číslic, odpovídají několika dopravcům: Peek se ptá těch, kteří daný tvar používají, včetně Poste Italiane, a tlačítko „Change“ vám umožní vybrat dopravce sami. Funguje také odkaz na poste.it, který končí `#/risultati-spedizioni/` a kódem. Peek se Poste Italiane přímo ptá i na mezinárodní poštovní podací čísla končící na `IT` a okamžitě ji určí u těch, která začínají na `C`, `E`, `L` nebo `R`.
 
-Peek kontroluje každou hodinu, i když je balík na rozvozu, a hodinu po neúspěšné kontrole; může vás upozornit, když se pohne. Zobrazuje stav, 20 nejnovějších skenů s poštou nebo městem na mapě a očekávaný den doručení v italském znění Poste s přesnými časy. Nezobrazuje odesílatele, hmotnost, rozměry ani výdejní poštu. Neznámý kód i kód příliš starý na sledování se oba zobrazí jako nenalezené. Když skeny Poste ukazují platné poštovní podací číslo končící na `IT` (například `RR…IT`, `CW…IT` nebo `ZC…IT`) směřující do zahraničí, Peek ho kontroluje i u dopravce, který ho tam doručuje, například Royal Mail, USPS nebo DHL, a přepne na něj, jakmile má novější skeny.
+Peek kontroluje každou hodinu, i když je balík na rozvozu, a hodinu po neúspěšné kontrole; může vás upozornit, když se balík pohne. Zobrazuje stav, 20 nejnovějších skenů s poštou nebo městem na mapě a očekávaný den doručení v italském znění Poste s přesnými časy. Nezobrazuje odesílatele, hmotnost, rozměry ani výdejní poštu. Neznámý kód i kód příliš starý na sledování se oba zobrazí jako nenalezené. Když skeny Poste ukazují platné poštovní podací číslo končící na `IT` (například `RR…IT`, `CW…IT` nebo `ZC…IT`) směřující do zahraničí, Peek ho kontroluje i u dopravce, který ho tam doručuje, například Royal Mail, USPS nebo DHL, a přepne na něj, jakmile má novější skeny.
 
 ## Otázky ke sledování Poste Italiane
 

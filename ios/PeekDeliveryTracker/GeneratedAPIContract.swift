@@ -2932,6 +2932,37 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let zhongxianlian = CarrierID(rawValue: "zhongxianlian")
     static let zhongyaTongda = CarrierID(rawValue: "zhongya-tongda")
     static let zhongyida = CarrierID(rawValue: "zhongyida")
+    static let a1Delivery = CarrierID(rawValue: "a-1-delivery")
+    static let adlDelivery = CarrierID(rawValue: "adl-delivery")
+    static let airportCourierService = CarrierID(rawValue: "airport-courier-service")
+    static let americanExpediting = CarrierID(rawValue: "american-expediting")
+    static let atlCourier = CarrierID(rawValue: "atl-courier")
+    static let biotrans = CarrierID(rawValue: "biotrans")
+    static let caduceusMedicalLogistics = CarrierID(rawValue: "caduceus-medical-logistics")
+    static let charlieCourier = CarrierID(rawValue: "charlie-courier")
+    static let courrierSlr = CarrierID(rawValue: "courrier-slr")
+    static let dataRush = CarrierID(rawValue: "data-rush")
+    static let dcCourrier = CarrierID(rawValue: "dc-courrier")
+    static let deSousaLogistics = CarrierID(rawValue: "de-sousa-logistics")
+    static let expediteDeliverySystem = CarrierID(rawValue: "expedite-delivery-system")
+    static let fAndGTruckAndCrane = CarrierID(rawValue: "f-and-g-truck-and-crane")
+    static let intermountainExpress = CarrierID(rawValue: "intermountain-express")
+    static let localTransports = CarrierID(rawValue: "local-transports")
+    static let mailpak = CarrierID(rawValue: "mailpak")
+    static let meadowlarkLogistics = CarrierID(rawValue: "meadowlark-logistics")
+    static let novaxpress = CarrierID(rawValue: "novaxpress")
+    static let paceUsa = CarrierID(rawValue: "pace-usa")
+    static let pacex = CarrierID(rawValue: "pacex")
+    static let packageExpress = CarrierID(rawValue: "package-express")
+    static let personalTouchCourier = CarrierID(rawValue: "personal-touch-courier")
+    static let prontoDelivery = CarrierID(rawValue: "pronto-delivery")
+    static let quickMessengerService = CarrierID(rawValue: "quick-messenger-service")
+    static let reinkeCourierServices = CarrierID(rawValue: "reinke-courier-services")
+    static let rsExpress = CarrierID(rawValue: "rs-express")
+    static let tAndTLogistics = CarrierID(rawValue: "t-and-t-logistics")
+    static let theCourierCompany = CarrierID(rawValue: "the-courier-company")
+    static let transportLevasse = CarrierID(rawValue: "transport-levasse")
+    static let urgenceCourrierColisCargo = CarrierID(rawValue: "urgence-courrier-colis-cargo")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -5797,6 +5828,37 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .zhongxianlian,
         .zhongyaTongda,
         .zhongyida,
+        .a1Delivery,
+        .adlDelivery,
+        .airportCourierService,
+        .americanExpediting,
+        .atlCourier,
+        .biotrans,
+        .caduceusMedicalLogistics,
+        .charlieCourier,
+        .courrierSlr,
+        .dataRush,
+        .dcCourrier,
+        .deSousaLogistics,
+        .expediteDeliverySystem,
+        .fAndGTruckAndCrane,
+        .intermountainExpress,
+        .localTransports,
+        .mailpak,
+        .meadowlarkLogistics,
+        .novaxpress,
+        .paceUsa,
+        .pacex,
+        .packageExpress,
+        .personalTouchCourier,
+        .prontoDelivery,
+        .quickMessengerService,
+        .reinkeCourierServices,
+        .rsExpress,
+        .tAndTLogistics,
+        .theCourierCompany,
+        .transportLevasse,
+        .urgenceCourrierColisCargo,
     ]
 
     init(from decoder: Decoder) throws {

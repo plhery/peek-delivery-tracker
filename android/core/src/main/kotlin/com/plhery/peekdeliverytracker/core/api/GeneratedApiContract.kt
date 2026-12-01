@@ -2929,6 +2929,37 @@ value class CarrierId(val rawValue: String) {
         val Zhongxianlian = CarrierId("zhongxianlian")
         val ZhongyaTongda = CarrierId("zhongya-tongda")
         val Zhongyida = CarrierId("zhongyida")
+        val A1Delivery = CarrierId("a-1-delivery")
+        val AdlDelivery = CarrierId("adl-delivery")
+        val AirportCourierService = CarrierId("airport-courier-service")
+        val AmericanExpediting = CarrierId("american-expediting")
+        val AtlCourier = CarrierId("atl-courier")
+        val Biotrans = CarrierId("biotrans")
+        val CaduceusMedicalLogistics = CarrierId("caduceus-medical-logistics")
+        val CharlieCourier = CarrierId("charlie-courier")
+        val CourrierSlr = CarrierId("courrier-slr")
+        val DataRush = CarrierId("data-rush")
+        val DcCourrier = CarrierId("dc-courrier")
+        val DeSousaLogistics = CarrierId("de-sousa-logistics")
+        val ExpediteDeliverySystem = CarrierId("expedite-delivery-system")
+        val FAndGTruckAndCrane = CarrierId("f-and-g-truck-and-crane")
+        val IntermountainExpress = CarrierId("intermountain-express")
+        val LocalTransports = CarrierId("local-transports")
+        val Mailpak = CarrierId("mailpak")
+        val MeadowlarkLogistics = CarrierId("meadowlark-logistics")
+        val Novaxpress = CarrierId("novaxpress")
+        val PaceUsa = CarrierId("pace-usa")
+        val Pacex = CarrierId("pacex")
+        val PackageExpress = CarrierId("package-express")
+        val PersonalTouchCourier = CarrierId("personal-touch-courier")
+        val ProntoDelivery = CarrierId("pronto-delivery")
+        val QuickMessengerService = CarrierId("quick-messenger-service")
+        val ReinkeCourierServices = CarrierId("reinke-courier-services")
+        val RsExpress = CarrierId("rs-express")
+        val TAndTLogistics = CarrierId("t-and-t-logistics")
+        val TheCourierCompany = CarrierId("the-courier-company")
+        val TransportLevasse = CarrierId("transport-levasse")
+        val UrgenceCourrierColisCargo = CarrierId("urgence-courrier-colis-cargo")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5794,6 +5825,37 @@ value class CarrierId(val rawValue: String) {
             Zhongxianlian,
             ZhongyaTongda,
             Zhongyida,
+            A1Delivery,
+            AdlDelivery,
+            AirportCourierService,
+            AmericanExpediting,
+            AtlCourier,
+            Biotrans,
+            CaduceusMedicalLogistics,
+            CharlieCourier,
+            CourrierSlr,
+            DataRush,
+            DcCourrier,
+            DeSousaLogistics,
+            ExpediteDeliverySystem,
+            FAndGTruckAndCrane,
+            IntermountainExpress,
+            LocalTransports,
+            Mailpak,
+            MeadowlarkLogistics,
+            Novaxpress,
+            PaceUsa,
+            Pacex,
+            PackageExpress,
+            PersonalTouchCourier,
+            ProntoDelivery,
+            QuickMessengerService,
+            ReinkeCourierServices,
+            RsExpress,
+            TAndTLogistics,
+            TheCourierCompany,
+            TransportLevasse,
+            UrgenceCourrierColisCargo,
         )
     }
 }

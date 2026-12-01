@@ -100522,6 +100522,17 @@
     "candidates": []
   },
   {
+    "input": "GL999999998FR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "GLAC0008785864",
     "carrier": "ekart",
     "confidence": "high",

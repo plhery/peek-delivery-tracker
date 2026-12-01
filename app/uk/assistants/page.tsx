@@ -5,7 +5,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return assistantsMetadata('uk');
 }
 
-/** How to connect an assistant to Peek, in Russian, for anyone, whatever language the browser prefers. English is at `/assistants`. */
-export default function RussianAssistantsPage() {
+/** How to connect an assistant to Peek, in Ukrainian, for anyone, whatever language the browser prefers. English is at `/assistants`. */
+export default function UkrainianAssistantsPage() {
   return <AssistantsRoute locale="uk" />;
 }

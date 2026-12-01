@@ -5,7 +5,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return carrierIndexMetadata('uk');
 }
 
-/** The carriers with a page in Russian, for anyone, whatever language the browser prefers. English is at `/carriers`. */
-export default function RussianCarriersPage() {
+/** The carriers with a page in Ukrainian, for anyone, whatever language the browser prefers. English is at `/carriers`. */
+export default function UkrainianCarriersPage() {
   return <CarrierIndexRoute locale="uk" />;
 }

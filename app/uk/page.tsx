@@ -6,7 +6,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return landingMetadata('uk');
 }
 
-/** The landing in Russian, for anyone, whatever language the browser prefers. English is at `/`. */
-export default function RussianLandingPage() {
+/** The landing in Ukrainian, for anyone, whatever language the browser prefers. English is at `/`. */
+export default function UkrainianLandingPage() {
   return <LandingPage language="uk" landingRoute />;
 }

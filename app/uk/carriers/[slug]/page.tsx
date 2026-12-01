@@ -6,9 +6,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 /**
- * A carrier's page in Russian, for anyone, whatever language the browser prefers. Any other slug, and a
- * carrier not written in Russian, is the site's 404.
+ * A carrier's page in Ukrainian, for anyone, whatever language the browser prefers. Any other slug, and a
+ * carrier not written in Ukrainian, is the site's 404.
  */
-export default async function RussianCarrierPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function UkrainianCarrierPage({ params }: { params: Promise<{ slug: string }> }) {
   return <CarrierRoute locale="uk" slug={(await params).slug} />;
 }

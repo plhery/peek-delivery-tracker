@@ -32,18 +32,18 @@ SEUR — іспанський перевізник посилок та експ�
 | `LA RECOGIDA HA SIDO REGISTRADA.` | Замовлено забір: у SEUR посилки ще немає. |
 | `LA RECOGIDA HA SIDO MODIFICADA.` | Замовлений забір змінено. |
 | `LA RECOGIDA HA SIDO CONFIRMADA POR EL REPATIDOR.` | Кур'єр додав забір до свого маршруту на день (*REPATIDOR* — написання SEUR). |
-| `RECOGIDA NO REALIZADA: CLIENTE CERRADO O AUSENTE. SE PUEDE REPROGRAMAR UNA NUEVA FECHA DE RECOGIDA.` | Кур'єр не зміг забрати посилку: відправник був зачинений або відсутній. Це не невдала доставка вам: Peek усе ще показує «Label created». |
+| `RECOGIDA NO REALIZADA: CLIENTE CERRADO O AUSENTE. SE PUEDE REPROGRAMAR UNA NUEVA FECHA DE RECOGIDA.` | Кур'єр не зміг забрати посилку: відправник був зачинений або відсутній. Це не невдала доставка вам: Peek усе ще показує «Етикетку створено». |
 | `LA RECOGIDA HA SIDO REALIZADA.` | Кур'єр забрав посилку: вона вже у SEUR. |
 | `EL ENVÍO HA SIDO DEPOSITADO EN UN PUNTO SEUR PICKUP.` | Відправник передав її до пункту SEUR Pickup, звідки SEUR її забере. |
 | `EL ENVÍO HA SIDO RECEPCIONADO EN LAS INSTALACIONES DE ORIGEN DE SEUR. COMIENZA EL TRÁNSITO A DESTINO` | SEUR прийняв посилку у вихідному депо, і вона вирушила в дорогу. |
 | `EL ENVÍO ESTÁ EN TRÁNSITO. PRÓXIMAMENTE LLEGARÁ A LAS INSTALACIONES DE DESTINO.` | У дорозі до депо, яке доставляє у вашому районі. |
-| `EN ENVÍO HA SIDO RECEPCIONADO EN LAS INSTALACIONES DE DESTINO. PRONTO SALDRÁ A REPARTO.` | У депо, яке доставляє у вашому районі, але виїзд на доставку ще попереду: посилка ще не на доставці, тому Peek показує «In transit» (*EN ENVÍO* — написання SEUR). |
+| `EN ENVÍO HA SIDO RECEPCIONADO EN LAS INSTALACIONES DE DESTINO. PRONTO SALDRÁ A REPARTO.` | У депо, яке доставляє у вашому районі, але виїзд на доставку ще попереду: посилка ще не на доставці, тому Peek показує «У дорозі» (*EN ENVÍO* — написання SEUR). |
 | `EL ENVÍO SERÁ ENTREGADO EN LA FECHA CONCERTADA. ACTUALIZAREMOS LA SITUACIÓN.` | Узгоджено день доставки. |
 | `EL ENVÍO HA SUFRIDO UN RETRASO Y ES POSIBLE QUE SE DEMORE LA ENTREGA. DISCULPA LAS MOLESTIAS.` | Затримка: доставка може відбутися пізніше, ніж планувалося. |
 | `EL ENVÍO ESTÁ EN REPARTO.` | Сьогодні на доставці. |
 | `EL ENVÍO ESTÁ EN REPARTO INTERNACIONAL.` | На доставці — для посилки з іншої країни або до іншої країни. |
 | `EL ENVÍO NO SE HA ENTREGADO POR AUSENCIA O CIERRE. SE PUEDE REPROGRAMAR UNA NUEVA ENTREGA.` | Пропущено: нікого не було вдома або приміщення було зачинене. Можна перенести доставку. |
-| `EL ENVÍO NO SE HA ENTREGADO PORQUE LA DIRECCIÓN DE ENTREGA ES INCORRECTA.` | Не доставлено: адреса доставки неправильна. Peek показує «Delivery attempted». |
+| `EL ENVÍO NO SE HA ENTREGADO PORQUE LA DIRECCIÓN DE ENTREGA ES INCORRECTA.` | Не доставлено: адреса доставки неправильна. Peek показує «Спроба вручення». |
 | `EL ENVÍO NO SE HA ENTREGADO PORQUE NO ES LA DIRECCIÓN ACTUAL DEL DESTINATARIO.` | Не доставлено: адреса неправильна або застаріла. |
 | `NO SE HA PODIDO DEPOSITAR EL ENVÍO EN EL PUNTO SOLICITADO` | Не доставлено: вибраний пункт SEUR Pickup не зміг прийняти посилку. |
 | `EL ENVÍO ESTÁ DISPONIBLE PARA RECOGER EN EL PUNTO SEUR PICKUP.` | Готово до видачі в пункті SEUR Pickup. |

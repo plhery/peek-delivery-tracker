@@ -32,7 +32,7 @@ GLS Germany (General Logistics Systems Germany GmbH & Co. OHG) доставля�
 | `The parcel data was entered into the GLS IT system…` | Відправник передав GLS дані посилки, але саму посилку ще не здав. |
 | `The parcel has not been handed over to GLS.` | GLS знає про посилку, але її ще не отримала. |
 | `The parcel was handed over to GLS.` | Посилка вже в GLS. |
-| `The parcel has not been released by customs.`, `Customs Consignment via Customs Portal` | Посилка з-за меж ЄС на митниці (Zoll), її ще не випустили; Peek покаже «At customs». |
+| `The parcel has not been released by customs.`, `Customs Consignment via Customs Portal` | Посилка з-за меж ЄС на митниці (Zoll), її ще не випустили; Peek покаже «На митниці». |
 | `The parcel was released by customs.` | Митниця випустила посилку, вона їде далі. |
 | `The parcel is in delivery.`, `The parcel is expected to be delivered during the day.` | Посилка в машині кур’єра GLS, її мають доставити сьогодні. |
 | `The parcel is ready for collection at the ParcelShop.` | Посилка чекає на вас у ParcelShop або Parcelstation. |

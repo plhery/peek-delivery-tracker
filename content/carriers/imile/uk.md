@@ -42,7 +42,7 @@ iMile не публікує прикладу номера. Форми, які т
 | `User not at home` | Спроба не вдалася: це причина, зазначена водієм. |
 | `Delivery attempt finished,return to Local logistics company warehouse.` | Після невдалої спроби посилка повернулася на станцію. |
 | `The delivery method has been confirmed with the recipient as Self-Pickup.` | Після невдалої спроби ви погодилися забрати посилку самостійно. Вона ще не переміщувалася. |
-| `The parcel has been delivered to …. Please collect your parcel promptly at … using your pickup code.` | Чекає в пункті видачі, названому в рядку, за вказаною адресою: заберіть її за кодом отримання. «Delivered» означає доставлено до цього пункту, не вам; Peek показує «Ready for pickup». |
+| `The parcel has been delivered to …. Please collect your parcel promptly at … using your pickup code.` | Чекає в пункті видачі, названому в рядку, за вказаною адресою: заберіть її за кодом отримання. «Delivered» означає доставлено до цього пункту, не вам; Peek показує «Готова до видачі». |
 | `【Contact Error】need to return.` | Водій не зміг із вами зв'язатися, і починається повернення. |
 | `Your order has been delivered successfully.` | Доставлено. |
 | `Order delivery failed, returning to sender.` | Посилка повертається відправнику. |

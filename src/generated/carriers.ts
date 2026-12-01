@@ -23766,6 +23766,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#003876"
     },
     {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-vidstezhennia",
+      "title": "Відстеження XYL-Ships: номери NUDE, XLWL і статуси",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
+    },
+    {
       "id": "nova-global",
       "catalog": "nova-global",
       "slug": "vidstezhennia-nova-global",
@@ -24674,6 +24682,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#003876"
     },
     {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-spara-paket",
+      "title": "XYL-Ships spårning: NUDE- och XLWL-nummer och statusar",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
+    },
+    {
       "id": "airmee",
       "catalog": "airmee",
       "slug": "airmee-sparning",
@@ -25018,6 +25034,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express spor pakke: SXW-numre, scanninger og levering",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-spor-pakke",
+      "title": "XYL-Ships sporing: NUDE- og XLWL-numre og statusser",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "nb": [
@@ -25364,6 +25388,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express sporing: SXW-numre, skanninger og levering",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-sporing",
+      "title": "XYL-Ships sporing: NUDE- og XLWL-numre og statuser",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "fi": [
@@ -25710,6 +25742,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express paketin seuranta: SXW-numerot ja skannaukset",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-paketin-seuranta",
+      "title": "XYL-Ships seuranta: NUDE- ja XLWL-numerot sekä tilat",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "cs": [
@@ -26016,6 +26056,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SXW Express sledování: čísla SXW, stavy a kdo doručuje",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-sledovani-zasilek",
+      "title": "XYL-Ships sledování: čísla NUDE a XLWL a stavy",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     },
     {
       "id": "wedo",
@@ -26338,6 +26386,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie SXW Express: číslo SXW, stavy a doručenie",
       "name": "SXW Express",
       "color": "#003876"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-sledovanie-zasielok",
+      "title": "XYL-Ships sledovanie: čísla NUDE a XLWL a stavy",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     }
   ],
   "hu": [
@@ -27440,6 +27496,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на FAN Courier International: AWB и статуси",
       "name": "FAN Courier International",
       "color": "#2daae1"
+    },
+    {
+      "id": "xyl-ships",
+      "catalog": "xyl-ships",
+      "slug": "xyl-ships-prosledyavane-na-pratka",
+      "title": "Проследяване на XYL-Ships: номера NUDE, XLWL и статуси",
+      "name": "XYL-Ships",
+      "color": "#b13c3c"
     },
     {
       "id": "bulgarian-posts",

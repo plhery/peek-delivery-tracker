@@ -36,8 +36,9 @@ object ParcelNotes {
     const val PHOTO_MAX_SIDE = 2_560
     const val PHOTO_QUALITY = 85
 
-    /** How long a removal can be undone; longer while TalkBack is on. */
+    /** How long a removal can be undone, and while TalkBack or Switch Access is on (`undoSecondsAssisted`). */
     const val UNDO_MILLIS = 6_000L
+    const val UNDO_ASSISTED_MILLIS = 20_000L
 
     /** What the document picker offers: photos, including HEIC ones, and PDFs. */
     val pickerTypes: List<String> = listOf("image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "application/pdf")

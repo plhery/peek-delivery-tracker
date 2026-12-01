@@ -2121,12 +2121,16 @@ internal class DeliveriesState(
     var notingClosing: Boolean by mutableStateOf(false)
         private set
 
-    /** Opens the sheet of the parcel's private note, from its menu: the card's, or the page with `pageId`'s. */
+    /**
+     * Opens the sheet of the parcel's private note, from its menu: the card's, or the page with `pageId`'s. A deleted
+     * note still waiting for its Undo is deleted now, so the sheet starts afresh and what it saves stays.
+     */
     fun openNote(parcel: Parcel, pageId: UUID?) {
         noting?.let { source.notes.close(it.id) }
         notingClosing = false
         val request = NoteRequest(UUID.randomUUID(), parcel.id, pageId)
         source.notes.open(request, parcel, keepParcel = pageId == null)
+        source.notes.commitNow(source)
         noting = request
     }
 

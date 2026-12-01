@@ -221,12 +221,15 @@ internal class NoteSheetWork(val request: NoteRequest, opened: String, val opene
  * The notes' work besides their words, as the web's `useNoteController` does it, for the process: a window made again
  * finds it as it was. Files go up at once, each a tile in the sheet with a spinner, one another try may get through
  * kept with its retry, any other said in a line and gone; back online, those that waited for a connection go. A
- * removal (a file, or the whole note) hides at once and waits six seconds for its Undo ([toast]), counted while
- * TalkBack or Switch Access isn't on ([UndoClock]), then goes to the store, or at once as its page goes away or another
- * removal comes. A deletion that fails comes back, and says so.
+ * removal (a file, or the whole note) hides at once and waits six seconds for its Undo ([toast]), twenty while TalkBack
+ * or Switch Access is on ([UndoClock]), then goes to the store, or at once as its page goes away, the app leaves, the
+ * note's sheet opens again or another removal comes. A deletion that fails comes back, and says so.
  */
 @Stable
-class ParcelNoteWork(private val undoMillis: Long = ParcelNotes.UNDO_MILLIS) {
+class ParcelNoteWork(
+    private val undoMillis: Long = ParcelNotes.UNDO_MILLIS,
+    private val assistedMillis: Long = ParcelNotes.UNDO_ASSISTED_MILLIS,
+) {
     private val uploadList = mutableStateListOf<NoteUpload>()
     private val lineList = mutableStateListOf<NoteLine>()
     private val hiddenFiles = mutableStateMapOf<UUID, Unit>()
@@ -498,8 +501,7 @@ class ParcelNoteWork(private val undoMillis: Long = ParcelNotes.UNDO_MILLIS) {
         val key = ++serial
         val clock = source.scope.launch {
             source.undoClock.held.collectLatest { held ->
-                if (held) return@collectLatest
-                delay(undoMillis)
+                delay(if (held) assistedMillis else undoMillis)
                 if (waiting?.key == key) commitNow(source)
             }
         }

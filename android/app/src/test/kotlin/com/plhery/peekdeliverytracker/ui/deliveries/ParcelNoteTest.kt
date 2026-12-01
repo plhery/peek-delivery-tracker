@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
+import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.Role
@@ -18,6 +19,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
@@ -44,6 +46,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -482,6 +485,60 @@ class ParcelNoteTest {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         settle()
         assertEquals(listOf(gift to null), source.notesSaved)
+    }
+
+    /** As on the iPhone, the sheet opened again sends the deletion still waiting first: the words it then saves stay. */
+    @Test
+    fun aNoteWrittenWhileItsDeletionWaitsStays() {
+        show(note = "Door code 1234")
+        openSheetOnPage()
+        tap(PARCEL_NOTE_DELETE)
+        settle()
+        assertTrue(toastSays("Note deleted."))
+        compose.runOnUiThread { deliveries.openNote(parcel(), null) }
+        settle()
+        assertEquals("", editable(PARCEL_NOTE_FIELD))
+        assertEquals(listOf(gift to null), source.notesSaved)
+        type("Gate code 9876")
+        tap(PARCEL_NOTE_SAVE)
+        settle(10_000)
+        assertEquals(listOf(gift to null, gift to "Gate code 9876"), source.notesSaved)
+        assertEquals("Gate code 9876", parcel().note)
+    }
+
+    /** As the iPhone's page sends it at `.background`: the app leaving sends what waits for its Undo at once. */
+    @Test
+    fun theAppLeavingSendsTheWaitingDeletion() {
+        show(note = "Door code 1234")
+        openSheetOnPage()
+        tap(PARCEL_NOTE_DELETE)
+        settle()
+        assertEquals(emptyList<Any>(), source.notesSaved)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        compose.waitForIdle()
+        assertEquals(listOf(gift to null), source.notesSaved)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+    }
+
+    /** With TalkBack on, the Undo stays twenty seconds, as the iPhone's with VoiceOver, then the deletion goes. */
+    @Test
+    fun withTalkBackADeletionWaitsTwentySecondsThenGoes() {
+        show(note = "Door code 1234")
+        val manager = shadowOf(compose.activity.getSystemService(AccessibilityManager::class.java))
+        compose.runOnUiThread {
+            manager.setEnabled(true)
+            manager.setTouchExplorationEnabled(true)
+        }
+        compose.waitForIdle()
+        assertTrue(source.undoClock.held.value)
+        openSheetOnPage()
+        tap(PARCEL_NOTE_DELETE)
+        settle(15_000)
+        assertTrue(toastSays("Note deleted."))
+        assertEquals(emptyList<Any>(), source.notesSaved)
+        settle(6_000)
+        assertEquals(listOf(gift to null), source.notesSaved)
+        assertFalse(exists(PARCEL_NOTE_TOAST))
     }
 
     @Test

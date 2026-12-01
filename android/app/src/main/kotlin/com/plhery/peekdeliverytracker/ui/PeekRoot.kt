@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.ui
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -173,6 +174,14 @@ internal fun PeekRoot(
         val source = links ?: return@LaunchedEffect
         source.session.map { (it as? AuthenticationState.SignedIn)?.user?.id }.distinctUntilChanged().collect { user ->
             if (user != null) source.links.resume()
+        }
+    }
+    // A note's removal waiting for its Undo goes as the app leaves, whichever tab shows, as the iPhone's page sends it at
+    // `.background`; a window made again isn't the app leaving.
+    if (source != null) {
+        val activity = LocalActivity.current
+        LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+            if (activity?.isChangingConfigurations != true) source.notes.commitNow(source)
         }
     }
     // `invitation.isPresenting`: a friend's invitation stands over everything but the launch screen, made again for

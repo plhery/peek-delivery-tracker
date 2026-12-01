@@ -35,13 +35,15 @@ struct PassportView: View {
     @State private var open = false
     /// Each opening starts the pages afresh.
     @State private var opening = 0
+    /// Whether its tab is the one chosen: choosing it opens the passport, leaving it closes it.
+    private var isSelected = true
     /// For the tests' pictures: the page alone, as it stands, on the day `now` says.
     private var picture = false
     private var now: Date?
 
     static let countries = 0, stamps = 1, numbers = 2
 
-    init() {}
+    init(isSelected: Bool = true) { self.isSelected = isSelected }
 
     /// The passport alone, for a picture, at `page`, on one page or lying `open`: `fresh` are what it shows as new.
     init(pictureAt now: Date, fresh: Set<String>, page: Int = PassportView.stamps, open: Bool = false) {
@@ -114,7 +116,11 @@ struct PassportView: View {
         .sensoryFeedback(.impact(weight: .light, intensity: 0.65), trigger: touchCount)
         // One light impact as the first new seal or country lands.
         .sensoryFeedback(.impact(weight: .light), trigger: impacts)
-        .onAppear(perform: appear)
+        // The tab's being chosen opens and closes the passport, not the view's appearing: a tab shown for the first
+        // time appears, disappears and appears again, which would take its news away before it lands.
+        .onChange(of: isSelected, initial: true) { was, selected in
+            if selected { appear() } else if was { leave() }
+        }
         // A stamp or a country earned while the passport is open lands there and then.
         .onChange(of: news.unseen.map(\.seen)) { if visible { takeFresh() } }
         // The cover's count shows while the passport is open, the Numbers page's numbers while that page is chosen; a
@@ -124,17 +130,6 @@ struct PassportView: View {
         }
         .onChange(of: pageShowing, initial: true) { _, values in
             if let values { show(values, delay: PassportMotion.numbersDelay, duration: PassportMotion.countDuration, change: $pageChange) }
-        }
-        // What was new stays new until the reader leaves the passport; the pages start afresh at the next opening.
-        .onDisappear {
-            visible = false
-            fresh = []
-            landings = [:]
-            countryLanding = nil
-            coverChange = nil
-            pageChange = nil
-            moving = false
-            shownPages = []
         }
     }
 
@@ -218,6 +213,18 @@ struct PassportView: View {
         shownPages = []
         showPages(after: 0)
         takeFresh()
+    }
+
+    /// Leaving the passport: what was new stays new until then, and the pages start afresh at the next opening.
+    private func leave() {
+        visible = false
+        fresh = []
+        landings = [:]
+        countryLanding = nil
+        coverChange = nil
+        pageChange = nil
+        moving = false
+        shownPages = []
     }
 
     /// The page the passport opens on: the one with news, countries first, else Countries.

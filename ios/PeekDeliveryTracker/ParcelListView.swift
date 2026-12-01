@@ -94,7 +94,7 @@ struct ParcelListView: View {
             }
 
             Tab(ExperimentalCopy(localizer: localizer).passport, systemImage: "book.closed.fill", value: 1) {
-                PassportView()
+                PassportView(isSelected: selection == 1)
                     .environment(\.keyboardInFront, inFront(1))
             }
             // An empty badge is the system's dot, where the passport's own cannot stand.

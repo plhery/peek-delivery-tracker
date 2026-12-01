@@ -386,6 +386,45 @@ begin
 end;
 $$;
 
+-- An IQ Fulfillment or ZMC Express order reference, a Pošta bez hranic package number and a
+-- NextSLS forwarder's client reference keep their hyphens in capitals, which their trackers need.
+-- A number of another shape, and the same reference under another carrier, are stored in capitals
+-- without them.
+do $$
+declare
+  parcel public.packages;
+  added uuid[] := '{}';
+  id uuid;
+  input record;
+begin
+  for input in
+    select * from (values
+      (' qf73 - kd52 ', 'iqfulfillment', 'QF73-KD52'),
+      ('-qf73--kd53-', 'iqfulfillment', 'QF73-KD53'),
+      ('qf73kd54', 'iqfulfillment', 'QF73KD54'),
+      ('qf73 - kd55', 'zmc-express', 'QF73-KD55'),
+      ('qfkd-mp', 'zmc-express', 'QFKDMP'),
+      ('4817 - qf73', 'posta-bez-hranic', '4817-QF73'),
+      ('48-qf73', 'posta-bez-hranic', '48QF73'),
+      ('xq2601-584', 'hosto', 'XQ2601-584'),
+      ('qf_73-k', 'zhongnan-tongda', 'QF_73-K'),
+      ('qf73-kd56', 'lbc-express', 'QF73KD56')
+    ) as inputs (number, carrier, kept)
+  loop
+    parcel := test_support.add_parcel(input.number, '', input.carrier, null, null);
+    added := added || parcel.id;
+    if parcel.tracking_number <> input.kept then
+      raise exception 'a % number was stored as %, not %', input.carrier, parcel.tracking_number, input.kept;
+    end if;
+  end loop;
+  foreach id in array added loop
+    if not public.delete_owned_package(id) then
+      raise exception 'the hyphen checks'' parcels were not deleted';
+    end if;
+  end loop;
+end;
+$$;
+
 do $$
 declare
   visible integer;

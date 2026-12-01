@@ -1291,7 +1291,7 @@ class CarrierCatalog private constructor(
          * and others) with its last two letters swapped; JD000030 and eighteen digits is a DHL licence plate typed
          * without the J its label prints before JD; a letter O among a Meiteshun AMTS waybill's nine digits is a zero;
          * SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; and a letter O among a YWE waybill's
-         * fourteen digits is a zero. */
+         * fourteen digits is a zero, and a letter J a one. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
@@ -1304,8 +1304,8 @@ class CarrierCatalog private constructor(
                 return "AMTS" + compact.substring(4, 13).replace('O', '0') + "FS"
             }
             if (matches(compact, "^SWENC[0-9]{12}YQ$")) return "SWECN" + compact.substring(5)
-            if (matches(compact, "^YWE[0-9O]{14}$") && 'O' in compact.substring(3)) {
-                return "YWE" + compact.substring(3).replace('O', '0')
+            if (matches(compact, "^YWE[0-9OJ]{14}$") && compact.substring(3).any { it == 'O' || it == 'J' }) {
+                return "YWE" + compact.substring(3).replace('O', '0').replace('J', '1')
             }
             return compact
         }

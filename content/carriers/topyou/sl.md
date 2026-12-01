@@ -6,7 +6,7 @@ published: 2026-11-29
 updated: 2026-11-29
 ---
 
-TopYou (通邮, Tongyou, 通邮集团 ali SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, za katero navaja, da je bila ustanovljena leta 2016 v Shenzhenu) je čezmejni špediter, ki vodi mednarodne linije iz Kitajske. Prilepite svoj 17-mestni tovorni list `TYZR…YQ` v polje zgoraj (ali z velikimi črkami na `track.szty56.com`), da mu sledite iz Shenzhena skozi izvoz, let, carino in predajo na zadnji kilometer, kot so USPS v ZDA, GOFO v Franciji in Italiji, iMile v Nemčiji ali DPD v Avstriji.
+TopYou (通邮, Tongyou, 通邮集团 ali SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, ki navaja, da je bila ustanovljena leta 2016 v Shenzhenu) je čezmejni špediter, ki vodi mednarodne linije iz Kitajske. Prilepite svoj 17-mestni tovorni list `TYZR…YQ` v polje zgoraj (ali z velikimi črkami na `track.szty56.com`), da mu sledite iz Shenzhena skozi izvoz, let, carino in predajo na zadnji kilometer, kot so USPS v ZDA, GOFO v Franciji in Italiji, iMile v Nemčiji ali DPD v Avstriji.
 
 ## Sledilna številka TopYou: kako je videti
 
@@ -87,7 +87,7 @@ V Španiji lahko sken dostavnega partnerja po carini glasi `Parcel in transit` (
 
 ## Paket TopYou ne prispe ali sledenje stoji
 
-**Obstalo na `Shipment started the customs clearance process at destination`.** Paket ima carina vaše države. Če od vas zahtevajo uvozne dajatve, ki v EU zdaj vključujejo pristojbino za obdelavo 2 € na vrsto izdelka (velja od 1. novembra 2026), glejte [paketi, zadržani na carini](guide:customs); če tam ostane več dni, obvestite prodajalca. Več v [zakaj se sledenje neha posodabljati](guide:tracking-not-updating).
+**Obstal na `Shipment started the customs clearance process at destination`.** Paket ima carina vaše države. Če od vas zahtevajo uvozne dajatve, ki v EU zdaj vključujejo pristojbino za obdelavo 2 € na vrsto izdelka (velja od 1. novembra 2026), glejte [paketi, zadržani na carini](guide:customs); če tam ostane več dni, obvestite prodajalca. Več v [zakaj se sledenje neha posodabljati](guide:tracking-not-updating).
 
 **Nič po `Departed from customs`, `Shipment completed the customs clearance process at destination`, `Customs Clearance Completed Successfully` ali `Import clearance success`.** Paket bi moral imeti dostavni prevoznik. Poiščite njegovo številko na sledilniku TopYou ali vprašajte prodajalca, kateri prevoznik dostavlja in pod katero številko. Ozadje v [sledenje paketu iz Kitajske](guide:tracking-from-china).
 
@@ -107,7 +107,7 @@ Po podatkih z dne 16. novembra 2026 spletna stran TopYou, [szty56.com](https://w
 
 Peek bere lastni sledilnik TopYou in prikazuje status, vsak sken z besedami TopYou ali prevoznika, ki ga prenaša, ciljno državo in težo iz zapisa TopYou. Kraj, ki je samo država, se iz lastnih skenov TopYou izpusti, tako da sken na letališču na Kitajskem ni videti, kot da je v vaši državi. Ko zapis TopYou označi paket kot dostavljen ali vrnjen, Peek prikaže »Delivered« ali »Returned to sender«, tudi če besede zadnjega skena tega ne povedo. Lastni skeni TopYou so po pekinškem času. Za skene dostavnega prevoznika, ki jih prenaša, sledilnik TopYou ne navede vedno pravega časovnega pasu, zato Peek sam določi njihov čas; vse prikaže v časovnem pasu vaše naprave. Pričakovanega datuma dostave ni: TopYou ga ne poda.
 
-Ko zapis TopYou vsebuje številko dostavnega prevoznika, jo Peek preizkusi pri pošti vaše države, če gre za veljavno mednarodno številko poštne pošiljke (dve črki, devet števk s pravilno kontrolno števko, dve črki), ali sicer pri tistem enem prevozniku, kateremu oblika zanesljivo pripada, dokler Peek bere lastni sledilnik tega prevoznika. Takoj ko ta prevoznik pokaže sken, vsaj tako svež kot zadnji sken TopYou, Peek sledi paketu tam in prikazuje obe številki, s skeni TopYou ohranjenimi v zgodovini. Številke, ki je Peek ne more pripisati enemu samemu prevozniku, na primer samo 20 števk, ki jih uporabljajo USPS in drugi, ne preizkuša: Peek ostane pri sledilniku TopYou, ki lahko prikazuje tudi skene dostavnega prevoznika.
+Ko zapis TopYou vsebuje številko dostavnega prevoznika, jo Peek preizkusi pri pošti vaše države, če gre za veljavno mednarodno številko poštne pošiljke (dve črki, devet števk s pravilno kontrolno števko, dve črki), ali sicer pri tistem enem prevozniku, kateremu oblika zanesljivo pripada, če Peek bere lastni sledilnik tega prevoznika. Takoj ko ta prevoznik pokaže sken, vsaj tako svež kot zadnji sken TopYou, Peek sledi paketu tam in prikazuje obe številki, s skeni TopYou ohranjenimi v zgodovini. Številke, ki je Peek ne more pripisati enemu samemu prevozniku, na primer samo 20 števk, ki jih uporabljajo USPS in drugi, ne preizkuša: Peek ostane pri sledilniku TopYou, ki lahko prikazuje tudi skene dostavnega prevoznika.
 
 Peek preverja do vsakih 10 minut, dokler imate paket odprt, ali na dan dostave z vključenimi obvestili (sicer vsako uro), ter vsako uro, ko TopYou utihne: po 12 urah brez novega skena, dokler paket še prikazuje »Label created« ali »Received by carrier«, ali po dveh dneh na kateremkoli drugem koraku. Ko gre paket v dostavo, preverja do vsaki 2 minuti (vsakih 5, kadar preverjanje odpre brskalnik): na ta dan, od 6. ure po lokalnem času, dokler odgovarja lastni sledilnik TopYou. Prek sledilnih storitev preverja vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut na dan, ko gre paket v dostavo, dokler imate paket odprt ali vključena obvestila. Ko dostavo prevzame drug prevoznik, Peek sledi ritmu prevoznika, ki paket dostavlja. Obvešča vas lahko o vsakem skenu, samo pomembnih korakih ali »Delivery only«. »Important steps« (dostava, prevzem, carina, neuspeli poskusi in vračila) vas obvesti o carini vaše države (`Shipment started the customs clearance process at destination`), o vrstici GOFO `The driver is out for delivery` in vrstici iMile `Delivery, Our delivery associate is out for delivery.` ter o dostavi, ne pa o izvoznem carinjenju na Kitajskem, letu, sprostitvi s carine ali `Shipment is out for delivery`. Peek ne more namesto vas stopiti v stik s TopYou ali prodajalcem.
 
@@ -129,7 +129,7 @@ Ker sledilnik TopYou zapiše ciljno državo ob svoje lastne skene, celo na odhod
 
 V Združenih državah po letu prevzame USPS. V Franciji in Italiji je to lahko GOFO, v Nemčiji iMile in v Avstriji DPD. Drugje lahko zapis TopYou prikaže drugo sledilno številko brez navedbe prevoznika: vprašajte prodajalca, katero podjetje dostavlja.
 
-### Kako stopim v stik s TopYou glede zamujenega ali izgubljenega paketa?
+### Kako stopim v stik s TopYou glede zapoznelega ali izgubljenega paketa?
 
 Najprej vprašajte prodajalca ali tržnico, saj je pošiljko pri TopYou naročila trgovina. Spletna stran TopYou szty56.com navaja telefonsko številko v Shenzhenu (+86 755 8181 9898, delavniki 9.00–18.00), ne pa podpore za prejemnike.
 

@@ -6768,7 +6768,7 @@ describe('TrackingSyncService', () => {
     const client = Object.assign(store.client, {
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
-    // Spee-Dee's shape takes a Super Parcel number that ParcelsApp follows to JS Express's; numbers, wording and clocks
+    // A Spee-Dee number that ParcelsApp follows to JS Express's; numbers, wording and clocks
     // are invented.
     const handed = { time: '2026-11-29T13:37:00Z', description: 'Handed to the delivery company', stage: 'in_transit' };
     const provider = (...events: Array<typeof handed>): CarrierResult => ({ status: 'in_transit', current_stage: 'in_transit',
@@ -6779,7 +6779,7 @@ describe('TrackingSyncService', () => {
       .mockResolvedValueOnce({ status: 'in_transit', current_stage: 'in_transit', last_update: sorted.time, events: [sorted] }),
     fetchUniversal: vi.fn().mockResolvedValueOnce(provider(handed))
       .mockResolvedValue(provider({ ...sorted, description: 'Sorted' }, handed)) };
-    let saved: JsonObject = { id: 'filed-elsewhere', carrier: 'spee-dee', tracking_number: 'SP7302948165092741', current_stage: 'pending',
+    let saved: JsonObject = { id: 'filed-elsewhere', carrier: 'spee-dee', tracking_number: 'SP730294816509274185', current_stage: 'pending',
       created_at: '2026-11-30T10:18:00Z', one_off: true };
     const check = async (at: string) => {
       await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
@@ -6790,14 +6790,14 @@ describe('TrackingSyncService', () => {
     // Spee-Dee does not know the number, and JS Express not yet: the provider serves the parcel, and the ask is kept.
     let data = await check('2026-11-30T10:18:00Z');
     expect(adapter.fetch.mock.calls.map((call) => call.slice(0, 2)))
-      .toEqual([['spee-dee', 'SP7302948165092741'], ['js-express', 'JSEDE4829175063YQ']]);
+      .toEqual([['spee-dee', 'SP730294816509274185'], ['js-express', 'JSEDE4829175063YQ']]);
     expect(data.delivery_probe).toMatchObject({ carrier: 'js-express', number: 'JSEDE4829175063YQ', misses: 1 });
     expect(saved.current_stage).toBe('in_transit');
     // While Spee-Dee waits out its "not found", the provider's news asks JS Express, which takes the parcel over.
     data = await check('2026-11-30T10:50:00Z');
     expect(adapter.fetch.mock.calls.map((call) => call.slice(0, 2)).slice(2)).toEqual([['js-express', 'JSEDE4829175063YQ']]);
     expect(data).toMatchObject({ active_tracking_carrier: 'js-express', active_tracking_number: 'JSEDE4829175063YQ',
-      original_carrier: 'spee-dee', original_tracking_number: 'SP7302948165092741' });
+      original_carrier: 'spee-dee', original_tracking_number: 'SP730294816509274185' });
     expect(saved.carrier).toBe('spee-dee');
   });
 

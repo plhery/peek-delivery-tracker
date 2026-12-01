@@ -1296,21 +1296,70 @@ class CarrierCatalog private constructor(
             return compact
         }
 
-        /** The number a parcel is saved and looked up under for its carrier: [normalize], except that a Tiui
-         * folio, three groups of digits joined by hyphens, and a JRS Express reference, an airbill and its branch
-         * code joined by a hyphen, keep their hyphens without their spaces, since their trackers need them. Mirrors
-         * `carrierTrackingNumber` in the shared engine. */
-        fun carrierTrackingNumber(raw: String, carrier: CarrierId): String {
-            if ((carrier.rawValue != "tiui" && carrier.rawValue != "jrs-express") || raw.length > 64) return normalize(raw)
-            val typed = CatalogExpressions.replacing("[$whitespace]", raw, "") ?: return normalize(raw)
-            val kept = if (carrier.rawValue == "tiui") {
-                matches(typed, "^[0-9]{1,4}-[0-9]{1,3}-[0-9]{1,6}$")
-            } else {
-                // An airbill and its branch code, neither of them zeros alone.
-                matches(typed, "^[0-9]{1,10}-[0-9]{1,4}$") && !matches(typed, "(^|-)0+(-|$)")
-            }
-            return if (kept) typed else normalize(raw)
+        /** CarrierNumbers.json's forwarders: the rest of the file is the tests'. */
+        @Serializable
+        private class CarrierNumbersFile(val nextSls: List<String> = emptyList())
+
+        /** The forwarders tracked on the NextSLS platform, whose trackers match a client's reference whole, hyphens
+         * included: the scraper's `NEXTSLS_CARRIERS`, as CarrierNumbers.json lists them at each adoption. An
+         * unreadable file gives none. */
+        val nextSlsCarriers: Set<String> by lazy {
+            runCatching {
+                ApiJson.decodeFromString(CarrierNumbersFile.serializer(), SharedResources.text("CarrierNumbers.json")).nextSls.toSet()
+            }.getOrDefault(emptySet())
         }
+
+        /** The number a parcel is saved and looked up under for its carrier: [normalize], except the numbers whose
+         * trackers need their hyphens, since the digits alone do not give them back: a Tiui folio, three groups of
+         * digits joined by hyphens; a JRS Express reference, an airbill and its branch code; an IQ Fulfillment or ZMC
+         * Express reference, letters and digits in parts joined by hyphens; a Pošta bez hranic package number, the
+         * client's id, a hyphen and the shipper's reference; and a client's reference on a NextSLS forwarder's tracker.
+         * Mirrors `carrierTrackingNumber` in the shared engine, and its tests replay the engine's answers
+         * (CarrierNumbers.json). */
+        fun carrierTrackingNumber(raw: String, carrier: CarrierId): String {
+            if (raw.length > 64) return normalize(raw)
+            val kept = when (carrier.rawValue) {
+                "tiui" -> tiuiFolio(raw)
+                "jrs-express" -> jrsReference(raw)
+                "iqfulfillment" -> partedReference(raw, dashes = false)
+                "zmc-express" -> partedReference(raw, dashes = true)
+                "posta-bez-hranic" -> postaBezHranicReference(raw)
+                in nextSlsCarriers -> nextSlsReference(raw)
+                else -> null
+            }
+            return kept ?: normalize(raw)
+        }
+
+        /** JavaScript's `raw.replace(/\s/g, '')`. */
+        private fun withoutSpaces(raw: String): String = CatalogExpressions.replacing("[$whitespace]", raw, "") ?: raw
+
+        /** A dash typed or pasted from a document, such as an en dash, read as the reference's hyphen. */
+        private fun withHyphens(value: String): String =
+            CatalogExpressions.replacing("[\\x{2010}-\\x{2015}\\x{2212}]", value, "-") ?: value
+
+        private fun tiuiFolio(raw: String): String? =
+            withoutSpaces(raw).takeIf { matches(it, "^[0-9]{1,4}-[0-9]{1,3}-[0-9]{1,6}$") }
+
+        /** An airbill and its branch code, neither of them zeros alone. */
+        private fun jrsReference(raw: String): String? =
+            withoutSpaces(raw).takeIf { matches(it, "^[0-9]{1,10}-[0-9]{1,4}$") && !matches(it, "(^|-)0+(-|$)") }
+
+        /** An IQ Fulfillment or ZMC Express reference that holds a hyphen: capitals and digits, one hyphen between its
+         * parts, 5 to 40 characters with a digit. ZMC Express also reads another dash as the hyphen. */
+        private fun partedReference(raw: String, dashes: Boolean): String? {
+            val typed = withoutSpaces(raw)
+            val joined = CatalogExpressions.replacing("-+", (if (dashes) withHyphens(typed) else typed).uppercase(), "-") ?: return null
+            val reference = CatalogExpressions.replacing("^-|-$", joined, "") ?: return null
+            return reference.takeIf { '-' in it && it.length in 5..40 && matches(it, "^(?=[A-Z-]*[0-9])[A-Z0-9]+(?:-[A-Z0-9]+)*$") }
+        }
+
+        /** A Pošta bez hranic package number: 3 to 5 digits, a hyphen and 3 to 15 capitals and digits, at most 20 in all. */
+        private fun postaBezHranicReference(raw: String): String? =
+            withHyphens(withoutSpaces(raw)).uppercase().takeIf { it.length <= 20 && matches(it, "^[0-9]{3,5}-[A-Z0-9]{3,15}$") }
+
+        /** A NextSLS reference that holds a hyphen: 3 to 40 capitals, digits, hyphens and underscores, with a digit. */
+        private fun nextSlsReference(raw: String): String? =
+            withoutSpaces(raw).uppercase().takeIf { '-' in it && matches(it, "^(?=[A-Z_-]*[0-9])[A-Z0-9_-]{3,40}$") }
 
         /** The article ID an Australia Post label's linear barcode carries (`australiaPostBarcodeArticleId`): `01`, a
          * GTIN under Australia Post's prefix `99312650`, `91` and the article ID, with both check digits holding. */

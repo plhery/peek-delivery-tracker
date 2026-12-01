@@ -2691,6 +2691,44 @@ class CarrierCatalogTests {
         assertEquals("99999909990", CarrierCatalog.carrierTrackingNumber("9999990-9990", CarrierId("lbc-express")))
     }
 
+    /** An IQ Fulfillment, ZMC Express, Pošta bez hranic or NextSLS reference keeps its hyphen, in capitals, without
+     * its spaces; ZMC Express and Pošta bez hranic read another dash as it. The same under another carrier normalizes. */
+    @Test
+    fun partedReferencesKeepTheirHyphensUnderTheirCarriersAlone() {
+        assertEquals("QF73-KD52", CarrierCatalog.carrierTrackingNumber(" qf73 - kd52 ", CarrierId("iqfulfillment")))
+        assertEquals("QF73-KD54", CarrierCatalog.carrierTrackingNumber("-qf73--kd54-", CarrierId("iqfulfillment")))
+        assertEquals("QFKD", CarrierCatalog.carrierTrackingNumber("qf-kd", CarrierId("iqfulfillment")))
+        assertEquals("QF73-KD55", CarrierCatalog.carrierTrackingNumber("qf73\u2013kd55", CarrierId("zmc-express")))
+        assertEquals("4817-QF73", CarrierCatalog.carrierTrackingNumber("4817 - qf73", CarrierId("posta-bez-hranic")))
+        assertEquals("4817-QF74", CarrierCatalog.carrierTrackingNumber("4817\u2212qf74", CarrierId("posta-bez-hranic")))
+        val nextSls = CarrierCatalog.nextSlsCarriers.sorted().first()
+        assertEquals("QF73-KD57_1", CarrierCatalog.carrierTrackingNumber("qf73-kd57_1", CarrierId(nextSls)))
+        assertEquals("QFKD", CarrierCatalog.carrierTrackingNumber("qf-kd", CarrierId(nextSls)))
+        assertEquals("QF73KD56", CarrierCatalog.carrierTrackingNumber("qf73-kd56", CarrierId("lbc-express")))
+    }
+
+    /** Every carrier of the catalog keeps the hyphens the scraper's `carrierTrackingNumber` keeps, and no other: the
+     * numbers it gives for hyphenated inputs (CarrierNumbers.json, generated from the installed scraper) replay here. */
+    @Test
+    fun carrierNumbersMatchTheScraper() {
+        val file = Json.parseToJsonElement(SharedResources.text("CarrierNumbers.json")).jsonObject
+        val normalized = file.getValue("normalized").jsonObject.mapValues { it.value.jsonPrimitive.content }
+        val kept = file.getValue("kept").jsonObject.mapValues { (_, numbers) -> numbers.jsonObject.mapValues { it.value.jsonPrimitive.content } }
+        assertFalse(normalized.isEmpty())
+        assertFalse(CarrierCatalog.nextSlsCarriers.isEmpty())
+        val carriers = Json.parseToJsonElement(bundledCatalogData.decodeToString()).jsonObject.getValue("x-carriers").jsonObject.keys.sorted()
+        assertEquals("Carriers that keep hyphens are in the catalog", emptySet<String>(), kept.keys - carriers.toSet())
+        val drifted = mutableListOf<String>()
+        for (carrier in carriers) {
+            for ((input, number) in normalized.entries.sortedBy { it.key }) {
+                val expected = kept[carrier]?.get(input) ?: number
+                val actual = CarrierCatalog.carrierTrackingNumber(input, CarrierId(carrier))
+                if (actual != expected) drifted += "$carrier ${Json.encodeToString(String.serializer(), input)}: $actual, not $expected"
+            }
+        }
+        assertEquals(drifted.take(10).joinToString("\n"), emptyList<String>(), drifted)
+    }
+
     /** An Australia Post label's linear barcode reads as its article ID, as Australia Post's label metadata example
      * lays it out; a failing check digit leaves it as typed. */
     @Test

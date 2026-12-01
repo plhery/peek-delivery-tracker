@@ -21,6 +21,7 @@ val syncSharedResources by tasks.registering(Sync::class) {
             "AssistantSetups.json",
             "Brand.json",
             "CarrierCatalog.json",
+            "CarrierNumbers.json",
             "ContractFixtures.json",
             "DeliveryDemo.json",
             "EmailFilter.json",

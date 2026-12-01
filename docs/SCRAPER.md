@@ -244,10 +244,10 @@ holds the iPhone's copy of how a number is normalized, of the numbers a carrier 
 `private.carrier_tracking_number`), of the shape a number may have, of the
 order recognition asks carriers in and of the labels that introduce one in a message; change them
 with the scraper's. Both apps' tests also replay the scraper's checksum vectors, so a Swift or Kotlin
-checksum that answers differently from the scraper's fails, and the iPhone's replay its answers for
+checksum that answers differently from the scraper's fails, and they replay its answers for
 hyphenated numbers under every carrier (`CarrierNumbers.json`), so a carrier that keeps other hyphens
-than the scraper's fails. The iPhone reads the NextSLS forwarders from that file (`nextSls`), so it
-follows the scraper's list at each adoption; the migration that registers a NextSLS forwarder adds it
+than the scraper's fails. Both read the NextSLS forwarders from that file (`nextSls`), so they
+follow the scraper's list at each adoption; the migration that registers a NextSLS forwarder adds it
 to the database's list.
 
 ### Stored scans after a release

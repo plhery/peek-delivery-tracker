@@ -748,7 +748,7 @@ The sheets send the number as typed (`typedNumber`) beside the normalized one: a
 the parcel and the answer keep the normalized number, except a reference whose tracker needs its hyphens, saved under its
 carrier: a Tiui folio, a JRS Express airbill and branch code, an IQ Fulfillment, ZMC Express or Pošta bez hranic reference
 and a NextSLS forwarder's client reference (the scraper's `carrierTrackingNumber`, which the database's
-`private.carrier_tracking_number` and the iPhone's `CarrierCatalog.carrierTrackingNumber` repeat). While checking, they show a general progress indicator; only the server's answer names
+`private.carrier_tracking_number` and the apps' `CarrierCatalog.carrierTrackingNumber` repeat). While checking, they show a general progress indicator; only the server's answer names
 the carriers checked. A failed request does not manufacture a queried-carrier list.
 
 - **Which and in what order.** Matching low-confidence rules that qualify, including

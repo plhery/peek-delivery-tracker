@@ -45,7 +45,7 @@ Urmărirea internațională JD oferă fiecare pas în engleză, cu locul unde a 
 
 Peek citește ceilalți pași JD după codul pe care JD îl dă fiecăruia: comanda creată („Label created”); vămuire începută („At customs”); vămuire finalizată, descărcare sau încărcare la un centru de sortare, descărcare la sediul de destinație și un colet trimis mai departe sau sosit la un centru de sortare din străinătate („In transit”); curierul JD pe drum spre tine („Out for delivery”); semnat la primire („Delivered”). Fiecare linie păstrează cuvintele JD. Linia JD pentru ieșire în livrare include numele curierului și numărul lui de telefon: Peek le elimină pe amândouă.
 
-**Linii din urmărirea chineză JD.** Pentru un colet din China, liniile sunt în chineză. Printre ele: `京东快件已取件` (ridicat de la expeditor), `已到达【…】` (sosit la locația din paranteze: un centru de sortare sau stația de livrare înainte de traseul curierului), `正在派送中` (în curs de livrare) și `已送达` (livrat).
+**Linii din urmărirea chineză JD.** Pentru un colet din interiorul Chinei, liniile sunt în chineză. Printre ele: `京东快件已取件` (ridicat de la expeditor), `已到达【…】` (sosit la locația din paranteze: un centru de sortare sau stația de livrare înainte de traseul curierului), `正在派送中` (în curs de livrare) și `已送达` (livrat).
 
 ## Livrarea JD Logistics în SUA, Regatul Unit, Canada și Australia
 
@@ -61,7 +61,7 @@ Paginile JD nu spun câte încercări de livrare face curierul local sau unde a�
 
 **Încă nimic.** Dacă site-ul JD nu găsește nimic sub acest număr, verifică-l cu vânzătorul. Peek afișează „Waiting for JD Logistics” și continuă să verifice.
 
-**Fără actualizare de zile întregi.** Când un colet încă pe drum nu a avut nicio scanare nouă de 4 zile, Peek notează că adesea coletele devin tăcute pe zboruri lungi, la vamă sau peste weekend (după trei săptămâni fără scanare îți spune în schimb să întrebi vânzătorul) și adaugă un link „Get help from JD Logistics” către pagina de contact JD (odată ce GOFO a preluat, „Get help from GOFO Express” și pagina de suport GOFO). Mai multe în [de ce urmărirea nu se mai actualizează](guide:tracking-not-updating) și [urmărirea coletelor din China](guide:tracking-from-china).
+**Fără actualizare de zile întregi.** Când un colet aflat la „Label created”, „Received by carrier” sau „In transit” nu a avut nicio scanare nouă de 4 zile, Peek notează că adesea coletele devin tăcute pe zboruri lungi, la vamă sau peste weekend (după trei săptămâni fără scanare îți spune în schimb să întrebi vânzătorul) și adaugă un link „Get help from JD Logistics” către pagina de contact JD (odată ce GOFO a preluat, „Get help from GOFO Express” și pagina de suport GOFO). Un colet aflat încă la „Label created” nu primește niciunul dintre aceste două mesaje: Peek afișează „The sender hasn’t handed it to JD Logistics yet.” Mai multe în [de ce urmărirea nu se mai actualizează](guide:tracking-not-updating) și [urmărirea coletelor din China](guide:tracking-from-china).
 
 **Întârziat sau pierdut.** Vânzătorul a rezervat JD, așa că întreabă mai întâi vânzătorul. Pentru serviciul expres internațional din China, regulile JD numesc timpul estimat de livrare de pe AWB doar orientativ: JD nu rambursează transportul și nu plătește despăgubiri în caz de întârziere. Vezi [colete pierdute](guide:lost-parcel).
 

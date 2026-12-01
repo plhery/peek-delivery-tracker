@@ -61,7 +61,7 @@ JD's pages don't say how many delivery attempts the local carrier makes, or wher
 
 **Nothing yet.** If JD's tracker finds nothing under the number, check it with the seller. Peek shows "Waiting for JD Logistics" and keeps checking.
 
-**No update for days.** When a parcel still on its way has had no new scan for 4 days, Peek notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks without a scan, it says to ask the seller instead), and adds a "Get help from JD Logistics" link to JD's contact page (once GOFO has taken over, "Get help from GOFO Express" and GOFO's customer service page). More in [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update for days.** When a parcel at "Label created", "Received by carrier" or "In transit" has had no new scan for 4 days, Peek notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks without a scan, it says to ask the seller instead), and adds a "Get help from JD Logistics" link to JD's contact page (once GOFO has taken over, "Get help from GOFO Express" and GOFO's customer service page). A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to JD Logistics yet." More in [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **Late or lost.** The seller booked JD, so ask the seller first. For its international express from China, JD's rules call the estimated delivery time on the waybill a reference only: JD refunds no shipping and pays no compensation when it's late. See [lost parcels](guide:lost-parcel).
 

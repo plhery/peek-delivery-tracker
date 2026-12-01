@@ -130,6 +130,6 @@ Peek не смог прочитать сайт Aras Kargo, поэтому на �
 Сначала свяжитесь с магазином или отправителем (они заказали доставку) и назовите отделение из последнего скана в Peek. Если указано `ALICI ADRESİ DAĞITIM ALANI DIŞINDA`, отделение не обслуживает ваш адрес — уточните дальнейшие действия у продавца. Поскольку Peek не смог загрузить сайт Aras Kargo, телефон и email здесь не приводятся.
 
 :::sources
-- [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – names, the 13-digit number and the 60 and 65 shape, the tracker and its link, its sections and Turkish wordings with their stages, the not-found message, planned delivery day, times on Turkish time, what Peek leaves out
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – other carriers sharing the shape, which carriers Peek asks about it, tracking services as a fallback
+- [Universal Parcel Scraper: Aras Kargo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/aras-kargo) – названия, номер из 13 цифр и формат на 60 и 65, трекер и ссылка на него, его разделы и турецкие формулировки с этапами, сообщение о ненайденном номере, плановый день доставки, турецкое время, что Peek опускает
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – другие службы с тем же форматом, какие службы Peek спрашивает по нему, сервисы отслеживания как резерв
 :::

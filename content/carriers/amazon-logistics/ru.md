@@ -81,15 +81,15 @@ Amazon Logistics — собственная сеть доставки после
 Откройте страницу Customer Service для чата («Chat with an associate now») или обратного звонка («Request a phone call», ежедневно с 6:00 до полуночи), либо напишите в @AmazonHelp 24/7. Не переходите по ссылкам из неожиданных сообщений о покупках — Amazon никогда не запрашивает оплату по телефону или почте и не просит покупать подарочные карты.
 
 :::sources
-- [About Amazon UK: Who delivers my Amazon package in the UK?](https://www.aboutamazon.co.uk/news/operations/how-your-package-gets-from-amazons-warehouse-to-your-front-door) – Delivery Service Partners, Amazon Flex, other couriers
-- [About Amazon EU: Delivery and Logistics](https://www.aboutamazon.eu/what-we-do/delivery-and-logistics) – last mile from delivery stations
-- [About Amazon UK: How to track an Amazon package](https://www.aboutamazon.co.uk/news/retail/how-to-track-an-amazon-package) – Your Orders, Track Package, map tracking
-- [About Amazon UK: How to use Amazon Locker](https://www.aboutamazon.co.uk/news/operations/how-to-use-amazon-locker) – choosing a Locker, code, eligibility, three days, refund, phone number on Lockers
-- [About Amazon UK: What is an Amazon Counter and how does it work?](https://www.aboutamazon.co.uk/news/retail/how-to-use-amazon-counter) – Counters, pickup code, ID, age-restricted items
-- [About Amazon UK: How to cancel an order on Amazon](https://www.aboutamazon.co.uk/news/retail/how-to-cancel-an-amazon-order) – shipped orders, refusing delivery
-- [About Amazon UK: How to contact a third-party seller on Amazon](https://www.aboutamazon.co.uk/news/small-businesses/how-to-contact-amazon-seller) – Prime listings, two business days, 48 hours, A-to-z Guarantee
-- [About Amazon UK: How to contact Amazon UK Customer Service](https://www.aboutamazon.co.uk/news/retail/how-to-contact-amazon-uk-customer-service) – help pages, chat, call-back, phone hours, @AmazonHelp
-- [About Amazon UK: 7 tips to avoid scams impersonating Amazon](https://www.aboutamazon.co.uk/news/retail/how-to-avoid-scams-impersonating-amazon-this-holiday-season) – fake messages, Message Centre, reporting
-- [About Amazon EU: Amazon's €25 billion commitment to Ireland](https://www.aboutamazon.eu/news/job-creation-and-investment/amazons-25-billion-commitment-to-ireland-creating-jobs-driving-growth-and-building-infrastructure) – Irish delivery stations, seven days a week
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek recognises and checks
+- [About Amazon UK: Who delivers my Amazon package in the UK?](https://www.aboutamazon.co.uk/news/operations/how-your-package-gets-from-amazons-warehouse-to-your-front-door) – Delivery Service Partners, Amazon Flex, другие курьеры
+- [About Amazon EU: Delivery and Logistics](https://www.aboutamazon.eu/what-we-do/delivery-and-logistics) – последняя миля от станций доставки
+- [About Amazon UK: How to track an Amazon package](https://www.aboutamazon.co.uk/news/retail/how-to-track-an-amazon-package) – Your Orders, Track Package, отслеживание на карте
+- [About Amazon UK: How to use Amazon Locker](https://www.aboutamazon.co.uk/news/operations/how-to-use-amazon-locker) – выбор постамата Locker, код, условия, три дня, возврат денег, номер телефона на постаматах Locker
+- [About Amazon UK: What is an Amazon Counter and how does it work?](https://www.aboutamazon.co.uk/news/retail/how-to-use-amazon-counter) – пункты Counter, код получения, удостоверение личности, товары с возрастными ограничениями
+- [About Amazon UK: How to cancel an order on Amazon](https://www.aboutamazon.co.uk/news/retail/how-to-cancel-an-amazon-order) – отправленные заказы, отказ от доставки
+- [About Amazon UK: How to contact a third-party seller on Amazon](https://www.aboutamazon.co.uk/news/small-businesses/how-to-contact-amazon-seller) – объявления Prime, два рабочих дня, 48 часов, A-to-z Guarantee
+- [About Amazon UK: How to contact Amazon UK Customer Service](https://www.aboutamazon.co.uk/news/retail/how-to-contact-amazon-uk-customer-service) – справочные страницы, чат, обратный звонок, часы работы телефонной линии, @AmazonHelp
+- [About Amazon UK: 7 tips to avoid scams impersonating Amazon](https://www.aboutamazon.co.uk/news/retail/how-to-avoid-scams-impersonating-amazon-this-holiday-season) – поддельные сообщения, Message Centre, куда сообщать
+- [About Amazon EU: Amazon's €25 billion commitment to Ireland](https://www.aboutamazon.eu/news/job-creation-and-investment/amazons-25-billion-commitment-to-ireland-creating-jobs-driving-growth-and-building-infrastructure) – ирландские станции доставки, семь дней в неделю
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – что Peek распознаёт и проверяет
 :::

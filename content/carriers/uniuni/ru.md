@@ -117,14 +117,14 @@ Peek читает данные отслеживания UniUni и показыв
 Откройте чат-бот на [uniuni.com/support](https://www.uniuni.com/support/) или позвоните с понедельника по субботу с 10:00 до 21:00 EST: Канада `1-604-229-2007` (Тихоокеанский/Горный пояс) или `1-647-360-4178` (Центральный/Восточный/Атлантический); США `1-424-284-2432` (Тихоокеанский/Горный) или `1-315-533-4690` (Центральный/Восточный). Чтобы увидеть три фото вручения, нажмите `View Delivery Confirmation` на uniuni.com и введите почтовый индекс.
 
 :::sources
-- [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – tracking, 25 numbers, estimated date, no updates, attempts, delivery photos
-- [UniUni: Customer Support](https://www.uniuni.com/support/) – chatbot, second attempt, re-delivery details, rejected attempts, storage for 30 days, PO boxes, pickup cities, address changes, damage, delivered but not received, driver feedback, returns, few sender details
-- [UniUni: Home](https://www.uniuni.com/) – last-mile delivery, Canada and US coverage, phone numbers and hours, proof photos
-- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – next day to 7 days, 80% of Canada and 65% of the US, three proof photos
-- [UniUni: FAQ (French)](https://www.uniuni.com/fr/faqs-fr/) – Shein and Temu, misrouted parcels, Canada Post and USPS, military bases
-- [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – UR tracking IDs, URB batch IDs, order numbers
-- [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – delivery PIN in Canada, email and text, resent by the driver, no safe drop
-- [UniUni Platform: Filing a Claim](https://help.ship.uniuni.com/en/services/add-on/filing-a-claim) – claims for shippers with parcel protection
+- [UniUni: Package Tracking](https://www.uniuni.com/tracking/) – отслеживание, 25 номеров, ожидаемая дата, отсутствие обновлений, попытки, фото доставки
+- [UniUni: Customer Support](https://www.uniuni.com/support/) – чат-бот, вторая попытка, данные для повторной доставки, отклонённые попытки, хранение 30 дней, абонентские ящики, города самовывоза, изменение адреса, повреждения, доставлена, но не получена, отзыв о водителе, возвраты, минимум данных об отправителе
+- [UniUni: Home](https://www.uniuni.com/) – доставка последней мили, покрытие Канады и США, номера телефонов и часы работы, фото подтверждения
+- [UniUni: Shipping & Last Mile Delivery Services](https://www.uniuni.com/shipping-last-mile-delivery-services/) – от следующего дня до 7 дней, 80% Канады и 65% США, три фото подтверждения
+- [UniUni: FAQ (French)](https://www.uniuni.com/fr/faqs-fr/) – Shein и Temu, ошибочно направленные посылки, Canada Post и USPS, военные базы
+- [UniUni Platform: Tracking API](https://help.ship.uniuni.com/en/api/endpoints/tracking/track) – идентификаторы отслеживания UR, идентификаторы партий URB, номера заказов
+- [UniUni Platform: Delivery Verification](https://help.ship.uniuni.com/en/shipments/canada/delivery-verification) – PIN-код доставки в Канаде, письмо и SMS, повторная отправка водителем, никакой доставки без присмотра
+- [UniUni Platform: Filing a Claim](https://help.ship.uniuni.com/en/services/add-on/filing-a-claim) – претензии для отправителей с защитой посылок
 - [UniUni: Termes et conditions](https://www.uniuni.com/fr/termes-et-conditions/) – Uni Express Inc., Richmond B.C.
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads from UniUni, Uni Store drop-off, cross-border shipping notice
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – что Peek читает у UniUni, сдача в Uni Store, уведомление о трансграничной отправке
 :::

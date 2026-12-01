@@ -104,30 +104,30 @@ Peek проверяет статус до раза в 10 минут, а в де�
 Нет: Hermes Germany подчёркивает, что не отправляет SMS получателям (за исключением Hermes Einrichtungs-Service), поэтому любое SMS от имени Hermes — особенно со ссылкой на оплату — является мошенничеством.
 
 :::sources
-- [Hermes: Sendungsverfolgung](https://www.myhermes.de/empfangen/sendungsverfolgung/) – form, number
-- [Hermes: Tracking page script](https://gcp-prd.my-deliveries.de/tnt/bundle/tnt-bundle-v2.js) – labels, length, neighbour
-- [Hermes: General Terms, PreferredDelivery](https://www.myhermes.de/en/gtc-preferreddelivery/) – English names
-- [Hermes: Zeitpunkt Sendungsverfolgung](https://www.myhermes.de/service/fragen/empfangen/zeitpunkt-sendungsverfolgung.html) – first status, 30 days
-- [Hermes: Wo ist meine Sendung?](https://www.myhermes.de/service/fragen/empfangen/wo-ist-meine-sendung.html) – times, search, loss
-- [Hermes: Benachrichtigungskarte](https://www.myhermes.de/service/fragen/empfangen/benachrichtigungskarte.html) – card, neighbour, attempts
-- [Hermes: Voraussichtliche Zustellung](https://www.myhermes.de/service/fragen/empfangen/voraussichtliche-zustellung.html) – window
-- [Hermes: Paketankündigung](https://www.myhermes.de/empfangen/wunschzustellung/paketankuendigung/) – Germany only
+- [Hermes: Sendungsverfolgung](https://www.myhermes.de/empfangen/sendungsverfolgung/) – форма, номер
+- [Hermes: Tracking page script](https://gcp-prd.my-deliveries.de/tnt/bundle/tnt-bundle-v2.js) – подписи статусов, длина номера, доставка соседям
+- [Hermes: General Terms, PreferredDelivery](https://www.myhermes.de/en/gtc-preferreddelivery/) – английские названия
+- [Hermes: Zeitpunkt Sendungsverfolgung](https://www.myhermes.de/service/fragen/empfangen/zeitpunkt-sendungsverfolgung.html) – первый статус, 30 дней
+- [Hermes: Wo ist meine Sendung?](https://www.myhermes.de/service/fragen/empfangen/wo-ist-meine-sendung.html) – сроки, розыск, утеря
+- [Hermes: Benachrichtigungskarte](https://www.myhermes.de/service/fragen/empfangen/benachrichtigungskarte.html) – карточка, сосед, попытки
+- [Hermes: Voraussichtliche Zustellung](https://www.myhermes.de/service/fragen/empfangen/voraussichtliche-zustellung.html) – интервал доставки
+- [Hermes: Paketankündigung](https://www.myhermes.de/empfangen/wunschzustellung/paketankuendigung/) – только Германия
 - [Hermes: Zustellversuche](https://www.myhermes.de/service/fragen/empfangen/zustellversuche.html) – attempts
 - [Hermes: WunschZustellung](https://www.myhermes.de/empfangen/wunschzustellung/) – options, 17,000 shops
 - [Hermes: Umleiten nicht möglich](https://www.myhermes.de/service/fragen/empfangen/sendung-umleiten-nicht-moeglich.html) – greyed out
-- [Hermes: Aufbewahrung im PaketShop](https://www.myhermes.de/service/fragen/empfangen/aufbewahrung-im-paketshop.html) – 7 working days
+- [Hermes: Aufbewahrung im PaketShop](https://www.myhermes.de/service/fragen/empfangen/aufbewahrung-im-paketshop.html) – 7 рабочих дней
 - [Hermes: Paket im PaketShop abholen](https://www.myhermes.de/service/fragen/empfangen/paket-im-paketshop-abholen.html) – ID, Vollmacht
-- [Hermes: Lagerzeit Hermes Box](https://www.myhermes.de/service/fragen/hermesbox/lagerzeit-hermesbox.html) – 72 hours
-- [Hermes: Hermes Box](https://www.myhermes.de/service/paketstation/) – pickup TAN
+- [Hermes: Lagerzeit Hermes Box](https://www.myhermes.de/service/fragen/hermesbox/lagerzeit-hermesbox.html) – 72 часа
+- [Hermes: Hermes Box](https://www.myhermes.de/service/paketstation/) – TAN для получения
 - [Hermes: TAN-gesicherte Zustellung](https://www.myhermes.de/service/fragen/empfangen/tan.html) – TAN
-- [Hermes: Nicht zugestellt](https://www.myhermes.de/service/fragen/empfangen/warum-kann-meine-sendung-nicht-zugestellt-werden.html) – address
-- [Hermes: Schaden melden](https://www.myhermes.de/service/fragen/schaden-und-verlust/schaden-melden.html) – shop parcels
-- [Hermes: AGB](https://www.myhermes.de/agb/) – terms, deadlines, claims
-- [Hermes: Kontakt](https://www.myhermes.de/service/kontakt/) – form, WhatsApp
-- [Hermes: Declaration of non-receipt](https://www.myhermes.de/en/service/kontakt/nichterhaltserklaerung/) – email link
-- [Hermes: Impressum](https://www.myhermes.de/impressum/) – address
+- [Hermes: Nicht zugestellt](https://www.myhermes.de/service/fragen/empfangen/warum-kann-meine-sendung-nicht-zugestellt-werden.html) – адрес
+- [Hermes: Schaden melden](https://www.myhermes.de/service/fragen/schaden-und-verlust/schaden-melden.html) – посылки от интернет-магазинов
+- [Hermes: AGB](https://www.myhermes.de/agb/) – условия, сроки, претензии
+- [Hermes: Kontakt](https://www.myhermes.de/service/kontakt/) – форма, WhatsApp
+- [Hermes: Declaration of non-receipt](https://www.myhermes.de/en/service/kontakt/nichterhaltserklaerung/) – ссылка в письме
+- [Hermes: Impressum](https://www.myhermes.de/impressum/) – адрес
 - [Hermes: Sicherheitshinweise](https://www.myhermes.de/sicherheit/) – no SMS
 - [Hermes: Hermes auf einen Blick](https://www.hermesworld.com/de/ueber-uns/auf-einen-blick/hermes-auf-einen-blick/) – Otto Group
-- [Evri: About us](https://www.evri.com/about-us) – former Hermes UK
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Evri: About us](https://www.evri.com/about-us) – бывшая Hermes UK
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – что читает Peek
 :::

@@ -137,29 +137,29 @@ Peek читает собственный трекер Speedaf: статус, и�
 
 :::sources
 - [Speedaf: Enterprise Introduction](https://www.speedaf.com/ng-en/business/about-us) – founded 2019, ZTO
-- [Speedaf: Select your location and language](https://www.speedaf.com/cn-en/user-opt/locale-select) – countries; Ireland's and Zambia's contacts (pick the country, then English); China's contacts (read 14 November 2026)
-- [Speedaf: Speedaf eParcel](https://www.speedaf.com/ke-en/product/intl-straight-small) – parcels from China for online sellers, 5-10 working days
-- [Speedaf: Warehouse & Fulfillment](https://www.speedaf.com/ke-en/product/warehouse-promise) – own last-mile couriers, COD
-- [Speedaf: Last-mile delivery](https://www.speedaf.com/ke-en/product/warehouse-delivery) – COD, door-to-door
-- [Speedaf: Help Center](https://www.speedaf.com/ng-en/help) – transit time; tracking on the website or the customer app, hotlines by country (read 14 November 2026)
-- [Speedaf: Track](https://www.speedaf.com/ng-en/send-parcel) – up to 20 numbers; duty link for South Africa
-- [Speedaf: Look for Service Site](https://www.speedaf.com/ke-en/location-map) – map of sites
-- [Speedaf: Customer Support](https://www.speedaf.com/ng-en/service/support) – contact form
-- [Speedaf Nigeria: Home](https://www.speedaf.com/ng-en) – phones, emails, hours, WhatsApp (read 14 November 2026)
-- [Speedaf Ghana: Home](https://www.speedaf.com/gh-en) – phone, email, hours
-- [Speedaf Kenya: Home](https://www.speedaf.com/ke-en) – phones, email, hours, WhatsApp
-- [Speedaf Uganda: Home](https://www.speedaf.com/ug-en) – phone, email, hours
-- [Speedaf South Africa: Home](https://www.speedaf.com/za-en) – phones, email, WhatsApp
-- [Speedaf Pakistan: Home](https://www.speedaf.com/pk-en) – phone, email, hours, WhatsApp
-- [Speedaf UAE: Home](https://www.speedaf.com/ae-en) – phone, email, hours
-- [Speedaf Saudi Arabia: Home](https://www.speedaf.com/sa-en) – email
-- [Speedaf Egypt: Home](https://www.speedaf.com/eg-en) – phones, email, hours (read 8 November 2026)
-- [Speedaf Morocco: Home](https://www.speedaf.com/ma-en) – phone, email, hours (read 8 November 2026)
-- [Speedaf Kenya: Terms and Conditions](https://www.speedaf.com/ke-en/service-rule) – attempts, refusal, receiver, claims, delivery times
-- [Speedaf Uganda: Terms and Conditions](https://www.speedaf.com/ug-en/service-rule) – the same for Uganda
-- [Speedaf Pakistan: Terms and Conditions](https://www.speedaf.com/pk-en/service-rule) – attempts, receiver, claims, disputed delivery
-- [Speedaf UAE: Terms & Conditions](https://www.speedaf.com/ae-en/service-rule) – domestic delivery: attempts, undeliverable parcels, claim windows, claims with the shipper
-- [Speedaf Nigeria: Service Agreement](https://www.speedaf.com/ng-en/service-rule) – domestic delivery: undeliverable parcels, claim windows, claims with the shipper
-- [Speedaf Saudi Arabia: Express Shipping Terms](https://www.speedaf.com/sa-en/service-rule) – damage within 48 hours
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – network, number shapes (RE, RW and TR checked 8 November 2026), scan wordings and meanings, what Speedaf's page and Peek show
+- [Speedaf: Select your location and language](https://www.speedaf.com/cn-en/user-opt/locale-select) – страны; контакты Ирландии и Замбии (выберите страну, затем английский язык); контакты Китая (проверено 14 ноября 2026 года)
+- [Speedaf: Speedaf eParcel](https://www.speedaf.com/ke-en/product/intl-straight-small) – посылки из Китая для интернет-продавцов, 5-10 рабочих дней
+- [Speedaf: Warehouse & Fulfillment](https://www.speedaf.com/ke-en/product/warehouse-promise) – собственные курьеры последней мили, оплата при получении (COD)
+- [Speedaf: Last-mile delivery](https://www.speedaf.com/ke-en/product/warehouse-delivery) – оплата при получении (COD), доставка до двери
+- [Speedaf: Help Center](https://www.speedaf.com/ng-en/help) – срок в пути; отслеживание на сайте или в клиентском приложении, горячие линии по странам (проверено 14 ноября 2026 года)
+- [Speedaf: Track](https://www.speedaf.com/ng-en/send-parcel) – до 20 номеров; ссылка на оплату пошлины для ЮАР
+- [Speedaf: Look for Service Site](https://www.speedaf.com/ke-en/location-map) – карта пунктов
+- [Speedaf: Customer Support](https://www.speedaf.com/ng-en/service/support) – форма обратной связи
+- [Speedaf Nigeria: Home](https://www.speedaf.com/ng-en) – телефоны, адреса e-mail, часы работы, WhatsApp (проверено 14 ноября 2026 года)
+- [Speedaf Ghana: Home](https://www.speedaf.com/gh-en) – телефон, e-mail, часы работы
+- [Speedaf Kenya: Home](https://www.speedaf.com/ke-en) – телефоны, e-mail, часы работы, WhatsApp
+- [Speedaf Uganda: Home](https://www.speedaf.com/ug-en) – телефон, e-mail, часы работы
+- [Speedaf South Africa: Home](https://www.speedaf.com/za-en) – телефоны, e-mail, WhatsApp
+- [Speedaf Pakistan: Home](https://www.speedaf.com/pk-en) – телефон, e-mail, часы работы, WhatsApp
+- [Speedaf UAE: Home](https://www.speedaf.com/ae-en) – телефон, e-mail, часы работы
+- [Speedaf Saudi Arabia: Home](https://www.speedaf.com/sa-en) – e-mail
+- [Speedaf Egypt: Home](https://www.speedaf.com/eg-en) – телефоны, e-mail, часы работы (проверено 8 ноября 2026 года)
+- [Speedaf Morocco: Home](https://www.speedaf.com/ma-en) – телефон, e-mail, часы работы (проверено 8 ноября 2026 года)
+- [Speedaf Kenya: Terms and Conditions](https://www.speedaf.com/ke-en/service-rule) – попытки, отказ, получатель, претензии, сроки доставки
+- [Speedaf Uganda: Terms and Conditions](https://www.speedaf.com/ug-en/service-rule) – то же для Уганды
+- [Speedaf Pakistan: Terms and Conditions](https://www.speedaf.com/pk-en/service-rule) – попытки, получатель, претензии, оспариваемая доставка
+- [Speedaf UAE: Terms & Conditions](https://www.speedaf.com/ae-en/service-rule) – внутренняя доставка: попытки, невручённые посылки, сроки претензий, претензии через отправителя
+- [Speedaf Nigeria: Service Agreement](https://www.speedaf.com/ng-en/service-rule) – внутренняя доставка: невручённые посылки, сроки претензий, претензии через отправителя
+- [Speedaf Saudi Arabia: Express Shipping Terms](https://www.speedaf.com/sa-en/service-rule) – повреждения в течение 48 часов
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – сеть, форматы номеров (RE, RW и TR проверены 8 ноября 2026 года), формулировки отметок и их значения, что показывают страница Speedaf и Peek
 :::

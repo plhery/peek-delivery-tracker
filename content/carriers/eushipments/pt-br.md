@@ -107,22 +107,22 @@ Significa que a encomenda foi carregada em um hub da euShipments para o próximo
 Sua lista "We deliver to" reúne 28 países: os 27 da União Europeia e o Reino Unido. Em cada um deles, uma transportadora local realiza a entrega final.
 
 :::sources
-- [euShipments: Track Your Order](https://eushipments.com/tracking) – tracking form and its wording, phone, email
-- [euShipments: Parcel Tracking For End Customers](https://eushipments.com/ecommerce-delivery/new-parcel-tracking/parcel-tracking-for-end-customers) – tracking code, AWB number or tracking ID, 60+ last-mile partners
-- [euShipments: We deliver to](https://eushipments.com/we-deliver-to) – the 28 countries listed: the 27 of the EU and the UK
-- [euShipments: FAQ](https://eushipments.com/faq) – more than 60 couriers, at least two per country, support for end customers when requested, phone, email
-- [euShipments: Contact Us](https://eushipments.com/contact) – phone, email, Ruse, quote form for shops
+- [euShipments: Track Your Order](https://eushipments.com/tracking) – formulário de rastreamento e seus textos, telefone, e-mail
+- [euShipments: Parcel Tracking For End Customers](https://eushipments.com/ecommerce-delivery/new-parcel-tracking/parcel-tracking-for-end-customers) – código de rastreamento, número AWB ou ID de rastreamento, mais de 60 parceiros de última milha
+- [euShipments: We deliver to](https://eushipments.com/we-deliver-to) – os 28 países listados: os 27 da UE e o Reino Unido
+- [euShipments: FAQ](https://eushipments.com/faq) – mais de 60 transportadoras, pelo menos duas por país, suporte ao cliente final quando solicitado, telefone, e-mail
+- [euShipments: Contact Us](https://eushipments.com/contact) – telefone, e-mail, Ruse, formulário de orçamento para lojas
 - [euShipments: About us](https://eushipments.com/about-us) – InOut Trade, 2012, 2019 rename, Austrian Post partnership, 17 cash-on-delivery countries
-- [euShipments: Home](https://eushipments.com/) – couriers' logos among the Key eCommerce partnerships
-- [euShipments: eCommerce Deliveries To Bulgaria](https://eushipments.com/countries/bulgaria) – Sofia and Ruse, line haul to the courier's depot, address and out-of-home delivery, transit times, cash on delivery
-- [euShipments: International eCommerce Delivery To Romania](https://eushipments.com/countries/romania) – Oradea, Budapest, delivery options
-- [euShipments: Domestic and International eCommerce Delivery To Croatia](https://eushipments.com/countries/croatia) – Zagreb and the other centres, next-day delivery, lockers, pickup points, courier offices
-- [euShipments: International Parcel Delivery To Slovenia](https://eushipments.com/countries/slovenia) – Ljubljana, 1 business day
-- [euShipments: International Delivery To Slovakia](https://eushipments.com/countries/slovakia) – Senec, 1 business day
+- [euShipments: Home](https://eushipments.com/) – logotipos das transportadoras entre as Key eCommerce partnerships
+- [euShipments: eCommerce Deliveries To Bulgaria](https://eushipments.com/countries/bulgaria) – Sófia e Ruse, transporte até o depósito da transportadora, entrega no endereço e fora de casa, prazos de trânsito, pagamento na entrega
+- [euShipments: International eCommerce Delivery To Romania](https://eushipments.com/countries/romania) – Oradea, Budapeste, opções de entrega
+- [euShipments: Domestic and International eCommerce Delivery To Croatia](https://eushipments.com/countries/croatia) – Zagreb e os outros centros, entrega no dia seguinte, armários, pontos de retirada, agências das transportadoras
+- [euShipments: International Parcel Delivery To Slovenia](https://eushipments.com/countries/slovenia) – Liubliana, 1 dia útil
+- [euShipments: International Delivery To Slovakia](https://eushipments.com/countries/slovakia) – Senec, 1 dia útil
 - [euShipments: Out-of-home Delivery](https://eushipments.com/ecommerce-delivery/out-of-home-delivery) – 150,000 locations, collection notifications
-- [euShipments: Returns Management](https://eushipments.com/returns-management) – undelivered shipments, three ways to return
+- [euShipments: Returns Management](https://eushipments.com/returns-management) – envios não entregues, três formas de devolução
 - [euShipments: Temu Integration](https://eushipments.com/integration/ecommerce-platform-integration/temu) – Temu sellers
 - [euShipments: eMAG Integration](https://eushipments.com/integration/ecommerce-platform-integration/emag-integration) – eMAG sellers
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 days, trader responsible until you receive the goods, reminder and refund
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – result page labels, statuses, numbers, what Peek reads and shows
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – rótulos da página de resultados, status, números, o que o Peek lê e mostra
 :::

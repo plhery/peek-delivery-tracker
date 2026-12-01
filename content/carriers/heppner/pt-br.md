@@ -110,23 +110,23 @@ Sim. A Bélgica aparece na lista de países da página da Heppner, e o Peek busc
 Uma transportadora familiar francesa sediada em Estrasburgo, independente há um século segundo a própria empresa. Na Suíça, opera por meio da SAFRAM, fundada em 1965 e hoje integrante do grupo Heppner.
 
 :::sources
-- [Heppner: Consignee, track your order](https://www.heppner-group.com/en/consignee-track-your-order/) – form fields, where the number is, errors, countries
-- [Heppner: Destinataire, suivez votre marchandise](https://www.heppner-group.com/destinataire-suivez-votre-marchandise/) – same in French, contact link
-- [Heppner: tracking portal, English texts](https://myportal.heppner-group.com/assets/i18n/en.json) – English wordings, delivery choice, slots, branch pickup
-- [Heppner: tracking portal, French texts](https://myportal.heppner-group.com/assets/i18n/fr.json) – French wordings behind the English ones
+- [Heppner: Consignee, track your order](https://www.heppner-group.com/en/consignee-track-your-order/) – campos do formulário, onde fica o número, erros, países
+- [Heppner: Destinataire, suivez votre marchandise](https://www.heppner-group.com/destinataire-suivez-votre-marchandise/) – o mesmo em francês, link de contato
+- [Heppner: tracking portal, English texts](https://myportal.heppner-group.com/assets/i18n/en.json) – textos em inglês, escolha de entrega, janelas de horário, retirada na filial
+- [Heppner: tracking portal, French texts](https://myportal.heppner-group.com/assets/i18n/fr.json) – textos em francês por trás dos textos em inglês
 - [Heppner: Heppner Connect](https://www.heppner-group.com/en/overland-solutions/heppner-connect/) – private recipients, 30 kg, 24/7 changes, EXTENT, INHOME
-- [Heppner: Extent & Inhome](https://www.heppner-group.com/en/overland-solutions/solutions-de-messagerie-b2c/) – evening 18:30 to 21:00, Saturday, free storage 5 or 7 days
+- [Heppner: Extent & Inhome](https://www.heppner-group.com/en/overland-solutions/solutions-de-messagerie-b2c/) – à noite das 18:30 às 21:00, sábado, armazenagem gratuita por 5 ou 7 dias
 - [Heppner: Track your shipments](https://www.heppner-group.com/en/overland-solutions/track-your-shipments/) – email and SMS notifications
-- [Heppner: Report a loss or a damage](https://www.heppner-group.com/wp-content/uploads/2024/10/Compensation_Heppner_EN.pdf) – reservations, presumed loss, claim contents, emails
+- [Heppner: Report a loss or a damage](https://www.heppner-group.com/wp-content/uploads/2024/10/Compensation_Heppner_EN.pdf) – ressalvas, presunção de extravio, conteúdo da reclamação, e-mails
 - [Heppner: Déclarer une perte ou une avarie](https://www.heppner-group.com/wp-content/uploads/2024/10/FicheIndemnisation_Heppner_FR-2024.pdf) – 72 hours, vague reservations
-- [Heppner: Conditions générales de vente 2025](https://www.heppner-group.com/wp-content/uploads/2025/10/CGV-integrales-2025.pdf) – reservations, refusal costs, one-year limit
+- [Heppner: Conditions générales de vente 2025](https://www.heppner-group.com/wp-content/uploads/2025/10/CGV-integrales-2025.pdf) – ressalvas, custos de recusa, prazo de um ano
 - [Heppner: Contactez-nous](https://www.heppner-group.com/contactez-nous/) – contact form, subjects, countries
 - [Heppner: Notre réseau](https://www.heppner-group.com/reseau/) – branch finder
 - [Heppner: SAFRAM Genève](https://www.heppner-group.com/store/safram-geneve/) – address, phone, hours
 - [Heppner: SAFRAM Basel](https://www.heppner-group.com/store/safram-basel/) – address, phone, hours
 - [Heppner: SAFRAM Bardonnex](https://www.heppner-group.com/store/safram-bardonnex/) – customs office, phone, hours
 - [Heppner: Heppner in Switzerland](https://www.heppner-group.com/en/heppner-group/heppner-in-switzerland/) – SAFRAM, Swiss branches
-- [Heppner: home page](https://www.heppner-group.com/) – who Heppner is, family company
-- [Heppner: Mentions légales](https://www.heppner-group.com/mentions-legales/) – company, Strasbourg head office
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads and shows
+- [Heppner: home page](https://www.heppner-group.com/) – quem é a Heppner, empresa familiar
+- [Heppner: Mentions légales](https://www.heppner-group.com/mentions-legales/) – empresa, sede em Estrasburgo
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê e mostra
 :::

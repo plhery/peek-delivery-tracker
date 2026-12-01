@@ -102,15 +102,15 @@ Não nos serviços LSO Ground, Early Overnight ou Economy Next Day: as páginas 
 Não nas entregas Early Overnight até 8h30, em que a LSO não coleta assinatura. No LSO Ground, o remetente pode pagar à parte por assinatura de adulto.
 
 :::sources
-- [LSO: Lone Star Overnight home page](https://www.lso.com/) – who LSO is, coverage, partner carriers, services
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – tracker, up to 10 numbers, text with an agent after 4 days, phone and email
-- [LSO: Contact Us](https://www.lso.com/contact-us) – recipient form, reply within 24 hours, phone, email
-- [LSO: Frequently Asked Questions](https://www.lso.com/faq) – one unique tracking number per label
+- [LSO: Lone Star Overnight home page](https://www.lso.com/) – quem é a LSO, cobertura, transportadoras parceiras, serviços
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – rastreador, até 10 números, SMS com atendente após 4 dias, telefone e e-mail
+- [LSO: Contact Us](https://www.lso.com/contact-us) – formulário para destinatários, resposta em até 24 horas, telefone, e-mail
+- [LSO: Frequently Asked Questions](https://www.lso.com/faq) – um número de rastreamento único por etiqueta
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 and 15 days, packaging kept for inspection, account holders only, recipients go to the vendor
-- [LSO: Express Shipping](https://www.lso.com/express-services) – next-day delivery times, no signature at 8:30 am, no Saturday delivery for Early or Economy, Monday to Friday pickup
+- [LSO: Express Shipping](https://www.lso.com/express-services) – horários de entrega no dia seguinte, sem assinatura às 8:30 da manhã, sem entrega aos sábados para Early ou Economy, coleta de segunda a sexta
 - [LSO: Ground Shipping](https://www.lso.com/lso-ground-services) – 1 to 3 business days, no Saturday delivery, peak-season exception, adult signature fee
-- [LSO: Holidays](https://www.lso.com/holidays) – holiday schedule, the supplies and pickups line
-- [LSO: Dropbox Locations](https://www.lso.com/branch-locator) – service centres and drop boxes by ZIP code
-- [LSO: Tracking app](https://app.lso.com/tracking) – progress steps and result fields
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – how Peek recognises and follows LSO parcels
+- [LSO: Holidays](https://www.lso.com/holidays) – calendário de feriados, a linha de suprimentos e coletas
+- [LSO: Dropbox Locations](https://www.lso.com/branch-locator) – centros de atendimento e caixas de postagem por ZIP code
+- [LSO: Tracking app](https://app.lso.com/tracking) – etapas de progresso e campos do resultado
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – como o Peek reconhece e acompanha pacotes da LSO
 :::

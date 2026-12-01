@@ -109,11 +109,11 @@ No e-mail de confirmação enviado pela Packlink ao contratar o frete: duas letr
 `Expired, there is no tracking information for the last 30 days` significa que a transportadora ficou um mês sem novidades e a Packlink deixou de acompanhar. Não quer dizer necessariamente que a encomenda se perdeu: peça ao remetente para acionar a Packlink.
 
 :::sources
-- [Packlink: Seguimiento envios](https://www.packlink.es/seguimiento-envios/) – tracking by the Packlink reference or the carrier's number, references starting with ES, carriers listed, Packlink PRO
-- [Packlink: ¿Y cómo funciona esto de Packlink?](https://www.packlink.es/como-funciona/) – comparing and booking carriers, labels, Packlink PRO integrations with eBay and Amazon
-- [Packlink: Teléfono Packlink](https://www.packlink.es/telefono-packlink/) – comparison site, no phone support, numbers on other websites not verified, contact form, live chat, reference in the confirmation email
-- [Packlink: Términos y Condiciones](https://www.packlink.es/terminos-condiciones/) – company in Madrid, only the person who booked can claim, home or pickup point, notices, attempts and their cost, collection deadline, refused parcels, import duties, claim deadlines, damage reservations, 30-day search
+- [Packlink: Seguimiento envios](https://www.packlink.es/seguimiento-envios/) – rastreamento pela referência Packlink ou pelo número da transportadora, referências que começam com ES, transportadoras listadas, Packlink PRO
+- [Packlink: ¿Y cómo funciona esto de Packlink?](https://www.packlink.es/como-funciona/) – comparação e contratação de transportadoras, etiquetas, integrações do Packlink PRO com eBay e Amazon
+- [Packlink: Teléfono Packlink](https://www.packlink.es/telefono-packlink/) – site comparador, sem atendimento por telefone, números em outros sites não verificados, formulário de contato, chat ao vivo, referência no e-mail de confirmação
+- [Packlink: Términos y Condiciones](https://www.packlink.es/terminos-condiciones/) – empresa em Madri, só quem contratou pode reclamar, domicílio ou ponto de retirada, avisos, tentativas e seu custo, prazo de retirada, encomendas recusadas, impostos de importação, prazos de reclamação, ressalvas por danos, busca de 30 dias
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product whatever the value, for goods sold at a distance
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – reference shape, carriers' number shapes, status wordings and codes, Madrid time, what Peek reads from Packlink's tracking, hand-off to the carrier
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato da referência, formatos de número das transportadoras, textos e códigos de status, horário de Madri, o que o Peek lê do rastreamento da Packlink, repasse à transportadora
 :::

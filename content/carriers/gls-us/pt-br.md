@@ -121,17 +121,17 @@ Seu código tem o formato da GLS US e o Peek já consultou o sistema dela, mas o
 Ela pertence ao mesmo Grupo GLS, mas o Peek a trata como transportadora separada e consulta o rastreador próprio dos EUA. As empresas europeias da GLS, como a [GLS Germany](carrier:gls-de), têm rastreadores próprios: acompanhe pela filial GLS informada no e-mail da loja.
 
 :::sources
-- [GLS US: Track a parcel](https://gls-group.com/US/en/send-and-receive/track-a-parcel/) – US tracker, search without a number, who signed
+- [GLS US: Track a parcel](https://gls-group.com/US/en/send-and-receive/track-a-parcel/) – rastreador dos EUA, busca sem número, quem assinou
 - [GLS US: About GLS US](https://gls-group.com/US/en/about-gls-us/) – GLS Group's US company, Western U.S., GSO's history
 - [GSO: gso.com](https://www.gso.com/) – redirects to GLS US's site
-- [GLS US: Domestic shipping services](https://gls-group.com/US/en/Shipping/shipping-services/domestic/) – delivery times, Saturday in some areas
+- [GLS US: Domestic shipping services](https://gls-group.com/US/en/Shipping/shipping-services/domestic/) – prazos de entrega, sábado em algumas áreas
 - [GLS US: Holiday schedule](https://gls-group.com/US/en/resources/holiday-schedule/) – delivery days, holidays
-- [GLS US: Parcel Tariff](https://gls-group.com/US/en/parcel-tariff/) – no Sunday, holidays, signatures, ZIP codes, one label per box, claims within 90 days
-- [GLS US: FAQ](https://gls-group.com/US/en/support/faq/) – P.O. boxes, rerouting, rescheduling, door tags, notifications, live chat, claims
+- [GLS US: Parcel Tariff](https://gls-group.com/US/en/parcel-tariff/) – sem domingo, feriados, assinaturas, ZIP codes, uma etiqueta por caixa, reclamações em até 90 dias
+- [GLS US: FAQ](https://gls-group.com/US/en/support/faq/) – caixas postais, redirecionamento, reagendamento, avisos na porta, notificações, chat ao vivo, reclamações
 - [GLS US: Claims](https://gls-group.com/US/en/support/claims/) – shipper files, 45 days, photos
 - [GLS US: Customer support](https://gls-group.com/US/en/support/customer-support/) – recipient line, hours
 - [GLS US: Find a GLS Point](https://gls-group.com/US/en/Shipping/shipping-tools/find-drop-point/) – drop-off only
-- [GLS US: Security advice](https://gls-group.com/US/en/security-advice/) – payment requests, duties and taxes, genuine sites, reporting
-- [Universal Parcel Scraper: GLS US](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gls-us) – names, the SH shape and its weak match, tracking links, the tracker's scans and shipment statuses with their stages, not-found answer, expected delivery day, several shipments under one number, scan clocks, what Peek leaves out
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – GLS's European networks and their links, tracking services as a fallback, scans dated on the clock of their town
+- [GLS US: Security advice](https://gls-group.com/US/en/security-advice/) – pedidos de pagamento, taxas alfandegárias e impostos, sites legítimos, denúncia
+- [Universal Parcel Scraper: GLS US](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gls-us) – nomes, formato SH e sua correspondência fraca, links de rastreamento, leituras e status de envio do rastreador com suas etapas, resposta de não encontrado, dia previsto de entrega, vários envios sob um mesmo número, fusos horários das leituras, o que o Peek omite
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – redes europeias da GLS e seus links, serviços de rastreamento como alternativa, leituras datadas no horário da cidade onde ocorrem
 :::

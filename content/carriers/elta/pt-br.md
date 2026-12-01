@@ -116,25 +116,25 @@ Nos armários inteligentes PostBox o prazo de retirada é de 48 horas (depois o 
 
 :::sources
 - [ELTA: Track and Trace](https://www.elta.gr/en/track) – English tracker, 13-character format, 12-digit German barcodes, up to 5 numbers
-- [ELTA: Track and Trace (Greek)](https://www.elta.gr/track) – Greek tracker, language switch
-- [Hellenic Post: Track an Item](https://itemsearch.elta.gr/en-GB) – six-month history, call centre hours, e-mail, postal address
-- [ELTA: Contact](https://www.elta.gr/en/contact) – call centre numbers, number from abroad, new service point line, courier phone, form
-- [ELTA: Επικοινωνία](https://www.elta.gr/contact) – call centre numbers, store finder, company details
-- [ELTA: Προστατευθείτε από το Phishing](https://www.elta.gr/prosochi-sto-phishing) – fake e-mail and SMS warning, duties paid only at stores
-- [ELTA Courier: FAQ](https://www.elta-courier.gr/faq?lang=en) – two attempts, notices, store hours, voucher number, address change, complaints by post, compensation department phone
+- [ELTA: Track and Trace (Greek)](https://www.elta.gr/track) – rastreador em grego, seletor de idioma
+- [Hellenic Post: Track an Item](https://itemsearch.elta.gr/en-GB) – histórico de seis meses, horário da central telefônica, e-mail, endereço postal
+- [ELTA: Contact](https://www.elta.gr/en/contact) – números da central telefônica, número para ligações do exterior, linha dos novos pontos de atendimento, telefone do courier, formulário
+- [ELTA: Επικοινωνία](https://www.elta.gr/contact) – números da central telefônica, localizador de lojas, dados da empresa
+- [ELTA: Προστατευθείτε από το Phishing](https://www.elta.gr/prosochi-sto-phishing) – alerta sobre e-mails e SMS falsos, taxas alfandegárias pagas somente nas lojas
+- [ELTA Courier: FAQ](https://www.elta-courier.gr/faq?lang=en) – duas tentativas, avisos, horário das lojas, número do voucher, alteração de endereço, reclamações por correio, telefone do departamento de indenizações
 - [ELTA Courier: Συχνές ερωτήσεις](https://www.elta-courier.gr/faq) – 11120, charged at the provider's rates
-- [ELTA Courier: Αναζήτηση Αποστολής](https://www.elta-courier.gr/search) – courier number format, several numbers one per line
+- [ELTA Courier: Αναζήτηση Αποστολής](https://www.elta-courier.gr/search) – formato dos números courier, vários números, um por linha
 - [ELTA Courier: Επικοινωνία](https://www.elta-courier.gr/contact) – 210 6073000, tracking help hours, e-mail, reservation within one working day
 - [ELTA Courier: Έντυπο Αποζημίωσης](https://www.elta-courier.gr/apozimiwseis) – compensation form, e-mail, documents
-- [ELTA Courier: Τηλεφωνική εξυπηρέτηση](https://www.elta-courier.gr/tilefwniki_eksypiresisi) – phone line charge, tracking help hours, online only at weekends and on holidays
-- [ELTA: PostBox](https://www.elta.gr/paralabi-antikeimenon-apo-tin-isonexupni-thuridasin-elta) – PIN by SMS or Viber, 48 hours, opening hours, no duties, items from abroad, size and weight, no extra charge, the store's PostBox after a missed delivery
-- [ELTA: Εκτελωνισμός](https://www.elta.gr/ektelonismos-2) – customs clearance, notice with the charges, 20 days, ID, an authorised representative, unclaimed items, disputes
-- [European Commission: The temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – the €3 duty, the €2 fee on distance sales, import VAT through IOSS
-- [European Commission: Territorial scope of VAT and customs](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – Mount Athos inside the EU customs territory but outside the EU VAT area
+- [ELTA Courier: Τηλεφωνική εξυπηρέτηση](https://www.elta-courier.gr/tilefwniki_eksypiresisi) – tarifa da ligação, horário do suporte de rastreamento, só online nos fins de semana e feriados
+- [ELTA: PostBox](https://www.elta.gr/paralabi-antikeimenon-apo-tin-isonexupni-thuridasin-elta) – PIN por SMS ou Viber, 48 horas, horário de funcionamento, sem taxas alfandegárias, itens do exterior, tamanho e peso, sem custo extra, PostBox da loja após entrega não realizada
+- [ELTA: Εκτελωνισμός](https://www.elta.gr/ektelonismos-2) – desembaraço aduaneiro, aviso com os valores, 20 dias, documento de identidade, representante autorizado, itens não reclamados, contestações
+- [European Commission: The temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – imposto de €3, taxa de €2 sobre vendas à distância, IVA de importação via IOSS
+- [European Commission: Territorial scope of VAT and customs](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – Monte Athos dentro do território aduaneiro da UE, mas fora da área de IVA da UE
 - [ELTA: Δέματα Εσωτερικού](https://www.elta.gr/demata-esoterikou) – 3 working days, store, PostBox or home delivery
-- [ELTA: Υπηρεσίες Ταχυμεταφορών](https://www.elta.gr/ypiresia-esoterikou-porta-porta) – door-to-door courier service
-- [ELTA: Αίτηση Αναζήτησης](https://www.elta.gr/aitisi-anazitisis) – search request conditions, six months, 8 weeks
-- [ELTA: Αίτηση Τροποποίησης](https://www.elta.gr/aitisi-tropopoiisis) – changing name or address
-- [ELTA: Χάρτης Υποχρεώσεων Καταναλωτή](https://media.elta.gr/uploads/media/2025/kanonismoi/___2025.pdf) – ELTA Courier merger, notices and pickup at the counter, returns and unclaimed items (six months), courier attempts and two-week returns, simple tracked letters (U, LL, L, TR), complaints
+- [ELTA: Υπηρεσίες Ταχυμεταφορών](https://www.elta.gr/ypiresia-esoterikou-porta-porta) – serviço de courier porta a porta
+- [ELTA: Αίτηση Αναζήτησης](https://www.elta.gr/aitisi-anazitisis) – condições do pedido de busca, seis meses, 8 semanas
+- [ELTA: Αίτηση Τροποποίησης](https://www.elta.gr/aitisi-tropopoiisis) – alteração de nome ou endereço
+- [ELTA: Χάρτης Υποχρεώσεων Καταναλωτή](https://media.elta.gr/uploads/media/2025/kanonismoi/___2025.pdf) – fusão com a ELTA Courier, avisos e retirada no balcão, devoluções e itens não reclamados (seis meses), tentativas do courier e devolução em duas semanas, cartas simples rastreadas (U, LL, L, TR), reclamações
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
 :::

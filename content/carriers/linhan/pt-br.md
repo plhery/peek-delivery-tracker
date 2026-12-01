@@ -124,7 +124,7 @@ Porque o rastreador da LinHan registra todos os horários no fuso de Pequim (UTC
 O vendedor onde você comprou, pois foi ele quem contratou a LinHan. A página inicial da LinHan mostra apenas um e-mail e um endereço em Shenzhen, sem canal para destinatários.
 
 :::sources
-- [LinHan International: 深圳市林瀚国际物流有限公司 (home)](https://www.linhan56.com/) – company name, cross-border air freight for shippers, chain from collection to delivery abroad, tracking and 17TRACK links, contact block
-- [LinHan International: 快件跟踪 (tracking)](https://www.linhan56.com/index/tracknumber/track) – Chinese tracker, parcels from the last two months, up to 20 numbers per search
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – LHGJ number shape, summary statuses and scan wordings, the destination agent and its unnamed network, Beijing-time clocks, towns and postcodes, destinations seen, what Peek shows and leaves out
+- [LinHan International: 深圳市林瀚国际物流有限公司 (home)](https://www.linhan56.com/) – nome da empresa, frete aéreo transfronteiriço para remetentes, cadeia da coleta à entrega no exterior, links de rastreamento e do 17TRACK, bloco de contato
+- [LinHan International: 快件跟踪 (tracking)](https://www.linhan56.com/index/tracknumber/track) – rastreador em chinês, encomendas dos últimos dois meses, até 20 números por busca
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato de número LHGJ, status resumidos e textos das leituras, o agente no destino e sua rede sem nome, horários no fuso de Pequim, cidades e códigos postais, destinos observados, o que o Peek mostra e omite
 :::

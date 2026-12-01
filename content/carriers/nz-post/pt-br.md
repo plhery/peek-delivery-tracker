@@ -122,35 +122,35 @@ Apenas quando o serviço é pago. O remetente pode incluir entrega aos sábados 
 Não. A NZ Post não localiza encomendas por nome, endereço ou telefone; peça o código ao remetente.
 
 :::sources
-- [NZ Post: Tracking](https://www.nzpost.co.nz/tools/tracking) – Track a parcel tool, English only
-- [NZ Post: Mobile app](https://www.nzpost.co.nz/personal/app) – My NZ Post account, push notifications, Saturday and evening delivery
-- [NZ Post: Parcel notifications](https://www.nzpost.co.nz/business/ecommerce/parcel-notifications) – emails and texts for Courier parcels
-- [NZ Post: What does my tracking status mean?](https://support.nzpost.co.nz/s/article/What-does-my-tracking-status-mean?language=en_US) – status glossary, label created, number formats, customs statuses
-- [NZ Post: When is my parcel tracking updated?](https://support.nzpost.co.nz/s/article/When-is-my-parcel-tracking-updated?language=en_US) – updates per service, app, email notifications, spaces, skipped scans
-- [NZ Post: Tracking your international Parcel](https://support.nzpost.co.nz/s/article/Tracking-your-international-Parcel) – nothing in NZ Post's tracking: sender or origin post
-- [NZ Post: Can I track my parcel without a tracking number?](https://support.nzpost.co.nz/s/article/Can-I-track-my-parcel-without-a-tracking-number?language=en_US) – receipt, duplicate within 90 days, no name lookup
-- [NZ Post: Parcel enquiry](https://www.nzpost.co.nz/contact-support/parcel-enquiry) – sticker, bag barcode, letters with stamps
-- [NZ Post: Sending within New Zealand](https://www.nzpost.co.nz/personal/sending-in-nz) – tracked services, stamps untracked, Economy scans
-- [NZ Post: Sending letters within NZ](https://www.nzpost.co.nz/personal/sending-in-nz/letters) – Standard Mail, tracked letters
-- [NZ Post: Sending internationally](https://www.nzpost.co.nz/personal/sending-internationally) – tracked international services
+- [NZ Post: Tracking](https://www.nzpost.co.nz/tools/tracking) – ferramenta Track a parcel, só em inglês
+- [NZ Post: Mobile app](https://www.nzpost.co.nz/personal/app) – conta My NZ Post, notificações push, entrega aos sábados e à noite
+- [NZ Post: Parcel notifications](https://www.nzpost.co.nz/business/ecommerce/parcel-notifications) – e-mails e SMS para encomendas Courier
+- [NZ Post: What does my tracking status mean?](https://support.nzpost.co.nz/s/article/What-does-my-tracking-status-mean?language=en_US) – glossário de status, etiqueta criada, formatos de número, status alfandegários
+- [NZ Post: When is my parcel tracking updated?](https://support.nzpost.co.nz/s/article/When-is-my-parcel-tracking-updated?language=en_US) – atualizações por serviço, aplicativo, notificações por e-mail, espaços, leituras puladas
+- [NZ Post: Tracking your international Parcel](https://support.nzpost.co.nz/s/article/Tracking-your-international-Parcel) – nada no rastreamento da NZ Post: remetente ou correios de origem
+- [NZ Post: Can I track my parcel without a tracking number?](https://support.nzpost.co.nz/s/article/Can-I-track-my-parcel-without-a-tracking-number?language=en_US) – recibo, segunda via em até 90 dias, sem busca por nome
+- [NZ Post: Parcel enquiry](https://www.nzpost.co.nz/contact-support/parcel-enquiry) – adesivo, código de barras do saco, cartas com selo
+- [NZ Post: Sending within New Zealand](https://www.nzpost.co.nz/personal/sending-in-nz) – serviços com rastreamento, selos sem rastreamento, leituras do Economy
+- [NZ Post: Sending letters within NZ](https://www.nzpost.co.nz/personal/sending-in-nz/letters) – Standard Mail, cartas com rastreamento
+- [NZ Post: Sending internationally](https://www.nzpost.co.nz/personal/sending-internationally) – serviços internacionais com rastreamento
 - [NZ Post: I have Missed my Parcel](https://support.nzpost.co.nz/s/article/I-have-Missed-my-Parcel?language=en_US) – card, CTC number, 10 days
-- [NZ Post: My item shows Undeliverable](https://support.nzpost.co.nz/s/article/My-item-shows-Undeliverable?language=en_US) – collection with card and photo ID
+- [NZ Post: My item shows Undeliverable](https://support.nzpost.co.nz/s/article/My-item-shows-Undeliverable?language=en_US) – retirada com o cartão e documento com foto
 - [NZ Post: Redirecting your parcels using the NZ Post Tracking tool](https://support.nzpost.co.nz/s/article/Redirecting-your-parcels-using-the-NZ-Post-Tracking-tool?language=en_US) – fee, 75 km, cut-off
-- [NZ Post: Receiving](https://www.nzpost.co.nz/personal/receiving) – redelivery, redirect before loading
+- [NZ Post: Receiving](https://www.nzpost.co.nz/personal/receiving) – reentrega, redirecionamento antes do carregamento
 - [NZ Post: Choose where you want your parcels delivered](https://www.nzpost.co.nz/personal/receiving/other-ways-to-collect-parcels) – 360+ locations, Missed my parcel service
 - [NZ Post: Collect my parcel](https://www.nzpost.co.nz/personal/receiving/delivery-options/collect-my-parcel) – size, weight, 10 days, ID
-- [NZ Post: Leave my parcel](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel) – authority to leave, liability
-- [NZ Post: Photo on delivery](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel/photo-on-delivery) – delivery photo, wrong location
-- [NZ Post: My parcel says Delivered but I don't have it](https://support.nzpost.co.nz/s/article/My-parcel-says-Delivered-but-I-don-t-have-it?language=en_US) – checks, compensation through the sender
-- [NZ Post: My parcel is damaged](https://support.nzpost.co.nz/s/article/My-parcel-is-damaged?language=en_US) – photos, enquiry time limits
+- [NZ Post: Leave my parcel](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel) – autorização para deixar a encomenda, responsabilidade
+- [NZ Post: Photo on delivery](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel/photo-on-delivery) – foto da entrega, local errado
+- [NZ Post: My parcel says Delivered but I don't have it](https://support.nzpost.co.nz/s/article/My-parcel-says-Delivered-but-I-don-t-have-it?language=en_US) – verificações, indenização por meio do remetente
+- [NZ Post: My parcel is damaged](https://support.nzpost.co.nz/s/article/My-parcel-is-damaged?language=en_US) – fotos, prazos para abrir uma solicitação
 - [NZ Post: My parcel has been received with missing contents](https://support.nzpost.co.nz/s/article/My-parcel-has-been-received-with-missing-contents) – search times
-- [NZ Post: My item shows Import Duty and Tax Payable](https://support.nzpost.co.nz/s/article/My-item-shows-Import-Duty-and-Tax-Payable) – invoice, release, 1 to 3 working days
+- [NZ Post: My item shows Import Duty and Tax Payable](https://support.nzpost.co.nz/s/article/My-item-shows-Import-Duty-and-Tax-Payable) – fatura, liberação, 1 a 3 dias úteis
 - [NZ Post: Is Customs holding my parcel?](https://support.nzpost.co.nz/s/article/Is-Customs-holding-my-parcel) – NZ Customs and MPI inspection
-- [NZ Post: Shipping in NZ](https://www.nzpost.co.nz/business/shipping-in-nz) – CourierPost services, Saturday delivery, not for RD addresses
-- [NZ Post: Contact and support](https://www.nzpost.co.nz/contact-support) – phone numbers, hours, postal address
-- [NZ Post: How can we help?](https://www.nzpost.co.nz/contact-support/assistance/form) – parcel enquiry forms
-- [NZ Post: Scams & fraud](https://www.nzpost.co.nz/contact-support/scams-and-fraud) – fake texts, 7726, reporting address
+- [NZ Post: Shipping in NZ](https://www.nzpost.co.nz/business/shipping-in-nz) – serviços CourierPost, entrega aos sábados, não para endereços RD
+- [NZ Post: Contact and support](https://www.nzpost.co.nz/contact-support) – telefones, horários, endereço postal
+- [NZ Post: How can we help?](https://www.nzpost.co.nz/contact-support/assistance/form) – formulários de solicitação sobre encomendas
+- [NZ Post: Scams & fraud](https://www.nzpost.co.nz/contact-support/scams-and-fraud) – SMS falsos, 7726, endereço para denúncias
 - [NZ Post: Investor centre](https://www.nzpost.co.nz/about-us/investor-centre) – state-owned enterprise
-- [NZ Customs: Duty and GST](https://www.customs.govt.nz/sending-and-receiving/duty-and-gst) – NZ$1000, GST collected by overseas sellers
+- [NZ Customs: Duty and GST](https://www.customs.govt.nz/sending-and-receiving/duty-and-gst) – NZ$1000, GST cobrado por vendedores estrangeiros
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
 :::

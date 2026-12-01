@@ -114,16 +114,16 @@ A Österreichische Post (Austrian Post), segundo a lista de parceiros da EURODIS
 Use o formulário "Shipment request" na [página de contato](https://eurodis.com/contact/) da EURODIS, escolhendo os países de origem e destino para obter o contato da sua remessa. Para questões comerciais e gerais, escreva para contact@eurodis.com.
 
 :::sources
-- [EURODIS: home page](https://eurodis.com/) – network of 38 countries, tracking by 24-digit barcode
-- [EURODIS: Track & Trace](https://eurodis.com/track-trace/) – four tracking options
-- [EURODIS: Network & Members](https://eurodis.com/network-members/) – members and delivery partners by country
-- [EURODIS: Contact](https://eurodis.com/contact/) – shipment request by dispatch and delivery country; contact@eurodis.com for business enquiries and general questions
-- [trans-o-flex: Express delivery in Europe](https://www.trans-o-flex.com/en/products/international-express-delivery/europe/) – partner of Eurodis GmbH, 38 other European countries, businesses and private homes, parcels and pallets in one consignment, text or email notice
-- [trans-o-flex: Parcel tracking with trans-o-flex insight](https://www.trans-o-flex.com/en/e-services/parcel-tracking-with-trans-o-flex-insight/) – guest tracking with number, postcode and house number; no delivery day choice; address change and second attempt via the sender; drop-off permission and its limits
-- [trans-o-flex: Questions and answers](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) – delivery hours, estimated times, drop-off permission, branch pickup, damage and loss claimed by the shipper, written complaints, 48-hour answer
-- [trans-o-flex: Are you awaiting a consignment?](https://www.trans-o-flex.com/en/contact-persons/are-you-awaiting-a-consignment/) – recipient contact form, Recipient Customer Service number and hours
+- [EURODIS: home page](https://eurodis.com/) – rede de 38 países, rastreamento por código de barras de 24 dígitos
+- [EURODIS: Track & Trace](https://eurodis.com/track-trace/) – quatro opções de rastreamento
+- [EURODIS: Network & Members](https://eurodis.com/network-members/) – membros e parceiros de entrega por país
+- [EURODIS: Contact](https://eurodis.com/contact/) – pedido de remessa por país de expedição e de entrega; contact@eurodis.com para consultas comerciais e dúvidas gerais
+- [trans-o-flex: Express delivery in Europe](https://www.trans-o-flex.com/en/products/international-express-delivery/europe/) – parceira da Eurodis GmbH, 38 outros países europeus, empresas e residências particulares, volumes e paletes na mesma remessa, aviso por SMS ou e-mail
+- [trans-o-flex: Parcel tracking with trans-o-flex insight](https://www.trans-o-flex.com/en/e-services/parcel-tracking-with-trans-o-flex-insight/) – rastreamento sem conta com número, código postal e número do imóvel; sem escolha do dia de entrega; mudança de endereço e segunda tentativa via remetente; autorização para deixar a remessa e seus limites
+- [trans-o-flex: Questions and answers](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) – horários de entrega, horários estimados, autorização para deixar a remessa, retirada na filial, danos e extravios reclamados pelo remetente, reclamações por escrito, resposta em 48 horas
+- [trans-o-flex: Are you awaiting a consignment?](https://www.trans-o-flex.com/en/contact-persons/are-you-awaiting-a-consignment/) – formulário de contato para destinatários, número e horário do atendimento ao destinatário
 - [trans-o-flex: Imprint](https://www.trans-o-flex.com/en/imprint/) – based in Weinheim
 - [Your Europe: Your rights when shopping in the EU](https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_en.htm) – 30 days, extra time, cancel and refund, seller responsible for damage, contact the seller first
-- [Universal Parcel Scraper: EURODIS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/eurodis) – number shapes, tracker links, the partner's number beside EURODIS's, wordings known only from archived copies, the tracking page Peek reads
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no shape detection for EURODIS, Austrian Post and Express One, trans-o-flex links, tracking services when the tracker fails
+- [Universal Parcel Scraper: EURODIS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/eurodis) – formatos de número, links do rastreador, o número do parceiro ao lado do número EURODIS, textos conhecidos apenas por cópias arquivadas, a página de rastreamento que o Peek lê
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – sem detecção por formato para EURODIS, Austrian Post e Express One, links da trans-o-flex, serviços de rastreamento quando o rastreador falha
 :::

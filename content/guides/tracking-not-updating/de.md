@@ -97,7 +97,7 @@ Ein Marktplatz kann dir das Geld zurückgeben, aber nur innerhalb seiner Frist:
 | Plattform | Ab wann | Bis wann |
 | --- | --- | --- |
 | eBay (eBay-Käuferschutz) | Sobald das Ca.-Lieferdatum verstrichen ist | 30 Kalendertage danach |
-| Vinted | Mit Vinted-Versandschein: nach 25 Werktagen ab „verschickt“ | 2 Tage nach dem Hinweis von Vinted oder der Markierung als „geliefert“ |
+| Vinted | Mit Vinted-Versandschein: nach 25 Werktagen ab „Versendet“ | 2 Tage nach dem Hinweis von Vinted oder der Markierung als „geliefert“ |
 
 Bei Amazon deckt die A-bis-z-Garantie die rechtzeitige Lieferung von Artikeln ab, die externe Verkäufer auf dem Marketplace anbieten und versenden. Kannst du das Problem nicht direkt mit dem Verkäufer lösen, beantragst du die Erstattung bei Amazon. Bei jeder anderen Bestellung hilft der Amazon-Kundenservice, rund um die Uhr auf Amazon.de, in der Amazon App oder im Chat und täglich von 6 bis 24 Uhr am Telefon.
 

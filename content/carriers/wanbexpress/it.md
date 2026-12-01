@@ -59,8 +59,9 @@ Le scansioni di WanbExpress sono in inglese, ciascuna con l'orario e talvolta il
 | `Arrived.` | Arrivato alla sede di consegna che serve la tua zona. | «In transito» |
 | `Dispatch task assigned to DA.` | Un autista (DA, delivery associate) è stato assegnato al giro, anche ore prima della partenza. | «In transito» |
 | `Shipment out for delivery.` | In consegna. | «In consegna» |
-| `<Route not completed>`, `Back To DS.` | Il giro si è concluso senza consegna e il pacco è rientrato in sede (DS). | «Tentativo di consegna» (da solo dopo il giro; dopo un tentativo già segnalato `Back To DS.` resta un avviso, e dopo «In transito» resta «In transito») |
-| `Scheduled to <2026-11-02> .` | Giorno fissato per il tentativo successivo dopo il rientro in sede. | Ancora «Tentativo di consegna» |
+| `<Route not completed>` | Il giro si è concluso prima che l'autista arrivasse al pacco: nessuna porta è stata tentata, quindi è un ritardo, non un tentativo. Il pacco rientra in sede (DS). | «In transito» |
+| `Back To DS.` | Di nuovo in sede (DS). | «Tentativo di consegna» subito dopo il giro (`Shipment out for delivery.`); dopo un tentativo già segnalato, un avviso che non cambia nulla; dopo `<Route not completed>`, «In transito» |
+| `Scheduled to <2026-11-02> .` | Giorno fissato per il tentativo successivo dopo il rientro in sede. | Mantiene lo stato che aveva |
 
 Anche gli spostamenti di altri partner arrivano così. Sui pacchi verso gli Stati Uniti, `Parcel received by Transit Facility.` è la presa in carico presso un centro di transito del partner locale, `In Processing at Transit Facility.` lo smistamento, `In Transit to Next Facility.` il trasferimento verso la sede locale e `Parcel received by local Facility.` l'arrivo prima del giro di consegna. `It is currently in transit to the next facility` e `The package is being transferred to the next facility` indicano trasferimenti tra sedi dopo il volo, e `Shipment arrived to sorting centre / Shipment in the sorting centre` l'ingresso nel centro di smistamento del partner. Peek li mostra tutti e sette come «In transito». Su un pacco verso il Regno Unito, le righe di [InPost](carrier:inpost) possono comparire anche prima della scansione nel centro di smistamento WanbExpress: `Your parcel is on its way to InPost. Please check back for updates` («Etichetta creata») e `We have your parcel. Please check back for updates` («Preso in carico»). `We'll apply your My Account preferences to this parcel delivery` è solo una nota di InPost sulle preferenze dell'account, non una scansione: Peek la tiene in cronologia senza cambiare fase. Lo stesso vale per `Consignee Contacted`, una telefonata dell'autista registrata nello stesso minuto di un tentativo fallito.
 
@@ -84,7 +85,7 @@ Le scansioni di WanbExpress seguono il pacco fuori dalla Cina, attraverso la dog
 
 **Nulla dopo `Custom clearance completed`.** Il corriere locale ha preso in carico il pacco o sta per farlo, e il suo tracciamento può essere più aggiornato di quello di WanbExpress. Cerca nome e codice su tracking.wanbexpress.com oppure chiedili al venditore.
 
-**Tentativo di consegna.** Dopo una riga come `<Route not completed>`, decide il corriere finale quando riprovare o dove lasciare il pacco. Rivolgiti a quel corriere, non a WanbExpress.
+**Tentativo di consegna.** Dopo una riga come `Back To DS.` subito dopo il giro, decide il corriere finale quando riprovare o dove lasciare il pacco. Rivolgiti a quel corriere, non a WanbExpress.
 
 **Segnato come consegnato, ma non hai ricevuto nulla.** Controlla se tracking.wanbexpress.com mostra una foto di consegna, poi contatta il corriere locale e il venditore. Vedi [pacco consegnato ma non ricevuto](guide:delivered-not-received).
 

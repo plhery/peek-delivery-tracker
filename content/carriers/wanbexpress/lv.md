@@ -57,8 +57,9 @@ WanbExpress skenējumi ir angļu valodā, katrs ar laiku un reizēm arī vietu. 
 | `Arrived.` | Piegādes stacijā, noliktavā, kas piegādā jūsu apgabalā. | „In transit“ |
 | `Dispatch task assigned to DA.` | Maršrutam nozīmēts šoferis (DA, delivery associate), kas var notikt stundas pirms tā sākuma. | „In transit“ |
 | `Shipment out for delivery.` | Piegādes maršrutā. | „Out for delivery“ |
-| `<Route not completed>`, `Back To DS.` | Maršruts beidzās bez piegādes, un paka atgriezās piegādes stacijā (DS). | „Delivery attempted“ |
-| `Scheduled to <2026-11-02> .` | Nākamajam braucienam paredzētā diena pēc tam, kad paka atgriezās stacijā. | Joprojām „Delivery attempted“ |
+| `<Route not completed>` | Maršruts beidzās, pirms šoferis nonāca līdz pakai: ne pie vienām durvīm nemēģināja, tāpēc tā ir aizkavēšanās, nevis mēģinājums. Paka atgriežas piegādes stacijā (DS). | „In transit“ |
+| `Back To DS.` | Atpakaļ piegādes stacijā (DS). | „Delivery attempted“ uzreiz pēc maršruta (`Shipment out for delivery.`); pēc jau paziņota mēģinājuma — paziņojums, kas neko nemaina; pēc `<Route not completed>` — „In transit“ |
+| `Scheduled to <2026-11-02> .` | Nākamajam braucienam paredzētā diena pēc tam, kad paka atgriezās stacijā. | Saglabā iepriekšējo statusu |
 
 Citu partneru kustības ienāk tāpat. Pakām uz ASV `Parcel received by Transit Facility.` ir pēdējās jūdzes partnera pieņemšana tranzīta objektā, `In Processing at Transit Facility.` šķirošana pēc pakas saņemšanas, `In Transit to Next Facility.` virzīšanās uz objektu, kas piegādā, un `Parcel received by local Facility.` šī objekta pieņemšana pirms piegādes maršruta. `It is currently in transit to the next facility` un `The package is being transferred to the next facility` ir partnera pārvietojumi starp tā objektiem pēc lidojuma, un `Shipment arrived to sorting centre / Shipment in the sorting centre` ir partnera šķirošanas centra pieņemšana pirms tā brauciena. Peek visus septiņus rāda kā „In transit“. Pakai uz Apvienoto Karalisti [InPost](carrier:inpost) rindiņas var parādīties jau pirms WanbExpress šķirošanas centrs noskenējis paku: `Your parcel is on its way to InPost. Please check back for updates`, ko Peek rāda kā „Label created“, tad `We have your parcel. Please check back for updates`, „Received by carrier“. `We'll apply your My Account preferences to this parcel delivery` ir InPost piezīme, ka tiek piemēroti saņēmēja konta iestatījumi, nevis skenējums: Peek to saglabā vēsturē, bet posmu nemaina. Neko nemaina arī `Consignee Contacted` — partnera kurjera zvans jums, kas reģistrēts tajā pašā minūtē kā brauciens, kurā nevienu nesastapa.
 
@@ -82,7 +83,7 @@ WanbExpress skenējumi seko pakai ārā no Ķīnas, caur muitu un tālāk pie vi
 
 **Nekā pēc `Custom clearance completed`.** Piegādājošajam pārvadātājam jau ir paka vai drīz tā būs, un tā paša izsekošana var būt priekšā WanbExpress. Atrodiet tā nosaukumu un numuru WanbExpress izsekotājā vai jautājiet pārdevējam, kurš pārvadātājs piegādā un ar kādu numuru.
 
-**Piegādes mēģinājums.** Pēc tādas rindiņas kā `<Route not completed>` piegādājošais pārvadātājs lemj, kad mēģinās vēlreiz un kur paka gaida. Jautājiet tam pārvadātājam, nevis WanbExpress.
+**Piegādes mēģinājums.** Pēc tādas rindiņas kā `Back To DS.` uzreiz pēc maršruta piegādājošais pārvadātājs lemj, kad mēģinās vēlreiz un kur paka gaida. Jautājiet tam pārvadātājam, nevis WanbExpress.
 
 **Piegādāta, bet nekas nav pienācis.** Meklējiet piegādes fotoattēlu WanbExpress izsekotājā, pēc tam jautājiet piegādājošajam pārvadātājam un pārdevējam. Vairāk sadaļā [piegādāta, bet nav saņemta](guide:delivered-not-received).
 

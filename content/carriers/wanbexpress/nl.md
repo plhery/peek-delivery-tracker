@@ -57,8 +57,9 @@ De scans van WanbExpress zijn in het Engels, telkens met een tijdstip en soms ee
 | `Arrived.` | Aangekomen op het lokale bezorgdepot (delivery station) voor jouw regio. | "In transit" |
 | `Dispatch task assigned to DA.` | Er is een bezorger (DA, delivery associate) toegewezen, wat uren vóór vertrek kan gebeuren. | "In transit" |
 | `Shipment out for delivery.` | Onderweg met de bezorger. | "Out for delivery" |
-| `<Route not completed>`, `Back To DS.` | De rit eindigde zonder levering en het pakket keerde terug naar het bezorgdepot (DS). | "Delivery attempted" |
-| `Scheduled to <2026-11-02> .` | De nieuw ingeplande bezorgdag nadat het pakket terugkwam op het depot. | Blijft "Delivery attempted" |
+| `<Route not completed>` | De rit eindigde voordat de bezorger bij het pakket was: er is bij geen enkele deur aangebeld, dus het is een vertraging, geen bezorgpoging. Het pakket gaat terug naar het bezorgdepot (DS). | "In transit" |
+| `Back To DS.` | Terug op het bezorgdepot (DS). | "Delivery attempted" direct na de rit (`Shipment out for delivery.`); na een al gemelde poging een melding die niets verandert; na `<Route not completed>` "In transit" |
+| `Scheduled to <2026-11-02> .` | De nieuw ingeplande bezorgdag nadat het pakket terugkwam op het depot. | Houdt de status die het had |
 
 Meldingen van andere partners komen op dezelfde manier door. Op zendingen naar de Verenigde Staten zijn `Parcel received by Transit Facility.`, `In Processing at Transit Facility.`, `In Transit to Next Facility.` en `Parcel received by local Facility.` de ontvangst, verwerking en doorvoer bij het lokale bezorgnetwerk; ook `It is currently in transit to the next facility`, `The package is being transferred to the next facility` en `Shipment arrived to sorting centre / Shipment in the sorting centre` zijn verplaatsingen bij de partner na de vlucht — Peek toont alle zeven als "In transit". Bij zendingen naar het VK kunnen regels van [InPost](carrier:inpost) al verschijnen voordat het sorteercentrum van WanbExpress heeft gescand: `Your parcel is on its way to InPost. Please check back for updates` ("Label created") en `We have your parcel. Please check back for updates` ("Received by carrier"). `We'll apply your My Account preferences to this parcel delivery` is slechts een melding dat accountvoorkeuren gelden, geen scan die de fase wijzigt. Dat geldt ook voor `Consignee Contacted`: een bezorger van de partner die je belde, gelogd in dezelfde minuut als een mislukte poging.
 
@@ -82,7 +83,7 @@ De scans van WanbExpress volgen het pakket vanuit China door de douane naar een 
 
 **Niets meer na `Custom clearance completed`.** De lokale bezorgdienst heeft het pakket of neemt het binnenkort over, en diens eigen tracking kan voorlopen op die van WanbExpress. Zoek naam en nummer van de lokale bezorger op de tracker van WanbExpress of vraag de verkoper.
 
-**Bezorgpoging gemist.** Na een regel zoals `<Route not completed>` bepaalt de lokale bezorgdienst wanneer er opnieuw wordt bezorgd of waar het pakket wacht. Neem contact op met die bezorger, niet met WanbExpress.
+**Bezorgpoging gemist.** Na een regel zoals `Back To DS.` direct na de rit bepaalt de lokale bezorgdienst wanneer er opnieuw wordt bezorgd of waar het pakket wacht. Neem contact op met die bezorger, niet met WanbExpress.
 
 **Bezorgd gemeld, maar niets ontvangen.** Controleer op de tracker van WanbExpress of er een bezorgfoto staat en neem daarna contact op met de lokale bezorgdienst en de verkoper. Meer in de gids over [bezorgd maar niet ontvangen](guide:delivered-not-received) (in het Engels).
 

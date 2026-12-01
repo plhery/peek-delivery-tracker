@@ -57,8 +57,9 @@ Skeny WanbExpress jsou v angličtině, každý s časem a někdy i místem. Zde 
 | `Arrived.` | Na doručovací stanici, v depu doručujícím vaši oblast. | „In transit“ |
 | `Dispatch task assigned to DA.` | Na trasu byl přiřazen řidič (DA, delivery associate), což může být i hodiny před jejím začátkem. | „In transit“ |
 | `Shipment out for delivery.` | Na rozvozové trase. | „Out for delivery“ |
-| `<Route not completed>`, `Back To DS.` | Trasa skončila bez doručení a balík se vrátil na doručovací stanici (DS). | „Delivery attempted“ |
-| `Scheduled to <2026-11-02> .` | Den naplánovaný pro další pokus poté, co se balík vrátil na stanici. | Stále „Delivery attempted“ |
+| `<Route not completed>` | Trasa skončila dřív, než řidič k balíku dojel: u žádných dveří se nezkoušelo, jde tedy o zpoždění, ne o pokus. Balík se vrací na doručovací stanici (DS). | „In transit“ |
+| `Back To DS.` | Zpět na doručovací stanici (DS). | „Delivery attempted“ hned po trase (`Shipment out for delivery.`); po již ohlášeném pokusu jen oznámení, které nic nemění; po `<Route not completed>` „In transit“ |
+| `Scheduled to <2026-11-02> .` | Den naplánovaný pro další pokus poté, co se balík vrátil na stanici. | Ponechá stav, který měl |
 
 Pohyby dalších partnerů procházejí stejným způsobem. U balíků do Spojených států znamená `Parcel received by Transit Facility.` příjem partnerem poslední míle v tranzitním středisku, `In Processing at Transit Facility.` třídění poté, co balík převzal, `In Transit to Next Facility.` přesun směrem k doručovacímu středisku a `Parcel received by local Facility.` příjem tohoto střediska před rozvozovou trasou. `It is currently in transit to the next facility` a `The package is being transferred to the next facility` jsou přesuny partnera mezi jeho středisky po letu a `Shipment arrived to sorting centre / Shipment in the sorting centre` je příjem v třídicím centru partnera před trasou. Peek zobrazuje všech sedm jako „In transit“. U balíku do Spojeného království se mohou řádky [InPost](carrier:inpost) objevit ještě předtím, než třídicí centrum WanbExpress balík naskenuje: `Your parcel is on its way to InPost. Please check back for updates`, což Peek zobrazuje jako „Label created“, a poté `We have your parcel. Please check back for updates`, „Received by carrier“. `We'll apply your My Account preferences to this parcel delivery` je poznámka InPostu o použití nastavení účtu příjemce, nikoli sken: Peek ji uchovává v historii, ale fázi nemění. Stejně tak nic nemění `Consignee Contacted` — hovor kurýra partnera zaznamenaný ve stejné minutě jako pokus o doručení, při němž nikoho nenašel.
 
@@ -82,7 +83,7 @@ Skeny WanbExpress sledují balík z Číny, přes celnici a k místnímu dopravc
 
 **Nic po `Custom clearance completed`.** Doručující dopravce už balík má nebo jej brzy dostane a jeho vlastní sledování může být před WanbExpress. Najděte jeho název a číslo na sledování WanbExpress, nebo se zeptejte prodejce, který dopravce doručuje a pod jakým číslem.
 
-**Pokus o doručení.** Po řádku jako `<Route not completed>` rozhoduje doručující dopravce, kdy to zkusí znovu a kde balík čeká. Ptejte se jeho, ne WanbExpress.
+**Pokus o doručení.** Po řádku jako `Back To DS.` hned po trase rozhoduje doručující dopravce, kdy to zkusí znovu a kde balík čeká. Ptejte se jeho, ne WanbExpress.
 
 **Doručeno, ale nic nepřišlo.** Hledejte fotografii doručení na sledování WanbExpress a pak se obraťte na doručujícího dopravce a prodejce. Více v [doručeno, ale neobdrženo](guide:delivered-not-received).
 

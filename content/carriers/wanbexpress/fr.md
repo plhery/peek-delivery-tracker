@@ -59,8 +59,9 @@ Les scans de WanbExpress sont en anglais, chacun avec une heure et parfois un li
 | `Arrived.` | Arrivé à l'agence de livraison qui dessert ta zone. | « En transit » |
 | `Dispatch task assigned to DA.` | Un livreur (DA, delivery associate) est affecté à la tournée, parfois plusieurs heures avant le départ. | « En transit » |
 | `Shipment out for delivery.` | En tournée de livraison. | « En livraison » |
-| `<Route not completed>`, `Back To DS.` | La tournée s'est achevée sans livraison et le colis est revenu à l'agence (DS). | « Tentative de livraison » (seul après la tournée ; après une tentative déjà signalée, `Back To DS.` reste un simple avis, et après « En transit », il reste « En transit ») |
-| `Scheduled to <2026-11-02> .` | Date prévue pour la prochaine tentative après retour à l'agence. | Toujours « Tentative de livraison » |
+| `<Route not completed>` | La tournée s'est achevée avant que le livreur n'arrive au colis : aucune porte n'a été tentée, c'est donc un retard, pas une tentative. Le colis revient à l'agence (DS). | « En transit » |
+| `Back To DS.` | De retour à l'agence (DS). | « Tentative de livraison » juste après la tournée (`Shipment out for delivery.`) ; après une tentative déjà signalée, un simple avis qui ne change rien ; après `<Route not completed>`, « En transit » |
+| `Scheduled to <2026-11-02> .` | Date prévue pour la prochaine tentative après retour à l'agence. | Garde le statut qu'il avait |
 
 Les mouvements d'autres partenaires arrivent de la même manière. Sur des colis vers les États-Unis, `Parcel received by Transit Facility.` signale la réception par le partenaire final dans un centre de transit, `In Processing at Transit Facility.` son tri, `In Transit to Next Facility.` le trajet vers l'agence locale et `Parcel received by local Facility.` sa réception avant la tournée. `It is currently in transit to the next facility` et `The package is being transferred to the next facility` indiquent un transfert entre sites après le vol, et `Shipment arrived to sorting centre / Shipment in the sorting centre` l'entrée dans un centre de tri partenaire. Peek classe ces sept libellés en « En transit ». Sur un colis vers le Royaume-Uni, les lignes d'[InPost](carrier:inpost) peuvent apparaître avant même le scan du centre de tri de WanbExpress : `Your parcel is on its way to InPost. Please check back for updates` (« Étiquette créée »), puis `We have your parcel. Please check back for updates` (« Pris en charge »). `We'll apply your My Account preferences to this parcel delivery` est une note d'InPost rappelant que les préférences de compte s'appliquent, pas un scan : Peek la conserve dans l'historique sans changer d'étape. Il en va de même pour `Consignee Contacted`, un appel du livreur enregistré à la même minute qu'un passage sans réponse.
 
@@ -84,7 +85,7 @@ Les scans de WanbExpress suivent le colis hors de Chine, à travers la douane, p
 
 **Rien après `Custom clearance completed`.** Le transporteur local a pris le colis en charge ou va le recevoir, et son propre suivi peut avoir de l'avance sur celui de WanbExpress. Cherche son nom et son numéro sur tracking.wanbexpress.com, ou demande au vendeur qui livre le colis et sous quel numéro.
 
-**Tentative de livraison.** Après un libellé comme `<Route not completed>`, c'est le transporteur final qui décide de la nouvelle tentative ou du dépôt en point relais. Contacte ce transporteur, pas WanbExpress.
+**Tentative de livraison.** Après un libellé comme `Back To DS.` juste après la tournée, c'est le transporteur final qui décide de la nouvelle tentative ou du dépôt en point relais. Contacte ce transporteur, pas WanbExpress.
 
 **Affiché comme livré, mais rien reçu.** Vérifie si tracking.wanbexpress.com affiche une photo de livraison, puis contacte le transporteur final et le vendeur. Voir [colis livré mais non reçu](guide:delivered-not-received).
 

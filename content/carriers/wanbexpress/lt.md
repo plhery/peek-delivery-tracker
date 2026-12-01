@@ -57,8 +57,9 @@ WanbExpress nuskaitymai pateikiami anglų kalba, kiekvienas su laiku ir kartais 
 | `Arrived.` | Pristatymo stotyje — depe, aptarnaujančiame jūsų vietovę. | „In transit“ |
 | `Dispatch task assigned to DA.` | Maršrutui priskirtas vairuotojas (DA — delivery associate); tai gali įvykti likus kelioms valandoms iki išvykimo. | „In transit“ |
 | `Shipment out for delivery.` | Pristatymo maršrute. | „Out for delivery“ |
-| `<Route not completed>`, `Back To DS.` | Maršrutas baigėsi be pristatymo, ir siunta grįžo į pristatymo stotį (DS). | „Delivery attempted“ |
-| `Scheduled to <2026-11-02> .` | Kitam pristatymo bandymui paskirta diena po to, kai siunta grįžo į stotį. | Vis dar „Delivery attempted“ |
+| `<Route not completed>` | Maršrutas baigėsi vairuotojui nepasiekus siuntos: prie jokių durų nebandyta, tad tai vėlavimas, o ne bandymas. Siunta grįžta į pristatymo stotį (DS). | „In transit“ |
+| `Back To DS.` | Vėl pristatymo stotyje (DS). | „Delivery attempted“ iškart po maršruto (`Shipment out for delivery.`); po jau pranešto bandymo — pranešimas, kuris nieko nekeičia; po `<Route not completed>` — „In transit“ |
+| `Scheduled to <2026-11-02> .` | Kitam pristatymo bandymui paskirta diena po to, kai siunta grįžo į stotį. | Išlaiko turėtą būseną |
 
 Kitų partnerių judėjimai ateina tuo pačiu būdu. Siuntose į JAV `Parcel received by Transit Facility.` yra paskutinės mylios partnerio priėmimas tranzito centre, `In Processing at Transit Facility.` — jos rūšiavimas gavus siuntą, `In Transit to Next Facility.` — judėjimas link pristatančio centro, o `Parcel received by local Facility.` — to centro siuntos priėmimas prieš pristatymo maršrutą. `It is currently in transit to the next facility` ir `The package is being transferred to the next facility` yra partnerio perkėlimai tarp centrų po skrydžio, o `Shipment arrived to sorting centre / Shipment in the sorting centre` — partnerio rūšiavimo centro siuntos priėmimas prieš maršrutą. Peek visus septynis rodo kaip „In transit“. Siuntoje į JK [InPost](carrier:inpost) eilutės gali pasirodyti dar prieš WanbExpress rūšiavimo centrui nuskaitant siuntą: `Your parcel is on its way to InPost. Please check back for updates`, kurią Peek rodo kaip „Label created“, tada `We have your parcel. Please check back for updates` — „Received by carrier“. `We'll apply your My Account preferences to this parcel delivery` yra InPost pastaba, kad taikomi gavėjo paskyros nustatymai, o ne nuskaitymas: Peek išsaugo ją istorijoje, bet ji nekeičia etapo. Jo nekeičia ir `Consignee Contacted` — partnerio kurjerio skambutis jums, užregistruotas tą pačią minutę kaip ir bandymas, kai nieko nerasta.
 
@@ -82,7 +83,7 @@ WanbExpress nuskaitymai seka siuntą iš Kinijos, per muitinę ir iki vietinio v
 
 **Nieko po `Custom clearance completed`.** Pristatantis vežėjas jau turi siuntą arba netrukus ją gaus, o jo paties sekimas gali lenkti WanbExpress. Raskite jo pavadinimą ir numerį WanbExpress sekimo puslapyje arba paklauskite pardavėjo, kuris vežėjas pristato ir kokiu numeriu.
 
-**Pristatymas bandytas.** Po tokios eilutės kaip `<Route not completed>` pristatantis vežėjas sprendžia, kada bandys dar kartą ir kur siunta laukia. Kreipkitės į tą vežėją, o ne į WanbExpress.
+**Pristatymas bandytas.** Po tokios eilutės kaip `Back To DS.` iškart po maršruto pristatantis vežėjas sprendžia, kada bandys dar kartą ir kur siunta laukia. Kreipkitės į tą vežėją, o ne į WanbExpress.
 
 **Pažymėta kaip pristatyta, bet nieko negavote.** Ieškokite pristatymo nuotraukos WanbExpress sekimo puslapyje, tada kreipkitės į pristatantį vežėją ir pardavėją. Daugiau skaitykite [pristatyta, bet negauta](guide:delivered-not-received) (anglų kalba).
 

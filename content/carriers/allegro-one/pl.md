@@ -96,11 +96,11 @@ Gdy masz paczkę otwartą albo w dniu doręczenia z włączonymi powiadomieniami
 
 ### Allegro One Kurier – co to za kurier i kto dostarcza paczkę?
 
-Allegro One Kurier to własny kurier Allegro w ramach programu Allegro Delivery, który dowozi paczki pod drzwi w wybranych miastach. W ramach Allegro Delivery do punktów One Punkt paczki przywozi DPD, a do automatów One Box – DPD, DHL, ORLEN Paczka albo Allegro One Kurier.
+Allegro One Kurier to własny kurier Allegro w ramach programu Allegro Delivery, który dowozi paczki pod drzwi w wybranych miastach. W ramach Allegro Delivery do punktów One Punkt paczki przywozi DPD albo, w wybranych miastach, Allegro One Kurier, a do automatów One Box – DPD, DHL, ORLEN Paczka albo Allegro One Kurier.
 
 ### Co to jest Allegro One Box i ile czasu czeka w nim paczka?
 
-To automat paczkowy Allegro z sieci Allegro One. Paczka czeka w One Boxie 2 dni kalendarzowe (48 godzin), a w One Punkcie 2 dni robocze; w wybranych punktach czas można przedłużyć, a nieodebrana wraca do sprzedającego (`Skończył się czas na odbiór przesyłki`).
+To automat paczkowy Allegro z sieci Allegro One. Paczka czeka w One Boxie 2 dni kalendarzowe (48 godzin), a w One Punkcie 2 dni robocze; w wybranych automatach i punktach czas można przedłużyć, a nieodebrana wraca do sprzedającego (`Skończył się czas na odbiór przesyłki`).
 
 ### Ile kosztuje dostawa Allegro One i od jakiej kwoty jest Smart!?
 

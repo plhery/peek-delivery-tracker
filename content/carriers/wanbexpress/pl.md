@@ -59,8 +59,9 @@ Skany WanbExpress są po angielsku, każdy z godziną i czasem z miejscem. Oto w
 | `Arrived.` | Dotarła do stacji doręczeń obsługującej twoją okolicę. | „W transporcie” |
 | `Dispatch task assigned to DA.` | Kierowca (DA, delivery associate) został przydzielony do trasy, czasem na kilka godzin przed wyjazdem. | „W transporcie” |
 | `Shipment out for delivery.` | W trasie do doręczenia. | „W doręczeniu” |
-| `<Route not completed>`, `Back To DS.` | Trasa skończyła się bez doręczenia i paczka wróciła do stacji doręczeń (DS). | „Próba doręczenia” (samodzielnie po trasie; po nieudanej próbie `Back To DS.` zostaje komunikatem bez zmiany etapu, a po „W transporcie” pozostaje „W transporcie”) |
-| `Scheduled to <2026-11-02> .` | Dzień zaplanowany na kolejną próbę po powrocie na stację. | Nadal „Próba doręczenia” |
+| `<Route not completed>` | Trasa skończyła się, zanim kierowca dotarł do paczki: nikt nie próbował doręczyć jej pod drzwiami, więc to opóźnienie, a nie próba. Paczka wraca do stacji doręczeń (DS). | „W transporcie” |
+| `Back To DS.` | Z powrotem w stacji doręczeń (DS). | „Próba doręczenia” zaraz po trasie (`Shipment out for delivery.`); po już zgłoszonej próbie komunikat, który niczego nie zmienia; po `<Route not completed>` „W transporcie” |
+| `Scheduled to <2026-11-02> .` | Dzień zaplanowany na kolejną próbę po powrocie na stację. | Zachowuje dotychczasowy status |
 
 Zdarzenia innych partnerów pojawiają się tak samo. W przesyłkach do USA `Parcel received by Transit Facility.` oznacza przyjęcie w obiekcie tranzytowym lokalnego partnera, `In Processing at Transit Facility.` sortowanie, `In Transit to Next Facility.` przewóz do kolejnego obiektu, a `Parcel received by local Facility.` przyjęcie w placówce doręczającej przed wyjazdem. `It is currently in transit to the next facility` i `The package is being transferred to the next facility` opisują przewóz między obiektami po przylocie, a `Shipment arrived to sorting centre / Shipment in the sorting centre` przyjęcie w sortowni partnera. Wszystkie siedem Peek pokazuje jako „W transporcie”. W przesyłce do Wielkiej Brytanii wpisy [InPost](carrier:inpost) mogą pojawić się jeszcze przed skanem sortowni WanbExpress: `Your parcel is on its way to InPost. Please check back for updates` („Zarejestrowana”), a następnie `We have your parcel. Please check back for updates` („Przyjęta przez przewoźnika”). `We'll apply your My Account preferences to this parcel delivery` to tylko informacja InPost o ustawieniach konta, nie skan: Peek zachowuje ją w historii bez zmiany etapu. Tak samo traktuje `Consignee Contacted`, czyli telefon od kuriera zapisany w tej samej minucie co nieudana próba.
 
@@ -84,7 +85,7 @@ Skany WanbExpress śledzą paczkę z Chin, przez odprawę celną, aż do lokalne
 
 **Nic nowego po `Custom clearance completed`.** Lokalny przewoźnik ma już paczkę albo zaraz ją odbierze, a jego śledzenie może wyprzedzać WanbExpress. Poszukaj jego nazwy i numeru na tracking.wanbexpress.com albo zapytaj sprzedawcę.
 
-**Próba doręczenia.** Po wpisie takim jak `<Route not completed>` to przewoźnik doręczający decyduje o kolejnej próbie i miejscu odbioru. Kontaktuj się z nim, nie z WanbExpress.
+**Próba doręczenia.** Po wpisie takim jak `Back To DS.` zaraz po trasie to przewoźnik doręczający decyduje o kolejnej próbie i miejscu odbioru. Kontaktuj się z nim, nie z WanbExpress.
 
 **Oznaczona jako dostarczona, ale nic nie dotarło.** Sprawdź, czy na tracking.wanbexpress.com jest zdjęcie z doręczenia, a potem skontaktuj się z lokalnym przewoźnikiem i sprzedawcą. Zobacz [dostarczona, ale nieotrzymana](guide:delivered-not-received).
 
@@ -124,7 +125,7 @@ Dla przesyłek spoza UE od 1 lipca 2026 r. obowiązuje tymczasowe cło 3 € za 
 
 ### Co zrobić, gdy paczka WanbExpress utknie lub zaginie?
 
-Skontaktuj się ze sprzedawcą lub platformą sprzedażową, bo to sklep ma umowę z WanbExpress (Peek nie mógł sprawdzić strony WanbExpress pod kątem danych kontaktowych). W sprawie samego doręczenia lub kolejnej próby po wpisie `<Route not completed>` pisz bezpośrednio do lokalnego przewoźnika.
+Skontaktuj się ze sprzedawcą lub platformą sprzedażową, bo to sklep ma umowę z WanbExpress (Peek nie mógł sprawdzić strony WanbExpress pod kątem danych kontaktowych). W sprawie samego doręczenia lub kolejnej próby po wpisie `Back To DS.` pisz bezpośrednio do lokalnego przewoźnika.
 
 :::sources
 - [Universal Parcel Scraper: WanbExpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wanbexpress) – nazwy, format `WNB…YQ`, sprawdzanie przez przeglądarkę, treści skanów i ich etapy (w tym `Customs inspection has not yet released`, `A-Scan: shipment in international transit`, wpisy iMile, InPost, Poste Italiane i partnerów w USA), godziny z przesunięciem UTC, rozpoznawanie przewoźnika doręczającego (`TrackLastMileCarrier`), pominięte zdjęcia i adres

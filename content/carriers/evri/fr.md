@@ -82,7 +82,7 @@ Evri ne liste que des canaux britanniques en anglais (relus le 17 novembre 2026)
 - **Téléphone (Royaume-Uni) :** `0330 808 5456`, serveur 24 h/24 et conseillers lun.–ven. 8 h–16 h, sam. 8 h–14 h (heure britannique). Saisir au clavier les 8 derniers chiffres du suivi, les 7 chiffres après `P` du reçu ParcelShop ou la *calling card*. Tarif `01`/`02` au Royaume-Uni ; tarif international depuis l'étranger.
 - **Tell us straight :** après un premier passage par le service client, le bouton « Email us » écrit à `noreply.priority@evri.com` pour l'équipe senior (accusé sous une heure ouvrée britannique et suivi quotidien).
 
-> E-mails officiels : `@evri.com`, `@hermes-europe.co.uk`, `@myhermes.co.uk`, `@custhelp.com`, `@globalco.uk`, `@globaleco.app` et leurs sous-domaines (ex. `@international.evri.com`). Les SMS britanniques viennent uniquement d'« Evri » (jamais d'un mobile), ne demandent ni paiement ni application, et pointent vers `evri.com` ou `evri.link` (imitables malgré tout). En cas de doute, ne réponds pas et vérifie sur GlobalEco ou `evri.com` ; au Royaume-Uni, les SMS suspects se transfèrent au `7726`. Voir [SMS d'arnaque au colis](guide:delivery-scam-texts).
+> E-mails officiels : `@evri.com`, `@hermes-europe.co.uk`, `@myhermes.co.uk`, `@custhelp.com`, `@globalco.uk`, `@globaleco.app` et leurs sous-domaines (ex. `@international.evri.com`). Les SMS britanniques viennent uniquement d'« Evri » (jamais d'un mobile), ne te demandent jamais de reprogrammer une livraison, de payer pour cela ni d'installer une application, et pointent vers `evri.com` ou `evri.link` (imitables malgré tout). En cas de doute, ne réponds pas et vérifie sur GlobalEco ou `evri.com` ; au Royaume-Uni, les SMS suspects se transfèrent au `7726`. Voir [SMS d'arnaque au colis](guide:delivery-scam-texts).
 
 ## Suivre un colis Evri avec Peek
 
@@ -90,7 +90,7 @@ Evri ne liste que des canaux britanniques en anglais (relus le 17 novembre 2026)
 
 Sur **Evri International**, Peek montre l'historique GlobalEco (libellés majoritairement en anglais ; « En transit », « En livraison » ou « Livré » en français), les lieux, le poids et toute date `Estimated delivery date is: …` jusqu'à la livraison ou au retour, sans expéditeur ni destination. Les heures GlobalEco n'ayant pas de fuseau, Peek garde ces heures locales telles quelles.
 
-Sur **Evri UK**, tu vois le statut et l'historique, sans lieux sur la carte. Livraison coursier et retrait ParcelShop/Locker s'affichent « Livré » sans lieu de dépôt ; l'attente au point affiche « Prêt à être retiré », et le reste garde la phrase anglaise d'Evri. Nom, adresse, photo et codes de retrait sont exclus. Sur peektracker.com, iPhone et Android, les scans avec fuseau finissent par « Heures dans ton fuseau horaire : … », avec alertes « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
+Sur **Evri UK**, tu vois le statut et l'historique, sans lieux sur la carte. Livraison coursier et retrait ParcelShop/Locker s'affichent « Livré » sans lieu de dépôt ; l'attente au point affiche « Prêt à être retiré ». Tout autre scan qui nomme le destinataire s'affiche « Delivery update », et le reste garde la phrase anglaise d'Evri. Nom, adresse, photo et codes de retrait sont exclus. Sur peektracker.com, iPhone et Android, les scans avec fuseau finissent par « Heures dans ton fuseau horaire : … », avec alertes « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
 ## Questions fréquentes sur le suivi Evri
 

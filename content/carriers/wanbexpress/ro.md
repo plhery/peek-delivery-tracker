@@ -57,8 +57,9 @@ Scanările WanbExpress sunt în engleză, fiecare cu o oră și uneori un loc. I
 | `Arrived.` | La stația de livrare, depozitul care acoperă zona ta. | „In transit” |
 | `Dispatch task assigned to DA.` | Un șofer (DA, delivery associate) a fost alocat rutei, lucru care poate apărea cu ore înainte de plecare. | „In transit” |
 | `Shipment out for delivery.` | Pe ruta de livrare. | „Out for delivery” |
-| `<Route not completed>`, `Back To DS.` | Ruta s-a încheiat fără livrare, iar coletul s-a întors la stația de livrare (DS). | „Delivery attempted” |
-| `Scheduled to <2026-11-02> .` | Ziua programată pentru următoarea încercare, după ce coletul s-a întors la stație. | Încă „Delivery attempted” |
+| `<Route not completed>` | Ruta s-a încheiat înainte ca șoferul să ajungă la colet: nu s-a încercat la nicio ușă, deci e o întârziere, nu o încercare. Coletul se întoarce la stația de livrare (DS). | „In transit” |
+| `Back To DS.` | Din nou la stația de livrare (DS). | „Delivery attempted” imediat după rută (`Shipment out for delivery.`); după o încercare deja raportată, un aviz care nu schimbă nimic; după `<Route not completed>`, „In transit” |
+| `Scheduled to <2026-11-02> .` | Ziua programată pentru următoarea încercare, după ce coletul s-a întors la stație. | Își păstrează starea pe care o avea |
 
 Mișcările altor parteneri vin în același fel. La coletele către Statele Unite, `Parcel received by Transit Facility.` este recepția partenerului de ultim kilometru la o unitate de tranzit, `In Processing at Transit Facility.` sortarea după ce primește coletul, `In Transit to Next Facility.` deplasarea spre unitatea de livrare, iar `Parcel received by local Facility.` recepția acelei unități înainte de ruta de livrare. `It is currently in transit to the next facility` și `The package is being transferred to the next facility` sunt transferuri ale unui partener între unitățile sale după zbor, iar `Shipment arrived to sorting centre / Shipment in the sorting centre` este recepția într-un centru de sortare al partenerului înainte de rută. Peek afișează toate cele șapte ca „In transit”. La un colet către Regatul Unit, rândurile [InPost](carrier:inpost) pot apărea înainte ca centrul de sortare WanbExpress să scaneze coletul: `Your parcel is on its way to InPost. Please check back for updates`, afișat de Peek ca „Label created”, apoi `We have your parcel. Please check back for updates`, „Received by carrier”. `We'll apply your My Account preferences to this parcel delivery` este nota InPost că se aplică preferințele din contul destinatarului, nu o scanare: Peek o păstrează în istoric, dar nu schimbă etapa. La fel, nu schimbă nimic nici `Consignee Contacted`, apelul curierului partenerului, înregistrat în același minut cu o rută care nu a găsit pe nimeni.
 
@@ -82,7 +83,7 @@ Scanările WanbExpress urmăresc coletul din China, prin vamă și mai departe c
 
 **Nimic după `Custom clearance completed`.** Curierul care livrează are deja coletul sau îl va primi în curând, iar propria lui urmărire poate fi înaintea celei WanbExpress. Găsește numele și numărul lui pe sistemul WanbExpress, sau întreabă vânzătorul ce curier livrează și sub ce număr.
 
-**Încercare de livrare.** După un rând precum `<Route not completed>`, curierul care livrează decide când încearcă din nou și unde așteaptă coletul. Întreabă-l pe el, nu pe WanbExpress.
+**Încercare de livrare.** După un rând precum `Back To DS.` imediat după rută, curierul care livrează decide când încearcă din nou și unde așteaptă coletul. Întreabă-l pe el, nu pe WanbExpress.
 
 **Livrat, dar nu a ajuns nimic.** Caută o fotografie de livrare pe sistemul WanbExpress, apoi întreabă curierul care livrează și vânzătorul. Mai multe în [livrat, dar neprimit](guide:delivered-not-received).
 

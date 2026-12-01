@@ -57,8 +57,9 @@ WanbExpressi skaneeringud on inglise keeles, igaühel aeg ja mõnikord koht. Sii
 | `Arrived.` | Tarnejaamas, depoos, mis toimetab sinu piirkonda. | „In transit“ |
 | `Dispatch task assigned to DA.` | Ringile on määratud juht (DA, delivery associate), mis võib toimuda tunde enne ringi algust. | „In transit“ |
 | `Shipment out for delivery.` | Kohaletoimetamisringil. | „Out for delivery“ |
-| `<Route not completed>`, `Back To DS.` | Ring lõppes ilma kohaletoimetamiseta ja pakk läks tagasi tarnejaama (DS). | „Delivery attempted“ |
-| `Scheduled to <2026-11-02> .` | Päev, mis broneeriti järgmiseks ringiks pärast paki jaama naasmist. | Endiselt „Delivery attempted“ |
+| `<Route not completed>` | Ring lõppes enne, kui juht pakini jõudis: ühelgi uksel ei proovitud, nii et see on viivitus, mitte tarnekatse. Pakk läheb tagasi tarnejaama (DS). | „In transit“ |
+| `Back To DS.` | Tagasi tarnejaamas (DS). | „Delivery attempted“ kohe pärast ringi (`Shipment out for delivery.`); pärast juba teatatud katset teade, mis midagi ei muuda; pärast `<Route not completed>` „In transit“ |
+| `Scheduled to <2026-11-02> .` | Päev, mis broneeriti järgmiseks ringiks pärast paki jaama naasmist. | Säilitab senise oleku |
 
 Teiste partnerite liikumised tulevad läbi samamoodi. USA-sse minevatel pakkidel tähendab `Parcel received by Transit Facility.` viimase miili partneri vastuvõttu transiitkeskuses, `In Processing at Transit Facility.` sorteerimist pärast paki saamist, `In Transit to Next Facility.` liikumist kohaletoimetava keskuse suunas ja `Parcel received by local Facility.` selle keskuse vastuvõttu enne tarneringi. `It is currently in transit to the next facility` ja `The package is being transferred to the next facility` on partneri liikumised tema keskuste vahel pärast lendu, ning `Shipment arrived to sorting centre / Shipment in the sorting centre` on partneri sorteerimiskeskuse vastuvõtt enne ringi. Peek näitab kõiki seitset olekuna „In transit“. Ühendkuningriiki mineval pakil võivad [InPosti](carrier:inpost) read läbi tulla enne, kui WanbExpressi sorteerimiskeskus on paki skaneerinud: `Your parcel is on its way to InPost. Please check back for updates`, mida Peek näitab olekuna „Label created“, seejärel `We have your parcel. Please check back for updates`, „Received by carrier“. `We'll apply your My Account preferences to this parcel delivery` on InPosti märkus, et kehtivad saaja konto eelistused, mitte skaneering: Peek hoiab selle ajaloos, aga etappi see ei muuda. Samuti ei muuda midagi `Consignee Contacted` — partneri kulleri kõne sulle, logitud samal minutil kui ring, mis kedagi ei leidnud.
 
@@ -82,7 +83,7 @@ WanbExpressi skaneeringud jälgivad pakki Hiinast välja, läbi tolli ja kohalik
 
 **Mitte midagi pärast rida `Custom clearance completed`.** Kohaletoimetaval vedajal on pakk juba käes või jõuab see kohe temani ning tema enda jälgimine võib olla WanbExpressist ees. Leia tema nimi ja number WanbExpressi jälgijast või küsi müüjalt, milline vedaja kohale toimetab ja millise numbriga.
 
-**Tarnekatse.** Pärast sellist rida nagu `<Route not completed>` otsustab kohaletoimetav vedaja, millal ta uuesti proovib ja kus pakk ootab. Küsi sellelt vedajalt, mitte WanbExpressilt.
+**Tarnekatse.** Pärast sellist rida nagu `Back To DS.` kohe pärast ringi otsustab kohaletoimetav vedaja, millal ta uuesti proovib ja kus pakk ootab. Küsi sellelt vedajalt, mitte WanbExpressilt.
 
 **Kohale toimetatud, aga midagi ei tulnud.** Otsi tarnefotot WanbExpressi jälgijast, seejärel küsi kohaletoimetavalt vedajalt ja müüjalt. Rohkem juhendis [kohale toimetatud, aga kätte saamata](guide:delivered-not-received).
 

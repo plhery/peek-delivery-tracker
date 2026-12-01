@@ -34,10 +34,11 @@ El rastreador de BFE Express da dos grupos de filas, el tramo internacional y la
 | `Transport to next facility` | Traslado desde el aeropuerto hacia la planta local de despacho o clasificación. |
 | `Customs declaration completed` | La declaración aduanera en destino concluyó, antes del traspaso a la última milla. |
 | `Turned over to last mile facility` | Entregado al depósito local encargado de la distribución final. |
-| `Se ha recibido el paquete.` / `Tu paquete fue recibido por en: ...` | Recepcionado en el centro o depósito local en Argentina o Uruguay. |
-| `En embarque` / `En transporte` / `Tu paquete está en viaje a ...` | Cargado y viajando entre depósitos locales rumbo a tu ciudad. |
+| `Se ha recibido el paquete.` / `El paquete ha sido recibido.` / `Tu paquete fue recibido por en: ...` | Recepcionado en el centro o depósito local en Argentina o Uruguay. |
+| `En embarque` / `En transporte` / `En tránsito` / `En camino` / `Tu paquete está en viaje a ...` | Cargado y viajando entre depósitos locales rumbo a tu ciudad. |
 | `Tu paquete se encuentra en ...` / `En espera para salir a reparto en ...` | En la sucursal distribuidora esperando salida a recorrido. |
-| `Reparto en curso` | El repartidor salió a entregar tu paquete hoy. |
+| `Reparto en curso` / `En reparto` | El repartidor salió a entregar tu paquete hoy. |
+| `NO ENTREGADO` / `Local comercial cerrado` / `Fallo en la entrega` / `Fallo en la entrega: Destinatario no disponible` | El recorrido no pudo entregar el paquete, por ejemplo porque el local estaba cerrado o el destinatario no estaba disponible. Después el paquete sigue en tránsito. |
 | `Entregado` | Entregado al destinatario. El estado propio de BFE para el envío dice `Delivered` al lado. |
 
 Las filas de BFE Express en inglés ponen el lugar primero, antes de una coma (por ejemplo, `<Ciudad>, Customs declaration completed`); sus filas en español en Argentina ponen primero el país, y la última milla uruguaya nombra el lugar tras `en` o `a`. Cuando el estado propio de BFE para el envío dice `Delivered`, Peek lo marca como entregado aunque la fila más reciente diga otra cosa.
@@ -48,20 +49,20 @@ La web de BFE Express ofrece envío de paquetes, flete internacional, despacho a
 
 - **Antes del aeropuerto de destino:** si el rastreador de BFE Express aún no muestra nada, revisa la página del pedido en la tienda y consulta [cuando el seguimiento deja de actualizarse](guide:tracking-not-updating).
 - **Aduana y última milla:** `Customs declaration completed` y `Turned over to last mile facility` pueden aparecer con una hora de diferencia en el mismo lugar, y el ingreso al depósito local (`Se ha recibido el paquete.` o `Tu paquete fue recibido por en: ...`) un día después. Si el envío se detiene en aduana, revisa la [guía de aduanas](guide:customs).
-- **Fecha prevista de entrega:** BFE Express puede indicar un día previsto mientras el envío está en camino, y Peek lo muestra. Peek lo quita cuando el paquete se entrega, se devuelve o está listo para recoger, o cuando un escaneo es posterior a ese día.
+- **Fecha prevista de entrega:** BFE Express puede indicar un día previsto mientras el envío está en camino, y Peek lo muestra. Peek lo quita cuando el paquete sale a reparto, se entrega, se devuelve o está listo para recoger, tras un intento de entrega o una incidencia, cuando un escaneo es posterior a ese día o cuando ese día ya pasó.
 - **Paquete marcado como entregado o dañado:** la página [Customer Support de BFE Express](https://www.bfeexpress.com/contactUS) incluye ambos casos entre sus preguntas frecuentes y pide tener el número de seguimiento a mano al contactar con el equipo local. Consulta también la [guía de entregado y no recibido](guide:delivered-not-received).
 
 Para envíos nacionales en Argentina gestionados directamente por correos locales, revisa también [OCA](carrier:oca) y [Andreani](carrier:andreani).
 
 ## Seguir envíos de BFE Express con Peek
 
-Pega tu código `CK...` o `WYB...` en Peek, que sigue a más de 4.500 transportistas. Por su forma, Peek no puede saber si el número es de BFE Express, así que al añadirlo pregunta a BFE Express («Comprobando servicios de seguimiento…») y muestra «BFE Express tiene este paquete.» cuando BFE Express conoce el número. Para un código `CK54` de 16 caracteres pregunta solo a BFE Express. Para un código `CK` de 17 caracteres pregunta también a [Colis Privé](carrier:colis-prive): primero en Francia y, en otros países, solo cuando ni BFE Express ni los servicios de seguimiento conocen el número. Para un código `WYB` pregunta a BFE Express, [TNT Australia](carrier:tnt-au) y [Purolator](carrier:purolator): primero a BFE Express en Argentina, Perú, Uruguay y Estados Unidos, primero a Purolator en Canadá y primero a TNT Australia en otros países. Para seguir el paquete con BFE Express desde el principio, pulsa «Cambiar» y elige BFE Express en «Encaja con este número», o usa «Cambiar transportista» en un paquete ya añadido. Un enlace `bfeexpress.com/track?track_number=...` va a BFE Express directamente.
+Pega tu código `CK...` o `WYB...` en Peek, que sigue a más de 4.500 transportistas. Por su forma, Peek no puede saber si el número es de BFE Express, así que al añadirlo pregunta a BFE Express («Comprobando servicios de seguimiento…») y muestra «BFE Express tiene este paquete.» cuando BFE Express conoce el número. Para un código `CK54` de 16 caracteres pregunta solo a BFE Express. Para un código `CK` de 17 caracteres pregunta también a [Colis Privé](carrier:colis-prive): primero en Francia, Bélgica y Luxemburgo y, en otros países, solo cuando ni BFE Express ni los servicios de seguimiento conocen el número. Para un código `WYB` pregunta a BFE Express, [TNT Australia](carrier:tnt-au) y [Purolator](carrier:purolator): primero a BFE Express en Argentina, Perú, Uruguay y Estados Unidos, primero a Purolator en Canadá y primero a TNT Australia en otros países. Para seguir el paquete con BFE Express desde el principio, pulsa «Cambiar» y elige BFE Express en «Encaja con este número», o usa «Cambiar transportista» en un paquete ya añadido. Un enlace `bfeexpress.com/track?track_number=...` va a BFE Express directamente.
 
 Peek consulta la API de seguimiento de BFE Express directamente a través del [adaptador de BFE Express en universal-parcel-scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bfe-express). Lee ambos grupos de filas en orden cronológico, toma la ciudad, la sucursal o el país como lugar, y guarda el día previsto y el país de destino. Una hora con su desfase GMT conserva ese instante. Una hora sin él se fecha en la zona de su lugar (hora de Buenos Aires para Ezeiza, de Lima para Lima, de Montevideo para Montevideo), un escaneo sin lugar en la de su vecino, y si no en hora de Buenos Aires, y cada escaneo se muestra en el reloj de tu dispositivo. Descarta las direcciones y las fotos de comprobante de entrega del portal de BFE.
 
-Peek muestra las filas de BFE Express como **En tránsito**, salvo `Reparto en curso`, que es **En reparto**, y `Entregado`, que es **Entregado**. También marca el paquete como **Entregado** cuando el estado propio de BFE para el envío dice `Delivered`.
+Peek muestra las filas de BFE Express como **En tránsito**, salvo `Reparto en curso` y `En reparto`, que son **En reparto**, `NO ENTREGADO`, `Local comercial cerrado` y `Fallo en la entrega`, que son **Intento de entrega**, y `Entregado`, que es **Entregado**. También marca el paquete como **Entregado** cuando el estado propio de BFE para el envío dice `Delivered`.
 
-Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek revisa hasta cada 10 minutos, y cada 2 minutos desde las 6:00, en el reloj del escaneo más reciente, el día en que BFE Express muestra `Reparto en curso`, mientras el rastreador de BFE Express responda. Si no, revisa cada hora. Tras 12 horas solo en «Etiqueta creada» o «Admitido por el transportista», o dos días sin novedades, revisa cada hora sigas como sigas el paquete, y cada 6 horas tras siete días en «Etiqueta creada». Cuando el rastreador de BFE Express no responde y Peek sigue el paquete solo a través de servicios de seguimiento, revisa cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos el día en que el paquete sale a reparto.
+Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek revisa hasta cada 10 minutos, y cada 2 minutos desde las 6:00, en el reloj del escaneo más reciente, el día en que BFE Express muestra `Reparto en curso` o `En reparto`, mientras el rastreador de BFE Express responda. Si no, revisa cada hora. Tras 12 horas solo en «Etiqueta creada» o «Admitido por el transportista», o dos días sin novedades, revisa cada hora sigas como sigas el paquete, y cada 6 horas tras siete días en «Etiqueta creada». Cuando el rastreador de BFE Express no responde y Peek sigue el paquete solo a través de servicios de seguimiento, revisa cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos el día en que el paquete sale a reparto.
 
 Cuando el escaneo más reciente tiene cuatro días y el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek lo marca con el día de ese escaneo, como «Sin novedades desde el lun 12 oct». La página del paquete dice entonces «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.», con el enlace «Pide ayuda a BFE Express» a la página Contact Us de BFE Express. Tras tres semanas sin un escaneo nuevo, dice «Nada nuevo desde hace más de tres semanas. Si el paquete aún no ha llegado, contacta con el vendedor.»
 
@@ -76,6 +77,7 @@ BFE Express publica correos de atención por país en [bfeexpress.com/contactUS]
 - **Uruguay:** `info@uy.bfeexpress.com`
 - **Estados Unidos:** `info@us.bfeexpress.com`
 - **Paraguay:** `info_py@bfeexpress.com`
+- **Costa Rica:** `info@cr.bfeexpress.com`
 - **Otros destinos (Colombia, Ecuador, Serbia, Dominica):** `info@other.bfeexpress.com`
 - **Sitio oficial y rastreo:** [bfeexpress.com](https://www.bfeexpress.com/) y [bfeexpress.com/tracking](https://www.bfeexpress.com/tracking)
 
@@ -101,7 +103,7 @@ Revisa que no falte ningún carácter en el código `CK` o `WYB` y confirma con 
 
 ### ¿Cómo contactar con atención al cliente de BFE Express?
 
-Escribe de lunes a viernes de 9:00 a 18:00 (excepto feriados) con tu código completo al correo de tu país en [bfeexpress.com/contactUS](https://www.bfeexpress.com/contactUS): Argentina `info@ar.bfeexpress.com`, Perú `info@pe.bfeexpress.com`, Uruguay `info@uy.bfeexpress.com`, EE. UU. `info@us.bfeexpress.com` y Paraguay `info_py@bfeexpress.com`.
+Escribe de lunes a viernes de 9:00 a 18:00 (excepto feriados) con tu código completo al correo de tu país en [bfeexpress.com/contactUS](https://www.bfeexpress.com/contactUS): Argentina `info@ar.bfeexpress.com`, Perú `info@pe.bfeexpress.com`, Uruguay `info@uy.bfeexpress.com`, EE. UU. `info@us.bfeexpress.com` , Paraguay `info_py@bfeexpress.com` y Costa Rica `info@cr.bfeexpress.com`.
 
 :::sources
 - [BFE Express](https://www.bfeexpress.com/)

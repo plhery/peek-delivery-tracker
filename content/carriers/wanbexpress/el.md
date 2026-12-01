@@ -57,8 +57,9 @@ updated: 2026-11-27
 | `Arrived.` | Στον σταθμό διανομής που εξυπηρετεί την περιοχή σας. | «In transit» |
 | `Dispatch task assigned to DA.` | Ορίστηκε διανομέας (DA, delivery associate) για τη διαδρομή, κάτι που μπορεί να γίνει ώρες πριν ξεκινήσει. | «In transit» |
 | `Shipment out for delivery.` | Σε διανομή. | «Out for delivery» |
-| `<Route not completed>`, `Back To DS.` | Η διαδρομή έληξε χωρίς παράδοση και το δέμα επέστρεψε στον σταθμό διανομής (DS). | «Delivery attempted» |
-| `Scheduled to <2026-11-02> .` | Η ημερομηνία που ορίστηκε για την επόμενη προσπάθεια μετά την επιστροφή στον σταθμό. | Παραμένει «Delivery attempted» |
+| `<Route not completed>` | Η διαδρομή έληξε πριν ο διανομέας φτάσει στο δέμα: δεν έγινε προσπάθεια σε καμία πόρτα, άρα πρόκειται για καθυστέρηση, όχι για προσπάθεια. Το δέμα επιστρέφει στον σταθμό διανομής (DS). | «In transit» |
+| `Back To DS.` | Ξανά στον σταθμό διανομής (DS). | «Delivery attempted» αμέσως μετά τη διαδρομή (`Shipment out for delivery.`)· μετά από προσπάθεια που έχει ήδη αναφερθεί, ειδοποίηση που δεν αλλάζει τίποτα· μετά το `<Route not completed>`, «In transit» |
+| `Scheduled to <2026-11-02> .` | Η ημερομηνία που ορίστηκε για την επόμενη προσπάθεια μετά την επιστροφή στον σταθμό. | Κρατά την κατάσταση που είχε |
 
 Κινήσεις άλλων συνεργατών εμφανίζονται παρόμοια. Σε δέματα προς τις ΗΠΑ, οι γραμμές `Parcel received by Transit Facility.`, `In Processing at Transit Facility.`, `In Transit to Next Facility.` και `Parcel received by local Facility.` περιγράφουν την παραλαβή, τη διαλογή και τη μεταφορά του τοπικού συνεργάτη πριν από τη διανομή. Τα `It is currently in transit to the next facility`, `The package is being transferred to the next facility` και `Shipment arrived to sorting centre / Shipment in the sorting centre` είναι επίσης μετακινήσεις συνεργάτη, και το Peek εμφανίζει και τις επτά ως «In transit». Σε δέμα προς το Ηνωμένο Βασίλειο, οι γραμμές της [InPost](carrier:inpost) μπορεί να εμφανιστούν πριν από το σκανάρισμα στη Σεντζέν: `Your parcel is on its way to InPost. Please check back for updates` («Label created») και `We have your parcel. Please check back for updates` («Received by carrier»). Η σημείωση της InPost `We'll apply your My Account preferences to this parcel delivery` και το `Consignee Contacted` (τηλεφώνημα διανομέα που καταγράφεται το ίδιο λεπτό με αποτυχημένη προσπάθεια) διατηρούνται στο ιστορικό αλλά δεν αλλάζουν στάδιο.
 
@@ -82,7 +83,7 @@ updated: 2026-11-27
 
 **Τίποτα μετά το `Custom clearance completed`.** Ο τοπικός μεταφορέας έχει ή πρόκειται να λάβει το δέμα και το δικό του σύστημα μπορεί να είναι πιο μπροστά. Βρείτε το όνομα και τον κωδικό του στη σελίδα της WanbExpress ή ρωτήστε τον πωλητή.
 
-**Αποτυχημένη προσπάθεια παράδοσης.** Μετά από γραμμή όπως `<Route not completed>`, ο τοπικός μεταφορέας αποφασίζει πότε θα ξαναπροσπαθήσει και πού φυλάσσεται το δέμα: επικοινωνήστε με εκείνον, όχι με τη WanbExpress.
+**Αποτυχημένη προσπάθεια παράδοσης.** Μετά από γραμμή όπως `Back To DS.` αμέσως μετά τη διαδρομή, ο τοπικός μεταφορέας αποφασίζει πότε θα ξαναπροσπαθήσει και πού φυλάσσεται το δέμα: επικοινωνήστε με εκείνον, όχι με τη WanbExpress.
 
 **Παραδόθηκε, αλλά δεν ήρθε τίποτα.** Αναζητήστε φωτογραφία παράδοσης στο σύστημα της WanbExpress και έπειτα απευθυνθείτε στον τοπικό μεταφορέα και στον πωλητή. Περισσότερα στο [παραδόθηκε αλλά δεν παρελήφθη](guide:delivered-not-received) (στα Αγγλικά).
 

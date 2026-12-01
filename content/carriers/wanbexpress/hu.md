@@ -57,8 +57,9 @@ A WanbExpress leolvasásai angol nyelvűek, mindegyiknél időponttal és néha 
 | `Arrived.` | A kézbesítő állomáson, a környékedet kiszolgáló depóban. | „In transit” |
 | `Dispatch task assigned to DA.` | Sofőrt (DA, delivery associate) rendeltek a körúthoz, ami akár órákkal az indulás előtt megtörténhet. | „In transit” |
 | `Shipment out for delivery.` | Kézbesítési körúton. | „Out for delivery” |
-| `<Route not completed>`, `Back To DS.` | A körút kézbesítés nélkül ért véget, és a csomag visszakerült a kézbesítő állomásra (DS). | „Delivery attempted” |
-| `Scheduled to <2026-11-02> .` | A következő körútra lefoglalt nap, miután a csomag visszakerült az állomásra. | Továbbra is „Delivery attempted” |
+| `<Route not completed>` | A körút véget ért, mielőtt a sofőr a csomaghoz ért volna: egyetlen ajtónál sem próbálkoztak, így ez késés, nem kézbesítési kísérlet. A csomag visszakerül a kézbesítő állomásra (DS). | „In transit” |
+| `Back To DS.` | Újra a kézbesítő állomáson (DS). | „Delivery attempted” közvetlenül a körút után (`Shipment out for delivery.`); egy már jelzett kísérlet után semmin sem változtató értesítés; a `<Route not completed>` után „In transit” |
+| `Scheduled to <2026-11-02> .` | A következő körútra lefoglalt nap, miután a csomag visszakerült az állomásra. | Megtartja korábbi állapotát |
 
 Más partnerek mozgásai ugyanilyen módon érkeznek be. Az Egyesült Államokba tartó csomagoknál a `Parcel received by Transit Facility.` az utolsó mérföldes partner átvétele egy tranzitközpontban, az `In Processing at Transit Facility.` a szortírozása a csomag átvétele után, az `In Transit to Next Facility.` a kézbesítő központ felé történő mozgása, a `Parcel received by local Facility.` pedig az ottani átvétel a kézbesítési körút előtt. Az `It is currently in transit to the next facility` és a `The package is being transferred to the next facility` egy partner repülés utáni létesítmények közötti mozgásai, a `Shipment arrived to sorting centre / Shipment in the sorting centre` pedig a partner elosztóközpontjának átvétele a körút előtt. A Peek mind a hetet „In transit” állapotként mutatja. Egy Egyesült Királyságba tartó csomagnál az [InPost](carrier:inpost) sorai már azelőtt megjelenhetnek, hogy a WanbExpress elosztóközpontja leolvasta volna a csomagot: a `Your parcel is on its way to InPost. Please check back for updates`, amelyet a Peek „Label created” állapotként mutat, majd a `We have your parcel. Please check back for updates`, „Received by carrier”. A `We'll apply your My Account preferences to this parcel delivery` az InPost megjegyzése arról, hogy a címzett fiókbeállításai érvényesek, nem leolvasás: a Peek megtartja az előzményekben, de nem változtatja meg a szakaszt. Ugyanígy nem változtat a `Consignee Contacted` sem, amikor egy partner futárja felhív téged, ugyanabban a percben naplózva, mint egy olyan körút, amely senkit nem talált.
 
@@ -82,7 +83,7 @@ A WanbExpress leolvasásai Kínából kifelé, a vámon át egy helyi fuvarozói
 
 **Semmi a `Custom clearance completed` után.** A csomag már a kézbesítő fuvarozónál van vagy hamarosan odaér, és az ő saját követése előrébb járhat, mint a WanbExpressé. Keresd meg a nevét és a számát a WanbExpress követőjén, vagy kérdezd meg az eladót, melyik fuvarozó kézbesít és milyen számon.
 
-**Sikertelen kézbesítési kísérlet.** Egy olyan sor után, mint a `<Route not completed>`, a kézbesítő fuvarozó dönti el, mikor próbálja újra és hol várakozik a csomag. Őt kérdezd, ne a WanbExpresst.
+**Sikertelen kézbesítési kísérlet.** Egy olyan sor után, mint a közvetlenül a körút után érkező `Back To DS.`, a kézbesítő fuvarozó dönti el, mikor próbálja újra és hol várakozik a csomag. Őt kérdezd, ne a WanbExpresst.
 
 **Kézbesítve, de semmi nem jött.** Keress kézbesítési fotót a WanbExpress követőjén, majd kérdezd a kézbesítő fuvarozót és az eladót. Bővebben: [kézbesítve, de nem érkezett meg](guide:delivered-not-received).
 

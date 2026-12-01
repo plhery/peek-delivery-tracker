@@ -57,8 +57,9 @@ WanbExpressin skannaukset ovat englanniksi, kussakin aika ja joskus paikka. Täs
 | `Arrived.` | Jakeluasemalla, varikolla joka jakaa alueellasi. | "In transit" |
 | `Dispatch task assigned to DA.` | Kuljettaja (DA, delivery associate) on nimetty kierrokselle, mikä voi tapahtua tunteja ennen sen alkua. | "In transit" |
 | `Shipment out for delivery.` | Jakelukierroksella. | "Out for delivery" |
-| `<Route not completed>`, `Back To DS.` | Kierros päättyi ilman toimitusta, ja paketti palasi jakeluasemalle (DS). | "Delivery attempted" |
-| `Scheduled to <2026-11-02> .` | Seuraavalle kierrokselle varattu päivä sen jälkeen, kun paketti palasi asemalle. | Edelleen "Delivery attempted" |
+| `<Route not completed>` | Kierros päättyi ennen kuin kuljettaja ehti paketin luo: yhtään ovea ei yritetty, joten kyse on viivästyksestä eikä yrityksestä. Paketti palaa jakeluasemalle (DS). | "In transit" |
+| `Back To DS.` | Takaisin jakeluasemalla (DS). | "Delivery attempted" heti kierroksen jälkeen (`Shipment out for delivery.`); jo ilmoitetun yrityksen jälkeen ilmoitus, joka ei muuta mitään; `<Route not completed>` -rivin jälkeen "In transit" |
+| `Scheduled to <2026-11-02> .` | Seuraavalle kierrokselle varattu päivä sen jälkeen, kun paketti palasi asemalle. | Säilyttää aiemman tilansa |
 
 Muiden kumppaneiden liikkeet tulevat läpi samalla tavoin. Yhdysvaltoihin menevissä paketeissa `Parcel received by Transit Facility.` on viimeisen mailin kumppanin vastaanotto läpikulkukeskuksessa, `In Processing at Transit Facility.` sen lajittelu paketin saavuttua, `In Transit to Next Facility.` siirto jakavaa keskusta kohti ja `Parcel received by local Facility.` tuon keskuksen vastaanotto ennen jakelukierrosta. `It is currently in transit to the next facility` ja `The package is being transferred to the next facility` ovat kumppanin siirtoja keskusten välillä lennon jälkeen, ja `Shipment arrived to sorting centre / Shipment in the sorting centre` on kumppanin lajittelukeskuksen vastaanotto ennen kierrosta. Peek näyttää kaikki seitsemän tilana "In transit". Isoon-Britanniaan menevässä paketissa [InPost](carrier:inpost)in rivit voivat tulla läpi jo ennen kuin WanbExpressin lajittelukeskus on skannannut paketin: `Your parcel is on its way to InPost. Please check back for updates`, jonka Peek näyttää tilana "Label created", ja sitten `We have your parcel. Please check back for updates`, "Received by carrier". `We'll apply your My Account preferences to this parcel delivery` on InPostin huomautus vastaanottajan tiliasetusten soveltamisesta, ei skannaus: Peek säilyttää sen historiassa, mutta se ei muuta vaihetta. Ei myöskään `Consignee Contacted`, kumppanin kuriirin soitto sinulle, kirjattuna samalle minuutille kuin kierros, joka ei tavoittanut ketään.
 
@@ -82,7 +83,7 @@ WanbExpressin skannaukset seuraavat pakettia ulos Kiinasta, tullin läpi ja edel
 
 **Ei mitään tilan `Custom clearance completed` jälkeen.** Jakavalla yhtiöllä on paketti tai se saa sen pian, ja sen oma seuranta voi olla WanbExpressiä edellä. Etsi sen nimi ja numero WanbExpressin seurannasta tai kysy myyjältä mikä yhtiö jakaa ja millä numerolla.
 
-**Toimitusyritys.** Sellaisen rivin kuin `<Route not completed>` jälkeen jakava yhtiö päättää milloin se yrittää uudelleen ja missä paketti odottaa. Kysy tuolta yhtiöltä, älä WanbExpressiltä.
+**Toimitusyritys.** Kun heti kierroksen jälkeen tulee rivi kuten `Back To DS.`, jakava yhtiö päättää milloin se yrittää uudelleen ja missä paketti odottaa. Kysy tuolta yhtiöltä, älä WanbExpressiltä.
 
 **Toimitettu, mutta mitään ei tullut.** Etsi toimituskuvaa WanbExpressin seurannasta ja kysy sitten jakavalta yhtiöltä ja myyjältä. Lisää oppaassa [toimitettu mutta ei saatu](guide:delivered-not-received).
 

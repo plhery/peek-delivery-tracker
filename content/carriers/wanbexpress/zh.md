@@ -53,8 +53,9 @@ updated: 2026-11-23
 | `Arrived.` | 已到达负责你片区的派送站点。 | 「运输中」 |
 | `Dispatch task assigned to DA.` | 已分配给派送员（DA），可能比实际发车早好几个小时。 | 「运输中」 |
 | `Shipment out for delivery.` | 快递员已装车外出派送。 | 「派送中」 |
-| `<Route not completed>`、`Back To DS.` | 当天路线未完成送达，包裹已退回派送站（DS）。 | 「派送未成功」 |
-| `Scheduled to <2026-11-02> .` | 退回站点后已排定下一次重派日期。 | 维持「派送未成功」 |
+| `<Route not completed>` | 派送路线在快递员到达包裹前就已结束：没有上门尝试，属于延误，而不是派送尝试。包裹退回派送站（DS）。 | 「运输中」 |
+| `Back To DS.` | 已回到派送站（DS）。 | 紧接派送（`Shipment out for delivery.`）之后为「派送未成功」；在已报告的派送尝试之后，只是一条不改变状态的通知；在 `<Route not completed>` 之后为「运输中」 |
+| `Scheduled to <2026-11-02> .` | 退回站点后已排定下一次重派日期。 | 保持原有状态 |
 
 其他国家合作方的轨迹也会以同样方式同步：美国线有 `Parcel received by Transit Facility.`、`In Processing at Transit Facility.`、`In Transit to Next Facility.`、`Parcel received by local Facility.`，以及通用的 `It is currently in transit to the next facility`、`The package is being transferred to the next facility`、`Shipment arrived to sorting centre / Shipment in the sorting centre`，全部归类为「运输中」。英国线有时在深圳扫描之前就会先出现 InPost 的 `Your parcel is on its way to InPost. Please check back for updates`（「已生成面单」），随后是 `We have your parcel. Please check back for updates`（「已揽收」）；InPost 的 `We'll apply your My Account preferences to this parcel delivery` 仅表示套用你的账号偏好，与派送失败同分钟记录的 `Consignee Contacted` 一样不改变包裹阶段。
 
@@ -72,7 +73,7 @@ updated: 2026-11-23
 - **一直停在 `Shipping Order Created.` 或 `Parcel Data Received`。** 卖家已下单但万邦还没扫入实件，请向卖家确认交货时间。
 - **停在 `Parcel arrives at Airport, Parcel Arrival` 之后。** 可能正在目的国进口清关。根据 [欧盟委员会海关改革说明](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en)，发往德国、意大利等欧盟国家的境外网购包裹，自 2026 年 7 月 1 日起对 150 欧元以内包裹按每类商品收 3 欧元关税，自 2026 年 11 月 1 日起无论价值多少均按每类商品另收 2 欧元欧盟统一处理费。如收到缴税通知，请参阅 [包裹海关扣留与清关指南](guide:customs)；长时间停滞请告知卖家，另见 [物流为什么停止更新](guide:tracking-not-updating)。
 - **在 `Custom clearance completed` 后没下文。** 包裹已移交或正移交当地尾程快递，当地快递网站可能更新更快。请去 `tracking.wanbexpress.com` 查尾程快递与单号，或直接问卖家。
-- **派送未成功（如 `<Route not completed>`）。** 重派时间与自提点由当地快递安排，请直接联系当地快递商而非万邦。
+- **派送未成功（如派送后紧接着的 `Back To DS.`）。** 重派时间与自提点由当地快递安排，请直接联系当地快递商而非万邦。
 - **显示已签收但没收到，或丢失/退件。** 先去 `tracking.wanbexpress.com` 查看是否有派送照片，再依次联系当地尾程快递和卖家。由于卖家与万邦签约，所有退款或重发申请必须找卖家或购物平台提出。参见 [显示已签收但未收到](guide:delivered-not-received)、[包裹丢失怎么办](guide:lost-parcel) 和 [包裹退回寄件人](guide:returned-to-sender)。
 
 ## 万邦速达客服与联系方式

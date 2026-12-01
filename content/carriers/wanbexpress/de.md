@@ -59,8 +59,9 @@ Die Scans von WanbExpress erscheinen auf Englisch, jeweils mit Uhrzeit und manch
 | `Arrived.` | In der Zustellbasis für dein Gebiet eingetroffen. | „Unterwegs“ |
 | `Dispatch task assigned to DA.` | Ein Fahrer (DA, Delivery Associate) wurde für die Tour eingeteilt, manchmal schon Stunden vor dem Start. | „Unterwegs“ |
 | `Shipment out for delivery.` | Auf der Zustelltour. | „In Zustellung“ |
-| `<Route not completed>`, `Back To DS.` | Die Tour endete ohne Zustellung, das Paket ging zurück an die Zustellbasis (DS). | „Zustellversuch“ (allein nach der Tour; nach einem bereits gemeldeten Versuch bleibt `Back To DS.` ein Hinweis, nach „Unterwegs“ bleibt es „Unterwegs“) |
-| `Scheduled to <2026-11-02> .` | Geplanter Tag für den nächsten Versuch nach Rückkehr zur Basis. | Weiterhin „Zustellversuch“ |
+| `<Route not completed>` | Die Tour endete, bevor der Fahrer beim Paket ankam: An keiner Tür wurde es versucht, es ist also eine Verzögerung, kein Zustellversuch. Das Paket geht zurück an die Zustellbasis (DS). | „Unterwegs“ |
+| `Back To DS.` | Zurück an der Zustellbasis (DS). | „Zustellversuch“ direkt nach der Tour (`Shipment out for delivery.`); nach einem bereits gemeldeten Versuch ein Hinweis, der nichts ändert; nach `<Route not completed>` „Unterwegs“ |
+| `Scheduled to <2026-11-02> .` | Geplanter Tag für den nächsten Versuch nach Rückkehr zur Basis. | Behält den bisherigen Status |
 
 Schritte anderer Partner erscheinen auf dieselbe Weise. Bei Sendungen in die USA stehen `Parcel received by Transit Facility.` für den Eingang in einer Transitanlage des Zustellers, `In Processing at Transit Facility.` für die Sortierung, `In Transit to Next Facility.` für den Weitertransport und `Parcel received by local Facility.` für die Ankunft im Zustelldepot. `It is currently in transit to the next facility` und `The package is being transferred to the next facility` melden einen Weitertransport nach dem Flug, `Shipment arrived to sorting centre / Shipment in the sorting centre` den Eingang im Sortierzentrum eines Partners. Peek zeigt alle sieben als „Unterwegs“. Bei einer Sendung ins Vereinigte Königreich können Zeilen von [InPost](carrier:inpost) schon vor dem ersten Scan im WanbExpress-Sortierzentrum erscheinen: `Your parcel is on its way to InPost. Please check back for updates` („Etikett erstellt“) und `We have your parcel. Please check back for updates` („Beim Paketdienst eingegangen“). `We'll apply your My Account preferences to this parcel delivery` ist lediglich ein Hinweis von InPost auf Kontoeinstellungen, kein Scan: Peek behält die Zeile im Verlauf, ändert aber den Status nicht. Dasselbe gilt für `Consignee Contacted`, einen Anruf des Fahrers zur selben Minute wie ein erfolgloser Versuch.
 
@@ -80,11 +81,11 @@ Die Scans von WanbExpress begleiten das Paket aus China durch den Zoll bis zu ei
 
 **Hängt bei `Shipping Order Created.` oder `Parcel Data Received`.** Der Shop hat die Sendung angemeldet, WanbExpress hat das Paket aber noch nicht gescannt. Frag den Shop, wann es übergeben wurde.
 
-**Steht nach `Parcel arrives at Airport, Parcel Arrival`.** Das Paket wartet wahrscheinlich auf den Einfuhrzoll. Bei Online-Bestellungen aus Ländern außerhalb der EU gelten seit dem 1. Juli 2026 vorübergehend 3 € Zoll pro Artikel (Warenart) für Sendungen bis 150 € Warenwert sowie seit dem 1. November 2026 eine EU-Bearbeitungsgebühr von 2 € pro Artikel unabhängig vom Wert. Wirst du zu Einfuhrabgaben aufgefordert, lies [Paket beim Zoll](guide:customs); bleibt es lange liegen, melde dich beim Verkäufer. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+**Steht nach `Parcel arrives at Airport, Parcel Arrival`.** Das Paket wartet wahrscheinlich auf den Einfuhrzoll. Bei Online-Bestellungen aus Ländern außerhalb der EU gelten seit dem 1. Juli 2026 vorübergehend 3 € Zoll je Warenart für Sendungen bis 150 € Warenwert sowie seit dem 1. November 2026 eine EU-Bearbeitungsgebühr von 2 € je Warenart unabhängig vom Wert. Wirst du zu Einfuhrabgaben aufgefordert, lies [Paket beim Zoll](guide:customs); bleibt es lange liegen, melde dich beim Verkäufer. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **Nichts nach `Custom clearance completed`.** Der lokale Zusteller hat das Paket oder übernimmt es in Kürze, und sein eigenes Tracking kann weiter sein als das von WanbExpress. Suche seinen Namen und seine Nummer unter tracking.wanbexpress.com oder frag den Verkäufer danach.
 
-**Zustellversuch.** Nach einer Meldung wie `<Route not completed>` entscheidet der lokale Zusteller über den nächsten Versuch oder die Abholung. Wende dich an ihn, nicht an WanbExpress.
+**Zustellversuch.** Nach einer Meldung wie `Back To DS.` direkt nach der Tour entscheidet der lokale Zusteller über den nächsten Versuch oder die Abholung. Wende dich an ihn, nicht an WanbExpress.
 
 **Zugestellt, aber nichts angekommen.** Prüfe unter tracking.wanbexpress.com, ob ein Zustellfoto vorliegt, und kontaktiere anschließend den lokalen Zusteller und den Verkäufer. Mehr in [Paket zugestellt, aber nicht erhalten](guide:delivered-not-received).
 
@@ -116,7 +117,7 @@ Füge die gesamte `WNB…YQ`-Nummer oben in Peek ein (ohne Postleitzahl oder Kon
 
 ### Was bedeuten „Customs declaration completed“ und „Custom clearance completed“?
 
-`Customs declaration completed` meldet nur eine abgeschlossene Zollanmeldung ohne Landesangabe und ist noch keine Einfuhrfreigabe; erst `Custom clearance completed` bestätigt die Freigabe durch den Einfuhrzoll. Für Online-Bestellungen aus Ländern außerhalb der EU gelten seit 1. Juli 2026 vorübergehend 3 € Zoll pro Artikel (Warenart) für Sendungen bis 150 € sowie seit 1. November 2026 2 € EU-Bearbeitungsgebühr pro Artikel, unabhängig vom Wert.
+`Customs declaration completed` meldet nur eine abgeschlossene Zollanmeldung ohne Landesangabe und ist noch keine Einfuhrfreigabe; erst `Custom clearance completed` bestätigt die Freigabe durch den Einfuhrzoll. Für Online-Bestellungen aus Ländern außerhalb der EU gelten seit 1. Juli 2026 vorübergehend 3 € Zoll je Warenart für Sendungen bis 150 € sowie seit 1. November 2026 2 € EU-Bearbeitungsgebühr pro Artikel, unabhängig vom Wert.
 
 ### Wer liefert WanbExpress-Pakete in Deutschland und Europa aus?
 

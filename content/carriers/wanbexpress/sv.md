@@ -57,8 +57,9 @@ WanbExpress skanningar är på engelska, var och en med en tid och ibland en pla
 | `Arrived.` | Vid leveransstationen, depån som levererar i ditt område. | "In transit" |
 | `Dispatch task assigned to DA.` | En förare (DA, delivery associate) har tilldelats rundan, vilket kan ske flera timmar innan den startar. | "In transit" |
 | `Shipment out for delivery.` | På leveransrundan. | "Out for delivery" |
-| `<Route not completed>`, `Back To DS.` | Rundan avslutades utan leverans och paketet gick tillbaka till leveransstationen (DS). | "Delivery attempted" |
-| `Scheduled to <2026-11-02> .` | Dagen som bokats för nästa runda efter att paketet kommit tillbaka till stationen. | Fortfarande "Delivery attempted" |
+| `<Route not completed>` | Rundan tog slut innan föraren kom fram till paketet: ingen dörr prövades, så det är en försening, inte ett försök. Paketet går tillbaka till leveransstationen (DS). | "In transit" |
+| `Back To DS.` | Tillbaka på leveransstationen (DS). | "Delivery attempted" direkt efter rundan (`Shipment out for delivery.`); efter ett redan rapporterat försök ett meddelande som inte ändrar något; efter `<Route not completed>` "In transit" |
+| `Scheduled to <2026-11-02> .` | Dagen som bokats för nästa runda efter att paketet kommit tillbaka till stationen. | Behåller den status det hade |
 
 Andra partners förflyttningar kommer in på samma sätt. På paket till USA är `Parcel received by Transit Facility.` sista-milen-partnerns mottagande vid en transitcentral, `In Processing at Transit Facility.` sorteringen när partnern har paketet, `In Transit to Next Facility.` förflyttningen mot anläggningen som levererar och `Parcel received by local Facility.` när den anläggningen tar emot paketet före leveransrundan. `It is currently in transit to the next facility` och `The package is being transferred to the next facility` är en partners förflyttningar mellan anläggningar efter flyget, och `Shipment arrived to sorting centre / Shipment in the sorting centre` är när en partners sorteringscentral tar emot paketet före sin runda. Peek visar alla sju som "In transit". På ett paket till Storbritannien kan [InPost](carrier:inpost)s rader komma in innan WanbExpress sorteringscentral har skannat paketet: `Your parcel is on its way to InPost. Please check back for updates`, som Peek visar som "Label created", sedan `We have your parcel. Please check back for updates`, "Received by carrier". `We'll apply your My Account preferences to this parcel delivery` är InPosts notis om att mottagarens kontoinställningar gäller, inte en skanning: Peek behåller den i historiken men den ändrar inte steget. Inte heller `Consignee Contacted`, att en partners bud ringer dig, registrerat samma minut som en runda utan mottagare.
 
@@ -82,7 +83,7 @@ WanbExpress skanningar följer paketet ut ur Kina, genom tullen och vidare till 
 
 **Inget efter `Custom clearance completed`.** Det levererande fraktbolaget har paketet eller får det snart, och dess egen spårning kan ligga före WanbExpress. Hitta dess namn och nummer i WanbExpress spårning, eller fråga säljaren vilket bolag som levererar och under vilket nummer.
 
-**Leveransförsök.** Efter en rad som `<Route not completed>` avgör det levererande bolaget när det försöker igen och var paketet väntar. Fråga det bolaget, inte WanbExpress.
+**Leveransförsök.** Efter en rad som `Back To DS.` direkt efter rundan avgör det levererande bolaget när det försöker igen och var paketet väntar. Fråga det bolaget, inte WanbExpress.
 
 **Levererat men inget har kommit.** Leta efter ett leveransfoto på WanbExpress spårning och fråga sedan det levererande bolaget och säljaren. Mer i [levererat men inte mottaget](guide:delivered-not-received).
 

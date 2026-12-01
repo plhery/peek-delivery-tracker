@@ -57,8 +57,9 @@ Os registros da WanbExpress aparecem em inglês, cada um com horário e, às vez
 | `Arrived.` | Chegou à estação de entrega que atende sua região. | "Em trânsito" |
 | `Dispatch task assigned to DA.` | Um entregador (DA, delivery associate) foi designado para a rota, o que pode ocorrer horas antes da saída. | "Em trânsito" |
 | `Shipment out for delivery.` | Em rota de entrega. | "Saiu para entrega" |
-| `<Route not completed>`, `Back To DS.` | A rota terminou sem entrega e o pacote retornou à estação de entrega (DS). | "Tentativa de entrega" |
-| `Scheduled to <2026-11-02> .` | Dia agendado para a próxima tentativa, após o retorno à estação. | Ainda "Tentativa de entrega" |
+| `<Route not completed>` | A rota terminou antes de o entregador chegar ao pacote: nenhuma porta foi tentada, então é um atraso, não uma tentativa. O pacote volta à estação de entrega (DS). | "Em trânsito" |
+| `Back To DS.` | De volta à estação de entrega (DS). | "Tentativa de entrega" logo após a rota (`Shipment out for delivery.`); depois de uma tentativa já informada, um aviso que não muda nada; depois de `<Route not completed>`, "Em trânsito" |
+| `Scheduled to <2026-11-02> .` | Dia agendado para a próxima tentativa, após o retorno à estação. | Mantém o status que tinha |
 
 Eventos de outras parceiras chegam da mesma forma. Em envios para os Estados Unidos, `Parcel received by Transit Facility.` marca o recebimento pela parceira de última milha em uma unidade de trânsito, `In Processing at Transit Facility.` a triagem após o recebimento, `In Transit to Next Facility.` o deslocamento até a unidade entregadora e `Parcel received by local Facility.` a entrada nessa unidade antes da rota. `It is currently in transit to the next facility` e `The package is being transferred to the next facility` indicam transferências entre centros de uma parceira depois do voo, e `Shipment arrived to sorting centre / Shipment in the sorting centre` mostra a chegada ao centro de triagem de uma parceira antes da rota de entrega. O Peek exibe todos esses sete eventos como "Em trânsito". Em um pacote para o Reino Unido, eventos da [InPost](carrier:inpost) podem aparecer antes mesmo de o centro de triagem da WanbExpress registrar o pacote: `Your parcel is on its way to InPost. Please check back for updates`, mostrado pelo Peek como "Etiqueta criada", e depois `We have your parcel. Please check back for updates`, como "Recebida pela transportadora". `We'll apply your My Account preferences to this parcel delivery` é um aviso da InPost de que as preferências da conta do destinatário serão aplicadas, não uma movimentação: o Peek mantém o aviso no histórico sem alterar a etapa. O mesmo vale para `Consignee Contacted`, ligação do entregador da parceira registrada no mesmo minuto de uma tentativa em que ninguém atendeu.
 
@@ -82,7 +83,7 @@ Os registros da WanbExpress acompanham o pacote na saída da China, na alfândeg
 
 **Nada após `Custom clearance completed`.** A transportadora entregadora já está com o pacote ou está prestes a recebê-lo, e o rastreamento próprio dela pode estar mais adiantado que o da WanbExpress. Procure o nome e o código dela no rastreador da WanbExpress ou pergunte ao vendedor quem entrega e com qual número.
 
-**Tentativa de entrega.** Depois de um aviso como `<Route not completed>`, cabe à transportadora local definir a próxima tentativa e onde o pacote fica guardado. Fale com ela, não com a WanbExpress.
+**Tentativa de entrega.** Depois de um aviso como `Back To DS.` logo após a rota, cabe à transportadora local definir a próxima tentativa e onde o pacote fica guardado. Fale com ela, não com a WanbExpress.
 
 **Entregue, mas não chegou.** Procure a foto de entrega no rastreador da WanbExpress e depois fale com a transportadora entregadora e com o vendedor. Mais detalhes em [entregue, mas não recebido](guide:delivered-not-received).
 

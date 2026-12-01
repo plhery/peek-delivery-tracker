@@ -59,8 +59,9 @@ Os registos da WanbExpress vêm em inglês, cada um com hora e por vezes um loca
 | `Arrived.` | Chegou à estação de entrega da tua zona. | «Em trânsito» |
 | `Dispatch task assigned to DA.` | Foi atribuído um estafeta (DA, delivery associate) à rota, por vezes horas antes de sair. | «Em trânsito» |
 | `Shipment out for delivery.` | Em distribuição. | «Em distribuição» |
-| `<Route not completed>`, `Back To DS.` | A rota terminou sem entrega e a encomenda regressou à estação (DS). | «Tentativa de entrega» (sozinha após a rota; depois de uma tentativa falhada, `Back To DS.` fica como aviso, e após «Em trânsito» mantém-se «Em trânsito») |
-| `Scheduled to <2026-11-02> .` | Dia marcado para a nova tentativa após o regresso à estação. | Continua em «Tentativa de entrega» |
+| `<Route not completed>` | A rota terminou antes de o estafeta chegar à encomenda: não se tentou nenhuma porta, por isso é um atraso, não uma tentativa. A encomenda regressa à estação (DS). | «Em trânsito» |
+| `Back To DS.` | De volta à estação (DS). | «Tentativa de entrega» logo após a rota (`Shipment out for delivery.`); depois de uma tentativa já indicada, um aviso que não muda nada; após `<Route not completed>`, «Em trânsito» |
+| `Scheduled to <2026-11-02> .` | Dia marcado para a nova tentativa após o regresso à estação. | Mantém o estado que tinha |
 
 Os movimentos de outros parceiros chegam da mesma forma. Em envios para os Estados Unidos, `Parcel received by Transit Facility.` é a receção numa instalação de trânsito do parceiro local, `In Processing at Transit Facility.` a triagem, `In Transit to Next Facility.` a deslocação para a instalação local e `Parcel received by local Facility.` a entrada antes da distribuição. `It is currently in transit to the next facility` e `The package is being transferred to the next facility` indicam transferências entre instalações após o voo, e `Shipment arrived to sorting centre / Shipment in the sorting centre` a entrada num centro de triagem parceiro. O Peek mostra os sete como «Em trânsito». Numa encomenda para o Reino Unido, podem surgir linhas da [InPost](carrier:inpost) antes mesmo do primeiro registo no centro de triagem da WanbExpress: `Your parcel is on its way to InPost. Please check back for updates` («Etiqueta criada») e `We have your parcel. Please check back for updates` («Aceite pela transportadora»). `We'll apply your My Account preferences to this parcel delivery` é uma nota da InPost sobre as preferências da conta, não um registo: o Peek mantém-na no histórico sem mudar a etapa. O mesmo acontece com `Consignee Contacted`, uma chamada do estafeta registada no mesmo minuto de uma tentativa sem resposta.
 
@@ -84,7 +85,7 @@ Os registos da WanbExpress acompanham a encomenda desde a China, pela alfândega
 
 **Sem novidades após `Custom clearance completed`.** A transportadora final já tem a encomenda ou vai recebê-la em breve, e o rastreio dela pode ir adiantado em relação ao da WanbExpress. Procura o nome e o número dela em tracking.wanbexpress.com ou pergunta ao vendedor.
 
-**Tentativa de entrega.** Depois de uma linha como `<Route not completed>`, cabe à transportadora local decidir quando volta a tentar ou onde fica a encomenda. Contacta essa transportadora, não a WanbExpress.
+**Tentativa de entrega.** Depois de uma linha como `Back To DS.` logo após a rota, cabe à transportadora local decidir quando volta a tentar ou onde fica a encomenda. Contacta essa transportadora, não a WanbExpress.
 
 **Marcada como entregue, mas nada chegou.** Verifica se tracking.wanbexpress.com mostra uma foto de entrega e contacta depois a transportadora local e o vendedor. Mais em [entregue mas não recebida](guide:delivered-not-received).
 
@@ -124,7 +125,7 @@ Nas compras online fora da UE aplica-se desde 1 de julho de 2026 um direito adua
 
 ### A quem reclamar se a encomenda WanbExpress estiver parada ou perdida?
 
-Contacta o vendedor ou o marketplace onde compraste, porque foi ele quem contratou a WanbExpress (o Peek não conseguiu consultar contactos no site da empresa). Para reagendar a entrega após um registo como `<Route not completed>`, fala diretamente com a transportadora local.
+Contacta o vendedor ou o marketplace onde compraste, porque foi ele quem contratou a WanbExpress (o Peek não conseguiu consultar contactos no site da empresa). Para reagendar a entrega após um registo como `Back To DS.`, fala diretamente com a transportadora local.
 
 :::sources
 - [Universal Parcel Scraper: WanbExpress](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/wanbexpress) – nomes, formato `WNB…YQ`, consulta por navegador, textos dos registos e etapas (incluindo `Customs inspection has not yet released`, `A-Scan: shipment in international transit`, linhas da iMile, InPost, Poste Italiane e parceiros dos EUA), horas com desfasamento UTC, identificação da transportadora final (`TrackLastMileCarrier`), fotos e morada excluídas

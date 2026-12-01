@@ -139,7 +139,7 @@ Tak, numerem przesyłki. Skopiuj go z „Moich przesyłek” albo ze szczegół�
 - **Kilka paczek, kilka numerów.** Dodaj każdy: Peek śledzi każdą paczkę osobno.
 - **Numer zamówienia ani numer oferty nie wystarczą.** Peek potrzebuje numeru przesyłki.
 
-Gdy paczka czeka w One Boxie, Paczkomacie albo punkcie, Peek pokazuje etap „Do odbioru”. Peek sprawdza paczkę nawet co 2 minuty, gdy jest wydana do doręczenia u przewoźników, których czyta bezpośrednio (tego dnia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika). Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza co 15 minut, a DHL eCommerce i GLS w Polsce co godzinę. Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
+Gdy paczka czeka w One Boxie, Paczkomacie albo punkcie, Peek pokazuje etap „Do odbioru”. Peek sprawdza paczkę nawet co 2 minuty, gdy masz ją otwartą albo włączone powiadomienia i jest wydana do doręczenia u przewoźników, których czyta bezpośrednio (tego dnia, od 6:00 czasu lokalnego, a gdy przewoźnik podaje okno doręczenia, od pół godziny przed jego początkiem, i dopóki odpowiada własne śledzenie przewoźnika). Przez serwisy śledzenia przesyłek, takie jak 17TRACK, sprawdza ją w dniu doręczenia nawet co 15 minut, poza nim co godzinę (co 3 godziny, gdy najnowszy skan ma ponad dobę), a DHL eCommerce i GLS w Polsce – co godzinę. Gdy doręczenie przejmuje inny przewoźnik, Peek sprawdza paczkę w tempie tego, który ją doręcza.
 
 Peek pokazuje to, co publikuje przewoźnik. Zgłoszenie problemu z zakupem, reklamacja, Allegro Ochrona Kupujących i zwroty zostają na Allegro.
 

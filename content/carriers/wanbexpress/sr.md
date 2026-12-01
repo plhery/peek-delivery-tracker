@@ -57,8 +57,9 @@ Skeniranja WanbExpressa su na engleskom, svako sa vremenom i ponekad mestom. Ovd
 | `Arrived.` | U dostavnoj stanici, skladištu koje dostavlja na vaše područje. | „In transit” |
 | `Dispatch task assigned to DA.` | Vozač (DA, delivery associate) dodeljen je ruti, što može biti satima pre polaska. | „In transit” |
 | `Shipment out for delivery.` | Na dostavnoj ruti. | „Out for delivery” |
-| `<Route not completed>`, `Back To DS.` | Ruta se završila bez dostave i paket se vratio u dostavnu stanicu (DS). | „Delivery attempted” |
-| `Scheduled to <2026-11-02> .` | Dan zakazan za sledeću rutu pošto se paket vratio u stanicu. | Još uvek „Delivery attempted” |
+| `<Route not completed>` | Ruta se završila pre nego što je vozač stigao do paketa: ni na jednim vratima nije pokušano, pa je reč o kašnjenju, a ne o pokušaju. Paket se vraća u dostavnu stanicu (DS). | „In transit” |
+| `Back To DS.` | Ponovo u dostavnoj stanici (DS). | „Delivery attempted” odmah posle rute (`Shipment out for delivery.`); posle već prijavljenog pokušaja obaveštenje koje ništa ne menja; posle `<Route not completed>` „In transit” |
+| `Scheduled to <2026-11-02> .` | Dan zakazan za sledeću rutu pošto se paket vratio u stanicu. | Zadržava status koji je imao |
 
 Kretanja drugih partnera dolaze na isti način. Na paketima za Sjedinjene Države `Parcel received by Transit Facility.` predstavlja prijem partnera za poslednju milju u tranzitnom objektu, `In Processing at Transit Facility.` sortiranje posle prijema, `In Transit to Next Facility.` premeštanje ka objektu koji dostavlja, a `Parcel received by local Facility.` prijem tog objekta pre dostavne rute. `It is currently in transit to the next facility` i `The package is being transferred to the next facility` su kretanja partnera između njegovih objekata posle leta, a `Shipment arrived to sorting centre / Shipment in the sorting centre` je prijem u sortirnom centru partnera pre rute. Peek svih sedam prikazuje kao „In transit”. Na paketu za Ujedinjeno Kraljevstvo redovi [InPosta](carrier:inpost) mogu stići i pre nego što je sortirni centar WanbExpressa skenirao paket: `Your parcel is on its way to InPost. Please check back for updates`, što Peek prikazuje kao „Label created”, a potom `We have your parcel. Please check back for updates`, „Received by carrier”. `We'll apply your My Account preferences to this parcel delivery` napomena je InPosta da važe podešavanja naloga primaoca, a ne skeniranje: Peek je zadržava u istoriji, ali ne menja fazu. Isto tako ništa ne menja ni `Consignee Contacted` — poziv partnerovog kurira zabeležen u istom minutu kao i pokušaj dostave na kojem nikoga nije zatekao.
 
@@ -82,7 +83,7 @@ Skeniranja WanbExpressa prate paket iz Kine, kroz carinu i do lokalnog prevoznik
 
 **Ništa posle `Custom clearance completed`.** Dostavni prevoznik već ima paket ili će ga uskoro primiti, a njegovo sopstveno praćenje može biti ispred WanbExpressa. Pronađite njegov naziv i broj u praćenju WanbExpressa ili pitajte prodavca koji prevoznik dostavlja i pod kojim brojem.
 
-**Pokušaj dostave.** Posle reda poput `<Route not completed>` dostavni prevoznik odlučuje kada će ponovo pokušati i gde paket čeka. Pitajte tog prevoznika, ne WanbExpress.
+**Pokušaj dostave.** Posle reda poput `Back To DS.` odmah posle rute dostavni prevoznik odlučuje kada će ponovo pokušati i gde paket čeka. Pitajte tog prevoznika, ne WanbExpress.
 
 **Dostavljeno, ali ništa nije stiglo.** Potražite fotografiju dostave u praćenju WanbExpressa, a zatim pitajte dostavnog prevoznika i prodavca. Više u [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 

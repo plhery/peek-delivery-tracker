@@ -57,8 +57,9 @@ WanbExpress's scans are in English, each with a time and sometimes a place. Here
 | `Arrived.` | At the delivery station, the depot that delivers your area. | "In transit" |
 | `Dispatch task assigned to DA.` | A driver (DA, delivery associate) is named for the run, which can be hours before it starts. | "In transit" |
 | `Shipment out for delivery.` | On the delivery run. | "Out for delivery" |
-| `<Route not completed>`, `Back To DS.` | The run ended without the delivery, and the parcel went back to the delivery station (DS). | "Delivery attempted" |
-| `Scheduled to <2026-11-02> .` | The day booked for the next run, after the parcel came back to the station. | Still "Delivery attempted" |
+| `<Route not completed>` | The run ended before the driver reached the parcel: no door was tried, so it's a delay, not an attempt. The parcel goes back to the delivery station (DS). | "In transit" |
+| `Back To DS.` | Back at the delivery station (DS). | "Delivery attempted" straight after the run (`Shipment out for delivery.`); after an attempt already reported, a notice that changes nothing; after `<Route not completed>`, "In transit" |
+| `Scheduled to <2026-11-02> .` | The day booked for the next run, after the parcel came back to the station. | Keeps the status it had |
 
 Other partners' moves come through the same way. On parcels to the United States, `Parcel received by Transit Facility.` is the last-mile partner's receipt at a transit facility, `In Processing at Transit Facility.` its sort once it has the parcel, `In Transit to Next Facility.` its move towards the facility that delivers, and `Parcel received by local Facility.` that facility taking the parcel in before the delivery run. `It is currently in transit to the next facility` and `The package is being transferred to the next facility` are a partner's moves between its facilities after the flight, and `Shipment arrived to sorting centre / Shipment in the sorting centre` is a partner's sorting centre taking the parcel in before its run. Peek shows all seven as "In transit". On a parcel to the UK, [InPost](carrier:inpost)'s lines can come through before WanbExpress's sorting centre has scanned the parcel: `Your parcel is on its way to InPost. Please check back for updates`, which Peek shows as "Label created", then `We have your parcel. Please check back for updates`, "Received by carrier". `We'll apply your My Account preferences to this parcel delivery` is InPost's note that the recipient's account settings apply, not a scan: Peek keeps it in the history, but it doesn't change the stage. Nor does `Consignee Contacted`, a partner's courier calling you, logged at the same minute as a run that found no one.
 
@@ -82,7 +83,7 @@ WanbExpress's scans follow the parcel out of China, through customs and on to a 
 
 **Nothing after `Custom clearance completed`.** The delivering carrier has the parcel, or soon will, and its own tracking may be ahead of WanbExpress's. Find its name and number on WanbExpress's tracker, or ask the seller which carrier delivers and under which number.
 
-**Delivery attempted.** After a line such as `<Route not completed>`, the delivering carrier decides when it tries again and where the parcel waits. Ask that carrier, not WanbExpress.
+**Delivery attempted.** After a line such as `Back To DS.` straight after the run, the delivering carrier decides when it tries again and where the parcel waits. Ask that carrier, not WanbExpress.
 
 **Delivered, but nothing came.** Look for a delivery photo on WanbExpress's tracker, then ask the delivering carrier and the seller. More in [delivered but not received](guide:delivered-not-received).
 

@@ -98,7 +98,7 @@ Une plateforme peut te rembourser, mais seulement dans les délais qu'elle fixe 
 | Plateforme | Tu peux agir | Jusqu'à |
 | --- | --- | --- |
 | eBay (garantie client eBay) | Dès que la date de livraison estimée est passée | 30 jours calendaires après cette date |
-| Vinted | Envoi intégré (bordereau Vinted) : 25 jours ouvrés après le passage en « expédiée » | 2 jours après l'avis de Vinted ou le passage en livrée |
+| Vinted | Envoi intégré (bordereau Vinted) : 25 jours ouvrés après le passage en « Envoyée » | 2 jours après l'avis de Vinted ou le passage en livrée |
 
 Sur Amazon, la garantie A à Z couvre les articles vendus et expédiés par un vendeur tiers : si la livraison pose problème et que tu n'arrives pas à le régler directement avec le vendeur, tu peux demander un remboursement à Amazon.
 

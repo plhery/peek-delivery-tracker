@@ -57,8 +57,9 @@ WanbExpress (Wanb Express, WanBang Express или WANB) е китайски тр
 | `Arrived.` | В станцията за доставка — депото, което обслужва вашия район. | „In transit“ |
 | `Dispatch task assigned to DA.` | Шофьор (DA, delivery associate) е назначен за маршрута, което може да стане часове преди да започне. | „In transit“ |
 | `Shipment out for delivery.` | На разносен маршрут. | „Out for delivery“ |
-| `<Route not completed>`, `Back To DS.` | Маршрутът приключи без доставка и пратката се върна в станцията за доставка (DS). | „Delivery attempted“ |
-| `Scheduled to <2026-11-02> .` | Денят, насрочен за следващия опит, след като пратката се върна в станцията. | Все още „Delivery attempted“ |
+| `<Route not completed>` | Маршрутът приключи, преди шофьорът да стигне до пратката: не е опитана доставка на никоя врата, така че това е забавяне, а не опит. Пратката се връща в станцията за доставка (DS). | „In transit“ |
+| `Back To DS.` | Отново в станцията за доставка (DS). | „Delivery attempted“ веднага след маршрута (`Shipment out for delivery.`); след вече отчетен опит — известие, което не променя нищо; след `<Route not completed>` — „In transit“ |
+| `Scheduled to <2026-11-02> .` | Денят, насрочен за следващия опит, след като пратката се върна в станцията. | Запазва статуса, който е имала |
 
 Движенията на други партньори пристигат по същия начин. При пратки до САЩ `Parcel received by Transit Facility.` е приемането от партньора за последната миля в транзитен обект, `In Processing at Transit Facility.` е сортирането след получаване на пратката, `In Transit to Next Facility.` е придвижването към обекта за доставка, а `Parcel received by local Facility.` е приемането от този обект преди разносния курс. `It is currently in transit to the next facility` и `The package is being transferred to the next facility` са придвижвания на партньор между негови обекти след полета, а `Shipment arrived to sorting centre / Shipment in the sorting centre` е приемане в сортиращ център на партньор преди курса му. Peek показва всичките седем като „In transit“. При пратка до Великобритания редовете на [InPost](carrier:inpost) могат да пристигнат още преди сортиращият център на WanbExpress да е сканирал пратката: `Your parcel is on its way to InPost. Please check back for updates`, което Peek показва като „Label created“, после `We have your parcel. Please check back for updates`, „Received by carrier“. `We'll apply your My Account preferences to this parcel delivery` е бележка на InPost, че се прилагат настройките на акаунта на получателя, а не сканиране: Peek я пази в историята, но тя не променя етапа. Нищо не променя и `Consignee Contacted` — обаждане на куриер на партньор, записано в същата минута като курс, който не е намерил никого.
 
@@ -82,7 +83,7 @@ WanbExpress (Wanb Express, WanBang Express или WANB) е китайски тр
 
 **Нищо след `Custom clearance completed`.** Доставящият превозвач има пратката или скоро ще я има, а собственото му проследяване може да изпреварва WanbExpress. Намерете името и номера му в тракера на WanbExpress или попитайте продавача кой превозвач доставя и под какъв номер.
 
-**Опит за доставка.** След ред като `<Route not completed>` доставящият превозвач решава кога да опита отново и къде чака пратката. Попитайте него, не WanbExpress.
+**Опит за доставка.** След ред като `Back To DS.` веднага след маршрута доставящият превозвач решава кога да опита отново и къде чака пратката. Попитайте него, не WanbExpress.
 
 **Доставена, но нищо не е дошло.** Потърсете снимка от доставката в тракера на WanbExpress, после попитайте доставящия превозвач и продавача. Повече в [доставена, но неполучена](guide:delivered-not-received).
 

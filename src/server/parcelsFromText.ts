@@ -49,6 +49,12 @@ export type ParcelAddition =
   | { trackingNumber: string; carrier: string; outcome: 'full' }
   | { trackingNumber: string; carrier: string; outcome: 'unavailable' };
 
+/**
+ * A table cell's number glued to the next cell's words, as a table pasted into an email loses the border between them:
+ * a line that opens with a long run of digits and runs on into a capitalised word ("01234567890128Example Shop").
+ * The digits are read on their own line.
+ */
+const GLUED_CELL = /^([ \t]*\d{10,40})(?=\p{Lu}\p{Ll}{2})/gmu;
 /** A label that ends its line, as an email's plain text prints a table: "Sendungsnummer:" and the number below. */
 const LABEL_ENDING_ITS_LINE = /:[ \t]*(?:\r?\n[ \t]*){1,2}(?=\S)/g;
 /**
@@ -69,7 +75,7 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  * message (`numbersInText`) with its guard that a shop's order number is never one, and after them those the
  * text's own label calls a tracking number though their shape proves no carrier (`labelledNumbersInText`). Each
  * once, at most MOST_NUMBERS_PER_TEXT, from the first MOST_TEXT_LENGTH of the text. A label alone on its line
- * names the number on the next.
+ * names the number on the next, and a number glued to the next cell's words stands on its own (GLUED_CELL).
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
@@ -78,7 +84,7 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`).
  */
 export function trackingNumbersInText(text: string, carriers: readonly CarrierId[] = [], trust?: TextTrust): NumberInText[] {
-  const read = text.slice(0, MOST_TEXT_LENGTH);
+  const read = text.slice(0, MOST_TEXT_LENGTH).replace(GLUED_CELL, '$1\n');
   const certain = numbersInText(read).filter(({ normalized }) => nonTrackingShape(normalized)?.kind !== 'order');
   const named = new Set(certain.map(({ normalized }) => normalized));
   const unmarked = read.replace(EMPHASIS, '$2');

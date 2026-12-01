@@ -27,6 +27,17 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     ]) expect(read(text), text).toEqual([]);
   });
 
+  it('reads a pasted table\'s number glued to the next cell\'s words, under the carrier\'s name', () => {
+    const row = (number: string, glue: string) => `1234567\nIN12345678 / LE12345678\nDPD\n${number}${glue}Example Shop BV\nAlex Example\n6.90\n`;
+    const numbers = ['01234567890128', '01234567890135'];
+    const table = (glue: string) => `Referentie\nVolgnummer\nPakketdienst\n${numbers.map((number) => row(number, glue)).join('')}`;
+    expect(read(table(''))).toEqual(numbers.map((number) => `${number} unknown`));
+    expect(read(table('\n'))).toEqual(numbers.map((number) => `${number} unknown`));
+    // Digits glued to capitals, a short run, and a run inside a line or a link stay as they are.
+    for (const text of ['DPD\n01234567890128GB', 'DPD\n123456Example Shop', 'DPD\nRef 01234567890128Example Shop',
+      'https://example.com/x/01234567890128Example']) expect(read(text), text).toEqual([]);
+  });
+
   it('reads a label and its number set in bold or italics, as a forwarded email\'s plain text marks them', () => {
     for (const text of ['*Sendungsnummer*: 1234567899', '*Sendungsnummer:* 1234567899', '**Tracking number:** 1234567899',
       '_Numéro de suivi_ : 1234567899', 'Sendungsnummer: *1234567899*', '*Sendungsnummer*\n\n1234567899', '*Sendungsnummer:*\n*1234567899*']) {

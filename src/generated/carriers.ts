@@ -26947,7 +26947,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-urmarire-colet",
-      "title": "YTO Express urmărire colet: numere YT, statusuri și contact",
+      "title": "Urmărire YTO Express: numere YT, statusuri și contact",
       "name": "YTO Express",
       "color": "#4d148c"
     },
@@ -27293,7 +27293,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-prosledyavane-na-pratka",
-      "title": "YTO Express проследяване: YT номера, статуси и контакт",
+      "title": "Проследяване на YTO Express: YT номера, статуси и контакт",
       "name": "YTO Express",
       "color": "#4d148c"
     },
@@ -27679,7 +27679,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-entopismos-dematos",
-      "title": "YTO Express εντοπισμός: αριθμοί YT, καταστάσεις, επικοινωνία",
+      "title": "Εντοπισμός YTO Express: αριθμοί YT, καταστάσεις, επικοινωνία",
       "name": "YTO Express",
       "color": "#4d148c"
     },

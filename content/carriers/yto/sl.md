@@ -24,7 +24,7 @@ Male črke in presledki v Peeku niso pomembni. Lastno sledenje YTO sprejme do 10
 
 **Kje jo najdete.** Prodajalec jo posreduje v podatkih o pošiljanju naročila, natisnjena pa je tudi na nalepki tovornega lista na paketu. Če je ne najdete, glejte [kako najti svojo številko za sledenje](guide:find-tracking-number).
 
-**Sledenje na spletni strani YTO.** Sledenje ostane v kitajščini tudi na angleški strani YTO: vpišite številko v polje in pritisnite `查询` (išči). Politika zasebnosti YTO navaja, da tovorni list ostane iskljiv tri do šest mesecev, odvisno od tega, kje je bil oddan; nato ga YTO izbriše iz sistema, v katerem iščete.
+**Sledenje na spletni strani YTO.** Sledenje ostane v kitajščini tudi na angleški strani YTO: vpišite številko v polje in pritisnite `查询` (išči). Politika zasebnosti YTO navaja, da je tovorni list mogoče poiskati tri do šest mesecev, odvisno od tega, kje je bil oddan; nato ga YTO izbriše iz sistema, v katerem iščete.
 
 ## Razlaga statusov sledenja YTO Express
 
@@ -88,15 +88,15 @@ Po podatkih z dne 24. oktobra 2026 YTO navaja te številke:
 
 YTO zanje ne navaja delovnega časa ali jezikov. Njegova stran ima tudi gumb za spletno podporo strankam (`在线客服`), YTO International pa kontaktni obrazec. Za samo naročilo vprašajte prodajalca.
 
-## Sledite paketu YTO Express s Peek
+## Sledite paketu YTO Express s Peekom
 
 [Peek](/) takoj prepozna YTO Express po `YT` in 13 števkah ali `YTG` in 12 števkah. Številka z `D` ali `G` in 11 števkami ustreza tudi Colis Privé, zato Peek ne more vedeti, katera je. Vseeno jo prilepite: Peek spremlja več kot 4.500 prevoznikov. Če se YTO Express ne prikaže, tapnite »Change« in ga izberite pod »Fits this number«, ali na paketu uporabite »Change carrier«. Peekovo iskanje za YTO sprejme tudi tovorne liste YTO drugih oblik: za te izberite YTO Express pod »All carriers«. Povezava na yto.net.cn z `mailNo=` ali `waybillNo=` in številko prav tako določi YTO.
 
 Peek bere lastno sledenje YTO na Kitajskem, ne sledenja YTO International. Prikaže status, skene, ki jih vrne YTO, s krajem poslovalnice ali postaje, ki je naredila posameznega (njeno kitajsko ime tam, kjer je Peek ne more umestiti), in čas dostave, pri čemer se časi berejo po kitajski uri in prikažejo v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z »Times are in your time zone:« in njenim imenom. Skeni iz zgornje tabele se prikažejo v Peekovi angleščini, drugi v kitajščini YTO, ponovljeni skeni pa enkrat. Po `退回件扫描` Peek povratno pot prikaže kot »Out for delivery back to the sender« in »In a parcel locker or station on its way back«, podpis pošiljatelja pa kot »Returned to the sender«.
 
-YTO ne daje predvidenega datuma dostave. Peek izpusti imena in telefonske številke kurirjev, podatke prejemnika in prevzemne naslove: te ima lastno sledenje YTO. YTO odgovori na vsako številko v veljavni obliki, zato noben sken še ne dokazuje napake: Peek preverja naprej. Če paket pod YTO dva dni pozneje še vedno nima zapisa pri YTO in zanj ni odgovorilo nič drugega, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« in ga od takrat preverja dnevno, ter tedensko, ko mine teden dni, odkar ste ga dodali.
+YTO ne daje predvidenega datuma dostave. Peek izpusti imena in telefonske številke kurirjev, podatke prejemnika in prevzemne naslove: te ima lastno sledenje YTO. YTO odgovori na vsako številko v veljavni obliki, zato to, da skenov še ni, ne dokazuje napake: Peek preverja naprej. Če paket pod YTO dva dni pozneje še vedno nima zapisa pri YTO in zanj ni odgovorilo nič drugega, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« in ga od takrat preverja dnevno, ter tedensko, ko mine teden dni, odkar ste ga dodali.
 
-Preverja do vsakih 10 minut, ali vsaki 2 minuti od 6.00 po kitajskem času na dan, ko YTO paket skenira kot v dostavi, dokler odgovarja lastno sledenje YTO (prek sledilnih storitev vsakih 15 minut). Po dveh dneh brez novega skena (12 urah, dokler kaže »Received by carrier«) preverja enkrat na uro. Obvešča vas lahko z »Every scan«, »Important steps« ali »Delivery only«. Namesto vas pa ne more stopiti v stik z YTO ali prodajalcem.
+Preverja do vsakih 10 minut, ali vsaki 2 minuti od 6.00 po kitajskem času na dan, ko YTO paket skenira kot predan v dostavo, dokler odgovarja lastno sledenje YTO (prek sledilnih storitev vsakih 15 minut). Po dveh dneh brez novega skena (12 urah, dokler kaže »Received by carrier«) preverja enkrat na uro. Obvešča vas lahko z »Every scan«, »Important steps« ali »Delivery only«. Namesto vas pa ne more stopiti v stik z YTO ali prodajalcem.
 
 ## Vprašanja o sledenju YTO Express
 
@@ -110,7 +110,7 @@ Podpisano ob prevzemu: kurir je izročil paket in to zabeležil (`PDA正常签�
 
 ### Zakaj moja številka YTO ne prikazuje sledenja?
 
-YTO paketa še ni skeniral, številka je napačna ali pa je tovorni list starejši, kot ga YTO hrani iskljivega: tri do šest mesecev, pravi njegova politika zasebnosti. Preverite številko pri prodajalcu ali jo prilepite v Peek, ki še naprej preverja in vas, če YTO dva dni pozneje še vedno nima zapisa o njej, pozove, da jo preverite, izberete drugega prevoznika ali paket izbrišete.
+YTO paketa še ni skeniral, številka je napačna ali pa je tovorni list starejši od obdobja, v katerem ga je pri YTO mogoče poiskati: tri do šest mesecev, pravi njegova politika zasebnosti. Preverite številko pri prodajalcu ali jo prilepite v Peek, ki še naprej preverja in vas, če YTO dva dni pozneje še vedno nima zapisa o njej, pozove, da jo preverite, izberete drugega prevoznika ali paket izbrišete.
 
 ### Ali YTO Express dostavlja zunaj Kitajske?
 

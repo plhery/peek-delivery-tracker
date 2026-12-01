@@ -941,6 +941,17 @@ internal class DeliveriesState(
     }
 
     /**
+     * `consumeSharedDraft()`: what another app shared opens Add over the list it reveals the new parcel on, with
+     * nothing else over it, as a shared parcel link opens its parcel: what [showList] closes closes but Add, which,
+     * already up, takes the draft ([addSharedDraft]).
+     */
+    fun receiveSharedDraft(draft: SharedParcelDraft) {
+        closeListCovers(keepAdd = true)
+        if (!listShown) navigator.pop(emptyList())
+        addSharedDraft(draft)
+    }
+
+    /**
      * `trackSuggested(_:label:)`: the number a mistyped parcel's note suggests opens Add under that parcel's name, over
      * the list it reveals the new parcel on.
      */
@@ -1109,9 +1120,9 @@ internal class DeliveriesState(
         if (!listShown) navigator.pop(emptyList())
     }
 
-    /** Add, the account, the filters, and a card's menu and what it opened close. */
-    private fun closeListCovers() {
-        closeAdd()
+    /** Add (but where it is to stay, [keepAdd]), the account, the filters, and a card's menu and what it opened close. */
+    private fun closeListCovers(keepAdd: Boolean = false) {
+        if (!keepAdd) closeAdd()
         closeAccount()
         showingFilters = false
         menu = null

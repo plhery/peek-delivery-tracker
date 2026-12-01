@@ -57,6 +57,12 @@ object ShareInbox {
         return usable(data, now)
     }
 
+    /** `isPending(defaults:now:)`: whether a draft waits that [consume] would give, left where it is. */
+    fun isPending(defaults: UserDefaults, now: Instant = AppClock.now()): Boolean {
+        val data = defaults.data(forKey = key) ?: return false
+        return usable(data, now) != null
+    }
+
     /**
      * Takes away a draft [consume] would refuse, leaving one that is still waiting. The process calls it as it starts,
      * for a widget, a push or background work as much as for the window, so shared text that Add never took doesn't

@@ -30,6 +30,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.plhery.peekdeliverytracker.AppContainer
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
@@ -120,7 +122,8 @@ fun PeekRoot(container: AppContainer, inbox: DeliveriesInbox? = null) {
  * under the tabs fading in. The tab
  * chosen is kept with the window and through process death, as `@SceneStorage("tab")` keeps it, whatever the state
  * shows in between. A parcel waiting in [inbox] chooses the deliveries, as Add with a link's text does while the tabs
- * show; the arrival lets that go. The tabs show [browserCheck]'s sheet over
+ * show; the arrival lets that go. Text another app shared chooses them too, as the tabs appear and each time the window
+ * comes back to the front while it waits. The tabs show [browserCheck]'s sheet over
  * whatever is in front while it asks for a token, and scan labels with [scanner]. The sign-in's sends and checks run
  * in [work], the app's scope, which outlives the screen as a Swift `Task` outlives its view.
  *
@@ -229,6 +232,13 @@ internal fun PeekRoot(
                                 RootScreen.Launch -> LaunchView(remember(language) { localizer.text("auth.loading") })
                                 RootScreen.Arrival -> ArrivalView(shownState, session, transaction, work)
                                 RootScreen.Tabs -> {
+                                    // ParcelListView's `ShareInbox.isPending()`: the deliveries come forward from any
+                                    // tab for what another app shared, and take it, Add open over their list.
+                                    if (inbox != null) {
+                                        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+                                            if (inbox.sharedDraftWaits()) tab = PeekTab.Deliveries.ordinal
+                                        }
+                                    }
                                     val labels = remember(language) { PeekTab.entries.map { localizer.text(it.copyKey) } }
                                     val linkOpen = links?.links?.routeFlow?.collectAsState()?.value != null
                                     val firstOpen = source?.let { rememberFirstOpen(it.launch) }

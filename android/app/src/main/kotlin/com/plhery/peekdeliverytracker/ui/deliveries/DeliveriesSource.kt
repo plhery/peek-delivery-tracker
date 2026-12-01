@@ -1172,7 +1172,8 @@ class PageWork {
  * `parcel/<uuid>`), which the list shows and then takes. Each window has its own ([of]), as each iPhone scene follows
  * its own links, so the window the link came to opens it. The tabs bring the deliveries forward while one waits.
  * A friend a link asked for (`friend/<uuid>`) waits here too, for the window's root to take ([friend]), and Add with
- * the text a link gave (`add?tracking=<text>`), for the deliveries ([add]).
+ * the text a link gave (`add?tracking=<text>`), for the deliveries ([add]). The tabs bring the deliveries forward for
+ * what another app shared too, while it waits ([sharedDraftWaits]), for them to take ([consumeSharedDraft]).
  */
 class DeliveriesInbox(
     parcel: UUID? = null,
@@ -1187,6 +1188,7 @@ class DeliveriesInbox(
     add: AddLink? = null,
     private val repeated: (String) -> Boolean = { false },
     private val shortcutUsed: (String) -> Unit = {},
+    private val sharedDraftWaiting: () -> Boolean = { false },
 ) {
     private val parcelState = MutableStateFlow(parcel)
     private val addState = MutableStateFlow(add)
@@ -1327,6 +1329,9 @@ class DeliveriesInbox(
     /** `ShareInbox.consume()`: what another app shared with this one through the share card, for Add, once ([sharedDrafts]). */
     fun consumeSharedDraft(): SharedParcelDraft? = sharedDrafts()
 
+    /** `ShareInbox.isPending()`: whether what another app shared waits for [consumeSharedDraft], left where it is. */
+    fun sharedDraftWaits(): Boolean = sharedDraftWaiting()
+
     companion object {
         private const val SAVED = "deliveries.inbox"
         private const val PARCEL = "parcel"
@@ -1344,7 +1349,7 @@ class DeliveriesInbox(
          * began its task, after the process or the phone restarted: the system keeps that link as the task's own and
          * hands it over again (`FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY`). The window's intent forgets the link once it has
          * been read, and with it any owner key it carried. What another app shared comes from [sharedDrafts], which
-         * takes it away. Each link followed is counted once ([opened]), and not again as the window is made again.
+         * takes it away, and [sharedDraftWaiting] says whether it waits. Each link followed is counted once ([opened]), and not again as the window is made again.
          * A notification opened is followed the same way, the window's own or one that comes after, its push's data
          * forgotten once read, and counted once ([notificationOpened]). Add's text waits as the parcel does. A link
          * the app had just followed, in this window or another, is not followed again ([repeated]). A shortcut on the
@@ -1353,6 +1358,7 @@ class DeliveriesInbox(
         fun of(
             activity: ComponentActivity,
             sharedDrafts: () -> SharedParcelDraft? = { null },
+            sharedDraftWaiting: () -> Boolean = { false },
             parcelLink: (String) -> Boolean = { false },
             invitationLink: (String) -> Boolean = { false },
             opened: () -> Unit = {},
@@ -1366,6 +1372,7 @@ class DeliveriesInbox(
                 saved?.getString(PARCEL)?.let(UUID::fromString), parcelLink, sharedDrafts, saved?.getString(FRIEND)?.let(UUID::fromString),
                 invitationLink, opened, saved?.getString(NOTIFIED_FRIEND)?.let(UUID::fromString), saved?.getString(NOTIFIED_LINK),
                 notificationOpened, saved?.getString(ADD)?.let { AddLink(it, saved.getBoolean(ADD_SHORTCUT)) }, repeated, shortcutUsed,
+                sharedDraftWaiting,
             )
             registry.registerSavedStateProvider(SAVED) {
                 Bundle().apply {

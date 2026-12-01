@@ -83,7 +83,8 @@ class MainActivity : ComponentActivity() {
         // A notification opened brings its push's data, counted as the iPhone counts it. A link the app has just
         // followed, here or by ParcelLinkActivity, isn't followed again. A shortcut on the app's icon is reported used.
         val inbox = DeliveriesInbox.of(
-            this, parcelLink = app::openParcelLink, sharedDrafts = { ShareInbox.consume(app.shareDefaults()) }, invitationLink = app::openInvitation,
+            this, parcelLink = app::openParcelLink, sharedDrafts = { ShareInbox.consume(app.shareDefaults()) },
+            sharedDraftWaiting = { ShareInbox.isPending(app.shareDefaults()) }, invitationLink = app::openInvitation,
             opened = app::linkOpened, notificationOpened = app::notificationOpened, repeated = app::isRepeat,
             shortcutUsed = { LauncherShortcuts.used(this, it) },
         )

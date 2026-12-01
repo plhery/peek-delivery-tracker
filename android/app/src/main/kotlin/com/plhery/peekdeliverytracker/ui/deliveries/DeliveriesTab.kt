@@ -570,7 +570,7 @@ private fun Consuming(state: DeliveriesState, inbox: DeliveriesInbox?) {
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         inbox.consumeSharedDraft()?.let { draft ->
             state.source.action("parcel-share-received")
-            state.addSharedDraft(draft)
+            state.receiveSharedDraft(draft)
         }
     }
 }

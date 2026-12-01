@@ -23,6 +23,7 @@ import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.tabs.PeekTab
 import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
@@ -42,8 +43,9 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * What another app shared, taken by the window (A-L08, A-SE09, B-D42): as the list appears and each time the window
  * comes back to the front, a fresh draft opens Add with its text and its name, counted ("parcel-share-received"), and
- * fills Add in place where it is up already (`fill(_:)`); an expired one or one already taken opens nothing, and the
- * window made again takes none twice. On synthetic numbers, the drafts in memory.
+ * fills Add in place where it is up already (`fill(_:)`); the deliveries come forward for it from Passport or Friends,
+ * and what stood over their list closes; an expired one or one already taken opens nothing, and the window made again
+ * takes none twice. On synthetic numbers, the drafts in memory.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -57,12 +59,12 @@ class SharedDraftTest {
     private lateinit var source: FakeDeliveries
     private lateinit var deliveries: DeliveriesState
     private val defaults = MemoryDefaults()
-    private val inbox = DeliveriesInbox(sharedDrafts = { ShareInbox.consume(defaults) })
+    private val inbox = DeliveriesInbox(sharedDrafts = { ShareInbox.consume(defaults) }, sharedDraftWaiting = { ShareInbox.isPending(defaults) })
     private val localizer = Localizer(AppLanguage.En, variant = "android")
     private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 11), email = "reader@example.com"))
 
-    private fun show(recreation: Recreation? = null) {
-        source = FakeDeliveries(emptyList(), reader)
+    private fun show(recreation: Recreation? = null, withParcels: Boolean = false) {
+        source = FakeDeliveries(if (withParcels) DemoCards.parcels() else emptyList(), reader)
         val content: @Composable () -> Unit = {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
                 RootHost(state = reader, source = source, inbox = inbox)
@@ -140,22 +142,50 @@ class SharedDraftTest {
         assertEquals(1, received())
     }
 
+    /** ParcelListView's `ShareInbox.isPending()`: the deliveries come forward for the draft, as the window comes back. */
     @Test
-    fun aDraftSavedWhileAnotherTabIsUpWaitsForTheDeliveries() {
+    fun aDraftSavedWhilePassportOrFriendsIsUpBringsTheDeliveriesForwardWithAdd() {
         show()
-        compose.onNodeWithContentDescription("Passport").performClick()
-        settle()
-        share("1Z999AA10123456784")
-        // The list's `.onAppear`, not the window coming back: the other tab keeps it until the deliveries show.
-        comeBack()
-        assertFalse(exists(ADD_PARCEL))
-        assertTrue(defaults.hasObject(forKey = ShareInbox.key))
-        assertEquals(0, received())
+        for ((tab, number) in listOf(PeekTab.Passport to "1Z999AA10123456784", PeekTab.Friends to "1Z999AA10123456793")) {
+            compose.onNodeWithContentDescription(localizer.text(tab.copyKey)).performClick()
+            settle()
+            assertTrue(exists(tab.screen))
+            share(number)
+            comeBack()
+            assertFalse(exists(tab.screen))
+            assertEquals(number, fieldText(ADD_TRACKING))
+            assertFalse("Taken away", defaults.hasObject(forKey = ShareInbox.key))
+            compose.onNodeWithTag(ADD_CLOSE).performClick()
+            settle()
+        }
+        assertEquals(2, received())
+    }
 
-        compose.onNodeWithContentDescription("Deliveries").performClick()
+    /** `showList()` first: a parcel's page left open goes, and Add opens over the list. */
+    @Test
+    fun aDraftSharedWhileAParcelIsOpenOpensAddOverTheList() {
+        show(withParcels = true)
+        compose.card("New trainers").performClick()
         settle()
+        assertTrue(exists(PARCEL_PAGE))
+        share("1Z999AA10123456784")
+        comeBack()
+        assertFalse("The parcel's page closed", exists(PARCEL_PAGE))
+        assertTrue(exists(PARCEL_LIST))
         assertEquals("1Z999AA10123456784", fieldText(ADD_TRACKING))
         assertEquals(1, received())
+    }
+
+    /** Nothing waiting, the window coming back leaves the tab where it is. */
+    @Test
+    fun withNothingSharedTheTabStays() {
+        show()
+        compose.onNodeWithContentDescription(localizer.text(PeekTab.Passport.copyKey)).performClick()
+        settle()
+        share("1Z999AA10123456784", age = 601)
+        comeBack()
+        assertTrue(exists(PeekTab.Passport.screen))
+        assertEquals(0, received())
     }
 
     @Test

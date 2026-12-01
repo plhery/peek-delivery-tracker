@@ -1,12 +1,12 @@
 ---
 title: Evri sledenje: statusi, ParcelShopi in zamujene dostave
-description: Sledite paketu Evri ali dostavi v ParcelShop (nekdanji Hermes UK): 16-znakovna številka, Evri Group / DHL, noreply.priority@evri.com in 0330 808 5456.
+description: Sledite paketu Evri ali dostavi v ParcelShop (nekdanji Hermes UK): 16-znakovna številka, združitev Evri Group / DHL, noreply.priority@evri.com in 0330 808 5456.
 slug: evri-sledenje-posiljki
 published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri je britanski dostavljavec paketov, prej znan kot Hermes UK (preimenovan marca 2022) in zdaj del skupine Evri Group po združitvi z DHL eCommerce UK oktobra 2025 (ohranjenim kot ločeno omrežje, ki se preimenuje v Evri Premium). Dostavo na dom, v paketomat Locker ali v ParcelShop spremljajte na [evri.com](https://www.evri.com/track-a-parcel) s 16-znakovno številko za sledenje ali 8-mestno številko z obvestila o dostavi (calling card) oziroma prilepite črtno kodo ali povezavo zgoraj. Za zadeve, ki jih služba za stranke ni rešila (0330 808 5456 ali 24/7 klepet), gumb »Tell us straight« na strani Evri pošlje e-pošto njegovi višji ekipi na noreply.priority@evri.com.
+Evri je britanski dostavljavec paketov, prej znan kot Hermes UK (preimenovan marca 2022) in zdaj del skupine Evri Group po združitvi z DHL eCommerce UK oktobra 2025 (ohranjenim kot ločeno omrežje, ki se preimenuje v Evri Premium). Dostavo na dom, v paketomat Locker ali v ParcelShop spremljajte na [evri.com](https://www.evri.com/track-a-parcel) s 16-znakovno številko za sledenje ali 8-mestno številko z obvestila o dostavi (calling card) oziroma prilepite črtno kodo ali povezavo zgoraj. Za zadeve, ki jih služba za stranke ni rešila (0330 808 5456 ali 24/7 klepet), gumb »Tell us straight« na strani Evri pošlje e-pošto njegovi vodstveni ekipi na noreply.priority@evri.com.
 
 ## Številka za sledenje Evri: kje jo najdete
 
@@ -15,7 +15,7 @@ Evri jo imenuje 16-znakovna koda ali 16-mestna številka, čeprav njegov lastni 
 | Oblika (izmišljena) | Kaj je |
 | --- | --- |
 | `H00ABC1234567890` | Črtna koda Evri: `H` (včasih `T`), pet črk ali števk in deset števk. |
-| `4829173640582917` | Šestnajst števk: lahko pripada Evriju; uporabljata jo tudi TNT in [DHL eCommerce](carrier:dhl-ecommerce). |
+| `4829173640582917` | Šestnajst števk: lahko pripada Evriju; takšne številke uporabljata tudi TNT in [DHL eCommerce](carrier:dhl-ecommerce). |
 | `12340000` | Številka z obvestila o poskusu dostave (calling card), ki deluje na evri.com. |
 
 Črka `H`, ki ji sledijo samo števke (`H123456789012349`), ustreza tudi dostavljavcu [Hermes v Nemčiji](carrier:hermes-de): upoštevajte prevoznika, ki ga navede trgovina. Mednarodni paketi potrebujejo Evrijevo [mednarodno sledenje](https://globaleco.app/track/). Nimate številke? Oglejte si, [kako najti številko za sledenje](guide:find-tracking-number).
@@ -64,13 +64,13 @@ Evri navaja te kanale za Združeno kraljestvo (prebrano 10. novembra 2026) in no
 
 - **Klepet** 24/7 na [evri.com/contact-us](https://www.evri.com/contact-us) z odgovorom v 24 urah ali hitreje.
 - **Telefon** 0330 808 5456, odprt 24/7, s svetovalci od ponedeljka do petka od 8. do 16. ure in v soboto od 8. do 14. ure (druge Evrijeve strani navajajo drugače). Pokličite s številke, povezane s paketom, ali vtipkajte zadnjih 8 števk številke za sledenje, 7 števk za črko P na potrdilu ParcelShopa ali številko z obvestila o dostavi. GOV.UK navaja, da klici na številke 03 stanejo približno enako kot na številke 01 in 02.
-- **Tell us straight:** če služba za stranke ni mogla pomagati, pišite na noreply.priority@evri.com s to zadevo, da dosežete višjo ekipo Evrija.
+- **Tell us straight:** če služba za stranke ni mogla pomagati, pišite na noreply.priority@evri.com s to zadevo, da dosežete vodstveno ekipo Evrija.
 
 > E-pošta družbe Evri običajno prihaja z domen @evri.com, @hermes-europe.co.uk ali @myhermes.co.uk; njen celoten seznam dodaja @custhelp.com, @globalco.uk, @globaleco.app in poddomene vseh šestih. Njena SMS-sporočila prihajajo samo od pošiljatelja »Evri«, nikoli z mobilne številke, nikoli vas ne prosijo za prestavitev dostave, plačilo za to ali namestitev aplikacije in vodijo samo do sledenja `evri.link`, za katerega Evri opozarja, da ga je vseeno mogoče ponarediti. Sumljivo SMS-sporočilo brezplačno posredujte na 7726. Več v članku [goljufiva SMS-sporočila o paketih](guide:delivery-scam-texts).
 
 ## Sledenje paketu Evri z aplikacijo Peek
 
-[Peek](/) za vpisano črtno kodo s pravilno kontrolno števko vpraša tako Evri UK kot Evri International, ker uporabljata isto obliko, in navede tistega, ki ima paket; za `H` in 15 števk vpraša tudi Hermes Nemčija. Če ga nobeden še ne pozna, pritisnite »Change« in izberite »Evri UK« pod »Fits this number« (samo »Evri« je Evri International), ali pa prilepite povezavo `evri.com/track/parcel/…/details` z Evrijeve strani ali iz e-pošte, ki jo Peek takoj prebere kot Evri UK. Za 16 števk vpraša Evri UK skupaj z drugimi prevozniki, ko se zadnja števka ujema, in samo ostale, ko se ne ujema. Številka `C00HHA` z desetimi števkami gre izključno na Evri UK. Poštna številka ni potrebna, vendar Peek ne more slediti številkam z obvestil o dostavi.
+[Peek](/) za vpisano črtno kodo s pravilno kontrolno števko vpraša tako Evri UK kot Evri International, ker uporabljata isto obliko, in navede tistega, ki ima paket; za `H` in 15 števk vpraša tudi Hermes v Nemčiji. Če ga nobeden še ne pozna, pritisnite »Change« in izberite »Evri UK« pod »Fits this number« (samo »Evri« je Evri International), ali pa prilepite povezavo `evri.com/track/parcel/…/details` z Evrijeve strani ali iz e-pošte, ki jo Peek takoj prebere kot Evri UK. Za 16 števk vpraša Evri UK skupaj z drugimi prevozniki, ko se zadnja števka ujema, in samo ostale, ko se ne ujema. Številka `C00HHA` z desetimi števkami gre izključno na Evri UK. Poštna številka ni potrebna, vendar Peek ne more slediti številkam z obvestil o dostavi.
 
 Vidite status, zgodovino, ime pošiljatelja, kadar gre za podjetje, in med dostavo Evrijevo časovno okno po britanskem času; zgodnejšega datuma ni. Evri ne posreduje krajev skeniranja, zato zemljevid ostane prazen. Kurirska dostava je prikazana kot »Delivered«, brez podatka, kje je bil paket puščen. Vsako drugo skeniranje, ki imenuje prejemnika, se glasi »Delivery update«, preostala pa ohranijo Evrijev lastni stavek namesto zgornjih naslovov. Paket, ki čaka v ParcelShopu ali paketomatu Locker, je prikazan kot »Ready for pickup«, prevzet iz ParcelShopa pa kot »Delivered«. Vaše ime, naslov, fotografija dostave in prevzemne kode se odstranijo. Časi skeniranj so prikazani v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z vrstico »Times are in your time zone:« in njegovim imenom.
 
@@ -80,7 +80,7 @@ Peek preverja do vsakih 10 minut ali na vsaki 2 minuti, ko je paket v dostavi (n
 
 ### Ali je e-pošta z naslova noreply.priority@evri.com pristna?
 
-Evri ga navaja kot naslov, na katerega lahko pišete. Na njegovi strani za stik gumb »Email us« pod Tell us straight odpre e-pošto na ta naslov: tako dosežete Evrijevo višjo ekipo po tem, ko je služba za stranke že poskusila pomagati. Evri navaja, da prejem teh e-poštnih sporočil potrdi v eni uri med običajnim delovnim časom in vam, če mora zadevo raziskati, vsak dan pošlje posodobitev. Njegove strani o pristnih sporočilih tega naslova ne omenjajo, zato sam naslov ne dokazuje, da je e-pošta prišla od Evrija. Goljufiva e-pošta pogosto uporablja rahlo napačno črkovan naslov, zato ga preverite črko za črko. Če ste v kakršnem koli dvomu, Evri svetuje, da ne odgovarjate: obrnite se nanj prek podatkov na njegovi spletni strani, ne tistih v sporočilu.
+Evri ga navaja kot naslov, na katerega lahko pišete. Na njegovi strani za stik gumb »Email us« pod Tell us straight odpre e-pošto na ta naslov: tako dosežete Evrijevo vodstveno ekipo po tem, ko je služba za stranke že poskusila pomagati. Evri navaja, da prejem teh e-poštnih sporočil potrdi v eni uri med običajnim delovnim časom in vam, če mora zadevo raziskati, vsak dan pošlje posodobitev. Njegove strani o pristnih sporočilih tega naslova ne omenjajo, zato sam naslov ne dokazuje, da je e-pošta prišla od Evrija. Goljufiva e-pošta pogosto uporablja rahlo napačno črkovan naslov, zato ga preverite črko za črko. Če ste v kakršnem koli dvomu, Evri svetuje, da ne odgovarjate: obrnite se nanj prek podatkov na njegovi spletni strani, ne tistih v sporočilu.
 
 ### Kako se razlikuje sledenje Evri Group in DHL eCommerce UK?
 

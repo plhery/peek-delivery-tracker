@@ -1,12 +1,12 @@
 ---
 title: Evri izsekošana: statusi, ParcelShop un nokavētas piegādes
-description: Izseko Evri sūtījumu vai ParcelShop piegādi (agrāk Hermes UK): 16 rakstzīmju numurs, Evri Group / DHL, noreply.priority@evri.com un 0330 808 5456.
+description: Izseko Evri sūtījumu vai ParcelShop piegādi (agrāk Hermes UK): 16 rakstzīmju numurs, Evri Group / DHL apvienošanās, noreply.priority@evri.com un 0330 808 5456.
 slug: evri-sutijuma-sekosana
 published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri ir Apvienotās Karalistes sūtījumu pārvadātājs, agrāk pazīstams kā Hermes UK (pārdēvēts 2022. gada martā) un tagad daļa no Evri Group pēc 2025. gada oktobra apvienošanās ar DHL eCommerce UK (saglabāts kā atsevišķs tīkls, ko pārdēvē par Evri Premium). Izseko piegādi uz mājām, Locker pakomātu vai ParcelShop vietnē [evri.com](https://www.evri.com/track-a-parcel) ar tā 16 rakstzīmju izsekošanas numuru vai 8 ciparu paziņojuma kartītes (calling card) numuru, vai ielīmē svītrkodu vai saiti augstāk. Jautājumos, kurus Klientu apkalpošana nav atrisinājusi (0330 808 5456 vai 24/7 tērzēšana), Evri poga „Tell us straight“ nosūta e-pastu tā vecākajai komandai uz noreply.priority@evri.com.
+Evri ir Apvienotās Karalistes sūtījumu pārvadātājs, agrāk pazīstams kā Hermes UK (pārdēvēts 2022. gada martā) un tagad daļa no Evri Group pēc 2025. gada oktobra apvienošanās ar DHL eCommerce UK (saglabāts kā atsevišķs tīkls, ko pārdēvē par Evri Premium). Izseko piegādi uz mājām, Locker pakomātu vai ParcelShop vietnē [evri.com](https://www.evri.com/track-a-parcel) ar 16 rakstzīmju izsekošanas numuru vai 8 ciparu paziņojuma kartītes (calling card) numuru, vai ielīmē svītrkodu vai saiti augstāk. Jautājumos, kurus Klientu apkalpošana nav atrisinājusi (0330 808 5456 vai 24/7 tērzēšana), Evri poga „Tell us straight“ nosūta e-pastu tā vadības komandai uz noreply.priority@evri.com.
 
 ## Evri izsekošanas numurs: kur to atrast
 
@@ -44,7 +44,7 @@ Ja izsekošanā minēts `Evri gateway`, sūtījums nācis no ārzemēm: Evri to 
 
 **ParcelShop punktā** — vietējā veikalā vai Post Office nodaļā — saņem SMS vai e-pastu, kad sūtījums ir gatavs. Paņem līdzi sūtītāja apstiprinājuma e-pastu vai SMS, ja tāds ir, plus personu apliecinošu dokumentu vai PIN kodu, ko sūtītājs atsūta e-pastā. Sūtītājiem rakstītā Evri ParcelShop lapa kā derīgu dokumentu uzskaita debetkarti vai kredītkarti, pasi, Apvienotās Karalistes autovadītāja apliecību vai komunālo maksājumu rēķinu un norāda, ka sūtījums gaida 10 dienas, tad dodas atpakaļ.
 
-**Pakomāti (Lockers)** pie veikaliem un lielveikaliem ir atvērti 24/7. Kad sūtījums ir gatavs, Evri nosūta e-pastu ar kodu vai svītrkodu, ko noskenēt vai ievadīt pakomātā. Izņemšanai tev ir 3 dienas. Iestrēgi? Nospied „help“ terminālī.
+**Pakomāti (Lockers)** pie veikaliem un lielveikaliem ir atvērti 24/7. Kad sūtījums ir gatavs, Evri nosūta e-pastu ar kodu vai svītrkodu, ko noskenēt vai ievadīt pakomātā. Izņemšanai tev ir 3 dienas. Neizdodas? Nospied „help“ terminālī.
 
 **Izņemt mājas piegādi pašam** nav iespējams: kamēr sūtījums ir pie kurjera, Evri norāda, ka to nevar izņemt no ParcelShop vai noliktavas. Tā vietā kurjers mēģina trīs reizes, vai arī novirzi to, kā aprakstīts augstāk.
 
@@ -52,7 +52,7 @@ Ja izsekošanā minēts `Evri gateway`, sūtījums nācis no ārzemēm: Evri to 
 
 **Vēl nav izsekošanas** vienkārši nozīmē, ka Evri vēl nav saņēmis sūtījumu. Ja `We're expecting it` nekustas, pajautā sūtītājam; jebkuram citam statusam, kas nemainās 24 stundas, sāc tērzēšanu. Skati, [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating).
 
-**Joprojām gaidi** pēc 7 dienām pie Evri? Pasaki sūtītājam, kuram ir līgums un kurš sazinās ar Evri. Ja pirki no uzņēmuma, Citizens Advice norāda, ka piegāde ir pārdevēja atbildība: pārvadātājs jāmeklē pārdevējam, nevis tev.
+**Joprojām gaidi** pēc 7 dienām pie Evri? Pasaki sūtītājam, kuram ir līgums un kurš sazinās ar Evri. Ja pirki no uzņēmuma, Citizens Advice norāda, ka piegāde ir pārdevēja atbildība: ar pārvadātāju jāsazinās pārdevējam, nevis tev.
 
 **Piegādāts, bet tā nav.** Pajautā mājiniekiem un kaimiņiem, tad sāc tērzēšanu, lai vietējā noliktava varētu veikt pārbaudi. Ja sūtījums tika atstāts vietā, par kuru nebiji vienojies, Citizens Advice norāda, ka jautājuma atrisināšana ir pārdevēja juridiskā atbildība. Vairāk rakstā [piegādāts, bet nav saņemts](guide:delivered-not-received).
 
@@ -64,7 +64,7 @@ Evri norāda šos Apvienotās Karalistes kanālus (lasīts 2026. gada 10. novemb
 
 - **Tērzēšana (Chat)** 24/7 vietnē [evri.com/contact-us](https://www.evri.com/contact-us), ar atbildi 24 stundās vai ātrāk.
 - **Tālrunis** 0330 808 5456, atvērts 24/7, ar konsultantiem no pirmdienas līdz piektdienai plkst. 8.00–16.00 un sestdienās plkst. 8.00–14.00 (citās Evri lapās laiki atšķiras). Zvani no sūtījumam piesaistītā numura vai ievadi izsekošanas numura pēdējos 8 ciparus, 7 ciparus aiz burta P uz ParcelShop čeka vai paziņojuma kartītes numuru. GOV.UK norāda, ka 03 numuri maksā aptuveni tikpat cik 01 un 02 numuri.
-- **Tell us straight:** ja Klientu apkalpošana nevarēja palīdzēt, raksti uz noreply.priority@evri.com ar šādu tematu, lai sasniegtu Evri vecāko komandu.
+- **Tell us straight:** ja Klientu apkalpošana nevarēja palīdzēt, raksti uz noreply.priority@evri.com ar šādu tematu, lai sasniegtu Evri vadības komandu.
 
 > Evri e-pasti parasti nāk no @evri.com, @hermes-europe.co.uk vai @myhermes.co.uk; pilnajā sarakstā pievienoti @custhelp.com, @globalco.uk, @globaleco.app un visu sešu apakšdomēni. Tā īsziņas nāk tikai no „Evri“, nekad no mobilā numura, nekad nelūdz pārcelt piegādi, maksāt par to vai instalēt lietotni un ved tikai uz `evri.link` izsekošanu, kuru, kā norāda Evri, tik un tā var viltot. Aizdomīgu īsziņu bez maksas pārsūti uz 7726. Vairāk rakstā [krāpnieciskas īsziņas par sūtījumiem](guide:delivery-scam-texts).
 
@@ -80,7 +80,7 @@ Peek pārbauda līdz reizei 10 minūtēs, vai ik pēc 2 minūtēm, kad sūtījum
 
 ### Vai e-pasts no noreply.priority@evri.com ir īsts?
 
-Evri to norāda kā adresi, uz kuru var rakstīt. Kontaktlapā poga „Email us“ zem Tell us straight atver e-pastu uz šo adresi: tā sasniedz Evri vecāko komandu pēc tam, kad Klientu apkalpošana mēģinājusi palīdzēt. Evri norāda, ka šo e-pastu saņemšanu apstiprina vienas stundas laikā parastajā darba laikā un, ja jāveic izmeklēšana, sūta atjauninājumus katru dienu. Tā lapas par īstām ziņām šo adresi nemin, tāpēc adrese vien nepierāda, ka e-pasts ir no Evri. Krāpnieciskos e-pastos bieži izmanto nedaudz kļūdaini uzrakstītu adresi, tāpēc pārbaudi to burtu pa burtam. Ja rodas jebkādas šaubas, Evri saka neatbildēt: sazinies ar to, izmantojot datus tā vietnē, nevis ziņā esošos.
+Evri to norāda kā adresi, uz kuru var rakstīt. Kontaktlapā poga „Email us“ zem Tell us straight atver e-pastu uz šo adresi: tā sasniedz Evri vadības komandu pēc tam, kad Klientu apkalpošana mēģinājusi palīdzēt. Evri norāda, ka šo e-pastu saņemšanu apstiprina vienas stundas laikā parastajā darba laikā un, ja jāveic izmeklēšana, sūta atjauninājumus katru dienu. Tā lapas par īstām ziņām šo adresi nemin, tāpēc adrese vien nepierāda, ka e-pasts ir no Evri. Krāpnieciskos e-pastos bieži izmanto nedaudz kļūdaini uzrakstītu adresi, tāpēc pārbaudi to burtu pa burtam. Ja rodas jebkādas šaubas, Evri saka neatbildēt: sazinies ar to, izmantojot datus tā vietnē, nevis ziņā esošos.
 
 ### Kā atšķiras Evri Group un DHL eCommerce UK izsekošana?
 
@@ -136,6 +136,6 @@ Nē. Evri pieprasa izsekošanas vai paziņojuma kartītes numuru; pasta indekss 
 - [Evri: Evri Premium, a network of DHL](https://www.evri.com/our-services/evri-premium-dhl) – atsevišķs premium tīkls vērtīgiem un lielākiem sūtījumiem (lasīts 2026. gada 10. novembrī)
 - [GOV.UK: EVRi / DHL merger inquiry](https://www.gov.uk/cma-cases/evri-slash-dhl-merger-inquiry) – Apollo, DHL Group mazākuma daļa, apstiprinājums
 - [GOV.UK: Call charges](https://www.gov.uk/call-charges) – 03 numuri
-- [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – pārdevēja atbildība, pārdevējs meklē pārvadātāju, piegāde vietā, par kuru nebiji vienojies
+- [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – pārdevēja atbildība, pārdevējs sazinās ar pārvadātāju, piegāde vietā, par kuru nebiji vienojies
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ko nolasa Peek
 :::

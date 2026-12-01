@@ -27751,7 +27751,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-entopismos-dematos",
-      "title": "Evri εντοπισμός: καταστάσεις, ParcelShops και παραδόσεις",
+      "title": "Evri εντοπισμός: καταστάσεις, ParcelShops, χαμένη παράδοση",
       "name": "Evri",
       "color": "#00014d"
     },
@@ -29505,7 +29505,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-paki-jalgimine",
-      "title": "Evri jälgimine: staatused, ParcelShopid ja kättetoimetamine",
+      "title": "Evri jälgimine: staatused, ParcelShopid ja luhtunud tarned",
       "name": "Evri",
       "color": "#00014d"
     },

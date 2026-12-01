@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri je britanski dostavljač paketa ranije poznat kao Hermes UK (preimenovan u ožujku 2022.), a danas dio grupe Evri Group nakon spajanja s DHL eCommerce UK u listopadu 2025. (zadržanog kao zasebna mreža koja mijenja naziv u Evri Premium). Pratite kućnu dostavu ili pošiljku za Locker odnosno ParcelShop na [evri.com](https://www.evri.com/track-a-parcel) pomoću 16-znakovnog broja za praćenje ili 8-znamenkastog broja s obavijesti o pokušaju dostave (calling card), ili zalijepite crtični kod odnosno poveznicu iznad. Za probleme koje Služba za korisnike nije riješila (0330 808 5456 ili 24/7 chat), gumb „Tell us straight“ na stranici Evri šalje e-poruku višem timu na noreply.priority@evri.com.
+Evri je britanski dostavljač paketa ranije poznat kao Hermes UK (preimenovan u ožujku 2022.), a danas dio grupe Evri Group nakon spajanja s DHL eCommerce UK u listopadu 2025. (koji je zadržan kao zasebna mreža koja mijenja naziv u Evri Premium). Pratite kućnu dostavu ili pošiljku za Locker odnosno ParcelShop na [evri.com](https://www.evri.com/track-a-parcel) pomoću 16-znakovnog broja za praćenje ili 8-znamenkastog broja s obavijesti o pokušaju dostave (calling card), ili zalijepite crtični kod odnosno poveznicu iznad. Za probleme koje Služba za korisnike nije riješila (0330 808 5456 ili 24/7 chat), gumb „Tell us straight“ na stranici Evri šalje e-poruku višem timu na noreply.priority@evri.com.
 
 ## Broj za praćenje Evri: gdje ga pronaći
 
@@ -20,7 +20,7 @@ Evri ga naziva 16-znakovnim kodom ili 16-znamenkastim brojem, iako njegov vlasti
 
 Slovo `H` iza kojeg slijede samo znamenke (`H123456789012349`) odgovara i dostavljaču [Hermes u Njemačkoj](carrier:hermes-de): vodite se dostavljačem kojega navodi trgovina. Za međunarodne pakete potreban je [međunarodni alat za praćenje Evri](https://globaleco.app/track/). Nemate broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
 
-**Poslali ste sami?** Evri navodi da se svaki paket u njegovoj mreži prati, uključujući Standard dostavu. Vaš 16-znamenkasti broj nalazi se u e-poruci od Evrija i u povijesti narudžbi na evri.com. U ParcelShopu navedite svoju e-adresu kako biste dobili digitalnu potvrdu s praćenjem: bez nje ne dobivate ni jedno ni drugo, stoga fotografirajte naljepnicu ili zapišite crtični kod. Pri naručivanju dodajte kontaktne podatke primatelja pa će Evri obavještavati i njega. Ako se praćenje nije pomaknulo 24 sata kod usluge Next Day, ili 5 dana kod usluge Standard, Evri moli pošiljatelje da pokrenu chat.
+**Poslali ste sami?** Evri navodi da se svaki paket u njegovoj mreži prati, uključujući Standard dostavu. Vaš 16-znamenkasti broj nalazi se u e-poruci od Evrija i u povijesti narudžbi na evri.com. U ParcelShopu navedite svoju e-adresu kako biste dobili digitalnu potvrdu s praćenjem: bez nje ne dobivate ni jedno ni drugo, stoga fotografirajte naljepnicu ili zapišite crtični kod. Pri naručivanju dodajte kontaktne podatke primatelja pa će Evri obavještavati i njega. Ako se praćenje nije ažuriralo 24 sata kod usluge Next Day, ili 5 dana kod usluge Standard, Evri moli pošiljatelje da pokrenu chat.
 
 ## Što znače statusi praćenja Evri
 
@@ -52,7 +52,7 @@ Ako praćenje spominje `Evri gateway`, paket je stigao iz inozemstva: Evri ga ta
 
 **Još nema praćenja** samo znači da Evri još nije primio paket. Ako se `We're expecting it` ne mijenja, pitajte pošiljatelja; za bilo koji drugi status nepromijenjen 24 sata pokrenite chat. Pogledajte [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
 
-**Još čekate** nakon 7 dana kod Evrija? Javite pošiljatelju, koji ima ugovor i kontaktira Evri. Ako ste kupili od tvrtke, Citizens Advice navodi da je dostava odgovornost prodavača: prodavač, a ne vi, treba tražiti dostavljača.
+**Još čekate** nakon 7 dana kod Evrija? Javite pošiljatelju, koji ima ugovor i kontaktira Evri. Ako ste kupili od tvrtke, Citizens Advice navodi da je dostava odgovornost prodavača: prodavač, a ne vi, treba požurivati dostavljača.
 
 **Dostavljeno, ali paketa nema.** Pitajte ukućane i susjede, zatim pokrenite chat kako bi lokalno skladište moglo istražiti slučaj. Ako je paket ostavljen na mjestu na koje niste pristali, Citizens Advice navodi da je zakonska odgovornost prodavača riješiti problem. Više u članku [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 
@@ -70,11 +70,11 @@ Evri navodi ove kanale za Ujedinjeno Kraljevstvo (pročitano 10. studenoga 2026.
 
 ## Praćenje paketa Evri pomoću Peeka
 
-[Peek](/) pita i Evri UK i Evri International za upisani crtični kod čija kontrolna znamenka odgovara, jer koriste isti oblik, i imenuje onoga kod kojeg je paket; za `H` i 15 znamenki pita i Hermes Njemačka. Ako ga još nijedan ne prepoznaje, pritisnite „Change“ i odaberite „Evri UK“ pod „Fits this number“ (samo „Evri“ je Evri International), ili zalijepite poveznicu `evri.com/track/parcel/…/details` s Evrijeve stranice ili e-poruke, koju Peek odmah prepoznaje kao Evri UK. Za 16 znamenki pita Evri UK zajedno s drugim dostavljačima kada zadnja znamenka odgovara, a samo ostale kada ne odgovara. Broj `C00HHA` s deset znamenki ide isključivo na Evri UK. Poštanski broj nije potreban, ali Peek ne može pratiti brojeve s obavijesti o pokušaju dostave.
+[Peek](/) pita i Evri UK i Evri International za upisani crtični kod čija kontrolna znamenka odgovara, jer koriste isti oblik, i imenuje onoga kod kojeg je paket; za `H` i 15 znamenki pita i Hermes u Njemačkoj. Ako ga još nijedan ne prepoznaje, pritisnite „Change“ i odaberite „Evri UK“ pod „Fits this number“ (samo „Evri“ je Evri International), ili zalijepite poveznicu `evri.com/track/parcel/…/details` s Evrijeve stranice ili e-poruke, koju Peek odmah prepoznaje kao Evri UK. Za 16 znamenki pita Evri UK zajedno s drugim dostavljačima kada zadnja znamenka odgovara, a samo ostale kada ne odgovara. Broj `C00HHA` s deset znamenki ide isključivo na Evri UK. Poštanski broj nije potreban, ali Peek ne može pratiti brojeve s obavijesti o pokušaju dostave.
 
 Vidite status, povijest, naziv pošiljatelja kad je riječ o tvrtki te, dok je paket u dostavi, Evrijev vremenski okvir po britanskom vremenu; raniji datum se ne prikazuje. Evri ne daje lokacije skeniranja, pa karta ostaje prazna. Kurirska dostava prikazuje se kao „Delivered“, bez podatka gdje je paket ostavljen. Svako drugo skeniranje koje spominje primatelja glasi „Delivery update“, dok ostala zadržavaju Evrijevu vlastitu rečenicu, a ne gore navedene naslove. Paket koji čeka u ParcelShopu ili Lockeru prikazuje se kao „Ready for pickup“, a preuzet iz ParcelShopa kao „Delivered“. Vaše ime, adresa, fotografija dostave i kodovi za preuzimanje uklanjaju se. Vremena skeniranja prikazuju se u vremenskoj zoni vašeg uređaja; na peektracker.com te u aplikacijama za iPhone i Android povijest završava retkom „Times are in your time zone:“ i njezinim nazivom.
 
-Peek provjerava do svakih 10 minuta, ili svake 2 minute kad je paket na dostavi (svakih 5 kada mora otvoriti Evrijev alat za praćenje u pregledniku), te vas može obavještavati za „Every scan“, „Important steps“ ili „Delivery only“. Češće provjere rade na dan kada Evri skenira paket za izlazak na dostavu, od 6:00 po britanskom vremenu (kad Evri pošalje svoj vremenski okvir, od pola sata prije njegova početka), i samo dok Evrijev vlastiti alat za praćenje odgovara; putem servisa za praćenje provjera ide svakih 15 minuta. Nakon dva dana bez novosti (12 sati dok paket još pokazuje „Label created“ ili „Received by carrier“) Peek provjerava jednom na sat. Pakete ne nastavlja pratiti kod drugih dostavljača.
+Peek provjerava do svakih 10 minuta, ili svake 2 minute kad je paket na dostavi (svakih 5 kada mora otvoriti Evrijev alat za praćenje u pregledniku), te vas može obavještavati za „Every scan“, „Important steps“ ili „Delivery only“. Češće provjere provode se na dan kada Evri skenira paket za izlazak na dostavu, od 6:00 po britanskom vremenu (kad Evri pošalje svoj vremenski okvir, od pola sata prije njegova početka), i samo dok Evrijev vlastiti alat za praćenje odgovara; putem servisa za praćenje provjera ide svakih 15 minuta. Nakon dva dana bez novosti (12 sati dok paket još pokazuje „Label created“ ili „Received by carrier“) Peek provjerava jednom na sat. Pakete ne nastavlja pratiti kod drugih dostavljača.
 
 ## Pitanja o praćenju Evri
 
@@ -136,6 +136,6 @@ Ne. Evri traži broj za praćenje ili broj s obavijesti o pokušaju dostave; po�
 - [Evri: Evri Premium, a network of DHL](https://www.evri.com/our-services/evri-premium-dhl) – zasebna premium mreža za vrijedne i veće pakete (pročitano 10. studenoga 2026.)
 - [GOV.UK: EVRi / DHL merger inquiry](https://www.gov.uk/cma-cases/evri-slash-dhl-merger-inquiry) – Apollo, manjinski udio DHL Groupa, odobrenje
 - [GOV.UK: Call charges](https://www.gov.uk/call-charges) – brojevi 03
-- [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – odgovornost prodavača, prodavač traži dostavljača, dostava na mjesto na koje niste pristali
+- [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – odgovornost prodavača, prodavač požuruje dostavljača, dostava na mjesto na koje niste pristali
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – što Peek čita
 :::

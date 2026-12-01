@@ -20466,6 +20466,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-otslezhivanie",
+      "title": "Отслеживание Lingdong International: номера SZLD и статусы",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "j-and-t-au",
       "catalog": "j-and-t-au",
       "slug": "jt-express-australia-tracking",
@@ -23638,6 +23646,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-vidstezhennia",
+      "title": "Відстеження Lingdong International: номери SZLD і статуси",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-vidstezhennia",
@@ -24168,6 +24184,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-pakket-volgen",
+      "title": "Lingdong International volgen: SZLD-nummers en statussen",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-tracking",
@@ -24576,6 +24600,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX spåra paket: JCZ-nummer, status och vem som levererar",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-spara-paket",
+      "title": "Lingdong International spårning: SZLD-nummer och statusar",
+      "name": "Lingdong International",
+      "color": "#0171bb"
     },
     {
       "id": "china-post",
@@ -24996,6 +25028,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-sporing",
+      "title": "Lingdong International sporing: SZLD-numre og statusser",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-tracking",
@@ -25374,6 +25414,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-sporing",
+      "title": "Lingdong International sporing: SZLD-numre og statuser",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sporing",
@@ -25750,6 +25798,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX paketin seuranta: JCZ-numerot, tilat ja toimittaja",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-paketin-seuranta",
+      "title": "Lingdong International seuranta: SZLD-koodit ja tilat",
+      "name": "Lingdong International",
+      "color": "#0171bb"
     },
     {
       "id": "china-post",
@@ -26138,6 +26194,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-sledovani-zasilek",
+      "title": "Sledování Lingdong International: čísla SZLD a stavy",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sledovani-zasilek",
@@ -26500,6 +26564,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-sledovanie-zasielok",
+      "title": "Sledovanie Lingdong International: čísla SZLD a stavy",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sledovanie-zasielok",
@@ -26860,6 +26932,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX csomagkövetés: JCZ számok, állapotok és ki kézbesít",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-csomagkovetes",
+      "title": "Lingdong International csomagkövetés: SZLD számok, állapotok",
+      "name": "Lingdong International",
+      "color": "#0171bb"
     },
     {
       "id": "china-post",

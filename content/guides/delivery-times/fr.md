@@ -7,13 +7,13 @@ published: 2026-10-14
 updated: 2026-11-27
 ---
 
-La Poste ne publie aucun horaire de livraison pour Colissimo, mais envoie un e-mail 24 h avant le passage ; Chronopost livre aussi le samedi en métropole, à une heure qui dépend de l'option choisie par l'expéditeur (par exemple avant 13 h avec Chrono 13, ou avant 10 h avec Chrono 10 selon le code postal). Colis Privé livre de 8 h à 19 h et GLS de 8 h à 18 h du lundi au vendredi ; en Belgique, bpost livre le samedi en point d'enlèvement ou distributeur (8 h à 17 h) et le dimanche à domicile (9 h à 19 h) quand la boutique a un accord.
+La Poste ne publie aucun horaire de livraison pour Colissimo, mais envoie un e-mail 24 h avant le passage ; Colissimo et Chronopost livrent aussi le samedi en métropole, Chronopost à une heure qui dépend de l'option choisie par l'expéditeur (par exemple avant 13 h avec Chrono 13, ou avant 10 h avec Chrono 10 selon le code postal). Colis Privé livre de 8 h à 19 h et GLS de 8 h à 18 h du lundi au vendredi ; en Belgique, bpost livre le samedi en point d'enlèvement ou distributeur (8 h à 17 h) et le dimanche à domicile (9 h à 19 h) quand la boutique a un accord.
 
 ## Horaires de livraison : à quelle heure livrent Colissimo, Chronopost et les autres ?
 
 | Transporteur | En semaine | Samedi | Dimanche |
 | --- | --- | --- | --- |
-| [Colissimo](carrier:la-poste) (France) | Aucun horaire publié ; un e-mail 24 h avant la livraison | – | – |
+| [Colissimo](carrier:la-poste) (France) | Aucun horaire publié ; un e-mail 24 h avant la livraison | Oui | – |
 | [Chronopost](carrier:chronopost) (France) | – | Oui, par exemple avant 13 h avec Chrono 13 | – |
 | [Colis Privé](carrier:colis-prive) (France) | De 8 h à 19 h | – | – |
 | [GLS](carrier:gls-fr) (France) | Du lundi au vendredi, de 8 h à 18 h | Non | Non |
@@ -25,7 +25,7 @@ Le tableau ne montre pas **Amazon**, qui livre aussi le soir même : dans plus d
 
 ## Chronopost, bpost et les autres livrent-ils le samedi et le dimanche ?
 
-**Le samedi**, Chronopost livre aussi en France métropolitaine, à une heure qui dépend de l'option choisie par l'expéditeur : par exemple avant 13 h avec Chrono 13, et même avant 10 h avec Chrono 10 selon le code postal. GLS France, elle, ne livre que du lundi au vendredi. En Belgique, les livreurs de Mondial Relay passent dans les Points Relais du mardi au samedi ; chez bpost et à La Poste suisse, le samedi est aussi une option :
+**Le samedi**, Colissimo et Chronopost livrent aussi en France métropolitaine ; chez Chronopost, l'heure dépend de l'option choisie par l'expéditeur : par exemple avant 13 h avec Chrono 13, et même avant 10 h avec Chrono 10 selon le code postal. GLS France, elle, ne livre que du lundi au vendredi. En Belgique, les livreurs de Mondial Relay passent dans les Points Relais du mardi au samedi ; chez bpost et à La Poste suisse, le samedi est aussi une option :
 
 - **bpost :** lettres et recommandés ne sont livrés que du lundi au vendredi. Certaines boutiques en ligne ont un accord pour faire livrer leurs colis le samedi, en point d'enlèvement ou en distributeur de colis, entre 8 h et 17 h.
 - **La Poste suisse :** le PostPac Priority est distribué du lundi au vendredi. Le samedi coûte CHF 3.80 de supplément, payé par l'expéditeur, ou par toi depuis « Gérer ponctuellement ».
@@ -98,7 +98,7 @@ La Poste suisse accepte une demande de recherche quand le délai habituel est d�
 
 Un avis de passage alors que tu attendais chez toi ? Lis [que faire après un avis de passage](guide:missed-delivery). Plus aucun scan depuis des jours ? Lis [pourquoi le suivi ne bouge plus](guide:tracking-not-updating).
 
-Peek vérifie jusqu'à toutes les 2 minutes un colis en cours de livraison chez les transporteurs qu'il lit directement, ou toutes les 5 minutes quand la vérification doit ouvrir un navigateur (le jour même, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées, dès 6 h, heure locale, et, si le transporteur donne un créneau, au plus tôt une demi-heure avant son début, et tant que c'est le suivi du transporteur qui répond), et peut te prévenir seulement quand le colis part en livraison et quand il arrive (« Livraison seulement ») : plus besoin de rafraîchir la page. Quand ce sont des services de suivi comme 17TRACK qui répondent, il vérifie ce jour-là jusqu'à toutes les 15 minutes, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées, et quelques transporteurs fixent un intervalle plus long (toutes les heures pour GLS en Allemagne, en Autriche, en Suisse, en France, aux Pays-Bas et en Pologne, pour DHL eCommerce en Pologne, pour Royal Mail, pour Poste Italiane, pour China Post et pour Morning Global ; toutes les 30 minutes pour PostNL, USPS, GOFO aux États-Unis, Cainiao, J&T Express au Brésil et Onlog Express). Quand un autre transporteur prend le relais pour la livraison, Peek suit le rythme de celui qui livre le colis.
+Peek vérifie jusqu'à toutes les 2 minutes un colis en cours de livraison chez les transporteurs qu'il lit directement, ou toutes les 5 minutes quand la vérification doit ouvrir un navigateur (le jour même, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées, dès 6 h, heure locale, et, si le transporteur donne un créneau, au plus tôt une demi-heure avant son début, et tant que c'est le suivi du transporteur qui répond), et peut te prévenir seulement quand le colis part en livraison et quand il arrive (« Livraison seulement ») : plus besoin de rafraîchir la page. Quand ce sont des services de suivi comme 17TRACK qui répondent, il vérifie ce jour-là jusqu'à toutes les 15 minutes, tant que tu as le colis ouvert à l'écran ou que tes notifications sont activées, et quelques transporteurs fixent un intervalle plus long (toutes les heures pour GLS en Allemagne, en Autriche, en Suisse, en France, aux Pays-Bas, en Pologne, en Tchéquie, en Slovaquie, en Hongrie, en Roumanie et en Slovénie, pour DHL eCommerce en Pologne, pour Royal Mail, pour China Post, pour Morning Global, pour Kuwait Post, pour PasarEX et pour Correos de Costa Rica ; toutes les heures, et toutes les 30 minutes une fois le colis en cours de livraison, pour Correios au Brésil ; toutes les 30 minutes pour PostNL, USPS, GOFO aux États-Unis, Cainiao, J&T Express au Brésil et Onlog Express ; toutes les 30 minutes, et toutes les 10 minutes une fois le colis en cours de livraison, pour Poste Italiane ; toutes les 15 minutes pour une commande Amazon suivie par le lien de suivi partagé d'Amazon). Quand un autre transporteur prend le relais pour la livraison, Peek suit le rythme de celui qui livre le colis.
 
 Quand le transporteur ne donne pas d'heure pour un colis en cours de livraison, [Peek IA](guide:peek-ai) peut en donner une s'il a un indice solide, par exemple « probablement avant 16:00 » : la plupart des colis de ce transporteur suivis par Peek étaient arrivés à cette heure-là.
 
@@ -122,7 +122,7 @@ Un piège : une consigne ouverte jour et nuit n'est remplie que les jours de liv
 :::sources
 - [La Poste : Recevoir un Colissimo à domicile](https://www.laposte.fr/conseils-pratiques/recevoir-un-colissimo-a-domicile) – e-mail 24 h avant
 - [Universal Parcel Scraper : libellés La Poste](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/la-poste/statuses.json) – « Votre colis est sur son site de distribution. Nous le préparons pour le mettre en livraison. », étape « Colis en cours de livraison »
-- [La Poste : Livraison le samedi](https://www.laposte.fr/professionnel/expedier/livraison-colis-samedi) – Chronopost le samedi, délais selon l'option : Chrono 13, Chrono 10 selon les codes postaux, en métropole (lu le 9 novembre 2026)
+- [La Poste : Livraison le samedi](https://www.laposte.fr/professionnel/expedier/livraison-colis-samedi) – Colissimo et Chronopost le samedi en métropole ; pour Chronopost, délais selon l'option : Chrono 13, Chrono 10 selon les codes postaux (lu le 1er décembre 2026)
 - [Universal Parcel Scraper : libellés Chronopost](https://github.com/plhery/universal-parcel-scraper/blob/main/carriers/chronopost/statuses.json) – « Livraison reportée de 24h »
 - [Colis Privé : Les horaires de livraison](https://colisprive.fr/aide/les-horaires-de-livraison/) – de 8 h à 19 h (lu le 9 novembre 2026)
 - [Colis Privé : J'ai eu un avis de passage](https://colisprive.fr/aide/jai-eu-un-avis-de-passage/) – relais proche, ou seconde présentation au choix (lu le 9 novembre 2026)

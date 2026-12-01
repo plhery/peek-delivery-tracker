@@ -2672,6 +2672,8 @@ class CarrierCatalogTests {
         assertEquals("AMTS099999999FS", CarrierCatalog.normalize("AMTS099999999FS"))
         assertEquals("SWECN999999999970YQ", CarrierCatalog.normalize("SWENC 999999999970 YQ"))
         assertEquals("SWENC99999999970YQ", CarrierCatalog.normalize("SWENC99999999970YQ"))
+        assertEquals("YWE00009999999975", CarrierCatalog.normalize("ywe OOOO 9999 9999 75"))
+        assertEquals("YWEOOOO999999997", CarrierCatalog.normalize("YWEOOOO999999997"))
         assertEquals("JD00003099999999999999999", CarrierCatalog.normalize("JD00003099999999999999999"))
     }
 

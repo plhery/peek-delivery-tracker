@@ -40428,7 +40428,7 @@
       "timezone": "Africa/Johannesburg",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "citi-sprint"
       },
       "trackingUrlTemplate": "https://portal.citisprint.co.za/track?ref={trackingNumber}",
       "linkRules": [
@@ -40929,12 +40929,23 @@
       "timezone": "America/Detroit",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "promed-delivery"
       },
-      "linkRules": [],
+      "linkRules": [
+        {
+          "domains": [
+            "promeddel.e-courier.com"
+          ],
+          "pathPattern": "^/promeddel/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
       "detectionRules": [],
       "trackingSearchUrl": "https://promeddel.e-courier.com/promeddel/home/wizard_tracking.asp",
-      "helpUrl": "https://promeddel.e-courier.com/promeddel/home/AboutTemplate.asp?SubMenuID=0"
+      "helpUrl": "https://promeddel.e-courier.com/promeddel/home/AboutTemplate.asp?SubMenuID=0",
+      "trackingUrlTemplate": "https://promeddel.e-courier.com/promeddel/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}"
     },
     "shipx-asia": {
       "displayName": "ShipX",
@@ -94871,6 +94882,2812 @@
         }
       ],
       "detectionRules": []
+    },
+    "1-800-courier": {
+      "displayName": "1-800 Courier",
+      "aliases": [
+        "1-800-Courier"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#3100e6",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "1-800-courier"
+      },
+      "trackingUrlTemplate": "https://1800courier.e-courier.com/1800courier/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "1800courier.e-courier.com"
+          ],
+          "pathPattern": "^/1800courier/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://1800courier.e-courier.com/1800courier/home/Wizard_tracking.asp"
+    },
+    "5th-dimension-logistix": {
+      "displayName": "5th Dimension Logistix",
+      "countries": [
+        "US"
+      ],
+      "color": "#565897",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "5th-dimension-logistix"
+      },
+      "trackingUrlTemplate": "https://5dmlx.e-courier.com/5dmlx/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "5dmlx.e-courier.com"
+          ],
+          "pathPattern": "^/5dmlx/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://5dmlx.e-courier.com/5dmlx/home/Wizard_tracking.asp"
+    },
+    "a-t-delivery": {
+      "displayName": "A&T Delivery",
+      "countries": [
+        "US"
+      ],
+      "color": "#cc0000",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "a-t-delivery"
+      },
+      "trackingUrlTemplate": "https://atdelivery.e-courier.com/atdelivery/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "atdelivery.e-courier.com"
+          ],
+          "pathPattern": "^/atdelivery/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://atdelivery.e-courier.com/atdelivery/home/Wizard_tracking.asp"
+    },
+    "a-truck-express": {
+      "displayName": "A Truck Express",
+      "countries": [
+        "US"
+      ],
+      "color": "#885629",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "a-truck-express"
+      },
+      "trackingUrlTemplate": "https://atruck.e-courier.com/atruck/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "atruck.e-courier.com"
+          ],
+          "pathPattern": "^/atruck/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://atruck.e-courier.com/atruck/home/Wizard_tracking.asp"
+    },
+    "a1-sameday": {
+      "displayName": "A1 Sameday",
+      "aliases": [
+        "A-1 Sameday"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#86c368",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "a1-sameday"
+      },
+      "trackingUrlTemplate": "https://a1express.e-courier.com/a1express/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "a1express.e-courier.com"
+          ],
+          "pathPattern": "^/a1express/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://a1express.e-courier.com/a1express/home/Wizard_tracking.asp"
+    },
+    "allied-couriers-and-logistics": {
+      "displayName": "Allied Couriers & Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#8ba2b9",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "allied-couriers-and-logistics"
+      },
+      "trackingUrlTemplate": "https://allied.e-courier.com/allied/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "allied.e-courier.com"
+          ],
+          "pathPattern": "^/allied/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://allied.e-courier.com/allied/home/Wizard_tracking.asp"
+    },
+    "am-plus-services": {
+      "displayName": "Am-Plus Services",
+      "countries": [
+        "CA"
+      ],
+      "color": "#001edc",
+      "selectable": true,
+      "timezone": "America/Toronto",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "am-plus-services"
+      },
+      "trackingUrlTemplate": "https://amplusserv.e-courier.com/amplusserv/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "amplusserv.e-courier.com"
+          ],
+          "pathPattern": "^/amplusserv/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://amplusserv.e-courier.com/amplusserv/home/Wizard_tracking.asp"
+    },
+    "ampm-courier": {
+      "displayName": "AMPM Courier Services",
+      "countries": [
+        "US"
+      ],
+      "color": "#8aa9c6",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ampm-courier"
+      },
+      "trackingUrlTemplate": "https://ampm.e-courier.com/ampm/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ampm.e-courier.com"
+          ],
+          "pathPattern": "^/ampm/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ampm.e-courier.com/ampm/home/Wizard_tracking.asp"
+    },
+    "angelsxpress": {
+      "displayName": "AngelsXpress",
+      "countries": [
+        "US"
+      ],
+      "color": "#3d85c6",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "angelsxpress"
+      },
+      "trackingUrlTemplate": "https://angelsxpress.e-courier.com/angelsxpress/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "angelsxpress.e-courier.com"
+          ],
+          "pathPattern": "^/angelsxpress/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://angelsxpress.e-courier.com/angelsxpress/home/Wizard_tracking.asp"
+    },
+    "apollo-couriers": {
+      "displayName": "Apollo Couriers",
+      "countries": [
+        "US"
+      ],
+      "color": "#f39200",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "apollo-couriers"
+      },
+      "trackingUrlTemplate": "https://apollo.e-courier.com/apollo/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "apollo.e-courier.com",
+            "apollocouriers.e-courier.com",
+            "dmg.e-courier.com"
+          ],
+          "pathPattern": "^/(?:apollo|apollocouriers|dmg)/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://apollo.e-courier.com/apollo/home/Wizard_tracking.asp"
+    },
+    "apollo-messenger-service": {
+      "displayName": "Apollo Messenger Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#b59117",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "apollo-messenger-service"
+      },
+      "trackingUrlTemplate": "https://ams.e-courier.com/ams/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ams.e-courier.com"
+          ],
+          "pathPattern": "^/ams/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ams.e-courier.com/ams/home/Wizard_tracking.asp"
+    },
+    "aptekor-couriers": {
+      "displayName": "Aptekor Couriers",
+      "aliases": [
+        "Aptekor"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#223e69",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "aptekor-couriers"
+      },
+      "trackingUrlTemplate": "https://aptekor.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "aptekor.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://aptekor.pperfect.com/",
+      "helpUrl": "https://www.aptekorcouriers.co.za/"
+    },
+    "atlas-express-courier": {
+      "displayName": "Atlas Express Courier",
+      "countries": [
+        "US"
+      ],
+      "color": "#b60203",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "atlas-express-courier"
+      },
+      "trackingUrlTemplate": "https://atlasworldexp.e-courier.com/atlasworldexp/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "atlasworldexp.e-courier.com"
+          ],
+          "pathPattern": "^/atlasworldexp/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://atlasworldexp.e-courier.com/atlasworldexp/home/Wizard_tracking.asp"
+    },
+    "bee-line-delivery-service": {
+      "displayName": "Bee-Line Delivery Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#0068b3",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bee-line-delivery-service"
+      },
+      "trackingUrlTemplate": "https://beeline.e-courier.com/beeline/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "beeline.e-courier.com"
+          ],
+          "pathPattern": "^/beeline/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://beeline.e-courier.com/beeline/home/Wizard_tracking.asp"
+    },
+    "big-tex-delivery-service": {
+      "displayName": "Big Tex Delivery Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#cc5533",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "big-tex-delivery-service"
+      },
+      "trackingUrlTemplate": "https://bigtex.e-courier.com/bigtex/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bigtex.e-courier.com"
+          ],
+          "pathPattern": "^/bigtex/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bigtex.e-courier.com/bigtex/home/Wizard_tracking.asp"
+    },
+    "blue-marble-global-services": {
+      "displayName": "Blue Marble Global Services",
+      "countries": [
+        "US"
+      ],
+      "color": "#2d2b7c",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "blue-marble-global-services"
+      },
+      "trackingUrlTemplate": "https://bluemarble.e-courier.com/bluemarble/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bluemarble.e-courier.com"
+          ],
+          "pathPattern": "^/bluemarble/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bluemarble.e-courier.com/bluemarble/home/Wizard_tracking.asp"
+    },
+    "bright-delivery-service": {
+      "displayName": "Bright Delivery Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#f92237",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bright-delivery-service"
+      },
+      "trackingUrlTemplate": "https://bright.e-courier.com/bright/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bright.e-courier.com"
+          ],
+          "pathPattern": "^/bright/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bright.e-courier.com/bright/home/Wizard_tracking.asp"
+    },
+    "bullet-courier": {
+      "displayName": "Bullet Courier",
+      "countries": [
+        "US"
+      ],
+      "color": "#c72429",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bullet-courier"
+      },
+      "trackingUrlTemplate": "https://bullet.e-courier.com/bullet/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bullet.e-courier.com"
+          ],
+          "pathPattern": "^/bullet/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bullet.e-courier.com/bullet/home/Wizard_tracking.asp"
+    },
+    "capitol-express-and-warehousing": {
+      "displayName": "Capitol Express & Warehousing",
+      "countries": [
+        "US"
+      ],
+      "color": "#333399",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "capitol-express-and-warehousing"
+      },
+      "trackingUrlTemplate": "https://capitolexpress.e-courier.com/capitolexpress/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "capitolexpress.e-courier.com"
+          ],
+          "pathPattern": "^/capitolexpress/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://capitolexpress.e-courier.com/capitolexpress/home/Wizard_tracking.asp"
+    },
+    "cardinal-messenger": {
+      "displayName": "Cardinal Messenger",
+      "countries": [
+        "US"
+      ],
+      "color": "#b81417",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cardinal-messenger"
+      },
+      "trackingUrlTemplate": "https://cardinalmessenger.e-courier.com/cardinalmessenger/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "cardinalmessenger.e-courier.com"
+          ],
+          "pathPattern": "^/cardinalmessenger/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cardinalmessenger.e-courier.com/cardinalmessenger/home/Wizard_tracking.asp"
+    },
+    "casella-express": {
+      "displayName": "Casella Express",
+      "countries": [
+        "AU"
+      ],
+      "color": "#402868",
+      "selectable": true,
+      "timezone": "Australia/Sydney",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "casella-express"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/31418/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/31418/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.transvirtual.com/Track/31418",
+      "helpUrl": "https://casellaexpress.com.au/contact/"
+    },
+    "chf-global-logistics": {
+      "displayName": "CHF Global Logistics",
+      "aliases": [
+        "CHF"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#ff4900",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "chf-global-logistics"
+      },
+      "trackingUrlTemplate": "https://chfgloballogistics.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "chfgloballogistics.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://chfgloballogistics.pperfect.com/",
+      "helpUrl": "https://www.chf.co.za/"
+    },
+    "chicago-messenger-service": {
+      "displayName": "Chicago Messenger Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#ed2637",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "chicago-messenger-service"
+      },
+      "trackingUrlTemplate": "https://chicago.e-courier.com/chicago/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "chicago.e-courier.com"
+          ],
+          "pathPattern": "^/chicago/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://chicago.e-courier.com/chicago/home/Wizard_tracking.asp"
+    },
+    "cloud-logistics-za": {
+      "displayName": "Cloud Logistics",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#98c13d",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cloud-logistics-za"
+      },
+      "trackingUrlTemplate": "https://cloudlogistics.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "cloudlogistics.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cloudlogistics.pperfect.com/",
+      "helpUrl": "https://cloudlogistics.co.za/"
+    },
+    "code-transport": {
+      "displayName": "Code Transport",
+      "countries": [
+        "AU"
+      ],
+      "color": "#080838",
+      "selectable": true,
+      "timezone": "Australia/Melbourne",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "code-transport"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/764469/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/764469/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mydel.info/Track/764469/",
+      "helpUrl": "https://codetransport.com.au/contact"
+    },
+    "courier-now": {
+      "displayName": "Courier Now",
+      "countries": [
+        "US"
+      ],
+      "color": "#3a5665",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "courier-now"
+      },
+      "trackingUrlTemplate": "https://cnow.e-courier.com/cnow/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "cnow.e-courier.com"
+          ],
+          "pathPattern": "^/cnow/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cnow.e-courier.com/cnow/home/Wizard_tracking.asp"
+    },
+    "courier-solutions-za": {
+      "displayName": "Courier Solutions",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#18185a",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "courier-solutions-za"
+      },
+      "trackingUrlTemplate": "https://couriersolutions.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "couriersolutions.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://couriersolutions.pperfect.com/",
+      "helpUrl": "https://couriersolutions.co.za/"
+    },
+    "couriernet": {
+      "displayName": "CourierNet",
+      "countries": [
+        "US"
+      ],
+      "color": "#ea443c",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "couriernet"
+      },
+      "trackingUrlTemplate": "https://couriernet.e-courier.com/couriernet/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "couriernet.e-courier.com"
+          ],
+          "pathPattern": "^/couriernet/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://couriernet.e-courier.com/couriernet/home/Wizard_tracking.asp"
+    },
+    "crosstown-courier-service": {
+      "displayName": "Crosstown Courier Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#214a7b",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "crosstown-courier-service"
+      },
+      "trackingUrlTemplate": "https://crosstowncourier.e-courier.com/crosstowncourier/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "crosstowncourier.e-courier.com"
+          ],
+          "pathPattern": "^/crosstowncourier/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://crosstowncourier.e-courier.com/crosstowncourier/home/Wizard_tracking.asp"
+    },
+    "cwiq-cargo": {
+      "displayName": "CWiQ Cargo",
+      "aliases": [
+        "CWiQ"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#458cfc",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cwiq-cargo"
+      },
+      "trackingUrlTemplate": "https://cwiqcargo.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "cwiqcargo.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cwiqcargo.pperfect.com/",
+      "helpUrl": "https://www.cwiqcargo.co.za/"
+    },
+    "dedicated-logistic-solutions": {
+      "displayName": "Dedicated Logistic Solutions",
+      "countries": [
+        "US"
+      ],
+      "color": "#0598c5",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dedicated-logistic-solutions"
+      },
+      "trackingUrlTemplate": "https://dlsokc.e-courier.com/dlsokc/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dlsokc.e-courier.com"
+          ],
+          "pathPattern": "^/dlsokc/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dlsokc.e-courier.com/dlsokc/home/Wizard_tracking.asp"
+    },
+    "delicate-courier": {
+      "displayName": "Delicate Courier",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#e84a8a",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "delicate-courier"
+      },
+      "trackingUrlTemplate": "https://portal.delicatecourier.co.za/track?ref={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.delicatecourier.co.za"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "ref"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://delicatecourier.co.za/track",
+      "helpUrl": "https://delicatecourier.co.za/contact"
+    },
+    "derochers-trucking-and-courier-services": {
+      "displayName": "DeRochers Trucking & Courier Services",
+      "aliases": [
+        "DeRochers Trucking"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#2904c7",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "derochers-trucking-and-courier-services"
+      },
+      "trackingUrlTemplate": "https://dtcs.e-courier.com/dtcs/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dtcs.e-courier.com"
+          ],
+          "pathPattern": "^/dtcs/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dtcs.e-courier.com/dtcs/home/Wizard_tracking.asp"
+    },
+    "direct-couriers-inc": {
+      "displayName": "Direct Couriers Inc",
+      "countries": [
+        "US"
+      ],
+      "color": "#950000",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "direct-couriers-inc"
+      },
+      "trackingUrlTemplate": "https://directcouriers.e-courier.com/directcouriers/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "directcouriers.e-courier.com"
+          ],
+          "pathPattern": "^/directcouriers/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://directcouriers.e-courier.com/directcouriers/home/Wizard_tracking.asp"
+    },
+    "direct-rush": {
+      "displayName": "Direct Rush",
+      "countries": [
+        "US"
+      ],
+      "color": "#291748",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "direct-rush"
+      },
+      "trackingUrlTemplate": "https://directrush.e-courier.com/directrush/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "directrush.e-courier.com"
+          ],
+          "pathPattern": "^/directrush/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://directrush.e-courier.com/directrush/home/Wizard_tracking.asp"
+    },
+    "direct-transport": {
+      "displayName": "Direct Transport",
+      "countries": [
+        "US"
+      ],
+      "color": "#10104a",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "direct-transport"
+      },
+      "trackingUrlTemplate": "https://directtransport.e-courier.com/directtransport/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "directtransport.e-courier.com",
+            "dtseattle.e-courier.com"
+          ],
+          "pathPattern": "^/(?:directtransport|dtseattle)/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://directtransport.e-courier.com/directtransport/home/Wizard_tracking.asp"
+    },
+    "distribution-solution": {
+      "displayName": "Distribution Solution",
+      "countries": [
+        "US"
+      ],
+      "color": "#970604",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "distribution-solution"
+      },
+      "trackingUrlTemplate": "https://distributionsolution.e-courier.com/distributionsolution/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "distributionsolution.e-courier.com"
+          ],
+          "pathPattern": "^/distributionsolution/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://distributionsolution.e-courier.com/distributionsolution/home/Wizard_tracking.asp"
+    },
+    "dmc-logistics": {
+      "displayName": "DMC Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#013d7e",
+      "selectable": true,
+      "timezone": "America/Denver",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dmc-logistics"
+      },
+      "trackingUrlTemplate": "https://dmc.e-courier.com/dmc/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dmc.e-courier.com"
+          ],
+          "pathPattern": "^/dmc/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dmc.e-courier.com/dmc/home/Wizard_tracking.asp"
+    },
+    "doble-express-transport": {
+      "displayName": "Doble Express Transport",
+      "aliases": [
+        "DXT"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "color": "#f07020",
+      "selectable": true,
+      "timezone": "Australia/Sydney",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "doble-express-transport"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/10654/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/10654/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dxt.com.au/",
+      "helpUrl": "https://dxt.com.au/contact-us-2/"
+    },
+    "dt-solutions": {
+      "displayName": "D.T. Solutions",
+      "aliases": [
+        "DT Solutions",
+        "Time Sensitive"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#1a5cb2",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dt-solutions"
+      },
+      "trackingUrlTemplate": "https://dtsolutions.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dtsolutions.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dtsolutions.pperfect.com/",
+      "helpUrl": "https://timesensitive.co.za/"
+    },
+    "eastern-medical-courier": {
+      "displayName": "Eastern Medical Courier",
+      "countries": [
+        "US"
+      ],
+      "color": "#002266",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "eastern-medical-courier"
+      },
+      "trackingUrlTemplate": "https://emc.e-courier.com/emc/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "emc.e-courier.com"
+          ],
+          "pathPattern": "^/emc/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://emc.e-courier.com/emc/home/Wizard_tracking.asp"
+    },
+    "el-express": {
+      "displayName": "EL Express",
+      "aliases": [
+        "ELX"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#2c4d2e",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "el-express"
+      },
+      "trackingUrlTemplate": "https://elexpress.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "elexpress.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://elexpress.pperfect.com/",
+      "helpUrl": "https://elexpress.co.za/"
+    },
+    "epx-courier": {
+      "displayName": "E.P.X. Courier Services",
+      "aliases": [
+        "EPX"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#1f3674",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "epx-courier"
+      },
+      "trackingUrlTemplate": "https://epx.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "epx.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://epx.pperfect.com/",
+      "helpUrl": "https://epx.co.za/"
+    },
+    "erc-delivery-service": {
+      "displayName": "ERC Delivery Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#e6098a",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "erc-delivery-service"
+      },
+      "trackingUrlTemplate": "https://erc.e-courier.com/erc/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "erc.e-courier.com"
+          ],
+          "pathPattern": "^/erc/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://erc.e-courier.com/erc/home/Wizard_tracking.asp"
+    },
+    "eveready-express": {
+      "displayName": "Eveready Express",
+      "countries": [
+        "US"
+      ],
+      "color": "#0b276c",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "eveready-express"
+      },
+      "trackingUrlTemplate": "https://eveready.e-courier.com/eveready/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "eveready.e-courier.com"
+          ],
+          "pathPattern": "^/eveready/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://eveready.e-courier.com/eveready/home/Wizard_tracking.asp"
+    },
+    "ews-logistics": {
+      "displayName": "EWS Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#132c51",
+      "selectable": true,
+      "timezone": "America/Indiana/Indianapolis",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ews-logistics"
+      },
+      "trackingUrlTemplate": "https://ews.e-courier.com/ews/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ews.e-courier.com"
+          ],
+          "pathPattern": "^/ews/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ews.e-courier.com/ews/home/Wizard_tracking.asp"
+    },
+    "expak-logistics": {
+      "displayName": "Expak Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#274fa3",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "expak-logistics"
+      },
+      "trackingUrlTemplate": "https://expak.e-courier.com/expak/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "expak.e-courier.com"
+          ],
+          "pathPattern": "^/expak/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://expak.e-courier.com/expak/home/Wizard_tracking.asp"
+    },
+    "expedient-logistics": {
+      "displayName": "Expedient Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#02017a",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "expedient-logistics"
+      },
+      "trackingUrlTemplate": "https://expedient.e-courier.com/expedient/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "expedient.e-courier.com"
+          ],
+          "pathPattern": "^/expedient/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://expedient.e-courier.com/expedient/home/Wizard_tracking.asp"
+    },
+    "expert-delivery-services": {
+      "displayName": "Expert Delivery Services",
+      "countries": [
+        "US"
+      ],
+      "color": "#997527",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "expert-delivery-services"
+      },
+      "trackingUrlTemplate": "https://eds.e-courier.com/eds/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "eds.e-courier.com"
+          ],
+          "pathPattern": "^/eds/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://eds.e-courier.com/eds/home/Wizard_tracking.asp"
+    },
+    "expressit-delivery": {
+      "displayName": "ExpressIt Delivery",
+      "countries": [
+        "US"
+      ],
+      "color": "#05357a",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "expressit-delivery"
+      },
+      "trackingUrlTemplate": "https://expressit.e-courier.com/expressit/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "expressit.e-courier.com"
+          ],
+          "pathPattern": "^/expressit/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://expressit.e-courier.com/expressit/home/Wizard_tracking.asp"
+    },
+    "fftm": {
+      "displayName": "FFTM",
+      "aliases": [
+        "FFTM Pty Ltd"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "color": "#e7ac3c",
+      "selectable": true,
+      "timezone": "Australia/Brisbane",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fftm"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/766545/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/766545/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.transvirtual.com/Track/766545",
+      "helpUrl": "https://www.fftm.com.au/"
+    },
+    "first-delivery-and-logistics": {
+      "displayName": "First Delivery & Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#0000ff",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "first-delivery-and-logistics"
+      },
+      "trackingUrlTemplate": "https://firstdelivery.e-courier.com/firstdelivery/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "firstdelivery.e-courier.com"
+          ],
+          "pathPattern": "^/firstdelivery/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://firstdelivery.e-courier.com/firstdelivery/home/Wizard_tracking.asp"
+    },
+    "first-light-couriers": {
+      "displayName": "First Light Couriers",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#1a1b19",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "first-light-couriers"
+      },
+      "trackingUrlTemplate": "https://firstlightcouriers.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "firstlightcouriers.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://firstlightcouriers.pperfect.com/",
+      "helpUrl": "https://www.firstlightcouriers.com/"
+    },
+    "freight-innovations": {
+      "displayName": "Freight Innovations",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#253b84",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "freight-innovations"
+      },
+      "trackingUrlTemplate": "https://freight-innovations.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "freight-innovations.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://freight-innovations.pperfect.com/",
+      "helpUrl": "https://freight-innovations.co.za/"
+    },
+    "ftl-express": {
+      "displayName": "FTL Express",
+      "aliases": [
+        "Faster Than Light Express"
+      ],
+      "countries": [
+        "CA"
+      ],
+      "color": "#080808",
+      "selectable": true,
+      "timezone": "America/Toronto",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ftl-express"
+      },
+      "trackingUrlTemplate": "https://ftl.e-courier.com/ftl/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ftl.e-courier.com"
+          ],
+          "pathPattern": "^/ftl/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ftl.e-courier.com/ftl/home/Wizard_tracking.asp"
+    },
+    "fusion-logistics": {
+      "displayName": "Fusion Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#f44718",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fusion-logistics"
+      },
+      "trackingUrlTemplate": "https://fusion.e-courier.com/fusion/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "fusion.e-courier.com"
+          ],
+          "pathPattern": "^/fusion/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://fusion.e-courier.com/fusion/home/Wizard_tracking.asp"
+    },
+    "go-girl-couriers": {
+      "displayName": "Go Girl Couriers",
+      "aliases": [
+        "Go Girl"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#d62592",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "go-girl-couriers"
+      },
+      "trackingUrlTemplate": "https://gogirl.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "gogirl.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://gogirl.pperfect.com/",
+      "helpUrl": "https://gogirlcouriers.co.za/"
+    },
+    "gold-cross-courier": {
+      "displayName": "Gold Cross Courier",
+      "countries": [
+        "US"
+      ],
+      "color": "#362978",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gold-cross-courier"
+      },
+      "trackingUrlTemplate": "https://purplemountain.e-courier.com/purplemountain/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "purplemountain.e-courier.com"
+          ],
+          "pathPattern": "^/purplemountain/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://purplemountain.e-courier.com/purplemountain/home/Wizard_tracking.asp"
+    },
+    "granite-state-shuttle-service": {
+      "displayName": "Granite State Shuttle Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#397f00",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "granite-state-shuttle-service"
+      },
+      "trackingUrlTemplate": "https://granitestate.e-courier.com/granitestate/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "granitestate.e-courier.com"
+          ],
+          "pathPattern": "^/granitestate/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://granitestate.e-courier.com/granitestate/home/Wizard_tracking.asp"
+    },
+    "hotline-delivery-systems": {
+      "displayName": "Hotline Delivery Systems",
+      "countries": [
+        "US"
+      ],
+      "color": "#990000",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hotline-delivery-systems"
+      },
+      "trackingUrlTemplate": "https://hotline.e-courier.com/hotline/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "hotline.e-courier.com"
+          ],
+          "pathPattern": "^/hotline/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hotline.e-courier.com/hotline/home/Wizard_tracking.asp"
+    },
+    "ict-south-africa": {
+      "displayName": "ICT South Africa",
+      "aliases": [
+        "ICT-SA"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#954399",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ict-south-africa"
+      },
+      "trackingUrlTemplate": "https://ict-sa.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ict-sa.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ict-sa.pperfect.com/",
+      "helpUrl": "https://www.ict-sa.co.za/"
+    },
+    "indy-stealth-logistics": {
+      "displayName": "Indy-Stealth Logistics",
+      "countries": [
+        "US"
+      ],
+      "color": "#66ccff",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "indy-stealth-logistics"
+      },
+      "trackingUrlTemplate": "https://indystealth.e-courier.com/indystealth/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "indystealth.e-courier.com"
+          ],
+          "pathPattern": "^/indystealth/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://indystealth.e-courier.com/indystealth/home/Wizard_tracking.asp"
+    },
+    "interstate-express-messenger-service": {
+      "displayName": "Interstate Express Messenger Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#f33344",
+      "selectable": true,
+      "timezone": "America/Denver",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "interstate-express-messenger-service"
+      },
+      "trackingUrlTemplate": "https://iexdenver.e-courier.com/iexdenver/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "iexdenver.e-courier.com"
+          ],
+          "pathPattern": "^/iexdenver/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://iexdenver.e-courier.com/iexdenver/home/Wizard_tracking.asp"
+    },
+    "klm-express": {
+      "displayName": "KLM Express Logistics",
+      "aliases": [
+        "KLM Express"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#25283b",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "klm-express"
+      },
+      "trackingUrlTemplate": "https://portal.klmexpress.co.za/track?ref={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.klmexpress.co.za"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "ref"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.klmexpress.co.za/track",
+      "helpUrl": "https://klmexpress.co.za/#contact"
+    },
+    "local-freight": {
+      "displayName": "Local Freight",
+      "countries": [
+        "AU"
+      ],
+      "color": "#e02028",
+      "selectable": true,
+      "timezone": "Australia/Brisbane",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "local-freight"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/562313/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/562313/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://localfreight.com.au/support/track-and-trace",
+      "helpUrl": "https://localfreight.com.au/contact-us"
+    },
+    "logistics-365": {
+      "displayName": "Logistics 365",
+      "aliases": [
+        "Logistics365"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#195997",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "logistics-365"
+      },
+      "trackingUrlTemplate": "https://logistics365.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "logistics365.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://logistics365.pperfect.com/",
+      "helpUrl": "https://logistics365.co.za/"
+    },
+    "mercury-service": {
+      "displayName": "Mercury Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#04523c",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mercury-service"
+      },
+      "trackingUrlTemplate": "https://mercury.e-courier.com/mercury/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mercury.e-courier.com"
+          ],
+          "pathPattern": "^/mercury/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mercury.e-courier.com/mercury/home/Wizard_tracking.asp"
+    },
+    "mms-courier": {
+      "displayName": "MMS Courier",
+      "countries": [
+        "US"
+      ],
+      "color": "#013c6d",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mms-courier"
+      },
+      "trackingUrlTemplate": "https://mms.e-courier.com/mms/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mms.e-courier.com"
+          ],
+          "pathPattern": "^/mms/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mms.e-courier.com/mms/home/Wizard_tracking.asp"
+    },
+    "multi-transport-logistics": {
+      "displayName": "Multi Transport & Logistics",
+      "aliases": [
+        "Multi Transport Services",
+        "Multi Transport Services Pty Ltd"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "color": "#f87850",
+      "selectable": true,
+      "timezone": "Australia/Sydney",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "multi-transport-logistics"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/313217/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/313217/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://multitransport.com.au/trackjob/",
+      "helpUrl": "https://multitransport.com.au/contact-us/"
+    },
+    "nale-logistics-and-expedite": {
+      "displayName": "Nale Logistics & Expedite",
+      "aliases": [
+        "Nale Logistics"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#b70105",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "nale-logistics-and-expedite"
+      },
+      "trackingUrlTemplate": "https://nale.e-courier.com/nale/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "nale.e-courier.com"
+          ],
+          "pathPattern": "^/nale/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://nale.e-courier.com/nale/home/Wizard_tracking.asp"
+    },
+    "next-day-express": {
+      "displayName": "Next Day Express",
+      "countries": [
+        "US"
+      ],
+      "color": "#e1261d",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "next-day-express"
+      },
+      "trackingUrlTemplate": "https://nde.e-courier.com/nde/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "nde.e-courier.com"
+          ],
+          "pathPattern": "^/nde/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://nde.e-courier.com/nde/home/Wizard_tracking.asp"
+    },
+    "on-time-messenger-service": {
+      "displayName": "On Time Messenger Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#0149a4",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "on-time-messenger-service"
+      },
+      "trackingUrlTemplate": "https://ontime.e-courier.com/ontime/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ontime.e-courier.com"
+          ],
+          "pathPattern": "^/ontime/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ontime.e-courier.com/ontime/home/Wizard_tracking.asp"
+    },
+    "penn-star-transport": {
+      "displayName": "Penn Star Transport",
+      "countries": [
+        "US"
+      ],
+      "color": "#7b0604",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "penn-star-transport"
+      },
+      "trackingUrlTemplate": "https://pennstar.e-courier.com/pennstar/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "pennstar.e-courier.com"
+          ],
+          "pathPattern": "^/pennstar/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://pennstar.e-courier.com/pennstar/home/Wizard_tracking.asp"
+    },
+    "power-house-courier": {
+      "displayName": "Power House Courier",
+      "countries": [
+        "US"
+      ],
+      "color": "#291d00",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "power-house-courier"
+      },
+      "trackingUrlTemplate": "https://powerhouse.e-courier.com/powerhouse/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "powerhouse.e-courier.com"
+          ],
+          "pathPattern": "^/powerhouse/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://powerhouse.e-courier.com/powerhouse/home/Wizard_tracking.asp"
+    },
+    "prestige-delivery-service": {
+      "displayName": "Prestige Delivery Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#005599",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "prestige-delivery-service"
+      },
+      "trackingUrlTemplate": "https://prestige.e-courier.com/prestige/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "prestige.e-courier.com"
+          ],
+          "pathPattern": "^/prestige/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://prestige.e-courier.com/prestige/home/Wizard_tracking.asp"
+    },
+    "prestige-expeditors": {
+      "displayName": "Prestige Expeditors",
+      "countries": [
+        "US"
+      ],
+      "color": "#0143bd",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "prestige-expeditors"
+      },
+      "trackingUrlTemplate": "https://prestigeexpeditors.e-courier.com/prestigeexpeditors/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "prestigeexpeditors.e-courier.com"
+          ],
+          "pathPattern": "^/prestigeexpeditors/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://prestigeexpeditors.e-courier.com/prestigeexpeditors/home/Wizard_tracking.asp"
+    },
+    "primetime-delivery-and-warehouse": {
+      "displayName": "Primetime Delivery & Warehouse",
+      "countries": [
+        "US"
+      ],
+      "color": "#831e18",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "primetime-delivery-and-warehouse"
+      },
+      "trackingUrlTemplate": "https://primetime.e-courier.com/primetime/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "primetime.e-courier.com"
+          ],
+          "pathPattern": "^/primetime/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://primetime.e-courier.com/primetime/home/Wizard_tracking.asp"
+    },
+    "priority-dispatch": {
+      "displayName": "Priority Dispatch",
+      "aliases": [
+        "PDI"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#ea2431",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "priority-dispatch"
+      },
+      "trackingUrlTemplate": "https://prioritydispatch.e-courier.com/prioritydispatch/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "prioritydispatch.e-courier.com"
+          ],
+          "pathPattern": "^/prioritydispatch/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://prioritydispatch.e-courier.com/prioritydispatch/home/Wizard_tracking.asp"
+    },
+    "reliable-delivery": {
+      "displayName": "Reliable Delivery",
+      "countries": [
+        "US"
+      ],
+      "color": "#634d09",
+      "selectable": true,
+      "timezone": "America/Detroit",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "reliable-delivery"
+      },
+      "trackingUrlTemplate": "https://reliabledelivery.e-courier.com/reliabledelivery/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "reliabledelivery.e-courier.com"
+          ],
+          "pathPattern": "^/reliabledelivery/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://reliabledelivery.e-courier.com/reliabledelivery/home/Wizard_tracking.asp"
+    },
+    "reymar-freight": {
+      "displayName": "Reymar Freight",
+      "aliases": [
+        "Reymar"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#c79310",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "reymar-freight"
+      },
+      "trackingUrlTemplate": "https://reymarfreight.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "reymarfreight.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://reymarfreight.pperfect.com/",
+      "helpUrl": "https://www.reymarfreight.com/"
+    },
+    "rhenus-za": {
+      "displayName": "Rhenus South Africa",
+      "aliases": [
+        "Rhenus Express South Africa"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#00499a",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rhenus-za"
+      },
+      "trackingUrlTemplate": "https://rhenusexpress.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rhenusexpress.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rhenusexpress.pperfect.com/",
+      "helpUrl": "https://www.rhenus.group/za/"
+    },
+    "river-city-rush": {
+      "displayName": "River City Rush",
+      "countries": [
+        "US"
+      ],
+      "color": "#d70001",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "river-city-rush"
+      },
+      "trackingUrlTemplate": "https://rivercity.e-courier.com/rivercity/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rivercity.e-courier.com"
+          ],
+          "pathPattern": "^/rivercity/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rivercity.e-courier.com/rivercity/home/Wizard_tracking.asp"
+    },
+    "route-messengers-of-pennsylvania": {
+      "displayName": "Route Messengers of Pennsylvania",
+      "aliases": [
+        "RMP"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#e51937",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "route-messengers-of-pennsylvania"
+      },
+      "trackingUrlTemplate": "https://rmp.e-courier.com/rmp/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rmp.e-courier.com"
+          ],
+          "pathPattern": "^/rmp/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rmp.e-courier.com/rmp/home/Wizard_tracking.asp"
+    },
+    "rush-247-courier": {
+      "displayName": "Rush 24/7 Courier",
+      "countries": [
+        "US"
+      ],
+      "color": "#35b3e5",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rush-247-courier"
+      },
+      "trackingUrlTemplate": "https://rush247.e-courier.com/rush247/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rush247.e-courier.com"
+          ],
+          "pathPattern": "^/rush247/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rush247.e-courier.com/rush247/home/Wizard_tracking.asp"
+    },
+    "se-national-transport": {
+      "displayName": "SE National Transport",
+      "aliases": [
+        "SE National"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "color": "#0078c0",
+      "selectable": true,
+      "timezone": "Australia/Melbourne",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "se-national-transport"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/79569/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/79569/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.senational.com.au/track-and-trace",
+      "helpUrl": "https://www.senational.com.au/"
+    },
+    "seca-international": {
+      "displayName": "SECA International",
+      "aliases": [
+        "SECA"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#96c249",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "seca-international"
+      },
+      "trackingUrlTemplate": "https://secainternational.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "secainternational.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://secainternational.pperfect.com/",
+      "helpUrl": "https://www.secaint.co.za/"
+    },
+    "sem-moving": {
+      "displayName": "SEM",
+      "aliases": [
+        "SE Moving"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#ff3b4a",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sem-moving"
+      },
+      "trackingUrlTemplate": "https://semoving.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "semoving.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://semoving.pperfect.com/",
+      "helpUrl": "https://semoving.co.za/"
+    },
+    "shalom-express": {
+      "displayName": "Shalom Express",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#033365",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shalom-express"
+      },
+      "trackingUrlTemplate": "https://shalomexpress.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "shalomexpress.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://shalomexpress.pperfect.com/",
+      "helpUrl": "https://www.shalomexpress.co.za/"
+    },
+    "smart-delivery-service": {
+      "displayName": "Smart Delivery Service",
+      "countries": [
+        "US"
+      ],
+      "color": "#0f1676",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "smart-delivery-service"
+      },
+      "trackingUrlTemplate": "https://smartdfw.e-courier.com/smartdfw/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "smartdfw.e-courier.com",
+            "benco.e-courier.com"
+          ],
+          "pathPattern": "^/(?:smartdfw|benco)/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://smartdfw.e-courier.com/smartdfw/home/Wizard_tracking.asp"
+    },
+    "supreme-systems": {
+      "displayName": "Supreme Systems",
+      "countries": [
+        "US"
+      ],
+      "color": "#db3334",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "supreme-systems"
+      },
+      "trackingUrlTemplate": "https://supreme.e-courier.com/supreme/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "supreme.e-courier.com"
+          ],
+          "pathPattern": "^/supreme/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://supreme.e-courier.com/supreme/home/Wizard_tracking.asp"
+    },
+    "swe-za": {
+      "displayName": "SWE",
+      "aliases": [
+        "Siyanqoba Worldwide Express"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#fb7418",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "swe-za"
+      },
+      "trackingUrlTemplate": "https://swe.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "swe.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://swe.pperfect.com/",
+      "helpUrl": "https://www.swe.co.za/"
+    },
+    "transporters-logistics": {
+      "displayName": "Transporters Logistics",
+      "countries": [
+        "CA"
+      ],
+      "color": "#0b5cc5",
+      "selectable": true,
+      "timezone": "America/Vancouver",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transporters-logistics"
+      },
+      "trackingUrlTemplate": "https://translog.e-courier.com/translog/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "translog.e-courier.com"
+          ],
+          "pathPattern": "^/translog/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://translog.e-courier.com/translog/home/Wizard_tracking.asp"
+    },
+    "union-freight-services": {
+      "displayName": "Union Freight Services",
+      "countries": [
+        "ZA"
+      ],
+      "color": "#1bb0ce",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "union-freight-services"
+      },
+      "trackingUrlTemplate": "https://unionfreightservices.pperfect.com/?w={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "unionfreightservices.pperfect.com"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "w"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://unionfreightservices.pperfect.com/",
+      "helpUrl": "https://unionfreightservices.co.za/"
+    },
+    "urgentgo-courier": {
+      "displayName": "UrgentGo Courier",
+      "aliases": [
+        "UrgentGo"
+      ],
+      "countries": [
+        "ZA"
+      ],
+      "color": "#272f66",
+      "selectable": true,
+      "timezone": "Africa/Johannesburg",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "urgentgo-courier"
+      },
+      "trackingUrlTemplate": "https://portal.urgentgocourier.co.za/track?ref={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.urgentgocourier.co.za"
+          ],
+          "pathPattern": "^/track/?$",
+          "params": [
+            "ref"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://urgentgocourier.co.za/track",
+      "helpUrl": "https://urgentgocourier.co.za/contact"
+    },
+    "uspack": {
+      "displayName": "USPack",
+      "aliases": [
+        "Fleetgistics"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#253a76",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "uspack"
+      },
+      "trackingUrlTemplate": "https://gouspack.e-courier.com/gouspack/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "gouspack.e-courier.com",
+            "fleetgistics.e-courier.com",
+            "networkexpress.e-courier.com"
+          ],
+          "pathPattern": "^/(?:gouspack|fleetgistics|networkexpress)/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://gouspack.e-courier.com/gouspack/home/Wizard_tracking.asp"
+    },
+    "velox-express": {
+      "displayName": "VeLOX Express",
+      "aliases": [
+        "VeLOX"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#fe6934",
+      "selectable": true,
+      "timezone": "America/Indiana/Indianapolis",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "velox-express"
+      },
+      "trackingUrlTemplate": "https://velox.e-courier.com/velox/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "velox.e-courier.com"
+          ],
+          "pathPattern": "^/velox/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://velox.e-courier.com/velox/home/Wizard_tracking.asp"
+    },
+    "waltco": {
+      "displayName": "Waltco",
+      "aliases": [
+        "Waltco Delivery",
+        "Waltco Inc"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#374e5a",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "waltco"
+      },
+      "trackingUrlTemplate": "https://waltco.e-courier.com/waltco/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "waltco.e-courier.com"
+          ],
+          "pathPattern": "^/waltco/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://waltco.e-courier.com/waltco/home/Wizard_tracking.asp"
+    },
+    "washington-express": {
+      "displayName": "Washington Express",
+      "countries": [
+        "US"
+      ],
+      "color": "#ef3a42",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "washington-express"
+      },
+      "trackingUrlTemplate": "https://wex.e-courier.com/wex/home/Wizard_tracking.asp?UserGUID=&Tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "wex.e-courier.com"
+          ],
+          "pathPattern": "^/wex/home/[Ww]izard_[Tt]racking\\.asp$",
+          "params": [
+            "Tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://wex.e-courier.com/wex/home/Wizard_tracking.asp"
+    },
+    "wpe-freight-services": {
+      "displayName": "WPE Freight Services",
+      "aliases": [
+        "WPE"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "color": "#2050a8",
+      "selectable": true,
+      "timezone": "Australia/Sydney",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wpe-freight-services"
+      },
+      "trackingUrlTemplate": "https://portal.transvirtual.com/Track/67960/{trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transvirtual.com",
+            "portal.transvirtual.co",
+            "portal.transvirtual.com.au",
+            "mydel.info"
+          ],
+          "path": "^/[Tt]rack/67960/([^/?#]+)/?$"
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.wpe.com.au/",
+      "helpUrl": "https://www.wpe.com.au/contact"
     }
   },
   "servers": [
@@ -102079,7 +104896,106 @@
           "titan-freight-systems",
           "trans-cal",
           "way-services",
-          "wcs-distribution"
+          "wcs-distribution",
+          "1-800-courier",
+          "5th-dimension-logistix",
+          "a-t-delivery",
+          "a-truck-express",
+          "a1-sameday",
+          "allied-couriers-and-logistics",
+          "am-plus-services",
+          "ampm-courier",
+          "angelsxpress",
+          "apollo-couriers",
+          "apollo-messenger-service",
+          "aptekor-couriers",
+          "atlas-express-courier",
+          "bee-line-delivery-service",
+          "big-tex-delivery-service",
+          "blue-marble-global-services",
+          "bright-delivery-service",
+          "bullet-courier",
+          "capitol-express-and-warehousing",
+          "cardinal-messenger",
+          "casella-express",
+          "chf-global-logistics",
+          "chicago-messenger-service",
+          "cloud-logistics-za",
+          "code-transport",
+          "courier-now",
+          "courier-solutions-za",
+          "couriernet",
+          "crosstown-courier-service",
+          "cwiq-cargo",
+          "dedicated-logistic-solutions",
+          "delicate-courier",
+          "derochers-trucking-and-courier-services",
+          "direct-couriers-inc",
+          "direct-rush",
+          "direct-transport",
+          "distribution-solution",
+          "dmc-logistics",
+          "doble-express-transport",
+          "dt-solutions",
+          "eastern-medical-courier",
+          "el-express",
+          "epx-courier",
+          "erc-delivery-service",
+          "eveready-express",
+          "ews-logistics",
+          "expak-logistics",
+          "expedient-logistics",
+          "expert-delivery-services",
+          "expressit-delivery",
+          "fftm",
+          "first-delivery-and-logistics",
+          "first-light-couriers",
+          "freight-innovations",
+          "ftl-express",
+          "fusion-logistics",
+          "go-girl-couriers",
+          "gold-cross-courier",
+          "granite-state-shuttle-service",
+          "hotline-delivery-systems",
+          "ict-south-africa",
+          "indy-stealth-logistics",
+          "interstate-express-messenger-service",
+          "klm-express",
+          "local-freight",
+          "logistics-365",
+          "mercury-service",
+          "mms-courier",
+          "multi-transport-logistics",
+          "nale-logistics-and-expedite",
+          "next-day-express",
+          "on-time-messenger-service",
+          "penn-star-transport",
+          "power-house-courier",
+          "prestige-delivery-service",
+          "prestige-expeditors",
+          "primetime-delivery-and-warehouse",
+          "priority-dispatch",
+          "reliable-delivery",
+          "reymar-freight",
+          "rhenus-za",
+          "river-city-rush",
+          "route-messengers-of-pennsylvania",
+          "rush-247-courier",
+          "se-national-transport",
+          "seca-international",
+          "sem-moving",
+          "shalom-express",
+          "smart-delivery-service",
+          "supreme-systems",
+          "swe-za",
+          "transporters-logistics",
+          "union-freight-services",
+          "urgentgo-courier",
+          "uspack",
+          "velox-express",
+          "waltco",
+          "washington-express",
+          "wpe-freight-services"
         ]
       },
       "Stage": {

@@ -2990,6 +2990,105 @@ value class CarrierId(val rawValue: String) {
         val TransCal = CarrierId("trans-cal")
         val WayServices = CarrierId("way-services")
         val WcsDistribution = CarrierId("wcs-distribution")
+        val One800Courier = CarrierId("1-800-courier")
+        val FiveThDimensionLogistix = CarrierId("5th-dimension-logistix")
+        val ATDelivery = CarrierId("a-t-delivery")
+        val ATruckExpress = CarrierId("a-truck-express")
+        val A1Sameday = CarrierId("a1-sameday")
+        val AlliedCouriersAndLogistics = CarrierId("allied-couriers-and-logistics")
+        val AmPlusServices = CarrierId("am-plus-services")
+        val AmpmCourier = CarrierId("ampm-courier")
+        val Angelsxpress = CarrierId("angelsxpress")
+        val ApolloCouriers = CarrierId("apollo-couriers")
+        val ApolloMessengerService = CarrierId("apollo-messenger-service")
+        val AptekorCouriers = CarrierId("aptekor-couriers")
+        val AtlasExpressCourier = CarrierId("atlas-express-courier")
+        val BeeLineDeliveryService = CarrierId("bee-line-delivery-service")
+        val BigTexDeliveryService = CarrierId("big-tex-delivery-service")
+        val BlueMarbleGlobalServices = CarrierId("blue-marble-global-services")
+        val BrightDeliveryService = CarrierId("bright-delivery-service")
+        val BulletCourier = CarrierId("bullet-courier")
+        val CapitolExpressAndWarehousing = CarrierId("capitol-express-and-warehousing")
+        val CardinalMessenger = CarrierId("cardinal-messenger")
+        val CasellaExpress = CarrierId("casella-express")
+        val ChfGlobalLogistics = CarrierId("chf-global-logistics")
+        val ChicagoMessengerService = CarrierId("chicago-messenger-service")
+        val CloudLogisticsZa = CarrierId("cloud-logistics-za")
+        val CodeTransport = CarrierId("code-transport")
+        val CourierNow = CarrierId("courier-now")
+        val CourierSolutionsZa = CarrierId("courier-solutions-za")
+        val Couriernet = CarrierId("couriernet")
+        val CrosstownCourierService = CarrierId("crosstown-courier-service")
+        val CwiqCargo = CarrierId("cwiq-cargo")
+        val DedicatedLogisticSolutions = CarrierId("dedicated-logistic-solutions")
+        val DelicateCourier = CarrierId("delicate-courier")
+        val DerochersTruckingAndCourierServices = CarrierId("derochers-trucking-and-courier-services")
+        val DirectCouriersInc = CarrierId("direct-couriers-inc")
+        val DirectRush = CarrierId("direct-rush")
+        val DirectTransport = CarrierId("direct-transport")
+        val DistributionSolution = CarrierId("distribution-solution")
+        val DmcLogistics = CarrierId("dmc-logistics")
+        val DobleExpressTransport = CarrierId("doble-express-transport")
+        val DtSolutions = CarrierId("dt-solutions")
+        val EasternMedicalCourier = CarrierId("eastern-medical-courier")
+        val ElExpress = CarrierId("el-express")
+        val EpxCourier = CarrierId("epx-courier")
+        val ErcDeliveryService = CarrierId("erc-delivery-service")
+        val EvereadyExpress = CarrierId("eveready-express")
+        val EwsLogistics = CarrierId("ews-logistics")
+        val ExpakLogistics = CarrierId("expak-logistics")
+        val ExpedientLogistics = CarrierId("expedient-logistics")
+        val ExpertDeliveryServices = CarrierId("expert-delivery-services")
+        val ExpressitDelivery = CarrierId("expressit-delivery")
+        val Fftm = CarrierId("fftm")
+        val FirstDeliveryAndLogistics = CarrierId("first-delivery-and-logistics")
+        val FirstLightCouriers = CarrierId("first-light-couriers")
+        val FreightInnovations = CarrierId("freight-innovations")
+        val FtlExpress = CarrierId("ftl-express")
+        val FusionLogistics = CarrierId("fusion-logistics")
+        val GoGirlCouriers = CarrierId("go-girl-couriers")
+        val GoldCrossCourier = CarrierId("gold-cross-courier")
+        val GraniteStateShuttleService = CarrierId("granite-state-shuttle-service")
+        val HotlineDeliverySystems = CarrierId("hotline-delivery-systems")
+        val IctSouthAfrica = CarrierId("ict-south-africa")
+        val IndyStealthLogistics = CarrierId("indy-stealth-logistics")
+        val InterstateExpressMessengerService = CarrierId("interstate-express-messenger-service")
+        val KlmExpress = CarrierId("klm-express")
+        val LocalFreight = CarrierId("local-freight")
+        val Logistics365 = CarrierId("logistics-365")
+        val MercuryService = CarrierId("mercury-service")
+        val MmsCourier = CarrierId("mms-courier")
+        val MultiTransportLogistics = CarrierId("multi-transport-logistics")
+        val NaleLogisticsAndExpedite = CarrierId("nale-logistics-and-expedite")
+        val NextDayExpress = CarrierId("next-day-express")
+        val OnTimeMessengerService = CarrierId("on-time-messenger-service")
+        val PennStarTransport = CarrierId("penn-star-transport")
+        val PowerHouseCourier = CarrierId("power-house-courier")
+        val PrestigeDeliveryService = CarrierId("prestige-delivery-service")
+        val PrestigeExpeditors = CarrierId("prestige-expeditors")
+        val PrimetimeDeliveryAndWarehouse = CarrierId("primetime-delivery-and-warehouse")
+        val PriorityDispatch = CarrierId("priority-dispatch")
+        val ReliableDelivery = CarrierId("reliable-delivery")
+        val ReymarFreight = CarrierId("reymar-freight")
+        val RhenusZa = CarrierId("rhenus-za")
+        val RiverCityRush = CarrierId("river-city-rush")
+        val RouteMessengersOfPennsylvania = CarrierId("route-messengers-of-pennsylvania")
+        val Rush247Courier = CarrierId("rush-247-courier")
+        val SeNationalTransport = CarrierId("se-national-transport")
+        val SecaInternational = CarrierId("seca-international")
+        val SemMoving = CarrierId("sem-moving")
+        val ShalomExpress = CarrierId("shalom-express")
+        val SmartDeliveryService = CarrierId("smart-delivery-service")
+        val SupremeSystems = CarrierId("supreme-systems")
+        val SweZa = CarrierId("swe-za")
+        val TransportersLogistics = CarrierId("transporters-logistics")
+        val UnionFreightServices = CarrierId("union-freight-services")
+        val UrgentgoCourier = CarrierId("urgentgo-courier")
+        val Uspack = CarrierId("uspack")
+        val VeloxExpress = CarrierId("velox-express")
+        val Waltco = CarrierId("waltco")
+        val WashingtonExpress = CarrierId("washington-express")
+        val WpeFreightServices = CarrierId("wpe-freight-services")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5916,6 +6015,105 @@ value class CarrierId(val rawValue: String) {
             TransCal,
             WayServices,
             WcsDistribution,
+            One800Courier,
+            FiveThDimensionLogistix,
+            ATDelivery,
+            ATruckExpress,
+            A1Sameday,
+            AlliedCouriersAndLogistics,
+            AmPlusServices,
+            AmpmCourier,
+            Angelsxpress,
+            ApolloCouriers,
+            ApolloMessengerService,
+            AptekorCouriers,
+            AtlasExpressCourier,
+            BeeLineDeliveryService,
+            BigTexDeliveryService,
+            BlueMarbleGlobalServices,
+            BrightDeliveryService,
+            BulletCourier,
+            CapitolExpressAndWarehousing,
+            CardinalMessenger,
+            CasellaExpress,
+            ChfGlobalLogistics,
+            ChicagoMessengerService,
+            CloudLogisticsZa,
+            CodeTransport,
+            CourierNow,
+            CourierSolutionsZa,
+            Couriernet,
+            CrosstownCourierService,
+            CwiqCargo,
+            DedicatedLogisticSolutions,
+            DelicateCourier,
+            DerochersTruckingAndCourierServices,
+            DirectCouriersInc,
+            DirectRush,
+            DirectTransport,
+            DistributionSolution,
+            DmcLogistics,
+            DobleExpressTransport,
+            DtSolutions,
+            EasternMedicalCourier,
+            ElExpress,
+            EpxCourier,
+            ErcDeliveryService,
+            EvereadyExpress,
+            EwsLogistics,
+            ExpakLogistics,
+            ExpedientLogistics,
+            ExpertDeliveryServices,
+            ExpressitDelivery,
+            Fftm,
+            FirstDeliveryAndLogistics,
+            FirstLightCouriers,
+            FreightInnovations,
+            FtlExpress,
+            FusionLogistics,
+            GoGirlCouriers,
+            GoldCrossCourier,
+            GraniteStateShuttleService,
+            HotlineDeliverySystems,
+            IctSouthAfrica,
+            IndyStealthLogistics,
+            InterstateExpressMessengerService,
+            KlmExpress,
+            LocalFreight,
+            Logistics365,
+            MercuryService,
+            MmsCourier,
+            MultiTransportLogistics,
+            NaleLogisticsAndExpedite,
+            NextDayExpress,
+            OnTimeMessengerService,
+            PennStarTransport,
+            PowerHouseCourier,
+            PrestigeDeliveryService,
+            PrestigeExpeditors,
+            PrimetimeDeliveryAndWarehouse,
+            PriorityDispatch,
+            ReliableDelivery,
+            ReymarFreight,
+            RhenusZa,
+            RiverCityRush,
+            RouteMessengersOfPennsylvania,
+            Rush247Courier,
+            SeNationalTransport,
+            SecaInternational,
+            SemMoving,
+            ShalomExpress,
+            SmartDeliveryService,
+            SupremeSystems,
+            SweZa,
+            TransportersLogistics,
+            UnionFreightServices,
+            UrgentgoCourier,
+            Uspack,
+            VeloxExpress,
+            Waltco,
+            WashingtonExpress,
+            WpeFreightServices,
         )
     }
 }

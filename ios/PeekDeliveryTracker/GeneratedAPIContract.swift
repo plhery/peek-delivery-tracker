@@ -2993,6 +2993,105 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let transCal = CarrierID(rawValue: "trans-cal")
     static let wayServices = CarrierID(rawValue: "way-services")
     static let wcsDistribution = CarrierID(rawValue: "wcs-distribution")
+    static let one800Courier = CarrierID(rawValue: "1-800-courier")
+    static let fiveThDimensionLogistix = CarrierID(rawValue: "5th-dimension-logistix")
+    static let aTDelivery = CarrierID(rawValue: "a-t-delivery")
+    static let aTruckExpress = CarrierID(rawValue: "a-truck-express")
+    static let a1Sameday = CarrierID(rawValue: "a1-sameday")
+    static let alliedCouriersAndLogistics = CarrierID(rawValue: "allied-couriers-and-logistics")
+    static let amPlusServices = CarrierID(rawValue: "am-plus-services")
+    static let ampmCourier = CarrierID(rawValue: "ampm-courier")
+    static let angelsxpress = CarrierID(rawValue: "angelsxpress")
+    static let apolloCouriers = CarrierID(rawValue: "apollo-couriers")
+    static let apolloMessengerService = CarrierID(rawValue: "apollo-messenger-service")
+    static let aptekorCouriers = CarrierID(rawValue: "aptekor-couriers")
+    static let atlasExpressCourier = CarrierID(rawValue: "atlas-express-courier")
+    static let beeLineDeliveryService = CarrierID(rawValue: "bee-line-delivery-service")
+    static let bigTexDeliveryService = CarrierID(rawValue: "big-tex-delivery-service")
+    static let blueMarbleGlobalServices = CarrierID(rawValue: "blue-marble-global-services")
+    static let brightDeliveryService = CarrierID(rawValue: "bright-delivery-service")
+    static let bulletCourier = CarrierID(rawValue: "bullet-courier")
+    static let capitolExpressAndWarehousing = CarrierID(rawValue: "capitol-express-and-warehousing")
+    static let cardinalMessenger = CarrierID(rawValue: "cardinal-messenger")
+    static let casellaExpress = CarrierID(rawValue: "casella-express")
+    static let chfGlobalLogistics = CarrierID(rawValue: "chf-global-logistics")
+    static let chicagoMessengerService = CarrierID(rawValue: "chicago-messenger-service")
+    static let cloudLogisticsZa = CarrierID(rawValue: "cloud-logistics-za")
+    static let codeTransport = CarrierID(rawValue: "code-transport")
+    static let courierNow = CarrierID(rawValue: "courier-now")
+    static let courierSolutionsZa = CarrierID(rawValue: "courier-solutions-za")
+    static let couriernet = CarrierID(rawValue: "couriernet")
+    static let crosstownCourierService = CarrierID(rawValue: "crosstown-courier-service")
+    static let cwiqCargo = CarrierID(rawValue: "cwiq-cargo")
+    static let dedicatedLogisticSolutions = CarrierID(rawValue: "dedicated-logistic-solutions")
+    static let delicateCourier = CarrierID(rawValue: "delicate-courier")
+    static let derochersTruckingAndCourierServices = CarrierID(rawValue: "derochers-trucking-and-courier-services")
+    static let directCouriersInc = CarrierID(rawValue: "direct-couriers-inc")
+    static let directRush = CarrierID(rawValue: "direct-rush")
+    static let directTransport = CarrierID(rawValue: "direct-transport")
+    static let distributionSolution = CarrierID(rawValue: "distribution-solution")
+    static let dmcLogistics = CarrierID(rawValue: "dmc-logistics")
+    static let dobleExpressTransport = CarrierID(rawValue: "doble-express-transport")
+    static let dtSolutions = CarrierID(rawValue: "dt-solutions")
+    static let easternMedicalCourier = CarrierID(rawValue: "eastern-medical-courier")
+    static let elExpress = CarrierID(rawValue: "el-express")
+    static let epxCourier = CarrierID(rawValue: "epx-courier")
+    static let ercDeliveryService = CarrierID(rawValue: "erc-delivery-service")
+    static let evereadyExpress = CarrierID(rawValue: "eveready-express")
+    static let ewsLogistics = CarrierID(rawValue: "ews-logistics")
+    static let expakLogistics = CarrierID(rawValue: "expak-logistics")
+    static let expedientLogistics = CarrierID(rawValue: "expedient-logistics")
+    static let expertDeliveryServices = CarrierID(rawValue: "expert-delivery-services")
+    static let expressitDelivery = CarrierID(rawValue: "expressit-delivery")
+    static let fftm = CarrierID(rawValue: "fftm")
+    static let firstDeliveryAndLogistics = CarrierID(rawValue: "first-delivery-and-logistics")
+    static let firstLightCouriers = CarrierID(rawValue: "first-light-couriers")
+    static let freightInnovations = CarrierID(rawValue: "freight-innovations")
+    static let ftlExpress = CarrierID(rawValue: "ftl-express")
+    static let fusionLogistics = CarrierID(rawValue: "fusion-logistics")
+    static let goGirlCouriers = CarrierID(rawValue: "go-girl-couriers")
+    static let goldCrossCourier = CarrierID(rawValue: "gold-cross-courier")
+    static let graniteStateShuttleService = CarrierID(rawValue: "granite-state-shuttle-service")
+    static let hotlineDeliverySystems = CarrierID(rawValue: "hotline-delivery-systems")
+    static let ictSouthAfrica = CarrierID(rawValue: "ict-south-africa")
+    static let indyStealthLogistics = CarrierID(rawValue: "indy-stealth-logistics")
+    static let interstateExpressMessengerService = CarrierID(rawValue: "interstate-express-messenger-service")
+    static let klmExpress = CarrierID(rawValue: "klm-express")
+    static let localFreight = CarrierID(rawValue: "local-freight")
+    static let logistics365 = CarrierID(rawValue: "logistics-365")
+    static let mercuryService = CarrierID(rawValue: "mercury-service")
+    static let mmsCourier = CarrierID(rawValue: "mms-courier")
+    static let multiTransportLogistics = CarrierID(rawValue: "multi-transport-logistics")
+    static let naleLogisticsAndExpedite = CarrierID(rawValue: "nale-logistics-and-expedite")
+    static let nextDayExpress = CarrierID(rawValue: "next-day-express")
+    static let onTimeMessengerService = CarrierID(rawValue: "on-time-messenger-service")
+    static let pennStarTransport = CarrierID(rawValue: "penn-star-transport")
+    static let powerHouseCourier = CarrierID(rawValue: "power-house-courier")
+    static let prestigeDeliveryService = CarrierID(rawValue: "prestige-delivery-service")
+    static let prestigeExpeditors = CarrierID(rawValue: "prestige-expeditors")
+    static let primetimeDeliveryAndWarehouse = CarrierID(rawValue: "primetime-delivery-and-warehouse")
+    static let priorityDispatch = CarrierID(rawValue: "priority-dispatch")
+    static let reliableDelivery = CarrierID(rawValue: "reliable-delivery")
+    static let reymarFreight = CarrierID(rawValue: "reymar-freight")
+    static let rhenusZa = CarrierID(rawValue: "rhenus-za")
+    static let riverCityRush = CarrierID(rawValue: "river-city-rush")
+    static let routeMessengersOfPennsylvania = CarrierID(rawValue: "route-messengers-of-pennsylvania")
+    static let rush247Courier = CarrierID(rawValue: "rush-247-courier")
+    static let seNationalTransport = CarrierID(rawValue: "se-national-transport")
+    static let secaInternational = CarrierID(rawValue: "seca-international")
+    static let semMoving = CarrierID(rawValue: "sem-moving")
+    static let shalomExpress = CarrierID(rawValue: "shalom-express")
+    static let smartDeliveryService = CarrierID(rawValue: "smart-delivery-service")
+    static let supremeSystems = CarrierID(rawValue: "supreme-systems")
+    static let sweZa = CarrierID(rawValue: "swe-za")
+    static let transportersLogistics = CarrierID(rawValue: "transporters-logistics")
+    static let unionFreightServices = CarrierID(rawValue: "union-freight-services")
+    static let urgentgoCourier = CarrierID(rawValue: "urgentgo-courier")
+    static let uspack = CarrierID(rawValue: "uspack")
+    static let veloxExpress = CarrierID(rawValue: "velox-express")
+    static let waltco = CarrierID(rawValue: "waltco")
+    static let washingtonExpress = CarrierID(rawValue: "washington-express")
+    static let wpeFreightServices = CarrierID(rawValue: "wpe-freight-services")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -5919,6 +6018,105 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .transCal,
         .wayServices,
         .wcsDistribution,
+        .one800Courier,
+        .fiveThDimensionLogistix,
+        .aTDelivery,
+        .aTruckExpress,
+        .a1Sameday,
+        .alliedCouriersAndLogistics,
+        .amPlusServices,
+        .ampmCourier,
+        .angelsxpress,
+        .apolloCouriers,
+        .apolloMessengerService,
+        .aptekorCouriers,
+        .atlasExpressCourier,
+        .beeLineDeliveryService,
+        .bigTexDeliveryService,
+        .blueMarbleGlobalServices,
+        .brightDeliveryService,
+        .bulletCourier,
+        .capitolExpressAndWarehousing,
+        .cardinalMessenger,
+        .casellaExpress,
+        .chfGlobalLogistics,
+        .chicagoMessengerService,
+        .cloudLogisticsZa,
+        .codeTransport,
+        .courierNow,
+        .courierSolutionsZa,
+        .couriernet,
+        .crosstownCourierService,
+        .cwiqCargo,
+        .dedicatedLogisticSolutions,
+        .delicateCourier,
+        .derochersTruckingAndCourierServices,
+        .directCouriersInc,
+        .directRush,
+        .directTransport,
+        .distributionSolution,
+        .dmcLogistics,
+        .dobleExpressTransport,
+        .dtSolutions,
+        .easternMedicalCourier,
+        .elExpress,
+        .epxCourier,
+        .ercDeliveryService,
+        .evereadyExpress,
+        .ewsLogistics,
+        .expakLogistics,
+        .expedientLogistics,
+        .expertDeliveryServices,
+        .expressitDelivery,
+        .fftm,
+        .firstDeliveryAndLogistics,
+        .firstLightCouriers,
+        .freightInnovations,
+        .ftlExpress,
+        .fusionLogistics,
+        .goGirlCouriers,
+        .goldCrossCourier,
+        .graniteStateShuttleService,
+        .hotlineDeliverySystems,
+        .ictSouthAfrica,
+        .indyStealthLogistics,
+        .interstateExpressMessengerService,
+        .klmExpress,
+        .localFreight,
+        .logistics365,
+        .mercuryService,
+        .mmsCourier,
+        .multiTransportLogistics,
+        .naleLogisticsAndExpedite,
+        .nextDayExpress,
+        .onTimeMessengerService,
+        .pennStarTransport,
+        .powerHouseCourier,
+        .prestigeDeliveryService,
+        .prestigeExpeditors,
+        .primetimeDeliveryAndWarehouse,
+        .priorityDispatch,
+        .reliableDelivery,
+        .reymarFreight,
+        .rhenusZa,
+        .riverCityRush,
+        .routeMessengersOfPennsylvania,
+        .rush247Courier,
+        .seNationalTransport,
+        .secaInternational,
+        .semMoving,
+        .shalomExpress,
+        .smartDeliveryService,
+        .supremeSystems,
+        .sweZa,
+        .transportersLogistics,
+        .unionFreightServices,
+        .urgentgoCourier,
+        .uspack,
+        .veloxExpress,
+        .waltco,
+        .washingtonExpress,
+        .wpeFreightServices,
     ]
 
     init(from decoder: Decoder) throws {

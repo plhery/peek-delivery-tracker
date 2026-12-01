@@ -199,6 +199,7 @@ struct FirstOpenView: View {
                         .offset(y: appeared ? 0 : 14)
                         .opacity(appeared ? 1 : 0)
                 }
+                .accessibilityElement(children: .contain)
                 Group {
                     if let fold = window.fold {
                         spread(fold: fold, screen: screen, top: top, bottom: window.safeAreaInsets.bottom)
@@ -301,6 +302,7 @@ struct FirstOpenView: View {
         }
         .buttonStyle(FirstOpenHeroStyle())
         .accessibilityLabel(localizer.text("landing.pip.open"))
+        .accessibilitySortPriority(FirstOpenReading.picture)
         .overlay(alignment: .top) {
             VStack(spacing: FirstOpenHeroLayout.pingGap) {
                 masthead
@@ -338,6 +340,7 @@ struct FirstOpenView: View {
                 .offset(y: appeared ? 0 : 14)
                 .opacity(appeared ? 1 : 0)
         }
+        .accessibilityElement(children: .contain)
         .ignoresSafeArea(edges: .bottom)
     }
 
@@ -376,6 +379,7 @@ struct FirstOpenView: View {
             }
             .buttonStyle(FirstOpenHeroStyle())
             .accessibilityLabel(localizer.text("landing.pip.open"))
+            .accessibilitySortPriority(FirstOpenReading.picture)
             // It runs under an open iPhone Duo's status bar at the side, as a phone's map runs under its bar at the top.
             .ignoresSafeArea(edges: [.bottom, .horizontal])
 
@@ -417,6 +421,8 @@ struct FirstOpenView: View {
                     }
                     .padding(.top, 30)
                 }
+                .accessibilityElement(children: .contain)
+                .accessibilitySortPriority(FirstOpenReading.question)
                 .frame(maxWidth: 780)
                 .padding(.horizontal, 40)
                 .padding(.top, portrait ? 72 : 28)
@@ -437,6 +443,7 @@ struct FirstOpenView: View {
                     .padding(.bottom, 20)
             }
         }
+        .accessibilityElement(children: .contain)
         .coordinateSpace(.named(Self.posterSpace))
         .opacity(appeared ? 1 : 0)
     }
@@ -477,31 +484,35 @@ struct FirstOpenView: View {
     @ViewBuilder private func ask(roomy: Bool, centred: Bool = false) -> some View {
         VStack(spacing: 0) {
             if centred { Spacer(minLength: 0) }
-            Text(localizer.text("peek.title"))
-                .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                .tracking(-1.2)
-                .foregroundStyle(Brand.ink)
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
-                // At the largest text sizes the question takes the lines it needs, and the screen scrolls.
-                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.top, roomy ? 26 : 18)
-            Text(localizer.text(store.tracksWithoutAccount ? "native.pasteLead" : "arrival.welcomeSubtitle"))
-                .font(.subheadline)
-                .foregroundStyle(Brand.secondaryText)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 8)
-            if store.tracksWithoutAccount {
-                VStack(spacing: 10) {
-                    field(large: false)
-                    pasteButton(large: false)
+            VStack(spacing: 0) {
+                Text(localizer.text("peek.title"))
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .tracking(-1.2)
+                    .foregroundStyle(Brand.ink)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.7)
+                    // At the largest text sizes the question takes the lines it needs, and the screen scrolls.
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.top, roomy ? 26 : 18)
+                Text(localizer.text(store.tracksWithoutAccount ? "native.pasteLead" : "arrival.welcomeSubtitle"))
+                    .font(.subheadline)
+                    .foregroundStyle(Brand.secondaryText)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 8)
+                if store.tracksWithoutAccount {
+                    VStack(spacing: 10) {
+                        field(large: false)
+                        pasteButton(large: false)
+                    }
+                    .padding(.top, roomy ? 20 : 14)
+                } else {
+                    demoButton(large: false).padding(.top, 20)
                 }
-                .padding(.top, roomy ? 20 : 14)
-            } else {
-                demoButton(large: false).padding(.top, 20)
             }
+            .accessibilityElement(children: .contain)
+            .accessibilitySortPriority(FirstOpenReading.question)
             Spacer(minLength: 0)
             if roomy { CarrierFleet(rolling: running).padding(.bottom, 14) }
         }
@@ -575,6 +586,8 @@ struct FirstOpenView: View {
                 .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
                 .accessibilityIdentifier("welcome.signIn")
         }
+        .accessibilityElement(children: .contain)
+        .accessibilitySortPriority(FirstOpenReading.masthead)
     }
 
     private func status(_ parcel: Parcel) -> String {
@@ -591,6 +604,14 @@ struct FirstOpenView: View {
         DeliveryAnalytics.shared.action("parcel-paste")
         onAdd(.paste(Clipboard.string ?? ""))
     }
+}
+
+/// The order VoiceOver reads the first open in, wherever each part stands: the masthead, the question and the ways to
+/// answer it, then the picture, though it starts at the window's top, and the carriers last (at 0).
+private enum FirstOpenReading {
+    static let masthead: Double = 3
+    static let question: Double = 2
+    static let picture: Double = 1
 }
 
 /// The picture presses in a little, as a card does.
@@ -734,6 +755,8 @@ struct CarrierFleet: View {
                         .init(color: .black, location: 0.9), .init(color: .clear, location: 1),
                     ], startPoint: .leading, endPoint: .trailing)
                 }
+                // The names moving at every frame are kept from VoiceOver, which reads the fleet as its label alone.
+                .accessibilityHidden(true)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(localizer.text("landing.ribbon.label", ["carriers": Self.carriers.prefix(5).map(name).joined(separator: ", ")]))

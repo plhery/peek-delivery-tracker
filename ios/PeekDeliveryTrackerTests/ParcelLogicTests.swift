@@ -6678,6 +6678,71 @@ extension ParcelLogicTests {
         }
     }
 
+    /// VoiceOver reads the first open from its masthead: the app's name and Sign in, the question and the ways to answer
+    /// it, then the picture, though it starts at the window's top, and the carriers last. That holds on an iPhone, the
+    /// smallest one, one on its side, an iPad either way up and a Mac's window, with a server and in the demo. The
+    /// carriers' lane rolls by without moving or changing anything VoiceOver finds.
+    @MainActor func testVoiceOverReadsTheFirstOpenFromItsMasthead() async throws {
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        for mode in [AppConfiguration.Mode.api, .demo] {
+            let suite = "first-open-reading-\(UUID().uuidString)"
+            let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+            defer { defaults.removePersistentDomain(forName: suite) }
+            let configuration = AppConfiguration(mode: mode, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil,
+                                                 supabasePublishableKey: "", googleAuthEnabled: false, appleAuthEnabled: false,
+                                                 emailOTPEnabled: false, appGroupIdentifier: "render.test")
+            let session = SessionStore(configuration: configuration, defaults: defaults, persistence: MemorySessionPersistence())
+            let store = ParcelStore(configuration: configuration, session: session, localizer: localizer,
+                                    device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+            let links = ParcelLinkStore(defaults: defaults, configuration: configuration)
+            let answer = localizer.text(mode == .api ? "landing.pasteAndTrack" : "welcome.demo")
+            for size in [CGSize(width: 390, height: 844), CGSize(width: 375, height: 667), CGSize(width: 844, height: 390),
+                         CGSize(width: 1032, height: 1376), CGSize(width: 1376, height: 1032)] {
+                let host = UIHostingController(rootView: FirstOpenView(covered: false) { _ in }
+                    .environmentObject(session)
+                    .environmentObject(store)
+                    .environmentObject(localizer)
+                    .environmentObject(links)
+                    .environment(\.locale, AppLanguage.en.locale))
+                let window = UIWindow(windowScene: scene)
+                let container = UIViewController()
+                window.rootViewController = container
+                container.addChild(host)
+                host.view.frame = CGRect(origin: .zero, size: size)
+                container.view.addSubview(host.view)
+                host.didMove(toParent: container)
+                window.isHidden = false
+                defer { window.isHidden = true }
+                try await Task.sleep(for: .milliseconds(900))
+                let label = "\(mode)-\(Int(size.width))x\(Int(size.height))"
+                let heard = accessibilityLabels(host.view)
+                let picture = localizer.text("landing.pip.open")
+                let order = [localizer.text("arrival.signInTitle"), localizer.text("peek.title"), answer, picture]
+                let at = order.map { word in heard.firstIndex(of: word) }
+                XCTAssertEqual(at.compactMap { $0 }.count, order.count, "\(label): \(heard)")
+                XCTAssertEqual(at.compactMap { $0 }, at.compactMap { $0 }.sorted(), "\(label): \(heard)")
+                // Only the app's name comes before Sign in.
+                XCTAssertEqual(at.first.flatMap { $0 }, 1, "\(label): \(heard)")
+                XCTAssertEqual(heard.first?.hasPrefix(localizer.text("app.title")), true, "\(label): \(heard)")
+                // The carriers, where they show, come last.
+                if let ribbon = heard.firstIndex(where: { $0.hasPrefix("Works with") }) {
+                    XCTAssertEqual(ribbon, heard.count - 1, "\(label): \(heard)")
+                }
+                // The lane rolls on, and what VoiceOver finds stands still: the same words in the same places.
+                let found = { self.accessibilityElements(host.view).map { "\($0.accessibilityLabel ?? "") \($0.accessibilityFrame)" } }
+                let before = found()
+                try await Task.sleep(for: .milliseconds(600))
+                XCTAssertEqual(found(), before, label)
+            }
+        }
+    }
+
     func testTheWelcomePictureGrowsByWhatItsWordsOutgrow() {
         // At the usual text size it keeps the height the screen leaves it, and the route its place.
         let usual = FirstOpenHeroLayout(fits: 446, top: 62, masthead: 44, caption: 108)

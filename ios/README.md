@@ -293,5 +293,10 @@ To run the unit tests, swap `build` for `test`, name a real simulator, for examp
 `-parallel-testing-enabled NO`: parallel testing boots a clone of the simulator for each
 worker. Push itself can only be tried with a signed build on a real phone.
 
+Some tests turn the app's accessibility on, as VoiceOver does, and hold what it finds in order. The
+first open reads its masthead, the question and its buttons, then the picture, which starts at the
+window's top, and the carriers last; `accessibilitySortPriority` keeps that order wherever each part
+stands. The carriers' lane moves at every frame, so VoiceOver gets the fleet's label alone.
+
 Analytics (optional) follows [ANALYTICS.md](../docs/ANALYTICS.md). Simulator and demo
 builds never send events.

@@ -160,7 +160,7 @@ Wegen JRTs englischen Übersetzungen: `Cargo delivered to airport` bedeutet Übe
 
 ### Wer stellt JRT-Pakete in Deutschland, Österreich und der Schweiz zu?
 
-JRTs Europa-Linie endet in Deutschland bei DHL, dessen Scans JRT übernimmt. In Österreich und der Schweiz stellt DHL oder ein Partner aus DHLs Sendungsverfolgung zu; manche Linien in die Schweiz und nach Liechtenstein übergeben direkt an die Schweizerische Post.
+JRTs Europa-Linie endet in Deutschland bei DHL, dessen Scans JRT übernimmt. In Österreich und der Schweiz stellt DHL oder ein Partner von DHL zu, den DHLs Sendungsverfolgung nennt; manche Linien in die Schweiz und nach Liechtenstein übergeben direkt an die Schweizerische Post.
 
 ### Warum zeigt Peek manchmal weniger Schritte als JRT oder andere Tracker?
 

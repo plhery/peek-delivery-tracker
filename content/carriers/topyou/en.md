@@ -71,7 +71,7 @@ In Germany, iMile's scans come as iMile's name for the step, a comma and iMile's
 
 In Austria, DPD's scans come in DPD's English: `In parcel delivery center` (at DPD's delivery depot: "In transit"), `In delivery` (DPD's driver is bringing it: "Out for delivery"), `Unfortunately, consignee not present. Notification was left.` (nobody was in, and DPD left a card: "Delivery attempted"), `Parcel was handed over to Pickup parcel shop` and `Takeover by Pickup parcel shop` (it waits for you at a DPD Pickup parcelshop: "Ready for pickup") and `Parcel was not picked up` (not collected in time, so DPD sends it back to the sender: "Needs attention").
 
-In Spain, the delivering partner's scan after customs can read `Parcel in transit` (it's on its way to you: "In transit").
+When two days pass without a new scan, TopYou writes `Parcel in transit` itself ("In transit"): a notice from TopYou, not a new scan, and no sign yet that the parcel is out for delivery to you.
 
 ## Who delivers TopYou parcels
 

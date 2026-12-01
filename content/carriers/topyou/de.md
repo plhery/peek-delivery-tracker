@@ -1,12 +1,12 @@
 ---
 title: TopYou Sendungsverfolgung: TYZR-Nummer, Status, Zustellung
-description: TopYou (通邮 / SZTY56) Sendungsverfolgung aus China: TYZR…YQ-Nummer, englische Scans, Zusteller in DE/AT/CH (iMile, DHL, Post) und wen du kontaktierst.
+description: TopYou (通邮 / SZTY56) Sendungsverfolgung aus China: TYZR…YQ-Nummer, englische Scans, Zusteller in DE/AT/CH (iMile, DHL, DPD, Post) und wen du kontaktierst.
 slug: topyou-sendungsverfolgung
 published: 2026-10-30
 updated: 2026-11-27
 ---
 
-TopYou (通邮, Tongyou, 通邮集团 oder SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, nach eigenen Angaben 2016 in Shenzhen gegründet) ist ein chinesischer Spediteur mit internationalen Linien. Füg deine 17-stellige `TYZR…YQ`-Nummer oben ins Feld ein (oder in Großbuchstaben auf [track.szty56.com](https://track.szty56.com/)), um das Paket von China über Flug und Zoll bis zum Zusteller in Deutschland, Österreich oder der Schweiz (etwa iMile, DHL oder die Landespost) zu verfolgen.
+TopYou (通邮, Tongyou, 通邮集团 oder SZTY56 — 深圳市通邮物流科技（集团）股份有限公司, nach eigenen Angaben 2016 in Shenzhen gegründet) ist ein chinesischer Spediteur mit internationalen Linien. Füg deine 17-stellige `TYZR…YQ`-Nummer oben ins Feld ein (oder in Großbuchstaben auf [track.szty56.com](https://track.szty56.com/)), um das Paket von China über Flug und Zoll bis zum Zusteller in Deutschland, Österreich oder der Schweiz (etwa iMile oder DHL in Deutschland, DPD in Österreich oder auf einer Post-Linie die Post) zu verfolgen.
 
 ## TopYou Sendungsnummer: so sieht sie aus
 
@@ -62,13 +62,15 @@ TopYou schreibt seine Scans auf Englisch, und so zeigt sie auch Peek. In der Rei
 | `Import clearance success` | Der Zoll in deinem Land hat es für die Post freigegeben. Danach kann die Post noch eigene Zollscans zeigen. | „Unterwegs“ |
 | `Customs Clearance Completed Successfully` | Der Zoll in deinem Land hat es freigegeben, wenige Minuten nach der Übergabe an den Zusteller, der das Paket jetzt hat. | „Unterwegs“ |
 
-**Danach.** TopYous Tracking-Seite kann die Scans des Zustellers weitergeben, bis zur Zustellung und in dessen eigenen Worten. In Frankreich und Italien sind das die Scans von GOFO, etwa `Arrived at sorting center`, `The package left sorting center` und `Package departed from sorting center` (das Paket ist in einem Sortierzentrum von GOFO oder verlässt es: „Unterwegs“), `Arrived at GOFO Regional Destination Facility` (das Paket ist in GOFOs Regionaldepot: „Unterwegs“) und `The driver is out for delivery` (GOFOs Fahrer bringt es: „In Zustellung“). In Spanien kann der Zusteller nach dem Zoll `Parcel in transit` melden (das Paket ist auf dem Weg zu dir: „Unterwegs“).
+**Danach.** TopYous Tracking-Seite kann die Scans des Zustellers weitergeben, bis zur Zustellung und in dessen eigenen Worten. In Frankreich und Italien sind das die Scans von GOFO, etwa `Arrived at sorting center`, `The package left sorting center` und `Package departed from sorting center` (das Paket ist in einem Sortierzentrum von GOFO oder verlässt es: „Unterwegs“), `Arrived at GOFO Regional Destination Facility` (das Paket ist in GOFOs Regionaldepot: „Unterwegs“) und `The driver is out for delivery` (GOFOs Fahrer bringt es: „In Zustellung“). Kommt zwei Tage lang kein neuer Scan, schreibt TopYou selbst `Parcel in transit` (in Peek „Unterwegs“): ein Hinweis von TopYou, kein neuer Scan und noch kein Zeichen, dass das Paket bei dir in Zustellung ist.
 
 In Deutschland können es die Scans von iMile sein, jeweils iMiles Name für den Schritt, ein Komma und iMiles Satz: `In Transit, Your order has been shipped from 【iMile Köln DC Center】.` (ein Zentrum von iMile hat das Paket weitergeschickt: „Unterwegs“), `Delivery, Your order has arrived at 【Dortmund01】` (es ist im Stützpunkt von iMile, von dem aus zugestellt wird: „Unterwegs“), `Delivery, Your order has assigned delivery drvier.` (ein Fahrer ist eingeteilt, aber noch nicht losgefahren; der Tippfehler stammt von iMile: „Unterwegs“) und `Delivery, Our delivery associate is out for delivery.` (iMiles Fahrer bringt es: „In Zustellung“). Ein `Delivery` am Anfang heißt also noch nicht, dass der Fahrer losgefahren ist. Eine Zeile von iMile, die nichts bewegt, etwa eine Inventur, lässt den Status, wie er war.
 
+In Österreich gibt TopYou die Scans von DPD auf Englisch weiter: `In parcel delivery center` (im Zustelldepot von DPD: „Unterwegs“), `In delivery` (der Fahrer von DPD bringt es: „In Zustellung“), `Unfortunately, consignee not present. Notification was left.` (niemand war da, DPD hat eine Benachrichtigung hinterlassen: „Zustellversuch“), `Parcel was handed over to Pickup parcel shop` und `Takeover by Pickup parcel shop` (es liegt in einem DPD Pickup Paketshop für dich bereit: „Abholbereit“) und `Parcel was not picked up` (nicht rechtzeitig abgeholt, DPD schickt es an den Versender zurück: „Problem gemeldet“).
+
 ## Wer TopYou-Pakete in Deutschland, Österreich und der Schweiz zustellt
 
-Nach dem Einfuhrzoll gibt TopYou das Paket an einen Paketdienst in deinem Land weiter. In Deutschland kann das [iMile](carrier:imile) sein; TopYous Tracking-Seite gibt dann iMiles Scans weiter. Welcher Paketdienst es ist, verrät TopYous Datensatz nicht: Er kann dessen Nummer enthalten, aber nicht den Namen. Auf einer Linie, die eine Post zustellt, steht die Nummer der Post auch am Ende der Zeile `Outbound in sorting center`, nach `Lastmile Number:`. Auch der Name der TopYou-Linie hilft nicht, denn eine Linie kann wie ein anderer Paketdienst heißen: Ein Paket, das USPS zustellte, lief auf einer Linie namens „DHL Paket“. Frag also den Shop, wer deine Bestellung bringt und unter welcher Nummer.
+Nach dem Einfuhrzoll gibt TopYou das Paket an einen Paketdienst in deinem Land weiter. In Deutschland kann das [iMile](carrier:imile) sein, in Österreich [DPD Austria](carrier:dpd-at); TopYous Tracking-Seite gibt dann deren Scans weiter. Welcher Paketdienst es ist, verrät TopYous Datensatz nicht: Er kann dessen Nummer enthalten, aber nicht den Namen. Auf einer Linie, die eine Post zustellt, steht die Nummer der Post auch am Ende der Zeile `Outbound in sorting center`, nach `Lastmile Number:`. Auch der Name der TopYou-Linie hilft nicht, denn eine Linie kann wie ein anderer Paketdienst heißen: Ein Paket, das USPS zustellte, lief auf einer Linie namens „DHL Paket“. Frag also den Shop, wer deine Bestellung bringt und unter welcher Nummer.
 
 Hat die Post in deinem Land das Paket, gilt Folgendes:
 
@@ -82,7 +84,7 @@ Wie Abholung, Ausweis und Fristen genau laufen, steht unter [Zustellung verpasst
 
 ## TopYou Paket kommt nicht an oder Tracking hängt
 
-**Hängt beim Zoll.** Steht `Shipment started the customs clearance process at destination` da, oder zeigt Peek nach dem Flug „Beim Zoll“, wartet das Paket auf den Einfuhrzoll. Sollst du Abgaben zahlen (in der EU seit 1. November 2026 auch eine Bearbeitungsgebühr von 2 € pro Ware), lies [Paket beim Zoll](guide:customs); bleibt es tagelang dort, sag dem Shop Bescheid. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+**Hängt beim Zoll.** Steht `Shipment started the customs clearance process at destination` da, oder zeigt Peek nach dem Flug „Beim Zoll“, wartet das Paket auf den Einfuhrzoll. Sollst du Abgaben zahlen (in der EU seit 1. November 2026 auch eine Bearbeitungsgebühr von 2 € pro Warenart), lies [Paket beim Zoll](guide:customs); bleibt es tagelang dort, sag dem Shop Bescheid. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **Nichts mehr nach der Zollfreigabe.** Nach `Departed from customs`, `Shipment completed the customs clearance process at destination`, `Customs Clearance Completed Successfully` oder `Import clearance success` sollte der Paketdienst vor Ort das Paket haben. Such auf TopYous Tracking-Seite nach seiner Nummer und gib sie in seine Sendungsverfolgung ein, oder frag den Shop, wer zustellt und unter welcher Nummer. Hintergrund unter [Paket aus China verfolgen](guide:tracking-from-china).
 
@@ -122,7 +124,7 @@ TopYou-Nummern sind 17 Zeichen lang: `TYZR` (teils ein anderer Buchstabe statt R
 
 ### Welcher Paketdienst stellt TopYou-Pakete in Deutschland, Österreich und der Schweiz zu?
 
-In Deutschland kann es [iMile](carrier:imile) sein (dessen Scans TopYou weitergibt) oder ein anderer Paketdienst wie DHL Paket; in Österreich und der Schweiz übernimmt teils die Österreichische beziehungsweise die Schweizerische Post. Da TopYous Datensatz nur eine zweite Nummer, aber keinen Namen nennt, frag im Zweifel den Shop.
+In Deutschland kann es [iMile](carrier:imile) sein (dessen Scans TopYou weitergibt) oder ein anderer Paketdienst wie DHL Paket, in Österreich [DPD Austria](carrier:dpd-at) (auch dessen Scans gibt TopYou weiter); auf einer Linie, die eine Post zustellt, ist es die Post des Ziellands, also die Österreichische oder die Schweizerische Post. Da TopYous Datensatz nur eine zweite Nummer, aber keinen Namen nennt, frag im Zweifel den Shop.
 
 ### Warum zeigt TopYou mein Land, obwohl das Paket noch in China ist?
 
@@ -144,6 +146,6 @@ Zuerst den Shop oder Marktplatz, da dieser den Versand gebucht hat. TopYou nennt
 - [TopYou: 关于我们 (Über uns, auf Chinesisch)](https://www.szty56.com/view?path=about/about) – gegründet 2016, Niederlassungen, Aufträge pro Tag, Leistungen
 - [TopYou: 轨迹查询 (Sendungsverfolgung)](https://track.szty56.com/) – TopYous Tracking-Seite
 - [EU-Kommission: EU customs reform (auf Englisch)](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 2 € Bearbeitungsgebühr ab 1. November 2026
-- [EU-Kommission: Customs Guidance on EUR 3 customs duty (PDF, auf Englisch)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € pro Ware bei Online-Bestellungen, bei jedem Warenwert
+- [EU-Kommission: Customs Guidance on EUR 3 customs duty (PDF, auf Englisch)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 2 € pro Warenart bei Online-Bestellungen, bei jedem Warenwert
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Firmenname und weitere Namen, TYZR-Form, Großbuchstaben auf TopYous Seite, kein Link, Scan-Texte und ihre Stufen, Zielland bei TopYous Scans, Pekinger Zeit und Uhrzeit der weitergegebenen Scans, weitergegebene Scans des Zustellers, iMile in Deutschland, zweite Nummer, Lastmile-Nummer auf einer Post-Linie und Linienname, Zollscans der Österreichischen Post, unbekannte Nummern und Nummern ohne Scans, was Peek zeigt und wie es übergibt
 :::

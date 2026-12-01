@@ -40,7 +40,7 @@ Esto es lo que dicen las empresas y la norma postal sobre los números que más 
 | MRW | «número de envío», en el justificante si enviaste desde una oficina MRW. En la etiqueta de ejemplo de MRW sale con 12 cifras bajo el código de barras y, junto a «N.º Etiqueta», partido en 5 cifras, una barra y 7 cifras: quita la barra antes de buscarlo. En paquetes de MRW se ha visto también la forma de 5 cifras, una letra y 6 cifras, que las páginas de MRW no muestran |
 | [NACEX](carrier:nacex) | el localizador pide la expedición en dos casillas, «Agencia» y «Albarán»; su portada pone de ejemplo `0000/00000000` y esos datos reconocen 4 cifras, una barra y 8 cifras, aunque NACEX no publica una longitud fija |
 | TIPSA | «número de envío compuesto por 22 dígitos», junto con el código postal de destino. Son dos códigos de agencia y el albarán de 10 cifras; el albarán suelto no sirve |
-| [CTT Express](carrier:ctt-express) | «código de envío»; según esos datos, 22 cifras: `00`, cuatro cifras, `00` y 14 cifras más, o 25 cifras con un contador de bultos al final. Si empieza por `00001000`, esos datos apuntan primero a TIPSA |
+| [CTT Express](carrier:ctt-express) | «código de envío»; según esos datos, 22 cifras: `00`, cuatro cifras, `00` y 14 cifras más, o 25 cifras con un contador de bultos al final. Si su segundo código de agencia no es uno de los que constan para CTT Express, esos datos apuntan primero a TIPSA |
 | [Mondial Relay](carrier:mondial-relay) | número de envío de 8 cifras, que se busca junto con el código postal del destinatario; su web belga acepta también 10 y 12 cifras, que según esos datos son un código de marca y ese número, más el número de bulto en las de 12. Esos datos reconocen también el código de barras de 26 cifras de la etiqueta por sus dos dígitos de control |
 | [InPost](carrier:inpost) (Punto Pack, Locker) | «número de expedición»; el ejemplo de su localizador tiene 8 caracteres, y según esos datos hay también números con `FV` y 8 cifras. La web de Mondial Relay en España ya lleva a la de InPost |
 | [Ecoscooting](carrier:ecoscooting) | según esos datos, `CNESP` y 20 cifras; uno de 18 cifras también puede ser suyo |
@@ -80,7 +80,7 @@ No hay una longitud única. Estas son las que dan las propias empresas en sus p�
 
 Correos, Correos Express y GLS no dan ninguna longitud en sus páginas de ayuda sobre el seguimiento, y MRW solo la enseña en su etiqueta de ejemplo. Para los números que solo llevan cifras, los datos de transportistas ofrecen candidatas, no certezas: 12 cifras encajan con MRW, Mondial Relay, Sending y FedEx, entre otras; 14, con SEUR y varias redes de DPD; 16, con Correos Express y Vinted Go; 23, con Correos Express.
 
-A veces el número no basta. GLS, TIPSA y Paack piden también el código postal de destino, y GLS lo dice tal cual: «introduce el número de seguimiento de GLS y el código postal de destino».
+A veces el número no basta. GLS, TIPSA y Paack piden también el código postal de destino, y GLS lo dice tal cual: «introduce tu número de seguimiento GLS y el código postal de destino».
 
 ## ¿De quién es un número de seguimiento que empieza por ES, FR o TBA?
 
@@ -128,7 +128,7 @@ Si tiene 13 caracteres y acaba en dos letras, como `CN`, es un número postal de
 
 El número de pedido es la referencia de la tienda, no la del transportista: DHL recuerda que un número de seguimiento no es un número de pedido. Algunas referencias sí llevan al paquete, como la referencia alternativa de NACEX (hasta 10 cifras, en la etiqueta) o la «Referencia» de TIPSA, pero solo en su localizador y junto con los códigos de agencia y de cliente. Dónde está el número bueno, y qué hacer si no lo tienes: [dónde encontrar el número de seguimiento](guide:find-tracking-number).
 
-La casilla de arriba reconoce tres números de pedido que a menudo se confunden con el de seguimiento, y te dice dónde está este: Amazon (`000-0000000-0000000`, tres, siete y siete cifras), Shein (`GSH` y 12 letras o cifras) y Temu (`PO-000-` y 17 cifras). En Temu, toca «Rastrear» junto al pedido en «Tus pedidos»; más en [seguimiento de pedidos de Temu](guide:temu-orders).
+La casilla de arriba reconoce, entre otros, tres números de pedido que a menudo se confunden con el de seguimiento, y te dice dónde está este: Amazon (`000-0000000-0000000`, tres, siete y siete cifras), Shein (`GSH`, `GSO` o `GSU` y 12 letras o cifras) y Temu (`PO-000-` y 17 cifras). En Temu, toca «Rastrear» junto al pedido en «Tus pedidos»; más en [seguimiento de pedidos de Temu](guide:temu-orders).
 
 El número de un contenedor marítimo tampoco es un número de seguimiento: tres letras del propietario, una `U`, seis cifras y un dígito de control, como `TEMU1234565` (inventado). Identifica un contenedor de carga, no un paquete, y ningún transportista sigue un paquete con él. En el registro de códigos de propietario de contenedores que lleva el Bureau International des Containers (BIC), `TEMU` es de Textainer, una empresa de alquiler de contenedores, no de la tienda Temu. Si añades uno y ningún transportista responde, Peek dice «Parece el número de un contenedor marítimo. El número de seguimiento está en el correo de envío o en la página del pedido.» y te ofrece «Elegir transportista».
 

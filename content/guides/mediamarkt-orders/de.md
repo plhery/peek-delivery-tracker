@@ -80,7 +80,7 @@ Die Lieferzeit steht vor dem Bestellen am Produkt. Für vorrätige Ware nennt Me
 Bewegt sich nichts, hat das meist einen dieser Gründe:
 
 - **Mehrere Artikel.** Mit unterschiedlichen Lieferzeiten gilt für die ganze Bestellung die längste. Auf Wunsch verschickt MediaMarkt jeden Artikel, sobald er da ist, dann aber mit Versandkosten je Paket.
-- **Nur angekündigt.** Bei Hermes heißt der erste Status `Die Sendung wurde Hermes elektronisch angekündigt.` Das heißt nur, dass der Versender die Sendung gebucht hat. Ändert er sich 2 bis 3 Tage nicht, sollst du laut Hermes den Versender fragen.
+- **Nur angekündigt.** Bei Hermes heißt der erste Status `Die Sendung wurde Hermes elektronisch angekündigt.` Das heißt nur, dass der Versender die Sendung gebucht hat. Ändert sich der Status 2 bis 3 Tage lang nicht, sollst du laut Hermes den Versender fragen.
 - **Keine täglichen Scans.** Hermes zeigt nicht jeden Transportschritt, und ab Versand kann es bis zu 3 Werktage dauern.
 - **Großgerät.** Meldet sich Hermes nicht innerhalb von 3 Werktagen nach der Versandbestätigung, wendest du dich an den Kundenservice. Andere Speditionen schicken dir eine E-Mail mit einem Link, über den du einen Termin in den nächsten 6 Wochen buchst.
 - **Insel.** Großgeräte kommen auf Fehmarn, Poel, Rügen, Sylt, Usedom und einige andere Inseln bis an den Aufstellort, sonst nur bis zum Anleger. Bringt sie ein Inselspediteur weiter, dauert es 2 bis 3 Tage länger.
@@ -103,7 +103,7 @@ In Deutschland, bei mediamarkt.de wie bei saturn.de:
 | TV ab 42 Zoll, Haushaltsgroßgerät bis 115 kg | 39,90 € |
 | TV ab 75 Zoll, Side-by-Side-Kühlschrank über 115 kg | 59,90 € |
 
-Gratis ab 69 € gilt nur für Produkte, die MediaMarkt selbst anbietet, und nicht für Speditionsware und FSK-18-Artikel. Ein zweites Großgerät kostet 20 € oder 30 € Aufschlag. Pakete einer Bestellung zahlst du nur einmal, Artikel ab 18 kommen aber immer getrennt und nur persönlich gegen Ausweis. MediaMarkt und Saturn in Deutschland liefern nur an Adressen in Deutschland.
+Gratis ab 69 € gilt nur für Produkte, die MediaMarkt selbst anbietet, und nicht für Speditionsware und FSK-18-Artikel. Ein zweites Großgerät kostet 20 € oder 30 € Aufschlag. Pakete einer Bestellung zahlst du nur einmal. Artikel ab 18 kommen aber immer getrennt, nur persönlich gegen Ausweis, und kosten zusätzlich einmalig 4,99 €. MediaMarkt und Saturn in Deutschland liefern nur an Adressen in Deutschland.
 
 **DHL Packstation.** Du wählst sie im Warenkorb und brauchst ein Konto bei dhl.de. Nicht möglich sind Artikel ab 18, Sperrgut und Kauf auf Rechnung. Mehr zu Abholstellen: [Paketautomaten](guide:parcel-lockers).
 

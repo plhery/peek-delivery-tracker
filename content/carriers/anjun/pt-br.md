@@ -64,7 +64,7 @@ Em compras de marketplace, quem responde por reembolso, reenvio ou contestação
 
 **Entregue, mas não recebido.** Verifique primeiro com moradores, vizinhos e na portaria do prédio; depois, acione o suporte do marketplace e o SAC da Anjun. Veja [encomenda entregue mas não recebida](guide:delivered-not-received) (em português de Portugal).
 
-**Avaria, extravio ou devolução.** Fotografe a embalagem e a etiqueta e avise o vendedor o quanto antes; consulte [encomenda danificada](guide:damaged-parcel) e [encomenda perdida](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender) (ambos em português de Portugal).
+**Avaria, extravio ou devolução.** Fotografe a embalagem e a etiqueta e avise o vendedor o quanto antes; consulte [encomenda danificada](guide:damaged-parcel), [encomenda perdida](guide:lost-parcel) e [devolvida ao remetente](guide:returned-to-sender) (todos em português de Portugal).
 
 ## Contato e novo e-mail do SAC da Anjun Express
 
@@ -87,7 +87,7 @@ O Peek consulta primeiro o `anjuntrack.com` para remessas internacionais e, se a
 
 Com o pacote aberto na tela, ou no dia da entrega com as notificações ativadas, o Peek consulta até a cada 10 minutos; no dia em que a Anjun mostra `Objeto saiu para entrega ao destinatário`, até a cada 2 minutos a partir das 6h no horário local, enquanto o rastreio da própria Anjun responder. Fora disso, de hora em hora. Depois de 12 horas só com "Etiqueta criada" ou "Recebida pela transportadora", ou de dois dias sem novidade, consulta de hora em hora em qualquer caso, e a cada 6 horas depois de sete dias em "Etiqueta criada", a menos que você esteja com o pacote aberto ou que a entrega esteja prevista para esse dia. Quando o rastreio da Anjun não responde e o Peek acompanha o pacote só por serviços de rastreamento, consulta de hora em hora, a cada 3 horas depois de um dia sem novidade e até a cada 15 minutos no dia em que o pacote sai para entrega, com o pacote aberto ou as notificações ativadas.
 
-Quando o registro mais recente tem quatro dias e a pacote continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com o dia desse registro, por exemplo "Sem atualizações desde seg 12 out". A página da pacote mostra então "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Depois de três semanas sem registro novo, aparece "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
+Quando o registro mais recente tem quatro dias e o pacote continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza com o dia desse registro, por exemplo "Sem atualizações desde seg 12 out". A página do pacote mostra então "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Depois de três semanas sem registro novo, aparece "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
 Escolha o nível de avisos entre "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek apenas monitora o rastreio e não faz liberação alfandegária nem entra em contato com a Anjun Express por você.
 

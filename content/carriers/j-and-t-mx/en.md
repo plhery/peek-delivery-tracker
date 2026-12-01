@@ -22,7 +22,7 @@ Look for your waybill number (*número de guía*) in the online store's dispatch
 
 J&T Express Mexico's tracker returns scan rows in Spanish, English or Chinese depending on the language requested, pairing each short status label with a sentence prefixed by the branch or hub name (in brackets) and a timestamp on Mexico City time (`UTC-6`).
 
-Peek has no list of J&T Express Mexico's status labels yet, so it gives each scan a stage from the label's wording.
+Peek asks for them in your language when it's Spanish, English or Chinese, and in Spanish otherwise, and reads J&T's labels: `Recolectado` (`Pick-up` in English), the courier's collection from the sender, shows as "Received by carrier"; `En tránsito` (`Shipped`), each move between J&T's facilities, as "In transit"; `En ruta de entrega` (`Delivery`), the delivering branch's round, as "Out for delivery"; and `Entregado`, the delivery, as "Delivered". So in an English reply, `Delivery` is the round, not the delivery. Peek gives another label a stage from its wording.
 
 ## J&T Express Mexico delivery, size limits and Ocurre pickup
 

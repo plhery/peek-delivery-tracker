@@ -30,48 +30,48 @@ TopYou пише свої скани англійською. У порядку, �
 
 | TopYou показує | Що це означає для вас | Peek показує |
 | --- | --- | --- |
-| `Parcel Data Received` | Магазин передав TopYou дані посилки, але самої посилки в TopYou ще немає. | «Label created» |
-| `Arrived at the first mile sorting center` | Склад TopYou в Китаї отримав посилку: перший скан у руках TopYou. | «Received by carrier» |
-| `Departed from the first mile sorting center` | Посилка залишила цей склад. | «In transit» |
-| `Arrived at airport of the original country` | В аеропорту вильоту перед рейсом. | «In transit» |
-| `Departed from Airport to destination country` | Рейс до вашої країни вилетів. | «In transit» |
-| `Arrived at destination airport` | Прибула до аеропорту вашої країни. | «In transit» |
-| `Departed from customs of` | Митниця вашої країни випустила посилку. TopYou залишає назву країни після «of» порожньою, а Peek прибирає «of». | «In transit» |
-| `At U.S. Postal Service facility, Accepted by U.S. Postal Service` | У США: USPS прийняла посилку від TopYou після рейсу. Це не нове відправлення. | «In transit» |
+| `Parcel Data Received` | Магазин передав TopYou дані посилки, але самої посилки в TopYou ще немає. | «Етикетку створено» |
+| `Arrived at the first mile sorting center` | Склад TopYou в Китаї отримав посилку: перший скан у руках TopYou. | «Прийнята службою доставки» |
+| `Departed from the first mile sorting center` | Посилка залишила цей склад. | «У дорозі» |
+| `Arrived at airport of the original country` | В аеропорту вильоту перед рейсом. | «У дорозі» |
+| `Departed from Airport to destination country` | Рейс до вашої країни вилетів. | «У дорозі» |
+| `Arrived at destination airport` | Прибула до аеропорту вашої країни. | «У дорозі» |
+| `Departed from customs of` | Митниця вашої країни випустила посилку. TopYou залишає назву країни після «of» порожньою, а Peek прибирає «of». | «У дорозі» |
+| `At U.S. Postal Service facility, Accepted by U.S. Postal Service` | У США: USPS прийняла посилку від TopYou після рейсу. Це не нове відправлення. | «У дорозі» |
 
 **Новіші накладні.** На новіших накладних TopYou формулює деякі з тих самих етапів інакше:
 
 | TopYou показує | Що це означає для вас | Peek показує |
 | --- | --- | --- |
-| `Carrier received the shipment` | Посилка в TopYou в Китаї: перший скан. | «Received by carrier» |
-| `Shipment arrived at a carrier facility` | Рух далі після першого складу TopYou. Це не повторне приймання. | «In transit» |
-| `Shipment started the customs clearance process at origin` | Експортне оформлення в Китаї — звичайний етап перед рейсом. Митниця посилку не затримує, і це не імпортна митниця вашої країни. | «In transit» |
-| `Shipment arrived in the destination country` | Посилка прибула до вашої країни. | «In transit» |
-| `Shipment started the customs clearance process at destination` | Посилка на імпортній митниці вашої країни. | «At customs» |
-| `Shipment completed the customs clearance process at destination` | Розмитнено і прямує до перевізника доставки. | «In transit» |
-| `Shipment is out for delivery` | Ще не на доставці, попри формулювання: у Франції та Італії це означає передачу GOFO у його першому сортувальному центрі, за кілька днів до виїзду кур’єра GOFO. | «In transit» |
+| `Carrier received the shipment` | Посилка в TopYou в Китаї: перший скан. | «Прийнята службою доставки» |
+| `Shipment arrived at a carrier facility` | Рух далі після першого складу TopYou. Це не повторне приймання. | «У дорозі» |
+| `Shipment started the customs clearance process at origin` | Експортне оформлення в Китаї — звичайний етап перед рейсом. Митниця посилку не затримує, і це не імпортна митниця вашої країни. | «У дорозі» |
+| `Shipment arrived in the destination country` | Посилка прибула до вашої країни. | «У дорозі» |
+| `Shipment started the customs clearance process at destination` | Посилка на імпортній митниці вашої країни. | «На митниці» |
+| `Shipment completed the customs clearance process at destination` | Розмитнено і прямує до перевізника доставки. | «У дорозі» |
+| `Shipment is out for delivery` | Ще не на доставці, попри формулювання: у Франції та Італії це означає передачу GOFO у його першому сортувальному центрі, за кілька днів до виїзду кур’єра GOFO. | «У дорозі» |
 
 **Лінії з доставкою поштою.** На лініях, які доставляє національна пошта вашої країни, TopYou формулює етапи до митниці ще інакше:
 
 | TopYou показує | Що це означає для вас | Peek показує |
 | --- | --- | --- |
-| `Accepted by carrier` | Посилка в TopYou в Китаї: перший скан. | «Received by carrier» |
-| `Inbound in sorting center` | Зареєстровано на першому складі TopYou за кілька хвилин. Ще не рухається. | «Received by carrier» |
-| `Outbound in sorting center` | Залишила цей склад. TopYou додає `, Lastmile Number:` і номер, під яким її доставляє пошта; Peek прибирає це закінчення з рядка. | «In transit» |
-| `Received by line-haul`, `Hand over to airline` | Передано в магістральне перевезення, потім авіакомпанії. | «In transit» |
-| `Airline arrived at transit country or district.`, `Airline departed from transit or district country.` | Проміжна зупинка на шляху до вашої країни. | «In transit» |
-| `Airline arrived at destination country`, `Arrive at destination country` | Посилка прибула до вашої країни. | «In transit» |
-| `Export clearance success` | Експортна митниця Китаю пройдена. Посилку не затримано. | «In transit» |
-| `Import clearance success` | Митниця вашої країни оформила посилку для пошти. Пошта все одно може показувати власні митні скани. | «In transit» |
-| `Customs Clearance Completed Successfully` | Митниця вашої країни пройдена за кілька хвилин після передачі перевізнику доставки, у якого тепер посилка. | «In transit» |
+| `Accepted by carrier` | Посилка в TopYou в Китаї: перший скан. | «Прийнята службою доставки» |
+| `Inbound in sorting center` | Зареєстровано на першому складі TopYou за кілька хвилин. Ще не рухається. | «Прийнята службою доставки» |
+| `Outbound in sorting center` | Залишила цей склад. TopYou додає `, Lastmile Number:` і номер, під яким її доставляє пошта; Peek прибирає це закінчення з рядка. | «У дорозі» |
+| `Received by line-haul`, `Hand over to airline` | Передано в магістральне перевезення, потім авіакомпанії. | «У дорозі» |
+| `Airline arrived at transit country or district.`, `Airline departed from transit or district country.` | Проміжна зупинка на шляху до вашої країни. | «У дорозі» |
+| `Airline arrived at destination country`, `Arrive at destination country` | Посилка прибула до вашої країни. | «У дорозі» |
+| `Export clearance success` | Експортна митниця Китаю пройдена. Посилку не затримано. | «У дорозі» |
+| `Import clearance success` | Митниця вашої країни оформила посилку для пошти. Пошта все одно може показувати власні митні скани. | «У дорозі» |
+| `Customs Clearance Completed Successfully` | Митниця вашої країни пройдена за кілька хвилин після передачі перевізнику доставки, у якого тепер посилка. | «У дорозі» |
 
-**Скани перевізника доставки.** Після передачі трекер TopYou може продовжувати показ власними сканами перевізника доставки: USPS для посилок у США, GOFO у Франції та Італії, як-от `Arrived at sorting center`, `The package left sorting center` і `Package departed from sorting center` (у сортувальному центрі GOFO або після відправлення з нього: «In transit»), `Arrived at GOFO Regional Destination Facility` (на регіональному складі GOFO: «In transit») і `The driver is out for delivery` (кур’єр GOFO везе посилку: «Out for delivery»).
+**Скани перевізника доставки.** Після передачі трекер TopYou може продовжувати показ власними сканами перевізника доставки: USPS для посилок у США, GOFO у Франції та Італії, як-от `Arrived at sorting center`, `The package left sorting center` і `Package departed from sorting center` (у сортувальному центрі GOFO або після відправлення з нього: «У дорозі»), `Arrived at GOFO Regional Destination Facility` (на регіональному складі GOFO: «У дорозі») і `The driver is out for delivery` (кур’єр GOFO везе посилку: «Передана кур’єру»).
 
-У Німеччині скани iMile подаються як назва етапу iMile, кома і речення iMile: `In Transit, Your order has been shipped from 【iMile Köln DC Center】.` (відправлено з центру iMile: «In transit»), `Delivery, Your order has arrived at 【Dortmund01】` (на станції iMile, звідки ведеться доставка: «In transit»), `Delivery, Your order has assigned delivery drvier.` (кур’єра призначено, але він ще не виїхав; помилка написання належить iMile: «In transit») та `Delivery, Our delivery associate is out for delivery.` (кур’єр iMile везе посилку: «Out for delivery»). Отже, рядок, що починається з `Delivery`, не означає, що кур’єр уже виїхав. Рядок iMile без руху, як-от інвентаризація, залишає попередній статус. Повідомлення пункту видачі, що починається з `Arrived, The parcel has been delivered to 【】. Please collect your parcel promptly at 【】 using your pickup code.`, означає, що посилка чекає на отримання за кодом видачі: «Ready for pickup».
+У Німеччині скани iMile подаються як назва етапу iMile, кома і речення iMile: `In Transit, Your order has been shipped from 【iMile Köln DC Center】.` (відправлено з центру iMile: «У дорозі»), `Delivery, Your order has arrived at 【Dortmund01】` (на станції iMile, звідки ведеться доставка: «У дорозі»), `Delivery, Your order has assigned delivery drvier.` (кур’єра призначено, але він ще не виїхав; помилка написання належить iMile: «У дорозі») та `Delivery, Our delivery associate is out for delivery.` (кур’єр iMile везе посилку: «Передана кур’єру»). Отже, рядок, що починається з `Delivery`, не означає, що кур’єр уже виїхав. Рядок iMile без руху, як-от інвентаризація, залишає попередній статус. Повідомлення пункту видачі, що починається з `Arrived, The parcel has been delivered to 【】. Please collect your parcel promptly at 【】 using your pickup code.`, означає, що посилка чекає на отримання за кодом видачі: «Готова до видачі».
 
-В Австрії скани DPD приходять англійською мовою DPD: `In parcel delivery center` (у центрі доставки DPD: «In transit»), `In delivery` (кур’єр DPD везе посилку: «Out for delivery»), `Unfortunately, consignee not present. Notification was left.` (нікого не було вдома, DPD залишив повідомлення: «Delivery attempted»), `Parcel was handed over to Pickup parcel shop` і `Takeover by Pickup parcel shop` (чекає на вас у пункті DPD Pickup: «Ready for pickup») та `Parcel was not picked up` (не забрано вчасно, тому DPD повертає відправнику: «Needs attention»).
+В Австрії скани DPD приходять англійською мовою DPD: `In parcel delivery center` (у центрі доставки DPD: «У дорозі»), `In delivery` (кур’єр DPD везе посилку: «Передана кур’єру»), `Unfortunately, consignee not present. Notification was left.` (нікого не було вдома, DPD залишив повідомлення: «Спроба вручення»), `Parcel was handed over to Pickup parcel shop` і `Takeover by Pickup parcel shop` (чекає на вас у пункті DPD Pickup: «Готова до видачі») та `Parcel was not picked up` (не забрано вчасно, тому DPD повертає відправнику: «Потребує уваги»).
 
-В Іспанії скан партнера доставки після митниці може виглядати як `Parcel in transit` (посилка прямує до вас: «In transit»).
+В Іспанії скан партнера доставки після митниці може виглядати як `Parcel in transit` (посилка прямує до вас: «У дорозі»).
 
 ## Хто доставляє посилки TopYou
 
@@ -91,7 +91,7 @@ TopYou пише свої скани англійською. У порядку, �
 
 **Нічого після `Departed from customs`, `Shipment completed the customs clearance process at destination`, `Customs Clearance Completed Successfully` або `Import clearance success`.** Посилка вже має бути в місцевого перевізника. Пошукайте його номер на трекері TopYou або запитайте продавця, хто доставляє і під яким номером. Докладніше в [відстеження посилки з Китаю](guide:tracking-from-china) (англійською).
 
-**Не знайдено або ще немає сканів.** Трекер TopYou відповідає 查询不到 (не знайдено) на невідомий номер і може відповідати 暂无轨迹信息 (поки немає даних відстеження) до першого скану. Peek тоді показує «Waiting for TopYou» і продовжує перевірку; якщо TopYou досі не знає номер через два дні й жоден інший сервіс не відповів, Peek показує «After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.» За відповіддю TopYou Peek розрізняє, коли TopYou вже має відправлення в списку, але ще не сканував його: тоді TopYou знає номер, Peek продовжує перевіряти й показує «Waiting for TopYou» без прохання перевірити номер. Якщо TopYou показує лише `Parcel Data Received` добу або довше, Peek пише «The sender hasn’t handed it to TopYou yet.» Запитайте магазин, коли він відправить посилку. Звірте номер із повідомленням продавця символ за символом; якщо за кілька днів нічого не з’явиться, уточніть у продавця, чи посилку справді відправили.
+**Не знайдено або ще немає сканів.** Трекер TopYou відповідає 查询不到 (не знайдено) на невідомий номер і може відповідати 暂无轨迹信息 (поки немає даних відстеження) до першого скану. Peek тоді показує «Чекаємо на TopYou» і продовжує перевірку; якщо TopYou досі не знає номер через два дні й жоден інший сервіс не відповів, Peek показує «Минуло два дні, а служба доставки досі не знає цього номера. Перевірте його, виберіть іншу службу або видаліть посилку.» За відповіддю TopYou Peek розрізняє, коли TopYou вже має відправлення в списку, але ще не сканував його: тоді TopYou знає номер, Peek продовжує перевіряти й показує «Чекаємо на TopYou» без прохання перевірити номер. Якщо TopYou показує лише `Parcel Data Received` добу або довше, Peek пише «Відправник ще не передав посилку службі TopYou.» Запитайте магазин, коли він відправить посилку. Звірте номер із повідомленням продавця символ за символом; якщо за кілька днів нічого не з’явиться, уточніть у продавця, чи посилку справді відправили.
 
 **Доставлено, але нічого не прийшло.** Для посилки до США, яку доставляє USPS: зверніться у своє поштове відділення, потім повідомте продавця. Більше в [доставлено, але не отримано](guide:delivered-not-received) (англійською).
 
@@ -103,13 +103,13 @@ TopYou пише свої скани англійською. У порядку, �
 
 ## Відстеження посилки TopYou у Peek
 
-[Peek](/) розпізнає номер TopYou за формою: TYZR, літера, десять цифр і YQ — жоден інший перевізник у каталозі її не використовує. Якщо замість R інша літера, збіг слабкий: Peek показує «Checking tracking services…» і запитує трекер TopYou, чи знає він номер. Peek запитує трекер TopYou лише щодо номерів цих двох форматів. Якщо у вас є лише номер місцевого перевізника, вставте його: Peek підтримує понад 4 500 перевізників.
+[Peek](/) розпізнає номер TopYou за формою: TYZR, літера, десять цифр і YQ — жоден інший перевізник у каталозі її не використовує. Якщо замість R інша літера, збіг слабкий: Peek показує «Перевіряємо сервіси відстеження…» і запитує трекер TopYou, чи знає він номер. Peek запитує трекер TopYou лише щодо номерів цих двох форматів. Якщо у вас є лише номер місцевого перевізника, вставте його: Peek підтримує понад 4 500 перевізників.
 
-Peek читає власний трекер TopYou та показує статус, кожен скан словами TopYou або перевізника, якого він ретранслює, країну призначення та вагу із запису TopYou. Місце, яке містить лише країну, прибирається з власних сканів TopYou, щоб скан аеропорту в Китаї не виглядав так, ніби він у вашій країні. Коли запис TopYou позначає посилку як доставлену чи повернену, Peek показує «Delivered» або «Returned to sender», навіть якщо текст останнього скану цього не каже. Власні скани TopYou вказані за пекінським часом. Для ретрансльованих сканів перевізника доставки трекер TopYou не завжди дає правильний часовий пояс, тому Peek визначає їхній час сам і показує всі в часовому поясі вашого пристрою. Очікуваної дати доставки немає: TopYou її не надає.
+Peek читає власний трекер TopYou та показує статус, кожен скан словами TopYou або перевізника, якого він ретранслює, країну призначення та вагу із запису TopYou. Місце, яке містить лише країну, прибирається з власних сканів TopYou, щоб скан аеропорту в Китаї не виглядав так, ніби він у вашій країні. Коли запис TopYou позначає посилку як доставлену чи повернену, Peek показує «Доставлена» або «Повернута відправникові», навіть якщо текст останнього скану цього не каже. Власні скани TopYou вказані за пекінським часом. Для ретрансльованих сканів перевізника доставки трекер TopYou не завжди дає правильний часовий пояс, тому Peek визначає їхній час сам і показує всі в часовому поясі вашого пристрою. Очікуваної дати доставки немає: TopYou її не надає.
 
 Коли запис TopYou містить номер перевізника доставки, Peek перевіряє його в пошті вашої країни, якщо це дійсний міжнародний поштовий номер (дві літери, дев’ять цифр із правильною контрольною цифрою, дві літери), або в того єдиного перевізника, якому точно належить його формат, якщо Peek читає власний трекер цього перевізника. Щойно той перевізник показує скан не старіший за останній скан TopYou, Peek переходить на нього і показує обидва номери, зберігаючи скани TopYou в історії. Номер, який Peek не може однозначно закріпити за одним перевізником (наприклад, просто 20 цифр, які використовує USPS та інші), не перевіряється: Peek залишається на трекері TopYou, який також може показувати скани перевізника доставки.
 
-Peek перевіряє до разу на 10 хвилин, поки у вас відкрита посилка або в день доставки з увімкненими сповіщеннями (інакше щогодини), і щогодини, коли TopYou затихає: після 12 годин без нового скану на етапі «Label created» або «Received by carrier» чи після двох днів на будь-якому іншому етапі. Щойно посилка виходить на доставку, перевірки йдуть до разу на 2 хвилини (на 5, коли перевірка відкриває браузер): у цей день із 6:00 за місцевим часом, поки відповідає власний трекер TopYou. Через сервіси відстеження перевірка йде щогодини, раз на 3 години після спокійного дня і до разу на 15 хвилин у день, коли посилка на доставці, якщо вона відкрита або ввімкнені сповіщення. Коли доставку переймає інший перевізник, Peek дотримується його ритму. Сповіщення доступні для кожного скану, лише важливих етапів або «Delivery only». «Important steps» (доставка, видача, митниця, невдалі спроби та повернення) сповіщає про митницю вашої країни (`Shipment started the customs clearance process at destination`), про `The driver is out for delivery` у GOFO, `Delivery, Our delivery associate is out for delivery.` у iMile і про доставку, але не про експортне оформлення в Китаї, переліт, випуск із митниці чи `Shipment is out for delivery`. Peek не може зв’язатися з TopYou чи продавцем замість вас.
+Peek перевіряє до разу на 10 хвилин, поки у вас відкрита посилка або в день доставки з увімкненими сповіщеннями (інакше щогодини), і щогодини, коли TopYou затихає: після 12 годин без нового скану на етапі «Етикетку створено» або «Прийнята службою доставки» чи після двох днів на будь-якому іншому етапі. Щойно посилка виходить на доставку, перевірки йдуть до разу на 2 хвилини (на 5, коли перевірка відкриває браузер): у цей день із 6:00 за місцевим часом, поки відповідає власний трекер TopYou. Через сервіси відстеження перевірка йде щогодини, раз на 3 години після спокійного дня і до разу на 15 хвилин у день, коли посилка на доставці, якщо вона відкрита або ввімкнені сповіщення. Коли доставку переймає інший перевізник, Peek дотримується його ритму. Сповіщення доступні для кожного скану, лише важливих етапів або «Лише доставка». «Важливі етапи» (доставка, видача, митниця, невдалі спроби та повернення) сповіщає про митницю вашої країни (`Shipment started the customs clearance process at destination`), про `The driver is out for delivery` у GOFO, `Delivery, Our delivery associate is out for delivery.` у iMile і про доставку, але не про експортне оформлення в Китаї, переліт, випуск із митниці чи `Shipment is out for delivery`. Peek не може зв’язатися з TopYou чи продавцем замість вас.
 
 ## Питання щодо відстеження TopYou
 

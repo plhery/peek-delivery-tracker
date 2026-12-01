@@ -41,7 +41,7 @@ Huayas spårning har en kinesisk och en engelsk version. De skanningsrader Peek 
 | `Package arrived at destination country` | Det har nått ditt land. |
 | `Customs import clearance completed, awaiting pickup by local carrier` | Ditt lands tull har släppt igenom det; den lokala transportören måste fortfarande hämta det. |
 | `It has been handed over to the service provider.` | Den lokala transportören har hämtat det. Huaya namnger varken den transportören eller dess nummer, och de rader Peek känner till efter denna är en amerikansk transportörs skanningar: `Arrived at Origin Hub`, på dess första hubb vid Chicagos O'Hare-flygplats, sedan `Departed Origin Hub`, `Arrived at Destination Hub` (hubben närmast dig), `Departed Destination Hub`, `Arrived At Warehouse`, dess lager före utkörningsrundan, `Out for Delivery`, själva rundan ("Out for delivery" i Peek), och `Delivered`, i din ort ("Delivered" i Peek). |
-| `Din leverans ?r bokad med Early Bird.` | Svenska för "Din leverans är bokad med Early Bird": i Sverige kommer [Early Bird](carrier:early-bird) att leverera paketet. Huayas spårning skriver `ä` i `är` som `?`. |
+| `Din leverans ?r bokad med Early Bird.` | Betyder "Din leverans är bokad med Early Bird": i Sverige kommer [Early Bird](carrier:early-bird) att leverera paketet. Huayas spårning skriver `ä` i `är` som `?`. |
 
 Huayas tider kommer utan tidszon: de anges i Pekingtid, utom på de DHL-skanningar den kopierar och den amerikanska transportörens skanningar i en amerikansk ort, som behåller lokal tid där paketet skannades, samt på de J&T Express-skanningar den kopierar på en linje till Mexiko, som använder Mexico City-tid. Om spårningen inte har något för ett nummer upprepar kolumnen 参考号 (referens) numret och resten av raden förblir tom.
 
@@ -55,7 +55,7 @@ Huayas spårningshistorik namnger inget utkörningsföretag och inget andra numm
 
 **Väntar efter importtullraden.** Tullen är klar och paketet väntar på att den lokala transportören ska hämta det. Om flera dagar går utan överlämningsrad, säg till säljaren. Se [varför spårningen slutar uppdateras](guide:tracking-not-updating).
 
-**Inget resultat.** Peek tolkar Huayas svar på ett okänt nummer (ovan) som att Huaya listar försändelsen utan skanning ännu: den fortsätter kontrollera och visar "Waiting for Huaya Express", utan begäran om att kontrollera numret. Kontrollera därför själv vad du skrivit in mot säljarens meddelande: HYYT, tolv siffror, GZ. Om det stämmer och Huaya fortfarande inte har något, be säljaren bekräfta att paketet bokades med Huaya.
+**Inget resultat.** Peek tolkar Huayas svar på ett okänt nummer (ovan) som att Huaya listar försändelsen utan skanning ännu: Peek fortsätter att kontrollera och visar "Waiting for Huaya Express", utan begäran om att kontrollera numret. Kontrollera därför själv vad du skrivit in mot säljarens meddelande: HYYT, tolv siffror, GZ. Om det stämmer och Huaya fortfarande inte har något, be säljaren bekräfta att paketet bokades med Huaya.
 
 **Försenat, borttappat eller returnerat.** Huayas reklamationsvillkor är skrivna för butikerna som bokar hos dem, inte för dig. Be säljaren om ett nytt paket eller återbetalning, och om säljaren slutar svara, öppna en tvist på marknadsplatsen du handlade på. Se [borttappade paket](guide:lost-parcel), [returnerat till avsändaren](guide:returned-to-sender) och [levererat men inte mottaget](guide:delivered-not-received).
 
@@ -96,7 +96,7 @@ Huayas etapp tar slut så snart en lokal transportör i ditt land hämtar pakete
 
 ### Vem kontaktar jag om ett saknat eller försenat paket med Huaya Express?
 
-Kontakta butiken eller marknadsplatsen du handlade från: Huayas reklamationsvillkor är skrivna för avsändare, och hyytgz.com anger bara en kinesisk mobil kundservicelinje (`18039073131`), en QQ Mail-adress (`2065332407@qq.com`) och ett klagomålsformulär, allt på kinesiska, samt ingen sida skriven för mottagare.
+Kontakta butiken eller marknadsplatsen du handlade från: Huayas reklamationsvillkor är skrivna för avsändare, och hyytgz.com anger bara en kinesisk mobil kundservicelinje (`18039073131`), en QQ Mail-adress (`2065332407@qq.com`) och ett klagomålsformulär, allt på kinesiska, och har ingen sida skriven för mottagare.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (startsida)](http://hyytgz.com/) – företagsnamn och logotyp, butiker den betjänar, huvudsakliga tjänster, länkarna 物流跟踪 (spårning på kinesiska och engelska, 17TRACK), kundlinje, företagets e-post, Baiyun-adress

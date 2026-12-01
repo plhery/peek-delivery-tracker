@@ -20,7 +20,7 @@ Huaya ei julkaise numeromuotoa. Peekin tuntema rakenne on HYYT, kaksitoista nume
 
 Peek lukee numeron välilyönneillä tai ilman, isoilla tai pienillä kirjaimilla.
 
-**Numeron saaminen.** Huaya toimii kauppojen puolesta: sen etusivu mainitsee Shopify-kaupat, Vovan, DHgaten (敦煌) ja Facebook-myyjät. Numero tulee siis kaupalta, josta tilasit; jos se ei ole saapunut, katso [miten löydät seurantanumerosi](guide:find-tracking-number). Huayan seuranta hyväksyy myös kaupan tilausviitteen täsmälleen siinä muodossa kuin kauppa sen kirjoitti, väliviivoineen kaikkineen.
+**Numeron saaminen.** Huaya toimii kauppojen puolesta: sen etusivu mainitsee Shopify-kaupat, Vovan, DHgaten (敦煌) ja Facebook-myyjät. Numero tulee siis kaupalta, josta tilasit; jos et ole vielä saanut sitä, katso [miten löydät seurantanumerosi](guide:find-tracking-number). Huayan seuranta hyväksyy myös kaupan tilausviitteen täsmälleen siinä muodossa kuin kauppa sen kirjoitti, väliviivoineen kaikkineen.
 
 **Seurantalinkki IP-osoitteella.** Huayan seuranta ei ole osoitteessa hyytgz.com vaan numeerisessa osoitteessa salaamattoman HTTP:n yli. Liitä sinne osoittava linkki, jossa on `trackIndex.htm`, `documentCode=` ja numerosi, suoraan Peekiin. Sivuston alatunnisteen 物流跟踪 -linkki avaa sen sijaan 17TRACK-seurantapalvelun.
 
@@ -40,7 +40,7 @@ Huayan seurannasta on kiinan- ja englanninkielinen versio. Peekin tuntemat skann
 | `Package in transit to destination country` | Matkalla maahasi. |
 | `Package arrived at destination country` | Se on saapunut maahasi. |
 | `Customs import clearance completed, awaiting pickup by local carrier` | Maasi tulli on päästänyt sen läpi; paikallisen kuljetusyhtiön on vielä noudettava se. |
-| `It has been handed over to the service provider.` | Paikallinen kuljetusyhtiö on noutanut sen. Huaya ei mainitse kyseistä kuljetusyhtiötä eikä sen numeroa, ja Peekin tämän jälkeen tuntemat rivit ovat yhdysvaltalaisen kuljetusyhtiön skannauksia: `Arrived at Origin Hub` sen ensimmäisessä keskuksessa Chicagon O'Haren lentoaseman luona, sitten `Departed Origin Hub`, `Arrived at Destination Hub` (lähin keskus sinua), `Departed Destination Hub`, `Arrived At Warehouse`, sen varasto ennen jakelukierrosta, `Out for Delivery`, itse kierros ("Out for delivery" Peekissä), ja `Delivered`, paikkakunnallasi ("Delivered" Peekissä). |
+| `It has been handed over to the service provider.` | Paikallinen kuljetusyhtiö on noutanut sen. Huaya ei mainitse kyseistä kuljetusyhtiötä eikä sen numeroa, ja Peekin tämän jälkeen tuntemat rivit ovat yhdysvaltalaisen kuljetusyhtiön skannauksia: `Arrived at Origin Hub` sen ensimmäisessä keskuksessa Chicagon O'Haren lentoaseman luona, sitten `Departed Origin Hub`, `Arrived at Destination Hub` (sinua lähin keskus), `Departed Destination Hub`, `Arrived At Warehouse`, sen varasto ennen jakelukierrosta, `Out for Delivery`, itse kierros ("Out for delivery" Peekissä), ja `Delivered`, paikkakunnallasi ("Delivered" Peekissä). |
 | `Din leverans ?r bokad med Early Bird.` | Ruotsiksi "Toimituksesi on varattu Early Birdille": Ruotsissa paketin toimittaa [Early Bird](carrier:early-bird). Huayan seuranta kirjoittaa sanan `är` kirjaimen `ä` muodossa `?`. |
 
 Huayan ajat tulevat ilman aikavyöhykettä: ne ovat Pekingin aikaa, lukuun ottamatta sen kopioimia DHL-skannauksia ja yhdysvaltalaisen kuljetusyhtiön skannauksia yhdysvaltalaisessa kaupungissa, jotka säilyttävät skannauspaikan kellonajan, sekä Meksikon linjalla kopioituja J&T Express -skannauksia, jotka ovat Méxicon ajassa. Jos seurannalla ei ole mitään numerolle, sen 参考号 (viite) -sarake toistaa numeron ja loppurivi jää tyhjäksi.
@@ -55,7 +55,7 @@ Huayan seurantatiedot eivät mainitse toimittavaa yritystä eivätkä toista num
 
 **Odottaminen tuontitullirivin jälkeen.** Tullaus on tehty ja paketti odottaa paikallisen kuljetusyhtiön noutoa. Jos useita päiviä kuluu ilman luovutusriviä, kerro myyjälle. Katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
 
-**Ei tulosta.** Peek tulkitsee Huayan vastauksen tuntemattomalle numerolle (yllä) niin, että Huaya listaa lähetyksen ilman skannausta vielä: se jatkaa tarkistamista ja näyttää "Waiting for Huaya Express" pyytämättä tarkistamaan numeroa. Tarkista siis itse syöttämäsi tunnus myyjän viestistä: HYYT, kaksitoista numeroa, GZ. Jos se on oikein eikä Huayalla vieläkään ole mitään, pyydä myyjää vahvistamaan, että paketti varattiin Huayalta.
+**Ei tulosta.** Peek tulkitsee Huayan vastauksen tuntemattomalle numerolle (yllä) niin, että Huaya listaa lähetyksen, jolla ei vielä ole skannausta: Peek jatkaa tarkistamista ja näyttää "Waiting for Huaya Express" pyytämättä tarkistamaan numeroa. Tarkista siis itse syöttämäsi tunnus myyjän viestistä: HYYT, kaksitoista numeroa, GZ. Jos se on oikein eikä Huayalla vieläkään ole mitään, pyydä myyjää vahvistamaan, että paketti varattiin Huayalta.
 
 **Myöhässä, kadonnut tai palautettu.** Huayan reklamaatioehdot on kirjoitettu sen kanssa varaaville kaupoille, ei sinulle. Pyydä myyjältä uutta pakettia tai hyvitystä, ja jos myyjä lakkaa vastaamasta, avaa riita-asia markkinapaikalla, josta ostit. Katso [kadonneet paketit](guide:lost-parcel), [palautettu lähettäjälle](guide:returned-to-sender) ja [toimitettu mutta ei vastaanotettu](guide:delivered-not-received).
 

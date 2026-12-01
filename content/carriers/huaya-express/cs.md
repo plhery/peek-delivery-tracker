@@ -20,7 +20,7 @@ Huaya nezveřejňuje formát čísel. Uspořádání, které Peek zná, je HYYT,
 
 Peek číslo přečte s mezerami i bez nich, velkými i malými písmeny.
 
-**Jak číslo získat.** Huaya pracuje pro obchody: její domovská stránka jmenuje obchody na Shopify, Vova, DHgate (敦煌) a prodejce na Facebooku. Číslo tedy pochází z obchodu, u kterého jste objednali; pokud nedorazilo, podívejte se na [jak najít své sledovací číslo](guide:find-tracking-number). Sledování Huaya přijímá i referenci objednávky z obchodu, zadanou přesně tak, jak ji obchod napsal, včetně pomlček.
+**Jak číslo získat.** Huaya pracuje pro obchody: její domovská stránka jmenuje obchody na Shopify, Vova, DHgate (敦煌) a prodejce na Facebooku. Číslo tedy pochází z obchodu, u kterého jste objednali; pokud jste ho nedostali, podívejte se na [jak najít své sledovací číslo](guide:find-tracking-number). Sledování Huaya přijímá i referenci objednávky z obchodu, zadanou přesně tak, jak ji obchod napsal, včetně pomlček.
 
 **Sledovací odkaz s IP adresou.** Sledování Huaya neběží na hyytgz.com, ale na číselné adrese přes prosté HTTP. Odkaz na něj, který obsahuje `trackIndex.htm`, `documentCode=` a vaše číslo, vložte přímo do Peeku. Odkaz 物流跟踪 v patičce webu místo toho otevírá sledovací službu 17TRACK.
 
@@ -30,8 +30,8 @@ Sledování Huaya má čínskou a anglickou verzi. Řádky skenů, které z něj
 
 | Huaya uvádí | Co to pro vás znamená |
 | --- | --- |
-| `Shipping Label Created` | Štítek dopravce, který ji doručí ve vaší zemi, existuje: jen údaje objednávky, Huaya balík ještě nemá. |
-| `Shipment not yet received or processed` | Také řádek doručujícího dopravce, předaný dříve, než balík dorazí do sběrného místa Huaya: tento dopravce má jen údaje objednávky a ani Huaya balík ještě nemá. |
+| `Shipping Label Created` | Štítek dopravce, který jej doručí ve vaší zemi, existuje: jen údaje objednávky, Huaya balík ještě nemá. |
+| `Shipment not yet received or processed` | Také řádek doručujícího dopravce, přeposlaný dříve, než balík dorazí do sběrného místa Huaya: tento dopravce má jen údaje objednávky a ani Huaya balík ještě nemá. |
 | `Package received & scanned at warehouse`, `到达收货点` | Huaya má balík ve svém skladu v Kuang-čou: první sken v jejích rukou. Čínský řádek uvádí, že dorazil na příjmové místo. |
 | `Package departed from the warehouse` | Opustil tento sklad. |
 | `Customs export clearance completed` | Pevninská Čína jej uvolnila k vývozu. Dovozní kontrola ve vaší zemi přijde později. |
@@ -51,13 +51,13 @@ Záznam sledování Huaya neuvádí žádnou doručovací společnost ani druhé
 
 ## Balík Huaya Express nedorazil nebo sledování stojí
 
-**Poslední řádek `It has been handed over to the service provider.`** Sledování Huaya za ním nemusí nic dalšího přidat: dosud zaznamenané pozdější řádky jsou skeny amerického dopravce od `Arrived at Origin Hub` až po `Delivered`. Balík nyní putuje pod vlastním číslem místního dopravce: zeptejte se prodejce na dopravce a toto číslo a sledujte jej tam. Souvislosti v [sledování zásilky z Číny](guide:tracking-from-china).
+**Poslední řádek `It has been handed over to the service provider.`** Sledování Huaya za ním nemusí nic dalšího přidat: dosud zaznamenané pozdější řádky jsou skeny amerického dopravce od `Arrived at Origin Hub` až po `Delivered`. Balík nyní putuje pod vlastním číslem místního dopravce: zeptejte se prodejce na dopravce a toto číslo a sledujte jej tam. Souvislosti najdete v článku [sledování zásilky z Číny](guide:tracking-from-china).
 
 **Čekání po řádku dovozní celnice.** Celnice je hotová a balík čeká, až si jej vyzvedne místní dopravce. Pokud uplyne několik dní bez řádku o předání, řekněte to prodejci. Viz [proč se sledování přestane aktualizovat](guide:tracking-not-updating).
 
 **Žádný výsledek.** Peek bere odpověď Huaya na neznámé číslo (výše) tak, že Huaya zásilku eviduje zatím bez skenu: pokračuje v kontrole a zobrazuje „Waiting for Huaya Express“ bez výzvy ke kontrole čísla. Zkontrolujte si proto sami, co jste zadali, podle zprávy od prodejce: HYYT, dvanáct číslic, GZ. Pokud je správně a Huaya stále nic nemá, požádejte prodejce o potvrzení, že zásilku u Huaya objednal.
 
-**Zpožděno, ztraceno nebo vráceno.** Reklamační podmínky Huaya jsou napsány pro obchody, které u ní objednávají, ne pro vás. Požádejte prodejce o nový balík nebo vrácení peněz, a pokud přestane odpovídat, otevřete spor na tržišti, kde jste nakoupili. Viz [ztracené zásilky](guide:lost-parcel), [vráceno odesílateli](guide:returned-to-sender) a [doručeno, ale nedorazilo](guide:delivered-not-received).
+**Zpožděno, ztraceno nebo vráceno.** Reklamační podmínky Huaya jsou napsány pro obchody, které u ní objednávají, ne pro vás. Požádejte prodejce o nový balík nebo vrácení peněz, a pokud přestane odpovídat, otevřete spor na tržišti, kde jste nakoupili. Viz [ztracené zásilky](guide:lost-parcel), [vráceno odesílateli](guide:returned-to-sender) a [doručeno, ale neobdrženo](guide:delivered-not-received).
 
 ## Kontaktní číslo a zákaznický servis Huaya Express
 
@@ -66,7 +66,7 @@ Co uvádí hyytgz.com, vše v čínštině:
 - **Telefon**: 18039073131, který web nazývá firemní servisní linkou (公司服务热线). Je to čínské mobilní číslo: při volání mimo pevninskou Čínu přidejte +86. Provozní doba ani jazyky nejsou uvedeny.
 - **E-mail**: 2065332407@qq.com, adresa QQ Mail označená jako firemní e-mail (公司邮箱).
 - **Formulář**: stránka 投诉建议 (stížnosti a návrhy) požaduje vaše jméno, mobilní číslo, e-mailovou adresu a zprávu.
-- **Sídlo**: obvod Paj-jün v Kuang-čou (广州市白云区), jak uvádí patička jeho stránek.
+- **Sídlo**: obvod Paj-jün v Kuang-čou (广州市白云区), jak uvádí patička jejích stránek.
 
 Stránky 关于我们 (o nás) a 服务网点 (pobočky) neobsahují nic jiného než nadpis a žádná stránka není napsána pro příjemce. S čímkoli kolem vaší objednávky začněte u obchodu.
 

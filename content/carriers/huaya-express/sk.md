@@ -20,7 +20,7 @@ Huaya nezverejňuje formát čísel. Usporiadanie, ktoré Peek pozná, je HYYT, 
 
 Peek číta číslo s medzerami aj bez nich, veľkými aj malými písmenami.
 
-**Ako získať číslo.** Huaya pracuje pre obchody: jej domovská stránka menuje obchody Shopify, Vova, DHgate (敦煌) a predajcov na Facebooku. Číslo teda pochádza z obchodu, v ktorom ste objednávali; ak neprišlo, pozrite si [ako nájsť svoje sledovacie číslo](guide:find-tracking-number). Sledovanie Huaya prijíma aj referenciu objednávky z obchodu, napísanú presne tak, ako ju napísal obchod, vrátane pomlčiek.
+**Ako získať číslo.** Huaya pracuje pre obchody: jej domovská stránka menuje obchody Shopify, Vova, DHgate (敦煌) a predajcov na Facebooku. Číslo teda pochádza z obchodu, v ktorom ste objednávali; ak ste ho nedostali, pozrite si [ako nájsť svoje sledovacie číslo](guide:find-tracking-number). Sledovanie Huaya prijíma aj referenciu objednávky z obchodu, napísanú presne tak, ako ju napísal obchod, vrátane pomlčiek.
 
 **Sledovací odkaz s IP adresou.** Sledovanie Huaya nie je na hyytgz.com, ale na číselnej adrese cez obyčajné HTTP. Odkaz naň, s `trackIndex.htm`, `documentCode=` a vaším číslom, vložte priamo do Peeku. Odkaz 物流跟踪 v päte stránky namiesto toho otvára sledovaciu službu 17TRACK.
 
@@ -31,7 +31,7 @@ Sledovanie Huaya má čínsku a anglickú verziu. Riadky skenov, ktoré z neho P
 | Huaya uvádza | Čo to znamená pre vás |
 | --- | --- |
 | `Shipping Label Created` | Štítok dopravcu, ktorý ho doručí vo vašej krajine, existuje: len údaje objednávky, Huaya balík ešte nemá. |
-| `Shipment not yet received or processed` | Taktiež riadok doručujúceho dopravcu, odovzdaný predtým, než balík dorazí do zberného miesta Huaya: ten dopravca má len údaje objednávky a ani Huaya balík ešte nemá. |
+| `Shipment not yet received or processed` | Taktiež riadok doručujúceho dopravcu, preposlaný predtým, než balík dorazí do zberného miesta Huaya: ten dopravca má len údaje objednávky a ani Huaya balík ešte nemá. |
 | `Package received & scanned at warehouse`, `到达收货点` | Huaya má balík vo svojom sklade v Kuang-čou: prvý sken v jej rukách. Čínsky riadok hovorí, že dorazil do príjmového miesta. |
 | `Package departed from the warehouse` | Opustil tento sklad. |
 | `Customs export clearance completed` | Pevninská Čína ho prepustila na vývoz. Dovozná kontrola vašej krajiny príde neskôr. |
@@ -47,17 +47,17 @@ Sledovanie Huaya má čínsku a anglickú verziu. Riadky skenov, ktoré z neho P
 
 ## Kto doručuje balíky Huaya Express
 
-Záznam sledovania Huaya neuvádza žiadnu doručovaciu spoločnosť ani druhé číslo, okrem DHL v skenoch DHL, ktoré kopíruje na linke cez Nemecko, J&T Express v skenoch kopírovaných na linke do Mexika a Early Bird vo švédskom riadku. Jej web to tiež nevyrieši: stránky pre predajcov si protirečia. Stránka britskej linky sa končí pri USPS a stránka austrálskej linky necháva balík letieť do USA pre USPS. Dopravcom, ktorý doručuje váš balík, je ten, ktorého pomenuje predajca, preto sa opýtajte predajcu na tohto dopravcu a jeho sledovacie číslo. Dovozné poplatky sú rozobrané v [balíky zadržané na colnici](guide:customs).
+Záznam sledovania Huaya neuvádza žiadnu doručovaciu spoločnosť ani druhé číslo, okrem DHL v skenoch DHL, ktoré kopíruje na linke cez Nemecko, J&T Express v skenoch kopírovaných na linke do Mexika a Early Bird vo švédskom riadku. Jej web to tiež nevyrieši: stránky pre predajcov si protirečia. Stránka britskej linky sa končí pri USPS a stránka austrálskej linky necháva balík letieť do USA pre USPS. Dopravcom, ktorý doručuje váš balík, je ten, ktorého pomenuje predajca, preto sa opýtajte predajcu na tohto dopravcu a jeho sledovacie číslo. Dovozné poplatky rozoberá článok [balíky zadržané na colnici](guide:customs).
 
 ## Balík Huaya Express neprichádza alebo sledovanie stojí
 
-**Posledný riadok `It has been handed over to the service provider.`** Sledovanie Huaya za ním nemusí pridať nič ďalšie: dosiaľ videné neskoršie riadky sú skeny amerického dopravcu od `Arrived at Origin Hub` až po `Delivered`. Balík teraz cestuje pod vlastným číslom miestneho dopravcu: opýtajte sa predajcu na dopravcu a toto číslo a sledujte ho tam. Súvislosti v [sledovanie balíka z Číny](guide:tracking-from-china).
+**Posledný riadok `It has been handed over to the service provider.`** Sledovanie Huaya za ním nemusí pridať nič ďalšie: dosiaľ videné neskoršie riadky sú skeny amerického dopravcu od `Arrived at Origin Hub` až po `Delivered`. Balík teraz cestuje pod vlastným číslom miestneho dopravcu: opýtajte sa predajcu na dopravcu a toto číslo a sledujte ho tam. Súvislosti nájdete v článku [sledovanie balíka z Číny](guide:tracking-from-china).
 
 **Čakanie po riadku dovoznej colnice.** Colnica je hotová a balík čaká, kým si ho vyzdvihne miestny dopravca. Ak prejde niekoľko dní bez riadku o odovzdaní, povedzte to predajcovi. Pozrite si [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
 
 **Žiadny výsledok.** Peek vníma odpoveď Huaya na neznáme číslo (vyššie) tak, že Huaya zásielku eviduje zatiaľ bez skenu: pokračuje v kontrole a zobrazuje „Waiting for Huaya Express“ bez výzvy na kontrolu čísla. Skontrolujte si preto sami, čo ste napísali, podľa správy predajcu: HYYT, dvanásť číslic, GZ. Ak je správne a Huaya stále nič nemá, požiadajte predajcu, aby potvrdil, že balík objednal u Huaya.
 
-**Mešká, stratil sa alebo sa vrátil.** Reklamačné podmienky Huaya sú napísané pre obchody, ktoré si u nej objednávajú, nie pre vás. Požiadajte predajcu o nový balík alebo vrátenie peňazí, a ak predajca prestane odpovedať, otvorte spor na trhovisku, kde ste nakúpili. Pozrite si [stratené balíky](guide:lost-parcel), [vrátené odosielateľovi](guide:returned-to-sender) a [doručené, ale nedorazilo](guide:delivered-not-received).
+**Mešká, stratil sa alebo sa vrátil.** Reklamačné podmienky Huaya sú napísané pre obchody, ktoré si u nej objednávajú, nie pre vás. Požiadajte predajcu o nový balík alebo vrátenie peňazí, a ak predajca prestane odpovedať, otvorte spor na trhovisku, kde ste nakúpili. Pozrite si [stratené balíky](guide:lost-parcel), [vrátené odosielateľovi](guide:returned-to-sender) a [doručené, ale nedostané](guide:delivered-not-received).
 
 ## Kontaktné číslo a zákaznícky servis Huaya Express
 

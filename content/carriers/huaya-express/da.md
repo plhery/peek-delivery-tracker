@@ -20,7 +20,7 @@ Huaya offentliggør intet nummerformat. Den opbygning Peek kender er HYYT, tolv 
 
 Peek læser nummeret med eller uden mellemrum, med store eller små bogstaver.
 
-**Sådan får du nummeret.** Huaya arbejder for butikker: forsiden nævner Shopify-butikker, Vova, DHgate (敦煌) og Facebook-sælgere. Nummeret kommer derfor fra den butik, du bestilte hos; hvis det ikke er nået frem, se [hvordan du finder dit sporingsnummer](guide:find-tracking-number). Huayas sporing tager også butikkens ordrereference, indtastet nøjagtigt som butikken skrev den, med bindestreger og det hele.
+**Sådan får du nummeret.** Huaya arbejder for butikker: forsiden nævner Shopify-butikker, Vova, DHgate (敦煌) og Facebook-sælgere. Nummeret kommer derfor fra den butik, du bestilte hos; hvis du ikke har fået det, se [hvordan du finder dit sporingsnummer](guide:find-tracking-number). Huayas sporing tager også butikkens ordrereference, indtastet nøjagtigt som butikken skrev den, med bindestreger og det hele.
 
 **Et sporingslink med en IP-adresse.** Huayas sporing ligger ikke på hyytgz.com men på en numerisk adresse over almindelig HTTP. Indsæt et link til den, med `trackIndex.htm`, `documentCode=` og dit nummer i, direkte i Peek. Linket 物流跟踪 i sidens bund åbner i stedet sporingstjenesten 17TRACK.
 
@@ -55,7 +55,7 @@ Huayas sporingsoversigt nævner intet udbringningsfirma og intet andet nummer, b
 
 **Venter efter importtoldlinjen.** Tolden er færdig, og pakken venter på, at den lokale transportør henter den. Hvis der går flere dage uden overdragelseslinjen, så giv sælgeren besked. Se [hvorfor sporing holder op med at opdatere](guide:tracking-not-updating).
 
-**Intet resultat.** Peek opfatter Huayas svar på et ukendt nummer (ovenfor) som om Huaya viser forsendelsen uden scanning endnu: den bliver ved med at tjekke og viser "Waiting for Huaya Express", uden anmodning om at tjekke nummeret. Kontrollér derfor selv det, du indtastede, mod sælgerens besked: HYYT, tolv cifre, GZ. Hvis det er rigtigt, og Huaya stadig ikke har noget, så bed sælgeren bekræfte, at pakken blev booket hos Huaya.
+**Intet resultat.** Peek opfatter Huayas svar på et ukendt nummer (ovenfor) som om Huaya viser forsendelsen uden scanning endnu: Peek bliver ved med at tjekke og viser "Waiting for Huaya Express", uden anmodning om at tjekke nummeret. Kontrollér derfor selv det, du indtastede, mod sælgerens besked: HYYT, tolv cifre, GZ. Hvis det er rigtigt, og Huaya stadig ikke har noget, så bed sælgeren bekræfte, at pakken blev booket hos Huaya.
 
 **Forsinket, bortkommet eller returneret.** Huayas reklamationsbetingelser er skrevet til butikkerne, der booker hos dem, ikke til dig. Bed sælgeren om en ny pakke eller refusion, og hvis sælgeren holder op med at svare, åbn en tvist på markedspladsen, hvor du købte. Se [bortkomne pakker](guide:lost-parcel), [returneret til afsender](guide:returned-to-sender) og [leveret men ikke modtaget](guide:delivered-not-received).
 
@@ -72,7 +72,7 @@ Siderne 关于我们 (om os) og 服务网点 (afdelinger) rummer intet andet end
 
 ## Spor en Huaya Express-pakke med Peek
 
-Indsæt et HYYT…GZ-nummer, eller et link til Huayas sporing med det efter `documentCode=`, så registrerer [Peek](/) den straks under Huaya Express: i Peeks katalog tilhører den opbygning udelukkende Huaya. En butiks ordrereference ser ikke ud på nogen særlig måde, men Peek følger over 4.500 transportører: indtast referencen og vælg derefter Huaya Express under "Change" (华亚运通 eller GZHY finder den også). For en pakke, du allerede har tilføjet, brug "Change carrier". Peek viser da også det nummer, Huaya sporer ordren under. Peek fjerner dog bindestreger, så slå en reference med bindestreger op på Huayas egen sporing.
+Indsæt et HYYT…GZ-nummer, eller et link til Huayas sporing med det efter `documentCode=`, så registrerer [Peek](/) det straks under Huaya Express: i Peeks katalog tilhører den opbygning udelukkende Huaya. En butiks ordrereference ser ikke ud på nogen særlig måde, men Peek følger over 4.500 transportører: indtast referencen og vælg derefter Huaya Express under "Change" (华亚运通 eller GZHY finder den også). For en pakke, du allerede har tilføjet, bruger du "Change carrier". Peek viser da også det nummer, Huaya sporer ordren under. Peek fjerner dog bindestreger, så slå en reference med bindestreger op på Huayas egen sporing.
 
 Peek henter sine opdateringer fra Huayas egen sporing: hver linje med Huayas egne ord og stedet, når den har et, plus destinationslandet. Etiketlinjen og `Shipment not yet received or processed` vises som "Label created", lagerscanningen som "Received by carrier", de senere linjer ovenfor som "In transit", og den amerikanske transportørs `Out for Delivery` og `Delivered` som "Out for delivery" og "Delivered". Tider omregnes fra Beijing-tid til din enheds tidszone (DHL's kopierede scanninger og den amerikanske transportørs scanninger i en amerikansk by fra tiden, hvor pakken blev scannet, J&T Express' kopierede scanninger fra Mexico City-tid); på peektracker.com og i iPhone- og Android-appene slutter historikken med "Times are in your time zone:" og dens navn. Hvis Huayas sporing viser en linje, hvis tid endnu ikke er nået i Beijing, udelader Peek den af scanningerne indtil da. Peek tilbageholder også en linje, som oversigten viser blev skrevet mere end tolv timer før den tid, den bærer, eller mere end seks timer før den i samme sekund som en sådan linje: en forudsigelse, ikke en scanning. Historikken indledes da med "Other sites may show more steps, but they’re only predictions." indtil pakken er leveret eller returneret, og "Show them" viser disse linjer nedtonet, hver med "Predicted for" og dens dag; de tæller aldrig som en scanning, ændrer ikke status og sender ingen besked. Huaya giver ingen leveringsdato, så Peek viser ingen.
 
@@ -96,7 +96,7 @@ Huayas del slutter, når en lokal transportør i dit land afhenter pakken efter 
 
 ### Hvem kontakter jeg om en bortkommet eller forsinket Huaya Express-pakke?
 
-Kontakt den butik eller markedsplads, du købte fra: Huayas reklamationsbetingelser er skrevet til afsendere, og hyytgz.com oplyser kun en kinesisk mobil hotline (`18039073131`), en QQ Mail-adresse (`2065332407@qq.com`) og en klageformular, alt sammen på kinesisk, samt ingen side skrevet til modtagere.
+Kontakt den butik eller markedsplads, du købte fra: Huayas reklamationsbetingelser er skrevet til afsendere, og hyytgz.com oplyser kun en kinesisk mobil hotline (`18039073131`), en QQ Mail-adresse (`2065332407@qq.com`) og en klageformular, alt sammen på kinesisk, og ingen side er skrevet til modtagere.
 
 :::sources
 - [Huaya Express: 华亚运通国际货运代理有限公司 (forside)](http://hyytgz.com/) – firmanavn og logo, butikker den betjener, hovedtjenester, 物流跟踪-links (sporing på kinesisk og engelsk, 17TRACK), hotline, firma-e-mail, Baiyun-adresse

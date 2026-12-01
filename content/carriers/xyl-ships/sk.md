@@ -19,7 +19,7 @@ Sledovacie číslo si skontrolujte v e-maile internetového obchodu o odoslaní 
 | `XLWL4829173640EXP` | `XLWL`, 10 číslic a `EXP`. |
 | `FXLP4829173640DH` | `FXLP`, 10 číslic a `DH`. |
 
-Keďže sú tieto kódy príznačné pre XYL-Ships, nekolidujú s národnými poštovými čiarovými kódmi. Ak vám obchod namiesto toho dal medzinárodný poštový kód S10 (dve písmená, deväť číslic a dve písmená krajiny, napríklad `CN`) alebo kód konkrétneho kuriéra, pozrite si [formáty sledovacích čísel](guide:tracking-number-formats), aby ste zistili, ktorému dopravcovi patrí.
+Keďže sú tieto kódy príznačné pre XYL-Ships, nekolidujú s národnými poštovými čiarovými kódmi. Ak vám obchod namiesto toho dal medzinárodné poštové sledovacie číslo S10 (dve písmená, deväť číslic a dve písmená krajiny, napríklad `CN`) alebo kód konkrétneho kuriéra, pozrite si [formáty sledovacích čísel](guide:tracking-number-formats), aby ste zistili, ktorému dopravcovi patrí.
 
 ## Čo znamenajú sledovacie stavy XYL-Ships
 
@@ -66,7 +66,7 @@ Ak ste kúpili tovar z internetového obchodu odoslaný cez XYL-Ships, vaším z
 `xylships.com` je firemný špedičný web s minimálnymi údajmi pre spotrebiteľskú podporu:
 
 - **E-mail:** `fzxyl9527@163.com` (jediný kontakt uvedený v päte [xylships.com](https://xylships.com/)).
-- **Telefón, ulica a reklamačný portál:** nezverejnené na `xylships.com`.
+- **Telefón, adresa a reklamačný portál:** nezverejnené na `xylships.com`.
 
 Keďže XYL-Ships spolupracuje s firemnými odosielateľmi, a nie s jednotlivými maloobchodnými príjemcami, pri chýbajúcich balíkoch, chybách v adrese alebo vrátení peňazí kontaktujte najprv e-shop alebo trhovisko — obchodník má priamy prístup k svojmu prepravnému účtu a procesom ochrany kupujúcich.
 
@@ -76,11 +76,11 @@ Keďže XYL-Ships spolupracuje s firemnými odosielateľmi, a nie s jednotlivým
 
 [Peek](/) automaticky a s vysokou istotou rozpozná sledovacie čísla `NUDE` (`NUDE` + 10 číslic + `EX`), `XLWL` (`XLWL` + 10 číslic + `EX` alebo `EXP`) a `FXLP` (`FXLP` + 10 číslic + `DH`) ako XYL-Ships. Keďže XYL-Ships nepoužíva v Peeku špecifické sledovacie URL dopravcu, vložte namiesto odkazu samotné sledovacie číslo; ak budete niekedy potrebovať vybrať dopravcu ručne, klepnite pri pridávaní na „Change“ alebo na obrazovke balíka na „Change carrier“ a zvoľte XYL-Ships (vyhľadanie „FXYL“ ho tiež nájde).
 
-Peek číta sledovací JSON zdroj XYL-Ships priamo a zobrazuje fázu („In transit“, „Out for delivery“ alebo „Delivered“), anglické opisy skenov XYL-Ships, miesto skenu, ak ho zdroj obsahuje, a časové pečiatky s explicitnými posunmi časových pásiem (zobrazené v časovom pásme vášho zariadenia). Peek vynecháva adresné polia odosielateľa a príjemcu aj interné zákaznícke referencie. Nezobrazuje očakávaný dátum, hmotnosť, číslo miestneho dopravcu ani fotografiu doručenia.
+Peek číta sledovací JSON zdroj XYL-Ships priamo a zobrazuje fázu („In transit“, „At customs“, „Out for delivery“ alebo „Delivered“), anglické opisy skenov XYL-Ships, miesto skenu, ak ho zdroj obsahuje, a časové pečiatky s explicitnými posunmi časových pásiem (zobrazené v časovom pásme vášho zariadenia). Peek vynecháva adresné polia odosielateľa aj interné zákaznícke referencie. Nezobrazuje očakávaný dátum, hmotnosť, číslo miestneho dopravcu ani fotografiu doručenia. Kým je balík na ceste, trasa na vašej vlastnej mape môže končiť v meste príjemcu; zdieľané odkazy toto mesto nezobrazujú.
 
-Keď máte balík v Peeku otvorený, alebo v deň jeho doručenia so zapnutými upozorneniami, Peek kontroluje aktualizácie až každých 10 minút; v deň, keď XYL-Ships zobrazuje `Parcel currently being delivered`, každé 2 minúty od 6:00 podľa hodín najnovšieho skenu XYL-Ships, kým odpovedá vlastný sledovací systém XYL-Ships. Inak Peek kontroluje každú hodinu. Po 12 hodinách iba so stavom „Label created“ alebo „Received by carrier“, alebo po dvoch dňoch bez správ, kontroluje každú hodinu bez ohľadu na to, ako ho sledujete. Keď sledovací systém XYL-Ships neodpovedá a Peek sleduje balík len cez sledovacie služby, kontroluje každú hodinu, každé 3 hodiny po tichom dni a až každých 15 minút v deň doručovania, kým ho máte otvorený alebo máte zapnuté upozornenia.
+Keď máte balík v Peeku otvorený, alebo v deň jeho doručenia so zapnutými upozorneniami, Peek kontroluje aktualizácie až každých 10 minút; v deň, keď XYL-Ships zobrazuje `Parcel currently being delivered`, každé 2 minúty od 6:00 podľa hodín najnovšieho skenu XYL-Ships, kým odpovedá vlastný sledovací systém XYL-Ships. Inak Peek kontroluje každú hodinu. Po 12 hodinách iba so stavom „Label created“ alebo „Received by carrier“, alebo po dvoch dňoch bez správ, kontroluje každú hodinu bez ohľadu na to, ako ho sledujete. Keď sledovací systém XYL-Ships neodpovedá a Peek sleduje balík len cez sledovacie služby, kontroluje každú hodinu, každé 3 hodiny po tichom dni a až každých 15 minút v deň výjazdu na doručenie, kým ho máte otvorený alebo máte zapnuté upozornenia.
 
-Keď je najnovší sken štyri dni starý a balík je stále v stave „Label created“, „Received by carrier“ alebo „In transit“, Peek ho označí dňom toho skenu, napríklad „No tracking update since Mon 12 Oct“. Na stránke balíka potom stojí „Parcels often go quiet on long flights, at customs or over a weekend.“. Po troch týždňoch bez nového skenu uvádza „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“.
+Keď je najnovší sken štyri dni starý a balík je stále v stave „Label created“, „Received by carrier“ alebo „In transit“, Peek ho označí dňom toho skenu, napríklad „No tracking update since Mon 12 Oct“. Na stránke balíka potom stojí „Parcels often go quiet on long flights, at customs or over a weekend.“. Po troch týždňoch bez nového skenu uvádza „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“. Balík, ktorý je stále v stave „Label created“, nedostane ani jednu z týchto poznámok: Peek napíše „The sender hasn’t handed it to XYL-Ships yet.“
 
 Môžete si zvoliť predvoľby upozornení pre „Every scan“, „Important steps“ alebo „Delivery only“. Peek len monitoruje sledovanie a nedokáže uviesť miestneho dopravcu ani za vás kontaktovať XYL-Ships.
 

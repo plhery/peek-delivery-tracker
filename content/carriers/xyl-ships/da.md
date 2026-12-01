@@ -19,7 +19,7 @@ Tjek din netbutiks forsendelsesmail eller ordrehistoriksiden for at finde sporin
 | `XLWL4829173640EXP` | `XLWL`, 10 cifre og `EXP`. |
 | `FXLP4829173640DH` | `FXLP`, 10 cifre og `DH`. |
 
-Fordi disse koder er særegne for XYL-Ships, støder de ikke sammen med nationale poststregkoder. Hvis butikken i stedet gav dig en international S10-postkode (to bogstaver, ni cifre og to landebogstaver som `CN`) eller en kurerspecifik kode, så se [sporingsnummerformater](guide:tracking-number-formats) for at se, hvilken transportør den tilhører.
+Fordi disse koder er særegne for XYL-Ships, støder de ikke sammen med nationale poststregkoder. Hvis butikken i stedet gav dig en international S10-kode fra posten (to bogstaver, ni cifre og to landebogstaver som `CN`) eller en kurerspecifik kode, så se [sporingsnummerformater](guide:tracking-number-formats) for at se, hvilken transportør den tilhører.
 
 ## Hvad XYL-Ships-sporingsstatusser betyder
 
@@ -76,11 +76,11 @@ Da XYL-Ships samarbejder med erhvervsafsendere frem for private detailmodtagere,
 
 [Peek](/) genkender automatisk sporingsnumre i formaterne `NUDE` (`NUDE` + 10 cifre + `EX`), `XLWL` (`XLWL` + 10 cifre + `EX` eller `EXP`) og `FXLP` (`FXLP` + 10 cifre + `DH`) som XYL-Ships med høj sikkerhed. Fordi XYL-Ships ikke bruger transportørspecifikke sporings-URL'er i Peek, skal du indsætte selve sporingsnummeret i stedet for et link; hvis du nogensinde får brug for at vælge transportøren manuelt, trykker du på "Change" ved tilføjelse eller "Change carrier" på pakkeskærmen og vælger XYL-Ships (søgning på "FXYL" finder den også).
 
-Peek læser XYL-Ships' JSON-sporingsfeed direkte og viser stadiet ("In transit", "Out for delivery" eller "Delivered"), XYL-Ships' engelske scanningsbeskrivelser, scanningsstedet når feedet indeholder et, og tidsstempler med udtrykkelige tidszoneforskydninger (vist i din enheds tidszone). Peek udelader adressefelter for afsender og modtager samt interne kundereferencer. Den viser ingen forventet dato, vægt, lokalt transportørnummer eller leveringsfoto.
+Peek læser XYL-Ships' JSON-sporingsfeed direkte og viser stadiet ("In transit", "At customs", "Out for delivery" eller "Delivered"), XYL-Ships' engelske scanningsbeskrivelser, scanningsstedet når feedet indeholder et, og tidsstempler med udtrykkelige tidszoneforskydninger (vist i din enheds tidszone). Peek udelader afsenderens adressefelter samt interne kundereferencer. Den viser ingen forventet dato, vægt, lokalt transportørnummer eller leveringsfoto. Mens pakken er undervejs, kan modtagerens by afslutte ruten på dit eget kort; delte links viser ikke byen.
 
 Mens du har pakken åben i Peek, eller på leveringsdagen med notifikationer slået til, tjekker Peek op til hvert 10. minut; den dag XYL-Ships viser `Parcel currently being delivered`, hvert 2. minut fra kl. 6.00 efter uret i XYL-Ships' nyeste scanning, så længe XYL-Ships' egen sporingstjeneste svarer. Ellers tjekker Peek hver time. Efter 12 timer med kun "Label created" eller "Received by carrier", eller to dage uden nyt, tjekker den hver time uanset hvordan du følger den. Når XYL-Ships' sporingstjeneste ikke svarer, og Peek følger pakken via sporingstjenester alene, tjekker den hver time, hver 3. time efter en stille dag og op til hvert 15. minut på udbringningsdagen, mens du har den åben eller har notifikationer slået til.
 
-Når den nyeste scanning er fire dage gammel, og pakken stadig står på "Label created", "Received by carrier" eller "In transit", markerer Peek den med den scannings dag, såsom "No tracking update since Mon 12 Oct". Pakkens side siger da "Parcels often go quiet on long flights, at customs or over a weekend.". Efter tre uger uden ny scanning siger den "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.".
+Når den nyeste scanning er fire dage gammel, og pakken stadig står på "Label created", "Received by carrier" eller "In transit", markerer Peek den med den scannings dag, såsom "No tracking update since Mon 12 Oct". Pakkens side siger da "Parcels often go quiet on long flights, at customs or over a weekend.". Efter tre uger uden ny scanning siger den "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.". En forsendelse, der stadig står på "Label created", får ingen af de to beskeder: Peek skriver "The sender hasn’t handed it to XYL-Ships yet."
 
 Du kan vælge notifikationsindstillinger for "Every scan", "Important steps" eller "Delivery only". Peek overvåger kun sporingen og kan ikke oplyse den lokale transportør eller kontakte XYL-Ships på dine vegne.
 

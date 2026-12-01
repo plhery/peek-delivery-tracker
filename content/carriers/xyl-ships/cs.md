@@ -19,7 +19,7 @@ Sledovací číslo vyhledejte v e-mailu e-shopu o odeslání nebo na stránce hi
 | `XLWL4829173640EXP` | `XLWL`, 10 číslic a `EXP`. |
 | `FXLP4829173640DH` | `FXLP`, 10 číslic a `DH`. |
 
-Protože jsou tyto kódy pro XYL-Ships typické, nekolidují s národními poštovními čárovými kódy. Pokud vám obchod místo toho dal mezinárodní poštovní kód S10 (dvě písmena, devět číslic a dvě písmena země, například `CN`) nebo kód jiného kurýra, podívejte se na [formáty sledovacích čísel](guide:tracking-number-formats), abyste zjistili, kterému dopravci patří.
+Protože jsou tyto kódy pro XYL-Ships typické, nekolidují s národními poštovními čárovými kódy. Pokud vám obchod místo toho dal mezinárodní poštovní sledovací číslo S10 (dvě písmena, devět číslic a dvě písmena země, například `CN`) nebo kód jiného kurýra, podívejte se na [formáty sledovacích čísel](guide:tracking-number-formats), abyste zjistili, kterému dopravci patří.
 
 ## Co znamenají sledovací stavy XYL-Ships
 
@@ -76,11 +76,11 @@ Protože XYL-Ships spolupracuje s firemními odesílateli, a nikoli s jednotliv�
 
 [Peek](/) automaticky a s vysokou spolehlivostí rozpozná sledovací čísla `NUDE` (`NUDE` + 10 číslic + `EX`), `XLWL` (`XLWL` + 10 číslic + `EX` nebo `EXP`) a `FXLP` (`FXLP` + 10 číslic + `DH`) jako XYL-Ships. Protože XYL-Ships nepoužívá v Peeku vlastní sledovací URL dopravce, vložte místo odkazu samotné sledovací číslo; pokud někdy potřebujete zvolit dopravce ručně, klepněte při přidávání na „Change“ nebo na obrazovce zásilky na „Change carrier“ a vyberte XYL-Ships (vyhledání „FXYL“ ho také najde).
 
-Peek čte sledovací JSON zdroj XYL-Ships přímo a zobrazuje fázi („In transit“, „Out for delivery“ nebo „Delivered“), anglické popisy skenů XYL-Ships, místo skenu, když ho zdroj obsahuje, a časová razítka s explicitními posuny časových pásem (zobrazovaná v časovém pásmu vašeho zařízení). Peek vynechává adresní pole odesílatele a příjemce i interní zákaznické reference. Nezobrazuje očekávané datum, hmotnost, číslo místního dopravce ani fotografii doručení.
+Peek čte sledovací JSON zdroj XYL-Ships přímo a zobrazuje fázi („In transit“, „At customs“, „Out for delivery“ nebo „Delivered“), anglické popisy skenů XYL-Ships, místo skenu, když ho zdroj obsahuje, a časová razítka s explicitními posuny časových pásem (zobrazovaná v časovém pásmu vašeho zařízení). Peek vynechává adresní pole odesílatele i interní zákaznické reference. Nezobrazuje očekávané datum, hmotnost, číslo místního dopravce ani fotografii doručení. Dokud je zásilka na cestě, může trasa na vaší vlastní mapě končit ve městě příjemce; sdílené odkazy toto město nezobrazují.
 
-Když máte zásilku v Peeku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek aktualizace až každých 10 minut; v den, kdy XYL-Ships zobrazuje `Parcel currently being delivered`, každé 2 minuty od 6:00 podle hodin nejnovějšího skenu XYL-Ships, dokud vlastní sledovací systém XYL-Ships odpovídá. Jinak Peek kontroluje každou hodinu. Po 12 hodinách pouze se stavem „Label created“ nebo „Received by carrier“, nebo po dvou dnech bez zpráv, kontroluje každou hodinu bez ohledu na to, jak zásilku sledujete. Když vlastní sledování XYL-Ships neodpovídá a Peek sleduje zásilku pouze přes sledovací služby, kontroluje každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v den doručování, zatímco ji máte otevřenou nebo máte zapnutá oznámení.
+Když máte zásilku v Peeku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek aktualizace až každých 10 minut; v den, kdy XYL-Ships zobrazuje `Parcel currently being delivered`, každé 2 minuty od 6:00 podle hodin nejnovějšího skenu XYL-Ships, dokud vlastní sledovací systém XYL-Ships odpovídá. Jinak Peek kontroluje každou hodinu. Po 12 hodinách pouze se stavem „Label created“ nebo „Received by carrier“, nebo po dvou dnech bez zpráv, kontroluje každou hodinu bez ohledu na to, jak zásilku sledujete. Když vlastní sledování XYL-Ships neodpovídá a Peek sleduje zásilku pouze přes sledovací služby, kontroluje každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v den výjezdu na doručení, zatímco ji máte otevřenou nebo máte zapnutá oznámení.
 
-Když je nejnovější sken čtyři dny starý a zásilka je stále ve stavu „Label created“, „Received by carrier“ nebo „In transit“, Peek ji označí dnem tohoto skenu, například „No tracking update since Mon 12 Oct“. Na stránce zásilky pak stojí „Parcels often go quiet on long flights, at customs or over a weekend.“. Po třech týdnech bez nového skenu uvádí „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“.
+Když je nejnovější sken čtyři dny starý a zásilka je stále ve stavu „Label created“, „Received by carrier“ nebo „In transit“, Peek ji označí dnem tohoto skenu, například „No tracking update since Mon 12 Oct“. Na stránce zásilky pak stojí „Parcels often go quiet on long flights, at customs or over a weekend.“. Po třech týdnech bez nového skenu uvádí „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“. Zásilka, která je stále ve stavu „Label created“, nedostane ani jednu z těchto poznámek: Peek napíše „The sender hasn’t handed it to XYL-Ships yet.“
 
 Můžete si zvolit předvolby upozornění pro „Every scan“, „Important steps“ nebo „Delivery only“. Peek pouze sleduje trasu zásilky a nemůže pojmenovat místního dopravce ani za vás kontaktovat XYL-Ships.
 
@@ -100,7 +100,7 @@ Znamená to, že balík dorazil do vašeho cílového města a předává se mí
 
 ### Kdo doručuje zásilky XYL-Ships v mé zemi?
 
-XYL-Ships po příjmu v cílové zemi předává zásilky místnímu přepravnímu partnerovi nebo poštovní službě a jeho sledovací řádky tohoto místního dopravce nejmenují; Peek nezobrazuje žádné druhé sledovací číslo. Pokud doručení selže, požádejte o údaje místního dopravce prodejce.
+XYL-Ships po příjmu v cílové zemi předává zásilky místnímu přepravnímu partnerovi nebo poštovní službě a jeho sledovací řádky tohoto místního dopravce nejmenují; Peek nezobrazuje žádné druhé sledovací číslo. Pokud doručení selže, požádejte prodejce o údaje místního dopravce.
 
 :::sources
 - [XYL-Ships International Logistics](https://xylships.com/) – oprávnění prodejního agenta letecké přepravy CAAC a IATA, letecká, námořní, železniční, silniční přeprava a přeshraniční služby pro jednotlivé malé balíky, vyhledání Track Order a kontaktní e-mail `fzxyl9527@163.com`

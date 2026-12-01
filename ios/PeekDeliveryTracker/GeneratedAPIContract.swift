@@ -3189,6 +3189,143 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let ttmb = CarrierID(rawValue: "ttmb")
     static let velta = CarrierID(rawValue: "velta")
     static let zedcarz = CarrierID(rawValue: "zedcarz")
+    static let threePlfulfill = CarrierID(rawValue: "3plfulfill")
+    static let anhengyou = CarrierID(rawValue: "anhengyou")
+    static let anshuoSupplyChain = CarrierID(rawValue: "anshuo-supply-chain")
+    static let anyunInternational = CarrierID(rawValue: "anyun-international")
+    static let aoguang = CarrierID(rawValue: "aoguang")
+    static let aomeng = CarrierID(rawValue: "aomeng")
+    static let baicangda = CarrierID(rawValue: "baicangda")
+    static let bailiyang = CarrierID(rawValue: "bailiyang")
+    static let beijieInternational = CarrierID(rawValue: "beijie-international")
+    static let beiranSupplyChain = CarrierID(rawValue: "beiran-supply-chain")
+    static let blueairLogistics = CarrierID(rawValue: "blueair-logistics")
+    static let bohangda = CarrierID(rawValue: "bohangda")
+    static let bojueCargo = CarrierID(rawValue: "bojue-cargo")
+    static let botaiRuiyang = CarrierID(rawValue: "botai-ruiyang")
+    static let chrissell = CarrierID(rawValue: "chrissell")
+    static let chuanhangLogistics = CarrierID(rawValue: "chuanhang-logistics")
+    static let cnkExpress = CarrierID(rawValue: "cnk-express")
+    static let dashuaiLianyun = CarrierID(rawValue: "dashuai-lianyun")
+    static let dingxinYuntong = CarrierID(rawValue: "dingxin-yuntong")
+    static let ditongda = CarrierID(rawValue: "ditongda")
+    static let diwuzhouInternational = CarrierID(rawValue: "diwuzhou-international")
+    static let dongnanNuoda = CarrierID(rawValue: "dongnan-nuoda")
+    static let duoleTrade = CarrierID(rawValue: "duole-trade")
+    static let eazport = CarrierID(rawValue: "eazport")
+    static let edasun = CarrierID(rawValue: "edasun")
+    static let feihongSupplyChain = CarrierID(rawValue: "feihong-supply-chain")
+    static let feishuSupplyChain = CarrierID(rawValue: "feishu-supply-chain")
+    static let forestLeopard = CarrierID(rawValue: "forest-leopard")
+    static let gangjieKuaikuai = CarrierID(rawValue: "gangjie-kuaikuai")
+    static let guangzhouMeihuan = CarrierID(rawValue: "guangzhou-meihuan")
+    static let haiwaitong = CarrierID(rawValue: "haiwaitong")
+    static let haizhiExpress = CarrierID(rawValue: "haizhi-express")
+    static let halosend = CarrierID(rawValue: "halosend")
+    static let hangzhouDahuangfeng = CarrierID(rawValue: "hangzhou-dahuangfeng")
+    static let haozhongLogistics = CarrierID(rawValue: "haozhong-logistics")
+    static let hengshuCloudWarehouse = CarrierID(rawValue: "hengshu-cloud-warehouse")
+    static let hengyunCrossBorder = CarrierID(rawValue: "hengyun-cross-border")
+    static let hexiInternational = CarrierID(rawValue: "hexi-international")
+    static let hongguangSupplyChain = CarrierID(rawValue: "hongguang-supply-chain")
+    static let honghuiYuntong = CarrierID(rawValue: "honghui-yuntong")
+    static let hongjunInternational = CarrierID(rawValue: "hongjun-international")
+    static let hongxinInternational = CarrierID(rawValue: "hongxin-international")
+    static let hongyangInternational = CarrierID(rawValue: "hongyang-international")
+    static let hualinsheng = CarrierID(rawValue: "hualinsheng")
+    static let huayiLianda = CarrierID(rawValue: "huayi-lianda")
+    static let hwatonSpeed = CarrierID(rawValue: "hwaton-speed")
+    static let jiashuoInternational = CarrierID(rawValue: "jiashuo-international")
+    static let jiedanLogistics = CarrierID(rawValue: "jiedan-logistics")
+    static let jinlanGlobal = CarrierID(rawValue: "jinlan-global")
+    static let jinxindaInternational = CarrierID(rawValue: "jinxinda-international")
+    static let jinyangsheng = CarrierID(rawValue: "jinyangsheng")
+    static let jiujiangInternational = CarrierID(rawValue: "jiujiang-international")
+    static let jiuyouLogistics = CarrierID(rawValue: "jiuyou-logistics")
+    static let jiyunQixing = CarrierID(rawValue: "jiyun-qixing")
+    static let jufeiteng = CarrierID(rawValue: "jufeiteng")
+    static let kaiyiInternational = CarrierID(rawValue: "kaiyi-international")
+    static let kdgjExpress = CarrierID(rawValue: "kdgj-express")
+    static let kuajingExpress = CarrierID(rawValue: "kuajing-express")
+    static let lanshengLogistics = CarrierID(rawValue: "lansheng-logistics")
+    static let lianyuInternational = CarrierID(rawValue: "lianyu-international")
+    static let lightconeScm = CarrierID(rawValue: "lightcone-scm")
+    static let lingkeLike = CarrierID(rawValue: "lingke-like")
+    static let luojieLogistics = CarrierID(rawValue: "luojie-logistics")
+    static let maimaiLogistics = CarrierID(rawValue: "maimai-logistics")
+    static let mengaoInternational = CarrierID(rawValue: "mengao-international")
+    static let minfeihang = CarrierID(rawValue: "minfeihang")
+    static let minghongLogistics = CarrierID(rawValue: "minghong-logistics")
+    static let minyaExpress = CarrierID(rawValue: "minya-express")
+    static let monsoonLogistics = CarrierID(rawValue: "monsoon-logistics")
+    static let paisibo = CarrierID(rawValue: "paisibo")
+    static let panexWd = CarrierID(rawValue: "panex-wd")
+    static let qianhaiBojian = CarrierID(rawValue: "qianhai-bojian")
+    static let qianyiMujie = CarrierID(rawValue: "qianyi-mujie")
+    static let qianyunfan = CarrierID(rawValue: "qianyunfan")
+    static let qinshunInternational = CarrierID(rawValue: "qinshun-international")
+    static let quanqiuda = CarrierID(rawValue: "quanqiuda")
+    static let quanyoutong = CarrierID(rawValue: "quanyoutong")
+    static let qunxinda = CarrierID(rawValue: "qunxinda")
+    static let rongbangInternational = CarrierID(rawValue: "rongbang-international")
+    static let ruichiSupplyChain = CarrierID(rawValue: "ruichi-supply-chain")
+    static let ruitongGlobal = CarrierID(rawValue: "ruitong-global")
+    static let sevenDaysSupplyChain = CarrierID(rawValue: "seven-days-supply-chain")
+    static let shanghaiWanqing = CarrierID(rawValue: "shanghai-wanqing")
+    static let shangruiyuan = CarrierID(rawValue: "shangruiyuan")
+    static let shijiHualian = CarrierID(rawValue: "shiji-hualian")
+    static let shimianLogistics = CarrierID(rawValue: "shimian-logistics")
+    static let shuangzimen = CarrierID(rawValue: "shuangzimen")
+    static let shunfeidaInternational = CarrierID(rawValue: "shunfeida-international")
+    static let shunjinSupplyChain = CarrierID(rawValue: "shunjin-supply-chain")
+    static let sijieExpress = CarrierID(rawValue: "sijie-express")
+    static let sijitongInternational = CarrierID(rawValue: "sijitong-international")
+    static let singho = CarrierID(rawValue: "singho")
+    static let sinodidi = CarrierID(rawValue: "sinodidi")
+    static let sitongInternational = CarrierID(rawValue: "sitong-international")
+    static let siyuanInternational = CarrierID(rawValue: "siyuan-international")
+    static let slicity = CarrierID(rawValue: "slicity")
+    static let soonstar = CarrierID(rawValue: "soonstar")
+    static let starSpeed = CarrierID(rawValue: "star-speed")
+    static let sunlinkgo = CarrierID(rawValue: "sunlinkgo")
+    static let supersonicLogistics = CarrierID(rawValue: "supersonic-logistics")
+    static let tanyouInternational = CarrierID(rawValue: "tanyou-international")
+    static let taojingExpress = CarrierID(rawValue: "taojing-express")
+    static let tengHong = CarrierID(rawValue: "teng-hong")
+    static let tengyuanInternational = CarrierID(rawValue: "tengyuan-international")
+    static let waikaiInternational = CarrierID(rawValue: "waikai-international")
+    static let wanhuiInternational = CarrierID(rawValue: "wanhui-international")
+    static let wensuyi = CarrierID(rawValue: "wensuyi")
+    static let whiteDolphin = CarrierID(rawValue: "white-dolphin")
+    static let wulubaInternational = CarrierID(rawValue: "wuluba-international")
+    static let xParcel = CarrierID(rawValue: "x-parcel")
+    static let xiangjieyun = CarrierID(rawValue: "xiangjieyun")
+    static let xiangxiqing = CarrierID(rawValue: "xiangxiqing")
+    static let xiaomanSupplyChain = CarrierID(rawValue: "xiaoman-supply-chain")
+    static let xindabao = CarrierID(rawValue: "xindabao")
+    static let xinghaiLogistics = CarrierID(rawValue: "xinghai-logistics")
+    static let xingjiTonglian = CarrierID(rawValue: "xingji-tonglian")
+    static let xingyiInternational = CarrierID(rawValue: "xingyi-international")
+    static let xinjiada = CarrierID(rawValue: "xinjiada")
+    static let xinyongInternational = CarrierID(rawValue: "xinyong-international")
+    static let xinyuanda = CarrierID(rawValue: "xinyuanda")
+    static let xuanchenInternational = CarrierID(rawValue: "xuanchen-international")
+    static let xunjingInternational = CarrierID(rawValue: "xunjing-international")
+    static let yaleda = CarrierID(rawValue: "yaleda")
+    static let yijinInternational = CarrierID(rawValue: "yijin-international")
+    static let yiluqihang = CarrierID(rawValue: "yiluqihang")
+    static let yitongda = CarrierID(rawValue: "yitongda")
+    static let yongchengInternational = CarrierID(rawValue: "yongcheng-international")
+    static let yongtongcheng = CarrierID(rawValue: "yongtongcheng")
+    static let youkeCrossBorder = CarrierID(rawValue: "youke-cross-border")
+    static let youyiIndustrial = CarrierID(rawValue: "youyi-industrial")
+    static let zhejiangYiming = CarrierID(rawValue: "zhejiang-yiming")
+    static let zhiliansheng = CarrierID(rawValue: "zhiliansheng")
+    static let zhiliantong = CarrierID(rawValue: "zhiliantong")
+    static let zhonghangSupplyChain = CarrierID(rawValue: "zhonghang-supply-chain")
+    static let zhongjiamei = CarrierID(rawValue: "zhongjiamei")
+    static let zonghengTianxia = CarrierID(rawValue: "zongheng-tianxia")
+    static let zoship = CarrierID(rawValue: "zoship")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -6311,6 +6448,143 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .ttmb,
         .velta,
         .zedcarz,
+        .threePlfulfill,
+        .anhengyou,
+        .anshuoSupplyChain,
+        .anyunInternational,
+        .aoguang,
+        .aomeng,
+        .baicangda,
+        .bailiyang,
+        .beijieInternational,
+        .beiranSupplyChain,
+        .blueairLogistics,
+        .bohangda,
+        .bojueCargo,
+        .botaiRuiyang,
+        .chrissell,
+        .chuanhangLogistics,
+        .cnkExpress,
+        .dashuaiLianyun,
+        .dingxinYuntong,
+        .ditongda,
+        .diwuzhouInternational,
+        .dongnanNuoda,
+        .duoleTrade,
+        .eazport,
+        .edasun,
+        .feihongSupplyChain,
+        .feishuSupplyChain,
+        .forestLeopard,
+        .gangjieKuaikuai,
+        .guangzhouMeihuan,
+        .haiwaitong,
+        .haizhiExpress,
+        .halosend,
+        .hangzhouDahuangfeng,
+        .haozhongLogistics,
+        .hengshuCloudWarehouse,
+        .hengyunCrossBorder,
+        .hexiInternational,
+        .hongguangSupplyChain,
+        .honghuiYuntong,
+        .hongjunInternational,
+        .hongxinInternational,
+        .hongyangInternational,
+        .hualinsheng,
+        .huayiLianda,
+        .hwatonSpeed,
+        .jiashuoInternational,
+        .jiedanLogistics,
+        .jinlanGlobal,
+        .jinxindaInternational,
+        .jinyangsheng,
+        .jiujiangInternational,
+        .jiuyouLogistics,
+        .jiyunQixing,
+        .jufeiteng,
+        .kaiyiInternational,
+        .kdgjExpress,
+        .kuajingExpress,
+        .lanshengLogistics,
+        .lianyuInternational,
+        .lightconeScm,
+        .lingkeLike,
+        .luojieLogistics,
+        .maimaiLogistics,
+        .mengaoInternational,
+        .minfeihang,
+        .minghongLogistics,
+        .minyaExpress,
+        .monsoonLogistics,
+        .paisibo,
+        .panexWd,
+        .qianhaiBojian,
+        .qianyiMujie,
+        .qianyunfan,
+        .qinshunInternational,
+        .quanqiuda,
+        .quanyoutong,
+        .qunxinda,
+        .rongbangInternational,
+        .ruichiSupplyChain,
+        .ruitongGlobal,
+        .sevenDaysSupplyChain,
+        .shanghaiWanqing,
+        .shangruiyuan,
+        .shijiHualian,
+        .shimianLogistics,
+        .shuangzimen,
+        .shunfeidaInternational,
+        .shunjinSupplyChain,
+        .sijieExpress,
+        .sijitongInternational,
+        .singho,
+        .sinodidi,
+        .sitongInternational,
+        .siyuanInternational,
+        .slicity,
+        .soonstar,
+        .starSpeed,
+        .sunlinkgo,
+        .supersonicLogistics,
+        .tanyouInternational,
+        .taojingExpress,
+        .tengHong,
+        .tengyuanInternational,
+        .waikaiInternational,
+        .wanhuiInternational,
+        .wensuyi,
+        .whiteDolphin,
+        .wulubaInternational,
+        .xParcel,
+        .xiangjieyun,
+        .xiangxiqing,
+        .xiaomanSupplyChain,
+        .xindabao,
+        .xinghaiLogistics,
+        .xingjiTonglian,
+        .xingyiInternational,
+        .xinjiada,
+        .xinyongInternational,
+        .xinyuanda,
+        .xuanchenInternational,
+        .xunjingInternational,
+        .yaleda,
+        .yijinInternational,
+        .yiluqihang,
+        .yitongda,
+        .yongchengInternational,
+        .yongtongcheng,
+        .youkeCrossBorder,
+        .youyiIndustrial,
+        .zhejiangYiming,
+        .zhiliansheng,
+        .zhiliantong,
+        .zhonghangSupplyChain,
+        .zhongjiamei,
+        .zonghengTianxia,
+        .zoship,
     ]
 
     init(from decoder: Decoder) throws {

@@ -194,6 +194,17 @@ describe('stored scan replay', () => {
     }));
   });
 
+  it('leaves a wall clock where the zone the release deduces would date it over an hour after the row was stored', () => {
+    const clock = (createdAt: string): StoredScan => ({
+      ...scan('clock', 'usps', '2026-10-20T10:00:00Z', 'in_transit', 'Posted abroad',
+        { local_time: '2026-10-20T10:00:00', time_zone: 'UTC', time_zone_basis: 'carrier', stage: 'in_transit' }), createdAt,
+    });
+
+    expect(replayParcel(parcel(clock('2026-10-20T10:30:00Z')))).toEqual([]);
+    expect(replayParcel(parcel(clock('2026-10-20T16:00:00Z'))))
+      .toEqual([expect.objectContaining({ kind: 'clock', row: 'clock', to: '2026-10-20T14:00:00.000Z', timeZone: 'America/New_York' })]);
+  });
+
   it("leaves Peek's own rows, sightings without a scan time and clocks that came with their offset", () => {
     expect(replayParcel(parcel(
       scan('own', 'app', '2026-10-19T10:00:00Z', 'in_transit', 'Arrived at GOFO Regional Origin Hub', { provider_code: '202' }),

@@ -4,8 +4,9 @@
  * fields, each answer's rows together: a carrier's own, or one universal provider's. A carrier's
  * scan that took over a universal provider's copy replays with its carrier's (`writerOf`). Two things a
  * release changes replay so. A wall clock the app dated on a zone it deduced
- * is dated again (`dateLocalClocks`); a scan whose time came with its offset keeps it, as does one
- * on its carrier's home clock, which the stored row cannot tell from a clock its adapter states
+ * is dated again (`dateLocalClocks`), unless the new zone dates it over an hour after the row was stored, which a
+ * sync refuses at its read and which would serve the scan as a step written ahead for good; a scan whose time came
+ * with its offset keeps it, as does one on its carrier's home clock, which the stored row cannot tell from a clock its adapter states
  * itself (ZTO International dates every scan on Shanghai's). A scan's stage is read again from
  * what its source's status map says of its code and wording (`statusMapAnswer`): a stage the map
  * now gives otherwise, a notice the map says keeps the stage it had, which takes the stage its
@@ -37,6 +38,7 @@ import { currentScan, sortEventsDesc, tieOrder } from '../lib/stages';
 import type { Stage } from '../types';
 import { KEEPS_STAGE, scanStages, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { providerEventId, scanDay, UNIVERSAL_PROVIDER, unnamedRowCarrier } from './eventIdentity';
+import { datedAfterCheck } from './futureScans';
 import { keptStage } from './stageNotices';
 import { isRecord, type JsonObject } from './types';
 
@@ -321,7 +323,8 @@ function replayedClocks(parcel: StoredParcel, source: string, ordered: StoredSca
   const dated = (result.events ?? []) as unknown as JsonObject[];
   return listed.flatMap((scan, index): ClockChange[] => {
     const time = text(dated[index]?.time);
-    if (!deduced(scan, source) || !time || Date.parse(time) === Date.parse(scan.occurredAt)) return [];
+    if (!deduced(scan, source) || !time || Date.parse(time) === Date.parse(scan.occurredAt)
+      || (scan.createdAt && datedAfterCheck(time, 'UTC', new Date(scan.createdAt)))) return [];
     const to = new Date(Date.parse(time)).toISOString();
     const identity = providerEventId(source, time, scan.location ?? '', scan.description);
     const clash = parcel.events.some((other) => other.id !== scan.id && (other.providerEventId === identity

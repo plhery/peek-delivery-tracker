@@ -12,9 +12,13 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LabelScanner
 
 /**
  * What Google Play's build has of Google's services, where F-Droid's has its own (src/fdroid): Firebase Cloud
- * Messaging's pushes, Play In-App Review's prompt, ML Kit's label scanner and Play Integrity's tokens.
+ * Messaging's pushes, Play In-App Review's prompt, ML Kit's label scanner and Play Integrity's tokens; and its crash
+ * reports.
  */
 internal object Store {
+    /** Crash reports to Sentry, before anything else can crash ([CrashReports]). */
+    fun reportCrashes(application: Application) = CrashReports.start(application)
+
     /** Firebase, which the manifest no longer starts: before a push or a new token reaches PeekMessagingService. */
     fun start(application: Application) {
         FirebaseSettings.build?.let { FirebasePushTokens.start(application, it) }

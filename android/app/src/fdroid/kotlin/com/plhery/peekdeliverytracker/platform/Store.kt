@@ -21,9 +21,13 @@ import com.plhery.peekdeliverytracker.ui.deliveries.NoLabelScanner
 
 /**
  * F-Droid's build, without Google's libraries, where Google Play's has Google's services (src/play): the pushes through
- * UnifiedPush or the inbox ([PushRoute]), no rating prompt, no label scanner and no Play Integrity.
+ * UnifiedPush or the inbox ([PushRoute]), no rating prompt, no label scanner, no Play Integrity and no crash reports.
  */
 internal object Store {
+    /** No crash reports: this build has no Sentry. */
+    @Suppress("UNUSED_PARAMETER")
+    fun reportCrashes(application: Application) = Unit
+
     /** Nothing to start: the distributor's connector and WorkManager start themselves. */
     @Suppress("UNUSED_PARAMETER")
     fun start(application: Application) = Unit

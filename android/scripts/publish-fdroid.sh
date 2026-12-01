@@ -33,10 +33,10 @@ if [ "$digests" != "$upload" ]; then
   echo "$apk is not signed with Peek's upload key alone" >&2
   exit 1
 fi
-# The fdroid flavor carries no Google library: no Firebase, Play services, ML Kit or Play Core.
+# The fdroid flavor carries no Google library (no Firebase, Play services, ML Kit or Play Core) and no Sentry.
 manifest=$("$tools/aapt2" dump xmltree --file AndroidManifest.xml "$apk")
-if grep -Eq 'com\.google\.(firebase|android\.gms|mlkit|android\.play)' <<<"$manifest"; then
-  echo "$apk carries Google's libraries: publish the fdroid build" >&2
+if grep -Eq 'com\.google\.(firebase|android\.gms|mlkit|android\.play)|io\.sentry' <<<"$manifest"; then
+  echo "$apk carries Google's libraries or Sentry: publish the fdroid build" >&2
   exit 1
 fi
 badging=$("$tools/aapt2" dump badging "$apk")

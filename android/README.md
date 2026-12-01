@@ -9,9 +9,10 @@ builds alone.
 
 The app comes in two flavors of the `store` dimension. `play`, the default, is Google Play's, with Google's libraries:
 Firebase Cloud Messaging, Play In-App Review, Play Integrity (a token with the attested key's registration, where the
-server asks for one) and ML Kit's barcode model behind the label scanner. `fdroid` has none of them, for F-Droid's
+server asks for one) and ML Kit's barcode model behind the label scanner, and it reports its crashes to Sentry as the
+iPhone app does ([OBSERVABILITY.md](../docs/OBSERVABILITY.md)). `fdroid` has none of them, for F-Droid's
 catalog: its notifications come through UnifiedPush or an inbox (see Pushes), its key registers on key attestation
-alone, it asks for no rating and scans no label. The Update button of a notice the server sets at the top of the
+alone, it asks for no rating, scans no label and reports no crash. The Update button of a notice the server sets at the top of the
 parcel list ([DEPLOYMENT.md](../docs/DEPLOYMENT.md)) opens Peek's page on Google Play in `play`; in `fdroid`, its page
 in the app that installed it or in F-Droid, else the latest release on GitHub. Code only one build has lives in `app/src/play` or `app/src/fdroid`, each behind the same
 `platform/Store.kt`. The task names without a flavor (`testDebugUnitTest`, `verifyRoborazziDebug`,
@@ -173,6 +174,10 @@ absolute or from `android/`:
 - `peek.uploadProperties` names a properties file with `storeFile` (absolute, or from the file's folder),
   `storePassword`, `keyAlias` and `keyPassword`. Without it the release is unsigned, as on CI.
 
+The release reports its crashes to Sentry when its xcconfig sets `SDT_CRASH_REPORTS_DSN`. Each bundle's R8 mapping
+goes with them: `scripts/upload-app-symbols.sh android/app/build/outputs/mapping/playRelease`
+([OBSERVABILITY.md](../docs/OBSERVABILITY.md)).
+
 The app uses Play App Signing: Google holds the key that signs the app phones install, and ours is only the upload
 key, which Google can replace if it is lost.
 
@@ -204,7 +209,7 @@ PEEK_FDROID_DIR=<path> scripts/publish-fdroid.sh app/build/outputs/apk/fdroid/re
 ```
 
 The script refuses an APK that the upload key alone did not sign, that carries Google's libraries (Firebase, Play
-services, ML Kit, Play Core), or that is older than the version the repository holds. It signs the repository's index
+services, ML Kit, Play Core) or Sentry, or that is older than the version the repository holds. It signs the repository's index
 with the repository's key, which stays outside the repository in `PEEK_FDROID_DIR` with fdroid's `config.yml`, puts the
 repository alone on the `fdroid` branch, which raw.githubusercontent.com serves, and attaches the APK to a release, marked Latest.
 Copies from Google Play, and the ones this

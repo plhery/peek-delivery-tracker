@@ -1160,38 +1160,53 @@ fetch the scripts or their maps.
 
 ### App crash reports
 
-The iPhone, iPad and Mac app report their crashes to the same project with Sentry's Cocoa
-SDK (`ios/PeekDeliveryTracker/CrashReports.swift`), and nothing else: no caught errors,
-hangs, sessions, tracing, breadcrumbs, screenshots or view hierarchies. The SDK writes a
-crash down on the device and sends it the next time the app opens. A new crash is a new
-issue in `production`, so the alerts above notify it.
+The iPhone, iPad and Mac app and Google Play's Android app report their crashes to the same
+project, with Sentry's Cocoa SDK (`ios/PeekDeliveryTracker/CrashReports.swift`) and its
+Android SDK (`android/app/src/play/…/platform/CrashReports.kt`), and nothing else: no caught
+errors, hangs or ANRs, sessions, tracing, breadcrumbs, screenshots or view hierarchies. The
+SDK writes a crash down on the device and sends it the next time the app opens. A new crash
+is a new issue in `production`, so the alerts above notify it. On Android only uncaught Java
+and Kotlin exceptions are reported, not crashes in native code. F-Droid's build has no Sentry
+and reports nothing.
 
-- **Which builds**: only one whose `ios/Configuration/Local.xcconfig` sets
-  `SDT_CRASH_REPORTS_DSN` to the project's DSN, its `//` written `/$()/`. Release builds
-  report to `production`. A Debug build reports to `development`, and only when launched
-  with `-PeekCrashReports YES`. Tests never start the SDK.
-- **What a report keeps** (`scrubbed`, covered by `CrashReportsTests`): the exceptions,
-  threads and loaded images, with paths from the `.app` on and no registers; the device's
-  model, family and architecture; the system's name, version and build; the app's version
-  and build. An exception's message stays only when it is the SDK's mach or signal code,
-  one of Swift's own runtime messages (`Fatal error: Index out of range`) or the SDK's
-  diagnosis of a bad memory access (`Stack overflow`): a message written in the app, or an
-  exception's reason, could quote a parcel. `sendDefaultPii` is off, so the report carries
-  no installation id and Sentry keeps no IP address. Sentry would still place the report by
-  the connection's address; the report's empty place (`user.geo`) stops it.
-- **Symbols**: `scripts/upload-app-symbols.sh` sends an archive's dSYMs to Sentry, so
-  frames name the app's functions. It reads `SENTRY_AUTH_TOKEN` and `SENTRY_PROJECT` from
-  `~/.config/sentry/peek-app-symbols.env` (mode 600, never committed) when that file
-  exists, else from the environment. The token is the organization token "Peek app symbols
-  upload" (scope `org:ci`, the one debug-file uploads need). `scripts/upload-ios-app.sh`
-  runs it after each archive that sends crash reports; run it by hand for a Mac archive.
+- **Which builds**: only one whose settings set `SDT_CRASH_REPORTS_DSN` to the project's DSN,
+  its `//` written `/$()/`: `ios/Configuration/Local.xcconfig`, or for an Android release the
+  xcconfig `peek.releaseXcconfig` names. Release builds report to `production`. A Debug build
+  reports to `development`, and only when launched with `-PeekCrashReports YES` on iOS or
+  built with `-Ppeek.crashReports=true` on Android. Tests and the Android benchmarks never
+  start the SDK.
+- **What a report keeps** (`scrubbed`, covered by `CrashReportsTests` and the Android
+  `CrashReportsTest`): the exceptions, threads and loaded images, with paths from the `.app`
+  on and no registers; the device's model, family and architecture, and its maker on
+  Android; the system's name, version and build; the app's version and build. An exception's
+  message stays only when it is the runtime's own: on iOS the SDK's mach or signal code, one
+  of Swift's runtime messages (`Fatal error: Index out of range`) or the SDK's diagnosis of a
+  bad memory access (`Stack overflow`); on Android one of ART's, Java's or Kotlin's (`Index 3
+  out of bounds for length 2`), or the component of a component that failed to start
+  (`Unable to start activity ComponentInfo{…}`). A message written in the app, or an
+  exception's reason, could quote a parcel. `sendDefaultPii` is off and the report's user is
+  emptied, so it carries no installation id and Sentry keeps no IP address. Sentry would still
+  place the report by the connection's address; the report's empty place (`user.geo`) stops it.
+- **Symbols**: `scripts/upload-app-symbols.sh` sends an archive's dSYMs, or an Android
+  release's R8 mapping (`android/app/build/outputs/mapping/playRelease`, with the
+  `mapping-id` the release names), to Sentry, so frames name the app's functions. It reads
+  `SENTRY_AUTH_TOKEN` and `SENTRY_PROJECT` from `~/.config/sentry/peek-app-symbols.env` (mode
+  600, never committed) when that file exists, else from the environment. The token is the
+  organization token "Peek app symbols upload" (scope `org:ci`, the one debug-file uploads
+  need). `scripts/upload-ios-app.sh` runs it after each archive that sends crash reports; run
+  it by hand for a Mac archive and for each bundle sent to Google Play.
 - **Privacy answers**: Crash Data, not linked to the user, for app functionality
-  ([docs/app-store](app-store/README.md)).
+  ([docs/app-store](app-store/README.md)); on Google Play, Crash logs, collected and not
+  shared, for app functionality and analytics ([docs/google-play](google-play/README.md)).
 
-To check: a Debug build launched with `-PeekCrashReports YES -PeekCrashTest stackOverflow`
-(or `unwrapNil`) crashes two seconds after launch. Launched again with
+To check on iOS: a Debug build launched with `-PeekCrashReports YES -PeekCrashTest
+stackOverflow` (or `unwrapNil`) crashes two seconds after launch. Launched again with
 `-PeekCrashReports YES`, it sends the report, and the issue appears with
-`sdk.name:sentry.cocoa` and `environment:development`.
+`sdk.name:sentry.cocoa` and `environment:development`. On Android: a debug build made with
+`-Ppeek.crashReports=true` and opened with `adb shell am start -n
+com.plhery.peekdeliverytracker/.MainActivity --es PeekCrashTest stackOverflow` (or
+`nullValue`) crashes two seconds later; opened again, it sends the report, with
+`sdk.name:sentry.java.android`.
 
 ## Metrics
 

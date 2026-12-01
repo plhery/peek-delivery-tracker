@@ -23,6 +23,13 @@ emphasis, rankings, prices or other companies' names. Play has no keywords.
 - Free, with no in-app purchases. It contains no ads.
 - Website `https://peektracker.com`, privacy policy `https://peektracker.com/privacy.html`.
 
+## Data safety
+
+The App Store's privacy answers ([docs/app-store](../app-store/README.md)) in Play's terms. The app's crash reports
+([OBSERVABILITY.md](../OBSERVABILITY.md)) are Crash logs, under App info and performance: collected, not shared, kept
+rather than processed ephemerally, required, for app functionality and analytics, which Play's definition says covers
+diagnosing crashes. F-Droid's build sends none.
+
 ## Graphics
 
 - Icon: 512 × 512, the web's `public/icons/icon-maskable-512.png`, full bleed; Play rounds the

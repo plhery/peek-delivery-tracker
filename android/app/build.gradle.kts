@@ -1,5 +1,7 @@
+import com.android.build.api.variant.BuildConfigField
 import java.net.URI
 import java.util.Properties
+import java.util.UUID
 
 plugins {
     alias(libs.plugins.android.application)
@@ -390,8 +392,44 @@ val playReleaseApk = tasks.register<Copy>("playReleaseApk") {
 }
 tasks.named { it == "assemblePlayRelease" }.configureEach { finalizedBy(playReleaseApk) }
 
+/**
+ * Google Play's crash reports (src/play/…/platform/CrashReports.kt) go to the Sentry project whose DSN
+ * `SDT_CRASH_REPORTS_DSN` names, as the iPhone's do: a release's from its settings, a debug build's only with
+ * `-Ppeek.crashReports=true`, so a crash while developing opens no issue, and the benchmarks' never.
+ */
+val debugCrashReports: Boolean = providers.gradleProperty("peek.crashReports").orNull == "true"
+
+fun crashReportsDsn(buildType: String?): String = when (buildType) {
+    "release" -> releaseSettings["SDT_CRASH_REPORTS_DSN"]
+    "debug" -> xcconfig["SDT_CRASH_REPORTS_DSN"]?.takeIf { debugCrashReports }
+    else -> null
+}.orEmpty()
+
+/**
+ * The ID a release's R8 mapping goes to Sentry under (scripts/upload-app-symbols.sh), which its reports name: one for
+ * each version, as Google Play takes each versionCode once.
+ */
+val crashReportsMappingId: String =
+    UUID.nameUUIDFromBytes("${android.defaultConfig.applicationId}@${android.defaultConfig.versionName}+${android.defaultConfig.versionCode}".toByteArray())
+        .toString()
+
+// Beside the release's mapping, for scripts/upload-app-symbols.sh.
+val crashReportsMappingIdFile = tasks.register("crashReportsMappingId") {
+    val id = crashReportsMappingId
+    val file = layout.buildDirectory.file("outputs/mapping/playRelease/mapping-id")
+    inputs.property("id", id)
+    outputs.file(file)
+    doLast { file.get().asFile.writeText("$id\n") }
+}
+tasks.named { it == "bundlePlayRelease" || it == "assemblePlayRelease" }.configureEach { finalizedBy(crashReportsMappingIdFile) }
+
 androidComponents {
     onVariants { variant ->
+        if (variant.flavorName == "play") {
+            variant.buildConfigFields?.put("SDTCrashReportsDSN", BuildConfigField("String", javaString(crashReportsDsn(variant.buildType)), null))
+            val mappingId = if (variant.buildType == "release") crashReportsMappingId else ""
+            variant.buildConfigFields?.put("SDTCrashReportsMappingID", BuildConfigField("String", javaString(mappingId), null))
+        }
         variant.sources.res?.addGeneratedSourceDirectory(systemStrings) { it.outputDirectory }
         variant.hostTests.values.forEach { it.sources.resources?.addGeneratedSourceDirectory(widgetSampleAssets) { task -> task.destinationDirectory } }
         variant.sources.assets?.addGeneratedSourceDirectory(sharedAssets) { it.destinationDirectory }
@@ -451,6 +489,9 @@ dependencies {
     // the build's settings rather than by the google-services plugin.
     "playImplementation"(platform(libs.firebase.bom))
     "playImplementation"(libs.firebase.messaging)
+    // The iPhone's crash reports: Sentry's Android SDK, its crashes alone (src/play/…/platform/CrashReports.kt). Google
+    // Play's build alone; F-Droid's reports nothing.
+    "playImplementation"(libs.sentry.android.core)
     // F-Droid's notifications, through the UnifiedPush distributor the reader chose (src/fdroid).
     "fdroidImplementation"(libs.unifiedpush.connector)
     debugImplementation(libs.compose.ui.tooling)

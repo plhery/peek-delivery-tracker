@@ -104,6 +104,8 @@ open class PeekApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Google Play's build reports a crash from here on, as the iPhone's does; F-Droid's reports none.
+        Store.reportCrashes(this)
         // Compose keeps whether the emoji font has loaded in a state it makes the first time any text is measured. Made
         // here, before anything else measures text, every snapshot can read it; made by a map's names or the widget's,
         // measured off the main thread while a composition was open, that composition couldn't, and the app stopped.

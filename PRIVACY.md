@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 30 November 2026
+Effective: 1 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -109,10 +109,11 @@ using Peek involves.
   fragment or a parcel link's id, your browser's user agent and your IP
   address. It goes through the service's own server, without your cookies, and
   with keys and tokens taken out of the message.
-- When the iPhone, iPad or Mac app crashes, a Sentry crash report, sent the next
-  time the app opens: where in the app's code it stopped, the device's model,
-  and the versions of its system and of the app. It carries no parcel, account
-  or name, and Sentry keeps neither your IP address nor a place with it.
+- When the iPhone, iPad or Mac app, or the Android app from Google Play,
+  crashes, a Sentry crash report, sent the next time the app opens: where in the
+  app's code it stopped, the device's model (and maker, on Android), and the
+  versions of its system and of the app. It carries no parcel, account or name,
+  and Sentry keeps neither your IP address nor a place with it.
 
 ## Why and where data is processed
 
@@ -226,7 +227,8 @@ the United States for up to 90 days. Sentry is certified under the EU–US and
 Swiss–US Data Privacy Frameworks, and its data processing addendum includes
 standard contractual clauses.
 
-The Android app sends no error reports of its own. Google Play passes on its
+The Android app from Google Play sends no error reports of its own beyond
+those crash reports, and the F-Droid build sends none. Google Play passes on its
 crash and app-not-responding reports (Android vitals) to Peek, under Google's
 terms. The app may also show Google Play's in-app review prompt, which runs
 through Google Play.

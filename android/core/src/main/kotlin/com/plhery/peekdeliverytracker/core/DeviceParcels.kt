@@ -1089,6 +1089,7 @@ class DeviceParcels(
         }
         var answered = false
         for (entry in entries) if (forget(entry.parcel.id)) answered = true
+        noteFiles?.forgetAll()
         if (unread.isNotEmpty() && client != null) {
             if (tellPendingForgets(client)) answered = true
             save()

@@ -3120,6 +3120,32 @@ class DeviceParcelTests {
         assertTrue(storage.pendingForgets.isEmpty())
     }
 
+    /** As on the iPhone (`noteFiles.forgetAll()`): no guest's file stays, but one on its way to an account. */
+    @Test
+    fun forgettingEveryParcelDeletesEveryGuestFileButThoseOnTheirWay() = runTest {
+        val folder = java.nio.file.Files.createTempDirectory("note-files").toFile()
+        try {
+            val noteFiles = DeviceNoteFiles(folder)
+            val kept = noteFiles.add("22222222222A", NoteFileUpload(byteArrayOf(1, 2, 3), "Box.jpg", PackageFileType.ImageJpeg, 400, 300))
+            // A link that gave way to another with its own note leaves its file under its own link.
+            val left = noteFiles.add("22222222222Z", NoteFileUpload("%PDF-1.4 receipt".encodeToByteArray(), "Receipt.pdf", PackageFileType.ApplicationPdf))
+            val sending = noteFiles.add("22222222222Y", NoteFileUpload(byteArrayOf(4, 5, 6), "Label.jpg", PackageFileType.ImageJpeg, 400, 300))
+            noteFiles.handOver("22222222222Y", UUID.randomUUID(), UUID.randomUUID())
+            val storage = Memory()
+            storage.keys = mapOf("22222222222A" to key)
+            storage.parcels = listOf(parcel("22222222222A", "Lamp", UUID.randomUUID()))
+            val device = device(client(Calls()), storage, this, noteFiles = noteFiles)
+
+            device.forgetAll()
+            assertEquals(listOf(sending.id), noteFiles.all.map { it.id })
+            assertNull(noteFiles.file(kept.id))
+            assertNull(noteFiles.file(left.id))
+            assertEquals(setOf(sending.id.toString(), "files.json"), folder.list().orEmpty().toSet())
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
     @Test
     fun viewerFollowKeepsRevocationUntilOwnershipIsRestored() = runTest {
         val id = UUID.randomUUID()

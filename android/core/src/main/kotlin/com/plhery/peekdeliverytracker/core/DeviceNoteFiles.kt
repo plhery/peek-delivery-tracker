@@ -147,6 +147,18 @@ class DeviceNoteFiles(
         save(files - gone.toSet())
     }
 
+    /**
+     * Deletes every file kept here but those on their way to an account, a link's that gave way to another with its own
+     * note included: forgetting every parcel leaves none behind.
+     */
+    @Synchronized
+    fun forgetAll() {
+        val gone = files.filter { it.packageId == null }
+        if (gone.isEmpty()) return
+        for (file in gone) File(directory, file.id.toString()).delete()
+        save(files - gone.toSet())
+    }
+
     /** Marks link `linkId`'s files for parcel `packageId` of `account`; returns how many. */
     @Synchronized
     fun handOver(linkId: String, packageId: UUID, account: UUID? = null): Int =

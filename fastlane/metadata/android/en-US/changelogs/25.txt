@@ -1,0 +1,4 @@
+Peek now speaks Ukrainian.
+Add parcels by email: when a shop’s email lists what’s in your parcel, Peek now puts it at the top of the parcel’s note.
+If a tracking number has a digit typed twice, Peek now suggests the number you probably meant, with a button to track it.
+Over 150 more carriers are now on Peek’s list, most of them forwarders that ship from China.

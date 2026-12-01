@@ -23,8 +23,8 @@ cases ([`passport-cases.json`](../shared/passport-cases.json)).
   you've used, every parcel's real carrier with the one used most.
 - **Pages.** Under the cover, three pages: Countries (an ink stamp for each, in its
   continent's outline), Stamps and Numbers. Labels or a swipe turn them; on a wide screen the
-  book lies open on two. The passport opens on the page with news, and a page's news is
-  pressed in the first time it is shown.
+  book lies open on two. The passport opens on the page with news, else on Countries, and a
+  page's news is pressed in the first time it is shown.
 - **New.** What was earned since the passport was last opened is new: a line under the
   delivered or archived card that earned it, and a dot on the Passport tab. The list of seen
   stamps and countries stays on the device, one per account, one for a guest and, in the apps,

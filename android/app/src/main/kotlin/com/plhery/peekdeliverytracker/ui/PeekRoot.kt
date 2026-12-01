@@ -158,6 +158,12 @@ internal fun PeekRoot(
 ) {
     val language by localizer.languageFlow.collectAsState()
     var tab by rememberSaveable { mutableIntStateOf(PeekTab.Deliveries.ordinal) }
+    // Each time the passport's tab is chosen from another, it opens afresh ([PassportTab]); a window made again keeps it.
+    var passportVisit by rememberSaveable { mutableIntStateOf(0) }
+    val choose = { next: Int ->
+        if (next == PeekTab.Passport.ordinal && tab != next) passportVisit++
+        tab = next
+    }
     LaunchedEffect(inbox) {
         inbox ?: return@LaunchedEffect
         merge(inbox.parcel.filterNotNull(), inbox.list.filter { it }).collect { tab = PeekTab.Deliveries.ordinal }
@@ -246,14 +252,14 @@ internal fun PeekRoot(
                                     firstOpen?.chooseDeliveries = { tab = PeekTab.Deliveries.ordinal }
                                     val covered = if (source != null && firstOpen != null) firstOpen.covers(source, shownState) else false
                                     // The passport's news, on the delivered cards and the tab, until the passport opens.
-                                    val passportNews = source?.let { rememberPassportNews(it) { tab = PeekTab.Passport.ordinal } }
+                                    val passportNews = source?.let { rememberPassportNews(it) { choose(PeekTab.Passport.ordinal) } }
                                     val dotted = PeekTab.Passport.takeIf { passportNews?.news?.unseen?.isNotEmpty() == true && tab != it.ordinal }
                                     CompositionLocalProvider(
                                         LocalLabelScanner provides scanner, LocalParcelLinkOpen provides linkOpen, LocalFirstOpen provides firstOpen,
                                         LocalWindowArrangement provides arrangement, LocalPassportNews provides passportNews,
                                     ) {
                                         TabShell(
-                                            selection = tab, onSelect = { tab = it }, labels = labels, onView = onView,
+                                            selection = tab, onSelect = choose, labels = labels, onView = onView,
                                             covered = covered,
                                             cover = { if (source != null && firstOpen != null) FirstOpenHost(firstOpen, source, covered) },
                                             overlays = { browserCheck?.let { TurnstileSheetHost(it) } },
@@ -261,7 +267,7 @@ internal fun PeekRoot(
                                         ) { shown ->
                                             when (shown) {
                                                 PeekTab.Deliveries -> deliveries()
-                                                PeekTab.Passport -> if (source != null) PassportTab(source) else TabPlaceholder(shown)
+                                                PeekTab.Passport -> if (source != null) PassportTab(source, passportVisit) else TabPlaceholder(shown)
                                                 PeekTab.Friends -> if (source != null) FriendsTab(source, share) else TabPlaceholder(shown)
                                             }
                                         }

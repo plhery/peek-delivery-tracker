@@ -85,6 +85,7 @@ internal class PassportState(
     private val expandedCard: MutableState<String?>,
     showAll: MutableState<Boolean>,
     chosen: MutableState<Int>,
+    opened: MutableState<Int>,
 ) : AccountHost {
     override val showingAccount: Boolean get() = showing.value
     override val sheetsAsForms: Boolean get() = forms.value
@@ -96,6 +97,9 @@ internal class PassportState(
 
     /** The page chosen ([PassportPage]): the one in view, or on an open book the one its spread is opened for. */
     var page: Int by chosen
+
+    /** The visit of its tab the passport last opened for ([PassportTab]'s `visit`). */
+    var openedFor: Int by opened
 
     /** How long the last turn took to bring [page] into view: [PAGE_TURN] from a label, a swipe's settling. */
     var turnMillis: Int = PAGE_TURN
@@ -170,7 +174,8 @@ internal fun rememberPassportState(source: DeliveriesSource): PassportState {
     val expanded = rememberForLaunch<String?>(launch, null)
     val showAll = rememberForLaunch(launch, false)
     val page = rememberForLaunch(launch, PassportPage.COUNTRIES)
-    return remember(source) { PassportState(source, showing, forms, expanded, showAll, page) }
+    val opened = rememberForLaunch(launch, -1)
+    return remember(source) { PassportState(source, showing, forms, expanded, showAll, page, opened) }
 }
 
 /** How the passport shares the window. */
@@ -212,14 +217,15 @@ internal fun newsPage(unseen: List<PassportNews.Item>): Int? = when {
  * all the stamps shown and the page chosen, as its `@State` does. Each toggle plays a light impact. In December, with a
  * parcel delivered this year, the year's card is offered at the foot of the Numbers page ([PassportYearCard]).
  *
- * The passport opens on the page with news, the countries' first ([newsPage]); else on the page last chosen. What was
- * new as it opened stays new until the reader leaves it, and each page's new stamps or countries press in the first
- * time that page shows, a label's dot marking a page with news not shown yet. A number that changed since this device
+ * Each [visit] of its tab, the passport opens on the page with news, the countries' first ([newsPage]), else on
+ * Countries, as `appear()` does; a window made again keeps the page. What was new as it opened stays new until the
+ * reader leaves it, and each page's new stamps or countries press in the first time that page shows, a label's dot
+ * marking a page with news not shown yet. A number that changed since this device
  * last showed it ([PassportNumbersRecord]) moves once: the cover's as the passport opens with its parcels loaded, the
  * Numbers page's as that page is chosen.
  */
 @Composable
-internal fun PassportTab(source: DeliveriesSource) {
+internal fun PassportTab(source: DeliveriesSource, visit: Int = 0) {
     val state = rememberPassportState(source)
     val session by source.session.collectAsState()
     val parcels by source.parcels.collectAsState()
@@ -238,8 +244,13 @@ internal fun PassportTab(source: DeliveriesSource) {
     // then marked seen, and the tab's dot and the cards' lines go.
     val opening = remember { news?.takeUnless { it.loading }?.news?.unseen.orEmpty() }
     var fresh by remember { mutableStateOf(opening.map { it.seenKey }.toSet()) }
-    // It opens on the page with news. Set before anything reads the page, so it opens there without a turn.
-    remember { newsPage(opening)?.also { state.page = it } }
+    // It opens on the page with news, else on Countries for a new visit. Set before anything reads the page, so it opens
+    // there without a turn.
+    remember(visit) {
+        val afresh = state.openedFor != visit
+        state.openedFor = visit
+        (newsPage(opening) ?: PassportPage.COUNTRIES.takeIf { afresh })?.also { state.page = it }
+    }
     // The pages shown since the passport opened, each with how long its turn into view took ([PassportState.turnMillis]),
     // which its news waits for: none for those in view as it opened, nor under Reduce Motion.
     val shown = remember { HashMap<Int, Int>() }

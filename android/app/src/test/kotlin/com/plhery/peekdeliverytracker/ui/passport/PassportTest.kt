@@ -1017,6 +1017,17 @@ class PassportTest {
         assertEquals(page, settingsFrom(PASSPORT_ACCOUNT_BUTTON))
     }
 
+    /** Its tab chosen again from another, the passport opens afresh on Countries, as the iPhone's and the web's do. */
+    @Test
+    fun choosingItsTabAgainOpensOnCountries() {
+        show(PassportFixtures.delivered(3))
+        page(PassportPage.STAMPS)
+        choose("Deliveries")
+        choose("Passport")
+        assertEquals(listOf(PassportPage.COUNTRIES), pagesReached())
+        assertEquals(true, semantics("$PASSPORT_PAGE_LABEL.${PassportPage.COUNTRIES}")[SemanticsProperties.Selected])
+    }
+
     /** The window made again (a rotation): the page, the popover and all the stamps as they were. */
     @Test
     fun aRecreatedWindowKeepsThePopoverAndAllTheStamps() {

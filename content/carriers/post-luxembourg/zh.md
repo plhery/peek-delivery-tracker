@@ -119,18 +119,18 @@ POST 各页面说法不一致：联系页面标注邮政与包裹热线为卢森
 只要有追踪单号就可以。你寄往海外的邮件，POST 查询页也会同步显示目的国邮政回传的节点（例如 `Arrival at inward office of exchange`）。
 
 :::sources
-- [POST Luxembourg: Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) – tracking page
+- [POST Luxembourg: Track and Trace](https://www.post.lu/en/particuliers/colis-courrier/track-and-trace) – 查询页面
 - [POST Luxembourg: How can I track my items? (parcels)](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/suivre-mes-envois-colis) – trackandtrace.lu、RR、CP 与 LX 单号格式、电话
 - [POST Luxembourg: What is Track and Trace?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/track-and-trace-cest-quoi) – 寄件凭单上的完整单号、可追踪的邮件
 - [POST Luxembourg: How can I track my items? (mail)](https://www.post.lu/en/particuliers/support/courrier/courrier/suivre/comment-suivre-mes-envois) – 仅挂号邮件和包裹可追踪
 - [POST Luxembourg: What is FollowMe?](https://www.post.lu/en/particuliers/support/courrier/courrier/suivre/followme-c-est-quoi) – FollowMe、无需签收
 - [POST Luxembourg: FollowMe, pour quels envois ?](https://www.post.lu/fr/particuliers/support/courrier/courrier/suivre/followme-pour-quels-envois) – FollowMe 限 2 kg 以内
-- [POST Luxembourg: When might I be notified?](https://www.post.lu/en/particuliers/support/courrier/courrier/absence/quand-puis-je-etre-avise) – delivery notice
+- [POST Luxembourg: When might I be notified?](https://www.post.lu/en/particuliers/support/courrier/courrier/absence/quand-puis-je-etre-avise) – 派送通知
 - [POST Luxembourg: I received a delivery notice while I was out](https://www.post.lu/en/particuliers/support/courrier/courrier/absence/avise-dans-ma-boite-aux-lettres-pendant-mes-vacances) – 在营业网点保管 15 天
 - [POST Luxembourg: Your parcels delivered with PackUp](https://www.post.lu/en/particuliers/colis-courrier/packup) – PackUp Home 放置地点、包裹站点、每天 24 小时、每周七天、邮件、MyPost
 - [POST Luxembourg: PackUp](https://cdn.post.lu/downloads/documentations/courrier/BrochurePackup.pdf) – 手册：多数站点 24/7 全天开放、Indoor 站点的开放时间
 - [POST Luxembourg: What is PackUp?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/packup-qu-est-ce-que-c-est) – 四种 PackUp 服务
-- [POST Luxembourg: How long can a parcel be kept at a PackUp Point?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/combien-de-temps-un-colis-conserve-dans-un-packup-point) – 15 days
+- [POST Luxembourg: How long can a parcel be kept at a PackUp Point?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/combien-de-temps-un-colis-conserve-dans-un-packup-point) – 15 天
 - [POST Luxembourg: How much does it cost to use the PackUp service?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/cout-service-packup) – 卢森堡境内免费、Import €6.45
 - [POST Luxembourg: I'm a PackUp client but my parcel hasn't arrived](https://www.post.lu/en/particuliers/support/colis/colis/livraison/client-packup-colis-avise) – 其他快递公司、超重包裹与需清关包裹
 - [POST Luxembourg: I ordered on Amazon and gave my PackUp address](https://www.post.lu/en/particuliers/support/colis/colis/livraison/amazon-et-adresse-packup) – full stations
@@ -139,7 +139,7 @@ POST 各页面说法不一致：联系页面标注邮政与包裹热线为卢森
 - [POST Luxembourg: POST Parcel & Mail mobile app](https://www.post.lu/en/particuliers/colis-courrier/application-colis-et-courrier) – app features
 - [POST Luxembourg: What are the delivery times for parcels?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/delais-de-livraison-pour-les-colis) – 两至三天、国际邮件不保证时效
 - [POST Luxembourg: Customs duties & formalities](https://www.post.lu/en/particuliers/colis-courrier/formalites-douanieres) – 应缴金额、每类商品 €3 与 €2、示例、礼品、POST 手续费、付款方式
-- [POST Luxembourg: What compensation can I claim in the event of loss or damage?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/indemnites-perte-ou-endommagement) – €50 to €530, SecurPack
+- [POST Luxembourg: What compensation can I claim in the event of loss or damage?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/indemnites-perte-ou-endommagement) – €50 至 €530、SecurPack
 - [POST Luxembourg: Is my parcel insured?](https://www.post.lu/en/particuliers/support/colis/colis/securiser-et-suivre/mon-colis-est-il-assure) – basic insurance
 - [POST Luxembourg: Contact us](https://www.post.lu/en/particuliers/infos-aide/contactez-nous) – 电话号码、服务时间、表单
 - [POST Luxembourg: Comment savoir où se trouve mon colis ?](https://www.post.lu/fr/particuliers/support/colis/colis/securiser-et-suivre/comment-savoir-ou-se-trouve-mon-colis) – 相同号码标为 24/7 接听

@@ -98,7 +98,7 @@ Peek запитує у DHL англомовні формулювання, хоч
 Спершу зверніться до магазину: сам скан проблеми DHL спрямовує одержувачів до відправника, а за правилами ЄС на порталі Your Europe продавець відповідає за пошкодження до доставки та має доставити товар протягом 30 днів без іншої домовленості. Із питань місцевої доставки звертайтеся на сайт DHL eCommerce Іспанії або Португалії.
 
 :::sources
-- [CTT: CTT e DHL Ecommerce selam parceria estratégica](https://www.ctt.pt/grupo-ctt/media/noticias/ctt-e-dhl-ecommerce-selam-parceria-estrategica-para-criar-rede-de-distribuicao-de-encomendas-mais-completa-da-peninsula-iberica) – joint venture signed 12 May 2026, DHL eCommerce Portugal to CTT Expresso, CTT Express for consumers in Spain, DHL for business deliveries
-- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – shop responsible for damage until delivery, 30 days, extra time, refund
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, status wordings and their stages, ServicePoint shop, shipment links, former DHL Parcel Iberia name, CTT Express numbers
+- [CTT: CTT e DHL Ecommerce selam parceria estratégica](https://www.ctt.pt/grupo-ctt/media/noticias/ctt-e-dhl-ecommerce-selam-parceria-estrategica-para-criar-rede-de-distribuicao-de-encomendas-mais-completa-da-peninsula-iberica) – спільне підприємство, підписане 12 травня 2026 року, перехід DHL eCommerce Portugal до CTT Expresso, CTT Express для споживачів в Іспанії, DHL для доставок бізнесу
+- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – магазин відповідає за пошкодження до доставки, 30 днів, додатковий строк, повернення коштів
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – що читає Peek, формулювання статусів та їхні етапи, магазин ServicePoint, посилання на відправлення, колишня назва DHL Parcel Iberia, номери CTT Express
 :::

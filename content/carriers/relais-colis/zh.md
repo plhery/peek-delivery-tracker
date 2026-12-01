@@ -100,18 +100,18 @@ Relais Colis 说明会在 15 天内处理转运异常。如为网购订单，请
 - [Relais Colis: Suivre mon colis](https://relaiscolis.com/colis/suivre) – 单号长度、示例、未查到提示
 - [Relais Colis: Comment suivre mon colis ?](https://relaiscolis.com/faq/question/comment-suivre-mon-colis) – 12 至 16 位字符、无单号查询
 - [Relais Colis: Prévenir le destinataire](https://relaiscolis.com/faq/question/pr%C3%A9venir%20arriv%C3%A9e%20destinataire) – 邮件或短信、保管期限
-- [Relais Colis: Combien de jours mon colis est-il gardé ?](https://relaiscolis.com/faq/question/combien-jours-mon-colis-est-il-gard%C3%A9-relais-colis) – 7 working days
+- [Relais Colis: Combien de jours mon colis est-il gardé ?](https://relaiscolis.com/faq/question/combien-jours-mon-colis-est-il-gard%C3%A9-relais-colis) – 7 个工作日
 - [Relais Colis: Comment retirer mon colis ?](https://relaiscolis.com/faq/question/comment-retirer-mon-colis) – 二维码或身份证件
 - [Relais Colis: Colis non récupéré](https://relaiscolis.com/faq/question/personne-nest-venu-recuperer-le-colis-que-va-t-il-se-passer) – 期限过后的处理
 - [Relais Colis: Retard de livraison](https://relaiscolis.com/faq/question/que-faire-en-cas-de-retard-de-livraison) – 3 至 6 个工作日、由谁申诉
-- [Relais Colis: Acheminement bloqué](https://relaiscolis.com/faq/question/acheminement-de-mon-colis-est-bloque) – 15 days
+- [Relais Colis: Acheminement bloqué](https://relaiscolis.com/faq/question/acheminement-de-mon-colis-est-bloque) – 15 天
 - [Relais Colis: Colis perdu](https://relaiscolis.com/faq/question/mon-colis-est-perdu-que-faire) – 丢失包裹、电子邮件
 - [Relais Colis: Colis abîmé](https://relaiscolis.com/faq/question/mon-colis-est-abime-que-faire) – 拒收、3 天与 5 天
 - [Relais Colis: Besoin d'aide FAQ](https://relaiscolis.com/faq) – 电话、申诉链接
 - [Relais Colis: Signalement fraude](https://relaiscolis.com/page/signalement-fraude) – fraud warning
 - [Relais Colis: Trouver un Relais](https://relaiscolis.com/relais/trouver) – relay finder
-- [Relais Colis: Qui sommes nous ?](https://relaiscolis.com/page/qui-sommes-nous) – history, GLS
-- [Relais Colis: Livraison à domicile](https://relaiscolis.com/faq/question/comment-suivre-mon-colis-livraison-a-domicile) – 10 to 16 characters
+- [Relais Colis: Qui sommes nous ?](https://relaiscolis.com/page/qui-sommes-nous) – 公司历史、GLS
+- [Relais Colis: Livraison à domicile](https://relaiscolis.com/faq/question/comment-suivre-mon-colis-livraison-a-domicile) – 10 至 16 个字符
 - [Relais Colis: Recherche avancée](https://relaiscolis.com/colis/recherche-avancee) – 无单号查询
 - [Relais Colis: Procuration](https://relaiscolis.com/faq/question/je-ne-suis-pas-le-destinataire-du-colis-puis-je-le-recuperer-a-sa-place) – proxy
 - [Relais Colis: Relais fermé](https://relaiscolis.com/faq/question/mon-relais-colis-est-ferme-ou-est-mon-colis) – closed relay
@@ -119,8 +119,8 @@ Relais Colis 说明会在 15 天内处理转运异常。如为网购订单，请
 - [Relais Colis: Domicile plutôt que relais](https://relaiscolis.com/faq/question/mon-destinataire-souhaite-recevoir-son-colis-a-domicile-plutot-que-relais-colis) – no switch
 - [Relais Colis: Rendez-vous à domicile](https://relaiscolis.com/faq/question/comment-connaitre-la-date-et-lheure-de-ma-livraison-a-domicile) – appointment
 - [Relais Colis: Absent](https://relaiscolis.com/faq/question/jetais-absente-lors-de-la-livraison-de-mon-colis-comment-replanifier-un-rendez-vous) – new appointment
-- [Relais Colis: Personne ne m'a contacté](https://relaiscolis.com/faq/question/livraison-domicile-personne-ne-ma-contacte) – the shop
-- [Relais Colis: Étranger](https://relaiscolis.com/faq/question/faites-vous-des-livraisons-dans-les-dom-tom-ou-a-letranger) – France only
+- [Relais Colis: Personne ne m'a contacté](https://relaiscolis.com/faq/question/livraison-domicile-personne-ne-ma-contacte) – 商家
+- [Relais Colis: Étranger](https://relaiscolis.com/faq/question/faites-vous-des-livraisons-dans-les-dom-tom-ou-a-letranger) – 仅限法国
 - [GLS France: GLS France acquiert le réseau Relais Colis](https://gls-group.com/FR/fr/relais-colis-gls/) – about 7,000 relays
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容
 :::

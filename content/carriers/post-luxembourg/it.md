@@ -128,7 +128,7 @@ Sì, se dispone di un numero di tracciamento. Su un invio spedito all’estero, 
 - [POST Luxembourg: I'm a PackUp client but my parcel hasn't arrived](https://www.post.lu/en/particuliers/support/colis/colis/livraison/client-packup-colis-avise) – altri corrieri, pacchi pesanti e dogana
 - [POST Luxembourg: I ordered on Amazon and gave my PackUp address](https://www.post.lu/en/particuliers/support/colis/colis/livraison/amazon-et-adresse-packup) – stazioni piene
 - [POST Luxembourg: Can I use PackUp with any e-commerce website?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/utiliser-packup-avec-n-importe-quel-site-marchand) – rete POST Courrier
-- [POST Luxembourg: Where can I find a PackUp station?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/trouver-une-station-packup) – Find a sales outlet
+- [POST Luxembourg: Where can I find a PackUp station?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/trouver-une-station-packup) – ricerca «Find a sales outlet»
 - [POST Luxembourg: POST Parcel & Mail mobile app](https://www.post.lu/en/particuliers/colis-courrier/application-colis-et-courrier) – funzioni dell’app
 - [POST Luxembourg: What are the delivery times for parcels?](https://www.post.lu/en/particuliers/support/colis/colis/livraison/delais-de-livraison-pour-les-colis) – due o tre giorni, nessuna garanzia internazionale
 - [POST Luxembourg: Customs duties & formalities](https://www.post.lu/en/particuliers/colis-courrier/formalites-douanieres) – importi dovuti, 3 € di dazio e 2 € di tariffa europea per tipo di articolo, tariffe di gestione POST, pagamento

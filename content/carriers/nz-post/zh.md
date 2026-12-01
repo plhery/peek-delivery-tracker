@@ -143,7 +143,7 @@ Peek 读取 NZ Post 自己的追踪，展示当前阶段、带中转站点地图
 - [NZ Post: Photo on delivery](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel/photo-on-delivery) – 送达照片、放错位置
 - [NZ Post: My parcel says Delivered but I don't have it](https://support.nzpost.co.nz/s/article/My-parcel-says-Delivered-but-I-don-t-have-it?language=en_US) – 排查步骤、通过寄件人赔偿
 - [NZ Post: My parcel is damaged](https://support.nzpost.co.nz/s/article/My-parcel-is-damaged?language=en_US) – 照片、查询时限
-- [NZ Post: My parcel has been received with missing contents](https://support.nzpost.co.nz/s/article/My-parcel-has-been-received-with-missing-contents) – search times
+- [NZ Post: My parcel has been received with missing contents](https://support.nzpost.co.nz/s/article/My-parcel-has-been-received-with-missing-contents) – 查找所需时间
 - [NZ Post: My item shows Import Duty and Tax Payable](https://support.nzpost.co.nz/s/article/My-item-shows-Import-Duty-and-Tax-Payable) – 账单、放行、1 至 3 个工作日
 - [NZ Post: Is Customs holding my parcel?](https://support.nzpost.co.nz/s/article/Is-Customs-holding-my-parcel) – NZ Customs 与 MPI 查验
 - [NZ Post: Shipping in NZ](https://www.nzpost.co.nz/business/shipping-in-nz) – CourierPost 服务、周六派送、不适用于 RD 地址

@@ -113,7 +113,7 @@ GZYL часто записує значну частину хронології 
 Спершу зверніться до продавця або маркетплейсу. Хоча на yunlianhouyun.com вказані китайськомовна цілодобова гаряча лінія, WeChat і післяпродажний QQ для бізнес-клієнтів (продавців), GZYL не публікує каналу підтримки для одержувачів.
 
 :::sources
-- [广州云链货运代理有限公司 (GZYL): Home](http://yunlianhouyun.com/) – company name, Chinese site, parcel search (小包查询) on GZYL's tracker
-- [广州云链货运代理有限公司 (GZYL): 联系我们 (contact)](http://yunlianhouyun.com/contact.html) – hotline, WeChat and after-sales QQ
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – company and other names, the tracker on a bare address, YL…YQ number shapes, YL738 named at once and the others a weak match, Xinghe Freight on GZYL's tracker, search by number or reference with its dashes, step wordings and their stages, the platform's Chinese line, towns after wordings, Beijing clock, timeline written in advance, the answer for an unknown number, the tracking page's transfer-number and tracking-number columns, Swiss Post as the only hand-over, what Peek shows, holds back and leaves out
+- [广州云链货运代理有限公司 (GZYL): Home](http://yunlianhouyun.com/) – назва компанії, сайт китайською, пошук посилок (小包查询) на трекері GZYL
+- [广州云链货运代理有限公司 (GZYL): 联系我们 (contact)](http://yunlianhouyun.com/contact.html) – гаряча лінія, WeChat і післяпродажний QQ
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – назва компанії та інші назви, трекер на адресі без доменного імені, формати номерів YL…YQ, YL738 визначається одразу, решта — слабкий збіг, Xinghe Freight на трекері GZYL, пошук за номером або референсом із дефісами, формулювання кроків та їхні етапи, китайський рядок платформи, міста після формулювань, пекінський час, хронологія, записана наперед, відповідь для невідомого номера, стовпці номера передачі та трек-номера на сторінці відстеження, Swiss Post як єдина передача, що Peek показує, притримує та пропускає
 :::

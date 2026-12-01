@@ -118,7 +118,7 @@ DPD 网点保管 7 个自然日，Parcel Shop 保管 5 个自然日，自提柜�
 - [DPD Romania: Where is my parcel?](https://www.dpd.com/ro/en/faq/unde-este-coletul-meu/) – 运单号、查询页
 - [DPD Romania: My parcel has not arrived yet](https://www.dpd.com/ro/en/faq/coletul-meu-nu-a-sosit-inca-ce-este-de-facut/) – 英文查询页、何时致电
 - [DPD Romania: How can I change the place or day of delivery?](https://www.dpd.com/ro/en/faq/cum-pot-schimba-locul-sau-ziua-livrarii/) – redirection
-- [DPD Romania: Contact customer service](https://www.dpd.com/ro/en/faq/contact-serviciul-clienti/) – phone, hours
+- [DPD Romania: Contact customer service](https://www.dpd.com/ro/en/faq/contact-serviciul-clienti/) – 电话、服务时间
 - [DPD Romania: Smart Control](https://www.dpd.com/ro/en/smart-control/) – 短信、免费改派、无接触派送
 - [DPD Romania: Home](https://www.dpd.com/ro/en/) – Smart Control 选项
 - [DPD Romania: DPD OOH](https://www.dpd.com/ro/en/dpd-ooh/) – 自提保管期、支付方式

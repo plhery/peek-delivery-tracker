@@ -104,13 +104,13 @@ Peek перевіряє статус до разу на 10 хвилин і мо�
 Для інтернет-замовлення зверніться спочатку до магазину — у Франції саме продавець відповідає за доставку обраним перевізником. До Chronopost можна зателефонувати на 09 69 39 13 91 або написати чат-боту Léonard на chronopost.fr (шахрайські листи пересилайте на abuse@chronopost.fr, а SMS — на 33700).
 
 :::sources
-- [La Poste Groupe: Chronopost](https://www.lapostegroupe.com/en/focus/la-poste-groupes-subsidiaries/chronopost) – express parcels; pickup points in France: depots, post offices, Pickup points
-- [La Poste Groupe: 2025 Integrated Report](https://www.lapostegroupe.com/assets/media/le-groupe-laposte/ad4Q_p1ZCF7ETKqb_MEL_LAPO_RI_seul_2025_EN_14042026.pdf) – Léonard, Chronopost's chatbot (p. 18)
-- [Pickup: FAQ](https://www.pickup.fr/faq-particulier/) – notice when ready, 8 days at a relay for Chronopost, 5 in a locker, return to sender, Pickup Pass and codes, collecting for someone else, lockers up to 24/7, Chronopost's phone number, damage at a relay
-- [Service-Public: Achat à distance, livraison du bien](https://www.service-public.gouv.fr/particuliers/vosdroits/F10037) – the seller answers for the delivery, damaged and missing parcels
-- [Médiateur du groupe La Poste: Conditions de saisine](https://mediateur.groupelaposte.com/pages/conditions-requises-a-la-saisine-du-mediateur-de-la-consommation-du-groupe-la-poste) – Chronopost disputes, two months, one year
-- [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – no ID or fees in France, abuse@chronopost.fr, 33700
-- [Geopost: leboncoin is teaming up with Chronopost](https://www.geopost.com/en/news/leboncoin-is-teaming-up-with-chronopost/) – Chronopost in Geopost, Shop2Shop
-- [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost belongs to La Poste Groupe
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [La Poste Groupe: Chronopost](https://www.lapostegroupe.com/en/focus/la-poste-groupes-subsidiaries/chronopost) – експрес-посилки; пункти видачі у Франції: депо, поштові відділення, пункти Pickup
+- [La Poste Groupe: 2025 Integrated Report](https://www.lapostegroupe.com/assets/media/le-groupe-laposte/ad4Q_p1ZCF7ETKqb_MEL_LAPO_RI_seul_2025_EN_14042026.pdf) – Léonard, чат-бот Chronopost (с. 18)
+- [Pickup: FAQ](https://www.pickup.fr/faq-particulier/) – сповіщення про готовність, 8 днів у пункті видачі для Chronopost, 5 у поштоматі, повернення відправнику, Pickup Pass і коди, отримання за іншу людину, поштомати до 24/7, телефон Chronopost, пошкодження в пункті видачі
+- [Service-Public: Achat à distance, livraison du bien](https://www.service-public.gouv.fr/particuliers/vosdroits/F10037) – продавець відповідає за доставку, пошкоджені та зниклі посилки
+- [Médiateur du groupe La Poste: Conditions de saisine](https://mediateur.groupelaposte.com/pages/conditions-requises-a-la-saisine-du-mediateur-de-la-consommation-du-groupe-la-poste) – спори з Chronopost, два місяці, один рік
+- [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – жодних запитів посвідчення особи чи оплати у Франції, abuse@chronopost.fr, 33700
+- [Geopost: leboncoin is teaming up with Chronopost](https://www.geopost.com/en/news/leboncoin-is-teaming-up-with-chronopost/) – Chronopost у складі Geopost, Shop2Shop
+- [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost належить La Poste Groupe
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – що читає Peek
 :::

@@ -122,7 +122,7 @@ Peek 读取中通国际自己的查询页：每条记录的地点取自中通中
 - [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – 线路说明：关税、地址、邮政信箱、理赔
 - [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – 清关身份证上传
 - [ZTO Global Logistics: Complaints & Suggestions](https://www.ztoglobal.com/#/en/cn/policy/suggest) – 95311、商务热线、服务时间
-- [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – mobile tracker
+- [ZTO: Express Tracking](https://m.ztoglobal.com/?path=Search&lang=en) – 手机版查询页
 - [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – 快递柜与驿站、申诉
 - [Universal Parcel Scraper: ZTO International](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/zto-international) – 单号格式、早期单号、扫描文案及阶段、北京时间、Peek 保留的内容
 :::

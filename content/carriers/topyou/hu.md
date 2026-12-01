@@ -71,7 +71,7 @@ Németországban az iMile szkennelései az iMile lépésneveként, vesszővel é
 
 Ausztriában a DPD szkennelései a DPD angol szövegeivel jelennek meg: `In parcel delivery center` (a DPD kézbesítő depójában: „In transit”), `In delivery` (a DPD sofőrje hozza: „Out for delivery”), `Unfortunately, consignee not present. Notification was left.` (senki nem volt ott, a DPD értesítőt hagyott: „Delivery attempted”), `Parcel was handed over to Pickup parcel shop` és `Takeover by Pickup parcel shop` (egy DPD Pickup csomagponton vár rád: „Ready for pickup”), valamint `Parcel was not picked up` (nem vetted át időben, így a DPD visszaküldi a feladónak: „Needs attention”).
 
-Spanyolországban a kézbesítő partner vám utáni szkennelése `Parcel in transit` lehet (úton van hozzád: „In transit”).
+Ha két nap telik el új szkennelés nélkül, a TopYou maga írja ki a `Parcel in transit` sort („In transit”): ez a TopYou értesítése, nem új szkennelés, és még nem jele annak, hogy a futár már viszi hozzád a csomagot.
 
 ## Ki kézbesíti a TopYou csomagokat
 

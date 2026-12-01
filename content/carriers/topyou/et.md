@@ -71,7 +71,7 @@ Saksamaal tulevad iMile skännid kujul iMile sammu nimi, koma ja iMile lause: `I
 
 Austrias tulevad DPD skännid DPD inglise keeles: `In parcel delivery center` (DPD tarnedepoos: „In transit“), `In delivery` (DPD juht toob seda: „Out for delivery“), `Unfortunately, consignee not present. Notification was left.` (kedagi polnud kohal ja DPD jättis teate: „Delivery attempted“), `Parcel was handed over to Pickup parcel shop` ja `Takeover by Pickup parcel shop` (ootab sind DPD Pickup punktis: „Ready for pickup“) ning `Parcel was not picked up` (ei võetud õigeks ajaks välja, nii et DPD saadab selle saatjale tagasi: „Needs attention“).
 
-Hispaanias võib kohaletoimetava partneri tollijärgne skänn olla `Parcel in transit` (see on teel sinu poole: „In transit“).
+Kui kaks päeva möödub ilma uue skännita, kirjutab TopYou ise `Parcel in transit` („In transit“): see on TopYou enda teade, mitte uus skänn, ega tähenda veel, et kuller pakki sulle juba toob.
 
 ## Kes toimetab TopYou pakid kohale
 

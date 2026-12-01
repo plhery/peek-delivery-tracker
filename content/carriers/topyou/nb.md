@@ -71,7 +71,7 @@ I Tyskland kommer iMiles skanninger som iMiles navn på trinnet, komma og iMiles
 
 I Østerrike kommer DPDs skanninger på DPDs engelsk: `In parcel delivery center` (på DPDs leveringsdepot: "In transit"), `In delivery` (DPDs sjåfør leverer den: "Out for delivery"), `Unfortunately, consignee not present. Notification was left.` (ingen hjemme, og DPD la igjen beskjed: "Delivery attempted"), `Parcel was handed over to Pickup parcel shop` og `Takeover by Pickup parcel shop` (den venter på deg i en DPD Pickup parcelshop: "Ready for pickup") og `Parcel was not picked up` (ikke hentet i tide, så DPD sender den tilbake til avsender: "Needs attention").
 
-I Spania kan den leverende partnerens skanning etter toll lyde `Parcel in transit` (på vei til deg: "In transit").
+Når det går to dager uten en ny skanning, skriver TopYou selv `Parcel in transit` ("In transit"): en melding fra TopYou, ikke en ny skanning, og ennå ikke tegn på at pakken er ute til levering til deg.
 
 ## Hvem leverer TopYou-pakker
 

@@ -71,7 +71,7 @@ Na Alemanha, as leituras da iMile vêm com o nome da etapa seguido de vírgula e
 
 Na Áustria, as leituras da DPD vêm no inglês da DPD: `In parcel delivery center` (na central entregadora da DPD: "Em trânsito"), `In delivery` (motorista da DPD em rota: "Saiu para entrega"), `Unfortunately, consignee not present. Notification was left.` (ninguém atendeu e a DPD deixou aviso: "Tentativa de entrega"), `Parcel was handed over to Pickup parcel shop` e `Takeover by Pickup parcel shop` (disponível em um DPD Pickup parcelshop: "Pronta para retirada") e `Parcel was not picked up` (não retirado a tempo, voltando ao remetente: "Precisa de atenção").
 
-Na Espanha, o evento do parceiro local após a alfândega pode aparecer como `Parcel in transit` (a caminho de você: "Em trânsito").
+Quando passam dois dias sem um novo evento, a própria TopYou escreve `Parcel in transit` ("Em trânsito"): é um aviso da TopYou, não um novo evento, e ainda não é sinal de que o pacote saiu para ser entregue a você.
 
 ## Quem entrega as encomendas da TopYou
 

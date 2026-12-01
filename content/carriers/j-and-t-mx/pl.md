@@ -22,7 +22,7 @@ Numer listu przewozowego (*número de guía*) znajdziesz w e-mailu wysyłkowym z
 
 System śledzenia J&T Express Mexico zwraca wpisy po hiszpańsku, angielsku lub chińsku w zależności od żądanego języka, łącząc krótką etykietę statusu ze zdaniem rozpoczynającym się od nazwy oddziału lub hubu (w nawiasach) oraz znacznikiem czasu w strefie miasta Meksyk (`UTC-6`).
 
-Peek nie ma jeszcze stałej listy wszystkich etykiet statusów J&T Express Mexico, więc przypisuje etap każdego skanu na podstawie treści etykiety.
+Peek pobiera je w twoim języku, jeśli jest to hiszpański, angielski lub chiński, a w pozostałych przypadkach po hiszpańsku, i odczytuje etykiety J&T: `Recolectado` (`Pick-up` po angielsku), czyli odbiór przesyłki od nadawcy przez kuriera, pojawia się jako „Przyjęta przez przewoźnika”; `En tránsito` (`Shipped`), czyli każdy przewóz między placówkami J&T, jako „W transporcie”; `En ruta de entrega` (`Delivery`), czyli trasa doręczeniowa oddziału, który doręcza paczkę, jako „W doręczeniu”; a `Entregado`, czyli doręczenie, jako „Dostarczona”. W odpowiedzi po angielsku `Delivery` oznacza więc trasę doręczeniową, a nie doręczenie. Każdej innej etykiecie Peek przypisuje etap na podstawie jej treści.
 
 ## Doręczenia J&T Express Mexico, limity i odbiór Ocurre
 

@@ -22,7 +22,7 @@ Tu número de guía aparece en el correo de envío de la tienda online, en el de
 
 El rastreador de J&T Express México devuelve los eventos en español, inglés o chino según el idioma seleccionado, combinando una etiqueta breve de estado con el nombre de la estación o centro entre corchetes y la hora en horario de la Ciudad de México (`UTC-6`).
 
-Peek aún no tiene una lista de las etiquetas de estado de J&T Express México, así que da a cada escaneo una etapa según la redacción de la etiqueta.
+Peek los pide en tu idioma si es español, inglés o chino, y en español si no, y lee las etiquetas de J&T: `Recolectado` (`Pick-up` en inglés), cuando el repartidor recoge el paquete del remitente, aparece como «Admitido por el transportista»; `En tránsito` (`Shipped`), cada traslado entre instalaciones de J&T, como «En tránsito»; `En ruta de entrega` (`Delivery`), la ruta de reparto de la sucursal que entrega, como «En reparto»; y `Entregado`, la entrega, como «Entregado». Así que, en una respuesta en inglés, `Delivery` es la ruta de reparto, no la entrega. A cualquier otra etiqueta, Peek le da una etapa según su redacción.
 
 ## Entregas J&T Express México, límites de peso y servicio Ocurre
 

@@ -71,7 +71,7 @@ In Duitsland verschijnen de scans van iMile als iMile's benaming voor de stap, e
 
 In Oostenrijk verschijnen de scans van DPD in het Engels van DPD: `In parcel delivery center` (in het bezorgdepot van DPD: "In transit"), `In delivery` (de chauffeur van DPD komt het brengen: "Out for delivery"), `Unfortunately, consignee not present. Notification was left.` (niemand thuis en DPD heeft een bericht achtergelaten: "Delivery attempted"), `Parcel was handed over to Pickup parcel shop` en `Takeover by Pickup parcel shop` (het ligt voor je klaar bij een DPD Pickup parcelshop: "Ready for pickup") en `Parcel was not picked up` (niet op tijd opgehaald, dus DPD stuurt het terug naar de afzender: "Needs attention").
 
-In Spanje kan de scan van de bezorgende partner na de douane `Parcel in transit` luiden (het is onderweg naar jou: "In transit").
+Als er twee dagen geen nieuwe scan komt, schrijft TopYou zelf `Parcel in transit` ("In transit"): een melding van TopYou, geen nieuwe scan, en nog geen teken dat de bezorger het pakket al naar je toe brengt.
 
 ## Wie bezorgt TopYou-pakketten
 

@@ -71,7 +71,7 @@ TopYou пише свої скани англійською. У порядку, �
 
 В Австрії скани DPD приходять англійською мовою DPD: `In parcel delivery center` (у центрі доставки DPD: «У дорозі»), `In delivery` (кур’єр DPD везе посилку: «Передана кур’єру»), `Unfortunately, consignee not present. Notification was left.` (нікого не було вдома, DPD залишив повідомлення: «Спроба вручення»), `Parcel was handed over to Pickup parcel shop` і `Takeover by Pickup parcel shop` (чекає на вас у пункті DPD Pickup: «Готова до видачі») та `Parcel was not picked up` (не забрано вчасно, тому DPD повертає відправнику: «Потребує уваги»).
 
-В Іспанії скан партнера доставки після митниці може виглядати як `Parcel in transit` (посилка прямує до вас: «У дорозі»).
+Коли минають два дні без нового скану, TopYou від себе пише `Parcel in transit` («У дорозі»): це повідомлення від TopYou, а не новий скан, і ще не ознака того, що кур’єр уже везе посилку до вас.
 
 ## Хто доставляє посилки TopYou
 

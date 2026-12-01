@@ -71,7 +71,7 @@ Saksassa iMilen skannaukset tulevat muodossa iMilen nimi vaiheelle, pilkku ja iM
 
 Itävallassa DPD:n skannaukset tulevat DPD:n englanniksi: `In parcel delivery center` (DPD:n jakelukeskuksessa: "In transit"), `In delivery` (DPD:n kuljettaja tuo sitä: "Out for delivery"), `Unfortunately, consignee not present. Notification was left.` (ketään ei ollut paikalla ja DPD jätti ilmoituksen: "Delivery attempted"), `Parcel was handed over to Pickup parcel shop` ja `Takeover by Pickup parcel shop` (odottaa sinua DPD Pickup -noutopisteessä: "Ready for pickup") sekä `Parcel was not picked up` (ei noudettu ajoissa, joten DPD palauttaa sen lähettäjälle: "Needs attention").
 
-Espanjassa toimittavan kumppanin skannaus tullin jälkeen voi olla `Parcel in transit` (matkalla sinulle: "In transit").
+Kun kaksi päivää kuluu ilman uutta skannausta, TopYou kirjoittaa itse `Parcel in transit` ("In transit"): se on TopYoun ilmoitus, ei uusi skannaus, eikä vielä merkki siitä, että paketti olisi lähtenyt jakeluun sinulle.
 
 ## Kuka toimittaa TopYou-paketit
 

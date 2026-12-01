@@ -71,7 +71,7 @@ TopYou își scrie scanările în engleză. În ordinea în care le primește un
 
 În Austria, scanările DPD apar în engleza DPD: `In parcel delivery center` (la depozitul de livrare DPD: „In transit”), `In delivery` (șoferul DPD îl livrează: „Out for delivery”), `Unfortunately, consignee not present. Notification was left.` (nu era nimeni acasă, iar DPD a lăsat un aviz: „Delivery attempted”), `Parcel was handed over to Pickup parcel shop` și `Takeover by Pickup parcel shop` (te așteaptă într-un DPD Pickup parcelshop: „Ready for pickup”) și `Parcel was not picked up` (neridicat la timp, astfel că DPD îl trimite înapoi la expeditor: „Needs attention”).
 
-În Spania, scanarea partenerului de livrare după vamă poate indica `Parcel in transit` (este în drum spre tine: „In transit”).
+Când trec două zile fără o scanare nouă, chiar TopYou scrie `Parcel in transit` („In transit”): este un mesaj de la TopYou, nu o scanare nouă, și încă nu înseamnă că șoferul îți aduce coletul.
 
 ## Cine livrează coletele TopYou
 

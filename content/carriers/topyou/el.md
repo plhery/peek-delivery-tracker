@@ -71,7 +71,7 @@ updated: 2026-11-29
 
 Στην Αυστρία, οι σαρώσεις της DPD έρχονται στα αγγλικά της DPD: `In parcel delivery center` (στο κέντρο διανομής της DPD: «In transit»), `In delivery` (ο οδηγός της DPD το φέρνει: «Out for delivery»), `Unfortunately, consignee not present. Notification was left.` (δεν υπήρχε κανείς και η DPD άφησε ειδοποίηση: «Delivery attempted»), `Parcel was handed over to Pickup parcel shop` και `Takeover by Pickup parcel shop` (σας περιμένει σε κατάστημα DPD Pickup: «Ready for pickup») και `Parcel was not picked up` (δεν παρελήφθη εγκαίρως, οπότε η DPD το επιστρέφει στον αποστολέα: «Needs attention»).
 
-Στην Ισπανία, η σάρωση του συνεργάτη παράδοσης μετά το τελωνείο μπορεί να γράφει `Parcel in transit` (βρίσκεται καθ' οδόν προς εσάς: «In transit»).
+Όταν περάσουν δύο ημέρες χωρίς νέα σάρωση, η TopYou γράφει η ίδια `Parcel in transit` («In transit»): είναι ειδοποίηση της TopYou, όχι νέα σάρωση, και δεν σημαίνει ακόμη ότι το δέμα έχει βγει για διανομή προς εσάς.
 
 ## Ποιος παραδίδει δέματα TopYou
 

@@ -71,7 +71,7 @@ U Nemačkoj skenovi iMile stižu kao naziv koraka iMile, zarez i rečenica iMile
 
 U Austriji skenovi DPD stižu na engleskom DPD-a: `In parcel delivery center` (u dostavnom depou DPD-a: „In transit”), `In delivery` (vozač DPD-a ga donosi: „Out for delivery”), `Unfortunately, consignee not present. Notification was left.` (nikoga nije bilo i DPD je ostavio obaveštenje: „Delivery attempted”), `Parcel was handed over to Pickup parcel shop` i `Takeover by Pickup parcel shop` (čeka vas u DPD Pickup prodavnici: „Ready for pickup”) i `Parcel was not picked up` (nije preuzet na vreme, pa ga DPD vraća pošiljaocu: „Needs attention”).
 
-U Španiji sken dostavnog partnera posle carine može da glasi `Parcel in transit` (na putu je ka vama: „In transit”).
+Kada prođu dva dana bez novog skena, TopYou u svoje ime upisuje `Parcel in transit` („In transit”): to je obaveštenje kompanije TopYou, a ne nov sken, i još nije znak da vam vozač donosi paket.
 
 ## Ko dostavlja pakete TopYou
 

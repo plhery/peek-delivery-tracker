@@ -71,7 +71,7 @@ V Německu přicházejí skeny iMile jako označení kroku od iMile, čárka a v
 
 V Rakousku přicházejí skeny DPD v angličtině DPD: `In parcel delivery center` (v doručovacím depu DPD: „In transit“), `In delivery` (veze ho řidič DPD: „Out for delivery“), `Unfortunately, consignee not present. Notification was left.` (nikdo nebyl přítomen a DPD nechalo oznámení: „Delivery attempted“), `Parcel was handed over to Pickup parcel shop` a `Takeover by Pickup parcel shop` (čeká na vás ve výdejním místě DPD Pickup: „Ready for pickup“) a `Parcel was not picked up` (nebyl včas vyzvednut, takže ho DPD posílá zpět odesílateli: „Needs attention“).
 
-Ve Španělsku může sken doručujícího partnera po celnici znít `Parcel in transit` (je na cestě k vám: „In transit“).
+Když uplynou dva dny bez nového skenu, zapíše TopYou vlastní řádek `Parcel in transit` („In transit“): je to oznámení od TopYou, ne nový sken, a zatím to neznamená, že vám balík už veze řidič.
 
 ## Kdo doručuje balíky TopYou
 

@@ -71,7 +71,7 @@ TopYou пише сканиранията си на английски. По ре
 
 В Австрия сканиранията на DPD идват на английския на DPD: `In parcel delivery center` (в депото за доставка на DPD: „In transit“), `In delivery` (шофьорът на DPD я носи: „Out for delivery“), `Unfortunately, consignee not present. Notification was left.` (нямаше никого и DPD остави известие: „Delivery attempted“), `Parcel was handed over to Pickup parcel shop` и `Takeover by Pickup parcel shop` (чака ви в пункт DPD Pickup: „Ready for pickup“) и `Parcel was not picked up` (не е взета навреме, затова DPD я връща на подателя: „Needs attention“).
 
-В Испания сканирането на доставящия партньор след митницата може да гласи `Parcel in transit` (на път е към вас: „In transit“).
+Когато минат два дни без ново сканиране, TopYou записва `Parcel in transit` от свое име („In transit“): това е известие от TopYou, а не ново сканиране, и още не означава, че пратката е излязла за доставка до вас.
 
 ## Кой доставя пратки на TopYou
 

@@ -71,7 +71,7 @@ Vācijā iMile skenējumi nāk kā iMile soļa nosaukums, komats un iMile teikum
 
 Austrijā DPD skenējumi ir DPD angļu valodā: `In parcel delivery center` (DPD piegādes depo: „In transit“), `In delivery` (DPD šoferis to ved: „Out for delivery“), `Unfortunately, consignee not present. Notification was left.` (neviena nebija un DPD atstāja paziņojumu: „Delivery attempted“), `Parcel was handed over to Pickup parcel shop` un `Takeover by Pickup parcel shop` (gaida jūs DPD Pickup punktā: „Ready for pickup“) un `Parcel was not picked up` (netika izņemta laikā, tāpēc DPD to sūta atpakaļ nosūtītājam: „Needs attention“).
 
-Spānijā piegādes partnera skenējums pēc muitas var skanēt `Parcel in transit` (ceļā pie jums: „In transit“).
+Kad paiet divas dienas bez jauna skenējuma, TopYou savā vārdā ieraksta `Parcel in transit` („In transit“): tas ir TopYou paziņojums, nevis jauns skenējums, un vēl nenozīmē, ka kurjers jau ved paku pie jums.
 
 ## Kas piegādā TopYou pakas
 

@@ -86,7 +86,7 @@ Consultado en poste.it el 16 de noviembre de 2026:
 
 Desde España, Peek comprueba además los números postales válidos acabados en `IT` (`RR…IT`, `CW…IT`, `ZC…IT`) en [Correos](carrier:correos-spain) y cambia en cuanto publica escaneos más recientes; a la inversa, etiquetas de 16 caracteres de [Vinted Go](carrier:vinted-go) o [Cainiao](carrier:cainiao) con un código `1UW`, `3UW`, `8UW` o `5P` pasan automáticamente a Poste Italiane.
 
-Consulta cada hora y avisos en «Cada escaneo», «Pasos importantes» o «Solo la entrega». Muestra hasta 20 escaneos en el mapa, fecha prevista, servicio, «Gastos de importación» y horas locales («Horas en tu zona horaria: …» en peektracker.com, iPhone y Android). Remitente, peso, medidas y oficina de recogida no se muestran. Tras dos días sin datos: «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.»
+Mientras tengas el paquete abierto en Peek, o el día de su entrega con las notificaciones activadas, Peek consulta hasta una vez cada 30 minutos, y hasta una vez cada 10 minutos cuando el paquete está en reparto; si no, cada hora, y una hora después de una consulta fallida. Avisos en «Cada escaneo», «Pasos importantes» o «Solo la entrega». Muestra hasta 20 escaneos en el mapa, fecha prevista, servicio, «Gastos de importación» y horas locales («Horas en tu zona horaria: …» en peektracker.com, iPhone y Android). Remitente, peso, medidas y oficina de recogida no se muestran. Tras dos días sin datos: «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.»
 
 ## Preguntas frecuentes sobre el seguimiento de Poste Italiane
 

@@ -22,7 +22,7 @@ Procura o número de guia (*número de guía*) no e-mail de envio da loja online
 
 O rastreio da J&T Express Mexico devolve linhas em espanhol, inglês ou chinês conforme o idioma pedido, juntando uma etiqueta de estado curta a uma frase iniciada pelo nome da agência ou hub (entre parênteses) e uma hora no fuso da Cidade do México (`UTC-6`).
 
-O Peek ainda não tem uma tabela fixa de todas as etiquetas de estado da J&T Express Mexico, pelo que atribui a etapa de cada registo com base no texto da etiqueta.
+O Peek pede-as no teu idioma se for espanhol, inglês ou chinês, e em espanhol nos restantes casos, e lê as etiquetas da J&T: `Recolectado` (`Pick-up` em inglês), a recolha junto do remetente pelo estafeta, aparece como «Aceite pela transportadora»; `En tránsito` (`Shipped`), cada transferência entre instalações da J&T, como «Em trânsito»; `En ruta de entrega` (`Delivery`), a volta de distribuição da agência que entrega, como «Em distribuição»; e `Entregado`, a entrega, como «Entregue». Assim, numa resposta em inglês, `Delivery` é a volta de distribuição, não a entrega. A qualquer outra etiqueta, o Peek atribui uma etapa com base no texto.
 
 ## Entregas J&T Express Mexico, limites e levantamento Ocurre
 

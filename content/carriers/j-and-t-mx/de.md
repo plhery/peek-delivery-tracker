@@ -22,7 +22,7 @@ Suche die Frachtbriefnummer (*número de guía*) in der Versand-E-Mail des Onlin
 
 Der Tracker von J&T Express Mexico liefert Scan-Zeilen je nach gewählter Sprache auf Spanisch, Englisch oder Chinesisch und kombiniert ein kurzes Status-Label mit einem Text, der mit dem Filial- oder Hub-Namen (in Klammern) beginnt, sowie einem Zeitstempel in Ortszeit Mexiko-Stadt (`UTC-6`).
 
-Peek besitzt noch keine feste Liste aller Status-Labels von J&T Express Mexico und ordnet jedem Scan seine Phase anhand des Wortlauts zu.
+Peek ruft sie in deiner Sprache ab, wenn das Spanisch, Englisch oder Chinesisch ist, sonst auf Spanisch, und liest die Labels von J&T: `Recolectado` (`Pick-up` auf Englisch), die Abholung beim Absender durch den Fahrer, erscheint als „Beim Paketdienst eingegangen“; `En tránsito` (`Shipped`), jeder Transport zwischen Standorten von J&T, als „Unterwegs“; `En ruta de entrega` (`Delivery`), die Zustelltour der zustellenden Filiale, als „In Zustellung“; und `Entregado`, die Zustellung, als „Zugestellt“. In einer englischen Antwort ist `Delivery` also die Zustelltour, nicht die Zustellung. Jedem anderen Label ordnet Peek eine Phase nach seinem Wortlaut zu.
 
 ## Zustellung, Maßgrenzen und Ocurre-Abholung
 

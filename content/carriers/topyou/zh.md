@@ -67,7 +67,9 @@ updated: 2026-11-23
 
 - **美国（USPS）与法意（GOFO）：** 发往美国会同步 USPS 扫描；法国和意大利常见 GOFO 的 `Arrived at sorting center`、`The package left sorting center`、`Package departed from sorting center`、`Arrived at GOFO Regional Destination Facility`（「运输中」）以及司机真正出门派送的 `The driver is out for delivery`（「派送中」）。
 - **德国（iMile）：** 格式为「阶段名 + 逗号 + 完整英文句」：`In Transit, Your order has been shipped from 【iMile Köln DC Center】.`、`Delivery, Your order has arrived at 【Dortmund01】` 和 `Delivery, Your order has assigned delivery drvier.`（仅分配司机尚未出发，`drvier` 为 iMile 原拼写）全都是「运输中」——所以看到 `Delivery,` 开头并不等于已经出门派送；真正的派送中是 `Delivery, Our delivery associate is out for delivery.`（「派送中」）。盘点类无移动记录不会改变阶段。以 `Arrived, The parcel has been delivered to 【】. Please collect your parcel promptly at 【】 using your pickup code.` 开头的记录表示已到达自提点，请凭取件码领取（「待取件」）。
-- **奥地利（DPD）与西班牙：** 奥地利 DPD 轨迹包括 `In parcel delivery center`（「运输中」）、`In delivery`（「派送中」）、`Unfortunately, consignee not present. Notification was left.`（「派送未成功」）、`Parcel was handed over to Pickup parcel shop` / `Takeover by Pickup parcel shop`（「待取件」）以及超期未取退件的 `Parcel was not picked up`（「需要留意」）。西班牙清关后常见 `Parcel in transit`（「运输中」）。
+- **奥地利（DPD）：** 奥地利 DPD 轨迹包括 `In parcel delivery center`（「运输中」）、`In delivery`（「派送中」）、`Unfortunately, consignee not present. Notification was left.`（「派送未成功」）、`Parcel was handed over to Pickup parcel shop` / `Takeover by Pickup parcel shop`（「待取件」）以及超期未取退件的 `Parcel was not picked up`（「需要留意」）。
+
+连续两天没有新扫描时，通邮会自己写一条 `Parcel in transit`（「运输中」）：这是通邮自己的通知，不是新的扫描，也还不说明包裹已经开始向你派送。
 
 ## 通邮（TopYou）包裹在各国由谁派送
 

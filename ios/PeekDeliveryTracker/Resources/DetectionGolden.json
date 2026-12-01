@@ -126108,6 +126108,18 @@
     ]
   },
   {
+    "input": "XTSE2601-552",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "post-haste",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
+    ]
+  },
+  {
     "input": "XU130420145JF",
     "carrier": "chronopost",
     "confidence": "high",

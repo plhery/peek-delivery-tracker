@@ -2667,6 +2667,82 @@ value class CarrierId(val rawValue: String) {
         val SatcoExpress = CarrierId("satco-express")
         val Tinikaa = CarrierId("tinikaa")
         val Zampost = CarrierId("zampost")
+        val OneJ1log = CarrierId("1j1log")
+        val Anyangda = CarrierId("anyangda")
+        val AnyidaInternational = CarrierId("anyida-international")
+        val AolinInternational = CarrierId("aolin-international")
+        val AusenInternational = CarrierId("ausen-international")
+        val BahaoInternational = CarrierId("bahao-international")
+        val BaijingLogistics = CarrierId("baijing-logistics")
+        val Baishun = CarrierId("baishun")
+        val Baisiyu = CarrierId("baisiyu")
+        val Baiyunda = CarrierId("baiyunda")
+        val CbsExpress = CarrierId("cbs-express")
+        val ChangfuFreight = CarrierId("changfu-freight")
+        val ChaojiBaoguo = CarrierId("chaoji-baoguo")
+        val Chengxian = CarrierId("chengxian")
+        val DageZhihui = CarrierId("dage-zhihui")
+        val DongdiInternational = CarrierId("dongdi-international")
+        val FanouLianyun = CarrierId("fanou-lianyun")
+        val Feitu = CarrierId("feitu")
+        val GaodengJienuo = CarrierId("gaodeng-jienuo")
+        val GesDongfangHuanqiu = CarrierId("ges-dongfang-huanqiu")
+        val HangpaiInternational = CarrierId("hangpai-international")
+        val HaohuiLogistics = CarrierId("haohui-logistics")
+        val HaoyunInternational = CarrierId("haoyun-international")
+        val Heiliu = CarrierId("heiliu")
+        val HexingInternational = CarrierId("hexing-international")
+        val HongchenLianyun = CarrierId("hongchen-lianyun")
+        val HongjieLogistics = CarrierId("hongjie-logistics")
+        val Huanqiudi = CarrierId("huanqiudi")
+        val JiedeScm = CarrierId("jiede-scm")
+        val JimiCrossBorder = CarrierId("jimi-cross-border")
+        val Jingchenen = CarrierId("jingchenen")
+        val JitongExpress = CarrierId("jitong-express")
+        val JiyuanScm = CarrierId("jiyuan-scm")
+        val KleExpress = CarrierId("kle-express")
+        val KuaichuanInternational = CarrierId("kuaichuan-international")
+        val KuaikaiInternational = CarrierId("kuaikai-international")
+        val KuaimeiLogistics = CarrierId("kuaimei-logistics")
+        val Kunyuan = CarrierId("kunyuan")
+        val LetongCrossBorder = CarrierId("letong-cross-border")
+        val LiankeSupplyChain = CarrierId("lianke-supply-chain")
+        val Lianpaida = CarrierId("lianpaida")
+        val LideInternational = CarrierId("lide-international")
+        val LingyunSupplyChain = CarrierId("lingyun-supply-chain")
+        val MegaSwift = CarrierId("mega-swift")
+        val MeihuanInternational = CarrierId("meihuan-international")
+        val MeijiaCrossBorder = CarrierId("meijia-cross-border")
+        val Nanbotu = CarrierId("nanbotu")
+        val Onewhale = CarrierId("onewhale")
+        val OuchiScm = CarrierId("ouchi-scm")
+        val Ougu = CarrierId("ougu")
+        val OukeCrossBorder = CarrierId("ouke-cross-border")
+        val QianhaiGongxiang = CarrierId("qianhai-gongxiang")
+        val QiflyLogistics = CarrierId("qifly-logistics")
+        val QihangCrossBorder = CarrierId("qihang-cross-border")
+        val RuizhanSupplyChain = CarrierId("ruizhan-supply-chain")
+        val Saijing = CarrierId("saijing")
+        val Shandianmao = CarrierId("shandianmao")
+        val ShengdaCrossBorder = CarrierId("shengda-cross-border")
+        val Shunsu = CarrierId("shunsu")
+        val Tenghui = CarrierId("tenghui")
+        val Xiangtai = CarrierId("xiangtai")
+        val XinghuoScm = CarrierId("xinghuo-scm")
+        val Xinguofeng = CarrierId("xinguofeng")
+        val Xuanfeng = CarrierId("xuanfeng")
+        val YingtaiCrossBorder = CarrierId("yingtai-cross-border")
+        val Yinuoda = CarrierId("yinuoda")
+        val YitongLogistics = CarrierId("yitong-logistics")
+        val YiwuJieda = CarrierId("yiwu-jieda")
+        val Yongshengda = CarrierId("yongshengda")
+        val Youlaiyouwang = CarrierId("youlaiyouwang")
+        val YuantengYuntong = CarrierId("yuanteng-yuntong")
+        val Yuntuo = CarrierId("yuntuo")
+        val YunyiScm = CarrierId("yunyi-scm")
+        val ZhixuanYuncang = CarrierId("zhixuan-yuncang")
+        val ZhiyeScm = CarrierId("zhiye-scm")
+        val ZhongnanTongda = CarrierId("zhongnan-tongda")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5270,6 +5346,82 @@ value class CarrierId(val rawValue: String) {
             SatcoExpress,
             Tinikaa,
             Zampost,
+            OneJ1log,
+            Anyangda,
+            AnyidaInternational,
+            AolinInternational,
+            AusenInternational,
+            BahaoInternational,
+            BaijingLogistics,
+            Baishun,
+            Baisiyu,
+            Baiyunda,
+            CbsExpress,
+            ChangfuFreight,
+            ChaojiBaoguo,
+            Chengxian,
+            DageZhihui,
+            DongdiInternational,
+            FanouLianyun,
+            Feitu,
+            GaodengJienuo,
+            GesDongfangHuanqiu,
+            HangpaiInternational,
+            HaohuiLogistics,
+            HaoyunInternational,
+            Heiliu,
+            HexingInternational,
+            HongchenLianyun,
+            HongjieLogistics,
+            Huanqiudi,
+            JiedeScm,
+            JimiCrossBorder,
+            Jingchenen,
+            JitongExpress,
+            JiyuanScm,
+            KleExpress,
+            KuaichuanInternational,
+            KuaikaiInternational,
+            KuaimeiLogistics,
+            Kunyuan,
+            LetongCrossBorder,
+            LiankeSupplyChain,
+            Lianpaida,
+            LideInternational,
+            LingyunSupplyChain,
+            MegaSwift,
+            MeihuanInternational,
+            MeijiaCrossBorder,
+            Nanbotu,
+            Onewhale,
+            OuchiScm,
+            Ougu,
+            OukeCrossBorder,
+            QianhaiGongxiang,
+            QiflyLogistics,
+            QihangCrossBorder,
+            RuizhanSupplyChain,
+            Saijing,
+            Shandianmao,
+            ShengdaCrossBorder,
+            Shunsu,
+            Tenghui,
+            Xiangtai,
+            XinghuoScm,
+            Xinguofeng,
+            Xuanfeng,
+            YingtaiCrossBorder,
+            Yinuoda,
+            YitongLogistics,
+            YiwuJieda,
+            Yongshengda,
+            Youlaiyouwang,
+            YuantengYuntong,
+            Yuntuo,
+            YunyiScm,
+            ZhixuanYuncang,
+            ZhiyeScm,
+            ZhongnanTongda,
         )
     }
 }

@@ -71,7 +71,7 @@ Chez Colissimo, Peek passe le colis « En livraison » dès le scan `Votre colis
 
 Les heures tardives sont normales : la distribution du soir de La Poste suisse va jusqu'à 21 h. Un colis livré à 20 h 30, c'est une journée normale. Pour le sens de chaque statut du suivi, lis [les étapes du suivi d'un colis](guide:tracking-statuses).
 
-« En cours de livraison au point de retrait » ne parle pas de chez toi : chez Mondial Relay, pour un colis à retirer en Point Relais, `Colis en route vers le point de livraison` veut dire qu'il roule vers le Point Relais.
+Chez Mondial Relay, `Colis en route vers le point de livraison` ne parle pas de chez toi quand le colis est à retirer en Point Relais : il roule vers le Point Relais.
 
 Parfois, la tournée n'est pas finie. DHL, en Allemagne, cite un livreur malade ou arrivé au bout de son temps de travail, une route fermée ou un accident. Le colis repart alors en général le jour ouvrable suivant, et le suivi le montre :
 

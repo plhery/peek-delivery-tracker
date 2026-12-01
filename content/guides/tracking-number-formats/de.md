@@ -58,7 +58,7 @@ Bei Hermes merkst du sofort, wenn die Länge nicht stimmt. Die Sendungsverfolgun
 
 ### Sendungsnummer beginnt mit JJD, 0034 oder H?
 
-Auf seinen Hilfeseiten nennt DHL nur die Länge, kein Format. In den Paketdienst-Daten, die Peek nutzt, gehören aber zu DHL: Nummern ab `JJD` (folgen genau 16 Ziffern, kommt auch InPost infrage), `JD` plus 18 Ziffern, viele 18-stellige Nummern ab `34043` mit einer Prüfziffer am Ende und 20 Ziffern ab `00340433`, `00340434` oder `00340435`, dazu Postnummern ab `C`, `L` oder `R` mit `DE` am Ende, etwa `RR000000005DE`. `JD01` plus 16 Ziffern und `JJD0146` plus 14 Ziffern sind DHL Express, `JJD000090` plus 14 bis 16 Ziffern ist DHL eCommerce in den Niederlanden, `JJD000061`, `JJD000268`, `JJD000269` oder `JJD000368` plus 14 Ziffern DHL eCommerce Iberia (Spanien und Portugal). `H` plus 16 bis 19 Ziffern ist dort Hermes. Beginnt die Nummer mit `DE`, lies den Abschnitt zu Amazon.
+Auf seinen Hilfeseiten nennt DHL nur die Länge, kein Format. In den Paketdienst-Daten, die Peek nutzt, gehören aber zu DHL: Nummern ab `JJD` (folgen genau 16 Ziffern, ist eher InPost gemeint), wahrscheinlich auch `JD` plus 18 Ziffern, viele 18-stellige Nummern ab `34043` mit einer Prüfziffer am Ende und 20 Ziffern ab `00340433`, `00340434` oder `00340435`, dazu Postnummern ab `C`, `L` oder `R` mit `DE` am Ende, etwa `RR000000005DE`. `JD01` plus 16 Ziffern und `JJD0146` plus 14 Ziffern sind DHL Express, `JJD000090` plus 14 bis 16 Ziffern ist DHL eCommerce in den Niederlanden, `JJD000061`, `JJD000268`, `JJD000269` oder `JJD000368` plus 14 Ziffern DHL eCommerce Iberia (Spanien und Portugal). `H` plus 16 bis 19 Ziffern ist dort Hermes. Beginnt die Nummer mit `DE`, lies den Abschnitt zu Amazon.
 
 ## Wie viele Stellen hat eine Sendungsnummer?
 

@@ -51192,21 +51192,21 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "faster-shipe"
     },
-    "trackingUrlTemplate": "https://fastershipe.com/track.html?id={trackingNumber}",
+    "trackingUrlTemplate": "https://fastershipe.com/track.php?id={trackingNumber}",
     "linkRules": [
       {
         "domains": [
           "fastershipe.com",
           "www.fastershipe.com"
         ],
-        "pathPattern": "^/track\\.html$",
+        "pathPattern": "^/track\\.(?:php|html)$",
         "params": [
           "id"
         ]
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://fastershipe.com/track.html"
+    "trackingSearchUrl": "https://fastershipe.com/track.php"
   },
   "foz-post": {
     "displayName": "Foz Post",

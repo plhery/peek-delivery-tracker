@@ -15,7 +15,7 @@ Ameriške številke GOFO imajo štiri oblike. Tiste, ki jih Peek poveže z GOFO,
 | Oblika (izmišljena) | Kaj je to |
 | --- | --- |
 | `GFUS12345678901234` | GFUS, ki mu sledi 14 števk: ameriška številka tovornega lista GOFO. Peek črko O, vtipkano takoj za GFUS, prebere kot ničlo |
-| `GF1234567890123` | GF, ki mu sledi 13 števk: starejša serija, ki jo GOFO še sledi |
+| `GF1234567890123` | GF, ki mu sledi 13 števk: starejša serija, ki ji GOFO še sledi |
 | `CR123456789012` | CR, ki mu sledi 12 števk: še ena starejša serija |
 | `MGP1234567890123` | MGP, ki mu sledi 13 števk: sledilna številka, ki jo nekateri paketi nosijo poleg svojega tovornega lista GFUS |
 
@@ -52,7 +52,7 @@ Sken dostave GOFO lahko za vejico doda podrobnost, njegova stran za sledenje pa 
 
 ## Dostava GOFO: fotografije in neuspele dostave
 
-**Fotografije dostave.** Ko vnesete ime prejemnika, uporabljeno pri naročilu, stran za sledenje GOFO prikaže dokazilo o dostavi, v večini primerov s fotografijo mesta, kjer je bil paket puščen. Peek fotografije izpusti.
+**Fotografije dostave.** Ko vnesete ime prejemnika, uporabljeno pri naročilu, stran za sledenje GOFO prikaže dokazilo o dostavi, v večini primerov s fotografijo mesta, kamor je bil paket odložen. Peek fotografije izpusti.
 
 **Neuspela dostava.** `Delivery Exception` pomeni, da je voznik poskusil in ni mogel dostaviti. Razlog sledi za vejico in se razlikuje; `Business Closed` je eden od njih. Peek paket tedaj prikaže kot »Delivery attempted« in navede vrstico GOFO pod »What GOFO Express says«. GOFO navaja, da običajno poskusi znova v 24 urah. Težava z naslovom, na primer manjkajoča številka stanovanja, ki jo sledenje GOFO lahko prikaže kot `Incorrect/Insufficient Address…` (glejte zgornjo tabelo), lahko paket pošlje nazaj v lokalno skladišče: povejte trgovini, ki ga je poslala. Paketa pri GOFO ne morete prevzeti sami.
 
@@ -68,7 +68,7 @@ Sken dostave GOFO lahko za vejico doda podrobnost, njegova stran za sledenje pa 
 
 **Izgubljeno.** Stopite v stik s trgovino: GOFO navaja, da lahko pošiljatelj pri GOFO za vas odpre poizvedbo. Od trgovine zahtevajte tudi vračilo kupnine ali novo pošiljko; več v [izgubljeni paket](guide:lost-parcel).
 
-**Vrnjeno.** GOFO vrne paket, poškodovan med prevozom, ali paket z napačnim oziroma nepopolnim naslovom ali naslovom, ki ga ne more pokrivati, kot je vojaški naslov. Ko je enkrat na poti nazaj, ga ni mogoče ustaviti: prosite trgovino za novo pošiljko. Več v [vrnjeno pošiljatelju](guide:returned-to-sender).
+**Vrnjeno.** GOFO vrne paket, poškodovan med prevozom, ali paket z napačnim oziroma nepopolnim naslovom ali naslovom, ki ga ne pokriva, kot je vojaški naslov. Ko je enkrat na poti nazaj, ga ni mogoče ustaviti: prosite trgovino za novo pošiljko. Več v [vrnjeno pošiljatelju](guide:returned-to-sender).
 
 ## Podpora strankam GOFO Express
 
@@ -82,11 +82,11 @@ Za vse glede samega naročila začnite pri trgovini, ki ga je poslala. Za samo d
 
 [Peek](/) takoj imenuje GOFO Express za številko `GFUS` (»Detected carrier«). Za številko `GF`, `CR` ali `MGP` vpraša GOFO, ali ima paket, in imenuje GOFO Express, ko ga ima. Presledki v številki niso pomembni. Dokler GOFO številke ne pozna, Peek še naprej preverja; paket, zaveden pod GOFO Express (številka `GFUS` ali paket, za katerega ste izbrali GOFO), medtem prikazuje »Waiting for GOFO Express«. Če GOFO tudi dva dni pozneje ne pozna številke takega paketa in zanj ni odgovorilo nič drugega, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« in ga od takrat preverja enkrat dnevno, enkrat tedensko pa, ko mine teden dni, odkar ste ga dodali. AliExpress / Cainiao sledi nekaterim naročilom z AliExpressa pod številko `GFUS` GOFO: ko GOFO dva dni prikazuje samo nalepko, Peek za pot pred GOFO vpraša tudi Cainiao. GOFO Express lahko izberete tudi z gumbom »Change« ali prilepite ameriško povezavo za sledenje GOFO, ki vsebuje `searchID=` in številko.
 
-Peek bere ameriško sledenje GOFO do vsakih 30 minut, tudi ko je v dostavi, po neuspelem preverjanju pa počaka eno uro. Po dveh dneh brez novic (po 12 urah, dokler paket še prikazuje »Label created« ali »Received by carrier«) Peek preverja vsako uro. Prikazuje status, vsak sken z mestom in zvezno državo, ki ju GOFO navede zanj, te kraje na zemljevidu, točen čas vsakega skena, čas dostave in cilj. Peek iz vsakega skena odstrani vrstico podpore GOFO; dostava se prikaže kot »Delivered«, brez podrobnosti za vejico, ostali skeni pa tako, kot jih napiše GOFO. Peek prikazuje pričakovani dan dostave GOFO, dokler paket ne gre v dostavo, ni dostavljen ali vrnjen, ter izpusti fotografije dostave, koordinate in težo, zato za fotografije odprite stran GOFO. Peek vas lahko obvešča o vsakem skenu, samo pomembnih korakih ali samo na dan dostave. Namesto vas ne more stopiti v stik z GOFO ali trgovino.
+Peek bere ameriško sledenje GOFO do vsakih 30 minut, tudi ko je paket v dostavi, po neuspelem preverjanju pa počaka eno uro. Po dveh dneh brez novic (po 12 urah, dokler paket še prikazuje »Label created« ali »Received by carrier«) Peek preverja vsako uro. Prikazuje status, vsak sken z mestom in zvezno državo, ki ju GOFO navede zanj, te kraje na zemljevidu, točen čas vsakega skena, čas dostave in cilj. Peek iz vsakega skena odstrani vrstico s kontakti podpore GOFO; dostava se prikaže kot »Delivered«, brez podrobnosti za vejico, ostali skeni pa tako, kot jih napiše GOFO. Peek prikazuje pričakovani dan dostave GOFO, dokler paket ne gre v dostavo, ni dostavljen ali vrnjen, ter izpusti fotografije dostave, koordinate in težo, zato za fotografije odprite stran GOFO. Peek vas lahko obvešča o vsakem skenu, samo pomembnih korakih ali samo na dan dostave. Namesto vas ne more stopiti v stik z GOFO ali trgovino.
 
 ## Vprašanja o sledenju GOFO
 
-### Ali je GOFO Express legitimen?
+### Je GOFO Express zanesljiv?
 
 Da. GOFO Express je ameriški dostavljalec paketov z lastnim sledenjem, ki spremlja pakete od skladišča pošiljatelja prek vozlišč GOFO do njegovih dostavnih postaj. GOFO navaja, da njegovo ameriško omrežje pokriva več kot 12.000 poštnih številk (ZIP codes) in dosega 75 % prebivalstva. GOFO vodi tudi omrežja v Kanadi, Franciji, Italiji, Španiji in na Nizozemskem, vsako s svojimi številkami.
 

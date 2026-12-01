@@ -40,7 +40,7 @@ Skenovi GOFO-a su na engleskom jeziku. Ovo su oni na koje paket može naići, ot
 | `Departed GOFO Regional Hub` | Napustio je to čvorište. | „In transit“ |
 | `Loaded on Vehicle` | Utovaren je u vozilo za sljedeću dionicu. | „In transit“ |
 | `In Transit to Next Facility` | Kreće se između objekata GOFO-a. | „In transit“ |
-| `Arrived at GOFO Delivery Station` | Nalazi se u lokalnoj stanici koja dostavlja vaše područje. GOFO navodi da dostava obično slijedi u roku od 1–2 kalendarska dana. | „In transit“ |
+| `Arrived at GOFO Delivery Station` | Nalazi se u lokalnoj stanici koja pokriva vaše područje. GOFO navodi da dostava obično slijedi u roku od 1–2 kalendarska dana. | „In transit“ |
 | `Departed GOFO Delivery Station` | Napustio je tu stanicu. | „In transit“ |
 | `Out for Delivery` | Danas je kod vozača. | „Out for delivery“ |
 | `Delivered` | Vozač je dostavio paket. | „Delivered“ |
@@ -68,7 +68,7 @@ Sken dostave GOFO-a može dodati pojedinost iza zareza, a njegova stranica za pr
 
 **Izgubljeno.** Kontaktirajte trgovinu: GOFO navodi da pošiljatelj može za vas otvoriti upit kod GOFO-a. Od trgovine zatražite i povrat novca ili novu pošiljku; više u [izgubljeni paket](guide:lost-parcel).
 
-**Vraćeno.** GOFO vraća paket oštećen u prijevozu ili paket s pogrešnom, nepotpunom ili adresom koju ne može opslužiti, poput vojne adrese. Kad krene natrag, ne može se zaustaviti: zatražite od trgovine novu pošiljku. Više u [vraćeno pošiljatelju](guide:returned-to-sender).
+**Vraćeno.** GOFO vraća paket oštećen u prijevozu ili paket čija je adresa pogrešna, nepotpuna ili je GOFO ne može opslužiti, poput vojne adrese. Kad krene natrag, ne može se zaustaviti: zatražite od trgovine novu pošiljku. Više u [vraćeno pošiljatelju](guide:returned-to-sender).
 
 ## Korisnička podrška GOFO Express
 
@@ -82,11 +82,11 @@ Za sve vezano uz samu narudžbu počnite s trgovinom koja ju je poslala. Za samu
 
 [Peek](/) odmah imenuje GOFO Express za broj `GFUS` („Detected carrier“). Za broj `GF`, `CR` ili `MGP` pita GOFO ima li paket i imenuje GOFO Express kad ga ima. Razmaci u broju nisu važni. Dok GOFO ne prepozna broj, Peek nastavlja provjeravati; paket zaveden pod GOFO Express (broj `GFUS` ili onaj za koji ste odabrali GOFO) u međuvremenu prikazuje „Waiting for GOFO Express“. Ako GOFO ni dva dana poslije ne zna broj takvog paketa i ništa drugo nije odgovorilo za njega, Peek prikazuje „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ te ga od tada provjerava jednom dnevno, a jednom tjedno kad prođe tjedan dana od dodavanja. AliExpress / Cainiao prati dio narudžbi s AliExpressa pod brojem `GFUS` GOFO-a: kad GOFO dva dana prikazuje samo naljepnicu, Peek pita i Cainiao za put prije GOFO-a. GOFO Express možete odabrati i tipkom „Change“ ili zalijepiti američku poveznicu za praćenje GOFO-a koja sadrži `searchID=` i broj.
 
-Peek čita američko praćenje GOFO-a do svakih 30 minuta, i dok je u dostavi, a nakon neuspjele provjere čeka sat vremena. Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svaki sat. Prikazuje status, svaki sken s gradom i saveznom državom koje GOFO za njega navede, ta mjesta na karti, točno vrijeme svakog skena, vrijeme dostave i odredište. Peek uklanja redak podrške GOFO-a iz svakog skena; dostava se prikazuje kao „Delivered“, bez pojedinosti iza zareza, a ostali se skenovi prikazuju onako kako ih GOFO piše. Peek prikazuje očekivani dan dostave GOFO-a dok paket ne krene u dostavu, ne bude dostavljen ili vraćen, a izostavlja fotografije dostave, koordinate i težinu, pa za fotografije otvorite stranicu GOFO-a. Peek vas može obavještavati o svakom skenu, samo važnim koracima ili samo na dan dostave. Ne može umjesto vas kontaktirati GOFO ni trgovinu.
+Peek čita američko praćenje GOFO-a do svakih 30 minuta, i kad je paket na dostavi, a nakon neuspjele provjere čeka sat vremena. Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svaki sat. Prikazuje status, svaki sken s gradom i saveznom državom koje GOFO za njega navede, ta mjesta na karti, točno vrijeme svakog skena, vrijeme dostave i odredište. Peek iz svakog skena uklanja redak s kontaktima podrške GOFO-a; dostava se prikazuje kao „Delivered“, bez pojedinosti iza zareza, a ostali se skenovi prikazuju onako kako ih GOFO piše. Peek prikazuje očekivani dan dostave GOFO-a dok paket ne krene u dostavu, ne bude dostavljen ili vraćen, a izostavlja fotografije dostave, koordinate i težinu, pa za fotografije otvorite stranicu GOFO-a. Peek vas može obavještavati o svakom skenu, samo važnim koracima ili samo na dan dostave. Ne može umjesto vas kontaktirati GOFO ni trgovinu.
 
 ## Pitanja o praćenju GOFO
 
-### Je li GOFO Express legitiman?
+### Je li GOFO Express pouzdan?
 
 Da. GOFO Express je američki dostavljač paketa s vlastitim praćenjem koje prati pošiljke od skladišta pošiljatelja kroz čvorišta GOFO-a do njegovih dostavnih stanica. GOFO navodi da njegova američka mreža pokriva više od 12.000 poštanskih brojeva (ZIP codes) i doseže 75 % stanovništva. GOFO vodi i mreže u Kanadi, Francuskoj, Italiji, Španjolskoj i Nizozemskoj, svaku sa svojim brojevima.
 

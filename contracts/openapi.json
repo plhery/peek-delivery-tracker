@@ -82779,6 +82779,203 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "http://www.hzzhexp.com/"
+    },
+    "17exp": {
+      "displayName": "17 Exp",
+      "aliases": [
+        "17EXP",
+        "17-exp",
+        "壹启物流",
+        "壹启电商物流",
+        "深圳市壹启电商物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e8380d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "17exp"
+      },
+      "trackingUrlTemplate": "http://17exp.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "17exp.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://17exp.kingtrans.cn/WebTrack"
+    },
+    "ldlog": {
+      "displayName": "Ldlog",
+      "aliases": [
+        "LDLOG",
+        "龙迅供应链",
+        "深圳市龙迅供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0b5aa8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ldlog"
+      },
+      "trackingUrlTemplate": "http://193.112.128.41:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "193.112.128.41"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://193.112.128.41:8082/trackIndex.htm"
+    },
+    "qingbei": {
+      "displayName": "Qingbei Supply Chain",
+      "aliases": [
+        "Qingbei Supply",
+        "QBGYL",
+        "青贝供应链",
+        "深圳市青贝供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1a4f9c",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "qingbei"
+      },
+      "trackingUrlTemplate": "http://www.szqingbei.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.szqingbei.cn"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.szqingbei.cn:8082/trackIndex.htm"
+    },
+    "shanghai-quanna": {
+      "displayName": "Shanghai Quanna",
+      "aliases": [
+        "Shanghai Quanna Logistics",
+        "泉纳物流",
+        "上海泉纳物流",
+        "上海泉纳物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0a64b4",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shanghai-quanna"
+      },
+      "trackingUrlTemplate": "http://www.shqnex.com/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.shqnex.com"
+          ],
+          "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+          "params": [
+            "cno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.shqnex.com/"
+    },
+    "ujd-logistics": {
+      "displayName": "UJD Logistics",
+      "aliases": [
+        "UJD",
+        "优佳达物流",
+        "优佳达"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e60012",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ujd-logistics"
+      },
+      "trackingUrlTemplate": "http://123.207.250.52:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "123.207.250.52"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://123.207.250.52:8082/trackIndex.htm"
+    },
+    "zhijieda": {
+      "displayName": "Zhijieda Supply Chain",
+      "aliases": [
+        "ZhijiedaSupplyChain",
+        "智杰达供应链",
+        "讴可佳供应链",
+        "深圳市讴可佳供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#c8161d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zhijieda"
+      },
+      "trackingUrlTemplate": "http://159.75.236.147:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "159.75.236.147"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://159.75.236.147:8082/trackIndex.htm"
     }
   },
   "servers": [
@@ -89560,7 +89757,13 @@
           "qiangyan",
           "shuojia",
           "yuanchuan",
-          "zhenhang"
+          "zhenhang",
+          "17exp",
+          "ldlog",
+          "qingbei",
+          "shanghai-quanna",
+          "ujd-logistics",
+          "zhijieda"
         ]
       },
       "Stage": {

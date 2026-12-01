@@ -3092,6 +3092,43 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let waltco = CarrierID(rawValue: "waltco")
     static let washingtonExpress = CarrierID(rawValue: "washington-express")
     static let wpeFreightServices = CarrierID(rawValue: "wpe-freight-services")
+    static let oneBestLogistics = CarrierID(rawValue: "1-best-logistics")
+    static let associatedLogisticsGroup = CarrierID(rawValue: "associated-logistics-group")
+    static let changxingFreight = CarrierID(rawValue: "changxing-freight")
+    static let crossLogistics = CarrierID(rawValue: "cross-logistics")
+    static let dongzhilin = CarrierID(rawValue: "dongzhilin")
+    static let expeditedLogistics = CarrierID(rawValue: "expedited-logistics")
+    static let feihuLogistics = CarrierID(rawValue: "feihu-logistics")
+    static let fenichey = CarrierID(rawValue: "fenichey")
+    static let freightzy = CarrierID(rawValue: "freightzy")
+    static let getLogistics = CarrierID(rawValue: "get-logistics")
+    static let hAndFLogistics = CarrierID(rawValue: "h-and-f-logistics")
+    static let haoxiangInternational = CarrierID(rawValue: "haoxiang-international")
+    static let huahongyuSupplyChain = CarrierID(rawValue: "huahongyu-supply-chain")
+    static let jisuyunda = CarrierID(rawValue: "jisuyunda")
+    static let junceFreight = CarrierID(rawValue: "junce-freight")
+    static let kassLogistics = CarrierID(rawValue: "kass-logistics")
+    static let lymans = CarrierID(rawValue: "lymans")
+    static let renanLogistics = CarrierID(rawValue: "renan-logistics")
+    static let ronmeLogistics = CarrierID(rawValue: "ronme-logistics")
+    static let shenchengFreight = CarrierID(rawValue: "shencheng-freight")
+    static let shyexpress = CarrierID(rawValue: "shyexpress")
+    static let sudaInternational = CarrierID(rawValue: "suda-international")
+    static let suhuiInternational = CarrierID(rawValue: "suhui-international")
+    static let tfww = CarrierID(rawValue: "tfww")
+    static let tianjingSupplyChain = CarrierID(rawValue: "tianjing-supply-chain")
+    static let tianlidaInternational = CarrierID(rawValue: "tianlida-international")
+    static let transportExpress = CarrierID(rawValue: "transport-express")
+    static let unovySupplyChain = CarrierID(rawValue: "unovy-supply-chain")
+    static let xihongshiInternational = CarrierID(rawValue: "xihongshi-international")
+    static let xinliFreight = CarrierID(rawValue: "xinli-freight")
+    static let yihuaLogistics = CarrierID(rawValue: "yihua-logistics")
+    static let yufeidaLogistics = CarrierID(rawValue: "yufeida-logistics")
+    static let zhengqingLogistics = CarrierID(rawValue: "zhengqing-logistics")
+    static let zhitongSupplyChain = CarrierID(rawValue: "zhitong-supply-chain")
+    static let zhongqiInternational = CarrierID(rawValue: "zhongqi-international")
+    static let zhuojieInternational = CarrierID(rawValue: "zhuojie-international")
+    static let zoosam = CarrierID(rawValue: "zoosam")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -6117,6 +6154,43 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .waltco,
         .washingtonExpress,
         .wpeFreightServices,
+        .oneBestLogistics,
+        .associatedLogisticsGroup,
+        .changxingFreight,
+        .crossLogistics,
+        .dongzhilin,
+        .expeditedLogistics,
+        .feihuLogistics,
+        .fenichey,
+        .freightzy,
+        .getLogistics,
+        .hAndFLogistics,
+        .haoxiangInternational,
+        .huahongyuSupplyChain,
+        .jisuyunda,
+        .junceFreight,
+        .kassLogistics,
+        .lymans,
+        .renanLogistics,
+        .ronmeLogistics,
+        .shenchengFreight,
+        .shyexpress,
+        .sudaInternational,
+        .suhuiInternational,
+        .tfww,
+        .tianjingSupplyChain,
+        .tianlidaInternational,
+        .transportExpress,
+        .unovySupplyChain,
+        .xihongshiInternational,
+        .xinliFreight,
+        .yihuaLogistics,
+        .yufeidaLogistics,
+        .zhengqingLogistics,
+        .zhitongSupplyChain,
+        .zhongqiInternational,
+        .zhuojieInternational,
+        .zoosam,
     ]
 
     init(from decoder: Decoder) throws {

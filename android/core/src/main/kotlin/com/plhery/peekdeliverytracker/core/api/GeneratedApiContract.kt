@@ -3089,6 +3089,43 @@ value class CarrierId(val rawValue: String) {
         val Waltco = CarrierId("waltco")
         val WashingtonExpress = CarrierId("washington-express")
         val WpeFreightServices = CarrierId("wpe-freight-services")
+        val OneBestLogistics = CarrierId("1-best-logistics")
+        val AssociatedLogisticsGroup = CarrierId("associated-logistics-group")
+        val ChangxingFreight = CarrierId("changxing-freight")
+        val CrossLogistics = CarrierId("cross-logistics")
+        val Dongzhilin = CarrierId("dongzhilin")
+        val ExpeditedLogistics = CarrierId("expedited-logistics")
+        val FeihuLogistics = CarrierId("feihu-logistics")
+        val Fenichey = CarrierId("fenichey")
+        val Freightzy = CarrierId("freightzy")
+        val GetLogistics = CarrierId("get-logistics")
+        val HAndFLogistics = CarrierId("h-and-f-logistics")
+        val HaoxiangInternational = CarrierId("haoxiang-international")
+        val HuahongyuSupplyChain = CarrierId("huahongyu-supply-chain")
+        val Jisuyunda = CarrierId("jisuyunda")
+        val JunceFreight = CarrierId("junce-freight")
+        val KassLogistics = CarrierId("kass-logistics")
+        val Lymans = CarrierId("lymans")
+        val RenanLogistics = CarrierId("renan-logistics")
+        val RonmeLogistics = CarrierId("ronme-logistics")
+        val ShenchengFreight = CarrierId("shencheng-freight")
+        val Shyexpress = CarrierId("shyexpress")
+        val SudaInternational = CarrierId("suda-international")
+        val SuhuiInternational = CarrierId("suhui-international")
+        val Tfww = CarrierId("tfww")
+        val TianjingSupplyChain = CarrierId("tianjing-supply-chain")
+        val TianlidaInternational = CarrierId("tianlida-international")
+        val TransportExpress = CarrierId("transport-express")
+        val UnovySupplyChain = CarrierId("unovy-supply-chain")
+        val XihongshiInternational = CarrierId("xihongshi-international")
+        val XinliFreight = CarrierId("xinli-freight")
+        val YihuaLogistics = CarrierId("yihua-logistics")
+        val YufeidaLogistics = CarrierId("yufeida-logistics")
+        val ZhengqingLogistics = CarrierId("zhengqing-logistics")
+        val ZhitongSupplyChain = CarrierId("zhitong-supply-chain")
+        val ZhongqiInternational = CarrierId("zhongqi-international")
+        val ZhuojieInternational = CarrierId("zhuojie-international")
+        val Zoosam = CarrierId("zoosam")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -6114,6 +6151,43 @@ value class CarrierId(val rawValue: String) {
             Waltco,
             WashingtonExpress,
             WpeFreightServices,
+            OneBestLogistics,
+            AssociatedLogisticsGroup,
+            ChangxingFreight,
+            CrossLogistics,
+            Dongzhilin,
+            ExpeditedLogistics,
+            FeihuLogistics,
+            Fenichey,
+            Freightzy,
+            GetLogistics,
+            HAndFLogistics,
+            HaoxiangInternational,
+            HuahongyuSupplyChain,
+            Jisuyunda,
+            JunceFreight,
+            KassLogistics,
+            Lymans,
+            RenanLogistics,
+            RonmeLogistics,
+            ShenchengFreight,
+            Shyexpress,
+            SudaInternational,
+            SuhuiInternational,
+            Tfww,
+            TianjingSupplyChain,
+            TianlidaInternational,
+            TransportExpress,
+            UnovySupplyChain,
+            XihongshiInternational,
+            XinliFreight,
+            YihuaLogistics,
+            YufeidaLogistics,
+            ZhengqingLogistics,
+            ZhitongSupplyChain,
+            ZhongqiInternational,
+            ZhuojieInternational,
+            Zoosam,
         )
     }
 }

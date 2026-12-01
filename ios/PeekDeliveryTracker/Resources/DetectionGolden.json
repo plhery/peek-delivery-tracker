@@ -78352,6 +78352,35 @@
     ]
   },
   {
+    "input": "88099999992",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "hainan-airlines-cargo",
+      "postlogistics",
+      "gls-ch",
+      "gls-fr",
+      "gls-de",
+      "old-dominion",
+      "coordinadora",
+      "dpd-ro",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "ppl"
+    ],
+    "preferred": [
+      "hainan-airlines-cargo"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics",
+      "ppl"
+    ]
+  },
+  {
     "input": "880PEK12345675",
     "carrier": "hainan-airlines-cargo",
     "confidence": "high",
@@ -91733,6 +91762,14 @@
     "candidates": []
   },
   {
+    "input": "CGX99999999",
+    "carrier": "gfs-express",
+    "confidence": "high",
+    "candidates": [
+      "gfs-express"
+    ]
+  },
+  {
     "input": "CH056695198US",
     "carrier": "usps",
     "confidence": "high",
@@ -103525,6 +103562,14 @@
     ]
   },
   {
+    "input": "JD000030999999999999999999",
+    "carrier": "dhl",
+    "confidence": "high",
+    "candidates": [
+      "dhl"
+    ]
+  },
+  {
     "input": "JD00009999999999999980",
     "carrier": "unknown",
     "confidence": "low",
@@ -104747,6 +104792,14 @@
     "confidence": "high",
     "candidates": [
       "jetspeed"
+    ]
+  },
+  {
+    "input": "JSEAA9999999999QY",
+    "carrier": "js-express",
+    "confidence": "high",
+    "candidates": [
+      "js-express"
     ]
   },
   {
@@ -114142,11 +114195,16 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "poczta-polska",
       "colis-prive",
       "aramex-au",
       "aramex-nz"
     ],
+    "preferred": [
+      "poczta-polska"
+    ],
     "asked": [
+      "poczta-polska",
       "colis-prive",
       "aramex-au",
       "aramex-nz"
@@ -126017,6 +126075,17 @@
     ]
   },
   {
+    "input": "XU999999999999P",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "XW269574225JF",
     "carrier": "chronopost",
     "confidence": "high",
@@ -126037,6 +126106,17 @@
     "carrier": "chronopost",
     "confidence": "high",
     "candidates": [
+      "chronopost"
+    ]
+  },
+  {
+    "input": "XW9999999999960",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
       "chronopost"
     ]
   },
@@ -126281,15 +126361,19 @@
   },
   {
     "input": "YDPOZ0000265145YQ",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "ed-post",
+    "confidence": "high",
+    "candidates": [
+      "ed-post"
+    ]
   },
   {
     "input": "YDPOZ0000265735YQ",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "ed-post",
+    "confidence": "high",
+    "candidates": [
+      "ed-post"
+    ]
   },
   {
     "input": "YF9999999980CN",

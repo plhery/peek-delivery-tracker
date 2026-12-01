@@ -84,7 +84,7 @@ Poste kanāli, kā norādīts poste.it 2026. gada 11. oktobrī:
 
 [Peek](/) uzreiz nosauc Poste Italiane kodiem `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` un `5P`, kā arī Poste Delivery kodiem, kas sākas ar `EF`, `EG`, `GF`, `JG` vai `LF`. Tikai no cipariem veidots `5P` kods, kas der arī La Poste, tiek jautāts abiem, lasītājiem Itālijā vispirms Poste Italiane; SDA stila kodi tiek jautāti tikai Poste Italiane. Citi kodi, piemēram, 12 cipari, der vairākiem pārvadātājiem: Peek pārbauda pie tiem, kas izmanto šo formu, ieskaitot Poste Italiane, un „Change“ ļauj pārvadātāju izvēlēties pašiem. Darbojas arī poste.it saite, kas beidzas ar `#/risultati-spedizioni/` un kodu. Peek jautā pašai Poste Italiane arī par starptautiskiem pasta sūtījumu numuriem, kas beidzas ar `IT`, un nosauc to uzreiz tiem, kas sākas ar `C`, `E`, `L` vai `R`.
 
-Peek pārbauda reizi stundā, arī piegādes dienā, un stundu pēc neveiksmīgas pārbaudes; tas var jums paziņot, kad paka pakustas. Tas rāda statusu, 20 jaunākos skenējumus ar to pasta nodaļu vai pilsētu kartē un paredzamo piegādes dienu Poste itāļu formulējumā ar precīziem laikiem. Tas nerāda nosūtītāju, svaru, izmēru vai izņemšanas nodaļu. Nezināms kods un izsekošanai pārāk vecs kods abi parādās kā neatrasti. Kad Poste skenējumi rāda derīgu pasta sūtījuma numuru, kas beidzas ar `IT` (piemēram, `RR…IT`, `CW…IT` vai `ZC…IT`) ceļā uz ārzemēm, Peek pārbauda to arī pie pārvadātāja, kas tur piegādā, piemēram, Royal Mail, USPS vai DHL, un pārslēdzas uz to, kad tam ir jaunāki skenējumi.
+Peek pārbauda reizi stundā, arī tad, kad paka ir piegādē, un stundu pēc neveiksmīgas pārbaudes; tas var jums paziņot, kad paka pakustas. Tas rāda statusu, 20 jaunākos skenējumus ar to pasta nodaļu vai pilsētu kartē un paredzamo piegādes dienu Poste itāļu formulējumā ar precīziem laikiem. Tas nerāda nosūtītāju, svaru, izmēru vai izņemšanas nodaļu. Nezināms kods un izsekošanai pārāk vecs kods abi parādās kā neatrasti. Kad Poste skenējumi rāda derīgu pasta sūtījuma numuru, kas beidzas ar `IT` (piemēram, `RR…IT`, `CW…IT` vai `ZC…IT`) ceļā uz ārzemēm, Peek pārbauda to arī pie pārvadātāja, kas tur piegādā, piemēram, Royal Mail, USPS vai DHL, un pārslēdzas uz to, kad tam ir jaunāki skenējumi.
 
 ## Jautājumi par Poste Italiane izsekošanu
 
@@ -92,17 +92,17 @@ Peek pārbauda reizi stundā, arī piegādes dienā, un stundu pēc neveiksmīga
 
 Pārbaudiet jaunāko skenējumu Cerca Spedizioni (vai augstāk Peek): `In transito` nozīmē ceļā starp Poste centriem, `In consegna` nozīmē nodots kurjeram piegādei, bet `disponibile per il ritiro dal giorno lavorativo successivo alla data indicata` nozīmē, ka tā ir gatava pasta nodaļā vai Punto Poste no nākamās darba dienas.
 
-### Cik ilgi Poste Italiane piegādā?
+### Cik ilgā laikā Poste Italiane piegādā sūtījumu?
 
 Poste Italiane norāda aptuveni 4 darba dienas veikalu pakām ar Crono, 1 līdz 2 darba dienas ar Crono Express un 1 līdz 4 darba dienas pēc nosūtīšanas ar Poste Delivery Express.
 
 ### Kāpēc mana Poste Italiane paka iestrēga muitā (`In attesa di sdoganamento`)?
 
-`In attesa di sdoganamento` nozīmē, ka Itālijas muita pārbauda sūtījumu no valsts ārpus ES un var pieprasīt dokumentus. Poste Italiane arī brīdina, ka tehniskas problēmas pašlaik palēnina ārpus ES sūtījumu muitošanu bez noteikta termiņa, kad tās tiks novērstas.
+`In attesa di sdoganamento` nozīmē, ka Itālijas muita pārbauda sūtījumu no valsts ārpus ES un var pieprasīt dokumentus. Poste Italiane arī brīdina, ka tehniskas problēmas pašlaik palēnina ārpus ES sūtījumu muitošanu, un pagaidām nav zināms, kad tās tiks novērstas.
 
 ### Vai Poste Italiane piegādā sestdienās vai izmanto pakomātus?
 
-Standarta piegādes laikos sestdienas neietilpst (sestdienas piegāde ir maksas iespēja Poste Delivery Business Express). Saņemšanai pie kases varat izvēlēties Punto Poste veikalu vai skārienekrāna pakomātu un izņemt ar PIN kodu, ko Poste nosūta īsziņā vai e-pastā.
+Standarta piegādes laikos sestdienas neietilpst (sestdienas piegāde ir maksas iespēja Poste Delivery Business Express). Noformējot pasūtījumu, saņemšanai varat izvēlēties Punto Poste veikalu vai skārienekrāna pakomātu un izņemt ar PIN kodu, ko Poste nosūta īsziņā vai e-pastā.
 
 ### Kā piezvanīt vai sazināties ar Poste Italiane no ārzemēm angļu valodā?
 

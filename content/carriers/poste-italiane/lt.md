@@ -45,7 +45,7 @@ Poste sekimas ir jo būsenų paaiškinimai egzistuoja tik italų kalba: poste.it
 | `in restituzione al mittente…` | Grąžinama siuntėjui. |
 | `Tracciatura non disponibile` | Per nauja, kad jau būtų rodoma, arba per sena: siuntų sekimas baigiasi po 2 mėnesių. |
 
-Kai kurios jų klaidina. `In consegna` gali likti ekrane po pristatymo arba kai siunta jau laukia pašto skyriuje ar Punto Poste. Po nepavykusio bandymo siunta grįžta į `In transito`, o sustojimai pakeliui gali atrodyti kaip lankas. Bet kokia numatoma data, pasak Poste, yra tik orientacinė.
+Kai kurios jų klaidina. `In consegna` gali likti ekrane po pristatymo arba kai siunta jau laukia pašto skyriuje ar Punto Poste. Po nepavykusio bandymo siunta grįžta į `In transito`, o sustojimai pakeliui gali atrodyti kaip aplinkkelis. Bet kokia numatoma data, pasak Poste, yra tik orientacinė.
 
 ## Poste Italiane: nepavykęs pristatymas, giacenza ir Punto Poste
 
@@ -55,7 +55,7 @@ Pranešime arba SMS žinutėje nurodoma paskutinė diena; Poste puslapiuose nuro
 
 **Pašto skyriuje** galite rezervuoti laiką mygtuku „Prenota“ skiltyje Cerca Spedizioni arba telefonu 06 4526 4526. Pametėte pranešimą? Klientų aptarnavimas gali atsiųsti kopiją. Už jus atsiimančiam asmeniui reikia konkretaus įgaliojimo, jo asmens dokumento ir jūsų dokumento kopijos.
 
-**Punto Poste** reiškia parduotuves, tokias kaip tabako kioskai ir barai, bei paštomatus su jutikliniu ekranu. Pasirenkate vieną jų parduotuvės kasoje ir atsiimate su PIN kodu, kurį Poste atsiunčia SMS žinute arba el. paštu.
+**Punto Poste** reiškia parduotuves, tokias kaip tabako kioskai ir barai, bei paštomatus su jutikliniu ekranu. Vieną jų pasirenkate užsakydami internetinėje parduotuvėje ir atsiimate su PIN kodu, kurį Poste atsiunčia SMS žinute arba el. paštu.
 
 **Pristatymo keitimas.** Jei siuntėjas įjungė Scegli Tu, jo nuoroda leidžia vieną kartą siuntai pasirinkti kitą dieną, kitą adresą Italijoje, atsiėmimo punktą, kaimyną, saugią vietą arba saugojimą atostogų metu.
 
@@ -84,7 +84,7 @@ Poste kanalai, kaip nurodyta poste.it 2026 m. spalio 11 d.:
 
 [Peek](/) iškart įvardija Poste Italiane kodams `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` ir `5P` bei Poste Delivery kodams, prasidedantiems `EF`, `EG`, `GF`, `JG` arba `LF`. Tik iš skaitmenų sudarytas `5P` kodas, tinkantis ir La Poste, tikrinamas abiejuose, skaitytojams Italijoje pirmiausia Poste Italiane; SDA stiliaus kodai tikrinami tik Poste Italiane. Kiti kodai, pavyzdžiui, 12 skaitmenų, tinka keliems vežėjams: Peek tikrina pas tuos, kurie naudoja tą formą, įskaitant Poste Italiane, o „Change“ leidžia vežėją pasirinkti patiems. Veikia ir poste.it nuoroda, besibaigianti `#/risultati-spedizioni/` ir kodu. Peek taip pat tiesiogiai klausia Poste Italiane dėl tarptautinių pašto siuntų numerių, besibaigiančių `IT`, ir iškart ją įvardija tiems, kurie prasideda `C`, `E`, `L` arba `R`.
 
-Peek tikrina kas valandą, taip pat ir pristatymo metu, bei praėjus valandai po nepavykusio patikrinimo; jis gali pranešti, kai siunta pajuda. Jis rodo būseną, 20 naujausių skenavimų su jų pašto skyriumi ar miestu žemėlapyje ir numatomą pristatymo dieną itališka Poste formuluote su tiksliais laikais. Jis nerodo siuntėjo, svorio, matmenų ar atsiėmimo skyriaus. Nežinomas kodas ir per senas sekti kodas abu rodomi kaip nerasti. Kai Poste skenavimai rodo galiojantį pašto siuntos numerį, besibaigiantį `IT` (pvz., `RR…IT`, `CW…IT` arba `ZC…IT`), keliaujantį į užsienį, Peek tikrina jį ir pas ten pristatantį vežėją, pavyzdžiui, Royal Mail, USPS ar DHL, ir persijungia prie jo, kai tas turi naujesnių skenavimų.
+Peek tikrina kas valandą, taip pat ir tada, kai siunta išvežta pristatyti, bei praėjus valandai po nepavykusio patikrinimo; jis gali pranešti, kai siunta pajuda. Jis rodo būseną, 20 naujausių skenavimų su jų pašto skyriumi ar miestu žemėlapyje ir numatomą pristatymo dieną itališka Poste formuluote su tiksliais laikais. Jis nerodo siuntėjo, svorio, matmenų ar atsiėmimo skyriaus. Nežinomas kodas ir per senas sekti kodas abu rodomi kaip nerasti. Kai Poste skenavimai rodo galiojantį pašto siuntos numerį, besibaigiantį `IT` (pvz., `RR…IT`, `CW…IT` arba `ZC…IT`), keliaujantį į užsienį, Peek tikrina jį ir pas ten pristatantį vežėją, pavyzdžiui, Royal Mail, USPS ar DHL, ir persijungia prie jo, kai tas turi naujesnių skenavimų.
 
 ## Klausimai apie Poste Italiane sekimą
 
@@ -102,7 +102,7 @@ Poste Italiane nurodo apie 4 darbo dienas parduotuvių siuntoms per Crono, 1–2
 
 ### Ar Poste Italiane pristato šeštadieniais arba naudoja paštomatus?
 
-Standartiniai pristatymo terminai neapima šeštadienių (šeštadienio pristatymas yra mokama parinktis Poste Delivery Business Express). Atsiėmimui kasoje galite pasirinkti Punto Poste parduotuvę arba jutiklinį paštomatą ir atsiimti su PIN kodu, kurį Poste atsiunčia SMS žinute arba el. paštu.
+Standartiniai pristatymo terminai neapima šeštadienių (šeštadienio pristatymas yra mokama parinktis Poste Delivery Business Express). Užsakydami atsiėmimui galite pasirinkti Punto Poste parduotuvę arba jutiklinį paštomatą ir atsiimti su PIN kodu, kurį Poste atsiunčia SMS žinute arba el. paštu.
 
 ### Kaip paskambinti ar susisiekti su Poste Italiane iš užsienio anglų kalba?
 

@@ -32,7 +32,7 @@ Praćenje Poste i njena legenda statusa postoje samo na italijanskom: poste.it p
 | Tekst Poste | Šta znači za vas |
 | --- | --- |
 | `Presa in carico` | Poste je preuzela paket. |
-| `In attesa di sdoganamento` | Carina ga pregleda. Možda će vam tražiti dokumenta. |
+| `In attesa di sdoganamento` | Carina ga pregleda. Možda će od vas tražiti dokumenta. |
 | `completata la fase di verifica per lo svincolo…` | Carinski pregledi su završeni. |
 | `In transito` | Na putu između centara Poste. |
 | `In transito presso il Centro di lavorazione Internazionale` | Napustio je Italiju i preuzeće ga strana pošta. Za Postapriority Internazionale i Poste Delivery International Standard to je poslednji sken. |
@@ -61,13 +61,13 @@ Obaveštenje ili SMS navodi poslednji dan; stranice Poste navode između 3 radna
 
 **Izvan EU**, uvozne dažbine se plaćaju pri dostavi ili u pošti, ili unapred onlajn uz nižu naknadu. Naknada Poste za carinjenje komercijalne pošiljke iznosi 3,00 € do 22 €, 7,00 € do 150 € i 21,00 € iznad toga (onlajn: 1,00 € do 150 €, 18,00 € iznad), a od 1. jula 2026, navodi Evropska komisija, primenjuje se privremena paušalna carina od 3 € po vrsti proizvoda za pakete vrednosti do 150 €; od 1. novembra 2026. onlajn porudžbine podležu i naknadi EU za rukovanje od 2 € po vrsti proizvoda, bez obzira na njihovu vrednost. Poste Italiane upozorava da tehnički problemi utiču na carinjenje pošiljaka izvan EU i znatno ga usporavaju; zasada, navodi, ne može da proceni kada će kašnjenja biti otklonjena. Pogledajte [paketi zadržani na carini](guide:customs).
 
-## Izgubljen, zakasneli ili oštećeni paket Poste Italiane
+## Izgubljeni, zakasneli ili oštećeni paket Poste Italiane
 
-Stranice Poste ne govore ništa o praćenju koje se prestalo pomerati. Počnite od prodavnice koja ima ugovor sa Postom; pogledajte [praćenje koje se ne ažurira](guide:tracking-not-updating).
+Stranice Poste ne govore ništa o praćenju koje je prestalo da se pomera. Počnite od prodavnice koja ima ugovor sa Postom; pogledajte [praćenje koje se ne ažurira](guide:tracking-not-updating).
 
 Prigovor mogu da podnesu i pošiljalac i primalac, ali naknada pripada pošiljaocu osim ako je se zvanično ne odrekne u vašu korist, pa je za onlajn porudžbinu prodavnica brži put. Za paket iz inostranstva Poste savetuje pošiljaocu da se obrati pošti zemlje iz koje je poslat. Na oštećenje ukažite pri dostavi: preuzmite paket uz obrazac „consegna cautelare” ili ga odbijte.
 
-Rokovi zavise od usluge pošiljaoca: za Crono i Poste Delivery Business 20 kalendarskih dana pošto ga je Poste preuzela od pošiljaoca; za Poste Delivery Standard od 6. radnog dana posle predaje, do 3 meseca. Prigovor podnesite onlajn obrascem za reklamacije paketa, overenim imejlom (PEC) sa pismom prigovora Poste, preporučenim pismom na adresu Casella Postale 160, 00144 Roma ili u pošti. Povelja Poste obećava odgovor u roku od 45 dana, zatim mirenje, pa regulatora AGCOM. Paket [označen kao dostavljen, ali nije primljen](guide:delivered-not-received) ide istim putem: Poste ne navodi drugi postupak.
+Rokovi zavise od usluge pošiljaoca: za Crono i Poste Delivery Business 20 kalendarskih dana pošto ga je Poste preuzela od pošiljaoca; za Poste Delivery Standard od 6. radnog dana posle predaje, do 3 meseca. Prigovor podnesite onlajn obrascem za reklamacije paketa, overenim imejlom (PEC) sa pismom prigovora Poste, preporučenim pismom na adresu Casella Postale 160, 00144 Roma ili u pošti. Povelja Poste obećava odgovor u roku od 45 dana, zatim mirenje, pa regulatora AGCOM. Paket koji je [označen kao dostavljen, a nije primljen](guide:delivered-not-received) ide istim putem: Poste ne navodi drugi postupak.
 
 ## Kontakt broj Poste Italiane i korisnička služba na engleskom
 
@@ -82,9 +82,9 @@ Kanali Poste, kako su navedeni na poste.it 11. oktobra 2026:
 
 ## Praćenje paketa Poste Italiane u Peeku
 
-[Peek](/) odmah imenuje Poste Italiane za kodove `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` i `5P`, kao i za kodove Poste Delivery koji počinju sa `EF`, `EG`, `GF`, `JG` ili `LF`. Kod `5P` samo od cifara koji odgovara i za La Poste proverava se kod oba prevoznika, najpre kod Poste Italiane za čitaoce u Italiji; kodovi u stilu SDA proveravaju se samo kod Poste Italiane. Drugi kodovi, poput 12 cifara, odgovaraju nekolicini prevoznika: Peek proverava kod onih koji koriste taj oblik, uključujući Poste Italiane, a taster „Change” vam omogućava da sami izaberete prevoznika. Radi i link na poste.it koji se završava na `#/risultati-spedizioni/` i kodom. Peek direktno pita Poste Italiane i za međunarodne brojeve poštanskih pošiljaka koji se završavaju na `IT`, i odmah je imenuje za one koji počinju sa `C`, `E`, `L` ili `R`.
+[Peek](/) odmah imenuje Poste Italiane za kodove `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` i `5P`, kao i za kodove Poste Delivery koji počinju sa `EF`, `EG`, `GF`, `JG` ili `LF`. Kod `5P` samo od cifara koji odgovara i za La Poste proverava se kod oba prevoznika, najpre kod Poste Italiane za čitaoce u Italiji; kodovi u stilu SDA proveravaju se samo kod Poste Italiane. Drugi kodovi, poput 12 cifara, odgovaraju nekolicini prevoznika: Peek proverava kod onih koji koriste taj oblik, uključujući Poste Italiane, a taster „Change” vam omogućava da sami izaberete prevoznika. Radi i link na poste.it koji se završava sa `#/risultati-spedizioni/` i kodom. Peek direktno pita Poste Italiane i za međunarodne brojeve poštanskih pošiljaka koji se završavaju na `IT`, i odmah je imenuje za one koji počinju sa `C`, `E`, `L` ili `R`.
 
-Peek proverava svakog sata, i dok je na isporuci, i sat vremena posle neuspele provere; može da vas obavesti kad se pomeri. Prikazuje status, 20 najnovijih skenova sa njihovom poštom ili mestom na mapi i očekivani dan dostave, u italijanskom tekstu Poste sa tačnim vremenima. Ne prikazuje pošiljaoca, težinu, dimenzije ni poštu za preuzimanje. Nepoznat kod i onaj prestar za praćenje oba se prikazuju kao nepronađeni. Kad skenovi Poste pokažu važeći broj poštanske pošiljke koji se završava na `IT` (kao `RR…IT`, `CW…IT` ili `ZC…IT`) na putu u inostranstvo, Peek ga proverava i kod prevoznika koji tamo dostavlja, kao što su Royal Mail, USPS ili DHL, i prebacuje se na tog prevoznika kad ima novije skenove.
+Peek proverava svakog sata, i kad je paket na isporuci, i sat vremena posle neuspele provere; može da vas obavesti kad se paket pomeri. Prikazuje status, 20 najnovijih skenova sa njihovom poštom ili mestom na mapi i očekivani dan dostave, u italijanskom tekstu Poste sa tačnim vremenima. Ne prikazuje pošiljaoca, težinu, dimenzije ni poštu za preuzimanje. Nepoznat kod i onaj prestar za praćenje oba se prikazuju kao nepronađeni. Kad skenovi Poste pokažu važeći broj poštanske pošiljke koji se završava na `IT` (kao `RR…IT`, `CW…IT` ili `ZC…IT`) na putu u inostranstvo, Peek ga proverava i kod prevoznika koji tamo dostavlja, kao što su Royal Mail, USPS ili DHL, i prebacuje se na tog prevoznika kad ima novije skenove.
 
 ## Pitanja o praćenju Poste Italiane
 
@@ -92,7 +92,7 @@ Peek proverava svakog sata, i dok je na isporuci, i sat vremena posle neuspele p
 
 Proverite najnoviji sken u Cerca Spedizioni (ili iznad u Peeku): `In transito` znači kretanje između centara Poste, `In consegna` znači da je predat dostavljaču za dostavu, a `disponibile per il ritiro dal giorno lavorativo successivo alla data indicata` znači da je spreman u pošti ili na lokaciji Punto Poste od sledećeg radnog dana.
 
-### Koliko dugo Poste Italiane dostavlja?
+### Koliko traje dostava Poste Italiane?
 
 Poste Italiane navodi oko 4 radna dana za pakete iz prodavnica poslate uslugom Crono, 1 do 2 radna dana za Crono Express i 1 do 4 radna dana posle predaje za Poste Delivery Express.
 

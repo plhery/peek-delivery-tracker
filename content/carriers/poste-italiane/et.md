@@ -63,7 +63,7 @@ Teade või SMS annab viimase päeva; Poste lehed märgivad olenevalt teenusest 3
 
 ## Kadunud, hilinenud või kahjustatud Poste Italiane pakk
 
-Poste lehed ei ütle midagi jälgimise kohta, mis lakkab liikumast. Alusta poest, kellel on Postega leping; vaata [jälgimine ei uuene](guide:tracking-not-updating).
+Poste lehed ei ütle midagi jälgimise kohta, mis lakkab liikumast. Alusta poest, millel on Postega leping; vaata [jälgimine ei uuene](guide:tracking-not-updating).
 
 Kaebuse võivad esitada nii saatja kui ka saaja, kuid hüvitis läheb saatjale, kui too sellest ametlikult sinu kasuks ei loobu, nii et veebitellimuse puhul on pood kiirem tee. Välismaalt tulnud paki puhul soovitab Poste saatjal pöörduda lähetusriigi posti poole. Osuta kahjustusele kohaletoimetamisel: võta pakk vastu vormiga „consegna cautelare“ või keeldu sellest.
 
@@ -82,9 +82,9 @@ Poste kanalid, nagu need olid poste.it lehel 11. oktoobril 2026:
 
 ## Poste Italiane pakkide jälgimine Peekiga
 
-[Peek](/) nimetab Poste Italiane kohe koodide `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` ja `5P` puhul ning Poste Delivery koodide puhul, mis algavad `EF`, `EG`, `GF`, `JG` või `LF`. Ainult numbritest koosneva `5P`-koodi kohta, mis sobib ka La Postele, küsitakse mõlemalt, Itaalias olevate lugejate puhul esmalt Poste Italianelt; SDA-stiilis koode küsitakse ainult Poste Italianelt. Muud koodid, näiteks 12 numbrit, sobivad mitmele vedajale: Peek kontrollib nende juurest, kes seda kuju kasutavad, sealhulgas Poste Italiane, ning „Change“ laseb sul vedaja ise valida. Töötab ka poste.it link, mis lõpeb `#/risultati-spedizioni/` ja koodiga. Peek küsib Poste Italianelt otse ka `IT`-lõpuliste rahvusvaheliste postisaadetiste numbrite kohta ja nimetab selle kohe `C`, `E`, `L` või `R` algusega numbrite puhul.
+[Peek](/) nimetab Poste Italiane kohe koodide `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` ja `5P` puhul ning Poste Delivery koodide puhul, mis algavad `EF`, `EG`, `GF`, `JG` või `LF`. Ainult numbritest koosneva `5P`-koodi kohta, mis sobib ka La Postele, küsitakse mõlemalt, Itaalias olevate lugejate puhul esmalt Poste Italianelt; SDA-stiilis koode küsitakse ainult Poste Italianelt. Muud koodid, näiteks 12 numbrit, sobivad mitmele vedajale: Peek kontrollib nende juures, kes seda kuju kasutavad, sealhulgas Poste Italiane, ning „Change“ laseb sul vedaja ise valida. Töötab ka poste.it link, mis lõpeb `#/risultati-spedizioni/` ja koodiga. Peek küsib Poste Italianelt otse ka `IT`-lõpuliste rahvusvaheliste postisaadetiste numbrite kohta ja nimetab selle kohe `C`, `E`, `L` või `R` algusega numbrite puhul.
 
-Peek kontrollib iga tund, ka kulleriga teel olles, ja tund pärast ebaõnnestunud kontrolli; ta võib sulle teada anda, kui pakk liigub. Ta näitab staatust, 20 uusimat skänni koos nende postkontori või linnaga kaardil ning eeldatavat tarnepäeva Poste itaaliakeelses sõnastuses täpsete kellaaegadega. Ta ei näita saatjat, kaalu, mõõtmeid ega väljastuspostkontorit. Tundmatu kood ja jälgimiseks liiga vana kood kuvatakse mõlemad mitteleituna. Kui Poste skännid näitavad välismaale suunduvat kehtivat `IT`-lõpulist postisaadetise numbrit (nt `RR…IT`, `CW…IT` või `ZC…IT`), kontrollib Peek seda ka seal kohaletoimetava vedaja juures, nagu Royal Mail, USPS või DHL, ja lülitub sellele vedajale üle, kui sel on uuemad skännid.
+Peek kontrollib iga tund, ka siis, kui pakk on kulleriga teel, ja tund pärast ebaõnnestunud kontrolli; ta võib sulle teada anda, kui pakk liigub. Ta näitab staatust, 20 uusimat skänni koos nende postkontori või linnaga kaardil ning eeldatavat tarnepäeva Poste itaaliakeelses sõnastuses täpsete kellaaegadega. Ta ei näita saatjat, kaalu, mõõtmeid ega väljastuspostkontorit. Tundmatu kood ja jälgimiseks liiga vana kood kuvatakse mõlemad mitteleituna. Kui Poste skännid näitavad välismaale suunduvat kehtivat `IT`-lõpulist postisaadetise numbrit (nt `RR…IT`, `CW…IT` või `ZC…IT`), kontrollib Peek seda ka seal kohaletoimetava vedaja juures, nagu Royal Mail, USPS või DHL, ja lülitub sellele vedajale üle, kui sel on uuemad skännid.
 
 ## Küsimused Poste Italiane jälgimise kohta
 

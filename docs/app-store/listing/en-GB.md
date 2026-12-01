@@ -73,7 +73,9 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• When a carrier logs two updates with the same time, Peek now keeps them in the carrier’s order, so the latest one is on top.
-• Over 100 more carriers are now on Peek’s list, most of them forwarders that ship from China.
-• In Passport, stamps move more smoothly when you press them or open their details.
+• Peek now speaks Ukrainian.
+• Over 550 more carriers are now on Peek’s list.
+• If you share a tracking number or link with Peek while Passport or Friends is open, Peek now switches to your deliveries and opens Add a parcel.
+• The Passport tab now shows a dot when there’s something new in your passport.
+• On first open, VoiceOver now reads the welcome screen from the top down.
 ```

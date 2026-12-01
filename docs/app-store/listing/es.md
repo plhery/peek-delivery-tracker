@@ -71,7 +71,9 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Cuando un transportista registra dos actualizaciones con la misma hora, Peek ahora respeta su orden, así que la más reciente aparece arriba.
-• Más de 100 transportistas nuevos están ahora en la lista de Peek, la mayoría transitarios que envían desde China.
-• En Pasaporte, los sellos se mueven con más suavidad al pulsarlos o abrir sus detalles.
+• Peek ya está disponible en ucraniano.
+• Más de 550 transportistas nuevos están ahora en la lista de Peek.
+• Si compartes un número o enlace de seguimiento con Peek mientras Pasaporte o Amigos está abierto, Peek ahora muestra tus entregas con «Añadir un paquete» abierto.
+• La pestaña Pasaporte ahora muestra un punto cuando hay algo nuevo en tu pasaporte.
+• Al abrir Peek por primera vez, VoiceOver ahora lee la pantalla de bienvenida de arriba abajo.
 ```

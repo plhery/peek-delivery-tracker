@@ -73,7 +73,9 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Quand un transporteur enregistre deux mises à jour à la même heure, Peek respecte désormais son ordre, et la plus récente s’affiche en haut.
-• Plus de 100 nouveaux transporteurs figurent désormais dans la liste de Peek, pour la plupart des transitaires qui expédient depuis la Chine.
-• Dans Passeport, les timbres bougent plus en douceur quand tu appuies dessus ou que tu ouvres leurs détails.
+• Peek est désormais disponible en ukrainien.
+• Plus de 550 nouveaux transporteurs figurent désormais dans la liste de Peek.
+• Si tu partages un numéro ou un lien de suivi avec Peek alors que Passeport ou Amis est ouvert, Peek affiche maintenant tes livraisons avec « Ajouter un colis » ouvert.
+• L’onglet Passeport affiche maintenant un point quand il y a du nouveau dans ton passeport.
+• À la première ouverture, VoiceOver lit maintenant l’écran de bienvenue de haut en bas.
 ```

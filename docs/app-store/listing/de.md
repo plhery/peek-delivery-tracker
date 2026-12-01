@@ -71,7 +71,9 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Erfasst ein Zusteller zwei Updates mit derselben Uhrzeit, übernimmt Peek jetzt seine Reihenfolge, sodass das neueste oben steht.
-• Über 100 weitere Zusteller sind jetzt in Peeks Liste, die meisten davon Spediteure, die aus China versenden.
-• Im Reisepass bewegen sich die Briefmarken jetzt flüssiger, wenn du sie drückst oder ihre Details öffnest.
+• Peek gibt es jetzt auch auf Ukrainisch.
+• Über 550 weitere Zusteller sind jetzt in Peeks Liste.
+• Teilst du eine Sendungsnummer oder einen Link mit Peek, während der Tab „Reisepass“ oder „Freunde“ geöffnet ist, wechselt Peek jetzt zu deinen Sendungen und öffnet „Paket hinzufügen“.
+• Der Tab „Reisepass“ zeigt jetzt einen Punkt, wenn es in deinem Reisepass etwas Neues gibt.
+• Beim ersten Öffnen liest VoiceOver den Startbildschirm jetzt von oben nach unten vor.
 ```

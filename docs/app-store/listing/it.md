@@ -71,7 +71,9 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Quando un corriere registra due aggiornamenti con lo stesso orario, Peek ora ne rispetta l’ordine, così il più recente è in cima.
-• Oltre 100 corrieri in più sono ora nell’elenco di Peek, per lo più spedizionieri che inviano dalla Cina.
-• In Passaporto, i francobolli si muovono in modo più fluido quando li premi o ne apri i dettagli.
+• Peek è ora disponibile in ucraino.
+• Oltre 550 corrieri in più sono ora nell’elenco di Peek.
+• Se condividi un numero o un link di tracciamento con Peek mentre è aperto Passaporto o Amici, Peek ora mostra le tue consegne con «Aggiungi un pacco» aperto.
+• La scheda Passaporto ora mostra un punto quando c’è qualcosa di nuovo nel tuo passaporto.
+• Alla prima apertura, VoiceOver ora legge la schermata di benvenuto dall’alto in basso.
 ```

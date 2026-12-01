@@ -71,7 +71,9 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Quando uma transportadora registra duas atualizações com o mesmo horário, o Peek agora respeita a ordem dela, e a mais recente fica no topo.
-• Mais de 100 novas transportadoras agora estão na lista do Peek, a maioria agentes de carga que enviam da China.
-• No Passaporte, os selos se movem de forma mais suave quando você toca neles ou abre os detalhes.
+• O Peek agora está disponível em ucraniano.
+• Mais de 550 novas transportadoras agora estão na lista do Peek.
+• Se você compartilhar um número ou link de rastreio com o Peek enquanto Passaporte ou Amigos estiver aberto, o Peek agora mostra suas entregas com “Adicionar encomenda” aberto.
+• A aba Passaporte agora mostra um ponto quando há novidades no seu passaporte.
+• Na primeira abertura, o VoiceOver agora lê a tela de boas-vindas de cima para baixo.
 ```

@@ -71,7 +71,9 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Gdy przewoźnik zapisze dwie aktualizacje o tej samej godzinie, Peek zachowuje teraz jego kolejność, więc najnowsza jest na górze.
-• Na liście Peeka jest teraz ponad 100 nowych przewoźników, w większości spedytorów wysyłających z Chin.
-• W Paszporcie znaczki poruszają się płynniej, gdy je naciskasz lub otwierasz ich szczegóły.
+• Peek jest teraz dostępny po ukraińsku.
+• Na liście Peeka jest teraz ponad 550 nowych przewoźników.
+• Jeśli udostępnisz Peekowi numer lub link do śledzenia, gdy otwarta jest karta Paszport lub Znajomi, Peek pokaże teraz twoje dostawy z otwartym oknem „Dodaj przesyłkę”.
+• Karta Paszport pokazuje teraz kropkę, gdy w twoim paszporcie jest coś nowego.
+• Przy pierwszym uruchomieniu VoiceOver czyta teraz ekran powitalny od góry do dołu.
 ```

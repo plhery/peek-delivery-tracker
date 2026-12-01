@@ -14,9 +14,9 @@ O localizador da CTT Express pede o «código de envio», normalmente uma sequê
 
 | Número | De quem é |
 | --- | --- |
-| `0012340012345678901234` | 22 algarismos: `00`, quatro algarismos, `00` e mais 14. CTT Express. |
-| `0012340012345678901234001` | Os mesmos 22 algarismos mais um contador de volume (`001` para o primeiro): 25 algarismos, CTT Express. |
-| `0000100012345678901234` | 22 algarismos a começar por `00001000`: pode ser da CTT Express, mas também da TIPSA, da Austrian Post e de outras. |
+| `0012340010001234567890` | 22 algarismos: `00`, quatro algarismos, `00` e mais 14, dos quais os quatro primeiros são um dos códigos de agência da CTT Express (aqui `1000`). CTT Express. |
+| `0012340010001234567890001` | Os mesmos 22 algarismos mais um contador de volume (`001` para o primeiro): 25 algarismos, CTT Express. |
+| `0012340012345678901234` | A mesma forma, mas `1234`, depois do segundo `00`, não é um código de agência da CTT Express: pode ser da CTT Express, mas também da TIPSA, da Austrian Post e de outras. |
 | `DA000000005PT` | Duas letras, nove algarismos e `PT`: um código dos [CTT](carrier:ctt), seguido no ctt.pt. |
 
 Não confundas com o CTT Expresso, o serviço expresso dos CTT em Portugal: as encomendas Expresso nacionais têm códigos dos CTT com letras (`DA`, `EA`, `EN` e outras) e seguem-se no ctt.pt. Ainda assim, os dois seguimentos cruzam-se: o seguimento da própria CTT Express, só em espanhol, dá um código terminado em `PT` como um dos seus dois exemplos. Se um site não encontrar nada, experimenta o outro.
@@ -88,7 +88,7 @@ Como os sites da CTT Express e dos CTT os listavam a 11 de outubro de 2026:
 
 ## Rastrear CTT Express com o Peek
 
-Cola um número das duas primeiras formas acima e o [Peek](/) reconhece logo a CTT Express, incluindo a forma de 25 algarismos de um número `00001000`. Para 22 algarismos a começar por `00001000`, o Peek consulta a TIPSA, a Austrian Post e a CTT Express; se só uma conhecer o número, diz que tem a encomenda, senão escolhes com «Alterar». Uma ligação da página de seguimento da CTT Express também serve.
+Cola um número das duas primeiras formas acima e o [Peek](/) reconhece logo a CTT Express. Para 22 algarismos sem um código de agência da CTT Express, como na terceira, o Peek consulta a TIPSA, a Austrian Post e a CTT Express; se só uma conhecer o número, diz que tem a encomenda, senão escolhes com «Alterar». Uma ligação da página de seguimento da CTT Express também serve.
 
 O Peek consulta o seguimento da CTT Express em espanhol, não o Seguir objeto dos CTT, até a cada 10 minutos, e até a cada 2 minutos quando a encomenda sai para entrega: só nesse dia, a partir das 6h, hora local, e enquanto responder o próprio seguimento da CTT Express (através de serviços de seguimento, a cada 15 minutos). Depois de dois dias sem novidades, ou de 12 horas se a encomenda ainda estiver em «Etiqueta criada» ou «Aceite pela transportadora», o Peek passa a consultar apenas uma vez por hora. Quando outra transportadora fica com a entrega, o Peek segue o ritmo da que entrega a encomenda. Pode enviar-te notificações: «Todos os registos», «Passos importantes» ou «Só a entrega». Mostra o estado, o histórico (sem locais), o dia de entrega previsto (exceto num ponto Collectt, com uma incidência, retida por falta de documentação ou em devolução), o peso, a hora de entrega e, quando outro correio lhe passou a encomenda, o número internacional. Quando esse número é um código dos CTT terminado em `PT`, são os CTT que entregam a encomenda em Portugal: o cartão diz «Entrega: CTT Portugal» e mostra o código («Anunciada a CTT Portugal, ainda não recebida» enquanto os CTT a tiverem registada sem nenhuma leitura sua). Assim que o seguimento dos CTT mostrar uma leitura pelo menos tão recente como a última da CTT Express, o Peek passa a seguir a encomenda nos CTT e guarda o histórico da CTT Express. As horas aparecem no teu fuso horário, e tanto no peektracker.com como nas apps para iPhone e Android uma linha no fim do histórico lembra-o: «Horas no teu fuso horário: …». Os textos ficam em espanhol, como `En reparto`. Num ponto Collectt mostra `Disponible en Punto Collectt Express`, mas sem o nome nem a morada do ponto. A partir de `En devolución`, a encomenda aparece como problema. O Peek segue os envios com vários volumes através de serviços de seguimento universais.
 

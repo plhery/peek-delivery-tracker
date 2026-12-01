@@ -14,9 +14,9 @@ O rastreador da CTT Express solicita o *código de envío*, geralmente uma sequ�
 
 | Código | De quem é |
 | --- | --- |
-| `0048290082904829173605` | 22 dígitos: `00`, quatro dígitos, `00` e depois 14 dígitos. CTT Express. |
-| `0048290082904829173605001` | Os mesmos 22 dígitos mais um contador de volumes (`001` para o primeiro volume): 25 dígitos, CTT Express. |
-| `0000100048291736058419` | 22 dígitos começados por `00001000`: CTT Express, mas também TIPSA, Austrian Post e outras. |
+| `0012340010001234567890` | 22 dígitos: `00`, quatro dígitos, `00` e depois 14 dígitos, dos quais os quatro primeiros são um código de agência da CTT Express (aqui, `1000`). CTT Express. |
+| `0012340010001234567890001` | Os mesmos 22 dígitos mais um contador de volumes (`001` para o primeiro volume): 25 dígitos, CTT Express. |
+| `0012340012345678901234` | O mesmo formato, mas `1234`, depois do segundo `00`, não é um código de agência da CTT Express: CTT Express, mas também TIPSA, Austrian Post e outras. |
 | `RR482917367PT` | Duas letras, nove dígitos e `PT`: código de rastreamento postal do CTT, rastreado em ctt.pt. |
 
 **CTT ou CTT Express?** Um grupo, duas empresas: o CTT (Correios de Portugal) presta o serviço postal universal em Portugal, enquanto a CTT Express é a transportadora expressa do grupo na Espanha. Já a CTT Expresso, braço expresso em Portugal, utiliza os códigos com letras do CTT (`DA`, `EA` etc.). Os dois rastreadores se cruzam: o site português da CTT Express direciona para "Seguir objeto" em ctt.pt (que também aceita códigos de 22 e 25 dígitos), e o rastreador da própria CTT Express cita um código `PT` entre seus dois exemplos. Se um site não encontrar nada, tente o outro.
@@ -82,7 +82,7 @@ Canais listados nos sites da CTT Express e do CTT (sem atendimento em inglês):
 
 ## Como rastrear encomendas da CTT Express com o Peek
 
-Cole um código nos dois primeiros formatos acima e o [Peek](/) identifica a CTT Express de imediato, incluindo o formato de 25 dígitos começado por `00001000`. Para 22 dígitos iniciados por `00001000`, o Peek consulta TIPSA, Austrian Post e CTT Express; se não definir uma única empresa, selecione com "Trocar". Links do rastreador da CTT Express também funcionam. Sozinho, um código terminado em `PT` segue para o CTT.
+Cole um código nos dois primeiros formatos acima e o [Peek](/) identifica a CTT Express de imediato. Para 22 dígitos sem um código de agência da CTT Express, como no terceiro formato, o Peek consulta TIPSA, Austrian Post e CTT Express; se não definir uma única empresa, selecione com "Trocar". Links do rastreador da CTT Express também funcionam. Sozinho, um código terminado em `PT` segue para o CTT.
 
 O Peek verifica até a cada 10 minutos e até a cada 2 minutos a partir das 6h (horário local) do dia em que a CTT Express registra saída para entrega, enquanto o rastreador próprio responde (por meio de serviços de rastreamento, até a cada 15 minutos nesse dia, enquanto o pacote estiver aberto ou com alertas ligados), podendo notificar em cada leitura, só em etapas importantes ou só no dia da entrega. Após dois dias sem novidades (12 horas enquanto ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora. Quando outra transportadora assume a entrega, segue o ritmo dela. O Peek mostra status, histórico (sem locais, pois a CTT Express não informa cidades), data prevista enquanto em movimento, peso, horário de entrega e, quando outro correio repassou o envio, o código internacional. Quando esse número é um código `PT` do CTT, o CTT entrega em Portugal: o cartão exibe "Entrega por CTT Portugal" com o código ("Anunciada a CTT Portugal, ainda não recebida" enquanto o CTT lista o envio sem leitura própria) e migra para o CTT assim que surgir uma leitura pelo menos tão recente quanto a última da CTT Express, mantendo o histórico anterior. Os horários aparecem no seu fuso; em peektracker.com e nos apps para iPhone e Android, o histórico termina com "Horários no seu fuso horário:" seguido do nome do fuso. Os textos ficam no espanhol da CTT Express, como `En reparto`. Em pontos Collectt aparece `Disponible en Punto Collectt Express`, sem nome nem endereço da loja. Envios com múltiplos volumes são acompanhados via serviços universais de rastreamento.
 

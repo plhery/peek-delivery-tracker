@@ -14,9 +14,9 @@ De tracker van CTT Express vraagt om de *código de envío* (verzendcode), meest
 
 | Nummer | Van wie het is |
 | --- | --- |
-| `0048290048291736548291` | 22 cijfers: `00`, vier cijfers, `00` en 14 cijfers. CTT Express. |
-| `0048290048291736548291001` | Dezelfde 22 cijfers plus een pakketteller (`001` voor het eerste pakket): 25 cijfers, CTT Express. |
-| `0000100048291736548291` | 22 cijfers beginnend met `00001000`: CTT Express, maar ook [TIPSA](carrier:tipsa), Austrian Post en anderen. |
+| `0012340010001234567890` | 22 cijfers: `00`, vier cijfers, `00` en 14 cijfers waarvan de eerste vier een vestigingscode van CTT Express zijn (hier `1000`). CTT Express. |
+| `0012340010001234567890001` | Dezelfde 22 cijfers plus een pakketteller (`001` voor het eerste pakket): 25 cijfers, CTT Express. |
+| `0012340012345678901234` | Dezelfde vorm, maar `1234` na de tweede `00` is geen vestigingscode van CTT Express: CTT Express, maar ook [TIPSA](carrier:tipsa), Austrian Post en anderen. |
 | `RR482917367PT` | Twee letters, negen cijfers, `PT`: een postnummer van [CTT](carrier:ctt), gevolgd op ctt.pt. |
 
 **CTT of CTT Express?** Eén groep, twee bedrijven: CTT (Correios de Portugal) is de Portugese post die de universele postdienst uitvoert, en CTT Express is het Spaanse expresbedrijf van de groep. CTT Expresso, het expresbedrijf van de groep in Portugal, gebruikt lettercodes van CTT (`DA`, `EA` enzovoort). De twee trackers overlappen wel: de Portugese site van CTT Express verwijst je naar "Seguir objeto" op ctt.pt, dat ook 22- en 25-cijferige codes kent, en de eigen tracker van CTT Express geeft een `PT`-code als een van zijn twee voorbeelden. Vindt de ene site niets, probeer dan de andere.
@@ -82,7 +82,7 @@ Contactkanalen zoals de websites van CTT Express en CTT ze op 11 oktober 2026 ve
 
 ## CTT Express pakketten volgen met Peek
 
-Plak een nummer in een van de eerste twee formaten hierboven en [Peek](/) herkent CTT Express meteen, inclusief de 25-cijferige vorm van een `00001000`-nummer. Bij 22 cijfers beginnend met `00001000` vraagt Peek TIPSA, Austrian Post en CTT Express; als er geen eenduidige uitslag komt kies je via "Change". Een link van de trackingpagina van CTT Express werkt ook. Een code op `PT` gaat op zichzelf naar CTT.
+Plak een nummer in een van de eerste twee formaten hierboven en [Peek](/) herkent CTT Express meteen. Bij 22 cijfers zonder vestigingscode van CTT Express, zoals in het derde formaat, vraagt Peek TIPSA, Austrian Post en CTT Express; als er geen eenduidige uitslag komt kies je via "Change". Een link van de trackingpagina van CTT Express werkt ook. Een code op `PT` gaat op zichzelf naar CTT.
 
 Peek controleert tot elke 10 minuten, en tot elke 2 minuten vanaf 6:00 uur lokale tijd op de dag dat CTT Express het pakket als uit voor bezorging scant, zolang de eigen tracker antwoordt (via trackingdiensten elke 15 minuten), en kan meldingen sturen bij elke scan, belangrijke stappen of alleen op de bezorgdag. Na twee dagen zonder nieuws (12 uur zolang de status "Label created" of "Received by carrier" blijft) controleert Peek elk uur. Neemt een andere vervoerder het over, dan volgt Peek diens tempo. Peek toont de status, de geschiedenis (zonder plaatsnamen, die geeft CTT Express niet), de verwachte bezorgdag zolang het pakket beweegt, het gewicht, het bezorgtijdstip en, wanneer een andere post het pakket overdroeg, diens internationale nummer. Is dat een CTT-code op `PT`, dan bezorgt CTT in Portugal: de kaart toont "Delivery with CTT Portugal" en de code ("Announced to CTT Portugal, not received yet" zolang CTT het pakket vermeldt zonder eigen scan). Zodra CTT een scan toont die minstens zo recent is als die van CTT Express, volgt Peek het pakket daar verder en behoudt de geschiedenis van CTT Express. Tijden verschijnen in jouw tijdzone; op peektracker.com en in de iPhone- en Android-apps eindigt de geschiedenis met "Times are in your time zone:" en de naam ervan. Scanteksten blijven in het Spaans van CTT Express, zoals `En reparto`. Bij een Collectt-punt toont Peek `Disponible en Punto Collectt Express`, niet de naam of het adres van het punt. Zendingen met meerdere pakketten worden gevolgd via universele trackingdiensten.
 

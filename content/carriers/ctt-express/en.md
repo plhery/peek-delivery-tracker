@@ -14,9 +14,9 @@ CTT Express's tracker asks for the *código de envío* (shipment code), usually 
 
 | Number | Whose it is |
 | --- | --- |
-| `0012340012345678901234` | 22 digits: `00`, four digits, `00`, then 14 digits. CTT Express. |
-| `0012340012345678901234001` | The same 22 digits plus a parcel counter (`001` for the first parcel): 25 digits, CTT Express. |
-| `0000100012345678901234` | 22 digits starting `00001000`: CTT Express, but also [TIPSA](carrier:tipsa), Austrian Post and others. |
+| `0012340010001234567890` | 22 digits: `00`, four digits, `00`, then 14 digits whose first four are one of CTT Express's agency codes (here `1000`). CTT Express. |
+| `0012340010001234567890001` | The same 22 digits plus a parcel counter (`001` for the first parcel): 25 digits, CTT Express. |
+| `0012340012345678901234` | The same shape, but `1234` after the second `00` isn't one of CTT Express's agency codes: CTT Express, but also [TIPSA](carrier:tipsa), Austrian Post and others. |
 | `RR000000005PT` | Two letters, nine digits, `PT`: a [CTT](carrier:ctt) postal number, tracked on ctt.pt. |
 
 **CTT or CTT Express?** One group, two companies: CTT (Correios de Portugal) is Portugal's post, which runs the universal postal service there, and CTT Express is the group's Spanish express parcel company. CTT Expresso, the group's express company in Portugal, uses CTT's letter codes (`DA`, `EA` and so on). The two trackers overlap, though: CTT Express's Portuguese site sends you to "Seguir objeto" on ctt.pt, which knows 22- and 25-digit codes too, and CTT Express's own tracker gives a `PT` code as one of its two examples. If one site finds nothing, try the other.
@@ -82,7 +82,7 @@ As CTT Express's and CTT's sites listed them on 11 October 2026 (none in English
 
 ## Tracking CTT Express parcels with Peek
 
-Paste a number in the first two shapes above and [Peek](/) names CTT Express at once, the 25-digit form of a `00001000` number included. For 22 digits starting `00001000`, Peek asks TIPSA, Austrian Post and CTT Express; if it can't settle on one, pick with "Change". A link from CTT Express's tracking page works too. On its own, a code ending in `PT` goes to CTT.
+Paste a number in the first two shapes above and [Peek](/) names CTT Express at once. For 22 digits without one of its agency codes, as in the third, Peek asks TIPSA, Austrian Post and CTT Express; if it can't settle on one, pick with "Change". A link from CTT Express's tracking page works too. On its own, a code ending in `PT` goes to CTT.
 
 Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day CTT Express scans the parcel out for delivery, while CTT Express's own tracker answers (through tracking services, every 15 minutes). It can notify you of every scan, important steps or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. It shows the status, the history (without places, as CTT Express gives none), the expected delivery day while the parcel is moving, the weight, the delivery time and, when another post handed the parcel over, its international number. When that number is a CTT code ending in `PT`, CTT delivers the parcel in Portugal: the card says "Delivery with CTT Portugal" and shows the code ("Announced to CTT Portugal, not received yet" while CTT lists the parcel without a scan of its own). Once CTT's tracker shows a scan at least as recent as CTT Express's newest, Peek follows the parcel there and keeps CTT Express's history. Times show in your time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scan texts stay in CTT Express's Spanish, such as `En reparto`. At a Collectt point Peek shows `Disponible en Punto Collectt Express` but not the point's name or address. Multi-parcel shipments are tracked through universal tracking services.
 

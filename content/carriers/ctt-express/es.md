@@ -14,9 +14,9 @@ El localizador de CTT Express pide «el código de envío», normalmente una ris
 
 | Número | De quién es |
 | --- | --- |
-| `0012340012345678901234` | 22 cifras: `00`, cuatro cifras, `00` y 14 cifras más. Es de CTT Express. |
-| `0012340012345678901234001` | Las mismas 22 cifras más un contador de bultos (`001` para el primero): 25 cifras, también CTT Express. |
-| `0000100012345678901234` | 22 cifras que empiezan por `00001000`: puede ser de CTT Express, pero también de [TIPSA](carrier:tipsa), Austrian Post y otros. |
+| `0012340010001234567890` | 22 cifras: `00`, cuatro cifras, `00` y 14 cifras más, cuyas cuatro primeras son uno de los códigos de agencia de CTT Express (aquí, `1000`). Es de CTT Express. |
+| `0012340010001234567890001` | Las mismas 22 cifras más un contador de bultos (`001` para el primero): 25 cifras, también CTT Express. |
+| `0012340012345678901234` | La misma forma, pero `1234`, tras el segundo `00`, no es un código de agencia de CTT Express: puede ser de CTT Express, pero también de [TIPSA](carrier:tipsa), Austrian Post y otros. |
 | `RR000000005PT` | Dos letras, nueve cifras y `PT`: un número postal de CTT, la empresa de correos portuguesa, que se sigue en ctt.pt. |
 
 En la casilla de arriba puedes escribir el número con o sin espacios. Un número de 22 cifras sin `00` en las posiciones 1-2 y 7-8 no encaja con CTT Express: el catálogo de Peek lo atribuye a TIPSA o a otros transportistas, así que busca el nombre del transportista en el correo de la tienda.
@@ -87,7 +87,7 @@ La atención al cliente está centralizada en Madrid, solo por teléfono o corre
 
 ## Seguir un envío CTT Express con Peek
 
-Pega un número de 22 o 25 cifras de las dos primeras formas de arriba y [Peek](/) lo asigna a CTT Express al momento, incluida la forma de 25 cifras de un número que empieza por `00001000`. Con 22 cifras que empiezan por `00001000`, verás «preguntando a» TIPSA, Austrian Post y CTT Express; si no queda claro cuál lo tiene, elige con «Cambiar». También sirve un enlace de la página de seguimiento de CTT Express.
+Pega un número de 22 o 25 cifras de las dos primeras formas de arriba y [Peek](/) lo asigna a CTT Express al momento. Con 22 cifras sin un código de agencia de CTT Express, como en la tercera, verás «preguntando a» TIPSA, Austrian Post y CTT Express; si no queda claro cuál lo tiene, elige con «Cambiar». También sirve un enlace de la página de seguimiento de CTT Express.
 
 Peek consulta el seguimiento de CTT Express hasta una vez cada 10 minutos, hasta una vez cada 2 cuando el paquete está en reparto (ese día, desde las 6:00, hora local, y mientras responda el propio seguimiento de CTT Express; a través de servicios de seguimiento, cada 15 minutos), y puede enviarte notificaciones: «Cada escaneo», «Pasos importantes» o «Solo la entrega». Tras dos días sin novedades, o tras 12 horas si el paquete sigue en «Etiqueta creada» o «Admitido por el transportista», Peek pasa a consultar una vez por hora. Si otra empresa toma el relevo para la entrega, Peek sigue el ritmo de la que reparte el paquete. Verás el estado, el historial (sin lugares), el día de entrega previsto mientras el paquete avanza, el peso, la hora de entrega y, si otro operador postal le pasó el paquete, su número internacional. Si ese número es un código de CTT que acaba en `PT`, CTT entrega el paquete en Portugal: la tarjeta dice «Entrega con CTT Portugal» y muestra el código («Anunciado a CTT Portugal, aún no recibido» mientras CTT tenga el paquete registrado sin un escaneo propio). Cuando el seguimiento de CTT muestra un escaneo al menos tan reciente como el último de CTT Express, Peek sigue el paquete allí y conserva el historial de CTT Express. Las horas salen en tu zona horaria, y tanto en peektracker.com como en las apps para iPhone y Android una línea al final del historial lo recuerda: «Horas en tu zona horaria: …». Los textos de los escaneos salen tal como los escribe CTT Express, como `En reparto`. En un punto Collectt, Peek muestra `Disponible en Punto Collectt Express`, pero no el nombre ni la dirección del punto. A partir de `En devolución`, Peek marca el paquete como un problema. Los envíos de varios bultos se siguen a través de servicios universales de seguimiento.
 

@@ -16,6 +16,7 @@ import {
 import { logOperationalEvent } from './observability';
 import { requestHostname } from './siteHosts';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
+import { SettingError } from './settingError';
 
 const CHALLENGE_SECONDS = 120;
 const KEY_ID = /^[A-Za-z0-9+/]{43}=$/;
@@ -143,9 +144,9 @@ export function nativeAttestSettings(env: Record<string, string | undefined> = p
   if (!appId) return null;
   const match = /^([A-Z0-9]{10})\.([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)$/.exec(appId);
   const secret = env.TURNSTILE_SECRET_KEY?.trim();
-  if (!match || !secret) throw new Error('APP_ATTEST_APP_ID requires a valid app ID and TURNSTILE_SECRET_KEY');
+  if (!match || !secret) throw new SettingError('APP_ATTEST_APP_ID requires a valid app ID and TURNSTILE_SECRET_KEY');
   const development = env.APP_ATTEST_ALLOW_DEVELOPMENT === 'true';
-  if (development && env.NODE_ENV === 'production') throw new Error('Development App Attest keys must not be accepted in production');
+  if (development && env.NODE_ENV === 'production') throw new SettingError('Development App Attest keys must not be accepted in production');
   return { appId, teamIdentifier: match[1]!, bundleIdentifier: match[2]!, secret, development };
 }
 type NativeAttestSettings = NonNullable<ReturnType<typeof nativeAttestSettings>>;
@@ -185,7 +186,7 @@ export function androidAttestSettings(env: Record<string, string | undefined> = 
   const mode = androidAttestMode(env);
   if (mode === 'off' || !secret) return null;
   const added = (env.ANDROID_ATTESTATION_SIGNERS ?? '').split(',').map((digest) => digest.trim().toLowerCase().replaceAll(':', '')).filter(Boolean);
-  if (added.some((digest) => !/^[0-9a-f]{64}$/.test(digest))) throw new Error('ANDROID_ATTESTATION_SIGNERS takes SHA-256 certificate digests');
+  if (added.some((digest) => !/^[0-9a-f]{64}$/.test(digest))) throw new SettingError('ANDROID_ATTESTATION_SIGNERS takes SHA-256 certificate digests');
   return {
     mode,
     appId: `android:${ANDROID_PACKAGE}`,

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { accountList, listsAccount, type AccountList } from '../accountList';
+import { SettingError } from '../settingError';
 
 /**
  * Adding parcels by email. Each account that turns it on gets a forwarding address whose token names it. A
@@ -32,7 +33,7 @@ const SIGNATURE_WINDOW_SECONDS = 300;
 function count(value: string | undefined, fallback: number, name: string): number {
   const text = value?.trim() ?? '';
   if (!text) return fallback;
-  if (!/^\d{1,6}$/.test(text)) throw new Error(`${name} must be a whole number`);
+  if (!/^\d{1,6}$/.test(text)) throw new SettingError(`${name} must be a whole number`);
   return Number(text);
 }
 
@@ -44,10 +45,10 @@ export function inboundEmailSettings(env: NodeJS.ProcessEnv = process.env): Inbo
   const address = env.INBOUND_EMAIL_ADDRESS?.trim().toLowerCase() ?? '';
   if (!address) return null;
   if (!ADDRESS.test(address) || address.split('{token}').length !== 2) {
-    throw new Error('INBOUND_EMAIL_ADDRESS must be an address with {token} once in its local part, such as add+{token}@in.example.com');
+    throw new SettingError('INBOUND_EMAIL_ADDRESS must be an address with {token} once in its local part, such as add+{token}@in.example.com');
   }
   const secret = env.INBOUND_EMAIL_SECRET?.trim() ?? '';
-  if (secret.length < 32) throw new Error('INBOUND_EMAIL_ADDRESS needs INBOUND_EMAIL_SECRET, 32 characters or more');
+  if (secret.length < 32) throw new SettingError('INBOUND_EMAIL_ADDRESS needs INBOUND_EMAIL_SECRET, 32 characters or more');
   return {
     address,
     secret,

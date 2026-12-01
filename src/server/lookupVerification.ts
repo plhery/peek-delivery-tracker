@@ -8,6 +8,7 @@ import { logOperationalEvent } from './observability';
 import { requestHostname } from './siteHosts';
 import { appPlatform, hasNativeAssertion, proofKind, verifyNativeRequest, type NativePlatform } from './nativeVerification';
 import type { SupabaseServiceClient } from './supabase';
+import { SettingError } from './settingError';
 
 const PROOF_SECONDS = 15 * 60;
 const ACTION = 'parcel_lookup';
@@ -26,10 +27,10 @@ export function turnstileSettings(env: Record<string, string | undefined> = proc
   const hostnames = (env.TURNSTILE_HOSTNAMES ?? '').split(',').map((host) => host.trim().toLowerCase()).filter(Boolean);
   if (!siteKey && !secret && !hostnames.length) return null;
   if (!siteKey || !secret || !hostnames.length || hostnames.some((host) => !/^[a-z0-9]+(?:[a-z0-9.-]*[a-z0-9])?$/.test(host))) {
-    throw new Error('TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY and TURNSTILE_HOSTNAMES must be configured together');
+    throw new SettingError('TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY and TURNSTILE_HOSTNAMES must be configured together');
   }
   if (env.NODE_ENV === 'production' && (siteKey.startsWith('1x000000') || siteKey.startsWith('2x000000') || siteKey.startsWith('3x000000'))) {
-    throw new Error('Turnstile test keys must not be used in production');
+    throw new SettingError('Turnstile test keys must not be used in production');
   }
   return { siteKey, secret, hostnames };
 }

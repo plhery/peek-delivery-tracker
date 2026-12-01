@@ -1,4 +1,5 @@
 import type { Instrumentation } from 'next';
+import { settingReason } from './src/server/settingError';
 
 export async function register(): Promise<void> {
   // Keep Node-only imports inside a positive runtime branch so Next's Edge
@@ -10,9 +11,12 @@ export async function register(): Promise<void> {
       observability.initObservability();
       await import('./instrumentation-node');
     } catch (error) {
+      // A setting's message names what is wrong with it, which a deployment without Sentry learns only from this line.
+      const reason = settingReason(error);
       if (observability) {
         observability.logOperationalEvent('server_startup_failed', {
           error_type: observability.errorType(error),
+          ...(reason ? { reason } : {}),
         }, 'error');
         observability.captureOperationalError(error, {
           component: 'server',
@@ -25,6 +29,7 @@ export async function register(): Promise<void> {
           level: 'error',
           event: 'server_startup_failed',
           error_type: error instanceof Error ? error.name : typeof error,
+          ...(reason ? { reason } : {}),
         }));
       }
       // Next logs rejected instrumentation hooks but may leave its listener alive.

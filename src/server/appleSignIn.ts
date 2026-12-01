@@ -4,6 +4,7 @@ import { createPrivateKey, type KeyObject } from 'node:crypto';
 import { decodeJwt, SignJWT } from 'jose';
 import { logOperationalEvent } from './observability';
 import { errorMessage, isRecord } from './types';
+import { SettingError } from './settingError';
 
 const APPLE_ID = 'https://appleid.apple.com';
 
@@ -29,16 +30,16 @@ export function appleSignInConfiguration(env: NodeJS.ProcessEnv = process.env): 
   };
   if (!Object.values(values).some(Boolean)) return null;
   if (!Object.values(values).every(Boolean)) {
-    throw new Error('APPLE_SIGN_IN_TEAM_ID, APPLE_SIGN_IN_KEY_ID, APPLE_SIGN_IN_PRIVATE_KEY and APPLE_SIGN_IN_CLIENT_ID are all required');
+    throw new SettingError('APPLE_SIGN_IN_TEAM_ID, APPLE_SIGN_IN_KEY_ID, APPLE_SIGN_IN_PRIVATE_KEY and APPLE_SIGN_IN_CLIENT_ID are all required');
   }
   let privateKey: KeyObject;
   try {
     privateKey = createPrivateKey(values.privateKey.replaceAll('\\n', '\n'));
   } catch (error) {
-    throw new TypeError('APPLE_SIGN_IN_PRIVATE_KEY must be a P-256 private key', { cause: error });
+    throw new SettingError('APPLE_SIGN_IN_PRIVATE_KEY must be a P-256 private key', { cause: error });
   }
   if (privateKey.asymmetricKeyType !== 'ec' || privateKey.asymmetricKeyDetails?.namedCurve !== 'prime256v1') {
-    throw new TypeError('APPLE_SIGN_IN_PRIVATE_KEY must be a P-256 private key');
+    throw new SettingError('APPLE_SIGN_IN_PRIVATE_KEY must be a P-256 private key');
   }
   return { ...values, privateKey };
 }

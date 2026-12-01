@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { siteHosts } from '../siteHosts';
+import { SettingError } from '../settingError';
 
 export interface EmailSettings {
   host: string;
@@ -29,7 +30,7 @@ const senderPattern = /^(?:[^<>"\r\n]{1,80}\s)?<([^<>\s]+)>$/;
 function address(value: string, name: string, named: boolean): string {
   const bare = named ? senderPattern.exec(value)?.[1] ?? value : value;
   if (!addressPattern.test(bare)) {
-    throw new Error(named ? `${name} must be an address, or "Name <address>"` : `${name} must be an email address`);
+    throw new SettingError(named ? `${name} must be an address, or "Name <address>"` : `${name} must be an email address`);
   }
   return value;
 }
@@ -37,14 +38,14 @@ function address(value: string, name: string, named: boolean): string {
 function count(value: string | undefined, fallback: number, name: string): number {
   const text = value?.trim() ?? '';
   if (!text) return fallback;
-  if (!/^\d{1,6}$/.test(text)) throw new Error(`${name} must be a whole number`);
+  if (!/^\d{1,6}$/.test(text)) throw new SettingError(`${name} must be a whole number`);
   return Number(text);
 }
 
 function flag(value: string | undefined, name: string): boolean | null {
   const text = value?.trim().toLowerCase() ?? '';
   if (!text) return null;
-  if (text !== 'true' && text !== 'false') throw new Error(`${name} must be true or false`);
+  if (text !== 'true' && text !== 'false') throw new SettingError(`${name} must be true or false`);
   return text === 'true';
 }
 
@@ -59,18 +60,18 @@ function flag(value: string | undefined, name: string): boolean | null {
 export function emailSettings(env: NodeJS.ProcessEnv = process.env): EmailSettings | null {
   const host = env.SMTP_HOST?.trim() ?? '';
   if (!host) return null;
-  if (!/^[a-z0-9.-]{1,253}$/i.test(host)) throw new Error('SMTP_HOST must be a hostname');
+  if (!/^[a-z0-9.-]{1,253}$/i.test(host)) throw new SettingError('SMTP_HOST must be a hostname');
   const port = count(env.SMTP_PORT, 587, 'SMTP_PORT');
-  if (port < 1 || port > 65_535) throw new Error('SMTP_PORT must be a port number');
+  if (port < 1 || port > 65_535) throw new SettingError('SMTP_PORT must be a port number');
   const user = env.SMTP_USER?.trim() || null;
   const password = env.SMTP_PASSWORD?.trim() || null;
-  if ((user === null) !== (password === null)) throw new Error('SMTP_USER and SMTP_PASSWORD go together');
+  if ((user === null) !== (password === null)) throw new SettingError('SMTP_USER and SMTP_PASSWORD go together');
   const from = env.EMAIL_FROM?.trim() ?? '';
-  if (!from) throw new Error('SMTP_HOST needs EMAIL_FROM');
+  if (!from) throw new SettingError('SMTP_HOST needs EMAIL_FROM');
   const replyTo = env.EMAIL_REPLY_TO?.trim() || null;
   // Emails carry absolute links, and no request tells a background job where the site lives.
   const origin = siteHosts(env)?.canonicalOrigin;
-  if (!origin) throw new Error('SMTP_HOST needs CANONICAL_ORIGIN');
+  if (!origin) throw new SettingError('SMTP_HOST needs CANONICAL_ORIGIN');
   return {
     host,
     port,

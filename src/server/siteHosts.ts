@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { SettingError } from './settingError';
+
 type HeaderReader = Pick<Headers, 'get'>;
 
 function firstHeaderValue(value: string | null): string | null {
@@ -35,12 +37,12 @@ export function siteHosts(env: NodeJS.ProcessEnv = process.env): SiteHosts | nul
   const origin = env.CANONICAL_ORIGIN?.trim() ?? '';
   const hosts = (env.LEGACY_HOSTS ?? '').split(',').map((host) => host.trim().toLowerCase()).filter(Boolean);
   if (!origin && hosts.length === 0) return null;
-  if (!origin) throw new Error('LEGACY_HOSTS needs CANONICAL_ORIGIN');
+  if (!origin) throw new SettingError('LEGACY_HOSTS needs CANONICAL_ORIGIN');
   let url: URL;
   try {
     url = new URL(origin);
   } catch {
-    throw new Error('CANONICAL_ORIGIN must be an HTTP(S) origin');
+    throw new SettingError('CANONICAL_ORIGIN must be an HTTP(S) origin');
   }
   if (
     !['http:', 'https:'].includes(url.protocol)
@@ -50,11 +52,11 @@ export function siteHosts(env: NodeJS.ProcessEnv = process.env): SiteHosts | nul
     || url.pathname !== '/'
     || url.search
     || url.hash
-  ) throw new Error('CANONICAL_ORIGIN must be an HTTP(S) origin');
+  ) throw new SettingError('CANONICAL_ORIGIN must be an HTTP(S) origin');
   for (const host of hosts) {
-    if (!hostnamePattern.test(host)) throw new Error('LEGACY_HOSTS must be hostnames separated by commas');
+    if (!hostnamePattern.test(host)) throw new SettingError('LEGACY_HOSTS must be hostnames separated by commas');
     // A host that redirects to itself would never answer.
-    if (host === url.hostname) throw new Error('LEGACY_HOSTS must not name the host of CANONICAL_ORIGIN');
+    if (host === url.hostname) throw new SettingError('LEGACY_HOSTS must not name the host of CANONICAL_ORIGIN');
   }
   return { canonicalOrigin: url.origin, legacyHosts: [...new Set(hosts)] };
 }

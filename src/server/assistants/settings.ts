@@ -3,6 +3,7 @@ import 'server-only';
 import { createHash, randomBytes } from 'node:crypto';
 import { accountList, listsAccount, type AccountList } from '../accountList';
 import { canonicalOrigin } from '../siteHosts';
+import { SettingError } from '../settingError';
 
 /**
  * Connecting assistants (Claude, ChatGPT, Gemini and other MCP clients) and scripts to an account. Peek is its own
@@ -40,7 +41,7 @@ export function assistantSettings(env: NodeJS.ProcessEnv = process.env): Assista
   if (!env.ASSISTANT_ACCOUNTS?.trim()) return null;
   const accounts = accountList(env.ASSISTANT_ACCOUNTS, 'ASSISTANT_ACCOUNTS');
   const issuer = canonicalOrigin(env);
-  if (!issuer) throw new Error('ASSISTANT_ACCOUNTS needs CANONICAL_ORIGIN');
+  if (!issuer) throw new SettingError('ASSISTANT_ACCOUNTS needs CANONICAL_ORIGIN');
   return { issuer, resource: `${issuer}/mcp`, accounts };
 }
 

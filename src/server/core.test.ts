@@ -33,6 +33,7 @@ import {
 } from './runtime';
 import * as observability from './observability';
 import { databaseUnavailable } from './observability';
+import { SettingError } from './settingError';
 import { SupabaseClient, type SupabaseError } from './supabase';
 import {
   deleteLiveActivityDevice,
@@ -58,6 +59,8 @@ const originalEnvironment = {
   SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
   VAPID_PUBLIC_KEY: process.env.VAPID_PUBLIC_KEY,
   VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY,
+  VAPID_SUBJECT: process.env.VAPID_SUBJECT,
+  CANONICAL_ORIGIN: process.env.CANONICAL_ORIGIN,
   APNS_TEAM_ID: process.env.APNS_TEAM_ID,
   APNS_KEY_ID: process.env.APNS_KEY_ID,
   APNS_PRIVATE_KEY: process.env.APNS_PRIVATE_KEY,
@@ -1398,6 +1401,18 @@ describe('native notification boundaries', () => {
     process.env.VAPID_PUBLIC_KEY = 'public-key-without-private-key';
     delete process.env.VAPID_PRIVATE_KEY;
     expect(() => pushServices({} as never)).toThrow('configured together');
+  });
+
+  it('names the Web Push setting a server cannot start with', () => {
+    process.env.VAPID_PUBLIC_KEY = 'not-a-public-key';
+    process.env.VAPID_PRIVATE_KEY = 'not-a-private-key';
+    delete process.env.VAPID_SUBJECT;
+    // A site served over HTTP is no subject push services take: it names a contact instead.
+    process.env.CANONICAL_ORIGIN = 'http://peek.example.com';
+    expect(() => pushServices({} as never)).toThrow(SettingError);
+    expect(() => pushServices({} as never)).toThrow('VAPID_SUBJECT, or CANONICAL_ORIGIN when it is unset, must be an https: URL or a mailto: address');
+    process.env.VAPID_SUBJECT = 'mailto:peek@example.com';
+    expect(() => pushServices({} as never)).toThrow('VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be a VAPID key pair in URL-safe base64');
   });
 });
 

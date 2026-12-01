@@ -99,7 +99,9 @@ At runtime, set the server Supabase values and `SUPABASE_SERVICE_ROLE_KEY`. Push
 optional:
 
 - Web Push: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (the canonical origin
-  when unset; the keys need one of the two). The same key signs the UnifiedPush messages of the Android app without
+  when unset; the keys need one of the two). Push services take an `https:` URL or a `mailto:`
+  address, so a site served over HTTP sets a `mailto:` subject. Browsers subscribe only over
+  HTTPS, and iPhones and iPads only from the Home Screen. The same key signs the UnifiedPush messages of the Android app without
   Google's services; without it, UnifiedPush registrations are refused. That app's inbox
   needs nothing but the database, so every deployment serves it.
 - APNs: `APNS_TEAM_ID`, `APNS_KEY_ID`, `APNS_PRIVATE_KEY` (the whole `.p8`) and
@@ -116,7 +118,8 @@ optional:
 - Sign in with Apple: `APPLE_SIGN_IN_*` revokes Apple's tokens when an iPhone account is
   deleted ([AUTHENTICATION.md](AUTHENTICATION.md)).
 
-Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup.
+Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
+`server_startup_failed` line names the setting in `reason`.
 [`.env.example`](../.env.example) lists everything. Copy it to `.env`, set the Supabase values and
 `NEXT_PUBLIC_USE_API=true`, remove the optional services you don't use, and start the
 container:

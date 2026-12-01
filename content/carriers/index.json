@@ -15,7 +15,7 @@
   { "id": "dpd-ch", "catalog": "dpd", "name": "DPD Switzerland", "languages": ["en", "de", "fr", "it", "pt", "es", "pl", "zh", "pt-br", "hr", "sr"] },
   {"id": "inpost", "catalog": "inpost", "name": "InPost", "languages": ["en", "pl", "it", "pt", "es", "fr", "de", "zh", "pt-br", "sk", "cs", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr", "uk", "nl", "sv", "da", "nb", "fi", "ru"]},
   { "id": "paack", "catalog": "paack", "name": "Paack", "languages": ["en", "es", "pt", "fr", "it", "de", "pl", "zh", "pt-br"] },
-  {"id": "evri", "catalog": "evri-uk", "name": "Evri", "languages": ["en", "fr", "de", "es", "pt", "it", "pl", "zh", "pt-br", "hu", "nl", "ru", "sr", "ro", "da", "bg"]},
+  {"id": "evri", "catalog": "evri-uk", "name": "Evri", "languages": ["en", "fr", "de", "es", "pt", "it", "pl", "zh", "pt-br", "hu", "nl", "ru", "sr", "ro", "da", "bg", "uk", "sv", "nb", "fi", "cs", "sk"]},
   {"id": "chronopost", "catalog": "chronopost", "name": "Chronopost", "languages": ["en", "fr", "pt", "de", "es", "it", "pl", "zh", "pt-br", "ru", "uk", "ro", "nl"]},
   { "id": "relais-colis", "catalog": "relais-colis", "name": "Relais Colis", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "poste-italiane", "catalog": "poste-italiane", "name": "Poste Italiane", "languages": ["en", "it", "de", "fr", "es", "pt", "pl", "zh", "pt-br", "nl", "hu", "ru", "sv", "da", "nb", "fi", "cs", "sk", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "uk", "sr"] },

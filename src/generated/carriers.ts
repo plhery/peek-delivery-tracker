@@ -23470,6 +23470,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-vidstezhennia",
+      "title": "Відстеження Evri: статуси, ParcelShop і пропущені доставки",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "chronopost",
       "catalog": "chronopost",
       "slug": "chronopost-vidstezhennia",
@@ -24386,6 +24394,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-spara-paket",
+      "title": "Evri spårning: statusar, ParcelShops och missade leveranser",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-spara-paket",
@@ -25142,6 +25158,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-sporing",
+      "title": "Evri-sporing: statuser, ParcelShops og tapte leveringer",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sporing",
@@ -25494,6 +25518,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost seuranta: numerot, tilat ja automaattinouto",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-paketin-seuranta",
+      "title": "Evri-seuranta: tilat, ParcelShopit ja missatut toimitukset",
+      "name": "Evri",
+      "color": "#00014d"
     },
     {
       "id": "poste-italiane",
@@ -25874,6 +25906,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-sledovani-zasilek",
+      "title": "Evri sledování: stavy, ParcelShopy a zmeškaná doručení",
+      "name": "Evri",
+      "color": "#00014d"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sledovani-zasilek",
@@ -26194,6 +26234,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie zásielok InPost: čísla, stavy a vyzdvihnutie",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "evri",
+      "catalog": "evri-uk",
+      "slug": "evri-sledovanie-zasielok",
+      "title": "Evri sledovanie: stavy, ParcelShopy a zmeškané doručenia",
+      "name": "Evri",
+      "color": "#00014d"
     },
     {
       "id": "poste-italiane",

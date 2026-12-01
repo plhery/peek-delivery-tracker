@@ -67,7 +67,7 @@ Ak nie ste doma, FAQ radia riadiť sa oznámením „Redelivery Notification“ 
 
 ## Balík YTO neprichádza, stratil sa alebo sa vrátil
 
-**Zatiaľ žiadne riadky.** Nový nákladný list nezobrazí nič, kým YTO balík nenaskenuje. Ak zostáva prázdny, overte číslo u predajcu. Starý nákladný list nemusí zobrazovať nič, pretože ho YTO už odstránilo (tri až šesť mesiacov, vyššie).
+**Zatiaľ žiadne riadky.** Nový nákladný list nezobrazí nič, kým YTO balík nenaskenuje. Ak zostáva prázdny, overte číslo u predajcu. Starý nákladný list môže byť prázdny, pretože ho YTO už odstránilo (tri až šesť mesiacov, vyššie).
 
 **Žiadna aktualizácia.** Zmluva o službách YTO s odosielateľmi považuje balík za stratený, ak po prvom riadku nedostane 4 dni žiadnu aktualizáciu alebo nie je podpísaný do 7 dní po termíne doručenia. Obráťte sa na predajcu, ktorý zásielku objednal a môže sa spýtať YTO. Viac v sprievodcoch [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating) a [sledovanie balíkov z Číny](guide:tracking-from-china).
 
@@ -94,9 +94,9 @@ YTO pri nich neuvádza prevádzkové hodiny ani jazyky. Web má aj tlačidlo onl
 
 Peek číta vlastné sledovanie YTO v Číne, nie sledovanie YTO International. Zobrazuje stav, skeny vrátené YTO s mestom pobočky alebo stanice, ktorá každý z nich urobila (jej čínsky názov, ak ju Peek nevie zaradiť), a čas doručenia, pričom časy sa čítajú podľa čínskeho času a zobrazujú v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android končí história riadkom „Times are in your time zone:“ a jeho názvom. Skeny v tabuľke vyššie sa zobrazujú v angličtine Peeku, ostatné v čínštine YTO a opakované skeny raz. Po `退回件扫描` Peek cestu späť zobrazuje ako „Out for delivery back to the sender“ a „In a parcel locker or station on its way back“ a podpis odosielateľa ako „Returned to the sender“.
 
-YTO neposkytuje predpokladaný dátum doručenia. Peek vynecháva mená a telefónne čísla kuriérov, údaje o príjemcovi a adresy výdajných miest: tie má vlastné sledovanie YTO. YTO odpovedá na každé číslo v platnom tvare, takže žiadne skeny zatiaľ nedokazujú chybu: Peek kontroluje ďalej. Ak zásielka zaradená pod YTO nemá u YTO žiaden záznam ani po dvoch dňoch a nič iné na ňu neodpovedalo, Peek zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ a odvtedy ju kontroluje denne a po týždni od pridania týždenne.
+YTO neposkytuje predpokladaný dátum doručenia. Peek vynecháva mená a telefónne čísla kuriérov, údaje o príjemcovi a adresy výdajných miest: tie má vlastné sledovanie YTO. YTO odpovedá na každé číslo v platnom tvare, takže chýbajúce skeny zatiaľ nedokazujú chybu: Peek kontroluje ďalej. Ak zásielka zaradená pod YTO nemá u YTO žiaden záznam ani po dvoch dňoch a nič iné na ňu neodpovedalo, Peek zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ a odvtedy ju kontroluje denne a po týždni od pridania týždenne.
 
-Kontroluje až každých 10 minút, alebo každé 2 minúty od 6:00 čínskeho času v deň, keď YTO zásielku naskenuje ako na doručení, kým odpovedá vlastné sledovanie YTO (cez sledovacie služby každých 15 minút). Po dvoch dňoch bez nového skenu (po 12 hodinách, kým zobrazuje „Received by carrier“) kontroluje každú hodinu. Môže vás upozorňovať cez „Every scan“, „Important steps“ alebo „Delivery only“. Nemôže za vás kontaktovať YTO ani predajcu.
+Kontroluje až každých 10 minút, alebo každé 2 minúty od 6:00 čínskeho času v deň, keď YTO zásielku naskenuje ako odovzdanú na doručenie, kým odpovedá vlastné sledovanie YTO (cez sledovacie služby každých 15 minút). Po dvoch dňoch bez nového skenu (po 12 hodinách, kým zobrazuje „Received by carrier“) kontroluje každú hodinu. Môže vás upozorňovať cez „Every scan“, „Important steps“ alebo „Delivery only“. Nemôže za vás kontaktovať YTO ani predajcu.
 
 ## Otázky o sledovaní YTO Express
 

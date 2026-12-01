@@ -24533,7 +24533,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-spara-paket",
-      "title": "YTO Express spåra paket: YT-nummer, status och kontakt",
+      "title": "YTO Express spårning: YT-nummer, status och kontakt",
       "name": "YTO Express",
       "color": "#4d148c"
     },
@@ -24903,7 +24903,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "yto",
       "catalog": "yto",
       "slug": "yto-express-spor-pakke",
-      "title": "YTO Express spor pakke: YT-numre, statusser og kontakt",
+      "title": "YTO Express sporing: YT-numre, statusser og kontakt",
       "name": "YTO Express",
       "color": "#4d148c"
     },

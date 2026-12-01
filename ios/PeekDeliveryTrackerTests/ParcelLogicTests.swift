@@ -7551,3 +7551,102 @@ extension ParcelLogicTests {
         }
     }
 }
+
+extension ParcelLogicTests {
+    /// Text shared into Peek while Passport or Friends is in front opens Add over the deliveries, which come forward for
+    /// it as for a shared parcel link: once the deliveries were shown, before they ever were, and when the app opens on
+    /// another tab with the text waiting.
+    @MainActor func testSharedTextBringsTheDeliveriesForwardWithAdd() async throws {
+        let inbox = try XCTUnwrap(ShareInbox.defaults)
+        let key = "sdt.sharedParcelDraft"
+        let waiting = inbox.data(forKey: key)
+        defer { if let waiting { inbox.set(waiting, forKey: key) } else { inbox.removeObject(forKey: key) } }
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let suite = "shared-text-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let demo = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil, supabasePublishableKey: "",
+                                    googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: demo, defaults: defaults, persistence: MemorySessionPersistence())
+        let store = ParcelStore(configuration: demo, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        session.enterDemo()
+        let links = ParcelLinkStore(defaults: defaults, configuration: demo)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        // The app's own window under the tests hears a share too, and first: the text arrives once it has heard, as it
+        // would have when the app's window is the only one.
+        let sharing = SharingText()
+        let heard = NotificationCenter.default.addObserver(forName: .didSaveSharedParcelDraft, object: nil, queue: nil) { _ in
+            MainActor.assumeIsolated { sharing.arrive() }
+        }
+        defer { NotificationCenter.default.removeObserver(heard) }
+        weak var before: UIViewController?
+        for arrival in ["after the deliveries", "before the deliveries", "at launch"] {
+            for tab in [1, 2] {
+                let label = "shared \(arrival) on tab \(tab)"
+                // The last screen's deliveries, gone, no longer hear the share.
+                for _ in 0..<100 where before != nil { try await Task.sleep(for: .milliseconds(20)) }
+                XCTAssertNil(before, label)
+                inbox.removeObject(forKey: key)
+                let draft = SharedParcelDraft(trackingInput: "Your parcel ships: 1Z999AA10123456784")
+                if arrival == "at launch" { XCTAssertTrue(ShareInbox.save(draft), label) }
+                let choice = TabChoice(arrival == "after the deliveries" ? 0 : tab)
+                let host = UIHostingController(rootView: ChosenTab(choice: choice)
+                    .environmentObject(session)
+                    .environmentObject(store)
+                    .environmentObject(localizer)
+                    .environmentObject(FriendInvitationStore(defaults: defaults))
+                    .environmentObject(FriendsActivityStore())
+                    .environmentObject(links)
+                    .environment(\.locale, AppLanguage.en.locale))
+                let window = UIWindow(windowScene: scene)
+                window.rootViewController = host
+                window.isHidden = false
+                // The scene keeps its windows: this one lets its screen go.
+                defer { host.presentedViewController?.dismiss(animated: false); window.isHidden = true; window.rootViewController = nil }
+                before = host
+                try await Task.sleep(for: .milliseconds(400))
+                if arrival == "after the deliveries" {
+                    choice.tab = tab
+                    try await Task.sleep(for: .milliseconds(400))
+                }
+                if arrival != "at launch" {
+                    XCTAssertNil(host.presentedViewController, label)
+                    sharing.draft = draft
+                    NotificationCenter.default.post(name: .didSaveSharedParcelDraft, object: nil)
+                    XCTAssertNil(sharing.draft, label)
+                }
+                for _ in 0..<100 where choice.tab != 0 || ShareInbox.isPending() || host.presentedViewController == nil {
+                    try await Task.sleep(for: .milliseconds(20))
+                }
+                XCTAssertEqual(choice.tab, 0, label)
+                XCTAssertFalse(ShareInbox.isPending(), "\(label): the deliveries took it")
+                XCTAssertNotNil(host.presentedViewController, "\(label): Add is open")
+            }
+        }
+    }
+}
+
+/// Text that the share extension saves once the app's own window has heard of a share.
+@MainActor private final class SharingText {
+    var draft: SharedParcelDraft?
+    func arrive() {
+        guard let draft else { return }
+        ShareInbox.save(draft)
+        self.draft = nil
+    }
+}
+
+/// The tab in front, as the app keeps it, that a test can change.
+@MainActor private final class TabChoice: ObservableObject {
+    @Published var tab: Int
+    init(_ tab: Int) { self.tab = tab }
+}
+
+private struct ChosenTab: View {
+    @ObservedObject var choice: TabChoice
+    var body: some View { ParcelListView(selection: $choice.tab) }
+}

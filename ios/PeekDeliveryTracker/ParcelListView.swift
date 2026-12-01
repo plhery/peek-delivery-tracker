@@ -61,6 +61,15 @@ struct ParcelListView: View {
             guard shows != showsFirstOpen else { return }
             if before == now { showsFirstOpen = shows } else { withAnimation(reduceMotion ? nil : .smooth(duration: 0.55)) { showsFirstOpen = shows } }
         }
+        // Text shared into Peek opens Add on the deliveries, which come forward for it from any tab, even before they
+        // were ever shown, and take it once they appear.
+        .onAppear { if ShareInbox.isPending() { selection = 0 } }
+        .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didBecomeActiveNotification)) { _ in
+            if ShareInbox.isPending() { selection = 0 }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .didSaveSharedParcelDraft)) { _ in
+            if ShareInbox.isPending() { selection = 0 }
+        }
         .sensoryFeedback(.selection, trigger: selection)
         .onChange(of: selection) { _, tab in
             DeliveryAnalytics.shared.view(tab == 1 ? "passport" : tab == 2 ? "friends" : "deliveries")
@@ -1761,9 +1770,12 @@ private struct DeliveryListView: View {
         return true
     }
 
+    /// Text shared into Peek: Add, over the list it reveals the new parcel on, in front from any tab, as a shared
+    /// parcel link opens its parcel.
     private func consumeSharedDraft() {
         guard let draft = ShareInbox.consume() else { return }
         DeliveryAnalytics.shared.action("parcel-share-received")
+        showList()
         sharedDraft = draft
         showingAdd = true
     }

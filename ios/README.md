@@ -90,6 +90,7 @@ item carries the note or what the email said.
 
 Text or a link dropped on the deliveries or on + opens Add with it, as a paste or the Share
 extension does. A drop with neither a tracking number nor a shop's order number in it is refused.
+Text shared into Peek brings the deliveries forward from Passport or Friends, with Add open over them.
 
 Add reads a text as the front door does, with the same rules and examples (`shared/reading.json`).
 A message's one number is read even when its shape proves no carrier, and the carriers are asked.

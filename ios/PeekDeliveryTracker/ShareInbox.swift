@@ -35,6 +35,16 @@ enum ShareInbox {
         guard let defaults, let data = defaults.data(forKey: key) else { return nil }
         // Consume malformed, legacy and expired drafts too; never replay them on another launch.
         defaults.removeObject(forKey: key)
+        return usable(data, now: now)
+    }
+
+    /// Whether a draft waits that `consume` would give, left where it is: the deliveries come forward for it.
+    static func isPending(defaults: UserDefaults? = defaults, now: Date = Date()) -> Bool {
+        guard let data = defaults?.data(forKey: key) else { return false }
+        return usable(data, now: now) != nil
+    }
+
+    private static func usable(_ data: Data, now: Date) -> SharedParcelDraft? {
         guard let draft = try? JSONDecoder().decode(SharedParcelDraft.self, from: data),
               (0...600).contains(now.timeIntervalSince(draft.createdAt)),
               !draft.trackingInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }

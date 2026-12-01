@@ -27368,6 +27368,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-urmarire-colet",
+      "title": "Urmărire Lingdong International: numere SZLD și statusuri",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-tracking",
@@ -27744,6 +27752,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX проследяване: JCZ номера, статуси и кой доставя",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-prosledyavane-na-pratka",
+      "title": "Проследяване на Lingdong International: SZLD и статуси",
+      "name": "Lingdong International",
+      "color": "#0171bb"
     },
     {
       "id": "china-post",
@@ -28172,6 +28188,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-entopismos-dematos",
+      "title": "Εντοπισμός Lingdong International: κωδικοί SZLD και στάδια",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-entopismos-dematos",
@@ -28534,6 +28558,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-pracenje-posiljke",
+      "title": "Lingdong International praćenje: SZLD brojevi i statusi",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-pracenje-posiljke",
@@ -28888,6 +28920,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-sledenje-posiljki",
+      "title": "Lingdong International sledenje: SZLD številke in statusi",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sledenje-posiljki",
@@ -29240,6 +29280,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX siuntos sekimas: JCZ numeriai, būsenos ir pristatymas",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-siuntos-sekimas",
+      "title": "Lingdong International sekimas: SZLD numeriai ir būsenos",
+      "name": "Lingdong International",
+      "color": "#0171bb"
     },
     {
       "id": "china-post",
@@ -29620,6 +29668,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0080cc"
     },
     {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-sutijuma-sekosana",
+      "title": "Lingdong International izsekošana: SZLD numuri un statusi",
+      "name": "Lingdong International",
+      "color": "#0171bb"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sutijuma-sekosana",
@@ -29972,6 +30028,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX paki jälgimine: JCZ numbrid, staatused ja vedaja",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-paki-jalgimine",
+      "title": "Lingdong International jälgimine: SZLD koodid ja staatused",
+      "name": "Lingdong International",
+      "color": "#0171bb"
     },
     {
       "id": "china-post",
@@ -30342,6 +30406,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JCEX praćenje pošiljke: JCZ brojevi, statusi i ko dostavlja",
       "name": "JCEX",
       "color": "#0080cc"
+    },
+    {
+      "id": "lingdong",
+      "catalog": "lingdong",
+      "slug": "lingdong-pracenje-posiljke",
+      "title": "Lingdong International praćenje: SZLD brojevi i statusi",
+      "name": "Lingdong International",
+      "color": "#0171bb"
     },
     {
       "id": "china-post",

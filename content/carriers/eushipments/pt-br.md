@@ -112,7 +112,7 @@ Sua lista "We deliver to" reúne 28 países: os 27 da União Europeia e o Reino 
 - [euShipments: We deliver to](https://eushipments.com/we-deliver-to) – os 28 países listados: os 27 da UE e o Reino Unido
 - [euShipments: FAQ](https://eushipments.com/faq) – mais de 60 transportadoras, pelo menos duas por país, suporte ao cliente final quando solicitado, telefone, e-mail
 - [euShipments: Contact Us](https://eushipments.com/contact) – telefone, e-mail, Ruse, formulário de orçamento para lojas
-- [euShipments: About us](https://eushipments.com/about-us) – InOut Trade, 2012, 2019 rename, Austrian Post partnership, 17 cash-on-delivery countries
+- [euShipments: About us](https://eushipments.com/about-us) – InOut Trade, 2012, mudança de nome em 2019, parceria com a Austrian Post, 17 países com pagamento na entrega
 - [euShipments: Home](https://eushipments.com/) – logotipos das transportadoras entre as Key eCommerce partnerships
 - [euShipments: eCommerce Deliveries To Bulgaria](https://eushipments.com/countries/bulgaria) – Sófia e Ruse, transporte até o depósito da transportadora, entrega no endereço e fora de casa, prazos de trânsito, pagamento na entrega
 - [euShipments: International eCommerce Delivery To Romania](https://eushipments.com/countries/romania) – Oradea, Budapeste, opções de entrega
@@ -123,6 +123,6 @@ Sua lista "We deliver to" reúne 28 países: os 27 da União Europeia e o Reino 
 - [euShipments: Returns Management](https://eushipments.com/returns-management) – envios não entregues, três formas de devolução
 - [euShipments: Temu Integration](https://eushipments.com/integration/ecommerce-platform-integration/temu) – Temu sellers
 - [euShipments: eMAG Integration](https://eushipments.com/integration/ecommerce-platform-integration/emag-integration) – eMAG sellers
-- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 days, trader responsible until you receive the goods, reminder and refund
+- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 dias, comerciante responsável até você receber os produtos, lembrete e reembolso
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – rótulos da página de resultados, status, números, o que o Peek lê e mostra
 :::

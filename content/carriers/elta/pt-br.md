@@ -124,8 +124,8 @@ Nos armários inteligentes PostBox o prazo de retirada é de 48 horas (depois o 
 - [ELTA Courier: FAQ](https://www.elta-courier.gr/faq?lang=en) – duas tentativas, avisos, horário das lojas, número do voucher, alteração de endereço, reclamações por correio, telefone do departamento de indenizações
 - [ELTA Courier: Συχνές ερωτήσεις](https://www.elta-courier.gr/faq) – 11120, cobrado pelas tarifas da operadora
 - [ELTA Courier: Αναζήτηση Αποστολής](https://www.elta-courier.gr/search) – formato dos números courier, vários números, um por linha
-- [ELTA Courier: Επικοινωνία](https://www.elta-courier.gr/contact) – 210 6073000, tracking help hours, e-mail, reservation within one working day
-- [ELTA Courier: Έντυπο Αποζημίωσης](https://www.elta-courier.gr/apozimiwseis) – compensation form, e-mail, documents
+- [ELTA Courier: Επικοινωνία](https://www.elta-courier.gr/contact) – 210 6073000, horário do suporte de rastreamento, e-mail, ressalvas em até um dia útil
+- [ELTA Courier: Έντυπο Αποζημίωσης](https://www.elta-courier.gr/apozimiwseis) – formulário de indenização, e-mail, documentos
 - [ELTA Courier: Τηλεφωνική εξυπηρέτηση](https://www.elta-courier.gr/tilefwniki_eksypiresisi) – tarifa da ligação, horário do suporte de rastreamento, só online nos fins de semana e feriados
 - [ELTA: PostBox](https://www.elta.gr/paralabi-antikeimenon-apo-tin-isonexupni-thuridasin-elta) – PIN por SMS ou Viber, 48 horas, horário de funcionamento, sem taxas alfandegárias, itens do exterior, tamanho e peso, sem custo extra, PostBox da loja após entrega não realizada
 - [ELTA: Εκτελωνισμός](https://www.elta.gr/ektelonismos-2) – desembaraço aduaneiro, aviso com os valores, 20 dias, documento de identidade, representante autorizado, itens não reclamados, contestações

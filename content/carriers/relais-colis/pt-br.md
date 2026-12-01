@@ -97,7 +97,7 @@ A Relais Colis informa que analisa incidentes de encaminhamento em até 15 dias.
 Não. A Relais Colis informa que, por enquanto, não entrega nos territórios ultramarinos franceses nem no exterior.
 
 :::sources
-- [Relais Colis: Suivre mon colis](https://relaiscolis.com/colis/suivre) – number length, example, not-found message
+- [Relais Colis: Suivre mon colis](https://relaiscolis.com/colis/suivre) – tamanho do número, exemplo, mensagem de não encontrado
 - [Relais Colis: Comment suivre mon colis ?](https://relaiscolis.com/faq/question/comment-suivre-mon-colis) – 12 a 16 caracteres, busca sem número
 - [Relais Colis: Prévenir le destinataire](https://relaiscolis.com/faq/question/pr%C3%A9venir%20arriv%C3%A9e%20destinataire) – e-mail ou SMS, prazo de guarda
 - [Relais Colis: Combien de jours mon colis est-il gardé ?](https://relaiscolis.com/faq/question/combien-jours-mon-colis-est-il-gard%C3%A9-relais-colis) – 7 dias úteis

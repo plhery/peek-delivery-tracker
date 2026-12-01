@@ -135,9 +135,9 @@ Não. A NZ Post não localiza encomendas por nome, endereço ou telefone; peça 
 - [NZ Post: Sending internationally](https://www.nzpost.co.nz/personal/sending-internationally) – serviços internacionais com rastreamento
 - [NZ Post: I have Missed my Parcel](https://support.nzpost.co.nz/s/article/I-have-Missed-my-Parcel?language=en_US) – cartão de aviso, número CTC, 10 dias
 - [NZ Post: My item shows Undeliverable](https://support.nzpost.co.nz/s/article/My-item-shows-Undeliverable?language=en_US) – retirada com o cartão e documento com foto
-- [NZ Post: Redirecting your parcels using the NZ Post Tracking tool](https://support.nzpost.co.nz/s/article/Redirecting-your-parcels-using-the-NZ-Post-Tracking-tool?language=en_US) – fee, 75 km, cut-off
+- [NZ Post: Redirecting your parcels using the NZ Post Tracking tool](https://support.nzpost.co.nz/s/article/Redirecting-your-parcels-using-the-NZ-Post-Tracking-tool?language=en_US) – taxa, 75 km, horário-limite
 - [NZ Post: Receiving](https://www.nzpost.co.nz/personal/receiving) – reentrega, redirecionamento antes do carregamento
-- [NZ Post: Choose where you want your parcels delivered](https://www.nzpost.co.nz/personal/receiving/other-ways-to-collect-parcels) – 360+ locations, Missed my parcel service
+- [NZ Post: Choose where you want your parcels delivered](https://www.nzpost.co.nz/personal/receiving/other-ways-to-collect-parcels) – mais de 360 locais, serviço Missed my parcel
 - [NZ Post: Collect my parcel](https://www.nzpost.co.nz/personal/receiving/delivery-options/collect-my-parcel) – tamanho, peso, 10 dias, documento de identidade
 - [NZ Post: Leave my parcel](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel) – autorização para deixar a encomenda, responsabilidade
 - [NZ Post: Photo on delivery](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel/photo-on-delivery) – foto da entrega, local errado

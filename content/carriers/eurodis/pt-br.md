@@ -123,7 +123,7 @@ Use o formulário "Shipment request" na [página de contato](https://eurodis.com
 - [trans-o-flex: Questions and answers](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) – horários de entrega, horários estimados, autorização para deixar a remessa, retirada na filial, danos e extravios reclamados pelo remetente, reclamações por escrito, resposta em 48 horas
 - [trans-o-flex: Are you awaiting a consignment?](https://www.trans-o-flex.com/en/contact-persons/are-you-awaiting-a-consignment/) – formulário de contato para destinatários, número e horário do atendimento ao destinatário
 - [trans-o-flex: Imprint](https://www.trans-o-flex.com/en/imprint/) – sediada em Weinheim
-- [Your Europe: Your rights when shopping in the EU](https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_en.htm) – 30 days, extra time, cancel and refund, seller responsible for damage, contact the seller first
+- [Your Europe: Your rights when shopping in the EU](https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_en.htm) – 30 dias, prazo adicional, cancelamento e reembolso, vendedor responsável por danos, falar primeiro com o vendedor
 - [Universal Parcel Scraper: EURODIS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/eurodis) – formatos de número, links do rastreador, o número do parceiro ao lado do número EURODIS, textos conhecidos apenas por cópias arquivadas, a página de rastreamento que o Peek lê
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – sem detecção por formato para EURODIS, Austrian Post e Express One, links da trans-o-flex, serviços de rastreamento quando o rastreador falha
 :::

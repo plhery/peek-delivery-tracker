@@ -117,7 +117,7 @@ Na China continental, ligue para 95311 e peça o canal internacional após o men
 - [ZTO Global Logistics: About Us](https://www.ztoglobal.com/#/en/cn/about/aboutUs) – braço internacional da ZTO Express, listagem nas bolsas de Nova York e Hong Kong
 - [ZTO Global Logistics: Business in Southeast Asia](https://www.ztoglobal.com/#/en/cn/product/outLocal/asia) – entrega local e centrais de atendimento por país; 95311
 - [ZTO Global Logistics: Export](https://www.ztoglobal.com/#/en/cn/product/crossBorder/export) – empresas de entrega próprias, prazos de entrega diferentes dos da página do Sudeste Asiático, rastreamento desde o armazém
-- [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 and 1210, personal items and ID, tax exemption, EMS route
+- [ZTO Global Logistics: Import](https://www.ztoglobal.com/#/en/cn/product/crossBorder/import) – 9610 e 1210, itens pessoais e documento de identidade, isenção de impostos, rota EMS
 - [ZTO Global Logistics: Warehousing](https://www.ztoglobal.com/#/en/cn/product/crossBorder/store) – armazéns na China, em Hong Kong e no exterior
 - [ZTO Global Logistics: Leadtime Query](https://www.ztoglobal.com/#/en/cn/sendServe/sendQuery/timeQuery) – notas de rota: impostos, endereços, caixas postais, reclamações
 - [ZTO Global Logistics: Upload the information for custom clearance](https://www.ztoglobal.com/#/en/cn/sendServe/customClearance/uploadIDCard) – envio de documento de identidade para a alfândega

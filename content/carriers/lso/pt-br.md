@@ -106,9 +106,9 @@ Não nas entregas Early Overnight até 8h30, em que a LSO não coleta assinatura
 - [LSO: Online Package Tracking](https://www.lso.com/tracking) – rastreador, até 10 números, SMS com atendente após 4 dias, telefone e e-mail
 - [LSO: Contact Us](https://www.lso.com/contact-us) – formulário para destinatários, resposta em até 24 horas, telefone, e-mail
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – um número de rastreamento único por etiqueta
-- [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 and 15 days, packaging kept for inspection, account holders only, recipients go to the vendor
+- [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 e 15 dias, embalagem guardada para inspeção, só titulares de conta, destinatários falam com o vendedor
 - [LSO: Express Shipping](https://www.lso.com/express-services) – horários de entrega no dia seguinte, sem assinatura às 8:30 da manhã, sem entrega aos sábados para Early ou Economy, coleta de segunda a sexta
-- [LSO: Ground Shipping](https://www.lso.com/lso-ground-services) – 1 to 3 business days, no Saturday delivery, peak-season exception, adult signature fee
+- [LSO: Ground Shipping](https://www.lso.com/lso-ground-services) – 1 a 3 dias úteis, sem entrega aos sábados, exceção na alta temporada, taxa de assinatura de adulto
 - [LSO: Holidays](https://www.lso.com/holidays) – calendário de feriados, a linha de suprimentos e coletas
 - [LSO: Dropbox Locations](https://www.lso.com/branch-locator) – centros de atendimento e caixas de postagem por ZIP code
 - [LSO: Tracking app](https://app.lso.com/tracking) – etapas de progresso e campos do resultado

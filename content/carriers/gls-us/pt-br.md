@@ -128,7 +128,7 @@ Ela pertence ao mesmo Grupo GLS, mas o Peek a trata como transportadora separada
 - [GLS US: Holiday schedule](https://gls-group.com/US/en/resources/holiday-schedule/) – dias de entrega, feriados
 - [GLS US: Parcel Tariff](https://gls-group.com/US/en/parcel-tariff/) – sem domingo, feriados, assinaturas, ZIP codes, uma etiqueta por caixa, reclamações em até 90 dias
 - [GLS US: FAQ](https://gls-group.com/US/en/support/faq/) – caixas postais, redirecionamento, reagendamento, avisos na porta, notificações, chat ao vivo, reclamações
-- [GLS US: Claims](https://gls-group.com/US/en/support/claims/) – shipper files, 45 days, photos
+- [GLS US: Claims](https://gls-group.com/US/en/support/claims/) – o remetente abre a reclamação, 45 dias, fotos
 - [GLS US: Customer support](https://gls-group.com/US/en/support/customer-support/) – linha para destinatários, horários
 - [GLS US: Find a GLS Point](https://gls-group.com/US/en/Shipping/shipping-tools/find-drop-point/) – somente postagem
 - [GLS US: Security advice](https://gls-group.com/US/en/security-advice/) – pedidos de pagamento, taxas alfandegárias e impostos, sites legítimos, denúncia

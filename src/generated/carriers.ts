@@ -27498,6 +27498,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#12823d"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-prosledyavane-na-pratka",
+      "title": "Проследяване на JD Logistics: номера JD, статуси, контакт",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-prosledyavane-na-pratka",
@@ -27892,6 +27900,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-parakolouthisi",
+      "title": "Παρακολούθηση JD Logistics: αριθμοί JD, καταστάσεις",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-parakolouthisi",
@@ -28214,6 +28230,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-pracenje-posiljke",
+      "title": "JD Logistics praćenje: JD brojevi, statusi i kontakt",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "cne",
       "catalog": "cne",
       "slug": "cne-express-pracenje-posiljke",
@@ -28528,6 +28552,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-sledenje-posiljki",
+      "title": "JD Logistics sledenje: številke JD, statusi in stik",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sledenje-posiljki",
@@ -28840,6 +28872,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu sekimas: SWECN…YQ numeriai, būsenos ir pristatymas",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-siuntos-sekimas",
+      "title": "JD Logistics sekimas: JD numeriai, būsenos ir kontaktai",
+      "name": "JD Logistics",
+      "color": "#e1251b"
     },
     {
       "id": "huahan",
@@ -29188,6 +29228,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-sutijuma-izsekosana",
+      "title": "JD Logistics izsekošana: JD numuri, statusi un kontakti",
+      "name": "JD Logistics",
+      "color": "#e1251b"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sutijuma-izsekosana",
@@ -29500,6 +29548,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu jälgimine: SWECN…YQ numbrid, staatused ja tarne",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-paki-jalgimine",
+      "title": "JD Logistics jälgimine: JD-numbrid, olekud ja kontakt",
+      "name": "JD Logistics",
+      "color": "#e1251b"
     },
     {
       "id": "huahan",
@@ -29846,6 +29902,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu praćenje: SWECN…YQ brojevi, statusi i dostava",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "jd-logistics",
+      "catalog": "jd-logistics",
+      "slug": "jd-logistics-pracenje-posiljke",
+      "title": "JD Logistics praćenje: JD brojevi, statusi i kontakt",
+      "name": "JD Logistics",
+      "color": "#e1251b"
     },
     {
       "id": "huahan",

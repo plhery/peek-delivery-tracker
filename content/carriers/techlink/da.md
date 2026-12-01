@@ -59,13 +59,13 @@ Det oplyser Techlink ikke. Forsiden beskriver dør-til-dør-linjer: luftfragt fr
 
 Sporingens optegnelser kan indeholde den leverende transportørs eget nummer, men uden transportørens navn, og Techlinks side har intet felt til det. Når først du ved, hvilken transportør der leverer, har dens sporing resten, og dens regler gælder for leveringsforsøg, afhentningskort, pakkeshops og opbevaringstid. Techlink offentliggør ingen af disse.
 
-Techlinks dør-til-dør-ekspres fås med betalt told (DDP) eller ubetalt told (DDU). Hvilken sælgeren bookede afgør, om importafgifter kan tilfalde dig: se [pakker tilbageholdt i tolden](guide:customs).
+Techlinks dør-til-dør-ekspres fås med betalt told (DDP) eller ubetalt told (DDU). Hvilken sælgeren bookede afgør, om du kan komme til at betale importafgifter: se [pakker tilbageholdt i tolden](guide:customs).
 
 ## Techlink-pakke kommer ikke frem eller sporingen sidder fast
 
 **Kun `Parcel electronic information received`.** Sælgeren har booket pakken, men den er ikke nået frem til Techlinks lager. Hvis der ikke følger noget efter flere dage, så spørg sælgeren, om den er sendt.
 
-**Sidder fast efter `Arrive at the destination airport`.** Flyet er landet i dit land. Importtold og overdragelse til det lokale fragtfirma følger nu og kan give dage uden scanning. Efter denne linje har Techlinks sporing indtil videre kun vist trin inde i modtagerlandet: et knudepunkt, et sorteringscenter og vejen videre derfra — de fem linjer, der starter med `Shipment Received at Facility` i tabellen ovenfor — og for nogle pakker den leverende transportørs egne scanninger med dens egne ord, frem til `Parcel is out for delivery.` eller en mislykket levering. Hvis der fortsat ikke sker noget, så spørg sælgeren, hvilken transportør der leverer i dit land, og bed om dens nummer. Mere i [hvorfor sporingen stopper med at opdatere](guide:tracking-not-updating) og [sporing af en pakke fra Kina](guide:tracking-from-china).
+**Sidder fast efter `Arrive at the destination airport`.** Flyet er landet i dit land. Importtold og overdragelse til det lokale fragtfirma følger nu og kan give dage uden scanning. Efter denne linje har Techlinks sporing indtil videre kun vist trin inde i modtagerlandet: et knudepunkt, et sorteringscenter og vejen videre derfra — de fem linjer, der starter med `Shipment Received at Facility` i tabellen ovenfor — og for nogle pakker den leverende transportørs egne scanninger med dens egne ord, frem til `Parcel is out for delivery.`, leveringen eller en mislykket levering. Hvis der fortsat ikke sker noget, så spørg sælgeren, hvilken transportør der leverer i dit land, og bed om dens nummer. Mere i [hvorfor sporingen stopper med at opdatere](guide:tracking-not-updating) og [sporing af en pakke fra Kina](guide:tracking-from-china).
 
 **Intet fundet.** Tjek nummeret med sælgeren: et ZHPHD-nummer har præcis 19 tegn. En pakke, som sælgeren lige har booket, viser muligvis heller ikke noget endnu.
 
@@ -85,7 +85,7 @@ Peek læser Techlinks egen sporing, den samme som sporingssiden bruger, og viser
 
 Når Techlinks optegnelse indeholder den leverende transportørs nummer, ser Peek på dets form. Et internationalt postforsendelsesnummer (to bogstaver, ni cifre, to bogstaver) peger på modtagerlandets postvæsen; et nummer, som kun én transportør i Peeks katalog bruger, peger på den transportør. Når Peek læser den transportørs egen sporing, spørger den der og skifter til den, så snart den viser fremskridt lige så nye som Techlinks. Pakken beholder sit ZHPHD-nummer og viser det andet sammen med det. Ellers bliver Peek på Techlinks sporing, hvis kendte linjer indtil videre slutter ved `Arrive at the destination airport` eller få trin senere i modtagerlandet: forvent, at historikken slutter der.
 
-Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut fra kl. 06.00 lokal tid på den dag den går ud til levering, så længe Techlinks egen sporing svarer; ellers hver time. Efter to dage uden nyt (12 timer så længe pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time. Til notifikationer vælger du "Every scan", "Important steps" eller "Delivery only". Den kan ikke kontakte Techlink eller sælgeren for dig.
+Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker Peek op til hvert 10. minut, og op til hvert 2. minut fra kl. 06.00 lokal tid på den dag den går ud til levering, så længe Techlinks egen sporing svarer; ellers hver time. Efter to dage uden nyt (12 timer så længe pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Til notifikationer vælger du "Every scan", "Important steps" eller "Delivery only". Den kan ikke kontakte Techlink eller sælgeren for dig.
 
 ## Spørgsmål om Techlink-sporing
 
@@ -103,7 +103,7 @@ En transportør i dit land, som Techlink ikke nævner; i Italien har dens sporin
 
 ### Hvorfor er min Techlink-sporing stoppet?
 
-De scanninger, der er set på Techlinks sporing indtil videre, slutter når flyet lander i dit land (`Arrive at the destination airport`) eller få trin senere, på et knudepunkt eller sorteringscenter der eller undervejs mellem to anlæg (`In transit, it is currently in transit to the next facility`); for nogle pakker videresender Techlink også den leverende transportørs scanninger, frem til `Parcel is out for delivery.` eller en mislykket levering. Hvad der sker efter overdragelsen vises i den lokale transportørs sporing, så spørg sælgeren om den transportør og dens nummer, og kontakt sælgeren, hvis pakken er forsinket.
+De scanninger, der er set på Techlinks sporing indtil videre, slutter når flyet lander i dit land (`Arrive at the destination airport`) eller få trin senere, på et knudepunkt eller sorteringscenter der eller undervejs mellem to anlæg (`In transit, it is currently in transit to the next facility`); for nogle pakker videresender Techlink også den leverende transportørs scanninger, frem til `Parcel is out for delivery.`, leveringen eller en mislykket levering. Hvad der sker efter overdragelsen vises i den lokale transportørs sporing, så spørg sælgeren om den transportør og dens nummer, og kontakt sælgeren, hvis pakken er forsinket.
 
 :::sources
 - [Techlink: 智禾官网 (forside)](http://www.techlinksz.cn/) – firmanavn, småpakkelinjer til Europa og Amerika, Amazon, Walmart, TK og selvstændige butikker, DDU og DDP dør-til-dør, toldbehandling i udlandet og selskabet fra 2023, leveringskonti ved destinationen, kontaktlink uden mål

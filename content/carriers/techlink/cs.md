@@ -65,7 +65,7 @@ Expresní služba Techlink ode dveří ke dveřím existuje se zaplaceným clem 
 
 **Pouze `Parcel electronic information received`.** Prodejce zásilku objednal, ale ještě nedorazila do skladu Techlink. Pokud po několika dnech nic dalšího nepřibyde, zeptejte se prodejce, zda byla odeslána.
 
-**Zaseknuto po `Arrive at the destination airport`.** Letadlo přistálo ve vaší zemi. Následuje dovozní celní řízení a předání místnímu dopravci, což může přinést několik dní bez skenu. Po tomto řádku sledování Techlink dosud zobrazovalo jen kroky uvnitř cílové země: překladiště, třídicí centrum a cestu dál z něj — pět řádků začínajících na `Shipment Received at Facility` v tabulce výše — a u některých zásilek vlastní skeny doručujícího dopravce v jeho znění, až po `Parcel is out for delivery.` nebo neúspěšné doručení. Pokud zůstává ticho, zeptejte se prodejce, který dopravce doručuje ve vaší zemi, a požádejte o jeho číslo. Více v článcích [proč se sledování přestane aktualizovat](guide:tracking-not-updating) a [sledování zásilky z Číny](guide:tracking-from-china).
+**Zaseknuto po `Arrive at the destination airport`.** Letadlo přistálo ve vaší zemi. Následuje dovozní celní řízení a předání místnímu dopravci, což může přinést několik dní bez skenu. Po tomto řádku sledování Techlink dosud zobrazovalo jen kroky uvnitř cílové země: překladiště, třídicí centrum a cestu dál z něj — pět řádků začínajících na `Shipment Received at Facility` v tabulce výše — a u některých zásilek vlastní skeny doručujícího dopravce v jeho znění, až po `Parcel is out for delivery.`, doručení nebo neúspěšné doručení. Pokud zůstává ticho, zeptejte se prodejce, který dopravce doručuje ve vaší zemi, a požádejte o jeho číslo. Více v článcích [proč se sledování přestane aktualizovat](guide:tracking-not-updating) a [sledování zásilky z Číny](guide:tracking-from-china).
 
 **Nic nenalezeno.** Ověřte číslo u prodejce: číslo ZHPHD má přesně 19 znaků. Zásilka, kterou prodejce teprve objednal, nemusí také ještě nic ukazovat.
 
@@ -85,7 +85,7 @@ Peek čte vlastní sledování Techlink, totéž, které používá její sledov
 
 Když záznam Techlink obsahuje číslo doručujícího dopravce, Peek posoudí jeho tvar. Mezinárodní číslo poštovní zásilky (dvě písmena, devět číslic, dvě písmena) ukazuje na poštu cílové země; číslo, které v katalogu Peek používá jen jediný dopravce, ukazuje na tohoto dopravce. Pokud Peek čte vlastní sledování toho dopravce, zeptá se ho a přepne na něj, jakmile ukáže posun alespoň tak čerstvý jako Techlink. Zásilka si ponechá číslo ZHPHD a zobrazí druhé číslo vedle něj. Jinak Peek zůstává na sledování Techlink, jehož dosud viděné řádky končí u `Arrive at the destination airport` nebo o několik kroků později v cílové zemi: počítejte s tím, že historie skončí tam.
 
-Dokud máte zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek stav až každých 10 minut, a v den výjezdu na rozvoz od 6:00 místního času až každé 2 minuty, dokud odpovídá vlastní sledování Techlink; jinak každou hodinu. Po dvou dnech bez novinek (po 12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu. Pro oznámení vyberte „Every scan“, „Important steps“ nebo „Delivery only“. Peek za vás nemůže kontaktovat Techlink ani prodejce.
+Dokud máte zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek stav až každých 10 minut, a v den výjezdu na rozvoz od 6:00 místního času až každé 2 minuty, dokud odpovídá vlastní sledování Techlink; jinak každou hodinu. Po dvou dnech bez novinek (po 12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Pro oznámení vyberte „Every scan“, „Important steps“ nebo „Delivery only“. Peek za vás nemůže kontaktovat Techlink ani prodejce.
 
 ## Otázky ke sledování Techlink
 
@@ -99,11 +99,11 @@ Přepravní list Techlink: ZHPHD, šest číslic čtených jako datum, dalších
 
 ### Kdo doručuje zásilky Techlink?
 
-Dopravce ve vaší zemi, kterého Techlink nejmenuje; v Itálii její sledování předávalo skeny iMile, v USA skeny YWE a v Austrálii skeny J&T Express Australia, která zásilky přebírá po letu. Její sledování může obsahovat číslo tohoto dopravce bez názvu, takže se zeptejte prodejce, o kterého dopravce jde, nebo nechte Peek číslo sledovat, když dopravce prozradí jeho tvar.
+Dopravce ve vaší zemi, kterého Techlink nejmenuje; v Itálii její sledování předávalo skeny iMile, v USA skeny YWE a v Austrálii skeny J&T Express Australia, která zásilky přebírá po letu. Její sledování může obsahovat číslo tohoto dopravce bez názvu, takže se zeptejte prodejce, o kterého dopravce jde, nebo nechte Peek číslo sledovat, když jeho tvar prozradí dopravce.
 
 ### Proč se moje sledování Techlink zastavilo?
 
-Skeny dosud zaznamenané na sledování Techlink končí přistáním letadla ve vaší zemi (`Arrive at the destination airport`) nebo o několik kroků později, v tamním překladišti či třídicím centru nebo na cestě mezi dvěma pracovišti (`In transit, it is currently in transit to the next facility`); u některých zásilek Techlink předává i skeny doručujícího dopravce až po `Parcel is out for delivery.` nebo neúspěšné doručení. Co se děje po předání, ukazuje sledování místního dopravce, proto se prodejce zeptejte na tohoto dopravce a jeho číslo a obraťte se na prodejce, pokud má zásilka zpoždění.
+Skeny dosud zaznamenané na sledování Techlink končí přistáním letadla ve vaší zemi (`Arrive at the destination airport`) nebo o několik kroků později, v tamním překladišti či třídicím centru nebo na cestě mezi dvěma pracovišti (`In transit, it is currently in transit to the next facility`); u některých zásilek Techlink předává i skeny doručujícího dopravce až po `Parcel is out for delivery.`, doručení nebo neúspěšné doručení. Co se děje po předání, ukazuje sledování místního dopravce, proto se prodejce zeptejte na tohoto dopravce a jeho číslo a obraťte se na prodejce, pokud má zásilka zpoždění.
 
 :::sources
 - [Techlink: 智禾官网 (domovská stránka)](http://www.techlinksz.cn/) – název společnosti, linky malých zásilek do Evropy a Ameriky, Amazon, Walmart, TK a samostatné obchody, DDU a DDP ode dveří ke dveřím, celní odbavení v zahraničí a společnost z roku 2023, doručovací účty v cíli, odkaz kontaktu bez cíle

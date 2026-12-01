@@ -36,7 +36,7 @@ A Techlink nem tesz közzé listát a beolvasásairól. Mindegyiket angolul és 
 | `Parcel has been received and processed at original facility` (仓库入库) | A csomagot bevételezték a Techlink kínai raktárában. |
 | `Parcel has been packed and is ready for outbound shipping` (包裹装箱) | Becsomagolták a külföldi vonalra, és hamarosan elhagyja Kínát. |
 | `Departed from the original facility` | Elhagyta a Techlink kínai raktárát. |
-| `Export customs declaration completed` | A kínai szárazföldi exportvám-nyilatkozat, amelyet a raktárból való indulás után rögzítettek. A csomag nincs megakadva a vámon. |
+| `Export customs declaration completed` | A szárazföldi Kína exportvám-nyilatkozata, amelyet a raktárból való indulás után rögzítettek. A csomag nincs megakadva a vámon. |
 | `Parcel is in transit to origin airport` | Úton Kínán belül, a raktárból az indulási repülőtérre. |
 | `Depart from the original airport` | A repülőjárat elindult a kínai repülőtérről. |
 | `Arrive at the destination airport` | A járat leszállt a célországban. Ezután az importvámkezelés következik. |
@@ -59,15 +59,15 @@ A Techlink nem árulja el. Kezdőlapja háztól házig vonalakat ír le: légi �
 
 A követő adatai tartalmazhatják a kézbesítő fuvarozó saját számát, de a fuvarozó neve nélkül, és a Techlink oldalán nincs is mező ehhez. Miután megtudod, melyik fuvarozó kézbesít, a további eseményeket az ő követése mutatja, és az ő szabályai vonatkoznak a kézbesítési kísérletekre, az értesítőkre, az átvételi pontokra és az őrzési időre. A Techlink ezek közül egyet sem tesz közzé.
 
-A Techlink háztól házig expressz szolgáltatása megfizetett vámmal (DDP) vagy vám nélkül (DDU) kérhető. Az, hogy az eladó melyiket foglalta le, meghatározza, hárulhatnak-e rád importterhek: lásd [vámon megakadt csomagok](guide:customs).
+A Techlink háztól házig expressz szolgáltatása megfizetett vámmal (DDP) vagy ki nem fizetett vámmal (DDU) kérhető. Az, hogy az eladó melyiket foglalta le, meghatározza, hárulhatnak-e rád importterhek: lásd [vámon megakadt csomagok](guide:customs).
 
 ## Nem érkezik meg a Techlink csomag vagy elakadt a követés
 
-**Csak `Parcel electronic information received`.** Az eladó lefoglalta a csomagot, de az még nem érkezett be a Techlink raktárába. Ha több napig nem jön újabb bejegyzés, kérdezd meg az eladót, feladta-e.
+**Csak `Parcel electronic information received`.** Az eladó megrendelte a szállítást, de a csomag még nem érkezett be a Techlink raktárába. Ha több napig nem jön újabb bejegyzés, kérdezd meg az eladót, feladta-e.
 
-**Elakadt az `Arrive at the destination airport` után.** A repülőjárat leszállt az országodban. Ezután az importvámkezelés és a helyi futárszolgálatnak történő átadás következik, ami több napig is beolvasás nélkül telhet el. E sor után a Techlink követője eddig csak a célországon belüli lépéseket mutatta: egy központot, egy elosztóközpontot és a továbbutazást onnan — a fenti táblázatban a `Shipment Received at Facility` sorral kezdődő öt sort —, valamint egyes csomagoknál a kézbesítő fuvarozó saját beolvasásait annak szavaival, egészen a `Parcel is out for delivery.` sorhoz vagy sikertelen kézbesítéshez. Ha továbbra sincs mozgás, kérdezd meg az eladótól, melyik fuvarozó kézbesít az országodban, és kérd el a számát. Bővebben: [miért nem frissül a csomagkövetés](guide:tracking-not-updating) és [csomagkövetés Kínából](guide:tracking-from-china).
+**Elakadt az `Arrive at the destination airport` után.** A repülőjárat leszállt az országodban. Ezután az importvámkezelés és a helyi futárszolgálatnak történő átadás következik, ami több napig is beolvasás nélkül telhet el. E sor után a Techlink követője eddig csak a célországon belüli lépéseket mutatta: egy központot, egy elosztóközpontot és a továbbutazást onnan — a fenti táblázatban a `Shipment Received at Facility` sorral kezdődő öt sort —, valamint egyes csomagoknál a kézbesítő fuvarozó saját beolvasásait annak szavaival, egészen a `Parcel is out for delivery.` sorhoz, a kézbesítéshez vagy sikertelen kézbesítéshez. Ha továbbra sincs mozgás, kérdezd meg az eladótól, melyik fuvarozó kézbesít az országodban, és kérd el a számát. Bővebben: [miért nem frissül a csomagkövetés](guide:tracking-not-updating) és [csomagkövetés Kínából](guide:tracking-from-china).
 
-**Nincs találat.** Egyeztesd a számot az eladóval: a ZHPHD szám pontosan 19 karakter hosszú. Az is lehet, hogy az eladó csak most foglalta le a csomagot, ezért még nem látszik semmi.
+**Nincs találat.** Egyeztesd a számot az eladóval: a ZHPHD szám pontosan 19 karakter hosszú. Az is lehet, hogy az eladó csak most rendelte meg a szállítást, ezért még nem látszik semmi.
 
 **Elveszett, megsérült vagy kézbesítve, de nincs ott.** A Techlink nem tesz közzé reklamációs folyamatot címzettek számára. A Techlinkkel az eladó áll szerződésben, ezért az eladótól vagy a piactértől kérj visszatérítést vagy új csomagot. Lásd: [elveszett csomagok](guide:lost-parcel) és [kézbesítve, de nem kaptam meg](guide:delivered-not-received); Amazon-rendelésnél: [Amazon-rendelések követése](guide:amazon-orders).
 
@@ -85,7 +85,7 @@ A Peek a Techlink saját követőjét olvassa — ugyanazt, amelyet a követőol
 
 Ha a Techlink bejegyzése tartalmazza a kézbesítő fuvarozó számát, a Peek megvizsgálja a formátumát. Egy nemzetközi postai küldeményszám (két betű, kilenc számjegy, két betű) a célország postájára mutat; egy olyan szám, amelyet a Peek katalógusában csak egyetlen fuvarozó használ, arra a fuvarozóra mutat. Amikor a Peek olvassa az adott fuvarozó saját követését, lekérdezi azt, és amint legalább olyan friss előrehaladást mutat, mint a Techlink, átvált rá. A csomag megőrzi a ZHPHD számát, és mellette megmutatja a másikat is. Egyébként a Peek a Techlink követőjén marad, amelynek eddig látott sorai az `Arrive at the destination airport` pontnál vagy néhány lépéssel később a célországban érnek véget: számíts rá, hogy a történet ott véget ér.
 
-Amíg nyitva tartod a csomagot, vagy a kézbesítés napján bekapcsolt értesítésekkel, a Peek akár 10 percenként, azon a napon pedig, amikor kiszállításra indul, helyi idő szerint reggel 6 órától akár 2 percenként ellenőriz, amíg a Techlink saját követője válaszol; egyébként óránként. Két hír nélküli nap után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” státuszt mutat) a Peek óránként ellenőriz. Értesítéshez válaszd az „Every scan”, „Important steps” vagy „Delivery only” beállítást. A Techlinkkel vagy az eladóval nem tud helyetted kapcsolatba lépni.
+Amíg nyitva tartod a csomagot, vagy a kézbesítés napján bekapcsolt értesítésekkel, a Peek akár 10 percenként, azon a napon pedig, amikor kiszállításra indul, helyi idő szerint reggel 6 órától akár 2 percenként ellenőriz, amíg a Techlink saját követője válaszol; egyébként óránként. Két hír nélküli nap után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” státuszt mutat) a Peek óránként ellenőriz, ha pedig hét napja nincs újdonság, és a csomag még „Label created” állapotú, 6 óránként. Értesítéshez válaszd az „Every scan”, „Important steps” vagy „Delivery only” beállítást. A Techlinkkel vagy az eladóval nem tud helyetted kapcsolatba lépni.
 
 ## Gyakori kérdések a Techlink követéséről
 
@@ -103,7 +103,7 @@ Egy fuvarozó az országodban, amelyet a Techlink nem nevez meg; Olaszországban
 
 ### Miért állt meg a Techlink csomagkövetésem?
 
-A Techlink követőjében eddig látott beolvasások a repülőjárat leszállásakor érnek véget az országodban (`Arrive at the destination airport`), vagy néhány lépéssel később egy ottani központban, elosztóközpontban, illetve két telephely között úton (`In transit, it is currently in transit to the next facility`); egyes csomagoknál a Techlink a kézbesítő fuvarozó beolvasásait is továbbítja egészen a `Parcel is out for delivery.` sorhoz vagy sikertelen kézbesítéshez. Az átadás utáni események a helyi fuvarozó követésében láthatók, ezért kérd el az eladótól a fuvarozó nevét és a számát, és lépj kapcsolatba az eladóval, ha késik a csomag.
+A Techlink követőjében eddig látott beolvasások a repülőjárat leszállásakor érnek véget az országodban (`Arrive at the destination airport`), vagy néhány lépéssel később egy ottani központban, elosztóközpontban, illetve két telephely között úton (`In transit, it is currently in transit to the next facility`); egyes csomagoknál a Techlink a kézbesítő fuvarozó beolvasásait is továbbítja egészen a `Parcel is out for delivery.` sorhoz, a kézbesítéshez vagy sikertelen kézbesítéshez. Az átadás utáni események a helyi fuvarozó követésében láthatók, ezért kérd el az eladótól a fuvarozó nevét és a számát, és lépj kapcsolatba az eladóval, ha késik a csomag.
 
 :::sources
 - [Techlink: 智禾官网 (kezdőlap)](http://www.techlinksz.cn/) – cégnév, kiscsomag-vonalak Európába és Amerikába, Amazon, Walmart, TK és független webáruházak, DDU és DDP háztól házig, külföldi vámkezelés és a 2023-as cég, kézbesítési fiókok a célországban, cél nélküli kapcsolat link

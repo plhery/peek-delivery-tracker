@@ -82351,6 +82351,109 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "http://www.cn11185.com:8082/trackIndex.htm"
+  },
+  "haokangwl": {
+    "displayName": "Haokang Logistics",
+    "aliases": [
+      "豪康物流",
+      "成都市豪康物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1a5fb4",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "haokangwl"
+    },
+    "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=%2B%2F6oBIYETGC0KFVIdcjA1Q%3D%3D&unit={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/Pub/UnitListDetail$",
+        "query": "^(?=(?:.*&)?companyid=[+ ]/6oBIYETGC0KFVIdcjA1Q==(?:&|$))(?:.*&)?unit=([^&]+)(?=&|$)"
+      },
+      {
+        "domains": [
+          "wx.lqfast.com"
+        ],
+        "pathPattern": "^/wx/waybillquery/?$",
+        "fragment": "^/(?:waybillquery/orderDetail)?\\?(?=(?:.*&)?companyid=[+ ]/6oBIYETGC0KFVIdcjA1Q==(?:&|$))(?:.*&)?(?:unit|seek)=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://wx.lqfast.com/Pub/UnitCheck?CompanyId=%2B%2F6oBIYETGC0KFVIdcjA1Q%3D%3D"
+  },
+  "ltexp": {
+    "displayName": "Letian Express",
+    "aliases": [
+      "Ltexp",
+      "LTEXP",
+      "L-Tian Exp",
+      "乐天国际速递",
+      "乐天速递"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#c9151d",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "ltexp"
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^LTEXP\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://www.ltexp.com.cn/"
+  },
+  "tongyhang": {
+    "displayName": "Tongyhang",
+    "aliases": [
+      "TYH",
+      "Tongy Hang",
+      "通云航",
+      "通云航国际供应链",
+      "深圳市通云航国际物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ef4136",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "tongyhang"
+    },
+    "trackingUrlTemplate": "http://101.33.226.222:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "101.33.226.222"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^TYHZX\\d{10}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "http://101.33.226.222:8082/trackIndex.htm"
   }
 } as const;
 
@@ -84892,7 +84995,10 @@ export const CARRIER_IDS = [
   "yingshun",
   "yitai-supply-chain",
   "yuetu",
-  "zhenghao"
+  "zhenghao",
+  "haokangwl",
+  "ltexp",
+  "tongyhang"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

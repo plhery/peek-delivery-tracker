@@ -36838,6 +36838,16 @@
     ]
   },
   {
+    "input": "25022320",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
+    ]
+  },
+  {
     "input": "2503-1132486",
     "carrier": "unknown",
     "confidence": "low",
@@ -107881,6 +107891,14 @@
     ]
   },
   {
+    "input": "LTEXP8945682906YQ",
+    "carrier": "ltexp",
+    "confidence": "high",
+    "candidates": [
+      "ltexp"
+    ]
+  },
+  {
     "input": "LTN409593073N1",
     "carrier": "landmark-global",
     "confidence": "high",
@@ -122658,6 +122676,30 @@
     "confidence": "high",
     "candidates": [
       "total-express"
+    ]
+  },
+  {
+    "input": "TYHZX0000079954",
+    "carrier": "tongyhang",
+    "confidence": "high",
+    "candidates": [
+      "tongyhang"
+    ]
+  },
+  {
+    "input": "TYHZX0000287563",
+    "carrier": "tongyhang",
+    "confidence": "high",
+    "candidates": [
+      "tongyhang"
+    ]
+  },
+  {
+    "input": "TYHZX2024492249",
+    "carrier": "tongyhang",
+    "confidence": "high",
+    "candidates": [
+      "tongyhang"
     ]
   },
   {

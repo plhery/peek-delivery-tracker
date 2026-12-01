@@ -20,7 +20,7 @@ updated: 2026-11-29
 | `49000000000000` | 14 skaitmenų, prasidedančių 49: matoma ant „iMile“ siuntų Italijoje. DPD, BRT ir Chronopost taip pat naudoja 14 skaitmenų, todėl vien formato nepakanka, tačiau Peek pasiteirauja „iMile“ tarp pirmųjų. |
 | `3000000000000` | 13 skaitmenų, prasidedančių 3: dažnai „iMile“, tačiau FAN Courier ir kiti vežėjai taip pat pradeda 13 skaitmenų numerius skaitmeniu 3. Vien formato nepakanka: Peek pasiteirauja „iMile“ kartu su jais. |
 | `2000000000000` | Kiti 13 skaitmenų numeriai: nėra vienas iš „iMile“ formatų. Delhivery, Yunda ir Korea Post naudoja 13 skaitmenų. |
-| `LP00000000000000` | Ne „iMile“, o [Cainiao](carrier:cainiao) – „AliExpress“ logistikos nuoroda. |
+| `LP00000000000000` | Ne „iMile“, o [Cainiao](carrier:cainiao) – „AliExpress“ logistikos numeris. |
 
 „iMile“ sekimo puslapyje įveskite jį skiltyje „TYPE YOUR ORDER NUMBER“; istorija rodoma skiltyje „ORDER STATUS“. Jei „iMile“ numerio nežino, tas langelis lieka tuščias be jokio klaidos pranešimo. Jei nerandate jokio numerio, skaitykite [kur rasti sekimo numerį](guide:find-tracking-number), tada klauskite parduotuvės.
 
@@ -50,7 +50,7 @@ Toliau pateikti „iMile“ nuskaitymai yra jos angliška formuluote, kaip juos 
 
 `Order Submited.` europinėje siuntoje reiškia tą patį, ką ir pirmoji eilutė; rašybos klaida yra pačios „iMile“, kaip ir `Your order has assigned delivery drvier.`, kur nurodomas kurjeris prieš automobiliui išvažiuojant. `Shipment is scheduled to`, po kurio laužtiniuose skliaustuose nurodyta data, suplanuoja pristatymo dieną. `Scheduled Delivery`, pasirodantis tarp pristatymo reiso ir bandymo pabaigos arba kito reiso, vėl suplanuoja pristatymą be datos: niekas nepajuda, todėl Peek palieka ankstesnę būseną.
 
-Kitos kurjerio nurodomos nepavykusio bandymo priežastys be `User not at home`: `wrong address` (arba su „iMile“ patikslinimu skliaustuose `Wrong Address(Insufficient address details)`: adresu trūksta duomenų), `switch off`, `Customer Wants to Change Location`, `Route not completed`, `Traffic, Strike, Bad weather`, eilutė, prasidedanti „failed to schedule due to“ su priežastimi laužtiniuose skliaustuose, pavyzdžiui, „noanswer“ (kurjeris negalėjo su jumis suderinti pristatymo), ir `The driver failed to deliver due to shop(building) closure, we will try to deliver again.` Pristatymo reiso metu kaip kurjerio priežastis gali pasirodyti ir `Lost order`. Vien tai dar nereiškia, kad siunta dingo: stebėkite tolesnius nuskaitymus. Dėl muitinės sustabdymų žr. [muitinė ir importo mokesčiai](guide:customs).
+Kitos kurjerio nurodomos nepavykusio bandymo priežastys be `User not at home`: `wrong address` (arba su „iMile“ patikslinimu skliaustuose `Wrong Address(Insufficient address details)`: adresui trūksta duomenų), `switch off`, `Customer Wants to Change Location`, `Route not completed`, `Traffic, Strike, Bad weather`, eilutė, prasidedanti „failed to schedule due to“ su priežastimi laužtiniuose skliaustuose, pavyzdžiui, „noanswer“ (kurjeris negalėjo su jumis suderinti pristatymo), ir `The driver failed to deliver due to shop(building) closure, we will try to deliver again.` Pristatymo reiso metu kaip kurjerio priežastis gali pasirodyti ir `Lost order`. Vien tai dar nereiškia, kad siunta dingo: stebėkite tolesnius nuskaitymus. Dėl muitinės sustabdymų žr. [muitinė ir importo mokesčiai](guide:customs).
 
 ## „iMile“ pristatymas JK, JAV, Airijoje, Kanadoje ir Australijoje
 

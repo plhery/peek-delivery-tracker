@@ -62,7 +62,7 @@ iMile'i teenus International Dropship Delivery loetleb „Self-owned last-mile d
 
 **USA, Kanada ja Iirimaa.** Ükski kolmest ei ole iMile'i kontorite nimekirjas ning iMile'i lehed ei ütle, kes seal pakke kohale toimetab. Küsi poest, milline vedaja toimetab kohale, ja jälgi edasi iMile'i jälgimislehte.
 
-**Ebaõnnestunud katsed ja kättesaamine.** iMile ei avalda nende riikide kohta reegleid katsete arvu, teatiste ega paki hoiustamisaja kohta. Ettevõtte enda skannid ütlevad, mis juhtus: juhi põhjus, siis pakk tagasi jaamas, siis uus ring, `【Contact Error】need to return.` või, kui leppisid kokku ise järele tulekus, rida väljastuspunkti nimega, kus pakk ootab (vt ülal). iMile mainib oma teenuste hulgas PUDO-sid (väljastus- ja äraandmispunkte), kuid ei nimeta neis riikides ühtegi. Ettevõtte üldine KKK, mis on kirjutatud peamiselt AÜE jaoks, ütleb:
+**Ebaõnnestunud katsed ja kättesaamine.** iMile ei avalda nende riikide kohta reegleid katsete arvu, teatiste ega paki hoiustamisaja kohta. Ettevõtte enda skannid ütlevad, mis juhtus: juhi põhjus, siis pakk tagasi jaamas, siis uus ring, `【Contact Error】need to return.` või, kui leppisid kokku, et tuled ise järele, rida väljastuspunkti nimega, kus pakk ootab (vt ülal). iMile mainib oma teenuste hulgas PUDO-sid (väljastus- ja äraandmispunkte), kuid ei nimeta neis riikides ühtegi. Ettevõtte üldine KKK, mis on kirjutatud peamiselt AÜE jaoks, ütleb:
 
 - selle kliendiliin võtab vastu „rescheduling requests“;
 - aadressi muutmiseks võta ühendust klienditoega „before the shipment reaches the final delivery stage“ või kasuta iMile Online Bot'i;
@@ -76,7 +76,7 @@ iMile'i jälgimislehel on tarnetõendi vaade, mis palub kinnitada, et oled volit
 
 **Päevadeks seisma jäänud.** Hiinast tulevad pakid jäävad lennu, tolli ja sihtriigi esimese keskuse vahel sageli vaikseks. Rohkem juhendites [Hiinast tellitud paki jälgimine](guide:tracking-from-china) ja [miks jälgimine ei uuene](guide:tracking-not-updating).
 
-**Toll ja tasud.** Iirimaal, nagu kogu EL-is, maksab väljastpoolt EL-i, näiteks Hiinast saadetud veebitellimus 3 € tollimaksu iga tooteliigi kohta, kui väärtus on 150 € või vähem (alates 1. juulist 2026), ning alates 1. novembrist 2026 2 € EL-i käitlustasu iga tooteliigi kohta olenemata väärtusest. iMile ei ütle, kuidas tema pakkidel tollimaks, käibemaks ja see tasu makstakse: pood teab, kas need olid hinna sees. Mida ja millal maksad: [toll ja imporditasud](guide:customs).
+**Toll ja tasud.** Iirimaal, nagu kogu EL-is, maksab väljastpoolt EL-i, näiteks Hiinast saadetud veebitellimus 3 € tollimaksu iga tooteliigi kohta, kui väärtus on 150 € või vähem (alates 1. juulist 2026), ning alates 1. novembrist 2026 EL-i käitlustasu 2 € iga tooteliigi kohta olenemata väärtusest. iMile ei ütle, kuidas tema pakkidel tollimaks, käibemaks ja see tasu makstakse: pood teab, kas need olid hinna sees. Mida ja millal maksad: [toll ja imporditasud](guide:customs).
 
 **Jälgimislink ei tööta.** iMile'i KKK soovitab lehte värskendada või avada see teises brauseris, kustutada küpsised ning seejärel küsida klienditoelt oma tellimusnumbriga uus link.
 

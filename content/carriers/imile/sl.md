@@ -19,7 +19,7 @@ iMile ne objavlja vzorčne številke. Oblike, ki jih nosijo pošiljke iMile, z i
 | `6010125000000` | 13 števk, ki se začnejo s 6, naslednjih šest pa ima obliko datuma (mesec, dan, leto): lastna številka tovornega lista iMile. |
 | `49000000000000` | 14 števk, ki se začnejo z 49: opaženo na pošiljkah iMile v Italiji. Tudi DPD, BRT in Chronopost uporabljajo 14 števk, zato oblika sama po sebi ni dovolj, a Peek vpraša iMile med prvimi. |
 | `3000000000000` | 13 števk, ki se začnejo s 3: pogosto iMile, vendar s 3 začnejo 13-mestne številke tudi FAN Courier in drugi prevozniki. Oblika sama po sebi ni dovolj: Peek vpraša iMile skupaj z njimi. |
-| `2000000000000` | Druge 13-mestne številke: niso ena od oblik iMile. Delhivery, Yunda in Korea Post uporabljajo 13 števk. |
+| `2000000000000` | Druge 13-mestne številke: ne ustrezajo nobeni obliki iMile. Delhivery, Yunda in Korea Post uporabljajo 13 števk. |
 | `LP00000000000000` | Ni iMile, ampak [Cainiao](carrier:cainiao), logistična referenca za AliExpress. |
 
 Na strani za sledenje iMile jo vnesite pod »TYPE YOUR ORDER NUMBER«; zgodovina se prikaže pod »ORDER STATUS«. Če iMile številke ne pozna, ostane to polje prazno brez sporočila o napaki. Če ne najdete nobene številke, preberite [kje najti številko za sledenje](guide:find-tracking-number), nato vprašajte trgovino.
@@ -43,12 +43,12 @@ Spodnji skeni iMile so v angleškem besedilu, kot jih bere Peek. Imena v oklepaj
 | `Delivery attempt finished,return to Local logistics company warehouse.` | Po neuspelem poskusu je pošiljka nazaj na postaji. |
 | `The delivery method has been confirmed with the recipient as Self-Pickup.` | Po neuspelem poskusu ste se dogovorili, da boste pošiljko prevzeli sami. Še se ni premaknila. |
 | `The parcel has been delivered to …. Please collect your parcel promptly at … using your pickup code.` | Čaka na prevzemnem mestu, ki ga imenuje vrstica, na navedenem naslovu: prevzemite jo s svojo prevzemno kodo. »Delivered« pomeni dostavo na to mesto, ne vam; Peek prikaže »Ready for pickup«. |
-| `【Contact Error】need to return.` | Voznik vas ni mogel priklicati in začenja se vračilo. |
+| `【Contact Error】need to return.` | Voznik vas ni mogel doseči in začenja se vračilo. |
 | `Your order has been delivered successfully.` | Dostavljeno. |
 | `Order delivery failed, returning to sender.` | Vrača se pošiljatelju. |
 | `【Milan Transit Center】Shipment returned to origin.` | Vrnjeno pošiljatelju. |
 
-`Order Submited.` na evropski pošiljki pomeni isto kot prva vrstica; zatipk je od iMile, tako kot v `Your order has assigned delivery drvier.`, ki navede voznika, preden kombi odpelje. `Shipment is scheduled to` z datumom v oglatih oklepajih rezervira dan dostave. `Scheduled Delivery`, med eno dostavno vožnjo in koncem poskusa ali naslednjo vožnjo, ponovno naroči dostavo brez datuma: nič se ne premakne, zato Peek ohrani prejšnji status.
+`Order Submited.` na evropski pošiljki pomeni isto kot prva vrstica; zatipk je od iMile, tako kot v `Your order has assigned delivery drvier.`, ki navede voznika, preden kombi odpelje. `Shipment is scheduled to` z datumom v oglatih oklepajih rezervira dan dostave. `Scheduled Delivery`, med eno dostavno vožnjo in koncem poskusa ali naslednjo vožnjo, ponovno načrtuje dostavo brez datuma: nič se ne premakne, zato Peek ohrani prejšnji status.
 
 Voznikovi razlogi za neuspel poskus poleg `User not at home`: `wrong address` (ali s podrobnostjo iMile v oklepaju `Wrong Address(Insufficient address details)`: naslovu manjkajo podatki), `switch off`, `Customer Wants to Change Location`, `Route not completed`, `Traffic, Strike, Bad weather`, vrstica, ki se začne z »failed to schedule due to« z razlogom v oglatih oklepajih, na primer »noanswer« (voznik se z vami ni mogel dogovoriti za dostavo), ter `The driver failed to deliver due to shop(building) closure, we will try to deliver again.` Kot voznikov razlog na dostavni vožnji se lahko pojavi tudi `Lost order`. Samo po sebi še ne pomeni, da je pošiljka izgubljena: spremljajte naslednje skene. Za carinske zadržke glejte [carina in uvozne dajatve](guide:customs).
 
@@ -96,7 +96,7 @@ Po podatkih z dne 22. oktobra 2026 iMile navaja te kanale:
 
 Za samo naročilo je trgovina hitrejša. Ona je najela iMile in lahko pri njem odpre primer.
 
-## Sledite pošiljki iMile s Peek
+## Sledite pošiljki iMile s Peekom
 
 [Peek](/) številke `IM0601…` takoj prepozna kot iMile. Za druge številke IM s 14 števkami, za 14-mestne številke, ki se začnejo z 49, ter za 13-mestne številke, ki se začnejo s 6 ali 3, ki jih uporabljajo tudi drugi prevozniki, oblika sama po sebi ni dovolj: vseeno jo prilepite, Peek spremlja več kot 4.500 prevoznikov. Ko jo dodate, Peek vpraša prevoznike, katerih številke so videti tako — iMile med prvimi za številke, ki se začnejo z 49, in za številke z obliko datuma, ki se začnejo s 6 — ter prikaže »iMile has this parcel.«, ko jo iMile pozna. Če še noben ne odgovori ali se prikaže napačen prevoznik, izberite iMile z gumbom »Change«. Povezave s strani za sledenje imile.com (`/track?waybillNo=`) se berejo kot iMile.
 

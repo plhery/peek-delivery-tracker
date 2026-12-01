@@ -181,13 +181,13 @@ struct PassportView: View {
             titles: [localizer.text("passport.pages.countries"), copy.stamps, localizer.text("passport.pages.numbers")],
             dots: [fresh.countries && !shownPages.contains(Self.countries), fresh.stamps && !shownPages.contains(Self.stamps), false],
             page: page,
-            onPage: choose
+            onPage: { choose($0) }
         )
     }
 
     private func track(_ layout: PassportPageLayout) -> some View {
         let book = news.book
-        return PassportPageTrack(layout: layout, page: page, onPage: choose) { index in
+        return PassportPageTrack(layout: layout, page: page, onPage: { choose($0, turn: $1) }) { index in
             switch index {
             case Self.countries: countriesPage(book, wide: layout.open || layout.page >= 560)
             case Self.stamps: stampsPage(book)
@@ -241,10 +241,11 @@ struct PassportView: View {
         land(pages: shownPages, after: 0)
     }
 
-    private func choose(_ index: Int) {
+    /// Turns to page `index`, the turn taking `turn` ms: a label's flip, or a swipe's settling.
+    private func choose(_ index: Int, turn: Double = PassportMotion.flipDuration) {
         guard index != page else { return }
         page = index
-        showPages(after: PassportMotion.flipDuration)
+        showPages(after: turn)
     }
 
     /// Notes the pages now in view; the news of those shown for the first time lands once the turn has ended.

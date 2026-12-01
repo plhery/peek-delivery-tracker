@@ -97,6 +97,16 @@ internal class PassportState(
     /** The page chosen ([PassportPage]): the one in view, or on an open book the one its spread is opened for. */
     var page: Int by chosen
 
+    /** How long the last turn took to bring [page] into view: [PAGE_TURN] from a label, a swipe's settling. */
+    var turnMillis: Int = PAGE_TURN
+        private set
+
+    /** Turns to [page], the track taking [millis] to get there. */
+    fun turn(page: Int, millis: Int = PAGE_TURN) {
+        turnMillis = millis
+        this.page = page
+    }
+
     /** `touchCount`, which plays the light impact as each toggle counts it. */
     var touchCount: Int by mutableIntStateOf(0)
         private set
@@ -230,8 +240,8 @@ internal fun PassportTab(source: DeliveriesSource) {
     var fresh by remember { mutableStateOf(opening.map { it.seenKey }.toSet()) }
     // It opens on the page with news. Set before anything reads the page, so it opens there without a turn.
     remember { newsPage(opening)?.also { state.page = it } }
-    // The pages shown since the passport opened, each with how long its turn into view took ([PAGE_TURN]), which its
-    // news waits for: none for those in view as it opened, nor under Reduce Motion.
+    // The pages shown since the passport opened, each with how long its turn into view took ([PassportState.turnMillis]),
+    // which its news waits for: none for those in view as it opened, nor under Reduce Motion.
     val shown = remember { HashMap<Int, Int>() }
     LaunchedEffect(news) {
         if (news == null || news.loading || news.news.unseen.isEmpty()) return@LaunchedEffect
@@ -277,7 +287,7 @@ internal fun PassportTab(source: DeliveriesSource) {
         val open = arrangement == PassportLayout.Open
         val opened = shown.isEmpty()
         for (page in PassportPage.visible(state.page, open)) {
-            if (page !in shown) shown[page] = if (opened || PeekTheme.reduceMotion) 0 else PAGE_TURN
+            if (page !in shown) shown[page] = if (opened || PeekTheme.reduceMotion) 0 else state.turnMillis
         }
         // What the bar's glass shows through: the pages, the band behind the bar and the demo's bar, which is measured
         // first so the pages start under it, and which TalkBack reaches first, as the deliveries' list does.
@@ -362,15 +372,14 @@ private fun PassportBookPages(
         state.source.passportNumbers, scope, remember(book) { PassportNumbersRecord.page(book) }, loaded && state.page == PassportPage.NUMBERS,
     )
     val numbersDelay = remember(numbers) { (if (turned) PAGE_TURN else 0) + NUMBERS_PAUSE }
-    val turn = { page: Int -> state.page = page }
     PassportPageLabels(
         localizer.text("passport.pages.label"),
         listOf(localizer.text("passport.pages.countries"), localizer.text("passport.stamps"), localizer.text("passport.pages.numbers")),
         listOf(landing.isNotEmpty() && countriesLead == null, pressed.isNotEmpty() && stampsLead == null, false),
-        state.page, turn,
+        state.page, { state.turn(it) },
     )
     PassportTrack(
-        open, state.page, turn,
+        open, state.page, state::turn,
         sheets = listOf(
             { PassportCountries(state, book.countries, if (countriesLead != null) landing else emptyList(), wide, countriesLead ?: 0) },
             { PassportStamps(state, book, if (stampsLead != null) pressed else emptyList(), stampsLead ?: 0) },

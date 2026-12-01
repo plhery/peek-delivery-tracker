@@ -159,10 +159,11 @@ internal fun PassportPageLabels(name: String, labels: List<String>, dots: List<B
  * (0.3 past the first and last page) and, let go, turns past a quarter of a page or a flick of 400 dp/s, settling in
  * `420 × what remains` (at least 180 ms, `settle`); a label turns it in 420 ms (`flip`), from where it stands. Under
  * Reduce Motion the track stays and the pages in view fade in over 200 ms; a swipe still turns it on release. The
- * pages out of view stand as tall as those in view, cut there; TalkBack and touches reach only those in view.
+ * pages out of view stand as tall as those in view, cut there; TalkBack and touches reach only those in view. A swipe
+ * tells [onPage] the page it turned to and how long it takes to settle there.
  */
 @Composable
-internal fun PassportTrack(open: Boolean, page: Int, onPage: (Int) -> Unit, modifier: Modifier = Modifier, sheets: List<@Composable () -> Unit>) {
+internal fun PassportTrack(open: Boolean, page: Int, onPage: (page: Int, turn: Int) -> Unit, modifier: Modifier = Modifier, sheets: List<@Composable () -> Unit>) {
     val reduceMotion = PeekTheme.reduceMotion
     val density = LocalDensity.current
     val last = sheets.size - 1
@@ -221,7 +222,7 @@ internal fun PassportTrack(open: Boolean, page: Int, onPage: (Int) -> Unit, modi
                     val target = (offset + if (dx < 0) 1 else -1).coerceIn(0, lastOffset)
                     if (commits && target != offset) {
                         gesture.swiped = true
-                        turn(if (open) (if (target == lastOffset) last else 0) else target)
+                        turn(if (open) (if (target == lastOffset) last else 0) else target, settleMillis(abs(position.value - target)))
                     } else if (!reduceMotion && position.value != offset.toFloat()) {
                         position.animateTo(offset.toFloat(), settle(abs(position.value - offset)))
                     }
@@ -260,7 +261,10 @@ private class TrackGesture {
     var swiped = false
 }
 
-private fun settle(remaining: Float) = tween<Float>(max(SETTLE_MIN, (FLIP * remaining).roundToInt()), easing = PassportSettle)
+/** The rest of the way from [remaining] of a page, at the page's pace: 420 ms for a whole page, 180 at least. */
+private fun settleMillis(remaining: Float) = max(SETTLE_MIN, (FLIP * remaining).roundToInt())
+
+private fun settle(remaining: Float) = tween<Float>(settleMillis(remaining), easing = PassportSettle)
 
 /**
  * `passport-sheet`: a page on the paper, radius 20 with the card's shadow, in by 18 at its top, 14 at its sides and 34 at
@@ -329,7 +333,7 @@ internal val SHADOW_ROOM = 16.dp
 private val TRACK_TOP = 2.dp
 private val TRACK_BOTTOM = 14.dp
 
-/** The flip a page reached by a turn waits for before its news moves. */
+/** The flip a page reached by its label waits for before its news moves; one reached by a swipe waits for its settling. */
 internal const val PAGE_TURN = FLIP
 
 /** The test tags of the pages' labels (then each one's place), the track and the pages (then each one's place). */

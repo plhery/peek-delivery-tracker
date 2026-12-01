@@ -109,11 +109,12 @@ private struct PassportPageDot: View {
 /// The passport's pages on one track, the neighbour's edge showing, each a sheet of paper with its number at the foot.
 /// The track follows a finger, with resistance past the first and last page, and turns past a quarter of a page or a
 /// quick flick; a label turns it too. The pages out of view stand as tall as the one in view and are left out of what
-/// a screen reader and a tap reach.
+/// a screen reader and a tap reach. A swipe tells `onPage` the page it turned to and how many milliseconds it takes to
+/// settle there.
 struct PassportPageTrack<Content: View>: View {
     let layout: PassportPageLayout
     let page: Int
-    let onPage: (Int) -> Void
+    let onPage: (_ page: Int, _ turn: Double) -> Void
     @ViewBuilder let content: (Int) -> Content
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -187,19 +188,20 @@ struct PassportPageTrack<Content: View>: View {
     private func release(_ dx: CGFloat, _ velocity: CGFloat) {
         let turns = abs(dx) > layout.page * 0.25 || (abs(velocity) > 400 && velocity * dx > 0)
         let target = turns ? min(layout.lastOffset, max(0, resting + (dx < 0 ? 1 : -1))) : resting
+        var duration = 0.0
         if reduceMotion {
             drag = 0
             if target != resting { turn(to: target) }
         } else {
             // What is left of the way, at the page's pace: 420 ms for a whole page, 180 at least.
             let left = target == resting ? abs(drag) : max(0, layout.step - abs(drag))
-            let duration = max(180, PassportMotion.flipDuration * Double(left / max(1, layout.step)))
+            duration = max(180, PassportMotion.flipDuration * Double(left / max(1, layout.step)))
             withAnimation(PassportMotion.settle.animation(duration)) {
                 offset = target
                 drag = 0
             }
         }
-        if target != layout.offset(for: page) { onPage(layout.page(at: target)) }
+        if target != layout.offset(for: page) { onPage(layout.page(at: target), duration) }
     }
 
     private func settleBack(_ from: CGFloat) -> Animation? {

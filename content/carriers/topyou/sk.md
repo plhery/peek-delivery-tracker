@@ -87,7 +87,7 @@ V Španielsku môže sken doručujúceho partnera po colnici znieť `Parcel in t
 
 ## Balík TopYou nedorazil alebo sledovanie stojí
 
-**Uviazlo na `Shipment started the customs clearance process at destination`.** Balík má colnica vašej krajiny. Ak od vás žiadajú dovozné poplatky, ktoré v EÚ teraz zahŕňajú manipulačný poplatok 2 € za druh tovaru (platný od 1. novembra 2026), pozri [balíky zdržané na colnici](guide:customs); ak tam zostáva celé dni, povedzte to predajcovi. Viac v [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
+**Uviazol na `Shipment started the customs clearance process at destination`.** Balík má colnica vašej krajiny. Ak od vás žiadajú dovozné poplatky, ktoré v EÚ teraz zahŕňajú manipulačný poplatok 2 € za druh tovaru (platný od 1. novembra 2026), pozri [balíky zdržané na colnici](guide:customs); ak tam zostáva celé dni, povedzte to predajcovi. Viac v [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
 
 **Nič po `Departed from customs`, `Shipment completed the customs clearance process at destination`, `Customs Clearance Completed Successfully` alebo `Import clearance success`.** Balík by mal mať doručujúci dopravca. Pozrite sa po jeho čísle v sledovaní TopYou alebo sa opýtajte predajcu, ktorý dopravca doručuje a pod akým číslom. Súvislosti v [sledovaní balíka z Číny](guide:tracking-from-china).
 
@@ -99,7 +99,7 @@ V Španielsku môže sken doručujúceho partnera po colnici znieť `Parcel in t
 
 ## Kontaktné číslo TopYou a zákaznícky servis
 
-K 16. novembru 2026 uvádza web TopYou, [szty56.com](https://www.szty56.com/), telefónne číslo v Šen-čene, +86 755 8181 9898 (0755-81819898 v rámci Číny), a prevádzkový čas od 9:00 do 18:00 v pracovné dni bez časového pásma. Neuvádza žiadnu službu pre príjemcov: jeho zákazníkmi sú obchody, ktoré s ním posielajú. Predajca balík u TopYou objednal a je tým, na koho sa obrátiť ohľadom objednávky, a na trhovisko, ak predajca neodpovedá.
+K 16. novembru 2026 uvádza web TopYou, [szty56.com](https://www.szty56.com/), telefónne číslo v Šen-čene, +86 755 8181 9898 (0755-81819898 v rámci Číny), a prevádzkový čas od 9:00 do 18:00 v pracovné dni bez časového pásma. Neuvádza žiadnu službu pre príjemcov: jeho zákazníkmi sú obchody, ktoré s ním posielajú. Predajca balík u TopYou objednal a je tým, na koho sa s objednávkou obrátiť; ak predajca neodpovedá, obráťte sa na trhovisko.
 
 ## Sledovanie balíka TopYou s Peekom
 
@@ -115,7 +115,7 @@ Peek kontroluje až každých 10 minút, kým máte balík otvorený, alebo v de
 
 ### Čo je TopYou (通邮 / SZTY56)?
 
-Je to 深圳市通邮物流科技（集团）股份有限公司, zvaná aj 通邮集团, Tongyou alebo SZTY56, cezhraničný špeditér v čínskom Šen-čene. Uvádza, že bola založená v roku 2016, má pobočky a triediace centrá v Šen-čene, Kantone, Šanghaji a ďalších čínskych mestách a vybaví vyše 800 000 objednávok denne.
+Je to 深圳市通邮物流科技（集团）股份有限公司, nazývaná aj 通邮集团, Tongyou alebo SZTY56, cezhraničný špeditér v čínskom Šen-čene. Uvádza, že bola založená v roku 2016, má pobočky a triediace centrá v Šen-čene, Kantone, Šanghaji a ďalších čínskych mestách a vybaví vyše 800 000 objednávok denne.
 
 ### Ako vyzerá sledovacie číslo TopYou a prečo sa nenašlo?
 
@@ -129,7 +129,7 @@ Pretože sledovanie TopYou pripisuje cieľovú krajinu k svojim vlastným skenom
 
 V Spojených štátoch balík po lete preberá USPS. Vo Francúzsku a Taliansku to môže byť GOFO, v Nemecku iMile a v Rakúsku DPD. Inde môže záznam TopYou zobraziť druhé sledovacie číslo bez názvu dopravcu: opýtajte sa predajcu, ktorá spoločnosť doručuje.
 
-### Ako kontaktovať TopYou pre oneskorený alebo stratený balík?
+### Ako kontaktovať TopYou kvôli oneskorenému alebo stratenému balíku?
 
 Opýtajte sa najprv predajcu alebo trhoviska, pretože zásielku u TopYou objednal obchod. Web TopYou szty56.com uvádza telefónne číslo v Šen-čene (+86 755 8181 9898, pracovné dni 9:00–18:00), no žiadnu podporu pre príjemcov.
 

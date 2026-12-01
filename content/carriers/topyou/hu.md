@@ -1,6 +1,6 @@
 ---
 title: TopYou csomagkövetés: TYZR számok, státuszok és kézbesítés
-description: Kövesd TopYou (通邮 / SZTY56) csomagodat Kínából: TYZR…YQ számok, státuszok jelentése, kézbesítő futárok (USPS, GOFO, iMile, DPD) és elérhetőség.
+description: Kövesd a TopYou (通邮 / SZTY56) csomagodat Kínából: TYZR…YQ számok, státuszok jelentése, kézbesítő futárok (USPS, GOFO, iMile, DPD) és sencseni elérhetőség.
 slug: topyou-csomagkovetes
 published: 2026-11-29
 updated: 2026-11-29
@@ -109,7 +109,7 @@ A Peek a TopYou saját követőjét olvassa, és megjeleníti a státuszt, minde
 
 Ha a TopYou rekord tartalmazza a kézbesítő futár számát, a Peek kipróbálja az országod postájánál, ha az érvényes nemzetközi postai küldeményszám (két betű, kilenc számjegy helyes ellenőrző számmal, két betű), egyébként pedig annál az egy futárnál, amelyhez a formátum biztosan tartozik, feltéve, hogy a Peek olvassa annak a futárnak a saját követőjét. Amint az a futár legalább olyan friss szkennelést mutat, mint a TopYou legutóbbija, a Peek ott követi a csomagot, és mindkét számot mutatja, megtartva a TopYou szkenneléseit az előzményekben. Az olyan számot, amelyet a Peek nem tud egyetlen futárhoz kötni — például a puszta 20 számjegyet, amelyet az USPS és mások is használnak —, nem próbálja meg: a Peek marad a TopYou követőjénél, amely a kézbesítő futár szkenneléseit is mutathatja.
 
-A Peek legfeljebb 10 percenként ellenőriz, amíg nyitva van nálad a csomag, vagy a kézbesítés napján bekapcsolt értesítésekkel (egyébként óránként), és óránként, miután a TopYou elcsendesedett: 12 óra új szkennelés nélkül, amíg a csomag még „Label created” vagy „Received by carrier” státuszban van, illetve két nap után bármely más lépésnél. Amint a csomag kiszállítás alatt van, legfeljebb 2 percenként ellenőriz (5 percenként, ha az ellenőrzés böngészőt nyit meg): azon a napon helyi idő szerint reggel 6 órától, amíg a TopYou saját követője válaszol. Követési szolgáltatásokon keresztül óránként ellenőriz, csendes nap után 3 óránként, a kiszállításra indulás napján pedig legfeljebb 15 percenként, amíg nyitva van a csomag vagy be vannak kapcsolva az értesítések. Amikor egy másik futár átveszi a kézbesítést, a Peek a kézbesítő futár ütemét követi. Értesíthet minden szkennelésről, csak a fontos lépésekről vagy „Delivery only” módban. Az „Important steps” (kézbesítés, átvétel, vám, sikertelen kézbesítési kísérletek és visszaküldések) riaszt az országod vámjáról (`Shipment started the customs clearance process at destination`), a GOFO `The driver is out for delivery` és az iMile `Delivery, Our delivery associate is out for delivery.` soráról, valamint a kézbesítésről, de nem a kínai kiviteli vámról, a repülésről, a vámkiadásról vagy a `Shipment is out for delivery` sorról. A Peek nem tud helyetted kapcsolatba lépni a TopYou-val vagy az eladóval.
+A Peek legfeljebb 10 percenként ellenőriz, amíg nyitva van nálad a csomag, vagy a kézbesítés napján bekapcsolt értesítésekkel (egyébként óránként), és óránként, miután a TopYou elcsendesedett: 12 óra után új szkennelés nélkül, amíg a csomag még „Label created” vagy „Received by carrier” státuszban van, illetve két nap után bármely más lépésnél. Amint a csomag kiszállítás alatt van, legfeljebb 2 percenként ellenőriz (5 percenként, ha az ellenőrzés böngészőt nyit meg): azon a napon helyi idő szerint reggel 6 órától, amíg a TopYou saját követője válaszol. Követési szolgáltatásokon keresztül óránként ellenőriz, csendes nap után 3 óránként, a kiszállításra indulás napján pedig legfeljebb 15 percenként, amíg nyitva van a csomag vagy be vannak kapcsolva az értesítések. Amikor egy másik futár átveszi a kézbesítést, a Peek a kézbesítő futár ütemét követi. Értesíthet minden szkennelésről, csak a fontos lépésekről vagy „Delivery only” módban. Az „Important steps” (kézbesítés, átvétel, vám, sikertelen kézbesítési kísérletek és visszaküldések) riaszt az országod vámjáról (`Shipment started the customs clearance process at destination`), a GOFO `The driver is out for delivery` és az iMile `Delivery, Our delivery associate is out for delivery.` soráról, valamint a kézbesítésről, de nem a kínai kiviteli vámról, a repülésről, a vámkiadásról vagy a `Shipment is out for delivery` sorról. A Peek nem tud helyetted kapcsolatba lépni a TopYou-val vagy az eladóval.
 
 ## Kérdések a TopYou csomagkövetésről
 
@@ -129,7 +129,7 @@ Mert a TopYou követője a saját szkennelései mellé írja a célországot, m�
 
 Az Egyesült Államokban a repülés után az USPS veszi át. Franciaországban és Olaszországban a GOFO lehet, Németországban az iMile, Ausztriában pedig a DPD. Máshol a TopYou nyilvántartása mutathat egy második követési számot a futár megnevezése nélkül: kérdezd meg az eladót, melyik cég kézbesít.
 
-### Hogyan lépjek kapcsolatba a TopYou-val késő vagy eltűnt csomag miatt?
+### Hogyan lépjek kapcsolatba a TopYou-val késedelmes vagy eltűnt csomag miatt?
 
 Először az eladót vagy a piacteret kérdezd, mivel a szállítást az üzlet rendelte meg a TopYou-nál. A TopYou weboldala, a szty56.com, egy sencseni telefonszámot ad meg (+86 755 8181 9898, munkanapokon 9:00–18:00), de címzetti ügyfélszolgálatot nem.
 

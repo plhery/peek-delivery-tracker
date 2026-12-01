@@ -61,7 +61,7 @@ TopYou schrijft zijn scans in het Engels. In de volgorde waarin een pakket ze kr
 | `Received by line-haul`, `Hand over to airline` | Overgenomen voor vervoer en vervolgens overgedragen aan de luchtvaartmaatschappij. | "In transit" |
 | `Airline arrived at transit country or district.`, `Airline departed from transit or district country.` | Een tussenstop onderweg naar jouw land. | "In transit" |
 | `Airline arrived at destination country`, `Arrive at destination country` | Het heeft jouw land bereikt. | "In transit" |
-| `Export clearance success` | De Chinese uitvoerdouane heeft het vrijgegeven. Het staat niet vast. | "In transit" |
+| `Export clearance success` | De Chinese uitvoerdouane heeft het vrijgegeven. Het wordt niet vastgehouden. | "In transit" |
 | `Import clearance success` | De douane van jouw land heeft het vrijgegeven voor de post. De post kan nog steeds eigen douanescans tonen. | "In transit" |
 | `Customs Clearance Completed Successfully` | De douane van jouw land heeft het vrijgegeven, minuten na de overdracht aan de bezorgende vervoerder, die het pakket nu heeft. | "In transit" |
 

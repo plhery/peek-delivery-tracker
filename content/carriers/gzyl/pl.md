@@ -46,7 +46,7 @@ GZYL zapisuje własne etapy po angielsku, z literówkami włącznie. W kolejnoś
 | `Package is on the way` | Paczka jedzie dalej po kraju docelowym; GZYL dopisuje miejscowość. To nie znaczy, że kurier już ją do ciebie wiezie. | „W transporcie” |
 | `Delivered` | Doręczenie; GZYL dopisuje miejscowość. Może to być plan, a nie skan: zobacz niżej. | „Dostarczona”, z dopiskiem o stałym harmonogramie, chyba że Peek pominie ten etap (zobacz niżej) |
 
-Miejscowość, którą GZYL dopisuje po słowach etapu, Peek pokazuje jako miejsce tego etapu. Treść etapów zostawia tak, jak napisał ją GZYL, z jednym wyjątkiem: `Delivered` widzisz w historii przesyłki jako „Dostarczona”.
+Miejscowość, którą GZYL dopisuje po słowach etapu, Peek pokazuje jako miejsce tego etapu. Treść etapów zostawia tak, jak napisał ją GZYL, z dwoma wyjątkami: `Order information received` widzisz w historii przesyłki jako „Otrzymano dane przesyłki”, a `Delivered` jako „Dostarczona”.
 
 **Przez Stany Zjednoczone.** W historii może się też pojawić etap `Los Angeles Processing Center has received it`, a po nim nazwa miasta w nawiasie kwadratowym: paczkę przejęło centrum logistyczne w Stanach Zjednoczonych, przez które jedzie do kraju docelowego. Peek pokazuje „W transporcie”.
 

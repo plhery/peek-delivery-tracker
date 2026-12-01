@@ -24,7 +24,7 @@ Las formas que conoce Peek (ejemplos inventados):
 
 ## Estados de Hermes: qué significa cada uno
 
-myhermes.de muestra el historial (Sendungsverlauf) en alemán. Peek pide a Hermes la versión inglesa, así que en Peek verás los mismos pasos con el texto inglés de Hermes, y alguno en alemán. Estos son los de un envío internacional:
+myhermes.de muestra el historial (Sendungsverlauf) en alemán. Peek pide a Hermes la versión inglesa, así que en Peek verás los mismos pasos con el texto inglés de Hermes, y alguno en alemán, salvo tres frecuentes, que salen en español: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` como «Datos del envío recibidos», `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` como «En reparto, entrega prevista hoy» y `Die Sendung wurde erfolgreich zugestellt.` como «Entregado». Estos son los de un envío internacional:
 
 | Hermes dice | Qué significa para ti |
 | --- | --- |

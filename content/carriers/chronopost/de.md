@@ -24,7 +24,7 @@ Die 13-stellige Form ist das internationale Format der Postgesellschaften. Eine 
 
 ## Chronopost Sendungsverfolgung: was die Statusmeldungen bedeuten
 
-Peek liest Chronoposts Sendungsverfolgung auf Französisch und zeigt die Meldungen im Verlauf so, wie Chronopost sie schreibt; nur `Livraison effectuée` heißt dort „Zugestellt“. Rechts steht die Stufe, die Peek dafür zeigt. In der Reihenfolge, in der ein Paket sie meist durchläuft:
+Peek liest Chronoposts Sendungsverfolgung auf Französisch und zeigt die meisten Meldungen im Verlauf so, wie Chronopost sie schreibt, gängige aber auf Deutsch: `Colis en cours d'acheminement` und `Colis en transit` als „Unterwegs“, `Colis en cours de livraison` als „In Zustellung“, `Colis remis au destinataire au point de retrait` als „Vom Empfänger abgeholt“ und `Livraison effectuée` als „Zugestellt“. Rechts steht die Stufe, die Peek dafür zeigt. In der Reihenfolge, in der ein Paket sie meist durchläuft:
 
 | Chronopost schreibt | Was es für dich heißt | In Peek |
 | --- | --- | --- |

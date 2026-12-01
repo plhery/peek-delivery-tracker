@@ -26,7 +26,7 @@ Si el correo de la tienda nombra otra empresa, el número seguramente es suyo: m
 
 ## Seguimiento de paquete Mondial Relay: qué significa cada estado
 
-Mondial Relay publica el seguimiento en francés (o en neerlandés, en su web belga), sin versión en español, y Peek muestra tal cual los textos en francés. Los de InPost España están en español y los explica [la página de InPost](carrier:inpost). Las líneas más habituales, en orden:
+Mondial Relay publica el seguimiento en francés (o en neerlandés, en su web belga), sin versión en español, y Peek muestra tal cual la mayoría de los textos en francés; los más habituales salen en español: `Colis en préparation chez l'expéditeur` como «El remitente está preparando el paquete», `En cours de livraison` como «En reparto», `Disponible dans votre Point Relais` como «Listo para recoger», `Retiré par le destinataire` como «Recogido por el destinatario» y `Colis livré au destinataire` como «Entregado». Los de InPost España están en español y los explica [la página de InPost](carrier:inpost). Las líneas más habituales, en orden:
 
 | Mondial Relay escribe | Qué significa para ti |
 | --- | --- |

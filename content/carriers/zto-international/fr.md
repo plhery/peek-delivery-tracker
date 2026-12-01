@@ -52,7 +52,7 @@ Sur les colis vers l’Europe, le suivi de ZTO recopie certains scans du transpo
 | `Physical delivery scheduled.` | En livraison | Un livreur est en tournée avec le colis. |
 | `Delivered` | Livré | Signé ou retiré. |
 
-Certains colis en Chine affichent deux fois `Delivered`. La première fois, la ligne chinoise de ZTO précise qu’un point relais ou un tiers a réceptionné le colis pour toi : Peek l’affiche sous la forme `Received on the recipient's behalf` avec le statut « Prêt à être retiré ». Le second `Delivered` correspond au retrait, validé avec le code fourni par le point relais.
+Certains colis en Chine affichent deux fois `Delivered`. La première fois, la ligne chinoise de ZTO précise qu’un point relais ou un tiers a réceptionné le colis pour toi : Peek l’affiche sous la forme « Réceptionné pour le compte du destinataire » avec le statut « Prêt à être retiré ». Le second `Delivered` correspond au retrait, validé avec le code fourni par le point relais.
 
 ## Livraison ZTO International en Asie du Sud-Est
 

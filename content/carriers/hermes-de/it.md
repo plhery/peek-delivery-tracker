@@ -77,7 +77,7 @@ Solo nel Regno Unito, dove Hermes UK è diventato [Evri](carrier:evri) nel marzo
 
 ### Perché le scansioni di Hermes sono in inglese o in tedesco?
 
-Per chi legge in italiano Peek chiede a Hermes Germany i testi degli eventi in inglese (alcune righe restano in tedesco) e traduce la fase principale in italiano.
+Per chi legge in italiano Peek chiede a Hermes Germany i testi degli eventi in inglese (alcune righe restano in tedesco) e traduce la fase principale in italiano. Tre righe frequenti compaiono anche in italiano: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` come «Dati della spedizione ricevuti», `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` come «In consegna, prevista per oggi» e `Die Sendung wurde erfolgreich zugestellt.` come «Consegnato».
 
 ### Come seguo mobili spediti con Hermes in Germania?
 

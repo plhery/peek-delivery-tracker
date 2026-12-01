@@ -26,7 +26,7 @@ En Peek da igual que lo pegues con espacios o en minúsculas. La web de seguimie
 
 ## Estados del seguimiento de TopYou: qué significa cada uno
 
-TopYou escribe sus escaneos en inglés, y Peek los muestra tal cual. En el orden en que aparecen:
+TopYou escribe sus escaneos en inglés, y Peek los muestra tal cual, salvo cinco que muestra en español: `Carrier received the shipment` como «Admitido por el transportista», `Shipment arrived at a carrier facility` como «Llegada a una instalación del transportista», `Shipment started the customs clearance process at origin` como «Despacho de aduana de exportación iniciado», `The driver is out for delivery` como «En reparto» y `Ready For Pickup` como «Listo para recoger». En el orden en que aparecen:
 
 | TopYou escribe | Qué significa para ti | Peek muestra |
 | --- | --- | --- |

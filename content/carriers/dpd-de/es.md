@@ -25,7 +25,7 @@ También usan 14 cifras, entre otros, [SEUR](carrier:seur), [BRT](carrier:brt), 
 
 ## Estados del seguimiento de DPD Alemania
 
-Peek consulta a DPD Alemania en inglés y muestra los escaneos tal como los devuelve DPD, en el orden habitual del envío:
+Peek consulta a DPD Alemania en inglés y muestra la mayoría de los escaneos tal como los devuelve DPD, pero los frecuentes en español: `Your parcel is on its way` como «En camino», `Out for delivery.` como «En reparto», `Picked up from Pickup parcelshop by consignee.` y `Picked up from DPD Pickup station by consignee.` como «Recogido por el destinatario», `Delivered.` como «Entregado» y `Parcel has been left in: mail box` como «Entregado en el buzón». Estos son los escaneos en el orden habitual del envío:
 
 | Mensaje de DPD | Qué significa |
 | --- | --- |

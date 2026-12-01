@@ -52,7 +52,7 @@ Sui pacchi diretti in Europa, il tracker di ZTO copia alcune scansioni del corri
 | `Physical delivery scheduled.` | In consegna | Un corriere è in giro con il pacco. |
 | `Delivered` | Consegnato | Firmato o ritirato. |
 
-Alcuni pacchi in Cina mostrano `Delivered` due volte. La prima volta la riga cinese di ZTO indica che un punto pacchi o un’altra persona lo ha ritirato per te: Peek mostra `Received on the recipient's behalf` come «Pronto per il ritiro». Il secondo `Delivered` registra il ritiro finale con il codice fornito dal punto pacchi.
+Alcuni pacchi in Cina mostrano `Delivered` due volte. La prima volta la riga cinese di ZTO indica che un punto pacchi o un’altra persona lo ha ritirato per te: Peek mostra «Ricevuto per conto del destinatario» come «Pronto per il ritiro». Il secondo `Delivered` registra il ritiro finale con il codice fornito dal punto pacchi.
 
 ## Consegna ZTO International nel Sud-est asiatico
 

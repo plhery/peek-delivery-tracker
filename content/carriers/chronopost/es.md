@@ -24,7 +24,7 @@ El esquema de 13 caracteres es el formato postal internacional: un código acaba
 
 ## Estados del seguimiento de Chronopost: qué significan
 
-Chronopost muestra sus estados en francés; Peek los mantiene así en el historial y traduce `Livraison effectuée` como «Entregado». En el orden habitual de un paquete:
+Chronopost muestra sus estados en francés; Peek mantiene la mayoría así en el historial, pero muestra en español `Colis en cours d'acheminement` y `Colis en transit` como «En camino», `Colis en cours de livraison` como «En reparto», `Colis remis au destinataire au point de retrait` como «Recogido por el destinatario» y `Livraison effectuée` como «Entregado». En el orden habitual de un paquete:
 
 | Chronopost escribe | Qué significa para ti | En Peek |
 | --- | --- | --- |

@@ -24,7 +24,7 @@ Leerzeichen und Kleinbuchstaben stören Peek nicht. TopYous eigene Tracking-Seit
 
 ## TopYou Sendungsverfolgung: was die Status bedeuten
 
-TopYou schreibt seine Scans auf Englisch, und so zeigt sie auch Peek. In der Reihenfolge, in der ein Paket sie bekommt:
+TopYou schreibt seine Scans auf Englisch, und so zeigt sie auch Peek, bis auf fünf, die es auf Deutsch zeigt: `Carrier received the shipment` als „Beim Paketdienst eingegangen“, `Shipment arrived at a carrier facility` als „In einem Paketzentrum angekommen“, `Shipment started the customs clearance process at origin` als „Ausfuhrverzollung begonnen“, `The driver is out for delivery` als „In Zustellung“ und `Ready For Pickup` als „Abholbereit“. In der Reihenfolge, in der ein Paket sie bekommt:
 
 | TopYou schreibt | Was es für dich heißt | Peek zeigt |
 | --- | --- | --- |

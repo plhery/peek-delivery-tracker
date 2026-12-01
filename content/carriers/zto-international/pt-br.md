@@ -52,7 +52,7 @@ Em envios para a Europa, o rastreador da ZTO reproduz algumas leituras da transp
 | `Physical delivery scheduled.` | Saiu para entrega | Entregador em rota de entrega. |
 | `Delivered` | Entregue | Assinada ou retirada. |
 
-Alguns pacotes na China exibem `Delivered` duas vezes: na primeira, a linha em chinês informa que um ponto de coleta ou terceiro recebeu em seu nome, e o Peek mostra "Received on the recipient's behalf" como "Pronta para retirada"; o segundo `Delivered` marca a retirada efetiva com o código fornecido pelo ponto.
+Alguns pacotes na China exibem `Delivered` duas vezes: na primeira, a linha em chinês informa que um ponto de coleta ou terceiro recebeu em seu nome, e o Peek mostra "Recebida em nome do destinatário" como "Pronta para retirada"; o segundo `Delivered` marca a retirada efetiva com o código fornecido pelo ponto.
 
 ## Entrega da ZTO International no Sudeste Asiático
 

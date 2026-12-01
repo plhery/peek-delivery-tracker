@@ -46,7 +46,7 @@ GZYL escribe sus propios pasos en inglés, con erratas incluidas. En el orden en
 | `Package is on the way` | Sigue su camino en tu país; GZYL añade el nombre de una ciudad. No quiere decir que ya esté en reparto. | «En tránsito» |
 | `Delivered` | La entrega, con la ciudad. Puede ser una previsión y no un escaneo: mira más abajo. | «Entregado», con una nota sobre el calendario fijo, salvo que Peek deje fuera el paso (más abajo) |
 
-Cuando GZYL escribe una ciudad después de estos textos, Peek la muestra como lugar del paso. Los pasos aparecen tal como los escribe GZYL, salvo `Delivered`, que en tu historial sale en español: «Entregado».
+Cuando GZYL escribe una ciudad después de estos textos, Peek la muestra como lugar del paso. Los pasos aparecen tal como los escribe GZYL, salvo `Order information received` y `Delivered`, que en tu historial salen en español: «Datos del envío recibidos» y «Entregado».
 
 **De paso por Estados Unidos.** Un paquete también puede mostrar `Los Angeles Processing Center has received it`, con una ciudad entre corchetes detrás: un centro de procesamiento de Estados Unidos lo ha recibido de camino a su destino. Peek muestra «En tránsito».
 

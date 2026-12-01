@@ -25,7 +25,7 @@ Codici a 14 cifre sono usati tra gli altri anche da [BRT](carrier:brt), [DPD Svi
 
 ## Stati del tracciamento DPD Germania
 
-Peek interroga DPD Germania in inglese e mostra le scansioni così come le restituisce DPD, nell’ordine tipico del percorso:
+Peek interroga DPD Germania in inglese e mostra la maggior parte delle scansioni così come le restituisce DPD, ma le più comuni in italiano: `Your parcel is on its way` come «In viaggio», `Out for delivery.` come «In consegna», `Picked up from Pickup parcelshop by consignee.` e `Picked up from DPD Pickup station by consignee.` come «Ritirato dal destinatario», `Delivered.` come «Consegnato» e `Parcel has been left in: mail box` come «Consegnato nella cassetta postale». Ecco le scansioni nell’ordine tipico del percorso:
 
 | Messaggio di DPD | Cosa significa |
 | --- | --- |

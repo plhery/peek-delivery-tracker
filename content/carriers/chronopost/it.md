@@ -24,7 +24,7 @@ La struttura a 13 caratteri è il formato postale internazionale: un codice che 
 
 ## Stati del tracciamento Chronopost: cosa significano
 
-Chronopost scrive gli stati in francese; Peek li conserva nella cronologia e traduce `Livraison effectuée` in «Consegnato». Nell'ordine abituale della spedizione:
+Chronopost scrive gli stati in francese; Peek ne conserva la maggior parte nella cronologia, ma traduce `Colis en cours d'acheminement` e `Colis en transit` in «In viaggio», `Colis en cours de livraison` in «In consegna», `Colis remis au destinataire au point de retrait` in «Ritirato dal destinatario» e `Livraison effectuée` in «Consegnato». Nell'ordine abituale della spedizione:
 
 | Chronopost scrive | Cosa significa per te | In Peek |
 | --- | --- | --- |

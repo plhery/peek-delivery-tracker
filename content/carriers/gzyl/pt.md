@@ -46,7 +46,7 @@ A GZYL escreve os seus próprios passos em inglês, gralhas incluídas. Pela ord
 | `Package is on the way` | Em encaminhamento no país de destino, com uma localidade. Não quer dizer que já tenha saído para entrega. | «Em trânsito» |
 | `Delivered` | A entrega, com a localidade. Pode fazer parte de um plano escrito de antemão e não ser uma leitura (ver abaixo). | «Entregue», com nota sobre o horário fixo, salvo se o Peek retiver o passo (abaixo) |
 
-Quando a GZYL acrescenta uma localidade a seguir aos quatro últimos textos da tabela, o Peek apresenta essa localidade como lugar do passo e retira o código postal. Os passos mantêm-se tal como a GZYL os escreve, exceto `Delivered`, que aparece em português no histórico: «Entregue».
+Quando a GZYL acrescenta uma localidade a seguir aos quatro últimos textos da tabela, o Peek apresenta essa localidade como lugar do passo e retira o código postal. Os passos mantêm-se tal como a GZYL os escreve, exceto `Order information received` e `Delivered`, que aparecem em português no histórico: «Dados do envio recebidos» e «Entregue».
 
 **Passagem pelos Estados Unidos.** Uma encomenda também pode apresentar `Los Angeles Processing Center has received it`, seguido de uma cidade entre parênteses retos: um centro de processamento nos Estados Unidos recebeu-a a caminho do destino. O Peek mostra «Em trânsito».
 

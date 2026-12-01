@@ -46,7 +46,7 @@ GZYL écrit ses propres étapes en anglais, fautes de frappe comprises. Dans l'o
 | `Package is on the way` | Il poursuit sa route dans le pays de destination ; GZYL ajoute le nom d'une ville. Ça ne veut pas dire qu'il est en cours de livraison. | « En transit » |
 | `Delivered` | La livraison, avec la ville. Ce peut être une prévision, pas un scan : voir plus bas. | « Livré », avec une note sur le calendrier fixe, sauf si Peek écarte l'étape (voir plus bas) |
 
-Peek affiche la ville écrite après ces mots comme lieu de l'étape. Il garde les étapes telles que GZYL les écrit, sauf `Delivered`, qui apparaît en français dans ton historique : « Livré ».
+Peek affiche la ville écrite après ces mots comme lieu de l'étape. Il garde les étapes telles que GZYL les écrit, sauf `Order information received` et `Delivered`, qui apparaissent en français dans ton historique : « Informations sur l’envoi reçues » et « Livré ».
 
 **Par les États-Unis.** Un colis peut aussi afficher `Los Angeles Processing Center has received it`, suivi d'une ville entre crochets : un centre de traitement aux États-Unis l'a reçu, en route vers le pays de destination. Peek affiche « En transit ».
 

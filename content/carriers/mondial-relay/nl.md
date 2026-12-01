@@ -26,7 +26,7 @@ Ook andere vervoerders gebruiken nummers van 8, 10, 12 of 14 cijfers. Noemt de w
 
 ## Wat de statussen betekenen
 
-De trackingpagina van Mondial Relay is in het Nederlands, maar Peek leest de Franse versie en toont die zinnen letterlijk. Dit ziet u het vaakst, ongeveer in deze volgorde:
+De trackingpagina van Mondial Relay is in het Nederlands, maar Peek leest de Franse versie en toont die zinnen letterlijk, behalve de gangbaarste, die Peek in het Engels toont: `Colis en préparation chez l'expéditeur` als "The sender is preparing the parcel", `En cours de livraison` als "Out for delivery", `Disponible dans votre Point Relais` als "Ready for pickup", `Retiré par le destinataire` als "Collected by the recipient" en `Colis livré au destinataire` als "Delivered". Dit ziet u het vaakst, ongeveer in deze volgorde:
 
 | Mondial Relay schrijft (Frans) | Wat het voor u betekent |
 | --- | --- |

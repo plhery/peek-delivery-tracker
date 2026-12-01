@@ -24,7 +24,7 @@ W Peek nie przeszkadzają spacje ani małe litery. Natomiast wyszukiwarka TopYou
 
 ## Statusy śledzenia TopYou: co oznacza każdy z nich
 
-TopYou zapisuje swoje skany po angielsku, a Peek pokazuje je w oryginalnym brzmieniu. W kolejności, w jakiej otrzymuje je paczka:
+TopYou zapisuje swoje skany po angielsku, a Peek pokazuje je w oryginalnym brzmieniu, poza pięcioma, które pokazuje po polsku: `Carrier received the shipment` jako „Przyjęta przez przewoźnika”, `Shipment arrived at a carrier facility` jako „Dotarła do oddziału przewoźnika”, `Shipment started the customs clearance process at origin` jako „Rozpoczęto odprawę celną eksportową”, `The driver is out for delivery` jako „Wydana do doręczenia” i `Ready For Pickup` jako „Gotowa do odbioru”. W kolejności, w jakiej otrzymuje je paczka:
 
 | TopYou pisze | Co to oznacza dla ciebie | Peek pokazuje |
 | --- | --- | --- |

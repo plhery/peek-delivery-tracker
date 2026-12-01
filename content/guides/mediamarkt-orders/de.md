@@ -99,6 +99,7 @@ In Deutschland, bei mediamarkt.de wie bei saturn.de:
 | Paket unter 69 € | 4,99 € |
 | Briefversand (CDs und DVDs) | 2,99 € |
 | Artikel ab 18 (FSK/USK 18) | 4,99 € |
+| Sofort-Lieferung mit Uber | 5,99 € |
 | Sperrgut, etwa TV bis 42 Zoll | 14,99 € |
 | TV ab 42 Zoll, Haushaltsgroßgerät bis 115 kg | 39,90 € |
 | TV ab 75 Zoll, Side-by-Side-Kühlschrank über 115 kg | 59,90 € |

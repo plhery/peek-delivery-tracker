@@ -46,7 +46,7 @@ GZYL scrive i suoi passaggi in inglese, errori di battitura compresi. Nell'ordin
 | `Package is on the way` | Prosegue nel tuo Paese; GZYL aggiunge una città. Non vuol dire che sia già in consegna. | «In transito» |
 | `Delivered` | La consegna, con la città. Può essere un programma e non una scansione: vedi sotto. | «Consegnato», con una nota sul calendario fisso, se Peek non lo tiene da parte (vedi sotto) |
 
-Quando GZYL scrive una città dopo uno degli ultimi quattro testi della tabella, Peek la mostra come luogo del passaggio, senza CAP. Nella cronologia di Peek i passaggi restano come li scrive GZYL, tranne `Delivered`, che Peek mostra in italiano: «Consegnato».
+Quando GZYL scrive una città dopo uno degli ultimi quattro testi della tabella, Peek la mostra come luogo del passaggio, senza CAP. Nella cronologia di Peek i passaggi restano come li scrive GZYL, tranne `Order information received` e `Delivered`, che Peek mostra in italiano: «Dati della spedizione ricevuti» e «Consegnato».
 
 **Passando dagli Stati Uniti.** Un pacco può mostrare anche `Los Angeles Processing Center has received it`, con una città tra parentesi quadre dopo il testo: un centro di smistamento negli Stati Uniti l'ha ricevuto durante il viaggio verso la destinazione. Peek mostra «In transito».
 

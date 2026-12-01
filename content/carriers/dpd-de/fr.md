@@ -25,7 +25,7 @@ Les numéros à 14 chiffres servent entre autres aussi à [DPD France](carrier:d
 
 ## Statuts du suivi DPD Allemagne
 
-Peek interroge DPD Allemagne en anglais et affiche les scans tels quels, dans l’ordre habituel du trajet :
+Peek interroge DPD Allemagne en anglais et affiche la plupart des scans tels quels, mais les plus courants en français : `Your parcel is on its way` devient « En cours d’acheminement », `Out for delivery.` « En cours de livraison », `Picked up from Pickup parcelshop by consignee.` et `Picked up from DPD Pickup station by consignee.` « Retiré par le destinataire », `Delivered.` « Livré » et `Parcel has been left in: mail box` « Livré dans la boîte aux lettres ». Voici les scans dans l’ordre habituel du trajet :
 
 | Message de DPD | Signification |
 | --- | --- |

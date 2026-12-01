@@ -29,7 +29,7 @@ Jeśli BRT nic nie znajduje, sprawdź, czy nie ma literówki, lub poczekaj, aż 
 
 ## Statusy śledzenia BRT: co oznaczają komunikaty po angielsku
 
-Śledzenie na `vas.brt.it` otwiera się po włosku i pozwala przełączyć widok na angielski, francuski lub niemiecki (polskiej wersji nie ma). Peek odczytuje wersję angielską, w której nagłówki kolumn pozostają włoskie: *Data* (data), *Ora* (godzina), *Filiale* (oddział BRT) i *Evento* (zdarzenie). W historii w Peek zobaczysz dokładne angielskie opisy poniżej, z wyjątkiem każdego wydania paczki – także odbioru w *BRT-fermopoint* lub *BRT Locker* – które na liście zdarzeń widnieje jako `Delivered` (jeśli masz Peek ustawiony po włosku, zobaczysz włoskie komunikaty BRT oraz `Consegnata`, a zdarzenia znane tylko po angielsku, np. z automatu, pozostaną po angielsku). Po prawej stronie podajemy etap w Peek:
+Śledzenie na `vas.brt.it` otwiera się po włosku i pozwala przełączyć widok na angielski, francuski lub niemiecki (polskiej wersji nie ma). Peek odczytuje wersję angielską, w której nagłówki kolumn pozostają włoskie: *Data* (data), *Ora* (godzina), *Filiale* (oddział BRT) i *Evento* (zdarzenie). W historii w Peek zobaczysz większość opisów poniżej dokładnie tak, po angielsku, ale najczęstsze po polsku: `SHIPPING INFO SENT TO BRT` jako „Otrzymano dane przesyłki”, `COLLECTED` jako „Kurier odebrał przesyłkę”, `DEPARTED` jako „Opuściła oddział przewoźnika”, `FOR DELIVERY` jako „Wydana do doręczenia”, a każde wydanie paczki – także odbiór w *BRT-fermopoint* lub *BRT Locker* – jako „Dostarczona” (jeśli masz Peek ustawiony po włosku, zobaczysz włoskie komunikaty BRT oraz `Consegnata`, a zdarzenia znane tylko po angielsku, np. z automatu, pozostaną po angielsku). Po prawej stronie podajemy etap w Peek:
 
 | Komunikat BRT | Co oznacza dla ciebie | Etap w Peek |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Jeśli BRT nic nie znajduje, sprawdź, czy nie ma literówki, lub poczekaj, aż 
 | `DELIVERED` | Doręczona. | „Dostarczona” |
 | `RETURNED TO SENDER` | Przesyłka wraca do nadawcy. | „Zwrócona nadawcy” |
 
-Warto pamiętać o trzech szczegółach: `COLLECTED` to odbiór od sprzedawcy, a nie przez ciebie; jeśli paczkę przywiózł do Włoch z zagranicy [Chronopost](carrier:chronopost) lub DPD, `COLLECTED` oznacza przekazanie jej do BRT i w Peek wyświetla się jako „W transporcie”. Podobnie `FOR DELIVERY` w zagranicznym oddziale DPD oznacza przekazanie paczki tej sieci („W transporcie”). Z kolei gdy `DELIVERED` pojawia się po `RETURNED TO SENDER`, paczka wróciła do nadawcy: wiersz zdarzenia ma opis `Delivered`, ale ogólny etap w Peek pozostaje „Zwrócona nadawcy”.
+Warto pamiętać o trzech szczegółach: `COLLECTED` to odbiór od sprzedawcy, a nie przez ciebie; jeśli paczkę przywiózł do Włoch z zagranicy [Chronopost](carrier:chronopost) lub DPD, `COLLECTED` oznacza przekazanie jej do BRT i w Peek wyświetla się jako „W transporcie”. Podobnie `FOR DELIVERY` w zagranicznym oddziale DPD oznacza przekazanie paczki tej sieci („W transporcie”). Z kolei gdy `DELIVERED` pojawia się po `RETURNED TO SENDER`, paczka wróciła do nadawcy: wiersz zdarzenia ma opis „Dostarczona”, ale ogólny etap w Peek pozostaje „Zwrócona nadawcy”.
 
 ## Paczka BRT z Włoch do Polski
 

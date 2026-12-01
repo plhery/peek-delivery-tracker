@@ -52,7 +52,7 @@ W przesyłkach do Europy śledzenie ZTO kopiuje część skanów lokalnego przew
 | `Physical delivery scheduled.` | W doręczeniu | Kurier jedzie z paczką w trasie. |
 | `Delivered` | Dostarczona | Podpisana lub odebrana. |
 
-Niektóre paczki w Chinach pokazują `Delivered` dwukrotnie. Za pierwszym razem chiński wiersz ZTO informuje, że paczkę przyjął punkt odbioru lub inna osoba za ciebie: Peek pokazuje `Received on the recipient's behalf` ze statusem „Do odbioru”. Drugie `Delivered` oznacza właściwy odbiór potwierdzony kodem z punktu.
+Niektóre paczki w Chinach pokazują `Delivered` dwukrotnie. Za pierwszym razem chiński wiersz ZTO informuje, że paczkę przyjął punkt odbioru lub inna osoba za ciebie: Peek pokazuje „Przyjęta w imieniu adresata” ze statusem „Do odbioru”. Drugie `Delivered` oznacza właściwy odbiór potwierdzony kodem z punktu.
 
 ## Doręczenia ZTO International w Azji Południowo-Wschodniej
 

@@ -26,7 +26,7 @@ Spazi e minuscole non contano quando incolli il codice in Peek. Sul sito di trac
 
 ## Stati TopYou: cosa vogliono dire
 
-TopYou scrive le scansioni in inglese, e Peek le mostra così come sono. Nell'ordine in cui il pacco le incontra:
+TopYou scrive le scansioni in inglese, e Peek le mostra così come sono, tranne cinque che mostra in italiano: `Carrier received the shipment` come «Preso in carico dal corriere», `Shipment arrived at a carrier facility` come «Arrivato in una sede del corriere», `Shipment started the customs clearance process at origin` come «Sdoganamento all’esportazione avviato», `The driver is out for delivery` come «In consegna» e `Ready For Pickup` come «Pronto per il ritiro». Nell'ordine in cui il pacco le incontra:
 
 | TopYou scrive | Cosa vuol dire per te | Stato in Peek |
 | --- | --- | --- |

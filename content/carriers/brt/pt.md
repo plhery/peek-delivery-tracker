@@ -29,7 +29,7 @@ Se a BRT não devolver dados, confirma se há erro de digitação ou aguarda a r
 
 ## Estados de rastreio da BRT: o que significa cada mensagem
 
-O seguimento em `vas.brt.it` abre em italiano e muda para inglês, francês ou alemão (sem português). O Peek lê a versão inglesa, onde as colunas ficam em italiano: *Data* (data), *Ora* (hora), *Filiale* (filial BRT) e *Evento* (evento). O histórico do Peek mostra estas mensagens em inglês, exceto em qualquer entrega — incluindo num *BRT-fermopoint* ou *BRT Locker* — cuja linha surge como `Delivered` (com o Peek em italiano vês os textos italianos da BRT e `Consegnata`, mantendo em inglês leituras conhecidas apenas nessa língua, como as de cacifo):
+O seguimento em `vas.brt.it` abre em italiano e muda para inglês, francês ou alemão (sem português). O Peek lê a versão inglesa, onde as colunas ficam em italiano: *Data* (data), *Ora* (hora), *Filiale* (filial BRT) e *Evento* (evento). O histórico do Peek mostra quase todas estas mensagens em inglês, mas as mais comuns em português: `SHIPPING INFO SENT TO BRT` como «Dados do envio recebidos», `COLLECTED` como «Recolhida pela transportadora», `DEPARTED` como «Saiu de uma instalação da transportadora», `FOR DELIVERY` como «Em distribuição» e qualquer entrega — incluindo num *BRT-fermopoint* ou *BRT Locker* — como «Entregue» (com o Peek em italiano vês os textos italianos da BRT e `Consegnata`, mantendo em inglês leituras conhecidas apenas nessa língua, como as de cacifo):
 
 | O que a BRT escreve | O que significa para ti | Etapa no Peek |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ O seguimento em `vas.brt.it` abre em italiano e muda para inglês, francês ou a
 | `DELIVERED` | Entregue. | «Entregue» |
 | `RETURNED TO SENDER` | A regressar ao remetente. | «Devolvida ao remetente» |
 
-Três notas: `COLLECTED` é a recolha no vendedor, e se a encomenda entrou em Itália pela [Chronopost](carrier:chronopost) ou DPD assinala a passagem à BRT («Em trânsito»). Um `FOR DELIVERY` num armazém DPD estrangeiro representa a entrega a essa rede («Em trânsito»). E se `DELIVERED` surgir após `RETURNED TO SENDER`, o volume regressou ao remetente: a linha indica `Delivered`, mas a etapa no Peek mantém-se «Devolvida ao remetente».
+Três notas: `COLLECTED` é a recolha no vendedor, e se a encomenda entrou em Itália pela [Chronopost](carrier:chronopost) ou DPD assinala a passagem à BRT («Em trânsito»). Um `FOR DELIVERY` num armazém DPD estrangeiro representa a entrega a essa rede («Em trânsito»). E se `DELIVERED` surgir após `RETURNED TO SENDER`, o volume regressou ao remetente: a linha indica «Entregue», mas a etapa no Peek mantém-se «Devolvida ao remetente».
 
 ## Encomenda da BRT de Itália para Portugal (e fora da UE)
 

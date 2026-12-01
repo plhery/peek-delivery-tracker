@@ -88,7 +88,7 @@ Vinted 提醒，网络钓鱼也会通过短信传播；其法国帮助页面请�
 
 ## 使用 Peek 查询 Vinted Go 包裹
 
-[Peek](/) 无需登录账号或输入邮编即可读取 Vinted Go 官方物流：展示每条带时间戳的扫描记录及 Vinted Go 原文（例如 `Ready to collect at the locker`）、各分拣中心所在城镇以及 Peek 的简明状态标题（“待取件”、“已签收”）。页面会标明包裹存放的自提柜或合作包裹点名称，以及你取件的时间和地点，但不显示社区取件点。详细地址、营业时间和取件截止日保留在 Vinted Go 网站，且无预计送达日期。正在退回卖家的包裹会显示为“已退回寄件人”。
+[Peek](/) 无需登录账号或输入邮编即可读取 Vinted Go 官方物流：展示每条带时间戳的扫描记录及 Vinted Go 原文（例如 `Ready to collect at the locker`；仅 `Shipment created`、`Parcel was dropped off at the locker`、`In transit` 阶段的扫描和 `Parcel was collected by the recipient` 分别显示为中文“已收到包裹信息”“已投入快递柜”“在分拣中心”“收件人已取件”）、各分拣中心所在城镇以及 Peek 的简明状态标题（“待取件”、“已签收”）。页面会标明包裹存放的自提柜或合作包裹点名称，以及你取件的时间和地点，但不显示社区取件点。详细地址、营业时间和取件截止日保留在 Vinted Go 网站，且无预计送达日期。正在退回卖家的包裹会显示为“已退回寄件人”。
 
 对于以 `VGS` 开头的单号，Peek 会立即识别为 Vinted Go。如果只输入 16 位纯数字，Peek 会向 Vinted Go 和 DHL eCommerce（部分单号也会向其他快递）查询其是否收录，Vinted Go 查到后即直接标明，只有当这些承运商均未查到时才会继续询问 TNT；对于 `UW` 格式单号则会直接询问 Vinted Go。其他情况下，可点击“更换”并选择“Vinted Go”，或直接粘贴 vintedgo.com 查询链接（粘贴链接可立即识别为 Vinted Go）。
 

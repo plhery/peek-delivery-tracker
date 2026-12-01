@@ -28,7 +28,7 @@ Auch [DPD Schweiz](carrier:dpd-ch), DPD Frankreich, DPD UK, SEUR, BRT und [Herme
 
 ## DPD Sendungsverfolgung: was die Status bedeuten
 
-DPDs deutsche Hilfeseiten beschreiben die Schritte auf Deutsch. Peek fragt DPD auf Englisch ab und zeigt die Scans so, wie DPD sie schreibt, hier in der Reihenfolge, in der ein Paket sie durchläuft:
+DPDs deutsche Hilfeseiten beschreiben die Schritte auf Deutsch. Peek fragt DPD auf Englisch ab und zeigt die Scans in DPDs Wortlaut, gängige aber auf Deutsch: `Your parcel is on its way` als „Unterwegs“, `Out for delivery.` als „In Zustellung“, deine Abholung im Paketshop oder an der Station als „Vom Empfänger abgeholt“, `Delivered.` als „Zugestellt“, `Parcel has been left in: mail box` als „In den Briefkasten zugestellt“. In der Reihenfolge eines Pakets:
 
 | DPD schreibt | Was es für dich heißt |
 | --- | --- |

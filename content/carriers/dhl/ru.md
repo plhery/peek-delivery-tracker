@@ -25,7 +25,7 @@ DHL Paket — посылочная служба DHL Group в Германии (�
 
 ## Статусы DHL Paket: что значат отметки
 
-На dhl.de отслеживание можно читать по-немецки или по-английски. Peek показывает отметки DHL по-английски, если приложение у вас на русском, и по-немецки, если оно на немецком. Поэтому в таблице фразы DHL на английском. Статус посылки Peek пишет по-русски, как в последнем столбце.
+На dhl.de отслеживание можно читать по-немецки или по-английски. Peek запрашивает отметки DHL по-английски, если приложение у вас на русском, и по-немецки, если оно на немецком. Большинство английских отметок Peek так и показывает, но шесть частых — по-русски: `The instruction data for this shipment have been provided by the sender to DHL electronically` как «Получены данные об отправлении», `The shipment will be transported to the destination country/destination area and, from there, handed over to the delivery organization.` как «В пути в страну назначения», `The shipment has arrived in the destination country/destination area.` как «Прибыла в страну назначения», `The shipment has been loaded into the delivery vehicle` как «Передана курьеру для доставки», `The shipment is ready for collection` как «Готова к выдаче» и `The shipment has been delivered` как «Доставлена». Поэтому в таблице фразы DHL на английском. Статус посылки Peek пишет по-русски, как в последнем столбце.
 
 | Отметка DHL | Что произошло | Статус в Peek |
 | --- | --- | --- |

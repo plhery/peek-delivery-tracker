@@ -52,7 +52,7 @@ Bei Paketen nach Europa übernimmt ZTOs Tracker einige Scans des lokalen Zustell
 | `Physical delivery scheduled.` | In Zustellung | Ein Kurier ist damit auf Zustelltour. |
 | `Delivered` | Zugestellt | Unterschrieben oder abgeholt. |
 
-Manche Pakete in China zeigen `Delivered` zweimal. Beim ersten Mal nennt ZTOs chinesische Zeile eine Paketstation oder eine andere Person, die das Paket für dich angenommen hat: Peek zeigt dann `Received on the recipient's behalf` mit dem Status „Abholbereit“. Das zweite `Delivered` ist die Abholung mit dem Abholcode der Station.
+Manche Pakete in China zeigen `Delivered` zweimal. Beim ersten Mal nennt ZTOs chinesische Zeile eine Paketstation oder eine andere Person, die das Paket für dich angenommen hat: Peek zeigt dann „Für den Empfänger angenommen“ mit dem Status „Abholbereit“. Das zweite `Delivered` ist die Abholung mit dem Abholcode der Station.
 
 ## ZTO International Zustellung in Südostasien
 

@@ -22,7 +22,7 @@ Espaces et minuscules ne gênent pas Peek. Le site de suivi de TopYou, [track.sz
 
 ## Suivi TopYou : ce que veulent dire les statuts
 
-TopYou écrit ses scans en anglais, et Peek les affiche tels quels. Dans l'ordre où un colis les reçoit :
+TopYou écrit ses scans en anglais, et Peek les affiche tels quels, sauf cinq qu'il affiche en français : `Carrier received the shipment` comme « Pris en charge par le transporteur », `Shipment arrived at a carrier facility` comme « Arrivé sur un site du transporteur », `Shipment started the customs clearance process at origin` comme « Dédouanement à l’export commencé », `The driver is out for delivery` comme « En cours de livraison » et `Ready For Pickup` comme « Prêt à être retiré ». Dans l'ordre où un colis les reçoit :
 
 | Ce qu'affiche TopYou | Ce que ça veut dire pour toi | Peek affiche |
 | --- | --- | --- |

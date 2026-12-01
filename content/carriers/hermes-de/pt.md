@@ -77,7 +77,7 @@ Apenas no Reino Unido, onde a Hermes UK passou a [Evri](carrier:evri) em março 
 
 ### Porque é que as leituras aparecem em inglês ou em alemão?
 
-Para português, o Peek pede à Hermes Germany os textos dos eventos em inglês (algumas linhas ficam em alemão) e traduz a etapa principal para português.
+Para português, o Peek pede à Hermes Germany os textos dos eventos em inglês (algumas linhas ficam em alemão) e traduz a etapa principal para português. Três linhas frequentes aparecem também em português: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` como «Dados do envio recebidos», `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` como «Em distribuição, entrega prevista para hoje» e `Die Sendung wurde erfolgreich zugestellt.` como «Entregue».
 
 ### Como seguir móveis enviados pela Hermes na Alemanha?
 

@@ -84,7 +84,7 @@ Tylko w Wielkiej Brytanii, gdzie dawny Hermes UK działa od marca 2022 roku jako
 
 ### Dlaczego statusy Hermes są po angielsku lub po niemiecku?
 
-Strona `myhermes.de` działa wyłącznie po niemiecku, natomiast Peek pobiera angielską wersję opisów (część wpisów zostaje po niemiecku) i tłumaczy główny etap przesyłki na język polski („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Do odbioru”, „Dostarczona”).
+Strona `myhermes.de` działa wyłącznie po niemiecku, natomiast Peek pobiera angielską wersję opisów (część wpisów zostaje po niemiecku) i tłumaczy główny etap przesyłki na język polski („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Do odbioru”, „Dostarczona”). Trzy częste wpisy Peek też pokazuje po polsku: `The shipment was announced to Hermes electronically. Further information will follow as soon as Hermes received the shipment.` jako „Otrzymano dane przesyłki”, `The shipment was loaded into the delivery vehicle and is expected to be delivered today.` jako „Wydana do doręczenia, planowo dzisiaj”, a `Die Sendung wurde erfolgreich zugestellt.` jako „Dostarczona”.
 
 ### Czy za paczkę Hermes z Niemiec do Polski płaci się cło?
 

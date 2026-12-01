@@ -25,7 +25,7 @@ Czternastocyfrowe numery nadają między innymi również [DPD Polska](carrier:d
 
 ## Statusy śledzenia DPD Niemcy
 
-Peek odpytuje DPD Niemcy po angielsku i wyświetla skany tak, jak zwraca je DPD, w typowej kolejności drogi paczki:
+Peek odpytuje DPD Niemcy po angielsku i wyświetla większość skanów tak, jak zwraca je DPD, a najczęstsze po polsku: `Your parcel is on its way` jako „W drodze”, `Out for delivery.` jako „Wydana do doręczenia”, `Picked up from Pickup parcelshop by consignee.` i `Picked up from DPD Pickup station by consignee.` jako „Odebrana przez adresata”, `Delivered.` jako „Dostarczona”, a `Parcel has been left in: mail box` jako „Dostarczona do skrzynki pocztowej”. Oto skany w typowej kolejności drogi paczki:
 
 | Komunikat DPD | Znaczenie |
 | --- | --- |

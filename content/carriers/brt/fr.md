@@ -29,7 +29,7 @@ Si BRT ne trouve rien, vérifie la saisie ou attends la remise du colis. La [rec
 
 ## Statuts de suivi BRT : que signifient les étapes ?
 
-Le suivi sur `vas.brt.it` s’ouvre en italien et passe en français, anglais ou allemand. Peek lit la version anglaise, dont les colonnes restent en italien : *Data* (date), *Ora* (heure), *Filiale* (agence BRT) et *Evento* (événement). L’historique de Peek reprend ces libellés anglais tels quels, sauf toute remise effectuée – y compris en *BRT-fermopoint* ou *BRT Locker* – affichée comme `Delivered` (si Peek est réglé sur l’italien, il affiche les libellés italiens de BRT et `Consegnata`, en gardant l’anglais pour les scans connus seulement en anglais comme ceux d’un *Locker*) :
+Le suivi sur `vas.brt.it` s’ouvre en italien et passe en français, anglais ou allemand. Peek lit la version anglaise, dont les colonnes restent en italien : *Data* (date), *Ora* (heure), *Filiale* (agence BRT) et *Evento* (événement). L’historique de Peek reprend la plupart de ces libellés anglais tels quels, mais affiche les plus courants en français : `SHIPPING INFO SENT TO BRT` comme « Informations sur l’envoi reçues », `COLLECTED` comme « Récupéré par le transporteur », `DEPARTED` comme « A quitté un site du transporteur », `FOR DELIVERY` comme « En cours de livraison » et toute remise effectuée – y compris en *BRT-fermopoint* ou *BRT Locker* – comme « Livré » (si Peek est réglé sur l’italien, il affiche les libellés italiens de BRT et `Consegnata`, en gardant l’anglais pour les scans connus seulement en anglais comme ceux d’un *Locker*) :
 
 | Ce qu’écrit BRT | Signification pour toi | Étape dans Peek |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Le suivi sur `vas.brt.it` s’ouvre en italien et passe en français, anglais ou
 | `DELIVERED` | Colis livré. | « Livré » |
 | `RETURNED TO SENDER` | Retour vers l’expéditeur. | « Retourné à l’expéditeur » |
 
-Trois précisions : `COLLECTED` désigne l’enlèvement chez le vendeur, et si [Chronopost](carrier:chronopost) ou DPD a amené le colis en Italie, cette remise à BRT vaut « En transit ». Un `FOR DELIVERY` sur un dépôt DPD à l’étranger marque la remise au réseau DPD (« En transit »). Enfin, un `DELIVERED` après `RETURNED TO SENDER` signale le retour chez l’expéditeur : la ligne affiche `Delivered`, mais l’étape de la fiche reste « Retourné à l’expéditeur ».
+Trois précisions : `COLLECTED` désigne l’enlèvement chez le vendeur, et si [Chronopost](carrier:chronopost) ou DPD a amené le colis en Italie, cette remise à BRT vaut « En transit ». Un `FOR DELIVERY` sur un dépôt DPD à l’étranger marque la remise au réseau DPD (« En transit »). Enfin, un `DELIVERED` après `RETURNED TO SENDER` signale le retour chez l’expéditeur : la ligne affiche « Livré », mais l’étape de la fiche reste « Retourné à l’expéditeur ».
 
 ## Colis BRT vers la France, la Belgique ou la Suisse
 

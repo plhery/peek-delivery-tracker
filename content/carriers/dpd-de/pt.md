@@ -25,7 +25,7 @@ Também usam 14 algarismos [DPD Portugal](carrier:dpd-pt), [SEUR](carrier:seur),
 
 ## Estados do seguimento da DPD Alemanha
 
-O Peek consulta a DPD Alemanha em inglês e mostra as leituras devolvidas pela DPD, na ordem habitual:
+O Peek consulta a DPD Alemanha em inglês e mostra a maioria das leituras como a DPD as devolve, mas as mais comuns em português: `Your parcel is on its way` como «A caminho», `Out for delivery.` como «Em distribuição», `Picked up from Pickup parcelshop by consignee.` e `Picked up from DPD Pickup station by consignee.` como «Levantada pelo destinatário», `Delivered.` como «Entregue» e `Parcel has been left in: mail box` como «Entregue na caixa de correio». Eis as leituras, na ordem habitual:
 
 | Mensagem da DPD | O que significa |
 | --- | --- |

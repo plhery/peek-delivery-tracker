@@ -24,7 +24,7 @@ No Peek não faz diferença se colares espaços ou letras minúsculas. Já o sit
 
 ## Estados de seguimento da TopYou: o que significa cada um
 
-A TopYou escreve as suas leituras em inglês, e o Peek mostra-as tal como vêm. Pela ordem habitual:
+A TopYou escreve as suas leituras em inglês, e o Peek mostra-as tal como vêm, exceto cinco, que mostra em português: `Carrier received the shipment` como «Aceite pela transportadora», `Shipment arrived at a carrier facility` como «Chegou a uma instalação da transportadora», `Shipment started the customs clearance process at origin` como «Desalfandegamento de exportação iniciado», `The driver is out for delivery` como «Em distribuição» e `Ready For Pickup` como «Pronta para levantamento». Pela ordem habitual:
 
 | O que escreve a TopYou | O que significa para ti | O Peek mostra |
 | --- | --- | --- |

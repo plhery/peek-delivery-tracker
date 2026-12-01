@@ -77,7 +77,7 @@ Chronopost 官方联系页面位于 chronopost.fr。La Poste 集团及 Pickup �
 
 对于以 `PZ`、`XR`、`XT`、`XU`、`XW` 或 `XY` 开头且校验位有效并以 `FR` 结尾的 13 位单号，以及以 `JB`、`JF` 或 `TS` 结尾的 13 位单号，[Peek](/) 会直接识别为 Chronopost。对于以 `CH`、`GB` 或部分其他国家代码结尾的有效 13 位单号，Peek 会查询 Chronopost，并在部分国家同时查询当地邮政（例如 `GB` 在 Chronopost 查不到时查询 Royal Mail）。对于前缀相符但校验位无效的单号，以及以 `RV`、`VF` 结尾或以 `XN` 开头的单号，Peek 仅向 Chronopost 查询；以其他前缀开头且 `FR` 结尾的有效单号会交由 La Poste 查询。对于 14 位数字加 1 位校验字母的 15 位单号，Peek 会同时查询 Chronopost 以及共用该格式的 DPD 公司（DPD 瑞士、德国、葡萄牙和英国）；如果两家都查到，你可以通过“选择”确认；如果都查不到，可通过“更换”手动切换。对于不以 `10` 开头的 14 位纯数字，Peek 会询问使用该格式的多家承运商（含 Chronopost 与 DPD）；你也可以点击“更换”，在“符合这个单号”下直接选择 Chronopost。也可以粘贴 Chronopost 和 chronoshop2shop.fr 的查询链接。查询无需邮编。
 
-除 `Livraison effectuée` 显示为“已签收”外，扫描文案均保留法语原文。Peek 会在地图上标出每条扫描对应的网点，并显示目的国、签收时间、德国或葡萄牙的合作伙伴单号，以及包裹待取期间的合作自提点或自提柜名称和地址。只有在预约了改期派送或送达时段，或者 Chronopost 在周五至周日期间显示 `Livraison prévue lundi prochain` 时，才会显示预计送达日。Peek 会省略你的收件地址及取件点联系方式。发往德国或葡萄牙并带有合作单号的包裹可以衔接至当地 DPD 继续追踪。包裹启动退回流程后，退回签收会标记为已退回寄件人。
+除 `Colis en cours d'acheminement` 和 `Colis en transit` 显示为“运输中”、`Colis en cours de livraison` 显示为“派送中”、`Colis remis au destinataire au point de retrait` 显示为“收件人已取件”、`Livraison effectuée` 显示为“已签收”外，扫描文案均保留法语原文。Peek 会在地图上标出每条扫描对应的网点，并显示目的国、签收时间、德国或葡萄牙的合作伙伴单号，以及包裹待取期间的合作自提点或自提柜名称和地址。只有在预约了改期派送或送达时段，或者 Chronopost 在周五至周日期间显示 `Livraison prévue lundi prochain` 时，才会显示预计送达日。Peek 会省略你的收件地址及取件点联系方式。发往德国或葡萄牙并带有合作单号的包裹可以衔接至当地 DPD 继续追踪。包裹启动退回流程后，退回签收会标记为已退回寄件人。
 
 Peek 最高每 10 分钟检查一次，并可在状态变化时通知你。包裹进入派送中后，只要 Chronopost 官方查询正常响应，Peek 会自法国时间 06:00 起最高每 2 分钟检查一次，但在查询失败后会等待 15 分钟再试；通过物流查询服务时，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次。若 Chronopost 给出了送达时段，该频率会持续至时段开始前 30 分钟；若包裹自前一天起便一直处于派送中，也会维持该频率。当其他承运商接手派送时，Peek 会遵循实际派送承运商的刷新节奏。若连续两天无新动态（包裹仍处于“已生成面单”或“已揽收”状态时为 12 小时），Peek 会转为每小时检查一次。Chronopost 返回的不含时区的扫描记录会按当地网点所在时区解析。
 

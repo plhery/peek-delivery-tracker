@@ -87,7 +87,7 @@ Ecoscooting 的法律声明中还提供了另一个用于咨询与投诉的电�
 
 当菜鸟或 CACESA 给出 `CNESP`、`CNPRT` 单号或 Peek 可识别的 Ecoscooting 面单号时，Peek 会自动衔接追踪至 Ecoscooting；其他 18 位单号仅在菜鸟或 CACESA 明确注明承运商为 Ecoscooting 时才会衔接。
 
-Peek 会显示当前状态、带 Ecoscooting 精确时间（不含地点）的物流历史、重量、签收时间，以及包裹送达合作包裹点后的网点名称和地址（取件后仍保留显示）。页面不提供预计送达日期。所有时间都会转换为你所在时区显示；在 peektracker.com 以及 iPhone 和 Android 应用中，物流历史末尾会注明：“时间按你所在的时区显示：…”。当快递员将包裹交给取件点（`Delivered to PUDO`）时，Peek 仍显示“派送中”，待网点确认收货后才切换为“待取件”；但无论如何请以收到含 PIN 码的邮件或短信为准。Peek 会隐藏取件 PIN 码、网点电话与营业时间、邮编及订单参考号。除简短的 `Out for delivery` 会转为 Peek 自有文案外，其他扫描行均保留 Ecoscooting 的英文原文。由于 Ecoscooting 从不提示单号不存在，输错单号只会一直停留在无更新状态。
+Peek 会显示当前状态、带 Ecoscooting 精确时间（不含地点）的物流历史、重量、签收时间，以及包裹送达合作包裹点后的网点名称和地址（取件后仍保留显示）。页面不提供预计送达日期。所有时间都会转换为你所在时区显示；在 peektracker.com 以及 iPhone 和 Android 应用中，物流历史末尾会注明：“时间按你所在的时区显示：…”。当快递员将包裹交给取件点（`Delivered to PUDO`）时，Peek 仍显示“派送中”，待网点确认收货后才切换为“待取件”；但无论如何请以收到含 PIN 码的邮件或短信为准。Peek 会隐藏取件 PIN 码、网点电话与营业时间、邮编及订单参考号。大部分扫描行保留 Ecoscooting 的英文原文，常见的几条则显示为中文：`Your shipment has arrived at sorting center` 显示为“已到达分拣中心”，`Your shipment has been processed at sorting center and ready for shipping` 显示为“已在分拣中心完成处理”，`Your shipment has been accepted by delivery carrier` 显示为“已移交当地派送公司”，`Your shipment is out for delivery` 和简短的 `Out for delivery` 显示为“派送中”，`Your shipment has been collected by consignee at the parcelshop` 显示为“收件人已取件”，`Your shipment has been delivered successfully` 和 `Parcel has been delivered successfully` 显示为“已签收”。由于 Ecoscooting 从不提示单号不存在，输错单号只会一直停留在无更新状态。
 
 只要 Ecoscooting 官方查询正常响应，Peek 最高每 10 分钟检查一次，在 Ecoscooting 扫描包裹进入派送中的当天早上 6 点（当地时间）起最高每 2 分钟检查一次（通过物流查询服务时，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次），并可按每次扫描、重要环节或仅派送当天向你推送通知。若连续两天无新动态（包裹仍处于“已生成面单”或“已揽收”状态时为 12 小时），Peek 会转为每小时检查一次。
 

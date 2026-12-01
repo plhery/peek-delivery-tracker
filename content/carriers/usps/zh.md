@@ -84,7 +84,7 @@ USPS 网站公布的官方联系渠道如下：
 
 Peek 通过自建服务器浏览器读取 USPS 网站页面；由于速度较慢且 USPS 有时会拒绝访问，第三方追踪服务会在必要时补全（但未必保留全部 USPS 历史）。Peek 会展示当前阶段、带地图标注的每次扫描（按事件发生所在州时区读取并自动换算为你设备的本地时间）及预计送达日，并支持“每次扫描”、“重要环节”或“仅派送当天”通知预设，同时隐藏签收人与投递说明。
 
-扫描保持 USPS 英文原文，妥投行显示为“已签收”。当 [UPS](carrier:ups) 或 [FedEx](carrier:fedex) 将包裹转交 USPS，或国际邮件入境美国后，一旦 USPS 出现新进展，Peek 即可无缝切换至 USPS 跟进。申请重派及 Informed Delivery 仍需在 `usps.com` 办理。
+扫描保持 USPS 英文原文，但 `Arrived at USPS Facility` 显示为“已到达快递处理中心”，`Out for Delivery` 显示为“派送中”，`Available for Pickup` 显示为“待取件”，妥投行显示为“已签收”。当 [UPS](carrier:ups) 或 [FedEx](carrier:fedex) 将包裹转交 USPS，或国际邮件入境美国后，一旦 USPS 出现新进展，Peek 即可无缝切换至 USPS 跟进。申请重派及 Informed Delivery 仍需在 `usps.com` 办理。
 
 ## 关于 USPS 美国邮政追踪的常见问题
 

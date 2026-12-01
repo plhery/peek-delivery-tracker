@@ -52,7 +52,7 @@ Em encomendas para a Europa, o rastreador da ZTO copia alguns registos da transp
 | `Physical delivery scheduled.` | Em distribuição | Um estafeta está na rota com ela. |
 | `Delivered` | Entregue | Assinada ou levantada. |
 
-Algumas encomendas na China mostram `Delivered` duas vezes. Na primeira vez, a linha chinesa da ZTO diz que uma estação de encomendas ou outra pessoa a recebeu por ti: o Peek mostra `Received on the recipient's behalf` como «Pronta para levantamento». O segundo `Delivered` regista o levantamento, confirmado com o código dado pela estação.
+Algumas encomendas na China mostram `Delivered` duas vezes. Na primeira vez, a linha chinesa da ZTO diz que uma estação de encomendas ou outra pessoa a recebeu por ti: o Peek mostra «Recebida em nome do destinatário» como «Pronta para levantamento». O segundo `Delivered` regista o levantamento, confirmado com o código dado pela estação.
 
 ## Entrega ZTO International no Sudeste Asiático
 

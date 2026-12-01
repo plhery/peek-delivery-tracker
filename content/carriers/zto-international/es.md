@@ -52,7 +52,7 @@ En envíos hacia Europa, el rastreador de ZTO copia algunos escaneos del transpo
 | `Physical delivery scheduled.` | En reparto | Un mensajero está en ruta con él. |
 | `Delivered` | Entregado | Firmado o recogido. |
 
-Algunos envíos en China muestran `Delivered` dos veces. La primera vez, la línea en chino de ZTO indica que un punto de paquetería u otra persona lo recogió por ti: Peek muestra `Received on the recipient's behalf` como «Listo para recoger». El segundo `Delivered` corresponde a la recogida con el código facilitado por la estación.
+Algunos envíos en China muestran `Delivered` dos veces. La primera vez, la línea en chino de ZTO indica que un punto de paquetería u otra persona lo recogió por ti: Peek muestra «Recibido en nombre del destinatario» como «Listo para recoger». El segundo `Delivered` corresponde a la recogida con el código facilitado por la estación.
 
 ## Entregas de ZTO International en el Sudeste Asiático
 

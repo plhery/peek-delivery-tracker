@@ -52,7 +52,7 @@ updated: 2026-11-27
 | `Physical delivery scheduled.` | 派送中 | 快递员已安排派送。 |
 | `Delivered` | 已签收 | 已签收或已取件。 |
 
-部分中国境内包裹会出现两次 `Delivered`：第一次对应的中通中文轨迹说明由快递驿站或他人代收，Peek 会将其显示为“Received on the recipient's behalf”并归为“待取件”；第二次 `Delivered` 才是你凭驿站取件码实际取走签收。
+部分中国境内包裹会出现两次 `Delivered`：第一次对应的中通中文轨迹说明由快递驿站或他人代收，Peek 会将其显示为“已代收”并归为“待取件”；第二次 `Delivered` 才是你凭驿站取件码实际取走签收。
 
 ## 中通国际东南亚派送与关税
 

@@ -12,11 +12,11 @@ import type { PassportNews } from './passport/news';
 import { inkDay, YearCard } from './passport/YearCard';
 import { CountryInk, countriesRoom, dropDelay } from './passport/CountryInk';
 import { Changed, CountUp, useChangedNumbers } from './passport/numbers';
-import { PassportPages } from './passport/PassportPages';
+import { PassportPages, pagesInView, useOpenBook } from './passport/PassportPages';
 
 const COVER_SEAL = { tone: 'green', glyph: 'parcel' } as const;
 
-const COUNTRIES = 0, STAMPS = 1, NUMBERS = 2;
+const COUNTRIES = 0, STAMPS = 1, NUMBERS = 2, PAGES = 3;
 // After a turn of the page (420 ms), a changed number moves 150 ms later; the cover's rolls 180 ms after the opening.
 const NUMBERS_DELAY = 570, COVER_DELAY = 180;
 const MOVE = 'cubic-bezier(.3,0,.2,1)', SETTLE = 'cubic-bezier(.2,.8,.3,1)';
@@ -32,11 +32,16 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
   const { unseen, markSeen } = news;
   // The passport opens on the page with news, countries first; each page's news presses in once that page is shown.
   const [page, setPage] = useState(() => unseen.some((item) => item.country) ? COUNTRIES : unseen.some((item) => item.stamp) ? STAMPS : COUNTRIES);
-  const [shownPages, setShownPages] = useState<ReadonlySet<number>>(() => new Set([page]));
-  const turn = (next: number) => {
-    setPage(next);
-    setShownPages((current) => current.has(next) ? current : new Set([...current, next]));
-  };
+  // Every page in view counts as shown: on an open book, the one beside the chosen page too.
+  const openBook = useOpenBook();
+  const inView = pagesInView(page, PAGES, openBook);
+  const [shownPages, setShownPages] = useState<ReadonlySet<number>>(() => new Set(inView));
+  const inViewKey = inView.join(' ');
+  useEffect(() => {
+    const pages = inViewKey.split(' ').map(Number);
+    setShownPages((current) => pages.every((index) => current.has(index)) ? current : new Set([...current, ...pages]));
+  }, [inViewKey]);
+  const pageShown = (index: number) => inView.includes(index) || shownPages.has(index);
   useEffect(() => {
     if (loading || !unseen.length) return;
     setFresh((current) => new Set([...current, ...unseen.map((item) => item.seen)]));
@@ -83,8 +88,8 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
   const visibleStamps = showAllStamps ? [...earned, ...ahead] : [...earned, ...ahead.slice(0, 3)];
   const pressed = earned.filter((stamp) => fresh.has(stampSeenKey(stamp))).map((stamp) => stamp.key);
   const landing = countries.filter((country) => fresh.has(countrySeenKey(country))).map((country) => country.code);
-  const pressing = shownPages.has(STAMPS) ? pressed : [];
-  const dropping = shownPages.has(COUNTRIES) ? landing : [];
+  const pressing = pageShown(STAMPS) ? pressed : [];
+  const dropping = pageShown(COUNTRIES) ? landing : [];
   const grid = useRef<HTMLDivElement>(null);
   // Where the new countries sort, in grid order: usually at the end, but one first reached before others can sort among
   // them.
@@ -217,9 +222,9 @@ export function Passport({ news, loading }: { news: PassportNews; loading: boole
       </>)}
       {detail('delivered', t('passport.delivered', { count: stats.deliveredCount }), t('passport.deliveredExplanation'))}
     </div>
-    <PassportPages label={t('passport.pages.label')} page={page} onPage={turn} tabs={[
-      { label: t('passport.pages.countries'), dot: landing.length > 0 && !shownPages.has(COUNTRIES), content: countriesPage },
-      { label: t('passport.stamps'), dot: pressed.length > 0 && !shownPages.has(STAMPS), content: stampsPage },
+    <PassportPages label={t('passport.pages.label')} page={page} onPage={setPage} tabs={[
+      { label: t('passport.pages.countries'), dot: landing.length > 0 && !pageShown(COUNTRIES), content: countriesPage },
+      { label: t('passport.stamps'), dot: pressed.length > 0 && !pageShown(STAMPS), content: stampsPage },
       { label: t('passport.pages.numbers'), dot: false, content: numbersPage },
     ]} />
   </div>;

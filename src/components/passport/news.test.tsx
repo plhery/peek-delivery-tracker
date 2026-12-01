@@ -60,6 +60,37 @@ describe('passport news', () => {
     expect(document.querySelectorAll('.passport-ink--drop')).toHaveLength(1);
   });
 
+  it('presses in the news of every page in view: on an open book the stamps beside the countries too', () => {
+    const first = [delivered('a', 'dhl', '2026-09-03T12:00:00Z', 'Wien, AT'), delivered('b', 'ups', '2026-09-04T12:00:00Z', 'Wien, AT')];
+    const next = [...first, delivered('c', 'fedex', '2026-09-05T12:00:00Z', 'Tokyo, JP')];
+    const stampsDot = () => screen.getByRole('tab', { name: 'Stamps' }).querySelector('.passport-pages__dot');
+    const open = (wide: boolean) => {
+      localStorage.clear();
+      vi.stubGlobal('matchMedia', (query: string) => ({ matches: wide, media: query, addEventListener() {}, removeEventListener() {} }));
+      const { rerender, unmount } = render(<Harness parcels={first} open={false} />);
+      rerender(<Harness parcels={next} open={false} />);
+      act(() => { rerender(<Harness parcels={next} open />); });
+      return unmount;
+    };
+    try {
+      let close = open(false);
+      expect(screen.getByRole('tab', { name: 'Countries' })).toHaveAttribute('aria-selected', 'true');
+      expect(document.querySelectorAll('.passport-ink--drop')).toHaveLength(1);
+      expect(document.querySelector('.passport-seal--press')).toBeNull();
+      expect(stampsDot()).not.toBeNull();
+      close();
+
+      close = open(true);
+      expect(screen.getByRole('tab', { name: 'Countries' })).toHaveAttribute('aria-selected', 'true');
+      expect(document.querySelectorAll('.passport-ink--drop')).toHaveLength(1);
+      expect(document.querySelector('.passport-seal--press')).not.toBeNull();
+      expect(stampsDot()).toBeNull();
+      close();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('takes the countries a list kept before they counted as seen', () => {
     localStorage.setItem('peek-passport-seen:test', JSON.stringify(['stamp:first']));
     render(<Harness parcels={[delivered('a', 'dhl', '2026-09-03T12:00:00Z', 'Wien, AT')]} open={false} />);

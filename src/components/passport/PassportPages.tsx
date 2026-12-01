@@ -11,6 +11,18 @@ function subscribeOpenBook(notify: () => void) {
 
 const isOpenBook = () => !!window.matchMedia?.(OPEN_BOOK).matches;
 
+/** Whether the passport lies open, two pages side by side. */
+export function useOpenBook() {
+  return useSyncExternalStore(subscribeOpenBook, isOpenBook, () => false);
+}
+
+/** The pages in view: the chosen one, and on an open book the one beside it, the last two once the last is chosen. */
+export function pagesInView(page: number, count: number, open: boolean): number[] {
+  if (!open || count < 2) return [page];
+  const first = page === count - 1 ? count - 2 : 0;
+  return [first, first + 1];
+}
+
 export interface PassportPageTab { label: string; dot: boolean; content: ReactNode }
 
 /**
@@ -20,15 +32,16 @@ export interface PassportPageTab { label: string; dot: boolean; content: ReactNo
  */
 export function PassportPages({ label, tabs, page, onPage }: { label: string; tabs: PassportPageTab[]; page: number; onPage: (page: number) => void }) {
   const id = useId();
-  const open = useSyncExternalStore(subscribeOpenBook, isOpenBook, () => false);
+  const open = useOpenBook();
   const viewport = useRef<HTMLDivElement>(null);
   const gesture = useRef<{ x: number; y: number; at: number; moved: boolean } | null>(null);
   const swiped = useRef(false);
   const [drag, setDrag] = useState<number | null>(null);
   const last = tabs.length - 1;
+  const inView = pagesInView(page, tabs.length, open);
   // The first page in view: on an open book the spread holds the chosen page.
-  const offset = open ? (page === last ? last - 1 : 0) : page;
-  const shown = (index: number) => index === offset || (open && index === offset + 1);
+  const offset = inView[0];
+  const shown = (index: number) => inView.includes(index);
   const lastOffset = open ? last - 1 : last;
   const track = useRef<HTMLDivElement>(null);
   // The pages out of view stand as tall as the one in view, so a short page leaves no empty paper below it.

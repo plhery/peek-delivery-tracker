@@ -1286,10 +1286,11 @@ class CarrierCatalog private constructor(
          * "(00) 3 7012345 678901234 7", which carriers track as the twenty digits without brackets; other
          * bracketed identifiers stay as typed, since (420), for one, carries a ZIP. An Australia Post label's whole
          * linear barcode reads as its article ID ([australiaPostBarcodeArticleId]). A NO LIMIT shipment number,
-         * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Two typing slips read as the shared
+         * P/1234/LABC/2026, reads the same without its slashes, which are dropped. Some typing slips read as the shared
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
-         * and others) with its last two letters swapped, and JD000030 and eighteen digits is a DHL licence plate typed
-         * without the J its label prints before JD. */
+         * and others) with its last two letters swapped; JD000030 and eighteen digits is a DHL licence plate typed
+         * without the J its label prints before JD; a letter O among a Meiteshun AMTS waybill's nine digits is a zero;
+         * and SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
@@ -1298,6 +1299,10 @@ class CarrierCatalog private constructor(
             australiaPostBarcodeArticleId(compact)?.let { return it }
             if ('/' in compact) noLimitShipmentNumber(compact)?.let { return it }
             if (matches(compact, "^JD000030[0-9]{18}$")) return "J$compact"
+            if (matches(compact, "^AMTS[0-9O]{9}FS$") && 'O' in compact.substring(4, 13)) {
+                return "AMTS" + compact.substring(4, 13).replace('O', '0') + "FS"
+            }
+            if (matches(compact, "^SWENC[0-9]{12}YQ$")) return "SWECN" + compact.substring(5)
             return compact
         }
 

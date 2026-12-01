@@ -1,5 +1,7 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -36,6 +38,7 @@ import com.plhery.peekdeliverytracker.core.api.PackageFileType
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import java.io.File
 import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
@@ -567,6 +570,24 @@ class ParcelNoteTest {
         assertEquals(listOf(gift to "box.jpg"), source.filesAdded)
         assertEquals(listOf<DeliveryAnalytics.Outcome?>(DeliveryAnalytics.Outcome.Success), outcomes("parcel-file-add"))
         assertEquals(1, parcel().files?.size)
+    }
+
+    /** A phone with a camera but no app to take a photo (the camera app turned off): nothing opens, and nothing stays. */
+    @Test
+    fun theCameraWithNoAppToTakeAPhotoOpensNothing() {
+        val application = compose.activity.application
+        shadowOf(application.packageManager).setSystemFeature(PackageManager.FEATURE_CAMERA_ANY, true)
+        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
+        show(note = "Door code 1234")
+        openSheetOnPage()
+        tap(PARCEL_NOTE_ADD)
+        shadowOf(application).checkActivities(true)
+        tap(PARCEL_NOTE_CAMERA)
+        settle()
+        shadowOf(application).checkActivities(false)
+        assertTrue(exists(PARCEL_NOTE_SHEET))
+        assertEquals(0, count(PARCEL_NOTE_UPLOAD))
+        assertEquals(emptyList<String>(), File(application.cacheDir, "notes/camera").list().orEmpty().toList())
     }
 
     @Test

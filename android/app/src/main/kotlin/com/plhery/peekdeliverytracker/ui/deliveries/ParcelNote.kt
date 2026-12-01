@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
@@ -1342,7 +1343,13 @@ private fun AddFiles(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parce
     fun takePhoto() {
         val (file, uri) = NoteFileHandOut.cameraTarget(context)
         cameraFile = file.path
-        camera.launch(uri)
+        try {
+            camera.launch(uri)
+        } catch (_: ActivityNotFoundException) {
+            // No app takes photos (the camera app turned off, or a work profile's policy): nothing opens or stays.
+            cameraFile = null
+            file.delete()
+        }
     }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) takePhoto() }
     val hasCamera = remember { NoteFileHandOut.hasCamera(context) }

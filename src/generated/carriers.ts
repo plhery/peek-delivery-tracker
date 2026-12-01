@@ -27296,6 +27296,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-urmarire-colet",
+      "title": "Urmărire Techlink: numere ZHPHD, statusuri și ajutor",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-urmarire-colet",
@@ -27664,6 +27672,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на China Post: номер, статуси и кой доставя",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-prosledyavane-na-pratka",
+      "title": "Techlink проследяване: номера ZHPHD, статуси и помощ",
+      "name": "Techlink",
+      "color": "#e73547"
     },
     {
       "id": "imile",
@@ -28084,6 +28100,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-entopismos-dematos",
+      "title": "Techlink εντοπισμός: αριθμοί ZHPHD, καταστάσεις, βοήθεια",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-entopismos-dematos",
@@ -28438,6 +28462,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-pracenje-posiljke",
+      "title": "Techlink praćenje: ZHPHD brojevi, statusi i pomoć",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-pracenje-posiljke",
@@ -28784,6 +28816,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-sledenje-posiljki",
+      "title": "Techlink sledenje: številke ZHPHD, statusi in pomoč",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-sledenje-posiljki",
@@ -29128,6 +29168,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post siuntos sekimas: numeriai, būsenos ir pristatymas",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-siuntos-sekimas",
+      "title": "Techlink sekimas: ZHPHD numeriai, būsenos ir pagalba",
+      "name": "Techlink",
+      "color": "#e73547"
     },
     {
       "id": "imile",
@@ -29500,6 +29548,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-sutijuma-sekosana",
+      "title": "Techlink izsekošana: ZHPHD numuri, statusi un palīdzība",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-sutijuma-izsekosana",
@@ -29844,6 +29900,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post jälgimine: number, staatused ja kohaletoimetaja",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-paki-jalgimine",
+      "title": "Techlink jälgimine: ZHPHD-numbrid, staatused ja abi",
+      "name": "Techlink",
+      "color": "#e73547"
     },
     {
       "id": "imile",
@@ -30206,6 +30270,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post praćenje: broj, statusi i ko dostavlja",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-pracenje-posiljke",
+      "title": "Techlink praćenje: ZHPHD brojevi, statusi i pomoć",
+      "name": "Techlink",
+      "color": "#e73547"
     },
     {
       "id": "imile",

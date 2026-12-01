@@ -81,7 +81,7 @@ struct FriendsView: View {
                     scroll.scrollTo(friendID, anchor: .center)
                     try await Task.sleep(for: .milliseconds(60))
                     presented = activity.presentationID
-                    withAnimation(reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.55, dampingFraction: 0.78)) { cardLanded = true }
+                    cardLanded = true
                     await activity.acknowledge(friendID, session: session)
                     activity.consumeFocus(friendID)
                 } catch { }
@@ -183,8 +183,7 @@ struct FriendsView: View {
     private func friendButton(_ friend: FriendCard) -> some View {
         Button { DeliveryAnalytics.shared.action("friend-open"); openFriend = friend.id } label: { FriendCardView(friend: friend).matchedTransitionSource(id: friend.id, in: friendTransition) }
             .buttonStyle(TactileButtonStyle(scale: 0.98)).id(friend.id)
-            .offset(x: friend.id == (arrivingID ?? activity.focusID) && !cardLanded && !reduceMotion ? 100 : 0)
-            .opacity(friend.id == (arrivingID ?? activity.focusID) && !cardLanded ? 0 : 1)
+            .modifier(FriendLanding(away: friend.id == (arrivingID ?? activity.focusID) && !cardLanded, reduceMotion: reduceMotion))
     }
 
     @ViewBuilder private func sheetContent(_ value: FriendsPanel) -> some View {
@@ -916,5 +915,22 @@ struct FriendAcceptedNotice: View {
         .overlay { RoundedRectangle(cornerRadius: 22).stroke(Brand.ink.opacity(0.08)) }
         .shadow(color: .black.opacity(0.12), radius: 18, y: 6)
         .frame(maxWidth: 520)
+    }
+}
+
+/// A friend revealed lands as the web's card does: from 80 pt to the right of their place, turned 2°, settling over
+/// 550 ms on (.2, .8, .25, 1) while fading in over 400 ms, ease-out. Under Reduce Motion they only fade in, over 0.15 s.
+/// Leaving, before a landing, is at once.
+struct FriendLanding: ViewModifier {
+    let away: Bool
+    let reduceMotion: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .offset(x: away && !reduceMotion ? 80 : 0)
+            .rotationEffect(.degrees(away && !reduceMotion ? 2 : 0))
+            .animation(away || reduceMotion ? nil : .timingCurve(0.2, 0.8, 0.25, 1, duration: 0.55), value: away)
+            .opacity(away ? 0 : 1)
+            .animation(away ? nil : .easeOut(duration: reduceMotion ? 0.15 : 0.4), value: away)
     }
 }

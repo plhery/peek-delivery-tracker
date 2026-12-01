@@ -3,6 +3,9 @@ package com.plhery.peekdeliverytracker.ui.friends
 import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -234,7 +237,7 @@ internal class FriendsState(
     /** `presented`: the presentation whose friend has landed, kept with the window. */
     var presented: UUID? by presentedValue
 
-    /** How far the friend revealed has landed, from 0 (out of sight) to 1 ([landed]). */
+    /** How far the friend revealed has landed, from 0 (out of sight) to 1 ([landed]): its time, eased by [FriendLanding]. */
     val landing = Animatable(if (landedValue.value) 1f else 0f)
 
     /** Where the circle's scrolled content and its cards stand, for the reveal to scroll to a card. */
@@ -633,7 +636,9 @@ private fun FriendsCircleView(source: DeliveriesSource, state: FriendsState, top
         state.landed = true
         // `withAnimation`: the landing goes on once the focus let go below ends this task. Kept: iOS keeps the 0.15 s
         // fade under Reduce Motion, which Remove animations would otherwise jump.
-        scope.launch(KeepMotion) { state.landing.animateTo(1f, if (reduceMotion) Motion.easeOut(0.15) else Motion.springWithResponse(0.55, 0.78)) }
+        scope.launch(KeepMotion) {
+            state.landing.animateTo(1f, if (reduceMotion) Motion.easeOut(0.15) else tween(FriendLanding.MILLIS, easing = LinearEasing))
+        }
         // `try? await acknowledge`, then `consumeFocus`: the focus is let go even if the tab goes during the acknowledge.
         try {
             activity.acknowledge(friendId)
@@ -835,8 +840,7 @@ private fun Circle(state: FriendsState, data: FriendsSnapshot, focus: UUID?, asF
 
 /**
  * `friendButton(_:)`: the friend's card (`TactileButtonStyle(scale: 0.98)`), which opens their page out of it,
- * counted. The friend [landing] stays out of sight until they have landed, 100 to the right of their place but under
- * Reduce Motion.
+ * counted. The friend [landing] stays out of sight until they have landed, coming in as [FriendLanding] has it.
  */
 @Composable
 private fun FriendButton(state: FriendsState, friend: FriendCard, landing: Boolean) {
@@ -849,8 +853,14 @@ private fun FriendButton(state: FriendsState, friend: FriendCard, landing: Boole
                 if (landing) {
                     Modifier.graphicsLayer {
                         val landed = state.landing.value
-                        if (!reduceMotion) translationX = (1f - landed) * LANDING_OFFSET.toPx()
-                        alpha = landed.coerceIn(0f, 1f)
+                        if (reduceMotion) {
+                            alpha = landed.coerceIn(0f, 1f)
+                        } else {
+                            val away = FriendLanding.away(landed)
+                            translationX = away * FriendLanding.OFFSET.toPx()
+                            rotationZ = away * FriendLanding.TURN
+                            alpha = FriendLanding.opacity(landed)
+                        }
                     }
                 } else {
                     Modifier
@@ -1095,8 +1105,26 @@ internal fun FriendsDemoEffects(source: DeliveriesSource, session: Authenticatio
     }
 }
 
-/** How far right of their place a friend revealed comes in from, and the cards' corners, as their page zooms. */
-private val LANDING_OFFSET = 100.dp
+/**
+ * A friend revealed lands as the web's card does: from 80 to the right of their place, turned 2°, settling over 550 ms
+ * on (.2, .8, .25, 1) while fading in over the first 400 ms, ease-out. Under Reduce Motion they only fade in, over 0.15 s.
+ */
+internal object FriendLanding {
+    const val MILLIS = 550
+    private const val FADE_MILLIS = 400
+    val OFFSET = 80.dp
+    const val TURN = 2f
+    private val settle = CubicBezierEasing(0.2f, 0.8f, 0.25f, 1f)
+    private val fadeIn = CubicBezierEasing(0f, 0f, 0.58f, 1f)
+
+    /** How much of the offset and turn is left at [time], the share of [MILLIS] gone by. */
+    fun away(time: Float): Float = 1f - settle.transform(time.coerceIn(0f, 1f))
+
+    /** The opacity at [time]. */
+    fun opacity(time: Float): Float = fadeIn.transform((time * MILLIS / FADE_MILLIS).coerceIn(0f, 1f))
+}
+
+/** The cards' corners, as their page zooms. */
 private val CARD_RADIUS = 18.dp
 private const val LANDING_STEP_MILLIS = 60L
 private val MAX_WIDTH = 680.dp

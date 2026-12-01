@@ -219,9 +219,6 @@ extension FriendStamp {
     var explanationKey: String {
         switch self { case .first: "passport.firstExplanation"; case .ten: "passport.tenExplanation"; case .connected: "passport.carrierExplanation"; case .express: "passport.expressExplanation"; case .acrossBorders: "passport.acrossExplanation"; case .aroundWorld: "passport.aroundExplanation"; case .theRegular: "passport.regularExplanation"; case .rightNextDoor: "passport.domesticExplanation"; case .worthTheWait: "passport.waitExplanation"; case .busyDoorstep: "passport.busyExplanation"; case .pickedUp: "passport.pickupExplanation"; case .homeForHolidays: "passport.holidayExplanation" }
     }
-    var symbol: String {
-        switch self { case .first: "shippingbox"; case .ten: "seal"; case .connected: "globe"; case .express: "bolt"; case .acrossBorders: "globe.europe.africa"; case .aroundWorld: "map"; case .theRegular: "25.circle"; case .rightNextDoor: "house"; case .worthTheWait: "hourglass"; case .busyDoorstep: "shippingbox"; case .pickedUp: "storefront"; case .homeForHolidays: "gift" }
-    }
 }
 
 /// Shared, memory-only presentation state for a received friendship and sender notices.

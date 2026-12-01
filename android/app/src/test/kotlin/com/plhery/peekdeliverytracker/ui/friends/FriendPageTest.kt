@@ -65,6 +65,8 @@ import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
 import com.plhery.peekdeliverytracker.ui.passport.PassportFixtures
 import com.plhery.peekdeliverytracker.ui.tabs.PeekTab
 import java.util.UUID
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -579,9 +581,13 @@ class FriendPageTest {
         compose.runOnUiThread { source.friendsActivity.reveal(FriendFixtures.di.id) }
         compose.mainClock.advanceTimeBy(90)
         compose.waitForIdle()
-        // First, out of sight 100 to the right of its place, until the circle has scrolled to it.
+        // First, out of sight 80 to the right of its place and turned 2° about its middle, which takes its top left
+        // corner a little further right, until the circle has scrolled to it.
         assertEquals(listOf("Di", "Ada", "Bo", "Cy"), cards())
-        assertEquals(100f, (left(FriendFixtures.di) - left(FriendFixtures.ada)).value, 0.5f)
+        val card = compose.onNodeWithTag(friendCardTag(FriendFixtures.di.id), useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val turn = Math.toRadians(FriendLanding.TURN.toDouble())
+        val corner = FriendLanding.OFFSET.value + (card.right - card.left).value / 2 * (1 - cos(turn)) + (card.bottom - card.top).value / 2 * sin(turn)
+        assertEquals(corner.toFloat(), (left(FriendFixtures.di) - left(FriendFixtures.ada)).value, 0.5f)
         assertEquals(FriendFixtures.di.id, source.friendsActivity.focusId)
         assertTrue(requests(FriendsAction.AcknowledgeFriend).isEmpty())
         compose.mainClock.advanceTimeBy(1_500)

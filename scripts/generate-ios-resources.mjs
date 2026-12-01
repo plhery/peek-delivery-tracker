@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TRACKING_CANDIDATE_PATTERNS } from 'universal-parcel-scraper';
+import { carrierTrackingNumber, normalizeTrackingNumber, TRACKING_CANDIDATE_PATTERNS } from 'universal-parcel-scraper';
 import { readBrandData, renderBrandJson } from './generate-brand.mjs';
 import {
   infoPlistStrings, intentStrings, keysNamingOnlyTheIPhone, keysWithoutAMacVariant, nativeLocalizationReferences, nativeSwiftSources,
@@ -64,6 +64,35 @@ function worldDetailPack() {
   return Buffer.concat([Buffer.from(`${JSON.stringify({ degrees, precision, tiles: places })}\n`), ...parts]);
 }
 
+// Synthetic numbers with hyphens in the shapes that carriers' trackers need whole (a Tiui folio, a JRS Express
+// reference, the order references of IQ Fulfillment, ZMC Express, Pošta bez hranic and the NextSLS forwarders),
+// with spaces, dashes, case and length around them.
+const HYPHENATED_INPUTS = [
+  '12-345-678901', ' 12 - 345-678901 ', '1234567-89', '000-12', 'ab12cd-1', 'AB12–CD34', '1234-ab12', '--ab12--cd--',
+  'ab_12-3', 'a-1', 'ab12.cd-34', 'AB12CD34', 'XY2601-552', '12345-ABCDEFGHIJKLMNOP', '１２３４-ab12',
+  `1-${'2'.repeat(63)}`,
+];
+// What the scraper's carrierTrackingNumber gives for them under every carrier of the catalog: the number each input
+// normalizes to, and the carriers that keep another, which the iPhone's and Android's ports replay. Also the NextSLS
+// forwarders, which the ports read here: the carriers that keep a reference with an underscore, as only a NextSLS
+// tracker's does, so the list follows the scraper's at each adoption.
+function carrierNumberVectors() {
+  const carriers = Object.keys(contract['x-carriers']).sort();
+  const kept = {};
+  for (const carrier of carriers) {
+    const own = Object.fromEntries(HYPHENATED_INPUTS.flatMap((input) => {
+      const number = carrierTrackingNumber(input, carrier);
+      return number === normalizeTrackingNumber(input) ? [] : [[input, number]];
+    }));
+    if (Object.keys(own).length) kept[carrier] = own;
+  }
+  return {
+    nextSls: carriers.filter((carrier) => carrierTrackingNumber('ab_12-3', carrier) === 'AB_12-3'),
+    normalized: Object.fromEntries(HYPHENATED_INPUTS.map((input) => [input, normalizeTrackingNumber(input)])),
+    kept,
+  };
+}
+
 // The common scans' words in every language, by template: a scan the server serves with a template reads in them.
 const scanTemplates = JSON.parse(fs.readFileSync(
   fileURLToPath(import.meta.resolve('universal-parcel-scraper/data/scan-templates.json')), 'utf8',
@@ -102,6 +131,9 @@ const outputs = new Map([
   ['EmailFilter.json', `${JSON.stringify(JSON.parse(fs.readFileSync(path.join(root, 'shared', 'email-filter.json'), 'utf8')), null, 2)}\n`],
   // Replayed by the native detection test so the Swift port cannot drift from the shared engine.
   ['DetectionGolden.json', fs.readFileSync(fileURLToPath(import.meta.resolve('universal-parcel-scraper/data/detection-golden.json')), 'utf8')],
+  // The NextSLS forwarders the Swift and Kotlin carrierTrackingNumber read, and the scraper's answers they replay, so
+  // neither drifts from the carriers the scraper keeps hyphens for.
+  ['CarrierNumbers.json', `${JSON.stringify(carrierNumberVectors(), null, 2)}\n`],
   // Replayed against each Swift checksum so none can drift from its TypeScript validator.
   ['ChecksumVectors.json', fs.readFileSync(fileURLToPath(import.meta.resolve('universal-parcel-scraper/data/checksum-vectors.json')), 'utf8')],
   // Read by BrandParityTests so the SwiftUI livery and truck cannot drift from

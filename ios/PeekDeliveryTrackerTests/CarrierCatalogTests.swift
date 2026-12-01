@@ -2865,6 +2865,31 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.carrierTrackingNumber("9999990-9990", carrier: CarrierID(rawValue: "lbc-express")), "99999909990")
     }
 
+    /// Every carrier of the catalog keeps the hyphens the scraper's `carrierTrackingNumber` keeps, and no other: the
+    /// numbers it gives for hyphenated inputs (CarrierNumbers.json, generated from the installed scraper) replay here.
+    func testCarrierNumbersMatchTheScraper() throws {
+        struct Vectors: Decodable { let normalized: [String: String]; let kept: [String: [String: String]] }
+        let numbers = try JSONDecoder().decode(Vectors.self, from: Data(contentsOf: XCTUnwrap(
+            Bundle.main.url(forResource: "CarrierNumbers", withExtension: "json")
+        )))
+        struct Catalog: Decodable {
+            let carriers: [String: AnyDecodable]
+            enum CodingKeys: String, CodingKey { case carriers = "x-carriers" }
+            struct AnyDecodable: Decodable { init(from decoder: Decoder) throws {} }
+        }
+        let carriers = try JSONDecoder().decode(Catalog.self, from: Self.bundledCatalogData).carriers.keys.sorted()
+        XCTAssertEqual(Set(numbers.kept.keys).subtracting(carriers), [], "carriers that keep hyphens are in the catalog")
+        var drifted: [String] = []
+        for carrier in carriers {
+            for (input, normalized) in numbers.normalized.sorted(by: { $0.key < $1.key }) {
+                let expected = numbers.kept[carrier]?[input] ?? normalized
+                let number = CarrierCatalog.carrierTrackingNumber(input, carrier: CarrierID(rawValue: carrier))
+                if number != expected { drifted.append("\(carrier) \(input.debugDescription): \(number), not \(expected)") }
+            }
+        }
+        XCTAssertEqual(drifted, [])
+    }
+
     /// An Australia Post label's linear barcode reads as its article ID, as Australia Post's label metadata example
     /// lays it out; a failing check digit leaves it as typed.
     func testAnAustraliaPostLabelBarcodeReadsAsItsArticleId() {

@@ -1565,19 +1565,81 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return compact
     }
 
-    /// The number a parcel is saved and looked up under for its carrier: `normalize`, except that a Tiui folio,
-    /// three groups of digits joined by hyphens, and a JRS Express reference, an airbill and its branch code joined
-    /// by a hyphen, keep their hyphens without their spaces, since their trackers need them. Mirrors
-    /// `carrierTrackingNumber` in the shared engine.
+    /// The forwarders tracked on the NextSLS platform, whose trackers match a client's reference whole, hyphens
+    /// included: the scraper's `NEXTSLS_CARRIERS`, as CarrierNumbers.json lists them at each adoption.
+    static let nextSlsCarriers: Set<String> = {
+        struct Numbers: Decodable { let nextSls: [String] }
+        guard let url = Bundle.main.url(forResource: "CarrierNumbers", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let numbers = try? JSONDecoder().decode(Numbers.self, from: data) else { return [] }
+        return Set(numbers.nextSls)
+    }()
+
+    /// The number a parcel is saved and looked up under for its carrier: `normalize`, except the numbers whose
+    /// trackers need their hyphens, since the digits alone do not give them back: a Tiui folio, three groups of digits
+    /// joined by hyphens; a JRS Express reference, an airbill and its branch code; an IQ Fulfillment or ZMC Express
+    /// reference, letters and digits in parts joined by hyphens; a Pošta bez hranic package number, the client's id,
+    /// a hyphen and the shipper's reference; and a client's reference on a NextSLS forwarder's tracker. Mirrors
+    /// `carrierTrackingNumber` in the shared engine, and its tests replay the engine's answers (CarrierNumbers.json).
     static func carrierTrackingNumber(_ raw: String, carrier: CarrierID) -> String {
-        guard carrier.rawValue == "tiui" || carrier.rawValue == "jrs-express", raw.utf16.count <= 64,
-              let spaces = expression("[\(whitespace)]") else { return normalize(raw) }
-        let typed = spaces.stringByReplacingMatches(in: raw, range: NSRange(raw.startIndex..., in: raw), withTemplate: "")
-        let kept = carrier.rawValue == "tiui"
-            ? matches(typed, pattern: "^[0-9]{1,4}-[0-9]{1,3}-[0-9]{1,6}$")
-            // An airbill and its branch code, neither of them zeros alone.
-            : matches(typed, pattern: "^[0-9]{1,10}-[0-9]{1,4}$") && !matches(typed, pattern: "(^|-)0+(-|$)")
-        return kept ? typed : normalize(raw)
+        guard raw.utf16.count <= 64 else { return normalize(raw) }
+        let kept: String?
+        switch carrier.rawValue {
+        case "tiui": kept = tiuiFolio(raw)
+        case "jrs-express": kept = jrsReference(raw)
+        case "iqfulfillment": kept = partedReference(raw, dashes: false)
+        case "zmc-express": kept = partedReference(raw, dashes: true)
+        case "posta-bez-hranic": kept = postaBezHranicReference(raw)
+        case let id where nextSlsCarriers.contains(id): kept = nextSlsReference(raw)
+        default: kept = nil
+        }
+        return kept ?? normalize(raw)
+    }
+
+    /// JavaScript's `raw.replace(/\s/g, '')`.
+    private static func withoutSpaces(_ raw: String) -> String {
+        guard let spaces = expression("[\(whitespace)]") else { return raw }
+        return spaces.stringByReplacingMatches(in: raw, range: NSRange(raw.startIndex..., in: raw), withTemplate: "")
+    }
+
+    /// A dash typed or pasted from a document, such as an en dash, read as the reference's hyphen.
+    private static func withHyphens(_ value: String) -> String {
+        value.replacingOccurrences(of: "[\\x{2010}-\\x{2015}\\x{2212}]", with: "-", options: .regularExpression)
+    }
+
+    private static func tiuiFolio(_ raw: String) -> String? {
+        let folio = withoutSpaces(raw)
+        return matches(folio, pattern: "^[0-9]{1,4}-[0-9]{1,3}-[0-9]{1,6}$") ? folio : nil
+    }
+
+    /// An airbill and its branch code, neither of them zeros alone.
+    private static func jrsReference(_ raw: String) -> String? {
+        let reference = withoutSpaces(raw)
+        return matches(reference, pattern: "^[0-9]{1,10}-[0-9]{1,4}$") && !matches(reference, pattern: "(^|-)0+(-|$)")
+            ? reference : nil
+    }
+
+    /// An IQ Fulfillment or ZMC Express reference that holds a hyphen: capitals and digits, one hyphen between its
+    /// parts, 5 to 40 characters with a digit. ZMC Express also reads another dash as the hyphen.
+    private static func partedReference(_ raw: String, dashes: Bool) -> String? {
+        let typed = withoutSpaces(raw)
+        let reference = (dashes ? withHyphens(typed) : typed).uppercased()
+            .replacingOccurrences(of: "-+", with: "-", options: .regularExpression)
+            .replacingOccurrences(of: "^-|-$", with: "", options: .regularExpression)
+        return reference.contains("-") && (5...40).contains(reference.utf16.count)
+            && matches(reference, pattern: "^(?=[A-Z-]*[0-9])[A-Z0-9]+(?:-[A-Z0-9]+)*$") ? reference : nil
+    }
+
+    /// A Pošta bez hranic package number: 3 to 5 digits, a hyphen and 3 to 15 capitals and digits, at most 20 in all.
+    private static func postaBezHranicReference(_ raw: String) -> String? {
+        let reference = withHyphens(withoutSpaces(raw)).uppercased()
+        return reference.utf16.count <= 20 && matches(reference, pattern: "^[0-9]{3,5}-[A-Z0-9]{3,15}$") ? reference : nil
+    }
+
+    /// A NextSLS reference that holds a hyphen: 3 to 40 capitals, digits, hyphens and underscores, with a digit.
+    private static func nextSlsReference(_ raw: String) -> String? {
+        let reference = withoutSpaces(raw).uppercased()
+        return reference.contains("-") && matches(reference, pattern: "^(?=[A-Z_-]*[0-9])[A-Z0-9_-]{3,40}$") ? reference : nil
     }
 
     /// A NO LIMIT shipment number without its slashes (`noLimitShipmentNumber`): P and a serial,

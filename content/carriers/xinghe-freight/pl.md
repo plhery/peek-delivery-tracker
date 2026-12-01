@@ -15,7 +15,8 @@ Numery, które [Peek](/) rozpoznaje jako przesyłki Xinghe Freight, składają s
 | Numer | Co oznacza |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, dziesięć cyfr i `YQ`: układ Xinghe Freight. Peek od razu rozpoznaje przewoźnika. |
-| `GZXH482910573YQ` | Tylko dziewięć cyfr: to nie jest format Xinghe. Sprawdź, czy przy kopiowaniu nie uciekła jedna cyfra. |
+| `GZXH4829105736Y` | Ten sam numer bez końcowego `Q`, jak często bywa wpisywany: Peek rozpoznaje Xinghe Freight i pyta o niego z dopisanym z powrotem `Q`. |
+| `GZXH482910573YQ` | Tylko dziewięć cyfr: to nie jest format Xinghe. Peek mimo to rozpoznaje Xinghe Freight, a przy pierwszym zapytaniu informuje, że ten przewoźnik nie wydaje takich numerów: sprawdź, czy nie brakuje cyfry. |
 | `YL4829105736YQ` | `YL`, dziesięć cyfr i `YQ`: format listów przewozowych [GZYL](carrier:gzyl). Ten sam system śledzenia, ale inny spedytor. |
 | `JXCAA4829105736YQ` | Również kończy się na `YQ`, jak wiele numerów chińskich spedytorów, lecz zaczyna od `JXC`: to numer Juxi Express. |
 

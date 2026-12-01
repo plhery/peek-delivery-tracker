@@ -15,8 +15,8 @@ Xinghe Freight (星和货运, 广州星和货运代理有限公司) je spedičn�
 | Číslo | Co znamená |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, deset číslic a `YQ`: standardní formát Xinghe Freight. Peek vybere Xinghe Freight okamžitě. |
-| `GZXH4829105736Y` | `GZXH`, deset číslic a `Y`: chybí poslední `Q`, ale Peek ho doplní automaticky. |
-| `GZXH482910573YQ` | Pouze devět číslic: není to formát Xinghe Freight. Peek číslo ihned odmítne, abys zkontroloval chybějící číslici. |
+| `GZXH4829105736Y` | Totéž bez koncového `Q`, jak se často píše: Peek vybere Xinghe Freight a dotaz pošle s doplněným `Q`. |
+| `GZXH482910573YQ` | Pouze devět číslic: není to formát Xinghe Freight. Peek přesto vybere Xinghe Freight a při první kontrole oznámí, že tento dopravce taková čísla nevydává: zkontroluj, jestli nechybí číslice. |
 | `YL4829105736YQ` | `YL`, deset číslic a `YQ`: formát přepravního listu [GZYL](carrier:gzyl). Stejný tracker, jiný spediter. |
 | `JXCAA4829105736YQ` | Také končí na `YQ`, jako mnoho čínských speditérů, ale začíná na `JXC`: číslo [Juxi Express](carrier:juxi-express). |
 

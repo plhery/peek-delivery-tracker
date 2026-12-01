@@ -15,8 +15,8 @@ Numuri, ko Peek atpazīst kā Xinghe Freight, sastāv no `GZXH`, desmit cipariem
 | Numurs | Kas tas ir |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, desmit cipari un `YQ`: standarta Xinghe Freight formāts. Peek uzreiz izvēlas Xinghe Freight. |
-| `GZXH4829105736Y` | `GZXH`, desmit cipari un `Y`: trūkst pēdējā `Q`, bet Peek to atjauno automātiski. |
-| `GZXH482910573YQ` | Tikai deviņi cipari: neatbilst Xinghe Freight formātam. Peek uzreiz noraida numuru, lai vari pārbaudīt, vai netrūkst cipara. |
+| `GZXH4829105736Y` | Tas pats bez pēdējā `Q`, kā to bieži ieraksta: Peek izvēlas Xinghe Freight un veic pieprasījumu ar atpakaļ pievienotu `Q`. |
+| `GZXH482910573YQ` | Tikai deviņi cipari: neatbilst Xinghe Freight formātam. Peek tomēr izvēlas Xinghe Freight, bet pirmajā pieprasījumā paziņo, ka šis pārvadātājs tādus numurus neizsniedz: pārbaudi, vai netrūkst cipara. |
 | `YL4829105736YQ` | `YL`, desmit cipari un `YQ`: [GZYL](carrier:gzyl) pavadzīmes formāts. Tā pati sistēma, bet cits ekspeditors. |
 | `JXCAA4829105736YQ` | Arī beidzas ar `YQ`, kā daudziem Ķīnas ekspeditoriem, taču sākas ar `JXC`: [Juxi Express](carrier:juxi-express) numurs. |
 

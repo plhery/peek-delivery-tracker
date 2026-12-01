@@ -15,8 +15,8 @@ A Peek által a Xinghe Freighthez sorolt számok `GZXH` előtagból, tíz számj
 | Szám | Mit jelent |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, tíz számjegy és `YQ`: a Xinghe Freight szabványos formátuma. A Peek azonnal felismeri. |
-| `GZXH4829105736Y` | `GZXH`, tíz számjegy és `Y`: hiányzik a végéről a `Q`, de a Peek automatikusan kipótolja. |
-| `GZXH482910573YQ` | Csak kilenc számjegy: nem Xinghe Freight formátum. A Peek rögtön elutasítja, hogy ellenőrizhesd, nem maradt-e ki egy számjegy. |
+| `GZXH4829105736Y` | Ugyanez a záró `Q` nélkül, ahogy gyakran beírják: a Peek Xinghe Freightként ismeri fel, és visszaírt `Q`-val kérdezi le. |
+| `GZXH482910573YQ` | Csak kilenc számjegy: nem Xinghe Freight formátum. A Peek ennek ellenére Xinghe Freightként ismeri fel, majd az első lekérdezéskor jelzi, hogy ez a fuvarozó nem ad ki ilyen számokat: ellenőrizd, nem maradt-e ki egy számjegy. |
 | `YL4829105736YQ` | `YL`, tíz számjegy és `YQ`: a [GZYL](carrier:gzyl) fuvarlevél-formátuma. Ugyanaz a követőrendszer, de másik szállítmányozó. |
 | `JXCAA4829105736YQ` | Szintén `YQ` a vége, mint sok kínai szállítmányozónál, de `JXC`-vel kezdődik: ez a [Juxi Express](carrier:juxi-express) száma. |
 

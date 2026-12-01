@@ -15,8 +15,8 @@ De nummer som Peek känner igen som Xinghe Freights består av `GZXH`, tio siffr
 | Nummer | Vad det är |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, tio siffror och `YQ`: Xinghe Freights standardformat. Peek väljer Xinghe Freight direkt. |
-| `GZXH4829105736Y` | `GZXH`, tio siffror och `Y`: saknar sista `Q`, men Peek lägger tillbaka `Q` automatiskt. |
-| `GZXH482910573YQ` | Bara nio siffror: inte Xinghe Freights format. Peek avvisar numret direkt så att du kan kontrollera om en siffra saknas. |
+| `GZXH4829105736Y` | Samma sak utan det sista `Q`:et, som det ofta skrivs: Peek väljer Xinghe Freight och frågar med `Q` tillagt igen. |
+| `GZXH482910573YQ` | Bara nio siffror: inte Xinghe Freights format. Peek väljer ändå Xinghe Freight, men säger vid första sökningen att transportören inte utfärdar nummer som det här: kontrollera om en siffra saknas. |
 | `YL4829105736YQ` | `YL`, tio siffror och `YQ`: fraktsedelsformatet för [GZYL](carrier:gzyl). Samma spårningssystem, men en annan speditör. |
 | `JXCAA4829105736YQ` | Slutar också på `YQ`, som många kinesiska speditörers nummer gör, men börjar med `JXC`: ett nummer från [Juxi Express](carrier:juxi-express). |
 

@@ -15,7 +15,8 @@ Numbrid, mida Peek tunneb Xinghe Freighti omadena, on GZXH, kümme numbrit ja YQ
 | Number | Mis see on |
 | --- | --- |
 | `GZXH4829105736YQ` | GZXH, kümme numbrit ja YQ: Xinghe Freighti kuju. Peek määrab Xinghe Freighti kohe. |
-| `GZXH482910573YQ` | Ainult üheksa numbrit: ei vasta Xinghe kujule. Kontrolli, kas mõni number jäi puudu. |
+| `GZXH4829105736Y` | Sama ilma viimase Q-ta, nagu seda sageli sisestatakse: Peek määrab Xinghe Freighti ja lisab päringuks Q tagasi. |
+| `GZXH482910573YQ` | Ainult üheksa numbrit: ei vasta Xinghe kujule. Peek määrab siiski Xinghe Freighti, kuid ütleb esimesel päringul, et see vedaja selliseid numbreid ei väljasta: kontrolli, kas mõni number jäi puudu. |
 | `YL4829105736YQ` | YL, kümme numbrit ja YQ: [GZYL-i](carrier:gzyl) saatelehtede kuju. Sama jälgija, teine ekspediitor. |
 | `JXCAA4829105736YQ` | Lõpeb samuti tähtedega YQ nagu paljude Hiina ekspediitorite numbrid, kuid algab tähtedega JXC: [Juxi Expressi](carrier:juxi-express) number. |
 

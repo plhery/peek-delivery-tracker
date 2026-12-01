@@ -15,7 +15,8 @@ I numeri che [Peek](/) riconosce come spedizioni di Xinghe Freight sono formati 
 | Numero | Che cos'è |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, dieci cifre e `YQ`: il formato di Xinghe Freight. Peek riconosce subito il corriere. |
-| `GZXH482910573YQ` | Solo nove cifre: non rispetta il formato di Xinghe Freight. Controlla che non manchi una cifra. |
+| `GZXH4829105736Y` | Lo stesso senza la `Q` finale, come spesso viene digitato: Peek riconosce Xinghe Freight e lo cerca rimettendo la `Q`. |
+| `GZXH482910573YQ` | Solo nove cifre: non rispetta il formato di Xinghe Freight. Peek riconosce comunque Xinghe Freight, poi alla prima verifica avvisa che il corriere non emette numeri come questo: controlla che non manchi una cifra. |
 | `YL4829105736YQ` | `YL`, dieci cifre e `YQ`: il formato delle lettere di vettura di [GZYL](carrier:gzyl). Usa lo stesso sistema di ricerca, ma è un altro spedizioniere. |
 | `JXCAA4829105736YQ` | Termina anch'esso con `YQ`, come molti numeri di spedizionieri cinesi, ma inizia con `JXC`: è un codice di Juxi Express. |
 

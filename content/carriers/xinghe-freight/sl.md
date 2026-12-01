@@ -15,7 +15,8 @@ Sledite pošiljki Xinghe Freight (星和货运, 广州星和货运代理有限�
 | Številka | Kaj je |
 | --- | --- |
 | `GZXH4829105736YQ` | GZXH, deset števk in YQ: oblika Xinghe Freight. Peek takoj prepozna Xinghe Freight. |
-| `GZXH482910573YQ` | Samo devet števk: ne ustreza obliki Xinghe. Preverite, ali manjka števka. |
+| `GZXH4829105736Y` | Enako brez končnega Q, kot se pogosto vtipka: Peek prepozna Xinghe Freight in pošlje poizvedbo z dodanim Q. |
+| `GZXH482910573YQ` | Samo devet števk: ne ustreza obliki Xinghe. Peek vseeno prepozna Xinghe Freight, nato pa ob prvi poizvedbi sporoči, da ta prevoznik ne izdaja takšnih številk: preverite, ali manjka števka. |
 | `YL4829105736YQ` | YL, deset števk in YQ: oblika tovornih listov [GZYL](carrier:gzyl). Isti sledilnik, drug špediter. |
 | `JXCAA4829105736YQ` | Prav tako se konča z YQ, kot številke mnogih kitajskih špediterjev, a se začne z JXC: številka [Juxi Express](carrier:juxi-express). |
 

@@ -15,7 +15,8 @@ Os códigos que o Peek reconhece como da Xinghe Freight têm GZXH, dez dígitos 
 | Código | O que é |
 | --- | --- |
 | `GZXH4829105736YQ` | GZXH, dez dígitos e YQ: formato da Xinghe Freight. O Peek identifica a Xinghe Freight na hora. |
-| `GZXH482910573YQ` | Apenas nove dígitos: não segue o formato da Xinghe. Confira se falta um dígito. |
+| `GZXH4829105736Y` | O mesmo sem o Q final, como costuma ser digitado: o Peek identifica a Xinghe Freight e consulta com o Q de volta. |
+| `GZXH482910573YQ` | Apenas nove dígitos: não segue o formato da Xinghe. O Peek identifica a Xinghe Freight mesmo assim e, na primeira consulta, avisa que a transportadora não emite códigos como este: confira se falta um dígito. |
 | `YL4829105736YQ` | YL, dez dígitos e YQ: formato dos conhecimentos da [GZYL](carrier:gzyl). Mesmo rastreador, outra agente de cargas. |
 | `JXCAA4829105736YQ` | Também termina em YQ, como muitos códigos de agentes chinesas, mas começa com JXC: código da [Juxi Express](carrier:juxi-express). |
 

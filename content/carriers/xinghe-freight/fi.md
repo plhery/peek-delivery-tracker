@@ -15,8 +15,8 @@ Seurantanumerot, jotka Peek tunnistaa Xinghe Freightin lähetyksiksi, sisältäv
 | Numero | Mikä se on |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, kymmenen numeroa ja `YQ`: Xinghe Freightin vakiomuoto. Peek tunnistaa Xinghe Freightin heti. |
-| `GZXH4829105736Y` | `GZXH`, kymmenen numeroa ja `Y`: viimeinen `Q` puuttuu, mutta Peek palauttaa sen automaattisesti. |
-| `GZXH482910573YQ` | Vain yhdeksän numeroa: ei ole Xinghe Freightin muoto. Peek hylkää numeron heti, jotta voit tarkistaa puuttuvan numeron. |
+| `GZXH4829105736Y` | Sama ilman viimeistä `Q`-kirjainta, kuten se usein kirjoitetaan: Peek tunnistaa Xinghe Freightin ja lisää `Q`-kirjaimen takaisin kyselyyn. |
+| `GZXH482910573YQ` | Vain yhdeksän numeroa: ei ole Xinghe Freightin muoto. Peek tunnistaa silti Xinghe Freightin, mutta kertoo ensimmäisessä kyselyssä, ettei tämä kuljetusyhtiö anna tällaisia seurantanumeroita: tarkista, puuttuuko yksi numero. |
 | `YL4829105736YQ` | `YL`, kymmenen numeroa ja `YQ`: [GZYL:n](carrier:gzyl) rahtikirjamuoto. Sama seuranta-alusta, mutta toinen huolitsija. |
 | `JXCAA4829105736YQ` | Päättyy myös kirjaimiin `YQ` monien kiinalaisten huolitsijoiden tavoin, mutta alkaa `JXC`: [Juxi Expressin](carrier:juxi-express) numero. |
 

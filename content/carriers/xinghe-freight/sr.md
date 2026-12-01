@@ -15,7 +15,8 @@ Brojevi koje Peek prepoznaje kao brojeve Xinghe Freight-a sastoje se od GZXH, de
 | Broj | Šta je to |
 | --- | --- |
 | `GZXH4829105736YQ` | GZXH, deset cifara i YQ: format Xinghe Freight-a. Peek odmah navodi Xinghe Freight. |
-| `GZXH482910573YQ` | Samo devet cifara: nije format Xinghe-a. Proverite da li nedostaje cifra. |
+| `GZXH4829105736Y` | Isto bez završnog Q, kako se često ukuca: Peek navodi Xinghe Freight i šalje upit sa vraćenim Q. |
+| `GZXH482910573YQ` | Samo devet cifara: nije format Xinghe-a. Peek ipak navodi Xinghe Freight, a pri prvom upitu javlja da ovaj prevoznik ne izdaje ovakve brojeve: proverite da li nedostaje cifra. |
 | `YL4829105736YQ` | YL, deset cifara i YQ: format tovarnih listova prevoznika [GZYL](carrier:gzyl). Isti tragač, drugi špediter. |
 | `JXCAA4829105736YQ` | Takođe se završava na YQ, kao i brojevi mnogih kineskih špeditera, ali počinje sa JXC: broj prevoznika [Juxi Express](carrier:juxi-express). |
 

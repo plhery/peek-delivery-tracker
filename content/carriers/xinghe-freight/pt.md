@@ -15,7 +15,8 @@ Os números que o [Peek](/) identifica como envios da Xinghe Freight são compos
 | Número | O que é |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, dez algarismos e `YQ`: a estrutura da Xinghe Freight. O Peek identifica logo a transportadora. |
-| `GZXH482910573YQ` | Apenas nove algarismos: não corresponde à estrutura da Xinghe. Confirma se falta um algarismo. |
+| `GZXH4829105736Y` | O mesmo sem o `Q` final, como é muitas vezes escrito: o Peek identifica a Xinghe Freight e faz a consulta com o `Q` reposto. |
+| `GZXH482910573YQ` | Apenas nove algarismos: não corresponde à estrutura da Xinghe. O Peek identifica na mesma a Xinghe Freight e, na primeira consulta, avisa que esta transportadora não emite números como este: confirma se falta um algarismo. |
 | `YL4829105736YQ` | `YL`, dez algarismos e `YQ`: a estrutura das cartas de porte da [GZYL](carrier:gzyl). Usa o mesmo sistema de seguimento, mas é outro transitário. |
 | `JXCAA4829105736YQ` | Também termina em `YQ`, como muitos códigos de transitários chineses, mas começa por `JXC`: é um número da Juxi Express. |
 

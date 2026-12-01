@@ -15,8 +15,8 @@ Codurile pe care Peek le recunoaște ca aparținând Xinghe Freight au `GZXH`, z
 | Cod | Ce reprezintă |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, zece cifre și `YQ`: formatul Xinghe Freight. Peek identifică Xinghe Freight pe loc. |
-| `GZXH4829105736Y` | `GZXH`, zece cifre și `Y`: lipsește ultima literă `Q`, dar Peek o adaugă automat. |
-| `GZXH482910573YQ` | Doar nouă cifre: nu este formatul Xinghe Freight. Peek respinge codul imediat ca să verifici dacă lipsește o cifră. |
+| `GZXH4829105736Y` | Același cod fără ultimul `Q`, cum e tastat adesea: Peek identifică Xinghe Freight și face interogarea cu `Q` pus la loc. |
+| `GZXH482910573YQ` | Doar nouă cifre: nu este formatul Xinghe Freight. Peek identifică totuși Xinghe Freight, apoi la prima interogare anunță că acest curier nu emite coduri ca acesta: verifică dacă lipsește o cifră. |
 | `YL4829105736YQ` | `YL`, zece cifre și `YQ`: formatul de AWB al [GZYL](carrier:gzyl). Același tracker, alt expeditor. |
 | `JXCAA4829105736YQ` | Se termină tot cu `YQ`, ca mulți expeditori chinezi, dar începe cu `JXC`: cod [Juxi Express](carrier:juxi-express). |
 

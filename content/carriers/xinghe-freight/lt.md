@@ -15,7 +15,8 @@ Peek atpažįstami Xinghe Freight numeriai sudaryti iš `GZXH`, dešimties skait
 | Numeris | Kas tai yra |
 | --- | --- |
 | `GZXH4829105736YQ` | `GZXH`, dešimt skaitmenų ir `YQ`: Xinghe Freight formatas. Peek iš karto priskiria Xinghe Freight. |
-| `GZXH482910573YQ` | Tik devyni skaitmenys: neatitinka Xinghe formato. Patikrink, ar nepraleistas skaitmuo. |
+| `GZXH4829105736Y` | Tas pats be paskutinės `Q`, kaip dažnai įvedama: Peek priskiria Xinghe Freight ir užklausą siunčia su grąžinta `Q`. |
+| `GZXH482910573YQ` | Tik devyni skaitmenys: neatitinka Xinghe formato. Peek vis tiek priskiria Xinghe Freight, bet per pirmąją užklausą praneša, kad šis vežėjas tokių numerių neišduoda: patikrink, ar nepraleistas skaitmuo. |
 | `YL4829105736YQ` | `YL`, dešimt skaitmenų ir `YQ`: [GZYL](carrier:gzyl) važtaraščių formatas. Ta pati sekimo sistema, kitas ekspeditorius. |
 | `JXCAA4829105736YQ` | Taip pat baigiasi `YQ`, kaip daugelio Kinijos ekspeditorių numeriai, bet prasideda `JXC`: tai [Juxi Express](carrier:juxi-express) numeris. |
 

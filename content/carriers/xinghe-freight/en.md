@@ -15,7 +15,8 @@ The numbers Peek knows as Xinghe Freight's are GZXH, ten digits and YQ, 16 chara
 | Number | What it is |
 | --- | --- |
 | `GZXH4829105736YQ` | GZXH, ten digits and YQ: Xinghe Freight's layout. Peek names Xinghe Freight straight away. |
-| `GZXH482910573YQ` | Only nine digits: not Xinghe's layout. Check for a missing digit. |
+| `GZXH4829105736Y` | The same without the final Q, as it is often typed: Peek names Xinghe Freight and asks with the Q put back. |
+| `GZXH482910573YQ` | Only nine digits: not Xinghe's layout. Peek still names Xinghe Freight, then says at the first check that the carrier doesn't issue numbers like this one: check for a missing digit. |
 | `YL4829105736YQ` | YL, ten digits and YQ: the layout of [GZYL](carrier:gzyl)'s waybills. Same tracker, another forwarder. |
 | `JXCAA4829105736YQ` | Also ends in YQ, as many Chinese forwarders' numbers do, but starts with JXC: a [Juxi Express](carrier:juxi-express) number. |
 

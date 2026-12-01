@@ -15,7 +15,8 @@ Los números que Peek asocia a Xinghe Freight tienen GZXH, diez cifras y YQ: 16 
 | Número | Qué es |
 | --- | --- |
 | `GZXH4829105736YQ` | GZXH, diez cifras y YQ: el formato de Xinghe Freight. Peek identifica a Xinghe Freight al instante. |
-| `GZXH482910573YQ` | Solo nueve cifras: no es el formato de Xinghe. Comprueba si falta algún dígito. |
+| `GZXH4829105736Y` | Lo mismo sin la Q final, como se suele teclear: Peek identifica a Xinghe Freight y hace la consulta volviendo a añadir la Q. |
+| `GZXH482910573YQ` | Solo nueve cifras: no es el formato de Xinghe. Peek identifica igualmente a Xinghe Freight y, en la primera consulta, avisa de que el transportista no emite números como este: comprueba si falta algún dígito. |
 | `YL4829105736YQ` | YL, diez cifras y YQ: el formato de las cartas de porte de [GZYL](carrier:gzyl). Usa el mismo sistema de seguimiento, pero es otro transitario. |
 | `JXCAA4829105736YQ` | También acaba en YQ, como los números de muchos transitarios chinos, pero empieza por JXC: es un número de Juxi Express, no de Xinghe. |
 

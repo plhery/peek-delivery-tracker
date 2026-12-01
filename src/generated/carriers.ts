@@ -20618,6 +20618,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#055aa1"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-otslezhivanie",
+      "title": "Отслеживание ECMS Express: номера, сканы и кто доставляет",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-otslezhivanie",
@@ -23734,6 +23742,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-vidstezhennia",
+      "title": "Відстеження ECMS Express: номери, скани і хто доставляє",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-vidstezhennia",
@@ -24280,6 +24296,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-pakket-volgen",
+      "title": "ECMS Express tracking: nummers, scans en bezorging",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-pakket-volgen",
@@ -24664,6 +24688,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu spårning: SWECN…YQ-nummer, statusar och leverans",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-spara-paket",
+      "title": "ECMS Express spårning: nummer, skanningar och leverans",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",
@@ -25052,6 +25084,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-sporing",
+      "title": "ECMS Express sporing: numre, scanninger og levering",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-spor-pakke",
@@ -25412,6 +25452,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu sporing: SWECN…YQ-numre, statuser og levering",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-sporing",
+      "title": "ECMS Express sporing: numre, skanninger og levering",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",
@@ -25784,6 +25832,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#055aa1"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-paketin-seuranta",
+      "title": "ECMS Express seuranta: numerot, skannaukset ja jakelu",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-paketin-seuranta",
@@ -26146,6 +26202,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-sledovani-zasilek",
+      "title": "ECMS Express sledování: čísla, skeny a kdo doručuje",
+      "name": "ECMS Express",
+      "color": "#12823d"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-sledovani-zasilek",
@@ -26498,6 +26562,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland sledovanie: číslo PL, statusy a doručenie",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "ecms-express",
+      "catalog": "ecms-express",
+      "slug": "ecms-express-sledovanie-zasielok",
+      "title": "ECMS Express sledovanie: čísla, skeny a kto doručuje",
+      "name": "ECMS Express",
+      "color": "#12823d"
     },
     {
       "id": "jd-logistics",

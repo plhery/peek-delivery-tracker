@@ -25483,7 +25483,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-paketin-seuranta",
-      "title": "China Post seuranta: numerot, tilat ja toimittaja",
+      "title": "China Post -seuranta: numerot, tilat ja toimittaja",
       "name": "China Post",
       "color": "#006d46"
     },
@@ -25813,7 +25813,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sledovani-zasilek",
-      "title": "China Post sledování: číslo, stavy a kdo doručuje",
+      "title": "Sledování China Post: číslo, stavy a kdo doručuje",
       "name": "China Post",
       "color": "#006d46"
     },
@@ -27125,7 +27125,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-prosledyavane-na-pratka",
-      "title": "China Post проследяване: номер, статуси и кой доставя",
+      "title": "Проследяване на China Post: номер, статуси и кой доставя",
       "name": "China Post",
       "color": "#006d46"
     },
@@ -27495,7 +27495,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-entopismos-dematos",
-      "title": "China Post εντοπισμός: αριθμός, καταστάσεις και παράδοση",
+      "title": "Εντοπισμός China Post: αριθμός, καταστάσεις και παράδοση",
       "name": "China Post",
       "color": "#006d46"
     },

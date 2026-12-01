@@ -1,5 +1,5 @@
 ---
-title: China Post εντοπισμός: αριθμός, καταστάσεις και παράδοση
+title: Εντοπισμός China Post: αριθμός, καταστάσεις και παράδοση
 description: Εντοπίστε δέμα China Post ή EMS σε CN: τύποι αριθμών UPU S10 (L, R, C, E, U), μετάφραση κινεζικών σαρώσεων, παράδοση από τοπικό ταχυδρομείο, 11183/11185.
 slug: china-post-entopismos-dematos
 published: 2026-11-29

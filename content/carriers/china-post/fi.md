@@ -1,5 +1,5 @@
 ---
-title: China Post seuranta: numerot, tilat ja toimittaja
+title: China Post -seuranta: numerot, tilat ja toimittaja
 description: Seuraa CN-päätteistä China Post- tai EMS-pakettia: UPU S10 -numerotyypit (L, R, C, E, U), kiinankieliset skannaukset, paikallinen posti ja 11183/11185.
 slug: china-post-paketin-seuranta
 published: 2026-11-29
@@ -118,7 +118,7 @@ Toimitusajat riippuvat valitusta palvelusta (EMS-pikapostista verrattuna tavalli
 
 ### Mitä 已妥投 tarkoittaa China Postin seurannassa?
 
-Se tarkoittaa toimitettua (esimerkiksi `【英国】已妥投` = toimitettu Isossa-Britanniassa). Koska lopullisen toimituksen hoiti paikallinen kansallinen postisi, tarkista ensin sen seuranta ja toimitustodiste, ellei mitään ole tullut perille: katso [toimitettu mutta ei saatu](guide:delivered-not-received).
+Se tarkoittaa, että paketti on toimitettu (esimerkiksi `【英国】已妥投` = toimitettu Isossa-Britanniassa). Koska lopullisen toimituksen hoiti paikallinen kansallinen postisi, tarkista ensin sen seuranta ja toimitustodiste, ellei mitään ole tullut perille: katso [toimitettu mutta ei saatu](guide:delivered-not-received).
 
 ### Kuka toimittaa China Post -paketit Yhdysvalloissa, Isossa-Britanniassa, Irlannissa, Kanadassa tai Australiassa?
 

@@ -1,12 +1,12 @@
 ---
 title: China Post csomagkövetés: szám, státuszok és kézbesítés
-description: Kövesd CN végű China Post vagy EMS csomagodat: UPU S10 számtípusok (L, R, C, E, U), kínai státuszok fordítása, átadás a helyi postának és 11183/11185.
+description: Kövesd a CN végű China Post vagy EMS csomagodat: UPU S10 számtípusok (L, R, C, E, U), kínai státuszok fordítása, átadás a helyi postának és 11183/11185.
 slug: china-post-csomagkovetes
 published: 2026-11-29
 updated: 2026-11-29
 ---
 
-Kövesd `CN` végű China Post vagy EMS csomagodat (két betű, kilenc számjegy és `CN`, az UPU S10 nemzetközi postai formátum) az ems.com.cn oldalon vagy a fenti mezőben. Mivel az UPU küldeményenként egyetlen S10 számot engedélyez, a saját nemzeti postád — az USA-ban az USPS, az Egyesült Királyságban a Royal Mail vagy a Parcelforce, Írországban az An Post, Kanadában a Canada Post vagy Ausztráliában az Australia Post — ugyanezen a számon kézbesíti, miután a csomag elhagyta Kínát; hivatalos tudakozódáshoz a China Post megköveteli, hogy a feladó a helyi postahivatalához forduljon (China Post vonalak: 8610 11183 az EMS, 8610 11185 a Postal Business számára).
+Kövesd a `CN` végű China Post vagy EMS csomagodat (két betű, kilenc számjegy és `CN`, az UPU S10 nemzetközi postai formátum) az ems.com.cn oldalon vagy a fenti mezőben. Mivel az UPU küldeményenként egyetlen S10 számot engedélyez, a saját nemzeti postád — az USA-ban az USPS, az Egyesült Királyságban a Royal Mail vagy a Parcelforce, Írországban az An Post, Kanadában a Canada Post vagy Ausztráliában az Australia Post — ugyanezen a számon kézbesíti, miután a csomag elhagyta Kínát; hivatalos tudakozódáshoz a China Post megköveteli, hogy a feladó a helyi postahivatalához forduljon (China Post vonalak: 8610 11183 az EMS, 8610 11185 a Postal Business számára).
 
 ## China Post követési szám: hogyan néz ki
 
@@ -96,7 +96,7 @@ A [Peek](/) azonnal China Postként ismeri fel a két betű, kilenc számjegy é
 
 A Peek a China Post saját követését olvassa. Ha a China Post telefonszám-számjegyeket kér, a Peek ehelyett megpróbálja a nyilvános előnézetet az ems.com.cn oldalon; a Peek soha nem kéri el tőled ezeket. Ha az előnézet is elutasítja és egyetlen követési szolgáltatásnál sincs meg a csomag, a Peek jelzi, hogy további adat szükséges: keresd meg a számot a China Post oldalán a négy számjeggyel. A China Post a látogatóknak csak a három legfrissebb szkennelést adja meg, ezért a Peek hozzáadja a felvétel dátumát, amikor a China Post megadja, és teljesebb előzményt vesz át követési szolgáltatásoktól, ha valamelyiknek van.
 
-Megjeleníti a státuszt, az előzményeket minden szkennelés hivatalával (kínaiul írt hivatal a városa neve szerint, vagy ahogyan szerepel, ahol a Peek nem tudja elhelyezni) és a célországot. A szkennelések angolul jelennek meg, ahol a Peek ismeri a China Post szövegét, egyébként kínaiul. A China Post saját szkennelései kínai idő szerintiek, még a te országodba érkezés is; a nemzeti postádtól átmásolt későbbi szkennelések általában megtartják annak a postának a helyi idejét. A Peek minden szkennelést az eszközöd időzónájában mutat; a peektracker.com oldalon, valamint az iPhone és Android alkalmazásokban az előzmények a „Times are in your time zone:” szöveggel és annak nevével végződnek. A China Post nem ad meg várható kézbesítési dátumot, súlyt vagy átvételi pontot, a Peek pedig elhagyja a szolgáltatás nevét, az elérhetőségeket, a feladó és címzett adatait, a futárok nevét és telefonszámát, valamint a térképkoordinátákat.
+Megjeleníti a státuszt, az előzményeket minden szkennelés hivatalával (kínaiul írt hivatal a városa neve szerint, vagy ahogyan szerepel, ahol a Peek nem tudja elhelyezni) és a célországot. A szkennelések angolul jelennek meg, ahol a Peek ismeri a China Post szövegét, egyébként kínaiul. A China Post saját szkennelései kínai idő szerintiek, még a te országodba érkezés is; a nemzeti postádtól átmásolt későbbi szkennelések általában megtartják annak a postának a helyi idejét. A Peek minden szkennelést az eszközöd időzónájában mutat; a peektracker.com oldalon, valamint az iPhone és Android alkalmazásokban az előzmények a „Times are in your time zone:” szöveggel és az időzóna nevével végződnek. A China Post nem ad meg várható kézbesítési dátumot, súlyt vagy átvételi pontot, a Peek pedig elhagyja a szolgáltatás nevét, az elérhetőségeket, a feladó és címzett adatait, a futárok nevét és telefonszámát, valamint a térképkoordinátákat.
 
 `CN` végű számnál, amint a China Post megnevezi az országodat, a Peek ugyanezzel a számmal megkérdezi a nemzeti postádat is (USPS, Royal Mail, An Post, Canada Post vagy Australia Post; az Egyesült Királyságba menő EMS számoknál Parcelforce), és átvált rá, amint friss szkenneléseket mutat, megtartva a China Post előzményeit. Ha a China Post nem nevez meg országot, a Peek a tiédből indul ki: az iPhone és Android alkalmazásokban a telefonon beállított régióból; a peektracker.com oldalon abból az országból, ahonnan a csomagot hozzáadtad.
 
@@ -118,7 +118,7 @@ A kézbesítési idő a választott szolgáltatástól (EMS gyorsposta a hagyom�
 
 ### Mit jelent az 已妥投 a China Post követésében?
 
-Azt jelenti, hogy kézbesítve (például `【英国】已妥投` = kézbesítve az Egyesült Királyságban). Mivel a végső kézbesítést a helyi nemzeti postád végezte, először az ő követésüket és kézbesítési igazolásukat ellenőrizd, ha semmi nem érkezett meg: lásd [kézbesítve, de nem kaptad meg](guide:delivered-not-received).
+Azt jelenti, hogy a csomagot kézbesítették (például `【英国】已妥投` = kézbesítve az Egyesült Királyságban). Mivel a végső kézbesítést a helyi nemzeti postád végezte, először az ő követésüket és kézbesítési igazolásukat ellenőrizd, ha semmi nem érkezett meg: lásd [kézbesítve, de nem kaptad meg](guide:delivered-not-received).
 
 ### Ki kézbesíti a China Post csomagokat az USA-ban, az Egyesült Királyságban, Írországban, Kanadában vagy Ausztráliában?
 

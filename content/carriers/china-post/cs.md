@@ -1,5 +1,5 @@
 ---
-title: China Post sledování: číslo, stavy a kdo doručuje
+title: Sledování China Post: číslo, stavy a kdo doručuje
 description: Sledujte balík China Post nebo EMS končící na CN: typy čísel UPU S10 (L, R, C, E, U), překlad čínských skenů, předání poště a linky 11183/11185.
 slug: china-post-sledovani-zasilek
 published: 2026-11-29
@@ -63,7 +63,7 @@ China Post balík letecky odešle; ve vaší zemi ho přes celnici až k vašim 
 
 - **Spojené státy**: [USPS](carrier:usps).
 - **Spojené království**: [Royal Mail](carrier:royal-mail). Provede balík britskou celnicí a oznámí vám, zda je splatná DPH nebo clo. Čísla EMS (začínající na E) přecházejí místo toho k [Parcelforce](carrier:parcelforce), britskému provozovateli EMS.
-- **Irsko**: [An Post](carrier:an-post). Od 1. listopadu 2026 EU přidává manipulační poplatek 2 € za druh zboží; pokud ho obchod nenaúčtoval v košíku, An Post si o něj řekne spolu se clem a případnou DPH před doručením.
+- **Irsko**: [An Post](carrier:an-post). Od 1. listopadu 2026 EU přidává manipulační poplatek 2 € za druh zboží; pokud ho obchod nenaúčtoval při placení objednávky, An Post si o něj řekne spolu se clem a případnou DPH před doručením.
 - **Kanada**: [Canada Post](carrier:canada-post). Vyhledejte číslo v jejím nástroji Track; pokud se nic nezobrazí, Canada Post vás žádá, aby odesílatel zahájil šetření u pošty ve své zemi.
 - **Austrálie**: [Australia Post](carrier:australia-post). Uvádí, že sledování zásilek ze zahraničí závisí na službě použité v zemi odeslání a že celní řízení může trvat až 15 dnů.
 
@@ -96,7 +96,7 @@ China Post neuvádí, jakými jazyky se na linkách mluví. Formální reklamaci
 
 Peek čte vlastní sledování China Post. Když China Post požaduje číslice telefonního čísla, Peek místo toho zkusí veřejný náhled na ems.com.cn; Peek je po vás nikdy nechce. Pokud i náhled odmítne a žádná sledovací služba balík nemá, Peek oznámí, že je potřeba více údajů: vyhledejte číslo na webu China Post s těmi čtyřmi číslicemi. China Post dává návštěvníkům jen tři nejnovější skeny, takže Peek přidá datum přijetí, pokud ho China Post uvede, a převezme úplnější historii ze sledovacích služeb, když ji některá má.
 
-Zobrazuje stav, historii s provozovnou každého skenu (provozovna psaná čínsky pojmenovaná podle města, nebo původně, kde ji Peek nedokáže zařadit) a cílovou zemi. Skeny se zobrazují anglicky tam, kde Peek zná formulaci China Post, jinak čínsky. China Post časuje své vlastní skeny podle čínského času, včetně příletu do vaší země; pozdější skeny zkopírované od vaší národní pošty si obvykle ponechávají místní čas té pošty. Peek zobrazuje každý sken v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android končí historie textem „Times are in your time zone:“ a jeho názvem. China Post neuvádí očekávané datum doručení, hmotnost ani výdejní místo a Peek vynechává název služby, kontakty, údaje odesílatele a příjemce, jména a telefonní čísla kurýrů i souřadnice na mapě.
+Zobrazuje stav, historii s provozovnou každého skenu (provozovna psaná čínsky pojmenovaná podle města, nebo tak, jak je napsaná, kde ji Peek nedokáže zařadit) a cílovou zemi. Skeny se zobrazují anglicky tam, kde Peek zná formulaci China Post, jinak čínsky. China Post časuje své vlastní skeny podle čínského času, včetně příletu do vaší země; pozdější skeny zkopírované od vaší národní pošty si obvykle ponechávají místní čas té pošty. Peek zobrazuje každý sken v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android končí historie textem „Times are in your time zone:“ a jeho názvem. China Post neuvádí očekávané datum doručení, hmotnost ani výdejní místo a Peek vynechává název služby, kontakty, údaje odesílatele a příjemce, jména a telefonní čísla kurýrů i souřadnice na mapě.
 
 U čísla končícího na `CN`, jakmile China Post uvede vaši zemi, Peek se stejným číslem osloví i vaši národní poštu (USPS, Royal Mail, An Post, Canada Post nebo Australia Post; Parcelforce u zásilek EMS do Spojeného království) a přepne na ni, jakmile zobrazí nové skeny, přičemž historii China Post zachová. Pokud China Post zemi neuvede, Peek se řídí vaší: v aplikacích pro iPhone a Android regionem nastaveným v telefonu; na peektracker.com zemí, ze které jste balík přidali.
 

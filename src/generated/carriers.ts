@@ -23670,6 +23670,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-vidstezhennia",
+      "title": "Відстеження Huaya Express: номери HYYT і де зупиняються",
+      "name": "Huaya Express",
+      "color": "#e60013"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-vidstezhennia",
@@ -24208,6 +24216,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0068AC"
     },
     {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-pakket-volgen",
+      "title": "Huaya Express tracking: HYYT-nummers en waar ze stoppen",
+      "name": "Huaya Express",
+      "color": "#e60013"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-pakket-volgen",
@@ -24568,6 +24584,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun spårning: AMTS-nummer, statusar och kontakt",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-spara-paket",
+      "title": "Huaya Express spårning: HYYT-nummer och var de slutar",
+      "name": "Huaya Express",
+      "color": "#e60013"
     },
     {
       "id": "topyou",
@@ -24954,6 +24978,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun sporing: AMTS-numre, skanninger og kontakt",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-spor-pakke",
+      "title": "Huaya Express sporing: HYYT-numre og hvor de stopper",
+      "name": "Huaya Express",
+      "color": "#e60013"
     },
     {
       "id": "topyou",
@@ -25656,6 +25688,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-paketin-seuranta",
+      "title": "Huaya Express seuranta: HYYT-numerot ja missä ne loppuvat",
+      "name": "Huaya Express",
+      "color": "#e60013"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-paketin-seuranta",
@@ -26010,6 +26050,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-sledovani-zasilek",
+      "title": "Huaya Express sledování: čísla HYYT a kde se zastavují",
+      "name": "Huaya Express",
+      "color": "#e60013"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-sledovani-zasilek",
@@ -26338,6 +26386,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun sledovanie: čísla AMTS, skeny a kontakty",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "huaya-express",
+      "catalog": "huaya-express",
+      "slug": "huaya-express-sledovanie-zasielok",
+      "title": "Huaya Express sledovanie: čísla HYYT a kde sa zastavujú",
+      "name": "Huaya Express",
+      "color": "#e60013"
     },
     {
       "id": "topyou",

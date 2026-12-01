@@ -1188,9 +1188,9 @@ describe('carrier detection', () => {
     for (const number of ['SP029692510000920746', 'SP029692510000901479', 'SP029692450001607639']) {
       expect(detectCarrier(number)).toBe('spee-dee');
     }
-    // The official tracker also exposes SP followed by 16 digits.
-    // Source: https://packages.speedeedelivery.com/package_progress.php
-    expect(detectCarrier('SP9999999999999980')).toBe('spee-dee');
+    // SP followed by 16 digits is left to Super Parcel Track, whose own tracker holds parcels in that
+    // shape; no public Spee-Dee barcode has it.
+    expect(detectCarrier('SP9999999999999980')).toBe('super-parcel-track');
     expect(detectCarrier('SP000000000000001')).toBe('unknown');
     expect(detectCarrier('SP00000000000000001')).toBe('unknown');
     expectDirectTracking('spee-dee');

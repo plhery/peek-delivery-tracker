@@ -2569,6 +2569,17 @@ value class CarrierId(val rawValue: String) {
         val ShanghaiQuanna = CarrierId("shanghai-quanna")
         val UjdLogistics = CarrierId("ujd-logistics")
         val Zhijieda = CarrierId("zhijieda")
+        val AdaInternational = CarrierId("ada-international")
+        val EpsCrossBorder = CarrierId("eps-cross-border")
+        val Haoyu = CarrierId("haoyu")
+        val HongHaiChain = CarrierId("hong-hai-chain")
+        val Jiazhi = CarrierId("jiazhi")
+        val Meiyi = CarrierId("meiyi")
+        val Shenglitong = CarrierId("shenglitong")
+        val Skuare = CarrierId("skuare")
+        val Yatatong = CarrierId("yatatong")
+        val Zhichu = CarrierId("zhichu")
+        val Zonace = CarrierId("zonace")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5074,6 +5085,17 @@ value class CarrierId(val rawValue: String) {
             ShanghaiQuanna,
             UjdLogistics,
             Zhijieda,
+            AdaInternational,
+            EpsCrossBorder,
+            Haoyu,
+            HongHaiChain,
+            Jiazhi,
+            Meiyi,
+            Shenglitong,
+            Skuare,
+            Yatatong,
+            Zhichu,
+            Zonace,
         )
     }
 }

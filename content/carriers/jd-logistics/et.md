@@ -101,7 +101,7 @@ Lehel jingdonglogistics.com/Tracking või Hiina sees oleva paki puhul lehel jdl.
 
 ### Kes tarnib JD Logisticsi pakid USA-s?
 
-JD ei nimeta oma kohalikke partnereid. USA-s näitab JD ajalugu, et tarnib GOFO Express: pärast olekut `Handed over to Carrier` või `Handover to local carrier` tulevad JD enda jälgimises sammud nagu `Arrived at GOFO Regional Hub` ja `Arrived at GOFO Delivery Station`. Kui JD väljumisrida annab GOFO GFUS-numbri, jälgib Peek pakki ka GOFO jälgijas niipea, kui GOFO on selle skaneerinud.
+JD ei nimeta oma kohalikke partnereid. USA-s näitab JD ajalugu, et tarnib GOFO Express: pärast sammu `Handed over to Carrier` või `Handover to local carrier` tulevad JD enda jälgimises sammud nagu `Arrived at GOFO Regional Hub` ja `Arrived at GOFO Delivery Station`. Kui JD väljumisrida annab GOFO GFUS-numbri, jälgib Peek pakki ka GOFO jälgijas niipea, kui GOFO on selle skaneerinud.
 
 ### Miks minu JD Logisticsi jälgimine ei uuene?
 

@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-JD Logistics (京东物流, Jingdong Logistics) yra JD.com logistikos verslas, pats įtrauktas į Honkongo vertybinių popierių biržos sąrašą. Užsienyje jis veikia su prekių ženklais JoyLogistics ir JoyExpress: siunčia pardavėjų prekes iš savo sandėlių JAV, Jungtinėje Karalystėje, Australijoje ir kitose šalyse bei gabena siuntas iš Kinijos internetiniams pardavėjams. Sekite siuntą [tarptautiniame JD sekiklyje](https://www.jingdonglogistics.com/Tracking) anglų kalba arba įklijuokite numerį į aukščiau esantį laukelį. Numerį suteikia parduotuvė, išsiuntusi jūsų užsakymą.
+JD Logistics (京东物流, Jingdong Logistics) yra JD.com logistikos verslas, pats įtrauktas į Honkongo vertybinių popierių biržos sąrašą. Užsienyje jis veikia su prekių ženklais JoyLogistics ir JoyExpress: siunčia pardavėjų prekes iš savo sandėlių JAV, Jungtinėje Karalystėje, Australijoje ir kitose šalyse bei gabena internetinių pardavėjų siuntas iš Kinijos. Sekite siuntą [tarptautiniame JD sekiklyje](https://www.jingdonglogistics.com/Tracking) anglų kalba arba įklijuokite numerį į aukščiau esantį laukelį. Numerį suteikia parduotuvė, išsiuntusi jūsų užsakymą.
 
 ## JD Logistics sekimo numeris: kaip jis atrodo
 
@@ -43,7 +43,7 @@ Tarptautinis JD sekimas pateikia kiekvieną etapą anglų kalba su vieta, kur ji
 
 **Vietinio vežėjo numeris.** JD sekiklyje siuntos iš Kinijos eilutė `Departed from Warehouse.` baigiasi tekstu „Tracking no“ ir numeriu, kurį siuntai suteikė šalia jūsų pristatantis vežėjas (JAV – GOFO numeris, prasidedantis GFUS). Peek pašalina tą numerį iš eilutės, bet juo užklausia to vežėjo sekiklį, kai numerio forma nurodo vežėją, kaip GFUS ir 14 skaitmenų nurodo GOFO. Kai tik GOFO parodo bent tokį pat naują nuskaitymą kaip naujausias JD, Peek seka siuntą ten, išsaugo JD etapus istorijoje ir prie siuntos rodo „Delivery with GOFO Express“. Numerį, kurio Peek negali susieti su vežėju, patikrinkite vietinio vežėjo svetainėje.
 
-Kitus JD etapus Peek atpažįsta pagal kodą, kurį JD suteikia kiekvienam: užsakymas sukurtas („Label created“); muitinis tikrinimas pradėtas („At customs“); muitinis tikrinimas baigtas, iškrovimas arba pakrovimas rūšiavimo centre, iškrovimas paskirties padalinyje ir siunta, išsiųsta į užsienio rūšiavimo centrą arba į jį atvykusi („In transit“); JD kurjeris pakeliui pas jus („Out for delivery“); pasirašyta gavus („Delivered“). Kiekvienoje eilutėje išlieka pačios JD žodžiai. JD pristatymo eilutėje nurodomas kurjerio vardas ir telefono numeris: Peek abu praleidžia.
+Kitus JD etapus Peek atpažįsta pagal kodą, kurį JD suteikia kiekvienam: užsakymas sukurtas („Label created“); muitinis įforminimas pradėtas („At customs“); muitinis įforminimas baigtas, iškrovimas arba pakrovimas rūšiavimo centre, iškrovimas paskirties padalinyje ir siunta, išsiųsta į užsienio rūšiavimo centrą arba į jį atvykusi („In transit“); JD kurjeris pakeliui pas jus („Out for delivery“); pasirašyta gavus („Delivered“). Kiekvienoje eilutėje išlieka pačios JD žodžiai. JD pristatymo eilutėje nurodomas kurjerio vardas ir telefono numeris: Peek abu praleidžia.
 
 **Eilutės iš kiniško JD sekiklio.** Siuntai Kinijos viduje eilutės pateikiamos kinų kalba. Tarp jų: `京东快件已取件` (paimta iš siuntėjo), `已到达【…】` (atvyko į laužtiniuose skliaustuose nurodytą vietą: rūšiavimo centrą arba pristatymo skyrių prieš kurjerio maršrutą), `正在派送中` (vežama pristatyti) ir `已送达` (pristatyta).
 

@@ -55,7 +55,7 @@ Ostale JD-ove korake Peek čita prema kodu koji JD dodjeljuje svakome: kreirana 
 
 JD-ove stranice ne govore koliko pokušaja dostave radi lokalni prijevoznik ni gdje čeka paket nakon propuštene dostave: to ovisi o prijevozniku u vašoj zemlji. Pogledajte [propuštena dostava](guide:missed-delivery).
 
-**Carina.** Paket iz Kine prolazi kroz carinu u vašoj zemlji. Pravila JD-a za međunarodni ekspres iz Kine navode da pri carinjenju mogu nastati carine i porezi, da ih plaća pošiljatelj ili primatelj te da poštarina nije uključivala te troškove. Pitajte trgovinu je li vaša cijena to uključivala. Više u [paketi zadržani na carini](guide:customs).
+**Carina.** Paket iz Kine prolazi kroz carinu u vašoj zemlji. Pravila JD-a za međunarodni ekspres iz Kine navode da pri carinjenju mogu nastati carine i porezi, da ih plaća pošiljatelj ili primatelj te da poštarina ne uključuje te troškove. Pitajte trgovinu je li vaša cijena to uključivala. Više u [paketi zadržani na carini](guide:customs).
 
 ## Paket JD Logisticsa se ne ažurira, izgubljen je ili vraćen
 

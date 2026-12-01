@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-JD Logistics (京东物流, Jingdong Logistics) ir JD.com loģistikas uzņēmums, kas pats kotējas Honkongas biržā. Ārvalstīs tas strādā ar zīmoliem JoyLogistics un JoyExpress: nosūta pārdevēju preces no savām noliktavām ASV, Apvienotajā Karalistē, Austrālijā un citās valstīs, kā arī pārvadā pakas no Ķīnas interneta pārdevējiem. Izsekojiet paku [JD starptautiskajā izsekotājā](https://www.jingdonglogistics.com/Tracking) angļu valodā vai ielīmējiet numuru augšējā lodziņā. Numuru sniedz veikals, kas nosūtīja jūsu pasūtījumu.
+JD Logistics (京东物流, Jingdong Logistics) ir JD.com loģistikas uzņēmums, kas pats kotējas Honkongas biržā. Ārvalstīs tas strādā ar zīmoliem JoyLogistics un JoyExpress: nosūta pārdevēju preces no savām noliktavām ASV, Apvienotajā Karalistē, Austrālijā un citās valstīs, kā arī pārvadā interneta pārdevēju pakas no Ķīnas. Izsekojiet paku [JD starptautiskajā izsekotājā](https://www.jingdonglogistics.com/Tracking) angļu valodā vai ielīmējiet numuru augšējā lodziņā. Numuru sniedz veikals, kas nosūtīja jūsu pasūtījumu.
 
 ## JD Logistics izsekošanas numurs: kā tas izskatās
 

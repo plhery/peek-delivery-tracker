@@ -1,5 +1,5 @@
 ---
-title: iMile urmărire: numere, statusuri și cine livrează
+title: Urmărire iMile: numere, statusuri și cine livrează
 description: Urmărește un colet iMile: cum arată numerele iMile, ce înseamnă scanările în engleză, cine livrează în țara ta și cum contactezi iMile la întârzieri.
 slug: imile-urmarire-colet
 published: 2026-11-29
@@ -19,7 +19,7 @@ iMile nu publică niciun număr de exemplu. Formatele pe care le poartă coletel
 | `6010125000000` | 13 cifre care încep cu 6, următoarele șase având forma unei date (lună, zi, an): propriul număr de AWB al iMile. |
 | `49000000000000` | 14 cifre care încep cu 49: întâlnit pe coletele iMile din Italia. DPD, BRT și Chronopost folosesc și ele 14 cifre, deci forma singură nu este suficientă, dar Peek întreabă iMile printre primii. |
 | `3000000000000` | 13 cifre care încep cu 3: adesea al iMile, dar FAN Courier și alți curieri încep și ei numere de 13 cifre cu 3. Forma singură nu este suficientă: Peek întreabă iMile împreună cu ei. |
-| `2000000000000` | Alte numere de 13 cifre: nu este unul dintre formatele iMile. Delhivery, Yunda și Korea Post folosesc 13 cifre. |
+| `2000000000000` | Alte numere de 13 cifre: nu corespund niciunui format iMile. Delhivery, Yunda și Korea Post folosesc 13 cifre. |
 | `LP00000000000000` | Nu este iMile, ci [Cainiao](carrier:cainiao), referința logistică a AliExpress. |
 
 Pe pagina de urmărire a iMile, introdu-l sub „TYPE YOUR ORDER NUMBER”; istoricul apare sub „ORDER STATUS”. Un număr pe care iMile nu îl cunoaște lasă acea casetă goală, fără eroare. Dacă nu găsești niciun număr, vezi [unde găsești un număr de urmărire](guide:find-tracking-number), apoi întreabă magazinul.
@@ -102,7 +102,7 @@ Pentru comanda propriu-zisă, magazinul este mai rapid. El a rezervat iMile și 
 
 Peek citește urmărirea iMile în engleză. Afișează statusul, istoricul cu centrul sau localitatea fiecărei scanări pe o hartă și țara de destinație, cu orele scanărilor citite după ceasul acelei țări și afișate în fusul orar al dispozitivului tău. Pentru un colet pe care Cainiao îl transportă din China pentru iMile, Peek adaugă scanările anterioare ale Cainiao (ridicare, sortare, export, zbor, import) înaintea istoricului iMile.
 
-Peek afișează ziua programată de cel mai recent rând `Shipment is scheduled to` ca livrare estimată, până la o încercare eșuată, o problemă, sosirea la un punct de ridicare, livrare, un retur sau o scanare datată după acea zi. Omite zborul programat al iMile, dovada de livrare, cine a semnat, datele de contact și detaliile de plată, și elimină telefonul șoferului și linia telefonică iMile din scanări. Etichete precum „Out for delivery” și „Delivery attempted” sunt ale lui Peek; rândurile scanărilor apar exact așa cum le-a scris iMile. Peek verifică până la fiecare 10 minute, și până la fiecare 2 minute de la ora 6:00 ora locală în ziua în care iMile scanează coletul ca ieșit în livrare, cât timp răspunde urmărirea proprie a iMile (prin servicii de urmărire, la fiecare 15 minute în acea zi). După două zile fără noutăți (12 ore cât timp coletul încă afișează „Label created” sau „Received by carrier”), Peek verifică din oră în oră. Te poate notifica pentru „Every scan”, „Important steps” sau „Delivery only”. Nu poate contacta iMile sau magazinul în locul tău.
+Peek afișează ziua programată de cel mai recent rând `Shipment is scheduled to` ca livrare estimată, până la o încercare eșuată, o problemă, sosirea la un punct de ridicare, livrare, un retur sau o scanare datată după acea zi. Omite zborul programat al iMile, dovada de livrare, cine a semnat, datele de contact și detaliile de plată, și elimină telefonul șoferului și linia telefonică iMile din scanări. Etichete precum „Out for delivery” și „Delivery attempted” sunt ale lui Peek; rândurile scanărilor apar exact așa cum le-a scris iMile. Peek verifică până la fiecare 10 minute, și până la fiecare 2 minute de la 6:00, ora locală, în ziua în care iMile scanează coletul ca ieșit în livrare, cât timp răspunde urmărirea proprie a iMile (prin servicii de urmărire, la fiecare 15 minute în acea zi). După două zile fără noutăți (12 ore cât timp coletul încă afișează „Label created” sau „Received by carrier”), Peek verifică din oră în oră. Te poate notifica pentru „Every scan”, „Important steps” sau „Delivery only”. Nu poate contacta iMile sau magazinul în locul tău.
 
 ## Întrebări despre urmărirea iMile
 

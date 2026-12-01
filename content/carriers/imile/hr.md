@@ -19,7 +19,7 @@ iMile ne objavljuje ogledni broj. Oblici koje nose paketi iMilea, s izmišljenim
 | `6010125000000` | 13 znamenki koje počinju sa 6, pri čemu sljedećih šest tvori datum (mjesec, dan, godina): vlastiti broj tovarnog lista iMilea. |
 | `49000000000000` | 14 znamenki koje počinju s 49: viđeno na paketima iMilea u Italiji. DPD, BRT i Chronopost također koriste 14 znamenki, pa sam oblik nije dovoljan, ali Peek pita iMile među prvima. |
 | `3000000000000` | 13 znamenki koje počinju s 3: često iMile, ali FAN Courier i drugi prijevoznici također počinju 13-znamenkaste brojeve s 3. Sam oblik nije dovoljan: Peek pita iMile zajedno s njima. |
-| `2000000000000` | Drugi 13-znamenkasti brojevi: nije jedan od oblika iMilea. Delhivery, Yunda i Korea Post koriste 13 znamenki. |
+| `2000000000000` | Drugi 13-znamenkasti brojevi: nisu oblici iMilea. Delhivery, Yunda i Korea Post koriste 13 znamenki. |
 | `LP00000000000000` | Nije iMile nego [Cainiao](carrier:cainiao), logistička referenca AliExpressa. |
 
 Na stranici za praćenje iMilea upišite ga pod „TYPE YOUR ORDER NUMBER“; povijest se prikazuje pod „ORDER STATUS“. Broj koji iMile ne poznaje ostavlja to polje praznim, bez pogreške. Ako ne možete pronaći nijedan broj, pogledajte [gdje pronaći broj za praćenje](guide:find-tracking-number), pa pitajte trgovinu.
@@ -42,7 +42,7 @@ Skenovi iMilea u nastavku navedeni su u njegovu engleskom tekstu, kako ih čita 
 | `User not at home` | Pokušaj nije uspio: ovo je vozačev razlog. |
 | `Delivery attempt finished,return to Local logistics company warehouse.` | Nakon neuspjelog pokušaja paket se vratio u stanicu. |
 | `The delivery method has been confirmed with the recipient as Self-Pickup.` | Nakon neuspjelog pokušaja dogovorili ste se da ćete paket preuzeti sami. Još se nije pomaknuo. |
-| `The parcel has been delivered to …. Please collect your parcel promptly at … using your pickup code.` | Čeka na preuzimnom mjestu navedenom u retku, na danoj adresi: preuzmite ga svojim kodom za preuzimanje. „Delivered“ znači na to mjesto, ne vama; Peek prikazuje „Ready for pickup“. |
+| `The parcel has been delivered to …. Please collect your parcel promptly at … using your pickup code.` | Čeka na mjestu preuzimanja navedenom u retku, na danoj adresi: preuzmite ga svojim kodom za preuzimanje. „Delivered“ znači na to mjesto, ne vama; Peek prikazuje „Ready for pickup“. |
 | `【Contact Error】need to return.` | Vozač vas nije mogao dobiti i počinje povrat. |
 | `Your order has been delivered successfully.` | Dostavljeno. |
 | `Order delivery failed, returning to sender.` | Vraća se natrag pošiljatelju. |
@@ -62,7 +62,7 @@ Usluga International Dropship Delivery tvrtke iMile navodi „Self-owned last-mi
 
 **SAD, Kanada i Irska.** Nijedna od te tri države nije na popisu ureda iMilea, a stranice iMilea ne navode tko tamo dostavlja njegove pakete. Pitajte trgovinu koji prijevoznik dostavlja i nastavite provjeravati stranicu za praćenje iMilea.
 
-**Neuspjeli pokušaji i preuzimanje.** iMile za ove države ne objavljuje pravila o broju pokušaja, obavijestima ni roku čuvanja paketa. Njegovi vlastiti skenovi govore što se dogodilo: vozačev razlog, zatim paket natrag u stanici, pa nova runda, `【Contact Error】need to return.` ili, ako ste se dogovorili za preuzimanje, redak s preuzimnim mjestom gdje čeka (vidi gore). iMile među svojim uslugama navodi PUDO (preuzimna i predajna mjesta), ali u ovim državama ne imenuje nijedno. Njegova opća ČPP, napisana većinom za UAE, navode:
+**Neuspjeli pokušaji i preuzimanje.** iMile za ove države ne objavljuje pravila o broju pokušaja, obavijestima ni roku čuvanja paketa. Njegovi vlastiti skenovi govore što se dogodilo: vozačev razlog, zatim paket natrag u stanici, pa nova runda, `【Contact Error】need to return.` ili, ako ste se dogovorili za preuzimanje, redak s mjestom preuzimanja gdje čeka (vidi gore). iMile među svojim uslugama navodi PUDO (mjesta za preuzimanje i predaju), ali u ovim državama ne imenuje nijedno. Njegova opća ČPP, napisana većinom za UAE, navode:
 
 - njegova korisnička linija prima „rescheduling requests“;
 - za promjenu adrese obratite se korisničkoj podršci „before the shipment reaches the final delivery stage“ ili upotrijebite iMile Online Bot;
@@ -102,7 +102,7 @@ Za samu narudžbu trgovina je brža. Ona je angažirala iMile i može otvoriti p
 
 Peek čita praćenje iMilea na engleskom. Prikazuje status, povijest s centrom ili mjestom svakog skena na karti te odredišnu državu, pri čemu se vremena skenova čitaju prema satu te države i prikazuju u vremenskoj zoni vašeg uređaja. Za paket koji Cainiao prevozi iz Kine za iMile, Peek dodaje ranija skeniranja Cainiaoa (preuzimanje, sortiranje, izvoz, let, uvoz) ispred povijesti iMilea.
 
-Peek prikazuje dan zakazan najnovijim retkom `Shipment is scheduled to` kao očekivanu dostavu sve do neuspjelog pokušaja, problema, dolaska na preuzimno mjesto, dostave, povrata ili skena datiranog nakon tog dana. Izostavlja planirani let iMilea, dokaz o dostavi, tko je potpisao, kontakte i podatke o plaćanju te iz skenova uklanja vozačev telefon i korisničku liniju iMilea. Oznake poput „Out for delivery“ i „Delivery attempted“ jesu Peekove vlastite; redci skenova prikazuju se onako kako ih je napisao iMile. Peek provjerava do svakih 10 minuta, i do svake 2 minute od 6:00 po lokalnom vremenu na dan kada iMile skenira paket u dostavi, dok god odgovara vlastito praćenje iMilea (putem servisa za praćenje svakih 15 minuta tog dana). Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svaki sat. Može vas obavještavati za „Every scan“, „Important steps“ ili „Delivery only“. Ne može umjesto vas kontaktirati iMile ni trgovinu.
+Peek prikazuje dan zakazan najnovijim retkom `Shipment is scheduled to` kao očekivanu dostavu sve do neuspjelog pokušaja, problema, dolaska na mjesto preuzimanja, dostave, povrata ili skena datiranog nakon tog dana. Izostavlja planirani let iMilea, dokaz o dostavi, tko je potpisao, kontakte i podatke o plaćanju te iz skenova uklanja vozačev telefon i korisničku liniju iMilea. Oznake poput „Out for delivery“ i „Delivery attempted“ jesu Peekove vlastite; redci skenova prikazuju se onako kako ih je napisao iMile. Peek provjerava do svakih 10 minuta, i do svake 2 minute od 6:00 po lokalnom vremenu na dan kada iMile skenira paket u dostavi, dok god odgovara vlastito praćenje iMilea (putem servisa za praćenje svakih 15 minuta tog dana). Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svaki sat. Može vas obavještavati za „Every scan“, „Important steps“ ili „Delivery only“. Ne može umjesto vas kontaktirati iMile ni trgovinu.
 
 ## Pitanja o praćenju iMile
 

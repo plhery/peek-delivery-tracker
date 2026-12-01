@@ -1,5 +1,5 @@
 ---
-title: iMile sledovanie: čísla, stavy a kto doručuje
+title: Sledovanie iMile: čísla, stavy a kto doručuje
 description: Sledujte balík iMile: ako vyzerajú čísla iMile, čo znamenajú anglické skeny, kto doručuje vo vašej krajine a ako kontaktovať iMile pri zdržaní.
 slug: imile-sledovanie-zasielok
 published: 2026-11-29

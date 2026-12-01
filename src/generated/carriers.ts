@@ -26175,7 +26175,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-sledovanie-zasielok",
-      "title": "iMile sledovanie: čísla, stavy a kto doručuje",
+      "title": "Sledovanie iMile: čísla, stavy a kto doručuje",
       "name": "iMile",
       "color": "#0032a0"
     },
@@ -26875,7 +26875,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-urmarire-colet",
-      "title": "iMile urmărire: numere, statusuri și cine livrează",
+      "title": "Urmărire iMile: numere, statusuri și cine livrează",
       "name": "iMile",
       "color": "#0032a0"
     },
@@ -27213,7 +27213,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-prosledyavane-na-pratka",
-      "title": "iMile проследяване: номера, статуси и кой доставя",
+      "title": "Проследяване на iMile: номера, статуси и кой доставя",
       "name": "iMile",
       "color": "#0032a0"
     },
@@ -27591,7 +27591,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-entopismos-dematos",
-      "title": "iMile εντοπισμός: αριθμοί, καταστάσεις και παράδοση",
+      "title": "Εντοπισμός iMile: αριθμοί, καταστάσεις και παράδοση",
       "name": "iMile",
       "color": "#0032a0"
     },

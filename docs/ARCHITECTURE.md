@@ -492,7 +492,8 @@ Key server modules:
     calls a tracking number ("Sendungsnummer 1234567899", in bold or italics too), on its line
     or alone on the line above it as a shop's table prints one, when its shape fits a carrier
     without proving one, as most couriers' plain digits do; the carriers are then asked. A
-    number holds a digit, so no word is ever one. Invisible padding is dropped before the
+    number holds a digit, so no word is ever one. A number read out of a link stands whole in
+    it and in one case, so no run cut out of a mailing tool's encoded value is one. Invisible padding is dropped before the
     reading. It reads at most 16,000 characters, with patterns that stay linear on any
     input, so no email holds the server up. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name, without trademark signs or legal form and in

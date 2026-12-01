@@ -98,8 +98,21 @@ function withoutBankAccounts(line: string): string {
   }
   return out;
 }
-/** Whether a number read out of a link's own text stands in it once its percent escapes are set apart. */
-const standsInLink = (link: string, number: string) => link.replace(PERCENT_ESCAPE, ' ').toUpperCase().includes(number.toUpperCase());
+/**
+ * Whether a number read out of a link's own text stands in it once its percent escapes are set apart: whole, with no
+ * letter or digit either side, and written in one case. A run cut out of a mailing tool's encoded value, after a
+ * tracking word the encoding happened to spell, mixes cases and runs on from its letters.
+ */
+const standsInLink = (link: string, number: string) => {
+  const plain = link.replace(PERCENT_ESCAPE, ' ');
+  const upper = plain.toUpperCase(), wanted = number.toUpperCase();
+  for (let at = upper.indexOf(wanted); at >= 0; at = upper.indexOf(wanted, at + 1)) {
+    const written = plain.slice(at, at + wanted.length);
+    const whole = !/[\p{L}\p{N}]/u.test(plain[at - 1] ?? '') && !/[\p{L}\p{N}]/u.test(plain[at + wanted.length] ?? '');
+    if (whole && !(/\p{Ll}/u.test(written) && /\p{Lu}/u.test(written))) return true;
+  }
+  return false;
+};
 /** Each shop's order number, tried in turn and read without regard to case. The iPhone reads the same file. */
 const ORDER_NUMBERS = rules.shops.map(({ shop, pattern }) => ({ shop: shop as OrderShop, pattern: new RegExp(pattern, 'i') }));
 

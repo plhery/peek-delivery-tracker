@@ -58,6 +58,16 @@ describe('reading the field', () => {
     expect(read('Your parcel 1ZDEMO202600000001, 100% on time')).toEqual([['1ZDEMO202600000001', 'ups']]);
   });
 
+  it('reads no number cut out of a mailing tool\'s encoded value after a tracking word it happens to spell', () => {
+    const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
+    const value = (tail: string) => `https://shop.example/_t/c/A1234567-1234567B12345678-C12DE345?l=QWxsb3c9dHJ1ZSZhPWIrc0Ruaw+bG9yZW0y+${tail}&c=AB12CD34`;
+    expect(read(`View your order\n${value('xyTrack12ab34cDe56FgHiJkLmNo')}`)).toEqual([]);
+    expect(read(`View your order\n${value('qwColis12ab34cDe56FgHiJkLmNo')}`)).toEqual([]);
+    // A number a link names whole, in either case, is still read.
+    expect(read('Track it\nhttps://track.example/status?tracking=1ZDEMO202600000001')).toEqual([['1ZDEMO202600000001', 'ups']]);
+    expect(read('Track it\nhttps://track.example/status?tracking=1zdemo202600000001')).toEqual([['1ZDEMO202600000001', 'ups']]);
+  });
+
   it('reads no number after a tax or company-number label', () => {
     const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
     // Made-up numbers in Amazon's country-and-ten-digits shape, which VAT numbers share.

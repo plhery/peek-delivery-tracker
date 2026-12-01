@@ -103,7 +103,7 @@ Revisa que no falte ningún carácter en el código `CK` o `WYB` y confirma con 
 
 ### ¿Cómo contactar con atención al cliente de BFE Express?
 
-Escribe de lunes a viernes de 9:00 a 18:00 (excepto feriados) con tu código completo al correo de tu país en [bfeexpress.com/contactUS](https://www.bfeexpress.com/contactUS): Argentina `info@ar.bfeexpress.com`, Perú `info@pe.bfeexpress.com`, Uruguay `info@uy.bfeexpress.com`, EE. UU. `info@us.bfeexpress.com` , Paraguay `info_py@bfeexpress.com` y Costa Rica `info@cr.bfeexpress.com`.
+Escribe de lunes a viernes de 9:00 a 18:00 (excepto feriados) con tu código completo al correo de tu país en [bfeexpress.com/contactUS](https://www.bfeexpress.com/contactUS): Argentina `info@ar.bfeexpress.com`, Perú `info@pe.bfeexpress.com`, Uruguay `info@uy.bfeexpress.com`, EE. UU. `info@us.bfeexpress.com`, Paraguay `info_py@bfeexpress.com` y Costa Rica `info@cr.bfeexpress.com`.
 
 :::sources
 - [BFE Express](https://www.bfeexpress.com/)

@@ -10,5 +10,11 @@
     "line": "Rückgabe bis 8. Januar 2027",
     "until": "2027-01-08",
     "then": "Drop „Rückgabe bis 8. Januar 2027“ from the three Apple sources that list it, and „Weihnachtsrückgabe“ from Apple's returns source."
+  },
+  {
+    "page": "guides/allegro-orders/pl.md",
+    "line": "W dni robocze od 9 listopada do 23 grudnia 2026",
+    "until": "2026-12-23",
+    "then": "Drop the sentence on Allegro One Kurier's later cut-off, from „W dni robocze od 9 listopada do 23 grudnia 2026“ to „skrócić ten termin do 20:00.“, unless Allegro's One Fulfillment seller page gives a new season's window."
   }
 ]

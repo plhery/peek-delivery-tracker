@@ -30,6 +30,11 @@ XYL-Ships avaldab oma jälgimissündmused inglise keeles, jälgides pakki Hiina 
 | `Shipment inbound in sorting center` | XYL-Ships võttis paki vastu ja skaneeris selle oma lähtesorteerimiskeskuses. | „In transit“ |
 | `Departed from sorting center`, `Arrived at sorting warehouse`, `Leaving warehouse` | Liigub läbi lähteriigi sorteerimisladude enne põhiveole üleandmist. | „In transit“ |
 | `Hand over to transportation company`, `Departed from origin transportation center`, `Arrived at destination transportation center` | Üle antud rahvusvahelisele põhiveo vedajale, lahkus Hiinast ja saabus sihtriigi vastuvõtukeskusesse. | „In transit“ |
+| `Package in transit. Flight containing package has departed.`, `Package in transit. Flight containing package has arrived.` | Pakki vedav lend väljus ja seejärel maandus, enne tolli. | „In transit“ |
+| `Arrival at the entry customs checkpoint`, `Initiated customs clearance at destination country.` | Sihtriigi piiritollis, kus imporditollivormistus on käimas. | „At customs“ |
+| `Detained by customs officials`, `The package is currently under inspection at locally ,awaiting release` | Toll peab pakki kinni või kontrollib seda ega ole seda veel vabastanud (esimene rida kordub iga päev, kui pakk on kinni peetud). | „At customs“ |
+| `Customs clearance delayed: … in duties pending payment` | Toll peab pakki kinni, kuni real nimetatud tollimaksud (summa ja selle valuuta) on tasutud. | „At customs“ |
+| `Arriving at the local sorting warehouse` | Sihtriigi sorteerimislaos pärast imporditollivormistust. | „In transit“ |
 | `Released and the package is being transferred`, `Package is being transferred locally` | Lubatud sihtriiki ja liigub kohalikku riigisisesesse ülekandesse. | „In transit“ |
 | `Transfer again, send to the transportation partner department`, `Arrival at transportation partner department, waiting for processing`, `Leaving transportation partner department, sent to the transit hub` | Üle antud kohaliku tarnepartneri töötlusosakonnale ja saadetud selle transiidisõlme. | „In transit“ |
 | `Arriving at the transit hub, waiting for distribution`, `Leave the transit hub, transport to the destination city`, `Arriving at the destination city, about to distribute to the post office` | Sorteeritud piirkondlikus transiidisõlmes ja transporditud sinu sihtlinna kohalikuks üleandmiseks. | „In transit“ |

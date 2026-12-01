@@ -30,6 +30,11 @@ XYL-Ships 的追踪轨迹以英文发布，记录包裹从中国始发分拣中�
 | `Shipment inbound in sorting center` | XYL-Ships 已在始发分拣中心收货并入库扫描。 | “运输中” |
 | `Departed from sorting center`、`Arrived at sorting warehouse`、`Leaving warehouse` | 包裹正在始发地各分拣仓流转，准备交接国际干线。 | “运输中” |
 | `Hand over to transportation company`、`Departed from origin transportation center`、`Arrived at destination transportation center` | 已交由国际干线承运商，离开中国并抵达目的国进境转运中心。 | “运输中” |
+| `Package in transit. Flight containing package has departed.`、`Package in transit. Flight containing package has arrived.` | 载有包裹的航班已起飞并随后落地，此时尚未清关。 | “运输中” |
+| `Arrival at the entry customs checkpoint`、`Initiated customs clearance at destination country.` | 已到达目的国入境口岸海关，进口清关正在进行。 | “清关中” |
+| `Detained by customs officials`、`The package is currently under inspection at locally ,awaiting release` | 海关正在扣留或查验包裹，尚未放行（第一条在包裹被扣留期间每天重复出现）。 | “清关中” |
+| `Customs clearance delayed: … in duties pending payment` | 海关扣留包裹，直至缴清该条状态中列明的税费（金额及币种）。 | “清关中” |
+| `Arriving at the local sorting warehouse` | 位于目的国的分拣仓库，已完成进口清关。 | “运输中” |
 | `Released and the package is being transferred`、`Package is being transferred locally` | 已放行进入目的国并开始当地国内转运。 | “运输中” |
 | `Transfer again, send to the transportation partner department`、`Arrival at transportation partner department, waiting for processing`、`Leaving transportation partner department, sent to the transit hub` | 已转交当地派送合作伙伴的处理部门，并正发往其转运枢纽。 | “运输中” |
 | `Arriving at the transit hub, waiting for distribution`、`Leave the transit hub, transport to the destination city`、`Arriving at the destination city, about to distribute to the post office` | 在区域转运枢纽完成分拣并运往你的目的城市，准备移交当地网点。 | “运输中” |

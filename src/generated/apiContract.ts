@@ -1867,11 +1867,13 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^\\d{14}$",
-        "confidence": "low"
+        "confidence": "low",
+        "lastResort": true
       },
       {
         "pattern": "^\\d{24}$",
-        "confidence": "low"
+        "confidence": "low",
+        "lastResort": true
       }
     ],
     "aliases": [
@@ -5101,6 +5103,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^ZA\\d{11}$",
         "confidence": "high",
         "checksum": "s10-serial"
+      },
+      {
+        "pattern": "^98\\d{11}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingUrlTemplate": "https://www.ems.com.cn/mailtracking/you_jian_cha_xun.html",
@@ -5715,6 +5722,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JD0146\\d{14}J$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^JD00(?!0(?:090|061|064|268|269|368))\\d{18}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.dhl.com/gb-en/home/tracking.html",
@@ -13342,7 +13353,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?=[A-Z0-9]*[A-Z])[A-Z0-9]{8}$",
+        "pattern": "^(?=[A-Z0-9]*[A-Z])(?![A-Z0-9]*\\d{5})[A-Z0-9]{8}$",
         "confidence": "low",
         "servedCountriesOnly": true
       },
@@ -20503,7 +20514,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Toronto",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "groupe-guilbault"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -42079,6 +42090,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JTC\\d{12}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^JMX\\d{12}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://toms.360lion.com/track",
@@ -43284,7 +43299,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Chicago",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "performance-freight"
     },
     "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/pfeg.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
     "linkRules": [
@@ -43352,7 +43367,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Los_Angeles",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "stg-ltl"
     },
     "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/fro.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
     "linkRules": [
@@ -50800,7 +50815,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/New_York",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "fmd-distribution"
     },
     "trackingUrlTemplate": "https://tracking.carrierlogistics.com/scripts/fmd.pol/boldetail.htm?wbtn=PRO&wpro1={trackingNumber}",
     "linkRules": [
@@ -52170,7 +52185,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/New_York",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "national-delivery-systems"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -87670,6 +87685,101 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://zntdex.nextsls.com/tracking/app#/tracking"
+  },
+  "dafang-international": {
+    "displayName": "Dafang International Express",
+    "aliases": [
+      "达方国际快递",
+      "达方国际"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#c62828",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "dafang-international"
+    },
+    "trackingUrlTemplate": "http://df.hlsz56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "df.hlsz56.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://df.hlsz56.com:8082/trackIndex.htm"
+  },
+  "xinshi-tongda": {
+    "displayName": "Xinshi Tongda International",
+    "aliases": [
+      "新时通达",
+      "新时通达国际物流",
+      "深圳市新时通达国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#6a1b9a",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "xinshi-tongda"
+    },
+    "trackingUrlTemplate": "http://xstd.hailei2018.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "xstd.hailei2018.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://xstd.hailei2018.com:8082/trackIndex.htm"
+  },
+  "yingfengda-supply-chain": {
+    "displayName": "Yingfengda Supply Chain",
+    "aliases": [
+      "盈风达",
+      "盈风达供应链",
+      "深圳盈风达供应链管理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#00838f",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "yingfengda-supply-chain"
+    },
+    "trackingUrlTemplate": "http://szyfd.hailei2018.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "szyfd.hailei2018.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://szyfd.hailei2018.com:8082/trackIndex.htm"
   }
 } as const;
 
@@ -90404,7 +90514,10 @@ export const CARRIER_IDS = [
   "yunyi-scm",
   "zhixuan-yuncang",
   "zhiye-scm",
-  "zhongnan-tongda"
+  "zhongnan-tongda",
+  "dafang-international",
+  "xinshi-tongda",
+  "yingfengda-supply-chain"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

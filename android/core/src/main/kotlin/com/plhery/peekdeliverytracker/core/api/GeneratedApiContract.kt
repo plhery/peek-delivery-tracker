@@ -3126,6 +3126,66 @@ value class CarrierId(val rawValue: String) {
         val ZhongqiInternational = CarrierId("zhongqi-international")
         val ZhuojieInternational = CarrierId("zhuojie-international")
         val Zoosam = CarrierId("zoosam")
+        val TwoThousandSixHundredSixtyExpress = CarrierId("2660-express")
+        val AbacusExpressLogistics = CarrierId("abacus-express-logistics")
+        val AcrTransportes = CarrierId("acr-transportes")
+        val AncorasEMargens = CarrierId("ancoras-e-margens")
+        val AssociatedAirServices = CarrierId("associated-air-services")
+        val Avfast = CarrierId("avfast")
+        val AxisGlobalFreight = CarrierId("axis-global-freight")
+        val BnmLogistics = CarrierId("bnm-logistics")
+        val CeCouriers = CarrierId("ce-couriers")
+        val DeadlineCouriers = CarrierId("deadline-couriers")
+        val DespatchPoint = CarrierId("despatch-point")
+        val DxPartners = CarrierId("dx-partners")
+        val EastwestCargo = CarrierId("eastwest-cargo")
+        val EpisodioVolumoso = CarrierId("episodio-volumoso")
+        val EstafetasAoMinuto = CarrierId("estafetas-ao-minuto")
+        val Expressair = CarrierId("expressair")
+        val FlyTime = CarrierId("fly-time")
+        val Gallytrans = CarrierId("gallytrans")
+        val GatewayInternationalUk = CarrierId("gateway-international-uk")
+        val Gigantexpress = CarrierId("gigantexpress")
+        val HrAir = CarrierId("hr-air")
+        val IcrWorldwide = CarrierId("icr-worldwide")
+        val IctGb = CarrierId("ict-gb")
+        val ImpactExpressUk = CarrierId("impact-express-uk")
+        val InterCompanyDespatch = CarrierId("inter-company-despatch")
+        val LcaInternational = CarrierId("lca-international")
+        val LeiriLogistica = CarrierId("leiri-logistica")
+        val Logbox = CarrierId("logbox")
+        val LogixCouriers = CarrierId("logix-couriers")
+        val Mark3International = CarrierId("mark-3-international")
+        val MinsterWorldwide = CarrierId("minster-worldwide")
+        val MiracleInternational = CarrierId("miracle-international")
+        val MissionExpress = CarrierId("mission-express")
+        val Mudacarga = CarrierId("mudacarga")
+        val NationwideCourierService = CarrierId("nationwide-courier-service")
+        val OneStopLogistics = CarrierId("one-stop-logistics")
+        val OnflightCouriers = CarrierId("onflight-couriers")
+        val PearlCouriers = CarrierId("pearl-couriers")
+        val PerformWorldwide = CarrierId("perform-worldwide")
+        val QuickshiftUk = CarrierId("quickshift-uk")
+        val RapidDespatch = CarrierId("rapid-despatch")
+        val RlrExpress = CarrierId("rlr-express")
+        val RstDirect = CarrierId("rst-direct")
+        val SentidoDoTempo = CarrierId("sentido-do-tempo")
+        val Ship2u = CarrierId("ship2u")
+        val SuperiorLogistics = CarrierId("superior-logistics")
+        val SurespeedCouriers = CarrierId("surespeed-couriers")
+        val TaTransportes = CarrierId("ta-transportes")
+        val TeamAirExpress = CarrierId("team-air-express")
+        val TeamGlobalUk = CarrierId("team-global-uk")
+        val ThinkWorldwide = CarrierId("think-worldwide")
+        val TimeDefiniteLogistics = CarrierId("time-definite-logistics")
+        val Transagueda = CarrierId("transagueda")
+        val Transam = CarrierId("transam")
+        val Transcruzado = CarrierId("transcruzado")
+        val TrilhosDinamicos = CarrierId("trilhos-dinamicos")
+        val Trivialscore = CarrierId("trivialscore")
+        val Ttmb = CarrierId("ttmb")
+        val Velta = CarrierId("velta")
+        val Zedcarz = CarrierId("zedcarz")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -6188,6 +6248,66 @@ value class CarrierId(val rawValue: String) {
             ZhongqiInternational,
             ZhuojieInternational,
             Zoosam,
+            TwoThousandSixHundredSixtyExpress,
+            AbacusExpressLogistics,
+            AcrTransportes,
+            AncorasEMargens,
+            AssociatedAirServices,
+            Avfast,
+            AxisGlobalFreight,
+            BnmLogistics,
+            CeCouriers,
+            DeadlineCouriers,
+            DespatchPoint,
+            DxPartners,
+            EastwestCargo,
+            EpisodioVolumoso,
+            EstafetasAoMinuto,
+            Expressair,
+            FlyTime,
+            Gallytrans,
+            GatewayInternationalUk,
+            Gigantexpress,
+            HrAir,
+            IcrWorldwide,
+            IctGb,
+            ImpactExpressUk,
+            InterCompanyDespatch,
+            LcaInternational,
+            LeiriLogistica,
+            Logbox,
+            LogixCouriers,
+            Mark3International,
+            MinsterWorldwide,
+            MiracleInternational,
+            MissionExpress,
+            Mudacarga,
+            NationwideCourierService,
+            OneStopLogistics,
+            OnflightCouriers,
+            PearlCouriers,
+            PerformWorldwide,
+            QuickshiftUk,
+            RapidDespatch,
+            RlrExpress,
+            RstDirect,
+            SentidoDoTempo,
+            Ship2u,
+            SuperiorLogistics,
+            SurespeedCouriers,
+            TaTransportes,
+            TeamAirExpress,
+            TeamGlobalUk,
+            ThinkWorldwide,
+            TimeDefiniteLogistics,
+            Transagueda,
+            Transam,
+            Transcruzado,
+            TrilhosDinamicos,
+            Trivialscore,
+            Ttmb,
+            Velta,
+            Zedcarz,
         )
     }
 }

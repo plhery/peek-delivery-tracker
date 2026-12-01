@@ -3129,6 +3129,66 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let zhongqiInternational = CarrierID(rawValue: "zhongqi-international")
     static let zhuojieInternational = CarrierID(rawValue: "zhuojie-international")
     static let zoosam = CarrierID(rawValue: "zoosam")
+    static let twoThousandSixHundredSixtyExpress = CarrierID(rawValue: "2660-express")
+    static let abacusExpressLogistics = CarrierID(rawValue: "abacus-express-logistics")
+    static let acrTransportes = CarrierID(rawValue: "acr-transportes")
+    static let ancorasEMargens = CarrierID(rawValue: "ancoras-e-margens")
+    static let associatedAirServices = CarrierID(rawValue: "associated-air-services")
+    static let avfast = CarrierID(rawValue: "avfast")
+    static let axisGlobalFreight = CarrierID(rawValue: "axis-global-freight")
+    static let bnmLogistics = CarrierID(rawValue: "bnm-logistics")
+    static let ceCouriers = CarrierID(rawValue: "ce-couriers")
+    static let deadlineCouriers = CarrierID(rawValue: "deadline-couriers")
+    static let despatchPoint = CarrierID(rawValue: "despatch-point")
+    static let dxPartners = CarrierID(rawValue: "dx-partners")
+    static let eastwestCargo = CarrierID(rawValue: "eastwest-cargo")
+    static let episodioVolumoso = CarrierID(rawValue: "episodio-volumoso")
+    static let estafetasAoMinuto = CarrierID(rawValue: "estafetas-ao-minuto")
+    static let expressair = CarrierID(rawValue: "expressair")
+    static let flyTime = CarrierID(rawValue: "fly-time")
+    static let gallytrans = CarrierID(rawValue: "gallytrans")
+    static let gatewayInternationalUk = CarrierID(rawValue: "gateway-international-uk")
+    static let gigantexpress = CarrierID(rawValue: "gigantexpress")
+    static let hrAir = CarrierID(rawValue: "hr-air")
+    static let icrWorldwide = CarrierID(rawValue: "icr-worldwide")
+    static let ictGb = CarrierID(rawValue: "ict-gb")
+    static let impactExpressUk = CarrierID(rawValue: "impact-express-uk")
+    static let interCompanyDespatch = CarrierID(rawValue: "inter-company-despatch")
+    static let lcaInternational = CarrierID(rawValue: "lca-international")
+    static let leiriLogistica = CarrierID(rawValue: "leiri-logistica")
+    static let logbox = CarrierID(rawValue: "logbox")
+    static let logixCouriers = CarrierID(rawValue: "logix-couriers")
+    static let mark3International = CarrierID(rawValue: "mark-3-international")
+    static let minsterWorldwide = CarrierID(rawValue: "minster-worldwide")
+    static let miracleInternational = CarrierID(rawValue: "miracle-international")
+    static let missionExpress = CarrierID(rawValue: "mission-express")
+    static let mudacarga = CarrierID(rawValue: "mudacarga")
+    static let nationwideCourierService = CarrierID(rawValue: "nationwide-courier-service")
+    static let oneStopLogistics = CarrierID(rawValue: "one-stop-logistics")
+    static let onflightCouriers = CarrierID(rawValue: "onflight-couriers")
+    static let pearlCouriers = CarrierID(rawValue: "pearl-couriers")
+    static let performWorldwide = CarrierID(rawValue: "perform-worldwide")
+    static let quickshiftUk = CarrierID(rawValue: "quickshift-uk")
+    static let rapidDespatch = CarrierID(rawValue: "rapid-despatch")
+    static let rlrExpress = CarrierID(rawValue: "rlr-express")
+    static let rstDirect = CarrierID(rawValue: "rst-direct")
+    static let sentidoDoTempo = CarrierID(rawValue: "sentido-do-tempo")
+    static let ship2u = CarrierID(rawValue: "ship2u")
+    static let superiorLogistics = CarrierID(rawValue: "superior-logistics")
+    static let surespeedCouriers = CarrierID(rawValue: "surespeed-couriers")
+    static let taTransportes = CarrierID(rawValue: "ta-transportes")
+    static let teamAirExpress = CarrierID(rawValue: "team-air-express")
+    static let teamGlobalUk = CarrierID(rawValue: "team-global-uk")
+    static let thinkWorldwide = CarrierID(rawValue: "think-worldwide")
+    static let timeDefiniteLogistics = CarrierID(rawValue: "time-definite-logistics")
+    static let transagueda = CarrierID(rawValue: "transagueda")
+    static let transam = CarrierID(rawValue: "transam")
+    static let transcruzado = CarrierID(rawValue: "transcruzado")
+    static let trilhosDinamicos = CarrierID(rawValue: "trilhos-dinamicos")
+    static let trivialscore = CarrierID(rawValue: "trivialscore")
+    static let ttmb = CarrierID(rawValue: "ttmb")
+    static let velta = CarrierID(rawValue: "velta")
+    static let zedcarz = CarrierID(rawValue: "zedcarz")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -6191,6 +6251,66 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .zhongqiInternational,
         .zhuojieInternational,
         .zoosam,
+        .twoThousandSixHundredSixtyExpress,
+        .abacusExpressLogistics,
+        .acrTransportes,
+        .ancorasEMargens,
+        .associatedAirServices,
+        .avfast,
+        .axisGlobalFreight,
+        .bnmLogistics,
+        .ceCouriers,
+        .deadlineCouriers,
+        .despatchPoint,
+        .dxPartners,
+        .eastwestCargo,
+        .episodioVolumoso,
+        .estafetasAoMinuto,
+        .expressair,
+        .flyTime,
+        .gallytrans,
+        .gatewayInternationalUk,
+        .gigantexpress,
+        .hrAir,
+        .icrWorldwide,
+        .ictGb,
+        .impactExpressUk,
+        .interCompanyDespatch,
+        .lcaInternational,
+        .leiriLogistica,
+        .logbox,
+        .logixCouriers,
+        .mark3International,
+        .minsterWorldwide,
+        .miracleInternational,
+        .missionExpress,
+        .mudacarga,
+        .nationwideCourierService,
+        .oneStopLogistics,
+        .onflightCouriers,
+        .pearlCouriers,
+        .performWorldwide,
+        .quickshiftUk,
+        .rapidDespatch,
+        .rlrExpress,
+        .rstDirect,
+        .sentidoDoTempo,
+        .ship2u,
+        .superiorLogistics,
+        .surespeedCouriers,
+        .taTransportes,
+        .teamAirExpress,
+        .teamGlobalUk,
+        .thinkWorldwide,
+        .timeDefiniteLogistics,
+        .transagueda,
+        .transam,
+        .transcruzado,
+        .trilhosDinamicos,
+        .trivialscore,
+        .ttmb,
+        .velta,
+        .zedcarz,
     ]
 
     init(from decoder: Decoder) throws {

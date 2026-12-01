@@ -87716,6 +87716,14 @@
     ]
   },
   {
+    "input": "AMTSO99999999FS",
+    "carrier": "mtscn",
+    "confidence": "high",
+    "candidates": [
+      "mtscn"
+    ]
+  },
+  {
     "input": "AMZ0001085019",
     "carrier": "unknown",
     "confidence": "none",
@@ -120874,6 +120882,14 @@
   },
   {
     "input": "SWECN999999999980YQ",
+    "carrier": "shouwu",
+    "confidence": "high",
+    "candidates": [
+      "shouwu"
+    ]
+  },
+  {
+    "input": "SWENC999999999970YQ",
     "carrier": "shouwu",
     "confidence": "high",
     "candidates": [

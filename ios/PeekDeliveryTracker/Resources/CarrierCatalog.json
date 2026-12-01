@@ -98869,6 +98869,1878 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "http://zoosam.jiyunamei.com:5903/track/ViewTrack"
+    },
+    "2660-express": {
+      "displayName": "2660 Express",
+      "aliases": [
+        "2660Express"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#7fbc53",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "2660-express"
+      },
+      "trackingUrlTemplate": "https://2660express.pt/pt/trk?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "2660express.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/trk/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://2660express.pt/pt/trk"
+    },
+    "abacus-express-logistics": {
+      "displayName": "Abacus Express Logistics",
+      "aliases": [
+        "Abacus Express Logistics Ltd",
+        "Abacus Express"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#101010",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "abacus-express-logistics"
+      },
+      "trackingUrlTemplate": "https://abacus.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "abacus.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://abacus.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.abacusexpresslogistics.com/contact-us/"
+    },
+    "acr-transportes": {
+      "displayName": "ACR Transportes",
+      "countries": [
+        "PT"
+      ],
+      "color": "#004773",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "acr-transportes"
+      },
+      "trackingUrlTemplate": "https://acrtransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "acrtransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://acrtransportes.pt/pt/tracking"
+    },
+    "ancoras-e-margens": {
+      "displayName": "Âncoras e Margens",
+      "aliases": [
+        "Âncoras e Margens Transportes Unip, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#003268",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ancoras-e-margens"
+      },
+      "trackingUrlTemplate": "https://ancorasemargens.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ancorasemargens.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ancorasemargens.pt/pt/tracking"
+    },
+    "associated-air-services": {
+      "displayName": "Associated Air Services",
+      "aliases": [
+        "Associated Air Services Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#003c7c",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "associated-air-services"
+      },
+      "trackingUrlTemplate": "https://associated.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "associated.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://associated.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.associatedair.co.uk/contact-us/"
+    },
+    "avfast": {
+      "displayName": "Avfast",
+      "aliases": [
+        "Aveirofast",
+        "Aveirofast, Transportes Urgentes Lda",
+        "Avfast - Transportes & Logística"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#f48120",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "avfast"
+      },
+      "trackingUrlTemplate": "https://avfast.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "avfast.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://avfast.pt/pt/tracking"
+    },
+    "axis-global-freight": {
+      "displayName": "Axis Global Freight Services",
+      "aliases": [
+        "Axis Global Freight Services Ltd",
+        "Axis Parcel Service",
+        "Axis Parcel Service Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#004870",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "axis-global-freight"
+      },
+      "trackingUrlTemplate": "https://axis-uk.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "axis-uk.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://axis-uk.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://agfs.world/"
+    },
+    "bnm-logistics": {
+      "displayName": "BNM Logistics",
+      "aliases": [
+        "BNM Logistics Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#0038a0",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bnm-logistics"
+      },
+      "trackingUrlTemplate": "https://bnmlogistics.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bnmlogistics.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bnmlogistics.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://bnmlogistics.co.uk/contact/"
+    },
+    "ce-couriers": {
+      "displayName": "CE Couriers",
+      "aliases": [
+        "Corporate Express Couriers",
+        "Corporate Express Couriers Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#405050",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ce-couriers"
+      },
+      "trackingUrlTemplate": "https://cecouriers.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "cecouriers.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cecouriers.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.cecouriers.com/contact/"
+    },
+    "deadline-couriers": {
+      "displayName": "Deadline Couriers",
+      "aliases": [
+        "Deadline Despatch",
+        "Deadline Despatch Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#004484",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "deadline-couriers"
+      },
+      "trackingUrlTemplate": "https://deadline.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "deadline.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://deadline.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.deadline.co.uk/contact-us/"
+    },
+    "despatch-point": {
+      "displayName": "Despatch Point",
+      "aliases": [
+        "Despatch Point Ltd",
+        "Despatchpoint"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#1898d8",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "despatch-point"
+      },
+      "trackingUrlTemplate": "https://despatchpoint.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "despatchpoint.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://despatchpoint.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://despatchpoint.com/contact-us/"
+    },
+    "dx-partners": {
+      "displayName": "DX Partners",
+      "aliases": [
+        "DX Partners Ltd",
+        "DX Partners Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#2d4689",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dx-partners"
+      },
+      "trackingUrlTemplate": "https://dxpartners.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dxpartners.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dxpartners.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.dxpartners.com/"
+    },
+    "eastwest-cargo": {
+      "displayName": "Eastwest Cargo Services",
+      "aliases": [
+        "Eastwest Cargo Services Ltd",
+        "Eastwest Cargo",
+        "East West Cargo"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#ff5321",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "eastwest-cargo"
+      },
+      "trackingUrlTemplate": "https://eastwest.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "eastwest.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://eastwest.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.eastwestcargo.co.uk/contact.php"
+    },
+    "episodio-volumoso": {
+      "displayName": "Episódio Volumoso",
+      "aliases": [
+        "Episódio Volumoso Unipessoal, Lda."
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#f15a29",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "episodio-volumoso"
+      },
+      "trackingUrlTemplate": "https://episodiovolumoso.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "episodiovolumoso.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://episodiovolumoso.pt/pt/tracking"
+    },
+    "estafetas-ao-minuto": {
+      "displayName": "Estafetas ao Minuto",
+      "countries": [
+        "PT"
+      ],
+      "color": "#ed1c24",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "estafetas-ao-minuto"
+      },
+      "trackingUrlTemplate": "https://estafetasaominuto.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "estafetasaominuto.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://estafetasaominuto.pt/pt/tracking"
+    },
+    "expressair": {
+      "displayName": "Expressair",
+      "aliases": [
+        "Expressair International",
+        "Expressair International Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#e02020",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "expressair"
+      },
+      "trackingUrlTemplate": "https://expressair.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "expressair.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://expressair.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.expressair.co.uk/contact-us/"
+    },
+    "fly-time": {
+      "displayName": "Fly Time",
+      "aliases": [
+        "Flytime",
+        "FLYTIME – Transporte Expresso"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#0a3777",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fly-time"
+      },
+      "trackingUrlTemplate": "https://clientes.flytime.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "clientes.flytime.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://clientes.flytime.pt/pt/tracking"
+    },
+    "gallytrans": {
+      "displayName": "Gallytrans",
+      "aliases": [
+        "Gallytrans - National & International Lda",
+        "Gallytrans - Transportes Nacionais e Internacionais"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#bd1820",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gallytrans"
+      },
+      "trackingUrlTemplate": "https://portal.gallytrans.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.gallytrans.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.gallytrans.com/pt/tracking"
+    },
+    "gateway-international-uk": {
+      "displayName": "Gateway International",
+      "aliases": [
+        "Gateway International UK"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#3a7fec",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gateway-international-uk"
+      },
+      "trackingUrlTemplate": "https://gatewayint.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "gatewayint.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://gatewayint.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.gatewayinternational.co.uk/contact/"
+    },
+    "gigantexpress": {
+      "displayName": "Gigantexpress",
+      "aliases": [
+        "Gigantexpress Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#fe6603",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gigantexpress"
+      },
+      "trackingUrlTemplate": "https://gigantexpress.pt/pt/acompanhar-envio?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "gigantexpress.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/acompanhar-envio/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://gigantexpress.pt/pt/acompanhar-envio"
+    },
+    "hr-air": {
+      "displayName": "HR Air",
+      "aliases": [
+        "HR Air Limited",
+        "HR Air Ltd",
+        "Huelin Renouf Airfreight",
+        "Huelin Renouf Airfreight Limited"
+      ],
+      "countries": [
+        "JE",
+        "GG",
+        "GB"
+      ],
+      "color": "#001018",
+      "selectable": true,
+      "timezone": "Europe/Jersey",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hr-air"
+      },
+      "trackingUrlTemplate": "https://www.hrair.co.uk/tracking/?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.hrair.co.uk",
+            "hrair.co.uk",
+            "hrair.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.hrair.co.uk/tracking/",
+      "helpUrl": "https://www.hrair.co.uk/get-in-touch/"
+    },
+    "icr-worldwide": {
+      "displayName": "ICR Worldwide",
+      "aliases": [
+        "ICR Worldwide Express",
+        "ICR Worldwide Express Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#6c3c7c",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "icr-worldwide"
+      },
+      "trackingUrlTemplate": "https://icronline.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "icronline.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://icronline.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.icrdeliver.com/contact-us/"
+    },
+    "ict-gb": {
+      "displayName": "ICT GB",
+      "aliases": [
+        "ICT Wholesale Express",
+        "ICT Wholesale Express Limited",
+        "ICT-UK"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#944098",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ict-gb"
+      },
+      "trackingUrlTemplate": "https://mark3africa.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mark3africa.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mark3africa.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://ictgb.com/contact/"
+    },
+    "impact-express-uk": {
+      "displayName": "Impact Express",
+      "aliases": [
+        "Impact Express Wholesale",
+        "Impact Express Wholesale Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#fccc00",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "impact-express-uk"
+      },
+      "trackingUrlTemplate": "https://impact-wp.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "impact-wp.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://impact-wp.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://impactexpress.co.uk/contactus/"
+    },
+    "inter-company-despatch": {
+      "displayName": "Inter Company Despatch",
+      "aliases": [
+        "ICD Couriers",
+        "Inter-Company Despatch",
+        "Inter-Company Despatch Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#ca090e",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "inter-company-despatch"
+      },
+      "trackingUrlTemplate": "https://icd.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "icd.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://icd.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.blairconsular.com/en-gb/contact-us/"
+    },
+    "lca-international": {
+      "displayName": "LCA International",
+      "aliases": [
+        "LCA International Ltd",
+        "LCA International Couriers"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#f85000",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "lca-international"
+      },
+      "trackingUrlTemplate": "https://lcaint.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "lcaint.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://lcaint.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.lcainternational.co.uk/contact.html"
+    },
+    "leiri-logistica": {
+      "displayName": "Leiri Logística",
+      "aliases": [
+        "Leirilogística"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ec6e00",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "leiri-logistica"
+      },
+      "trackingUrlTemplate": "https://leirilogistica.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "leirilogistica.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://leirilogistica.pt/pt/tracking"
+    },
+    "logbox": {
+      "displayName": "LogBox",
+      "aliases": [
+        "LogBox - Distribuição e Logística"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#5c4070",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "logbox"
+      },
+      "trackingUrlTemplate": "https://logbox.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "logbox.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://logbox.pt/pt/tracking"
+    },
+    "logix-couriers": {
+      "displayName": "Logix Couriers",
+      "aliases": [
+        "Logix Couriers Ltd",
+        "Logix Couriers Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#3474bc",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "logix-couriers"
+      },
+      "trackingUrlTemplate": "https://logix.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "logix.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://logix.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://logixcouriers.co.uk/contact/"
+    },
+    "mark-3-international": {
+      "displayName": "Mark 3 International",
+      "aliases": [
+        "Mark 3 International Limited",
+        "Mark 3"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#004888",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mark-3-international"
+      },
+      "trackingUrlTemplate": "https://mark3.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mark3.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mark3.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.mk3i.com/contact"
+    },
+    "minster-worldwide": {
+      "displayName": "Minster Worldwide",
+      "aliases": [
+        "Minster Worldwide Logistics",
+        "Minster Worldwide Logistics Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#084070",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "minster-worldwide"
+      },
+      "trackingUrlTemplate": "https://minster.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "minster.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://minster.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.minsterworldwide.co.uk/contact-us/"
+    },
+    "miracle-international": {
+      "displayName": "Miracle International",
+      "aliases": [
+        "Miracle International Limited",
+        "Miracle International Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#241c7c",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "miracle-international"
+      },
+      "trackingUrlTemplate": "https://miracle.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "miracle.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://miracle.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.internationalcourier.co.uk/contact-us/"
+    },
+    "mission-express": {
+      "displayName": "Mission Express",
+      "aliases": [
+        "Mission Express Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#76b82a",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mission-express"
+      },
+      "trackingUrlTemplate": "https://missionexp.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "missionexp.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://missionexp.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.missionexpress.com/contact"
+    },
+    "mudacarga": {
+      "displayName": "Muda Carga",
+      "aliases": [
+        "Mudacarga"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#b42025",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mudacarga"
+      },
+      "trackingUrlTemplate": "https://mudacarga.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mudacarga.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mudacarga.pt/pt/tracking"
+    },
+    "nationwide-courier-service": {
+      "displayName": "Nationwide Courier Service",
+      "aliases": [
+        "Nationwide Courier Service Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#f48020",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "nationwide-courier-service"
+      },
+      "trackingUrlTemplate": "https://nationwide.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "nationwide.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://nationwide.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.nationwidecourierserviceltd.co.uk/contact/"
+    },
+    "one-stop-logistics": {
+      "displayName": "One Stop Logistics",
+      "aliases": [
+        "One Stop Couriers",
+        "One Stop Couriers Limited",
+        "Onestop Logistics"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#d80830",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "one-stop-logistics"
+      },
+      "trackingUrlTemplate": "https://onestop.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "onestop.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://onestop.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://onestop-logistics.com/contact-2/"
+    },
+    "onflight-couriers": {
+      "displayName": "Onflight Couriers",
+      "aliases": [
+        "Onflight Couriers Limited",
+        "Onflight"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#0050a0",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "onflight-couriers"
+      },
+      "trackingUrlTemplate": "https://onflight.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "onflight.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://onflight.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://onflight.co.uk/contacts/"
+    },
+    "pearl-couriers": {
+      "displayName": "Pearl Couriers",
+      "aliases": [
+        "Pearl Couriers Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#101010",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "pearl-couriers"
+      },
+      "trackingUrlTemplate": "https://pearl.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "pearl.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://pearl.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://pearlcouriers.co.uk/contact-us/"
+    },
+    "perform-worldwide": {
+      "displayName": "Perform Worldwide",
+      "aliases": [
+        "Perform Worldwide Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#14ace0",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "perform-worldwide"
+      },
+      "trackingUrlTemplate": "https://perform-wordpress.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "perform-wordpress.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://perform-wordpress.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://performworldwide.com/"
+    },
+    "quickshift-uk": {
+      "displayName": "Quickshift UK",
+      "aliases": [
+        "Quickshift U.K. Ltd",
+        "Quickshift"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#ff9900",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "quickshift-uk"
+      },
+      "trackingUrlTemplate": "https://quickshift.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "quickshift.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://quickshift.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://quickshift.couriernavigator-secure.com/contacts.html"
+    },
+    "rapid-despatch": {
+      "displayName": "Rapid Despatch",
+      "aliases": [
+        "Rapid Despatch Logistics",
+        "Rapid Despatch Logistics Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#000098",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rapid-despatch"
+      },
+      "trackingUrlTemplate": "https://rapid.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rapid.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rapid.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.rapiddespatch.co.uk/contact/"
+    },
+    "rlr-express": {
+      "displayName": "RLR Express",
+      "aliases": [
+        "RLR Express, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#0030e0",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rlr-express"
+      },
+      "trackingUrlTemplate": "https://rlrexpress.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rlrexpress.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rlrexpress.com/pt/tracking"
+    },
+    "rst-direct": {
+      "displayName": "RST Direct",
+      "aliases": [
+        "RST Direct Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#182848",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rst-direct"
+      },
+      "trackingUrlTemplate": "https://rstdirect.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rstdirect.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rstdirect.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.rstdirect.co.uk/contact/"
+    },
+    "sentido-do-tempo": {
+      "displayName": "Sentido do Tempo",
+      "aliases": [
+        "Sentido do tempo, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ec7420",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sentido-do-tempo"
+      },
+      "trackingUrlTemplate": "https://sentidodotempo.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "sentidodotempo.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://sentidodotempo.pt/pt/tracking"
+    },
+    "ship2u": {
+      "displayName": "Ship2u",
+      "countries": [
+        "PT"
+      ],
+      "color": "#e43826",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ship2u"
+      },
+      "trackingUrlTemplate": "https://ship2u.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ship2u.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ship2u.pt/pt/tracking"
+    },
+    "superior-logistics": {
+      "displayName": "Superior Logistics",
+      "aliases": [
+        "Superior Logistics Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#d00030",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "superior-logistics"
+      },
+      "trackingUrlTemplate": "https://superior.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "superior.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://superior.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.superiorlogistics.co.uk/contact/"
+    },
+    "surespeed-couriers": {
+      "displayName": "Surespeed Couriers",
+      "aliases": [
+        "Surespeed",
+        "Surespeed Couriers Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#e47820",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "surespeed-couriers"
+      },
+      "trackingUrlTemplate": "https://surespeed.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "surespeed.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://surespeed.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.surespeed.com/contact/"
+    },
+    "ta-transportes": {
+      "displayName": "TA Transportes",
+      "aliases": [
+        "TA TRANSPORTES - Transportes Nacionais e Internacionais"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ef7f09",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ta-transportes"
+      },
+      "trackingUrlTemplate": "https://tatransportes.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tatransportes.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tatransportes.com/pt/tracking"
+    },
+    "team-air-express": {
+      "displayName": "Team Air Express",
+      "aliases": [
+        "Team Air Express Ltd",
+        "Team Multimodal Logistics Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#ec4034",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "team-air-express"
+      },
+      "trackingUrlTemplate": "https://teamair.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "teamair.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://teamair.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.teamair.co.uk/contact-us"
+    },
+    "team-global-uk": {
+      "displayName": "Team Global",
+      "aliases": [
+        "Team Global Limited",
+        "Team Global Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#8fc03f",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "team-global-uk"
+      },
+      "trackingUrlTemplate": "https://teamglobal.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "teamglobal.couriernavigator-secure.com",
+            "teamglobal-online.couriernavigator.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://teamglobal.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.teamdeliver.com/contact-us/"
+    },
+    "think-worldwide": {
+      "displayName": "Think Worldwide",
+      "aliases": [
+        "Think Worldwide Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#005098",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "think-worldwide"
+      },
+      "trackingUrlTemplate": "https://thinkww.com/tracking/?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "thinkww.com",
+            "www.thinkww.com",
+            "think.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://thinkww.com/tracking/",
+      "helpUrl": "https://thinkww.com/contact-us/"
+    },
+    "time-definite-logistics": {
+      "displayName": "Time Definite Logistics",
+      "aliases": [
+        "Time Definite Logistics Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#203070",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "time-definite-logistics"
+      },
+      "trackingUrlTemplate": "https://timedefinitelog.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "timedefinitelog.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://timedefinitelog.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.timedefinitelogistics.co.uk/contact/"
+    },
+    "transagueda": {
+      "displayName": "Transágueda",
+      "aliases": [
+        "Transagueda - Sociedade de Transportes, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#393185",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transagueda"
+      },
+      "trackingUrlTemplate": "https://transagueda.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "transagueda.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://transagueda.pt/pt/tracking"
+    },
+    "transam": {
+      "displayName": "Transam",
+      "aliases": [
+        "Transam - Sociedade de Transportes, Lda",
+        "TRANSAM - Transportes e Logística"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#235aa6",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transam"
+      },
+      "trackingUrlTemplate": "https://transam.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "transam.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://transam.pt/pt/tracking"
+    },
+    "transcruzado": {
+      "displayName": "Transcruzado",
+      "aliases": [
+        "Transcruzado, Unipessoal, Lda",
+        "Transcruzados"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#e63422",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transcruzado"
+      },
+      "trackingUrlTemplate": "https://transcruzado.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "transcruzado.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://transcruzado.pt/pt/tracking"
+    },
+    "trilhos-dinamicos": {
+      "displayName": "Trilhos Dinâmicos",
+      "countries": [
+        "PT"
+      ],
+      "color": "#273293",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "trilhos-dinamicos"
+      },
+      "trackingUrlTemplate": "https://trilhosdinamicos.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "trilhosdinamicos.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://trilhosdinamicos.pt/pt/tracking"
+    },
+    "trivialscore": {
+      "displayName": "Trivialscore",
+      "aliases": [
+        "TRIVIALSCORE, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#2c52a4",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "trivialscore"
+      },
+      "trackingUrlTemplate": "https://trivialscore.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "trivialscore.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://trivialscore.pt/pt/tracking"
+    },
+    "ttmb": {
+      "displayName": "TTMB",
+      "aliases": [
+        "TTMB - Distribuição e Logística, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#272e68",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ttmb"
+      },
+      "trackingUrlTemplate": "https://ttmb.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ttmb.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ttmb.pt/pt/tracking"
+    },
+    "velta": {
+      "displayName": "Velta",
+      "aliases": [
+        "Velta International",
+        "Velta International Ltd"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#552398",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "velta"
+      },
+      "trackingUrlTemplate": "https://velta.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "velta.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://velta.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://velta.co.uk/contact-us/"
+    },
+    "zedcarz": {
+      "displayName": "Zedcarz",
+      "aliases": [
+        "Zedcarz Limited"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#7cbc18",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zedcarz"
+      },
+      "trackingUrlTemplate": "https://zedcarz.couriernavigator-secure.com/tracking?consign_note={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "zedcarz.couriernavigator-secure.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "consign_note"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://zedcarz.couriernavigator-secure.com/tracking",
+      "helpUrl": "https://www.zedcarz.co.uk/contact"
     }
   }
 }

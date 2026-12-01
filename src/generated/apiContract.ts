@@ -84185,6 +84185,36 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "http://159.75.228.42:8082/trackIndex.htm"
+  },
+  "hanrun-logistics": {
+    "displayName": "Hanrun Logistics",
+    "aliases": [
+      "韩润物流"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1d4e89",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "hanrun-logistics"
+    },
+    "trackingUrlTemplate": "https://hgzx.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "hgzx.kingtrans.cn"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://hgzx.kingtrans.cn/WebTrack"
   }
 } as const;
 
@@ -86783,7 +86813,8 @@ export const CARRIER_IDS = [
   "shenfengxue",
   "yiwu-pengyuan",
   "zhejiang-yitong",
-  "zhongsheng-international"
+  "zhongsheng-international",
+  "hanrun-logistics"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

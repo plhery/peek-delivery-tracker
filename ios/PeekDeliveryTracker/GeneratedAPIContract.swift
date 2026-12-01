@@ -2531,6 +2531,28 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let easyship = CarrierID(rawValue: "easyship")
     static let dekunLogistics = CarrierID(rawValue: "dekun-logistics")
     static let shengfengLogistics = CarrierID(rawValue: "shengfeng-logistics")
+    static let beiyi = CarrierID(rawValue: "beiyi")
+    static let chengdaInternational = CarrierID(rawValue: "chengda-international")
+    static let dingju = CarrierID(rawValue: "dingju")
+    static let haibeitong = CarrierID(rawValue: "haibeitong")
+    static let huanshi = CarrierID(rawValue: "huanshi")
+    static let huanyuJiamei = CarrierID(rawValue: "huanyu-jiamei")
+    static let jiashida = CarrierID(rawValue: "jiashida")
+    static let nuoyu = CarrierID(rawValue: "nuoyu")
+    static let shanggeng = CarrierID(rawValue: "shanggeng")
+    static let shifeng = CarrierID(rawValue: "shifeng")
+    static let sixu = CarrierID(rawValue: "sixu")
+    static let stong = CarrierID(rawValue: "stong")
+    static let suer = CarrierID(rawValue: "suer")
+    static let xianghui = CarrierID(rawValue: "xianghui")
+    static let xiaojing = CarrierID(rawValue: "xiaojing")
+    static let xingqian = CarrierID(rawValue: "xingqian")
+    static let xinyan = CarrierID(rawValue: "xinyan")
+    static let yamaxun = CarrierID(rawValue: "yamaxun")
+    static let yingshun = CarrierID(rawValue: "yingshun")
+    static let yitaiSupplyChain = CarrierID(rawValue: "yitai-supply-chain")
+    static let yuetu = CarrierID(rawValue: "yuetu")
+    static let zhenghao = CarrierID(rawValue: "zhenghao")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -4995,6 +5017,28 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .easyship,
         .dekunLogistics,
         .shengfengLogistics,
+        .beiyi,
+        .chengdaInternational,
+        .dingju,
+        .haibeitong,
+        .huanshi,
+        .huanyuJiamei,
+        .jiashida,
+        .nuoyu,
+        .shanggeng,
+        .shifeng,
+        .sixu,
+        .stong,
+        .suer,
+        .xianghui,
+        .xiaojing,
+        .xingqian,
+        .xinyan,
+        .yamaxun,
+        .yingshun,
+        .yitaiSupplyChain,
+        .yuetu,
+        .zhenghao,
     ]
 
     init(from decoder: Decoder) throws {

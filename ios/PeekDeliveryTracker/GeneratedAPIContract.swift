@@ -2633,6 +2633,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let vipex = CarrierID(rawValue: "vipex")
     static let yahua = CarrierID(rawValue: "yahua")
     static let blex56 = CarrierID(rawValue: "blex56")
+    static let bainianYuntong = CarrierID(rawValue: "bainian-yuntong")
+    static let baiyanda = CarrierID(rawValue: "baiyanda")
+    static let bossExpress = CarrierID(rawValue: "boss-express")
+    static let chengzhiSupplyChain = CarrierID(rawValue: "chengzhi-supply-chain")
+    static let chenxiInternational = CarrierID(rawValue: "chenxi-international")
+    static let gianspeed = CarrierID(rawValue: "gianspeed")
+    static let gzfst = CarrierID(rawValue: "gzfst")
+    static let huayueInternational = CarrierID(rawValue: "huayue-international")
+    static let jiaxinInternational = CarrierID(rawValue: "jiaxin-international")
+    static let kuaiyitong = CarrierID(rawValue: "kuaiyitong")
+    static let kunshanDpe = CarrierID(rawValue: "kunshan-dpe")
+    static let lucksoon = CarrierID(rawValue: "lucksoon")
+    static let lvseInternational = CarrierID(rawValue: "lvse-international")
+    static let maifengInternational = CarrierID(rawValue: "maifeng-international")
+    static let mcExpress = CarrierID(rawValue: "mc-express")
+    static let scic = CarrierID(rawValue: "scic")
+    static let shenglixin = CarrierID(rawValue: "shenglixin")
+    static let vpsLogistics = CarrierID(rawValue: "vps-logistics")
+    static let xhf56 = CarrierID(rawValue: "xhf56")
+    static let yixiangInternational = CarrierID(rawValue: "yixiang-international")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -5199,6 +5219,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .vipex,
         .yahua,
         .blex56,
+        .bainianYuntong,
+        .baiyanda,
+        .bossExpress,
+        .chengzhiSupplyChain,
+        .chenxiInternational,
+        .gianspeed,
+        .gzfst,
+        .huayueInternational,
+        .jiaxinInternational,
+        .kuaiyitong,
+        .kunshanDpe,
+        .lucksoon,
+        .lvseInternational,
+        .maifengInternational,
+        .mcExpress,
+        .scic,
+        .shenglixin,
+        .vpsLogistics,
+        .xhf56,
+        .yixiangInternational,
     ]
 
     init(from decoder: Decoder) throws {

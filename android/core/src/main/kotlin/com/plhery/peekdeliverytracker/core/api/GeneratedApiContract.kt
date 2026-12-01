@@ -2630,6 +2630,26 @@ value class CarrierId(val rawValue: String) {
         val Vipex = CarrierId("vipex")
         val Yahua = CarrierId("yahua")
         val Blex56 = CarrierId("blex56")
+        val BainianYuntong = CarrierId("bainian-yuntong")
+        val Baiyanda = CarrierId("baiyanda")
+        val BossExpress = CarrierId("boss-express")
+        val ChengzhiSupplyChain = CarrierId("chengzhi-supply-chain")
+        val ChenxiInternational = CarrierId("chenxi-international")
+        val Gianspeed = CarrierId("gianspeed")
+        val Gzfst = CarrierId("gzfst")
+        val HuayueInternational = CarrierId("huayue-international")
+        val JiaxinInternational = CarrierId("jiaxin-international")
+        val Kuaiyitong = CarrierId("kuaiyitong")
+        val KunshanDpe = CarrierId("kunshan-dpe")
+        val Lucksoon = CarrierId("lucksoon")
+        val LvseInternational = CarrierId("lvse-international")
+        val MaifengInternational = CarrierId("maifeng-international")
+        val McExpress = CarrierId("mc-express")
+        val Scic = CarrierId("scic")
+        val Shenglixin = CarrierId("shenglixin")
+        val VpsLogistics = CarrierId("vps-logistics")
+        val Xhf56 = CarrierId("xhf56")
+        val YixiangInternational = CarrierId("yixiang-international")
 
         val entries: List<CarrierId> = listOf(
             SwissPost,
@@ -5196,6 +5216,26 @@ value class CarrierId(val rawValue: String) {
             Vipex,
             Yahua,
             Blex56,
+            BainianYuntong,
+            Baiyanda,
+            BossExpress,
+            ChengzhiSupplyChain,
+            ChenxiInternational,
+            Gianspeed,
+            Gzfst,
+            HuayueInternational,
+            JiaxinInternational,
+            Kuaiyitong,
+            KunshanDpe,
+            Lucksoon,
+            LvseInternational,
+            MaifengInternational,
+            McExpress,
+            Scic,
+            Shenglixin,
+            VpsLogistics,
+            Xhf56,
+            YixiangInternational,
         )
     }
 }

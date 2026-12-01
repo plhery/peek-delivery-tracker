@@ -114350,8 +114350,8 @@
   },
   {
     "input": "QFT900000000017",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "quick-fort",
+    "confidence": "high",
     "candidates": [
       "quick-fort"
     ]

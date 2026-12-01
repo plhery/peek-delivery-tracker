@@ -586,7 +586,9 @@ Key server modules:
     one parcel the account follows also leaves what it lists on that parcel, read by rules
     with no AI (`inboundEmail/emailNote.ts`): up to eight items with their quantity and
     variant, a pickup code, a return code and the days to return, and the order number only
-    beside one of these; never a name, address, phone number, email, price, link, tracking
+    beside one of these. The days to return need an item, a code or the order number beside
+    them: alone they are any shop's boilerplate, so the email leaves no note, and the server
+    serves none from a stored one. Never a name, address, phone number, email, price, link, tracking
     number or sentence, 600 characters at most. It joins what earlier emails said and lives
     in `package_email_notes`, never in the owner's note: the server writes it
     (`set_package_email_note`), and only while `inbound_mailboxes.email_notes` is on. The

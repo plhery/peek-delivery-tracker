@@ -385,7 +385,7 @@ describe('GET /api/files/{fileId}', () => {
 describe('the account export', () => {
   it('holds each parcel\'s note and its files\' names, types, sizes and dates, without their addresses', async () => {
     note = 'Size 42';
-    emailNote = { note: { items: [], returnDays: 30 }, removed: false };
+    emailNote = { note: { items: [], order: 'EX-4821', returnDays: 30 }, removed: false };
     files = [{ id: fileId(1), name: 'Receipt.jpg', content_type: 'image/jpeg', size: 1_024, width: 10, height: 10, created_at: '2026-11-25T08:00:00Z' }];
     userRequest.mockImplementation(async (path, options) => {
       const url = new URL(path, 'https://database.example');
@@ -406,7 +406,7 @@ describe('the account export', () => {
     const exported = await response.json();
     expect(exported.packages[0]).toMatchObject({
       note: 'Size 42', files: [{ name: 'Receipt.jpg', content_type: 'image/jpeg', size: 1_024, created_at: '2026-11-25T08:00:00.000Z' }],
-      email_note: { items: [], return_days: 30 },
+      email_note: { items: [], order: 'EX-4821', return_days: 30 },
     });
     expect(JSON.stringify(exported)).not.toMatch(/api\/files|thumbnail_url|package_notes|package_files/);
   });

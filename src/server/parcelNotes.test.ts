@@ -120,8 +120,8 @@ describe('the owner\'s parcel', () => {
       id: 'p',
       email_note: { items: [{ name: 'Example wool socks', quantity: 2, variant: 'Forest Green' }], order: 'EX-4821', pickup_code: '4821', return_days: 30, return_code: 'R12345' },
     });
-    // A removed one keeps no text; an order number alone, or a shape it does not know, is nothing to show.
-    for (const nothing of [null, [], { note: {} }, { note: { items: [], order: 'EX-4821' } }, { note: { returnDays: 900 } }, { note: 'socks' }]) {
+    // A removed one keeps no text; an order number alone, the days to return alone, or a shape it does not know, is nothing to show.
+    for (const nothing of [null, [], { note: {} }, { note: { items: [], order: 'EX-4821' } }, { note: { items: [], returnDays: 14 } }, { note: { returnDays: 900 } }, { note: 'socks' }]) {
       expect(withOwnerNote({ id: 'p', package_email_notes: nothing }, owner, NOW)).toEqual({ id: 'p' });
     }
   });

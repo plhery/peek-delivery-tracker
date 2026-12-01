@@ -217,8 +217,8 @@ const ORDER_WORDS = String.raw`order|ordre|bestellung|bestelling|bestellnummer|b
 const ORDER = new RegExp(String.raw`(?<![\p{L}])(?:${ORDER_WORDS})(?:\s*(?:number|no\.?|nr\.?|nummer|numero|número|n°|nº|id|#))?\s*[:：#]?\s*#?((?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{3,22}[A-Z0-9])(?![\p{L}\p{N}])`, 'iu');
 
 /**
- * Reads the note an email gives, from its subject and text, or null when it holds nothing worth one. `excluded` are
- * the tracking numbers it names, normalized, which never go in. An order number alone is no note.
+ * Reads the note an email gives, from its subject and text, or null when it holds nothing worth one (`saysSomething`).
+ * `excluded` are the tracking numbers it names, normalized, which never go in.
  */
 export function emailNoteOf(subject: string, text: string, excluded: readonly string[] = []): EmailNote | null {
   const lines = text.split('\n').slice(0, 600);
@@ -236,10 +236,17 @@ export function emailNoteOf(subject: string, text: string, excluded: readonly st
   if (pickupCode && !excluded.includes(pickupCode)) note.pickupCode = pickupCode;
   if (returnCode && !excluded.includes(returnCode)) note.returnCode = returnCode;
   if (returnDays >= 7 && returnDays <= 365) note.returnDays = returnDays;
-  if (!note.items.length && !note.pickupCode && !note.returnCode && !note.returnDays) return null;
   const order = ORDER.exec(`${subject}\n${prose}`)?.[1]?.toUpperCase();
   if (order && !excluded.includes(order.replace(/-/g, ''))) note.order = order;
-  return fitted(note);
+  return saysSomething(note) ? fitted(note) : null;
+}
+
+/**
+ * Whether a note tells the reader something of its parcel's own: an item, a pickup or return code, or the order number
+ * beside the days to return it. The days alone are any shop's boilerplate, and an order number alone is no note.
+ */
+function saysSomething(note: EmailNote): boolean {
+  return note.items.length > 0 || Boolean(note.pickupCode || note.returnCode || (note.order && note.returnDays));
 }
 
 /** The note's lines as the page shows them, in the email's words; the apps add their own labels for the rest. */
@@ -261,7 +268,7 @@ export function storedEmailNote(value: unknown): EmailNote | null {
   const note: EmailNote = { items };
   for (const key of ['order', 'pickupCode', 'returnCode'] as const) if (text(stored[key])) note[key] = text(stored[key]);
   if (typeof stored.returnDays === 'number' && Number.isInteger(stored.returnDays)) note.returnDays = stored.returnDays;
-  return items.length || note.pickupCode || note.returnCode || note.returnDays ? note : null;
+  return saysSomething(note) ? note : null;
 }
 
 /**

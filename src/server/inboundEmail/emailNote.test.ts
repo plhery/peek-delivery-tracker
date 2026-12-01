@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emailNoteOf, itemLine, mergeEmailNotes, MOST_EMAIL_NOTE_ITEMS } from './emailNote';
+import { emailNoteOf, itemLine, mergeEmailNotes, MOST_EMAIL_NOTE_ITEMS, storedEmailNote } from './emailNote';
 
 // Layouts as shops print them in an email's plain text, with made-up shops, items and numbers.
 const lines = (...rows: string[]) => rows.join('\n');
@@ -89,11 +89,21 @@ describe('emailNoteOf', () => {
     expect(emailNoteOf('', 'Abholcode 4821')?.pickupCode).toBe('4821');
     expect(emailNoteOf('', 'Code de retrait : AB48')?.pickupCode).toBe('AB48');
     expect(emailNoteOf('', 'Return code: R12345')?.returnCode).toBe('R12345');
-    expect(emailNoteOf('', 'You can return it within 30 days of delivery.')?.returnDays).toBe(30);
-    expect(emailNoteOf('', 'Vous avez 14 jours pour le retourner.')?.returnDays).toBe(14);
-    expect(emailNoteOf('', '30 Tage Rückgaberecht')?.returnDays).toBe(30);
-    expect(emailNoteOf('', 'Retourneren kan binnen 30 dagen.')?.returnDays).toBe(30);
-    expect(emailNoteOf('', 'Hai 30 giorni per il reso.')?.returnDays).toBe(30);
+    const ordered = (text: string) => emailNoteOf('Order #EX-4821', text)?.returnDays;
+    expect(ordered('You can return it within 30 days of delivery.')).toBe(30);
+    expect(ordered('Vous avez 14 jours pour le retourner.')).toBe(14);
+    expect(ordered('30 Tage Rückgaberecht')).toBe(30);
+    expect(ordered('Retourneren kan binnen 30 dagen.')).toBe(30);
+    expect(ordered('Hai 30 giorni per il reso.')).toBe(30);
+  });
+
+  it('makes no note of the days to return alone, nor of an order number alone', () => {
+    expect(emailNoteOf('Your order is on its way', 'You can return it within 14 days of delivery.')).toBeNull();
+    expect(emailNoteOf('Order #EX-4821', 'Thanks for shopping with us.')).toBeNull();
+    expect(emailNoteOf('Order #EX-4821', 'You can return it within 14 days of delivery.')).toEqual({ items: [], order: 'EX-4821', returnDays: 14 });
+    expect(emailNoteOf('', 'Return code: R12345\nYou can return it within 14 days of delivery.')).toEqual({ items: [], returnCode: 'R12345', returnDays: 14 });
+    expect(storedEmailNote({ items: [], returnDays: 14 })).toBeNull();
+    expect(storedEmailNote({ items: [], order: 'EX-4821', returnDays: 14 })).toEqual({ items: [], order: 'EX-4821', returnDays: 14 });
   });
 
   it('takes no promotion code, no word for a code, and nothing from a link', () => {

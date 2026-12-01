@@ -133,7 +133,8 @@ export function servedEmailNote(value: unknown): ApiEmailNote | null {
     ...(returnDays && returnDays <= 365 ? { return_days: returnDays } : {}),
     ...(returnCode ? { return_code: returnCode } : {}),
   };
-  return items.length || served.pickup_code || served.return_days || served.return_code ? served : null;
+  // As the inbox keeps it (`saysSomething`): the days to return alone, or an order number alone, are no note.
+  return items.length || served.pickup_code || served.return_code || (served.order && served.return_days) ? served : null;
 }
 
 /**

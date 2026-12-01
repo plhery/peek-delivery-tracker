@@ -4,14 +4,14 @@ description: Weihnachtspost 2026: Letzter Abgabetermin für Pakete und Briefe be
 slug: weihnachten-paket-letzter-termin
 picture: Ein Kalenderblatt mit einem eingekreisten Dezembertag, ein Lieferwagen, der ein Paket mit roter Schleife durch fallenden Schnee fährt, und Pip, der nebenher eilt.
 published: 2026-10-09
-updated: 2026-11-27
+updated: 2026-12-01
 ---
 
-Bis wann Pakete und Briefe für Weihnachten 2026 abgegeben sein müssen, haben DHL, die Deutsche Post, Hermes, [GLS](carrier:gls-de) und die [Schweizerische Post](carrier:swiss-post) bereits veröffentlicht: Innerhalb Deutschlands gibst du Pakete, Briefe und Postkarten bei DHL und der Deutschen Post bis Montag, 21. Dezember, ab, Pakete bei GLS bis Montag, 21. Dezember, 12 Uhr, und im Hermes PaketShop bis Samstag, 19. Dezember; in der Schweiz gilt Mittwoch, 23. Dezember, für A-Post und PostPac Priority. DPD und die [Österreichische Post](carrier:austrian-post) haben ihre Termine für 2026 noch nicht genannt (die Tabellen zeigen ihre Daten von 2025 als Anhaltspunkt); der letzte Bestelltag eines Online-Shops liegt noch früher, und ein Paket von außerhalb der EU (in der Schweiz aus dem Ausland) muss außerdem durch den Zoll.
+Bis wann Pakete und Briefe für Weihnachten 2026 abgegeben sein müssen, haben DHL, die Deutsche Post, Hermes, DPD, [GLS](carrier:gls-de) und die [Schweizerische Post](carrier:swiss-post) bereits veröffentlicht: Innerhalb Deutschlands gibst du Pakete, Briefe und Postkarten bei DHL und der Deutschen Post bis Montag, 21. Dezember, ab, Pakete bei DPD und GLS bis Montag, 21. Dezember, 12 Uhr, und im Hermes PaketShop bis Samstag, 19. Dezember; in der Schweiz gilt Mittwoch, 23. Dezember, für A-Post und PostPac Priority. Nur die [Österreichische Post](carrier:austrian-post) hat ihre Termine für 2026 noch nicht genannt (die Tabellen zeigen ihre Daten von 2025 als Anhaltspunkt); der letzte Bestelltag eines Online-Shops liegt noch früher, und ein Paket von außerhalb der EU (in der Schweiz aus dem Ausland) muss außerdem durch den Zoll.
 
 ## Wann ist der letzte Abgabetermin für Weihnachtspakete 2026 in Deutschland?
 
-DHL, die Deutsche Post, [Hermes](carrier:hermes-de) und GLS haben ihre Fristen für 2026 veröffentlicht, [DPD](carrier:dpd-de) noch nicht. Heiligabend ist 2026 ein Donnerstag (2025: Mittwoch), die DPD-Daten vom Vorjahr sind also nur ein Anhaltspunkt. Alle Termine gelten für Sendungen innerhalb Deutschlands.
+DHL, die Deutsche Post, [Hermes](carrier:hermes-de), [DPD](carrier:dpd-de) und GLS haben ihre Fristen für 2026 veröffentlicht. Alle Termine gelten für Sendungen innerhalb Deutschlands.
 
 | Paketdienst | Service | Abgabe bis |
 | --- | --- | --- |
@@ -22,20 +22,20 @@ DHL, die Deutsche Post, [Hermes](carrier:hermes-de) und GLS haben ihre Fristen f
 | DHL Paket | Geschäftskunden, Regelabholung | Dienstag, 22. Dezember |
 | Hermes | Abgabe im PaketShop | Samstag, 19. Dezember |
 | Hermes | Paket- oder Gepäckabholung an der Haustür | Beauftragen bis Freitag, 18. Dezember, letzte Abholung Samstag, 19. Dezember |
-| DPD | Standard-Pakete | Noch nicht veröffentlicht (2025: Freitag, 19. Dezember) |
-| DPD | Express und Priority | Noch nicht veröffentlicht (2025: Dienstag, 23. Dezember) |
+| DPD | Classic (Standardversand), Abgabe bis 12 Uhr | Montag, 21. Dezember |
+| DPD | Express, Abgabe bis 12 Uhr | Dienstag, 22. Dezember |
 | GLS | Pakete, Abgabe bis 12 Uhr | Montag, 21. Dezember |
 
 Was hinter den Daten steckt:
 
 - **Hermes** verspricht bis Heiligabend einen ersten Zustellversuch, keine sichere Zustellung. Was nach einem verpassten Versuch zu tun ist, steht unter [Sendungsstatus erklärt](guide:tracking-statuses).
-- **DPD** riet 2025, alle Pakete bis 12 Uhr im Pickup Paketshop abzugeben. Den 23. Dezember für Express und Priority nennt die deutsche Mitteilung den „letzten Abgabetermin“, die englische dagegen den letzten Zustelltag.
+- **DPD** nimmt Pakete am Stichtag bis 12 Uhr im DPD Paketshop oder an einer DPD Paketstation an; Geschäftskunden stellen sie bis zum Stichtag zur Abholung bereit. Express-Pakete stellt DPD auch an Heiligabend noch zu.
 - **DHL** rät, auf Inseln 1 bis 2 Tage früher einzuliefern. Für Geschäftskunden sind das DHL Kleinpaket und Sperrgut nicht Teil des Versprechens; dafür empfiehlt DHL, 1 bis 3 Tage früher einzuliefern.
 - **Verpackung:** DHL rät, Pakete nicht mit Faden oder Schleife zu verschnüren, damit sie in der automatischen Bearbeitung nicht hängen bleiben, und Hermes warnt, dass Außendeko für die Sortieranlagen zum Hindernis werden kann. Pack das Geschenk also innen hübsch ein.
 
 ## Bis wann muss ein Paket zu Weihnachten 2026 in Österreich raus?
 
-Die [Österreichische Post](carrier:austrian-post) hat ihre Weihnachts-Versandfristen für 2026 noch nicht veröffentlicht. 2024 und 2025 kamen sie jeweils Anfang Dezember. Hier die Termine vom Vorjahr für Sendungen innerhalb Österreichs:
+Die [Österreichische Post](carrier:austrian-post) hat ihre Weihnachts-Versandfristen für 2026 noch nicht veröffentlicht; sie will sie in den ersten Dezembertagen bekannt geben. Heiligabend ist 2026 ein Donnerstag (2025: Mittwoch), die Daten vom Vorjahr sind also nur ein Anhaltspunkt. Hier die Termine von 2025 für Sendungen innerhalb Österreichs:
 
 | Paketdienst | Service | Abgabe bis |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Die [Österreichische Post](carrier:austrian-post) hat ihre Weihnachts-Versandfr
 | Österreichische Post | Premium-Brief | Noch nicht veröffentlicht (2025: Montag, 22. Dezember) |
 | Österreichische Post | Post Express Österreich | Noch nicht veröffentlicht (2025: Montag, 22. Dezember) |
 
-2025 stellte die Post am 24. Dezember noch bis 12 Uhr Pakete zu, und alle Postfilialen hatten an Heiligabend mindestens von 8 bis 12 Uhr geöffnet. Wegen der hohen Sendungsmengen rät sie, einen Zeitpuffer einzuplanen und früh zu versenden.
+Fest steht schon: Am Donnerstag, 24. Dezember, stellt die Post bis mittags zu. 2025 hatten alle Postfilialen an Heiligabend mindestens von 8 bis 12 Uhr geöffnet. Wegen der hohen Sendungsmengen rät sie, einen Zeitpuffer einzuplanen und früh zu versenden.
 
 ## Welche Aufgabetermine gelten zu Weihnachten 2026 in der Schweiz?
 
@@ -68,18 +68,18 @@ Ins Ausland gelten je nach Zielland deutlich frühere Fristen. Die Österreichis
 | --- | --- | --- |
 | Deutschland | DHL Pakete in Nachbarländer | Donnerstag, 17. Dezember |
 | Deutschland | DHL Pakete in sonstige europäische Länder | Montag, 14. Dezember |
-| Deutschland | DHL Pakete außerhalb Europas | Donnerstag, 26. November |
-| Deutschland | Deutsche Post, Briefe und Postkarten | Europa: Mittwoch, 9. Dezember. Außerhalb Europas: Mittwoch, 25. November |
+| Deutschland | DHL Pakete außerhalb Europas | Vorbei (Donnerstag, 26. November) |
+| Deutschland | Deutsche Post, Briefe und Postkarten | Europa: Mittwoch, 9. Dezember. Außerhalb Europas: vorbei (Mittwoch, 25. November) |
 | Deutschland | DHL Express ins Ausland, bis zur jeweiligen Versandschlusszeit | Europa: Dienstag, 22. Dezember. Außerhalb Europas: Freitag, 18. Dezember |
 | Deutschland | Hermes in EU-Länder, Abgabe im PaketShop | Montag, 14. Dezember, auch nach Österreich. Finnland, Italien, Polen, Portugal und Spanien: Samstag, 12. Dezember |
-| Deutschland | DPD innerhalb Europas | Noch nicht veröffentlicht (2025: Mittwoch, 17. Dezember) |
+| Deutschland | DPD in EU-Länder, Abgabe bis 12 Uhr | Classic: Dienstag, 15. Dezember. Express: Mittwoch, 16. Dezember |
 | Deutschland | GLS in EU-Nachbarländer | Freitag, 18. Dezember, 12 Uhr |
 | Deutschland | GLS in alle weiteren EU-Länder | Donnerstag, 17. Dezember, 12 Uhr |
 | Deutschland | GLS international | Dienstag, 15. Dezember, 12 Uhr |
 | Österreich | Post, Paket International | Noch nicht veröffentlicht (2025: angrenzende Länder Donnerstag, 18. Dezember; Europa Mittwoch, 17. Dezember; Rest der Welt Dienstag, 16. Dezember) |
 | Österreich | Post, Priority-Brief | Noch nicht veröffentlicht (2025: Europa Montag, 15. Dezember; Rest der Welt Mittwoch, 10. Dezember) |
 | Österreich | Post Express International | Noch nicht veröffentlicht (2025: Europa Freitag, 19. Dezember; Rest der Welt Mittwoch, 17. Dezember) |
-| Schweiz | PostPac International | Europa: Dienstag, 1. Dezember. Übrige Länder: Dienstag, 24. November |
+| Schweiz | PostPac International | Europa: Dienstag, 1. Dezember. Übrige Länder: vorbei (Dienstag, 24. November) |
 | Schweiz | Swiss Post GLS-Pakete nach Europa | Montag, 7. Dezember |
 | Schweiz | URGENT Waren | Europa: Donnerstag, 10. Dezember. Übrige Länder: Dienstag, 8. Dezember |
 | Schweiz | Dokumente und Kleinwaren | Europa: Dienstag, 8. Dezember. Übrige Länder: Dienstag, 1. Dezember |
@@ -87,6 +87,7 @@ Ins Ausland gelten je nach Zielland deutlich frühere Fristen. Die Österreichis
 - **Online frankiert:** Pakete ins Ausland, die du online frankierst, darfst du bei DHL 1 bis 2 Tage später einliefern.
 - **Inseln und abgelegene Orte:** Auch ins Ausland rät DHL, auf Inseln 1 bis 2 Tage früher einzuliefern. Hermes nennt für Inseln und Überseegebiete wie die Kanaren, die Azoren oder Madeira keinen Termin, für die Schweiz und Großbritannien ebenfalls nicht. Die URGENT-Laufzeiten der Schweizerischen Post gelten nur für Wirtschafts- und Ballungszentren.
 - **GLS** sagt nicht, welche Länder zu den „EU-Nachbarländern“ zählen und welche zu „allen weiteren EU-Ländern“. Im Zweifel nimm den früheren Tag.
+- **DPD** nennt den Express-Termin ins Ausland nur in seiner Pressemitteilung; seine Weihnachtsseite führt Express nur im Inland.
 
 ## Wann muss ich online spätestens bestellen, damit das Paket vor Weihnachten ankommt?
 
@@ -94,7 +95,7 @@ Diese Fristen gelten für Sendungen, die schon beim Paketdienst liegen. Der letz
 
 Ein Paket von außerhalb der EU, in der Schweiz aus dem Ausland, geht außerdem durch den Zoll, der es aufhalten kann, und aus China ist es oft Wochen unterwegs. Keiner der Paketdienste hier nennt einen Weihnachtstermin für Pakete aus dem Ausland. Bestell also früh und richte dich nach der Lieferzeit, die der Shop angibt. Mehr dazu in [Paket aus China verfolgen](guide:tracking-from-china) und [Paket beim Zoll](guide:customs). Was Cainiao und YunExpress Händlern als Laufzeit nennen, steht unter [Cainiao Sendungsverfolgung](carrier:cainiao) und [YunExpress Sendungsverfolgung](carrier:yunexpress).
 
-Voll wird es schon vor Dezember: DHL zählt 2026 Singles Day (Mittwoch, 11. November), Black Friday (Freitag, 27. November) und Cyber Monday (Montag, 30. November) zu den Spitzentagen. GLS erwartet die größten Mengen rund um die Cyber Week und in der Woche vor Weihnachten.
+Voll ist es schon seit November: DHL zählt Singles Day, Black Friday und Cyber Monday zu den Spitzentagen, und nach der Cyber Week erwartet GLS die größten Mengen in der Woche vor Weihnachten.
 
 ## Was tun, wenn das Weihnachtspaket zu spät kommt oder hängen bleibt?
 
@@ -105,7 +106,7 @@ Den letzten Termin verpasst? Ein schnellerer Dienst schließt oft später, etwa 
 | DPD | Keine Abholung von Donnerstag, 24., bis Sonntag, 27. Dezember. Classic-Pakete kommen in dieser Zeit nicht, Prio und Express noch an Heiligabend. Ein Classic-Paket, das am Mittwoch, 23. Dezember abgeholt wird, kommt laut Plan frühestens am Montag, 28. Dezember |
 | Schweizerische Post | Keine Abholungen oder Zustellungen am Freitag, 25., und Samstag, 26. Dezember (Geschäftskundenteil). PostPac Economy, aufgegeben am Mittwoch, 23. Dezember, kommt am Dienstag, 29. Dezember |
 | DHL | Bei Geschäftskunden am Donnerstag, 24. Dezember, in der Regel keine Abholungen |
-| Österreichische Post | Noch nicht veröffentlicht (2025: Pakete am 24. Dezember bis 12 Uhr zugestellt) |
+| Österreichische Post | Zustellung am Donnerstag, 24. Dezember, bis mittags |
 | GLS | Keine Angabe für 2026 (2025: alle Depots und Hubs zwischen Weihnachten und Neujahr in Betrieb) |
 | Hermes | Nennt auf seiner Weihnachtsseite keine Schließtage |
 
@@ -125,12 +126,13 @@ Wartest du auf ein Geschenk? Füg die Sendungsnummer in [Peek](/) ein und stell 
 - [DHL Geschäftskunden: Weihnachten 2026, Versandlösungen und Fristen](https://www.dhl.de/de/geschaeftskunden/paket/information/business-weihnachten.html) – Regelabholung bis 22.12., keine Abholungen am 24.12., Kleinpaket und Sperrgut, Spitzentage
 - [Hermes: Weihnachtslieferzusage](https://www.myhermes.de/weihnachten/) – Termine 2026, erster Zustellversuch, EU-Länder, ausgenommene Gebiete
 - [Hermes Newsroom: Geschenkeversand, eine Checkliste](https://newsroom.hermesworld.com/geschenkeversand-eine-checkliste-bis-wann-pakete-fuer-weihnachten-verschicken-fristen-und-versandtipps-32691/) – Außendeko, Öffnungszeiten der PaketShops
-- [DPD: Versandfristen für die Paketzustellung an Weihnachten](https://www.dpd.com/de/de/news/versandfristen-fuer-die-paketzustellung-an-weihnachten/) – Termine 2025, 12 Uhr im Pickup Paketshop
-- [DPD: Delivery times for parcel delivery at Christmas](https://www.dpd.com/de/en/news/delivery-times-for-parcel-delivery-at-christmas/) – englische Fassung, Express als Zustelltag
+- [DPD: Versandfristen Weihnachten 2026](https://www.dpd.com/de/de/unternehmen/versandfristen-weihnachten/) – Termine 2026 im Inland und in die EU, 12 Uhr im Paketshop oder an der Paketstation
+- [DPD: Versandfristen für die Feiertage](https://www.dpd.com/de/de/news/damit-ihre-geschenke-rechtzeitig-ankommen-dpd-veroeffentlicht-versandfristen-fuer-die-feiertage/) – Termine 2026, Express ins Ausland, Zustellung am 24. Dezember, Geschäftskunden
 - [DPD: Service zur Weihnachtszeit 2026/2027](https://www.dpd.com/wp-content/uploads/sites/59/2026/03/DE_Betriebszeiten-Weihnachten_Neujahr-2026_2027.pdf) – Abholung und Zustellung 2026
 - [DPD: Feiertage](https://www.dpd.com/de/de/support/versandbestimmungen/feiertage/) – 25. und 26. Dezember 2026
-- [Österreichische Post: Weihnachts-Versandfristen 2025](https://news.post.at/presse/de/post/id/2244959/WEIHNACHTS-VERSANDFRISTEN%20DER%20%26Ouml%3BSTERREICHISCHEN%20POST) – Termine 2025, Zoll, Zeitpuffer, 24. Dezember
-- [Österreichische Post: Presse](https://news.post.at/presse) – noch keine Termine 2026
+- [Österreichische Post: Weihnachts-Versandfristen 2025](https://news.post.at/presse/de/post/id/2244959/WEIHNACHTS-VERSANDFRISTEN%20DER%20%26Ouml%3BSTERREICHISCHEN%20POST) – Termine 2025, Zoll, Zeitpuffer, Filialen an Heiligabend
+- [Österreichische Post: Presse](https://news.post.at/presse) – noch keine Termine 2026 (gelesen am 1. Dezember 2026)
+- [Salzburg24: Alle Paket-Fristen für Weihnachten 2026](https://www.salzburg24.at/news/salzburg/weihnachtspakete-2026-rechtzeitig-verschicken-alle-stichtage-von-post-dpd-gls-und-amazon-im-ueberblick-art-344756) – Post nennt ihre Fristen in den ersten Dezembertagen, Zustellung am 24. Dezember bis mittags
 - [Schweizerische Post: Aufgabetermine Weihnachten](https://www.post.ch/de/pakete-versenden/pakete-aufgeben/aufgabetermine-weihnachten) – Termine 2026, Empfehlung PostPac Priority, Festtage, Filialen
 - [Schweizerische Post: Christmas mailing deadlines](https://www.post.ch/en/sending-parcels/sending-mail/christmas-mailing-deadlines) – Dokumente und Kleinwaren für Privatkunden
 :::

@@ -7,25 +7,25 @@ published: 2026-10-09
 updated: 2026-12-01
 ---
 
-Royal Mail's last recommended posting dates for Christmas 2026 are Friday 18 December for 2nd Class and Wednesday 23 December for Special Delivery Guaranteed; post 1st Class by Saturday 19 December to be safe (see below). With Evri, drop off a Standard parcel by 11am on Saturday 19 December. In the US, USPS says to send by Thursday 17 December with Ground Advantage or First-Class Mail, and by Saturday 19 December with Priority Mail Express. Royal Mail, Evri, USPS, FedEx, Canada Post and Australia Post have published their 2026 dates. InPost hasn't yet, and An Post's aren't confirmed, so their rows still give last year's.
+Royal Mail's last recommended posting dates for Christmas 2026 are Friday 18 December for 2nd Class, Monday 21 December for 1st Class and Wednesday 23 December for Special Delivery Guaranteed. With Evri, drop off a Standard parcel by 11am on Saturday 19 December. In the US, USPS says to send by Thursday 17 December with Ground Advantage or First-Class Mail, and by Saturday 19 December with Priority Mail Express. Royal Mail, Evri, USPS, FedEx, An Post, Canada Post and Australia Post have published their 2026 dates. InPost hasn't posted its own, so its date is the one it gave ShipStation, a shipping platform.
 
 ## United Kingdom: Royal Mail, Evri and InPost
 
-Royal Mail and Evri have announced their 2026 dates. InPost hasn't yet, so its date here is last year's. All are for UK addresses.
+Royal Mail and Evri have announced their 2026 dates. InPost hasn't posted its own; its date here is the one it gave ShipStation. All are for UK addresses.
 
 | Carrier | Service | Send by |
 | --- | --- | --- |
 | [Royal Mail](carrier:royal-mail) | 2nd Class, 2nd Class Signed For | Friday 18 December |
 | Royal Mail | Tracked 48 | Saturday 19 December |
-| Royal Mail | 1st Class, 1st Class Signed For | Saturday 19 December (see below) |
+| Royal Mail | 1st Class, 1st Class Signed For | Monday 21 December |
 | Royal Mail | Tracked 24 | Monday 21 December |
 | Royal Mail | Special Delivery Guaranteed | Wednesday 23 December |
 | [Evri](carrier:evri) | Courier collection, UK mainland | Friday 18 December |
 | Evri | Standard, UK mainland, ParcelShop or Locker drop-off by 11am | Saturday 19 December |
 | Evri | Next Day, UK mainland, ParcelShop or Locker drop-off by 11am | Monday 21 December |
-| [InPost](carrier:inpost) | Drop-off at a locker or shop | Not announced yet (2025: Saturday 20 December) |
+| [InPost](carrier:inpost) | Drop-off at a locker or shop | Saturday 19 December |
 
-Royal Mail's announcement lists 1st Class and 1st Class Signed For under Saturday 19 December, but its text gives Monday 21 December for 1st Class, so Saturday is the safe date. Over the peak, Evri moves its Next Day drop-off cut-off to 11am. [DPD UK](carrier:dpd-uk)'s pages show no Christmas cut-off for UK deliveries.
+The notes to editors in Royal Mail's October announcement list 1st Class under Saturday 19 December; its text and its Christmas page give Monday 21 December. Over the peak, Evri moves its Next Day drop-off cut-off to 11am. [DPD UK](carrier:dpd-uk)'s pages show no Christmas cut-off for UK deliveries.
 
 ## United States: USPS and FedEx
 
@@ -50,14 +50,16 @@ To Alaska, Hawaii, Puerto Rico and US territories, USPS gives the same dates as 
 
 ## Ireland: An Post
 
-[An Post](carrier:an-post)'s 2026 dates aren't confirmed yet. Below are its 2025 dates, as RTÉ and ComReg, Ireland's postal regulator, published them on 3 December 2025; RTÉ calls them "only estimated". Look for this year's on An Post's own site.
+[An Post](carrier:an-post) has published its 2026 dates.
 
 | Carrier | Service | Send by |
 | --- | --- | --- |
-| An Post | Standard letters, Republic of Ireland | Not confirmed yet (2025: Monday 22 December) |
-| An Post | Standard letters, Northern Ireland | Not confirmed yet (2025: Friday 19 December) |
-| An Post | Standard letters, Great Britain | Not confirmed yet (2025: Thursday 18 December) |
-| An Post | Standard parcels, Republic of Ireland, Northern Ireland or Great Britain | Not confirmed yet (2025: Tuesday 16 December) |
+| An Post | Standard letters, Republic of Ireland | Monday 21 December |
+| An Post | Standard letters, Northern Ireland | Friday 18 December |
+| An Post | Standard letters, Great Britain | Thursday 17 December |
+| An Post | Standard parcels, Republic of Ireland or Northern Ireland | Friday 18 December |
+| An Post | Standard parcels, Great Britain | Thursday 17 December |
+| An Post | Registered or Express Post letters, Northern Ireland or Great Britain | Friday 18 December |
 
 ## Canada: Canada Post
 
@@ -86,7 +88,7 @@ To Alaska, Hawaii, Puerto Rico and US territories, USPS gives the same dates as 
 | Australia Post | Express Post, "NT and from WA" | Tuesday 22 December |
 | Australia Post | Cards and letters within your state | Monday 21 December |
 | Australia Post | Cards and letters interstate | Friday 18 December |
-| Australia Post | Parcel Post to Norfolk Island | Wednesday 11 to Tuesday 17 November, by sending state (Express Post: Monday 14 to Thursday 17 December) |
+| Australia Post | Parcel Post to Norfolk Island | Passed (Wednesday 11 to Tuesday 17 November); Express Post: Monday 14 to Thursday 17 December, by sending state; letters: Monday 14 December |
 | Australia Post | Parcel Post to Christmas and Cocos Islands | Passed (Wednesday 14 to Monday 26 October); Express Post and letters: Monday 7 December |
 
 ## Sending a parcel abroad for Christmas
@@ -99,19 +101,19 @@ International dates come earlier than domestic ones.
 | UK | Royal Mail to the rest of Europe | Friday 11 December (Cyprus: Thursday 10 December, Greece: Wednesday 9 December) |
 | UK | Royal Mail to the USA, Canada or the rest of the world | Saturday 12 December |
 | UK | Royal Mail to Australia | Friday 11 December |
-| UK | Evri standard to Ireland, France, Germany or Spain, ParcelShop drop-off | Wednesday 9 December (courier collection: Tuesday 8 December) |
+| UK | Evri standard to Ireland, France, Germany or Spain, ParcelShop drop-off | Tuesday 8 December (courier collection: Monday 7 December) |
 | UK | Evri standard to the USA, Canada or Australia, ParcelShop drop-off | Wednesday 2 December (courier collection: Tuesday 1 December) |
 | US | USPS Priority Mail International, First-Class Package International Service | Wednesday 9 December |
 | US | USPS Priority Mail Express International | Wednesday 16 December |
-| Ireland | An Post standard parcels to the rest of Europe | Not confirmed yet (2025: Friday 12 December) |
-| Ireland | An Post standard parcels to the USA or the rest of the world | Not confirmed yet (2025: Thursday 4 December) |
+| Ireland | An Post standard parcels to the rest of Europe | Thursday 17 December |
+| Ireland | An Post standard parcels to the USA or the rest of the world | Tuesday 8 December |
 | Canada | Canada Post to the USA: Xpresspost USA, Expedited Parcel USA, Tracked Packet/Small Packet | Thursday 17, Monday 14 and Friday 11 December |
 | Canada | Canada Post to the UK: Xpresspost International, Tracked Packet/Small Packet | Tuesday 15 and Friday 11 December |
 | Australia | Australia Post to the UK: Express, Standard, Economy Air | Tuesday 15, Friday 11 and Friday 4 December |
-| Australia | Australia Post to the USA: Express, Standard, Economy Air | Friday 11 December, Monday 7 December and Monday 30 November |
+| Australia | Australia Post to the USA: Express, Standard, Economy Air | Friday 11 and Monday 7 December; Economy Air: Passed (Monday 30 November) |
 
 - **Royal Mail:** a few countries come before the rest of the world: Mexico on Thursday 10 December; Argentina, Brazil and the Philippines on Wednesday 9 December; South Africa on Wednesday 2 December. Chile's and Israel's dates have passed.
-- **Cards:** Canada Post says Friday 11 December to the USA or the UK. An Post's 2025 date for letters to the USA was Wednesday 10 December.
+- **Cards:** Canada Post says Friday 11 December to the USA or the UK. An Post says Friday 11 December to the USA, Thursday 17 December to the rest of Europe and Monday 7 December to the rest of the world.
 - **Australia:** from SA, Tas or the NT, add 2 business days for Express and 5 for Standard and Economy.
 - **Canada:** Canada Post's service alerts of 4 November 2026 list France, Germany and the UK as served. It takes no mail for Belarus, Cuba, Haiti, Iran, North Korea, Libya, Russia, Somalia, Sudan, Syria, the West Bank and Gaza, or Yemen.
 
@@ -130,7 +132,7 @@ Sent after the last date? Australia Post delivers such items as quickly as it ca
 | Royal Mail | No post on bank holidays: Friday 25 and Monday 28 December, and Friday 1 January 2027 |
 | DPD UK | Closed Friday 25, Saturday 26 and Monday 28 December, and Friday 1 January 2027, in Great Britain |
 | Australia Post | No deliveries on Christmas Day or Boxing Day |
-| Canada Post | Not announced yet |
+| Canada Post | No collection or delivery on Friday 25 and Monday 28 December, and Friday 1 January 2027 |
 
 :::steps
 - Check the carrier's own tracking | On its site or app, with [the number from your shipping email](guide:find-tracking-number).
@@ -142,20 +144,20 @@ Sent after the last date? Australia Post delivers such items as quickly as it ca
 Waiting for a gift? Paste its number into [Peek](/) and set its notifications to "Delivery only": it checks up to every 2 minutes once the parcel is out for delivery with the carriers it reads directly, or every 5 minutes when the check has to open a browser (on that day, from 6 a.m. local time or, when the carrier gives a window, from half an hour before it opens, while the carrier's own tracker answers), though it can't make it arrive sooner. Through tracking services such as 17TRACK it checks every 15 minutes, and a few carriers set a longer interval (hourly for GLS in Germany, Austria, Switzerland, France, the Netherlands and Poland, for DHL eCommerce Poland, for Royal Mail, for Poste Italiane, for China Post and for Morning Global; every 30 minutes for PostNL, USPS, GOFO in the US, Cainiao, J&T Express in Brazil and Onlog Express). When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel.
 
 :::sources
-- [Royal Mail: Royal Mail announces last recommended posting dates for Christmas](https://www.internationaldistributionservices.com/en/press-centre/press-releases/royal-mail/royal-mail-announces-last-recommended-posting-dates-for-christmas/) – 2026 dates, two dates for 1st Class, 27 October 2026 (read 4 November 2026)
-- [Royal Mail: Get ready for Christmas 2026](https://www.royalmail.com/christmas/last-posting-dates) – 2026 international dates by destination
+- [Royal Mail: Royal Mail announces last recommended posting dates for Christmas](https://www.internationaldistributionservices.com/en/press-centre/press-releases/royal-mail/royal-mail-announces-last-recommended-posting-dates-for-christmas/) – 1st Class under Saturday 19 December in the notes to editors, Monday 21 December in the text, 27 October 2026 (read 1 December 2026)
+- [Royal Mail: Get ready for Christmas 2026](https://www.royalmail.com/christmas/last-posting-dates) – 2026 dates, 1st Class on Monday 21 December, international dates by destination (read 1 December 2026)
 - [Citizens Advice: Check Royal Mail collection and delivery times](https://www.citizensadvice.org.uk/consumer/post-and-parcels/post-collection-delivery-times/) – no post on bank holidays
 - [GOV.UK: UK bank holidays](https://www.gov.uk/bank-holidays) – 25 and 28 December 2026, 1 January 2027
-- [Evri: Last posting dates for Christmas 2026](https://www.evri.com/news/last-posting-dates-for-christmas-2026) – 2026 dates, courier collections, 11am Next Day cut-off, international dates, service status, 28 October 2026
-- [InPost: Christmas drop-off date](https://inpost.co.uk/blog/do-they-know-its-xs-mas-time) – 2025 date
+- [Evri: Last posting dates for Christmas 2026](https://www.evri.com/news/last-posting-dates-for-christmas-2026) – 2026 dates, courier collections, 11am Next Day cut-off, international dates, service status, 28 October 2026 (read 1 December 2026)
+- [ShipStation: Christmas 2026 last posting dates for UK sellers](https://www.shipstation.com/en-gb/blog/christmas-2026-last-posting-dates-uk/) – InPost's 2026 date, as InPost gave it to ShipStation, 3 November 2026 (read 1 December 2026)
 - [DPD UK: Delivery schedule](https://www.dpd.co.uk/content/about_dpd/delivery_schedule.jsp) – 2026 days off in Great Britain, 1 January 2027
 - [USPS: Holiday shipping deadlines](https://www.usps.com/holiday/holiday-shipping-dates.htm) – 2026 dates, Alaska, Hawaii and territories, Hanukkah
 - [FOX 13 Tampa Bay: Here are FedEx's deadlines to ensure holiday gifts arrive by Christmas](https://www.fox13news.com/news/here-fedexs-deadlines-ensure-your-holiday-gifts-arrive-christmas) – FedEx's 2026 dates, weekends, 23 September 2026
-- [RTÉ: What are the Christmas postal dates in Ireland for 2025?](https://www.rte.ie/lifestyle/living/2025/1203/1547111-what-are-the-christmas-postal-dates-in-ireland-for-2025/) – An Post's 2025 dates, "only estimated", 3 December 2025
-- [ComReg: Latest postal dates for Christmas delivery](https://www.comreg.ie/latest-postal-dates-for-christmas-delivery-2/) – An Post's 2025 dates in Ireland and to the UK, 3 December 2025
+- [An Post: Christmas last postal dates 2026](https://www.anpost.com/Post-Parcels/Christmas/christmas-postal-dates) – 2026 dates in Ireland, to the UK and abroad (read 1 December 2026)
 - [Canada Post: Holiday sending guidelines](https://www.canadapost-postescanada.ca/cpc/en/our-company/holiday-sending-guidelines.page) – 2026 dates, delivery tool
+- [Canada Post: Canada Post holiday schedule](https://www.canadapost-postescanada.ca/cpc/en/support/kb/other-products-services/post-office/find-out-operating-hours-on-holidays) – no collection or delivery on 25 and 28 December 2026 and 1 January 2027
 - [Canada Post: Service alerts](https://www.canadapost-postescanada.ca/cpc/en/our-company/news-and-media/service-alerts.page) – suspensions, 4 November 2026
-- [Australia Post: Christmas sending dates](https://auspost.com.au/christmas) – 2026 dates, 2.30pm, interstate days, Norfolk, Christmas and Cocos Islands
+- [Australia Post: Christmas sending dates](https://auspost.com.au/christmas) – 2026 dates, 2.30pm, interstate days, Norfolk, Christmas and Cocos Islands (read 1 December 2026)
 - [Australia Post: Public holiday services](https://auspost.com.au/about-us/corporate-information/public-holiday-services) – days off
 - [Cainiao: Cross-border Express Delivery](https://www.cainiao.com/en/global-express.html) – Economy delivery times
 :::

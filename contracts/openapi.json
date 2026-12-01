@@ -83329,6 +83329,188 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "http://39.100.21.213:8080/WebTrack"
+    },
+    "fengchi-jiyun": {
+      "displayName": "Fengchi Consolidation",
+      "aliases": [
+        "风驰集运",
+        "FCJY"
+      ],
+      "countries": [
+        "CN",
+        "AU"
+      ],
+      "color": "#0060B0",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fengchi-jiyun"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.fcgjwl.com/"
+    },
+    "fulai": {
+      "displayName": "Fulai International",
+      "aliases": [
+        "富莱国际",
+        "富莱国际集团",
+        "上海富莱国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1a5fa8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fulai"
+      },
+      "trackingUrlTemplate": "http://www.fly-cnexp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.fly-cnexp.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.fly-cnexp.com:8082/trackIndex.htm"
+    },
+    "kuaiyan": {
+      "displayName": "Kuaiyan International Logistics",
+      "aliases": [
+        "快雁",
+        "快雁国际物流",
+        "快雁国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1d6fb8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "kuaiyan"
+      },
+      "trackingUrlTemplate": "https://yygyl.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "yygyl.kingtrans.net"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://yygyl.kingtrans.net/WebTrack"
+    },
+    "sjx-express": {
+      "displayName": "SJX International Logistics",
+      "aliases": [
+        "SJX",
+        "顺捷兴",
+        "顺捷兴国际物流",
+        "深圳市顺捷兴国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e05a00",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sjx-express"
+      },
+      "trackingUrlTemplate": "https://sjx.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "sjx.kingtrans.cn"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://sjx.kingtrans.cn/WebTrack"
+    },
+    "wynn-express": {
+      "displayName": "Wynn Express",
+      "aliases": [
+        "永利运通",
+        "永利运通供应链",
+        "深圳市永利运通供应链有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#b8860b",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wynn-express"
+      },
+      "trackingUrlTemplate": "http://www.wynn-express.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.wynn-express.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.wynn-express.com:8082/trackIndex.htm"
+    },
+    "zhiteng": {
+      "displayName": "Zhiteng Logistics",
+      "aliases": [
+        "志腾物流",
+        "深圳志腾物流",
+        "深圳市志腾物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#c8161d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zhiteng"
+      },
+      "trackingUrlTemplate": "http://www.zhiteng.biz:8888/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.zhiteng.biz"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.zhiteng.biz:8888/WebTrack"
     }
   },
   "servers": [
@@ -90127,7 +90309,13 @@
           "skuare",
           "yatatong",
           "zhichu",
-          "zonace"
+          "zonace",
+          "fengchi-jiyun",
+          "fulai",
+          "kuaiyan",
+          "sjx-express",
+          "wynn-express",
+          "zhiteng"
         ]
       },
       "Stage": {

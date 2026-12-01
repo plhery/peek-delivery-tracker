@@ -60536,6 +60536,15 @@
     ]
   },
   {
+    "input": "588124960",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie",
+      "jadlog"
+    ]
+  },
+  {
     "input": "589448649",
     "carrier": "unknown",
     "confidence": "low",
@@ -106012,6 +106021,12 @@
       "tnt-au",
       "purolator"
     ]
+  },
+  {
+    "input": "KYWL4032292034",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "KZC9T6",

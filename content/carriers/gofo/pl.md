@@ -71,7 +71,7 @@ Przy wpisie `Delivery Exception, …` Peek ustawia etap „Próba doręczenia”
 
 ## Kontakt z obsługą klienta GOFO Express
 
-W razie problemów z zamówieniem skontaktuj się w pierwszej kolejności ze sklepem internetowym, który wysłał paczkę. Gdy przesyłka przed wydaniem do doręczenia nie otrzyma żadnego nowego skanu przez cztery dni (również wtedy, gdy istnieje dopiero sama etykieta), Peek wyświetla przycisk pomocy prowadzący do amerykańskiej strony obsługi klienta GOFO (`gofo.com/us/customer-service`).
+W razie problemów z zamówieniem skontaktuj się w pierwszej kolejności ze sklepem internetowym, który wysłał paczkę. Gdy przesyłka, którą GOFO już ma, przed wydaniem do doręczenia nie otrzyma żadnego nowego skanu przez cztery dni, Peek wyświetla przycisk pomocy prowadzący do amerykańskiej strony obsługi klienta GOFO (`gofo.com/us/customer-service`). Gdy widać tylko `Shipping Label Created`, `Pick Up Start` albo `Pickup Exception…`, Peek od następnego dnia pisze zamiast tego „Nadawca nie przekazał jej jeszcze przewoźnikowi GOFO Express.”
 
 ## Śledzenie przesyłek GOFO Express w Peek
 

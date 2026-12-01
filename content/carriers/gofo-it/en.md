@@ -46,7 +46,7 @@ If [YunExpress](carrier:yunexpress) handed your parcel to GOFO Italy, YunExpress
 
 ## GOFO parcel late, missed, lost or damaged
 
-**Not moving.** Peek keeps asking GOFO. If four days pass without a new scan before the parcel is out for delivery, Peek's parcel page says so and links to GOFO Italy's help page ("Get help from GOFO Italy"). See also [why tracking stops updating](guide:tracking-not-updating).
+**Not moving.** Peek keeps asking GOFO. If four days pass without a new scan before the parcel is out for delivery, Peek's parcel page says so and links to GOFO Italy's help page ("Get help from GOFO Italy"). If only the sender's preparation line shows, the page says instead, from the next day, "The sender hasn’t handed it to GOFO Italy yet." See also [why tracking stops updating](guide:tracking-not-updating).
 
 **Missed delivery.** After `Consegna fallita, tipo:Destinatario assente` or `Consegna fallita, tipo:L'indirizzo è errato`, Peek shows "Delivery attempted", and so does a failed attempt with any other reason after `tipo:`. What happens next is up to GOFO: see [missed deliveries](guide:missed-delivery) for what to check.
 
@@ -68,7 +68,7 @@ AGCOM can order refunds or compensation set by the rules, not damages; for those
 
 ## GOFO Italy customer service
 
-GOFO Italy's help page is on its Italian site, gofo.com, and Peek links to it as "Get help from GOFO Italy" when four days pass without a new scan before the parcel is out for delivery. The company behind it, GOFO Italia s.r.l., has its registered office at Via Juan Manuel Fangio 11, 20045 Lainate (MI). Keep your `GFIT` or `CIIT` number and your order number at hand.
+GOFO Italy's help page is on its Italian site, gofo.com, and Peek links to it as "Get help from GOFO Italy" when four days pass without a new scan, once GOFO has the parcel, before it is out for delivery. The company behind it, GOFO Italia s.r.l., has its registered office at Via Juan Manuel Fangio 11, 20045 Lainate (MI). Keep your `GFIT` or `CIIT` number and your order number at hand.
 
 ## Tracking a GOFO Italy parcel with Peek
 

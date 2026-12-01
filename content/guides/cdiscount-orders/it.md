@@ -145,7 +145,7 @@ Le regole dell'UE ti danno 14 giorni dalla consegna per recedere da un acquisto 
 
 ## Posso tracciare un pacco Cdiscount con Peek?
 
-Sì, con il codice del corriere: copialo da «Suivre ma livraison» o dall'email di spedizione e incollalo in [Peek](/). Peek riconosce dalla sola forma i codici Colissimo di una cifra, una lettera e 11 cifre, quelli Chronopost che iniziano con `XR`, `XT`, `XU`, `XW`, `XY` o `PZ`, quelli Relais Colis che iniziano con `CC`, quelli DPD France di `250` e 12 cifre, e quelli C Chez Vous.
+Sì, con il codice del corriere: copialo da «Suivre ma livraison» o dall'email di spedizione e incollalo in [Peek](/). Peek riconosce dalla sola forma i codici Colissimo di una cifra, una lettera e 11 cifre, quelli Chronopost che iniziano con `XR`, `XT`, `XU`, `XW`, `XY` o `PZ`, quelli Relais Colis che iniziano con `CC` e quelli DPD France di `250` e 12 cifre. Con un codice C Chez Vous, Peek chiede a C Chez Vous e lo indica appena C Chez Vous conosce il codice.
 
 Se una forma è usata da più corrieri, come le 14 cifre di DPD e Chronopost, Peek interroga i corrieri probabili e mostra quello che conosce il codice. Se lo conoscono in più di uno, premi «Scegli» e prendi quello dell'email di spedizione; se ne mostra solo uno ed è quello sbagliato, premi «Cambia». Con 8, 10 o 12 cifre Peek potrebbe non indicare Mondial Relay da solo: in quel caso premi «Cambia» e scegli Mondial Relay.
 

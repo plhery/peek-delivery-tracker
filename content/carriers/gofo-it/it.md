@@ -46,7 +46,7 @@ Se GOFO Italy ha ricevuto il pacco da [YunExpress](carrier:yunexpress), il tracc
 
 ## Pacco GOFO in ritardo, non consegnato, smarrito o danneggiato
 
-**Nessun aggiornamento.** Peek continua a chiedere a GOFO. Se un pacco resta quattro giorni senza nuove scansioni prima di partire per la consegna, Peek lo segnala nell'elenco con il giorno dell'ultima scansione («Nessun aggiornamento da lun 12 ott») e nella sua pagina scrive «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con un link alla pagina di assistenza di GOFO Italy («Chiedi aiuto a GOFO Italy»). Dopo tre settimane senza scansioni scrive invece «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.» Vedi anche [tracking che non si aggiorna](guide:tracking-not-updating).
+**Nessun aggiornamento.** Peek continua a chiedere a GOFO. Se un pacco resta quattro giorni senza nuove scansioni prima di partire per la consegna, Peek lo segnala nell'elenco con il giorno dell'ultima scansione («Nessun aggiornamento da lun 12 ott») e nella sua pagina scrive «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con un link alla pagina di assistenza di GOFO Italy («Chiedi aiuto a GOFO Italy»). Se invece c'è solo la riga di preparazione da parte del mittente, dal giorno dopo la pagina scrive «Il mittente non l’ha ancora affidato a GOFO Italy.» Dopo tre settimane senza scansioni scrive invece «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.» Vedi anche [tracking che non si aggiorna](guide:tracking-not-updating).
 
 **Consegna fallita.** Dopo `Consegna fallita, tipo:Destinatario assente` o `Consegna fallita, tipo:L'indirizzo è errato`, Peek mostra «Tentativo di consegna», e così un tentativo fallito con qualsiasi altro motivo dopo `tipo:`. Cosa succede dopo dipende da GOFO: leggi [consegna mancata](guide:missed-delivery) per sapere cosa controllare.
 
@@ -68,7 +68,7 @@ L'AGCOM può imporre rimborsi o indennizzi, non risarcimenti dei danni: per quel
 
 ## Assistenza clienti GOFO Italy
 
-La pagina di assistenza di GOFO Italy si trova sul suo sito italiano, gofo.com, e Peek la indica con «Chiedi aiuto a GOFO Italy» quando un pacco resta quattro giorni senza nuove scansioni prima di partire per la consegna. La società, GOFO Italia s.r.l., ha sede legale in Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tieni a portata di mano il codice `GFIT` o `CIIT` e il numero d'ordine. L'AGCOM ricorda che ogni operatore postale deve offrire agli utenti canali di comunicazione gratuiti.
+La pagina di assistenza di GOFO Italy si trova sul suo sito italiano, gofo.com, e Peek la indica con «Chiedi aiuto a GOFO Italy» quando un pacco già in mano a GOFO resta quattro giorni senza nuove scansioni prima di partire per la consegna. La società, GOFO Italia s.r.l., ha sede legale in Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tieni a portata di mano il codice `GFIT` o `CIIT` e il numero d'ordine. L'AGCOM ricorda che ogni operatore postale deve offrire agli utenti canali di comunicazione gratuiti.
 
 ## Tracking GOFO Italy con Peek
 

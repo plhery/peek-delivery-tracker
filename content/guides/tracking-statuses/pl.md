@@ -49,7 +49,7 @@ Paczka nadana w automacie też nie od razu rusza: po `Sent through Parcel Locker
 
 ## Co oznacza, że paczka jest w tranzycie albo w trasie?
 
-Przewoźnik ma twoją paczkę gdzieś w swojej sieci, ale nie znaczy to, że akurat jedzie. U InPost na tym etapie zobaczysz w Peek `Accepted at the Logistics Centre`, `Dispatched from the Logistics Centre` i `On the way`.
+Przewoźnik ma twoją paczkę gdzieś w swojej sieci, ale nie znaczy to, że akurat jedzie. U InPost na tym etapie Peek po angielsku pokazuje `Accepted at the Logistics Centre`, `Dispatched from the Logistics Centre` i `On the way`, a po polsku polskie komunikaty InPost.
 
 Między skanami cisza jest normalna: [Poczta Polska](carrier:poczta-polska) przy listach poleconych pokazuje tylko dzień nadania i dzień doręczenia, bez drogi przesyłki.
 
@@ -100,7 +100,7 @@ Przy paczce pocztowej cięższej niż 2 kg albo przesyłce z należnościami cel
 
 ## „Gotowa do odbioru”: gdzie jest paczka?
 
-W automacie paczkowym, punkcie albo na poczcie, do [terminu z tabeli wyżej](guide:uncollected-parcel). U InPost Peek pokazuje wtedy `Ready for collection`, a gdy paczka dalej czeka, `Reminder of a waiting parcel`. Pocztex przysyła SMS z numerem przesyłki, adresem punktu, terminem odbioru i jednorazowym kodem odbioru. Paczkę z DPD Pickup odbierzesz w aplikacji DPD Mobile albo kodem z e-maila.
+W automacie paczkowym, punkcie albo na poczcie, do [terminu z tabeli wyżej](guide:uncollected-parcel). U InPost Peek po angielsku pokazuje wtedy `Ready for collection`, a gdy paczka dalej czeka, `Reminder of a waiting parcel` (po polsku – polskie komunikaty InPost). Pocztex przysyła SMS z numerem przesyłki, adresem punktu, terminem odbioru i jednorazowym kodem odbioru. Paczkę z DPD Pickup odbierzesz w aplikacji DPD Mobile albo kodem z e-maila.
 
 Gdy w wybranym automacie Paczkomat nie ma miejsca, paczka czeka w pobliskim automacie tymczasowym i odbierzesz ją tym samym kodem (`Stored Parcel - Temporary Parcel Locker`). Jeśli nie odbierzesz jej tam na czas, InPost zawozi ją do wybranego automatu (`The storage period has expired`).
 

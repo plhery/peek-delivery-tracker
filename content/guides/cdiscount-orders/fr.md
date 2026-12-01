@@ -143,7 +143,7 @@ La loi te donne au moins 14 jours pour changer d'avis après un achat en ligne ;
 
 ## Peut-on suivre un colis Cdiscount dans Peek ?
 
-Oui, avec le numéro du transporteur : copie-le depuis « Suivre ma livraison » ou l'e-mail d'expédition et colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros Colissimo d'un chiffre, une lettre et 11 chiffres, les numéros Chronopost en `XR`, `XT`, `XU`, `XW`, `XY` ou `PZ`, les numéros Relais Colis en `CC`, les numéros DPD France en `250` suivis de 12 chiffres et les numéros C Chez Vous.
+Oui, avec le numéro du transporteur : copie-le depuis « Suivre ma livraison » ou l'e-mail d'expédition et colle-le dans [Peek](/). Peek reconnaît à leur seule forme les numéros Colissimo d'un chiffre, une lettre et 11 chiffres, les numéros Chronopost en `XR`, `XT`, `XU`, `XW`, `XY` ou `PZ`, les numéros Relais Colis en `CC` et les numéros DPD France en `250` suivis de 12 chiffres. Pour un numéro C Chez Vous, Peek interroge C Chez Vous et le nomme dès que C Chez Vous connaît le numéro.
 
 Pour une forme partagée par plusieurs transporteurs, comme 14 chiffres chez DPD et Chronopost, Peek interroge les transporteurs probables et affiche celui qui connaît le numéro. Si plusieurs le connaissent, appuie sur « Choisir » et prends celui de l'e-mail d'expédition ; s'il en affiche un seul et que ce n'est pas le bon, appuie sur « Changer ». Avec 8, 10 ou 12 chiffres, Peek peut ne pas nommer Mondial Relay de lui-même : appuie alors sur « Changer » et choisis Mondial Relay.
 

@@ -145,7 +145,7 @@ Przepisy UE dają ci 14 dni od dostawy na odstąpienie od zakupu przez internet,
 
 ## Czy mogę śledzić paczkę z Cdiscount w Peek?
 
-Tak, numerem przesyłki przewoźnika: skopiuj go z „Suivre ma livraison” albo z e-maila o wysyłce i wklej do [Peek](/). Po samym kształcie Peek rozpoznaje numery Colissimo z cyfrą, literą i 11 cyframi, numery Chronopost zaczynające się od `XR`, `XT`, `XU`, `XW`, `XY` albo `PZ`, numery Relais Colis z `CC`, numery DPD France z `250` i 12 cyframi oraz numery C Chez Vous.
+Tak, numerem przesyłki przewoźnika: skopiuj go z „Suivre ma livraison” albo z e-maila o wysyłce i wklej do [Peek](/). Po samym kształcie Peek rozpoznaje numery Colissimo z cyfrą, literą i 11 cyframi, numery Chronopost zaczynające się od `XR`, `XT`, `XU`, `XW`, `XY` albo `PZ`, numery Relais Colis z `CC` oraz numery DPD France z `250` i 12 cyframi. Numer C Chez Vous Peek sprawdza w C Chez Vous i wskazuje przewoźnika, gdy C Chez Vous zna numer.
 
 Gdy kilka firm ma numery tego samego kształtu, jak 14 cyfr u DPD i Chronopost, Peek pyta prawdopodobnych przewoźników i pokazuje tego, który zna numer. Jeśli zna go kilku, naciśnij „Wybierz” i wybierz tego z e-maila o wysyłce; jeśli Peek pokaże tylko jednego i to zły, naciśnij „Zmień”. Przy 8, 10 lub 12 cyfrach Peek może sam nie wskazać Mondial Relay: wtedy naciśnij „Zmień” i wybierz Mondial Relay.
 

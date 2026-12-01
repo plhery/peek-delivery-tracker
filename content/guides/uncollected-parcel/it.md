@@ -13,7 +13,7 @@ Il codice non è arrivato o il locker era pieno? Leggi [pacco nel locker](guide:
 
 ## Cosa succede se non ritiro un pacco?
 
-Di solito torna al mittente con lo stesso corriere. Con alcuni servizi, però, resta lì e viene considerato abbandonato.
+Di solito torna al mittente con lo stesso corriere. Con alcuni servizi, però, non torna indietro: viene considerato abbandonato.
 
 :::journey
 - home | Avviso | Un avviso, un SMS o un'e-mail con l'ultimo giorno.

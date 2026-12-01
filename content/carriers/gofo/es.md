@@ -69,7 +69,7 @@ Los escaneos de GOFO que lee Peek están en inglés. Estos son los que puede enc
 
 ## Atención al cliente de GOFO Express
 
-Para cualquier problema con tu pedido, habla primero con la tienda que te lo vendió: es ella quien envió el paquete con GOFO. Si el paquete pasa cuatro días sin escaneos nuevos antes de salir a reparto, aunque solo tenga la etiqueta, Peek muestra un aviso con el enlace «Pide ayuda a GOFO Express», que abre la página de atención al cliente de GOFO en Estados Unidos (gofo.com/us/customer-service).
+Para cualquier problema con tu pedido, habla primero con la tienda que te lo vendió: es ella quien envió el paquete con GOFO. Si el paquete, ya en manos de GOFO, pasa cuatro días sin escaneos nuevos antes de salir a reparto, Peek muestra un aviso con el enlace «Pide ayuda a GOFO Express», que abre la página de atención al cliente de GOFO en Estados Unidos (gofo.com/us/customer-service). Si solo figura `Shipping Label Created`, `Pick Up Start` o `Pickup Exception…`, Peek dice en cambio, desde el día siguiente, «El remitente aún no lo ha entregado a GOFO Express.»
 
 ## Rastrear un paquete de GOFO Express con Peek
 
@@ -89,7 +89,7 @@ Es una empresa de paquetería que reparte en Estados Unidos. GOFO tiene también
 
 ### ¿Por qué no funciona mi número de rastreo de GOFO?
 
-Comprueba que sea un número de GOFO para Estados Unidos: GFUS, GF, CR o MGP. Los que empiezan por GFCA, GFFR, GFIT, GFES o GFNL son de las redes de otros países, y los YT, de YunExpress. Un paquete de DHgate que entrega GOFO también se puede buscar en el rastreador de GOFO con el número FC de DHLink. Si la tienda acaba de darte el número, puede que GOFO aún no lo conozca: Peek seguirá comprobando. Si dos días después GOFO sigue sin reconocerlo y el paquete está guardado con GOFO Express, Peek te pide que lo revises, elijas otro transportista o elimines el paquete. Si dice `Label Cancelled`, con ese número no llegará nada: pídele a la tienda el número correcto.
+Comprueba que sea un número de GOFO para Estados Unidos: GFUS, GF, CR o MGP. Los que empiezan por GFCA, GFFR, GFIT, GFES o GFNL son de las redes de otros países, y los YT, de YunExpress. Un paquete de DHgate que entrega GOFO también se puede buscar en el rastreador de GOFO con el número FC de DHLink. Si la tienda acaba de darte el número, puede que GOFO aún no lo conozca: Peek seguirá comprobando. Si dos días después GOFO sigue sin reconocerlo y en Peek el paquete tiene asignado GOFO Express, Peek te pide que lo revises, elijas otro transportista o elimines el paquete. Si dice `Label Cancelled`, con ese número no llegará nada: pídele a la tienda el número correcto.
 
 ### ¿Qué significa Shipping Label Created en GOFO?
 

@@ -42,7 +42,7 @@ En otras webs de Amazon, los mismos botones se llaman así:
 - **Lo entrega Amazon.** El pedido puede no mostrar ningún número, o uno de Amazon: dos letras del país y 10 cifras, como `ES1234567890`. Pégalo igualmente en Peek: Peek lo sigue si Amazon lo muestra en su seguimiento público, y te avisa si solo lo muestra tu cuenta de Amazon.
 - **El número de pedido,** tres grupos de cifras como `123-1234567-1234567`, nunca es un número de seguimiento.
 
-## ¿Cómo pueden Claude o ChatGPT importar mis paquetes de Amazon?
+## ¿Pueden Claude o ChatGPT importar mis paquetes de Amazon?
 
 Sí, en un ordenador: el asistente tiene que controlar el navegador en el que has iniciado sesión en Amazon. Claude lo hace con Claude in Chrome, con un plan de pago de Claude; ChatGPT, desde un chat de Work en su app de escritorio, con su extensión de navegador. En el móvil, o en un chat que solo puede leer tus pestañas abiertas o que navega desde sus propios servidores, el asistente no llega a tus pedidos, y los correos de Amazon no traen el número de seguimiento.
 

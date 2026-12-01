@@ -73,7 +73,7 @@ Quando surge `Delivery Exception, …`, o Peek coloca a encomenda em «Tentativa
 
 ## Apoio ao cliente da GOFO Express
 
-Para qualquer atraso, correção de morada ou pedido de reembolso, fala primeiro com a loja onde fizeste a compra. Se a encomenda estiver quatro dias sem leituras novas antes de entrar em distribuição (mesmo que só tenha a etiqueta criada), o Peek apresenta um aviso com a ligação «Pede ajuda a GOFO Express», que abre a página de apoio ao cliente da GOFO nos Estados Unidos (`gofo.com/us/customer-service`).
+Para qualquer atraso, correção de morada ou pedido de reembolso, fala primeiro com a loja onde fizeste a compra. Se a encomenda, já nas mãos da GOFO, estiver quatro dias sem leituras novas antes de entrar em distribuição, o Peek apresenta um aviso com a ligação «Pede ajuda a GOFO Express», que abre a página de apoio ao cliente da GOFO nos Estados Unidos (`gofo.com/us/customer-service`). Se só aparecer `Shipping Label Created`, `Pick Up Start` ou `Pickup Exception…`, o Peek diz antes, a partir do dia seguinte, «O remetente ainda não a entregou a GOFO Express.»
 
 ## Seguir uma encomenda GOFO Express com o Peek
 

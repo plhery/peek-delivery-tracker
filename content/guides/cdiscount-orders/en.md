@@ -147,7 +147,7 @@ French law gives you at least 14 days to change your mind after buying online; C
 
 ## Can I track a Cdiscount parcel in Peek?
 
-Yes, with the carrier's number: copy it from "Suivre ma livraison" or the shipping email and paste it into [Peek](/). Peek recognises these by their shape alone: Colissimo numbers of a digit, a letter and 11 digits, Chronopost numbers starting `XR`, `XT`, `XU`, `XW`, `XY` or `PZ`, Relais Colis numbers starting `CC`, DPD France numbers of `250` and 12 digits, and C Chez Vous numbers.
+Yes, with the carrier's number: copy it from "Suivre ma livraison" or the shipping email and paste it into [Peek](/). Peek recognises these by their shape alone: Colissimo numbers of a digit, a letter and 11 digits, Chronopost numbers starting `XR`, `XT`, `XU`, `XW`, `XY` or `PZ`, Relais Colis numbers starting `CC`, and DPD France numbers of `250` and 12 digits. For a C Chez Vous number, Peek asks C Chez Vous and names it once C Chez Vous knows the number.
 
 For a shape several carriers share, such as 14 digits at DPD and Chronopost, Peek asks the likely carriers and shows the one that knows the number. If several know it, press "Choose" and pick the one in the shipping email; if it shows just one and it's the wrong one, press "Change". With 8, 10 or 12 digits, Peek may not name Mondial Relay on its own: press "Change" and pick it.
 

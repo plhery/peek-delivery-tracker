@@ -145,7 +145,7 @@ Las normas de la UE te dan 14 días desde la entrega para desistir de una compra
 
 ## ¿Puedo seguir un paquete de Cdiscount en Peek?
 
-Sí, con el número del transportista: cópialo de «Suivre ma livraison» o del correo de envío y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Colissimo de una cifra, una letra y 11 cifras, los de Chronopost que empiezan por `XR`, `XT`, `XU`, `XW`, `XY` o `PZ`, los de Relais Colis que empiezan por `CC`, los de DPD France de `250` y 12 cifras, y los de C Chez Vous.
+Sí, con el número del transportista: cópialo de «Suivre ma livraison» o del correo de envío y pégalo en [Peek](/). Peek reconoce solo por la forma los números de Colissimo de una cifra, una letra y 11 cifras, los de Chronopost que empiezan por `XR`, `XT`, `XU`, `XW`, `XY` o `PZ`, los de Relais Colis que empiezan por `CC` y los de DPD France de `250` y 12 cifras. Con un número de C Chez Vous, Peek pregunta a C Chez Vous y lo nombra en cuanto C Chez Vous conoce el número.
 
 Si una forma la usan varios transportistas, como las 14 cifras de DPD y Chronopost, Peek pregunta a los transportistas probables y muestra el que conoce el número. Si lo conocen varios, pulsa «Elegir» y escoge el del correo de envío; si muestra solo uno y no es el bueno, pulsa «Cambiar». Con 8, 10 o 12 cifras, puede que Peek no nombre a Mondial Relay por sí solo: pulsa «Cambiar» y elige Mondial Relay.
 

@@ -73,7 +73,7 @@ Bei `Delivery Exception, …` setzt Peek die Sendung auf „Zustellversuch“ un
 
 ## GOFO Express Kundenservice erreichen
 
-Wende dich bei Problemen mit deiner Bestellung zuerst an den Online-Shop, der das Paket verschickt hat. Bleibt deine Sendung vor der Auslieferung vier Tage lang ohne neuen Scan (auch wenn bisher nur das Etikett existiert), blendet Peek den Hinweis mit dem Link „Hol dir Hilfe bei GOFO Express“ ein, der die US-Kundendienstseite von GOFO (`gofo.com/us/customer-service`) öffnet.
+Wende dich bei Problemen mit deiner Bestellung zuerst an den Online-Shop, der das Paket verschickt hat. Bleibt deine Sendung, sobald GOFO sie hat, vor der Auslieferung vier Tage lang ohne neuen Scan, blendet Peek den Hinweis mit dem Link „Hol dir Hilfe bei GOFO Express“ ein, der die US-Kundendienstseite von GOFO (`gofo.com/us/customer-service`) öffnet. Steht dort nur `Shipping Label Created`, `Pick Up Start` oder `Pickup Exception…`, schreibt Peek ab dem nächsten Tag stattdessen „Der Absender hat es noch nicht an GOFO Express übergeben.“
 
 ## GOFO-Express-Pakete mit Peek verfolgen
 

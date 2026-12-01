@@ -73,7 +73,7 @@ Quando compare `Delivery Exception, …`, Peek imposta la fase su «Tentativo di
 
 ## Assistenza clienti GOFO Express
 
-Per qualsiasi ritardo, correzione dell'indirizzo o rimborso, contatta prima di tutto il negozio che ti ha venduto l'ordine. Se il pacco resta quattro giorni senza nuove scansioni prima di uscire in consegna (anche quando ha soltanto l'etichetta creata), Peek mostra un avviso con il link «Chiedi aiuto a GOFO Express», che apre la pagina di assistenza clienti statunitense di GOFO (`gofo.com/us/customer-service`).
+Per qualsiasi ritardo, correzione dell'indirizzo o rimborso, contatta prima di tutto il negozio che ti ha venduto l'ordine. Se il pacco, già in mano a GOFO, resta quattro giorni senza nuove scansioni prima di uscire in consegna, Peek mostra un avviso con il link «Chiedi aiuto a GOFO Express», che apre la pagina di assistenza clienti statunitense di GOFO (`gofo.com/us/customer-service`). Se c'è solo `Shipping Label Created`, `Pick Up Start` o `Pickup Exception…`, Peek scrive invece, dal giorno dopo, «Il mittente non l’ha ancora affidato a GOFO Express.»
 
 ## Tracciare un pacco GOFO Express con Peek
 

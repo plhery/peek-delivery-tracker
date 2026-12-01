@@ -145,7 +145,7 @@ Nach französischem Recht hast du nach einem Online-Kauf mindestens 14 Tage, um 
 
 ## Kann ich ein Cdiscount-Paket mit Peek verfolgen?
 
-Ja, mit der Nummer des Paketdienstes: Kopiere sie aus „Suivre ma livraison“ oder der Versand-E-Mail und füge sie in [Peek](/) ein. Diese Nummern erkennt Peek allein an der Form: Colissimo-Nummern aus einer Ziffer, einem Buchstaben und 11 Ziffern, Chronopost-Nummern, die mit `XR`, `XT`, `XU`, `XW`, `XY` oder `PZ` beginnen, Relais-Colis-Nummern mit `CC`, DPD-France-Nummern aus `250` und 12 Ziffern sowie Nummern von C Chez Vous.
+Ja, mit der Nummer des Paketdienstes: Kopiere sie aus „Suivre ma livraison“ oder der Versand-E-Mail und füge sie in [Peek](/) ein. Diese Nummern erkennt Peek allein an der Form: Colissimo-Nummern aus einer Ziffer, einem Buchstaben und 11 Ziffern, Chronopost-Nummern, die mit `XR`, `XT`, `XU`, `XW`, `XY` oder `PZ` beginnen, Relais-Colis-Nummern mit `CC` sowie DPD-France-Nummern aus `250` und 12 Ziffern. Bei einer Nummer von C Chez Vous fragt Peek bei C Chez Vous nach und nennt den Paketdienst, sobald C Chez Vous die Nummer kennt.
 
 Bei einer Form, die sich mehrere Dienste teilen, etwa 14 Ziffern bei DPD und Chronopost, fragt Peek die infrage kommenden Dienste und zeigt den, der die Nummer kennt. Kennen sie mehrere, tippst du auf „Wählen“ und nimmst den aus der Versand-E-Mail; zeigt Peek nur einen und ist es der falsche, tippst du auf „Ändern“. Bei 8, 10 oder 12 Ziffern nennt Peek Mondial Relay womöglich nicht von selbst: Dann tippst du auf „Ändern“ und wählst Mondial Relay.
 

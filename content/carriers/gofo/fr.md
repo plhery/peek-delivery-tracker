@@ -73,7 +73,7 @@ Quand GOFO écrit `Delivery Exception, …`, Peek place le colis à l'étape « 
 
 ## Contacter le service client GOFO Express
 
-Pour tout retard, changement d'adresse ou demande de remboursement, adresse-toi d'abord à la boutique en ligne auprès de laquelle tu as passé commande. Si ton colis reste quatre jours sans nouveau scan avant d'être mis en livraison (même s'il n'a encore que l'étiquette), Peek affiche sur sa fiche le bouton « Demande de l’aide à GOFO Express », qui renvoie vers la page américaine d'assistance de GOFO (`gofo.com/us/customer-service`).
+Pour tout retard, changement d'adresse ou demande de remboursement, adresse-toi d'abord à la boutique en ligne auprès de laquelle tu as passé commande. Si ton colis, une fois chez GOFO, reste quatre jours sans nouveau scan avant d'être mis en livraison, Peek affiche sur sa fiche le bouton « Demande de l’aide à GOFO Express », qui renvoie vers la page américaine d'assistance de GOFO (`gofo.com/us/customer-service`). S'il n'affiche que `Shipping Label Created`, `Pick Up Start` ou `Pickup Exception…`, Peek écrit plutôt, dès le lendemain, « L’expéditeur ne l’a pas encore remis à GOFO Express. »
 
 ## Suivre un colis GOFO Express avec Peek
 

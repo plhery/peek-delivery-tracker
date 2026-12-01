@@ -77,6 +77,7 @@ import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.ProvideDynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.button
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 
 // SettingsViews.swift's building blocks (C-S45): `SettingsGroup`, `SettingsRow`, `settingsDivider`, `settingsGreen`,
@@ -197,7 +198,7 @@ internal fun SettingsRow(
                 val style = type.caption.sfLines().copy(color = colors.secondaryText)
                 if (' ' !in value) {
                     BasicText(
-                        value, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        value, style = style.oneLine(), maxLines = 1, overflow = TextOverflow.Ellipsis,
                         autoSize = MinimumScale(style.fontSize, 0.5f),
                     )
                 } else {

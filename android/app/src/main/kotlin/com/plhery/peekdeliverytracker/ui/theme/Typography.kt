@@ -203,6 +203,12 @@ internal fun Modifier.widestLine(lines: TextLines): Modifier = layout { measurab
 fun TextStyle.italic(): TextStyle = copy(fontStyle = FontStyle.Italic)
 
 /**
+ * `.lineLimit(1)`'s line: a word too long for it ends in "…", never broken at a syllable, where Android would draw the
+ * syllable's hyphen after the "…" ("Countri…-").
+ */
+fun TextStyle.oneLine(): TextStyle = copy(hyphens = Hyphens.None)
+
+/**
  * `.minimumScaleFactor(scale)` of a text of `fontSize`: at its size where it fits whole, else at the largest size down
  * to `scale` of it, in steps of `step` (a quarter point unless said), that does. Compose's step-based size alone counts
  * its steps up from the smallest size, so a text that fits would stand a little smaller than its size.

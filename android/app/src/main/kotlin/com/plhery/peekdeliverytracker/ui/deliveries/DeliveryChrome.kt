@@ -164,6 +164,7 @@ import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.ProvideDynamicTypeSize
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomTransition
 import com.plhery.peekdeliverytracker.ui.zoom.fadingUnderZoom
 import com.plhery.peekdeliverytracker.ui.zoom.givingWayToPageBar
@@ -1122,7 +1123,7 @@ internal fun QuietButton(title: String, symbol: String, wraps: Boolean, tag: Str
             Text(title, Modifier.weight(1f, fill = false), color = colors.ink, style = style, textAlign = TextAlign.Center)
         } else {
             Text(
-                title, Modifier.weight(1f, fill = false), color = colors.ink, style = style, maxLines = 1,
+                title, Modifier.weight(1f, fill = false), color = colors.ink, style = style.oneLine(), maxLines = 1,
                 overflow = TextOverflow.Ellipsis, autoSize = MinimumScale(style.fontSize, QUIET_MINIMUM_SCALE),
             )
         }

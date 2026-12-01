@@ -63,6 +63,7 @@ import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.MinimumScale
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.monospacedDigit
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -99,7 +100,7 @@ internal fun PassportPageLabels(name: String, labels: List<String>, dots: List<B
     val pill by animateFloatAsState(page.toFloat(), if (reduceMotion) tween(0) else tween(PILL_SLIDE, easing = PassportMove), label = "pill")
     val ring = colors.separator
     val soft = colors.yellowSoft
-    val style = type.fixed(type.scaled(13f, IosTextStyle.Footnote), FontWeight.SemiBold).sfLines()
+    val style = type.fixed(type.scaled(13f, IosTextStyle.Footnote), FontWeight.SemiBold).sfLines().oneLine()
     val probe = LocalPassportPageLabel.current
     Row(
         modifier

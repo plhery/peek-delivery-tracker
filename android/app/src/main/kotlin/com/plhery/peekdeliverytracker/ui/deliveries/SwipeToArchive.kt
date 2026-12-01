@@ -87,6 +87,7 @@ import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.SensoryFeedback
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.keyframeAnimator
+import com.plhery.peekdeliverytracker.ui.theme.oneLine
 import com.plhery.peekdeliverytracker.ui.theme.rememberHaptics
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.util.UUID
@@ -657,7 +658,7 @@ private fun ActionButton(swipe: ArchiveSwipe, title: String) {
                 font = type.fixed(18f, FontWeight.Bold),
                 tint = ink,
             )
-            val style = PeekTheme.type.style(IosTextStyle.Caption2, FontWeight.SemiBold).sfLines()
+            val style = PeekTheme.type.style(IosTextStyle.Caption2, FontWeight.SemiBold).sfLines().oneLine()
             val probe = LocalArchiveWord.current
             Text(
                 title, color = ink, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis,

@@ -43,6 +43,7 @@ import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.DpSize
@@ -499,6 +500,22 @@ class PassportTest {
             assertEquals("$label whole", label.length, layout.getLineEnd(0))
             assertFalse("$label ends in an ellipsis", layout.isLineEllipsized(0))
             assertFalse("$label clipped", layout.hasVisualOverflow)
+        }
+    }
+
+    /**
+     * On a 360 dp phone at text size 2.0, "Countries" is too long for its label even at 70 %: it ends in "…", as iOS's
+     * `lineLimit(1)` does, and breaks no syllable, whose hyphen Android drew after the "…" ("Countri…-").
+     */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun onASmallPhoneALabelTooLongForItsLineEndsInAnEllipsisWithoutAHyphen() {
+        show(fontScale = 2f)
+        val latest = pageLabels.associateBy { it.layoutInput.text.text }
+        for (label in listOf(text("passport.pages.countries"), text("passport.stamps"), text("passport.pages.numbers"))) {
+            val layout = checkNotNull(latest[label]) { "No layout for $label" }
+            assertEquals(label, 1, layout.lineCount)
+            assertEquals("$label breaks no syllable", Hyphens.None, layout.layoutInput.style.hyphens)
         }
     }
 

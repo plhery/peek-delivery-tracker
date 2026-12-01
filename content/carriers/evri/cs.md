@@ -36,7 +36,7 @@ Pokud sledování zmiňuje `Evri gateway`, zásilka přišla ze zahraničí: Evr
 
 ## Zmeškané doručení Evri: oznámení, ParcelShopy a boxy
 
-**V den doručení.** Kurýr stanoví očekávaný čas to ráno. Jakmile je zásilka na cestě ke doručení, Evri pošle časové okno: domovská stránka uvádí 1 hodinu, centrum nápovědy 2 hodiny.
+**V den doručení.** Kurýr stanoví očekávaný čas to ráno. Jakmile je zásilka v rozvozu, Evri pošle časové okno: domovská stránka uvádí 1 hodinu, centrum nápovědy 2 hodiny.
 
 **Pokud nejste doma.** Kde to jde, kurýr balík nechá na bezpečném místě — i na takovém, které jste si nevybrali — nebo ho vhodí do poštovní schránky. Jinak dostanete oznámení o pokusu o doručení (calling card) s 8místným číslem a termínem dalšího pokusu, obvykle následující den, celkem až tři pokusy. Po posledním pokusu průvodce Evri k bezpečnému místu uvádí, že se zásilka vrací do depa, podmínky uvádějí návrat odesílateli a stránka pro odesílání u balíků poslaných přes evri.com uvádí uložení v nejbližším ParcelShopu.
 
@@ -46,13 +46,13 @@ Pokud sledování zmiňuje `Evri gateway`, zásilka přišla ze zahraničí: Evr
 
 **Boxy (Lockers)** před obchody a supermarkety jsou přístupné 24/7. Až bude zásilka připravena, Evri vám pošle e-mail s kódem nebo čárovým kódem, který u boxu naskenujete nebo zadáte. Na vyzvednutí máte 3 dny. Narazili jste na problém? Stiskněte na terminálu „help“.
 
-**Osobní vyzvednutí domácího doručení** není možné: dokud má balík u sebe kurýr, Evri uvádí, že si ho nelze vyzvednout v ParcelShopu ani v depu. Kurýr se místo toho pokusí o doručení třikrát, nebo zásilku přesměrujete podle postupu výše.
+**Osobní vyzvednutí zásilky doručované domů** není možné: dokud má balík u sebe kurýr, Evri uvádí, že si ho nelze vyzvednout v ParcelShopu ani v depu. Kurýr se místo toho pokusí o doručení třikrát, nebo zásilku přesměrujete podle postupu výše.
 
 ## Zpožděná, ztracená nebo poškozená zásilka Evri
 
 **Zatím žádné sledování** jen znamená, že Evri zásilku ještě neobdrželo. Pokud se stav `We're expecting it` nehýbe, zeptejte se odesílatele; u jakéhokoli jiného stavu beze změny po 24 hodinách spusťte chat. Viz [proč se sledování přestane aktualizovat](guide:tracking-not-updating).
 
-**Stále čekáte** po 7 dnech u Evri? Napište odesílateli, který má uzavřenou smlouvu a komunikuje s Evri. Pokud jste nakupovali od firmy, Citizens Advice uvádí, že za doručení odpovídá prodejce: dopravce má urgovat prodejce, ne vy.
+**Stále čekáte** po 7 dnech u Evri? Napište odesílateli, který má uzavřenou smlouvu a komunikuje s Evri. Pokud jste nakupovali od firmy, Citizens Advice uvádí, že za doručení odpovídá prodejce: urgovat dopravce má prodejce, ne vy.
 
 **Doručeno, ale balík nikde.** Zeptejte se v domácnosti a u sousedů a poté spusťte chat, aby místní depo mohlo věc prověřit. Pokud byla zásilka zanechána na místě, s nímž jste nesouhlasili, Citizens Advice uvádí, že vyřešení je zákonnou povinností prodejce. Více najdete v článku [doručeno, ale neobdrženo](guide:delivered-not-received).
 
@@ -63,16 +63,16 @@ Pokud sledování zmiňuje `Evri gateway`, zásilka přišla ze zahraničí: Evr
 Evri uvádí tyto britské kanály (ověřeno 10. listopadu 2026) a žádné pro Irsko ani jiné země:
 
 - **Chat** 24/7 na [evri.com/contact-us](https://www.evri.com/contact-us) s odpovědí do 24 hodin nebo dříve.
-- **Telefon** 0330 808 5456, v provozu 24/7, s operátory od pondělí do pátku 8:00–16:00 a v sobotu 8:00–14:00 (jiné stránky Evri uvádějí odlišné časy). Volejte z čísla spojeného se zásilkou, nebo zadejte posledních 8 číslic sledovacího čísla, 7 číslic za písmenem P na účtence z ParcelShopu nebo číslo z oznámení o pokusu o doručení. GOV.UK uvádí, že čísla 03 stojí zhruba stejně jako čísla 01 a 02.
+- **Telefon** 0330 808 5456, v provozu 24/7, s operátory od pondělí do pátku 8:00–16:00 a v sobotu 8:00–14:00 (jiné stránky Evri uvádějí odlišné časy). Volejte z čísla spojeného se zásilkou, nebo zadejte posledních 8 číslic sledovacího čísla, 7 číslic za písmenem P na potvrzení z ParcelShopu nebo číslo z oznámení o pokusu o doručení. GOV.UK uvádí, že čísla 03 stojí zhruba stejně jako čísla 01 a 02.
 - **Tell us straight:** pokud zákaznický servis nedokázal pomoci, napište na noreply.priority@evri.com s tímto předmětem, abyste oslovili nadřízený tým Evri.
 
 > E-maily od Evri obvykle přicházejí z domén @evri.com, @hermes-europe.co.uk nebo @myhermes.co.uk; úplný seznam přidává @custhelp.com, @globalco.uk, @globaleco.app a subdomény všech šesti. Jeho SMS chodí pouze od odesílatele „Evri“, nikdy z mobilního čísla, nikdy vás nežádají o přeplánování doručení, zaplacení za něj ani instalaci aplikace a odkazují jen na sledování `evri.link`, o kterém Evri upozorňuje, že i tak může být podvrženo. Podezřelou SMS přepošlete zdarma na číslo 7726. Více najdete v článku [podvodné SMS o zásilkách](guide:delivery-scam-texts).
 
 ## Sledování zásilky Evri v aplikaci Peek
 
-[Peek](/) se u zadaného čárového kódu se správnou kontrolní číslicí ptá Evri UK i Evri International, protože používají stejný tvar, a uvede dopravce, který zásilku má; u `H` a 15 číslic se ptá i Hermes v Německu. Pokud ji ani jeden zatím nezná, klepněte na „Change“ a vyberte „Evri UK“ pod „Fits this number“ (samotné „Evri“ je Evri International), nebo vložte odkaz `evri.com/track/parcel/…/details` ze stránky či e-mailu Evri, který Peek hned přečte jako Evri UK. U 16 číslic se ptá Evri UK spolu s dalšími dopravci, když sedí poslední číslice, a jen ostatních, když nesedí. Číslo `C00HHA` s deseti číslicemi jde výhradně k Evri UK. Poštovní směrovací číslo není potřeba, ale čísla z oznámení o pokusu o doručení Peek sledovat neumí.
+[Peek](/) se u zadaného čárového kódu se správnou kontrolní číslicí ptá Evri UK i Evri International, protože používají stejný tvar, a uvede dopravce, který zásilku má; u `H` a 15 číslic se ptá i společnosti Hermes v Německu. Pokud ji ani jeden zatím nezná, klepněte na „Change“ a vyberte „Evri UK“ pod „Fits this number“ (samotné „Evri“ je Evri International), nebo vložte odkaz `evri.com/track/parcel/…/details` ze stránky či e-mailu Evri, který Peek hned přečte jako Evri UK. U 16 číslic se ptá Evri UK spolu s dalšími dopravci, když sedí poslední číslice, a jen ostatních, když nesedí. Číslo `C00HHA` s deseti číslicemi jde výhradně k Evri UK. Poštovní směrovací číslo není potřeba, ale čísla z oznámení o pokusu o doručení Peek sledovat neumí.
 
-Vidíte stav, historii, název odesílatele, jde-li o firmu, a při rozvozu časové okno Evri v britském čase; dřívější datum se nezobrazuje. Evri neuvádí místa skenů, takže mapa zůstává prázdná. Doručení kurýrem se zobrazuje jako „Delivered“ bez místa, kde byl balík zanechán. Každý další sken jmenující příjemce zní „Delivery update“ a zbytek ponechává vlastní větu Evri, nikoli výše uvedené nadpisy. Zásilka čekající v ParcelShopu nebo boxu Locker se zobrazuje jako „Ready for pickup“ a vyzvednutá z ParcelShopu jako „Delivered“. Vaše jméno, adresa, fotografie doručení i vyzvedávací kódy se odstraňují. Časy skenů se zobrazují v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone i Android historie končí řádkem „Times are in your time zone:“ a jeho názvem.
+Vidíte stav, historii, název odesílatele, jde-li o firmu, a při rozvozu časové okno Evri v britském čase; dřívější datum se nezobrazuje. Evri neuvádí místa skenů, takže mapa zůstává prázdná. Doručení kurýrem se zobrazuje jako „Delivered“ bez místa, kde byl balík zanechán. Každý jiný sken jmenující příjemce zní „Delivery update“ a zbytek ponechává vlastní větu Evri, nikoli výše uvedené nadpisy. Zásilka čekající v ParcelShopu nebo boxu Locker se zobrazuje jako „Ready for pickup“ a vyzvednutá z ParcelShopu jako „Delivered“. Vaše jméno, adresa, fotografie doručení i vyzvedávací kódy se odstraňují. Časy skenů se zobrazují v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone i Android historie končí řádkem „Times are in your time zone:“ a jeho názvem.
 
 Peek kontroluje stav až každých 10 minut, nebo každé 2 minuty po předání do rozvozu (každých 5 minut, když musí otevřít sledování Evri v prohlížeči), a umí upozorňovat v režimech „Every scan“, „Important steps“ nebo „Delivery only“. Rychlejší kontroly běží v den, kdy Evri naskenuje zásilku na rozvoz, od 6:00 britského času (jakmile Evri pošle své časové okno, od půl hodiny před jeho začátkem), a jen dokud odpovídá vlastní sledování Evri; přes sledovací služby jde o interval 15 minut. Po dvou dnech bez novinek (po 12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek jednou za hodinu. Zásilky k jiným dopravcům dál nesleduje.
 
@@ -136,6 +136,6 @@ Ne. Evri vyžaduje sledovací číslo nebo číslo z oznámení o pokusu o doru�
 - [Evri: Evri Premium, a network of DHL](https://www.evri.com/our-services/evri-premium-dhl) – samostatná prémiová síť pro hodnotné a větší zásilky (ověřeno 10. listopadu 2026)
 - [GOV.UK: EVRi / DHL merger inquiry](https://www.gov.uk/cma-cases/evri-slash-dhl-merger-inquiry) – Apollo, menšinový podíl DHL Group, schválení
 - [GOV.UK: Call charges](https://www.gov.uk/call-charges) – čísla 03
-- [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – odpovědnost prodejce, dopravce urguje prodejce, doručení na místo, s nímž jste nesouhlasili
+- [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – odpovědnost prodejce, prodejce urguje dopravce, doručení na místo, s nímž jste nesouhlasili
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – co Peek čte
 :::

@@ -1,12 +1,12 @@
 ---
-title: Evri-sporing: statuser, ParcelShops og tapte leveringer
-description: Spor en pakke med Evri eller til ParcelShop (tidligere Hermes UK): 16-tegns sporingsnummer, Evri Group / DHL, noreply.priority@evri.com og 0330 808 5456.
+title: Evri-sporing: statuser, ParcelShops og mislykkede leveringer
+description: Spor en pakke med Evri eller til ParcelShop (tidligere Hermes UK): 16-tegns sporingsnummer, fusjonen Evri Group / DHL, noreply.priority@evri.com og 0330 808 5456.
 slug: evri-sporing
 published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri er den britiske pakketransportøren som tidligere var kjent som Hermes UK (omdøpt i mars 2022), og er nå en del av Evri Group etter sammenslåingen med DHL eCommerce UK i oktober 2025 (beholdt som et eget nettverk som får navnet Evri Premium). Spor en hjemlevering, Locker-pakke eller ParcelShop-pakke på [evri.com](https://www.evri.com/track-a-parcel) med det 16-tegns sporingsnummeret eller et 8-sifret nummer fra et hentekort (calling card), eller lim inn strekkoden eller lenken over. For saker kundeservice ikke klarer å løse (0330 808 5456 eller døgnåpen chat), sender Evris «Tell us straight»-knapp en e-post til senioravdelingen på noreply.priority@evri.com.
+Evri er den britiske pakketransportøren som tidligere var kjent som Hermes UK (omdøpt i mars 2022), og er nå en del av Evri Group etter sammenslåingen med DHL eCommerce UK i oktober 2025 (beholdt som et eget nettverk som får navnet Evri Premium). Spor en hjemlevering, Locker-pakke eller ParcelShop-pakke på [evri.com](https://www.evri.com/track-a-parcel) med det 16-tegns sporingsnummeret eller et 8-sifret nummer fra et hentekort (calling card), eller lim inn strekkoden eller lenken over. For saker kundeservice ikke klarer å løse (0330 808 5456 eller døgnåpen chat), sender Evris «Tell us straight»-knapp en e-post til seniorteamet på noreply.priority@evri.com.
 
 ## Evri sporingsnummer: hvor du finner det
 
@@ -34,13 +34,13 @@ Evris sporing viser hvert trinn på pakkens reise, fra henting til levering. Det
 
 Hvis sporingen nevner en `Evri gateway`, kom pakken fra utlandet: Evri holder den der mens den fortolles, og sender den så videre til en sentral (se [pakker som holdes i tollen](guide:customs)). Hvis Evri ber deg om å kontakte dem, trenger de flere opplysninger for å fullføre leveringen: start en chat på evri.com.
 
-## Tapt Evri-levering: hentekort, ParcelShops og pakkebokser
+## Mislykket Evri-levering: hentekort, ParcelShops og pakkebokser
 
 **På leveringsdagen.** Budet setter forventet tidspunkt den morgenen. Når pakken er ute til levering, sender Evri et tidsvindu: forsiden oppgir 1 time, mens hjelpesenteret oppgir 2 timer.
 
 **Hvis du ikke er hjemme.** Der det er mulig, legger budet pakken på et trygt sted — selv et sted du ikke valgte — eller legger den i postkassen. Ellers får du et hentekort (calling card) med et 8-sifret nummer og neste forsøk, normalt neste dag, opptil tre ganger totalt. Etter siste forsøk sier Evris guide om trygt sted at pakken går tilbake til depotet, vilkårene sier til avsenderen, og sendesiden sier, for pakker sendt via evri.com, til din nærmeste ParcelShop.
 
-**Endre leveringen.** På Evris sporingsside skriver du inn sporingsnummeret eller kortnummeret og postnummeret ditt for å velge et trygt sted eller en nabo, eller der det er tilgjengelig en ParcelShop eller Locker, hvis avsenderen tillater det, helt til budet står på dørmatten din. Bare den siste forespørselen din teller. Når butikken krever signatur, finnes det ingen omdirigering. Evri kan ikke endre dagen; bare avsenderen kan endre adressen.
+**Endre leveringen.** På Evris sporingsside skriver du inn sporingsnummeret eller hentekortnummeret og postnummeret ditt for å velge et trygt sted eller en nabo, eller der det er tilgjengelig en ParcelShop eller Locker, hvis avsenderen tillater det, helt til budet står på dørmatten din. Bare den siste forespørselen din teller. Når butikken krever signatur, finnes det ingen omdirigering. Evri kan ikke endre dagen; bare avsenderen kan endre adressen.
 
 **På en ParcelShop**, en lokal butikk eller et Post Office-kontor, får du en SMS eller e-post når pakken er klar. Ta med avsenderens bekreftelses-e-post eller SMS hvis du har det, pluss legitimasjon eller PIN-koden avsenderen sender på e-post. Evris ParcelShop-side, skrevet for avsendere, nevner debet- eller kredittkort, pass, britisk førerkort eller strøm- eller annen husholdningsregning som godkjent legitimasjon, og sier at pakken ligger i 10 dager før den sendes tilbake.
 
@@ -72,7 +72,7 @@ Evri oppgir disse britiske kanalene (lest 10. november 2026), og ingen for Irlan
 
 [Peek](/) spør både Evri UK og Evri International om en inntastet strekkode med gyldig kontrollsiffer, siden de bruker samme format, og oppgir den som har pakken; for `H` og 15 sifre spør Peek Hermes Tyskland også. Hvis ingen av dem kjenner den ennå, trykk «Change» og velg «Evri UK» under «Fits this number» (bare «Evri» er Evri International), eller lim inn lenken `evri.com/track/parcel/…/details` fra Evris side eller e-post, som Peek leser som Evri UK med én gang. For 16 sifre spør Peek Evri UK sammen med andre transportører når det siste sifferet stemmer, og bare de andre når det ikke gjør det. Et `C00HHA`-nummer med ti sifre går kun til Evri UK. Postnummer trengs ikke, men Peek kan ikke spore numre fra hentekort.
 
-Du ser status, historikk, avsenderens navn når det er en bedrift og, når pakken er ute til levering, Evris tidsvindu i britisk tid; ingen tidligere dato vises. Evri oppgir ingen skanningssteder, så kartet forblir tomt. En budlevering vises som «Delivered», uten hvor pakken ble lagt. Enhver annen skanning som nevner mottakeren, vises som «Delivery update», mens resten beholder Evris egen setning i stedet for overskriftene over. En pakke som venter på en ParcelShop eller i en Locker, vises som «Ready for pickup», og en som er hentet fra en ParcelShop som «Delivered». Navn, adresse, leveringsbilde og hentekoder fjernes. Skanningstidene vises i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med «Times are in your time zone:» og navnet på tidssonen.
+Du ser status, historikk, avsenderens navn når det er en bedrift og, når pakken er ute til levering, Evris tidsvindu i britisk tid; ingen tidligere dato vises. Evri oppgir ingen skanningssteder, så kartet forblir tomt. En budlevering vises som «Delivered», uten å vise hvor pakken ble lagt. Enhver annen skanning som nevner mottakeren, vises som «Delivery update», mens resten beholder Evris egen setning i stedet for overskriftene over. En pakke som venter på en ParcelShop eller i en Locker, vises som «Ready for pickup», og en som er hentet fra en ParcelShop som «Delivered». Navn, adresse, leveringsbilde og hentekoder fjernes. Skanningstidene vises i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med «Times are in your time zone:» og navnet på tidssonen.
 
 Peek sjekker opptil hvert 10. minutt, eller hvert 2. minutt når pakken er ute til levering (hvert 5. minutt når Peek må åpne Evris sporer i en nettleser), og kan varsle deg om «Every scan», «Important steps» eller «Delivery only». De hyppigere sjekkene kjører den dagen Evri skanner pakken ut til levering, fra kl. 06.00 britisk tid (når Evri sender tidsvinduet sitt, fra en halvtime før det åpner), og bare så lenge Evris egen sporer svarer; via sporingstjenester er det hvert 15. minutt. Etter to dager uten nytt (12 timer så lenge pakken fortsatt viser «Label created» eller «Received by carrier») sjekker Peek hver time. Peek følger ikke pakker videre til andre transportører.
 
@@ -80,7 +80,7 @@ Peek sjekker opptil hvert 10. minutt, eller hvert 2. minutt når pakken er ute t
 
 ### Er en e-post fra noreply.priority@evri.com ekte?
 
-Evri oppgir den som en adresse å skrive til. På kontaktsiden åpner knappen «Email us» under Tell us straight en e-post til den: slik når du Evris seniorteam etter at kundeservice har prøvd å hjelpe. Evri sier at de bekrefter slike e-poster innen én time i vanlig kontortid, og hvis de må undersøke saken, oppdaterer deg hver dag. Sidene deres om ekte meldinger nevner ikke denne adressen, så adressen alene beviser ikke at en e-post er fra Evri. Svindel-e-poster bruker ofte en lett feilstavet adresse, så kontroller den bokstav for bokstav. Hvis du er i tvil, sier Evri at du ikke skal svare: ta kontakt via opplysningene på nettstedet deres, ikke dem i meldingen.
+Evri oppgir den som en adresse å skrive til. På kontaktsiden åpner knappen «Email us» under Tell us straight en e-post til den: slik når du Evris seniorteam etter at kundeservice har prøvd å hjelpe. Evri sier at de bekrefter slike e-poster innen én time i vanlig kontortid, og at de oppdaterer deg hver dag hvis de må undersøke saken. Sidene deres om ekte meldinger nevner ikke denne adressen, så adressen alene beviser ikke at en e-post er fra Evri. Svindel-e-poster bruker ofte en lett feilstavet adresse, så kontroller den bokstav for bokstav. Hvis du er i tvil, sier Evri at du ikke skal svare: ta kontakt via opplysningene på nettstedet deres, ikke dem i meldingen.
 
 ### Hvordan skiller sporing hos Evri Group og DHL eCommerce UK seg?
 

@@ -1,12 +1,12 @@
 ---
 title: Evri sledovanie: stavy, ParcelShopy a zmeškané doručenia
-description: Sledujte zásielku Evri alebo doručenie do ParcelShopu (predtým Hermes UK): 16-znakové číslo, Evri Group / DHL, noreply.priority@evri.com a 0330 808 5456.
+description: Sledujte zásielku Evri alebo doručenie do ParcelShopu (predtým Hermes UK): 16-znakové číslo, zlúčenie Evri Group / DHL, noreply.priority@evri.com a 0330 808 5456.
 slug: evri-sledovanie-zasielok
 published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri je britský balíkový dopravca predtým známy ako Hermes UK (premenovaný v marci 2022) a dnes súčasť skupiny Evri Group po zlúčení s DHL eCommerce UK v októbri 2025 (ponechanej ako samostatná sieť premenovávaná na Evri Premium). Zásielku domov, do boxu Locker alebo do ParcelShopu sledujte na [evri.com](https://www.evri.com/track-a-parcel) pomocou jej 16-znakového sledovacieho čísla alebo 8-miestneho čísla z oznámenia o pokuse o doručenie (calling card), prípadne vložte čiarový kód alebo odkaz vyššie. Pri problémoch, ktoré nevyriešil zákaznícky servis (0330 808 5456 alebo chat 24/7), tlačidlo „Tell us straight“ na stránke Evri odošle e-mail nadriadenému tímu na adresu noreply.priority@evri.com.
+Evri je britský balíkový dopravca predtým známy ako Hermes UK (premenovaný v marci 2022) a dnes súčasť skupiny Evri Group po zlúčení s DHL eCommerce UK v októbri 2025 (tá zostáva samostatnou sieťou, ktorá sa premenúva na Evri Premium). Zásielku domov, do boxu Locker alebo do ParcelShopu sledujte na [evri.com](https://www.evri.com/track-a-parcel) pomocou jej 16-znakového sledovacieho čísla alebo 8-miestneho čísla z oznámenia o pokuse o doručenie (calling card), prípadne vložte čiarový kód alebo odkaz vyššie. Pri problémoch, ktoré nevyriešil zákaznícky servis (0330 808 5456 alebo chat 24/7), tlačidlo „Tell us straight“ na stránke Evri odošle e-mail nadriadenému tímu na adresu noreply.priority@evri.com.
 
 ## Sledovacie číslo Evri: kde ho nájsť
 
@@ -24,7 +24,7 @@ Písmeno `H` nasledované len číslicami (`H123456789012349`) zodpovedá aj spo
 
 ## Čo znamenajú stavy sledovania Evri
 
-Sledovanie Evri ukazuje každú fázu cesty balíka od vyzdvihnutia po doručenie. Čo o svojich stavoch uvádzajú vlastné stránky Evri:
+Sledovanie Evri ukazuje každú fázu cesty balíka od vyzdvihnutia po doručenie. Čo o svojich stavoch uvádza Evri na vlastných stránkach:
 
 | Evri uvádza | Čo to znamená pre vás |
 | --- | --- |
@@ -70,9 +70,9 @@ Evri uvádza tieto britské kanály (overené 10. novembra 2026) a žiadne pre �
 
 ## Sledovanie zásielky Evri cez Peek
 
-[Peek](/) sa pri zadanom čiarovom kóde so správnou kontrolnou číslicou pýta Evri UK aj Evri International, pretože používajú rovnaký tvar, a uvedie toho, kto má zásielku u seba; pri `H` a 15 čísliciach sa pýta aj Hermes v Nemecku. Ak ju zatiaľ nepozná ani jeden z nich, stlačte „Change“ a vyberte „Evri UK“ v časti „Fits this number“ (obyčajné „Evri“ je Evri International), alebo vložte odkaz `evri.com/track/parcel/…/details` zo stránky alebo e-mailu Evri, ktorý Peek ihneď prečíta ako Evri UK. Pri 16 čísliciach sa pýta Evri UK spolu s ostatnými dopravcami, keď sedí posledná číslica, a iba ostatných, keď nesedí. Číslo `C00HHA` s desiatimi číslicami ide výlučne do Evri UK. Poštové smerovacie číslo nie je potrebné, no čísla z oznámení o pokuse o doručenie Peek sledovať nevie.
+[Peek](/) sa pri zadanom čiarovom kóde so správnou kontrolnou číslicou pýta Evri UK aj Evri International, pretože používajú rovnaký tvar, a uvedie toho, kto má zásielku u seba; pri `H` a 15 čísliciach sa pýta aj Hermesu v Nemecku. Ak ju zatiaľ nepozná ani jeden z nich, stlačte „Change“ a vyberte „Evri UK“ v časti „Fits this number“ (obyčajné „Evri“ je Evri International), alebo vložte odkaz `evri.com/track/parcel/…/details` zo stránky alebo e-mailu Evri, ktorý Peek ihneď prečíta ako Evri UK. Pri 16 čísliciach sa pýta Evri UK spolu s ostatnými dopravcami, keď sedí posledná číslica, a iba ostatných, keď nesedí. Číslo `C00HHA` s desiatimi číslicami ide výlučne do Evri UK. Poštové smerovacie číslo nie je potrebné, no čísla z oznámení o pokuse o doručenie Peek sledovať nevie.
 
-Vidíte stav, históriu, názov odosielateľa, ak ide o firmu, a počas rozvozu časové okno Evri v britskom čase; skorší dátum sa nezobrazuje. Evri neposkytuje miesta skenov, takže mapa zostáva prázdna. Doručenie kuriérom sa zobrazuje ako „Delivered“ bez uvedenia miesta, kde bol balík zanechaný. Každý ďalší sken uvádzajúci príjemcu znie „Delivery update“ a zvyšok si zachováva vlastnú vetu Evri, nie nadpisy vyššie. Zásielka čakajúca v ParcelShope alebo boxe Locker sa zobrazuje ako „Ready for pickup“ a vyzdvihnutá z ParcelShopu ako „Delivered“. Vaše meno, adresa, fotografia doručenia a vyzdvihovacie kódy sa odstraňujú. Časy skenov sa zobrazujú v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android história končí riadkom „Times are in your time zone:“ a jeho názvom.
+Vidíte stav, históriu, názov odosielateľa, ak ide o firmu, a počas rozvozu časové okno Evri v britskom čase; skorší dátum sa nezobrazuje. Evri neposkytuje miesta skenov, takže mapa zostáva prázdna. Doručenie kuriérom sa zobrazuje ako „Delivered“ bez uvedenia miesta, kde bol balík zanechaný. Každý iný sken uvádzajúci príjemcu znie „Delivery update“ a zvyšok si zachováva vlastnú vetu Evri, nie nadpisy vyššie. Zásielka čakajúca v ParcelShope alebo boxe Locker sa zobrazuje ako „Ready for pickup“ a vyzdvihnutá z ParcelShopu ako „Delivered“. Vaše meno, adresa, fotografia doručenia a vyzdvihovacie kódy sa odstraňujú. Časy skenov sa zobrazujú v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android história končí riadkom „Times are in your time zone:“ a jeho názvom.
 
 Peek kontroluje stav až každých 10 minút, alebo každé 2 minúty po odovzdaní na rozvoz (každých 5 minút, keď musí otvoriť sledovanie Evri v prehliadači), a môže vás upozorňovať v režimoch „Every scan“, „Important steps“ alebo „Delivery only“. Rýchlejšie kontroly bežia v deň, keď Evri naskenuje zásielku na rozvoz, od 6:00 britského času (keď Evri pošle svoje časové okno, od pol hodiny pred jeho otvorením), a iba kým odpovedá vlastné sledovanie Evri; cez sledovacie služby je to každých 15 minút. Po dvoch dňoch bez správ (po 12 hodinách, kým zásielka stále zobrazuje „Label created“ alebo „Received by carrier“) kontroluje Peek raz za hodinu. Zásielky k iným dopravcom ďalej nesleduje.
 

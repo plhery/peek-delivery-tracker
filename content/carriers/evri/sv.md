@@ -1,12 +1,12 @@
 ---
 title: Evri spårning: statusar, ParcelShops och missade leveranser
-description: Spåra ett paket från Evri eller till ParcelShop (tidigare Hermes UK): 16-teckensnummer, Evri Group / DHL, noreply.priority@evri.com och 0330 808 5456.
+description: Spåra ett paket från Evri eller till ParcelShop (tidigare Hermes UK): 16-teckensnummer, fusionen Evri Group / DHL, noreply.priority@evri.com och 0330 808 5456.
 slug: evri-spara-paket
 published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri är den brittiska pakettransportören som tidigare hette Hermes UK (namnbyte i mars 2022) och som nu ingår i Evri Group efter sammanslagningen med DHL eCommerce UK i oktober 2025 (behållet som ett separat nätverk som byter namn till Evri Premium). Spåra en hemleverans eller ett paket till Locker eller ParcelShop på [evri.com](https://www.evri.com/track-a-parcel) med dess 16-teckens spårningsnummer eller ett 8-siffrigt nummer från ett aviseringskort (calling card), eller klistra in streckkoden eller länken ovan. För ärenden som kundtjänst inte kunnat lösa (0330 808 5456 eller chatt dygnet runt) skickar Evris knapp "Tell us straight" ett mejl till företagets högre supportteam på noreply.priority@evri.com.
+Evri är den brittiska pakettransportören som tidigare hette Hermes UK (namnbyte i mars 2022) och som nu ingår i Evri Group efter sammanslagningen med DHL eCommerce UK i oktober 2025 (som behålls som ett separat nätverk och byter namn till Evri Premium). Spåra en hemleverans eller ett paket till Locker eller ParcelShop på [evri.com](https://www.evri.com/track-a-parcel) med dess 16-teckens spårningsnummer eller ett 8-siffrigt nummer från ett aviseringskort (calling card), eller klistra in streckkoden eller länken ovan. För ärenden som kundtjänst inte kunnat lösa (0330 808 5456 eller chatt dygnet runt) skickar Evris knapp "Tell us straight" ett mejl till företagets högre chefer på noreply.priority@evri.com.
 
 ## Evri spårningsnummer: var du hittar det
 
@@ -32,7 +32,7 @@ Evris spårning visar varje steg på paketets resa, från upphämtning till leve
 | `on its way` (ParcelShop-leverans) | Paketet är på väg genom Evris depåer till din ParcelShop. Du får ett sms eller mejl när det är klart att hämta. |
 | `On its way back to the retailer` | Sista uppdateringen för en retur: Evri har lämnat tillbaka paketet till butiken och skickar inga fler uppdateringar. |
 
-Om spårningen nämner en `Evri gateway` kom paketet från utlandet: Evri håller det där medan det tullklareras och skickar det sedan vidare till en hubb (se [paket som fastnat i tullen](guide:customs)). Om Evri ber dig att kontakta dem behöver de fler uppgifter för att kunna slutföra leveransen: starta en chatt på evri.com.
+Om spårningen nämner en `Evri gateway` kom paketet från utlandet: Evri håller kvar paketet där medan det tullklareras och skickar det sedan vidare till en hubb (se [paket som fastnat i tullen](guide:customs)). Om Evri ber dig att kontakta dem behöver de fler uppgifter för att kunna slutföra leveransen: starta en chatt på evri.com.
 
 ## Missad Evri-leverans: aviseringskort, ParcelShops och paketboxar
 
@@ -60,11 +60,11 @@ Om spårningen nämner en `Evri gateway` kom paketet från utlandet: Evri hålle
 
 ## Evri kontaktnummer och kundtjänst
 
-Evri listar dessa brittiska kontaktvägar (avläst 10 november 2026), och inga för Irland eller andra länder:
+Evri listar dessa brittiska kontaktvägar (läst 10 november 2026), och inga för Irland eller andra länder:
 
 - **Chatt** dygnet runt på [evri.com/contact-us](https://www.evri.com/contact-us), med svar inom 24 timmar eller snabbare.
 - **Telefon** 0330 808 5456, öppen dygnet runt, med handläggare måndag till fredag 8.00–16.00 och lördag 8.00–14.00 (andra Evri-sidor anger andra tider). Ring från numret som är kopplat till paketet, eller knappa in spårningsnumrets sista 8 siffror, de 7 siffrorna efter P på ett ParcelShop-kvitto eller numret på aviseringskortet. GOV.UK anger att 03-nummer kostar ungefär lika mycket som 01- och 02-nummer.
-- **Tell us straight:** om kundtjänst inte kunnat hjälpa, mejla noreply.priority@evri.com med det ämnet för att nå Evris högre team.
+- **Tell us straight:** om kundtjänst inte kunnat hjälpa, mejla noreply.priority@evri.com med det ämnet för att nå Evris högre chefer.
 
 > Evris mejl kommer vanligtvis från @evri.com, @hermes-europe.co.uk eller @myhermes.co.uk; den fullständiga listan lägger till @custhelp.com, @globalco.uk, @globaleco.app samt underdomäner till alla sex. Företagets sms kommer bara från "Evri", aldrig från ett mobilnummer, ber dig aldrig att boka om en leverans, betala för att göra det eller installera en app, och länkar bara till spårning på `evri.link`, vilket Evri ändå varnar kan förfalskas. Vidarebefordra misstänkta sms gratis till 7726. Mer i [bluff-sms om paketleveranser](guide:delivery-scam-texts).
 
@@ -80,7 +80,7 @@ Peek kontrollerar upp till var 10:e minut, eller varannan minut när paketet är
 
 ### Är ett mejl från noreply.priority@evri.com äkta?
 
-Evri uppger adressen som en mejladress att skriva till. På kontaktsidan öppnar knappen "Email us" under Tell us straight ett mejl till den: det är så du når Evris högre team efter att kundtjänst har försökt hjälpa. Evri anger att de bekräftar dessa mejl inom en timme under vanlig kontorstid och, om de måste utreda ärendet, uppdaterar dig varje dag. Deras sidor om äkta meddelanden nämner inte den här adressen, så adressen i sig bevisar inte att ett mejl kommer från Evri. Bluffmejl använder ofta en lätt felstavad adress, så kontrollera den bokstav för bokstav. Om du är det minsta osäker säger Evri att du inte ska svara: kontakta dem via uppgifterna på webbplatsen, inte de som står i meddelandet.
+Evri uppger adressen som en mejladress att skriva till. På kontaktsidan öppnar knappen "Email us" under Tell us straight ett mejl till den: det är så du når Evris högre chefer efter att kundtjänst har försökt hjälpa. Evri anger att de bekräftar dessa mejl inom en timme under vanlig kontorstid och, om de måste utreda ärendet, uppdaterar dig varje dag. Deras sidor om äkta meddelanden nämner inte den här adressen, så adressen i sig bevisar inte att ett mejl kommer från Evri. Bluffmejl använder ofta en lätt felstavad adress, så kontrollera den bokstav för bokstav. Om du är det minsta osäker säger Evri att du inte ska svara: kontakta dem via uppgifterna på webbplatsen, inte de som står i meddelandet.
 
 ### Hur skiljer sig spårning hos Evri Group och DHL eCommerce UK?
 
@@ -133,7 +133,7 @@ Nej. Evri kräver spårningsnumret eller numret på aviseringskortet; postnumret
 - [Evri: Terms and conditions](https://www.evri.com/terms-and-conditions) – retur, reklamationer
 - [Evri: About us](https://www.evri.com/about-us) – tidigare Hermes UK
 - [Evri: Introducing the Evri Group](https://www.evri.com/press/introducing-the-evri-group-the-uks-premier-parcel-delivery-company) – sammanslagning slutförd 1 oktober 2025, Evri Premium förblir separat
-- [Evri: Evri Premium, a network of DHL](https://www.evri.com/our-services/evri-premium-dhl) – separat premiumnätverk för värdefulla och större paket (avläst 10 november 2026)
+- [Evri: Evri Premium, a network of DHL](https://www.evri.com/our-services/evri-premium-dhl) – separat premiumnätverk för värdefulla och större paket (läst 10 november 2026)
 - [GOV.UK: EVRi / DHL merger inquiry](https://www.gov.uk/cma-cases/evri-slash-dhl-merger-inquiry) – Apollo, DHL Groups minoritetsandel, godkännande
 - [GOV.UK: Call charges](https://www.gov.uk/call-charges) – 03-nummer
 - [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – säljarens ansvar, säljaren jagar transportören, leverans till en plats du inte godkänt

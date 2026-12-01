@@ -25161,7 +25161,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sporing",
-      "title": "Evri-sporing: statuser, ParcelShops og tapte leveringer",
+      "title": "Evri-sporing: statuser, ParcelShops og mislykkede leveringer",
       "name": "Evri",
       "color": "#00014d"
     },
@@ -25523,7 +25523,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-paketin-seuranta",
-      "title": "Evri-seuranta: tilat, ParcelShopit ja missatut toimitukset",
+      "title": "Evri-seuranta: tilat, ParcelShopit ja epäonnistunut toimitus",
       "name": "Evri",
       "color": "#00014d"
     },

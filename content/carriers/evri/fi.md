@@ -1,12 +1,12 @@
 ---
-title: Evri-seuranta: tilat, ParcelShopit ja missatut toimitukset
-description: Seuraa Evri-pakettia tai ParcelShop-toimitusta (ent. Hermes UK): 16 merkin numero, Evri Group / DHL, noreply.priority@evri.com ja 0330 808 5456.
+title: Evri-seuranta: tilat, ParcelShopit ja epäonnistunut toimitus
+description: Seuraa Evri-pakettia tai ParcelShop-toimitusta (ent. Hermes UK): 16 merkin numero, Evri Group / DHL -fuusio, noreply.priority@evri.com ja 0330 808 5456.
 slug: evri-paketin-seuranta
 published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri on brittiläinen pakettikuljetusyhtiö, joka tunnettiin aiemmin nimellä Hermes UK (nimi muuttui maaliskuussa 2022) ja kuuluu nyt Evri Groupiin lokakuussa 2025 toteutuneen DHL eCommerce UK -fuusion myötä (jälkimmäinen säilytettiin erillisenä verkostona, jonka nimi muuttuu muotoon Evri Premium). Seuraa kotiinkuljetusta, Locker-pakettia tai ParcelShop-pakettia osoitteessa [evri.com](https://www.evri.com/track-a-parcel) sen 16-merkkisellä seurantanumerolla tai 8-numeroisella saapumisilmoituksen numerolla (calling card), tai liitä viivakoodi tai linkki ylle. Jos asiakaspalvelu ei saa asiaa ratkaistua (0330 808 5456 tai ympärivuorokautinen chat), Evrin "Tell us straight" -painike lähettää sähköpostia yhtiön ylemmälle tukitiimille osoitteeseen noreply.priority@evri.com.
+Evri on brittiläinen pakettikuljetusyhtiö, joka tunnettiin aiemmin nimellä Hermes UK (nimi muuttui maaliskuussa 2022) ja kuuluu nyt Evri Groupiin lokakuussa 2025 toteutuneen DHL eCommerce UK -fuusion myötä (jälkimmäinen säilytettiin erillisenä verkostona, jonka nimi muuttuu muotoon Evri Premium). Seuraa kotiinkuljetusta, Locker-pakettia tai ParcelShop-pakettia osoitteessa [evri.com](https://www.evri.com/track-a-parcel) sen 16-merkkisellä seurantanumerolla tai 8-numeroisella saapumisilmoituksen numerolla (calling card), tai liitä viivakoodi tai linkki yllä olevaan kenttään. Jos asiakaspalvelu ei saa asiaa ratkaistua (0330 808 5456 tai ympärivuorokautinen chat), Evrin "Tell us straight" -painike lähettää sähköpostia yhtiön ylemmälle johdolle osoitteeseen noreply.priority@evri.com.
 
 ## Evri-seurantanumero: mistä sen löytää
 
@@ -18,13 +18,13 @@ Evri kutsuu sitä sekä 16-merkkiseksi koodiksi että 16-numeroiseksi numeroksi,
 | `4829173640582917` | Kuusitoista numeroa: voi olla Evrin; myös TNT ja [DHL eCommerce](carrier:dhl-ecommerce) käyttävät niitä. |
 | `12340000` | Saapumisilmoituskortin (calling card) numero, joka toimii sivustolla evri.com. |
 
-Pelkistä numeroista koostuva `H`-alkuinen koodi (`H123456789012349`) sopii myös [Saksan Hermesille](carrier:hermes-de): noudata kaupan ilmoittamaa kuljetusyhtiötä. Kansainväliset paketit vaativat Evrin [kansainvälisen seurannan](https://globaleco.app/track/). Puuttuuko numero? Katso [miten seurantanumeron löytää](guide:find-tracking-number).
+Pelkistä numeroista koostuva `H`-alkuinen koodi (`H123456789012349`) sopii myös [Saksan Hermesille](carrier:hermes-de): katso, minkä kuljetusyhtiön kauppa ilmoittaa. Kansainväliset paketit vaativat Evrin [kansainvälisen seurannan](https://globaleco.app/track/). Puuttuuko numero? Katso [miten seurantanumeron löytää](guide:find-tracking-number).
 
-**Lähetitkö paketin itse?** Evrin mukaan jokainen sen verkostossa kulkeva paketti on seurattava, mukaan lukien Standard-toimitus. 16-numeroinen tunnuksesi löytyy Evrin sähköpostista ja tilaushistoriastasi sivustolla evri.com. ParcelShopissa anna sähköpostiosoitteesi saadaksesi digitaalisen kuitin seurantanumeroineen: ilman sitä et saa kumpaakaan, joten kuvaa pakettikortti tai kirjoita viivakoodi muistiin. Lisää vastaanottajan yhteystiedot tilauksen yhteydessä, niin Evri ilmoittaa myös hänelle. Jos seuranta ei ole liikkunut 24 tuntiin Next Day -toimituksessa tai 5 päivään Standard-toimituksessa, Evri pyytää lähettäjiä avaamaan chatin.
+**Lähetitkö paketin itse?** Evrin mukaan jokaista sen verkostossa kulkevaa pakettia seurataan, mukaan lukien Standard-toimitus. 16-numeroinen tunnuksesi löytyy Evrin sähköpostista ja tilaushistoriastasi sivustolla evri.com. ParcelShopissa anna sähköpostiosoitteesi saadaksesi digitaalisen kuitin seurantanumeroineen: ilman sitä et saa kumpaakaan, joten kuvaa pakettikortti tai kirjoita viivakoodi muistiin. Lisää vastaanottajan yhteystiedot tilauksen yhteydessä, niin Evri ilmoittaa myös hänelle. Jos seuranta ei ole liikkunut 24 tuntiin Next Day -toimituksessa tai 5 päivään Standard-toimituksessa, Evri pyytää lähettäjiä avaamaan chatin.
 
 ## Mitä Evrin seurantatilat tarkoittavat
 
-Evrin seuranta näyttää paketin matkan jokaisen vaiheen noudosta toimitukseen. Näin Evrin omat sivut kuvaavat tilojaan:
+Evrin seuranta näyttää paketin matkan jokaisen vaiheen noudosta toimitukseen. Näin Evri kuvaa tilojaan omilla sivuillaan:
 
 | Evri ilmoittaa | Mitä se tarkoittaa sinulle |
 | --- | --- |
@@ -34,7 +34,7 @@ Evrin seuranta näyttää paketin matkan jokaisen vaiheen noudosta toimitukseen.
 
 Jos seurannassa mainitaan `Evri gateway`, paketti tuli ulkomailta: Evri säilyttää sitä siellä tulliselvityksen ajan ja lähettää sen sitten eteenpäin lajittelukeskukseen (katso [tullissa olevat paketit](guide:customs)). Jos Evri pyytää sinua ottamaan yhteyttä, se tarvitsee lisätietoja toimituksen viimeistelemiseksi: avaa chat osoitteessa evri.com.
 
-## Missattu Evri-toimitus: saapumisilmoitukset, ParcelShopit ja lokerot
+## Epäonnistunut Evri-toimitus: saapumisilmoitukset, ParcelShopit ja lokerot
 
 **Toimituspäivänä.** Kuriiri määrittää arvioidun ajan samana aamuna. Kun paketti on lähtenyt jakeluun, Evri lähettää aikaikkunan: etusivulla kerrotaan 1 tunnin aikaikkunasta, ohjekeskuksessa 2 tunnin aikaikkunasta.
 
@@ -56,7 +56,7 @@ Jos seurannassa mainitaan `Evri gateway`, paketti tuli ulkomailta: Evri säilytt
 
 **Merkitty toimitetuksi, mutta paketti puuttuu.** Kysy muilta taloudessa asuvilta ja naapureilta ja avaa sitten chat, jotta paikallinen varasto voi tutkia asian. Jos paketti jätettiin paikkaan, josta et ollut sopinut, Citizens Advicen mukaan asian selvittäminen on myyjän lakisääteinen vastuu. Lisää oppaassa [toimitettu, mutta ei vastaanotettu](guide:delivered-not-received).
 
-**Vahingoittunut tai kadonnut.** Pyydä lähettäjältä hyvitystä tai uutta tuotetta: Evri ei voi tarjota kumpaakaan, ja [vain lähettäjä voi tehdä korvausvaatimuksen](guide:damaged-parcel). Evri suosittelee lähettäjiä tekemään vaatimuksen 28 päivän kuluessa tilauksesta Ison-Britannian sisäisissä palveluissa ja 45 päivän kuluessa kansainvälisissä.
+**Vahingoittunut tai kadonnut.** Pyydä lähettäjältä hyvitystä tai uutta tuotetta: Evri ei voi tarjota kumpaakaan, ja [vain lähettäjä voi tehdä korvausvaatimuksen](guide:damaged-parcel). Evri kehottaa lähettäjiä tekemään vaatimuksen 28 päivän kuluessa tilauksesta Ison-Britannian sisäisissä palveluissa ja 45 päivän kuluessa kansainvälisissä.
 
 ## Evrin yhteystiedot ja asiakaspalvelu
 
@@ -64,7 +64,7 @@ Evri ilmoittaa nämä Ison-Britannian kanavat (luettu 10. marraskuuta 2026), eik
 
 - **Chat** 24/7 sivustolla [evri.com/contact-us](https://www.evri.com/contact-us), vastaus enintään 24 tunnissa.
 - **Puhelin** 0330 808 5456, avoinna 24/7, neuvojat tavoitettavissa maanantaista perjantaihin klo 8–16 ja lauantaina klo 8–14 (muilla Evrin sivuilla on eri aikoja). Soita pakettiin liitetystä numerosta tai näppäile seurantanumeron viimeiset 8 numeroa, ParcelShop-kuitin P-kirjaimen jälkeiset 7 numeroa tai saapumisilmoituskortin numero. GOV.UK:n mukaan 03-numerot maksavat suunnilleen saman verran kuin 01- ja 02-numerot.
-- **Tell us straight:** jos asiakaspalvelu ei pystynyt auttamaan, lähetä sähköpostia osoitteeseen noreply.priority@evri.com tällä otsikolla tavoittaaksesi Evrin ylemmän tiimin.
+- **Tell us straight:** jos asiakaspalvelu ei pystynyt auttamaan, lähetä sähköpostia osoitteeseen noreply.priority@evri.com tällä otsikolla tavoittaaksesi Evrin ylemmän johdon.
 
 > Evrin sähköpostit tulevat yleensä verkkotunnuksista @evri.com, @hermes-europe.co.uk tai @myhermes.co.uk; täydelliseen luetteloon kuuluvat lisäksi @custhelp.com, @globalco.uk, @globaleco.app sekä kaikkien kuuden aliverkkotunnukset. Yhtiön tekstiviestit tulevat vain lähettäjältä "Evri", eivät koskaan matkapuhelinnumerosta, eivät koskaan pyydä sinua siirtämään toimitusta, maksamaan siitä tai asentamaan sovellusta, ja linkittävät vain `evri.link`-seurantaan, jonka Evri kertoo silti olevan väärennettävissä. Lähetä epäilyttävä tekstiviesti maksutta edelleen numeroon 7726. Lisää oppaassa [pakettihuijaustekstiviestit](guide:delivery-scam-texts).
 
@@ -72,15 +72,15 @@ Evri ilmoittaa nämä Ison-Britannian kanavat (luettu 10. marraskuuta 2026), eik
 
 [Peek](/) kysyy sekä Evri UK:lta että Evri Internationalilta kirjoitetusta viivakoodista, jonka tarkistusnumero täsmää, koska ne käyttävät samaa muotoa, ja nimeää sen yhtiön, jolla paketti on; `H`-alkuiselle ja 15-numeroiselle koodille se kysyy myös Saksan Hermesiltä. Jos kumpikaan ei vielä tunne sitä, paina "Change" ja valitse "Evri UK" kohdasta "Fits this number" (pelkkä "Evri" on Evri International), tai liitä Evrin sivulta tai sähköpostista linkki `evri.com/track/parcel/…/details`, jonka Peek tunnistaa heti Evri UK:ksi. 16 numeron kohdalla Peek kysyy Evri UK:lta muiden kuljetusyhtiöiden ohella, kun viimeinen numero täsmää, ja vain muilta, kun se ei täsmää. Kymmennumeroinen `C00HHA`-tunnus menee yksinomaan Evri UK:lle. Postinumeroa ei tarvita, mutta Peek ei pysty seuraamaan saapumisilmoituskorttien numeroita.
 
-Näet tilan, historian, lähettäjän nimen silloin kun kyseessä on yritys ja jakelussa ollessa Evrin aikaikkunan Britannian ajassa; aikaisempaa päivämäärää ei näy. Evri ei anna skannauspaikkoja, joten kartta pysyy tyhjänä. Kuriiritoimitus näkyy tilana "Delivered" ilman tietoa siitä, minne paketti jätettiin. Mikä tahansa muu skannaus, jossa mainitaan vastaanottaja, näkyy muodossa "Delivery update", ja loput säilyttävät Evrin oman lauseen yllä olevien otsikoiden sijaan. ParcelShopissa tai Lockerissa odottava paketti näkyy tilana "Ready for pickup", ja ParcelShopista noudettu paketti tilana "Delivered". Nimesi, osoitteesi, toimituskuva ja noutokoodit poistetaan. Skannausajat näkyvät laitteesi aikavyöhykkeessä; sivustolla peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja aikavyöhykkeen nimeen.
+Näet tilan, historian, lähettäjän nimen, kun kyseessä on yritys, ja paketin ollessa jakelussa Evrin aikaikkunan Britannian ajassa; aikaisempaa päivämäärää ei näy. Evri ei anna skannauspaikkoja, joten kartta pysyy tyhjänä. Kuriiritoimitus näkyy tilana "Delivered" ilman tietoa siitä, minne paketti jätettiin. Mikä tahansa muu skannaus, jossa mainitaan vastaanottaja, näkyy muodossa "Delivery update", ja loput säilyttävät Evrin oman lauseen yllä olevien otsikoiden sijaan. ParcelShopissa tai Lockerissa odottava paketti näkyy tilana "Ready for pickup", ja ParcelShopista noudettu paketti tilana "Delivered". Nimesi, osoitteesi, toimituskuva ja noutokoodit poistetaan. Skannausajat näkyvät laitteesi aikavyöhykkeessä; sivustolla peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy tekstiin "Times are in your time zone:" ja aikavyöhykkeen nimeen.
 
-Peek tarkistaa tilanteen enintään 10 minuutin välein, tai 2 minuutin välein kun paketti on jakelussa (5 minuutin välein, kun sen on avattava Evrin seuranta selaimessa), ja voi ilmoittaa asetuksilla "Every scan", "Important steps" tai "Delivery only". Tiheämmät tarkistukset ovat käynnissä päivänä, jona Evri skannaa paketin jakeluun, alkaen klo 6 Britannian aikaa (kun Evri lähettää aikaikkunansa, puoli tuntia ennen sen alkamista), ja vain niin kauan kuin Evrin oma seuranta vastaa; seurantapalvelujen kautta väli on 15 minuuttia. Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, jos paketin tila on edelleen "Label created" tai "Received by carrier") Peek tarkistaa kerran tunnissa. Se ei seuraa paketteja eteenpäin muille kuljetusyhtiöille.
+Peek tarkistaa tilanteen enintään 10 minuutin välein, tai 2 minuutin välein, kun paketti on jakelussa (5 minuutin välein, kun sen on avattava Evrin seuranta selaimessa), ja voi ilmoittaa asetuksilla "Every scan", "Important steps" tai "Delivery only". Tiheämmät tarkistukset ovat käynnissä päivänä, jona Evri skannaa paketin jakeluun, alkaen klo 6 Britannian aikaa (kun Evri lähettää aikaikkunansa, puoli tuntia ennen sen alkamista), ja vain niin kauan kuin Evrin oma seuranta vastaa; seurantapalvelujen kautta väli on 15 minuuttia. Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, jos paketin tila on edelleen "Label created" tai "Received by carrier") Peek tarkistaa kerran tunnissa. Se ei seuraa paketteja eteenpäin muille kuljetusyhtiöille.
 
 ## Kysymyksiä Evri-seurannasta
 
 ### Onko osoitteesta noreply.priority@evri.com tullut sähköposti aito?
 
-Evri antaa sen osoitteeksi, johon voi kirjoittaa. Yhteystietosivulla Tell us straight -otsikon alla oleva "Email us" -painike avaa sähköpostin tähän osoitteeseen: näin tavoitat Evrin ylemmän tiimin sen jälkeen, kun asiakaspalvelu on yrittänyt auttaa. Evri sanoo kuittaavansa nämä sähköpostit tunnin kuluessa tavallisina toimistoaikoina ja, jos asia vaatii selvitystä, lähettävänsä päivityksen joka päivä. Yhtiön aitoja viestejä käsittelevillä sivuilla tätä osoitetta ei mainita, joten pelkkä osoite ei todista sähköpostia Evrin lähettämäksi. Huijaussähköposteissa käytetään usein hieman väärin kirjoitettua osoitetta, joten tarkista se kirjain kirjaimelta. Jos olet vähänkään epävarma, Evri kehottaa olemaan vastaamatta: ota yhteyttä sen verkkosivuston yhteystiedoilla, älä viestissä olevilla.
+Evri antaa sen osoitteeksi, johon voi kirjoittaa. Yhteystietosivulla Tell us straight -otsikon alla oleva "Email us" -painike avaa sähköpostin tähän osoitteeseen: näin tavoitat Evrin ylemmän johdon sen jälkeen, kun asiakaspalvelu on yrittänyt auttaa. Evri sanoo kuittaavansa nämä sähköpostit tunnin kuluessa tavallisina toimistoaikoina ja, jos asia vaatii selvitystä, lähettävänsä päivityksen joka päivä. Yhtiön aitoja viestejä käsittelevillä sivuilla tätä osoitetta ei mainita, joten pelkkä osoite ei todista sähköpostia Evrin lähettämäksi. Huijaussähköposteissa käytetään usein hieman väärin kirjoitettua osoitetta, joten tarkista se kirjain kirjaimelta. Jos olet vähänkään epävarma, Evri kehottaa olemaan vastaamatta: ota yhteyttä sen verkkosivuston yhteystiedoilla, älä viestissä olevilla.
 
 ### Miten Evri Groupin ja DHL eCommerce UK:n seuranta eroavat toisistaan?
 
@@ -88,7 +88,7 @@ Evri ei kuulu Royal Mailiin, ja sen fuusio DHL eCommerce UK:n kanssa piti verkos
 
 ### Miten Evri ParcelShop -seuranta toimii, ja mitä "on its way" tarkoittaa?
 
-Jokainen Evrin verkostossa kulkeva paketti on seurattava, mukaan lukien Standard- ja ParcelShop-toimitukset. ParcelShop-toimituksessa `on its way` tarkoittaa, että paketti liikkuu Evrin varastojen kautta ParcelShopiisi (`We're expecting it` tarkoittaa, ettei Evri ole vielä vastaanottanut sitä lähettäjältä). Evri lähettää sinulle tekstiviestin tai sähköpostin, kun se on valmis noudettavaksi; ota mukaan henkilöllisyystodistus tai lähettäjän PIN-koodi 10 päivän kuluessa.
+Jokaista Evrin verkostossa kulkevaa pakettia seurataan, mukaan lukien Standard- ja ParcelShop-toimitukset. ParcelShop-toimituksessa `on its way` tarkoittaa, että paketti liikkuu Evrin varastojen kautta ParcelShopiisi (`We're expecting it` tarkoittaa, ettei Evri ole vielä vastaanottanut sitä lähettäjältä). Evri lähettää sinulle tekstiviestin tai sähköpostin, kun se on valmis noudettavaksi; ota mukaan henkilöllisyystodistus tai lähettäjän PIN-koodi 10 päivän kuluessa.
 
 ### Onko Evri sama kuin Hermes, ja kauanko toimitus kestää?
 
@@ -105,7 +105,7 @@ Et. Evri pyytää seurantanumeron tai saapumisilmoituskortin numeron; postinumer
 - [Evri: Tracking status hasn't changed](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/tracking-status) – "We're expecting it", 24 tuntia
 - [Evri: Tracking status hasn't changed, for senders](https://www.evri.com/help-and-support/help-centre/sending/delivery-problem/status-has-not-changed) – 24 tuntia, 5 päivää
 - [Evri: Update on my delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/update-delivery) – päivät, aikaikkuna, tilaushistoria
-- [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – jokainen paketti seurattava
+- [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – jokaista pakettia seurataan
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – vaiheet noudosta toimitukseen, ilmoitukset vastaanottajalle
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digitaaliset kuitit
 - [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri tarvitsee lisätietoja, avaa chat

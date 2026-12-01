@@ -71,7 +71,8 @@
 .passport-pages__pill { position: absolute; inset: 0 auto 0 0; width: calc(100% / var(--tabs)); border-radius: 999px; background: var(--yellow-soft); translate: calc(var(--tab) * 100%) 0; transition: translate 240ms var(--passport-move); }
 .passport-pages__tabs button { position: relative; min-height: 38px; padding: 0 8px; background: transparent; color: var(--ink-soft); font-size: 13px; font-weight: 600; border-radius: 999px; }
 .passport-pages__tabs button.is-selected { color: var(--ink); }
-.passport-pages__dot { position: absolute; top: 9px; right: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: passport-dot 320ms 200ms both; }
+.passport-pages__label { position: relative; display: inline-block; }
+.passport-pages__dot { position: absolute; top: 0; left: calc(100% + 3px); width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: passport-dot 320ms 200ms both; }
 .passport-pages__viewport { margin: 0 -16px; padding: 2px 16px 14px; overflow: hidden; touch-action: pan-y; }
 .passport-pages__track { display: flex; align-items: flex-start; gap: 10px; transition: transform 420ms var(--passport-flip); }
 .passport-pages__track.is-dragging { transition: none; }

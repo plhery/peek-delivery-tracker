@@ -110,7 +110,7 @@ export function PassportPages({ label, tabs, page, onPage }: { label: string; ta
       {tabs.map((tab, index) => <button key={tab.label} type="button" role="tab" id={`${id}-tab-${index}`} aria-selected={index === page}
         aria-controls={`${id}-page-${index}`} tabIndex={index === page ? 0 : -1} className={index === page ? 'is-selected' : undefined}
         onClick={() => onPage(index)} onKeyDown={(event) => key(event, index)}>
-        {tab.label}{tab.dot && <i className="passport-pages__dot" aria-hidden="true" />}
+        <span className="passport-pages__label">{tab.label}{tab.dot && <i className="passport-pages__dot" aria-hidden="true" />}</span>
       </button>)}
     </div>
     <div ref={viewport} className="passport-pages__viewport" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { gesture.current = null; setDrag(null); }}

@@ -29,7 +29,7 @@ struct PassportPageLayout: Equatable {
     func shown(at offset: Int) -> Set<Int> { open ? [offset, offset + 1] : [offset] }
 }
 
-/// The passport pages' labels: a pill slides to the chosen one; a dot marks a page with news not shown yet.
+/// The passport pages' labels: a pill slides to the chosen one; a dot just after its word marks a page with news not shown yet.
 struct PassportPageLabels: View {
     let label: String
     let titles: [String]
@@ -47,16 +47,16 @@ struct PassportPageLabels: View {
                         .foregroundStyle(index == page ? Brand.ink : Brand.secondaryText)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
-                        .padding(.horizontal, 8)
-                        .frame(maxWidth: .infinity, minHeight: 38)
                         .overlay(alignment: .topTrailing) {
+                            // Just after the word, its top a point above the line's.
                             if dots.indices.contains(index), dots[index] {
                                 PassportPageDot()
-                                    .padding(.top, 9)
-                                    .padding(.trailing, 12)
+                                    .offset(x: 10, y: -1)
                                     .transition(.opacity.animation(.linear(duration: 0.15)))
                             }
                         }
+                        .padding(.horizontal, 8)
+                        .frame(maxWidth: .infinity, minHeight: 38)
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)

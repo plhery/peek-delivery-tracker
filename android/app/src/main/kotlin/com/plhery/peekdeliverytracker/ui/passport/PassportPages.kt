@@ -90,7 +90,7 @@ internal object PassportPage {
 /**
  * The pages' labels, a tab group named [name]: three equal labels in a capsule ringed by a line, the chosen one on a
  * yellow pill that slides to it (240 ms, `move`; at once under Reduce Motion). A label whose page has news not shown
- * yet carries the orange dot ([dots]), heard as "New" after its name.
+ * yet carries the orange dot ([dots]) just after its word, heard as "New" after its name.
  */
 @Composable
 internal fun PassportPageLabels(name: String, labels: List<String>, dots: List<Boolean>, page: Int, onPage: (Int) -> Unit, modifier: Modifier = Modifier) {
@@ -134,18 +134,20 @@ internal fun PassportPageLabels(name: String, labels: List<String>, dots: List<B
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    label,
-                    Modifier.padding(horizontal = 8.dp, vertical = 6.dp).clearAndSetSemantics {},
-                    color = if (selected) colors.ink else colors.secondaryText,
-                    style = style,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    autoSize = MinimumScale(style.fontSize, LABEL_MINIMUM_SCALE),
-                    onTextLayout = { probe?.invoke(it) },
-                )
-                TabDot(dots.getOrElse(index) { false }, ring = null, Modifier.align(Alignment.TopEnd).offset(x = (-12).dp, y = 9.dp), delay = LABEL_DOT_DELAY)
+                Box(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+                    Text(
+                        label,
+                        Modifier.clearAndSetSemantics {},
+                        color = if (selected) colors.ink else colors.secondaryText,
+                        style = style,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        autoSize = MinimumScale(style.fontSize, LABEL_MINIMUM_SCALE),
+                        onTextLayout = { probe?.invoke(it) },
+                    )
+                    TabDot(dots.getOrElse(index) { false }, ring = null, Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-1).dp), delay = LABEL_DOT_DELAY)
+                }
             }
         }
     }

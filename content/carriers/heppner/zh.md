@@ -110,23 +110,23 @@ Peek 会展示当前阶段以及带精确时间的完整轨迹，每一步均以
 它是一家总部位于法国斯特拉斯堡的家族运输公司，自称保持独立运营已满百年。在瑞士，集团通过成立于 1965 年、现隶属于 Heppner 集团的 SAFRAM 开展业务。
 
 :::sources
-- [Heppner: Consignee, track your order](https://www.heppner-group.com/en/consignee-track-your-order/) – form fields, where the number is, errors, countries
-- [Heppner: Destinataire, suivez votre marchandise](https://www.heppner-group.com/destinataire-suivez-votre-marchandise/) – same in French, contact link
-- [Heppner: tracking portal, English texts](https://myportal.heppner-group.com/assets/i18n/en.json) – English wordings, delivery choice, slots, branch pickup
-- [Heppner: tracking portal, French texts](https://myportal.heppner-group.com/assets/i18n/fr.json) – French wordings behind the English ones
-- [Heppner: Heppner Connect](https://www.heppner-group.com/en/overland-solutions/heppner-connect/) – private recipients, 30 kg, 24/7 changes, EXTENT, INHOME
-- [Heppner: Extent & Inhome](https://www.heppner-group.com/en/overland-solutions/solutions-de-messagerie-b2c/) – evening 18:30 to 21:00, Saturday, free storage 5 or 7 days
-- [Heppner: Track your shipments](https://www.heppner-group.com/en/overland-solutions/track-your-shipments/) – email and SMS notifications
-- [Heppner: Report a loss or a damage](https://www.heppner-group.com/wp-content/uploads/2024/10/Compensation_Heppner_EN.pdf) – reservations, presumed loss, claim contents, emails
-- [Heppner: Déclarer une perte ou une avarie](https://www.heppner-group.com/wp-content/uploads/2024/10/FicheIndemnisation_Heppner_FR-2024.pdf) – 72 hours, vague reservations
-- [Heppner: Conditions générales de vente 2025](https://www.heppner-group.com/wp-content/uploads/2025/10/CGV-integrales-2025.pdf) – reservations, refusal costs, one-year limit
-- [Heppner: Contactez-nous](https://www.heppner-group.com/contactez-nous/) – contact form, subjects, countries
+- [Heppner: Consignee, track your order](https://www.heppner-group.com/en/consignee-track-your-order/) – 表单字段、单号位置、错误提示、国家
+- [Heppner: Destinataire, suivez votre marchandise](https://www.heppner-group.com/destinataire-suivez-votre-marchandise/) – 法语版同一内容、联系链接
+- [Heppner: tracking portal, English texts](https://myportal.heppner-group.com/assets/i18n/en.json) – 英文措辞、派送选择、时段、网点自提
+- [Heppner: tracking portal, French texts](https://myportal.heppner-group.com/assets/i18n/fr.json) – 英文措辞背后的法语原文
+- [Heppner: Heppner Connect](https://www.heppner-group.com/en/overland-solutions/heppner-connect/) – 私人收件人、30 公斤、24/7 随时修改、EXTENT、INHOME
+- [Heppner: Extent & Inhome](https://www.heppner-group.com/en/overland-solutions/solutions-de-messagerie-b2c/) – 晚间 18:30 至 21:00、周六、免费仓储 5 天或 7 天
+- [Heppner: Track your shipments](https://www.heppner-group.com/en/overland-solutions/track-your-shipments/) – 邮件与短信通知
+- [Heppner: Report a loss or a damage](https://www.heppner-group.com/wp-content/uploads/2024/10/Compensation_Heppner_EN.pdf) – 保留意见、推定丢失、理赔材料、邮箱
+- [Heppner: Déclarer une perte ou une avarie](https://www.heppner-group.com/wp-content/uploads/2024/10/FicheIndemnisation_Heppner_FR-2024.pdf) – 72 小时、笼统的保留意见
+- [Heppner: Conditions générales de vente 2025](https://www.heppner-group.com/wp-content/uploads/2025/10/CGV-integrales-2025.pdf) – 保留意见、拒收费用、一年时效
+- [Heppner: Contactez-nous](https://www.heppner-group.com/contactez-nous/) – 联系表单、主题、国家
 - [Heppner: Notre réseau](https://www.heppner-group.com/reseau/) – branch finder
-- [Heppner: SAFRAM Genève](https://www.heppner-group.com/store/safram-geneve/) – address, phone, hours
-- [Heppner: SAFRAM Basel](https://www.heppner-group.com/store/safram-basel/) – address, phone, hours
-- [Heppner: SAFRAM Bardonnex](https://www.heppner-group.com/store/safram-bardonnex/) – customs office, phone, hours
-- [Heppner: Heppner in Switzerland](https://www.heppner-group.com/en/heppner-group/heppner-in-switzerland/) – SAFRAM, Swiss branches
-- [Heppner: home page](https://www.heppner-group.com/) – who Heppner is, family company
-- [Heppner: Mentions légales](https://www.heppner-group.com/mentions-legales/) – company, Strasbourg head office
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads and shows
+- [Heppner: SAFRAM Genève](https://www.heppner-group.com/store/safram-geneve/) – 地址、电话、服务时间
+- [Heppner: SAFRAM Basel](https://www.heppner-group.com/store/safram-basel/) – 地址、电话、服务时间
+- [Heppner: SAFRAM Bardonnex](https://www.heppner-group.com/store/safram-bardonnex/) – 海关办事处、电话、服务时间
+- [Heppner: Heppner in Switzerland](https://www.heppner-group.com/en/heppner-group/heppner-in-switzerland/) – SAFRAM、瑞士分部
+- [Heppner: home page](https://www.heppner-group.com/) – Heppner 简介、家族企业
+- [Heppner: Mentions légales](https://www.heppner-group.com/mentions-legales/) – 公司名称、斯特拉斯堡总部
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取和显示的信息
 :::

@@ -115,26 +115,26 @@ ELTA Courier 是 ELTA 旗下的门到门快递品牌（网站 elta-courier.gr）
 PostBox 智能自提柜免费保管 48 小时，超时后转至最近的 ELTA 门店；来自欧盟以外且已完成清关的邮件自通知起在邮局保留 20 天。
 
 :::sources
-- [ELTA: Track and Trace](https://www.elta.gr/en/track) – English tracker, 13-character format, 12-digit German barcodes, up to 5 numbers
-- [ELTA: Track and Trace (Greek)](https://www.elta.gr/track) – Greek tracker, language switch
-- [Hellenic Post: Track an Item](https://itemsearch.elta.gr/en-GB) – six-month history, call centre hours, e-mail, postal address
-- [ELTA: Contact](https://www.elta.gr/en/contact) – call centre numbers, number from abroad, new service point line, courier phone, form
-- [ELTA: Επικοινωνία](https://www.elta.gr/contact) – call centre numbers, store finder, company details
-- [ELTA: Προστατευθείτε από το Phishing](https://www.elta.gr/prosochi-sto-phishing) – fake e-mail and SMS warning, duties paid only at stores
-- [ELTA Courier: FAQ](https://www.elta-courier.gr/faq?lang=en) – two attempts, notices, store hours, voucher number, address change, complaints by post, compensation department phone
-- [ELTA Courier: Συχνές ερωτήσεις](https://www.elta-courier.gr/faq) – 11120, charged at the provider's rates
-- [ELTA Courier: Αναζήτηση Αποστολής](https://www.elta-courier.gr/search) – courier number format, several numbers one per line
-- [ELTA Courier: Επικοινωνία](https://www.elta-courier.gr/contact) – 210 6073000, tracking help hours, e-mail, reservation within one working day
-- [ELTA Courier: Έντυπο Αποζημίωσης](https://www.elta-courier.gr/apozimiwseis) – compensation form, e-mail, documents
-- [ELTA Courier: Τηλεφωνική εξυπηρέτηση](https://www.elta-courier.gr/tilefwniki_eksypiresisi) – phone line charge, tracking help hours, online only at weekends and on holidays
-- [ELTA: PostBox](https://www.elta.gr/paralabi-antikeimenon-apo-tin-isonexupni-thuridasin-elta) – PIN by SMS or Viber, 48 hours, opening hours, no duties, items from abroad, size and weight, no extra charge, the store's PostBox after a missed delivery
-- [ELTA: Εκτελωνισμός](https://www.elta.gr/ektelonismos-2) – customs clearance, notice with the charges, 20 days, ID, an authorised representative, unclaimed items, disputes
-- [European Commission: The temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – the €3 duty, the €2 fee on distance sales, import VAT through IOSS
-- [European Commission: Territorial scope of VAT and customs](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – Mount Athos inside the EU customs territory but outside the EU VAT area
-- [ELTA: Δέματα Εσωτερικού](https://www.elta.gr/demata-esoterikou) – 3 working days, store, PostBox or home delivery
-- [ELTA: Υπηρεσίες Ταχυμεταφορών](https://www.elta.gr/ypiresia-esoterikou-porta-porta) – door-to-door courier service
-- [ELTA: Αίτηση Αναζήτησης](https://www.elta.gr/aitisi-anazitisis) – search request conditions, six months, 8 weeks
-- [ELTA: Αίτηση Τροποποίησης](https://www.elta.gr/aitisi-tropopoiisis) – changing name or address
-- [ELTA: Χάρτης Υποχρεώσεων Καταναλωτή](https://media.elta.gr/uploads/media/2025/kanonismoi/___2025.pdf) – ELTA Courier merger, notices and pickup at the counter, returns and unclaimed items (six months), courier attempts and two-week returns, simple tracked letters (U, LL, L, TR), complaints
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [ELTA: Track and Trace](https://www.elta.gr/en/track) – 英文查询页面、13 位字符格式、德国 12 位数字条码、最多 5 个单号
+- [ELTA: Track and Trace (Greek)](https://www.elta.gr/track) – 希腊语查询页面、语言切换
+- [Hellenic Post: Track an Item](https://itemsearch.elta.gr/en-GB) – 六个月物流记录、客服中心服务时间、电子邮箱、邮寄地址
+- [ELTA: Contact](https://www.elta.gr/en/contact) – 客服中心电话、境外拨打号码、新服务网点专线、快递电话、表单
+- [ELTA: Επικοινωνία](https://www.elta.gr/contact) – 客服中心电话、门店查询器、公司信息
+- [ELTA: Προστατευθείτε από το Phishing](https://www.elta.gr/prosochi-sto-phishing) – 虚假邮件和短信警示、关税仅在门店缴纳
+- [ELTA Courier: FAQ](https://www.elta-courier.gr/faq?lang=en) – 两次派送尝试、通知单、网点营业时间、运单号、修改地址、邮寄投诉、理赔部门电话
+- [ELTA Courier: Συχνές ερωτήσεις](https://www.elta-courier.gr/faq) – 11120、按运营商资费计费
+- [ELTA Courier: Αναζήτηση Αποστολής](https://www.elta-courier.gr/search) – 快递单号格式、多个单号每行一个
+- [ELTA Courier: Επικοινωνία](https://www.elta-courier.gr/contact) – 210 6073000、查件人工服务时间、电子邮箱、一个工作日内申报保留意见
+- [ELTA Courier: Έντυπο Αποζημίωσης](https://www.elta-courier.gr/apozimiwseis) – 索赔表、电子邮箱、所需材料
+- [ELTA Courier: Τηλεφωνική εξυπηρέτηση](https://www.elta-courier.gr/tilefwniki_eksypiresisi) – 电话资费、查件人工服务时间、周末与节假日仅提供在线查询
+- [ELTA: PostBox](https://www.elta.gr/paralabi-antikeimenon-apo-tin-isonexupni-thuridasin-elta) – 通过短信或 Viber 发送的 PIN、48 小时、开放时间、不投放需缴关税的邮件、境外邮件、尺寸与重量、不另收费、派送未成功后放入门店的 PostBox
+- [ELTA: Εκτελωνισμός](https://www.elta.gr/ektelonismos-2) – 清关、列明应缴费用的通知单、20 天、身份证件、授权代理人、无人领取的邮件、异议
+- [European Commission: The temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €3 关税、远程销售的 €2 处理费、通过 IOSS 缴纳进口增值税
+- [European Commission: Territorial scope of VAT and customs](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – 阿索斯山属于欧盟关境，但不属于欧盟增值税区
+- [ELTA: Δέματα Εσωτερικού](https://www.elta.gr/demata-esoterikou) – 3 个工作日、门店、PostBox 或送货上门
+- [ELTA: Υπηρεσίες Ταχυμεταφορών](https://www.elta.gr/ypiresia-esoterikou-porta-porta) – 门到门快递服务
+- [ELTA: Αίτηση Αναζήτησης](https://www.elta.gr/aitisi-anazitisis) – 查单申请条件、六个月、8 周
+- [ELTA: Αίτηση Τροποποίησης](https://www.elta.gr/aitisi-tropopoiisis) – 修改姓名或地址
+- [ELTA: Χάρτης Υποχρεώσεων Καταναλωτή](https://media.elta.gr/uploads/media/2025/kanonismoi/___2025.pdf) – ELTA Courier 并入、通知单与柜台领取、退件与无人领取的邮件（六个月）、快递派送尝试与两周内退回、简式追踪信函（U、LL、L、TR）、投诉
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容
 :::

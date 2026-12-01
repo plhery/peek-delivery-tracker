@@ -121,17 +121,17 @@ Peek 识别的格式是 `SH` 加 18 位数字，例如 `SH605182704936815247`（
 它们同属 GLS 集团，但 Peek 将 GLS US 视为独立的快递公司并查询 GLS US 自己的系统。欧洲各地的 GLS 分公司（如 [GLS Germany](carrier:gls-de)）各有独立系统，请按商家发货邮件中注明的 GLS 公司进行追踪。
 
 :::sources
-- [GLS US: Track a parcel](https://gls-group.com/US/en/send-and-receive/track-a-parcel/) – US tracker, search without a number, who signed
-- [GLS US: About GLS US](https://gls-group.com/US/en/about-gls-us/) – GLS Group's US company, Western U.S., GSO's history
-- [GSO: gso.com](https://www.gso.com/) – redirects to GLS US's site
-- [GLS US: Domestic shipping services](https://gls-group.com/US/en/Shipping/shipping-services/domestic/) – delivery times, Saturday in some areas
-- [GLS US: Holiday schedule](https://gls-group.com/US/en/resources/holiday-schedule/) – delivery days, holidays
-- [GLS US: Parcel Tariff](https://gls-group.com/US/en/parcel-tariff/) – no Sunday, holidays, signatures, ZIP codes, one label per box, claims within 90 days
-- [GLS US: FAQ](https://gls-group.com/US/en/support/faq/) – P.O. boxes, rerouting, rescheduling, door tags, notifications, live chat, claims
-- [GLS US: Claims](https://gls-group.com/US/en/support/claims/) – shipper files, 45 days, photos
-- [GLS US: Customer support](https://gls-group.com/US/en/support/customer-support/) – recipient line, hours
-- [GLS US: Find a GLS Point](https://gls-group.com/US/en/Shipping/shipping-tools/find-drop-point/) – drop-off only
-- [GLS US: Security advice](https://gls-group.com/US/en/security-advice/) – payment requests, duties and taxes, genuine sites, reporting
-- [Universal Parcel Scraper: GLS US](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gls-us) – names, the SH shape and its weak match, tracking links, the tracker's scans and shipment statuses with their stages, not-found answer, expected delivery day, several shipments under one number, scan clocks, what Peek leaves out
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – GLS's European networks and their links, tracking services as a fallback, scans dated on the clock of their town
+- [GLS US: Track a parcel](https://gls-group.com/US/en/send-and-receive/track-a-parcel/) – 美国查询页、无单号查询、签收人
+- [GLS US: About GLS US](https://gls-group.com/US/en/about-gls-us/) – GLS 集团的美国公司、美国西部、GSO 的历史
+- [GSO: gso.com](https://www.gso.com/) – 跳转至 GLS US 网站
+- [GLS US: Domestic shipping services](https://gls-group.com/US/en/Shipping/shipping-services/domestic/) – 派送时段、部分地区周六派送
+- [GLS US: Holiday schedule](https://gls-group.com/US/en/resources/holiday-schedule/) – 派送日、节假日
+- [GLS US: Parcel Tariff](https://gls-group.com/US/en/parcel-tariff/) – 周日不派送、节假日、签名、邮编、每箱一张面单、90 天内索赔
+- [GLS US: FAQ](https://gls-group.com/US/en/support/faq/) – 邮政信箱、改派、改期、门卡、通知、在线聊天、索赔
+- [GLS US: Claims](https://gls-group.com/US/en/support/claims/) – 由寄件人提交、45 天、照片
+- [GLS US: Customer support](https://gls-group.com/US/en/support/customer-support/) – 收件人专线、服务时间
+- [GLS US: Find a GLS Point](https://gls-group.com/US/en/Shipping/shipping-tools/find-drop-point/) – 仅限交寄
+- [GLS US: Security advice](https://gls-group.com/US/en/security-advice/) – 付款要求、关税和税费、正牌网站、举报
+- [Universal Parcel Scraper: GLS US](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/gls-us) – 名称、SH 格式及其弱匹配、查询链接、查询页的扫描与货件状态及其阶段、查无结果时的回复、预计送达日、同一单号下的多票货件、扫描时钟、Peek 略去的内容
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – GLS 欧洲各网络及其链接、以物流查询服务作为备用、按所在城镇时钟标注时间的扫描
 :::

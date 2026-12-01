@@ -122,35 +122,35 @@ Peek 读取 NZ Post 自己的追踪，展示当前阶段、带中转站点地图
 不可以。NZ Post 无法按姓名、地址或手机号查找包裹，请向寄件人索取单号。
 
 :::sources
-- [NZ Post: Tracking](https://www.nzpost.co.nz/tools/tracking) – Track a parcel tool, English only
-- [NZ Post: Mobile app](https://www.nzpost.co.nz/personal/app) – My NZ Post account, push notifications, Saturday and evening delivery
-- [NZ Post: Parcel notifications](https://www.nzpost.co.nz/business/ecommerce/parcel-notifications) – emails and texts for Courier parcels
-- [NZ Post: What does my tracking status mean?](https://support.nzpost.co.nz/s/article/What-does-my-tracking-status-mean?language=en_US) – status glossary, label created, number formats, customs statuses
-- [NZ Post: When is my parcel tracking updated?](https://support.nzpost.co.nz/s/article/When-is-my-parcel-tracking-updated?language=en_US) – updates per service, app, email notifications, spaces, skipped scans
-- [NZ Post: Tracking your international Parcel](https://support.nzpost.co.nz/s/article/Tracking-your-international-Parcel) – nothing in NZ Post's tracking: sender or origin post
-- [NZ Post: Can I track my parcel without a tracking number?](https://support.nzpost.co.nz/s/article/Can-I-track-my-parcel-without-a-tracking-number?language=en_US) – receipt, duplicate within 90 days, no name lookup
-- [NZ Post: Parcel enquiry](https://www.nzpost.co.nz/contact-support/parcel-enquiry) – sticker, bag barcode, letters with stamps
-- [NZ Post: Sending within New Zealand](https://www.nzpost.co.nz/personal/sending-in-nz) – tracked services, stamps untracked, Economy scans
-- [NZ Post: Sending letters within NZ](https://www.nzpost.co.nz/personal/sending-in-nz/letters) – Standard Mail, tracked letters
-- [NZ Post: Sending internationally](https://www.nzpost.co.nz/personal/sending-internationally) – tracked international services
-- [NZ Post: I have Missed my Parcel](https://support.nzpost.co.nz/s/article/I-have-Missed-my-Parcel?language=en_US) – card, CTC number, 10 days
-- [NZ Post: My item shows Undeliverable](https://support.nzpost.co.nz/s/article/My-item-shows-Undeliverable?language=en_US) – collection with card and photo ID
-- [NZ Post: Redirecting your parcels using the NZ Post Tracking tool](https://support.nzpost.co.nz/s/article/Redirecting-your-parcels-using-the-NZ-Post-Tracking-tool?language=en_US) – fee, 75 km, cut-off
-- [NZ Post: Receiving](https://www.nzpost.co.nz/personal/receiving) – redelivery, redirect before loading
-- [NZ Post: Choose where you want your parcels delivered](https://www.nzpost.co.nz/personal/receiving/other-ways-to-collect-parcels) – 360+ locations, Missed my parcel service
-- [NZ Post: Collect my parcel](https://www.nzpost.co.nz/personal/receiving/delivery-options/collect-my-parcel) – size, weight, 10 days, ID
-- [NZ Post: Leave my parcel](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel) – authority to leave, liability
-- [NZ Post: Photo on delivery](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel/photo-on-delivery) – delivery photo, wrong location
-- [NZ Post: My parcel says Delivered but I don't have it](https://support.nzpost.co.nz/s/article/My-parcel-says-Delivered-but-I-don-t-have-it?language=en_US) – checks, compensation through the sender
-- [NZ Post: My parcel is damaged](https://support.nzpost.co.nz/s/article/My-parcel-is-damaged?language=en_US) – photos, enquiry time limits
+- [NZ Post: Tracking](https://www.nzpost.co.nz/tools/tracking) – Track a parcel 工具、仅提供英文
+- [NZ Post: Mobile app](https://www.nzpost.co.nz/personal/app) – My NZ Post 账号、推送通知、周六与晚间派送
+- [NZ Post: Parcel notifications](https://www.nzpost.co.nz/business/ecommerce/parcel-notifications) – Courier 包裹的邮件与短信
+- [NZ Post: What does my tracking status mean?](https://support.nzpost.co.nz/s/article/What-does-my-tracking-status-mean?language=en_US) – 状态释义、已生成面单、单号格式、海关状态
+- [NZ Post: When is my parcel tracking updated?](https://support.nzpost.co.nz/s/article/When-is-my-parcel-tracking-updated?language=en_US) – 各服务的追踪更新、应用、邮件通知、空格、跳过的扫描
+- [NZ Post: Tracking your international Parcel](https://support.nzpost.co.nz/s/article/Tracking-your-international-Parcel) – NZ Post 追踪中没有记录时：寄件人或发件国邮政
+- [NZ Post: Can I track my parcel without a tracking number?](https://support.nzpost.co.nz/s/article/Can-I-track-my-parcel-without-a-tracking-number?language=en_US) – 小票、90 天内补打副本、不能按姓名查找
+- [NZ Post: Parcel enquiry](https://www.nzpost.co.nz/contact-support/parcel-enquiry) – 贴纸、邮袋条码、贴邮票的信件
+- [NZ Post: Sending within New Zealand](https://www.nzpost.co.nz/personal/sending-in-nz) – 可追踪服务、贴邮票寄件不可追踪、Economy 扫描
+- [NZ Post: Sending letters within NZ](https://www.nzpost.co.nz/personal/sending-in-nz/letters) – Standard Mail、可追踪信件
+- [NZ Post: Sending internationally](https://www.nzpost.co.nz/personal/sending-internationally) – 可追踪的国际服务
+- [NZ Post: I have Missed my Parcel](https://support.nzpost.co.nz/s/article/I-have-Missed-my-Parcel?language=en_US) – 通知卡、CTC 卡号、10 天
+- [NZ Post: My item shows Undeliverable](https://support.nzpost.co.nz/s/article/My-item-shows-Undeliverable?language=en_US) – 凭通知卡和带照片身份证件领取
+- [NZ Post: Redirecting your parcels using the NZ Post Tracking tool](https://support.nzpost.co.nz/s/article/Redirecting-your-parcels-using-the-NZ-Post-Tracking-tool?language=en_US) – 费用、75 公里、截止时间
+- [NZ Post: Receiving](https://www.nzpost.co.nz/personal/receiving) – 重新派送、装车前改派
+- [NZ Post: Choose where you want your parcels delivered](https://www.nzpost.co.nz/personal/receiving/other-ways-to-collect-parcels) – 360 多个自提点、Missed my parcel 服务
+- [NZ Post: Collect my parcel](https://www.nzpost.co.nz/personal/receiving/delivery-options/collect-my-parcel) – 尺寸、重量、10 天、身份证件
+- [NZ Post: Leave my parcel](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel) – 免签放件授权、责任
+- [NZ Post: Photo on delivery](https://www.nzpost.co.nz/personal/receiving/leave-my-parcel/photo-on-delivery) – 送达照片、放错位置
+- [NZ Post: My parcel says Delivered but I don't have it](https://support.nzpost.co.nz/s/article/My-parcel-says-Delivered-but-I-don-t-have-it?language=en_US) – 排查步骤、通过寄件人赔偿
+- [NZ Post: My parcel is damaged](https://support.nzpost.co.nz/s/article/My-parcel-is-damaged?language=en_US) – 照片、查询时限
 - [NZ Post: My parcel has been received with missing contents](https://support.nzpost.co.nz/s/article/My-parcel-has-been-received-with-missing-contents) – search times
-- [NZ Post: My item shows Import Duty and Tax Payable](https://support.nzpost.co.nz/s/article/My-item-shows-Import-Duty-and-Tax-Payable) – invoice, release, 1 to 3 working days
-- [NZ Post: Is Customs holding my parcel?](https://support.nzpost.co.nz/s/article/Is-Customs-holding-my-parcel) – NZ Customs and MPI inspection
-- [NZ Post: Shipping in NZ](https://www.nzpost.co.nz/business/shipping-in-nz) – CourierPost services, Saturday delivery, not for RD addresses
-- [NZ Post: Contact and support](https://www.nzpost.co.nz/contact-support) – phone numbers, hours, postal address
-- [NZ Post: How can we help?](https://www.nzpost.co.nz/contact-support/assistance/form) – parcel enquiry forms
-- [NZ Post: Scams & fraud](https://www.nzpost.co.nz/contact-support/scams-and-fraud) – fake texts, 7726, reporting address
-- [NZ Post: Investor centre](https://www.nzpost.co.nz/about-us/investor-centre) – state-owned enterprise
-- [NZ Customs: Duty and GST](https://www.customs.govt.nz/sending-and-receiving/duty-and-gst) – NZ$1000, GST collected by overseas sellers
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [NZ Post: My item shows Import Duty and Tax Payable](https://support.nzpost.co.nz/s/article/My-item-shows-Import-Duty-and-Tax-Payable) – 账单、放行、1 至 3 个工作日
+- [NZ Post: Is Customs holding my parcel?](https://support.nzpost.co.nz/s/article/Is-Customs-holding-my-parcel) – NZ Customs 与 MPI 查验
+- [NZ Post: Shipping in NZ](https://www.nzpost.co.nz/business/shipping-in-nz) – CourierPost 服务、周六派送、不适用于 RD 地址
+- [NZ Post: Contact and support](https://www.nzpost.co.nz/contact-support) – 电话号码、服务时间、邮寄地址
+- [NZ Post: How can we help?](https://www.nzpost.co.nz/contact-support/assistance/form) – 包裹查询表单
+- [NZ Post: Scams & fraud](https://www.nzpost.co.nz/contact-support/scams-and-fraud) – 虚假短信、7726、举报邮箱
+- [NZ Post: Investor centre](https://www.nzpost.co.nz/about-us/investor-centre) – 国有企业
+- [NZ Customs: Duty and GST](https://www.customs.govt.nz/sending-and-receiving/duty-and-gst) – NZ$1000、由境外卖家代收 GST
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容
 :::

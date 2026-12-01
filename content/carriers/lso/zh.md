@@ -102,15 +102,15 @@ lso.com 公布的客服电话为 (888) 688-6909。你也可以发邮件至 custo
 上午 8:30 送达的 Early Overnight 不需要签收签名。LSO Ground 方面，寄件人可付费加选成人签收服务。
 
 :::sources
-- [LSO: Lone Star Overnight home page](https://www.lso.com/) – who LSO is, coverage, partner carriers, services
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – tracker, up to 10 numbers, text with an agent after 4 days, phone and email
-- [LSO: Contact Us](https://www.lso.com/contact-us) – recipient form, reply within 24 hours, phone, email
-- [LSO: Frequently Asked Questions](https://www.lso.com/faq) – one unique tracking number per label
-- [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 and 15 days, packaging kept for inspection, account holders only, recipients go to the vendor
-- [LSO: Express Shipping](https://www.lso.com/express-services) – next-day delivery times, no signature at 8:30 am, no Saturday delivery for Early or Economy, Monday to Friday pickup
-- [LSO: Ground Shipping](https://www.lso.com/lso-ground-services) – 1 to 3 business days, no Saturday delivery, peak-season exception, adult signature fee
-- [LSO: Holidays](https://www.lso.com/holidays) – holiday schedule, the supplies and pickups line
-- [LSO: Dropbox Locations](https://www.lso.com/branch-locator) – service centres and drop boxes by ZIP code
-- [LSO: Tracking app](https://app.lso.com/tracking) – progress steps and result fields
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – how Peek recognises and follows LSO parcels
+- [LSO: Lone Star Overnight home page](https://www.lso.com/) – LSO 简介、覆盖范围、合作快递公司、服务
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – 查询页、最多 10 个单号、4 天后可通过短信联系人工客服、电话与邮箱
+- [LSO: Contact Us](https://www.lso.com/contact-us) – 收件人表单、24 小时内回复、电话、邮箱
+- [LSO: Frequently Asked Questions](https://www.lso.com/faq) – 每张面单一个唯一单号
+- [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 天与 15 天、保留包装以备查验、仅限账号持有人、收件人须联系供货方
+- [LSO: Express Shipping](https://www.lso.com/express-services) – 次日达送达时间、上午 8:30 送达不收签名、Early 与 Economy 不提供周六派送、周一至周五揽收
+- [LSO: Ground Shipping](https://www.lso.com/lso-ground-services) – 1 至 3 个工作日、不提供周六派送、高峰季例外、成人签收费用
+- [LSO: Holidays](https://www.lso.com/holidays) – 节假日安排、物料与取件专线
+- [LSO: Dropbox Locations](https://www.lso.com/branch-locator) – 按邮编查找服务中心与投递箱
+- [LSO: Tracking app](https://app.lso.com/tracking) – 进度步骤与结果字段
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 如何识别和跟进 LSO 包裹
 :::

@@ -124,7 +124,7 @@ Peek 读取林瀚自己的查询页，展示当前阶段、带城镇地点的各
 请直接联系你下单的卖家，因为是卖家向林瀚订舱发货。林瀚首页仅公布了一个邮箱和深圳地址，没有面向收件人的客服通道。
 
 :::sources
-- [LinHan International: 深圳市林瀚国际物流有限公司 (home)](https://www.linhan56.com/) – company name, cross-border air freight for shippers, chain from collection to delivery abroad, tracking and 17TRACK links, contact block
-- [LinHan International: 快件跟踪 (tracking)](https://www.linhan56.com/index/tracknumber/track) – Chinese tracker, parcels from the last two months, up to 20 numbers per search
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – LHGJ number shape, summary statuses and scan wordings, the destination agent and its unnamed network, Beijing-time clocks, towns and postcodes, destinations seen, what Peek shows and leaves out
+- [LinHan International: 深圳市林瀚国际物流有限公司 (home)](https://www.linhan56.com/) – 公司名称、面向发货人的跨境空运、从揽货到海外派送的服务链条、查询与 17TRACK 链接、联系栏
+- [LinHan International: 快件跟踪 (tracking)](https://www.linhan56.com/index/tracknumber/track) – 中文查询页、近两个月内的包裹、单次最多 20 个单号
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – LHGJ 单号格式、汇总状态与扫描措辞、目的国代理及其未具名的派送网络、北京时间、城镇与邮编、已见过的目的地、Peek 显示与略去的内容
 :::

@@ -114,16 +114,16 @@ EURODIS 的 [Track & Trace 页面](https://eurodis.com/track-trace/)可用四种
 请在 EURODIS 的[联系页面](https://eurodis.com/contact/)使用“Shipment request”表单，选择发件国和收件国以获取对应货件的联系方式；商务咨询和一般问题可发送邮件至 contact@eurodis.com。
 
 :::sources
-- [EURODIS: home page](https://eurodis.com/) – network of 38 countries, tracking by 24-digit barcode
-- [EURODIS: Track & Trace](https://eurodis.com/track-trace/) – four tracking options
-- [EURODIS: Network & Members](https://eurodis.com/network-members/) – members and delivery partners by country
-- [EURODIS: Contact](https://eurodis.com/contact/) – shipment request by dispatch and delivery country; contact@eurodis.com for business enquiries and general questions
-- [trans-o-flex: Express delivery in Europe](https://www.trans-o-flex.com/en/products/international-express-delivery/europe/) – partner of Eurodis GmbH, 38 other European countries, businesses and private homes, parcels and pallets in one consignment, text or email notice
-- [trans-o-flex: Parcel tracking with trans-o-flex insight](https://www.trans-o-flex.com/en/e-services/parcel-tracking-with-trans-o-flex-insight/) – guest tracking with number, postcode and house number; no delivery day choice; address change and second attempt via the sender; drop-off permission and its limits
-- [trans-o-flex: Questions and answers](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) – delivery hours, estimated times, drop-off permission, branch pickup, damage and loss claimed by the shipper, written complaints, 48-hour answer
-- [trans-o-flex: Are you awaiting a consignment?](https://www.trans-o-flex.com/en/contact-persons/are-you-awaiting-a-consignment/) – recipient contact form, Recipient Customer Service number and hours
-- [trans-o-flex: Imprint](https://www.trans-o-flex.com/en/imprint/) – based in Weinheim
-- [Your Europe: Your rights when shopping in the EU](https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_en.htm) – 30 days, extra time, cancel and refund, seller responsible for damage, contact the seller first
-- [Universal Parcel Scraper: EURODIS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/eurodis) – number shapes, tracker links, the partner's number beside EURODIS's, wordings known only from archived copies, the tracking page Peek reads
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no shape detection for EURODIS, Austrian Post and Express One, trans-o-flex links, tracking services when the tracker fails
+- [EURODIS: home page](https://eurodis.com/) – 覆盖 38 个国家的网络、凭 24 位条码查询
+- [EURODIS: Track & Trace](https://eurodis.com/track-trace/) – 四种查询方式
+- [EURODIS: Network & Members](https://eurodis.com/network-members/) – 各国成员与派送合作伙伴
+- [EURODIS: Contact](https://eurodis.com/contact/) – 按发货国与收货国提交货件查询；contact@eurodis.com 用于商务咨询和一般问题
+- [trans-o-flex: Express delivery in Europe](https://www.trans-o-flex.com/en/products/international-express-delivery/europe/) – Eurodis GmbH 的合作伙伴、其他 38 个欧洲国家、企业与私人住宅、包裹与托盘合为一票货物、短信或邮件通知
+- [trans-o-flex: Parcel tracking with trans-o-flex insight](https://www.trans-o-flex.com/en/e-services/parcel-tracking-with-trans-o-flex-insight/) – 无需注册，凭单号、邮编和门牌号查询；不能自选派送日；改地址与二次派送须经寄件人；放置授权及其限制
+- [trans-o-flex: Questions and answers](https://www.trans-o-flex.com/en/contact-persons/questions-and-answers/) – 派送时间、预估时间、放置授权、网点自提、由托运人索赔破损与丢失、书面投诉、48 小时内回复
+- [trans-o-flex: Are you awaiting a consignment?](https://www.trans-o-flex.com/en/contact-persons/are-you-awaiting-a-consignment/) – 收件人联系表单、Recipient Customer Service 电话与服务时间
+- [trans-o-flex: Imprint](https://www.trans-o-flex.com/en/imprint/) – 总部位于魏恩海姆
+- [Your Europe: Your rights when shopping in the EU](https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_en.htm) – 30 天、额外宽限期、取消订单与退款、卖家承担损坏责任、先联系卖家
+- [Universal Parcel Scraper: EURODIS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/eurodis) – 单号格式、查询链接、EURODIS 单号旁的合作伙伴单号、仅见于归档页面的措辞、Peek 读取的查询页
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – EURODIS 无格式识别、Austrian Post 与 Express One、trans-o-flex 链接、查询页无响应时改用物流查询服务
 :::

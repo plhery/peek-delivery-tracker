@@ -107,22 +107,22 @@ Peek 会直接读取 euShipments 查询页，展示当前阶段、轨迹历史�
 其“We deliver to”名单共列出 28 个国家，包括欧盟全部 27 个成员国以及英国，每个国家均由当地快递公司完成末端派送。
 
 :::sources
-- [euShipments: Track Your Order](https://eushipments.com/tracking) – tracking form and its wording, phone, email
-- [euShipments: Parcel Tracking For End Customers](https://eushipments.com/ecommerce-delivery/new-parcel-tracking/parcel-tracking-for-end-customers) – tracking code, AWB number or tracking ID, 60+ last-mile partners
-- [euShipments: We deliver to](https://eushipments.com/we-deliver-to) – the 28 countries listed: the 27 of the EU and the UK
-- [euShipments: FAQ](https://eushipments.com/faq) – more than 60 couriers, at least two per country, support for end customers when requested, phone, email
-- [euShipments: Contact Us](https://eushipments.com/contact) – phone, email, Ruse, quote form for shops
-- [euShipments: About us](https://eushipments.com/about-us) – InOut Trade, 2012, 2019 rename, Austrian Post partnership, 17 cash-on-delivery countries
-- [euShipments: Home](https://eushipments.com/) – couriers' logos among the Key eCommerce partnerships
-- [euShipments: eCommerce Deliveries To Bulgaria](https://eushipments.com/countries/bulgaria) – Sofia and Ruse, line haul to the courier's depot, address and out-of-home delivery, transit times, cash on delivery
-- [euShipments: International eCommerce Delivery To Romania](https://eushipments.com/countries/romania) – Oradea, Budapest, delivery options
-- [euShipments: Domestic and International eCommerce Delivery To Croatia](https://eushipments.com/countries/croatia) – Zagreb and the other centres, next-day delivery, lockers, pickup points, courier offices
-- [euShipments: International Parcel Delivery To Slovenia](https://eushipments.com/countries/slovenia) – Ljubljana, 1 business day
-- [euShipments: International Delivery To Slovakia](https://eushipments.com/countries/slovakia) – Senec, 1 business day
-- [euShipments: Out-of-home Delivery](https://eushipments.com/ecommerce-delivery/out-of-home-delivery) – 150,000 locations, collection notifications
-- [euShipments: Returns Management](https://eushipments.com/returns-management) – undelivered shipments, three ways to return
+- [euShipments: Track Your Order](https://eushipments.com/tracking) – 查询表单及其文字、电话、邮箱
+- [euShipments: Parcel Tracking For End Customers](https://eushipments.com/ecommerce-delivery/new-parcel-tracking/parcel-tracking-for-end-customers) – 追踪码、AWB 单号或追踪 ID、60 多家末端派送合作伙伴
+- [euShipments: We deliver to](https://eushipments.com/we-deliver-to) – 所列 28 个国家：欧盟 27 国及英国
+- [euShipments: FAQ](https://eushipments.com/faq) – 超过 60 家快递公司、每国至少两家、应要求为终端顾客提供支持、电话、邮箱
+- [euShipments: Contact Us](https://eushipments.com/contact) – 电话、邮箱、鲁塞、面向网店的报价表单
+- [euShipments: About us](https://eushipments.com/about-us) – InOut Trade、2012 年、2019 年更名、与 Austrian Post 合作、17 个货到付款国家
+- [euShipments: Home](https://eushipments.com/) – “Key eCommerce partnerships”中的快递公司徽标
+- [euShipments: eCommerce Deliveries To Bulgaria](https://eushipments.com/countries/bulgaria) – 索非亚与鲁塞、干线运输至快递公司分拨中心、地址派送与门外自提、运输时效、货到付款
+- [euShipments: International eCommerce Delivery To Romania](https://eushipments.com/countries/romania) – 奥拉迪亚、布达佩斯、派送方式
+- [euShipments: Domestic and International eCommerce Delivery To Croatia](https://eushipments.com/countries/croatia) – 萨格勒布及其他中心、次日达、自提柜、自提点、快递网点
+- [euShipments: International Parcel Delivery To Slovenia](https://eushipments.com/countries/slovenia) – 卢布尔雅那、1 个工作日
+- [euShipments: International Delivery To Slovakia](https://eushipments.com/countries/slovakia) – 塞内茨、1 个工作日
+- [euShipments: Out-of-home Delivery](https://eushipments.com/ecommerce-delivery/out-of-home-delivery) – 150,000 个自提地点、取件通知
+- [euShipments: Returns Management](https://eushipments.com/returns-management) – 未送达货件、三种退货方式
 - [euShipments: Temu Integration](https://eushipments.com/integration/ecommerce-platform-integration/temu) – Temu sellers
 - [euShipments: eMAG Integration](https://eushipments.com/integration/ecommerce-platform-integration/emag-integration) – eMAG sellers
-- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 days, trader responsible until you receive the goods, reminder and refund
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – result page labels, statuses, numbers, what Peek reads and shows
+- [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 天、收货前由商家担责、催告与退款
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 结果页标签、状态、单号、Peek 读取和显示的信息
 :::

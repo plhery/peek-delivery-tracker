@@ -115,24 +115,24 @@ DPD 网点保管 7 个自然日，Parcel Shop 保管 5 个自然日，自提柜�
 罗马尼亚境内包裹请拨打 031 824 90 90，国际包裹请拨打 031 824 90 32，服务时间为周一至周五罗马尼亚时间 8:30 至 16:30。
 
 :::sources
-- [DPD Romania: Where is my parcel?](https://www.dpd.com/ro/en/faq/unde-este-coletul-meu/) – waybill number, tracker
-- [DPD Romania: My parcel has not arrived yet](https://www.dpd.com/ro/en/faq/coletul-meu-nu-a-sosit-inca-ce-este-de-facut/) – English tracker, when to call
+- [DPD Romania: Where is my parcel?](https://www.dpd.com/ro/en/faq/unde-este-coletul-meu/) – 运单号、查询页
+- [DPD Romania: My parcel has not arrived yet](https://www.dpd.com/ro/en/faq/coletul-meu-nu-a-sosit-inca-ce-este-de-facut/) – 英文查询页、何时致电
 - [DPD Romania: How can I change the place or day of delivery?](https://www.dpd.com/ro/en/faq/cum-pot-schimba-locul-sau-ziua-livrarii/) – redirection
 - [DPD Romania: Contact customer service](https://www.dpd.com/ro/en/faq/contact-serviciul-clienti/) – phone, hours
-- [DPD Romania: Smart Control](https://www.dpd.com/ro/en/smart-control/) – SMS, free redirection, contactless delivery
-- [DPD Romania: Home](https://www.dpd.com/ro/en/) – Smart Control options
-- [DPD Romania: DPD OOH](https://www.dpd.com/ro/en/dpd-ooh/) – collection periods, payment
-- [DPD Romania: Contact](https://www.dpd.com/ro/en/support/contact-dpd/) – phones, mailboxes, hours
-- [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 to 2 working days, card payment
-- [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – cash on delivery
-- [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – app, recipient dashboard
-- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB, PIN, attempts, holding, refusal, delivery and return times, ANCOM
+- [DPD Romania: Smart Control](https://www.dpd.com/ro/en/smart-control/) – 短信、免费改派、无接触派送
+- [DPD Romania: Home](https://www.dpd.com/ro/en/) – Smart Control 选项
+- [DPD Romania: DPD OOH](https://www.dpd.com/ro/en/dpd-ooh/) – 自提保管期、支付方式
+- [DPD Romania: Contact](https://www.dpd.com/ro/en/support/contact-dpd/) – 电话、邮箱、服务时间
+- [DPD Romania: National services](https://www.dpd.com/ro/en/parcel-shipping/national-services/) – 1 至 2 个工作日、刷卡支付
+- [DPD Romania: Payment](https://www.dpd.com/ro/en/payment/) – 货到付款
+- [DPD Romania: Mobile application](https://www.dpd.com/ro/en/mobile-application-dpd/) – 应用、收件人控制台
+- [DPD Romania: Termeni și condiții](https://www.dpd.com/ro/ro/termeni-si-conditii/) – AWB、PIN、派送尝试、保管、拒收、派送与退回时效、ANCOM
 - [DPD Romania: Resolution mechanism of complaints](https://www.dpd.com/ro/en/support/tips-and-tricks-dpd-romania/resolution-mechanism-of-complaints/) – complaints, compensation
 - [DPD Romania: About the company](https://www.dpd.com/ro/en/about-company/) – since 2008, Geopost
-- [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – company, head office
-- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – Romania's parcel fee
-- [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – fake SMS and emails
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
-- [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product whatever the value
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, DPD Romania's wordings, the hand-over to ACS
+- [DPD Romania: Legal and copyright notice](https://www.dpd.com/ro/en/support/legal-notice/) – 公司名称、总部
+- [DPD Romania: 25 RON fee for non-EU parcels under EUR 150](https://www.dpd.com/ro/en/2025/12/22/25-ron-fee-for-non-eu-parcels-under-eur-150-2/) – 罗马尼亚的包裹费用
+- [DPD Romania: Campanie de informare phishing](https://www.dpd.com/ro/ro/2025/08/01/campanie-de-informare-phishing/) – 虚假短信和邮件
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 €150 及以下每种商品 €3 关税、自 2026 年 11 月 1 日起 €2 欧盟处理费
+- [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – 无论货值高低，每种商品 €2
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容、DPD Romania 的措辞、转交 ACS
 :::

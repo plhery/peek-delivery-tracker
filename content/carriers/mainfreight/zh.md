@@ -133,9 +133,9 @@ Peek 展示当前阶段、带地点的 Mainfreight 原文节点，以及查询�
 表示已指派司机前去提货，但货物仍在寄件方处尚未揽收，因此 Peek 显示“已生成面单”。下一步才是实际提货 `Picked Up`。
 
 :::sources
-- [Universal Parcel Scraper: Mainfreight](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/mainfreight) – names and countries, the 11-digit shape, other references and master bills, links, the tracker's search and services, wordings and their stages, planned steps, clocks, weight, expected day, what Peek leaves out
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – carriers sharing 11 digits, Mainfreight asked only from New Zealand, Australia and the United States, no hand-off, tracking services as a fallback
-- [NZ Customs: Duty and GST](https://www.customs.govt.nz/sending-and-receiving/duty-and-gst) – NZ$1000, GST collected by overseas sellers, larger consignments, tobacco and alcohol, how GST is worked out, Goods Levy, Customs Number, release after payment
-- [GovInfo: 49 U.S.C. 14706, Liability of carriers under receipts and bills of lading](https://www.govinfo.gov/content/pkg/USCODE-2024-title49/html/USCODE-2024-title49-subtitleIV-partB-chap147-sec14706.htm) – liability for actual loss or injury, limited value, 9 months to claim and 2 years to sue
-- [GovInfo: 49 CFR Part 370, Investigation and voluntary disposition of loss and damage claims and processing salvage](https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/xml/CFR-2025-title49-vol5-part370.xml) – what a claim contains, notes on delivery receipts, supporting documents, 30, 120 and 60 days
+- [Universal Parcel Scraper: Mainfreight](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/mainfreight) – 名称与国家、11 位格式、其他参考号与主提单号、链接、查询系统的搜索与服务、措辞及其阶段、计划节点、时钟、重量、预计日期、Peek 略去的内容
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 共用 11 位数字的快递公司、仅在新西兰、澳大利亚和美国查询时询问 Mainfreight、不转交其他快递公司、以物流查询服务作为备用
+- [NZ Customs: Duty and GST](https://www.customs.govt.nz/sending-and-receiving/duty-and-gst) – NZ$1000、由境外卖家代收 GST、较大货件、烟草与酒类、GST 计算方式、Goods Levy、Customs Number、缴费后放行
+- [GovInfo: 49 U.S.C. 14706, Liability of carriers under receipts and bills of lading](https://www.govinfo.gov/content/pkg/USCODE-2024-title49/html/USCODE-2024-title49-subtitleIV-partB-chap147-sec14706.htm) – 对实际灭失或损坏的责任、限定价值、9 个月索赔期与 2 年起诉期
+- [GovInfo: 49 CFR Part 370, Investigation and voluntary disposition of loss and damage claims and processing salvage](https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/xml/CFR-2025-title49-vol5-part370.xml) – 索赔内容、送货回单上的备注、证明文件、30 天、120 天与 60 天
 :::

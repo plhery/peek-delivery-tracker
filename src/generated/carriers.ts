@@ -20482,6 +20482,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-otslezhivanie",
+      "title": "Отслеживание Techlink: номера ZHPHD, статусы и помощь",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-tracking",
@@ -23638,6 +23646,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-vidstezhennia",
+      "title": "Відстеження Techlink: номери ZHPHD, статуси та допомога",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-vidstezhennia",
@@ -24570,6 +24586,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-spara-paket",
+      "title": "Techlink spårning: ZHPHD-nummer, statusar och hjälp",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-spara-paket",
@@ -24980,6 +25004,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-sporing",
+      "title": "Techlink sporing: ZHPHD-numre, statusser og hjælp",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-spor-pakke",
@@ -25350,6 +25382,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-sporing",
+      "title": "Techlink sporing: ZHPHD-numre, statuser og hjelp",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-sporing",
@@ -25718,6 +25758,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post -seuranta: numerot, tilat ja toimittaja",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-paketin-seuranta",
+      "title": "Techlink seuranta: ZHPHD-numerot, tilat ja ohjeet",
+      "name": "Techlink",
+      "color": "#e73547"
     },
     {
       "id": "imile",
@@ -26098,6 +26146,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-sledovani-zasilek",
+      "title": "Techlink sledování: čísla ZHPHD, stavy a pomoc",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-sledovani-zasilek",
@@ -26452,6 +26508,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d46"
     },
     {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-sledovanie-zasielok",
+      "title": "Techlink sledovanie: čísla ZHPHD, stavy a pomoc",
+      "name": "Techlink",
+      "color": "#e73547"
+    },
+    {
       "id": "imile",
       "catalog": "imile",
       "slug": "imile-sledovanie-zasielok",
@@ -26804,6 +26868,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "China Post csomagkövetés: szám, státuszok és kézbesítés",
       "name": "China Post",
       "color": "#006d46"
+    },
+    {
+      "id": "techlink",
+      "catalog": "techlink",
+      "slug": "techlink-csomagkovetes",
+      "title": "Techlink csomagkövetés: ZHPHD számok, státuszok és segítség",
+      "name": "Techlink",
+      "color": "#e73547"
     },
     {
       "id": "imile",

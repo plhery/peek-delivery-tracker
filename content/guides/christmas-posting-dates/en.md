@@ -4,7 +4,7 @@ description: When to send for Christmas with Royal Mail, Evri, USPS, FedEx, An P
 slug: christmas-posting-dates
 picture: A December calendar page with one day circled, a van carrying a red-ribboned parcel through falling snow, and Pip hurrying alongside.
 published: 2026-10-09
-updated: 2026-11-17
+updated: 2026-12-01
 ---
 
 Royal Mail's last recommended posting dates for Christmas 2026 are Friday 18 December for 2nd Class and Wednesday 23 December for Special Delivery Guaranteed; post 1st Class by Saturday 19 December to be safe (see below). With Evri, drop off a Standard parcel by 11am on Saturday 19 December. In the US, USPS says to send by Thursday 17 December with Ground Advantage or First-Class Mail, and by Saturday 19 December with Priority Mail Express. Royal Mail, Evri, USPS, FedEx, Canada Post and Australia Post have published their 2026 dates. InPost hasn't yet, and An Post's aren't confirmed, so their rows still give last year's.
@@ -95,6 +95,10 @@ International dates come earlier than domestic ones.
 
 | From | Carrier and service | Send by |
 | --- | --- | --- |
+| UK | Royal Mail to Ireland, France, Germany, Spain, Belgium, the Netherlands or Switzerland | Tuesday 15 December |
+| UK | Royal Mail to the rest of Europe | Friday 11 December (Cyprus: Thursday 10 December, Greece: Wednesday 9 December) |
+| UK | Royal Mail to the USA, Canada or the rest of the world | Saturday 12 December |
+| UK | Royal Mail to Australia | Friday 11 December |
 | UK | Evri standard to Ireland, France, Germany or Spain, ParcelShop drop-off | Wednesday 9 December (courier collection: Tuesday 8 December) |
 | UK | Evri standard to the USA, Canada or Australia, ParcelShop drop-off | Wednesday 2 December (courier collection: Tuesday 1 December) |
 | US | USPS Priority Mail International, First-Class Package International Service | Wednesday 9 December |
@@ -106,6 +110,7 @@ International dates come earlier than domestic ones.
 | Australia | Australia Post to the UK: Express, Standard, Economy Air | Tuesday 15, Friday 11 and Friday 4 December |
 | Australia | Australia Post to the USA: Express, Standard, Economy Air | Friday 11 December, Monday 7 December and Monday 30 November |
 
+- **Royal Mail:** a few countries come before the rest of the world: Mexico on Thursday 10 December; Argentina, Brazil and the Philippines on Wednesday 9 December; South Africa on Wednesday 2 December. Chile's and Israel's dates have passed.
 - **Cards:** Canada Post says Friday 11 December to the USA or the UK. An Post's 2025 date for letters to the USA was Wednesday 10 December.
 - **Australia:** from SA, Tas or the NT, add 2 business days for Express and 5 for Standard and Economy.
 - **Canada:** Canada Post's service alerts of 4 November 2026 list France, Germany and the UK as served. It takes no mail for Belarus, Cuba, Haiti, Iran, North Korea, Libya, Russia, Somalia, Sudan, Syria, the West Bank and Gaza, or Yemen.
@@ -138,6 +143,7 @@ Waiting for a gift? Paste its number into [Peek](/) and set its notifications to
 
 :::sources
 - [Royal Mail: Royal Mail announces last recommended posting dates for Christmas](https://www.internationaldistributionservices.com/en/press-centre/press-releases/royal-mail/royal-mail-announces-last-recommended-posting-dates-for-christmas/) – 2026 dates, two dates for 1st Class, 27 October 2026 (read 4 November 2026)
+- [Royal Mail: Get ready for Christmas 2026](https://www.royalmail.com/christmas/last-posting-dates) – 2026 international dates by destination
 - [Citizens Advice: Check Royal Mail collection and delivery times](https://www.citizensadvice.org.uk/consumer/post-and-parcels/post-collection-delivery-times/) – no post on bank holidays
 - [GOV.UK: UK bank holidays](https://www.gov.uk/bank-holidays) – 25 and 28 December 2026, 1 January 2027
 - [Evri: Last posting dates for Christmas 2026](https://www.evri.com/news/last-posting-dates-for-christmas-2026) – 2026 dates, courier collections, 11am Next Day cut-off, international dates, service status, 28 October 2026

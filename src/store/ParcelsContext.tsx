@@ -14,6 +14,7 @@ import {
   type ParcelCarrierInput,
   type ParcelRepo,
   type ParcelWithEvents,
+  type SameParcelAnswer,
 } from '../types';
 import { ApiAuthenticationError } from '../lib/apiClient';
 import { withoutFile } from '../lib/parcelNote';
@@ -57,6 +58,8 @@ interface ParcelsState {
   saveParcelNote: (id: string, note: string | null, options?: { keepalive?: boolean }) => Promise<ParcelWithEvents>;
   /** Removes what the emails said on the parcel; with `note`, keeps it as the parcel's note in the same change. */
   removeEmailNote: (id: string, note?: string) => Promise<ParcelWithEvents>;
+  /** The owner's answer about one parcel under two numbers; another parcel comes or goes, so the list is read again. */
+  answerSameParcel: (id: string, answer: SameParcelAnswer) => Promise<ParcelWithEvents>;
   /** Adds a photo or PDF to a parcel's note, telling how many bytes have gone. */
   addParcelFile: (id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal) => Promise<ParcelWithEvents>;
   /** Removes one of a parcel's note's files; `keepalive` as the page goes away. */
@@ -335,6 +338,24 @@ export function ParcelsProvider({
     }
   }, [repo, replaceParcel, rememberNoteError]);
 
+  const answerSameParcel = useCallback(async (id: string, answer: SameParcelAnswer) => {
+    try {
+      if (!repo.answerSameParcel) throw new Error('Merging parcels is unavailable');
+      const parcel = await repo.answerSameParcel(id, answer);
+      revision.current += 1;
+      if (mounted.current) {
+        setParcels((current) => [...current.filter((candidate) => candidate.id !== id && candidate.id !== parcel.id
+          && candidate.id !== parcel.mergedParcel?.id), parcel]);
+      }
+      void reload();
+      return parcel;
+    } catch (error) {
+      // The page says the answer failed; only a lapsed sign-in concerns the whole list.
+      if (error instanceof ApiAuthenticationError) rememberError(error);
+      throw error;
+    }
+  }, [repo, reload, rememberError]);
+
   const addParcelFile = useCallback(async (id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal) => {
     try {
       if (!repo.addFile) throw new Error('Files are unavailable');
@@ -512,7 +533,8 @@ export function ParcelsProvider({
       revision.current += 1;
       if (mounted.current) {
         setParcels((current) =>
-          [...current.filter((candidate) => candidate.id !== id && candidate.id !== parcel.id && candidate.id !== parcel.originalParcelId), parcel],
+          [...current.filter((candidate) => candidate.id !== id && candidate.id !== parcel.id && candidate.id !== parcel.originalParcelId
+            && candidate.id !== parcel.mergedParcel?.id), parcel],
         );
         setError(null);
         setAuthenticationRequired(false);
@@ -539,6 +561,7 @@ export function ParcelsProvider({
       renameParcel,
       saveParcelNote,
       removeEmailNote,
+      answerSameParcel,
       addParcelFile,
       removeParcelFile,
       changeParcelCarrier,
@@ -567,6 +590,7 @@ export function ParcelsProvider({
       renameParcel,
       saveParcelNote,
       removeEmailNote,
+      answerSameParcel,
       addParcelFile,
       removeParcelFile,
       changeParcelCarrier,

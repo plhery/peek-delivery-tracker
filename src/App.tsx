@@ -132,6 +132,7 @@ export default function App({
     renameParcel,
     saveParcelNote,
     removeEmailNote,
+    answerSameParcel,
     addParcelFile,
     removeParcelFile,
     changeParcelCarrier,
@@ -342,7 +343,7 @@ export default function App({
   }
 
   const openParcel = useMemo(
-    () => parcels.find((p) => p.id === openParcelId || p.originalParcelId === openParcelId) ?? null,
+    () => parcels.find((p) => p.id === openParcelId || p.originalParcelId === openParcelId || p.mergedParcel?.id === openParcelId) ?? null,
     [parcels, openParcelId],
   );
   // Opening a parcel clears its mark for new updates, whether or not the mark is shown.
@@ -842,6 +843,8 @@ export default function App({
           onRemoveNoteFile={(p, fileId, keepalive) => removeParcelFile(p.id, fileId, keepalive ? { keepalive } : undefined)}
           onRereadNote={() => retryLoad()}
           onRemoveEmailNote={(p, note) => removeEmailNote(p.id, note)}
+          onAnswerSameParcel={mode === 'api' ? (p, answer) => answerSameParcel(p.id, answer) : undefined}
+          sameParcel={openParcel.sameParcelAs ? parcels.find((p) => p.id === openParcel.sameParcelAs) : undefined}
           onTrackSuggested={(p, number) => {
             trackAction('parcel-track-suggested');
             closeParcelDetail();

@@ -5,12 +5,21 @@ import { ASSISTANT_NOTE_EMBED, NOTE_EMBED } from './parcelNotes';
 import type { JsonObject } from './types';
 
 describe('guarded tracking writes', () => {
-  it('requests account-scoped automatic linking', async () => {
+  it('requests account-scoped automatic linking, then the account\'s merges of one parcel under two numbers', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
-    const request = vi.spyOn(client, 'request').mockResolvedValue(1);
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce(1).mockResolvedValueOnce(2);
+    await expect(client.autoLinkPackages('owner')).resolves.toBe(3);
+    expect(request.mock.calls).toEqual([
+      ['/rest/v1/rpc/auto_link_package_tracking', { method: 'POST', body: { p_user_id: 'owner' } }],
+      ['/rest/v1/rpc/merge_same_parcels', { method: 'POST', body: { p_user_id: 'owner' } }],
+    ]);
+    // A failed merge of the same parcel keeps the legs' count.
+    request.mockClear().mockResolvedValueOnce(1).mockRejectedValueOnce(new SupabaseError('down', 500));
     await expect(client.autoLinkPackages('owner')).resolves.toBe(1);
+    request.mockClear().mockResolvedValueOnce(1);
+    await expect(client.autoLinkPackages()).resolves.toBe(1);
     expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/auto_link_package_tracking', {
-      method: 'POST', body: { p_user_id: 'owner' },
+      method: 'POST', body: { p_user_id: null },
     });
   });
 
@@ -61,7 +70,8 @@ describe('guarded tracking writes', () => {
     const client = new SupabaseUserClient('https://database.example', 'public-key', 'token');
     const request = vi.spyOn(client, 'request').mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: 'delivery' }]);
     await expect(client.getPackage('origin')).resolves.toEqual({ id: 'delivery' });
-    expect(decodeURIComponent(request.mock.calls[1][0])).toContain('carrier_data->>original_package_id=eq.origin');
+    expect(new URL(`https://database.example${request.mock.calls[1][0]}`).searchParams.get('or'))
+      .toBe('(carrier_data->>original_package_id.eq."origin",carrier_data->>merged_package_id.eq."origin")');
   });
 
   it('loads every column the schedule reads: sync status, timestamps, expired histories, delivery windows and lookups without an account', async () => {

@@ -17,6 +17,7 @@ import type {
   ApiPackageRow,
   ApiQueueResponse,
   ApiRenamePackageRequest,
+  ApiSameParcelRequest,
   ApiPackageNotificationRequest,
   ApiPackageSeenRequest,
   ApiPackageSeenResponse,
@@ -31,9 +32,11 @@ import {
   type NewParcelInput,
   type ParcelCarrierInput,
   type ParcelFile,
+  type Parcel,
   type ParcelRepo,
   type ParcelWithEvents,
   type PlannedEvent,
+  type SameParcelAnswer,
   type TrackingEvent,
 } from '../types';
 
@@ -149,6 +152,19 @@ function providerInputNeeded(row: ApiPackageRow): ParcelWithEvents['providerInpu
     ...(refused && refused === row.dpd_postcode?.trim() ? { refusedPostcode: refused } : {}) };
 }
 
+/** The second number of the same parcel merged into this one, with when and why. */
+function mergedParcel(data: ApiPackageRow['carrier_data']): Parcel['mergedParcel'] {
+  const id = data?.merged_package_id;
+  const trackingNumber = data?.merged_tracking_number;
+  const at = data?.merged_at;
+  if (!id || !trackingNumber || !at) return undefined;
+  return {
+    id, trackingNumber, at, reason: data.merged_reason === 'scans' ? 'scans' : 'carrier',
+    ...(data.merged_label?.trim() ? { label: data.merged_label.trim() } : {}),
+    ...(data.merged_dismissed_at ? { dismissedAt: data.merged_dismissed_at } : {}),
+  };
+}
+
 /** A package row as the client model; a parcel link's package maps through it too. */
 export function toParcel(row: ApiPackageRow): ParcelWithEvents {
   // A carrier picked by hand that refuses the number stays the parcel's, shown as it, while another carrier's news fills it.
@@ -185,6 +201,8 @@ export function toParcel(row: ApiPackageRow): ParcelWithEvents {
     originalCarrier: row.carrier_data?.original_carrier ?? undefined,
     originalTrackingNumber: row.carrier_data?.original_tracking_number ?? undefined,
     originalTrackingUrl: row.carrier_data?.original_tracking_url ?? undefined,
+    mergedParcel: mergedParcel(row.carrier_data),
+    sameParcelAs: row.carrier_data?.same_parcel_as ?? undefined,
     lastStatusText: row.last_status_text ?? undefined,
     lastSyncedAt: row.last_synced_at ?? undefined,
     syncStatus: row.sync_status,
@@ -601,6 +619,17 @@ export function createApiRepo(
       return rememberParcel(toParcel(row));
     },
 
+    async answerSameParcel(id: string, answer: SameParcelAnswer): Promise<ParcelWithEvents> {
+      const body: ApiSameParcelRequest = { answer };
+      const row = await request<ApiPackageRow>(`/api/packages/${encodeURIComponent(id)}/same-parcel`, auth, {
+        method: 'POST', body: JSON.stringify(body),
+      });
+      // Another parcel came or went: the next read asks the server.
+      revision += 1;
+      latest = null;
+      return rememberParcel(toParcel(row));
+    },
+
     async addFile(id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal): Promise<ParcelWithEvents> {
       const stop = AbortSignal.any([lifecycle.signal, ...(signal ? [signal] : [])]);
       const added = await uploadPackageFile(id, file, name, auth, onProgress, stop);
@@ -709,7 +738,8 @@ export function createApiRepo(
       );
       await waitForJobs(queued.jobIds);
       const parcels = await list();
-      const parcel = parcels.find((candidate) => candidate.id === id || candidate.originalParcelId === id);
+      const parcel = parcels.find((candidate) => candidate.id === id || candidate.originalParcelId === id
+        || candidate.mergedParcel?.id === id);
       if (!parcel) throw new Error('Package not found after queueing its tracking check');
       return parcel;
     },

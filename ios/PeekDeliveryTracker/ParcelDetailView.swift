@@ -261,7 +261,11 @@ struct ParcelDetailView: View {
         }
     }
 
-    private var parcel: Parcel? { sample ?? store.parcels.first { $0.id == parcelID || $0.carrierData?.originalPackageID == parcelID } }
+    private var parcel: Parcel? {
+        sample ?? store.parcels.first {
+            $0.id == parcelID || $0.carrierData?.originalPackageID == parcelID || $0.carrierData?.mergedPackageID == parcelID
+        }
+    }
 
     /// The news of the parcel on the page that the list still marks as new, while the reader is looking at the page:
     /// a parcel someone opened, in front with nothing over it, in the focused window on a Mac.
@@ -454,6 +458,13 @@ struct ParcelDetailView: View {
                         Color.clear.frame(height: 68 + room).allowsHitTesting(false)
                     }
                     AutomaticCarrierNotice(parcel: parcel)
+                    if editable, sample == nil, !store.isDemo, !store.isGuest {
+                        SameParcelNotice(parcel: parcel, suggested: parcel.carrierData?.sameParcelAs.flatMap { id in
+                            store.parcels.first { $0.id == id && !$0.isArchived }
+                        }, tint: branding.ink, working: working) { answer in
+                            run { try await store.answerSameParcel(parcel, answer) }
+                        }
+                    }
                     if editable, let needed = parcel.carrierData?.routing?.providerInputNeeded, !parcel.isArchived {
                         let refused = parcel.providerRefusedPostcode
                         VStack(alignment: .leading, spacing: 8) {
@@ -2331,6 +2342,52 @@ struct AutomaticCarrierNotice: View {
                 }
             }
         }
+    }
+}
+
+/// One parcel under two numbers: "Merged with …" with Undo and Hide for a week after a merge, unless closed first, or,
+/// for a parcel whose scans match another open one's, Merge or Keep both.
+struct SameParcelNotice: View {
+    let parcel: Parcel
+    let suggested: Parcel?
+    let tint: Color
+    let working: Bool
+    let answer: (SameParcelRequestAnswer) -> Void
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        if parcel.carrierData?.mergedPackageID != nil {
+            // Only a merge needs a clock: its line goes after a week.
+            TimelineView(.periodic(from: .now, by: 60)) { context in
+                if parcel.showsMergedLine(at: context.date), let data = parcel.carrierData {
+                    let name = data.mergedLabel?.nonEmpty ?? CarrierCatalog.format(data.mergedTrackingNumber ?? "", carrier: parcel.carrier)
+                    prompt(localizer.text("parcel.mergedWith", ["name": name]), [("app.undo", .undo), ("parcel.mergedDismiss", .dismiss)])
+                }
+            }
+        } else if let suggested, !parcel.isArchived {
+            let name = suggested.label.nonEmpty ?? CarrierCatalog.format(suggested.trackingNumber, carrier: suggested.carrier)
+            prompt(localizer.text("parcel.sameParcelAs", ["name": name]), [("parcel.sameParcelMerge", .merge), ("parcel.sameParcelKeepBoth", .keepBoth)])
+        }
+    }
+
+    private func prompt(_ text: String, _ actions: [(key: String, answer: SameParcelRequestAnswer)]) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(text).font(.footnote).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 20) {
+                ForEach(actions, id: \.key) { action in
+                    Button { answer(action.answer) } label: {
+                        Text(localizer.text(action.key))
+                            .font(.footnote.weight(.semibold))
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(TactileButtonStyle())
+                    .disabled(working)
+                }
+            }
+        }
+        .foregroundStyle(tint)
+        .accessibilityElement(children: .contain)
     }
 }
 

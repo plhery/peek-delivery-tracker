@@ -7451,6 +7451,10 @@ struct RenamePackageRequest: Codable, Equatable, Hashable, Sendable {
     var removeEmailNote: Bool? = nil
 }
 
+struct SameParcelRequest: Codable, Equatable, Hashable, Sendable {
+    var answer: SameParcelRequestAnswer
+}
+
 struct ChangePackageCarrierRequest: Codable, Equatable, Hashable, Sendable {
     var carrier: CarrierID
     var trackingURL: String? = nil
@@ -8560,6 +8564,14 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
     var originalCarrier: CarrierID? = nil
     var originalTrackingNumber: String? = nil
     var originalTrackingURL: String? = nil
+    var mergedPackageID: UUID? = nil
+    var mergedTrackingNumber: String? = nil
+    var mergedTrackingURL: String? = nil
+    var mergedLabel: String? = nil
+    var mergedAt: String? = nil
+    var mergedReason: String? = nil
+    var mergedDismissedAt: String? = nil
+    var sameParcelAs: UUID? = nil
     var trackingProvider: String? = nil
     var carrierAnswered: Bool? = nil
     var autoChangedFrom: CarrierID? = nil
@@ -8590,6 +8602,14 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
         case originalCarrier
         case originalTrackingNumber
         case originalTrackingURL = "originalTrackingUrl"
+        case mergedPackageID = "mergedPackageId"
+        case mergedTrackingNumber
+        case mergedTrackingURL = "mergedTrackingUrl"
+        case mergedLabel
+        case mergedAt
+        case mergedReason
+        case mergedDismissedAt
+        case sameParcelAs
         case trackingProvider
         case carrierAnswered
         case autoChangedFrom
@@ -8615,6 +8635,15 @@ struct EmailNoteItemsItem: Codable, Equatable, Hashable, Sendable {
     var name: String
     var quantity: Int
     var variant: String? = nil
+}
+
+enum SameParcelRequestAnswer: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case merge
+    case keepBoth = "keep_both"
+    case undo
+    case dismiss
+
+    var id: String { rawValue }
 }
 
 enum ErrorResponseScope: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

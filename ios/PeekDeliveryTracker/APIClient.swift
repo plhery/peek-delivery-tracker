@@ -437,6 +437,12 @@ final class DeliveryAPIClient {
         return response.seenAt
     }
 
+    /// The owner's answer about one parcel under two numbers: merge a suggested pair, keep them apart, undo a merge or
+    /// close its line. Returns the parcel kept after a merge, and this one otherwise.
+    func answerSameParcel(id: UUID, answer: SameParcelRequestAnswer) async throws -> Parcel {
+        try await request("/api/packages/\(id.uuidString)/same-parcel", method: "POST", body: SameParcelRequest(answer: answer))
+    }
+
     func setMuted(id: UUID, muted: Bool) async throws -> Parcel {
         try await request(
             "/api/packages/\(id.uuidString)/notifications",

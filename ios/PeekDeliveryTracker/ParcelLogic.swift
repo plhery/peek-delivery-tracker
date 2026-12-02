@@ -293,24 +293,41 @@ extension Parcel {
     /// Distinct numbers, the followed one first, then the named delivering carrier's own, and last the number the
     /// followed carrier tracks the parcel by when it is none of them. That one is `tracksAs`: a reference the carrier's
     /// search resolved to a parcel, or a number typed with more or less than the carrier's own, shown so the reader can
-    /// tell which parcel the carrier answered for.
-    var trackingNumbers: [(carrier: CarrierID, number: String, tracksAs: Bool)] {
-        let delivery = (carrier: activeTrackingCarrier, number: carrierData?.activeTrackingNumber?.nonEmpty ?? trackingNumber, tracksAs: false)
-        let original = (carrier: carrierData?.originalCarrier ?? carrier, number: carrierData?.originalTrackingNumber?.nonEmpty ?? trackingNumber, tracksAs: false)
+    /// tell which parcel the carrier answered for. A number merged into the parcel as the same parcel comes after
+    /// them, as `merged`.
+    var trackingNumbers: [ParcelNumber] {
+        let delivery = (carrier: activeTrackingCarrier, number: carrierData?.activeTrackingNumber?.nonEmpty ?? trackingNumber, tracksAs: false, merged: false)
+        let original = (carrier: carrierData?.originalCarrier ?? carrier, number: carrierData?.originalTrackingNumber?.nonEmpty ?? trackingNumber,
+                        tracksAs: false, merged: false)
         var numbers = delivery.number == original.number ? [delivery] : [delivery, original]
-        if let named = namedDelivery, let number = named.number { numbers.append((carrier: named.carrier, number: number, tracksAs: false)) }
-        guard let canonical = carrierData?.canonicalTrackingNumber?.nonEmpty,
-              !numbers.contains(where: { CarrierCatalog.normalize($0.number) == CarrierCatalog.normalize(canonical) }) else { return numbers }
-        return numbers + [(carrier: delivery.carrier, number: canonical, tracksAs: true)]
+        if let named = namedDelivery, let number = named.number { numbers.append((carrier: named.carrier, number: number, tracksAs: false, merged: false)) }
+        func listed(_ number: String) -> Bool { numbers.contains { CarrierCatalog.normalize($0.number) == CarrierCatalog.normalize(number) } }
+        if let canonical = carrierData?.canonicalTrackingNumber?.nonEmpty, !listed(canonical) {
+            numbers.append((carrier: delivery.carrier, number: canonical, tracksAs: true, merged: false))
+        }
+        if let merged = carrierData?.mergedTrackingNumber?.nonEmpty, !listed(merged) {
+            numbers.append((carrier: delivery.carrier, number: merged, tracksAs: false, merged: true))
+        }
+        return numbers
     }
 
-    /// What a number is called beside it: the carrier's name once there are several, and what the carrier tracks the
-    /// parcel as for the number it resolved the typed one to.
-    @MainActor func trackingNumberLabel(_ entry: (carrier: CarrierID, number: String, tracksAs: Bool), localizer: Localizer) -> String {
+    /// What a number is called beside it: the carrier's name once there are several, what the carrier tracks the
+    /// parcel as for the number it resolved the typed one to, and the other number for one merged in.
+    @MainActor func trackingNumberLabel(_ entry: ParcelNumber, localizer: Localizer) -> String {
+        if entry.merged { return localizer.text("detail.mergedNumber") }
         let name = CarrierCatalog.shared.info(for: entry.carrier, language: localizer.language).displayName
         if entry.tracksAs { return localizer.text("detail.tracksAs", ["carrier": name]) }
-        return trackingNumbers.filter { !$0.tracksAs }.count > 1 ? name : localizer.text("detail.trackingNumber")
+        return trackingNumbers.filter { !$0.tracksAs && !$0.merged }.count > 1 ? name : localizer.text("detail.trackingNumber")
     }
+
+    /// A parcel merged into this one as the same parcel: its line, with Undo, stays a week unless closed first.
+    func showsMergedLine(at now: Date = Date()) -> Bool {
+        guard let data = carrierData, data.mergedPackageID != nil, data.mergedDismissedAt == nil, !isArchived,
+              let at = data.mergedAt.flatMap(DateParser.date) else { return false }
+        return now.timeIntervalSince(at) < Self.mergedLineDuration
+    }
+
+    static let mergedLineDuration: TimeInterval = 7 * 24 * 60 * 60
 
     var displayedCarrier: CarrierID { carrierData?.originalCarrier ?? activeTrackingCarrier }
 
@@ -1405,3 +1422,6 @@ struct DeliveryListLayout {
         return changes
     }
 }
+
+/// One of a parcel's numbers on its page (`Parcel.trackingNumbers`).
+typealias ParcelNumber = (carrier: CarrierID, number: String, tracksAs: Bool, merged: Bool)

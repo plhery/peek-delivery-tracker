@@ -91,6 +91,13 @@ import {
 } from './accountPostcode';
 import { storedPostcodeCountry } from '../lib/postcodeCountry';
 
+/**
+ * What the database writes on a parcel that holds a second number of the same parcel, and on one whose scans match
+ * another's (migration 20261202191000): a check keeps them.
+ */
+const SAME_PARCEL_KEYS = ['merged_package_id', 'merged_tracking_number', 'merged_tracking_url', 'merged_label', 'merged_at',
+  'merged_reason', 'merged_dismissed_at', 'same_parcel_as'] as const;
+
 const MAX_PACKAGES_PER_OWNER_PER_SYNC = 5;
 /**
  * A scheduled run starts no check after this long. The parcels it leaves are still due, and the
@@ -2459,7 +2466,8 @@ export class TrackingSyncService {
   private async unmergedSinceListed(parcel: JsonObject, signal?: AbortSignal): Promise<boolean> {
     try {
       const current = await this.client.getPackage(String(parcel.id));
-      const merged = (row: JsonObject) => isRecord(row.carrier_data) ? row.carrier_data.original_package_id ?? null : null;
+      const merged = (row: JsonObject) => isRecord(row.carrier_data)
+        ? `${row.carrier_data.original_package_id ?? ''} ${row.carrier_data.merged_package_id ?? ''}` : ' ';
       return current !== null && current.id === parcel.id && merged(current) === merged(parcel);
     } catch (error) {
       signal?.throwIfAborted();
@@ -3361,7 +3369,7 @@ export class TrackingSyncService {
       // Linked journey identity, the postcode the owner gave a provider, and the delivery partner's probe belong to the
       // parcel, not an individual carrier response: a provider answering while the origin is down keeps the probe's gap.
       if (isRecord(parcel.carrier_data)) {
-        for (const key of ['lookup_country_hint', 'lookup_language', 'postcode_country', ACCOUNT_POSTCODE, HANDOFF_POSTCODE, 'universal_input', 'original_carrier', 'original_tracking_number', 'original_tracking_url', 'original_package_id', 'active_tracking_carrier', 'active_tracking_number', 'original_canonical_tracking_number', 'auto_changed_from', 'auto_changed_to', 'auto_changed_at', 'handed_over_at', 'earlier_checked_at', 'delivery_probe', 'scans_withdrawn', 'scans_withdrawn_at', 'clock_offsets', DIRECT_HISTORY]) {
+        for (const key of ['lookup_country_hint', 'lookup_language', 'postcode_country', ACCOUNT_POSTCODE, HANDOFF_POSTCODE, 'universal_input', 'original_carrier', 'original_tracking_number', 'original_tracking_url', 'original_package_id', 'active_tracking_carrier', 'active_tracking_number', 'original_canonical_tracking_number', 'auto_changed_from', 'auto_changed_to', 'auto_changed_at', 'handed_over_at', 'earlier_checked_at', 'delivery_probe', 'scans_withdrawn', 'scans_withdrawn_at', 'clock_offsets', DIRECT_HISTORY, ...SAME_PARCEL_KEYS]) {
           if (parcel.carrier_data[key] != null && carrierData[key] == null) carrierData[key] = parcel.carrier_data[key];
         }
       }

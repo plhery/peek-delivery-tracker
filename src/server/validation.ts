@@ -18,7 +18,7 @@ import { HttpError, parseUuid } from './api';
 import { normalizeCarrierInputs } from './carriers';
 import { normalizedLookupCountry } from './lookupCountry';
 import { isPublicHost, urlHost } from './publicAddress';
-import type { WebPushKeys } from './supabase';
+import type { SameParcelAnswer, WebPushKeys } from './supabase';
 import { isRecord, type JsonObject } from './types';
 import { MAX_NOTE_LENGTH } from './parcelNotes';
 
@@ -200,6 +200,13 @@ export function packageChanges(payload: JsonObject): { label?: string; note?: st
   }
   if (Object.keys(changes).length === 0) throw new HttpError(400, 'Send a label, a note or remove_email_note to change');
   return changes;
+}
+
+/** The owner's answer about one parcel under two numbers (app/api/packages/[id]/same-parcel). */
+export function sameParcelAnswer(payload: JsonObject): SameParcelAnswer {
+  const { answer } = payload;
+  if (answer === 'merge' || answer === 'keep_both' || answer === 'undo' || answer === 'dismiss') return answer;
+  throw new HttpError(400, 'Send merge, keep_both, undo or dismiss as the answer');
 }
 
 export function pushEndpoint(value: unknown): string {

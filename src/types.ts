@@ -12,6 +12,9 @@ import type {
   ApiWrittenPlace,
 } from './generated/apiContract';
 
+/** The owner's answer about one parcel under two numbers (POST /api/packages/{id}/same-parcel). */
+export type SameParcelAnswer = 'merge' | 'keep_both' | 'undo' | 'dismiss';
+
 export type CarrierId = ApiCarrierId;
 
 export type SyncStatus = ApiSyncStatus;
@@ -107,6 +110,13 @@ export interface Parcel {
   carrierOutage?: { carrier: CarrierId; since: string; trackingUrl?: string };
   originalParcelId?: string;
   originalCarrier?: CarrierId;
+  /**
+   * A second number of the same parcel, merged into this one: the carrier tied both numbers to one box (`carrier`), or
+   * the owner merged two parcels whose scans matched (`scans`). Its old id still answers with this parcel.
+   */
+  mergedParcel?: { id: string; trackingNumber: string; label?: string; at: string; reason: 'carrier' | 'scans'; dismissedAt?: string };
+  /** Another open parcel of the account whose scans match this one's: its page suggests merging them. */
+  sameParcelAs?: string;
   originalTrackingNumber?: string;
   originalTrackingUrl?: string;
   lastStatusText?: string;
@@ -286,6 +296,8 @@ export interface ParcelRepo {
   setNote?(id: string, note: string | null, options?: { keepalive?: boolean }): Promise<ParcelWithEvents>;
   /** Removes what the emails said on the parcel for good; with `note`, saves that as its note in the same change. */
   removeEmailNote?(id: string, note?: string): Promise<ParcelWithEvents>;
+  /** The owner's answer about one parcel under two numbers: the parcel its page shows next, the kept one after a merge. */
+  answerSameParcel?(id: string, answer: SameParcelAnswer): Promise<ParcelWithEvents>;
   /** Adds a photo or PDF to the note, telling how many bytes have gone so far. Fails with a `NoteFileError`. */
   addFile?(id: string, file: Blob, name: string, onProgress?: (sent: number) => void, signal?: AbortSignal): Promise<ParcelWithEvents>;
   /** Removes one of the note's files. `keepalive` lets the request outlive the page, as it closes. */

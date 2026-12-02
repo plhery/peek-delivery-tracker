@@ -7415,6 +7415,11 @@ data class RenamePackageRequest(
 )
 
 @Serializable
+data class SameParcelRequest(
+    val answer: SameParcelRequestAnswer,
+)
+
+@Serializable
 data class ChangePackageCarrierRequest(
     val carrier: CarrierId,
     val trackingUrl: String? = null,
@@ -8489,6 +8494,14 @@ data class CarrierData(
     @SerialName("original_carrier") val originalCarrier: CarrierId? = null,
     @SerialName("original_tracking_number") val originalTrackingNumber: String? = null,
     @SerialName("original_tracking_url") val originalTrackingUrl: String? = null,
+    @SerialName("merged_package_id") val mergedPackageId: UUID? = null,
+    @SerialName("merged_tracking_number") val mergedTrackingNumber: String? = null,
+    @SerialName("merged_tracking_url") val mergedTrackingUrl: String? = null,
+    @SerialName("merged_label") val mergedLabel: String? = null,
+    @SerialName("merged_at") val mergedAt: String? = null,
+    @SerialName("merged_reason") val mergedReason: String? = null,
+    @SerialName("merged_dismissed_at") val mergedDismissedAt: String? = null,
+    @SerialName("same_parcel_as") val sameParcelAs: UUID? = null,
     @SerialName("tracking_provider") val trackingProvider: String? = null,
     @SerialName("carrier_answered") val carrierAnswered: Boolean? = null,
     @SerialName("auto_changed_from") val autoChangedFrom: CarrierId? = null,
@@ -8515,6 +8528,19 @@ data class EmailNoteItemsItem(
     val quantity: Int,
     val variant: String? = null,
 )
+
+@Serializable
+enum class SameParcelRequestAnswer(val rawValue: String) {
+    @SerialName("merge") Merge("merge"),
+    @SerialName("keep_both") KeepBoth("keep_both"),
+    @SerialName("undo") Undo("undo"),
+    @SerialName("dismiss") Dismiss("dismiss"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): SameParcelRequestAnswer? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
 
 @Serializable
 enum class ErrorResponseScope(val rawValue: String) {

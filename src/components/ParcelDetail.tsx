@@ -2,6 +2,7 @@ import { AMAZON_HISTORY_EXPIRED } from '../lib/amazon';
 import { useGuidePages } from '../guides/GuidePagesContext';
 import { guideHref } from '../guides/paths';
 import { AutoCarrierNotice } from './AutoCarrierNotice';
+import { SameParcelNotice } from './SameParcelNotice';
 import { trackAction } from '../lib/analytics';
 import { userErrorMessage } from '../lib/userMessages';
 import { Fragment, useEffect, useMemo, useState, useRef, type FormEvent, type PointerEvent } from 'react';
@@ -54,7 +55,7 @@ import { awaitingHandover, currentEvent, heldReturn } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
-import { RefreshTimeoutError, type CarrierId, type ParcelCarrierInput, type ParcelWithEvents } from '../types';
+import { RefreshTimeoutError, type CarrierId, type ParcelCarrierInput, type ParcelWithEvents, type SameParcelAnswer } from '../types';
 import { ChangeCarrierSheet } from './ChangeCarrierSheet';
 import { TrackingJournal } from './TrackingJournal';
 import { CarrierMark } from './CarrierMark';
@@ -105,6 +106,8 @@ export function ParcelDetail({
   onRemoveNoteFile,
   onRereadNote,
   onRemoveEmailNote,
+  onAnswerSameParcel,
+  sameParcel,
   onTrackSuggested,
   onExitDemo,
   openingOrigin,
@@ -152,6 +155,10 @@ export function ParcelDetail({
   onRereadNote?: (parcel: ParcelWithEvents) => Promise<unknown>;
   /** Removes what the emails said; with `note`, keeps it as the parcel's note in the same change. */
   onRemoveEmailNote?: (parcel: ParcelWithEvents, note?: string) => Promise<unknown>;
+  /** The owner's answer about one parcel under two numbers: Merge or Keep both, or Undo or close a merge. */
+  onAnswerSameParcel?: (parcel: ParcelWithEvents, answer: SameParcelAnswer) => Promise<unknown>;
+  /** The account's open parcel whose scans match this one's. */
+  sameParcel?: ParcelWithEvents;
   /** Adds the number the note suggests for a mistyped one. Without it, the note only names the number. */
   onTrackSuggested?: (parcel: ParcelWithEvents, number: string) => void;
 }) {
@@ -242,9 +249,11 @@ export function ParcelDetail({
     : dateTitle(estimatedDays && { date: estimatedDays.first, until: estimatedDays.last });
   const { numbers: trackingNumbers, loose: looseLinks } = trackingLinksByNumber(parcelTrackingNumbers(parcel), parcelTrackingLinks(parcel, locale));
   // Each carrier names its own number once there are several; the one the carrier tracks the parcel by says so.
-  const severalNumbers = trackingNumbers.filter((entry) => !entry.tracksAs).length > 1;
-  const numberLabel = (numberCarrier: CarrierId, tracksAs?: boolean) => tracksAs ? t('detail.tracksAs', { carrier: carrierInfo(numberCarrier, locale).name })
-    : severalNumbers ? carrierInfo(numberCarrier, locale).name : t('detail.trackingNumber');
+  // A number merged in as the same parcel is the other number.
+  const severalNumbers = trackingNumbers.filter((entry) => !entry.tracksAs && !entry.merged).length > 1;
+  const numberLabel = ({ carrier: numberCarrier, tracksAs, merged }: { carrier: CarrierId; tracksAs?: boolean; merged?: boolean }) => merged
+    ? t('detail.mergedNumber') : tracksAs ? t('detail.tracksAs', { carrier: carrierInfo(numberCarrier, locale).name })
+      : severalNumbers ? carrierInfo(numberCarrier, locale).name : t('detail.trackingNumber');
   const lastChecked = parcel.lastSyncedAt
     ? localizedRelativeTime(parcel.lastSyncedAt, t, languageTag)
     : null;
@@ -650,6 +659,8 @@ export function ParcelDetail({
           </span>
         </div>
         <AutoCarrierNotice parcel={parcel} className="detail__sender" />
+        <SameParcelNotice parcel={parcel} suggested={sameParcel}
+          onAnswer={onAnswerSameParcel ? (answer) => onAnswerSameParcel(parcel, answer) : undefined} />
         {parcel.providerInputNeeded && !parcel.archivedAt && <div className="detail__input-needed" role="status">
           <p>{providerRequestText(parcel.providerInputNeeded, t)}</p>
           <button type="button" className="text-button" onClick={() => {
@@ -786,22 +797,22 @@ export function ParcelDetail({
           </dl>
         )}
         <div className="detail__shipment">
-          {trackingNumbers.map(({ carrier: numberCarrier, number, tracksAs, links }) => <Fragment key={number}>
+          {trackingNumbers.map((entry) => { const { carrier: numberCarrier, number, links } = entry; return <Fragment key={number}>
             <div className="detail__tracking-ticket">
-              <span className="detail__tracking-label">{numberLabel(numberCarrier, tracksAs)}</span>
+              <span className="detail__tracking-label">{numberLabel(entry)}</span>
               <strong>{formatTrackingNumber(number, numberCarrier)}</strong>
               <button
                 type="button"
                 className="detail__tracking-copy"
                 onClick={() => void copyTrackingNumber(number, numberCarrier)}
-                aria-label={trackingNumbers.length > 1 ? `${t('detail.copyTracking')} — ${numberLabel(numberCarrier, tracksAs)}` : t('detail.copyTracking')}
+                aria-label={trackingNumbers.length > 1 ? `${t('detail.copyTracking')} — ${numberLabel(entry)}` : t('detail.copyTracking')}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d={copyStatus === 'copied' && copiedNumber === number ? 'm5 12 4 4L19 6' : 'M9 9h11v12H9V9ZM5 15H3V3h12v2'} /></svg>
                 <span className="sr-only" aria-live="polite">{copyStatus === 'copied' && copiedNumber === number ? t('detail.copied') : ''}</span>
               </button>
             </div>
             {carrierLinks(links, true)}
-          </Fragment>)}
+          </Fragment>; })}
           {carrierLinks(looseLinks, false)}
         </div>
         {copyStatus === 'error' && (

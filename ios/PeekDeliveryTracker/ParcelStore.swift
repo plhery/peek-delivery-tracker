@@ -1287,6 +1287,18 @@ final class ParcelStore: ObservableObject {
         upsert(updated)
     }
 
+    /// One parcel under two numbers, an account's only: merging leaves the kept parcel, and Undo brings the other back,
+    /// so the list loads again.
+    func answerSameParcel(_ parcel: Parcel, _ answer: SameParcelRequestAnswer) async throws {
+        guard !isDemo, !isGuest else { return }
+        let generation = session.generation
+        let updated = try await api.answerSameParcel(id: parcel.id, answer: answer)
+        try session.checkGeneration(generation)
+        parcels.removeAll { $0.id != updated.id && ($0.id == parcel.id || $0.id == updated.carrierData?.mergedPackageID) }
+        upsert(updated)
+        if answer == .merge || answer == .undo { await load() }
+    }
+
     /// Switches the delivery email off, or back on, for this parcel only.
     func setEmailMuted(_ parcel: Parcel, muted: Bool) async throws {
         let generation = session.generation

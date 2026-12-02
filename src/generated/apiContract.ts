@@ -115776,6 +115776,14 @@ export interface ApiPackageRow {
   "original_carrier"?: ApiCarrierId | null;
   "original_tracking_number"?: string | null;
   "original_tracking_url"?: string | null;
+  "merged_package_id"?: string | null;
+  "merged_tracking_number"?: string | null;
+  "merged_tracking_url"?: string | null;
+  "merged_label"?: string | null;
+  "merged_at"?: string | null;
+  "merged_reason"?: string | null;
+  "merged_dismissed_at"?: string | null;
+  "same_parcel_as"?: string | null;
   "tracking_provider"?: string | null;
   "carrier_answered"?: boolean | null;
   "auto_changed_from"?: ApiCarrierId | null;
@@ -115901,6 +115909,10 @@ export interface ApiRenamePackageRequest {
   "label"?: string;
   "note"?: string | null;
   "remove_email_note"?: boolean;
+}
+
+export interface ApiSameParcelRequest {
+  "answer": "merge" | "keep_both" | "undo" | "dismiss";
 }
 
 export interface ApiChangePackageCarrierRequest {

@@ -1,0 +1,321 @@
+\set ON_ERROR_STOP on
+-- One parcel under two numbers: the carrier's one-box answer merges two of an account's parcels into the first added,
+-- which keeps the other's scans once each with their receipts, its notes, files and links, and its number; Undo puts
+-- the other back as it was and keeps the two apart. Several boxes, two boxes of one shipment and other accounts never
+-- merge. Matching scans are only suggested, never on a partial overlap: the owner merges or keeps both.
+begin;
+
+insert into auth.users (id, email, is_anonymous) values
+  ('5a000000-0000-4000-8000-000000000001', 'same-parcel-owner@example.test', false),
+  ('5a000000-0000-4000-8000-000000000002', 'same-parcel-other@example.test', false);
+
+do $$
+begin
+  -- Every table that holds a parcel's rows is one the merge moves or keeps for Undo.
+  if (select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
+      from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f')
+    <> array['assistant_added_push_deliveries', 'delivery_emails', 'email_added_push_deliveries', 'handoff_rechecks',
+      'live_activity_event_deliveries', 'live_activity_update_tokens', 'package_email_notes', 'package_files',
+      'package_notes', 'package_twin_numbers', 'parcel_links', 'peek_ai_call_cases', 'private.hand_stage_changes',
+      'private.package_merges', 'private.parcels_kept_apart', 'sync_jobs', 'tracking_events',
+      'tracking_routing_signals', 'tracking_sync_attempts'] then
+    raise exception 'A table holds parcel rows the same-parcel merge does not know: %', (
+      select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
+      from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f');
+  end if;
+  if has_function_privilege('authenticated', 'public.merge_same_parcels(uuid)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.undo_parcel_merge(uuid)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.merge_suggested_parcel(uuid)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'private.merge_same_parcel(uuid,uuid,text)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'private.undo_same_parcel_merge(uuid)', 'EXECUTE')
+      or has_table_privilege('authenticated', 'private.package_merges', 'SELECT') then
+    raise exception 'A client may merge on its own or read the merges';
+  end if;
+end;
+$$;
+
+-- A Planzer box and the shipment's composite number, one box listed by both answers: the box was added first.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, carrier_data) values
+  ('5a000000-0000-4000-8000-000000000011', '5a000000-0000-4000-8000-000000000001', '1000000000000000000011', 'planzer', '',
+    now() - interval '2 days', '{"shipment_number":"7300000001","piece_numbers":["1000000000000000000011"]}'),
+  ('5a000000-0000-4000-8000-000000000012', '5a000000-0000-4000-8000-000000000001', '427307300000001', 'planzer', 'Chair',
+    now() - interval '1 day', '{"shipment_number":"7300000001","piece_numbers":["1000000000000000000011"]}'),
+  -- The same facts on another account: never merged across accounts.
+  ('5a000000-0000-4000-8000-000000000021', '5a000000-0000-4000-8000-000000000002', '427307300000001', 'planzer', '',
+    now() - interval '1 day', '{"shipment_number":"7300000001","piece_numbers":["1000000000000000000011"]}'),
+  -- A shipment of two boxes and one of its boxes, added on its own: never merged.
+  ('5a000000-0000-4000-8000-000000000031', '5a000000-0000-4000-8000-000000000001', '427307300000002', 'planzer', '',
+    now() - interval '3 days', '{"shipment_number":"7300000002","piece_numbers":["1000000000000000000031","1000000000000000000032"]}'),
+  ('5a000000-0000-4000-8000-000000000032', '5a000000-0000-4000-8000-000000000001', '1000000000000000000031', 'planzer', '',
+    now() - interval '3 days', '{}'),
+  -- Two boxes of one shipment, each answer listing only its own: never merged.
+  ('5a000000-0000-4000-8000-000000000041', '5a000000-0000-4000-8000-000000000001', '1000000000000000000041', 'planzer', '',
+    now() - interval '4 days', '{"shipment_number":"7300000004","piece_numbers":["1000000000000000000041"]}'),
+  ('5a000000-0000-4000-8000-000000000042', '5a000000-0000-4000-8000-000000000001', '1000000000000000000042', 'planzer', '',
+    now() - interval '4 days', '{"shipment_number":"7300000004","piece_numbers":["1000000000000000000042"]}');
+
+-- Both answers show the same three scans; the composite's answer has one more of its own.
+insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at)
+select parcel, 'planzer:' || step, 'in_transit', 'Scan ' || step, timestamptz '2026-11-20 08:00Z' + step * interval '1 hour'
+from unnest(array['5a000000-0000-4000-8000-000000000011', '5a000000-0000-4000-8000-000000000012']::uuid[]) parcel,
+  generate_series(1, 3) step;
+insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at) values
+  ('5a000000-0000-4000-8000-000000000012', 'planzer:4', 'out_for_delivery', 'Scan 4', '2026-11-20 12:00Z');
+insert into public.push_subscriptions (id, user_id, endpoint, p256dh, auth) values
+  ('5a000000-0000-4000-8000-0000000000a1', '5a000000-0000-4000-8000-000000000001', 'https://fcm.googleapis.com/fcm/send/same-parcel', 'k', 'a');
+insert into public.push_deliveries (subscription_id, event_id, sent_at)
+select '5a000000-0000-4000-8000-0000000000a1', id, now()
+from public.tracking_events where package_id = '5a000000-0000-4000-8000-000000000012' and provider_event_id = 'planzer:3';
+insert into public.package_notes (package_id, user_id, body) values
+  ('5a000000-0000-4000-8000-000000000011', '5a000000-0000-4000-8000-000000000001', 'Box note'),
+  ('5a000000-0000-4000-8000-000000000012', '5a000000-0000-4000-8000-000000000001', 'Composite note');
+insert into public.package_files (id, package_id, user_id, name, content_type, size) values
+  ('5a000000-0000-4000-8000-0000000000f1', '5a000000-0000-4000-8000-000000000012', '5a000000-0000-4000-8000-000000000001',
+    'receipt.pdf', 'application/pdf', 100);
+insert into public.package_twin_numbers (package_id, user_id, earlier, later) values
+  ('5a000000-0000-4000-8000-000000000012', '5a000000-0000-4000-8000-000000000001', 'EARLIER0001', 'LATER00001');
+insert into private.parcels_kept_apart (first_id, second_id) values
+  ('5a000000-0000-4000-8000-000000000012', '5a000000-0000-4000-8000-000000000031');
+insert into auth.sessions (id, user_id) values ('5a000000-0000-4000-8000-0000000000c1', '5a000000-0000-4000-8000-000000000001');
+insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
+  ('5a000000-0000-4000-8000-0000000000d1', '5a000000-0000-4000-8000-0000000000c1', '5a000000-0000-4000-8000-000000000001',
+    '5a000000-0000-4000-8000-0000000000e1', repeat('ab', 32), 'development');
+insert into public.live_activity_update_tokens (id, device_id, package_id, activity_id, token, environment) values
+  ('5a000000-0000-4000-8000-0000000000b1', '5a000000-0000-4000-8000-0000000000d1', '5a000000-0000-4000-8000-000000000012',
+    'same-parcel', repeat('cd', 32), 'development');
+
+do $$
+declare
+  kept public.packages;
+begin
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 1 then
+    raise exception 'The box and its shipment did not merge alone';
+  end if;
+  if exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000012') then
+    raise exception 'The later parcel is still there';
+  end if;
+  if not exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000021') then
+    raise exception 'Another account''s parcel merged';
+  end if;
+  if exists (select 1 from public.packages where id in ('5a000000-0000-4000-8000-000000000031',
+      '5a000000-0000-4000-8000-000000000032', '5a000000-0000-4000-8000-000000000041', '5a000000-0000-4000-8000-000000000042')
+      and carrier_data ? 'merged_package_id') then
+    raise exception 'Several boxes merged';
+  end if;
+  select * into kept from public.packages where id = '5a000000-0000-4000-8000-000000000011';
+  if kept.carrier_data ->> 'merged_package_id' <> '5a000000-0000-4000-8000-000000000012'
+      or kept.carrier_data ->> 'merged_tracking_number' <> '427307300000001'
+      or kept.carrier_data ->> 'merged_label' <> 'Chair' or kept.carrier_data ->> 'merged_reason' <> 'carrier'
+      or kept.carrier_data ->> 'merged_at' is null or kept.label <> 'Chair' then
+    raise exception 'The kept parcel does not serve the other''s number and name: %', kept.carrier_data;
+  end if;
+  if (select count(*) from public.tracking_events where package_id = kept.id and provider_event_id like 'planzer:%') <> 4 then
+    raise exception 'The scans are not there once each';
+  end if;
+  if not exists (select 1 from public.push_deliveries receipt join public.tracking_events e on e.id = receipt.event_id
+      where e.package_id = kept.id and e.provider_event_id = 'planzer:3') then
+    raise exception 'A scan already announced would be announced again';
+  end if;
+  if (select body from public.package_notes where package_id = kept.id) <> E'Box note\n\nComposite note' then
+    raise exception 'The notes did not join';
+  end if;
+  if (select package_id from public.package_files where id = '5a000000-0000-4000-8000-0000000000f1') <> kept.id then
+    raise exception 'The file did not follow';
+  end if;
+  if (select package_id from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b1') <> kept.id
+      or not exists (select 1 from public.package_twin_numbers where package_id = kept.id and earlier = 'EARLIER0001') then
+    raise exception 'The Live Activity or the twin numbers did not follow';
+  end if;
+  -- An email naming the other number finds the kept parcel, rather than add it again.
+  if (select package_id from public.account_tracking_numbers('5a000000-0000-4000-8000-000000000001', array['427307300000001']))
+      is distinct from kept.id then
+    raise exception 'The merged number names no parcel';
+  end if;
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 0 then
+    raise exception 'A merged parcel merged again';
+  end if;
+end;
+$$;
+
+-- Undo: the owner alone, and the parcel comes back as it was.
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '5a000000-0000-4000-8000-000000000002', true);
+do $$
+begin
+  if public.undo_parcel_merge('5a000000-0000-4000-8000-000000000011') is not null
+      or public.dismiss_parcel_merge('5a000000-0000-4000-8000-000000000011') then
+    raise exception 'Another account undid or dismissed the merge';
+  end if;
+end;
+$$;
+select set_config('request.jwt.claim.sub', '5a000000-0000-4000-8000-000000000001', true);
+do $$
+begin
+  if not public.dismiss_parcel_merge('5a000000-0000-4000-8000-000000000011') then
+    raise exception 'The owner could not close the merged line';
+  end if;
+  if public.undo_parcel_merge('5a000000-0000-4000-8000-000000000011') <> '5a000000-0000-4000-8000-000000000012' then
+    raise exception 'The owner could not undo the merge';
+  end if;
+end;
+$$;
+reset role;
+do $$
+declare
+  kept public.packages;
+  back public.packages;
+begin
+  select * into kept from public.packages where id = '5a000000-0000-4000-8000-000000000011';
+  select * into back from public.packages where id = '5a000000-0000-4000-8000-000000000012';
+  if back.id is null or back.label <> 'Chair' or back.created_at <> now() - interval '1 day' then
+    raise exception 'The parcel did not come back as it was';
+  end if;
+  if kept.label <> '' or kept.carrier_data ?| array['merged_package_id', 'merged_dismissed_at'] then
+    raise exception 'The kept parcel still holds the merge: % %', kept.label, kept.carrier_data;
+  end if;
+  if (select count(*) from public.tracking_events where package_id = back.id and provider_event_id like 'planzer:%') <> 4
+      or (select count(*) from public.tracking_events where package_id = back.id and provider_event_id = 'app:pending') <> 1
+      or (select count(*) from public.tracking_events where package_id = kept.id and provider_event_id like 'planzer:%') <> 3 then
+    raise exception 'The scans did not go back';
+  end if;
+  if not exists (select 1 from public.push_deliveries receipt join public.tracking_events e on e.id = receipt.event_id
+      where e.package_id = back.id and e.provider_event_id = 'planzer:3') then
+    raise exception 'The receipt did not come back';
+  end if;
+  if (select body from public.package_notes where package_id = kept.id) <> 'Box note'
+      or (select body from public.package_notes where package_id = back.id) <> 'Composite note' then
+    raise exception 'The notes did not go back';
+  end if;
+  if (select package_id from public.package_files where id = '5a000000-0000-4000-8000-0000000000f1') <> back.id
+      or not exists (select 1 from public.package_twin_numbers where package_id = back.id)
+      or exists (select 1 from public.package_twin_numbers where package_id = kept.id)
+      or (select package_id from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b1') <> back.id then
+    raise exception 'The file, the twin numbers or the Live Activity did not come back';
+  end if;
+  if not private.parcels_are_kept_apart(back.id, '5a000000-0000-4000-8000-000000000031') then
+    raise exception 'A pair the owner kept apart did not come back';
+  end if;
+  -- Closing the line fenced any check that read the parcel before.
+  if kept.sync_revision < 1 then
+    raise exception 'Closing the merged line did not fence a running check';
+  end if;
+  if exists (select 1 from private.package_merges where kept_id = kept.id)
+      or not private.parcels_are_kept_apart(kept.id, back.id) then
+    raise exception 'The merge is still held, or the two are not kept apart';
+  end if;
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 0 then
+    raise exception 'Two parcels kept apart merged again';
+  end if;
+end;
+$$;
+
+-- A box number's answer lists only that box: it never vouches for the shipment under its own number. The shipment's
+-- answer listing one box does, for a parcel under that box's number.
+insert into public.packages (id, user_id, tracking_number, carrier, created_at, carrier_data) values
+  ('5a000000-0000-4000-8000-000000000081', '5a000000-0000-4000-8000-000000000001', '1000000000000000000081', 'planzer',
+    now() - interval '2 days', '{"shipment_number":"7300000008","piece_numbers":["1000000000000000000081"]}'),
+  ('5a000000-0000-4000-8000-000000000082', '5a000000-0000-4000-8000-000000000001', '7300000008', 'planzer',
+    now() - interval '1 day', '{}'),
+  ('5a000000-0000-4000-8000-000000000091', '5a000000-0000-4000-8000-000000000001', '7300000009', 'planzer',
+    now() - interval '2 days', '{"shipment_number":"7300000009","piece_numbers":["1000000000000000000091"]}'),
+  ('5a000000-0000-4000-8000-000000000092', '5a000000-0000-4000-8000-000000000001', '1000000000000000000091', 'planzer',
+    now() - interval '1 day', '{}');
+do $$
+begin
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 1 then
+    raise exception 'Not one pair merged';
+  end if;
+  if (select carrier_data ->> 'merged_package_id' from public.packages where id = '5a000000-0000-4000-8000-000000000091')
+        is distinct from '5a000000-0000-4000-8000-000000000092'
+      or not exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000082') then
+    raise exception 'A box''s answer merged its shipment, or the shipment''s one box did not merge';
+  end if;
+end;
+$$;
+
+-- Scans alone: two parcels with the same three scans are suggested to each other; one whose four scans overlap
+-- another's by three only is not; one whose three scans are all among another's five is.
+insert into public.packages (id, user_id, tracking_number, carrier, created_at) values
+  ('5a000000-0000-4000-8000-000000000051', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL51', 'dhl', now() - interval '3 days'),
+  ('5a000000-0000-4000-8000-000000000052', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL52', 'dhl', now() - interval '2 days'),
+  ('5a000000-0000-4000-8000-000000000061', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL61', 'ups', now() - interval '3 days'),
+  ('5a000000-0000-4000-8000-000000000062', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL62', 'ups', now() - interval '2 days'),
+  ('5a000000-0000-4000-8000-000000000071', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL71', 'hermes', now() - interval '2 days'),
+  ('5a000000-0000-4000-8000-000000000072', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL72', 'hermes', now() - interval '3 days');
+insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at)
+select parcel, 'x:' || parcel || step, 'in_transit', 'Step ' || step,
+  timestamptz '2026-11-21 08:00Z' + step * interval '1 hour' + (case when parcel::text like '%2' then interval '20 seconds' else interval '0' end)
+from unnest(array['5a000000-0000-4000-8000-000000000051', '5a000000-0000-4000-8000-000000000052']::uuid[]) parcel,
+  generate_series(1, 3) step;
+insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at)
+select parcel, 'x:' || parcel || step, 'in_transit', 'Step ' || step, timestamptz '2026-11-21 08:00Z' + step * interval '1 hour'
+from (values ('5a000000-0000-4000-8000-000000000061'::uuid, array[1, 2, 3, 4]), ('5a000000-0000-4000-8000-000000000062'::uuid, array[1, 2, 3, 5]),
+  ('5a000000-0000-4000-8000-000000000071'::uuid, array[1, 2, 3, 4, 5]), ('5a000000-0000-4000-8000-000000000072'::uuid, array[2, 3, 4])) as parcels(parcel, steps),
+  unnest(steps) step;
+do $$
+begin
+  perform public.merge_same_parcels('5a000000-0000-4000-8000-000000000001');
+  if (select carrier_data ->> 'same_parcel_as' from public.packages where id = '5a000000-0000-4000-8000-000000000051')
+      is distinct from '5a000000-0000-4000-8000-000000000052'
+    or (select carrier_data ->> 'same_parcel_as' from public.packages where id = '5a000000-0000-4000-8000-000000000052')
+      is distinct from '5a000000-0000-4000-8000-000000000051' then
+    raise exception 'The same scans were not suggested on both';
+  end if;
+  if exists (select 1 from public.packages where id in ('5a000000-0000-4000-8000-000000000061',
+      '5a000000-0000-4000-8000-000000000062') and carrier_data ? 'same_parcel_as') then
+    raise exception 'A partial overlap was suggested';
+  end if;
+  if (select carrier_data ->> 'same_parcel_as' from public.packages where id = '5a000000-0000-4000-8000-000000000072')
+      is distinct from '5a000000-0000-4000-8000-000000000071' then
+    raise exception 'Scans all among another''s were not suggested';
+  end if;
+  if exists (select 1 from public.packages where id in ('5a000000-0000-4000-8000-000000000031',
+      '5a000000-0000-4000-8000-000000000032', '5a000000-0000-4000-8000-000000000041', '5a000000-0000-4000-8000-000000000042',
+      '5a000000-0000-4000-8000-000000000011', '5a000000-0000-4000-8000-000000000012') and carrier_data ? 'same_parcel_as') then
+    raise exception 'Boxes of one shipment, or two parcels kept apart, were suggested';
+  end if;
+end;
+$$;
+
+set local role authenticated;
+do $$
+begin
+  if not public.keep_parcels_apart('5a000000-0000-4000-8000-000000000051') then
+    raise exception 'The owner could not keep both';
+  end if;
+  -- The later added holds every scan of the first and more: it keeps tracking.
+  if public.merge_suggested_parcel('5a000000-0000-4000-8000-000000000071') <> '5a000000-0000-4000-8000-000000000071' then
+    raise exception 'The parcel with more scans did not keep tracking';
+  end if;
+end;
+$$;
+reset role;
+do $$
+begin
+  if exists (select 1 from public.packages where id in ('5a000000-0000-4000-8000-000000000051',
+      '5a000000-0000-4000-8000-000000000052') and carrier_data ? 'same_parcel_as') then
+    raise exception 'Parcels kept apart are still suggested';
+  end if;
+  if exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000072')
+      or (select carrier_data ->> 'merged_reason' from public.packages where id = '5a000000-0000-4000-8000-000000000071') <> 'scans'
+      or (select created_at from public.packages where id = '5a000000-0000-4000-8000-000000000071') <> now() - interval '3 days' then
+    raise exception 'The suggested merge did not happen';
+  end if;
+end;
+$$;
+
+-- Undo refuses while the number was added again.
+insert into public.packages (user_id, tracking_number, carrier) values
+  ('5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL72', 'hermes');
+set local role authenticated;
+do $$
+begin
+  perform public.undo_parcel_merge('5a000000-0000-4000-8000-000000000071');
+  raise exception 'Undo put back a number added again';
+exception when unique_violation then
+  null;
+end;
+$$;
+reset role;
+
+rollback;

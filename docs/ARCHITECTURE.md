@@ -132,8 +132,9 @@ Key server modules:
   these moves a Live Activity either. A scheduled run sends a
   parcel's notifications right after its check, without waiting for the parcels after it.
   One server dispatches at a time, under a lease ([DEPLOYMENT.md](DEPLOYMENT.md)).
-  A check that stores news first merges the parcel with another leg of its shipment in
-  the same account ([ROUTING.md](ROUTING.md)), so the merged parcel announces a scan once.
+  A check that stores news first merges the parcel with another leg of its shipment, or
+  with the same parcel under another number, in the same account ([ROUTING.md](ROUTING.md)),
+  so the merged parcel announces a scan once.
 - The Android app without Google's services names itself by an installation token (32
   random bytes) in place of an FCM token, and gets the same data FCM would carry. With a
   UnifiedPush distributor it registers the distributor's endpoint and keys, and each notice

@@ -8,12 +8,13 @@ declare
   anon_functions constant text[] := array['missing_migrations'];
   authenticated_functions constant text[] := array[
     'add_package_file', 'change_owned_package_carrier', 'change_owned_package_carrier_with_digits', 'claim_parcel_link',
-    'delete_owned_archived_package', 'delete_owned_package', 'delete_package_file', 'friends_action', 'friends_activity',
-    'friends_snapshot', 'mark_owned_package_seen', 'missing_migrations', 'owned_delivery_emails', 'owned_package_share',
+    'delete_owned_archived_package', 'delete_owned_package', 'delete_package_file', 'dismiss_parcel_merge', 'friends_action',
+    'friends_activity', 'friends_snapshot', 'keep_parcels_apart', 'mark_owned_package_seen', 'merge_suggested_parcel',
+    'missing_migrations', 'owned_delivery_emails', 'owned_package_share',
     'record_account_opened', 'remove_package_email_note', 'rename_owned_package', 'set_owned_notification_preferences', 'patch_owned_notification_preferences',
     'set_owned_package_archived', 'set_owned_package_email_muted',
     'set_owned_package_notifications_muted', 'set_owned_package_provider_postcode', 'set_package_note',
-    'share_owned_package', 'stop_owned_package_share'
+    'share_owned_package', 'stop_owned_package_share', 'undo_parcel_merge'
   ];
   found text;
 begin

@@ -276,7 +276,7 @@ final class CarrierCatalogTests: XCTestCase {
     }
 
     @MainActor
-    func testTheNumberTheCarrierTracksTheParcelByComesLast() {
+    func testTheNumberTheCarrierTracksTheParcelByComesLast() throws {
         // A reference the carrier's search resolved to a parcel: its own number follows the one typed, its page doesn't.
         var reference = Parcel(
             id: UUID(), trackingNumber: "00000000000001", label: "Shoes",
@@ -303,6 +303,20 @@ final class CarrierCatalogTests: XCTestCase {
             trackingEvents: []
         ))
         XCTAssertEqual(shared.trackingNumbers.map(\.number), ["00000000000001", "H0000000000001"])
+
+        // A number merged in as the same parcel is the other number, with no page of its own; its line stays a week.
+        reference.carrierData?.mergedPackageID = UUID()
+        reference.carrierData?.mergedTrackingNumber = "00000000000002"
+        reference.carrierData?.mergedAt = "2026-12-02T12:00:00Z"
+        XCTAssertEqual(reference.trackingNumbers.map(\.merged), [false, true])
+        XCTAssertEqual(reference.trackingNumbers.map { reference.trackingNumberLabel($0, localizer: localizer) }, ["Tracking number", "Other number"])
+        XCTAssertEqual(ParcelTrackingLink.byNumber(catalog.trackingLinks(for: reference, language: .en), numbers: reference.trackingNumbers)
+            .own.map(\.count), [1, 0])
+        let merged = try XCTUnwrap(DateParser.date("2026-12-02T12:00:00Z"))
+        XCTAssertTrue(reference.showsMergedLine(at: merged.addingTimeInterval(6 * 24 * 60 * 60)))
+        XCTAssertFalse(reference.showsMergedLine(at: merged.addingTimeInterval(Parcel.mergedLineDuration)))
+        reference.carrierData?.mergedDismissedAt = "2026-12-02T13:00:00Z"
+        XCTAssertFalse(reference.showsMergedLine(at: merged))
     }
 
     func testDHLEcommerceDetection() {

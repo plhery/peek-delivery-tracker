@@ -64,7 +64,7 @@ export function trackingLinksByNumber(numbers: ReturnType<typeof parcelTrackingN
   const rows = numbers.map((entry) => ({ ...entry, links: [] as ParcelTrackingLink[] }));
   const loose: ParcelTrackingLink[] = [];
   for (const link of links) {
-    const row = link.role === 'active' ? rows[0] : rows.slice(1).find((entry) => !entry.tracksAs && entry.carrier === link.carrier.id);
+    const row = link.role === 'active' ? rows[0] : rows.slice(1).find((entry) => !entry.tracksAs && !entry.merged && entry.carrier === link.carrier.id);
     (row?.links ?? loose).push(link);
   }
   return { numbers: rows, loose };
@@ -277,15 +277,19 @@ export function writtenDelivery(parcel: { writtenAheadBy?: CarrierId; writtenAhe
  * Distinct numbers, the followed one first, then the named delivering carrier's own, and last the number the followed
  * carrier tracks the parcel by when it is none of them. That one is `tracksAs`: a reference the carrier's search
  * resolved to a parcel, or a number typed with more or less than the carrier's own, shown so the reader can tell
- * which parcel the carrier answered for.
+ * which parcel the carrier answered for. A number merged into the parcel as the same parcel comes after them, as `merged`.
  */
-export function parcelTrackingNumbers(parcel: Parameters<typeof scraperTrackingNumbers>[0] & NamedDelivery & { canonicalTrackingNumber?: string }) {
+export function parcelTrackingNumbers(parcel: Parameters<typeof scraperTrackingNumbers>[0] & NamedDelivery
+  & { canonicalTrackingNumber?: string; mergedParcel?: { trackingNumber: string } }) {
   const named = namedDelivery(parcel);
-  const numbers: { carrier: CarrierId; number: string; tracksAs?: true }[] = named?.number
+  const numbers: { carrier: CarrierId; number: string; tracksAs?: true; merged?: true }[] = named?.number
     ? [...scraperTrackingNumbers(parcel), { carrier: named.carrier, number: named.number }] : scraperTrackingNumbers(parcel);
+  const listed = (value: string) => numbers.some(({ number }) => normalizeTrackingNumber(number) === normalizeTrackingNumber(value));
   const canonical = parcel.canonicalTrackingNumber;
-  if (!canonical || numbers.some(({ number }) => normalizeTrackingNumber(number) === normalizeTrackingNumber(canonical))) return numbers;
-  return [...numbers, { carrier: numbers[0]!.carrier, number: canonical, tracksAs: true as const }];
+  if (canonical && !listed(canonical)) numbers.push({ carrier: numbers[0]!.carrier, number: canonical, tracksAs: true });
+  const merged = parcel.mergedParcel?.trackingNumber;
+  if (merged && !listed(merged)) numbers.push({ carrier: numbers[0]!.carrier, number: merged, merged: true });
+  return numbers;
 }
 
 /** The followed carrier's page first, and then the named delivering carrier's, for its own number. */

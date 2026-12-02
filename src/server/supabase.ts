@@ -9,6 +9,7 @@ import { EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types
 import type { StoredAppNotice } from './appNotices';
 import type { AssistantClient } from './assistants/clients';
 import type { SyncQueue } from './metrics';
+import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
 import { scanSource } from './scanRepeats';
 import type { PeekAiCallRecord, PeekAiCase } from './peekAi';
@@ -84,6 +85,20 @@ const SYNC_EXTRAS = `owner_locale,${SYNC_EVENT_IDENTITIES}`;
 
 /** Where each channel records that a scan was announced, or handled without an alert. */
 const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries', 'live_activity_event_deliveries'];
+
+/**
+ * A parcel merged into another still answers to its old id and number: the kept parcel names them as the earlier leg
+ * of a linked journey (`original_*`) or as a second number of the same parcel (`merged_*`).
+ */
+function mergedInto(field: 'package_id' | 'tracking_number', value: string): string {
+  const quoted = `"${value.replace(/["\\]/g, '\\$&')}"`;
+  return `(carrier_data->>original_${field}.eq.${quoted},carrier_data->>merged_${field}.eq.${quoted})`;
+}
+
+export type SameParcelAnswer = 'merge' | 'keep_both' | 'undo' | 'dismiss';
+const SAME_PARCEL_FUNCTIONS: Record<SameParcelAnswer, string> = {
+  merge: 'merge_suggested_parcel', keep_both: 'keep_parcels_apart', undo: 'undo_parcel_merge', dismiss: 'dismiss_parcel_merge',
+};
 
 export class SupabaseError extends Error {
   /**
@@ -579,7 +594,7 @@ export class SupabaseClient {
     const parcel = rows(await this.request(`/rest/v1/packages?${query(params)}`))[0];
     if (parcel) return parcel;
     return rows(await this.request(`/rest/v1/packages?${query({
-      select: this.packageSelect(), 'carrier_data->>original_package_id': `eq.${packageId}`, limit: '1',
+      select: this.packageSelect(), or: mergedInto('package_id', packageId), limit: '1',
     })}`))[0] ?? null;
   }
 
@@ -592,7 +607,7 @@ export class SupabaseClient {
     const parcel = rows(await this.request(`/rest/v1/packages?${query(params)}`))[0];
     if (parcel) return parcel;
     return rows(await this.request(`/rest/v1/packages?${query({
-      select: this.packageSelect(), 'carrier_data->>original_tracking_number': `eq.${trackingNumber}`, limit: '1',
+      select: this.packageSelect(), or: mergedInto('tracking_number', trackingNumber), limit: '1',
     })}`))[0] ?? null;
   }
 
@@ -1540,8 +1555,7 @@ export class SupabaseServiceClient extends SupabaseClient {
     const parcel = rows(await this.request(`/rest/v1/packages?${params}`))[0];
     if (parcel) return parcel;
     return rows(await this.request(`/rest/v1/packages?${query({
-      select,
-      'carrier_data->>original_package_id': `eq.${packageId}`, limit: '1',
+      select, or: mergedInto('package_id', packageId), limit: '1',
     })}`))[0] ?? null;
   }
 
@@ -2260,10 +2274,25 @@ export class SupabaseServiceClient extends SupabaseClient {
     return typeof stored === 'boolean' ? stored : null;
   }
 
+  /**
+   * Merges the legs a carrier confirms are one parcel, then, for one account, the parcels its carrier ties to one box,
+   * and refreshes the account's suggestions of parcels whose scans match (migration 20261202191000). Says how many
+   * pairs merged.
+   */
   async autoLinkPackages(userId?: string): Promise<number> {
-    return Number(await this.request('/rest/v1/rpc/auto_link_package_tracking', {
+    const legs = Number(await this.request('/rest/v1/rpc/auto_link_package_tracking', {
       method: 'POST', body: { p_user_id: userId ?? null },
     }));
+    if (!userId) return legs;
+    try {
+      return legs + Number(await this.request('/rest/v1/rpc/merge_same_parcels', {
+        method: 'POST', body: { p_user_id: userId },
+      }));
+    } catch (error) {
+      // The legs merged all the same; the account's next check merges these parcels.
+      captureOperationalError(error, { component: 'tracking', operation: 'merge_same_parcels' });
+      return legs;
+    }
   }
 
   /**
@@ -3548,6 +3577,19 @@ export class SupabaseUserClient extends SupabaseClient {
   }
 
   /**
+   * The owner's answer about one parcel under two numbers: merges the parcel its card suggests (the kept parcel's id),
+   * keeps the two apart, undoes the parcel's merge (the id of the parcel put back), or closes its "Merged with" line.
+   * Null or false when the parcel is not the caller's or nothing is suggested or merged any more. Undo is refused with
+   * 23505 while the other number was added again.
+   */
+  async answerSameParcel(packageId: string, answer: SameParcelAnswer): Promise<string | boolean | null> {
+    const result = await this.request(`/rest/v1/rpc/${SAME_PARCEL_FUNCTIONS[answer]}`, {
+      method: 'POST', body: { p_package_id: packageId },
+    });
+    return typeof result === 'string' || typeof result === 'boolean' ? result : null;
+  }
+
+  /**
    * Adds a file to the parcel's note: the stored row, without its bytes. The database refuses past its limits with its
    * own codes (PF001 the parcel's five, PF002 the account's 200 MB, PF003 10 MB, PF004 a type its bytes don't show), and
    * a parcel not the account's with P0002.
@@ -3622,7 +3664,7 @@ export class SupabaseUserClient extends SupabaseClient {
     if (seen) return seen;
     // A parcel merged into another still answers to its old id.
     const merged = rows(await this.request(`/rest/v1/packages?${query({
-      select: 'id', 'carrier_data->>original_package_id': `eq.${packageId}`, limit: '1',
+      select: 'id', or: mergedInto('package_id', packageId), limit: '1',
     })}`))[0];
     return merged ? await mark(String(merged.id)) : null;
   }

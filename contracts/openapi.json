@@ -112664,6 +112664,51 @@
         }
       }
     },
+    "/api/packages/{packageId}/same-parcel": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/PackageId"
+        }
+      ],
+      "post": {
+        "operationId": "answerSameParcel",
+        "description": "The owner's answer about one parcel under two numbers. Answers with the parcel the card shows next (the kept one after a merge); another parcel comes or goes, so read the list again. 409 when the parcels no longer look like one, the parcel holds no merge, or Undo finds the other number added again.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SameParcelRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The parcel the card shows next",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageRow"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/packages/{packageId}/sync": {
       "parameters": [
         {
@@ -120620,6 +120665,65 @@
                   "null"
                 ]
               },
+              "merged_package_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "The id of a parcel of the same account merged into this one: the carrier tied both numbers to one shipment of one box, or the owner merged two parcels whose scans matched. The old id still answers with this parcel."
+              },
+              "merged_tracking_number": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The merged parcel's number, served beside this parcel's own."
+              },
+              "merged_tracking_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "merged_label": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The merged parcel's name, when it had one."
+              },
+              "merged_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "When the parcels merged. The apps show \"Merged with …\" with Undo for 7 days, until the owner dismisses it."
+              },
+              "merged_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`carrier`: the carrier's answers named one box for both numbers. `scans`: the owner merged a suggestion."
+              },
+              "merged_dismissed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "When the owner closed the \"Merged with\" line."
+              },
+              "same_parcel_as": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid",
+                "description": "Another open parcel of the account under the same carrier whose scans match this one's: every scan the same wording at the same minute, or all of one's among the other's, at least three. The apps suggest merging them, or keeping both (`POST /api/packages/{packageId}/same-parcel`)."
+              },
               "tracking_provider": {
                 "type": [
                   "string",
@@ -121242,6 +121346,26 @@
           }
         },
         "description": "A new name, a new note, or both. A null or blank note deletes the note's text. `remove_email_note: true` removes what the emails said."
+      },
+      "SameParcelRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "answer"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string",
+            "enum": [
+              "merge",
+              "keep_both",
+              "undo",
+              "dismiss"
+            ],
+            "description": "`merge` or `keep_both` for the parcel in `same_parcel_as`; `undo` puts the merged parcel back as it was and keeps the two apart; `dismiss` closes the \"Merged with\" line."
+          }
+        },
+        "description": "The owner's answer about one parcel under two numbers."
       },
       "ChangePackageCarrierRequest": {
         "type": "object",

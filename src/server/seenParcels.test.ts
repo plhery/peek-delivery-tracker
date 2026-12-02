@@ -83,7 +83,7 @@ describe('opening a parcel marks it as seen (#72)', () => {
     request.mockReset().mockResolvedValueOnce(null).mockResolvedValueOnce([{ id: mergedInto }]).mockResolvedValueOnce(seenAt);
     await expect(client.markPackageSeen(packageId)).resolves.toBe(seenAt);
     const lookup = new URL(`https://database.example${request.mock.calls[1]![0]}`).searchParams;
-    expect(lookup.get('carrier_data->>original_package_id')).toBe(`eq.${packageId}`);
+    expect(lookup.get('or')).toBe(`(carrier_data->>original_package_id.eq."${packageId}",carrier_data->>merged_package_id.eq."${packageId}")`);
     expect(request.mock.calls[2]![1]).toEqual({ method: 'POST', body: { p_package_id: mergedInto } });
 
     request.mockReset().mockResolvedValueOnce(null).mockResolvedValueOnce([]);

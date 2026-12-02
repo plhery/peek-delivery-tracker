@@ -3337,6 +3337,33 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertNil(device.alertsRetryAt)
     }
 
+    /// A server that can't notify the app (`AppConfiguration.appNotifications`) is given no token, and iOS isn't asked.
+    func testAServerThatCantNotifyTheAppGetsNoTokenForTheParcelsFollowedHere() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let shown = PublicParcelResponse(link: reader("33333333333A"), package: package(UUID(), stage: .registered))
+        let calls = Calls()
+        let device = DeviceParcels(client: client(calls, read: { _ in shown }, alert: { _ in .on }), storage: Memory())
+        var registered = 0
+        let notifications = DeviceNotificationAccess(status: { .authorized }, request: {}, register: { registered += 1 }, token: { "token1" })
+        var configuration = PostcodeTestURLProtocol.configuration
+        configuration.appNotifications = false
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: notifications)
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
+        for _ in 0..<200 { await Task.yield() }
+        await store.refreshNotificationState()
+        await store.registerDeviceAlerts(token: "token1", language: .en)
+        XCTAssertEqual(calls.all.filter { $0.hasPrefix("alert") }, [])
+        XCTAssertEqual(registered, 0)
+        XCTAssertFalse(store.shouldInviteNotifications)
+    }
+
     /// The switch and the preset on a guest's Notifications page in Settings.
     func testAGuestsSwitchTurnsEveryParcelOffAndBackOnWithThePresetChosen() async throws {
         let defaults = UserDefaults.standard

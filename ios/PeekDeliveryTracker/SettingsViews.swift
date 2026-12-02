@@ -548,6 +548,10 @@ struct AccountView: View {
                         }
                         .tint(settingsGreen)
                     }
+                    if !session.configuration.appNotifications {
+                        Text(localizer.text("server.noAlerts")).font(.footnote).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if ParcelStore.offersLiveActivities, let error = store.deliveryLiveActivityError {
                         Text(error).font(.caption).foregroundStyle(.red)
                     }
@@ -661,7 +665,8 @@ struct AccountView: View {
     }
 
     /// An account's notifications, or those of the parcels followed without one where a service sends them.
-    private var hasNotifications: Bool { !store.isGuest || store.tracksWithoutAccount }
+    /// A server that can't notify the app says so in their place (`server.noAlerts`).
+    private var hasNotifications: Bool { (!store.isGuest || store.tracksWithoutAccount) && session.configuration.appNotifications }
 
     /// Nobody signed in gets the way to an account. On a Mac, Settings opens before anyone has.
     @ViewBuilder private var profile: some View {
@@ -1262,7 +1267,13 @@ struct SettingsWindow: View {
             // Notifications come as pushes to an account, the demo's, or the parcels followed without one.
             if session.isAuthenticated || (store.isGuest && store.tracksWithoutAccount) {
                 Tab(localizer.text("settings.deliveryUpdates"), systemImage: "bell.badge") {
-                    NotificationSettingsView(embedded: true).frame(height: 540)
+                    if session.configuration.appNotifications {
+                        NotificationSettingsView(embedded: true).frame(height: 540)
+                    } else {
+                        Text(localizer.text("server.noAlerts")).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(24).frame(width: 460)
+                    }
                 }
             }
             // Only once the server offers the account a forwarding address.

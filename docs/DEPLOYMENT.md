@@ -124,6 +124,14 @@ speaks, the Supabase values and sign-in methods its page uses (the `NEXT_PUBLIC_
 which apps it sends alerts to (the APNs bundle ID, the Firebase project and the VAPID key). All of
 it is public already.
 
+The iPhone, iPad and Mac apps read it when someone chooses this server (Settings › Account & data
+› Advanced › Server), over HTTPS only. They sign in with its Supabase and the methods its page
+offers, except Sign in with Apple, which stays off in them. Google and OpenID Connect in the apps
+need `peekdeliverytracker://auth-callback` in GoTrue's redirect allow list. The apps get
+notifications only from a server whose `APNS_BUNDLE_ID` is their own, so on any other they ask
+for none. On a device, the parcels followed without an account stay with the server they were
+followed on, and crash reports go to Peek's Sentry only if the reader turns them on.
+
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.
 [`.env.example`](../.env.example) lists everything. Copy it to `.env`, set the Supabase values and

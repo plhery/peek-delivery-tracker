@@ -951,7 +951,7 @@ final class ParcelStore: ObservableObject {
     /// permission the first time, and the device's parcels are signed up once the token is known. Nothing is asked
     /// once they were turned off in Settings.
     func askForDeviceAlerts(language: AppLanguage) async {
-        guard tracksWithoutAccount, !isDemo, !deviceAlertsOff, device.hasParcelsOnTheirWay else { return }
+        guard configuration.appNotifications, tracksWithoutAccount, !isDemo, !deviceAlertsOff, device.hasParcelsOnTheirWay else { return }
         var status = await deviceNotifications.status()
         if status == .notDetermined {
             await deviceNotifications.request()
@@ -1005,7 +1005,7 @@ final class ParcelStore: ObservableObject {
     /// Signed in, these are the parcels the account could not take over; the account's own
     /// registration stays as it is, and so does its choice to have no notifications on this iPhone.
     func registerDeviceAlerts(token: String, language: AppLanguage) async {
-        guard tracksWithoutAccount, !isDemo, !deviceAlertsOff else { return }
+        guard configuration.appNotifications, tracksWithoutAccount, !isDemo, !deviceAlertsOff else { return }
         if session.user != nil, UserDefaults.standard.bool(forKey: notificationOptOutKey) { return }
         await device.registerAlerts(token: token, locale: NativePushLocale(language), preset: deviceAlertPreset)
     }
@@ -1671,7 +1671,7 @@ final class ParcelStore: ObservableObject {
         let status = await deviceNotifications.status()
         guard (try? session.checkGeneration(generation)) != nil else { return }
         noteNotificationStatus(status)
-        guard NotificationDevicePolicy.shouldRegisterForRemoteNotifications(
+        guard configuration.appNotifications, NotificationDevicePolicy.shouldRegisterForRemoteNotifications(
             status: notificationStatus,
             optedOut: notificationsOptedOut
         ), !isGuest || device.hasParcelsOnTheirWay else { return }
@@ -1738,6 +1738,7 @@ final class ParcelStore: ObservableObject {
     }
 
     func enableNotifications(language: AppLanguage) async throws -> Bool {
+        guard configuration.appNotifications else { return false }
         DeliveryAnalytics.shared.action("notifications-enable", .started)
         var succeeded = false
         defer { DeliveryAnalytics.shared.action("notifications-enable", succeeded ? .success : .error) }
@@ -1814,7 +1815,7 @@ final class ParcelStore: ObservableObject {
     }
 
     var shouldInviteNotifications: Bool {
-        !loading && errorMessage == nil && !authenticationRequired
+        configuration.appNotifications && !loading && errorMessage == nil && !authenticationRequired
             && NotificationInvitationPolicy.shouldPresent(
                 isDemo: isDemo,
                 // Without an account, only a parcel on its way has notifications to turn on.
@@ -1903,7 +1904,7 @@ final class ParcelStore: ObservableObject {
     }
 
     func forwardNativePushToken(_ token: String, language: AppLanguage) async {
-        guard !isDemo,
+        guard configuration.appNotifications, !isDemo,
               session.isAuthenticated,
               !notificationEnableInProgress,
               !UserDefaults.standard.bool(forKey: notificationOptOutKey),

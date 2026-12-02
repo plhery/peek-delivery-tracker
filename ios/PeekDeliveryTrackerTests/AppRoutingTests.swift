@@ -524,8 +524,14 @@ final class ServerSettingTests: XCTestCase {
     func testOnlyAServerHoldingTheAppsKeyNotifiesTheApp() throws {
         var instance = try ServerSetting.instance(from: answer, status: 200).get()
         XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.plhery.PeekDeliveryTracker"))
+        let silent = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://parcels.example")!, instance: instance))
+        XCTAssertFalse(silent.appNotifications, "The app asks for no notifications a server can't send")
+        XCTAssertTrue(builtIn.appNotifications)
         instance.push.apnsBundleID = "com.plhery.PeekDeliveryTracker"
         XCTAssertTrue(ServerSetting.sendsAppNotifications(instance, bundleID: "com.plhery.PeekDeliveryTracker"))
+        let notifying = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://parcels.example")!,
+                                                                                  instance: instance))
+        XCTAssertEqual(notifying.appNotifications, ServerSetting.sendsAppNotifications(instance))
         XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.example.other"))
     }
 

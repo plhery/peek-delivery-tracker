@@ -81,6 +81,9 @@ struct AppConfiguration: Sendable {
     /// Ends the names of what the app keeps for one server, so another server's parcels, ids and caches stay apart:
     /// empty on the build's own server, where nothing moves.
     var storageSuffix: String = ""
+    /// Whether the server can notify this app (`ServerSetting.sendsAppNotifications`). Without it the app asks for no
+    /// notifications and gives the server no token.
+    var appNotifications = true
 
     /// The server the app works with now: the build's own, or the one chosen in Settings (`ServerSetting.use`).
     static var current: AppConfiguration { ServerSetting.current }
@@ -331,7 +334,8 @@ enum ServerSetting {
             appGroupIdentifier: builtIn.appGroupIdentifier,
             oidcProvider: auth?.oidc?.provider ?? "",
             oidcName: auth?.oidc?.name ?? "",
-            storageSuffix: storageSuffix(for: choice.origin)
+            storageSuffix: storageSuffix(for: choice.origin),
+            appNotifications: sendsAppNotifications(choice.instance)
         )
     }
 

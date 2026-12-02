@@ -189,6 +189,12 @@ parcels by email, assistants (MCP), usage analytics (Umami), Sentry, Turnstile, 
 FlareSolverr and tracking proxies for the carriers whose sites turn servers away.
 Each one is off until its settings are there; `.env.example` lists them.
 
+**Peek's apps on your server.** The iPhone, iPad and Mac apps can use your server: in
+Settings › Account & data › Advanced › Server, enter its address. They sign in the ways your
+page does, except with Apple, and they can't get app notifications from it; your site's Web
+Push still works from the Home Screen, or in Safari on a Mac. [Deployment](docs/DEPLOYMENT.md)
+has what the apps need.
+
 **Off by default.** A copy starts with no App Store or Android app, no author links and
 none of Peek's own pages, and where the code names the site it says "Parcel Tracker".
 Name yours with `SITE_NAME`, add your apps with `APP_STORE_ID` and `ANDROID_APP_PACKAGE`,

@@ -136,6 +136,8 @@ path, such as `/front-door`, or an action:
    iPhone it stands for the launch.
 2. **Lookup**: on the web `parcel-lookup`, and a `door-*` action for each notice that stops
    it; on the iPhone `add-parcel`. Someone signed in who adds a parcel counts `parcel-add`.
+   A carrier page's own field counts `carrier-page-lookup` as it hands the number to the
+   landing, whose lookup then counts `parcel-lookup`.
 3. **Parcel**: `parcel-link` for a parcel's page, `parcel` for one opened from the deliveries.
 4. **Account**: `parcel-link-sign-in` (and `parcel-link-email`), the sign-in actions and
    `sign-in-complete`, then `parcel-link-keep` as the parcel joins the account.

@@ -13,6 +13,9 @@ import { CarrierPage } from './CarrierPage';
 import { CarrierTracker } from './CarrierTracker';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
 
+const mocks = vi.hoisted(() => ({ track: vi.fn() }));
+vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: mocks.track }));
+
 const t = (locale: Locale, messages: Messages): Translate => (key, variables) => translateMessage(locale, key, variables, messages);
 const [carrier, neighbour] = CARRIER_LINKS.en;
 const guides = [{ id: 'tracking-statuses', slug: 'tracking-statuses-explained', title: 'Tracking statuses, explained' }];
@@ -30,6 +33,7 @@ const assign = vi.fn();
 
 beforeEach(() => {
   assign.mockClear();
+  mocks.track.mockClear();
   vi.stubGlobal('location', { ...window.location, assign });
 });
 afterEach(() => {
@@ -111,6 +115,8 @@ describe('the tracker on a carrier’s page', () => {
     await user.click(screen.getByRole('button', { name: 'Track your parcel' }));
     expect(assign).toHaveBeenCalledExactlyOnceWith('/it');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '0123456789012', at: expect.any(Number), carrier: 'brt' });
+    // Counted as the carrier page's own lookup, with nothing typed in it.
+    expect(mocks.track).toHaveBeenCalledExactlyOnceWith('carrier-page-lookup');
   });
 
   it('tracks on Enter, and keeps Shift+Enter for a new line in a pasted message', async () => {
@@ -144,6 +150,7 @@ describe('the tracker on a carrier’s page', () => {
     await user.click(screen.getByRole('button', { name: 'Track your parcel' }));
     expect(assign).not.toHaveBeenCalled();
     expect(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)).toBeNull();
+    expect(mocks.track).not.toHaveBeenCalled();
     expect(screen.getByRole('textbox')).toHaveFocus();
   });
 });

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, type FormEvent, type KeyboardEvent } from 'react';
+import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
 import type { Locale } from '../lib/locale';
 import { CarrierSwatch } from './CarrierIndex';
@@ -36,6 +37,8 @@ export function CarrierTracker({ locale, carrier, color, label, placeholder, act
       field.current?.focus();
       return;
     }
+    // Counted here, before the page goes: the landing's own lookup counts `parcel-lookup`.
+    trackAction('carrier-page-lookup');
     writeCarrierHandoff(text, Date.now(), { carrier });
     window.location.assign(landing);
   }

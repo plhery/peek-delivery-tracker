@@ -12,6 +12,12 @@ async function demo(page: Page) {
   await page.goto('/');
   await expect(page.getByText('Coffee beans ☕', { exact: true })).toBeVisible();
 }
+// The demo's parcels are dated from now, and its Passport earns stamps by month: a delivery that falls in December
+// earns Home for the holidays. A day in November keeps the stamps these journeys count the same all year.
+async function passportDemo(page: Page) {
+  await page.clock.setFixedTime(new Date('2026-11-28T12:00:00Z'));
+  await demo(page);
+}
 async function settings(page: Page) {
   await page.locator('.account-trigger').click();
   return page.locator('.account-menu');
@@ -229,7 +235,7 @@ test('keeps language and account consistent across deliveries, Passport, and par
 });
 
 test('opens Passport explanation bubbles without moving the journal and restores focus', async ({ page }) => {
-  await demo(page);
+  await passportDemo(page);
   await page.getByRole('button', { name: 'Passport', exact: true }).click();
   await expect(page.locator('.passport-cover__count')).toHaveText('10');
   await expect(page.locator('.passport-note')).toHaveCount(0);
@@ -271,7 +277,7 @@ test('opens Passport explanation bubbles without moving the journal and restores
 test('anchors every Passport bubble within a narrow screen, on every page', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
-  await demo(page);
+  await passportDemo(page);
   await page.getByRole('button', { name: 'Passport', exact: true }).click();
   await expect(page.locator('.stamp-card')).toHaveCount(13);
   for (const name of ['Countries', 'Stamps', 'Numbers']) {

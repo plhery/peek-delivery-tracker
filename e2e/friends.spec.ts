@@ -3,6 +3,9 @@ import { documentLanguage } from '../src/lib/locale';
 
 test.use({ locale: 'en-US' });
 test.beforeEach(async ({ page }) => {
+  // The demo's parcels are dated from now, and a delivery that falls in December earns one more stamp:
+  // a day in November keeps the comparison's counts the same all year.
+  await page.clock.setFixedTime(new Date('2026-11-28T12:00:00Z'));
   await page.addInitScript(() => localStorage.setItem('sdt.web.experience.v1', 'demo'));
   await page.goto('/');
   await page.getByRole('button', { name: 'Friends', exact: true }).click();

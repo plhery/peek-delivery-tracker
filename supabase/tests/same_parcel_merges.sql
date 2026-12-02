@@ -304,6 +304,39 @@ begin
 end;
 $$;
 
+-- A leg link of a parcel holding a merge carries the merge to the linked parcel: its number and Undo stay, and Undo
+-- keeps what the link brought, the delivery leg's earlier start and its muting.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, notifications_muted) values
+  ('5a000000-0000-4000-8000-000000000193', '5a000000-0000-4000-8000-000000000001', '990000000000000193', 'swiss-post',
+    'Desk', now() - interval '5 days', true);
+set local role service_role;
+do $$ begin perform public.link_package_tracking('5a000000-0000-4000-8000-000000000091', '5a000000-0000-4000-8000-000000000193'); end $$;
+reset role;
+do $$
+declare
+  linked public.packages;
+begin
+  select * into linked from public.packages where id = '5a000000-0000-4000-8000-000000000193';
+  if exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000091')
+      or linked.carrier_data ->> 'original_package_id' is distinct from '5a000000-0000-4000-8000-000000000091'
+      or linked.carrier_data ->> 'merged_package_id' is distinct from '5a000000-0000-4000-8000-000000000092'
+      or linked.carrier_data ->> 'merged_tracking_number' is distinct from '1000000000000000000091'
+      or (select kept_id from private.package_merges where absorbed_id = '5a000000-0000-4000-8000-000000000092')
+        is distinct from linked.id then
+    raise exception 'The leg link did not carry the merge: %', linked.carrier_data;
+  end if;
+  if private.undo_same_parcel_merge(linked.id) is distinct from '5a000000-0000-4000-8000-000000000092' then
+    raise exception 'The carried merge could not be undone';
+  end if;
+  select * into linked from public.packages where id = '5a000000-0000-4000-8000-000000000193';
+  if linked.carrier_data ? 'merged_package_id' or linked.created_at <> now() - interval '5 days'
+      or not linked.notifications_muted or linked.carrier_data ->> 'original_package_id' is null
+      or not exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000092') then
+    raise exception 'Undo after the link lost what the link brought: % %', linked.created_at, linked.notifications_muted;
+  end if;
+end;
+$$;
+
 -- Undo refuses while the number was added again.
 insert into public.packages (user_id, tracking_number, carrier) values
   ('5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL72', 'hermes');
@@ -317,5 +350,31 @@ exception when unique_violation then
 end;
 $$;
 reset role;
+
+-- When the delivery leg holds a merge of its own, the earlier leg's is undone first: its parcel comes back on its own.
+delete from public.packages where user_id = '5a000000-0000-4000-8000-000000000001' and tracking_number = 'SAMEPARCEL72'
+  and id <> '5a000000-0000-4000-8000-000000000072';
+insert into public.packages (id, user_id, tracking_number, carrier, carrier_data) values
+  ('5a000000-0000-4000-8000-000000000173', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL173', 'dhl',
+    '{"merged_package_id":"5a000000-0000-4000-8000-000000000174"}');
+insert into private.package_merges (kept_id, absorbed_id, user_id, reason, snapshot) values
+  ('5a000000-0000-4000-8000-000000000173', '5a000000-0000-4000-8000-000000000174', '5a000000-0000-4000-8000-000000000001',
+    'carrier', '{"kept":{}}');
+set local role service_role;
+do $$ begin perform public.link_package_tracking('5a000000-0000-4000-8000-000000000071', '5a000000-0000-4000-8000-000000000173'); end $$;
+reset role;
+do $$
+begin
+  if exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000071')
+      or not exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000072')
+      or exists (select 1 from private.package_merges where absorbed_id = '5a000000-0000-4000-8000-000000000072')
+      or (select absorbed_id from private.package_merges where kept_id = '5a000000-0000-4000-8000-000000000173')
+        is distinct from '5a000000-0000-4000-8000-000000000174'
+      or (select carrier_data ->> 'merged_package_id' from public.packages where id = '5a000000-0000-4000-8000-000000000173')
+        is distinct from '5a000000-0000-4000-8000-000000000174' then
+    raise exception 'The earlier leg''s merge was not undone before the link, or the delivery leg''s changed';
+  end if;
+end;
+$$;
 
 rollback;

@@ -6,17 +6,17 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) je špediter iz Šendžena, ki prevaža čezmejne spletne pakete iz Kitajske. Njegovi tovorni listi se začnejo z `SZLD`, ki mu sledi deset številk: prilepite svojo številko v polje zgoraj ali jo vnesite v polje 快件查询 (iskanje paketa) na lingdong56.com. Lastno sledenje Lingdonga se običajno konča, ko paket opravi uvozno carinjenje in je predan lokalnemu dostavljavcu — če se posodobitve tam ustavijo, prosite prodajalca za ime lokalnega prevoznika in njegovo številko za sledenje (ali poiščite številko prenosa 渠道转单号 na sledilni strani Lingdonga).
+Lingdong International (领东国际, Shenzhen Lingdong International Freight Forwarding Co., Ltd.) je špediter iz Šendžena, ki prevaža čezmejne spletne pakete iz Kitajske. Njegovi tovorni listi se začnejo z `SZLD`, ki mu sledi deset števk: prilepite svojo številko v polje zgoraj ali jo vnesite v polje 快件查询 (iskanje paketa) na lingdong56.com. Lastno sledenje Lingdonga se običajno konča, ko paket opravi uvozno carinjenje in je predan lokalnemu dostavljavcu — če se posodobitve tam ustavijo, prosite prodajalca za ime lokalnega prevoznika in njegovo številko za sledenje (ali poiščite številko prenosa 渠道转单号 na sledilni strani Lingdonga).
 
 ## Številka za sledenje Lingdong: kako je videti
 
-Lingdong ne objavlja oblike svojih številk. Tovorni listi, na katere odgovarja njegova sledilna stran, so SZLD in deset številk za tem. Z izmišljenimi številkami:
+Lingdong ne objavlja oblike svojih številk. Tovorni listi, na katere odgovarja njegova sledilna stran, so SZLD in deset števk za tem. Z izmišljenimi številkami:
 
 | Številka | Kaj je to |
 | --- | --- |
-| `SZLD4829105736` | SZLD in deset številk: tovorni list Lingdong International. |
-| `SZLD482910573` | Samo devet številk: ni oblika Lingdonga. Preverite, ali manjka številka. |
-| `LX482910576CN` | Dve črki, devet številk in CN: številka China Post, ne Lingdonga. |
+| `SZLD4829105736` | SZLD in deset števk: tovorni list Lingdong International. |
+| `SZLD482910573` | Samo devet števk: ni oblika Lingdonga. Preverite, ali manjka številka. |
+| `LX482910576CN` | Dve črki, devet števk in CN: številka China Post, ne Lingdonga. |
 
 Male črke in presledki niso pomembni, ko številko prilepite v Peek.
 
@@ -40,7 +40,7 @@ Lingdong ne objavlja seznama svojih statusov. Svoja skeniranja zapisuje v angle�
 | `航班抵达【Flight arrival】`, `航班已落地，拆板中/Package arrived at destination country` | Letalo je pristalo; pri drugem zapisu razstavljajo letalske palete. |
 | `拆板作业中，等待取货通知【Under destuffing, waiting for pickup instructions.】` | Po pristanku razstavljajo palete z leta, medtem ko tovor čaka na prevzem za carinjenje: vam ni treba prevzeti ničesar. |
 | `货物在清关【Customs clearance in progress】` | Na carini v ciljni državi, po pristanku. |
-| `已完成国内报关手续【Domestic customs clearance procedures have been completed.】`, `货物已清关完成/Import customs clearance complete`, `货物已完成清关【The goods have completed customs clearance】` | Carina ciljne države je paket sprostila po pristanku in pred dostavo. »Domestic« tukaj pomeni ciljno državo, ne Kitajske. |
+| `已完成国内报关手续【Domestic customs clearance procedures have been completed.】`, `货物已清关完成/Import customs clearance complete`, `货物已完成清关【The goods have completed customs clearance】` | Carina ciljne države je paket sprostila po pristanku in pred dostavo. »Domestic« tukaj pomeni ciljno državo, ne Kitajsko. |
 | `货物已交服务商【The shipment has been transferred to the logistics partner.】`, `包裹交接给本地物流商处理/Received by local delivery company` | Po carinjenju je Lingdong paket predal podjetju, ki ga dostavlja. |
 
 Kitajska vrstica ni skeniranje paketa. Sistem sledenja Lingdonga jo samodejno zapiše pri naročilu, ki še nima skeniranj, z datumom ustvarjenja naročila.
@@ -55,7 +55,7 @@ Spletna stran Lingdonga našteva, kaj ponuja prodajalcem: linije za majhne paket
 
 Ne navaja, katero podjetje dostavlja na posamezni liniji. Za paketno storitev China Post stran Lingdonga navaja, da dosega več kot 200 držav in ozemelj po zraku, kopensko/morsko ali kombinirano, s sledenjem po celotni poti.
 
-Lingdong ne objavlja dobavnih rokov niti pravil o poskusih dostave, obvestilih, prevzemnih mestih ali času hrambe. Ko lokalni prevoznik prevzame paket, veljajo njegova pravila. V EU od 1. julija 2026 za spletna naročila izven EU v vrednosti do 150 € velja začasna carina 3 € na vrsto izdelka; od 1. novembra 2026 se za blago, prodano na daljavo izven EU, ne glede na vrednost obračuna tudi pristojbina Unije za obdelavo 2 € na vrsto izdelka. Carina 3 € ne spreminja načina obračuna DDV za pakete do 150 €: če trgovina uporablja sistem EU IOSS, se DDV pobere ob plačilu naročila in pri uvozu ni treba doplačati ničesar. Kaj plačate v Združenem kraljestvu, na Irskem, v ZDA, Kanadi ali Avstraliji, preverite v vodniku [paketi, zadržani na carini](guide:customs).
+Lingdong ne objavlja dobavnih rokov niti pravil o poskusih dostave, obvestilih, prevzemnih mestih ali času hrambe. Ko lokalni prevoznik prevzame paket, veljajo njegova pravila. V EU od 1. julija 2026 za spletna naročila izven EU v vrednosti do 150 € velja začasna carina 3 € na vrsto izdelka; od 1. novembra 2026 se za blago, prodano na daljavo izven EU, ne glede na vrednost obračuna tudi pristojbina Unije za obdelavo 2 € na vrsto izdelka. Carina 3 € ne spreminja načina obračuna DDV za pakete do 150 €: če trgovina uporablja sistem EU IOSS, se DDV pobere ob plačilu naročila in ga pri uvozu ni treba plačati znova. Kaj plačate v Združenem kraljestvu, na Irskem, v ZDA, Kanadi ali Avstraliji, preverite v vodniku [paketi, zadržani na carini](guide:customs).
 
 ## Paket Lingdong ne prispe ali sledenje stoji
 
@@ -65,7 +65,7 @@ Lingdong ne objavlja dobavnih rokov niti pravil o poskusih dostave, obvestilih, 
 
 **Samo kitajska vrstica.** `货物电子信息已经收到` sama zase pomeni, da je prodajalec naročil pošiljko, vendar ta še ni prispela v skladišče Lingdonga. Če nekaj dni ni nobene spremembe, vprašajte prodajalca, ali jo je že odposlal.
 
-**Nič ni najdeno.** Za številko, ki je ne pozna, sledilna stran Lingdonga prikaže številko z vsemi drugimi polji praznimi. Peek takšen odgovor razume, kot da Lingdong vodi pošiljko še brez skeniranja: preverja naprej in prikazuje »Waiting for Lingdong International«, ne da bi vas pozval k preverjanju številke. Zato jo sami preverite pri prodajalcu.
+**Nič ni najdeno.** Za številko, ki je ne pozna, sledilna stran Lingdonga prikaže številko z vsemi drugimi polji praznimi. Peek takšen odgovor šteje kot nenajden: prikaže »Waiting for Lingdong International«, dva dni pozneje pa »Check the tracking number«. Primerjajte številko s prodajalčevim sporočilom.
 
 **Izgubljeno, poškodovano ali vrnjeno.** Lingdong ne objavlja reklamacijskega postopka za prejemnike: njegova stran s pogoji prevoza je prazna. Spletna stran ima gumb za klepet za težavne pakete, zahtevke in pritožbe, vendar ima pogodbo z Lingdongom prodajalec, zato pri prodajalcu ali spletni tržnici zaprosite za vračilo kupnine ali nov paket.
 
@@ -83,17 +83,17 @@ Lingdong ne navaja e-poštnega naslova in nima pisarne zunaj Kitajske. Za vse v 
 
 [Peek](/) takoj prepozna številko SZLD kot Lingdong International — te oblike ne uporablja noben drug prevoznik v njegovem katalogu. Prilepite lahko tudi povezavo do sledilne strani Lingdonga s parametrom `documentCode=` in številko v njej.
 
-Peek bere lastno sledilno stran Lingdonga in prikazuje status, vsako skeniranje s krajem ter ciljno državo, kadar jo zapis Lingdonga navaja. Iz vrstice v kitajščini, ki ji sledi angleščina, Peek prikaže angleško polovico; povsem kitajska vrstica `货物电子信息已经收到` in italijanska skeniranja Poste Italiane se prikažejo, kot so zapisana. Časi skeniranj se berejo po kitajskem času, saj sledilna stran ne podaja časovnega pasu; vrstica z datumom poznejšim od trenutka, ko jo Peek prebere, počaka do takrat. Peek zadrži tudi vrstico, zapisano več kot 12 ur pred časom, ki ga navaja, ali več kot 6 ur pred njim v isti sekundi s takšno vrstico, oziroma vrstico iz funkcije prilagojenega sledenja sistema (轨迹定制), ki lahko paket postavi v tujino še pred prihodom na letališče: to so napovedi, ne skeniranja. Zgodovina se takrat do dostave ali vračila začne s sporočilom »Other sites may show more steps, but they’re only predictions.«, gumb »Show them« pa te vrstice prikaže osivljene, vsako z oznako »Predicted for« in njenim dnem. Takšna vrstica nikoli ne šteje kot skeniranje: ne spremeni statusa in ne pošlje obvestila. Peek izpusti ime prejemnika, ki ga prikazuje sledilna stran, in ne prikazuje predvidenega datuma dostave, ker ga Lingdong ne daje.
+Peek bere lastno sledilno stran Lingdonga in prikazuje status, vsako skeniranje s krajem ter ciljno državo, kadar jo zapis Lingdonga navaja. Iz vrstice v kitajščini, ki ji sledi angleščina, Peek prikaže angleško polovico; povsem kitajska vrstica `货物电子信息已经收到` in italijanska skeniranja Poste Italiane se prikažejo, kot so zapisana. Časi skeniranj se berejo po kitajskem času, saj sledilna stran ne podaja časovnega pasu, `Shipping Label Created` in skeniranja GOFO pa po ameriškem času; vrstica z datumom poznejšim od trenutka, ko jo Peek prebere, počaka do takrat. Peek zadrži tudi vrstico, zapisano več kot 12 ur pred časom, ki ga navaja, ali več kot 6 ur pred njim v isti sekundi s takšno vrstico, oziroma vrstico iz funkcije prilagojenega sledenja sistema (轨迹定制), ki lahko paket postavi v tujino še pred prihodom na letališče: to so napovedi, ne skeniranja. Zgodovina se takrat do dostave ali vračila začne s sporočilom »Lingdong International’s site lists the whole route in advance, delivery included. Those steps aren’t real scans.«, gumb »Show them« pa te vrstice prikaže osivljene, vsako z oznako »Predicted for« in njenim dnem, dokler ta ni napočil, ali z »Written in advance for«, ko je minil. Takšna vrstica nikoli ne šteje kot skeniranje: ne spremeni statusa in ne pošlje obvestila. Če je katera od teh vrstic dostava, katere čas je že napočil, in nobeno skeniranje ne pravi, da je bila pošiljka dostavljena ali vrnjena, Peek pod statusom doda: »Lingdong International’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller.« Peek izpusti ime prejemnika, ki ga prikazuje sledilna stran, in ne prikazuje predvidenega datuma dostave, ker ga Lingdong ne daje.
 
 Če zapis Lingdonga ne navede dostavnega prevoznika, kateremu lahko Peek preda paket, se zgodovina paketa v Peeku konča tam, kjer se konča pri Lingdongu. Edini tak prevoznik, ki ga Peek v njem prepozna, je [Swiss Post](carrier:swiss-post), kadar zapis navaja Swiss Post kot svojo linijo, vsebuje številko Swiss Post in ne navaja cilja zunaj Švice in Lihtenštajna: paket takrat prikaže »Delivery with Swiss Post« (ali »Announced to Swiss Post, not received yet«, dokler ima Swiss Post le napoved paketa brez lastnega skeniranja), Peek pa mu sledi tam takoj, ko ima Swiss Post skeniranje vsaj tako sveže kot najnovejše od Lingdonga, pri čemer ohrani skeniranja Lingdonga. Lingdong ne trdi, da pošilja s Swiss Postom. Če vam prodajalec da številko lokalnega prevoznika, jo dodajte kot samostojen paket.
 
-Medtem ko imate paket odprt, ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti na dan, ko paket prikazuje »Out for delivery« (od 6.00 po lokalnem času oziroma, kadar prevoznik poda časovno okno, pol ure pred njegovim začetkom), dokler odgovarja lastna sledilna stran Lingdonga ali Swiss Posta (prek storitev sledenja do vsakih 15 minut): od vrstic v sledenju Lingdonga ta status daje le `In consegna` pri Poste Italiane, po predaji pa ga lahko dajo skeniranja Swiss Posta. Sicer, ter po 12 urah brez novega skeniranja pri statusu »Label created« ali »Received by carrier«, oziroma po dveh dneh v drugih primerih, preverja vsako uro. Obvešča vas lahko za »Every scan«, »Important steps« ali »Delivery only«. Z Lingdongom ali prodajalcem pa ne more stopiti v stik namesto vas.
+Medtem ko imate paket odprt, ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti na dan, ko paket prikazuje »Out for delivery« (od 6.00 po lokalnem času oziroma, kadar prevoznik poda časovno okno, pol ure pred njegovim začetkom), dokler odgovarja lastna sledilna stran Lingdonga ali Swiss Posta (prek storitev sledenja do vsakih 15 minut): od vrstic v sledenju Lingdonga ta status dajeta `In consegna` pri Poste Italiane in `OUT FOR DELIVERY` podjetja, ki dostavlja, po predaji pa ga lahko dajo skeniranja Swiss Posta. Sicer, ter po 12 urah brez novega skeniranja pri statusu »Label created« ali »Received by carrier«, oziroma po dveh dneh v drugih primerih, preverja vsako uro, po sedmih dneh brez novosti pri »Label created« pa vsakih 6 ur. Obvešča vas lahko za »Every scan«, »Important steps« ali »Delivery only«. Z Lingdongom ali prodajalcem pa ne more stopiti v stik namesto vas.
 
 ## Vprašanja o sledenju Lingdong
 
 ### Kaj je Lingdong International (领东国际)?
 
-To je Shenzhen Lingdong International Freight Forwarding Co., Ltd. (深圳市领东国际货运代理有限公司), špediter iz Šendžena, ki pošilja pakete v tujino za spletne prodajalce na Kitajskem. Njegovo spletno mesto je lingdong56.com, tovorni listi pa se začnejo z `SZLD`, ki mu sledi deset številk.
+To je Shenzhen Lingdong International Freight Forwarding Co., Ltd. (深圳市领东国际货运代理有限公司), špediter iz Šendžena, ki pošilja pakete v tujino za spletne prodajalce na Kitajskem. Njegovo spletno mesto je lingdong56.com, tovorni listi pa se začnejo z `SZLD`, ki mu sledi deset števk.
 
 ### Kje lahko sledim številki za sledenje SZLD?
 

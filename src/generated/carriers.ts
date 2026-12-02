@@ -27656,6 +27656,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-urmarire-colet",
+      "title": "Urmărire GEODIS Poland: număr PL, statusuri și livrare",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-urmarire-colet",
@@ -28056,6 +28064,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu проследяване: SWECN…YQ номера, статуси и доставка",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-prosledyavane-na-pratka",
+      "title": "Проследяване GEODIS Poland: PL номер, статуси, доставка",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
     },
     {
       "id": "ecms-express",
@@ -28500,6 +28516,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-entopismos-dematos",
+      "title": "Εντοπισμός GEODIS Poland: αριθμός PL, στάδια, παράδοση",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-entopismos-dematos",
@@ -28868,6 +28892,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje Shouwu: SWECN…YQ brojevi, statusi i dostava",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-pracenje-posiljke",
+      "title": "GEODIS Poland praćenje: PL broj, statusi i dostava",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
     },
     {
       "id": "ecms-express",
@@ -29240,6 +29272,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-sledenje-posiljki",
+      "title": "GEODIS Poland sledenje: številka PL, statusi in dostava",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sledenje-posiljki",
@@ -29608,6 +29648,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu sekimas: SWECN…YQ numeriai, būsenos ir pristatymas",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-siuntos-sekimas",
+      "title": "GEODIS Poland sekimas: PL numeris, būsenos ir pristatymas",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
     },
     {
       "id": "ecms-express",
@@ -30004,6 +30052,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#be2c33"
     },
     {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-sutijuma-sekosana",
+      "title": "GEODIS Poland izsekošana: PL numurs, statusi un piegāde",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sutijuma-sekosana",
@@ -30372,6 +30428,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu jälgimine: SWECN…YQ numbrid, staatused ja tarne",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-paki-jalgimine",
+      "title": "GEODIS Poland jälgimine: PL-number, staatused ja tarne",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
     },
     {
       "id": "ecms-express",
@@ -30766,6 +30830,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Shouwu praćenje: SWECN…YQ brojevi, statusi i dostava",
       "name": "Shouwu International",
       "color": "#be2c33"
+    },
+    {
+      "id": "geodis-pl",
+      "catalog": "geodis-pl",
+      "slug": "geodis-poland-pracenje-posiljke",
+      "title": "GEODIS Poland praćenje: PL broj, statusi i dostava",
+      "name": "GEODIS Poland",
+      "color": "#3100e6"
     },
     {
       "id": "ecms-express",

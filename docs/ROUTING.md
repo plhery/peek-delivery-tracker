@@ -1286,7 +1286,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   earlier carrier names another number for the next leg. A parcel matching more than one
   other, or two naming each other, stay apart (`is_later_leg`). The merge follows the check that stores the news,
   before that news goes out, and a scan both parcels held keeps the receipts of either
-  copy, so it is announced once. The merged parcel keeps both names and histories, and
+  copy, so it is announced once. The merged parcel keeps both names and histories, a Live
+  Activity started on either leg and the numbers an email named with either, and
   the earlier parcel's id still finds it: a change sent under that id applies to the
   merged parcel.
 - Two parcels of one account under one carrier are the same parcel when the carrier's

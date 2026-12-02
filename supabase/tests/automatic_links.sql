@@ -2,6 +2,10 @@
 begin;
 insert into auth.users (id, email) values ('10000000-0000-0000-0000-000000000002', 'auto-link-test@example.test') on conflict (id) do nothing;
 insert into auth.users (id, email) values ('10000000-0000-0000-0000-000000000003', 'twin-test@example.test') on conflict (id) do nothing;
+insert into auth.sessions (id, user_id) values ('82000000-0000-0000-0000-0000000000c1', '10000000-0000-0000-0000-000000000001');
+insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
+  ('82000000-0000-0000-0000-0000000000d1', '82000000-0000-0000-0000-0000000000c1', '10000000-0000-0000-0000-000000000001',
+    '82000000-0000-0000-0000-0000000000e1', repeat('ab', 32), 'development');
 set local role service_role;
 insert into packages (id,user_id,tracking_number,label,carrier,current_stage,sync_status,carrier_data) values
  ('82000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','123459999981','Perfume','gls-de','in_transit','ok','{}'),
@@ -18,6 +22,13 @@ insert into sync_jobs (id,user_id,package_id,kind,dedupe_key) values
 insert into tracking_events (package_id,stage,description,provider_event_id) values
  ('82000000-0000-0000-0000-000000000001','accepted','GLS accepted','gls-de:auto-link'),
  ('82000000-0000-0000-0000-000000000002','in_transit','Swiss Post arrival','swiss-post:auto-link');
+-- A Live Activity and an email's twin numbers on the earlier leg.
+insert into live_activity_update_tokens (id,device_id,package_id,activity_id,token,environment) values
+ ('82000000-0000-0000-0000-0000000000b1','82000000-0000-0000-0000-0000000000d1','82000000-0000-0000-0000-000000000001','auto-link',repeat('cd',32),'development');
+insert into live_activity_event_deliveries (device_id,event_id,package_id,delivery_kind,event_created_at)
+select '82000000-0000-0000-0000-0000000000d1', id, package_id, 'update', created_at from tracking_events where provider_event_id='gls-de:auto-link';
+insert into package_twin_numbers (package_id,user_id,earlier,later) values
+ ('82000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','AUTOLINK0001','AUTOLINK0002');
 
 do $$
 declare old_generation uuid;
@@ -50,6 +61,11 @@ begin
   end if;
   if not exists(select 1 from sync_jobs where id='82000000-0000-0000-0000-000000000099' and package_id='82000000-0000-0000-0000-000000000002') then
     raise exception 'Queued refresh disappeared during merge';
+  end if;
+  if (select package_id from live_activity_update_tokens where id='82000000-0000-0000-0000-0000000000b1') is distinct from '82000000-0000-0000-0000-000000000002'
+      or not exists (select 1 from live_activity_event_deliveries where package_id='82000000-0000-0000-0000-000000000002')
+      or not exists (select 1 from package_twin_numbers where package_id='82000000-0000-0000-0000-000000000002' and earlier='AUTOLINK0001') then
+    raise exception 'The earlier leg''s Live Activity, what it showed, or its twin numbers did not follow';
   end if;
   if public.apply_tracking_sync('82000000-0000-0000-0000-000000000002', old_generation, '{"carrier_data":{}}') then
     raise exception 'Stale refresh overwrote merged tracking';

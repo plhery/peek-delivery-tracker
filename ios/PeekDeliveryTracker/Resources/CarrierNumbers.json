@@ -6,6 +6,7 @@
     "auhawk",
     "baicheng-international",
     "baijing-logistics",
+    "baisheng-international",
     "baishun",
     "baisiyu",
     "bocheng-cross-border",
@@ -63,6 +64,7 @@
     "qifly-logistics",
     "qihang-cross-border",
     "qingyuan-international",
+    "qiruida-international",
     "saijing",
     "saiyascm",
     "senyu",
@@ -197,6 +199,19 @@
       "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
     },
     "baijing-logistics": {
+      "12-345-678901": "12-345-678901",
+      " 12 - 345-678901 ": "12-345-678901",
+      "1234567-89": "1234567-89",
+      "000-12": "000-12",
+      "ab12cd-1": "AB12CD-1",
+      "1234-ab12": "1234-AB12",
+      "--ab12--cd--": "--AB12--CD--",
+      "ab_12-3": "AB_12-3",
+      "a-1": "A-1",
+      "XY2601-552": "XY2601-552",
+      "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
+    },
+    "baisheng-international": {
       "12-345-678901": "12-345-678901",
       " 12 - 345-678901 ": "12-345-678901",
       "1234567-89": "1234567-89",
@@ -955,6 +970,19 @@
       "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
     },
     "qingyuan-international": {
+      "12-345-678901": "12-345-678901",
+      " 12 - 345-678901 ": "12-345-678901",
+      "1234567-89": "1234567-89",
+      "000-12": "000-12",
+      "ab12cd-1": "AB12CD-1",
+      "1234-ab12": "1234-AB12",
+      "--ab12--cd--": "--AB12--CD--",
+      "ab_12-3": "AB_12-3",
+      "a-1": "A-1",
+      "XY2601-552": "XY2601-552",
+      "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
+    },
+    "qiruida-international": {
       "12-345-678901": "12-345-678901",
       " 12 - 345-678901 ": "12-345-678901",
       "1234567-89": "1234567-89",

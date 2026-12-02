@@ -3608,6 +3608,26 @@ value class CarrierId(val rawValue: String) {
         val ZhonghuiInternational: CarrierId get() = CarrierId("zhonghui-international")
         val ZhongsenInternational: CarrierId get() = CarrierId("zhongsen-international")
         val ZhuoyouCrossBorder: CarrierId get() = CarrierId("zhuoyou-cross-border")
+        val AochenInternational: CarrierId get() = CarrierId("aochen-international")
+        val BaishengInternational: CarrierId get() = CarrierId("baisheng-international")
+        val BhutanPost: CarrierId get() = CarrierId("bhutan-post")
+        val Bluebull: CarrierId get() = CarrierId("bluebull")
+        val Devtrans: CarrierId get() = CarrierId("devtrans")
+        val FeilixunSupplyChain: CarrierId get() = CarrierId("feilixun-supply-chain")
+        val HuajingFreight: CarrierId get() = CarrierId("huajing-freight")
+        val JituFreight: CarrierId get() = CarrierId("jitu-freight")
+        val MinghangInternational: CarrierId get() = CarrierId("minghang-international")
+        val NanpengInternational: CarrierId get() = CarrierId("nanpeng-international")
+        val OuhuaSupplyChain: CarrierId get() = CarrierId("ouhua-supply-chain")
+        val QiruidaInternational: CarrierId get() = CarrierId("qiruida-international")
+        val RwandaPost: CarrierId get() = CarrierId("rwanda-post")
+        val SaintLuciaPost: CarrierId get() = CarrierId("saint-lucia-post")
+        val Udel: CarrierId get() = CarrierId("udel")
+        val WanxiangInternational: CarrierId get() = CarrierId("wanxiang-international")
+        val YitongAnda: CarrierId get() = CarrierId("yitong-anda")
+        val YuyangInternational: CarrierId get() = CarrierId("yuyang-international")
+        val ZhuerInternational: CarrierId get() = CarrierId("zhuer-international")
+        val ZhuoxunCrossBorder: CarrierId get() = CarrierId("zhuoxun-cross-border")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7175,6 +7195,26 @@ private object CarrierIdEntries3 {
         "zhonghui-international",
         "zhongsen-international",
         "zhuoyou-cross-border",
+        "aochen-international",
+        "baisheng-international",
+        "bhutan-post",
+        "bluebull",
+        "devtrans",
+        "feilixun-supply-chain",
+        "huajing-freight",
+        "jitu-freight",
+        "minghang-international",
+        "nanpeng-international",
+        "ouhua-supply-chain",
+        "qiruida-international",
+        "rwanda-post",
+        "saint-lucia-post",
+        "udel",
+        "wanxiang-international",
+        "yitong-anda",
+        "yuyang-international",
+        "zhuer-international",
+        "zhuoxun-cross-border",
     )
 }
 

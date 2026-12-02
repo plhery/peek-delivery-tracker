@@ -3611,6 +3611,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let zhonghuiInternational = CarrierID(rawValue: "zhonghui-international")
     static let zhongsenInternational = CarrierID(rawValue: "zhongsen-international")
     static let zhuoyouCrossBorder = CarrierID(rawValue: "zhuoyou-cross-border")
+    static let aochenInternational = CarrierID(rawValue: "aochen-international")
+    static let baishengInternational = CarrierID(rawValue: "baisheng-international")
+    static let bhutanPost = CarrierID(rawValue: "bhutan-post")
+    static let bluebull = CarrierID(rawValue: "bluebull")
+    static let devtrans = CarrierID(rawValue: "devtrans")
+    static let feilixunSupplyChain = CarrierID(rawValue: "feilixun-supply-chain")
+    static let huajingFreight = CarrierID(rawValue: "huajing-freight")
+    static let jituFreight = CarrierID(rawValue: "jitu-freight")
+    static let minghangInternational = CarrierID(rawValue: "minghang-international")
+    static let nanpengInternational = CarrierID(rawValue: "nanpeng-international")
+    static let ouhuaSupplyChain = CarrierID(rawValue: "ouhua-supply-chain")
+    static let qiruidaInternational = CarrierID(rawValue: "qiruida-international")
+    static let rwandaPost = CarrierID(rawValue: "rwanda-post")
+    static let saintLuciaPost = CarrierID(rawValue: "saint-lucia-post")
+    static let udel = CarrierID(rawValue: "udel")
+    static let wanxiangInternational = CarrierID(rawValue: "wanxiang-international")
+    static let yitongAnda = CarrierID(rawValue: "yitong-anda")
+    static let yuyangInternational = CarrierID(rawValue: "yuyang-international")
+    static let zhuerInternational = CarrierID(rawValue: "zhuer-international")
+    static let zhuoxunCrossBorder = CarrierID(rawValue: "zhuoxun-cross-border")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7155,6 +7175,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .zhonghuiInternational,
         .zhongsenInternational,
         .zhuoyouCrossBorder,
+        .aochenInternational,
+        .baishengInternational,
+        .bhutanPost,
+        .bluebull,
+        .devtrans,
+        .feilixunSupplyChain,
+        .huajingFreight,
+        .jituFreight,
+        .minghangInternational,
+        .nanpengInternational,
+        .ouhuaSupplyChain,
+        .qiruidaInternational,
+        .rwandaPost,
+        .saintLuciaPost,
+        .udel,
+        .wanxiangInternational,
+        .yitongAnda,
+        .yuyangInternational,
+        .zhuerInternational,
+        .zhuoxunCrossBorder,
     ]
 
     init(from decoder: Decoder) throws {

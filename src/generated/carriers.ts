@@ -23822,6 +23822,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-vidstezhennia",
+      "title": "Відстеження HYWL: номери TRK і сканування Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-vidstezhennia",
@@ -24408,6 +24416,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-pakket-volgen",
+      "title": "HYWL volgen: Huiyi Logistics TRK-nummers en scans",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-pakket-volgen",
@@ -24840,6 +24856,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland spårning: PL-nummer, statusar och leverans",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-spara-paket",
+      "title": "HYWL spårning: Huiyi Logistics TRK-nummer och skanningar",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ecms-express",
@@ -25276,6 +25300,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-sporing",
+      "title": "HYWL sporing: Huiyi Logistics TRK-numre og scanninger",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sporing",
@@ -25686,6 +25718,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-sporing",
+      "title": "HYWL sporing: Huiyi Logistics TRK-numre og skanninger",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sporing",
@@ -26094,6 +26134,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland seuranta: PL-numero, tilat ja toimitus",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-paketin-seuranta",
+      "title": "HYWL-seuranta: Huiyi Logistics TRK-numerot ja skannaukset",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ywe",
@@ -26514,6 +26562,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-sledovani-zasilek",
+      "title": "Sledování HYWL: TRK čísla a skeny Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sledovani-zasilek",
@@ -26908,6 +26964,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-sledovanie-zasielok",
+      "title": "Sledovanie HYWL: TRK čísla a skeny Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sledovanie-zasielok",
@@ -27292,6 +27356,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland csomagkövetés: PL-szám, státuszok, kézbesítés",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-csomagkovetes",
+      "title": "HYWL csomagkövetés: Huiyi Logistics TRK-számok és skenek",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ecms-express",

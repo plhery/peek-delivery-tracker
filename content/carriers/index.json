@@ -172,7 +172,7 @@
   { "id": "wanbexpress", "catalog": "wanbexpress", "name": "WanbExpress", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "el", "lt", "uk", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "hr", "sl", "lv", "et", "sr", "ru"] },
   { "id": "gzyl", "catalog": "gzyl", "name": "GZYL", "languages": ["en", "de", "pl", "ru", "fr", "es", "nl", "bg", "el", "sk", "hr", "hu", "it", "pt", "zh", "pt-br", "sv", "cs", "ro", "lt", "lv", "uk", "et", "sl", "fi", "da", "nb", "sr"] },
   { "id": "shouwu", "catalog": "shouwu", "name": "Shouwu International", "languages": ["en", "it", "de", "fr", "es", "pt", "pl", "zh", "pt-br", "ro", "fi", "hr", "nl", "hu", "ru", "sv", "da", "nb", "cs", "sk", "bg", "el", "sl", "lt", "lv", "et", "uk", "sr"] },
-  { "id": "geodis-pl", "catalog": "geodis-pl", "name": "GEODIS Poland", "languages": ["en", "pl", "fr", "de", "es", "it", "pt", "zh", "pt-br", "sk"] },
+  { "id": "geodis-pl", "catalog": "geodis-pl", "name": "GEODIS Poland", "languages": ["en", "pl", "fr", "de", "es", "it", "pt", "zh", "pt-br", "sk", "uk", "nl", "ru", "sv", "da", "nb", "fi", "cs", "hu"] },
   { "id": "sending", "catalog": "sending", "name": "Sending", "languages": ["en", "es", "fr", "de", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "hywl", "catalog": "hywl", "name": "Huiyi Logistics", "languages": ["en", "it", "fr", "zh", "de", "ru", "es", "pt", "pt-br", "pl"] },
   { "id": "ywe", "catalog": "ywe", "name": "YWE", "languages": ["en", "de", "es", "fi", "fr", "it", "pl", "pt", "pt-br", "zh", "ru"] },

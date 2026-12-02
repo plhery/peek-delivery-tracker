@@ -4,7 +4,7 @@ description: Connect Peek to ChatGPT, Claude or Gemini and ask where your parcel
 slug: track-parcels-chatgpt-claude-gemini
 picture: Pip, the parcel with a face, leaning out of a chat window on a laptop, where a question about this week's parcels gets a short list in reply.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 ---
 
 You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT on a Plus, Pro, Business, Enterprise or Edu plan, Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it. Peek labels the feature "Beta", so it may still change.
@@ -99,7 +99,7 @@ To add parcels, give it a tracking number or the shipping part of an email: Peek
 
 ### Amazon orders
 
-Amazon's emails usually hold no tracking number. So the assistant needs to open pages and click in the browser where you're signed in to Amazon, on a computer: Claude in Chrome, or a Work chat in the ChatGPT desktop app with its browser extension. From its phone app, from a chat where it can only read your open tabs, or with a browser it runs on its own servers, it can't reach your orders, and it's told to say so rather than try, and to tell you where to copy the numbers yourself. An assistant that can browse the Amazon site you're signed in to is told to open "Your Orders", then "Track package", and send the carrier and "Tracking ID", never the order number. It may only read there: never buy, cancel, return or change anything, or sign in for you. Otherwise, find the number yourself: [our Amazon guide](guide:amazon-orders) shows where. A parcel Amazon delivers itself, with no tracking ID, is tracked only in your Amazon account.
+Amazon's emails usually hold no tracking number. So the assistant needs to open pages and click in a browser where you're signed in to Amazon. The most reliable is your own, on a computer: Claude in Chrome, or a Work chat in the ChatGPT desktop app with its browser extension. An assistant with a browser of its own in the cloud, such as a ChatGPT dot, can ask you to sign in to Amazon there; Amazon may turn such a browser away, and the assistant is told to stop then rather than work around it. From a chat with no browser, or one where it can only read your open tabs, it can't reach your orders, and it's told to say so rather than try, and to tell you where to copy the numbers yourself. An assistant that can browse the Amazon site you're signed in to is told to open "Your Orders", then "Track package", and send the carrier and "Tracking ID", never the order number. It may only read there: never buy, cancel, return or change anything, or sign in for you. Otherwise, find the number yourself: [our Amazon guide](guide:amazon-orders) shows where. A parcel Amazon delivers itself, with no tracking ID, is tracked only in your Amazon account.
 
 ## Can the assistant delete or change my parcels?
 
@@ -143,6 +143,7 @@ More cases are under "If something goes wrong" on [Peek's assistants page](https
 - [Peek on GitHub: each assistant's setup](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – steps and menu names, signing in before the last step
 - [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – plans and places, permissions, Beta, troubleshooting
 - [Peek on GitHub: the assistants' tools](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – what an assistant can list, add and edit, no delete, Amazon
+- [ChatGPT: Meet dots](https://learn.chatgpt.com/docs/dots) – a dot's own browser in the cloud and its sign-in request
 - [Peek on GitHub: the consent screen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – tick boxes, Allow, recent sign-in
 - [Peek on GitHub: Settings, Assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – address, connected assistants, Disconnect
 - [Peek: Privacy notice](https://peektracker.com/privacy.html) – what an assistant receives, what Peek keeps, 60 days, account deletion

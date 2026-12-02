@@ -288,33 +288,17 @@ describe('the MCP endpoint', () => {
     // The instructions send the model to Peek's own tools alone, never to another connector.
     expect(initialized.instructions).toContain('add_parcels');
     expect(initialized.instructions).not.toMatch(/gmail|connector|plugin/i);
-    // An Amazon import takes opening pages and clicking in a browser on the user's own computer, one they are signed in
-    // to Amazon in or can sign in to: reading their open tabs doesn't reach the page, nor does anything that runs
-    // elsewhere. An assistant that can't says so, and what the user can do, instead of trying.
+    // The instructions say where an Amazon parcel's number is and what an import takes, wherever the browser runs: one
+    // the assistant opens pages and clicks in, where the user is signed in to Amazon or can sign in themselves.
+    // amazon_import_steps says the rest: a client may keep only the start of a server's instructions.
     expect(initialized.instructions).toContain('only inside the user\'s Amazon account, under Your Orders, then Track package');
     expect(initialized.instructions).toContain('don\'t search the user\'s emails for Amazon orders');
-    expect(initialized.instructions).toContain('only if you can open pages and click in a browser on the user\'s own computer, one where they are signed in to Amazon or that they can see and sign in to themselves: Claude in Chrome, a Work chat in the ChatGPT desktop app');
-    expect(initialized.instructions).toContain('Reading the tabs they have open isn\'t enough');
-    expect(initialized.instructions).toContain('A browser that runs elsewhere (a cloud, agent or sandbox browser), web search and page fetching can\'t');
-    expect(initialized.instructions).toContain('Don\'t try them or suggest them');
-    expect(initialized.instructions).toContain('Without such a browser, as in a phone app or in a chat that can only read the user\'s tabs, don\'t start: don\'t read their tabs, browse or search their emails');
-    expect(initialized.instructions).toContain('that you can\'t open their Amazon orders from here, and why in a few words');
-    // The next steps put the quickest first: the user copies each tracking ID, and the assistant adds it.
-    expect(initialized.instructions).toContain('the quickest is to open Your Orders, then Track package on each parcel on its way, and paste each Tracking ID here, for you to add, or into Peek; or they can ask you again on a computer');
-    expect(initialized.instructions).toContain('say which parcels you added and give the next steps above for the rest');
-    // An assistant that browses the user's Amazon site reads each shipment's carrier and tracking ID, and changes nothing.
-    expect(initialized.instructions).toContain('the Amazon site the user uses (amazon.fr, .de, .it, .es, .co.uk, .nl, .com and so on: every Amazon site works the same way)');
-    expect(initialized.instructions).toContain('at /gp/css/order-history (on amazon.de, for example,');
-    expect(initialized.instructions).toContain('If Amazon asks to sign in, stop and ask the user to sign in there themselves');
-    // The tracking ID is added whatever its shape; Amazon names the carrier by a name or a code, which the assistant passes on.
-    expect(initialized.instructions).toContain('Send each tracking ID to add_parcels, alone as the text, with the item or "Amazon" as the name: Peek adds it and looks for its carrier');
-    expect(initialized.instructions).toContain('When find_carriers knows the carrier by the name Amazon writes, which may be a code such as VIR_TR, give its id as the carrier in the same call');
-    expect(initialized.instructions).toContain('Each package on its way or just delivered has its own Track package button');
-    expect(initialized.instructions).toContain('That page names the carrier after "Delivery By" and shows the "Tracking ID", with labels in the site\'s language');
     expect(initialized.instructions).toMatch(/order number .* is never one: never send it/);
-    expect(initialized.instructions).toContain('tell the user Amazon tracks that one only in their Amazon account');
+    expect(initialized.instructions).toContain('An import takes a browser you can open pages and click in, where the user is signed in to Amazon or can sign in themselves');
+    expect(initialized.instructions).toContain('Call amazon_import_steps before you start: it says which browsers fit, what to tell the user when you have none, and the steps');
     expect(initialized.instructions).toContain('On Amazon, only read: never buy, cancel, return or change anything');
-    expect(initialized.instructions).toContain('never sign in for the user or ask for their Amazon password');
+    expect(initialized.instructions).toContain('never type the user\'s Amazon password or ask for it in the chat');
+    expect((initialized.instructions as string).length).toBeLessThan(4096);
     const listed = async (secret: string, era?: 'legacy' | 'modern') => {
       const response = await mcp(secret, 'tools/list', {}, era);
       expect(response.status).toBe(200);
@@ -790,7 +774,7 @@ describe('the MCP endpoint', () => {
     const description = tools.find(({ name }) => name === 'add_parcels')!.description;
     expect(description).toContain('Never send an Amazon order number, and don\'t search the user\'s emails for Amazon orders');
     expect(description).toContain('Your Orders, then Track package');
-    expect(description).toContain('only by opening pages and clicking in a browser on the user\'s own computer');
+    expect(description).toContain('which takes a browser you can open pages and click in, where the user is signed in to Amazon or can sign in themselves');
     expect(description).toContain('Call amazon_import_steps before you try');
     vi.spyOn(service, 'getAuthAccount').mockResolvedValue({ email: null, emailConfirmed: false, locale: null });
     vi.mocked(addParcelsFromText).mockResolvedValue([]);
@@ -814,8 +798,8 @@ describe('the MCP endpoint', () => {
       expect(answer.structuredContent).toEqual({ parcels: [] });
       const told = answer.content![0]!.text;
       expect(told, text).toContain('Amazon\'s emails hold no tracking number');
-      expect(told, text).toContain('only if you can open pages and click in a browser on the user\'s own computer');
-      expect(told, text).toContain('Without such a browser, as in a phone app or in a chat that can only read the user\'s tabs, don\'t start');
+      expect(told, text).toContain('So an import takes two things: a browser you can open pages and click in, and the user signed in to Amazon in it, or able to sign in there themselves');
+      expect(told, text).toContain('When you have no browser that fits, as in a chat or a phone app that has none, a chat that can only read the user\'s tabs, or a terminal without a browser, don\'t start');
       expect(told, text).toContain(`Peek's guide shows where: https://peek.example${guideHref('en', 'amazon-orders')}`);
     }
   });
@@ -834,14 +818,39 @@ describe('the MCP endpoint', () => {
     // What it takes comes first, then what to tell the user without it, then the steps.
     const order = [
       'only inside the user\'s Amazon account',
-      'only if you can open pages and click in a browser on the user\'s own computer',
-      'Without such a browser, as in a phone app or in a chat that can only read the user\'s tabs, don\'t start',
+      'So an import takes two things: a browser you can open pages and click in, and the user signed in to Amazon in it, or able to sign in there themselves',
+      'When you have no browser that fits, as in a chat or a phone app that has none, a chat that can only read the user\'s tabs, or a terminal without a browser, don\'t start',
       `Give the user Peek's guide, which shows where with pictures: ${french}`,
-      'With one, open Your Orders',
-      'On Amazon, only read',
+      'With a browser that fits, open Your Orders',
+      'On Amazon, only read: never buy, cancel, return or change anything',
     ].map((words) => steps.indexOf(words));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((first, second) => first - second));
+    // Where the browser runs matters less than the user's sign-in: their own computer is the surest, and a browser the
+    // assistant runs elsewhere fits when the user can sign in to it themselves. Amazon turns some of those away, and
+    // the assistant then stops rather than work around it.
+    expect(steps).toContain('Where the browser runs matters less, and the products named here are examples: judge by what your own tools can do');
+    expect(steps).toContain('The surest is a browser on the user\'s own computer, where they are already signed in or which they can see and sign in to: Claude in Chrome, a Work chat in the ChatGPT desktop app');
+    expect(steps).toContain('A browser of your own that runs elsewhere, such as an agent\'s cloud computer, fits too when the user can sign in to it themselves');
+    expect(steps).toContain('as a ChatGPT dot offers: ask them to sign in to Amazon there');
+    expect(steps).toContain('when it refuses the sign-in or blocks the page, don\'t retry or work around it; use a browser on the user\'s computer if you have one, or tell the user as below');
+    expect(steps).toContain('never type their Amazon password or ask for it in the chat');
+    // Reading the open tabs doesn't reach the page, nor does a browser the user can't sign in to.
+    expect(steps).toContain('reading the tabs the user has open, since each tracking ID is behind its own button; web search and page fetching; and a browser the user can\'t sign in to');
+    // An assistant that can't says so, why, and what the user can do, the quickest first, instead of trying.
+    expect(steps).toContain('that you can\'t open their Amazon orders from here, and why in a few words (for example, that you have no browser in this chat, that you can read their tabs but not click in them, or that Amazon refused your browser)');
+    expect(steps).toContain('the quickest is to open Your Orders, then Track package on each parcel on its way, and paste each Tracking ID here, for you to add, or into Peek; or they can ask you again where you can use a browser they are signed in to Amazon in');
+    // An assistant that browses the user's Amazon site reads each shipment's carrier and tracking ID, and changes nothing.
+    expect(steps).toContain('the Amazon site the user uses (amazon.fr, .de, .it, .es, .co.uk, .nl, .com and so on: every Amazon site works the same way)');
+    expect(steps).toContain('at /gp/css/order-history (on amazon.de, for example,');
+    expect(steps).toContain('If Amazon asks to sign in, or for a code or a CAPTCHA, ask the user to do it there themselves, and go on once they have');
+    expect(steps).toContain('Each package on its way or just delivered has its own Track package button');
+    expect(steps).toContain('That page names the carrier after "Delivery By" and shows the "Tracking ID", with labels in the site\'s language');
+    // The tracking ID is added whatever its shape; Amazon names the carrier by a name or a code, which the assistant passes on.
+    expect(steps).toContain('Send each tracking ID to add_parcels, alone as the text, with the item or "Amazon" as the name: Peek adds it and looks for its carrier');
+    expect(steps).toContain('When find_carriers knows the carrier by the name Amazon writes, which may be a code such as VIR_TR, give its id as the carrier in the same call');
+    expect(steps).toContain('tell the user Amazon tracks that one only in their Amazon account, with the guide link add_parcels answers with');
+    expect(steps).toContain('If Amazon turns your browser away or shows an error, or anything else stops you before the end, say which parcels you added and give the next steps above for the rest');
     expect(addParcelsFromText).not.toHaveBeenCalled();
     // Importing is adding: a grant that may only see parcels is asked to sign in again before it starts.
     expect((await call(connect(['parcels:read']), 'amazon_import_steps', {})).result).toMatchObject({ isError: true });
@@ -915,8 +924,11 @@ describe('the MCP endpoint', () => {
     const writer = connect(['parcels:write']);
     const started = await mcp(writer, 'initialize', { protocolVersion: LATEST_PROTOCOL_VERSION, capabilities: {}, clientInfo: { name: 'example-client', version: '1.0.0' } });
     const { instructions } = (await rpc(started)).result! as { instructions: string };
-    expect(instructions).toContain('tell the user Amazon tracks that one only in their Amazon account. If Amazon shows an error');
     expect(instructions).not.toContain('guide');
+    const steps = (await call(writer, 'amazon_import_steps', {})).result!;
+    expect(steps.structuredContent).toMatchObject({ guide: null });
+    expect(steps.content![0]!.text).toContain('tell the user Amazon tracks that one only in their Amazon account. If Amazon turns your browser away');
+    expect(steps.content![0]!.text).not.toContain('guide');
     vi.mocked(addParcelsFromText).mockResolvedValue([]);
     const none = await call(writer, 'add_parcels', { text: 'Your Example Shop order has shipped.' });
     expect(none.result!.content![0]!.text).toMatch(/Your Orders, then Track package\.$/);

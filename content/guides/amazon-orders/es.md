@@ -4,7 +4,7 @@ description: Dónde encontrar el número de seguimiento de Amazon en Mis pedidos
 slug: seguimiento-pedido-amazon
 picture: Un móvil muestra el avance de un pedido, dos furgonetas se pasan un paquete y Pip lo observa.
 published: 2026-10-16
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
 El número de seguimiento de Amazon no viene en el correo del pedido: entra en tu cuenta, abre **Mis pedidos** y pulsa **Localiza tu paquete** para ver el transportista y su número de seguimiento justo debajo. El número de pedido de 17 cifras no sirve para rastrear. Copia el número de seguimiento en [Peek](/) para verlo junto a todos tus demás envíos; si reparte Amazon Logistics, puede llevar un código propio de dos letras de país y 10 cifras.
@@ -44,7 +44,7 @@ En otras webs de Amazon, los mismos botones se llaman así:
 
 ## ¿Pueden Claude o ChatGPT importar mis paquetes de Amazon?
 
-Sí, en un ordenador: el asistente tiene que controlar el navegador en el que has iniciado sesión en Amazon. Claude lo hace con Claude in Chrome, con un plan de pago de Claude; ChatGPT, desde un chat de Work en su app de escritorio, con su extensión de navegador. En el móvil, o en un chat que solo puede leer tus pestañas abiertas o que navega desde sus propios servidores, el asistente no llega a tus pedidos, y los correos de Amazon no traen el número de seguimiento.
+Sí, si el asistente puede controlar un navegador en el que has iniciado sesión en Amazon. Lo más fiable es tu propio navegador, en un ordenador: Claude lo hace con Claude in Chrome, con un plan de pago de Claude; ChatGPT, desde un chat de Work en su app de escritorio, con su extensión de navegador. Un asistente con navegador propio en la nube, como un dot de ChatGPT, puede pedirte que inicies sesión en Amazon allí, aunque Amazon puede rechazar ese navegador. En un chat sin navegador, o en uno que solo puede leer tus pestañas abiertas, el asistente no llega a tus pedidos, y los correos de Amazon no traen el número de seguimiento.
 
 ### Con Peek en el asistente
 
@@ -77,7 +77,9 @@ En los dos casos, el asistente solo lee Amazon. Si Amazon te pide iniciar sesió
 - [About Amazon: How to track your packages (en inglés)](https://www.aboutamazon.com/news/retail/track-amazon-package) – tus pedidos arriba a la derecha, el icono de la persona en la app, Track package
 - [Claude Help Center: Get started with Claude in Chrome (en inglés)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – planes de pago de Claude, el panel lateral, Claude in Chrome entre los conectores de un chat
 - [ChatGPT: Browser extension (en inglés)](https://learn.chatgpt.com/docs/chrome-extension) – se configura desde la app de escritorio de ChatGPT; lee y maneja los sitios donde has iniciado sesión desde un chat de Work allí, y también usa plugins
-- [ChatGPT: Browser (en inglés)](https://learn.chatgpt.com/codex/browser) – ChatGPT Work en la web y en el móvil navega en la nube, sin tus sesiones
+- [ChatGPT: Browser (en inglés)](https://learn.chatgpt.com/docs/browser) – ChatGPT Work en la web y en el móvil usa un navegador en la nube, aparte del tuyo, y te pide que inicies sesión allí en un sitio, en los planes Plus y Pro
+- [ChatGPT: Meet dots (en inglés)](https://learn.chatgpt.com/docs/dots) – el navegador propio de un dot en la nube, su solicitud de inicio de sesión, y que algunos sitios bloquean los navegadores en la nube
+- [Amazon.com: Conditions of Use (en inglés)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon puede limitar, con medidas técnicas, cómo usa su sitio un programa que actúa por un cliente
 - [Peek: Conectar Peek a Claude, ChatGPT o Gemini](https://peektracker.com/es/assistants) – los pasos de Peek para Claude y ChatGPT
 - [Peek en GitHub: las herramientas de los asistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – lo que Peek le dice a un asistente sobre Amazon: Your Orders, Track package, «Delivery By», «Tracking ID», solo leer
 - [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – sin cuenta, unas pocas búsquedas al día

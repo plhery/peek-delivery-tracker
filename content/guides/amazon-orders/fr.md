@@ -4,7 +4,7 @@ description: Suivi de commande Amazon : où trouver le transporteur et le numér
 slug: suivi-commande-amazon
 picture: Un téléphone affiche l'avancée d'une commande, deux camionnettes se passent un colis, et Pip regarde.
 published: 2026-10-16
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
 Pour le suivi d'une commande Amazon, ouvre **Vos commandes** puis **Suivre le colis** : Amazon y affiche le transporteur et le numéro de suivi de chaque colis, distinct du numéro de commande à 17 chiffres. Copie ce numéro dans [Peek](/) pour suivre ton colis Amazon avec tous les autres, sur tous les sites Amazon ; si Amazon livre lui-même (Amazon Logistics), le suivi reste parfois réservé à ton compte Amazon.
@@ -44,7 +44,7 @@ Sur les autres sites Amazon, les mêmes boutons s'appellent :
 
 ## Claude ou ChatGPT peuvent-ils le faire pour moi ?
 
-Oui, sur un ordinateur : l'assistant doit piloter le navigateur où tu es connecté à Amazon. Claude le fait avec Claude in Chrome, avec une offre Claude payante ; ChatGPT, depuis une conversation Work dans son application pour ordinateur, avec son extension de navigateur. Sur téléphone, ou dans une conversation qui peut seulement lire tes onglets ouverts ou qui navigue depuis ses propres serveurs, l'assistant n'a pas accès à tes commandes, et les e-mails d'Amazon ne donnent pas le numéro de suivi.
+Oui, si l'assistant peut piloter un navigateur où tu es connecté à Amazon. Le plus fiable est ton propre navigateur, sur un ordinateur : Claude le fait avec Claude in Chrome, avec une offre Claude payante ; ChatGPT, depuis une conversation Work dans son application pour ordinateur, avec son extension de navigateur. Un assistant qui a son propre navigateur dans le cloud, comme un dot de ChatGPT, peut te demander de te connecter à Amazon dans ce navigateur, mais Amazon peut le refuser. Dans une conversation sans navigateur, ou qui peut seulement lire tes onglets ouverts, l'assistant n'a pas accès à tes commandes, et les e-mails d'Amazon ne donnent pas le numéro de suivi.
 
 ### Avec Peek dans l'assistant
 
@@ -77,7 +77,9 @@ Colis en retard, ou marqué livré mais introuvable ? Lis [livré mais pas reçu
 - [About Amazon : How to track your packages (en anglais)](https://www.aboutamazon.com/news/retail/track-amazon-package) – le menu des commandes en haut à droite, l'icône en forme de personne dans l'application, Track package
 - [Claude Help Center : Get started with Claude in Chrome (en anglais)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – les offres Claude payantes, le panneau latéral, Claude in Chrome dans les connecteurs d'une conversation
 - [ChatGPT : Browser extension (en anglais)](https://learn.chatgpt.com/docs/chrome-extension) – installée depuis l'application ChatGPT pour ordinateur ; lit les sites où tu es connecté et agit dessus depuis une conversation Work dans cette application, et utilise aussi les plugins
-- [ChatGPT : Browser (en anglais)](https://learn.chatgpt.com/codex/browser) – ChatGPT Work sur le web et sur téléphone navigue dans le cloud, sans tes connexions
+- [ChatGPT : Browser (en anglais)](https://learn.chatgpt.com/docs/browser) – ChatGPT Work sur le web et sur téléphone utilise un navigateur dans le cloud, distinct du tien, et te demande de t'y connecter à un site, avec les offres Plus et Pro
+- [ChatGPT : Meet dots (en anglais)](https://learn.chatgpt.com/docs/dots) – le navigateur d'un dot dans le cloud, sa demande de connexion, et le fait que certains sites bloquent les navigateurs dans le cloud
+- [Amazon.com : Conditions of Use (en anglais)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon peut limiter, par des mesures techniques, l'usage de son site par un logiciel qui agit pour un client
 - [Peek : Connecter Peek à Claude, ChatGPT ou Gemini](https://peektracker.com/fr/assistants) – les étapes de Peek pour Claude et ChatGPT
 - [Peek sur GitHub : les outils des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – ce que Peek dit à un assistant sur Amazon : Your Orders, Track package, « Delivery By », « Tracking ID », lecture seule
 - [Peek sur GitHub : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – sans compte, quelques recherches par jour

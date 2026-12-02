@@ -4,7 +4,7 @@ description: Dove Amazon mostra il corriere e il numero di tracciamento del tuo 
 slug: tracciamento-ordine-amazon
 picture: Un telefono mostra l'avanzamento di un ordine, due furgoni si passano un pacco e Pip guarda.
 published: 2026-10-16
-updated: 2026-11-21
+updated: 2026-12-02
 ---
 
 Amazon mostra il corriere e il numero di tracciamento di ogni pacco in I miei ordini, poi Traccia il mio pacco. Copia il numero in [Peek](/) e segui il pacco insieme a tutti gli altri. Funziona allo stesso modo su ogni sito Amazon.
@@ -44,7 +44,7 @@ Sugli altri siti Amazon, gli stessi pulsanti si chiamano così:
 
 ## Claude o ChatGPT possono farlo al posto mio?
 
-Sì, da un computer: l'assistente deve controllare il browser in cui hai effettuato l'accesso ad Amazon. Claude lo fa con Claude in Chrome, con un piano Claude a pagamento; ChatGPT da una chat Work nella sua app per desktop, con la sua estensione per browser. Dal telefono, o in una chat che può solo leggere le tue schede aperte o che naviga dai propri server, l'assistente non arriva ai tuoi ordini, e le e-mail di Amazon non riportano il numero di tracciamento.
+Sì, se l'assistente può controllare un browser in cui hai effettuato l'accesso ad Amazon. Il più affidabile è il tuo browser, su un computer: Claude lo fa con Claude in Chrome, con un piano Claude a pagamento; ChatGPT da una chat Work nella sua app per desktop, con la sua estensione per browser. Un assistente con un proprio browser nel cloud, come un dot di ChatGPT, può chiederti di accedere ad Amazon lì, ma Amazon può respingere quel browser. In una chat senza browser, o che può solo leggere le tue schede aperte, l'assistente non arriva ai tuoi ordini, e le e-mail di Amazon non riportano il numero di tracciamento.
 
 ### Con Peek nell'assistente
 
@@ -77,7 +77,9 @@ Pacco in ritardo o mai arrivato? Leggi [risulta consegnato ma non è arrivato](g
 - [About Amazon: How to track your packages (in inglese)](https://www.aboutamazon.com/news/retail/track-amazon-package) – gli ordini in alto a destra sul sito, l'icona della persona nell'app, Track package
 - [Claude Help Center: Get started with Claude in Chrome (in inglese)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – piani Claude a pagamento, il pannello laterale, Claude in Chrome tra i connettori di una chat
 - [ChatGPT: Browser extension (in inglese)](https://learn.chatgpt.com/docs/chrome-extension) – si configura dall'app ChatGPT per desktop; legge i siti dove hai effettuato l'accesso e ci agisce da una chat Work nell'app, e usa anche i plugin
-- [ChatGPT: Browser (in inglese)](https://learn.chatgpt.com/codex/browser) – ChatGPT Work sul web e sul telefono naviga nel cloud, senza i tuoi accessi
+- [ChatGPT: Browser (in inglese)](https://learn.chatgpt.com/docs/browser) – ChatGPT Work sul web e sul telefono usa un browser nel cloud, separato dal tuo, e ti chiede di accedere lì a un sito, con i piani Plus e Pro
+- [ChatGPT: Meet dots (in inglese)](https://learn.chatgpt.com/docs/dots) – il browser di un dot nel cloud, la sua richiesta di accesso, e il fatto che alcuni siti bloccano i browser nel cloud
+- [Amazon.com: Conditions of Use (in inglese)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon può limitare, con misure tecniche, l'uso del suo sito da parte di un software che agisce per un cliente
 - [Peek: Collegare Peek a Claude, ChatGPT o Gemini](https://peektracker.com/it/assistants) – i passaggi di Peek per Claude e ChatGPT
 - [Peek su GitHub: gli strumenti degli assistenti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – cosa dice Peek a un assistente su Amazon: Your Orders, Track package, «Delivery By», «Tracking ID», solo lettura
 - [Peek su GitHub: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – senza account, poche ricerche al giorno

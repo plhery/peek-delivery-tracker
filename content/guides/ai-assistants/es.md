@@ -4,7 +4,7 @@ description: Conecta Peek a ChatGPT, Claude o Gemini y pregúntale dónde están
 slug: seguimiento-paquetes-chatgpt-claude-gemini
 picture: Pip, el paquete con cara, asomado a la ventana de un chat en un portátil, donde una pregunta sobre los paquetes de esta semana recibe una lista corta como respuesta.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 ---
 
 Puedes seguir tus paquetes en Claude, ChatGPT o Gemini si los conectas a [Peek](/), un localizador de paquetes gratuito: el asistente podrá decirte dónde están tus paquetes y añadir los números de seguimiento que le des. Necesitas una cuenta de Peek, y cada asistente decide quién puede: Claude con cualquier plan, ChatGPT con un plan Plus, Pro, Business, Enterprise o Edu, Gemini en inglés (en EE. UU. para adultos con una cuenta de Google personal, en otros países a través de su «Developer Mode»), y OpenClaw para quien lo ejecuta. Peek marca la función como «Beta», así que aún puede cambiar.
@@ -99,7 +99,7 @@ Para añadir paquetes, dale un número de seguimiento o la parte del correo sobr
 
 ### Pedidos de Amazon
 
-Los correos de Amazon no suelen llevar número de seguimiento. Por eso el asistente tiene que poder abrir páginas y hacer clic en el navegador en el que has iniciado sesión en Amazon, en un ordenador: Claude in Chrome o un chat de Work en la app de escritorio de ChatGPT con su extensión de navegador. Desde su app del móvil, desde un chat en el que solo puede leer tus pestañas abiertas, o con un navegador que ejecuta en sus propios servidores, no llega a tus pedidos, y se le indica que te lo diga en vez de intentarlo, y que te diga dónde copiar tú los números. Si un asistente puede navegar por la web de Amazon en la que tienes la sesión iniciada, se le indica que abra «Mis pedidos», luego «Track package», y que envíe el transportista y el «Tracking ID», nunca el número de pedido. Ahí solo puede leer: nunca comprar, cancelar, devolver ni cambiar nada, ni iniciar sesión por ti. Si no, busca tú el número: [nuestra guía de Amazon](guide:amazon-orders) te dice dónde. Un paquete que reparte la propia Amazon, sin ID de seguimiento, solo se sigue en tu cuenta de Amazon.
+Los correos de Amazon no suelen llevar número de seguimiento. Por eso el asistente tiene que poder abrir páginas y hacer clic en un navegador en el que has iniciado sesión en Amazon. Lo más fiable es el tuyo, en un ordenador: Claude in Chrome o un chat de Work en la app de escritorio de ChatGPT con su extensión de navegador. Un asistente con navegador propio en la nube, como un dot de ChatGPT, puede pedirte que inicies sesión en Amazon allí; Amazon puede rechazar ese navegador, y se le indica que entonces pare en vez de saltarse el bloqueo. Desde un chat sin navegador, o desde uno en el que solo puede leer tus pestañas abiertas, no llega a tus pedidos, y se le indica que te lo diga en vez de intentarlo, y que te diga dónde copiar tú los números. Si un asistente puede navegar por la web de Amazon en la que tienes la sesión iniciada, se le indica que abra «Mis pedidos», luego «Track package», y que envíe el transportista y el «Tracking ID», nunca el número de pedido. Ahí solo puede leer: nunca comprar, cancelar, devolver ni cambiar nada, ni iniciar sesión por ti. Si no, busca tú el número: [nuestra guía de Amazon](guide:amazon-orders) te dice dónde. Un paquete que reparte la propia Amazon, sin ID de seguimiento, solo se sigue en tu cuenta de Amazon.
 
 ## ¿Puede el asistente borrar o cambiar mis paquetes?
 
@@ -143,6 +143,7 @@ Hay más casos en «Si algo falla», en la [página de asistentes de Peek](https
 - [Peek en GitHub: la configuración de cada asistente](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – pasos y nombres de los menús, iniciar sesión antes del último paso
 - [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – planes y lugares, permisos, Beta, si algo falla
 - [Peek en GitHub: las herramientas de los asistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – lo que un asistente puede ver, añadir y editar, sin borrar, Amazon
+- [ChatGPT: Meet dots (en inglés)](https://learn.chatgpt.com/docs/dots) – el navegador propio de un dot en la nube y su solicitud de inicio de sesión
 - [Peek en GitHub: la pantalla de consentimiento](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – casillas, Permitir, inicio de sesión reciente
 - [Peek en GitHub: Ajustes, Asistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – dirección, asistentes conectados, Desconectar
 - [Peek: aviso de privacidad (en inglés)](https://peektracker.com/privacy.html) – lo que recibe un asistente, lo que guarda Peek, 60 días, borrado de la cuenta

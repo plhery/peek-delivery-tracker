@@ -4,7 +4,7 @@ description: Gdzie znaleźć numer śledzenia paczki na Amazon.pl („Moje zamó
 slug: sledzenie-zamowienia-amazon
 picture: Telefon pokazuje postęp zamówienia, dwie furgonetki przekazują sobie paczkę, a Pip się przygląda.
 published: 2026-10-16
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
 Aby sprawdzić numer śledzenia i przewoźnika paczki z **Amazon.pl**, otwórz „Moje zamówienia” i kliknij „Śledź przesyłkę” obok konkretnej przesyłki — nazwa firmy kurierskiej i numer pojawiają się pod spodem (e-maile z Amazona zwykle go nie zawierają). Skopiuj numer do [Peek](/), aby śledzić paczkę razem z innymi zamówieniami z dowolnej wersji sklepu Amazon, albo pozwól Claude lub ChatGPT na komputerze zaimportować paczki za ciebie.
@@ -44,7 +44,7 @@ Na innych stronach Amazona te same przyciski nazywają się tak:
 
 ## Czy Claude albo ChatGPT mogą zaimportować moje paczki z Amazona?
 
-Tak, na komputerze: asystent musi sterować przeglądarką, w której logujesz się na Amazonie. Claude robi to przez Claude in Chrome, w płatnym planie Claude; ChatGPT z czatu Work w swojej aplikacji na komputer, z rozszerzeniem przeglądarki. W telefonie albo w czacie, który może tylko czytać twoje otwarte karty lub przegląda strony z własnych serwerów, asystent nie dostanie się do twoich zamówień, a e-maile od Amazona nie podają numeru śledzenia.
+Tak, jeśli asystent może sterować przeglądarką, w której logujesz się na Amazonie. Najpewniej działa to w twojej własnej przeglądarce, na komputerze: Claude robi to przez Claude in Chrome, w płatnym planie Claude; ChatGPT z czatu Work w swojej aplikacji na komputer, z rozszerzeniem przeglądarki. Asystent z własną przeglądarką w chmurze, na przykład dot w ChatGPT, może poprosić cię o zalogowanie się tam na Amazonie, ale Amazon może taką przeglądarkę odrzucić. W czacie bez przeglądarki albo takim, który może tylko czytać twoje otwarte karty, asystent nie dostanie się do twoich zamówień, a e-maile od Amazona nie podają numeru śledzenia.
 
 ### Z Peek w asystencie
 
@@ -77,7 +77,9 @@ Paczka się spóźnia albo jest oznaczona jako dostarczona, ale jej nie ma? Prze
 - [About Amazon: How to track your packages (po angielsku)](https://www.aboutamazon.com/news/retail/track-amazon-package) – zamówienia w prawym górnym rogu strony, ikona osoby w aplikacji, „Track package”
 - [Claude Help Center: Get started with Claude in Chrome (po angielsku)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – płatne plany Claude, panel boczny, Claude in Chrome wśród konektorów czatu
 - [ChatGPT: Browser extension (po angielsku)](https://learn.chatgpt.com/docs/chrome-extension) – konfiguracja z aplikacji ChatGPT na komputer; czyta strony, na których korzystasz z konta po zalogowaniu, i działa na nich z czatu Work w tej aplikacji, korzysta też z wtyczek
-- [ChatGPT: Browser (po angielsku)](https://learn.chatgpt.com/codex/browser) – ChatGPT Work w wersji webowej i w telefonie korzysta z przeglądarki w chmurze, bez twoich sesji logowania
+- [ChatGPT: Browser (po angielsku)](https://learn.chatgpt.com/docs/browser) – ChatGPT Work w wersji webowej i w telefonie korzysta z przeglądarki w chmurze, osobnej od twojej, i w planach Plus i Pro prosi cię o zalogowanie się tam na stronie
+- [ChatGPT: Meet dots (po angielsku)](https://learn.chatgpt.com/docs/dots) – własna przeglądarka dota w chmurze, jego prośba o zalogowanie oraz to, że niektóre strony blokują przeglądarki w chmurze
+- [Amazon.com: Conditions of Use (po angielsku)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon może ograniczać środkami technicznymi to, jak z jego strony korzysta oprogramowanie działające w imieniu klienta
 - [Peek: Połącz Peek z Claude, ChatGPT lub Gemini](https://peektracker.com/pl/assistants) – kroki Peek dla Claude i ChatGPT
 - [Peek na GitHubie: narzędzia asystentów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – co Peek mówi asystentowi o Amazonie: Your Orders, Track package, „Delivery By”, „Tracking ID”, tylko czytanie
 - [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – bez konta kilka wyszukiwań dziennie

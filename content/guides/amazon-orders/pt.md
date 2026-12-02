@@ -4,7 +4,7 @@ description: Qual é a transportadora da tua encomenda da Amazon em Portugal (Am
 slug: seguimento-encomenda-amazon
 picture: Um telemóvel mostra o progresso de uma encomenda, duas carrinhas passam uma encomenda de uma para a outra e o Pip observa.
 published: 2026-10-16
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
 Em Portugal compras na Amazon.es: para saberes qual é a transportadora da tua encomenda Amazon (como a CTT Express ou a própria Amazon) e o número de seguimento, abre «Mis pedidos» («Os meus pedidos») e clica em «Localiza tu paquete» («Acompanhar embalagem»). Copia o número para o [Peek](/) e segues a encomenda ao lado de todas as outras — funciona da mesma maneira em todos os sites da Amazon.
@@ -48,7 +48,7 @@ Os mesmos botões, na Amazon.es e noutros sites da Amazon:
 
 ## O Claude ou o ChatGPT podem fazê-lo por mim?
 
-Sim, num computador: o assistente tem de controlar o navegador onde tens sessão iniciada na Amazon. O Claude fá-lo com o Claude in Chrome, num plano pago do Claude; o ChatGPT, a partir de uma conversa Work na sua app para computador, com a sua extensão de navegador. No telemóvel, ou numa conversa que só consegue ler os teus separadores abertos ou que navega a partir dos seus próprios servidores, o assistente não chega aos teus pedidos, e os e-mails da Amazon não trazem o número de seguimento.
+Sim, se o assistente conseguir controlar um navegador onde tens sessão iniciada na Amazon. O mais fiável é o teu próprio navegador, num computador: o Claude fá-lo com o Claude in Chrome, num plano pago do Claude; o ChatGPT, a partir de uma conversa Work na sua app para computador, com a sua extensão de navegador. Um assistente com navegador próprio na nuvem, como um dot do ChatGPT, pode pedir-te que inicies sessão na Amazon nesse navegador, mas a Amazon pode recusá-lo. Numa conversa sem navegador, ou que só consegue ler os teus separadores abertos, o assistente não chega aos teus pedidos, e os e-mails da Amazon não trazem o número de seguimento.
 
 ### Com o Peek no assistente
 
@@ -81,7 +81,9 @@ Encomenda atrasada, ou dada como entregue mas não está lá? Lê [entregue mas 
 - [About Amazon: How to track your packages (em inglês)](https://www.aboutamazon.com/news/retail/track-amazon-package) – os pedidos em cima à direita no site, o ícone da pessoa na app, Track package
 - [Claude Help Center: Get started with Claude in Chrome (em inglês)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – planos pagos do Claude, o painel lateral, o Claude in Chrome nos conectores de uma conversa
 - [ChatGPT: Browser extension (em inglês)](https://learn.chatgpt.com/docs/chrome-extension) – configurar a partir da app do ChatGPT para computador; lê os sites onde tens sessão iniciada e age neles a partir de uma conversa Work nessa app, e também usa plugins
-- [ChatGPT: Browser (em inglês)](https://learn.chatgpt.com/codex/browser) – o ChatGPT Work na web e no telemóvel navega na nuvem, sem as tuas sessões
+- [ChatGPT: Browser (em inglês)](https://learn.chatgpt.com/docs/browser) – o ChatGPT Work na web e no telemóvel usa um navegador na nuvem, separado do teu, e pede-te que inicies sessão num site nesse navegador, nos planos Plus e Pro
+- [ChatGPT: Meet dots (em inglês)](https://learn.chatgpt.com/docs/dots) – o navegador próprio de um dot na nuvem, o seu pedido de início de sessão, e que alguns sites bloqueiam navegadores na nuvem
+- [Amazon.com: Conditions of Use (em inglês)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – a Amazon pode limitar, com medidas técnicas, a forma como um software que age por um cliente usa o seu site
 - [Peek: Ligar o Peek ao Claude, ao ChatGPT ou ao Gemini](https://peektracker.com/pt/assistants) – os passos do Peek para o Claude e o ChatGPT
 - [Peek no GitHub: as ferramentas dos assistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – o que o Peek diz a um assistente sobre a Amazon: Your Orders, Track package, «Delivery By», «Tracking ID», só ler
 - [Peek no GitHub: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – sem conta, algumas pesquisas por dia

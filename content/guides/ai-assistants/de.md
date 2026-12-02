@@ -4,7 +4,7 @@ description: Verbinde Peek mit ChatGPT, Claude oder Gemini und frag, wo deine Pa
 slug: pakete-verfolgen-chatgpt-claude-gemini
 picture: Pip, das Paket mit Gesicht, lehnt sich aus einem Chatfenster auf einem Laptop, in dem eine Frage zu den Paketen dieser Woche mit einer kurzen Liste beantwortet wird.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-02
 ---
 
 Du kannst deine Pakete in Claude, ChatGPT oder Gemini verfolgen, wenn du sie mit [Peek](/) verbindest, einem kostenlosen Paket-Tracker: Der Assistent kann dir dann sagen, wo deine Pakete sind, und die Sendungsnummern hinzufügen, die du ihm gibst. Du brauchst ein Peek-Konto, und wer es nutzen kann, legt jeder Assistent selbst fest: Claude mit jedem Tarif, ChatGPT mit einem Plus-, Pro-, Business-, Enterprise- oder Edu-Tarif, Gemini auf Englisch (in den USA für Erwachsene mit einem privaten Google-Konto, anderswo über seinen „Developer Mode“) und OpenClaw für alle, die es selbst betreiben. Peek kennzeichnet die Funktion mit „Beta“, sie kann sich also noch ändern.
@@ -99,7 +99,7 @@ Um Pakete hinzuzufügen, gib ihm eine Sendungsnummer oder den Versandteil einer 
 
 ### Amazon-Bestellungen
 
-Amazons E-Mails enthalten meist keine Sendungsnummer. Der Assistent muss deshalb in dem Browser, in dem du bei Amazon angemeldet bist, Seiten öffnen und klicken können, auf einem Computer: Claude in Chrome oder ein Work-Chat in der ChatGPT-Desktop-App mit der Browser-Erweiterung von ChatGPT. Aus seiner Handy-App, aus einem Chat, in dem er deine offenen Tabs nur lesen kann, oder mit einem Browser, den er auf seinen eigenen Servern betreibt, kommt er nicht an deine Bestellungen, und er ist angewiesen, das zu sagen, statt es zu versuchen, und dir zu sagen, wo du die Nummern selbst kopierst. Ein Assistent, der die Amazon-Seite aufrufen kann, auf der du angemeldet bist, wird angewiesen, „Meine Bestellungen“ zu öffnen, dann „Track package“, und den Paketdienst und die „Tracking ID“ zu schicken, nie die Bestellnummer. Er darf dort nur lesen: nie etwas kaufen, stornieren, zurückschicken oder ändern und sich nie für dich anmelden. Sonst such die Nummer selbst: [Unser Amazon-Ratgeber](guide:amazon-orders) zeigt, wo sie steht. Ein Paket, das Amazon selbst zustellt und für das es keine Sendungsnummer gibt, verfolgst du nur in deinem Amazon-Konto.
+Amazons E-Mails enthalten meist keine Sendungsnummer. Der Assistent muss deshalb in einem Browser, in dem du bei Amazon angemeldet bist, Seiten öffnen und klicken können. Am zuverlässigsten ist dein eigener, auf einem Computer: Claude in Chrome oder ein Work-Chat in der ChatGPT-Desktop-App mit der Browser-Erweiterung von ChatGPT. Ein Assistent mit eigenem Browser in der Cloud, etwa ein Dot von ChatGPT, kann dich bitten, dich dort bei Amazon anzumelden; Amazon kann einen solchen Browser abweisen, und der Assistent ist angewiesen, dann aufzuhören, statt die Sperre zu umgehen. Aus einem Chat ohne Browser oder einem, in dem er deine offenen Tabs nur lesen kann, kommt er nicht an deine Bestellungen, und er ist angewiesen, das zu sagen, statt es zu versuchen, und dir zu sagen, wo du die Nummern selbst kopierst. Ein Assistent, der die Amazon-Seite aufrufen kann, auf der du angemeldet bist, wird angewiesen, „Meine Bestellungen“ zu öffnen, dann „Track package“, und den Paketdienst und die „Tracking ID“ zu schicken, nie die Bestellnummer. Er darf dort nur lesen: nie etwas kaufen, stornieren, zurückschicken oder ändern und sich nie für dich anmelden. Sonst such die Nummer selbst: [Unser Amazon-Ratgeber](guide:amazon-orders) zeigt, wo sie steht. Ein Paket, das Amazon selbst zustellt und für das es keine Sendungsnummer gibt, verfolgst du nur in deinem Amazon-Konto.
 
 ## Kann der Assistent meine Pakete löschen oder ändern?
 
@@ -143,6 +143,7 @@ Weitere Fälle stehen unter „Wenn etwas nicht klappt“ auf [Peeks Seite zu As
 - [Peek auf GitHub: Einrichtung der einzelnen Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – Schritte und Menünamen, Anmeldung vor dem letzten Schritt
 - [Peek auf GitHub: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – Tarife und Orte, Berechtigungen, Beta, Hilfe bei Problemen
 - [Peek auf GitHub: die Werkzeuge der Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – was ein Assistent auflisten, hinzufügen und bearbeiten kann, kein Löschen, Amazon
+- [ChatGPT: Meet dots (auf Englisch)](https://learn.chatgpt.com/docs/dots) – der eigene Browser eines Dots in der Cloud und seine Anmeldeanfrage
 - [Peek auf GitHub: der Zustimmungsbildschirm](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – Kästchen, Erlauben, frische Anmeldung
 - [Peek auf GitHub: Einstellungen, Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – Adresse, verbundene Assistenten, Trennen
 - [Peek: Datenschutzhinweis (auf Englisch)](https://peektracker.com/privacy.html) – was ein Assistent bekommt, was Peek speichert, 60 Tage, Löschen des Kontos

@@ -4,7 +4,7 @@ description: Amazon-Sendungsnummer finden unter „Meine Bestellungen“ und „
 slug: amazon-sendungsverfolgung
 picture: Ein Handy zeigt den Fortschritt einer Bestellung, zwei Lieferwagen reichen sich ein Paket weiter, und Pip schaut zu.
 published: 2026-10-16
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
 Die Amazon-Sendungsnummer steht nicht in den E-Mails von Amazon, sondern in deinem Konto unter „Meine Bestellungen“ und dann „Sendung verfolgen“ – direkt unter dem Namen des Paketdiensts. Die 17-stellige Bestellnummer ist keine Sendungsnummer. Kopier die Sendungsnummer einfach in [Peek](/), um dein Paket neben allen anderen zu verfolgen; liefert Amazon selbst (Amazon Logistics), zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern.
@@ -44,7 +44,7 @@ Auf anderen Amazon-Seiten heißen dieselben Buttons so:
 
 ## Können Claude oder ChatGPT meine Amazon-Sendungsnummern finden?
 
-Ja, an einem Computer: Der Assistent muss den Browser steuern, in dem du bei Amazon angemeldet bist. Claude macht das mit Claude in Chrome, mit einem bezahlten Claude-Tarif; ChatGPT aus einem Work-Chat in seiner Desktop-App, mit seiner Browser-Erweiterung. Auf dem Handy oder in einem Chat, der deine offenen Tabs nur lesen kann oder von seinen eigenen Servern aus surft, kommt der Assistent nicht an deine Bestellungen, und in den E-Mails von Amazon steht die Sendungsnummer nicht.
+Ja, wenn der Assistent einen Browser steuern kann, in dem du bei Amazon angemeldet bist. Am zuverlässigsten ist dein eigener Browser an einem Computer: Claude macht das mit Claude in Chrome, mit einem bezahlten Claude-Tarif; ChatGPT aus einem Work-Chat in seiner Desktop-App, mit seiner Browser-Erweiterung. Ein Assistent mit eigenem Browser in der Cloud, etwa ein Dot von ChatGPT, kann dich stattdessen bitten, dich dort bei Amazon anzumelden; Amazon kann einen solchen Browser aber abweisen. In einem Chat ohne Browser oder einem, der deine offenen Tabs nur lesen kann, kommt der Assistent nicht an deine Bestellungen, und in den E-Mails von Amazon steht die Sendungsnummer nicht.
 
 ### Mit Peek im Assistenten
 
@@ -77,7 +77,9 @@ Paket zu spät oder als zugestellt markiert, aber nicht da? Lies [zugestellt, ab
 - [About Amazon: How to track your packages (auf Englisch)](https://www.aboutamazon.com/news/retail/track-amazon-package) – die Bestellungen oben rechts auf der Website, das Personensymbol in der App, Track package
 - [Claude Help Center: Get started with Claude in Chrome (auf Englisch)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome) – bezahlte Claude-Tarife, das Seitenfenster, Claude in Chrome unter den Konnektoren eines Chats
 - [ChatGPT: Browser extension (auf Englisch)](https://learn.chatgpt.com/docs/chrome-extension) – Einrichtung über die ChatGPT-Desktop-App; liest und bedient Websites, bei denen du angemeldet bist, aus einem Work-Chat dort, und nutzt auch Plugins
-- [ChatGPT: Browser (auf Englisch)](https://learn.chatgpt.com/codex/browser) – ChatGPT Work im Web und auf dem Handy surft in der Cloud, ohne deine Anmeldungen
+- [ChatGPT: Browser (auf Englisch)](https://learn.chatgpt.com/docs/browser) – ChatGPT Work im Web und auf dem Handy nutzt einen Browser in der Cloud, getrennt von deinem, und bittet dich in den Tarifen Plus und Pro, dich dort bei einer Website anzumelden
+- [ChatGPT: Meet dots (auf Englisch)](https://learn.chatgpt.com/docs/dots) – der eigene Browser eines Dots in der Cloud, seine Anmeldeanfrage, und dass manche Websites Cloud-Browser blockieren
+- [Amazon.com: Conditions of Use (auf Englisch)](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon kann mit technischen Mitteln einschränken, wie Software, die für einen Kunden handelt, seine Website nutzt
 - [Peek: Peek mit Claude, ChatGPT oder Gemini verbinden](https://peektracker.com/de/assistants) – Peeks Schritte für Claude und ChatGPT
 - [Peek auf GitHub: die Tools für Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – was Peek einem Assistenten über Amazon sagt: Your Orders, Track package, „Delivery By“, „Tracking ID“, nur lesen
 - [Peek auf GitHub: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – ohne Konto ein paar Abfragen am Tag

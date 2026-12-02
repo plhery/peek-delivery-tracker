@@ -561,7 +561,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         try await URLSession.shared.data(for: request)
     }
 
-    private let cacheURL: URL?
+    private var cacheURL: URL?
     private let loader: Loader
     private var cachedETag: String?
     private var lastRefreshAttempt: Date?
@@ -611,6 +611,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             return .skipped
         }
         lastRefreshAttempt = now
+        let target = cacheURL
 
         var request = URLRequest(url: apiBaseURL.appending(path: "api/carriers"))
         request.cachePolicy = .reloadIgnoringLocalCacheData
@@ -622,6 +623,8 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
         do {
             let (data, response) = try await loader(request)
+            // The app switched servers meanwhile: this answer is the last one's.
+            guard target == cacheURL else { return .skipped }
             guard let response = response as? HTTPURLResponse else { return .failed }
             if response.statusCode == 304 { return .notModified }
             guard response.statusCode == 200,
@@ -641,6 +644,23 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             return .updated
         } catch {
             return .failed
+        }
+    }
+
+    /// The app switched servers: the catalog is the one kept for the new server, or the bundled one, until that server
+    /// is asked (`refresh`).
+    @MainActor
+    func use(cacheURL: URL?, bundle: Bundle = .main) {
+        self.cacheURL = cacheURL
+        lastRefreshAttempt = nil
+        if let cacheURL, let cached = Self.cachedContract(at: cacheURL) {
+            definitions = cached.definitions
+            guidePages = cached.guidePages
+            cachedETag = cached.etag
+        } else {
+            definitions = Self.bundledDefinitions(in: bundle)
+            guidePages = false
+            cachedETag = nil
         }
     }
 

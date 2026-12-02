@@ -187,6 +187,8 @@ final class ParcelStore: ObservableObject {
     private var deliveryActivityStateTasks: [String: Task<Void, Never>] = [:]
     private var pendingJobIDs = Set<UUID>()
     private var isActive = true
+    /// Set once the app left this store's server (`leaveServer`): nothing starts on it again.
+    private var retired = false
     private var identityObservation: AnyCancellable?
     private var timeZoneObservation: AnyCancellable?
     private var deviceTokenFailureObservation: AnyCancellable?
@@ -221,7 +223,8 @@ final class ParcelStore: ObservableObject {
     private let notificationOptOutKey = NotificationDeviceKeys.optOut
     private let nativePushRegisteredKey = "sdt.notificationsNativePushRegistered.v1"
     private let notificationOwnerKey = NotificationDeviceKeys.owner
-    private let nativePushRevocationKey = NotificationDeviceKeys.revocation
+    /// Kept per server (`AppConfiguration.storageSuffix`): a token left on one server is taken off that one.
+    private let nativePushRevocationKey: String
     private let forwardedTokenKey = NotificationDeviceKeys.forwarded
     private let demoNotificationsKey = NotificationDeviceKeys.demo
     /// Each server knows this device by its own id (`AppConfiguration.storageSuffix`).
@@ -235,6 +238,7 @@ final class ParcelStore: ObservableObject {
         self.localizer = localizer
         self.transport = transport
         installationID = Self.installationIdentifier(key: Self.installationIDKey + configuration.storageSuffix)
+        nativePushRevocationKey = NotificationDeviceKeys.revocation + configuration.storageSuffix
         NotificationDevicePolicy.repairAccountChangeOptOut(.standard)
         deliveryWidgetStore = DeliveryWidgetSharedStore(
             appGroupIdentifier: configuration.appGroupIdentifier,
@@ -608,6 +612,7 @@ final class ParcelStore: ObservableObject {
     }
 
     func start() async {
+        guard !retired else { return }
         try? liveActivityRevocations.queue(except: session.user?.id)
         liveActivityRevocations.retry()
         pollingTask?.cancel()
@@ -673,6 +678,7 @@ final class ParcelStore: ObservableObject {
     /// `hidden`: read with no window on screen, as the menu bar reads it; the service then doesn't count it as a look
     /// at the parcels, which would check them sooner.
     func load(showSpinner: Bool = false, hidden: Bool = false) async {
+        guard !retired else { return }
         if isGuest { await loadDeviceParcels(hidden: hidden); return }
         await loadAccountParcels(showSpinner: showSpinner, hidden: hidden)
         // The links forgotten on this iPhone before the service could be told reach it as a guest's refresh sends them,
@@ -1584,6 +1590,22 @@ final class ParcelStore: ObservableObject {
         if let userID = session.user?.id { cache.delete(userID: userID) }
         session.forceSignOut()
         parcels = []
+    }
+
+    /// Before the app switches servers (`AppStores.switchServer`). The parcels followed here without an account stop
+    /// their notifications from this server and stay on its list, for a switch back; an account signs out, with its
+    /// notifications and Live Activities; the widgets clear, and the store stops. A sign-out that fails throws, and
+    /// the app stays.
+    func leaveServer() async throws {
+        if !isDemo { await device.alertsOff() }
+        if session.isAuthenticated, !isDemo { try await signOut() }
+        retired = true
+        isActive = false
+        pollingTask?.cancel()
+        jobMonitoringTask?.cancel()
+        downRetryTask?.cancel()
+        refreshTask?.cancel()
+        clearDeliverySurfaces()
     }
 
     func signOut() async throws {
@@ -2584,6 +2606,7 @@ final class ParcelStore: ObservableObject {
     }
 
     private func beginPolling() {
+        guard !retired else { return }
         pollingTask?.cancel()
         pollingTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -2651,6 +2674,7 @@ final class ParcelStore: ObservableObject {
     /// Asks again while the list is on screen: soon and a few times while a parcel waits for its
     /// carrier's first answer, then at the pace of the signed-in list.
     private func beginDevicePolling() {
+        guard !retired else { return }
         pollingTask?.cancel()
         pollingTask = Task { [weak self] in
             var round = 0

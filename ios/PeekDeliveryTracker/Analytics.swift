@@ -172,6 +172,8 @@ final class DeliveryAnalytics {
     /// That service's `AppConfiguration.storageSuffix`, which keeps its counting id apart.
     private var suffix = ""
     private var counting = false
+    /// Raised as the app leaves a server, so a start begun there doesn't finish on the next one.
+    private var serverGeneration = 0
     /// The parcels this device follows without an account, read when the install is counted.
     var followedHere: @MainActor () -> Int = { 0 }
 
@@ -184,12 +186,14 @@ final class DeliveryAnalytics {
         return
         #else
         guard app.mode == .api else { disabled = true; queue.removeAll(); return }
+        let generation = serverGeneration
         starting = true
-        defer { starting = false }
+        defer { if generation == serverGeneration { starting = false } }
         do {
             let request = URLRequest(url: app.apiBaseURL.appending(path: "api/analytics/config"),
                                      cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
             let (data, response) = try await transport.data(for: request)
+            guard generation == serverGeneration else { return }
             guard (response as? HTTPURLResponse)?.statusCode == 200,
                   let value = try JSONDecoder().decode(Configuration?.self, from: data),
                   value.valid(for: app.apiBaseURL) else { disabled = true; queue.removeAll(); return }
@@ -200,8 +204,26 @@ final class DeliveryAnalytics {
             started = true
             action("app-open")
             flush()
-        } catch { queue.removeAll() /* Try configuration again on next foreground. */ }
+        } catch {
+            // Try configuration again on next foreground.
+            if generation == serverGeneration { queue.removeAll() }
+        }
         #endif
+    }
+
+    /// The app switches servers: what was set up with this one goes, and the next `start` asks the new one, which
+    /// counts the install with its own id.
+    func leaveServer() {
+        serverGeneration += 1
+        starting = false
+        configuration = nil
+        origin = nil
+        suffix = ""
+        cache = nil
+        started = false
+        disabled = false
+        queue.removeAll()
+        lastView = ""
     }
 
     func view(_ next: String, mode nextMode: Mode? = nil) {

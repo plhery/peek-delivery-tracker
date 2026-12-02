@@ -541,6 +541,9 @@ final class ServerSettingTests: XCTestCase {
                                                                                  instance: instance)).storageSuffix, "")
 
         // Peek's server reads what it always did.
+        XCTAssertEqual(LiveActivityRevocations.persistenceService(builtIn), "com.plhery.PeekDeliveryTracker.liveActivityRevocations")
+        XCTAssertEqual(LiveActivityRevocations.persistenceService(other),
+                       "com.plhery.PeekDeliveryTracker.liveActivityRevocations-parcels.example:8443")
         let peek = DeviceParcelFiles()
         XCTAssertEqual(peek.folder, "DeviceParcels")
         XCTAssertEqual(peek.keychainService, "com.plhery.PeekDeliveryTracker.deviceParcels")

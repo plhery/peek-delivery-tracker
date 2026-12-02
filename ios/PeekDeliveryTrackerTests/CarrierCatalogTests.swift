@@ -2183,6 +2183,36 @@ final class CarrierCatalogTests: XCTestCase {
     }
 
     @MainActor
+    func testASwitchOfServersReadsThatServersCatalogAndDropsTheLastOnesAnswer() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "catalog-switch-\(UUID().uuidString)", directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let peekCache = folder.appending(path: "carrier-catalog-v7.json")
+        let otherCache = folder.appending(path: "carrier-catalog-v7-parcels.example.json")
+        let site = URL(string: "https://delivery.example")!
+        let served = try Self.catalogData(guidePages: true)
+        let switching = SwitchingCatalog()
+        let catalog = try CarrierCatalog(data: Self.bundledCatalogData, cacheURL: peekCache, loader: { request in
+            await switching.during()
+            return (served, Self.response(for: request, status: 200, headers: ["ETag": "\"guides-v1\""]))
+        })
+        let first = await catalog.refresh(from: site, force: true)
+        XCTAssertEqual(first, .updated)
+        XCTAssertTrue(catalog.guidePages)
+
+        catalog.use(cacheURL: otherCache)
+        XCTAssertFalse(catalog.guidePages, "A server not asked yet starts from the bundled catalog")
+        catalog.use(cacheURL: peekCache)
+        XCTAssertTrue(catalog.guidePages, "Switching back finds the catalog kept for that server")
+
+        // A switch while the last server answers: its answer is dropped, and the new server's file stays unwritten.
+        switching.action = { catalog.use(cacheURL: otherCache) }
+        let dropped = await catalog.refresh(from: site, force: true)
+        XCTAssertEqual(dropped, .skipped)
+        XCTAssertFalse(catalog.guidePages)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: otherCache.path))
+    }
+
+    @MainActor
     func testRefreshedDefinitionsReplaceRememberedDetections() async throws {
         let catalog = try CarrierCatalog(
             data: Self.bundledCatalogData,
@@ -2994,4 +3024,15 @@ enum PhoneDigitsCatalog {
     """#.utf8)
 
     static func make() throws -> CarrierCatalog { try CarrierCatalog(data: data) }
+}
+
+/// Runs a switch of servers while the catalog's request is out.
+private final class SwitchingCatalog: @unchecked Sendable {
+    var action: (@MainActor () -> Void)?
+
+    func during() async {
+        guard let action else { return }
+        self.action = nil
+        await MainActor.run { action() }
+    }
 }

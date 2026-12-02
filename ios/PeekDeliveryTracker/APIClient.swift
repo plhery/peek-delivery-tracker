@@ -960,10 +960,15 @@ final class LiveActivityRevocations {
     private var registrations: [Registration]
     private var retryTask: Task<Void, Never>?
 
-    init(configuration: AppConfiguration, transport: URLSession = .shared,
-         persistence: any SessionPersistence = KeychainStore(service: "com.plhery.PeekDeliveryTracker.liveActivityRevocations")) {
+    /// Each server's registrations are kept apart (`AppConfiguration.storageSuffix`).
+    static func persistenceService(_ configuration: AppConfiguration) -> String {
+        "com.plhery.PeekDeliveryTracker.liveActivityRevocations" + configuration.storageSuffix
+    }
+
+    init(configuration: AppConfiguration, transport: URLSession = .shared, persistence: (any SessionPersistence)? = nil) {
         self.configuration = configuration
         self.transport = transport
+        let persistence = persistence ?? KeychainStore(service: Self.persistenceService(configuration))
         self.persistence = persistence
         registrations = persistence.load() ?? []
     }

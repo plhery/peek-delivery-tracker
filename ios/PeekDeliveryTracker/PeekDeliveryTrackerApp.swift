@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 @main
@@ -7,12 +8,7 @@ struct PeekDeliveryTrackerApp: App {
     #else
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     #endif
-    @StateObject private var session: SessionStore
-    @StateObject private var parcels: ParcelStore
-    @StateObject private var localizer: Localizer
-    @StateObject private var invitation = FriendInvitationStore()
-    @StateObject private var friendsActivity = FriendsActivityStore()
-    @StateObject private var links: ParcelLinkStore
+    @StateObject private var app: AppStores
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.defaultValue
     #if os(macOS)
     @AppStorage(MenuBarExtraSettings.shownKey) private var menuBarShown = true
@@ -21,24 +17,7 @@ struct PeekDeliveryTrackerApp: App {
     init() {
         CrashReports.start()
         AppNotices.nameApp()
-        let localizer = Localizer(sharedClockDefaults: DeviceClock.sharedDefaults())
-        let session = SessionStore(configuration: .current)
-        let parcels = ParcelStore(
-            configuration: .current,
-            session: session,
-            localizer: localizer
-        )
-        _localizer = StateObject(wrappedValue: localizer)
-        _session = StateObject(wrappedValue: session)
-        _parcels = StateObject(wrappedValue: parcels)
-        #if os(macOS)
-        parcels.keepMenuBarCurrent()
-        #endif
-        #if DEBUG
-        _links = StateObject(wrappedValue: ParcelLinkStore.debugPreview() ?? ParcelLinkStore())
-        #else
-        _links = StateObject(wrappedValue: ParcelLinkStore())
-        #endif
+        _app = StateObject(wrappedValue: AppStores())
         // Build lookup tables off the main thread before the first card or parcel needs them.
         Task.detached(priority: .utility) {
             _ = CarrierBrandAssets.shared
@@ -56,7 +35,7 @@ struct PeekDeliveryTrackerApp: App {
         }
         .defaultSize(width: 1180, height: 820)
         .windowResizability(.contentMinSize)
-        .commands { PeekCommands(localizer: localizer) }
+        .commands { PeekCommands(localizer: app.localizer) }
 
         Settings {
             stores(SettingsWindow())
@@ -73,7 +52,7 @@ struct PeekDeliveryTrackerApp: App {
         WindowGroup {
             stores(RootView().background { AnalyticsLifecycleObserver() })
         }
-        .commands { PeekCommands(localizer: localizer) }
+        .commands { PeekCommands(localizer: app.localizer) }
         #endif
     }
 
@@ -89,18 +68,70 @@ struct PeekDeliveryTrackerApp: App {
     }
     #endif
 
+    /// A switch of servers makes the stores again: `id` gives the views that held the last ones a fresh start.
     private func stores(_ content: some View) -> some View {
         content
-            .environmentObject(session)
-            .environmentObject(parcels)
-            .environmentObject(localizer)
-            .environmentObject(invitation)
-            .environmentObject(friendsActivity)
-            .environmentObject(links)
-            .environment(\.locale, localizer.language.locale)
-            .environment(\.distanceUnit, localizer.distanceUnit)
+            .id(app.generation)
+            .environmentObject(app)
+            .environmentObject(app.session)
+            .environmentObject(app.parcels)
+            .environmentObject(app.localizer)
+            .environmentObject(app.invitation)
+            .environmentObject(app.friendsActivity)
+            .environmentObject(app.links)
+            .environment(\.locale, app.localizer.language.locale)
+            .environment(\.distanceUnit, app.localizer.distanceUnit)
             .background { AppWindowAppearance(appearance: appearance) }
             .tint(Brand.accent)
+    }
+}
+
+/// The stores the app's windows share. Switching servers (Settings › Account & data › Advanced › Server) leaves the
+/// current server, then makes them again for the new one.
+@MainActor
+final class AppStores: ObservableObject {
+    @Published private(set) var generation = 0
+    let localizer: Localizer
+    private(set) var session: SessionStore
+    private(set) var parcels: ParcelStore
+    private(set) var links: ParcelLinkStore
+    private(set) var invitation: FriendInvitationStore
+    private(set) var friendsActivity: FriendsActivityStore
+    private var language: AnyCancellable?
+
+    init() {
+        let localizer = Localizer(sharedClockDefaults: DeviceClock.sharedDefaults())
+        self.localizer = localizer
+        (session, parcels, links, invitation, friendsActivity) = Self.make(localizer: localizer)
+        // The scenes read the language and units for every window.
+        language = localizer.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
+    }
+
+    private static func make(localizer: Localizer)
+        -> (SessionStore, ParcelStore, ParcelLinkStore, FriendInvitationStore, FriendsActivityStore) {
+        let configuration = AppConfiguration.current
+        let session = SessionStore(configuration: configuration)
+        let parcels = ParcelStore(configuration: configuration, session: session, localizer: localizer)
+        #if os(macOS)
+        parcels.keepMenuBarCurrent()
+        #endif
+        #if DEBUG
+        let links = ParcelLinkStore.debugPreview() ?? ParcelLinkStore()
+        #else
+        let links = ParcelLinkStore()
+        #endif
+        return (session, parcels, links, FriendInvitationStore(), FriendsActivityStore())
+    }
+
+    /// Leaves this server (`ParcelStore.leaveServer`), then works with `choice`, nil for the build's own. Nothing
+    /// changes when leaving fails, such as a sign-out that couldn't finish.
+    func switchServer(to choice: ServerChoice?) async throws {
+        try await parcels.leaveServer()
+        ServerSetting.use(choice)
+        DeliveryAnalytics.shared.leaveServer()
+        CarrierCatalog.shared.use(cacheURL: CarrierCatalog.defaultCacheURL(suffix: AppConfiguration.current.storageSuffix))
+        (session, parcels, links, invitation, friendsActivity) = Self.make(localizer: localizer)
+        generation += 1
     }
 }
 

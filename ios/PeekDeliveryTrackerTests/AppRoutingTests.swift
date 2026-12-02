@@ -465,3 +465,67 @@ final class ShareInboxTests: XCTestCase {
         }
     }
 }
+
+final class ServerSettingTests: XCTestCase {
+    private let answer = Data("""
+    {"apiVersion":1,"name":"Parcels","auth":{"supabaseUrl":"https://supabase.parcels.example","publishableKey":"sb_publishable_example",
+    "email":false,"google":true,"apple":true,"oidc":{"provider":"custom:company","name":"Company"}},
+    "push":{"vapidPublicKey":"BKey","apnsBundleId":null,"fcmProjectId":null}}
+    """.utf8)
+    private let builtIn = AppConfiguration(
+        mode: .api, apiBaseURL: URL(string: "https://peektracker.com")!, supabaseURL: URL(string: "https://supabase.peek.example"),
+        supabasePublishableKey: "sb_publishable_peek", googleAuthEnabled: true, appleAuthEnabled: true, emailOTPEnabled: true,
+        appGroupIdentifier: "group.example", linkHosts: ["delivery.plhery.com"]
+    )
+
+    func testATypedAddressNamesAnHTTPSOrigin() {
+        XCTAssertEqual(ServerSetting.origin(from: " parcels.example.com "), URL(string: "https://parcels.example.com"))
+        XCTAssertEqual(ServerSetting.origin(from: "https://Parcels.Example.com/app?x=1#top"), URL(string: "https://parcels.example.com"))
+        XCTAssertEqual(ServerSetting.origin(from: "https://parcels.example.com:443"), URL(string: "https://parcels.example.com"))
+        XCTAssertEqual(ServerSetting.origin(from: "parcels.example.com:8443/"), URL(string: "https://parcels.example.com:8443"))
+        for refused in ["", "http://parcels.example.com", "https://user:secret@parcels.example.com", "parcels example", "ftp://parcels.example.com"] {
+            XCTAssertNil(ServerSetting.origin(from: refused), refused)
+        }
+    }
+
+    func testTheServersAnswerSaysWhetherTheAppCanUseIt() throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        XCTAssertEqual(instance.name, "Parcels")
+        XCTAssertEqual(ServerSetting.instance(from: answer, status: 503), .failure(.unreachable))
+        XCTAssertEqual(ServerSetting.instance(from: Data("<html>".utf8), status: 200), .failure(.notPeek))
+        let older = Data(String(decoding: answer, as: UTF8.self).replacingOccurrences(of: "\"apiVersion\":1", with: "\"apiVersion\":0").utf8)
+        XCTAssertEqual(ServerSetting.instance(from: older, status: 200), .failure(.tooOld))
+        XCTAssertEqual(ServerSetting.Failure.tooOld.messageKey, "server.tooOld")
+    }
+
+    func testAnotherServerSignsInItsOwnWayButNeverWithApple() throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let other = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://parcels.example")!, instance: instance))
+        XCTAssertEqual(other.apiBaseURL, URL(string: "https://parcels.example"))
+        XCTAssertEqual(other.supabaseURL, URL(string: "https://supabase.parcels.example"))
+        XCTAssertEqual(other.supabasePublishableKey, "sb_publishable_example")
+        XCTAssertTrue(other.googleAuthEnabled)
+        XCTAssertFalse(other.appleAuthEnabled)
+        XCTAssertFalse(other.emailOTPEnabled)
+        XCTAssertTrue(other.oidcAuthEnabled)
+        XCTAssertEqual(other.oidcName, "Company")
+        XCTAssertEqual(other.linkHosts, [])
+        XCTAssertEqual(other.appGroupIdentifier, "group.example")
+        // A server without sign-in follows parcels without an account; the build's own server needs no choice.
+        var withoutSignIn = instance
+        withoutSignIn.auth = nil
+        XCTAssertFalse(ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://parcels.example")!,
+                                                                                  instance: withoutSignIn)).authenticationConfigured)
+        let own = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://peektracker.com")!, instance: instance))
+        XCTAssertTrue(own.appleAuthEnabled)
+        XCTAssertEqual(own.linkHosts, ["delivery.plhery.com"])
+    }
+
+    func testOnlyAServerHoldingTheAppsKeyNotifiesTheApp() throws {
+        var instance = try ServerSetting.instance(from: answer, status: 200).get()
+        XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.plhery.PeekDeliveryTracker"))
+        instance.push.apnsBundleID = "com.plhery.PeekDeliveryTracker"
+        XCTAssertTrue(ServerSetting.sendsAppNotifications(instance, bundleID: "com.plhery.PeekDeliveryTracker"))
+        XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.example.other"))
+    }
+}

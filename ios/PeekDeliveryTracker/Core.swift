@@ -173,6 +173,99 @@ struct AppConfiguration: Sendable {
     }
 }
 
+/// Another server that runs Peek's code, with what it said it offers at `/api/public/instance`.
+struct ServerChoice: Codable, Equatable, Sendable {
+    var origin: URL
+    var instance: InstanceResponse
+}
+
+/// Which server the app works with: the build's own, Peek's, or another one the reader chose
+/// (Settings › Account & data › Advanced › Server).
+enum ServerSetting {
+    /// The oldest API the app accepts from another server; raised when the app relies on something older servers lack.
+    static let minimumAPIVersion = 1
+
+    enum Failure: Error, Equatable {
+        case unreachable
+        case notPeek
+        case tooOld
+
+        var messageKey: String {
+            switch self {
+            case .unreachable: "server.unreachable"
+            case .notPeek: "server.notPeek"
+            case .tooOld: "server.tooOld"
+            }
+        }
+    }
+
+    /// The origin an address someone typed names, over HTTPS alone: `https://` when no scheme is given, and no path,
+    /// query, fragment or credentials.
+    static func origin(from text: String) -> URL? {
+        var value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty, !value.contains(where: \.isWhitespace) else { return nil }
+        if !value.contains("://") { value = "https://" + value }
+        guard let typed = URLComponents(string: value), typed.scheme?.lowercased() == "https",
+              let host = typed.host?.lowercased(), !host.isEmpty, typed.user == nil, typed.password == nil
+        else { return nil }
+        var origin = URLComponents()
+        origin.scheme = "https"
+        origin.host = host
+        origin.port = typed.port == 443 ? nil : typed.port
+        return origin.url
+    }
+
+    /// What a server's answer to `/api/public/instance` means.
+    static func instance(from data: Data, status: Int) -> Result<InstanceResponse, Failure> {
+        guard (200..<300).contains(status) else { return .failure(.unreachable) }
+        guard let instance = try? JSONDecoder().decode(InstanceResponse.self, from: data) else {
+            return .failure(.notPeek)
+        }
+        return instance.apiVersion >= minimumAPIVersion ? .success(instance) : .failure(.tooOld)
+    }
+
+    /// Asks a server what it offers.
+    static func ask(_ origin: URL, session: URLSession = .shared) async -> Result<InstanceResponse, Failure> {
+        var request = URLRequest(url: origin.appending(path: "api/public/instance"), timeoutInterval: 15)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        guard let (data, response) = try? await session.data(for: request),
+              let status = (response as? HTTPURLResponse)?.statusCode else {
+            return .failure(.unreachable)
+        }
+        return instance(from: data, status: status)
+    }
+
+    /// Whether an origin is the build's own server, which needs no choice.
+    static func isBuiltIn(_ origin: URL, _ builtIn: AppConfiguration) -> Bool {
+        origin.host?.lowercased() == builtIn.apiBaseURL.host?.lowercased() && origin.port == builtIn.apiBaseURL.port
+    }
+
+    /// The app's configuration on the chosen server. Another server signs in with its own Supabase and the methods its
+    /// page offers, never with Apple: deleting an account revokes Apple's tokens with the key of the app's own team.
+    static func configuration(_ builtIn: AppConfiguration, choice: ServerChoice?) -> AppConfiguration {
+        guard let choice, !isBuiltIn(choice.origin, builtIn) else { return builtIn }
+        let auth = choice.instance.auth
+        return AppConfiguration(
+            mode: .api,
+            apiBaseURL: choice.origin,
+            supabaseURL: auth.flatMap { URL(string: $0.supabaseURL) },
+            supabasePublishableKey: auth?.publishableKey ?? "",
+            googleAuthEnabled: auth?.google ?? false,
+            appleAuthEnabled: false,
+            emailOTPEnabled: auth?.email ?? false,
+            appGroupIdentifier: builtIn.appGroupIdentifier,
+            oidcProvider: auth?.oidc?.provider ?? "",
+            oidcName: auth?.oidc?.name ?? ""
+        )
+    }
+
+    /// Whether the server's APNs key sends to this app, which only the app's own team's key does.
+    static func sendsAppNotifications(_ instance: InstanceResponse, bundleID: String? = Bundle.main.bundleIdentifier) -> Bool {
+        guard let bundleID, let sent = instance.push.apnsBundleID else { return false }
+        return sent == bundleID
+    }
+}
+
 extension String {
     var nonEmpty: String? { isEmpty ? nil : self }
 }

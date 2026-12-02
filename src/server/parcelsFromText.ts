@@ -51,10 +51,10 @@ export type ParcelAddition =
 
 /**
  * A table cell's number glued to the next cell's words, as a table pasted into an email loses the border between them:
- * a line that opens with a long run of digits and runs on into a capitalised word ("01234567890128Example Shop").
- * The digits are read on their own line.
+ * a line that opens with a number in capitals and digits, ending in a digit, and runs on into a capitalised word
+ * ("01234567890128Example Shop", "1Z999AA10123456784Example Shop"). The number is read on its own line.
  */
-const GLUED_CELL = /^([ \t]*\d{10,40})(?=\p{Lu}\p{Ll}{2})/gmu;
+const GLUED_CELL = /^([ \t]*(?=(?:[A-Z]*\d){8})[0-9A-Z]{9,39}\d)(?=\p{Lu}\p{Ll}{2})/gmu;
 /** A label that ends its line, as an email's plain text prints a table: "Sendungsnummer:" and the number below. */
 const LABEL_ENDING_ITS_LINE = /:[ \t]*(?:\r?\n[ \t]*){1,2}(?=\S)/g;
 /**

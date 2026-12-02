@@ -33,9 +33,12 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     const table = (glue: string) => `Referentie\nVolgnummer\nPakketdienst\n${numbers.map((number) => row(number, glue)).join('')}`;
     expect(read(table(''))).toEqual(numbers.map((number) => `${number} unknown`));
     expect(read(table('\n'))).toEqual(numbers.map((number) => `${number} unknown`));
+    // A number in capitals and digits, as UPS's, is one too.
+    expect(read(`1234567\nUPS\n${UPS}Example Shop BV\nAlex Example\n`)).toEqual([`${UPS} ups`]);
     // Digits glued to capitals, a short run, and a run inside a line or a link stay as they are.
     for (const text of ['DPD\n01234567890128GB', 'DPD\n123456Example Shop', 'DPD\nRef 01234567890128Example Shop',
-      'https://example.com/x/01234567890128Example']) expect(read(text), text).toEqual([]);
+      'https://example.com/x/01234567890128Example', `UPS\nRef ${UPS}Example Shop`, 'DPD\nABCDEFGH12Example Shop'])
+      expect(read(text), text).toEqual([]);
   });
 
   it('reads a label and its number set in bold or italics, as a forwarded email\'s plain text marks them', () => {

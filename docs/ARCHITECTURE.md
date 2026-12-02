@@ -495,7 +495,8 @@ Key server modules:
     without proving one, as most couriers' plain digits do; the carriers are then asked. A
     number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one. A line that opens with a long run of
-    digits glued to a capitalised word, as a pasted table's cells run together, holds that run as its own number. Invisible padding is dropped before the
+    digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
+    run together, holds that run as its own number. Invisible padding is dropped before the
     reading. It reads at most 16,000 characters, with patterns that stay linear on any
     input, so no email holds the server up. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name, without trademark signs or legal form and in

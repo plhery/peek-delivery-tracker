@@ -1557,8 +1557,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Meiteshun AMTS waybill's nine digits is a zero; SWENC, twelve digits and YQ is a Shouwu waybill, which
     /// opens with SWECN; a letter O among a YWE waybill's fourteen digits is a zero, and a letter J a one; a
     /// Straightship Canada waybill, STRCA and thirteen digits with a Luhn check digit, typed with a letter S
-    /// after it reads without the S; and a 1 or a 0 typed for the second letter of a Juxi Express waybill's
-    /// line, JXC, two letters, ten digits and YQ, is the letter I or O.
+    /// after it reads without the S; a 1 or a 0 typed for the second letter of a Juxi Express waybill's
+    /// line, JXC, two letters, ten digits and YQ, is the letter I or O; and a 0 typed for the second letter
+    /// of a HuaHan waybill's line, HHW, two letters, ten digits and YQ, is the letter O.
     static func normalize(_ raw: String) -> String {
         let value = raw.uppercased()
         guard let separators = expression(separatorPattern) else { return value }
@@ -1590,6 +1591,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         if matches(compact, pattern: "^JXC[A-Z][01][0-9]{10}YQ$") {
             let line = compact[compact.index(compact.startIndex, offsetBy: 4)] == "1" ? "I" : "O"
             return String(compact.prefix(4)) + line + String(compact.dropFirst(5))
+        }
+        if matches(compact, pattern: "^HHW[A-Z]0[0-9]{10}YQ$") {
+            return String(compact.prefix(4)) + "O" + String(compact.dropFirst(5))
         }
         return compact
     }

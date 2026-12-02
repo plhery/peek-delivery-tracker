@@ -27488,6 +27488,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-urmarire-colet",
+      "title": "Urmărire SF Express: numere AWB, statusuri și livrare",
+      "name": "SF Express",
+      "color": "#dc1e32"
+    },
+    {
       "id": "straightship",
       "catalog": "straightship",
       "slug": "straightship-urmarire-colet",
@@ -27872,6 +27880,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на DHLink: номера, статуси и доставка",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-prosledyavane-na-pratka",
+      "title": "Проследяване на SF Express: товарителници и статуси",
+      "name": "SF Express",
+      "color": "#dc1e32"
     },
     {
       "id": "straightship",
@@ -28308,6 +28324,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-entopismos-dematos",
+      "title": "Εντοπισμός SF Express: φορτωτικές, στάδια και παράδοση",
+      "name": "SF Express",
+      "color": "#dc1e32"
+    },
+    {
       "id": "straightship",
       "catalog": "straightship",
       "slug": "straightship-parakolouthisi",
@@ -28678,6 +28702,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-pracenje-posiljke",
+      "title": "SF Express praćenje: brojevi tovarnih listova i statusi",
+      "name": "SF Express",
+      "color": "#dc1e32"
+    },
+    {
       "id": "straightship",
       "catalog": "straightship",
       "slug": "straightship-pracenje-posiljke",
@@ -29040,6 +29072,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-sledenje-posiljki",
+      "title": "SF Express sledenje: številke tovornih listov in statusi",
+      "name": "SF Express",
+      "color": "#dc1e32"
+    },
+    {
       "id": "straightship",
       "catalog": "straightship",
       "slug": "straightship-sledenje-posiljke",
@@ -29400,6 +29440,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DHLink siuntos sekimas: numeriai, būsenos ir pristatymas",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-siuntos-sekimas",
+      "title": "SF Express sekimas: važtaraščiai, būsenos ir pristatymas",
+      "name": "SF Express",
+      "color": "#dc1e32"
     },
     {
       "id": "straightship",
@@ -29788,6 +29836,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#143167"
     },
     {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-sutijuma-sekosana",
+      "title": "SF Express izsekošana: pavadzīmes numuri, statusi, piegāde",
+      "name": "SF Express",
+      "color": "#dc1e32"
+    },
+    {
       "id": "straightship",
       "catalog": "straightship",
       "slug": "straightship-sutijuma-izsekosana",
@@ -30148,6 +30204,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DHLink paki jälgimine: numbrid, staatused ja tarne",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-paki-jalgimine",
+      "title": "SF Express jälgimine: saatelehe numbrid, staatused, tarne",
+      "name": "SF Express",
+      "color": "#dc1e32"
     },
     {
       "id": "straightship",
@@ -30526,6 +30590,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje DHLink pošiljke: brojevi, statusi i isporuka",
       "name": "DHLink",
       "color": "#143167"
+    },
+    {
+      "id": "sf-express",
+      "catalog": "sf-express",
+      "slug": "sf-express-pracenje-posiljke",
+      "title": "SF Express praćenje: brojevi tovarnih listova i statusi",
+      "name": "SF Express",
+      "color": "#dc1e32"
     },
     {
       "id": "straightship",

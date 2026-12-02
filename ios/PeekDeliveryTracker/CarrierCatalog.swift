@@ -525,7 +525,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         case invalidContract
     }
 
-    static let shared = CarrierCatalog()
+    static let shared = CarrierCatalog(cacheURL: CarrierCatalog.defaultCacheURL(suffix: AppConfiguration.current.storageSuffix))
     @Published private(set) var definitions: [CarrierID: CarrierDefinition] {
         didSet {
             detections.removeAllObjects()
@@ -2707,10 +2707,11 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// The cache is re-encoded from the decoded structs, so a file written by a build
     /// that did not know a catalog field has lost it. Bump the name when one is added.
-    private static func defaultCacheURL() -> URL? {
+    /// Where the catalog a server sent is kept; `suffix` is its `AppConfiguration.storageSuffix`.
+    static func defaultCacheURL(suffix: String = "") -> URL? {
         FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?
             .appending(path: "delivery-tracker", directoryHint: .isDirectory)
-            .appending(path: "carrier-catalog-v7.json")
+            .appending(path: "carrier-catalog-v7\(suffix).json")
     }
 
     static let emptyMatch = TrackingInputMatch(

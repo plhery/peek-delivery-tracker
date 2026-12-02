@@ -67,16 +67,17 @@ struct CountingID: Codable, Equatable {
         return counted
     }
 
-    /// The id kept in `defaults`, unless it is unreadable.
-    static func stored(in defaults: UserDefaults) -> CountingID? {
-        guard let data = defaults.data(forKey: storageKey),
+    /// The id kept in `defaults`, unless it is unreadable. Each server counts the install with its own id: `suffix` is
+    /// its `AppConfiguration.storageSuffix`.
+    static func stored(in defaults: UserDefaults, suffix: String = "") -> CountingID? {
+        guard let data = defaults.data(forKey: storageKey + suffix),
               let value = try? JSONDecoder().decode(CountingID.self, from: data),
               UUID(uuidString: value.id) != nil, date(value.made) != nil else { return nil }
         return value
     }
 
-    func save(in defaults: UserDefaults) {
-        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: Self.storageKey) }
+    func save(in defaults: UserDefaults, suffix: String = "") {
+        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: Self.storageKey + suffix) }
     }
 
     /// The UTC day of `date`, as yyyy-MM-dd.
@@ -168,6 +169,8 @@ final class DeliveryAnalytics {
     private var lastView = ""
     /// The service the configuration came from, which counts the install too.
     private var origin: URL?
+    /// That service's `AppConfiguration.storageSuffix`, which keeps its counting id apart.
+    private var suffix = ""
     private var counting = false
     /// The parcels this device follows without an account, read when the install is counted.
     var followedHere: @MainActor () -> Int = { 0 }
@@ -192,6 +195,7 @@ final class DeliveryAnalytics {
                   value.valid(for: app.apiBaseURL) else { disabled = true; queue.removeAll(); return }
             configuration = value
             origin = app.apiBaseURL
+            suffix = app.storageSuffix
             disabled = false
             started = true
             action("app-open")
@@ -287,17 +291,18 @@ extension DeliveryAnalytics {
     /// the day uncounted, for the next launch.
     private func count(signedIn: Bool, now: Date = Date()) {
         guard enabled, !counting, let origin,
-              let due = CountingID.due(CountingID.stored(in: defaults), now: now, signedIn: signedIn) else { return }
+              let due = CountingID.due(CountingID.stored(in: defaults, suffix: suffix), now: now, signedIn: signedIn) else { return }
         let sighting = InstallSighting(id: due.id, platform: Platform.current.sighting, signedIn: signedIn, parcels: followedHere())
         guard let request = try? Self.sightingRequest(sighting, origin: origin) else { return }
         counting = true
         // Keep the id even if the request fails, so the next attempt counts the same install.
-        due.save(in: defaults)
+        due.save(in: defaults, suffix: suffix)
+        let suffix = suffix
         Task {
             defer { counting = false }
             guard let (_, response) = try? await transport.data(for: request),
                   (response as? HTTPURLResponse)?.statusCode == 204 else { return }
-            due.counted(now: now, signedIn: signedIn).save(in: defaults)
+            due.counted(now: now, signedIn: signedIn).save(in: defaults, suffix: suffix)
         }
     }
 }

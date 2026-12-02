@@ -77,6 +77,9 @@ struct AppConfiguration: Sendable {
     var linkHosts: [String] = []
     var oidcProvider: String = ""
     var oidcName: String = ""
+    /// Ends the names of what the app keeps for one server, so another server's parcels, ids and caches stay apart:
+    /// empty on the build's own server, where nothing moves.
+    var storageSuffix: String = ""
 
     static let current: AppConfiguration = {
         let useAPI = value("SDTUseAPI").uppercased() == "YES"
@@ -255,8 +258,14 @@ enum ServerSetting {
             emailOTPEnabled: auth?.email ?? false,
             appGroupIdentifier: builtIn.appGroupIdentifier,
             oidcProvider: auth?.oidc?.provider ?? "",
-            oidcName: auth?.oidc?.name ?? ""
+            oidcName: auth?.oidc?.name ?? "",
+            storageSuffix: storageSuffix(for: choice.origin)
         )
+    }
+
+    /// What tells another server's data on this device from Peek's: `-host`, with `:port` when the origin names one.
+    static func storageSuffix(for origin: URL) -> String {
+        "-" + (origin.host?.lowercased() ?? "") + (origin.port.map { ":\($0)" } ?? "")
     }
 
     /// Whether the server's APNs key sends to this app, which only the app's own team's key does.

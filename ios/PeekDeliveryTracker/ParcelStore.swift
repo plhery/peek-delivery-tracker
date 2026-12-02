@@ -224,7 +224,8 @@ final class ParcelStore: ObservableObject {
     private let nativePushRevocationKey = NotificationDeviceKeys.revocation
     private let forwardedTokenKey = NotificationDeviceKeys.forwarded
     private let demoNotificationsKey = NotificationDeviceKeys.demo
-    private static let installationIDKey = "sdt.installationID.v1"
+    /// Each server knows this device by its own id (`AppConfiguration.storageSuffix`).
+    static let installationIDKey = "sdt.installationID.v1"
 
     init(configuration: AppConfiguration = .current, session: SessionStore, localizer: Localizer, transport: URLSession = .shared,
          device: DeviceParcels? = nil, deviceNotifications: DeviceNotificationAccess = .system) {
@@ -233,7 +234,7 @@ final class ParcelStore: ObservableObject {
         self.session = session
         self.localizer = localizer
         self.transport = transport
-        installationID = Self.installationIdentifier()
+        installationID = Self.installationIdentifier(key: Self.installationIDKey + configuration.storageSuffix)
         NotificationDevicePolicy.repairAccountChangeOptOut(.standard)
         deliveryWidgetStore = DeliveryWidgetSharedStore(
             appGroupIdentifier: configuration.appGroupIdentifier,
@@ -244,7 +245,8 @@ final class ParcelStore: ObservableObject {
         liveActivityRevocations = LiveActivityRevocations(configuration: configuration, transport: transport)
         api = DeliveryAPIClient(configuration: configuration, session: session, transport: transport)
         demo = DemoRepository()
-        self.device = device ?? DeviceParcels(client: configuration.mode == .api ? .api(configuration: configuration, transport: transport) : nil)
+        self.device = device ?? DeviceParcels(client: configuration.mode == .api ? .api(configuration: configuration, transport: transport) : nil,
+                                              storage: DeviceParcelFiles(suffix: configuration.storageSuffix))
         deliveryLiveActivitiesEnabled = Self.offersLiveActivities && (deliveryWidgetStore?.liveActivitiesEnabled ?? true)
         deliveryLiveActivityRegistrationRemovalPending = !deliveryLiveActivitiesEnabled
         deliveryWidgetStore?.setLiveActivitiesEnabled(deliveryLiveActivitiesEnabled)
@@ -2569,14 +2571,15 @@ final class ParcelStore: ObservableObject {
     private func registerCurrentDeliveryActivityUpdateTokens() {}
     #endif
 
-    private static func installationIdentifier(
+    static func installationIdentifier(
+        key: String = installationIDKey,
         defaults: UserDefaults = .standard
     ) -> UUID {
-        if let raw = defaults.string(forKey: installationIDKey), let value = UUID(uuidString: raw) {
+        if let raw = defaults.string(forKey: key), let value = UUID(uuidString: raw) {
             return value
         }
         let value = UUID()
-        defaults.set(value.uuidString, forKey: installationIDKey)
+        defaults.set(value.uuidString, forKey: key)
         return value
     }
 

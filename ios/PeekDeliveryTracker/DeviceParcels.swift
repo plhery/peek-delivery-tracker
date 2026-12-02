@@ -330,12 +330,17 @@ extension DeviceParcelStorage {
 
 struct DeviceParcelFiles: DeviceParcelStorage {
     private static let log = Logger(subsystem: "com.plhery.PeekDeliveryTracker", category: "DeviceParcels")
-    private let keychain = KeychainStore(service: "com.plhery.PeekDeliveryTracker.deviceParcels")
-    private let forgettingKeychain = KeychainStore(service: "com.plhery.PeekDeliveryTracker.deviceParcels.forgetting")
+    /// The server's `AppConfiguration.storageSuffix`: each server's parcels and keys are its own.
+    var suffix = ""
+    var folder: String { "DeviceParcels" + suffix }
+    var keychainService: String { "com.plhery.PeekDeliveryTracker.deviceParcels" + suffix }
+    var forgettingService: String { "com.plhery.PeekDeliveryTracker.deviceParcels.forgetting" + suffix }
+    private var keychain: KeychainStore { KeychainStore(service: keychainService) }
+    private var forgettingKeychain: KeychainStore { KeychainStore(service: forgettingService) }
 
     func load() -> (parcels: [DeviceParcel], keys: [String: String]) {
         let keys: [String: String] = keychain.load() ?? [:]
-        return Self.opened((try? Self.fileURL()).flatMap { try? Data(contentsOf: $0) }, keys: keys)
+        return Self.opened((try? fileURL()).flatMap { try? Data(contentsOf: $0) }, keys: keys)
     }
 
     /// The parcels on file, with their keys. The file only shows what was last known: a row this
@@ -372,7 +377,7 @@ struct DeviceParcelFiles: DeviceParcelStorage {
     }
 
     func save(_ parcels: [DeviceParcel], keys: [String: String]) {
-        guard let url = try? Self.fileURL() else { return }
+        guard let url = try? fileURL() else { return }
         if parcels.isEmpty, keys.isEmpty {
             keychain.delete()
             try? FileManager.default.removeItem(at: url)
@@ -391,19 +396,19 @@ struct DeviceParcelFiles: DeviceParcelStorage {
     }
 
     func loadUnqueuedForgetIDs() -> Set<String> {
-        guard let data = try? Data(contentsOf: Self.fileURL("unqueued-forgets.json")) else { return [] }
+        guard let data = try? Data(contentsOf: fileURL("unqueued-forgets.json")) else { return [] }
         return (try? JSONDecoder().decode(Set<String>.self, from: data)) ?? []
     }
 
     func saveUnqueuedForgetIDs(_ ids: Set<String>) throws {
-        let url = try Self.fileURL("unqueued-forgets.json")
+        let url = try fileURL("unqueued-forgets.json")
         try JSONEncoder().encode(ids).write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 
-    private static func fileURL(_ name: String = "parcels.json") throws -> URL {
+    private func fileURL(_ name: String = "parcels.json") throws -> URL {
         let manager = FileManager.default
         let directory = try manager.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-            .appending(path: "DeviceParcels", directoryHint: .isDirectory)
+            .appending(path: folder, directoryHint: .isDirectory)
         try manager.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory.appending(path: name)
     }

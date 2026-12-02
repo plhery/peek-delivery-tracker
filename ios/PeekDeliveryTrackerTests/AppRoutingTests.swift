@@ -528,4 +528,57 @@ final class ServerSettingTests: XCTestCase {
         XCTAssertTrue(ServerSetting.sendsAppNotifications(instance, bundleID: "com.plhery.PeekDeliveryTracker"))
         XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.example.other"))
     }
+
+    @MainActor
+    func testEachServerKeepsItsOwnParcelsAndIdsWhilePeeksStayWhereTheyWere() throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let other = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://parcels.example:8443")!,
+                                                                              instance: instance))
+        XCTAssertEqual(other.storageSuffix, "-parcels.example:8443")
+        XCTAssertEqual(ServerSetting.storageSuffix(for: URL(string: "https://Parcels.Example")!), "-parcels.example")
+        XCTAssertEqual(ServerSetting.configuration(builtIn, choice: nil).storageSuffix, "")
+        XCTAssertEqual(ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://peektracker.com")!,
+                                                                                 instance: instance)).storageSuffix, "")
+
+        // Peek's server reads what it always did.
+        let peek = DeviceParcelFiles()
+        XCTAssertEqual(peek.folder, "DeviceParcels")
+        XCTAssertEqual(peek.keychainService, "com.plhery.PeekDeliveryTracker.deviceParcels")
+        XCTAssertEqual(peek.forgettingService, "com.plhery.PeekDeliveryTracker.deviceParcels.forgetting")
+        XCTAssertEqual(CarrierCatalog.defaultCacheURL()?.lastPathComponent, "carrier-catalog-v7.json")
+        XCTAssertEqual(CarrierCatalog.defaultCacheURL(suffix: other.storageSuffix)?.lastPathComponent,
+                       "carrier-catalog-v7-parcels.example:8443.json")
+
+        // Two servers' files and keys stay apart.
+        let first = DeviceParcelFiles(suffix: "-first-\(UUID().uuidString).example")
+        let second = DeviceParcelFiles(suffix: "-second-\(UUID().uuidString).example")
+        let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        defer {
+            for files in [first, second] {
+                try? FileManager.default.removeItem(at: support.appending(path: files.folder, directoryHint: .isDirectory))
+                KeychainStore(service: files.forgettingService).delete()
+            }
+        }
+        try first.saveUnqueuedForgetIDs(["first-link"])
+        try first.saveForgetting(["first-link": "first-key"])
+        XCTAssertEqual(first.loadUnqueuedForgetIDs(), ["first-link"])
+        XCTAssertEqual(first.loadForgetting(), ["first-link": "first-key"])
+        XCTAssertEqual(second.loadUnqueuedForgetIDs(), [])
+        XCTAssertEqual(second.loadForgetting(), [:])
+
+        // Each server knows this device by its own ids, and Peek's are the ones it already had.
+        let suite = "ServerSettingTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let peekID = ParcelStore.installationIdentifier(defaults: defaults)
+        XCTAssertEqual(defaults.string(forKey: "sdt.installationID.v1"), peekID.uuidString)
+        let otherID = ParcelStore.installationIdentifier(key: ParcelStore.installationIDKey + other.storageSuffix, defaults: defaults)
+        XCTAssertNotEqual(otherID, peekID)
+        XCTAssertEqual(ParcelStore.installationIdentifier(defaults: defaults), peekID, "Switching back finds Peek's id")
+        CountingID(id: UUID().uuidString, made: "2026-12-02").save(in: defaults)
+        XCTAssertNotNil(defaults.data(forKey: "sdt.counting.v1"))
+        XCTAssertNil(CountingID.stored(in: defaults, suffix: other.storageSuffix))
+        CountingID(id: UUID().uuidString, made: "2026-12-02").save(in: defaults, suffix: other.storageSuffix)
+        XCTAssertNotEqual(CountingID.stored(in: defaults), CountingID.stored(in: defaults, suffix: other.storageSuffix))
+    }
 }

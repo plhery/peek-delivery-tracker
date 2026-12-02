@@ -6,7 +6,7 @@ published: 2026-12-02
 updated: 2026-12-02
 ---
 
-SF Express (顺丰, osnovan 1993. u Šenženu) i SF International prevoze pošiljke širom kontinentalne Kine, Hong Konga, Tajvana i sveta. Pratite svoj 12-cifreni tovarni list ili `SF` + 13 cifara na [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) ili u polju iznad; u nastavku su značenja statusa (uključujući zašto `Accepted` znači dostavljeno), okvirni rokovi prenosa i regionalne telefonske linije.
+SF Express (顺丰, osnovan 1993. u Šenženu) i SF International prevoze pošiljke širom kontinentalne Kine, Hong Konga, Tajvana i sveta. Pratite svoj 12-cifreni tovarni list ili `SF` + 13 cifara na [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) ili u polju iznad; u nastavku su značenja statusa (uključujući zašto `Accepted` znači dostavljeno), okvirni rokovi dostave i regionalne telefonske linije.
 
 ## Broj za praćenje SF Expressa: kako izgleda
 
@@ -39,7 +39,7 @@ Englesko praćenje SF-a stavlja oznaku iznad redova svakog tovarnog lista:
 
 Drugi redovi navode da je pošiljka napustila operativni centar ili stigla u njega, da je na letu ili prolazi carinu. Red o ograničenom pristupu adresi primaoca označava neuspeli pokušaj dostave. Red koji navodi da je pošiljka ostavljena u pošti ili na mestu za samostalno preuzimanje znači da vas tamo čeka.
 
-Peek prikazuje redove koji kažu da je pošiljka u carinskom postupku kao „At customs”, a red o završenom carinjenju kao „In transit”. `The shipment is queuing up for flight resources，please wait patiently` znači da pošiljka čeka mesto na letu: na putu je („In transit”). `The shipment has arrived at the warehouse and is waiting for inspection and acceptance. Please wait patiently.` javlja se kada kurir dostavlja u skladište koje pregleda pošiljke pre potpisivanja prijema: Peek prikazuje „Out for delivery” sve do reda o dostavi.
+Peek prikazuje redove koji kažu da je pošiljka u carinskom postupku kao „At customs”, a red o završenom carinjenju kao „In transit”; red o carinjenju pre prvog leta pošiljke je izvozno carinjenje i prikazuje se kao „In transit” čim posle njega usledi let. `The shipment is queuing up for flight resources，please wait patiently` znači da pošiljka čeka mesto na letu: na putu je („In transit”). `The shipment has arrived at the warehouse and is waiting for inspection and acceptance. Please wait patiently.` javlja se kada kurir dostavlja u skladište koje pregleda pošiljke pre potpisivanja prijema: Peek prikazuje „Out for delivery” sve do reda o dostavi.
 
 Praćenje SF-a prikazuje svako vreme po kineskom vremenu (UTC+8), čak i za skeniranja u vašoj zemlji: večernje skeniranje u Londonu može nositi datum sledećeg jutra.
 
@@ -68,7 +68,7 @@ Ako odbijete pošiljku ili ne platite dažbine, uslovi SF-a dopuštaju da je vra
 
 ## Pošiljka SF-a ne stiže, izgubljena je ili vraćena
 
-**Ko podnosi zahtev.** Pravila za reklamacije SF-a pisana su za pošiljaoca. Za E-Parcel i EX-CD to je prodavac, koji reklamaciju podnosi uz snimke ekrana povraćaja novca na platformi. Ako ste kupili putem interneta, najpre kontaktirajte prodavca ili platformu.
+**Ko postupa.** Pravila za reklamacije SF-a pisana su za pošiljaoca. Za E-Parcel i EX-CD to je prodavac, koji reklamaciju podnosi uz snimke ekrana povraćaja novca na platformi. Ako ste kupili putem interneta, najpre kontaktirajte prodavca ili platformu.
 
 **Nema ažuriranja.** Prodavac može poslati upit SF-u posle 10 radnih dana bez novog reda (E-Parcel) ili 7 (EX-CD). Rok za reklamacije zatvara se 90 dana (E-Parcel) ili 60 dana (EX-CD) od slanja. Više u [zašto praćenje prestaje da se ažurira](guide:tracking-not-updating) i [praćenje pošiljki iz Kine](guide:tracking-from-china).
 
@@ -97,9 +97,9 @@ Pripremite broj tovarnog lista. Za samu porudžbinu pitajte prodavca.
 
 [Peek](/) odmah prepoznaje SF Express iz broja sa `SF` čija kontrolna cifra odgovara. Broj od 12 cifara odgovara mnogim prevoznicima. Svejedno ga nalepite: Peek prati više od 4.500 prevoznika. Peek ne može da pita SF da li poznaje neki broj, pa ako se SF Express ne pojavi, dodirnite „Change” i izaberite ga pod „Fits this number”, ili upotrebite „Change carrier” na pošiljci. Link na sf-express.com sa `waybill-detail/`, link tajvanskog sajta sa `#search/bill-number/` ili link praćenja SF Internationala sa brojem iza `No=` takođe direktno upućuje na SF Express.
 
-Peek čita englesko praćenje tajvanskog sajta SF-a: status i istoriju rečima SF-a, sa redovima o dostavi kao „Delivered” i oznakama SF-a kao „Cancelled”, „Forwarded”, „Returned to sender”, „Held” ili „Lost”. Vremena SF-a čita po kineskom satu i prikazuje svako skeniranje u vremenskoj zoni vašeg uređaja, a ne Kine; na peektracker.com i u aplikacijama za iPhone i Android red ispod istorije imenuje tu zonu. Nema očekivanog datuma dostave niti dokaza o dostavi, a Peek prati broj SF-a do kraja, ne broj lokalnog partnera.
+Peek čita englesko praćenje tajvanskog sajta SF-a: status i istoriju rečima SF-a, uključujući redove o dostavi, sa oznakama SF-a kao „Cancelled”, „Forwarded”, „Returned to sender”, „Held” ili „Lost”. Vremena SF-a čita po kineskom satu i prikazuje svako skeniranje u vremenskoj zoni vašeg uređaja, a ne Kine; na peektracker.com i u aplikacijama za iPhone i Android red ispod istorije imenuje tu zonu. Nema očekivanog datuma dostave niti dokaza o dostavi, a Peek prati broj SF-a do kraja, ne broj lokalnog partnera.
 
-Proverava do svakih 10 minuta dok imate pošiljku otvorenu ili na dan njene dostave sa uključenim obaveštenjima, a inače svaki sat; pod istim uslovima do svakih 5 minuta čim pošiljka krene u dostavu. Može da vas obaveštava za „Every scan”, „Important steps” ili „Delivery only”. Brže provere traju od 6:00 do ponoći po kineskom vremenu na dan kada SF skenira pošiljku kao poslatu u dostavu (u Ujedinjenom Kraljevstvu i Irskoj do 16:00, odnosno do 17:00 leti), dok odgovara sopstveno praćenje SF-a; putem servisa za praćenje Peek proverava do svakih 15 minuta dok je pošiljka otvorena ili su uključena obaveštenja. Posle dva dana bez novosti (12 sati dok pošiljka još prikazuje „Label created” ili „Received by carrier”) Peek proverava svaki sat. Ne može umesto vas da kontaktira SF ili prodavca.
+Proverava do svakih 10 minuta dok imate pošiljku otvorenu ili na dan njene dostave sa uključenim obaveštenjima, a inače svaki sat; pod istim uslovima do svakih 5 minuta čim pošiljka krene u dostavu. Može da vas obaveštava za „Every scan”, „Important steps” ili „Delivery only”. Brže provere traju od 6:00 do ponoći po kineskom vremenu na dan kada SF skenira pošiljku kao poslatu u dostavu (u Ujedinjenom Kraljevstvu i Irskoj do 16:00, odnosno do 17:00 leti), dok odgovara sopstveno praćenje SF-a; putem servisa za praćenje Peek proverava do svakih 15 minuta dok je pošiljka otvorena ili su uključena obaveštenja. Posle dva dana bez novosti (12 sati dok pošiljka još prikazuje „Label created” ili „Received by carrier”) Peek proverava svaki sat, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Ne može umesto vas da kontaktira SF ili prodavca.
 
 ## Pitanja o praćenju SF Expressa
 
@@ -113,7 +113,7 @@ Dostavljeno. Englesko praćenje SF-a prevodi 已签收 („potpisano pri prijemu
 
 ### Koliko dugo traje dostava preko SF Internationala?
 
-SF navodi okvirna vremena bez garancije roka prenosa: za E-Parcel 7–12 radnih dana do SAD, 6–10 do Ujedinjenog Kraljevstva i 14–18 do Irske i Kanade; za EX-CD iz južne Kine 7–12 do SAD, 6–10 do Ujedinjenog Kraljevstva, 10–15 do Kanade/Irske i 8–12 do Australije.
+SF navodi okvirna vremena bez garancije roka dostave: za E-Parcel 7–12 radnih dana do SAD, 6–10 do Ujedinjenog Kraljevstva i 14–18 do Irske i Kanade; za EX-CD iz južne Kine 7–12 do SAD, 6–10 do Ujedinjenog Kraljevstva, 10–15 do Kanade/Irske i 8–12 do Australije.
 
 ### Da li SF Express dostavlja u poštanske fahove i dozvoljava promenu adrese?
 

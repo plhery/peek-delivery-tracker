@@ -39,7 +39,7 @@ Anglické sledovanie SF pridáva nad riadky každého prepravného listu súhrnn
 
 Ďalšie riadky hlásia, že zásielka opustila prevádzkové centrum alebo doň dorazila, je v lietadle alebo prechádza colnicou. Riadok o obmedzenom prístupe k adrese príjemcu je neúspešný pokus o doručenie. Riadok uvádzajúci uloženie zásielky na pobočke alebo výdajnom mieste znamená, že tam na vás čaká.
 
-Riadky hovoriace, že zásielka prechádza colným konaním, Peek zobrazuje ako „At customs“, a riadok o dokončení konania ako „In transit“. `The shipment is queuing up for flight resources，please wait patiently` znamená, že zásielka čaká na miesto v lietadle: je na ceste („In transit“). `The shipment has arrived at the warehouse and is waiting for inspection and acceptance. Please wait patiently.` sa objavuje, keď kuriér doručuje do skladu, ktorý zásielky pred podpisom skontroluje: Peek ukazuje „Out for delivery“ až do riadku o doručení.
+Riadky hovoriace, že zásielka prechádza colným konaním, Peek zobrazuje ako „At customs“, a riadok o dokončení konania ako „In transit“; riadok o colnom konaní z času pred prvým letom zásielky sa týka vývozného konania a zobrazí sa ako „In transit“, len čo po ňom nasleduje let. `The shipment is queuing up for flight resources，please wait patiently` znamená, že zásielka čaká na miesto v lietadle: je na ceste („In transit“). `The shipment has arrived at the warehouse and is waiting for inspection and acceptance. Please wait patiently.` sa objavuje, keď kuriér doručuje do skladu, ktorý zásielky pred podpisom skontroluje: Peek ukazuje „Out for delivery“ až do riadku o doručení.
 
 Sledovanie SF ukazuje každý čas v čínskom čase (UTC+8), aj pri skenoch vo vašej krajine: večerný sken v Londýne tak môže niesť dátum nasledujúceho rána.
 
@@ -62,7 +62,7 @@ Podmienky SF pre zásielky z pevninskej Číny do zahraničia uvádzajú:
 
 ## Colnica SF Express: clá na zásielky z Číny
 
-Clá a dane závisia od krajiny, v ktorej žijete: pozrite si [colný sprievodca](guide:customs). V Írsku, rovnako ako všade v EÚ, platí od 1. júla 2026 paušálne clo 3 € za druh tovaru pri zásielkach v hodnote do 150 € zakúpených mimo EÚ. Od 1. novembra 2026 platí aj únijný manipulačný poplatok 2 € za druh tovaru.
+Clá a dane závisia od krajiny, v ktorej žijete: pozrite si [colného sprievodcu](guide:customs). V Írsku, rovnako ako všade v EÚ, platí od 1. júla 2026 paušálne clo 3 € za druh tovaru pri zásielkach v hodnote do 150 € zakúpených mimo EÚ. Od 1. novembra 2026 platí aj únijný manipulačný poplatok 2 € za druh tovaru.
 
 Ak zásielku odmietnete alebo nezaplatíte colné poplatky, podmienky SF jej dovoľujú poslať zásielku späť odosielateľovi na jeho náklady. Ak zásielku zadrží colnica a odosielateľ vec nevyrieši do 30 kalendárnych dní od písomného oznámenia SF, zásielka sa považuje za opustenú a SF s ňou môže naložiť podľa uváženia vrátane zničenia.
 
@@ -76,7 +76,7 @@ Ak zásielku odmietnete alebo nezaplatíte colné poplatky, podmienky SF jej dov
 
 **Vrátené.** `Returned` znamená, že zásielka putuje späť. Podmienky SF uvádzajú dôvody ako odmietnuté doručenie, nezaplatené poplatky alebo clo či príjemcu, ktorého nebolo možné nájsť. Požiadajte odosielateľa o opätovné odoslanie.
 
-**Doručené, ale zásielka tu nie je.** Opýtajte sa susedov, na podateľni budovy a skontrolujte blízke boxy či výdajné miesta. Keď web partnera E-Parcel alebo EX-CD ukazuje doručenie, SF môže pomôcť vec preveriť, ale nič nevypláca. Dajte rýchlo vedieť predajcovi; pozrite si [doručené, ale nedoručené vám](guide:delivered-not-received).
+**Doručené, ale zásielka tu nie je.** Opýtajte sa susedov, na podateľni budovy a skontrolujte blízke boxy či výdajné miesta. Keď web partnera E-Parcel alebo EX-CD ukazuje doručenie, SF môže pomôcť vec preveriť, ale nič nevypláca. Dajte rýchlo vedieť predajcovi; pozrite si [doručené, ale nedostané](guide:delivered-not-received).
 
 ## Kontaktné číslo SF Express a zákaznícka podpora
 
@@ -97,9 +97,9 @@ Majte pripravené číslo prepravného listu. Ohľadom samotnej objednávky sa o
 
 [Peek](/) rozpozná SF Express okamžite z čísla s `SF`, pri ktorom sedí kontrolná číslica. 12-miestne číslo zodpovedá mnohým dopravcom. Napriek tomu ho vložte: Peek sleduje viac ako 4 500 dopravcov. Peek sa nemôže SF opýtať, či číslo pozná, takže ak SF Express nevyskočí, klepnite na „Change“ a vyberte ho pod „Fits this number“, alebo na zásielke použite „Change carrier“. Odkaz na sf-express.com s `waybill-detail/`, odkaz taiwanského webu s `#search/bill-number/` alebo sledovací odkaz SF International s číslom za `No=` takisto určí SF Express.
 
-Peek číta anglické sledovanie taiwanského webu SF: stav a históriu slovami SF, s riadkami o doručení ako „Delivered“ a štítkami SF ako „Cancelled“, „Forwarded“, „Returned to sender“, „Held“ alebo „Lost“. Časy SF číta podľa čínskeho času a každý sken ukazuje v časovom pásme vášho zariadenia, nie Číny; na peektracker.com a v aplikáciách pre iPhone a Android toto pásmo uvádza riadok pod históriou. Predpokladaný dátum doručenia ani doklad o doručení k dispozícii nie sú a Peek sleduje číslo SF až do konca, nie číslo miestneho partnera.
+Peek číta anglické sledovanie taiwanského webu SF: stav a históriu slovami SF vrátane riadkov o doručení, so štítkami SF ako „Cancelled“, „Forwarded“, „Returned to sender“, „Held“ alebo „Lost“. Časy SF číta podľa čínskeho času a každý sken ukazuje v časovom pásme vášho zariadenia, nie Číny; na peektracker.com a v aplikáciách pre iPhone a Android toto pásmo uvádza riadok pod históriou. Predpokladaný dátum doručenia ani doklad o doručení k dispozícii nie sú a Peek sleduje číslo SF až do konca, nie číslo miestneho partnera.
 
-Kontroluje až každých 10 minút, kým máte zásielku otvorenú alebo v deň jej doručenia so zapnutými oznámeniami, a inak každú hodinu; za rovnakých podmienok až každých 5 minút, len čo je zásielka na ceste k doručeniu. Môže vás upozorňovať režimami „Every scan“, „Important steps“ alebo „Delivery only“. Rýchlejšie kontroly bežia od 6:00 do polnoci čínskeho času v deň, keď SF naskenuje zásielku ako vydanú na doručenie (v Spojenom kráľovstve a Írsku do 16:00, v lete do 17:00), kým odpovedá vlastné sledovanie SF; cez sledovacie služby Peek kontroluje až každých 15 minút, keď máte zásielku otvorenú alebo zapnuté oznámenia. Po dvoch dňoch bez správ (po 12 hodinách, kým zásielka stále ukazuje „Label created“ alebo „Received by carrier“) kontroluje Peek každú hodinu. Kontaktovať SF ani predajcu za vás nemôže.
+Kontroluje až každých 10 minút, kým máte zásielku otvorenú alebo v deň jej doručenia so zapnutými oznámeniami, a inak každú hodinu; za rovnakých podmienok až každých 5 minút, len čo je zásielka na ceste k doručeniu. Môže vás upozorňovať režimami „Every scan“, „Important steps“ alebo „Delivery only“. Rýchlejšie kontroly bežia od 6:00 do polnoci čínskeho času v deň, keď SF naskenuje zásielku ako vydanú na doručenie (v Spojenom kráľovstve a Írsku do 16:00, v lete do 17:00), kým odpovedá vlastné sledovanie SF; cez sledovacie služby Peek kontroluje až každých 15 minút, keď máte zásielku otvorenú alebo zapnuté oznámenia. Po dvoch dňoch bez správ (po 12 hodinách, kým zásielka stále ukazuje „Label created“ alebo „Received by carrier“) kontroluje Peek každú hodinu a po siedmich dňoch bez správ v stave „Label created“ raz za 6 hodín. Kontaktovať SF ani predajcu za vás nemôže.
 
 ## Otázky k sledovaniu SF Express
 

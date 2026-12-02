@@ -3487,6 +3487,52 @@ value class CarrierId(val rawValue: String) {
         val Yifanus: CarrierId get() = CarrierId("yifanus")
         val YunfeiExpress: CarrierId get() = CarrierId("yunfei-express")
         val ZhongdaExpress: CarrierId get() = CarrierId("zhongda-express")
+        val AnchiFreight: CarrierId get() = CarrierId("anchi-freight")
+        val AoxunInternational: CarrierId get() = CarrierId("aoxun-international")
+        val BaichengInternational: CarrierId get() = CarrierId("baicheng-international")
+        val BochengCrossBorder: CarrierId get() = CarrierId("bocheng-cross-border")
+        val CceExpress: CarrierId get() = CarrierId("cce-express")
+        val ChaozhanInternational: CarrierId get() = CarrierId("chaozhan-international")
+        val Chenfeiyang: CarrierId get() = CarrierId("chenfeiyang")
+        val ChuanqiInternational: CarrierId get() = CarrierId("chuanqi-international")
+        val Damuzhi: CarrierId get() = CarrierId("damuzhi")
+        val DeshaoInternational: CarrierId get() = CarrierId("deshao-international")
+        val Handspost: CarrierId get() = CarrierId("handspost")
+        val HangmeiYuntong: CarrierId get() = CarrierId("hangmei-yuntong")
+        val HengjiaxinFreight: CarrierId get() = CarrierId("hengjiaxin-freight")
+        val HengxinFreight: CarrierId get() = CarrierId("hengxin-freight")
+        val HongxinCrossBorder: CarrierId get() = CarrierId("hongxin-cross-border")
+        val Huifanghua: CarrierId get() = CarrierId("huifanghua")
+        val Jiaduobao: CarrierId get() = CarrierId("jiaduobao")
+        val JialinYuntong: CarrierId get() = CarrierId("jialin-yuntong")
+        val JiayunHongtong: CarrierId get() = CarrierId("jiayun-hongtong")
+        val Juhongxin: CarrierId get() = CarrierId("juhongxin")
+        val Letianpai: CarrierId get() = CarrierId("letianpai")
+        val LindaSupplyChain: CarrierId get() = CarrierId("linda-supply-chain")
+        val LszLogistics: CarrierId get() = CarrierId("lsz-logistics")
+        val MeiyuInternational: CarrierId get() = CarrierId("meiyu-international")
+        val ShenzhenYitong: CarrierId get() = CarrierId("shenzhen-yitong")
+        val SkyjetLogistics: CarrierId get() = CarrierId("skyjet-logistics")
+        val TongyangDahai: CarrierId get() = CarrierId("tongyang-dahai")
+        val TuobaoFreight: CarrierId get() = CarrierId("tuobao-freight")
+        val TuoshengInternational: CarrierId get() = CarrierId("tuosheng-international")
+        val VauExpress: CarrierId get() = CarrierId("vau-express")
+        val Wanyunda: CarrierId get() = CarrierId("wanyunda")
+        val Weiyida: CarrierId get() = CarrierId("weiyida")
+        val Wodatong: CarrierId get() = CarrierId("wodatong")
+        val XingshenCrossBorder: CarrierId get() = CarrierId("xingshen-cross-border")
+        val YifangdaFreight: CarrierId get() = CarrierId("yifangda-freight")
+        val YingmeiCrossBorder: CarrierId get() = CarrierId("yingmei-cross-border")
+        val Yipaida: CarrierId get() = CarrierId("yipaida")
+        val Yuehangtong: CarrierId get() = CarrierId("yuehangtong")
+        val YueyangSupplyChain: CarrierId get() = CarrierId("yueyang-supply-chain")
+        val YunyiExpress: CarrierId get() = CarrierId("yunyi-express")
+        val Zhongfeiyang: CarrierId get() = CarrierId("zhongfeiyang")
+        val ZhongleFreight: CarrierId get() = CarrierId("zhongle-freight")
+        val ZhongmaoSupplyChain: CarrierId get() = CarrierId("zhongmao-supply-chain")
+        val Zhongtuanyun: CarrierId get() = CarrierId("zhongtuanyun")
+        val ZhongyingFreight: CarrierId get() = CarrierId("zhongying-freight")
+        val ZhuoyueGaopin: CarrierId get() = CarrierId("zhuoyue-gaopin")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -6933,6 +6979,52 @@ private object CarrierIdEntries3 {
         "yifanus",
         "yunfei-express",
         "zhongda-express",
+        "anchi-freight",
+        "aoxun-international",
+        "baicheng-international",
+        "bocheng-cross-border",
+        "cce-express",
+        "chaozhan-international",
+        "chenfeiyang",
+        "chuanqi-international",
+        "damuzhi",
+        "deshao-international",
+        "handspost",
+        "hangmei-yuntong",
+        "hengjiaxin-freight",
+        "hengxin-freight",
+        "hongxin-cross-border",
+        "huifanghua",
+        "jiaduobao",
+        "jialin-yuntong",
+        "jiayun-hongtong",
+        "juhongxin",
+        "letianpai",
+        "linda-supply-chain",
+        "lsz-logistics",
+        "meiyu-international",
+        "shenzhen-yitong",
+        "skyjet-logistics",
+        "tongyang-dahai",
+        "tuobao-freight",
+        "tuosheng-international",
+        "vau-express",
+        "wanyunda",
+        "weiyida",
+        "wodatong",
+        "xingshen-cross-border",
+        "yifangda-freight",
+        "yingmei-cross-border",
+        "yipaida",
+        "yuehangtong",
+        "yueyang-supply-chain",
+        "yunyi-express",
+        "zhongfeiyang",
+        "zhongle-freight",
+        "zhongmao-supply-chain",
+        "zhongtuanyun",
+        "zhongying-freight",
+        "zhuoyue-gaopin",
     )
 }
 

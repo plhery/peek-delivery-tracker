@@ -44217,7 +44217,7 @@
       "timezone": "America/Los_Angeles",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "jdiex"
       },
       "trackingUrlTemplate": "https://www.jdiex.com/select.html?type=cnum&num={trackingNumber}",
       "linkRules": [
@@ -44332,7 +44332,7 @@
       "timezone": "America/Los_Angeles",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "jiachen-express"
       },
       "trackingUrlTemplate": "https://www.jiachenexpress.com/select.html?num={trackingNumber}",
       "linkRules": [
@@ -44387,7 +44387,7 @@
       "timezone": "America/Toronto",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "longcps"
       },
       "trackingUrlTemplate": "https://www.longcps.com/select.html?type=cnum&num={trackingNumber}",
       "linkRules": [
@@ -44540,7 +44540,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "hye"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -78228,7 +78228,8 @@
       "linkRules": [
         {
           "domains": [
-            "changwooair.com"
+            "changwooair.com",
+            "cwa-express.com"
           ],
           "pathPattern": "^/Home/Tracking$",
           "params": [
@@ -109562,6 +109563,584 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://szzhyt.kingtrans.net/WebTrack"
+    },
+    "anu-express": {
+      "displayName": "ANU Express",
+      "aliases": [
+        "ANU全球专递"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "anu-express"
+      },
+      "trackingUrlTemplate": "https://www.anukd.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.anukd.com",
+            "anukd.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.anukd.com/select.html"
+    },
+    "bigexpress-au": {
+      "displayName": "Big Express Australia",
+      "aliases": [
+        "澳洲大快递"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Australia/Melbourne",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bigexpress-au"
+      },
+      "trackingUrlTemplate": "https://www.bigexpress.com.au/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.bigexpress.com.au",
+            "bigexpress.com.au"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.bigexpress.com.au/select.html"
+    },
+    "ciciair": {
+      "displayName": "CICI Air",
+      "aliases": [
+        "西海物流"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ciciair"
+      },
+      "trackingUrlTemplate": "https://www.ciciair.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.ciciair.com",
+            "ciciair.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.ciciair.com/select.html"
+    },
+    "dpx-express": {
+      "displayName": "DPX Express",
+      "aliases": [
+        "地平线速运",
+        "地平线速运物流有限公司"
+      ],
+      "countries": [
+        "CN",
+        "RU"
+      ],
+      "color": "#b9203e",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dpx-express"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.dpx-express.com/package-tracking.html",
+      "helpUrl": "https://www.dpx-express.com/"
+    },
+    "europai": {
+      "displayName": "Europai",
+      "aliases": [
+        "Europai Logistic & Transport GmbH",
+        "Europai Logistic & Transport"
+      ],
+      "countries": [
+        "DE",
+        "CN"
+      ],
+      "color": "#101a3c",
+      "selectable": true,
+      "timezone": "Europe/Berlin",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "europai"
+      },
+      "trackingUrlTemplate": "http://tghcms.yutengsoft.cc/#/tracking?order={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://tghcms.yutengsoft.cc/#/tracking",
+      "helpUrl": "https://europai.com/"
+    },
+    "feida-express": {
+      "displayName": "Feida Express",
+      "aliases": [
+        "飞达速递",
+        "FDSF"
+      ],
+      "countries": [
+        "CA"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/Vancouver",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "feida-express"
+      },
+      "trackingUrlTemplate": "https://www.fdsf.ca/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.fdsf.ca",
+            "fdsf.ca"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.fdsf.ca/select.html"
+    },
+    "itao-express": {
+      "displayName": "iTao Express",
+      "aliases": [
+        "爱淘速递"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "itao-express"
+      },
+      "trackingUrlTemplate": "https://www.itaoexpress.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.itaoexpress.com",
+            "itaoexpress.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.itaoexpress.com/select.html"
+    },
+    "jet-pass": {
+      "displayName": "Jet Pass Logistics",
+      "aliases": [
+        "JET PASS LOGISTICS",
+        "Jet Pass",
+        "佳时迅物流",
+        "广东佳时迅物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#e03838",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jet-pass"
+      },
+      "trackingUrlTemplate": "https://www.jet-pass-logistics.com/cservices/tracking?num={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.jet-pass-logistics.com/cservices/tracking",
+      "helpUrl": "https://www.jet-pass-logistics.com/"
+    },
+    "jr-international": {
+      "displayName": "JR International",
+      "aliases": [
+        "JR",
+        "巨人国际",
+        "深圳市巨人国际货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jr-international"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://39.108.124.3:20000/outtrack?companyId=32"
+    },
+    "lucky-sky": {
+      "displayName": "Lucky Sky",
+      "aliases": [
+        "LUCKY SKY",
+        "乐天集运",
+        "樂天集運",
+        "香港樂天集運國際物流有限公司"
+      ],
+      "countries": [
+        "HK",
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "lucky-sky"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tms.hkluckysky.com/outtrack?companyId=47"
+    },
+    "nzt-logistics": {
+      "displayName": "NZT Logistics",
+      "aliases": [
+        "家家通国际物流",
+        "家家通",
+        "NZT LOGISTICS CORP"
+      ],
+      "countries": [
+        "CA"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/Vancouver",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "nzt-logistics"
+      },
+      "trackingUrlTemplate": "https://www.nztexpress.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.nztexpress.com",
+            "nztexpress.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.nztexpress.com/select.html"
+    },
+    "singexpress": {
+      "displayName": "Sing Express",
+      "aliases": [
+        "新易达"
+      ],
+      "countries": [
+        "SG"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Singapore",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "singexpress"
+      },
+      "trackingUrlTemplate": "http://www.singexpress.sg/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.singexpress.sg",
+            "singexpress.sg"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.singexpress.sg/select.html"
+    },
+    "slkd": {
+      "displayName": "SLKD",
+      "aliases": [
+        "深圳市昇隆国际货运代理有限公司",
+        "昇隆国际货运"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "slkd"
+      },
+      "trackingUrlTemplate": "http://slkd56.ytdns.net:5656/member/ViewTracking.aspx?no={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "slkd56.ytdns.net"
+          ],
+          "pathPattern": "^/member/[Vv]iew[Tt]racking\\.aspx$",
+          "params": [
+            "no"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://slkd56.ytdns.net:5656/member/ViewTracking.aspx"
+    },
+    "tian-yun": {
+      "displayName": "Tian Yun Logistic",
+      "aliases": [
+        "Tian Yun",
+        "Tianyun",
+        "Tianyun International",
+        "TIANYUN LOGISTIC",
+        "天运",
+        "天运国际"
+      ],
+      "countries": [
+        "MY",
+        "CN"
+      ],
+      "color": "#191970",
+      "selectable": true,
+      "timezone": "Asia/Kuala_Lumpur",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tian-yun"
+      },
+      "trackingUrlTemplate": "https://tianyun.com.my/index.php?route=information/order_tracking/search&order_tracking_search={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tianyun.com.my/index.php?route=information/order_tracking",
+      "helpUrl": "https://tianyun.com.my/"
+    },
+    "vanj-express": {
+      "displayName": "VANJ Express",
+      "aliases": [
+        "义乌万加国际物流",
+        "万加国际物流"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "vanj-express"
+      },
+      "trackingUrlTemplate": "http://vanjexpress.ytdns.net/member/ViewTracking.aspx?no={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "vanjexpress.ytdns.net"
+          ],
+          "pathPattern": "^/member/[Vv]iew[Tt]racking\\.aspx$",
+          "params": [
+            "no"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://vanjexpress.ytdns.net/member/ViewTracking.aspx"
+    },
+    "xfly-express": {
+      "displayName": "XFly Express",
+      "aliases": [
+        "迅飞美中速运"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "xfly-express"
+      },
+      "trackingUrlTemplate": "https://www.xflyexpress.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.xflyexpress.com",
+            "xflyexpress.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.xflyexpress.com/select.html"
+    },
+    "xlty56": {
+      "displayName": "XLTY56",
+      "aliases": [
+        "深圳市鑫龙天运国际货运代理有限公司",
+        "鑫龙天运"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "xlty56"
+      },
+      "trackingUrlTemplate": "http://xlty56.ytdns.net:5656/member/ViewTracking.aspx?no={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "xlty56.ytdns.net"
+          ],
+          "pathPattern": "^/member/[Vv]iew[Tt]racking\\.aspx$",
+          "params": [
+            "no"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://xlty56.ytdns.net:5656/member/ViewTracking.aspx"
+    },
+    "yifanus": {
+      "displayName": "Yifanus",
+      "aliases": [
+        "易转转运",
+        "First State Logistics & Fulfillment"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yifanus"
+      },
+      "trackingUrlTemplate": "https://www.yifanus.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.yifanus.com",
+            "yifanus.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.yifanus.com/select.html"
+    },
+    "yunfei-express": {
+      "displayName": "Yunfei Express",
+      "aliases": [
+        "云飞速运"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/Los_Angeles",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yunfei-express"
+      },
+      "trackingUrlTemplate": "http://www.yunfeiexpress.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.yunfeiexpress.com",
+            "yunfeiexpress.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.yunfeiexpress.com/select.html"
+    },
+    "zhongda-express": {
+      "displayName": "Zhongda Express",
+      "aliases": [
+        "中达国际速递"
+      ],
+      "countries": [
+        "CA"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "America/Edmonton",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zhongda-express"
+      },
+      "trackingUrlTemplate": "https://www.zhongdaexpress.com/select.html?num={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.zhongdaexpress.com",
+            "zhongdaexpress.com"
+          ],
+          "pathPattern": "^/select\\.html$",
+          "params": [
+            "num"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.zhongdaexpress.com/select.html"
     }
   },
   "servers": [
@@ -117247,7 +117826,27 @@
           "yulida-international",
           "yunhuotong",
           "yunsu-supply-chain",
-          "zhonghong-yuntong"
+          "zhonghong-yuntong",
+          "anu-express",
+          "bigexpress-au",
+          "ciciair",
+          "dpx-express",
+          "europai",
+          "feida-express",
+          "itao-express",
+          "jet-pass",
+          "jr-international",
+          "lucky-sky",
+          "nzt-logistics",
+          "singexpress",
+          "slkd",
+          "tian-yun",
+          "vanj-express",
+          "xfly-express",
+          "xlty56",
+          "yifanus",
+          "yunfei-express",
+          "zhongda-express"
         ]
       },
       "Stage": {

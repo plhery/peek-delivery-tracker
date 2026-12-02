@@ -3467,6 +3467,26 @@ value class CarrierId(val rawValue: String) {
         val Yunhuotong: CarrierId get() = CarrierId("yunhuotong")
         val YunsuSupplyChain: CarrierId get() = CarrierId("yunsu-supply-chain")
         val ZhonghongYuntong: CarrierId get() = CarrierId("zhonghong-yuntong")
+        val AnuExpress: CarrierId get() = CarrierId("anu-express")
+        val BigexpressAu: CarrierId get() = CarrierId("bigexpress-au")
+        val Ciciair: CarrierId get() = CarrierId("ciciair")
+        val DpxExpress: CarrierId get() = CarrierId("dpx-express")
+        val Europai: CarrierId get() = CarrierId("europai")
+        val FeidaExpress: CarrierId get() = CarrierId("feida-express")
+        val ItaoExpress: CarrierId get() = CarrierId("itao-express")
+        val JetPass: CarrierId get() = CarrierId("jet-pass")
+        val JrInternational: CarrierId get() = CarrierId("jr-international")
+        val LuckySky: CarrierId get() = CarrierId("lucky-sky")
+        val NztLogistics: CarrierId get() = CarrierId("nzt-logistics")
+        val Singexpress: CarrierId get() = CarrierId("singexpress")
+        val Slkd: CarrierId get() = CarrierId("slkd")
+        val TianYun: CarrierId get() = CarrierId("tian-yun")
+        val VanjExpress: CarrierId get() = CarrierId("vanj-express")
+        val XflyExpress: CarrierId get() = CarrierId("xfly-express")
+        val Xlty56: CarrierId get() = CarrierId("xlty56")
+        val Yifanus: CarrierId get() = CarrierId("yifanus")
+        val YunfeiExpress: CarrierId get() = CarrierId("yunfei-express")
+        val ZhongdaExpress: CarrierId get() = CarrierId("zhongda-express")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -6893,6 +6913,26 @@ private object CarrierIdEntries3 {
         "yunhuotong",
         "yunsu-supply-chain",
         "zhonghong-yuntong",
+        "anu-express",
+        "bigexpress-au",
+        "ciciair",
+        "dpx-express",
+        "europai",
+        "feida-express",
+        "itao-express",
+        "jet-pass",
+        "jr-international",
+        "lucky-sky",
+        "nzt-logistics",
+        "singexpress",
+        "slkd",
+        "tian-yun",
+        "vanj-express",
+        "xfly-express",
+        "xlty56",
+        "yifanus",
+        "yunfei-express",
+        "zhongda-express",
     )
 }
 

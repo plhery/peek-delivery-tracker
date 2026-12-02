@@ -3470,6 +3470,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let yunhuotong = CarrierID(rawValue: "yunhuotong")
     static let yunsuSupplyChain = CarrierID(rawValue: "yunsu-supply-chain")
     static let zhonghongYuntong = CarrierID(rawValue: "zhonghong-yuntong")
+    static let anuExpress = CarrierID(rawValue: "anu-express")
+    static let bigexpressAu = CarrierID(rawValue: "bigexpress-au")
+    static let ciciair = CarrierID(rawValue: "ciciair")
+    static let dpxExpress = CarrierID(rawValue: "dpx-express")
+    static let europai = CarrierID(rawValue: "europai")
+    static let feidaExpress = CarrierID(rawValue: "feida-express")
+    static let itaoExpress = CarrierID(rawValue: "itao-express")
+    static let jetPass = CarrierID(rawValue: "jet-pass")
+    static let jrInternational = CarrierID(rawValue: "jr-international")
+    static let luckySky = CarrierID(rawValue: "lucky-sky")
+    static let nztLogistics = CarrierID(rawValue: "nzt-logistics")
+    static let singexpress = CarrierID(rawValue: "singexpress")
+    static let slkd = CarrierID(rawValue: "slkd")
+    static let tianYun = CarrierID(rawValue: "tian-yun")
+    static let vanjExpress = CarrierID(rawValue: "vanj-express")
+    static let xflyExpress = CarrierID(rawValue: "xfly-express")
+    static let xlty56 = CarrierID(rawValue: "xlty56")
+    static let yifanus = CarrierID(rawValue: "yifanus")
+    static let yunfeiExpress = CarrierID(rawValue: "yunfei-express")
+    static let zhongdaExpress = CarrierID(rawValue: "zhongda-express")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -6873,6 +6893,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .yunhuotong,
         .yunsuSupplyChain,
         .zhonghongYuntong,
+        .anuExpress,
+        .bigexpressAu,
+        .ciciair,
+        .dpxExpress,
+        .europai,
+        .feidaExpress,
+        .itaoExpress,
+        .jetPass,
+        .jrInternational,
+        .luckySky,
+        .nztLogistics,
+        .singexpress,
+        .slkd,
+        .tianYun,
+        .vanjExpress,
+        .xflyExpress,
+        .xlty56,
+        .yifanus,
+        .yunfeiExpress,
+        .zhongdaExpress,
     ]
 
     init(from decoder: Decoder) throws {

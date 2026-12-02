@@ -3402,6 +3402,71 @@ value class CarrierId(val rawValue: String) {
         val ZetianInternational: CarrierId get() = CarrierId("zetian-international")
         val ZhanfeiInternational: CarrierId get() = CarrierId("zhanfei-international")
         val ZhongyiSupplyChain: CarrierId get() = CarrierId("zhongyi-supply-chain")
+        val Anbeiqi: CarrierId get() = CarrierId("anbeiqi")
+        val AoxingInternational: CarrierId get() = CarrierId("aoxing-international")
+        val ArbatLogistics: CarrierId get() = CarrierId("arbat-logistics")
+        val BaishidaTong: CarrierId get() = CarrierId("baishida-tong")
+        val BisonLogistics: CarrierId get() = CarrierId("bison-logistics")
+        val CangyangInternational: CarrierId get() = CarrierId("cangyang-international")
+        val ChangandaInternational: CarrierId get() = CarrierId("changanda-international")
+        val ChaomaInternational: CarrierId get() = CarrierId("chaoma-international")
+        val ChenghangInternational: CarrierId get() = CarrierId("chenghang-international")
+        val ChuanheInternational: CarrierId get() = CarrierId("chuanhe-international")
+        val DingshangTechnology: CarrierId get() = CarrierId("dingshang-technology")
+        val FengdaInternational: CarrierId get() = CarrierId("fengda-international")
+        val FlyingLeopardsExpress: CarrierId get() = CarrierId("flying-leopards-express")
+        val GlobalSpeedLink: CarrierId get() = CarrierId("global-speed-link")
+        val GonggongSupplyChain: CarrierId get() = CarrierId("gonggong-supply-chain")
+        val Haitaoke: CarrierId get() = CarrierId("haitaoke")
+        val Hsdex: CarrierId get() = CarrierId("hsdex")
+        val HuaxiExpress: CarrierId get() = CarrierId("huaxi-express")
+        val Huayoutong: CarrierId get() = CarrierId("huayoutong")
+        val HuiganwuSupplyChain: CarrierId get() = CarrierId("huiganwu-supply-chain")
+        val JasingExpress: CarrierId get() = CarrierId("jasing-express")
+        val JiasuSupplyChain: CarrierId get() = CarrierId("jiasu-supply-chain")
+        val JiatuInternational: CarrierId get() = CarrierId("jiatu-international")
+        val JieyouInternational: CarrierId get() = CarrierId("jieyou-international")
+        val JinchiSupplyChain: CarrierId get() = CarrierId("jinchi-supply-chain")
+        val Jindouyun: CarrierId get() = CarrierId("jindouyun")
+        val Jiudingtong: CarrierId get() = CarrierId("jiudingtong")
+        val JudingInternational: CarrierId get() = CarrierId("juding-international")
+        val KuaixunSupplyChain: CarrierId get() = CarrierId("kuaixun-supply-chain")
+        val LangtengSupplyChain: CarrierId get() = CarrierId("langteng-supply-chain")
+        val LeiyuInternational: CarrierId get() = CarrierId("leiyu-international")
+        val LongbiaoLogistics: CarrierId get() = CarrierId("longbiao-logistics")
+        val LongmaoInternational: CarrierId get() = CarrierId("longmao-international")
+        val LoushengInternational: CarrierId get() = CarrierId("lousheng-international")
+        val Madrooex: CarrierId get() = CarrierId("madrooex")
+        val MaotouyingInternational: CarrierId get() = CarrierId("maotouying-international")
+        val MingchuanInternational: CarrierId get() = CarrierId("mingchuan-international")
+        val MingyangXingju: CarrierId get() = CarrierId("mingyang-xingju")
+        val Ouyaxing: CarrierId get() = CarrierId("ouyaxing")
+        val Owi56: CarrierId get() = CarrierId("owi56")
+        val PinshengInternational: CarrierId get() = CarrierId("pinsheng-international")
+        val ProsperaFortis: CarrierId get() = CarrierId("prospera-fortis")
+        val QianyiLogistics: CarrierId get() = CarrierId("qianyi-logistics")
+        val QimengInternational: CarrierId get() = CarrierId("qimeng-international")
+        val Safida: CarrierId get() = CarrierId("safida")
+        val Shennanxing: CarrierId get() = CarrierId("shennanxing")
+        val ShoplazzaLogistics: CarrierId get() = CarrierId("shoplazza-logistics")
+        val Silk56: CarrierId get() = CarrierId("silk56")
+        val Sinolinx: CarrierId get() = CarrierId("sinolinx")
+        val TengshunSupplyChain: CarrierId get() = CarrierId("tengshun-supply-chain")
+        val TuojieSupplyChain: CarrierId get() = CarrierId("tuojie-supply-chain")
+        val Wanguoda: CarrierId get() = CarrierId("wanguoda")
+        val WeitongLogistics: CarrierId get() = CarrierId("weitong-logistics")
+        val Xiangxiangda: CarrierId get() = CarrierId("xiangxiangda")
+        val Xintianyun: CarrierId get() = CarrierId("xintianyun")
+        val Yichengtong: CarrierId get() = CarrierId("yichengtong")
+        val YisuSupplyChain: CarrierId get() = CarrierId("yisu-supply-chain")
+        val YouhuiSupplyChain: CarrierId get() = CarrierId("youhui-supply-chain")
+        val YouxinSupplyChain: CarrierId get() = CarrierId("youxin-supply-chain")
+        val YuanhongSupplyChain: CarrierId get() = CarrierId("yuanhong-supply-chain")
+        val YuhongInternational: CarrierId get() = CarrierId("yuhong-international")
+        val YulidaInternational: CarrierId get() = CarrierId("yulida-international")
+        val Yunhuotong: CarrierId get() = CarrierId("yunhuotong")
+        val YunsuSupplyChain: CarrierId get() = CarrierId("yunsu-supply-chain")
+        val ZhonghongYuntong: CarrierId get() = CarrierId("zhonghong-yuntong")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -6763,6 +6828,71 @@ private object CarrierIdEntries3 {
         "zetian-international",
         "zhanfei-international",
         "zhongyi-supply-chain",
+        "anbeiqi",
+        "aoxing-international",
+        "arbat-logistics",
+        "baishida-tong",
+        "bison-logistics",
+        "cangyang-international",
+        "changanda-international",
+        "chaoma-international",
+        "chenghang-international",
+        "chuanhe-international",
+        "dingshang-technology",
+        "fengda-international",
+        "flying-leopards-express",
+        "global-speed-link",
+        "gonggong-supply-chain",
+        "haitaoke",
+        "hsdex",
+        "huaxi-express",
+        "huayoutong",
+        "huiganwu-supply-chain",
+        "jasing-express",
+        "jiasu-supply-chain",
+        "jiatu-international",
+        "jieyou-international",
+        "jinchi-supply-chain",
+        "jindouyun",
+        "jiudingtong",
+        "juding-international",
+        "kuaixun-supply-chain",
+        "langteng-supply-chain",
+        "leiyu-international",
+        "longbiao-logistics",
+        "longmao-international",
+        "lousheng-international",
+        "madrooex",
+        "maotouying-international",
+        "mingchuan-international",
+        "mingyang-xingju",
+        "ouyaxing",
+        "owi56",
+        "pinsheng-international",
+        "prospera-fortis",
+        "qianyi-logistics",
+        "qimeng-international",
+        "safida",
+        "shennanxing",
+        "shoplazza-logistics",
+        "silk56",
+        "sinolinx",
+        "tengshun-supply-chain",
+        "tuojie-supply-chain",
+        "wanguoda",
+        "weitong-logistics",
+        "xiangxiangda",
+        "xintianyun",
+        "yichengtong",
+        "yisu-supply-chain",
+        "youhui-supply-chain",
+        "youxin-supply-chain",
+        "yuanhong-supply-chain",
+        "yuhong-international",
+        "yulida-international",
+        "yunhuotong",
+        "yunsu-supply-chain",
+        "zhonghong-yuntong",
     )
 }
 

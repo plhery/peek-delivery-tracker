@@ -198,6 +198,9 @@ function storedAppNotice(row: JsonObject): StoredAppNotice | null {
   };
 }
 
+/** A web push row's `last_error` once the push service answered that its endpoint is gone. */
+export const EXPIRED_PUSH_ENDPOINT = 'Push endpoint expired';
+
 function rows(value: unknown): JsonObject[] {
   return Array.isArray(value) ? value.filter(isRecord) : [];
 }
@@ -770,11 +773,21 @@ export class SupabaseClient {
     return result[0];
   }
 
-  async hasActivePushSubscription(userId: string, endpoint: string): Promise<boolean> {
+  /**
+   * Whether the account's alerts reach this browser subscription: its row is on and its last send went through. It
+   * `expired` when the push service dropped it while it carried them, since turning them off or signing out deletes
+   * the row instead.
+   */
+  async pushSubscriptionStatus(userId: string, endpoint: string): Promise<{ active: boolean; expired: boolean }> {
     const params = query({
-      select: 'id', user_id: `eq.${userId}`, endpoint: `eq.${endpoint}`, disabled_at: 'is.null', limit: '1',
+      select: 'disabled_at,last_error', user_id: `eq.${userId}`, endpoint: `eq.${endpoint}`, limit: '1',
     });
-    return rows(await this.request(`/rest/v1/push_subscriptions?${params}`)).length > 0;
+    const [row] = rows(await this.request(`/rest/v1/push_subscriptions?${params}`));
+    if (!row) return { active: false, expired: false };
+    return {
+      active: row.disabled_at == null && row.last_error == null,
+      expired: row.disabled_at != null && row.last_error === EXPIRED_PUSH_ENDPOINT,
+    };
   }
 
   async deletePushSubscription(userId: string, endpoint: string): Promise<void> {

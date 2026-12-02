@@ -89,6 +89,36 @@ function noteSent(userId: string, sent: { endpoint?: string; locale: Locale } | 
   }
 }
 
+/** The subscription address this browser last gave the account, which the browser may since have let go of. */
+function sentEndpoint(userId: string): string | null {
+  try {
+    const sent = localStorage.getItem(sentLocaleKey(userId));
+    return sent?.slice(sent.indexOf(' ') + 1) || null;
+  } catch {
+    return null;
+  }
+}
+
+/** When this browser last asked whether the push service dropped the account's subscription: once a day is enough. */
+const renewalCheckKey = (userId: string) => `deliveryTrackerPushCheck:${userId}`;
+const RENEWAL_CHECK_MS = 24 * 60 * 60 * 1_000;
+
+function renewalCheckDue(userId: string, now: number): boolean {
+  try {
+    return !(now - Number(localStorage.getItem(renewalCheckKey(userId)) ?? 0) < RENEWAL_CHECK_MS);
+  } catch {
+    return true;
+  }
+}
+
+function noteRenewalCheck(userId: string, now: number): void {
+  try {
+    localStorage.setItem(renewalCheckKey(userId), String(now));
+  } catch {
+    // Without storage the check runs again on the next start.
+  }
+}
+
 export async function inspectPushState(auth?: ApiAuth): Promise<PushState> {
   const needsInstallation = (/iPad|iPhone|iPod/.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
@@ -190,6 +220,37 @@ export async function followPushNotificationLocale(locale: Locale, auth: ApiAuth
     method: 'PATCH', body: JSON.stringify({ endpoint: subscription.endpoint, locale }),
   });
   noteSent(auth.userId, { endpoint: subscription.endpoint, locale });
+}
+
+/**
+ * Subscribes this browser again when the push service dropped the subscription that carried the account's alerts:
+ * it answered that the address is gone, and the server turned the account's row off. Turning alerts off and signing
+ * out delete that row instead, so an expired one is a subscription the reader still wants. It asks about the
+ * subscription the browser holds and the one this browser last gave the account, at most once a day, and uses only
+ * a permission already granted. A new subscription gets the welcome notification, which says alerts reach this
+ * device again. Resolves whether it subscribed again.
+ */
+export async function renewPushSubscription(locale: Locale, auth: ApiAuth, now = Date.now()): Promise<boolean> {
+  if (!supported() || Notification.permission !== 'granted' || !renewalCheckDue(auth.userId, now)) return false;
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration) return false;
+  const subscription = await registration.pushManager.getSubscription();
+  const endpoints = [...new Set([subscription?.endpoint, sentEndpoint(auth.userId)])]
+    .filter((endpoint): endpoint is string => Boolean(endpoint));
+  let expired = false;
+  for (const endpoint of endpoints) {
+    const state = await request<ApiPushSubscriptionStatusResponse>('/api/push/subscriptions/status', auth, {
+      method: 'POST', body: JSON.stringify({ endpoint }),
+    });
+    // Alerts still reach the subscription the browser holds, whatever became of an older one.
+    if (state.active && endpoint === subscription?.endpoint) break;
+    expired ||= state.expired;
+  }
+  if (endpoints.length) noteRenewalCheck(auth.userId, now);
+  if (!expired) return false;
+  const config = await request<ApiPushConfigResponse>('/api/push/config', auth);
+  if (!config.available || !config.publicKey) return false;
+  return enablePushNotifications(config.publicKey, auth, locale);
 }
 
 /**

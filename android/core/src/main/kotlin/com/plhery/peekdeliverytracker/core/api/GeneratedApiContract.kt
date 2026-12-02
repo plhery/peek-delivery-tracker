@@ -7253,6 +7253,7 @@ data class PushSubscriptionStatusRequest(
 @Serializable
 data class PushSubscriptionStatusResponse(
     val active: Boolean,
+    val expired: Boolean,
 )
 
 @Serializable

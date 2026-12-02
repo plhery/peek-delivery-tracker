@@ -1410,7 +1410,12 @@ describe('native notification boundaries', () => {
     // A site served over HTTP is no subject push services take: it names a contact instead.
     process.env.CANONICAL_ORIGIN = 'http://peek.example.com';
     expect(() => pushServices({} as never)).toThrow(SettingError);
-    expect(() => pushServices({} as never)).toThrow('VAPID_SUBJECT, or CANONICAL_ORIGIN when it is unset, must be an https: URL or a mailto: address');
+    expect(() => pushServices({} as never)).toThrow('VAPID_SUBJECT, or CANONICAL_ORIGIN when it is unset, must be a mailto: address or an https: URL other than localhost');
+    // Apple refuses a localhost subject, which web-push only warns about.
+    for (const subject of ['https://localhost:3000', 'https://peek.localhost']) {
+      process.env.VAPID_SUBJECT = subject;
+      expect(() => pushServices({} as never)).toThrow('an https: URL other than localhost');
+    }
     process.env.VAPID_SUBJECT = 'mailto:peek@example.com';
     expect(() => pushServices({} as never)).toThrow('VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be a VAPID key pair in URL-safe base64');
   });

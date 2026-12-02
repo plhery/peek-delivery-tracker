@@ -108560,7 +108560,7 @@
         "tags": [
           "Notifications"
         ],
-        "description": "Reports whether the server still delivers to this browser subscription for the signed-in account. A browser can keep a subscription after the server removed or expired it.",
+        "description": "Reports whether the server still delivers to this browser subscription for the signed-in account, and whether the push service dropped it while it carried the account's alerts. A browser can keep a subscription after the server removed or expired it.",
         "requestBody": {
           "required": true,
           "content": {
@@ -117002,11 +117002,17 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "active"
+          "active",
+          "expired"
         ],
         "properties": {
           "active": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "The server delivers the account's alerts to this subscription, and its last send went through."
+          },
+          "expired": {
+            "type": "boolean",
+            "description": "The push service dropped this subscription while it carried the account's alerts. Turning alerts off or signing out deletes the account's row instead, so the reader still wants them."
           }
         }
       },

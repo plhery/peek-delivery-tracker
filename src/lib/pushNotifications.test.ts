@@ -13,6 +13,7 @@ import {
   getNotificationPreferences,
   inspectPushState,
   releasePushSubscription,
+  renewPushSubscription,
   saveNotificationPreferences,
 } from './pushNotifications';
 
@@ -448,6 +449,90 @@ describe('the browser subscription that parcel links’ alerts share with the ac
     expect(linkNote(LINK_ID).alert?.endpoint).toBe(FRESH);
     // The account's request failed, but the parcels' alerts now use the new subscription.
     expect(fresh.unsubscribe).not.toHaveBeenCalled();
+  });
+});
+
+describe('renewing a subscription the push service dropped', () => {
+  const NOW = Date.parse('2026-12-02T08:00:00Z');
+  const DAY = 24 * 60 * 60 * 1_000;
+  const auth = { userId: 'user-1', getAccessToken: vi.fn().mockResolvedValue('token') };
+  const subscriptionAt = (endpoint: string) => ({
+    endpoint,
+    toJSON: () => ({ endpoint, keys: { p256dh: 'p', auth: 'a' } }),
+    unsubscribe: vi.fn().mockResolvedValue(true),
+  });
+  const requests = () => vi.mocked(fetch).mock.calls.map(([path, init]) => [
+    path, init?.method ?? 'GET', init?.body ? JSON.parse(String(init.body)).endpoint : undefined,
+  ]);
+
+  beforeEach(() => {
+    localStorage.clear();
+    vi.stubGlobal('Notification', { permission: 'granted', requestPermission: vi.fn() });
+  });
+
+  it('subscribes again when the push service dropped the subscription the account’s alerts used', async () => {
+    const stale = subscriptionAt('https://push.example/stale');
+    getSubscription.mockResolvedValue(stale);
+    subscribe.mockResolvedValue(subscriptionAt('https://push.example/fresh'));
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(response({ active: false, expired: true }))
+      .mockResolvedValueOnce(response({ available: true, publicKey: 'AQID' }))
+      .mockResolvedValueOnce(response({ ok: true, testSent: false }))
+      .mockResolvedValueOnce(response({ ok: true }))
+      .mockResolvedValueOnce(response({ ok: true, testSent: true }));
+
+    await expect(renewPushSubscription('fr', auth, NOW)).resolves.toBe(true);
+    expect(requests()).toEqual([
+      ['/api/push/subscriptions/status', 'POST', 'https://push.example/stale'],
+      ['/api/push/config', 'GET', undefined],
+      ['/api/push/subscriptions', 'POST', 'https://push.example/stale'],
+      ['/api/push/subscriptions', 'DELETE', 'https://push.example/stale'],
+      ['/api/push/subscriptions', 'POST', 'https://push.example/fresh'],
+    ]);
+    expect(stale.unsubscribe).toHaveBeenCalledOnce();
+    expect(Notification.requestPermission).not.toHaveBeenCalled();
+    // Once a day is enough.
+    vi.mocked(fetch).mockClear();
+    await expect(renewPushSubscription('fr', auth, NOW + DAY / 2)).resolves.toBe(false);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('asks about the subscription this browser last gave the account once the browser holds none', async () => {
+    subscribe.mockResolvedValue(subscriptionAt('https://push.example/dropped'));
+    vi.mocked(fetch).mockResolvedValueOnce(response({ ok: true, testSent: true }));
+    await enablePushNotifications('AQID', auth, 'fr');
+    getSubscription.mockResolvedValue(null);
+    subscribe.mockResolvedValue(subscriptionAt('https://push.example/fresh'));
+    vi.mocked(fetch).mockClear()
+      .mockResolvedValueOnce(response({ active: false, expired: true }))
+      .mockResolvedValueOnce(response({ available: true, publicKey: 'AQID' }))
+      .mockResolvedValueOnce(response({ ok: true, testSent: true }));
+
+    await expect(renewPushSubscription('fr', auth, NOW)).resolves.toBe(true);
+    expect(requests()).toEqual([
+      ['/api/push/subscriptions/status', 'POST', 'https://push.example/dropped'],
+      ['/api/push/config', 'GET', undefined],
+      ['/api/push/subscriptions', 'POST', 'https://push.example/fresh'],
+    ]);
+  });
+
+  it('leaves alone alerts that still arrive, alerts turned off and a browser without the permission', async () => {
+    getSubscription.mockResolvedValue(subscriptionAt('https://push.example/token'));
+    vi.mocked(fetch).mockResolvedValueOnce(response({ active: true, expired: false }));
+    await expect(renewPushSubscription('fr', auth, NOW)).resolves.toBe(false);
+
+    // Turned off on another device: the account's row is gone, not expired.
+    vi.mocked(fetch).mockResolvedValueOnce(response({ active: false, expired: false }));
+    await expect(renewPushSubscription('fr', auth, NOW + DAY)).resolves.toBe(false);
+
+    vi.stubGlobal('Notification', { permission: 'default', requestPermission: vi.fn() });
+    await expect(renewPushSubscription('fr', auth, NOW + 2 * DAY)).resolves.toBe(false);
+    expect(requests()).toEqual([
+      ['/api/push/subscriptions/status', 'POST', 'https://push.example/token'],
+      ['/api/push/subscriptions/status', 'POST', 'https://push.example/token'],
+    ]);
+    expect(subscribe).not.toHaveBeenCalled();
+    expect(Notification.requestPermission).not.toHaveBeenCalled();
   });
 });
 

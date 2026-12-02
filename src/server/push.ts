@@ -33,7 +33,7 @@ import { messagesFor } from './requestLocale';
 import { siteName } from './siteSettings';
 import { beforeParcelNotification, buggyDevices, sweepAppNotices, withoutParcel, type AppSend } from './appBugNotices';
 import { SettingError } from './settingError';
-import type { AppDeviceBuild, NativePushRetry, RecentScan, SupabaseServiceClient } from './supabase';
+import { EXPIRED_PUSH_ENDPOINT, type AppDeviceBuild, type NativePushRetry, type RecentScan, type SupabaseServiceClient } from './supabase';
 import { errorMessage, isRecord, type JsonObject } from './types';
 import { WorkerLease } from './workerLease';
 
@@ -1101,7 +1101,7 @@ export class WebPushNotificationService {
         if (status === 404 || status === 410) {
           await this.client.updatePushSubscription(subscriptionId, {
             disabled_at: new Date().toISOString(),
-            last_error: 'Push endpoint expired',
+            last_error: EXPIRED_PUSH_ENDPOINT,
           });
           recordAccountPushSent('expired', 'webpush');
           summary.expired += 1;
@@ -2292,10 +2292,14 @@ const globalPush = globalThis as typeof globalThis & {
   __deliveryPushRuntime?: PushRuntime;
 };
 
-/** Whether push services accept this subject: an https: URL or a mailto: address, as web-push checks it. */
+/**
+ * Whether push services accept this subject: a mailto: address, or an https: URL other than localhost, which web-push
+ * only warns about and Apple refuses.
+ */
 function sendsAs(subject: string): boolean {
   try {
-    return ['https:', 'mailto:'].includes(new URL(subject).protocol);
+    const url = new URL(subject);
+    return url.protocol === 'mailto:' || (url.protocol === 'https:' && !/(?:^|\.)localhost$/i.test(url.hostname));
   } catch {
     return false;
   }
@@ -2325,9 +2329,9 @@ export function pushServices(client: SupabaseServiceClient): CompositePushNotifi
   if (webValues.publicKey && !webValues.subject) {
     throw new SettingError('VAPID_SUBJECT or CANONICAL_ORIGIN must name who sends Web Push');
   }
-  // Push services take an https: URL or a mailto: address, so a site served over HTTP names a contact instead.
+  // A site served over HTTP or on localhost names a contact instead.
   if (webValues.publicKey && !sendsAs(webValues.subject)) {
-    throw new SettingError('VAPID_SUBJECT, or CANONICAL_ORIGIN when it is unset, must be an https: URL or a mailto: address');
+    throw new SettingError('VAPID_SUBJECT, or CANONICAL_ORIGIN when it is unset, must be a mailto: address or an https: URL other than localhost');
   }
   if (Object.values(nativeValues).some(Boolean) && !Object.values(nativeValues).every(Boolean)) {
     throw new SettingError('APNS_TEAM_ID, APNS_KEY_ID, APNS_PRIVATE_KEY and APNS_BUNDLE_ID are all required');

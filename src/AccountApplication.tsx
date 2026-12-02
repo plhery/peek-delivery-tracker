@@ -9,6 +9,7 @@ import {
   disablePushNotifications,
   followPushNotificationLocale,
   releasePushSubscription,
+  renewPushSubscription,
 } from './lib/pushNotifications';
 import { useFollowLanguage } from './lib/followLanguage';
 import { browserStorage, clearApiCache, createApiRepo } from './store/apiRepo';
@@ -83,8 +84,13 @@ export function ApiAccount({ auth, experience, invitation, demoAddress, linkId, 
     [sessionAuth, handleSignOut],
   );
   // The account's alerts on this browser are written in the app's language, on whichever of its screens it is open.
+  // First they come back if the push service dropped this browser's subscription: following the language would
+  // otherwise record the browser's new address in place of the dropped one.
   const followLanguage = useMemo(
-    () => apiAuth && ((locale: Locale) => followPushNotificationLocale(locale, apiAuth)),
+    () => apiAuth && (async (locale: Locale) => {
+      await renewPushSubscription(locale, apiAuth).catch(() => false);
+      await followPushNotificationLocale(locale, apiAuth);
+    }),
     [apiAuth],
   );
   useFollowLanguage(followLanguage);

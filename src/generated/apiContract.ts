@@ -111296,6 +111296,7 @@ export interface ApiPushSubscriptionStatusRequest {
 
 export interface ApiPushSubscriptionStatusResponse {
   "active": boolean;
+  "expired": boolean;
 }
 
 export type ApiNativePushEnvironment = "development" | "production";

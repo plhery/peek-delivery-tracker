@@ -1185,6 +1185,12 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   notifications offer the Peek app first, signed in to the same account, and the Home
   Screen's steps after it; a computer shows the App Store's code under Settings' switch.
   A site with no app on the App Store gives the Home Screen's steps alone.
+- A browser's switch shows notifications on while the server delivers to its subscription
+  and the last send went through; after a failed send it shows them off until they are
+  turned on again. When the push service drops the subscription, the web app subscribes
+  again at its next start, checking at most once a day and only with the permission already
+  given, and the welcome notification says they are back. Turning them off or signing out
+  deletes the account's row instead, so they stay off.
 - The delivery email is apart from notifications: off until the account switches it on,
   and switched off per parcel. A visitor who signs in from the email row of a parcel
   link's notifications gets it switched on once that parcel is in the account. A parcel

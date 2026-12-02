@@ -99,8 +99,9 @@ At runtime, set the server Supabase values and `SUPABASE_SERVICE_ROLE_KEY`. Push
 optional:
 
 - Web Push: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (the canonical origin
-  when unset; the keys need one of the two). Push services take an `https:` URL or a `mailto:`
-  address, so a site served over HTTP sets a `mailto:` subject. Browsers subscribe only over
+  when unset; the keys need one of the two). Push services take a `mailto:` address or an
+  `https:` URL other than localhost, so a site served over HTTP or on localhost sets a `mailto:`
+  subject. Browsers subscribe only over
   HTTPS, and iPhones and iPads only from the Home Screen. The same key signs the UnifiedPush messages of the Android app without
   Google's services; without it, UnifiedPush registrations are refused. That app's inbox
   needs nothing but the database, so every deployment serves it.

@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => ({
   disablePushNotifications: vi.fn(),
   followPushNotificationLocale: vi.fn(),
   releasePushSubscription: vi.fn(),
+  renewPushSubscription: vi.fn(),
   exportAccount: vi.fn(),
   downloadAccountExport: vi.fn(),
   deleteAccount: vi.fn(),
@@ -58,6 +59,7 @@ vi.mock('./lib/pushNotifications', () => ({
   disablePushNotifications: mocks.disablePushNotifications,
   followPushNotificationLocale: mocks.followPushNotificationLocale,
   releasePushSubscription: mocks.releasePushSubscription,
+  renewPushSubscription: mocks.renewPushSubscription,
 }));
 vi.mock('./lib/account', () => ({
   exportAccount: mocks.exportAccount,
@@ -123,6 +125,7 @@ beforeEach(() => {
   mocks.disablePushNotifications.mockResolvedValue(undefined);
   mocks.followPushNotificationLocale.mockResolvedValue(undefined);
   mocks.releasePushSubscription.mockResolvedValue(undefined);
+  mocks.renewPushSubscription.mockResolvedValue(false);
   mocks.exportAccount.mockResolvedValue({ exportedAt: '2026-08-05T12:00:00Z' });
   mocks.deleteAccount.mockResolvedValue(undefined);
 });
@@ -190,6 +193,17 @@ describe('ApiApplication', () => {
     await waitFor(() => expect(mocks.followPushNotificationLocale).toHaveBeenCalledExactlyOnceWith(
       'en', expect.objectContaining({ userId: USER.id }),
     ));
+  });
+
+  it('brings back the account’s alerts the push service dropped before following the language', async () => {
+    mocks.auth.status = 'authenticated';
+    mocks.auth.user = USER;
+    mocks.renewPushSubscription.mockRejectedValue(new Error('Notification settings are unavailable'));
+    render(<ApiApplication />);
+    await waitFor(() => expect(mocks.followPushNotificationLocale).toHaveBeenCalledOnce());
+    expect(mocks.renewPushSubscription).toHaveBeenCalledExactlyOnceWith('en', expect.objectContaining({ userId: USER.id }));
+    expect(mocks.renewPushSubscription.mock.invocationCallOrder[0])
+      .toBeLessThan(mocks.followPushNotificationLocale.mock.invocationCallOrder[0]!);
   });
 
   it('greets a visitor with the front door, opens sign-in from it and comes back', async () => {

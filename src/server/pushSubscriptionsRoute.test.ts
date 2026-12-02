@@ -59,20 +59,23 @@ const statusRequest = (body: unknown) => status(new NextRequest('https://deliver
   body: JSON.stringify(body),
 }), { params: Promise.resolve({}) });
 
-it.each([[[{ id: 'subscription-1' }], true], [[], false]])(
-  'reports whether the server still delivers to this browser (%j)',
-  async (stored, active) => {
-    const read = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(stored);
-    const response = await statusRequest({ endpoint });
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ active });
-    const url = new URL(read.mock.calls[0]![0], 'https://database.example');
-    expect(url.searchParams.get('user_id')).toBe(`eq.${owner}`);
-    expect(url.searchParams.get('endpoint')).toBe(`eq.${endpoint}`);
-    expect(url.searchParams.get('disabled_at')).toBe('is.null');
-    expect(read.mock.calls[0]![1]?.method ?? 'GET').toBe('GET');
-  },
-);
+it.each([
+  ['delivers to it', [{ disabled_at: null, last_error: null }], { active: true, expired: false }],
+  // Its last send failed, as after a key change: the switch shows alerts off, and turning them on subscribes again.
+  ['failed its last send', [{ disabled_at: null, last_error: 'Push delivery failed' }], { active: false, expired: false }],
+  ['saw it dropped by the push service', [{ disabled_at: '2026-11-20T08:00:00Z', last_error: 'Push endpoint expired' }], { active: false, expired: true }],
+  ['holds no row for the account', [], { active: false, expired: false }],
+])('reports whether the server still delivers to this browser: it %s', async (_case, stored, state) => {
+  const read = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue(stored);
+  const response = await statusRequest({ endpoint });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual(state);
+  const url = new URL(read.mock.calls[0]![0], 'https://database.example');
+  expect(url.searchParams.get('user_id')).toBe(`eq.${owner}`);
+  expect(url.searchParams.get('endpoint')).toBe(`eq.${endpoint}`);
+  expect(url.searchParams.get('select')).toBe('disabled_at,last_error');
+  expect(read.mock.calls[0]![1]?.method ?? 'GET').toBe('GET');
+});
 
 it('rejects a status check without a push endpoint', async () => {
   const read = vi.spyOn(SupabaseServiceClient.prototype, 'request');

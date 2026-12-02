@@ -7305,6 +7305,7 @@ struct PushSubscriptionStatusRequest: Codable, Equatable, Hashable, Sendable {
 
 struct PushSubscriptionStatusResponse: Codable, Equatable, Hashable, Sendable {
     var active: Bool
+    var expired: Bool
 }
 
 enum NativePushEnvironment: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

@@ -1290,8 +1290,9 @@ class CarrierCatalog private constructor(
          * engine reads them: five letters, ten digits and QY is a waybill of five letters, ten digits and YQ (JS Express
          * and others) with its last two letters swapped; JD000030 and eighteen digits is a DHL licence plate typed
          * without the J its label prints before JD; a letter O among a Meiteshun AMTS waybill's nine digits is a zero;
-         * SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; and a letter O among a YWE waybill's
-         * fourteen digits is a zero, and a letter J a one. */
+         * SWENC, twelve digits and YQ is a Shouwu waybill, which opens with SWECN; a letter O among a YWE waybill's
+         * fourteen digits is a zero, and a letter J a one; and a Straightship Canada waybill, STRCA and thirteen digits
+         * with a Luhn check digit, typed with a letter S after it reads without the S. */
         fun normalize(raw: String): String {
             val value = raw.uppercase()
             val typed = CatalogExpressions.replacing(separatorPattern, value, "") ?: return value
@@ -1306,6 +1307,9 @@ class CarrierCatalog private constructor(
             if (matches(compact, "^SWENC[0-9]{12}YQ$")) return "SWECN" + compact.substring(5)
             if (matches(compact, "^YWE[0-9OJ]{14}$") && compact.substring(3).any { it == 'O' || it == 'J' }) {
                 return "YWE" + compact.substring(3).replace('O', '0').replace('J', '1')
+            }
+            if (matches(compact, "^STRCA[0-9]{13}S$") && hasLuhnCheckDigitInDigits(compact.dropLast(1))) {
+                return compact.dropLast(1)
             }
             return compact
         }

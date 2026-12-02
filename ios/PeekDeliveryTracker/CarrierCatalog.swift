@@ -1555,7 +1555,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// letters, ten digits and YQ (JS Express and others) with its last two letters swapped; JD000030 and
     /// eighteen digits is a DHL licence plate typed without the J its label prints before JD; a letter O among a
     /// Meiteshun AMTS waybill's nine digits is a zero; SWENC, twelve digits and YQ is a Shouwu waybill, which
-    /// opens with SWECN; and a letter O among a YWE waybill's fourteen digits is a zero, and a letter J a one.
+    /// opens with SWECN; a letter O among a YWE waybill's fourteen digits is a zero, and a letter J a one; and a
+    /// Straightship Canada waybill, STRCA and thirteen digits with a Luhn check digit, typed with a letter S
+    /// after it reads without the S.
     static func normalize(_ raw: String) -> String {
         let value = raw.uppercased()
         guard let separators = expression(separatorPattern) else { return value }
@@ -1579,6 +1581,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             if digits.contains("O") || digits.contains("J") {
                 return "YWE" + digits.replacingOccurrences(of: "O", with: "0").replacingOccurrences(of: "J", with: "1")
             }
+        }
+        if matches(compact, pattern: "^STRCA[0-9]{13}S$") {
+            let waybill = String(compact.dropLast())
+            if hasLuhnCheckDigitInDigits(waybill) { return waybill }
         }
         return compact
     }

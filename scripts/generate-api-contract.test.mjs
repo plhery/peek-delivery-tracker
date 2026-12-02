@@ -70,8 +70,10 @@ test('names a carrier that starts with a digit for Swift and Kotlin without an e
     'core', 'api', 'GeneratedApiContract.kt'), 'utf8');
   assert.match(swift, /static let oneThousandSixHundredEightyEightExpress = CarrierID\(rawValue: "1688-express"\)/);
   assert.match(swift, /static let zeroZeroSevenCargo = CarrierID\(rawValue: "007-cargo"\)/);
-  assert.match(kotlin, /val OneThousandSixHundredEightyEightExpress = CarrierId\("1688-express"\)/);
-  assert.match(kotlin, /val ZeroZeroSevenCargo = CarrierId\("007-cargo"\)/);
+  assert.match(kotlin, /val OneThousandSixHundredEightyEightExpress: CarrierId get\(\) = CarrierId\("1688-express"\)/);
+  assert.match(kotlin, /val ZeroZeroSevenCargo: CarrierId get\(\) = CarrierId\("007-cargo"\)/);
+  // The list reads arrays of ids, so no class initializer grows with the catalog.
+  assert.match(kotlin, /private object CarrierIdEntries\d+ \{\n    val ids = arrayOf\([^)]*"1688-express",\n        "007-cargo",/);
 });
 
 test('names a value holding a character other than - and _ as separate words', (t) => {

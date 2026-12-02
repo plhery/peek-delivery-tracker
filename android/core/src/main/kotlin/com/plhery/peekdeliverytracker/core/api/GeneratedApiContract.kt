@@ -66,6524 +66,6546 @@ data class DeleteAccountRequest(
 @JvmInline
 value class CarrierId(val rawValue: String) {
     companion object {
-        val SwissPost = CarrierId("swiss-post")
-        val SwissPostCargo = CarrierId("swiss-post-cargo")
-        val Quickpac = CarrierId("quickpac")
-        val Planzer = CarrierId("planzer")
-        val Aliexpress = CarrierId("aliexpress")
-        val Sunyou = CarrierId("sunyou")
-        val Hermes = CarrierId("hermes")
-        val SpringGDS = CarrierId("spring-gds")
-        val Postlogistics = CarrierId("postlogistics")
-        val Dachser = CarrierId("dachser")
-        val Dhl = CarrierId("dhl")
-        val DhlEcommerce = CarrierId("dhl-ecommerce")
-        val Ups = CarrierId("ups")
-        val AmazonLogistics = CarrierId("amazon-logistics")
-        val AmazonShipping = CarrierId("amazon-shipping")
-        val Fedex = CarrierId("fedex")
-        val GlsCh = CarrierId("gls-ch")
-        val Dpd = CarrierId("dpd")
-        val DpdFr = CarrierId("dpd-fr")
-        val MondialRelay = CarrierId("mondial-relay")
-        val RelaisColis = CarrierId("relais-colis")
-        val LaPoste = CarrierId("la-poste")
-        val Chronopost = CarrierId("chronopost")
-        val GlsFr = CarrierId("gls-fr")
-        val ColisPrive = CarrierId("colis-prive")
-        val Geodis = CarrierId("geodis")
-        val Colisweb = CarrierId("colisweb")
-        val CChezVous = CarrierId("c-chez-vous")
-        val Heppner = CarrierId("heppner")
-        val Ciblex = CarrierId("ciblex")
-        val Paack = CarrierId("paack")
-        val Asendia = CarrierId("asendia")
-        val Shipup = CarrierId("shipup")
-        val IndiaPost = CarrierId("india-post")
-        val HermesDe = CarrierId("hermes-de")
-        val GlsDe = CarrierId("gls-de")
-        val Delivengo = CarrierId("delivengo")
-        val AnPost = CarrierId("an-post")
-        val Aramex = CarrierId("aramex")
-        val AustraliaPost = CarrierId("australia-post")
-        val AustrianPost = CarrierId("austrian-post")
-        val BlueDart = CarrierId("blue-dart")
-        val Bpost = CarrierId("bpost")
-        val BringPosten = CarrierId("bring-posten")
-        val Brt = CarrierId("brt")
-        val CanadaPost = CarrierId("canada-post")
-        val Canpar = CarrierId("canpar")
-        val ChinaPost = CarrierId("china-post")
-        val CorreiosBr = CarrierId("correios-br")
-        val CorreosChile = CarrierId("correos-chile")
-        val CorreosExpress = CarrierId("correos-express")
-        val CorreosSpain = CarrierId("correos-spain")
-        val Ctt = CarrierId("ctt")
-        val CttExpress = CarrierId("ctt-express")
-        val Delhivery = CarrierId("delhivery")
-        val Dtdc = CarrierId("dtdc")
-        val Ecoscooting = CarrierId("ecoscooting")
-        val Estafeta = CarrierId("estafeta")
-        val Evri = CarrierId("evri")
-        val FourPx = CarrierId("four-px")
-        val Gofo = CarrierId("gofo")
-        val HongkongPost = CarrierId("hongkong-post")
-        val Inpost = CarrierId("inpost")
-        val JAndT = CarrierId("j-and-t")
-        val JapanPost = CarrierId("japan-post")
-        val JdLogistics = CarrierId("jd-logistics")
-        val KoreaPost = CarrierId("korea-post")
-        val LandmarkGlobal = CarrierId("landmark-global")
-        val Mrw = CarrierId("mrw")
-        val Nacex = CarrierId("nacex")
-        val NinjaVan = CarrierId("ninja-van")
-        val NzPost = CarrierId("nz-post")
-        val OldDominion = CarrierId("old-dominion")
-        val Ontrac = CarrierId("ontrac")
-        val Packeta = CarrierId("packeta")
-        val Parcelforce = CarrierId("parcelforce")
-        val PocztaPolska = CarrierId("poczta-polska")
-        val PosMalaysia = CarrierId("pos-malaysia")
-        val PosteItaliane = CarrierId("poste-italiane")
-        val Posti = CarrierId("posti")
-        val Postnord = CarrierId("postnord")
-        val Purolator = CarrierId("purolator")
-        val RoyalMail = CarrierId("royal-mail")
-        val Seur = CarrierId("seur")
-        val SfExpress = CarrierId("sf-express")
-        val SingaporePost = CarrierId("singapore-post")
-        val SpeeDee = CarrierId("spee-dee")
-        val Speedx = CarrierId("speedx")
-        val Sto = CarrierId("sto")
-        val ThailandPost = CarrierId("thailand-post")
-        val TheCourierGuy = CarrierId("the-courier-guy")
-        val Tipsa = CarrierId("tipsa")
-        val Tnt = CarrierId("tnt")
-        val Ukrposhta = CarrierId("ukrposhta")
-        val Uniuni = CarrierId("uniuni")
-        val Usps = CarrierId("usps")
-        val Yamato = CarrierId("yamato")
-        val Yanwen = CarrierId("yanwen")
-        val Yto = CarrierId("yto")
-        val Yunda = CarrierId("yunda")
-        val Yunexpress = CarrierId("yunexpress")
-        val Zto = CarrierId("zto")
-        val InternationalPost = CarrierId("intl-post")
-        val Unknown = CarrierId("unknown")
-        val Ems = CarrierId("ems")
-        val Omgo = CarrierId("omgo")
-        val DhlExpress = CarrierId("dhl-express")
-        val Cne = CarrierId("cne")
-        val DpdDe = CarrierId("dpd-de")
-        val DpdUk = CarrierId("dpd-uk")
-        val Ekart = CarrierId("ekart")
-        val EvriUk = CarrierId("evri-uk")
-        val Intelcom = CarrierId("intelcom")
-        val LbcExpress = CarrierId("lbc-express")
-        val NovaPoshta = CarrierId("nova-poshta")
-        val Sagawa = CarrierId("sagawa")
-        val Speedpak = CarrierId("speedpak")
-        val SpxPh = CarrierId("spx-ph")
-        val Xpressbees = CarrierId("xpressbees")
-        val JAndTCargo = CarrierId("j-and-t-cargo")
-        val DhlEcommerceEs = CarrierId("dhl-ecommerce-es")
-        val DhlEcommerceNl = CarrierId("dhl-ecommerce-nl")
-        val DhlEcommercePl = CarrierId("dhl-ecommerce-pl")
-        val DhlEcommerceUk = CarrierId("dhl-ecommerce-uk")
-        val DpdPl = CarrierId("dpd-pl")
-        val Emile = CarrierId("emile")
-        val GofoFr = CarrierId("gofo-fr")
-        val GofoIt = CarrierId("gofo-it")
-        val AbfFreight = CarrierId("abf-freight")
-        val AcsCourier = CarrierId("acs-courier")
-        val AllegroOne = CarrierId("allegro-one")
-        val ApcOvernight = CarrierId("apc-overnight")
-        val ArasKargo = CarrierId("aras-kargo")
-        val BoxNow = CarrierId("box-now")
-        val Cdek = CarrierId("cdek")
-        val CeskaPosta = CarrierId("ceska-posta")
-        val ChitChats = CarrierId("chit-chats")
-        val CorreosDeMexico = CarrierId("correos-de-mexico")
-        val CyprusPost = CarrierId("cyprus-post")
-        val DayRoss = CarrierId("day-ross")
-        val Dsv = CarrierId("dsv")
-        val Dx = CarrierId("dx")
-        val Dynalogic = CarrierId("dynalogic")
-        val Envialia = CarrierId("envialia")
-        val EpostGlobal = CarrierId("epost-global")
-        val Estes = CarrierId("estes")
-        val FanCourier = CarrierId("fan-courier")
-        val GebruederWeiss = CarrierId("gebrueder-weiss")
-        val GenikiTaxydromiki = CarrierId("geniki-taxydromiki")
-        val GlsEs = CarrierId("gls-es")
-        val GlsIt = CarrierId("gls-it")
-        val Jitsu = CarrierId("jitsu")
-        val KuehneNagel = CarrierId("kuehne-nagel")
-        val LatvijasPasts = CarrierId("latvijas-pasts")
-        val LoomisExpress = CarrierId("loomis-express")
-        val Lso = CarrierId("lso")
-        val MagyarPosta = CarrierId("magyar-posta")
-        val Meest = CarrierId("meest")
-        val MngKargo = CarrierId("mng-kargo")
-        val Nationex = CarrierId("nationex")
-        val PostLuxembourg = CarrierId("post-luxembourg")
-        val PostaSlovenije = CarrierId("posta-slovenije")
-        val PostaSrbije = CarrierId("posta-srbije")
-        val Ptt = CarrierId("ptt")
-        val Redpack = CarrierId("redpack")
-        val RlCarriers = CarrierId("rl-carriers")
-        val RussianPost = CarrierId("russian-post")
-        val Saia = CarrierId("saia")
-        val Sameday = CarrierId("sameday")
-        val Speedy = CarrierId("speedy")
-        val TransOFlex = CarrierId("trans-o-flex")
-        val UbiSmartParcel = CarrierId("ubi-smart-parcel")
-        val Wanbexpress = CarrierId("wanbexpress")
-        val Whistl = CarrierId("whistl")
-        val Xdp = CarrierId("xdp")
-        val XpoLtl = CarrierId("xpo-ltl")
-        val YurticiKargo = CarrierId("yurtici-kargo")
-        val Zeleris = CarrierId("zeleris")
-        val NinetyNineMinutos = CarrierId("99minutos")
-        val Cargus = CarrierId("cargus")
-        val Cdl = CarrierId("cdl")
-        val Dao = CarrierId("dao")
-        val DpdIe = CarrierId("dpd-ie")
-        val EarlyBird = CarrierId("early-bird")
-        val Econt = CarrierId("econt")
-        val Elta = CarrierId("elta")
-        val ExpressOne = CarrierId("express-one")
-        val Foxpost = CarrierId("foxpost")
-        val Geis = CarrierId("geis")
-        val GoExpress = CarrierId("go-express")
-        val Helthjem = CarrierId("helthjem")
-        val HrvatskaPosta = CarrierId("hrvatska-posta")
-        val Instabox = CarrierId("instabox")
-        val LietuvosPastas = CarrierId("lietuvos-pastas")
-        val Maltapost = CarrierId("maltapost")
-        val Matkahuolto = CarrierId("matkahuolto")
-        val Omniva = CarrierId("omniva")
-        val OrlenPaczka = CarrierId("orlen-paczka")
-        val OsmWorldwide = CarrierId("osm-worldwide")
-        val Paquetexpress = CarrierId("paquetexpress")
-        val Passport = CarrierId("passport")
-        val Ppl = CarrierId("ppl")
-        val SlovakParcelService = CarrierId("slovak-parcel-service")
-        val SlovenskaPosta = CarrierId("slovenska-posta")
-        val StallionExpress = CarrierId("stallion-express")
-        val Venipak = CarrierId("venipak")
-        val VintedGo = CarrierId("vinted-go")
-        val Cacesa = CarrierId("cacesa")
-        val AramexAu = CarrierId("aramex-au")
-        val DaiPost = CarrierId("dai-post")
-        val FivePost = CarrierId("5post")
-        val ADuiePyle = CarrierId("a-duie-pyle")
-        val AaaCooper = CarrierId("aaa-cooper")
-        val Andreani = CarrierId("andreani")
-        val Anjun = CarrierId("anjun")
-        val Anteraja = CarrierId("anteraja")
-        val ApcPostalLogistics = CarrierId("apc-postal-logistics")
-        val ArrowXl = CarrierId("arrow-xl")
-        val Averitt = CarrierId("averitt")
-        val AzulCargo = CarrierId("azul-cargo")
-        val BaridAlMaghrib = CarrierId("barid-al-maghrib")
-        val Belpost = CarrierId("belpost")
-        val BestTransport = CarrierId("best-transport")
-        val BetterTrucks = CarrierId("better-trucks")
-        val BexExpress = CarrierId("bex-express")
-        val BlueExpress = CarrierId("blue-express")
-        val BulgarianPosts = CarrierId("bulgarian-posts")
-        val BurdDelivery = CarrierId("burd-delivery")
-        val Castores = CarrierId("castores")
-        val CentralTransport = CarrierId("central-transport")
-        val CevaLogistics = CarrierId("ceva-logistics")
-        val Chilexpress = CarrierId("chilexpress")
-        val ChunghwaPost = CarrierId("chunghwa-post")
-        val CitylinkExpress = CarrierId("citylink-express")
-        val Citysprint = CarrierId("citysprint")
-        val CjLogistics = CarrierId("cj-logistics")
-        val CjPacket = CarrierId("cj-packet")
-        val Coordinadora = CarrierId("coordinadora")
-        val CorreoArgentino = CarrierId("correo-argentino")
-        val CourierCenter = CarrierId("courier-center")
-        val Couriersplease = CarrierId("couriersplease")
-        val Cycloon = CarrierId("cycloon")
-        val DExpress = CarrierId("d-express")
-        val DanskeFragtmaend = CarrierId("danske-fragtmaend")
-        val DaytonFreight = CarrierId("dayton-freight")
-        val Dellin = CarrierId("dellin")
-        val Deppon = CarrierId("deppon")
-        val DhlFreight = CarrierId("dhl-freight")
-        val DirectFreightExpress = CarrierId("direct-freight-express")
-        val EgyptPost = CarrierId("egypt-post")
-        val EmiratesPost = CarrierId("emirates-post")
-        val FlashExpress = CarrierId("flash-express")
-        val ForwardAir = CarrierId("forward-air")
-        val Fukuyama = CarrierId("fukuyama")
-        val Gati = CarrierId("gati")
-        val Gdex = CarrierId("gdex")
-        val Ghn = CarrierId("ghn")
-        val Ghtk = CarrierId("ghtk")
-        val Hanjin = CarrierId("hanjin")
-        val Hepsijet = CarrierId("hepsijet")
-        val HunterExpress = CarrierId("hunter-express")
-        val IcsCourier = CarrierId("ics-courier")
-        val IdsLogistik = CarrierId("ids-logistik")
-        val Imile = CarrierId("imile")
-        val Interrapidisimo = CarrierId("interrapidisimo")
-        val IsraelPost = CarrierId("israel-post")
-        val Jadlog = CarrierId("jadlog")
-        val JerseyPost = CarrierId("jersey-post")
-        val Jne = CarrierId("jne")
-        val Kazpost = CarrierId("kazpost")
-        val Kex = CarrierId("kex")
-        val KolayGelsin = CarrierId("kolay-gelsin")
-        val Logen = CarrierId("logen")
-        val Loggi = CarrierId("loggi")
-        val LotteGlobal = CarrierId("lotte-global")
-        val Mainfreight = CarrierId("mainfreight")
-        val MaritimeOntario = CarrierId("maritime-ontario")
-        val Naqel = CarrierId("naqel")
-        val Nipost = CarrierId("nipost")
-        val NipponExpress = CarrierId("nippon-express")
-        val NzCouriers = CarrierId("nz-couriers")
-        val Oca = CarrierId("oca")
-        val OlvaCourier = CarrierId("olva-courier")
-        val OverseasExpress = CarrierId("overseas-express")
-        val Palletways = CarrierId("palletways")
-        val Pecom = CarrierId("pecom")
-        val PilotFreight = CarrierId("pilot-freight")
-        val PittOhio = CarrierId("pitt-ohio")
-        val PosIndonesia = CarrierId("pos-indonesia")
-        val PostHaste = CarrierId("post-haste")
-        val PostaMoldovei = CarrierId("posta-moldovei")
-        val PostaNorthMacedonia = CarrierId("posta-north-macedonia")
-        val PostaRomana = CarrierId("posta-romana")
-        val PostaShqiptare = CarrierId("posta-shqiptare")
-        val Posturinn = CarrierId("posturinn")
-        val ProfessionalCouriers = CarrierId("professional-couriers")
-        val Raben = CarrierId("raben")
-        val RamHandToHand = CarrierId("ram-hand-to-hand")
-        val Roadrunner = CarrierId("roadrunner")
-        val SaudiPost = CarrierId("saudi-post")
-        val Seino = CarrierId("seino")
-        val Seko = CarrierId("seko")
-        val Sendex = CarrierId("sendex")
-        val Sending = CarrierId("sending")
-        val Serpost = CarrierId("serpost")
-        val Servientrega = CarrierId("servientrega")
-        val Sfc = CarrierId("sfc")
-        val Shadowfax = CarrierId("shadowfax")
-        val ShreeMaruti = CarrierId("shree-maruti")
-        val Sicepat = CarrierId("sicepat")
-        val SkynetWorldwide = CarrierId("skynet-worldwide")
-        val SmsaExpress = CarrierId("smsa-express")
-        val SouthAfricanPostOffice = CarrierId("south-african-post-office")
-        val SoutheasternFreightLines = CarrierId("southeastern-freight-lines")
-        val Speedex = CarrierId("speedex")
-        val Starken = CarrierId("starken")
-        val SuratKargo = CarrierId("surat-kargo")
-        val TeamGlobalExpress = CarrierId("team-global-express")
-        val TforceFreight = CarrierId("tforce-freight")
-        val Toptrans = CarrierId("toptrans")
-        val TotalExpress = CarrierId("total-express")
-        val Trackon = CarrierId("trackon")
-        val TrendyolExpress = CarrierId("trendyol-express")
-        val VaspExpresso = CarrierId("vasp-expresso")
-        val ViettelPost = CarrierId("viettel-post")
-        val Vnpost = CarrierId("vnpost")
-        val WardTrucking = CarrierId("ward-trucking")
-        val AramexNz = CarrierId("aramex-nz")
-        val SeventeenFeia = CarrierId("17feia")
-        val Celeritas = CarrierId("celeritas")
-        val Dhlink = CarrierId("dhlink")
-        val GeodisPl = CarrierId("geodis-pl")
-        val Gzyl = CarrierId("gzyl")
-        val Hywl = CarrierId("hywl")
-        val Jhgj = CarrierId("jhgj")
-        val Jrt = CarrierId("jrt")
-        val Ktd = CarrierId("ktd")
-        val Swiftx = CarrierId("swiftx")
-        val Thhy = CarrierId("thhy")
-        val Tsjy = CarrierId("tsjy")
-        val AsyadExpress = CarrierId("asyad-express")
-        val BorderExpress = CarrierId("border-express")
-        val Bosta = CarrierId("bosta")
-        val CorreoUruguayo = CarrierId("correo-uruguayo")
-        val CourierIt = CarrierId("courier-it")
-        val DaylightTransport = CarrierId("daylight-transport")
-        val Deprisa = CarrierId("deprisa")
-        val EnviaColombia = CarrierId("envia-colombia")
-        val Europochta = CarrierId("europochta")
-        val MidlandTransport = CarrierId("midland-transport")
-        val OakHarbor = CarrierId("oak-harbor")
-        val SkroutzLastMile = CarrierId("skroutz-last-mile")
-        val TciExpress = CarrierId("tci-express")
-        val Urbano = CarrierId("urbano")
-        val VrlLogistics = CarrierId("vrl-logistics")
-        val Mtscn = CarrierId("mtscn")
-        val Speedaf = CarrierId("speedaf")
-        val Mailamericas = CarrierId("mailamericas")
-        val OneThirtyNineExpress = CarrierId("139express")
-        val TwoGo = CarrierId("2go")
-        val AkashGanga = CarrierId("akash-ganga")
-        val AlemTat = CarrierId("alem-tat")
-        val BangladeshPost = CarrierId("bangladesh-post")
-        val Blueex = CarrierId("blueex")
-        val BuffaloEx = CarrierId("buffalo-ex")
-        val Chunil = CarrierId("chunil")
-        val Domex = CarrierId("domex")
-        val Dropp = CarrierId("dropp")
-        val EcmsExpress = CarrierId("ecms-express")
-        val Ecourier = CarrierId("ecourier")
-        val EnergiaTk = CarrierId("energia-tk")
-        val Equick = CarrierId("equick")
-        val FargoCourier = CarrierId("fargo-courier")
-        val FlashExpressPh = CarrierId("flash-express-ph")
-        val GsPostbox = CarrierId("gs-postbox")
-        val Hapdong = CarrierId("hapdong")
-        val HctLogistics = CarrierId("hct-logistics")
-        val Idexpress = CarrierId("idexpress")
-        val IlyangLogis = CarrierId("ilyang-logis")
-        val InternetExpress = CarrierId("internet-express")
-        val JAndTCn = CarrierId("j-and-t-cn")
-        val Janio = CarrierId("janio")
-        val JrsExpress = CarrierId("jrs-express")
-        val KerryTj = CarrierId("kerry-tj")
-        val KexExpressHk = CarrierId("kex-express-hk")
-        val KitTk = CarrierId("kit-tk")
-        val Kunyoung = CarrierId("kunyoung")
-        val LeopardsCourier = CarrierId("leopards-courier")
-        val LineClear = CarrierId("line-clear")
-        val LionParcel = CarrierId("lion-parcel")
-        val MAndP = CarrierId("m-and-p")
-        val MadhurCourier = CarrierId("madhur-courier")
-        val MdsCollivery = CarrierId("mds-collivery")
-        val NepalPost = CarrierId("nepal-post")
-        val PakistanPost = CarrierId("pakistan-post")
-        val Paperfly = CarrierId("paperfly")
-        val PathaoCourier = CarrierId("pathao-courier")
-        val Paxi = CarrierId("paxi")
-        val PelicanExpress = CarrierId("pelican-express")
-        val PfcExpress = CarrierId("pfc-express")
-        val Postex = CarrierId("postex")
-        val PromptXpress = CarrierId("prompt-xpress")
-        val ProntoLanka = CarrierId("pronto-lanka")
-        val QuantiumSolutions = CarrierId("quantium-solutions")
-        val Redx = CarrierId("redx")
-        val SapxExpress = CarrierId("sapx-express")
-        val SatUkraine = CarrierId("sat-ukraine")
-        val SbsSokuhai = CarrierId("sbs-sokuhai")
-        val SevenElevenTw = CarrierId("seven-eleven-tw")
-        val ShreeNandan = CarrierId("shree-nandan")
-        val Slgtrax = CarrierId("slgtrax")
-        val SpxBr = CarrierId("spx-br")
-        val SriLankaPost = CarrierId("sri-lanka-post")
-        val StCourier = CarrierId("st-courier")
-        val Steadfast = CarrierId("steadfast")
-        val SundarbanCourier = CarrierId("sundarban-courier")
-        val TCat = CarrierId("t-cat")
-        val Taxydema = CarrierId("taxydema")
-        val TcsPakistan = CarrierId("tcs-pakistan")
-        val Tiki = CarrierId("tiki")
-        val TirupatiCourier = CarrierId("tirupati-courier")
-        val TracxLogis = CarrierId("tracx-logis")
-        val Wahana = CarrierId("wahana")
-        val Winit = CarrierId("winit")
-        val XdeLogistics = CarrierId("xde-logistics")
-        val Yalidine = CarrierId("yalidine")
-        val Zheldor = CarrierId("zheldor")
-        val ZrExpress = CarrierId("zr-express")
-        val Aeropost = CarrierId("aeropost")
-        val AksExpress = CarrierId("aks-express")
-        val AlgeriePoste = CarrierId("algerie-poste")
-        val Aymakan = CarrierId("aymakan")
-        val Azerpost = CarrierId("azerpost")
-        val BestExpressVn = CarrierId("best-express-vn")
-        val CityExpressRs = CarrierId("city-express-rs")
-        val CseRussia = CarrierId("cse-russia")
-        val DohrnTransfer = CarrierId("dohrn-transfer")
-        val EmsVietnam = CarrierId("ems-vietnam")
-        val EthiopianPost = CarrierId("ethiopian-post")
-        val EuroexpressBa = CarrierId("euroexpress-ba")
-        val Followmont = CarrierId("followmont")
-        val GhanaPost = CarrierId("ghana-post")
-        val GroupeGuilbault = CarrierId("groupe-guilbault")
-        val Haypost = CarrierId("haypost")
-        val HiTrans = CarrierId("hi-trans")
-        val JordanPost = CarrierId("jordan-post")
-        val LaPosteTunisienne = CarrierId("la-poste-tunisienne")
-        val Libanpost = CarrierId("libanpost")
-        val MauritiusPost = CarrierId("mauritius-post")
-        val Mylerz = CarrierId("mylerz")
-        val NcsCourier = CarrierId("ncs-courier")
-        val NhatTin = CarrierId("nhat-tin")
-        val NimExpress = CarrierId("nim-express")
-        val Northline = CarrierId("northline")
-        val OzonLogistics = CarrierId("ozon-logistics")
-        val Pargo = CarrierId("pargo")
-        val Pbt = CarrierId("pbt")
-        val PolarisTransport = CarrierId("polaris-transport")
-        val PostaKenya = CarrierId("posta-kenya")
-        val Postaplus = CarrierId("postaplus")
-        val Quiqup = CarrierId("quiqup")
-        val Roadie = CarrierId("roadie")
-        val RpxIndonesia = CarrierId("rpx-indonesia")
-        val Saee = CarrierId("saee")
-        val ScgExpress = CarrierId("scg-express")
-        val SkynetSa = CarrierId("skynet-sa")
-        val SpxId = CarrierId("spx-id")
-        val SpxMy = CarrierId("spx-my")
-        val SpxTh = CarrierId("spx-th")
-        val SpxTw = CarrierId("spx-tw")
-        val SpxVn = CarrierId("spx-vn")
-        val TanzaniaPosts = CarrierId("tanzania-posts")
-        val TntIt = CarrierId("tnt-it")
-        val TstCfExpress = CarrierId("tst-cf-express")
-        val UzbekistanPost = CarrierId("uzbekistan-post")
-        val Zajil = CarrierId("zajil")
-        val FourSeventyTwo = CarrierId("4-72")
-        val AexParaguay = CarrierId("aex-paraguay")
-        val Ampm = CarrierId("ampm")
-        val Chazki = CarrierId("chazki")
-        val CruzDelSur = CarrierId("cruz-del-sur")
-        val ForzaDelivery = CarrierId("forza-delivery")
-        val Guatex = CarrierId("guatex")
-        val JAndTBr = CarrierId("j-and-t-br")
-        val JAndTMx = CarrierId("j-and-t-mx")
-        val JamaicaPost = CarrierId("jamaica-post")
-        val LaarCourier = CarrierId("laar-courier")
-        val PullmanCargo = CarrierId("pullman-cargo")
-        val Tealca = CarrierId("tealca")
-        val Tufesa = CarrierId("tufesa")
-        val ViaCargo = CarrierId("via-cargo")
-        val Yimidida = CarrierId("yimidida")
-        val ZoomVe = CarrierId("zoom-ve")
-        val Mayiyinfu = CarrierId("mayiyinfu")
-        val Cttyex = CarrierId("cttyex")
-        val Ameex = CarrierId("ameex")
-        val Amerijet = CarrierId("amerijet")
-        val Anousith = CarrierId("anousith")
-        val ApCargo = CarrierId("ap-cargo")
-        val Bookurier = CarrierId("bookurier")
-        val BotswanaPost = CarrierId("botswana-post")
-        val BtsUz = CarrierId("bts-uz")
-        val Budbee = CarrierId("budbee")
-        val Bussgods = CarrierId("bussgods")
-        val Campost = CarrierId("campost")
-        val CorreosBolivia = CarrierId("correos-bolivia")
-        val CourierPlusNg = CarrierId("courier-plus-ng")
-        val Credifin = CarrierId("credifin")
-        val DaewooFastex = CarrierId("daewoo-fastex")
-        val DpdZa = CarrierId("dpd-za")
-        val EasyMail = CarrierId("easy-mail")
-        val Evropat = CarrierId("evropat")
-        val ExlineKz = CarrierId("exline-kz")
-        val FargoUz = CarrierId("fargo-uz")
-        val Fastfrate = CarrierId("fastfrate")
-        val FirstDeliveryTn = CarrierId("first-delivery-tn")
-        val FranchExpress = CarrierId("franch-express")
-        val GelExpress = CarrierId("gel-express")
-        val Gobolt = CarrierId("gobolt")
-        val GogoXpress = CarrierId("gogo-xpress")
-        val Horoz = CarrierId("horoz")
-        val IntegralPack = CarrierId("integral-pack")
-        val Jeebly = CarrierId("jeebly")
-        val Kargoist = CarrierId("kargoist")
-        val LaPosteCi = CarrierId("la-poste-ci")
-        val LaPosteSenegal = CarrierId("la-poste-senegal")
-        val MailplusAu = CarrierId("mailplus-au")
-        val MajorExpress = CarrierId("major-express")
-        val Mandae = CarrierId("mandae")
-        val MessengerCz = CarrierId("messenger-cz")
-        val NordWheel = CarrierId("nord-wheel")
-        val Ocasa = CarrierId("ocasa")
-        val OptNc = CarrierId("opt-nc")
-        val Pmm = CarrierId("pmm")
-        val PonyExpress = CarrierId("pony-express")
-        val Shipa = CarrierId("shipa")
-        val ShreeAnjani = CarrierId("shree-anjani")
-        val UesUy = CarrierId("ues-uy")
-        val Upaya = CarrierId("upaya")
-        val Vimenpaq = CarrierId("vimenpaq")
-        val Vozovoz = CarrierId("vozovoz")
-        val XExpressBa = CarrierId("x-express-ba")
-        val Packlink = CarrierId("packlink")
-        val DpdBe = CarrierId("dpd-be")
-        val JsExpress = CarrierId("js-express")
-        val Relaytech = CarrierId("relaytech")
-        val DpdNl = CarrierId("dpd-nl")
-        val MetropolitanWarehouse = CarrierId("metropolitan-warehouse")
-        val Citymail = CarrierId("citymail")
-        val CorreosCuba = CarrierId("correos-cuba")
-        val CorreosElSalvador = CarrierId("correos-el-salvador")
-        val Delnext = CarrierId("delnext")
-        val Hispapost = CarrierId("hispapost")
-        val Intereuropa = CarrierId("intereuropa")
-        val IranPost = CarrierId("iran-post")
-        val KronosExpress = CarrierId("kronos-express")
-        val MOne = CarrierId("m-one")
-        val PackMan = CarrierId("pack-man")
-        val PannonXp = CarrierId("pannon-xp")
-        val Phlpost = CarrierId("phlpost")
-        val Redur = CarrierId("redur")
-        val Torrestir = CarrierId("torrestir")
-        val AfghanPost = CarrierId("afghan-post")
-        val Corre = CarrierId("corre")
-        val CorreosNicaragua = CarrierId("correos-nicaragua")
-        val DpdPt = CarrierId("dpd-pt")
-        val GlsPl = CarrierId("gls-pl")
-        val KyrgyzPost = CarrierId("kyrgyz-post")
-        val LaPosteBurkinaFaso = CarrierId("la-poste-burkina-faso")
-        val LaoPost = CarrierId("lao-post")
-        val PitneyBowes = CarrierId("pitney-bowes")
-        val A1Post = CarrierId("a1-post")
-        val Direx = CarrierId("direx")
-        val Fermopoint = CarrierId("fermopoint")
-        val FgDelivery = CarrierId("fg-delivery")
-        val Go4 = CarrierId("go4")
-        val HappyPost = CarrierId("happy-post")
-        val HpMostar = CarrierId("hp-mostar")
-        val HrParcel = CarrierId("hr-parcel")
-        val IntexPaketdienst = CarrierId("intex-paketdienst")
-        val Liccardi = CarrierId("liccardi")
-        val Logoix = CarrierId("logoix")
-        val Nox = CarrierId("nox")
-        val Peddler = CarrierId("peddler")
-        val PigeonExpress = CarrierId("pigeon-express")
-        val PostaFaroe = CarrierId("posta-faroe")
-        val Tusass = CarrierId("tusass")
-        val TwsExpress = CarrierId("tws-express")
-        val Byhd = CarrierId("byhd")
-        val Linhan = CarrierId("linhan")
-        val DpdAt = CarrierId("dpd-at")
-        val Drop2shop = CarrierId("drop2shop")
-        val Eurodis = CarrierId("eurodis")
-        val FedexPl = CarrierId("fedex-pl")
-        val GlsAt = CarrierId("gls-at")
-        val HermesAt = CarrierId("hermes-at")
-        val NeighbourExpress = CarrierId("neighbour-express")
-        val PackliPunkt = CarrierId("packli-punkt")
-        val Parcelpoint = CarrierId("parcelpoint")
-        val YilongLogistics = CarrierId("yilong-logistics")
-        val Codexpress = CarrierId("codexpress")
-        val DesignerTransport = CarrierId("designer-transport")
-        val DirectCouriers = CarrierId("direct-couriers")
-        val Ewe = CarrierId("ewe")
-        val Homexpress = CarrierId("homexpress")
-        val PostmediaParcelServices = CarrierId("postmedia-parcel-services")
-        val PrecisionDeliveries = CarrierId("precision-deliveries")
-        val TransportRdl = CarrierId("transport-rdl")
-        val Energo = CarrierId("energo")
-        val Method = CarrierId("method")
-        val Sailpost = CarrierId("sailpost")
-        val TGroup = CarrierId("t-group")
-        val BestOverniteExpress = CarrierId("best-overnite-express")
-        val EstesForwarding = CarrierId("estes-forwarding")
-        val Globalpost = CarrierId("globalpost")
-        val TforceLogistics = CarrierId("tforce-logistics")
-        val UnitedDeliveryService = CarrierId("united-delivery-service")
-        val Tamdis = CarrierId("tamdis")
-        val TwentyFourSevenExpress = CarrierId("247express")
-        val Ajex = CarrierId("ajex")
-        val Exelot = CarrierId("exelot")
-        val GtlGoto = CarrierId("gtl-goto")
-        val KwickBox = CarrierId("kwick-box")
-        val Labaih = CarrierId("labaih")
-        val Paxel = CarrierId("paxel")
-        val Pickupp = CarrierId("pickupp")
-        val PickuppSg = CarrierId("pickupp-sg")
-        val Shipblu = CarrierId("shipblu")
-        val SpxSg = CarrierId("spx-sg")
-        val Starlinks = CarrierId("starlinks")
-        val AbCourier = CarrierId("ab-courier")
-        val AppleExpress = CarrierId("apple-express")
-        val Fleetoptics = CarrierId("fleetoptics")
-        val LightningExpress = CarrierId("lightning-express")
-        val Straightship = CarrierId("straightship")
-        val Kyoungdong = CarrierId("kyoungdong")
-        val SagawaGlobal = CarrierId("sagawa-global")
-        val YcDelivery = CarrierId("yc-delivery")
-        val CopaCourier = CarrierId("copa-courier")
-        val HoundExpress = CarrierId("hound-express")
-        val PdqChile = CarrierId("pdq-chile")
-        val Skyking = CarrierId("skyking")
-        val Veloces = CarrierId("veloces")
-        val Bombino = CarrierId("bombino")
-        val IccWorldwide = CarrierId("icc-worldwide")
-        val MarutiAir = CarrierId("maruti-air")
-        val Noest = CarrierId("noest")
-        val Rivigo = CarrierId("rivigo")
-        val ShreeMahavir = CarrierId("shree-mahavir")
-        val Tccs = CarrierId("tccs")
-        val TejCouriers = CarrierId("tej-couriers")
-        val Valmo = CarrierId("valmo")
-        val BjsHomeDelivery = CarrierId("bjs-home-delivery")
-        val NorskGlobal = CarrierId("norsk-global")
-        val OneWorldExpress = CarrierId("one-world-express")
-        val Packs = CarrierId("packs")
-        val Transmission = CarrierId("transmission")
-        val Xlcourier = CarrierId("xlcourier")
-        val CblLogistica = CarrierId("cbl-logistica")
-        val ConnectCouriers = CarrierId("connect-couriers")
-        val DragonStarCurier = CarrierId("dragon-star-curier")
-        val Fastdrop = CarrierId("fastdrop")
-        val InterCourier = CarrierId("inter-courier")
-        val SpExpress = CarrierId("sp-express")
-        val Tdn = CarrierId("tdn")
-        val ATuHoraExpress = CarrierId("a-tu-hora-express")
-        val Chronodiali = CarrierId("chronodiali")
-        val CloserLogistics = CarrierId("closer-logistics")
-        val CstItalia = CarrierId("cst-italia")
-        val ProCarrier = CarrierId("pro-carrier")
-        val Teleship = CarrierId("teleship")
-        val Transaher = CarrierId("transaher")
-        val Urvaam = CarrierId("urvaam")
-        val GofoNl = CarrierId("gofo-nl")
-        val NextLevelDelivery = CarrierId("next-level-delivery")
-        val TmmExpress = CarrierId("tmm-express")
-        val JAndTMiddleEast = CarrierId("j-and-t-middle-east")
-        val Hovership = CarrierId("hovership")
-        val PdnExpress = CarrierId("pdn-express")
-        val XTrac = CarrierId("x-trac")
-        val BigSmart = CarrierId("big-smart")
-        val EvdemoLojistik = CarrierId("evdemo-lojistik")
-        val GtaAirskip = CarrierId("gta-airskip")
-        val NovaGlobal = CarrierId("nova-global")
-        val Proships = CarrierId("proships")
-        val PtsWorldwideExpress = CarrierId("pts-worldwide-express")
-        val Shipentegra = CarrierId("shipentegra")
-        val BringerParcel = CarrierId("bringer-parcel")
-        val DomainLogistics = CarrierId("domain-logistics")
-        val Fleetex = CarrierId("fleetex")
-        val MicroExpress = CarrierId("micro-express")
-        val Postplus = CarrierId("postplus")
-        val FourSides = CarrierId("4sides")
-        val Dobropost = CarrierId("dobropost")
-        val Flippost = CarrierId("flippost")
-        val JetLogistic = CarrierId("jet-logistic")
-        val LPost = CarrierId("l-post")
-        val MongolInfinityPost = CarrierId("mongol-infinity-post")
-        val PeqasusAz = CarrierId("peqasus-az")
-        val StarexAz = CarrierId("starex-az")
-        val Vestovoy = CarrierId("vestovoy")
-        val AirStarXpress = CarrierId("air-star-xpress")
-        val C3x = CarrierId("c3x")
-        val EcoExpressAe = CarrierId("eco-express-ae")
-        val FirstFlyExpress = CarrierId("first-fly-express")
-        val Flyking = CarrierId("flyking")
-        val GoodluckCourier = CarrierId("goodluck-courier")
-        val GrandSlamExpress = CarrierId("grand-slam-express")
-        val JetlineCouriers = CarrierId("jetline-couriers")
-        val Logistiq = CarrierId("logistiq")
-        val PavanCourier = CarrierId("pavan-courier")
-        val QuicksilverSa = CarrierId("quicksilver-sa")
-        val SaharaExpress = CarrierId("sahara-express")
-        val ShreeMahabaliExpress = CarrierId("shree-mahabali-express")
-        val SkyexAe = CarrierId("skyex-ae")
-        val SpeedAndSafe = CarrierId("speed-and-safe")
-        val TeamExpressAe = CarrierId("team-express-ae")
-        val TfmExpress = CarrierId("tfm-express")
-        val Transcorp = CarrierId("transcorp")
-        val AtlanticCourier = CarrierId("atlantic-courier")
-        val DailyXpress = CarrierId("daily-xpress")
-        val DnxCargo = CarrierId("dnx-cargo")
-        val GmsWorldwide = CarrierId("gms-worldwide")
-        val IclExpress = CarrierId("icl-express")
-        val OcsAna = CarrierId("ocs-ana")
-        val PushpakCourier = CarrierId("pushpak-courier")
-        val UnitedWorldwideCouriers = CarrierId("united-worldwide-couriers")
-        val AirpakExpress = CarrierId("airpak-express")
-        val BestExpressMy = CarrierId("best-express-my")
-        val HoungAhLoun = CarrierId("houng-ah-loun")
-        val IndahLogistik = CarrierId("indah-logistik")
-        val MakatiExpress = CarrierId("makati-express")
-        val NetpostVn = CarrierId("netpost-vn")
-        val PanduLogistics = CarrierId("pandu-logistics")
-        val PcpExpress = CarrierId("pcp-express")
-        val PcsLogisticsVn = CarrierId("pcs-logistics-vn")
-        val RoyalExpressMm = CarrierId("royal-express-mm")
-        val RrExpressSg = CarrierId("rr-express-sg")
-        val TpLogisticsTh = CarrierId("tp-logistics-th")
-        val AciExpressKr = CarrierId("aci-express-kr")
-        val EparcelKr = CarrierId("eparcel-kr")
-        val Exmate = CarrierId("exmate")
-        val GsiExpress = CarrierId("gsi-express")
-        val LastOneMileCoop = CarrierId("last-one-mile-coop")
-        val TodayKr = CarrierId("today-kr")
-        val WinionLogis = CarrierId("winion-logis")
-        val Dpex = CarrierId("dpex")
-        val Fliway = CarrierId("fliway")
-        val MorningGlobal = CarrierId("morning-global")
-        val MrlGlobal = CarrierId("mrl-global")
-        val MontenegroPost = CarrierId("montenegro-post")
-        val RpxHk = CarrierId("rpx-hk")
-        val VitranExpress = CarrierId("vitran-express")
-        val AmHomeDelivery = CarrierId("am-home-delivery")
-        val AmericanWestExpress = CarrierId("american-west-express")
-        val Ccfs = CarrierId("ccfs")
-        val CustomCompanies = CarrierId("custom-companies")
-        val HerculesFreight = CarrierId("hercules-freight")
-        val Gaash = CarrierId("gaash")
-        val Orian = CarrierId("orian")
-        val FedexFreight = CarrierId("fedex-freight")
-        val AitWorldwide = CarrierId("ait-worldwide")
-        val Qwintry = CarrierId("qwintry")
-        val Skypostal = CarrierId("skypostal")
-        val TeamWorldwide = CarrierId("team-worldwide")
-        val DpdRo = CarrierId("dpd-ro")
-        val Huahan = CarrierId("huahan")
-        val Anserx = CarrierId("anserx")
-        val Chukou1 = CarrierId("chukou1")
-        val Jumppoint = CarrierId("jumppoint")
-        val YcsLogistics = CarrierId("ycs-logistics")
-        val JAndTAu = CarrierId("j-and-t-au")
-        val Lingdong = CarrierId("lingdong")
-        val Jcex = CarrierId("jcex")
-        val Shiprocket = CarrierId("shiprocket")
-        val FirstLine = CarrierId("first-line")
-        val JAndTDe = CarrierId("j-and-t-de")
-        val KunExpress = CarrierId("kun-express")
-        val JuxiExpress = CarrierId("juxi-express")
-        val Techlink = CarrierId("techlink")
-        val ZLeading = CarrierId("z-leading")
-        val CorreosCostaRica = CarrierId("correos-costa-rica")
-        val Fercam = CarrierId("fercam")
-        val GigLogistics = CarrierId("gig-logistics")
-        val Inposdom = CarrierId("inposdom")
-        val Sendle = CarrierId("sendle")
-        val Trunkrs = CarrierId("trunkrs")
-        val ZtoInternational = CarrierId("zto-international")
-        val Dayone = CarrierId("dayone")
-        val Shouwu = CarrierId("shouwu")
-        val MeihooPegasus = CarrierId("meihoo-pegasus")
-        val Yypost = CarrierId("yypost")
-        val Ywe = CarrierId("ywe")
-        val FarInternational = CarrierId("far-international")
-        val CastleParcels = CarrierId("castle-parcels")
-        val NowCouriers = CarrierId("now-couriers")
-        val IntelValley = CarrierId("intel-valley")
-        val Stone3pl = CarrierId("stone3pl")
-        val MaerskEcommerce = CarrierId("maersk-ecommerce")
-        val DpdHu = CarrierId("dpd-hu")
-        val FedexInternationalConnect = CarrierId("fedex-international-connect")
-        val Pengyou = CarrierId("pengyou")
-        val PinAg = CarrierId("pin-ag")
-        val TuskLogistics = CarrierId("tusk-logistics")
-        val GofoCa = CarrierId("gofo-ca")
-        val Topyou = CarrierId("topyou")
-        val Yfhex = CarrierId("yfhex")
-        val Eushipments = CarrierId("eushipments")
-        val NoLimit = CarrierId("no-limit")
-        val StarlinksGlobal = CarrierId("starlinks-global")
-        val TimelyTitan = CarrierId("timely-titan")
-        val Boxtal = CarrierId("boxtal")
-        val ECommerceInternational = CarrierId("e-commerce-international")
-        val Mhi = CarrierId("mhi")
-        val HuayaExpress = CarrierId("huaya-express")
-        val QuickRabbit = CarrierId("quick-rabbit")
-        val Dealersend = CarrierId("dealersend")
-        val ExpressOneBg = CarrierId("express-one-bg")
-        val Pactic = CarrierId("pactic")
-        val GofoEs = CarrierId("gofo-es")
-        val JAndTUk = CarrierId("j-and-t-uk")
-        val Logisimple = CarrierId("logisimple")
-        val Viadireta = CarrierId("viadireta")
-        val MesoGlobal = CarrierId("meso-global")
-        val Jifan = CarrierId("jifan")
-        val YoubangExpress = CarrierId("youbang-express")
-        val Fastbox = CarrierId("fastbox")
-        val CheetahDelivery = CarrierId("cheetah-delivery")
-        val FlytExpress = CarrierId("flyt-express")
-        val Hfd = CarrierId("hfd")
-        val JoomLogistics = CarrierId("joom-logistics")
-        val ParcelOne = CarrierId("parcel-one")
-        val Takesend = CarrierId("takesend")
-        val Veho = CarrierId("veho")
-        val Ydh = CarrierId("ydh")
-        val DdExpress = CarrierId("dd-express")
-        val Famafutar = CarrierId("famafutar")
-        val FirstFlightMe = CarrierId("first-flight-me")
-        val Polonez = CarrierId("polonez")
-        val PostOne = CarrierId("post-one")
-        val TasCourier = CarrierId("tas-courier")
-        val Wedo = CarrierId("wedo")
-        val YamatoAmerica = CarrierId("yamato-america")
-        val Boyuan = CarrierId("boyuan")
-        val Asigna = CarrierId("asigna")
-        val CostcoLogistics = CarrierId("costco-logistics")
-        val Emex = CarrierId("emex")
-        val Interlogistica = CarrierId("interlogistica")
-        val IntimeBg = CarrierId("intime-bg")
-        val Pflogistics = CarrierId("pflogistics")
-        val QualityPost = CarrierId("quality-post")
-        val RunnerExpress = CarrierId("runner-express")
-        val Rxo = CarrierId("rxo")
-        val ThreePeExpress = CarrierId("3pe-express")
-        val AitHomeDelivery = CarrierId("ait-home-delivery")
-        val AmbroExpress = CarrierId("ambro-express")
-        val Ameriship = CarrierId("ameriship")
-        val Cargoline = CarrierId("cargoline")
-        val CityAirExpress = CarrierId("city-air-express")
-        val GioExpress = CarrierId("gio-express")
-        val JpHome = CarrierId("jp-home")
-        val Overnite = CarrierId("overnite")
-        val Sway = CarrierId("sway")
-        val XingheFreight = CarrierId("xinghe-freight")
-        val AvisLogistics = CarrierId("avis-logistics")
-        val DakotaCargo = CarrierId("dakota-cargo")
-        val Depo = CarrierId("depo")
-        val ECargo = CarrierId("e-cargo")
-        val Instapack = CarrierId("instapack")
-        val Obibox = CarrierId("obibox")
-        val SentralCargo = CarrierId("sentral-cargo")
-        val SengiExpress = CarrierId("sengi-express")
-        val AceLt = CarrierId("ace-lt")
-        val AceLv = CarrierId("ace-lv")
-        val Airmee = CarrierId("airmee")
-        val AkisExpress = CarrierId("akis-express")
-        val Collicare = CarrierId("collicare")
-        val Fofr = CarrierId("fofr")
-        val IslandwideExpress = CarrierId("islandwide-express")
-        val KuayueExpress = CarrierId("kuayue-express")
-        val Pallex = CarrierId("pallex")
-        val PiggyExpress = CarrierId("piggy-express")
-        val TransOntario = CarrierId("trans-ontario")
-        val WesternBid = CarrierId("western-bid")
-        val Cargobus = CarrierId("cargobus")
-        val Hrx = CarrierId("hrx")
-        val Jetpak = CarrierId("jetpak")
-        val Okaken = CarrierId("okaken")
-        val RozetkaDelivery = CarrierId("rozetka-delivery")
-        val SavarExpress = CarrierId("savar-express")
-        val Tonami = CarrierId("tonami")
-        val Trexity = CarrierId("trexity")
-        val Xgs = CarrierId("xgs")
-        val Airroad = CarrierId("airroad")
-        val AtsHealthcare = CarrierId("ats-healthcare")
-        val CenturionTransport = CarrierId("centurion-transport")
-        val CopeSensitiveFreight = CarrierId("cope-sensitive-freight")
-        val InterExpressLogistics = CarrierId("inter-express-logistics")
-        val KiwiExpress = CarrierId("kiwi-express")
-        val OptimaOvernight = CarrierId("optima-overnight")
-        val PeninsulaTruckLines = CarrierId("peninsula-truck-lines")
-        val Plycon = CarrierId("plycon")
-        val RossExpress = CarrierId("ross-express")
-        val WhizDelivery = CarrierId("whiz-delivery")
-        val EtsExpress = CarrierId("ets-express")
-        val Rincos = CarrierId("rincos")
-        val AmsEgroup = CarrierId("ams-egroup")
-        val ApgEcommerce = CarrierId("apg-ecommerce")
-        val KecEcommerce = CarrierId("kec-ecommerce")
-        val Thelorry = CarrierId("thelorry")
-        val Toyou = CarrierId("toyou")
-        val Wizmo = CarrierId("wizmo")
-        val Alljoy = CarrierId("alljoy")
-        val DpeExpress = CarrierId("dpe-express")
-        val Goodmaji = CarrierId("goodmaji")
-        val ProfitFields = CarrierId("profit-fields")
-        val ZesExpress = CarrierId("zes-express")
-        val DexPk = CarrierId("dex-pk")
-        val EfsAsia = CarrierId("efs-asia")
-        val FasterAe = CarrierId("faster-ae")
-        val Hart2hartExpress = CarrierId("hart2hart-express")
-        val Kart2door = CarrierId("kart2door")
-        val LexMy = CarrierId("lex-my")
-        val Parxl = CarrierId("parxl")
-        val ShipglobalIn = CarrierId("shipglobal-in")
-        val TopLogisticsAu = CarrierId("top-logistics-au")
-        val AceEe = CarrierId("ace-ee")
-        val Deliverdirect = CarrierId("deliverdirect")
-        val EacCn = CarrierId("eac-cn")
-        val Emons = CarrierId("emons")
-        val Lbtx = CarrierId("lbtx")
-        val LinearLogistics = CarrierId("linear-logistics")
-        val Liuchen = CarrierId("liuchen")
-        val Noerpel = CarrierId("noerpel")
-        val RhenusIt = CarrierId("rhenus-it")
-        val Shipter = CarrierId("shipter")
-        val TondaGlobal = CarrierId("tonda-global")
-        val Transnatur = CarrierId("transnatur")
-        val Gcx = CarrierId("gcx")
-        val Onex = CarrierId("onex")
-        val RhenusDe = CarrierId("rhenus-de")
-        val SuperParcelTrack = CarrierId("super-parcel-track")
-        val Tusou = CarrierId("tusou")
-        val UralExpress = CarrierId("ural-express")
-        val WiseExpress = CarrierId("wise-express")
-        val AlandPost = CarrierId("aland-post")
-        val AmalgamatedDistribution = CarrierId("amalgamated-distribution")
-        val ArubaPost = CarrierId("aruba-post")
-        val BondsCouriers = CarrierId("bonds-couriers")
-        val BurundiPost = CarrierId("burundi-post")
-        val CorreoParaguayo = CarrierId("correo-paraguayo")
-        val Delivro = CarrierId("delivro")
-        val DgTransporte = CarrierId("dg-transporte")
-        val GibraltarPost = CarrierId("gibraltar-post")
-        val Holisol = CarrierId("holisol")
-        val Inntralog = CarrierId("inntralog")
-        val SamoaPost = CarrierId("samoa-post")
-        val Skybox = CarrierId("skybox")
-        val TforceIntegratedSolutions = CarrierId("tforce-integrated-solutions")
-        val TtkEurope = CarrierId("ttk-europe")
-        val UbxUk = CarrierId("ubx-uk")
-        val VictorianFreightSpecialists = CarrierId("victorian-freight-specialists")
-        val VtFreightExpress = CarrierId("vt-freight-express")
-        val Airspeed = CarrierId("airspeed")
-        val AseExpress = CarrierId("ase-express")
-        val BestExpressTh = CarrierId("best-express-th")
-        val CtcExpress = CarrierId("ctc-express")
-        val Egxpress = CarrierId("egxpress")
-        val Famiport = CarrierId("famiport")
-        val FezDelivery = CarrierId("fez-delivery")
-        val FmTransportes = CarrierId("fm-transportes")
-        val JAndTEg = CarrierId("j-and-t-eg")
-        val LexVn = CarrierId("lex-vn")
-        val MapleLogistics = CarrierId("maple-logistics")
-        val Movin = CarrierId("movin")
-        val PaketCl = CarrierId("paket-cl")
-        val Safexpress = CarrierId("safexpress")
-        val SeinoSuperExpress = CarrierId("seino-super-express")
-        val TaqbinHk = CarrierId("taqbin-hk")
-        val Tawssil = CarrierId("tawssil")
-        val TccCo = CarrierId("tcc-co")
-        val Xcargo = CarrierId("xcargo")
-        val Zimpost = CarrierId("zimpost")
-        val AirwingsIndia = CarrierId("airwings-india")
-        val ApxLogistics = CarrierId("apx-logistics")
-        val ArkExpress = CarrierId("ark-express")
-        val ChinzLogistics = CarrierId("chinz-logistics")
-        val CitiSprint = CarrierId("citi-sprint")
-        val CitymailPk = CarrierId("citymail-pk")
-        val Consegnia = CarrierId("consegnia")
-        val ElogLuxembourg = CarrierId("elog-luxembourg")
-        val Fastgo = CarrierId("fastgo")
-        val Fmx = CarrierId("fmx")
-        val FreightwaysGlobal = CarrierId("freightways-global")
-        val Hitch = CarrierId("hitch")
-        val JancoExpress = CarrierId("janco-express")
-        val JcwExpress = CarrierId("jcw-express")
-        val MXpress = CarrierId("m-xpress")
-        val MarkExpress = CarrierId("mark-express")
-        val Nege = CarrierId("nege")
-        val Patuen = CarrierId("patuen")
-        val PromedDelivery = CarrierId("promed-delivery")
-        val ShipxAsia = CarrierId("shipx-asia")
-        val SptLogistics = CarrierId("spt-logistics")
-        val Sptexp = CarrierId("sptexp")
-        val SuperbExpress = CarrierId("superb-express")
-        val TapuzDelivery = CarrierId("tapuz-delivery")
-        val ThabitLogistics = CarrierId("thabit-logistics")
-        val TogoPost = CarrierId("togo-post")
-        val Tuodatong = CarrierId("tuodatong")
-        val Turkmenpost = CarrierId("turkmenpost")
-        val Usasd = CarrierId("usasd")
-        val VXpress = CarrierId("v-xpress")
-        val WorldPackage = CarrierId("world-package")
-        val XdExpress = CarrierId("xd-express")
-        val Xlmiles = CarrierId("xlmiles")
-        val Yoseus = CarrierId("yoseus")
-        val YuemaExpress = CarrierId("yuema-express")
-        val DexI = CarrierId("dex-i")
-        val JyExpress = CarrierId("jy-express")
-        val UtecLogistics = CarrierId("utec-logistics")
-        val ArrowExpress = CarrierId("arrow-express")
-        val Citilogistics = CarrierId("citilogistics")
-        val ComoneExpress = CarrierId("comone-express")
-        val DpxLogistics = CarrierId("dpx-logistics")
-        val Geswl = CarrierId("geswl")
-        val Fastwl = CarrierId("fastwl")
-        val TigFreight = CarrierId("tig-freight")
-        val Uvan = CarrierId("uvan")
-        val Yha = CarrierId("yha")
-        val Bombax = CarrierId("bombax")
-        val CanadaAirExpress = CarrierId("canada-air-express")
-        val EcomLogistics = CarrierId("ecom-logistics")
-        val Fragilepak = CarrierId("fragilepak")
-        val HkdExpress = CarrierId("hkd-express")
-        val SmExpress = CarrierId("sm-express")
-        val ThreeSixtyLion = CarrierId("360lion")
-        val Asiafly = CarrierId("asiafly")
-        val Cititrans = CarrierId("cititrans")
-        val ShunbangExpress = CarrierId("shunbang-express")
-        val Syd = CarrierId("syd")
-        val TopexLogistics = CarrierId("topex-logistics")
-        val Vnlin = CarrierId("vnlin")
-        val WeWorldExpress = CarrierId("we-world-express")
-        val Xingyunyi = CarrierId("xingyunyi")
-        val Aquiline = CarrierId("aquiline")
-        val Btd = CarrierId("btd")
-        val UkpWorldwide = CarrierId("ukp-worldwide")
-        val Wiio = CarrierId("wiio")
-        val Xyl = CarrierId("xyl")
-        val Bel = CarrierId("bel")
-        val Ecohai = CarrierId("ecohai")
-        val KomonExpress = CarrierId("komon-express")
-        val Pago = CarrierId("pago")
-        val Parcelabc = CarrierId("parcelabc")
-        val SafewayExpressCargo = CarrierId("safeway-express-cargo")
-        val WExpressPh = CarrierId("w-express-ph")
-        val E24metroCa = CarrierId("e24metro-ca")
-        val Expedico = CarrierId("expedico")
-        val FrontierCa = CarrierId("frontier-ca")
-        val HecnyEcom = CarrierId("hecny-ecom")
-        val Hongsuda = CarrierId("hongsuda")
-        val Jaskipin = CarrierId("jaskipin")
-        val LetterTrack = CarrierId("letter-track")
-        val Parceljet = CarrierId("parceljet")
-        val Pasarex = CarrierId("pasarex")
-        val QlsQuince = CarrierId("qls-quince")
-        val FlashbirdCa = CarrierId("flashbird-ca")
-        val EmiratesCourierExpress = CarrierId("emirates-courier-express")
-        val Espoirer = CarrierId("espoirer")
-        val LmParcel = CarrierId("lm-parcel")
-        val VietAnExpress = CarrierId("viet-an-express")
-        val PerformanceFreight = CarrierId("performance-freight")
-        val Senyu = CarrierId("senyu")
-        val StgLtl = CarrierId("stg-ltl")
-        val TsbEs = CarrierId("tsb-es")
-        val BfeExpress = CarrierId("bfe-express")
-        val Diakinisis = CarrierId("diakinisis")
-        val GlobalDeliveryNetwork = CarrierId("global-delivery-network")
-        val MaxPakket = CarrierId("max-pakket")
-        val PaisleyFreight = CarrierId("paisley-freight")
-        val SfydExpress = CarrierId("sfyd-express")
-        val VipPosta = CarrierId("vip-posta")
-        val Zippd = CarrierId("zippd")
-        val ThreeSixtyZebra = CarrierId("360zebra")
-        val AneLogistics = CarrierId("ane-logistics")
-        val Auexpress = CarrierId("auexpress")
-        val BqcLogistics = CarrierId("bqc-logistics")
-        val ChangjiangExpress = CarrierId("changjiang-express")
-        val ChinaRailwayExpress = CarrierId("china-railway-express")
-        val Elianpost = CarrierId("elianpost")
-        val Espeedpost = CarrierId("espeedpost")
-        val KingKongExpress = CarrierId("king-kong-express")
-        val Lhtex = CarrierId("lhtex")
-        val LibangLogistics = CarrierId("libang-logistics")
-        val RrsLogistics = CarrierId("rrs-logistics")
-        val Shipgce = CarrierId("shipgce")
-        val Showl = CarrierId("showl")
-        val Sumxpress = CarrierId("sumxpress")
-        val SuningLogistics = CarrierId("suning-logistics")
-        val Annto = CarrierId("annto")
-        val EesLogistics = CarrierId("ees-logistics")
-        val Jdiex = CarrierId("jdiex")
-        val BridgeIntl = CarrierId("bridge-intl")
-        val CelChangda = CarrierId("cel-changda")
-        val Cpszy = CarrierId("cpszy")
-        val JiachenExpress = CarrierId("jiachen-express")
-        val Jiufang = CarrierId("jiufang")
-        val Longcps = CarrierId("longcps")
-        val SxjdFreight = CarrierId("sxjd-freight")
-        val Valueway = CarrierId("valueway")
-        val Banling = CarrierId("banling")
-        val GoWorldExpress = CarrierId("go-world-express")
-        val Hye = CarrierId("hye")
-        val Hzt = CarrierId("hzt")
-        val JetGlobal = CarrierId("jet-global")
-        val Jikuaida = CarrierId("jikuaida")
-        val Shenghang = CarrierId("shenghang")
-        val TooExpress = CarrierId("too-express")
-        val Wangjing3cq = CarrierId("wangjing-3cq")
-        val WldExpress = CarrierId("wld-express")
-        val CmtExpress = CarrierId("cmt-express")
-        val KuayuanExpress = CarrierId("kuayuan-express")
-        val TwoEbox = CarrierId("2ebox")
-        val Antaria = CarrierId("antaria")
-        val BeeFast = CarrierId("bee-fast")
-        val Beexprss = CarrierId("beexprss")
-        val CarryFlap = CarrierId("carry-flap")
-        val ChoirExpress = CarrierId("choir-express")
-        val Ckeex = CarrierId("ckeex")
-        val CorporateCouriers = CarrierId("corporate-couriers")
-        val CorreiosAngola = CarrierId("correios-angola")
-        val CorreosEcuador = CarrierId("correos-ecuador")
-        val Danniao = CarrierId("danniao")
-        val DduExpress = CarrierId("ddu-express")
-        val DtdPk = CarrierId("dtd-pk")
-        val EndeavourDelivery = CarrierId("endeavour-delivery")
-        val Etomars = CarrierId("etomars")
-        val Ezship = CarrierId("ezship")
-        val FareRata = CarrierId("fare-rata")
-        val FasttrackAr = CarrierId("fasttrack-ar")
-        val FxdcPost = CarrierId("fxdc-post")
-        val GlobalBusinessTw = CarrierId("global-business-tw")
-        val Honducor = CarrierId("honducor")
-        val HyExpress = CarrierId("hy-express")
-        val Indopaket = CarrierId("indopaket")
-        val Ipostel = CarrierId("ipostel")
-        val LibyaPost = CarrierId("libya-post")
-        val MacauPost = CarrierId("macau-post")
-        val Mikropakket = CarrierId("mikropakket")
-        val MobiLogistica = CarrierId("mobi-logistica")
-        val MyanmarPost = CarrierId("myanmar-post")
-        val PaositraMalagasy = CarrierId("paositra-malagasy")
-        val RedboxMv = CarrierId("redbox-mv")
-        val RoyaleInternational = CarrierId("royale-international")
-        val Shippify = CarrierId("shippify")
-        val SutoLogistics = CarrierId("suto-logistics")
-        val Swftbox = CarrierId("swftbox")
-        val Tolos = CarrierId("tolos")
-        val VaticanPost = CarrierId("vatican-post")
-        val Viaxpress = CarrierId("viaxpress")
-        val Wepost = CarrierId("wepost")
-        val Xpressen = CarrierId("xpressen")
-        val SixtySixPost = CarrierId("66post")
-        val AhlCourier = CarrierId("ahl-courier")
-        val BluestreakCouriers = CarrierId("bluestreak-couriers")
-        val BrandingWorldwide = CarrierId("branding-worldwide")
-        val CzlExpress = CarrierId("czl-express")
-        val DidaInternational = CarrierId("dida-international")
-        val EliExpress = CarrierId("eli-express")
-        val ExplusLogistics = CarrierId("explus-logistics")
-        val Flickpost = CarrierId("flickpost")
-        val GoRush = CarrierId("go-rush")
-        val Jiehang = CarrierId("jiehang")
-        val JunfengInternational = CarrierId("junfeng-international")
-        val LjxExpress = CarrierId("ljx-express")
-        val Maxzeego = CarrierId("maxzeego")
-        val OndotCourier = CarrierId("ondot-courier")
-        val PenguinBox = CarrierId("penguin-box")
-        val PostaEKosoves = CarrierId("posta-e-kosoves")
-        val Rayspeed = CarrierId("rayspeed")
-        val RexIndonesia = CarrierId("rex-indonesia")
-        val RyderLastMile = CarrierId("ryder-last-mile")
-        val ShipglobalUs = CarrierId("shipglobal-us")
-        val SjlExpress = CarrierId("sjl-express")
-        val SolExpress = CarrierId("sol-express")
-        val Tiui = CarrierId("tiui")
-        val TplRider = CarrierId("tpl-rider")
-        val UnionExpress = CarrierId("union-express")
-        val UofExpress = CarrierId("uof-express")
-        val Yingtu = CarrierId("yingtu")
-        val CargoExpreso = CarrierId("cargo-expreso")
-        val Cupost = CarrierId("cupost")
-        val Rtt = CarrierId("rtt")
-        val Gofast = CarrierId("gofast")
-        val Hiyes = CarrierId("hiyes")
-        val HttLogistics = CarrierId("htt-logistics")
-        val NasExpress = CarrierId("nas-express")
-        val OdmExpress = CarrierId("odm-express")
-        val OnlineWorldwideLogistics = CarrierId("online-worldwide-logistics")
-        val OntaskExpress = CarrierId("ontask-express")
-        val SevenHoursExpress = CarrierId("7hours-express")
-        val A2bExpress = CarrierId("a2b-express")
-        val Acex = CarrierId("acex")
-        val Aics = CarrierId("aics")
-        val ApgGlobal = CarrierId("apg-global")
-        val Barq = CarrierId("barq")
-        val BasicShipping = CarrierId("basic-shipping")
-        val BlueskyParcel = CarrierId("bluesky-parcel")
-        val BoltKargo = CarrierId("bolt-kargo")
-        val BtcLogistic = CarrierId("btc-logistic")
-        val ConveyorUniExpress = CarrierId("conveyor-uni-express")
-        val CoupangLogistics = CarrierId("coupang-logistics")
-        val DerKurierSk = CarrierId("der-kurier-sk")
-        val Ecparcel = CarrierId("ecparcel")
-        val Emiro = CarrierId("emiro")
-        val Fimile = CarrierId("fimile")
-        val Flipxpress = CarrierId("flipxpress")
-        val FrontdoorCollective = CarrierId("frontdoor-collective")
-        val FurnitureLogis = CarrierId("furniture-logis")
-        val GoLogisticsAu = CarrierId("go-logistics-au")
-        val Golilla = CarrierId("golilla")
-        val HeyCouriers = CarrierId("hey-couriers")
-        val LogistaParcel = CarrierId("logista-parcel")
-        val LuckyFastExpress = CarrierId("lucky-fast-express")
-        val MegacityCourier = CarrierId("megacity-courier")
-        val MglExpress = CarrierId("mgl-express")
-        val MillerDeliveries = CarrierId("miller-deliveries")
-        val MobelServices = CarrierId("mobel-services")
-        val NkLogistic = CarrierId("nk-logistic")
-        val PentaExpress = CarrierId("penta-express")
-        val PxcPacific = CarrierId("pxc-pacific")
-        val Servex = CarrierId("servex")
-        val Skladusa = CarrierId("skladusa")
-        val Tamex = CarrierId("tamex")
-        val Transfera = CarrierId("transfera")
-        val UEnvios = CarrierId("u-envios")
-        val UsCargo = CarrierId("us-cargo")
-        val VertChezVous = CarrierId("vert-chez-vous")
-        val Wassel = CarrierId("wassel")
-        val Widect = CarrierId("widect")
-        val XpressCourierLink = CarrierId("xpress-courier-link")
-        val Zajel = CarrierId("zajel")
-        val Ahamove = CarrierId("ahamove")
-        val AncDelivers = CarrierId("anc-delivers")
-        val Bestfulfill = CarrierId("bestfulfill")
-        val Braspress = CarrierId("braspress")
-        val C807Xpress = CarrierId("c807-xpress")
-        val Cathedis = CarrierId("cathedis")
-        val CpsLastmile = CarrierId("cps-lastmile")
-        val Daiichi = CarrierId("daiichi")
-        val Deliveright = CarrierId("deliveright")
-        val EcourierUk = CarrierId("ecourier-uk")
-        val GleColombia = CarrierId("gle-colombia")
-        val GreenwayVn = CarrierId("greenway-vn")
-        val Jamef = CarrierId("jamef")
-        val KerryExpressTw = CarrierId("kerry-express-tw")
-        val LatamGlobalExpress = CarrierId("latam-global-express")
-        val LexId = CarrierId("lex-id")
-        val M24Logistics = CarrierId("m24-logistics")
-        val MensajerosUrbanos = CarrierId("mensajeros-urbanos")
-        val Moova = CarrierId("moova")
-        val Moovin = CarrierId("moovin")
-        val Multientrega = CarrierId("multientrega")
-        val OmLogistics = CarrierId("om-logistics")
-        val OtsChile = CarrierId("ots-chile")
-        val PeruBoxAir = CarrierId("peru-box-air")
-        val PremierDeliveriesUk = CarrierId("premier-deliveries-uk")
-        val ProductCareGroup = CarrierId("product-care-group")
-        val Rangel = CarrierId("rangel")
-        val Rodonaves = CarrierId("rodonaves")
-        val Route1Fulfilment = CarrierId("route1-fulfilment")
-        val SeabourneLogistics = CarrierId("seabourne-logistics")
-        val SgkHomeDelivery = CarrierId("sgk-home-delivery")
-        val ShalomPe = CarrierId("shalom-pe")
-        val Sorthub = CarrierId("sorthub")
-        val Spfly = CarrierId("spfly")
-        val StopStart = CarrierId("stop-start")
-        val Svuum = CarrierId("svuum")
-        val TaqbinSg = CarrierId("taqbin-sg")
-        val TheHumanExpress = CarrierId("the-human-express")
-        val Uparcel = CarrierId("uparcel")
-        val ValueLogistics = CarrierId("value-logistics")
-        val Welivery = CarrierId("welivery")
-        val XpectSameDay = CarrierId("xpect-same-day")
-        val AlilPost = CarrierId("alil-post")
-        val Dimex = CarrierId("dimex")
-        val DniproLlc = CarrierId("dnipro-llc")
-        val EmuExpress = CarrierId("emu-express")
-        val ExpressRu = CarrierId("express-ru")
-        val FlechaAmarilla = CarrierId("flecha-amarilla")
-        val Garantpost = CarrierId("garantpost")
-        val Kargoturk = CarrierId("kargoturk")
-        val Korexgarant = CarrierId("korexgarant")
-        val Motorex = CarrierId("motorex")
-        val Porlor = CarrierId("porlor")
-        val SparkKz = CarrierId("spark-kz")
-        val Tinypack = CarrierId("tinypack")
-        val Topdelivery = CarrierId("topdelivery")
-        val AgtKurye = CarrierId("agt-kurye")
-        val AqxLogistics = CarrierId("aqx-logistics")
-        val Domesa = CarrierId("domesa")
-        val HeronaExpress = CarrierId("herona-express")
-        val HubGroupFinalMile = CarrierId("hub-group-final-mile")
-        val Jetizz = CarrierId("jetizz")
-        val Mailex = CarrierId("mailex")
-        val JiayingExpress = CarrierId("jiaying-express")
-        val LtlKr = CarrierId("ltl-kr")
-        val OkayParcel = CarrierId("okay-parcel")
-        val TntAu = CarrierId("tnt-au")
-        val Znlogic = CarrierId("znlogic")
-        val MagicTrans = CarrierId("magic-trans")
-        val RedExpress = CarrierId("red-express")
-        val QatarPost = CarrierId("qatar-post")
-        val DpdGr = CarrierId("dpd-gr")
-        val GlobalParcelService = CarrierId("global-parcel-service")
-        val LogisticsSolution = CarrierId("logistics-solution")
-        val QuickFort = CarrierId("quick-fort")
-        val WpGround = CarrierId("wp-ground")
-        val FlightLogistics = CarrierId("flight-logistics")
-        val PeregrineShip = CarrierId("peregrine-ship")
-        val SouthwesternMotorTransport = CarrierId("southwestern-motor-transport")
-        val CraneWorldwide = CarrierId("crane-worldwide")
-        val MagnumTransportation = CarrierId("magnum-transportation")
-        val Topnic = CarrierId("topnic")
-        val Dhx = CarrierId("dhx")
-        val JbHunt = CarrierId("jb-hunt")
-        val Rohlig = CarrierId("rohlig")
-        val AllianceAirFreight = CarrierId("alliance-air-freight")
-        val Matson = CarrierId("matson")
-        val Schneider = CarrierId("schneider")
-        val Wooliiporter = CarrierId("wooliiporter")
-        val MountainMovers = CarrierId("mountain-movers")
-        val CargoTransLogistik = CarrierId("cargo-trans-logistik")
-        val EdiExpress = CarrierId("edi-express")
-        val FmdDistribution = CarrierId("fmd-distribution")
-        val JasWorldwide = CarrierId("jas-worldwide")
-        val Tiptop = CarrierId("tiptop")
-        val JumppointInternational = CarrierId("jumppoint-international")
-        val Westweg = CarrierId("westweg")
-        val Bigpost = CarrierId("bigpost")
-        val Coship = CarrierId("coship")
-        val ApdParcel = CarrierId("apd-parcel")
-        val BigfootExpress = CarrierId("bigfoot-express")
-        val BrinkTransport = CarrierId("brink-transport")
-        val CamposCadilhe = CarrierId("campos-cadilhe")
-        val Carrybee = CarrierId("carrybee")
-        val ExpressFreightNi = CarrierId("express-freight-ni")
-        val FasterShipe = CarrierId("faster-shipe")
-        val FozPost = CarrierId("foz-post")
-        val Garudavega = CarrierId("garudavega")
-        val GruberLogistics = CarrierId("gruber-logistics")
-        val Huuneh = CarrierId("huuneh")
-        val IntertownTransport = CarrierId("intertown-transport")
-        val KingSolutions = CarrierId("king-solutions")
-        val Lafasta = CarrierId("lafasta")
-        val LaserLogistics = CarrierId("laser-logistics")
-        val MoranTransportation = CarrierId("moran-transportation")
-        val MteXpress = CarrierId("mte-xpress")
-        val NovaKargo = CarrierId("nova-kargo")
-        val OxpertaExpress = CarrierId("oxperta-express")
-        val Puntopost = CarrierId("puntopost")
-        val RikaExpress = CarrierId("rika-express")
-        val RocketShipping = CarrierId("rocket-shipping")
-        val SouthPost = CarrierId("south-post")
-        val TmaCompanies = CarrierId("tma-companies")
-        val TotalTransportation = CarrierId("total-transportation")
-        val TransportesRapex = CarrierId("transportes-rapex")
-        val VelocityExpressIn = CarrierId("velocity-express-in")
-        val WalkerLogistics = CarrierId("walker-logistics")
-        val XpressFreightManagement = CarrierId("xpress-freight-management")
-        val YuexiLogistics = CarrierId("yuexi-logistics")
-        val Dongdu = CarrierId("dongdu")
-        val Zecheng = CarrierId("zecheng")
-        val Suhu = CarrierId("suhu")
-        val AlliedExpress = CarrierId("allied-express")
-        val SkynetMy = CarrierId("skynet-my")
-        val HubDelivery = CarrierId("hub-delivery")
-        val Kuqi = CarrierId("kuqi")
-        val NationalDeliverySystems = CarrierId("national-delivery-systems")
-        val BestExpressKh = CarrierId("best-express-kh")
-        val BestExpressSg = CarrierId("best-express-sg")
-        val FirstLogistics = CarrierId("first-logistics")
-        val FlashExpressLa = CarrierId("flash-express-la")
-        val JAndTCo = CarrierId("j-and-t-co")
-        val KyrgyzExpressPost = CarrierId("kyrgyz-express-post")
-        val WmgGroup = CarrierId("wmg-group")
-        val YtoPh = CarrierId("yto-ph")
-        val Aeronet = CarrierId("aeronet")
-        val ArcoSpedizioni = CarrierId("arco-spedizioni")
-        val Boxc = CarrierId("boxc")
-        val BraunsExpress = CarrierId("brauns-express")
-        val Crossflight = CarrierId("crossflight")
-        val DooraLogistics = CarrierId("doora-logistics")
-        val FastshipTh = CarrierId("fastship-th")
-        val MeitetsuUnyu = CarrierId("meitetsu-unyu")
-        val Runforint = CarrierId("runforint")
-        val TheDeliveryGroup = CarrierId("the-delivery-group")
-        val Trumpcard = CarrierId("trumpcard")
-        val Blitznow = CarrierId("blitznow")
-        val Borzo = CarrierId("borzo")
-        val Fillo = CarrierId("fillo")
-        val HlogTransportes = CarrierId("hlog-transportes")
-        val InternationalBridge = CarrierId("international-bridge")
-        val Kunzendorf = CarrierId("kunzendorf")
-        val MzzBriefdienst = CarrierId("mzz-briefdienst")
-        val PostModern = CarrierId("post-modern")
-        val Qwqer = CarrierId("qwqer")
-        val ShopiniWorld = CarrierId("shopini-world")
-        val Wpx = CarrierId("wpx")
-        val Zippee = CarrierId("zippee")
-        val DagoExpress = CarrierId("dago-express")
-        val F2Logistics = CarrierId("f2-logistics")
-        val Jlog = CarrierId("jlog")
-        val Lexship = CarrierId("lexship")
-        val Makesend = CarrierId("makesend")
-        val Navata = CarrierId("navata")
-        val TciFreight = CarrierId("tci-freight")
-        val Teleport = CarrierId("teleport")
-        val TimeMatters = CarrierId("time-matters")
-        val Vichare = CarrierId("vichare")
-        val Alphastline = CarrierId("alphastline")
-        val Dpdex = CarrierId("dpdex")
-        val CrcPost = CarrierId("crc-post")
-        val Integraa = CarrierId("integraa")
-        val Csomagpiac = CarrierId("csomagpiac")
-        val Gyujtoszallitas = CarrierId("gyujtoszallitas")
-        val HomeDeliveryTeam = CarrierId("home-delivery-team")
-        val Mixpakk = CarrierId("mixpakk")
-        val QtExpress = CarrierId("qt-express")
-        val SzamiGroup = CarrierId("szami-group")
-        val TransPack = CarrierId("trans-pack")
-        val XlsFutar = CarrierId("xls-futar")
-        val TwentyFourCurier = CarrierId("24curier")
-        val Albatomi = CarrierId("albatomi")
-        val BestCourierRo = CarrierId("best-courier-ro")
-        val Cautcurier = CarrierId("cautcurier")
-        val CorlanPostExpress = CarrierId("corlan-post-express")
-        val Curiera = CarrierId("curiera")
-        val IntelligentLogistik = CarrierId("intelligent-logistik")
-        val IrsRomexpress = CarrierId("irs-romexpress")
-        val MatyExpress = CarrierId("maty-express")
-        val OptimusCourier = CarrierId("optimus-courier")
-        val PinkPost = CarrierId("pink-post")
-        val PostaPanduri = CarrierId("posta-panduri")
-        val Sinapseria = CarrierId("sinapseria")
-        val TimeCriticalLine = CarrierId("time-critical-line")
-        val TransilvaniaPost = CarrierId("transilvania-post")
-        val WorldCourier = CarrierId("world-courier")
-        val Xpedist = CarrierId("xpedist")
-        val ActArgos = CarrierId("act-argos")
-        val AetosCourier = CarrierId("aetos-courier")
-        val AiolosCourier = CarrierId("aiolos-courier")
-        val AntCourier = CarrierId("ant-courier")
-        val AsapCouriers = CarrierId("asap-couriers")
-        val Athinaiki = CarrierId("athinaiki")
-        val BcsCourier = CarrierId("bcs-courier")
-        val BizCourier = CarrierId("biz-courier")
-        val CityCourierGr = CarrierId("city-courier-gr")
-        val Cityxpress = CarrierId("cityxpress")
-        val DirectCourierGr = CarrierId("direct-courier-gr")
-        val DkExpressGr = CarrierId("dk-express-gr")
-        val HappyCourierGr = CarrierId("happy-courier-gr")
-        val IccCourierGr = CarrierId("icc-courier-gr")
-        val KangaServices = CarrierId("kanga-services")
-        val MvpCourier = CarrierId("mvp-courier")
-        val PrismaCourier = CarrierId("prisma-courier")
-        val RapidCourierGr = CarrierId("rapid-courier-gr")
-        val RedCourierGr = CarrierId("red-courier-gr")
-        val SkyexGr = CarrierId("skyex-gr")
-        val Spourgitis = CarrierId("spourgitis")
-        val WestPostal = CarrierId("west-postal")
-        val XpCourier = CarrierId("xp-courier")
-        val OlzaLogistic = CarrierId("olza-logistic")
-        val Pointpack = CarrierId("pointpack")
-        val Quriers = CarrierId("quriers")
-        val RgwExpress = CarrierId("rgw-express")
-        val RidersExpress = CarrierId("riders-express")
-        val Crosswin = CarrierId("crosswin")
-        val EmoleExpress = CarrierId("emole-express")
-        val JetDp = CarrierId("jet-dp")
-        val Maraton = CarrierId("maraton")
-        val GordomLogistika = CarrierId("gordom-logistika")
-        val IntimeHr = CarrierId("intime-hr")
-        val Webrinq = CarrierId("webrinq")
-        val Jiayang = CarrierId("jiayang")
-        val MsgPost = CarrierId("msg-post")
-        val UPost = CarrierId("u-post")
-        val BhPosta = CarrierId("bh-posta")
-        val Cvc = CarrierId("cvc")
-        val Transpress = CarrierId("transpress")
-        val GlsUs = CarrierId("gls-us")
-        val PosteSrpske = CarrierId("poste-srpske")
-        val Trustexpress = CarrierId("trustexpress")
-        val SxwExpress = CarrierId("sxw-express")
-        val XuchuanLogistics = CarrierId("xuchuan-logistics")
-        val DkLogisticsEe = CarrierId("dk-logistics-ee")
-        val JetExpressEe = CarrierId("jet-express-ee")
-        val Samus = CarrierId("samus")
-        val SiuntosAutobusais = CarrierId("siuntos-autobusais")
-        val Zipasgo = CarrierId("zipasgo")
-        val FanCourierInternational = CarrierId("fan-courier-international")
-        val AdexAl = CarrierId("adex-al")
-        val Bypost = CarrierId("bypost")
-        val CargoExpressMk = CarrierId("cargo-express-mk")
-        val DeliveryAuto = CarrierId("delivery-auto")
-        val DmExpressMe = CarrierId("dm-express-me")
-        val ElitPost = CarrierId("elit-post")
-        val ElitePostAl = CarrierId("elite-post-al")
-        val Europoshta = CarrierId("europoshta")
-        val ExpressOneMe = CarrierId("express-one-me")
-        val FanCourierMd = CarrierId("fan-courier-md")
-        val GlobexPost = CarrierId("globex-post")
-        val Greenposta = CarrierId("greenposta")
-        val Hopexpress = CarrierId("hopexpress")
-        val IcsCouriersUa = CarrierId("ics-couriers-ua")
-        val IntexCourier = CarrierId("intex-courier")
-        val JakeluyhtioSuomi = CarrierId("jakeluyhtio-suomi")
-        val MrCourierAl = CarrierId("mr-courier-al")
-        val NtcExpress = CarrierId("ntc-express")
-        val PostInternational = CarrierId("post-international")
-        val SofexPost = CarrierId("sofex-post")
-        val TribexCourier = CarrierId("tribex-courier")
-        val UnipostExpress = CarrierId("unipost-express")
-        val XExpressRs = CarrierId("x-express-rs")
-        val XpressLogisticsLu = CarrierId("xpress-logistics-lu")
-        val FuduLogistics = CarrierId("fudu-logistics")
-        val XylShips = CarrierId("xyl-ships")
-        val BaikalService = CarrierId("baikal-service")
-        val Citytrans = CarrierId("citytrans")
-        val DalliService = CarrierId("dalli-service")
-        val DerKurier = CarrierId("der-kurier")
-        val Kurierzentrale = CarrierId("kurierzentrale")
-        val Logsis = CarrierId("logsis")
-        val LvzPost = CarrierId("lvz-post")
-        val MagnitPost = CarrierId("magnit-post")
-        val NightStarExpress = CarrierId("night-star-express")
-        val Nordbrief = CarrierId("nordbrief")
-        val Peshkariki = CarrierId("peshkariki")
-        val RailContinent = CarrierId("rail-continent")
-        val SkifCargo = CarrierId("skif-cargo")
-        val Swissconnect = CarrierId("swissconnect")
-        val Veloblitz = CarrierId("veloblitz")
-        val YandexDelivery = CarrierId("yandex-delivery")
-        val Begad = CarrierId("begad")
-        val Brics56 = CarrierId("brics56")
-        val Cargomini = CarrierId("cargomini")
-        val Extrans = CarrierId("extrans")
-        val Ghapex = CarrierId("ghapex")
-        val Ruiqi = CarrierId("ruiqi")
-        val SantosEVale = CarrierId("santos-e-vale")
-        val Xinsu = CarrierId("xinsu")
-        val Yqs = CarrierId("yqs")
-        val Yusuda = CarrierId("yusuda")
-        val MemphisCourier = CarrierId("memphis-courier")
-        val FourAExpress = CarrierId("4a-express")
-        val A2bFi = CarrierId("a2b-fi")
-        val A3Transport = CarrierId("a3-transport")
-        val Afimex = CarrierId("afimex")
-        val Airtrans = CarrierId("airtrans")
-        val ApolloBudbiler = CarrierId("apollo-budbiler")
-        val BlaKurer = CarrierId("bla-kurer")
-        val BuhoLogistics = CarrierId("buho-logistics")
-        val ChicExpress = CarrierId("chic-express")
-        val CourierExpressMalta = CarrierId("courier-express-malta")
-        val Duxiuexp = CarrierId("duxiuexp")
-        val DyloExpress = CarrierId("dylo-express")
-        val Easycourier = CarrierId("easycourier")
-        val Enset = CarrierId("enset")
-        val EnviopackAr = CarrierId("enviopack-ar")
-        val EnviopackMx = CarrierId("enviopack-mx")
-        val EsbjergGods = CarrierId("esbjerg-gods")
-        val Freja = CarrierId("freja")
-        val GfLogistikk = CarrierId("gf-logistikk")
-        val GlsCa = CarrierId("gls-ca")
-        val Golucky = CarrierId("golucky")
-        val HartmannInternational = CarrierId("hartmann-international")
-        val HssTransport = CarrierId("hss-transport")
-        val HurtigGutta = CarrierId("hurtig-gutta")
-        val Interfjord = CarrierId("interfjord")
-        val ItcDelivery = CarrierId("itc-delivery")
-        val Itide = CarrierId("itide")
-        val Kaukokiito = CarrierId("kaukokiito")
-        val KurerAs = CarrierId("kurer-as")
-        val Leman = CarrierId("leman")
-        val Lillebil = CarrierId("lillebil")
-        val MebelTaxi = CarrierId("mebel-taxi")
-        val Meyership = CarrierId("meyership")
-        val MilesExpress = CarrierId("miles-express")
-        val OckCn = CarrierId("ock-cn")
-        val Ocolchonespack = CarrierId("ocolchonespack")
-        val Oohpod = CarrierId("oohpod")
-        val Pakettipiste = CarrierId("pakettipiste")
-        val Premo = CarrierId("premo")
-        val Primewell = CarrierId("primewell")
-        val QuickCouriersPk = CarrierId("quick-couriers-pk")
-        val QuickTransport = CarrierId("quick-transport")
-        val Ramberg = CarrierId("ramberg")
-        val Sandahls = CarrierId("sandahls")
-        val SendaInsular = CarrierId("senda-insular")
-        val Shiplowcost = CarrierId("shiplowcost")
-        val Smafrakt = CarrierId("smafrakt")
-        val TjwFragt = CarrierId("tjw-fragt")
-        val TmgJp = CarrierId("tmg-jp")
-        val TransgoMx = CarrierId("transgo-mx")
-        val TransportesCondesa = CarrierId("transportes-condesa")
-        val TransportsBesson = CarrierId("transports-besson")
-        val TravelExpress = CarrierId("travel-express")
-        val Trobud = CarrierId("trobud")
-        val Veoy = CarrierId("veoy")
-        val Xwwt = CarrierId("xwwt")
-        val Ziegler = CarrierId("ziegler")
-        val Zufall = CarrierId("zufall")
-        val Doobalhero = CarrierId("doobalhero")
-        val KakaoTSameDay = CarrierId("kakao-t-same-day")
-        val KurlyNextmile = CarrierId("kurly-nextmile")
-        val LxPantos = CarrierId("lx-pantos")
-        val SlxKr = CarrierId("slx-kr")
-        val YongmaLogis = CarrierId("yongma-logis")
-        val BirGundeKargo = CarrierId("bir-gunde-kargo")
-        val Cargox = CarrierId("cargox")
-        val EtkinDagitim = CarrierId("etkin-dagitim")
-        val InterGlobalKargo = CarrierId("inter-global-kargo")
-        val PamukkaleKargo = CarrierId("pamukkale-kargo")
-        val PostAnatolia = CarrierId("post-anatolia")
-        val YolKargo = CarrierId("yol-kargo")
-        val GlsNl = CarrierId("gls-nl")
-        val Akropost = CarrierId("akropost")
-        val AltcampExpress = CarrierId("altcamp-express")
-        val Fiscourier = CarrierId("fiscourier")
-        val KaizenExpress = CarrierId("kaizen-express")
-        val Kilbourne = CarrierId("kilbourne")
-        val LogisticaAlatec = CarrierId("logistica-alatec")
-        val MaamEnvios = CarrierId("maam-envios")
-        val MayCourier = CarrierId("may-courier")
-        val MundiExpress = CarrierId("mundi-express")
-        val Paqline = CarrierId("paqline")
-        val PaquexpressUrgente = CarrierId("paquexpress-urgente")
-        val RojasExpress = CarrierId("rojas-express")
-        val Servipost = CarrierId("servipost")
-        val SitraEs = CarrierId("sitra-es")
-        val TrablisaExpres = CarrierId("trablisa-expres")
-        val AlftaFrakt = CarrierId("alfta-frakt")
-        val BergenTransportSentral = CarrierId("bergen-transport-sentral")
-        val BftLogistik = CarrierId("bft-logistik")
-        val BhsLogistics = CarrierId("bhs-logistics")
-        val CtsGroup = CarrierId("cts-group")
-        val Diera = CarrierId("diera")
-        val EekLogistikk = CarrierId("eek-logistikk")
-        val EmDistribusjon = CarrierId("em-distribusjon")
-        val Fennoroad = CarrierId("fennoroad")
-        val HadelandBud = CarrierId("hadeland-bud")
-        val LoadmasterNo = CarrierId("loadmaster-no")
-        val PartsExpress = CarrierId("parts-express")
-        val ScanGlobalLogistics = CarrierId("scan-global-logistics")
-        val SpedTrans = CarrierId("sped-trans")
-        val SvennsTransport = CarrierId("svenns-transport")
-        val TotenTransport = CarrierId("toten-transport")
-        val TromsoBudbilSentral = CarrierId("tromso-budbil-sentral")
-        val TsnGroen = CarrierId("tsn-groen")
-        val Ubsend = CarrierId("ubsend")
-        val Varubud = CarrierId("varubud")
-        val Aeropaq = CarrierId("aeropaq")
-        val AlfaTransportes = CarrierId("alfa-transportes")
-        val AndesmarCargas = CarrierId("andesmar-cargas")
-        val AtivaLogistica = CarrierId("ativa-logistica")
-        val BauerExpress = CarrierId("bauer-express")
-        val BmCargo = CarrierId("bm-cargo")
-        val BrazilBorder = CarrierId("brazil-border")
-        val Buslog = CarrierId("buslog")
-        val CaribePack = CarrierId("caribe-pack")
-        val CivaCargo = CarrierId("civa-cargo")
-        val CorreosPanama = CarrierId("correos-panama")
-        val CotUy = CarrierId("cot-uy")
-        val CruzDelSurPe = CarrierId("cruz-del-sur-pe")
-        val DacUy = CarrierId("dac-uy")
-        val DialogoLogistica = CarrierId("dialogo-logistica")
-        val DomexDo = CarrierId("domex-do")
-        val EPick = CarrierId("e-pick")
-        val EuEntrego = CarrierId("eu-entrego")
-        val FavoritaTransportes = CarrierId("favorita-transportes")
-        val FlashCourier = CarrierId("flash-courier")
-        val Flechacarga = CarrierId("flechacarga")
-        val Gollog = CarrierId("gollog")
-        val HopEnvios = CarrierId("hop-envios")
-        val Iflow = CarrierId("iflow")
-        val JAndTCargoBr = CarrierId("j-and-t-cargo-br")
-        val LatamCargo = CarrierId("latam-cargo")
-        val LibertyExpress = CarrierId("liberty-express")
-        val Liftit = CarrierId("liftit")
-        val Marvisur = CarrierId("marvisur")
-        val MiraTransportes = CarrierId("mira-transportes")
-        val Movvi = CarrierId("movvi")
-        val MrwVe = CarrierId("mrw-ve")
-        val Nobordist = CarrierId("nobordist")
-        val Pickit = CarrierId("pickit")
-        val PrincesaDosCampos = CarrierId("princesa-dos-campos")
-        val Rapiboy = CarrierId("rapiboy")
-        val RapidoOchoa = CarrierId("rapido-ochoa")
-        val Recibelo = CarrierId("recibelo")
-        val Samex = CarrierId("samex")
-        val Sharf = CarrierId("sharf")
-        val Tecmar = CarrierId("tecmar")
-        val Tracopa = CarrierId("tracopa")
-        val Tramaco = CarrierId("tramaco")
-        val TransportesBertolini = CarrierId("transportes-bertolini")
-        val Treggo = CarrierId("treggo")
-        val Tupaq = CarrierId("tupaq")
-        val Uello = CarrierId("uello")
-        val UrbanoAr = CarrierId("urbano-ar")
-        val AbcCargoExpress = CarrierId("abc-cargo-express")
-        val Breaze = CarrierId("breaze")
-        val Celero = CarrierId("celero")
-        val CharkExpress = CarrierId("chark-express")
-        val ChronopostMa = CarrierId("chronopost-ma")
-        val CnExpressZa = CarrierId("cn-express-za")
-        val CorreiosCaboVerde = CarrierId("correios-cabo-verde")
-        val CtmMessagerie = CarrierId("ctm-messagerie")
-        val FastwayZa = CarrierId("fastway-za")
-        val Guepex = CarrierId("guepex")
-        val Intigo = CarrierId("intigo")
-        val MaystroDelivery = CarrierId("maystro-delivery")
-        val MmCargoServices = CarrierId("mm-cargo-services")
-        val OzonExpressMa = CarrierId("ozon-express-ma")
-        val Paps = CarrierId("paps")
-        val PickupMtaani = CarrierId("pickup-mtaani")
-        val PostnetZa = CarrierId("postnet-za")
-        val RedStarExpress = CarrierId("red-star-express")
-        val AlfaDeliveryKz = CarrierId("alfa-delivery-kz")
-        val Chapar = CarrierId("chapar")
-        val Citypak = CarrierId("citypak")
-        val FardarExpressLk = CarrierId("fardar-express-lk")
-        val Gaaubesi = CarrierId("gaaubesi")
-        val GeorgianPost = CarrierId("georgian-post")
-        val GfsExpress = CarrierId("gfs-express")
-        val JanaPost = CarrierId("jana-post")
-        val JananiExpress = CarrierId("janani-express")
-        val Koombiyo = CarrierId("koombiyo")
-        val KuwaitPost = CarrierId("kuwait-post")
-        val Mahex = CarrierId("mahex")
-        val MnpostMn = CarrierId("mnpost-mn")
-        val MongolPost = CarrierId("mongol-post")
-        val NepalCanMove = CarrierId("nepal-can-move")
-        val NomexKg = CarrierId("nomex-kg")
-        val OnwayGe = CarrierId("onway-ge")
-        val QuickboxKg = CarrierId("quickbox-kg")
-        val SendoKg = CarrierId("sendo-kg")
-        val Tipax = CarrierId("tipax")
-        val TmCargoPk = CarrierId("tm-cargo-pk")
-        val TrackingsGe = CarrierId("trackings-ge")
-        val TransExpressLk = CarrierId("trans-express-lk")
-        val TurboEg = CarrierId("turbo-eg")
-        val UnitedAz = CarrierId("united-az")
-        val Wakilni = CarrierId("wakilni")
-        val XalqGlobal = CarrierId("xalq-global")
-        val ZmcExpress = CarrierId("zmc-express")
-        val OnlogExpress = CarrierId("onlog-express")
-        val Whatsship = CarrierId("whatsship")
-        val AmazonOrder = CarrierId("amazon-order")
-        val AtualCargas = CarrierId("atual-cargas")
-        val Azems = CarrierId("azems")
-        val BestFreightCn = CarrierId("best-freight-cn")
-        val Domina = CarrierId("domina")
-        val G4sKenya = CarrierId("g4s-kenya")
-        val Khazenly = CarrierId("khazenly")
-        val MaldivesPost = CarrierId("maldives-post")
-        val Patrus = CarrierId("patrus")
-        val ReunidasCargas = CarrierId("reunidas-cargas")
-        val SilpoPack = CarrierId("silpo-pack")
-        val SprintEg = CarrierId("sprint-eg")
-        val ViaPajucara = CarrierId("via-pajucara")
-        val FtdNz = CarrierId("ftd-nz")
-        val Ader = CarrierId("ader")
-        val Aparcels = CarrierId("aparcels")
-        val CargoInternational = CarrierId("cargo-international")
-        val Cargoboard = CarrierId("cargoboard")
-        val ColisGrosVolume = CarrierId("colis-gros-volume")
-        val ConwestLogistics = CarrierId("conwest-logistics")
-        val EcCourierNetwork = CarrierId("ec-courier-network")
-        val Expressgodo = CarrierId("expressgodo")
-        val FiegeNetherlands = CarrierId("fiege-netherlands")
-        val Furdeco = CarrierId("furdeco")
-        val GuernseyPost = CarrierId("guernsey-post")
-        val Hellmann = CarrierId("hellmann")
-        val Hintzen = CarrierId("hintzen")
-        val IsleOfManPost = CarrierId("isle-of-man-post")
-        val Jidi11000miles = CarrierId("jidi-11000miles")
-        val KdzExpress = CarrierId("kdz-express")
-        val KleineSpedition = CarrierId("kleine-spedition")
-        val Lionwheel = CarrierId("lionwheel")
-        val Mazet = CarrierId("mazet")
-        val MeyerJumbo = CarrierId("meyer-jumbo")
-        val Multidrop = CarrierId("multidrop")
-        val Palletforce = CarrierId("palletforce")
-        val Palletonline = CarrierId("palletonline")
-        val PdsDirect = CarrierId("pds-direct")
-        val PosteSanMarino = CarrierId("poste-san-marino")
-        val Pwb = CarrierId("pwb")
-        val Schaeflein = CarrierId("schaeflein")
-        val TdvGroup = CarrierId("tdv-group")
-        val TransnetCouriers = CarrierId("transnet-couriers")
-        val Trusk = CarrierId("trusk")
-        val Tuffnells = CarrierId("tuffnells")
-        val UnitedPalletNetwork = CarrierId("united-pallet-network")
-        val WalkersTransport = CarrierId("walkers-transport")
-        val AltexCurier = CarrierId("altex-curier")
-        val AtcExpress = CarrierId("atc-express")
-        val GbsBroker = CarrierId("gbs-broker")
-        val RohligSuus = CarrierId("rohlig-suus")
-        val Szendex = CarrierId("szendex")
-        val Unitrade = CarrierId("unitrade")
-        val Viapost = CarrierId("viapost")
-        val AlohaFreight = CarrierId("aloha-freight")
-        val TwoDayTransportation = CarrierId("two-day-transportation")
-        val WesternPost = CarrierId("western-post")
-        val ActLogistics = CarrierId("act-logistics")
-        val AdsIntl = CarrierId("ads-intl")
-        val AirwaysCourierIn = CarrierId("airways-courier-in")
-        val AlphaCargoTh = CarrierId("alpha-cargo-th")
-        val AslAsia = CarrierId("asl-asia")
-        val Chemcouriers = CarrierId("chemcouriers")
-        val CristaoShipping = CarrierId("cristao-shipping")
-        val Deleo = CarrierId("deleo")
-        val Delibox = CarrierId("delibox")
-        val DpdHk = CarrierId("dpd-hk")
-        val FastExpressCargo = CarrierId("fast-express-cargo")
-        val FastExpressTr = CarrierId("fast-express-tr")
-        val FocusLogisticsIl = CarrierId("focus-logistics-il")
-        val Fynex = CarrierId("fynex")
-        val GkGlobalKr = CarrierId("gk-global-kr")
-        val IntrasJp = CarrierId("intras-jp")
-        val JpLogistics = CarrierId("jp-logistics")
-        val KexpressIl = CarrierId("kexpress-il")
-        val KhubaniAirPack = CarrierId("khubani-air-pack")
-        val LexTh = CarrierId("lex-th")
-        val Line1Logistics = CarrierId("line-1-logistics")
-        val Litexpress = CarrierId("litexpress")
-        val M5Continent = CarrierId("m5-continent")
-        val MaxExpressAe = CarrierId("max-express-ae")
-        val Movicarga = CarrierId("movicarga")
-        val NewayTransport = CarrierId("neway-transport")
-        val PmlTw = CarrierId("pml-tw")
-        val QiantongHk = CarrierId("qiantong-hk")
-        val RelayExpress = CarrierId("relay-express")
-        val Sgxpress = CarrierId("sgxpress")
-        val ShipwaysIn = CarrierId("shipways-in")
-        val ShivaInnovatrix = CarrierId("shiva-innovatrix")
-        val UseaExpress = CarrierId("usea-express")
-        val Wyngs = CarrierId("wyngs")
-        val Xindus = CarrierId("xindus")
-        val Xportel = CarrierId("xportel")
-        val Starintlship = CarrierId("starintlship")
-        val Jetspeed = CarrierId("jetspeed")
-        val Pdu = CarrierId("pdu")
-        val Byt = CarrierId("byt")
-        val Jch = CarrierId("jch")
-        val Ywbz = CarrierId("ywbz")
-        val GlsHu = CarrierId("gls-hu")
-        val Muser = CarrierId("muser")
-        val ZhongzhouLogistics = CarrierId("zhongzhou-logistics")
-        val AHartrodt = CarrierId("a-hartrodt")
-        val AerolineasArgentinasCargo = CarrierId("aerolineas-argentinas-cargo")
-        val AirEuropaCargo = CarrierId("air-europa-cargo")
-        val AirGreenland = CarrierId("air-greenland")
-        val AkasaAirCargo = CarrierId("akasa-air-cargo")
-        val AlfaMensajes = CarrierId("alfa-mensajes")
-        val AstralAviation = CarrierId("astral-aviation")
-        val AtlanticContainerLine = CarrierId("atlantic-container-line")
-        val Benben = CarrierId("benben")
-        val BermudaContainerLine = CarrierId("bermuda-container-line")
-        val BobGo = CarrierId("bob-go")
-        val CadenaCourier = CarrierId("cadena-courier")
-        val CalidexCourier = CarrierId("calidex-courier")
-        val Certipostal = CarrierId("certipostal")
-        val CescoLogistics = CarrierId("cesco-logistics")
-        val CitilinkCargo = CarrierId("citilink-cargo")
-        val ConexionesEmpresariales = CarrierId("conexiones-empresariales")
-        val Cootranstame = CarrierId("cootranstame")
-        val CordeliaShipping = CarrierId("cordelia-shipping")
-        val Cotaxi = CarrierId("cotaxi")
-        val CourieritNz = CarrierId("courierit-nz")
-        val DongjinShipping = CarrierId("dongjin-shipping")
-        val DpdBy = CarrierId("dpd-by")
-        val DpdRu = CarrierId("dpd-ru")
-        val Dypaq = CarrierId("dypaq")
-        val Eimskip = CarrierId("eimskip")
-        val EllermanCityLiners = CarrierId("ellerman-city-liners")
-        val EnviamosComunicaciones = CarrierId("enviamos-comunicaciones")
-        val EpexColombia = CarrierId("epex-colombia")
-        val EsmLogistica = CarrierId("esm-logistica")
-        val EthiopianCargo = CarrierId("ethiopian-cargo")
-        val EvergreenLine = CarrierId("evergreen-line")
-        val Feima = CarrierId("feima")
-        val FlowProgressiveLogistics = CarrierId("flow-progressive-logistics")
-        val FreightClub = CarrierId("freight-club")
-        val G2Ocean = CarrierId("g2-ocean")
-        val GarudaIndonesiaCargo = CarrierId("garuda-indonesia-cargo")
-        val Genei = CarrierId("genei")
-        val Globkurier = CarrierId("globkurier")
-        val HecnyShipping = CarrierId("hecny-shipping")
-        val HedeShipping = CarrierId("hede-shipping")
-        val HeungALine = CarrierId("heung-a-line")
-        val Hgd = CarrierId("hgd")
-        val HoeghAutoliners = CarrierId("hoegh-autoliners")
-        val HonourLaneShipping = CarrierId("honour-lane-shipping")
-        val HuaExpress = CarrierId("hua-express")
-        val IbexExpressBo = CarrierId("ibex-express-bo")
-        val IcasaCargo = CarrierId("icasa-cargo")
-        val IndigoCargo = CarrierId("indigo-cargo")
-        val KLineRoro = CarrierId("k-line-roro")
-        val KenyaAirwaysCargo = CarrierId("kenya-airways-cargo")
-        val LaljiMuljiTransport = CarrierId("lalji-mulji-transport")
-        val Lerdex = CarrierId("lerdex")
-        val Leschaco = CarrierId("leschaco")
-        val Marken = CarrierId("marken")
-        val MolAce = CarrierId("mol-ace")
-        val Navex = CarrierId("navex")
-        val Navlungo = CarrierId("navlungo")
-        val OtsAstracon = CarrierId("ots-astracon")
-        val PacificInternationalLines = CarrierId("pacific-international-lines")
-        val Paqmex = CarrierId("paqmex")
-        val PaqueteriaVencedor = CarrierId("paqueteria-vencedor")
-        val Parcel2go = CarrierId("parcel2go")
-        val Parcelninja = CarrierId("parcelninja")
-        val ProconExpressLines = CarrierId("procon-express-lines")
-        val ProntoEnvios = CarrierId("pronto-envios")
-        val QatarAirwaysCargo = CarrierId("qatar-airways-cargo")
-        val Redecarga = CarrierId("redecarga")
-        val RmLogistics = CarrierId("rm-logistics")
-        val RosaliaExpress = CarrierId("rosalia-express")
-        val SacoShippingLine = CarrierId("saco-shipping-line")
-        val SalamPacificIndonesiaLines = CarrierId("salam-pacific-indonesia-lines")
-        val SallaumLines = CarrierId("sallaum-lines")
-        val SeaLegendLine = CarrierId("sea-legend-line")
-        val SflWorldwide = CarrierId("sfl-worldwide")
-        val Sheensync = CarrierId("sheensync")
-        val SinokorMerchantMarine = CarrierId("sinokor-merchant-marine")
-        val SmLine = CarrierId("sm-line")
-        val SpeditionMoeller = CarrierId("spedition-moeller")
-        val TailwindShippingLines = CarrierId("tailwind-shipping-lines")
-        val TantoIntimLine = CarrierId("tanto-intim-line")
-        val ThaiAirwaysCargo = CarrierId("thai-airways-cargo")
-        val Transdirect = CarrierId("transdirect")
-        val TranslinkShipping = CarrierId("translink-shipping")
-        val TransportesChevalier = CarrierId("transportes-chevalier")
-        val Tuomeida = CarrierId("tuomeida")
-        val UmacCargo = CarrierId("umac-cargo")
-        val UnitedAfricaFeederLine = CarrierId("united-africa-feeder-line")
-        val VolarisCargo = CarrierId("volaris-cargo")
-        val WalleniusWilhelmsen = CarrierId("wallenius-wilhelmsen")
-        val WestjetCargo = CarrierId("westjet-cargo")
-        val Whwdt = CarrierId("whwdt")
-        val Xingyou = CarrierId("xingyou")
-        val Yitu = CarrierId("yitu")
-        val Yuanpeng = CarrierId("yuanpeng")
-        val Ywd = CarrierId("ywd")
-        val Pigeonship = CarrierId("pigeonship")
-        val TwentyOneExpressId = CarrierId("21-express-id")
-        val AcplCargo = CarrierId("acpl-cargo")
-        val AirInuit = CarrierId("air-inuit")
-        val CoscoShippingLines = CarrierId("cosco-shipping-lines")
-        val Hmm = CarrierId("hmm")
-        val JtlExpressId = CarrierId("jtl-express-id")
-        val Kmtc = CarrierId("kmtc")
-        val Maersk = CarrierId("maersk")
-        val Msc = CarrierId("msc")
-        val OceanNetworkExpress = CarrierId("ocean-network-express")
-        val Oocl = CarrierId("oocl")
-        val Spedire = CarrierId("spedire")
-        val SwireShipping = CarrierId("swire-shipping")
-        val WanHai = CarrierId("wan-hai")
-        val YangMing = CarrierId("yang-ming")
-        val Zim = CarrierId("zim")
-        val Amass = CarrierId("amass")
-        val CkLine = CarrierId("ck-line")
-        val Danx = CarrierId("danx")
-        val GaintLogistic = CarrierId("gaint-logistic")
-        val Milaha = CarrierId("milaha")
-        val PhantomCouriers = CarrierId("phantom-couriers")
-        val Romocean = CarrierId("romocean")
-        val SarjakContainerLines = CarrierId("sarjak-container-lines")
-        val Topparcel = CarrierId("topparcel")
-        val UsendChile = CarrierId("usend-chile")
-        val VascoMaritime = CarrierId("vasco-maritime")
-        val ApmLogistics = CarrierId("apm-logistics")
-        val BimanBangladesh = CarrierId("biman-bangladesh")
-        val Gintracom = CarrierId("gintracom")
-        val HapagLloyd = CarrierId("hapag-lloyd")
-        val TransglobalExpress = CarrierId("transglobal-express")
-        val TurkonLine = CarrierId("turkon-line")
-        val AirasiaCargo = CarrierId("airasia-cargo")
-        val Cargolux = CarrierId("cargolux")
-        val CopaAirlinesCargo = CarrierId("copa-airlines-cargo")
-        val DaytonaExpress = CarrierId("daytona-express")
-        val DragonflyNl = CarrierId("dragonfly-nl")
-        val DoraGate = CarrierId("dora-gate")
-        val Huiyu = CarrierId("huiyu")
-        val EmoTrans = CarrierId("emo-trans")
-        val NumarkTransportation = CarrierId("numark-transportation")
-        val PolarExpress = CarrierId("polar-express")
-        val GoodExpressUs = CarrierId("good-express-us")
-        val SwissUniversalExpress = CarrierId("swiss-universal-express")
-        val KongaKxpress = CarrierId("konga-kxpress")
-        val WooriTaekbae = CarrierId("woori-taekbae")
-        val DatianLogistics = CarrierId("datian-logistics")
-        val HongtaiLogistics = CarrierId("hongtai-logistics")
-        val JingguangLogistics = CarrierId("jingguang-logistics")
-        val Padtf = CarrierId("padtf")
-        val SutengExpress = CarrierId("suteng-express")
-        val YaoqiLogistics = CarrierId("yaoqi-logistics")
-        val YuxinLogistics = CarrierId("yuxin-logistics")
-        val ZtoFreight = CarrierId("zto-freight")
-        val Activos24 = CarrierId("activos24")
-        val BenniaoExpress = CarrierId("benniao-express")
-        val DisuLogistics = CarrierId("disu-logistics")
-        val FeibaoLogistics = CarrierId("feibao-logistics")
-        val HuaqiExpress = CarrierId("huaqi-express")
-        val LindaoExpress = CarrierId("lindao-express")
-        val RiyuLogistics = CarrierId("riyu-logistics")
-        val WanjiaLogistics = CarrierId("wanjia-logistics")
-        val Fsqh = CarrierId("fsqh")
-        val LedaExpress = CarrierId("leda-express")
-        val Qlgj = CarrierId("qlgj")
-        val Coretrails = CarrierId("coretrails")
-        val Warp = CarrierId("warp")
-        val AtcLogistical = CarrierId("atc-logistical")
-        val CorreosGuatemala = CarrierId("correos-guatemala")
-        val JustShipSg = CarrierId("just-ship-sg")
-        val Prd = CarrierId("prd")
-        val ChinaAirlinesCargo = CarrierId("china-airlines-cargo")
-        val Cargologic = CarrierId("cargologic")
-        val CuLines = CarrierId("cu-lines")
-        val Marfret = CarrierId("marfret")
-        val Skyquick = CarrierId("skyquick")
-        val TsLines = CarrierId("ts-lines")
-        val Gti = CarrierId("gti")
-        val Yji = CarrierId("yji")
-        val Arkas = CarrierId("arkas")
-        val PashaHawaii = CarrierId("pasha-hawaii")
-        val SeaboardMarine = CarrierId("seaboard-marine")
-        val AirArabiaCargo = CarrierId("air-arabia-cargo")
-        val GoldStarLine = CarrierId("gold-star-line")
-        val SrilankanCargo = CarrierId("srilankan-cargo")
-        val Callcourier = CarrierId("callcourier")
-        val Aquantuo = CarrierId("aquantuo")
-        val HitCargoNicaragua = CarrierId("hit-cargo-nicaragua")
-        val InterparcelAu = CarrierId("interparcel-au")
-        val InterparcelUk = CarrierId("interparcel-uk")
-        val Kargolife = CarrierId("kargolife")
-        val ShipagentIn = CarrierId("shipagent-in")
-        val CambodiaPost = CarrierId("cambodia-post")
-        val CommerciveParcel = CarrierId("commercive-parcel")
-        val MbeEs = CarrierId("mbe-es")
-        val PlaneteCourrier = CarrierId("planete-courrier")
-        val BoothsLogistics = CarrierId("booths-logistics")
-        val DragonflyAu = CarrierId("dragonfly-au")
-        val CtlGroupPl = CarrierId("ctl-group-pl")
-        val Shengao = CarrierId("shengao")
-        val Chengchain = CarrierId("chengchain")
-        val EdPost = CarrierId("ed-post")
-        val Hcrd = CarrierId("hcrd")
-        val Hdgj = CarrierId("hdgj")
-        val Hhh = CarrierId("hhh")
-        val Hjyt = CarrierId("hjyt")
-        val Hytd = CarrierId("hytd")
-        val Jgex = CarrierId("jgex")
-        val Jthq = CarrierId("jthq")
-        val LuluExpress = CarrierId("lulu-express")
-        val Qqwy = CarrierId("qqwy")
-        val Qyun = CarrierId("qyun")
-        val Shilianxin = CarrierId("shilianxin")
-        val Suocang = CarrierId("suocang")
-        val Szctc = CarrierId("szctc")
-        val Vyang = CarrierId("vyang")
-        val Wokexp = CarrierId("wokexp")
-        val XsExpress = CarrierId("xs-express")
-        val Zxsy = CarrierId("zxsy")
-        val AslTrack = CarrierId("asl-track")
-        val Bulongguoji = CarrierId("bulongguoji")
-        val Huayutong = CarrierId("huayutong")
-        val Jytd = CarrierId("jytd")
-        val KekeInternational = CarrierId("keke-international")
-        val Meitongda = CarrierId("meitongda")
-        val SdhExpress = CarrierId("sdh-express")
-        val SdkExpress = CarrierId("sdk-express")
-        val Wcxex = CarrierId("wcxex")
-        val WeLogistics = CarrierId("we-logistics")
-        val XysLogistics = CarrierId("xys-logistics")
-        val Ycex = CarrierId("ycex")
-        val Centex = CarrierId("centex")
-        val GsmNton = CarrierId("gsm-nton")
-        val Arriival = CarrierId("arriival")
-        val Babyxpress = CarrierId("babyxpress")
-        val SendyExpress = CarrierId("sendy-express")
-        val SpcWorldwideExpress = CarrierId("spc-worldwide-express")
-        val Srj = CarrierId("srj")
-        val UniconExpressUs = CarrierId("unicon-express-us")
-        val Xendnow = CarrierId("xendnow")
-        val Ylexp = CarrierId("ylexp")
-        val Z1Express = CarrierId("z1-express")
-        val Austway = CarrierId("austway")
-        val Topest = CarrierId("topest")
-        val Expeditors = CarrierId("expeditors")
-        val Jomkirim = CarrierId("jomkirim")
-        val NextSmartShip = CarrierId("next-smart-ship")
-        val FstExpress = CarrierId("fst-express")
-        val HighEnergyTransport = CarrierId("high-energy-transport")
-        val Iberomail = CarrierId("iberomail")
-        val Iqfulfillment = CarrierId("iqfulfillment")
-        val KingDelivery = CarrierId("king-delivery")
-        val LatamYou = CarrierId("latam-you")
-        val PassTheParcel = CarrierId("pass-the-parcel")
-        val Tfmxpress = CarrierId("tfmxpress")
-        val HuahaiExpress = CarrierId("huahai-express")
-        val Blackhaul = CarrierId("blackhaul")
-        val PrimetimeExpress = CarrierId("primetime-express")
-        val TmwExpress = CarrierId("tmw-express")
-        val Daraii = CarrierId("daraii")
-        val Masspack = CarrierId("masspack")
-        val SkynetIn = CarrierId("skynet-in")
-        val GlsCz = CarrierId("gls-cz")
-        val AnhuaInternational = CarrierId("anhua-international")
-        val GlsSk = CarrierId("gls-sk")
-        val LingxunLogistics = CarrierId("lingxun-logistics")
-        val Ljs = CarrierId("ljs")
-        val Sunson = CarrierId("sunson")
-        val Tongxi = CarrierId("tongxi")
-        val GlsSi = CarrierId("gls-si")
-        val DpdCn = CarrierId("dpd-cn")
-        val DyjExpress = CarrierId("dyj-express")
-        val Eudore = CarrierId("eudore")
-        val HdExpress = CarrierId("hd-express")
-        val Jytwl = CarrierId("jytwl")
-        val QinhangTransportation = CarrierId("qinhang-transportation")
-        val USpeedExpress = CarrierId("u-speed-express")
-        val XunTianInternational = CarrierId("xun-tian-international")
-        val AbxExpress = CarrierId("abx-express")
-        val Bjytsywl = CarrierId("bjytsywl")
-        val BluegraceLogistics = CarrierId("bluegrace-logistics")
-        val BvcLogistics = CarrierId("bvc-logistics")
-        val Hjwl = CarrierId("hjwl")
-        val Hotwms = CarrierId("hotwms")
-        val YjsChina = CarrierId("yjs-china")
-        val GlsRo = CarrierId("gls-ro")
-        val InfotecServizi = CarrierId("infotec-servizi")
-        val LaNuovaPosta = CarrierId("la-nuova-posta")
-        val MailExpressIt = CarrierId("mail-express-it")
-        val MailRunner = CarrierId("mail-runner")
-        val PostAndPost = CarrierId("post-and-post")
-        val PostaExpress = CarrierId("posta-express")
-        val PostaNetwork = CarrierId("posta-network")
-        val Sicilposte = CarrierId("sicilposte")
-        val SmartpostGenova = CarrierId("smartpost-genova")
-        val SpikeExpress = CarrierId("spike-express")
-        val Zerodistanze = CarrierId("zerodistanze")
-        val ClassPackage = CarrierId("class-package")
-        val ExigentExpress = CarrierId("exigent-express")
-        val HainanAirlinesCargo = CarrierId("hainan-airlines-cargo")
-        val RanExpress = CarrierId("ran-express")
-        val AbestExpress = CarrierId("abest-express")
-        val Anjiexin56 = CarrierId("anjiexin56")
-        val Annengyuntong = CarrierId("annengyuntong")
-        val AtlasShippers = CarrierId("atlas-shippers")
-        val Chinastarlogistics = CarrierId("chinastarlogistics")
-        val Cloudlogistics365 = CarrierId("cloudlogistics365")
-        val Cyxfx = CarrierId("cyxfx")
-        val DarnaExpress = CarrierId("darna-express")
-        val ForexCargo = CarrierId("forex-cargo")
-        val ForexCargoAu = CarrierId("forex-cargo-au")
-        val FutaExpress = CarrierId("futa-express")
-        val Global99 = CarrierId("global99")
-        val Gopost = CarrierId("gopost")
-        val HighlightExpress = CarrierId("highlight-express")
-        val HopNhat = CarrierId("hop-nhat")
-        val Hpexpress = CarrierId("hpexpress")
-        val Hubologistics = CarrierId("hubologistics")
-        val JohnnyAirCargo = CarrierId("johnny-air-cargo")
-        val Longtengus = CarrierId("longtengus")
-        val ManilaForwarder = CarrierId("manila-forwarder")
-        val NascoExpress = CarrierId("nasco-express")
-        val NetcoPost = CarrierId("netco-post")
-        val NewPostVn = CarrierId("new-post-vn")
-        val PinasCargo = CarrierId("pinas-cargo")
-        val Pinoy24 = CarrierId("pinoy24")
-        val PlusCargo = CarrierId("plus-cargo")
-        val ProshipVn = CarrierId("proship-vn")
-        val RafPh = CarrierId("raf-ph")
-        val Supership = CarrierId("supership")
-        val TikinowLogistics = CarrierId("tikinow-logistics")
-        val Torbon = CarrierId("torbon")
-        val Wlkgo = CarrierId("wlkgo")
-        val Yijiangky = CarrierId("yijiangky")
-        val Ztcce = CarrierId("ztcce")
-        val TwentyFourPlus = CarrierId("24plus")
-        val AccurateCourier = CarrierId("accurate-courier")
-        val AirTahitiNuiCargo = CarrierId("air-tahiti-nui-cargo")
-        val Akaz = CarrierId("akaz")
-        val AlaskaAirCargo = CarrierId("alaska-air-cargo")
-        val AlohaAirCargo = CarrierId("aloha-air-cargo")
-        val Bejot = CarrierId("bejot")
-        val Bester = CarrierId("bester")
-        val BmExpress = CarrierId("bm-express")
-        val Boxme = CarrierId("boxme")
-        val Buyer1688 = CarrierId("buyer1688")
-        val CargoPartner = CarrierId("cargo-partner")
-        val Cargo24 = CarrierId("cargo24")
-        val Chinaqingguan = CarrierId("chinaqingguan")
-        val CourierConnection = CarrierId("courier-connection")
-        val Crowley = CarrierId("crowley")
-        val Crst = CarrierId("crst")
-        val CsLogistics = CarrierId("cs-logistics")
-        val Diakon = CarrierId("diakon")
-        val DiamondLine = CarrierId("diamond-line")
-        val DouglasExpress = CarrierId("douglas-express")
-        val Dyexpress = CarrierId("dyexpress")
-        val Epaka = CarrierId("epaka")
-        val Esoway = CarrierId("esoway")
-        val Eurosender = CarrierId("eurosender")
-        val EvertsAirCargo = CarrierId("everts-air-cargo")
-        val Express2global = CarrierId("express2global")
-        val FastEst = CarrierId("fast-est")
-        val Fracht = CarrierId("fracht")
-        val GeisPl = CarrierId("geis-pl")
-        val Globalexp = CarrierId("globalexp")
-        val Guisnel = CarrierId("guisnel")
-        val Hailify = CarrierId("hailify")
-        val HellmannPl = CarrierId("hellmann-pl")
-        val Hyeship = CarrierId("hyeship")
-        val InvioHome = CarrierId("invio-home")
-        val JasFbg = CarrierId("jas-fbg")
-        val Jdexpressusa = CarrierId("jdexpressusa")
-        val Jdxexpress = CarrierId("jdxexpress")
-        val JetDelivery = CarrierId("jet-delivery")
-        val Lynden = CarrierId("lynden")
-        val MailAlliance = CarrierId("mail-alliance")
-        val MbeIt = CarrierId("mbe-it")
-        val Meixi = CarrierId("meixi")
-        val MessengerDe = CarrierId("messenger-de")
-        val MrSpedag = CarrierId("mr-spedag")
-        val NgNetwork = CarrierId("ng-network")
-        val NorthernAirCargo = CarrierId("northern-air-cargo")
-        val NowCourierUs = CarrierId("now-courier-us")
-        val OnlineSystemlogistik = CarrierId("online-systemlogistik")
-        val Overseaex = CarrierId("overseaex")
-        val PallexIt = CarrierId("pallex-it")
-        val Paxy = CarrierId("paxy")
-        val PegasusLogistics = CarrierId("pegasus-logistics")
-        val Pickwings = CarrierId("pickwings")
-        val Quehenberger = CarrierId("quehenberger")
-        val QuickCourierPa = CarrierId("quick-courier-pa")
-        val RdsDelivery = CarrierId("rds-delivery")
-        val Roh56 = CarrierId("roh56")
-        val SaettaVerde = CarrierId("saetta-verde")
-        val SanMarinoMail = CarrierId("san-marino-mail")
-        val SavinoDelBene = CarrierId("savino-del-bene")
-        val Schoeni = CarrierId("schoeni")
-        val Senpex = CarrierId("senpex")
-        val Shunjie = CarrierId("shunjie")
-        val SouthwestCargo = CarrierId("southwest-cargo")
-        val SpanAlaska = CarrierId("span-alaska")
-        val Spediamo = CarrierId("spediamo")
-        val Spedirecomodo = CarrierId("spedirecomodo")
-        val Streck = CarrierId("streck")
-        val SwissWorldcargo = CarrierId("swiss-worldcargo")
-        val TrailerBridge = CarrierId("trailer-bridge")
-        val Transportami = CarrierId("transportami")
-        val UbnSpeed = CarrierId("ubn-speed")
-        val Ubuy = CarrierId("ubuy")
-        val Upela = CarrierId("upela")
-        val Urbify = CarrierId("urbify")
-        val Velocite = CarrierId("velocite")
-        val VelokurierStGallen = CarrierId("velokurier-st-gallen")
-        val VemoLogistik = CarrierId("vemo-logistik")
-        val Vtl = CarrierId("vtl")
-        val Wing = CarrierId("wing")
-        val Xiongda = CarrierId("xiongda")
-        val Yhtlogistics = CarrierId("yhtlogistics")
-        val Zadbano = CarrierId("zadbano")
-        val Zgtux = CarrierId("zgtux")
-        val Zsda56 = CarrierId("zsda56")
-        val Bmxps = CarrierId("bmxps")
-        val Hltop = CarrierId("hltop")
-        val LotCargo = CarrierId("lot-cargo")
-        val Morelink56 = CarrierId("morelink56")
-        val Sunspeedy = CarrierId("sunspeedy")
-        val Sutongst = CarrierId("sutongst")
-        val EmiratesSkycargo = CarrierId("emirates-skycargo")
-        val KoreanAirCargo = CarrierId("korean-air-cargo")
-        val LufthansaCargo = CarrierId("lufthansa-cargo")
-        val JAndTSg = CarrierId("j-and-t-sg")
-        val Dragonfe = CarrierId("dragonfe")
-        val NanbeiExpress = CarrierId("nanbei-express")
-        val OmgExpress = CarrierId("omg-express")
-        val Tobkk = CarrierId("tobkk")
-        val Yadex = CarrierId("yadex")
-        val IagCargo = CarrierId("iag-cargo")
-        val KalittaAir = CarrierId("kalitta-air")
-        val Aae = CarrierId("aae")
-        val Cdxinchen56 = CarrierId("cdxinchen56")
-        val DybExpress = CarrierId("dyb-express")
-        val Gdqwwl = CarrierId("gdqwwl")
-        val HongshuExpress = CarrierId("hongshu-express")
-        val HuaxiaExpress = CarrierId("huaxia-express")
-        val Parcel100 = CarrierId("parcel100")
-        val Stwles = CarrierId("stwles")
-        val Xhongda56 = CarrierId("xhongda56")
-        val Caifengwl = CarrierId("caifengwl")
-        val Gjsguoji = CarrierId("gjsguoji")
-        val Huaxintai = CarrierId("huaxintai")
-        val Kqtwl = CarrierId("kqtwl")
-        val Ks2home = CarrierId("ks2home")
-        val Mengxiangtong = CarrierId("mengxiangtong")
-        val Renyuanwuliu = CarrierId("renyuanwuliu")
-        val Szhst56 = CarrierId("szhst56")
-        val Xmlxswl = CarrierId("xmlxswl")
-        val Xsb56 = CarrierId("xsb56")
-        val Xydwl = CarrierId("xydwl")
-        val Chengyangex = CarrierId("chengyangex")
-        val Flyingparcel = CarrierId("flyingparcel")
-        val Hlyex = CarrierId("hlyex")
-        val Juyuanwuliu = CarrierId("juyuanwuliu")
-        val Qalwl = CarrierId("qalwl")
-        val Qingewuliu = CarrierId("qingewuliu")
-        val Tcxfx = CarrierId("tcxfx")
-        val Yiluyz = CarrierId("yiluyz")
-        val Yulongwuliu = CarrierId("yulongwuliu")
-        val Kylm360 = CarrierId("kylm360")
-        val Gdkl = CarrierId("gdkl")
-        val Fuliyuan = CarrierId("fuliyuan")
-        val Jiajisong = CarrierId("jiajisong")
-        val Suyoukd = CarrierId("suyoukd")
-        val Gyjjwl = CarrierId("gyjjwl")
-        val Pengyuntong = CarrierId("pengyuntong")
-        val Gdjida56 = CarrierId("gdjida56")
-        val Ikyi = CarrierId("ikyi")
-        val Rensu56 = CarrierId("rensu56")
-        val Szxpwl = CarrierId("szxpwl")
-        val Adiexpress = CarrierId("adiexpress")
-        val Auod = CarrierId("auod")
-        val Bgy = CarrierId("bgy")
-        val Bovo = CarrierId("bovo")
-        val Boxinda = CarrierId("boxinda")
-        val Changwooair = CarrierId("changwooair")
-        val Homecourier = CarrierId("homecourier")
-        val Shengtongscm = CarrierId("shengtongscm")
-        val Yuansuhy = CarrierId("yuansuhy")
-        val AlibabaComLogistics = CarrierId("alibaba-com-logistics")
-        val Yinghui = CarrierId("yinghui")
-        val Ahgbwl = CarrierId("ahgbwl")
-        val Jiachi56 = CarrierId("jiachi56")
-        val PostaBezHranic = CarrierId("posta-bez-hranic")
-        val PurolatorFreight = CarrierId("purolator-freight")
-        val Runbail = CarrierId("runbail")
-        val Zhongbang = CarrierId("zhongbang")
-        val BluecareExpress = CarrierId("bluecare-express")
-        val Fandaguoji = CarrierId("fandaguoji")
-        val Stonewzealand = CarrierId("stonewzealand")
-        val SmurfsExpress = CarrierId("smurfs-express")
-        val Unieuro = CarrierId("unieuro")
-        val BruneiPost = CarrierId("brunei-post")
-        val BoxSupplyChain = CarrierId("box-supply-chain")
-        val Changjun = CarrierId("changjun")
-        val Chuangzhan = CarrierId("chuangzhan")
-        val Chuanshanjia = CarrierId("chuanshanjia")
-        val EFunLogistics = CarrierId("e-fun-logistics")
-        val EcgExpress = CarrierId("ecg-express")
-        val Ecgo = CarrierId("ecgo")
-        val EmaLogistics = CarrierId("ema-logistics")
-        val Fanglian = CarrierId("fanglian")
-        val Gorto = CarrierId("gorto")
-        val Hanbang = CarrierId("hanbang")
-        val HongxingExpress = CarrierId("hongxing-express")
-        val Hosto = CarrierId("hosto")
-        val Jiahao = CarrierId("jiahao")
-        val Lanjing = CarrierId("lanjing")
-        val Lezhong = CarrierId("lezhong")
-        val OctopusLogistics = CarrierId("octopus-logistics")
-        val Ppex = CarrierId("ppex")
-        val Saiyascm = CarrierId("saiyascm")
-        val Wanmeng = CarrierId("wanmeng")
-        val Xxz365 = CarrierId("xxz365")
-        val Yuanzk = CarrierId("yuanzk")
-        val Yunant = CarrierId("yunant")
-        val AirAlgerieCargo = CarrierId("air-algerie-cargo")
-        val AirAstanaCargo = CarrierId("air-astana-cargo")
-        val Airzeta = CarrierId("airzeta")
-        val AsianaCargo = CarrierId("asiana-cargo")
-        val AtlasAirCargo = CarrierId("atlas-air-cargo")
-        val Ausdirect = CarrierId("ausdirect")
-        val Feijiang = CarrierId("feijiang")
-        val Gox = CarrierId("gox")
-        val HstExpress = CarrierId("hst-express")
-        val HuaweiYinxiang = CarrierId("huawei-yinxiang")
-        val JkjExpress = CarrierId("jkj-express")
-        val Lianhang = CarrierId("lianhang")
-        val MakeFly = CarrierId("make-fly")
-        val PolarAirCargo = CarrierId("polar-air-cargo")
-        val Shengyu = CarrierId("shengyu")
-        val TaromCargo = CarrierId("tarom-cargo")
-        val WseLogistics = CarrierId("wse-logistics")
-        val Aiya = CarrierId("aiya")
-        val Chengtian = CarrierId("chengtian")
-        val Europarcel = CarrierId("europarcel")
-        val Hualihang = CarrierId("hualihang")
-        val HxExpress = CarrierId("hx-express")
-        val IstoreIsend = CarrierId("istore-isend")
-        val Knl = CarrierId("knl")
-        val MoreLogistics = CarrierId("more-logistics")
-        val Myline = CarrierId("myline")
-        val WingsExpress = CarrierId("wings-express")
-        val Xiangcheng = CarrierId("xiangcheng")
-        val Yme = CarrierId("yme")
-        val Yuex = CarrierId("yuex")
-        val ZhongYuanExpress = CarrierId("zhong-yuan-express")
-        val Accufrate = CarrierId("accufrate")
-        val FitsCargo = CarrierId("fits-cargo")
-        val Huiyangda = CarrierId("huiyangda")
-        val ReliableLogistics = CarrierId("reliable-logistics")
-        val S7Cargo = CarrierId("s7-cargo")
-        val Shennuo = CarrierId("shennuo")
-        val SilkWayWest = CarrierId("silk-way-west")
-        val Solitair = CarrierId("solitair")
-        val TapCargo = CarrierId("tap-cargo")
-        val TdTruck = CarrierId("td-truck")
-        val UralAirlinesCargo = CarrierId("ural-airlines-cargo")
-        val Airmia = CarrierId("airmia")
-        val Bolai = CarrierId("bolai")
-        val Bsb = CarrierId("bsb")
-        val Dajuxing = CarrierId("dajuxing")
-        val Fujie = CarrierId("fujie")
-        val Gaohangda = CarrierId("gaohangda")
-        val HengyuanJiayun = CarrierId("hengyuan-jiayun")
-        val Huicheng = CarrierId("huicheng")
-        val JifeiLogistics = CarrierId("jifei-logistics")
-        val Jintaida = CarrierId("jintaida")
-        val Junya = CarrierId("junya")
-        val Kuashisu = CarrierId("kuashisu")
-        val Meijie = CarrierId("meijie")
-        val Meisheng = CarrierId("meisheng")
-        val Mingyang = CarrierId("mingyang")
-        val Rheymah = CarrierId("rheymah")
-        val Sanmuzi = CarrierId("sanmuzi")
-        val TongdaSupplyChain = CarrierId("tongda-supply-chain")
-        val Wanjingda = CarrierId("wanjingda")
-        val Wanxiangyi = CarrierId("wanxiangyi")
-        val Weijie = CarrierId("weijie")
-        val XingyaoLianchang = CarrierId("xingyao-lianchang")
-        val Yifei = CarrierId("yifei")
-        val YwSupplyChain = CarrierId("yw-supply-chain")
-        val ZdExpress = CarrierId("zd-express")
-        val ZhongyunTongda = CarrierId("zhongyun-tongda")
-        val LionQueen = CarrierId("lion-queen")
-        val Rongding = CarrierId("rongding")
-        val Tengyun = CarrierId("tengyun")
-        val Tianzheng = CarrierId("tianzheng")
-        val Shengtu = CarrierId("shengtu")
-        val Szst = CarrierId("szst")
-        val Ybdexpress = CarrierId("ybdexpress")
-        val Zhenna = CarrierId("zhenna")
-        val Easyship = CarrierId("easyship")
-        val DekunLogistics = CarrierId("dekun-logistics")
-        val ShengfengLogistics = CarrierId("shengfeng-logistics")
-        val Beiyi = CarrierId("beiyi")
-        val ChengdaInternational = CarrierId("chengda-international")
-        val Dingju = CarrierId("dingju")
-        val Haibeitong = CarrierId("haibeitong")
-        val Huanshi = CarrierId("huanshi")
-        val HuanyuJiamei = CarrierId("huanyu-jiamei")
-        val Jiashida = CarrierId("jiashida")
-        val Nuoyu = CarrierId("nuoyu")
-        val Shanggeng = CarrierId("shanggeng")
-        val Shifeng = CarrierId("shifeng")
-        val Sixu = CarrierId("sixu")
-        val Stong = CarrierId("stong")
-        val Suer = CarrierId("suer")
-        val Xianghui = CarrierId("xianghui")
-        val Xiaojing = CarrierId("xiaojing")
-        val Xingqian = CarrierId("xingqian")
-        val Xinyan = CarrierId("xinyan")
-        val Yamaxun = CarrierId("yamaxun")
-        val Yingshun = CarrierId("yingshun")
-        val YitaiSupplyChain = CarrierId("yitai-supply-chain")
-        val Yuetu = CarrierId("yuetu")
-        val Zhenghao = CarrierId("zhenghao")
-        val Haokangwl = CarrierId("haokangwl")
-        val Ltexp = CarrierId("ltexp")
-        val Tongyhang = CarrierId("tongyhang")
-        val Glex = CarrierId("glex")
-        val GplLogistics = CarrierId("gpl-logistics")
-        val HuashengInt = CarrierId("huasheng-int")
-        val Invete = CarrierId("invete")
-        val Jianzhan = CarrierId("jianzhan")
-        val Logtt = CarrierId("logtt")
-        val Qiangyan = CarrierId("qiangyan")
-        val Shuojia = CarrierId("shuojia")
-        val Yuanchuan = CarrierId("yuanchuan")
-        val Zhenhang = CarrierId("zhenhang")
-        val SeventeenExp = CarrierId("17exp")
-        val Ldlog = CarrierId("ldlog")
-        val Qingbei = CarrierId("qingbei")
-        val ShanghaiQuanna = CarrierId("shanghai-quanna")
-        val UjdLogistics = CarrierId("ujd-logistics")
-        val Zhijieda = CarrierId("zhijieda")
-        val AdaInternational = CarrierId("ada-international")
-        val EpsCrossBorder = CarrierId("eps-cross-border")
-        val Haoyu = CarrierId("haoyu")
-        val HongHaiChain = CarrierId("hong-hai-chain")
-        val Jiazhi = CarrierId("jiazhi")
-        val Meiyi = CarrierId("meiyi")
-        val Shenglitong = CarrierId("shenglitong")
-        val Skuare = CarrierId("skuare")
-        val Yatatong = CarrierId("yatatong")
-        val Zhichu = CarrierId("zhichu")
-        val Zonace = CarrierId("zonace")
-        val FengchiJiyun = CarrierId("fengchi-jiyun")
-        val Fulai = CarrierId("fulai")
-        val Kuaiyan = CarrierId("kuaiyan")
-        val SjxExpress = CarrierId("sjx-express")
-        val WynnExpress = CarrierId("wynn-express")
-        val Zhiteng = CarrierId("zhiteng")
-        val SeventeenPost = CarrierId("17post")
-        val AoyingInternational = CarrierId("aoying-international")
-        val Chunhong = CarrierId("chunhong")
-        val DomainWide = CarrierId("domain-wide")
-        val Fengcai = CarrierId("fengcai")
-        val FuxInternational = CarrierId("fux-international")
-        val Gande = CarrierId("gande")
-        val GaoxiangLogistics = CarrierId("gaoxiang-logistics")
-        val Jiashenghong = CarrierId("jiashenghong")
-        val Jinyangcheng = CarrierId("jinyangcheng")
-        val KrexiInternational = CarrierId("krexi-international")
-        val LeiyiInternational = CarrierId("leiyi-international")
-        val LfExpress = CarrierId("lf-express")
-        val Maxway = CarrierId("maxway")
-        val Paitongda = CarrierId("paitongda")
-        val Qianliniao = CarrierId("qianliniao")
-        val Safly = CarrierId("safly")
-        val Shenfengxue = CarrierId("shenfengxue")
-        val YiwuPengyuan = CarrierId("yiwu-pengyuan")
-        val ZhejiangYitong = CarrierId("zhejiang-yitong")
-        val ZhongshengInternational = CarrierId("zhongsheng-international")
-        val HanrunLogistics = CarrierId("hanrun-logistics")
-        val TwoHundredEighteenWl = CarrierId("218wl")
-        val AbujaErrands = CarrierId("abuja-errands")
-        val GlobeOneCourier = CarrierId("globe-one-courier")
-        val HaixinExpress = CarrierId("haixin-express")
-        val HoldenLogistics = CarrierId("holden-logistics")
-        val IasGhana = CarrierId("ias-ghana")
-        val JetraExpress = CarrierId("jetra-express")
-        val KaribuParcels = CarrierId("karibu-parcels")
-        val KcoLogistics = CarrierId("kco-logistics")
-        val Locqar = CarrierId("locqar")
-        val Maohong = CarrierId("maohong")
-        val MarisLogistics = CarrierId("maris-logistics")
-        val OptispeedLogistics = CarrierId("optispeed-logistics")
-        val Parcelgrid = CarrierId("parcelgrid")
-        val RollingCargo = CarrierId("rolling-cargo")
-        val ShaqExpress = CarrierId("shaq-express")
-        val StandardCargoExpress = CarrierId("standard-cargo-express")
-        val TayariCourier = CarrierId("tayari-courier")
-        val Tumaboda = CarrierId("tumaboda")
-        val Vipex = CarrierId("vipex")
-        val Yahua = CarrierId("yahua")
-        val Blex56 = CarrierId("blex56")
-        val BainianYuntong = CarrierId("bainian-yuntong")
-        val Baiyanda = CarrierId("baiyanda")
-        val BossExpress = CarrierId("boss-express")
-        val ChengzhiSupplyChain = CarrierId("chengzhi-supply-chain")
-        val ChenxiInternational = CarrierId("chenxi-international")
-        val Gianspeed = CarrierId("gianspeed")
-        val Gzfst = CarrierId("gzfst")
-        val HuayueInternational = CarrierId("huayue-international")
-        val JiaxinInternational = CarrierId("jiaxin-international")
-        val Kuaiyitong = CarrierId("kuaiyitong")
-        val KunshanDpe = CarrierId("kunshan-dpe")
-        val Lucksoon = CarrierId("lucksoon")
-        val LvseInternational = CarrierId("lvse-international")
-        val MaifengInternational = CarrierId("maifeng-international")
-        val McExpress = CarrierId("mc-express")
-        val Scic = CarrierId("scic")
-        val Shenglixin = CarrierId("shenglixin")
-        val VpsLogistics = CarrierId("vps-logistics")
-        val Xhf56 = CarrierId("xhf56")
-        val YixiangInternational = CarrierId("yixiang-international")
-        val Auhawk = CarrierId("auhawk")
-        val Jialin56 = CarrierId("jialin56")
-        val Lianyeint = CarrierId("lianyeint")
-        val AfrexExpress = CarrierId("afrex-express")
-        val AifolaExpress = CarrierId("aifola-express")
-        val Amezam = CarrierId("amezam")
-        val GlobalExpressTz = CarrierId("global-express-tz")
-        val HozacLogistics = CarrierId("hozac-logistics")
-        val HygieneCourier = CarrierId("hygiene-courier")
-        val Macspeedys = CarrierId("macspeedys")
-        val Makizto = CarrierId("makizto")
-        val MercuryExpressZm = CarrierId("mercury-express-zm")
-        val OptionCouriers = CarrierId("option-couriers")
-        val PlatinumCourier = CarrierId("platinum-courier")
-        val SatcoExpress = CarrierId("satco-express")
-        val Tinikaa = CarrierId("tinikaa")
-        val Zampost = CarrierId("zampost")
-        val OneJ1log = CarrierId("1j1log")
-        val Anyangda = CarrierId("anyangda")
-        val AnyidaInternational = CarrierId("anyida-international")
-        val AolinInternational = CarrierId("aolin-international")
-        val AusenInternational = CarrierId("ausen-international")
-        val BahaoInternational = CarrierId("bahao-international")
-        val BaijingLogistics = CarrierId("baijing-logistics")
-        val Baishun = CarrierId("baishun")
-        val Baisiyu = CarrierId("baisiyu")
-        val Baiyunda = CarrierId("baiyunda")
-        val CbsExpress = CarrierId("cbs-express")
-        val ChangfuFreight = CarrierId("changfu-freight")
-        val ChaojiBaoguo = CarrierId("chaoji-baoguo")
-        val Chengxian = CarrierId("chengxian")
-        val DageZhihui = CarrierId("dage-zhihui")
-        val DongdiInternational = CarrierId("dongdi-international")
-        val FanouLianyun = CarrierId("fanou-lianyun")
-        val Feitu = CarrierId("feitu")
-        val GaodengJienuo = CarrierId("gaodeng-jienuo")
-        val GesDongfangHuanqiu = CarrierId("ges-dongfang-huanqiu")
-        val HangpaiInternational = CarrierId("hangpai-international")
-        val HaohuiLogistics = CarrierId("haohui-logistics")
-        val HaoyunInternational = CarrierId("haoyun-international")
-        val Heiliu = CarrierId("heiliu")
-        val HexingInternational = CarrierId("hexing-international")
-        val HongchenLianyun = CarrierId("hongchen-lianyun")
-        val HongjieLogistics = CarrierId("hongjie-logistics")
-        val Huanqiudi = CarrierId("huanqiudi")
-        val JiedeScm = CarrierId("jiede-scm")
-        val JimiCrossBorder = CarrierId("jimi-cross-border")
-        val Jingchenen = CarrierId("jingchenen")
-        val JitongExpress = CarrierId("jitong-express")
-        val JiyuanScm = CarrierId("jiyuan-scm")
-        val KleExpress = CarrierId("kle-express")
-        val KuaichuanInternational = CarrierId("kuaichuan-international")
-        val KuaikaiInternational = CarrierId("kuaikai-international")
-        val KuaimeiLogistics = CarrierId("kuaimei-logistics")
-        val Kunyuan = CarrierId("kunyuan")
-        val LetongCrossBorder = CarrierId("letong-cross-border")
-        val LiankeSupplyChain = CarrierId("lianke-supply-chain")
-        val Lianpaida = CarrierId("lianpaida")
-        val LideInternational = CarrierId("lide-international")
-        val LingyunSupplyChain = CarrierId("lingyun-supply-chain")
-        val MegaSwift = CarrierId("mega-swift")
-        val MeihuanInternational = CarrierId("meihuan-international")
-        val MeijiaCrossBorder = CarrierId("meijia-cross-border")
-        val Nanbotu = CarrierId("nanbotu")
-        val Onewhale = CarrierId("onewhale")
-        val OuchiScm = CarrierId("ouchi-scm")
-        val Ougu = CarrierId("ougu")
-        val OukeCrossBorder = CarrierId("ouke-cross-border")
-        val QianhaiGongxiang = CarrierId("qianhai-gongxiang")
-        val QiflyLogistics = CarrierId("qifly-logistics")
-        val QihangCrossBorder = CarrierId("qihang-cross-border")
-        val RuizhanSupplyChain = CarrierId("ruizhan-supply-chain")
-        val Saijing = CarrierId("saijing")
-        val Shandianmao = CarrierId("shandianmao")
-        val ShengdaCrossBorder = CarrierId("shengda-cross-border")
-        val Shunsu = CarrierId("shunsu")
-        val Tenghui = CarrierId("tenghui")
-        val Xiangtai = CarrierId("xiangtai")
-        val XinghuoScm = CarrierId("xinghuo-scm")
-        val Xinguofeng = CarrierId("xinguofeng")
-        val Xuanfeng = CarrierId("xuanfeng")
-        val YingtaiCrossBorder = CarrierId("yingtai-cross-border")
-        val Yinuoda = CarrierId("yinuoda")
-        val YitongLogistics = CarrierId("yitong-logistics")
-        val YiwuJieda = CarrierId("yiwu-jieda")
-        val Yongshengda = CarrierId("yongshengda")
-        val Youlaiyouwang = CarrierId("youlaiyouwang")
-        val YuantengYuntong = CarrierId("yuanteng-yuntong")
-        val Yuntuo = CarrierId("yuntuo")
-        val YunyiScm = CarrierId("yunyi-scm")
-        val ZhixuanYuncang = CarrierId("zhixuan-yuncang")
-        val ZhiyeScm = CarrierId("zhiye-scm")
-        val ZhongnanTongda = CarrierId("zhongnan-tongda")
-        val DafangInternational = CarrierId("dafang-international")
-        val XinshiTongda = CarrierId("xinshi-tongda")
-        val YingfengdaSupplyChain = CarrierId("yingfengda-supply-chain")
-        val Azucourier = CarrierId("azucourier")
-        val CliExpress = CarrierId("cli-express")
-        val DalotoExpress = CarrierId("daloto-express")
-        val FreewayCouriers = CarrierId("freeway-couriers")
-        val FwlCargo = CarrierId("fwl-cargo")
-        val Geacargo = CarrierId("geacargo")
-        val GeroGroupTime = CarrierId("gero-group-time")
-        val JhCourier = CarrierId("jh-courier")
-        val LastmilleExpress = CarrierId("lastmille-express")
-        val LmLogistica = CarrierId("lm-logistica")
-        val LogisticaValdeorras = CarrierId("logistica-valdeorras")
-        val Mandalop = CarrierId("mandalop")
-        val McmCourier = CarrierId("mcm-courier")
-        val MensajeriaLasRozas = CarrierId("mensajeria-las-rozas")
-        val PackDone = CarrierId("pack-done")
-        val QcsGhana = CarrierId("qcs-ghana")
-        val RepackSierra = CarrierId("repack-sierra")
-        val RoninEnvios = CarrierId("ronin-envios")
-        val StackCurier = CarrierId("stack-curier")
-        val Strongo = CarrierId("strongo")
-        val TamarindoExpress = CarrierId("tamarindo-express")
-        val TenMensajeria = CarrierId("ten-mensajeria")
-        val TmeLogisticsInnovation = CarrierId("tme-logistics-innovation")
-        val TransporteUrgenteJaen = CarrierId("transporte-urgente-jaen")
-        val VarineyLogistica = CarrierId("variney-logistica")
-        val Vilaolimpica = CarrierId("vilaolimpica")
-        val VipCourier = CarrierId("vip-courier")
-        val XdCourier = CarrierId("xd-courier")
-        val ZoomCurier = CarrierId("zoom-curier")
-        val SixHundredFifteenScm = CarrierId("615-scm")
-        val Anjieyun = CarrierId("anjieyun")
-        val Anyida = CarrierId("anyida")
-        val Anzhijie = CarrierId("anzhijie")
-        val AohaiInternational = CarrierId("aohai-international")
-        val AthensOneCourier = CarrierId("athens-one-courier")
-        val AunExpress = CarrierId("aun-express")
-        val BafangDingsheng = CarrierId("bafang-dingsheng")
-        val BaichengBangyun = CarrierId("baicheng-bangyun")
-        val BaihangInternational = CarrierId("baihang-international")
-        val Baijiade = CarrierId("baijiade")
-        val BohangInternational = CarrierId("bohang-international")
-        val ChangdaCrossBorder = CarrierId("changda-cross-border")
-        val ChangyiLogistics = CarrierId("changyi-logistics")
-        val ChaodaShanghai = CarrierId("chaoda-shanghai")
-        val ChengfengFreight = CarrierId("chengfeng-freight")
-        val ChenyuFreight = CarrierId("chenyu-freight")
-        val Dahuangfeng = CarrierId("dahuangfeng")
-        val DaoyiInternational = CarrierId("daoyi-international")
-        val DashuInternational = CarrierId("dashu-international")
-        val DixinInternational = CarrierId("dixin-international")
-        val DongangInternational = CarrierId("dongang-international")
-        val DongfeiInternational = CarrierId("dongfei-international")
-        val DonghaoShenzhen = CarrierId("donghao-shenzhen")
-        val DonghaoZhejiang = CarrierId("donghao-zhejiang")
-        val DuxiuKaixin = CarrierId("duxiu-kaixin")
-        val DwCargo = CarrierId("dw-cargo")
-        val ErmisGr = CarrierId("ermis-gr")
-        val Expvia = CarrierId("expvia")
-        val FangyuanTongda = CarrierId("fangyuan-tongda")
-        val FasiteSupplyChain = CarrierId("fasite-supply-chain")
-        val FeifanCrossBorder = CarrierId("feifan-cross-border")
-        val FeixiangHenan = CarrierId("feixiang-henan")
-        val FeiyueGlobal = CarrierId("feiyue-global")
-        val FengxingFreight = CarrierId("fengxing-freight")
-        val FerryboatLogistics = CarrierId("ferryboat-logistics")
-        val FulinmenLogistics = CarrierId("fulinmen-logistics")
-        val Fuyuantong = CarrierId("fuyuantong")
-        val GuanyuGlobal = CarrierId("guanyu-global")
-        val Haichengda = CarrierId("haichengda")
-        val HanghuiLogistics = CarrierId("hanghui-logistics")
-        val HaohaiFreight = CarrierId("haohai-freight")
-        val HaohangYuntong = CarrierId("haohang-yuntong")
-        val Hengjieshi = CarrierId("hengjieshi")
-        val Hengshengtong = CarrierId("hengshengtong")
-        val HengtongSupplyChain = CarrierId("hengtong-supply-chain")
-        val HengyiInternational = CarrierId("hengyi-international")
-        val HhmExpress = CarrierId("hhm-express")
-        val HongbangCrossBorder = CarrierId("hongbang-cross-border")
-        val HongshengSupplyChain = CarrierId("hongsheng-supply-chain")
-        val HonzaLogistics = CarrierId("honza-logistics")
-        val HuafengXintai = CarrierId("huafeng-xintai")
-        val HuaguoCrossBorder = CarrierId("huaguo-cross-border")
-        val HuanfangXingtong = CarrierId("huanfang-xingtong")
-        val HuanxingSuda = CarrierId("huanxing-suda")
-        val Huipaida = CarrierId("huipaida")
-        val JiaheFreight = CarrierId("jiahe-freight")
-        val Jiashite = CarrierId("jiashite")
-        val JiashunHengtong = CarrierId("jiashun-hengtong")
-        val JiegaoYuntong = CarrierId("jiegao-yuntong")
-        val JieshunLianyun = CarrierId("jieshun-lianyun")
-        val Jieshunrong = CarrierId("jieshunrong")
-        val JingzhouHuiyuan = CarrierId("jingzhou-huiyuan")
-        val JinhaiFreight = CarrierId("jinhai-freight")
-        val JinhongShipping = CarrierId("jinhong-shipping")
-        val Jinshida = CarrierId("jinshida")
-        val JintaidaGroup = CarrierId("jintaida-group")
-        val Junyuhang = CarrierId("junyuhang")
-        val KaisuInternational = CarrierId("kaisu-international")
-        val Kuaduobang = CarrierId("kuaduobang")
-        val Kuaikeli = CarrierId("kuaikeli")
-        val KuaixinJieyun = CarrierId("kuaixin-jieyun")
-        val Kuayida = CarrierId("kuayida")
-        val Kuayunbang = CarrierId("kuayunbang")
-        val KyaKenyaShipping = CarrierId("kya-kenya-shipping")
-        val LandLogistics = CarrierId("land-logistics")
-        val Lantuotianxia = CarrierId("lantuotianxia")
-        val Leanda = CarrierId("leanda")
-        val LeyiInternational = CarrierId("leyi-international")
-        val LianguSupplyChain = CarrierId("liangu-supply-chain")
-        val Lianhangda = CarrierId("lianhangda")
-        val Lianshuncheng = CarrierId("lianshuncheng")
-        val LichengInternational = CarrierId("licheng-international")
-        val Linchengda = CarrierId("linchengda")
-        val Lingqihang = CarrierId("lingqihang")
-        val Lishunda = CarrierId("lishunda")
-        val LitianFreight = CarrierId("litian-freight")
-        val LklExpress = CarrierId("lkl-express")
-        val LongmoSupplyChain = CarrierId("longmo-supply-chain")
-        val Longxinda = CarrierId("longxinda")
-        val LongyunSutong = CarrierId("longyun-sutong")
-        val LulongInternational = CarrierId("lulong-international")
-        val LuluYuntong = CarrierId("lulu-yuntong")
-        val ManzhouliYuanhao = CarrierId("manzhouli-yuanhao")
-        val Meiyoutong = CarrierId("meiyoutong")
-        val MenghuiFreight = CarrierId("menghui-freight")
-        val MengtuSupplyChain = CarrierId("mengtu-supply-chain")
-        val NikolasExpress = CarrierId("nikolas-express")
-        val OujingYuncang = CarrierId("oujing-yuncang")
-        val Oumeijia = CarrierId("oumeijia")
-        val PaijiaInternational = CarrierId("paijia-international")
-        val Pengchengda = CarrierId("pengchengda")
-        val PengyiCrossBorder = CarrierId("pengyi-cross-border")
-        val QideSupplyChain = CarrierId("qide-supply-chain")
-        val QihangTengfei = CarrierId("qihang-tengfei")
-        val Rishenghui = CarrierId("rishenghui")
-        val Rixinda = CarrierId("rixinda")
-        val Rongjiada = CarrierId("rongjiada")
-        val RuidaZhengzhou = CarrierId("ruida-zhengzhou")
-        val SanheYuntong = CarrierId("sanhe-yuntong")
-        val SantongYida = CarrierId("santong-yida")
-        val ShenzhenXinsu = CarrierId("shenzhen-xinsu")
-        val ShihuaFreight = CarrierId("shihua-freight")
-        val ShinaInternational = CarrierId("shina-international")
-        val ShunhengSupplyChain = CarrierId("shunheng-supply-chain")
-        val SijiInternational = CarrierId("siji-international")
-        val Suketong = CarrierId("suketong")
-        val Sulianda = CarrierId("sulianda")
-        val TianhaoFreight = CarrierId("tianhao-freight")
-        val TongdaYuntong = CarrierId("tongda-yuntong")
-        val TongtuInternational = CarrierId("tongtu-international")
-        val Tongwangda = CarrierId("tongwangda")
-        val WanguoYoulian = CarrierId("wanguo-youlian")
-        val WanshangSupplyChain = CarrierId("wanshang-supply-chain")
-        val Xinghongyun = CarrierId("xinghongyun")
-        val Xingruitong = CarrierId("xingruitong")
-        val XinhangSupplyChain = CarrierId("xinhang-supply-chain")
-        val Xuanlongxiang = CarrierId("xuanlongxiang")
-        val YameiInternational = CarrierId("yamei-international")
-        val YichenFreight = CarrierId("yichen-freight")
-        val YihengInternational = CarrierId("yiheng-international")
-        val YimaiSupplyChain = CarrierId("yimai-supply-chain")
-        val YingnuoSupplyChain = CarrierId("yingnuo-supply-chain")
-        val Yingsutong = CarrierId("yingsutong")
-        val YinruiFreight = CarrierId("yinrui-freight")
-        val Yixunda = CarrierId("yixunda")
-        val YoudaoSupplyChain = CarrierId("youdao-supply-chain")
-        val Youxianda = CarrierId("youxianda")
-        val Youyisu = CarrierId("youyisu")
-        val Yuanfeixing = CarrierId("yuanfeixing")
-        val YuanfengInternational = CarrierId("yuanfeng-international")
-        val YuanshengAncheng = CarrierId("yuansheng-ancheng")
-        val YueanInternational = CarrierId("yuean-international")
-        val YundatongTruck = CarrierId("yundatong-truck")
-        val Yunhangtong = CarrierId("yunhangtong")
-        val YutengWorldwide = CarrierId("yuteng-worldwide")
-        val Yuxiantong = CarrierId("yuxiantong")
-        val YuzeInternational = CarrierId("yuze-international")
-        val ZhaochiSupplyChain = CarrierId("zhaochi-supply-chain")
-        val ZhonghangJieyun = CarrierId("zhonghang-jieyun")
-        val Zhongnanxing = CarrierId("zhongnanxing")
-        val Zhongxianlian = CarrierId("zhongxianlian")
-        val ZhongyaTongda = CarrierId("zhongya-tongda")
-        val Zhongyida = CarrierId("zhongyida")
-        val A1Delivery = CarrierId("a-1-delivery")
-        val AdlDelivery = CarrierId("adl-delivery")
-        val AirportCourierService = CarrierId("airport-courier-service")
-        val AmericanExpediting = CarrierId("american-expediting")
-        val AtlCourier = CarrierId("atl-courier")
-        val Biotrans = CarrierId("biotrans")
-        val CaduceusMedicalLogistics = CarrierId("caduceus-medical-logistics")
-        val CharlieCourier = CarrierId("charlie-courier")
-        val CourrierSlr = CarrierId("courrier-slr")
-        val DataRush = CarrierId("data-rush")
-        val DcCourrier = CarrierId("dc-courrier")
-        val DeSousaLogistics = CarrierId("de-sousa-logistics")
-        val ExpediteDeliverySystem = CarrierId("expedite-delivery-system")
-        val FAndGTruckAndCrane = CarrierId("f-and-g-truck-and-crane")
-        val IntermountainExpress = CarrierId("intermountain-express")
-        val LocalTransports = CarrierId("local-transports")
-        val Mailpak = CarrierId("mailpak")
-        val MeadowlarkLogistics = CarrierId("meadowlark-logistics")
-        val Novaxpress = CarrierId("novaxpress")
-        val PaceUsa = CarrierId("pace-usa")
-        val Pacex = CarrierId("pacex")
-        val PackageExpress = CarrierId("package-express")
-        val PersonalTouchCourier = CarrierId("personal-touch-courier")
-        val ProntoDelivery = CarrierId("pronto-delivery")
-        val QuickMessengerService = CarrierId("quick-messenger-service")
-        val ReinkeCourierServices = CarrierId("reinke-courier-services")
-        val RsExpress = CarrierId("rs-express")
-        val TAndTLogistics = CarrierId("t-and-t-logistics")
-        val TheCourierCompany = CarrierId("the-courier-company")
-        val TransportLevasse = CarrierId("transport-levasse")
-        val UrgenceCourrierColisCargo = CarrierId("urgence-courrier-colis-cargo")
-        val AltimaxCourier = CarrierId("altimax-courier")
-        val AltoSystems = CarrierId("alto-systems")
-        val BestYetExpress = CarrierId("best-yet-express")
-        val BspTrans = CarrierId("bsp-trans")
-        val CmForwarding = CarrierId("cm-forwarding")
-        val ConceptFreight = CarrierId("concept-freight")
-        val ContactCartage = CarrierId("contact-cartage")
-        val CrhTransportation = CarrierId("crh-transportation")
-        val CxiTrucking = CarrierId("cxi-trucking")
-        val DedicatedDeliveryProfessionals = CarrierId("dedicated-delivery-professionals")
-        val DiversifiedTransferStorage = CarrierId("diversified-transfer-storage")
-        val DoubleDExpress = CarrierId("double-d-express")
-        val EagleAirFreight = CarrierId("eagle-air-freight")
-        val Gardewine = CarrierId("gardewine")
-        val GoXpressit = CarrierId("go-xpressit")
-        val IpsLogistics = CarrierId("ips-logistics")
-        val JaFrate = CarrierId("ja-frate")
-        val JtsExpress = CarrierId("jts-express")
-        val MinimaxExpress = CarrierId("minimax-express")
-        val MylesTransportation = CarrierId("myles-transportation")
-        val PaceMotorLines = CarrierId("pace-motor-lines")
-        val Pavxpress = CarrierId("pavxpress")
-        val RistTransport = CarrierId("rist-transport")
-        val SpecializedFreightCarriers = CarrierId("specialized-freight-carriers")
-        val SunLogistics = CarrierId("sun-logistics")
-        val TaxAir = CarrierId("tax-air")
-        val TitanFreightSystems = CarrierId("titan-freight-systems")
-        val TransCal = CarrierId("trans-cal")
-        val WayServices = CarrierId("way-services")
-        val WcsDistribution = CarrierId("wcs-distribution")
-        val One800Courier = CarrierId("1-800-courier")
-        val FiveThDimensionLogistix = CarrierId("5th-dimension-logistix")
-        val ATDelivery = CarrierId("a-t-delivery")
-        val ATruckExpress = CarrierId("a-truck-express")
-        val A1Sameday = CarrierId("a1-sameday")
-        val AlliedCouriersAndLogistics = CarrierId("allied-couriers-and-logistics")
-        val AmPlusServices = CarrierId("am-plus-services")
-        val AmpmCourier = CarrierId("ampm-courier")
-        val Angelsxpress = CarrierId("angelsxpress")
-        val ApolloCouriers = CarrierId("apollo-couriers")
-        val ApolloMessengerService = CarrierId("apollo-messenger-service")
-        val AptekorCouriers = CarrierId("aptekor-couriers")
-        val AtlasExpressCourier = CarrierId("atlas-express-courier")
-        val BeeLineDeliveryService = CarrierId("bee-line-delivery-service")
-        val BigTexDeliveryService = CarrierId("big-tex-delivery-service")
-        val BlueMarbleGlobalServices = CarrierId("blue-marble-global-services")
-        val BrightDeliveryService = CarrierId("bright-delivery-service")
-        val BulletCourier = CarrierId("bullet-courier")
-        val CapitolExpressAndWarehousing = CarrierId("capitol-express-and-warehousing")
-        val CardinalMessenger = CarrierId("cardinal-messenger")
-        val CasellaExpress = CarrierId("casella-express")
-        val ChfGlobalLogistics = CarrierId("chf-global-logistics")
-        val ChicagoMessengerService = CarrierId("chicago-messenger-service")
-        val CloudLogisticsZa = CarrierId("cloud-logistics-za")
-        val CodeTransport = CarrierId("code-transport")
-        val CourierNow = CarrierId("courier-now")
-        val CourierSolutionsZa = CarrierId("courier-solutions-za")
-        val Couriernet = CarrierId("couriernet")
-        val CrosstownCourierService = CarrierId("crosstown-courier-service")
-        val CwiqCargo = CarrierId("cwiq-cargo")
-        val DedicatedLogisticSolutions = CarrierId("dedicated-logistic-solutions")
-        val DelicateCourier = CarrierId("delicate-courier")
-        val DerochersTruckingAndCourierServices = CarrierId("derochers-trucking-and-courier-services")
-        val DirectCouriersInc = CarrierId("direct-couriers-inc")
-        val DirectRush = CarrierId("direct-rush")
-        val DirectTransport = CarrierId("direct-transport")
-        val DistributionSolution = CarrierId("distribution-solution")
-        val DmcLogistics = CarrierId("dmc-logistics")
-        val DobleExpressTransport = CarrierId("doble-express-transport")
-        val DtSolutions = CarrierId("dt-solutions")
-        val EasternMedicalCourier = CarrierId("eastern-medical-courier")
-        val ElExpress = CarrierId("el-express")
-        val EpxCourier = CarrierId("epx-courier")
-        val ErcDeliveryService = CarrierId("erc-delivery-service")
-        val EvereadyExpress = CarrierId("eveready-express")
-        val EwsLogistics = CarrierId("ews-logistics")
-        val ExpakLogistics = CarrierId("expak-logistics")
-        val ExpedientLogistics = CarrierId("expedient-logistics")
-        val ExpertDeliveryServices = CarrierId("expert-delivery-services")
-        val ExpressitDelivery = CarrierId("expressit-delivery")
-        val Fftm = CarrierId("fftm")
-        val FirstDeliveryAndLogistics = CarrierId("first-delivery-and-logistics")
-        val FirstLightCouriers = CarrierId("first-light-couriers")
-        val FreightInnovations = CarrierId("freight-innovations")
-        val FtlExpress = CarrierId("ftl-express")
-        val FusionLogistics = CarrierId("fusion-logistics")
-        val GoGirlCouriers = CarrierId("go-girl-couriers")
-        val GoldCrossCourier = CarrierId("gold-cross-courier")
-        val GraniteStateShuttleService = CarrierId("granite-state-shuttle-service")
-        val HotlineDeliverySystems = CarrierId("hotline-delivery-systems")
-        val IctSouthAfrica = CarrierId("ict-south-africa")
-        val IndyStealthLogistics = CarrierId("indy-stealth-logistics")
-        val InterstateExpressMessengerService = CarrierId("interstate-express-messenger-service")
-        val KlmExpress = CarrierId("klm-express")
-        val LocalFreight = CarrierId("local-freight")
-        val Logistics365 = CarrierId("logistics-365")
-        val MercuryService = CarrierId("mercury-service")
-        val MmsCourier = CarrierId("mms-courier")
-        val MultiTransportLogistics = CarrierId("multi-transport-logistics")
-        val NaleLogisticsAndExpedite = CarrierId("nale-logistics-and-expedite")
-        val NextDayExpress = CarrierId("next-day-express")
-        val OnTimeMessengerService = CarrierId("on-time-messenger-service")
-        val PennStarTransport = CarrierId("penn-star-transport")
-        val PowerHouseCourier = CarrierId("power-house-courier")
-        val PrestigeDeliveryService = CarrierId("prestige-delivery-service")
-        val PrestigeExpeditors = CarrierId("prestige-expeditors")
-        val PrimetimeDeliveryAndWarehouse = CarrierId("primetime-delivery-and-warehouse")
-        val PriorityDispatch = CarrierId("priority-dispatch")
-        val ReliableDelivery = CarrierId("reliable-delivery")
-        val ReymarFreight = CarrierId("reymar-freight")
-        val RhenusZa = CarrierId("rhenus-za")
-        val RiverCityRush = CarrierId("river-city-rush")
-        val RouteMessengersOfPennsylvania = CarrierId("route-messengers-of-pennsylvania")
-        val Rush247Courier = CarrierId("rush-247-courier")
-        val SeNationalTransport = CarrierId("se-national-transport")
-        val SecaInternational = CarrierId("seca-international")
-        val SemMoving = CarrierId("sem-moving")
-        val ShalomExpress = CarrierId("shalom-express")
-        val SmartDeliveryService = CarrierId("smart-delivery-service")
-        val SupremeSystems = CarrierId("supreme-systems")
-        val SweZa = CarrierId("swe-za")
-        val TransportersLogistics = CarrierId("transporters-logistics")
-        val UnionFreightServices = CarrierId("union-freight-services")
-        val UrgentgoCourier = CarrierId("urgentgo-courier")
-        val Uspack = CarrierId("uspack")
-        val VeloxExpress = CarrierId("velox-express")
-        val Waltco = CarrierId("waltco")
-        val WashingtonExpress = CarrierId("washington-express")
-        val WpeFreightServices = CarrierId("wpe-freight-services")
-        val OneBestLogistics = CarrierId("1-best-logistics")
-        val AssociatedLogisticsGroup = CarrierId("associated-logistics-group")
-        val ChangxingFreight = CarrierId("changxing-freight")
-        val CrossLogistics = CarrierId("cross-logistics")
-        val Dongzhilin = CarrierId("dongzhilin")
-        val ExpeditedLogistics = CarrierId("expedited-logistics")
-        val FeihuLogistics = CarrierId("feihu-logistics")
-        val Fenichey = CarrierId("fenichey")
-        val Freightzy = CarrierId("freightzy")
-        val GetLogistics = CarrierId("get-logistics")
-        val HAndFLogistics = CarrierId("h-and-f-logistics")
-        val HaoxiangInternational = CarrierId("haoxiang-international")
-        val HuahongyuSupplyChain = CarrierId("huahongyu-supply-chain")
-        val Jisuyunda = CarrierId("jisuyunda")
-        val JunceFreight = CarrierId("junce-freight")
-        val KassLogistics = CarrierId("kass-logistics")
-        val Lymans = CarrierId("lymans")
-        val RenanLogistics = CarrierId("renan-logistics")
-        val RonmeLogistics = CarrierId("ronme-logistics")
-        val ShenchengFreight = CarrierId("shencheng-freight")
-        val Shyexpress = CarrierId("shyexpress")
-        val SudaInternational = CarrierId("suda-international")
-        val SuhuiInternational = CarrierId("suhui-international")
-        val Tfww = CarrierId("tfww")
-        val TianjingSupplyChain = CarrierId("tianjing-supply-chain")
-        val TianlidaInternational = CarrierId("tianlida-international")
-        val TransportExpress = CarrierId("transport-express")
-        val UnovySupplyChain = CarrierId("unovy-supply-chain")
-        val XihongshiInternational = CarrierId("xihongshi-international")
-        val XinliFreight = CarrierId("xinli-freight")
-        val YihuaLogistics = CarrierId("yihua-logistics")
-        val YufeidaLogistics = CarrierId("yufeida-logistics")
-        val ZhengqingLogistics = CarrierId("zhengqing-logistics")
-        val ZhitongSupplyChain = CarrierId("zhitong-supply-chain")
-        val ZhongqiInternational = CarrierId("zhongqi-international")
-        val ZhuojieInternational = CarrierId("zhuojie-international")
-        val Zoosam = CarrierId("zoosam")
-        val TwoThousandSixHundredSixtyExpress = CarrierId("2660-express")
-        val AbacusExpressLogistics = CarrierId("abacus-express-logistics")
-        val AcrTransportes = CarrierId("acr-transportes")
-        val AncorasEMargens = CarrierId("ancoras-e-margens")
-        val AssociatedAirServices = CarrierId("associated-air-services")
-        val Avfast = CarrierId("avfast")
-        val AxisGlobalFreight = CarrierId("axis-global-freight")
-        val BnmLogistics = CarrierId("bnm-logistics")
-        val CeCouriers = CarrierId("ce-couriers")
-        val DeadlineCouriers = CarrierId("deadline-couriers")
-        val DespatchPoint = CarrierId("despatch-point")
-        val DxPartners = CarrierId("dx-partners")
-        val EastwestCargo = CarrierId("eastwest-cargo")
-        val EpisodioVolumoso = CarrierId("episodio-volumoso")
-        val EstafetasAoMinuto = CarrierId("estafetas-ao-minuto")
-        val Expressair = CarrierId("expressair")
-        val FlyTime = CarrierId("fly-time")
-        val Gallytrans = CarrierId("gallytrans")
-        val GatewayInternationalUk = CarrierId("gateway-international-uk")
-        val Gigantexpress = CarrierId("gigantexpress")
-        val HrAir = CarrierId("hr-air")
-        val IcrWorldwide = CarrierId("icr-worldwide")
-        val IctGb = CarrierId("ict-gb")
-        val ImpactExpressUk = CarrierId("impact-express-uk")
-        val InterCompanyDespatch = CarrierId("inter-company-despatch")
-        val LcaInternational = CarrierId("lca-international")
-        val LeiriLogistica = CarrierId("leiri-logistica")
-        val Logbox = CarrierId("logbox")
-        val LogixCouriers = CarrierId("logix-couriers")
-        val Mark3International = CarrierId("mark-3-international")
-        val MinsterWorldwide = CarrierId("minster-worldwide")
-        val MiracleInternational = CarrierId("miracle-international")
-        val MissionExpress = CarrierId("mission-express")
-        val Mudacarga = CarrierId("mudacarga")
-        val NationwideCourierService = CarrierId("nationwide-courier-service")
-        val OneStopLogistics = CarrierId("one-stop-logistics")
-        val OnflightCouriers = CarrierId("onflight-couriers")
-        val PearlCouriers = CarrierId("pearl-couriers")
-        val PerformWorldwide = CarrierId("perform-worldwide")
-        val QuickshiftUk = CarrierId("quickshift-uk")
-        val RapidDespatch = CarrierId("rapid-despatch")
-        val RlrExpress = CarrierId("rlr-express")
-        val RstDirect = CarrierId("rst-direct")
-        val SentidoDoTempo = CarrierId("sentido-do-tempo")
-        val Ship2u = CarrierId("ship2u")
-        val SuperiorLogistics = CarrierId("superior-logistics")
-        val SurespeedCouriers = CarrierId("surespeed-couriers")
-        val TaTransportes = CarrierId("ta-transportes")
-        val TeamAirExpress = CarrierId("team-air-express")
-        val TeamGlobalUk = CarrierId("team-global-uk")
-        val ThinkWorldwide = CarrierId("think-worldwide")
-        val TimeDefiniteLogistics = CarrierId("time-definite-logistics")
-        val Transagueda = CarrierId("transagueda")
-        val Transam = CarrierId("transam")
-        val Transcruzado = CarrierId("transcruzado")
-        val TrilhosDinamicos = CarrierId("trilhos-dinamicos")
-        val Trivialscore = CarrierId("trivialscore")
-        val Ttmb = CarrierId("ttmb")
-        val Velta = CarrierId("velta")
-        val Zedcarz = CarrierId("zedcarz")
-        val ThreePlfulfill = CarrierId("3plfulfill")
-        val Anhengyou = CarrierId("anhengyou")
-        val AnshuoSupplyChain = CarrierId("anshuo-supply-chain")
-        val AnyunInternational = CarrierId("anyun-international")
-        val Aoguang = CarrierId("aoguang")
-        val Aomeng = CarrierId("aomeng")
-        val Baicangda = CarrierId("baicangda")
-        val Bailiyang = CarrierId("bailiyang")
-        val BeijieInternational = CarrierId("beijie-international")
-        val BeiranSupplyChain = CarrierId("beiran-supply-chain")
-        val BlueairLogistics = CarrierId("blueair-logistics")
-        val Bohangda = CarrierId("bohangda")
-        val BojueCargo = CarrierId("bojue-cargo")
-        val BotaiRuiyang = CarrierId("botai-ruiyang")
-        val Chrissell = CarrierId("chrissell")
-        val ChuanhangLogistics = CarrierId("chuanhang-logistics")
-        val CnkExpress = CarrierId("cnk-express")
-        val DashuaiLianyun = CarrierId("dashuai-lianyun")
-        val DingxinYuntong = CarrierId("dingxin-yuntong")
-        val Ditongda = CarrierId("ditongda")
-        val DiwuzhouInternational = CarrierId("diwuzhou-international")
-        val DongnanNuoda = CarrierId("dongnan-nuoda")
-        val DuoleTrade = CarrierId("duole-trade")
-        val Eazport = CarrierId("eazport")
-        val Edasun = CarrierId("edasun")
-        val FeihongSupplyChain = CarrierId("feihong-supply-chain")
-        val FeishuSupplyChain = CarrierId("feishu-supply-chain")
-        val ForestLeopard = CarrierId("forest-leopard")
-        val GangjieKuaikuai = CarrierId("gangjie-kuaikuai")
-        val GuangzhouMeihuan = CarrierId("guangzhou-meihuan")
-        val Haiwaitong = CarrierId("haiwaitong")
-        val HaizhiExpress = CarrierId("haizhi-express")
-        val Halosend = CarrierId("halosend")
-        val HangzhouDahuangfeng = CarrierId("hangzhou-dahuangfeng")
-        val HaozhongLogistics = CarrierId("haozhong-logistics")
-        val HengshuCloudWarehouse = CarrierId("hengshu-cloud-warehouse")
-        val HengyunCrossBorder = CarrierId("hengyun-cross-border")
-        val HexiInternational = CarrierId("hexi-international")
-        val HongguangSupplyChain = CarrierId("hongguang-supply-chain")
-        val HonghuiYuntong = CarrierId("honghui-yuntong")
-        val HongjunInternational = CarrierId("hongjun-international")
-        val HongxinInternational = CarrierId("hongxin-international")
-        val HongyangInternational = CarrierId("hongyang-international")
-        val Hualinsheng = CarrierId("hualinsheng")
-        val HuayiLianda = CarrierId("huayi-lianda")
-        val HwatonSpeed = CarrierId("hwaton-speed")
-        val JiashuoInternational = CarrierId("jiashuo-international")
-        val JiedanLogistics = CarrierId("jiedan-logistics")
-        val JinlanGlobal = CarrierId("jinlan-global")
-        val JinxindaInternational = CarrierId("jinxinda-international")
-        val Jinyangsheng = CarrierId("jinyangsheng")
-        val JiujiangInternational = CarrierId("jiujiang-international")
-        val JiuyouLogistics = CarrierId("jiuyou-logistics")
-        val JiyunQixing = CarrierId("jiyun-qixing")
-        val Jufeiteng = CarrierId("jufeiteng")
-        val KaiyiInternational = CarrierId("kaiyi-international")
-        val KdgjExpress = CarrierId("kdgj-express")
-        val KuajingExpress = CarrierId("kuajing-express")
-        val LanshengLogistics = CarrierId("lansheng-logistics")
-        val LianyuInternational = CarrierId("lianyu-international")
-        val LightconeScm = CarrierId("lightcone-scm")
-        val LingkeLike = CarrierId("lingke-like")
-        val LuojieLogistics = CarrierId("luojie-logistics")
-        val MaimaiLogistics = CarrierId("maimai-logistics")
-        val MengaoInternational = CarrierId("mengao-international")
-        val Minfeihang = CarrierId("minfeihang")
-        val MinghongLogistics = CarrierId("minghong-logistics")
-        val MinyaExpress = CarrierId("minya-express")
-        val MonsoonLogistics = CarrierId("monsoon-logistics")
-        val Paisibo = CarrierId("paisibo")
-        val PanexWd = CarrierId("panex-wd")
-        val QianhaiBojian = CarrierId("qianhai-bojian")
-        val QianyiMujie = CarrierId("qianyi-mujie")
-        val Qianyunfan = CarrierId("qianyunfan")
-        val QinshunInternational = CarrierId("qinshun-international")
-        val Quanqiuda = CarrierId("quanqiuda")
-        val Quanyoutong = CarrierId("quanyoutong")
-        val Qunxinda = CarrierId("qunxinda")
-        val RongbangInternational = CarrierId("rongbang-international")
-        val RuichiSupplyChain = CarrierId("ruichi-supply-chain")
-        val RuitongGlobal = CarrierId("ruitong-global")
-        val SevenDaysSupplyChain = CarrierId("seven-days-supply-chain")
-        val ShanghaiWanqing = CarrierId("shanghai-wanqing")
-        val Shangruiyuan = CarrierId("shangruiyuan")
-        val ShijiHualian = CarrierId("shiji-hualian")
-        val ShimianLogistics = CarrierId("shimian-logistics")
-        val Shuangzimen = CarrierId("shuangzimen")
-        val ShunfeidaInternational = CarrierId("shunfeida-international")
-        val ShunjinSupplyChain = CarrierId("shunjin-supply-chain")
-        val SijieExpress = CarrierId("sijie-express")
-        val SijitongInternational = CarrierId("sijitong-international")
-        val Singho = CarrierId("singho")
-        val Sinodidi = CarrierId("sinodidi")
-        val SitongInternational = CarrierId("sitong-international")
-        val SiyuanInternational = CarrierId("siyuan-international")
-        val Slicity = CarrierId("slicity")
-        val Soonstar = CarrierId("soonstar")
-        val StarSpeed = CarrierId("star-speed")
-        val Sunlinkgo = CarrierId("sunlinkgo")
-        val SupersonicLogistics = CarrierId("supersonic-logistics")
-        val TanyouInternational = CarrierId("tanyou-international")
-        val TaojingExpress = CarrierId("taojing-express")
-        val TengHong = CarrierId("teng-hong")
-        val TengyuanInternational = CarrierId("tengyuan-international")
-        val WaikaiInternational = CarrierId("waikai-international")
-        val WanhuiInternational = CarrierId("wanhui-international")
-        val Wensuyi = CarrierId("wensuyi")
-        val WhiteDolphin = CarrierId("white-dolphin")
-        val WulubaInternational = CarrierId("wuluba-international")
-        val XParcel = CarrierId("x-parcel")
-        val Xiangjieyun = CarrierId("xiangjieyun")
-        val Xiangxiqing = CarrierId("xiangxiqing")
-        val XiaomanSupplyChain = CarrierId("xiaoman-supply-chain")
-        val Xindabao = CarrierId("xindabao")
-        val XinghaiLogistics = CarrierId("xinghai-logistics")
-        val XingjiTonglian = CarrierId("xingji-tonglian")
-        val XingyiInternational = CarrierId("xingyi-international")
-        val Xinjiada = CarrierId("xinjiada")
-        val XinyongInternational = CarrierId("xinyong-international")
-        val Xinyuanda = CarrierId("xinyuanda")
-        val XuanchenInternational = CarrierId("xuanchen-international")
-        val XunjingInternational = CarrierId("xunjing-international")
-        val Yaleda = CarrierId("yaleda")
-        val YijinInternational = CarrierId("yijin-international")
-        val Yiluqihang = CarrierId("yiluqihang")
-        val Yitongda = CarrierId("yitongda")
-        val YongchengInternational = CarrierId("yongcheng-international")
-        val Yongtongcheng = CarrierId("yongtongcheng")
-        val YoukeCrossBorder = CarrierId("youke-cross-border")
-        val YouyiIndustrial = CarrierId("youyi-industrial")
-        val ZhejiangYiming = CarrierId("zhejiang-yiming")
-        val Zhiliansheng = CarrierId("zhiliansheng")
-        val Zhiliantong = CarrierId("zhiliantong")
-        val ZhonghangSupplyChain = CarrierId("zhonghang-supply-chain")
-        val Zhongjiamei = CarrierId("zhongjiamei")
-        val ZonghengTianxia = CarrierId("zongheng-tianxia")
-        val Zoship = CarrierId("zoship")
+        val SwissPost: CarrierId get() = CarrierId("swiss-post")
+        val SwissPostCargo: CarrierId get() = CarrierId("swiss-post-cargo")
+        val Quickpac: CarrierId get() = CarrierId("quickpac")
+        val Planzer: CarrierId get() = CarrierId("planzer")
+        val Aliexpress: CarrierId get() = CarrierId("aliexpress")
+        val Sunyou: CarrierId get() = CarrierId("sunyou")
+        val Hermes: CarrierId get() = CarrierId("hermes")
+        val SpringGDS: CarrierId get() = CarrierId("spring-gds")
+        val Postlogistics: CarrierId get() = CarrierId("postlogistics")
+        val Dachser: CarrierId get() = CarrierId("dachser")
+        val Dhl: CarrierId get() = CarrierId("dhl")
+        val DhlEcommerce: CarrierId get() = CarrierId("dhl-ecommerce")
+        val Ups: CarrierId get() = CarrierId("ups")
+        val AmazonLogistics: CarrierId get() = CarrierId("amazon-logistics")
+        val AmazonShipping: CarrierId get() = CarrierId("amazon-shipping")
+        val Fedex: CarrierId get() = CarrierId("fedex")
+        val GlsCh: CarrierId get() = CarrierId("gls-ch")
+        val Dpd: CarrierId get() = CarrierId("dpd")
+        val DpdFr: CarrierId get() = CarrierId("dpd-fr")
+        val MondialRelay: CarrierId get() = CarrierId("mondial-relay")
+        val RelaisColis: CarrierId get() = CarrierId("relais-colis")
+        val LaPoste: CarrierId get() = CarrierId("la-poste")
+        val Chronopost: CarrierId get() = CarrierId("chronopost")
+        val GlsFr: CarrierId get() = CarrierId("gls-fr")
+        val ColisPrive: CarrierId get() = CarrierId("colis-prive")
+        val Geodis: CarrierId get() = CarrierId("geodis")
+        val Colisweb: CarrierId get() = CarrierId("colisweb")
+        val CChezVous: CarrierId get() = CarrierId("c-chez-vous")
+        val Heppner: CarrierId get() = CarrierId("heppner")
+        val Ciblex: CarrierId get() = CarrierId("ciblex")
+        val Paack: CarrierId get() = CarrierId("paack")
+        val Asendia: CarrierId get() = CarrierId("asendia")
+        val Shipup: CarrierId get() = CarrierId("shipup")
+        val IndiaPost: CarrierId get() = CarrierId("india-post")
+        val HermesDe: CarrierId get() = CarrierId("hermes-de")
+        val GlsDe: CarrierId get() = CarrierId("gls-de")
+        val Delivengo: CarrierId get() = CarrierId("delivengo")
+        val AnPost: CarrierId get() = CarrierId("an-post")
+        val Aramex: CarrierId get() = CarrierId("aramex")
+        val AustraliaPost: CarrierId get() = CarrierId("australia-post")
+        val AustrianPost: CarrierId get() = CarrierId("austrian-post")
+        val BlueDart: CarrierId get() = CarrierId("blue-dart")
+        val Bpost: CarrierId get() = CarrierId("bpost")
+        val BringPosten: CarrierId get() = CarrierId("bring-posten")
+        val Brt: CarrierId get() = CarrierId("brt")
+        val CanadaPost: CarrierId get() = CarrierId("canada-post")
+        val Canpar: CarrierId get() = CarrierId("canpar")
+        val ChinaPost: CarrierId get() = CarrierId("china-post")
+        val CorreiosBr: CarrierId get() = CarrierId("correios-br")
+        val CorreosChile: CarrierId get() = CarrierId("correos-chile")
+        val CorreosExpress: CarrierId get() = CarrierId("correos-express")
+        val CorreosSpain: CarrierId get() = CarrierId("correos-spain")
+        val Ctt: CarrierId get() = CarrierId("ctt")
+        val CttExpress: CarrierId get() = CarrierId("ctt-express")
+        val Delhivery: CarrierId get() = CarrierId("delhivery")
+        val Dtdc: CarrierId get() = CarrierId("dtdc")
+        val Ecoscooting: CarrierId get() = CarrierId("ecoscooting")
+        val Estafeta: CarrierId get() = CarrierId("estafeta")
+        val Evri: CarrierId get() = CarrierId("evri")
+        val FourPx: CarrierId get() = CarrierId("four-px")
+        val Gofo: CarrierId get() = CarrierId("gofo")
+        val HongkongPost: CarrierId get() = CarrierId("hongkong-post")
+        val Inpost: CarrierId get() = CarrierId("inpost")
+        val JAndT: CarrierId get() = CarrierId("j-and-t")
+        val JapanPost: CarrierId get() = CarrierId("japan-post")
+        val JdLogistics: CarrierId get() = CarrierId("jd-logistics")
+        val KoreaPost: CarrierId get() = CarrierId("korea-post")
+        val LandmarkGlobal: CarrierId get() = CarrierId("landmark-global")
+        val Mrw: CarrierId get() = CarrierId("mrw")
+        val Nacex: CarrierId get() = CarrierId("nacex")
+        val NinjaVan: CarrierId get() = CarrierId("ninja-van")
+        val NzPost: CarrierId get() = CarrierId("nz-post")
+        val OldDominion: CarrierId get() = CarrierId("old-dominion")
+        val Ontrac: CarrierId get() = CarrierId("ontrac")
+        val Packeta: CarrierId get() = CarrierId("packeta")
+        val Parcelforce: CarrierId get() = CarrierId("parcelforce")
+        val PocztaPolska: CarrierId get() = CarrierId("poczta-polska")
+        val PosMalaysia: CarrierId get() = CarrierId("pos-malaysia")
+        val PosteItaliane: CarrierId get() = CarrierId("poste-italiane")
+        val Posti: CarrierId get() = CarrierId("posti")
+        val Postnord: CarrierId get() = CarrierId("postnord")
+        val Purolator: CarrierId get() = CarrierId("purolator")
+        val RoyalMail: CarrierId get() = CarrierId("royal-mail")
+        val Seur: CarrierId get() = CarrierId("seur")
+        val SfExpress: CarrierId get() = CarrierId("sf-express")
+        val SingaporePost: CarrierId get() = CarrierId("singapore-post")
+        val SpeeDee: CarrierId get() = CarrierId("spee-dee")
+        val Speedx: CarrierId get() = CarrierId("speedx")
+        val Sto: CarrierId get() = CarrierId("sto")
+        val ThailandPost: CarrierId get() = CarrierId("thailand-post")
+        val TheCourierGuy: CarrierId get() = CarrierId("the-courier-guy")
+        val Tipsa: CarrierId get() = CarrierId("tipsa")
+        val Tnt: CarrierId get() = CarrierId("tnt")
+        val Ukrposhta: CarrierId get() = CarrierId("ukrposhta")
+        val Uniuni: CarrierId get() = CarrierId("uniuni")
+        val Usps: CarrierId get() = CarrierId("usps")
+        val Yamato: CarrierId get() = CarrierId("yamato")
+        val Yanwen: CarrierId get() = CarrierId("yanwen")
+        val Yto: CarrierId get() = CarrierId("yto")
+        val Yunda: CarrierId get() = CarrierId("yunda")
+        val Yunexpress: CarrierId get() = CarrierId("yunexpress")
+        val Zto: CarrierId get() = CarrierId("zto")
+        val InternationalPost: CarrierId get() = CarrierId("intl-post")
+        val Unknown: CarrierId get() = CarrierId("unknown")
+        val Ems: CarrierId get() = CarrierId("ems")
+        val Omgo: CarrierId get() = CarrierId("omgo")
+        val DhlExpress: CarrierId get() = CarrierId("dhl-express")
+        val Cne: CarrierId get() = CarrierId("cne")
+        val DpdDe: CarrierId get() = CarrierId("dpd-de")
+        val DpdUk: CarrierId get() = CarrierId("dpd-uk")
+        val Ekart: CarrierId get() = CarrierId("ekart")
+        val EvriUk: CarrierId get() = CarrierId("evri-uk")
+        val Intelcom: CarrierId get() = CarrierId("intelcom")
+        val LbcExpress: CarrierId get() = CarrierId("lbc-express")
+        val NovaPoshta: CarrierId get() = CarrierId("nova-poshta")
+        val Sagawa: CarrierId get() = CarrierId("sagawa")
+        val Speedpak: CarrierId get() = CarrierId("speedpak")
+        val SpxPh: CarrierId get() = CarrierId("spx-ph")
+        val Xpressbees: CarrierId get() = CarrierId("xpressbees")
+        val JAndTCargo: CarrierId get() = CarrierId("j-and-t-cargo")
+        val DhlEcommerceEs: CarrierId get() = CarrierId("dhl-ecommerce-es")
+        val DhlEcommerceNl: CarrierId get() = CarrierId("dhl-ecommerce-nl")
+        val DhlEcommercePl: CarrierId get() = CarrierId("dhl-ecommerce-pl")
+        val DhlEcommerceUk: CarrierId get() = CarrierId("dhl-ecommerce-uk")
+        val DpdPl: CarrierId get() = CarrierId("dpd-pl")
+        val Emile: CarrierId get() = CarrierId("emile")
+        val GofoFr: CarrierId get() = CarrierId("gofo-fr")
+        val GofoIt: CarrierId get() = CarrierId("gofo-it")
+        val AbfFreight: CarrierId get() = CarrierId("abf-freight")
+        val AcsCourier: CarrierId get() = CarrierId("acs-courier")
+        val AllegroOne: CarrierId get() = CarrierId("allegro-one")
+        val ApcOvernight: CarrierId get() = CarrierId("apc-overnight")
+        val ArasKargo: CarrierId get() = CarrierId("aras-kargo")
+        val BoxNow: CarrierId get() = CarrierId("box-now")
+        val Cdek: CarrierId get() = CarrierId("cdek")
+        val CeskaPosta: CarrierId get() = CarrierId("ceska-posta")
+        val ChitChats: CarrierId get() = CarrierId("chit-chats")
+        val CorreosDeMexico: CarrierId get() = CarrierId("correos-de-mexico")
+        val CyprusPost: CarrierId get() = CarrierId("cyprus-post")
+        val DayRoss: CarrierId get() = CarrierId("day-ross")
+        val Dsv: CarrierId get() = CarrierId("dsv")
+        val Dx: CarrierId get() = CarrierId("dx")
+        val Dynalogic: CarrierId get() = CarrierId("dynalogic")
+        val Envialia: CarrierId get() = CarrierId("envialia")
+        val EpostGlobal: CarrierId get() = CarrierId("epost-global")
+        val Estes: CarrierId get() = CarrierId("estes")
+        val FanCourier: CarrierId get() = CarrierId("fan-courier")
+        val GebruederWeiss: CarrierId get() = CarrierId("gebrueder-weiss")
+        val GenikiTaxydromiki: CarrierId get() = CarrierId("geniki-taxydromiki")
+        val GlsEs: CarrierId get() = CarrierId("gls-es")
+        val GlsIt: CarrierId get() = CarrierId("gls-it")
+        val Jitsu: CarrierId get() = CarrierId("jitsu")
+        val KuehneNagel: CarrierId get() = CarrierId("kuehne-nagel")
+        val LatvijasPasts: CarrierId get() = CarrierId("latvijas-pasts")
+        val LoomisExpress: CarrierId get() = CarrierId("loomis-express")
+        val Lso: CarrierId get() = CarrierId("lso")
+        val MagyarPosta: CarrierId get() = CarrierId("magyar-posta")
+        val Meest: CarrierId get() = CarrierId("meest")
+        val MngKargo: CarrierId get() = CarrierId("mng-kargo")
+        val Nationex: CarrierId get() = CarrierId("nationex")
+        val PostLuxembourg: CarrierId get() = CarrierId("post-luxembourg")
+        val PostaSlovenije: CarrierId get() = CarrierId("posta-slovenije")
+        val PostaSrbije: CarrierId get() = CarrierId("posta-srbije")
+        val Ptt: CarrierId get() = CarrierId("ptt")
+        val Redpack: CarrierId get() = CarrierId("redpack")
+        val RlCarriers: CarrierId get() = CarrierId("rl-carriers")
+        val RussianPost: CarrierId get() = CarrierId("russian-post")
+        val Saia: CarrierId get() = CarrierId("saia")
+        val Sameday: CarrierId get() = CarrierId("sameday")
+        val Speedy: CarrierId get() = CarrierId("speedy")
+        val TransOFlex: CarrierId get() = CarrierId("trans-o-flex")
+        val UbiSmartParcel: CarrierId get() = CarrierId("ubi-smart-parcel")
+        val Wanbexpress: CarrierId get() = CarrierId("wanbexpress")
+        val Whistl: CarrierId get() = CarrierId("whistl")
+        val Xdp: CarrierId get() = CarrierId("xdp")
+        val XpoLtl: CarrierId get() = CarrierId("xpo-ltl")
+        val YurticiKargo: CarrierId get() = CarrierId("yurtici-kargo")
+        val Zeleris: CarrierId get() = CarrierId("zeleris")
+        val NinetyNineMinutos: CarrierId get() = CarrierId("99minutos")
+        val Cargus: CarrierId get() = CarrierId("cargus")
+        val Cdl: CarrierId get() = CarrierId("cdl")
+        val Dao: CarrierId get() = CarrierId("dao")
+        val DpdIe: CarrierId get() = CarrierId("dpd-ie")
+        val EarlyBird: CarrierId get() = CarrierId("early-bird")
+        val Econt: CarrierId get() = CarrierId("econt")
+        val Elta: CarrierId get() = CarrierId("elta")
+        val ExpressOne: CarrierId get() = CarrierId("express-one")
+        val Foxpost: CarrierId get() = CarrierId("foxpost")
+        val Geis: CarrierId get() = CarrierId("geis")
+        val GoExpress: CarrierId get() = CarrierId("go-express")
+        val Helthjem: CarrierId get() = CarrierId("helthjem")
+        val HrvatskaPosta: CarrierId get() = CarrierId("hrvatska-posta")
+        val Instabox: CarrierId get() = CarrierId("instabox")
+        val LietuvosPastas: CarrierId get() = CarrierId("lietuvos-pastas")
+        val Maltapost: CarrierId get() = CarrierId("maltapost")
+        val Matkahuolto: CarrierId get() = CarrierId("matkahuolto")
+        val Omniva: CarrierId get() = CarrierId("omniva")
+        val OrlenPaczka: CarrierId get() = CarrierId("orlen-paczka")
+        val OsmWorldwide: CarrierId get() = CarrierId("osm-worldwide")
+        val Paquetexpress: CarrierId get() = CarrierId("paquetexpress")
+        val Passport: CarrierId get() = CarrierId("passport")
+        val Ppl: CarrierId get() = CarrierId("ppl")
+        val SlovakParcelService: CarrierId get() = CarrierId("slovak-parcel-service")
+        val SlovenskaPosta: CarrierId get() = CarrierId("slovenska-posta")
+        val StallionExpress: CarrierId get() = CarrierId("stallion-express")
+        val Venipak: CarrierId get() = CarrierId("venipak")
+        val VintedGo: CarrierId get() = CarrierId("vinted-go")
+        val Cacesa: CarrierId get() = CarrierId("cacesa")
+        val AramexAu: CarrierId get() = CarrierId("aramex-au")
+        val DaiPost: CarrierId get() = CarrierId("dai-post")
+        val FivePost: CarrierId get() = CarrierId("5post")
+        val ADuiePyle: CarrierId get() = CarrierId("a-duie-pyle")
+        val AaaCooper: CarrierId get() = CarrierId("aaa-cooper")
+        val Andreani: CarrierId get() = CarrierId("andreani")
+        val Anjun: CarrierId get() = CarrierId("anjun")
+        val Anteraja: CarrierId get() = CarrierId("anteraja")
+        val ApcPostalLogistics: CarrierId get() = CarrierId("apc-postal-logistics")
+        val ArrowXl: CarrierId get() = CarrierId("arrow-xl")
+        val Averitt: CarrierId get() = CarrierId("averitt")
+        val AzulCargo: CarrierId get() = CarrierId("azul-cargo")
+        val BaridAlMaghrib: CarrierId get() = CarrierId("barid-al-maghrib")
+        val Belpost: CarrierId get() = CarrierId("belpost")
+        val BestTransport: CarrierId get() = CarrierId("best-transport")
+        val BetterTrucks: CarrierId get() = CarrierId("better-trucks")
+        val BexExpress: CarrierId get() = CarrierId("bex-express")
+        val BlueExpress: CarrierId get() = CarrierId("blue-express")
+        val BulgarianPosts: CarrierId get() = CarrierId("bulgarian-posts")
+        val BurdDelivery: CarrierId get() = CarrierId("burd-delivery")
+        val Castores: CarrierId get() = CarrierId("castores")
+        val CentralTransport: CarrierId get() = CarrierId("central-transport")
+        val CevaLogistics: CarrierId get() = CarrierId("ceva-logistics")
+        val Chilexpress: CarrierId get() = CarrierId("chilexpress")
+        val ChunghwaPost: CarrierId get() = CarrierId("chunghwa-post")
+        val CitylinkExpress: CarrierId get() = CarrierId("citylink-express")
+        val Citysprint: CarrierId get() = CarrierId("citysprint")
+        val CjLogistics: CarrierId get() = CarrierId("cj-logistics")
+        val CjPacket: CarrierId get() = CarrierId("cj-packet")
+        val Coordinadora: CarrierId get() = CarrierId("coordinadora")
+        val CorreoArgentino: CarrierId get() = CarrierId("correo-argentino")
+        val CourierCenter: CarrierId get() = CarrierId("courier-center")
+        val Couriersplease: CarrierId get() = CarrierId("couriersplease")
+        val Cycloon: CarrierId get() = CarrierId("cycloon")
+        val DExpress: CarrierId get() = CarrierId("d-express")
+        val DanskeFragtmaend: CarrierId get() = CarrierId("danske-fragtmaend")
+        val DaytonFreight: CarrierId get() = CarrierId("dayton-freight")
+        val Dellin: CarrierId get() = CarrierId("dellin")
+        val Deppon: CarrierId get() = CarrierId("deppon")
+        val DhlFreight: CarrierId get() = CarrierId("dhl-freight")
+        val DirectFreightExpress: CarrierId get() = CarrierId("direct-freight-express")
+        val EgyptPost: CarrierId get() = CarrierId("egypt-post")
+        val EmiratesPost: CarrierId get() = CarrierId("emirates-post")
+        val FlashExpress: CarrierId get() = CarrierId("flash-express")
+        val ForwardAir: CarrierId get() = CarrierId("forward-air")
+        val Fukuyama: CarrierId get() = CarrierId("fukuyama")
+        val Gati: CarrierId get() = CarrierId("gati")
+        val Gdex: CarrierId get() = CarrierId("gdex")
+        val Ghn: CarrierId get() = CarrierId("ghn")
+        val Ghtk: CarrierId get() = CarrierId("ghtk")
+        val Hanjin: CarrierId get() = CarrierId("hanjin")
+        val Hepsijet: CarrierId get() = CarrierId("hepsijet")
+        val HunterExpress: CarrierId get() = CarrierId("hunter-express")
+        val IcsCourier: CarrierId get() = CarrierId("ics-courier")
+        val IdsLogistik: CarrierId get() = CarrierId("ids-logistik")
+        val Imile: CarrierId get() = CarrierId("imile")
+        val Interrapidisimo: CarrierId get() = CarrierId("interrapidisimo")
+        val IsraelPost: CarrierId get() = CarrierId("israel-post")
+        val Jadlog: CarrierId get() = CarrierId("jadlog")
+        val JerseyPost: CarrierId get() = CarrierId("jersey-post")
+        val Jne: CarrierId get() = CarrierId("jne")
+        val Kazpost: CarrierId get() = CarrierId("kazpost")
+        val Kex: CarrierId get() = CarrierId("kex")
+        val KolayGelsin: CarrierId get() = CarrierId("kolay-gelsin")
+        val Logen: CarrierId get() = CarrierId("logen")
+        val Loggi: CarrierId get() = CarrierId("loggi")
+        val LotteGlobal: CarrierId get() = CarrierId("lotte-global")
+        val Mainfreight: CarrierId get() = CarrierId("mainfreight")
+        val MaritimeOntario: CarrierId get() = CarrierId("maritime-ontario")
+        val Naqel: CarrierId get() = CarrierId("naqel")
+        val Nipost: CarrierId get() = CarrierId("nipost")
+        val NipponExpress: CarrierId get() = CarrierId("nippon-express")
+        val NzCouriers: CarrierId get() = CarrierId("nz-couriers")
+        val Oca: CarrierId get() = CarrierId("oca")
+        val OlvaCourier: CarrierId get() = CarrierId("olva-courier")
+        val OverseasExpress: CarrierId get() = CarrierId("overseas-express")
+        val Palletways: CarrierId get() = CarrierId("palletways")
+        val Pecom: CarrierId get() = CarrierId("pecom")
+        val PilotFreight: CarrierId get() = CarrierId("pilot-freight")
+        val PittOhio: CarrierId get() = CarrierId("pitt-ohio")
+        val PosIndonesia: CarrierId get() = CarrierId("pos-indonesia")
+        val PostHaste: CarrierId get() = CarrierId("post-haste")
+        val PostaMoldovei: CarrierId get() = CarrierId("posta-moldovei")
+        val PostaNorthMacedonia: CarrierId get() = CarrierId("posta-north-macedonia")
+        val PostaRomana: CarrierId get() = CarrierId("posta-romana")
+        val PostaShqiptare: CarrierId get() = CarrierId("posta-shqiptare")
+        val Posturinn: CarrierId get() = CarrierId("posturinn")
+        val ProfessionalCouriers: CarrierId get() = CarrierId("professional-couriers")
+        val Raben: CarrierId get() = CarrierId("raben")
+        val RamHandToHand: CarrierId get() = CarrierId("ram-hand-to-hand")
+        val Roadrunner: CarrierId get() = CarrierId("roadrunner")
+        val SaudiPost: CarrierId get() = CarrierId("saudi-post")
+        val Seino: CarrierId get() = CarrierId("seino")
+        val Seko: CarrierId get() = CarrierId("seko")
+        val Sendex: CarrierId get() = CarrierId("sendex")
+        val Sending: CarrierId get() = CarrierId("sending")
+        val Serpost: CarrierId get() = CarrierId("serpost")
+        val Servientrega: CarrierId get() = CarrierId("servientrega")
+        val Sfc: CarrierId get() = CarrierId("sfc")
+        val Shadowfax: CarrierId get() = CarrierId("shadowfax")
+        val ShreeMaruti: CarrierId get() = CarrierId("shree-maruti")
+        val Sicepat: CarrierId get() = CarrierId("sicepat")
+        val SkynetWorldwide: CarrierId get() = CarrierId("skynet-worldwide")
+        val SmsaExpress: CarrierId get() = CarrierId("smsa-express")
+        val SouthAfricanPostOffice: CarrierId get() = CarrierId("south-african-post-office")
+        val SoutheasternFreightLines: CarrierId get() = CarrierId("southeastern-freight-lines")
+        val Speedex: CarrierId get() = CarrierId("speedex")
+        val Starken: CarrierId get() = CarrierId("starken")
+        val SuratKargo: CarrierId get() = CarrierId("surat-kargo")
+        val TeamGlobalExpress: CarrierId get() = CarrierId("team-global-express")
+        val TforceFreight: CarrierId get() = CarrierId("tforce-freight")
+        val Toptrans: CarrierId get() = CarrierId("toptrans")
+        val TotalExpress: CarrierId get() = CarrierId("total-express")
+        val Trackon: CarrierId get() = CarrierId("trackon")
+        val TrendyolExpress: CarrierId get() = CarrierId("trendyol-express")
+        val VaspExpresso: CarrierId get() = CarrierId("vasp-expresso")
+        val ViettelPost: CarrierId get() = CarrierId("viettel-post")
+        val Vnpost: CarrierId get() = CarrierId("vnpost")
+        val WardTrucking: CarrierId get() = CarrierId("ward-trucking")
+        val AramexNz: CarrierId get() = CarrierId("aramex-nz")
+        val SeventeenFeia: CarrierId get() = CarrierId("17feia")
+        val Celeritas: CarrierId get() = CarrierId("celeritas")
+        val Dhlink: CarrierId get() = CarrierId("dhlink")
+        val GeodisPl: CarrierId get() = CarrierId("geodis-pl")
+        val Gzyl: CarrierId get() = CarrierId("gzyl")
+        val Hywl: CarrierId get() = CarrierId("hywl")
+        val Jhgj: CarrierId get() = CarrierId("jhgj")
+        val Jrt: CarrierId get() = CarrierId("jrt")
+        val Ktd: CarrierId get() = CarrierId("ktd")
+        val Swiftx: CarrierId get() = CarrierId("swiftx")
+        val Thhy: CarrierId get() = CarrierId("thhy")
+        val Tsjy: CarrierId get() = CarrierId("tsjy")
+        val AsyadExpress: CarrierId get() = CarrierId("asyad-express")
+        val BorderExpress: CarrierId get() = CarrierId("border-express")
+        val Bosta: CarrierId get() = CarrierId("bosta")
+        val CorreoUruguayo: CarrierId get() = CarrierId("correo-uruguayo")
+        val CourierIt: CarrierId get() = CarrierId("courier-it")
+        val DaylightTransport: CarrierId get() = CarrierId("daylight-transport")
+        val Deprisa: CarrierId get() = CarrierId("deprisa")
+        val EnviaColombia: CarrierId get() = CarrierId("envia-colombia")
+        val Europochta: CarrierId get() = CarrierId("europochta")
+        val MidlandTransport: CarrierId get() = CarrierId("midland-transport")
+        val OakHarbor: CarrierId get() = CarrierId("oak-harbor")
+        val SkroutzLastMile: CarrierId get() = CarrierId("skroutz-last-mile")
+        val TciExpress: CarrierId get() = CarrierId("tci-express")
+        val Urbano: CarrierId get() = CarrierId("urbano")
+        val VrlLogistics: CarrierId get() = CarrierId("vrl-logistics")
+        val Mtscn: CarrierId get() = CarrierId("mtscn")
+        val Speedaf: CarrierId get() = CarrierId("speedaf")
+        val Mailamericas: CarrierId get() = CarrierId("mailamericas")
+        val OneThirtyNineExpress: CarrierId get() = CarrierId("139express")
+        val TwoGo: CarrierId get() = CarrierId("2go")
+        val AkashGanga: CarrierId get() = CarrierId("akash-ganga")
+        val AlemTat: CarrierId get() = CarrierId("alem-tat")
+        val BangladeshPost: CarrierId get() = CarrierId("bangladesh-post")
+        val Blueex: CarrierId get() = CarrierId("blueex")
+        val BuffaloEx: CarrierId get() = CarrierId("buffalo-ex")
+        val Chunil: CarrierId get() = CarrierId("chunil")
+        val Domex: CarrierId get() = CarrierId("domex")
+        val Dropp: CarrierId get() = CarrierId("dropp")
+        val EcmsExpress: CarrierId get() = CarrierId("ecms-express")
+        val Ecourier: CarrierId get() = CarrierId("ecourier")
+        val EnergiaTk: CarrierId get() = CarrierId("energia-tk")
+        val Equick: CarrierId get() = CarrierId("equick")
+        val FargoCourier: CarrierId get() = CarrierId("fargo-courier")
+        val FlashExpressPh: CarrierId get() = CarrierId("flash-express-ph")
+        val GsPostbox: CarrierId get() = CarrierId("gs-postbox")
+        val Hapdong: CarrierId get() = CarrierId("hapdong")
+        val HctLogistics: CarrierId get() = CarrierId("hct-logistics")
+        val Idexpress: CarrierId get() = CarrierId("idexpress")
+        val IlyangLogis: CarrierId get() = CarrierId("ilyang-logis")
+        val InternetExpress: CarrierId get() = CarrierId("internet-express")
+        val JAndTCn: CarrierId get() = CarrierId("j-and-t-cn")
+        val Janio: CarrierId get() = CarrierId("janio")
+        val JrsExpress: CarrierId get() = CarrierId("jrs-express")
+        val KerryTj: CarrierId get() = CarrierId("kerry-tj")
+        val KexExpressHk: CarrierId get() = CarrierId("kex-express-hk")
+        val KitTk: CarrierId get() = CarrierId("kit-tk")
+        val Kunyoung: CarrierId get() = CarrierId("kunyoung")
+        val LeopardsCourier: CarrierId get() = CarrierId("leopards-courier")
+        val LineClear: CarrierId get() = CarrierId("line-clear")
+        val LionParcel: CarrierId get() = CarrierId("lion-parcel")
+        val MAndP: CarrierId get() = CarrierId("m-and-p")
+        val MadhurCourier: CarrierId get() = CarrierId("madhur-courier")
+        val MdsCollivery: CarrierId get() = CarrierId("mds-collivery")
+        val NepalPost: CarrierId get() = CarrierId("nepal-post")
+        val PakistanPost: CarrierId get() = CarrierId("pakistan-post")
+        val Paperfly: CarrierId get() = CarrierId("paperfly")
+        val PathaoCourier: CarrierId get() = CarrierId("pathao-courier")
+        val Paxi: CarrierId get() = CarrierId("paxi")
+        val PelicanExpress: CarrierId get() = CarrierId("pelican-express")
+        val PfcExpress: CarrierId get() = CarrierId("pfc-express")
+        val Postex: CarrierId get() = CarrierId("postex")
+        val PromptXpress: CarrierId get() = CarrierId("prompt-xpress")
+        val ProntoLanka: CarrierId get() = CarrierId("pronto-lanka")
+        val QuantiumSolutions: CarrierId get() = CarrierId("quantium-solutions")
+        val Redx: CarrierId get() = CarrierId("redx")
+        val SapxExpress: CarrierId get() = CarrierId("sapx-express")
+        val SatUkraine: CarrierId get() = CarrierId("sat-ukraine")
+        val SbsSokuhai: CarrierId get() = CarrierId("sbs-sokuhai")
+        val SevenElevenTw: CarrierId get() = CarrierId("seven-eleven-tw")
+        val ShreeNandan: CarrierId get() = CarrierId("shree-nandan")
+        val Slgtrax: CarrierId get() = CarrierId("slgtrax")
+        val SpxBr: CarrierId get() = CarrierId("spx-br")
+        val SriLankaPost: CarrierId get() = CarrierId("sri-lanka-post")
+        val StCourier: CarrierId get() = CarrierId("st-courier")
+        val Steadfast: CarrierId get() = CarrierId("steadfast")
+        val SundarbanCourier: CarrierId get() = CarrierId("sundarban-courier")
+        val TCat: CarrierId get() = CarrierId("t-cat")
+        val Taxydema: CarrierId get() = CarrierId("taxydema")
+        val TcsPakistan: CarrierId get() = CarrierId("tcs-pakistan")
+        val Tiki: CarrierId get() = CarrierId("tiki")
+        val TirupatiCourier: CarrierId get() = CarrierId("tirupati-courier")
+        val TracxLogis: CarrierId get() = CarrierId("tracx-logis")
+        val Wahana: CarrierId get() = CarrierId("wahana")
+        val Winit: CarrierId get() = CarrierId("winit")
+        val XdeLogistics: CarrierId get() = CarrierId("xde-logistics")
+        val Yalidine: CarrierId get() = CarrierId("yalidine")
+        val Zheldor: CarrierId get() = CarrierId("zheldor")
+        val ZrExpress: CarrierId get() = CarrierId("zr-express")
+        val Aeropost: CarrierId get() = CarrierId("aeropost")
+        val AksExpress: CarrierId get() = CarrierId("aks-express")
+        val AlgeriePoste: CarrierId get() = CarrierId("algerie-poste")
+        val Aymakan: CarrierId get() = CarrierId("aymakan")
+        val Azerpost: CarrierId get() = CarrierId("azerpost")
+        val BestExpressVn: CarrierId get() = CarrierId("best-express-vn")
+        val CityExpressRs: CarrierId get() = CarrierId("city-express-rs")
+        val CseRussia: CarrierId get() = CarrierId("cse-russia")
+        val DohrnTransfer: CarrierId get() = CarrierId("dohrn-transfer")
+        val EmsVietnam: CarrierId get() = CarrierId("ems-vietnam")
+        val EthiopianPost: CarrierId get() = CarrierId("ethiopian-post")
+        val EuroexpressBa: CarrierId get() = CarrierId("euroexpress-ba")
+        val Followmont: CarrierId get() = CarrierId("followmont")
+        val GhanaPost: CarrierId get() = CarrierId("ghana-post")
+        val GroupeGuilbault: CarrierId get() = CarrierId("groupe-guilbault")
+        val Haypost: CarrierId get() = CarrierId("haypost")
+        val HiTrans: CarrierId get() = CarrierId("hi-trans")
+        val JordanPost: CarrierId get() = CarrierId("jordan-post")
+        val LaPosteTunisienne: CarrierId get() = CarrierId("la-poste-tunisienne")
+        val Libanpost: CarrierId get() = CarrierId("libanpost")
+        val MauritiusPost: CarrierId get() = CarrierId("mauritius-post")
+        val Mylerz: CarrierId get() = CarrierId("mylerz")
+        val NcsCourier: CarrierId get() = CarrierId("ncs-courier")
+        val NhatTin: CarrierId get() = CarrierId("nhat-tin")
+        val NimExpress: CarrierId get() = CarrierId("nim-express")
+        val Northline: CarrierId get() = CarrierId("northline")
+        val OzonLogistics: CarrierId get() = CarrierId("ozon-logistics")
+        val Pargo: CarrierId get() = CarrierId("pargo")
+        val Pbt: CarrierId get() = CarrierId("pbt")
+        val PolarisTransport: CarrierId get() = CarrierId("polaris-transport")
+        val PostaKenya: CarrierId get() = CarrierId("posta-kenya")
+        val Postaplus: CarrierId get() = CarrierId("postaplus")
+        val Quiqup: CarrierId get() = CarrierId("quiqup")
+        val Roadie: CarrierId get() = CarrierId("roadie")
+        val RpxIndonesia: CarrierId get() = CarrierId("rpx-indonesia")
+        val Saee: CarrierId get() = CarrierId("saee")
+        val ScgExpress: CarrierId get() = CarrierId("scg-express")
+        val SkynetSa: CarrierId get() = CarrierId("skynet-sa")
+        val SpxId: CarrierId get() = CarrierId("spx-id")
+        val SpxMy: CarrierId get() = CarrierId("spx-my")
+        val SpxTh: CarrierId get() = CarrierId("spx-th")
+        val SpxTw: CarrierId get() = CarrierId("spx-tw")
+        val SpxVn: CarrierId get() = CarrierId("spx-vn")
+        val TanzaniaPosts: CarrierId get() = CarrierId("tanzania-posts")
+        val TntIt: CarrierId get() = CarrierId("tnt-it")
+        val TstCfExpress: CarrierId get() = CarrierId("tst-cf-express")
+        val UzbekistanPost: CarrierId get() = CarrierId("uzbekistan-post")
+        val Zajil: CarrierId get() = CarrierId("zajil")
+        val FourSeventyTwo: CarrierId get() = CarrierId("4-72")
+        val AexParaguay: CarrierId get() = CarrierId("aex-paraguay")
+        val Ampm: CarrierId get() = CarrierId("ampm")
+        val Chazki: CarrierId get() = CarrierId("chazki")
+        val CruzDelSur: CarrierId get() = CarrierId("cruz-del-sur")
+        val ForzaDelivery: CarrierId get() = CarrierId("forza-delivery")
+        val Guatex: CarrierId get() = CarrierId("guatex")
+        val JAndTBr: CarrierId get() = CarrierId("j-and-t-br")
+        val JAndTMx: CarrierId get() = CarrierId("j-and-t-mx")
+        val JamaicaPost: CarrierId get() = CarrierId("jamaica-post")
+        val LaarCourier: CarrierId get() = CarrierId("laar-courier")
+        val PullmanCargo: CarrierId get() = CarrierId("pullman-cargo")
+        val Tealca: CarrierId get() = CarrierId("tealca")
+        val Tufesa: CarrierId get() = CarrierId("tufesa")
+        val ViaCargo: CarrierId get() = CarrierId("via-cargo")
+        val Yimidida: CarrierId get() = CarrierId("yimidida")
+        val ZoomVe: CarrierId get() = CarrierId("zoom-ve")
+        val Mayiyinfu: CarrierId get() = CarrierId("mayiyinfu")
+        val Cttyex: CarrierId get() = CarrierId("cttyex")
+        val Ameex: CarrierId get() = CarrierId("ameex")
+        val Amerijet: CarrierId get() = CarrierId("amerijet")
+        val Anousith: CarrierId get() = CarrierId("anousith")
+        val ApCargo: CarrierId get() = CarrierId("ap-cargo")
+        val Bookurier: CarrierId get() = CarrierId("bookurier")
+        val BotswanaPost: CarrierId get() = CarrierId("botswana-post")
+        val BtsUz: CarrierId get() = CarrierId("bts-uz")
+        val Budbee: CarrierId get() = CarrierId("budbee")
+        val Bussgods: CarrierId get() = CarrierId("bussgods")
+        val Campost: CarrierId get() = CarrierId("campost")
+        val CorreosBolivia: CarrierId get() = CarrierId("correos-bolivia")
+        val CourierPlusNg: CarrierId get() = CarrierId("courier-plus-ng")
+        val Credifin: CarrierId get() = CarrierId("credifin")
+        val DaewooFastex: CarrierId get() = CarrierId("daewoo-fastex")
+        val DpdZa: CarrierId get() = CarrierId("dpd-za")
+        val EasyMail: CarrierId get() = CarrierId("easy-mail")
+        val Evropat: CarrierId get() = CarrierId("evropat")
+        val ExlineKz: CarrierId get() = CarrierId("exline-kz")
+        val FargoUz: CarrierId get() = CarrierId("fargo-uz")
+        val Fastfrate: CarrierId get() = CarrierId("fastfrate")
+        val FirstDeliveryTn: CarrierId get() = CarrierId("first-delivery-tn")
+        val FranchExpress: CarrierId get() = CarrierId("franch-express")
+        val GelExpress: CarrierId get() = CarrierId("gel-express")
+        val Gobolt: CarrierId get() = CarrierId("gobolt")
+        val GogoXpress: CarrierId get() = CarrierId("gogo-xpress")
+        val Horoz: CarrierId get() = CarrierId("horoz")
+        val IntegralPack: CarrierId get() = CarrierId("integral-pack")
+        val Jeebly: CarrierId get() = CarrierId("jeebly")
+        val Kargoist: CarrierId get() = CarrierId("kargoist")
+        val LaPosteCi: CarrierId get() = CarrierId("la-poste-ci")
+        val LaPosteSenegal: CarrierId get() = CarrierId("la-poste-senegal")
+        val MailplusAu: CarrierId get() = CarrierId("mailplus-au")
+        val MajorExpress: CarrierId get() = CarrierId("major-express")
+        val Mandae: CarrierId get() = CarrierId("mandae")
+        val MessengerCz: CarrierId get() = CarrierId("messenger-cz")
+        val NordWheel: CarrierId get() = CarrierId("nord-wheel")
+        val Ocasa: CarrierId get() = CarrierId("ocasa")
+        val OptNc: CarrierId get() = CarrierId("opt-nc")
+        val Pmm: CarrierId get() = CarrierId("pmm")
+        val PonyExpress: CarrierId get() = CarrierId("pony-express")
+        val Shipa: CarrierId get() = CarrierId("shipa")
+        val ShreeAnjani: CarrierId get() = CarrierId("shree-anjani")
+        val UesUy: CarrierId get() = CarrierId("ues-uy")
+        val Upaya: CarrierId get() = CarrierId("upaya")
+        val Vimenpaq: CarrierId get() = CarrierId("vimenpaq")
+        val Vozovoz: CarrierId get() = CarrierId("vozovoz")
+        val XExpressBa: CarrierId get() = CarrierId("x-express-ba")
+        val Packlink: CarrierId get() = CarrierId("packlink")
+        val DpdBe: CarrierId get() = CarrierId("dpd-be")
+        val JsExpress: CarrierId get() = CarrierId("js-express")
+        val Relaytech: CarrierId get() = CarrierId("relaytech")
+        val DpdNl: CarrierId get() = CarrierId("dpd-nl")
+        val MetropolitanWarehouse: CarrierId get() = CarrierId("metropolitan-warehouse")
+        val Citymail: CarrierId get() = CarrierId("citymail")
+        val CorreosCuba: CarrierId get() = CarrierId("correos-cuba")
+        val CorreosElSalvador: CarrierId get() = CarrierId("correos-el-salvador")
+        val Delnext: CarrierId get() = CarrierId("delnext")
+        val Hispapost: CarrierId get() = CarrierId("hispapost")
+        val Intereuropa: CarrierId get() = CarrierId("intereuropa")
+        val IranPost: CarrierId get() = CarrierId("iran-post")
+        val KronosExpress: CarrierId get() = CarrierId("kronos-express")
+        val MOne: CarrierId get() = CarrierId("m-one")
+        val PackMan: CarrierId get() = CarrierId("pack-man")
+        val PannonXp: CarrierId get() = CarrierId("pannon-xp")
+        val Phlpost: CarrierId get() = CarrierId("phlpost")
+        val Redur: CarrierId get() = CarrierId("redur")
+        val Torrestir: CarrierId get() = CarrierId("torrestir")
+        val AfghanPost: CarrierId get() = CarrierId("afghan-post")
+        val Corre: CarrierId get() = CarrierId("corre")
+        val CorreosNicaragua: CarrierId get() = CarrierId("correos-nicaragua")
+        val DpdPt: CarrierId get() = CarrierId("dpd-pt")
+        val GlsPl: CarrierId get() = CarrierId("gls-pl")
+        val KyrgyzPost: CarrierId get() = CarrierId("kyrgyz-post")
+        val LaPosteBurkinaFaso: CarrierId get() = CarrierId("la-poste-burkina-faso")
+        val LaoPost: CarrierId get() = CarrierId("lao-post")
+        val PitneyBowes: CarrierId get() = CarrierId("pitney-bowes")
+        val A1Post: CarrierId get() = CarrierId("a1-post")
+        val Direx: CarrierId get() = CarrierId("direx")
+        val Fermopoint: CarrierId get() = CarrierId("fermopoint")
+        val FgDelivery: CarrierId get() = CarrierId("fg-delivery")
+        val Go4: CarrierId get() = CarrierId("go4")
+        val HappyPost: CarrierId get() = CarrierId("happy-post")
+        val HpMostar: CarrierId get() = CarrierId("hp-mostar")
+        val HrParcel: CarrierId get() = CarrierId("hr-parcel")
+        val IntexPaketdienst: CarrierId get() = CarrierId("intex-paketdienst")
+        val Liccardi: CarrierId get() = CarrierId("liccardi")
+        val Logoix: CarrierId get() = CarrierId("logoix")
+        val Nox: CarrierId get() = CarrierId("nox")
+        val Peddler: CarrierId get() = CarrierId("peddler")
+        val PigeonExpress: CarrierId get() = CarrierId("pigeon-express")
+        val PostaFaroe: CarrierId get() = CarrierId("posta-faroe")
+        val Tusass: CarrierId get() = CarrierId("tusass")
+        val TwsExpress: CarrierId get() = CarrierId("tws-express")
+        val Byhd: CarrierId get() = CarrierId("byhd")
+        val Linhan: CarrierId get() = CarrierId("linhan")
+        val DpdAt: CarrierId get() = CarrierId("dpd-at")
+        val Drop2shop: CarrierId get() = CarrierId("drop2shop")
+        val Eurodis: CarrierId get() = CarrierId("eurodis")
+        val FedexPl: CarrierId get() = CarrierId("fedex-pl")
+        val GlsAt: CarrierId get() = CarrierId("gls-at")
+        val HermesAt: CarrierId get() = CarrierId("hermes-at")
+        val NeighbourExpress: CarrierId get() = CarrierId("neighbour-express")
+        val PackliPunkt: CarrierId get() = CarrierId("packli-punkt")
+        val Parcelpoint: CarrierId get() = CarrierId("parcelpoint")
+        val YilongLogistics: CarrierId get() = CarrierId("yilong-logistics")
+        val Codexpress: CarrierId get() = CarrierId("codexpress")
+        val DesignerTransport: CarrierId get() = CarrierId("designer-transport")
+        val DirectCouriers: CarrierId get() = CarrierId("direct-couriers")
+        val Ewe: CarrierId get() = CarrierId("ewe")
+        val Homexpress: CarrierId get() = CarrierId("homexpress")
+        val PostmediaParcelServices: CarrierId get() = CarrierId("postmedia-parcel-services")
+        val PrecisionDeliveries: CarrierId get() = CarrierId("precision-deliveries")
+        val TransportRdl: CarrierId get() = CarrierId("transport-rdl")
+        val Energo: CarrierId get() = CarrierId("energo")
+        val Method: CarrierId get() = CarrierId("method")
+        val Sailpost: CarrierId get() = CarrierId("sailpost")
+        val TGroup: CarrierId get() = CarrierId("t-group")
+        val BestOverniteExpress: CarrierId get() = CarrierId("best-overnite-express")
+        val EstesForwarding: CarrierId get() = CarrierId("estes-forwarding")
+        val Globalpost: CarrierId get() = CarrierId("globalpost")
+        val TforceLogistics: CarrierId get() = CarrierId("tforce-logistics")
+        val UnitedDeliveryService: CarrierId get() = CarrierId("united-delivery-service")
+        val Tamdis: CarrierId get() = CarrierId("tamdis")
+        val TwentyFourSevenExpress: CarrierId get() = CarrierId("247express")
+        val Ajex: CarrierId get() = CarrierId("ajex")
+        val Exelot: CarrierId get() = CarrierId("exelot")
+        val GtlGoto: CarrierId get() = CarrierId("gtl-goto")
+        val KwickBox: CarrierId get() = CarrierId("kwick-box")
+        val Labaih: CarrierId get() = CarrierId("labaih")
+        val Paxel: CarrierId get() = CarrierId("paxel")
+        val Pickupp: CarrierId get() = CarrierId("pickupp")
+        val PickuppSg: CarrierId get() = CarrierId("pickupp-sg")
+        val Shipblu: CarrierId get() = CarrierId("shipblu")
+        val SpxSg: CarrierId get() = CarrierId("spx-sg")
+        val Starlinks: CarrierId get() = CarrierId("starlinks")
+        val AbCourier: CarrierId get() = CarrierId("ab-courier")
+        val AppleExpress: CarrierId get() = CarrierId("apple-express")
+        val Fleetoptics: CarrierId get() = CarrierId("fleetoptics")
+        val LightningExpress: CarrierId get() = CarrierId("lightning-express")
+        val Straightship: CarrierId get() = CarrierId("straightship")
+        val Kyoungdong: CarrierId get() = CarrierId("kyoungdong")
+        val SagawaGlobal: CarrierId get() = CarrierId("sagawa-global")
+        val YcDelivery: CarrierId get() = CarrierId("yc-delivery")
+        val CopaCourier: CarrierId get() = CarrierId("copa-courier")
+        val HoundExpress: CarrierId get() = CarrierId("hound-express")
+        val PdqChile: CarrierId get() = CarrierId("pdq-chile")
+        val Skyking: CarrierId get() = CarrierId("skyking")
+        val Veloces: CarrierId get() = CarrierId("veloces")
+        val Bombino: CarrierId get() = CarrierId("bombino")
+        val IccWorldwide: CarrierId get() = CarrierId("icc-worldwide")
+        val MarutiAir: CarrierId get() = CarrierId("maruti-air")
+        val Noest: CarrierId get() = CarrierId("noest")
+        val Rivigo: CarrierId get() = CarrierId("rivigo")
+        val ShreeMahavir: CarrierId get() = CarrierId("shree-mahavir")
+        val Tccs: CarrierId get() = CarrierId("tccs")
+        val TejCouriers: CarrierId get() = CarrierId("tej-couriers")
+        val Valmo: CarrierId get() = CarrierId("valmo")
+        val BjsHomeDelivery: CarrierId get() = CarrierId("bjs-home-delivery")
+        val NorskGlobal: CarrierId get() = CarrierId("norsk-global")
+        val OneWorldExpress: CarrierId get() = CarrierId("one-world-express")
+        val Packs: CarrierId get() = CarrierId("packs")
+        val Transmission: CarrierId get() = CarrierId("transmission")
+        val Xlcourier: CarrierId get() = CarrierId("xlcourier")
+        val CblLogistica: CarrierId get() = CarrierId("cbl-logistica")
+        val ConnectCouriers: CarrierId get() = CarrierId("connect-couriers")
+        val DragonStarCurier: CarrierId get() = CarrierId("dragon-star-curier")
+        val Fastdrop: CarrierId get() = CarrierId("fastdrop")
+        val InterCourier: CarrierId get() = CarrierId("inter-courier")
+        val SpExpress: CarrierId get() = CarrierId("sp-express")
+        val Tdn: CarrierId get() = CarrierId("tdn")
+        val ATuHoraExpress: CarrierId get() = CarrierId("a-tu-hora-express")
+        val Chronodiali: CarrierId get() = CarrierId("chronodiali")
+        val CloserLogistics: CarrierId get() = CarrierId("closer-logistics")
+        val CstItalia: CarrierId get() = CarrierId("cst-italia")
+        val ProCarrier: CarrierId get() = CarrierId("pro-carrier")
+        val Teleship: CarrierId get() = CarrierId("teleship")
+        val Transaher: CarrierId get() = CarrierId("transaher")
+        val Urvaam: CarrierId get() = CarrierId("urvaam")
+        val GofoNl: CarrierId get() = CarrierId("gofo-nl")
+        val NextLevelDelivery: CarrierId get() = CarrierId("next-level-delivery")
+        val TmmExpress: CarrierId get() = CarrierId("tmm-express")
+        val JAndTMiddleEast: CarrierId get() = CarrierId("j-and-t-middle-east")
+        val Hovership: CarrierId get() = CarrierId("hovership")
+        val PdnExpress: CarrierId get() = CarrierId("pdn-express")
+        val XTrac: CarrierId get() = CarrierId("x-trac")
+        val BigSmart: CarrierId get() = CarrierId("big-smart")
+        val EvdemoLojistik: CarrierId get() = CarrierId("evdemo-lojistik")
+        val GtaAirskip: CarrierId get() = CarrierId("gta-airskip")
+        val NovaGlobal: CarrierId get() = CarrierId("nova-global")
+        val Proships: CarrierId get() = CarrierId("proships")
+        val PtsWorldwideExpress: CarrierId get() = CarrierId("pts-worldwide-express")
+        val Shipentegra: CarrierId get() = CarrierId("shipentegra")
+        val BringerParcel: CarrierId get() = CarrierId("bringer-parcel")
+        val DomainLogistics: CarrierId get() = CarrierId("domain-logistics")
+        val Fleetex: CarrierId get() = CarrierId("fleetex")
+        val MicroExpress: CarrierId get() = CarrierId("micro-express")
+        val Postplus: CarrierId get() = CarrierId("postplus")
+        val FourSides: CarrierId get() = CarrierId("4sides")
+        val Dobropost: CarrierId get() = CarrierId("dobropost")
+        val Flippost: CarrierId get() = CarrierId("flippost")
+        val JetLogistic: CarrierId get() = CarrierId("jet-logistic")
+        val LPost: CarrierId get() = CarrierId("l-post")
+        val MongolInfinityPost: CarrierId get() = CarrierId("mongol-infinity-post")
+        val PeqasusAz: CarrierId get() = CarrierId("peqasus-az")
+        val StarexAz: CarrierId get() = CarrierId("starex-az")
+        val Vestovoy: CarrierId get() = CarrierId("vestovoy")
+        val AirStarXpress: CarrierId get() = CarrierId("air-star-xpress")
+        val C3x: CarrierId get() = CarrierId("c3x")
+        val EcoExpressAe: CarrierId get() = CarrierId("eco-express-ae")
+        val FirstFlyExpress: CarrierId get() = CarrierId("first-fly-express")
+        val Flyking: CarrierId get() = CarrierId("flyking")
+        val GoodluckCourier: CarrierId get() = CarrierId("goodluck-courier")
+        val GrandSlamExpress: CarrierId get() = CarrierId("grand-slam-express")
+        val JetlineCouriers: CarrierId get() = CarrierId("jetline-couriers")
+        val Logistiq: CarrierId get() = CarrierId("logistiq")
+        val PavanCourier: CarrierId get() = CarrierId("pavan-courier")
+        val QuicksilverSa: CarrierId get() = CarrierId("quicksilver-sa")
+        val SaharaExpress: CarrierId get() = CarrierId("sahara-express")
+        val ShreeMahabaliExpress: CarrierId get() = CarrierId("shree-mahabali-express")
+        val SkyexAe: CarrierId get() = CarrierId("skyex-ae")
+        val SpeedAndSafe: CarrierId get() = CarrierId("speed-and-safe")
+        val TeamExpressAe: CarrierId get() = CarrierId("team-express-ae")
+        val TfmExpress: CarrierId get() = CarrierId("tfm-express")
+        val Transcorp: CarrierId get() = CarrierId("transcorp")
+        val AtlanticCourier: CarrierId get() = CarrierId("atlantic-courier")
+        val DailyXpress: CarrierId get() = CarrierId("daily-xpress")
+        val DnxCargo: CarrierId get() = CarrierId("dnx-cargo")
+        val GmsWorldwide: CarrierId get() = CarrierId("gms-worldwide")
+        val IclExpress: CarrierId get() = CarrierId("icl-express")
+        val OcsAna: CarrierId get() = CarrierId("ocs-ana")
+        val PushpakCourier: CarrierId get() = CarrierId("pushpak-courier")
+        val UnitedWorldwideCouriers: CarrierId get() = CarrierId("united-worldwide-couriers")
+        val AirpakExpress: CarrierId get() = CarrierId("airpak-express")
+        val BestExpressMy: CarrierId get() = CarrierId("best-express-my")
+        val HoungAhLoun: CarrierId get() = CarrierId("houng-ah-loun")
+        val IndahLogistik: CarrierId get() = CarrierId("indah-logistik")
+        val MakatiExpress: CarrierId get() = CarrierId("makati-express")
+        val NetpostVn: CarrierId get() = CarrierId("netpost-vn")
+        val PanduLogistics: CarrierId get() = CarrierId("pandu-logistics")
+        val PcpExpress: CarrierId get() = CarrierId("pcp-express")
+        val PcsLogisticsVn: CarrierId get() = CarrierId("pcs-logistics-vn")
+        val RoyalExpressMm: CarrierId get() = CarrierId("royal-express-mm")
+        val RrExpressSg: CarrierId get() = CarrierId("rr-express-sg")
+        val TpLogisticsTh: CarrierId get() = CarrierId("tp-logistics-th")
+        val AciExpressKr: CarrierId get() = CarrierId("aci-express-kr")
+        val EparcelKr: CarrierId get() = CarrierId("eparcel-kr")
+        val Exmate: CarrierId get() = CarrierId("exmate")
+        val GsiExpress: CarrierId get() = CarrierId("gsi-express")
+        val LastOneMileCoop: CarrierId get() = CarrierId("last-one-mile-coop")
+        val TodayKr: CarrierId get() = CarrierId("today-kr")
+        val WinionLogis: CarrierId get() = CarrierId("winion-logis")
+        val Dpex: CarrierId get() = CarrierId("dpex")
+        val Fliway: CarrierId get() = CarrierId("fliway")
+        val MorningGlobal: CarrierId get() = CarrierId("morning-global")
+        val MrlGlobal: CarrierId get() = CarrierId("mrl-global")
+        val MontenegroPost: CarrierId get() = CarrierId("montenegro-post")
+        val RpxHk: CarrierId get() = CarrierId("rpx-hk")
+        val VitranExpress: CarrierId get() = CarrierId("vitran-express")
+        val AmHomeDelivery: CarrierId get() = CarrierId("am-home-delivery")
+        val AmericanWestExpress: CarrierId get() = CarrierId("american-west-express")
+        val Ccfs: CarrierId get() = CarrierId("ccfs")
+        val CustomCompanies: CarrierId get() = CarrierId("custom-companies")
+        val HerculesFreight: CarrierId get() = CarrierId("hercules-freight")
+        val Gaash: CarrierId get() = CarrierId("gaash")
+        val Orian: CarrierId get() = CarrierId("orian")
+        val FedexFreight: CarrierId get() = CarrierId("fedex-freight")
+        val AitWorldwide: CarrierId get() = CarrierId("ait-worldwide")
+        val Qwintry: CarrierId get() = CarrierId("qwintry")
+        val Skypostal: CarrierId get() = CarrierId("skypostal")
+        val TeamWorldwide: CarrierId get() = CarrierId("team-worldwide")
+        val DpdRo: CarrierId get() = CarrierId("dpd-ro")
+        val Huahan: CarrierId get() = CarrierId("huahan")
+        val Anserx: CarrierId get() = CarrierId("anserx")
+        val Chukou1: CarrierId get() = CarrierId("chukou1")
+        val Jumppoint: CarrierId get() = CarrierId("jumppoint")
+        val YcsLogistics: CarrierId get() = CarrierId("ycs-logistics")
+        val JAndTAu: CarrierId get() = CarrierId("j-and-t-au")
+        val Lingdong: CarrierId get() = CarrierId("lingdong")
+        val Jcex: CarrierId get() = CarrierId("jcex")
+        val Shiprocket: CarrierId get() = CarrierId("shiprocket")
+        val FirstLine: CarrierId get() = CarrierId("first-line")
+        val JAndTDe: CarrierId get() = CarrierId("j-and-t-de")
+        val KunExpress: CarrierId get() = CarrierId("kun-express")
+        val JuxiExpress: CarrierId get() = CarrierId("juxi-express")
+        val Techlink: CarrierId get() = CarrierId("techlink")
+        val ZLeading: CarrierId get() = CarrierId("z-leading")
+        val CorreosCostaRica: CarrierId get() = CarrierId("correos-costa-rica")
+        val Fercam: CarrierId get() = CarrierId("fercam")
+        val GigLogistics: CarrierId get() = CarrierId("gig-logistics")
+        val Inposdom: CarrierId get() = CarrierId("inposdom")
+        val Sendle: CarrierId get() = CarrierId("sendle")
+        val Trunkrs: CarrierId get() = CarrierId("trunkrs")
+        val ZtoInternational: CarrierId get() = CarrierId("zto-international")
+        val Dayone: CarrierId get() = CarrierId("dayone")
+        val Shouwu: CarrierId get() = CarrierId("shouwu")
+        val MeihooPegasus: CarrierId get() = CarrierId("meihoo-pegasus")
+        val Yypost: CarrierId get() = CarrierId("yypost")
+        val Ywe: CarrierId get() = CarrierId("ywe")
+        val FarInternational: CarrierId get() = CarrierId("far-international")
+        val CastleParcels: CarrierId get() = CarrierId("castle-parcels")
+        val NowCouriers: CarrierId get() = CarrierId("now-couriers")
+        val IntelValley: CarrierId get() = CarrierId("intel-valley")
+        val Stone3pl: CarrierId get() = CarrierId("stone3pl")
+        val MaerskEcommerce: CarrierId get() = CarrierId("maersk-ecommerce")
+        val DpdHu: CarrierId get() = CarrierId("dpd-hu")
+        val FedexInternationalConnect: CarrierId get() = CarrierId("fedex-international-connect")
+        val Pengyou: CarrierId get() = CarrierId("pengyou")
+        val PinAg: CarrierId get() = CarrierId("pin-ag")
+        val TuskLogistics: CarrierId get() = CarrierId("tusk-logistics")
+        val GofoCa: CarrierId get() = CarrierId("gofo-ca")
+        val Topyou: CarrierId get() = CarrierId("topyou")
+        val Yfhex: CarrierId get() = CarrierId("yfhex")
+        val Eushipments: CarrierId get() = CarrierId("eushipments")
+        val NoLimit: CarrierId get() = CarrierId("no-limit")
+        val StarlinksGlobal: CarrierId get() = CarrierId("starlinks-global")
+        val TimelyTitan: CarrierId get() = CarrierId("timely-titan")
+        val Boxtal: CarrierId get() = CarrierId("boxtal")
+        val ECommerceInternational: CarrierId get() = CarrierId("e-commerce-international")
+        val Mhi: CarrierId get() = CarrierId("mhi")
+        val HuayaExpress: CarrierId get() = CarrierId("huaya-express")
+        val QuickRabbit: CarrierId get() = CarrierId("quick-rabbit")
+        val Dealersend: CarrierId get() = CarrierId("dealersend")
+        val ExpressOneBg: CarrierId get() = CarrierId("express-one-bg")
+        val Pactic: CarrierId get() = CarrierId("pactic")
+        val GofoEs: CarrierId get() = CarrierId("gofo-es")
+        val JAndTUk: CarrierId get() = CarrierId("j-and-t-uk")
+        val Logisimple: CarrierId get() = CarrierId("logisimple")
+        val Viadireta: CarrierId get() = CarrierId("viadireta")
+        val MesoGlobal: CarrierId get() = CarrierId("meso-global")
+        val Jifan: CarrierId get() = CarrierId("jifan")
+        val YoubangExpress: CarrierId get() = CarrierId("youbang-express")
+        val Fastbox: CarrierId get() = CarrierId("fastbox")
+        val CheetahDelivery: CarrierId get() = CarrierId("cheetah-delivery")
+        val FlytExpress: CarrierId get() = CarrierId("flyt-express")
+        val Hfd: CarrierId get() = CarrierId("hfd")
+        val JoomLogistics: CarrierId get() = CarrierId("joom-logistics")
+        val ParcelOne: CarrierId get() = CarrierId("parcel-one")
+        val Takesend: CarrierId get() = CarrierId("takesend")
+        val Veho: CarrierId get() = CarrierId("veho")
+        val Ydh: CarrierId get() = CarrierId("ydh")
+        val DdExpress: CarrierId get() = CarrierId("dd-express")
+        val Famafutar: CarrierId get() = CarrierId("famafutar")
+        val FirstFlightMe: CarrierId get() = CarrierId("first-flight-me")
+        val Polonez: CarrierId get() = CarrierId("polonez")
+        val PostOne: CarrierId get() = CarrierId("post-one")
+        val TasCourier: CarrierId get() = CarrierId("tas-courier")
+        val Wedo: CarrierId get() = CarrierId("wedo")
+        val YamatoAmerica: CarrierId get() = CarrierId("yamato-america")
+        val Boyuan: CarrierId get() = CarrierId("boyuan")
+        val Asigna: CarrierId get() = CarrierId("asigna")
+        val CostcoLogistics: CarrierId get() = CarrierId("costco-logistics")
+        val Emex: CarrierId get() = CarrierId("emex")
+        val Interlogistica: CarrierId get() = CarrierId("interlogistica")
+        val IntimeBg: CarrierId get() = CarrierId("intime-bg")
+        val Pflogistics: CarrierId get() = CarrierId("pflogistics")
+        val QualityPost: CarrierId get() = CarrierId("quality-post")
+        val RunnerExpress: CarrierId get() = CarrierId("runner-express")
+        val Rxo: CarrierId get() = CarrierId("rxo")
+        val ThreePeExpress: CarrierId get() = CarrierId("3pe-express")
+        val AitHomeDelivery: CarrierId get() = CarrierId("ait-home-delivery")
+        val AmbroExpress: CarrierId get() = CarrierId("ambro-express")
+        val Ameriship: CarrierId get() = CarrierId("ameriship")
+        val Cargoline: CarrierId get() = CarrierId("cargoline")
+        val CityAirExpress: CarrierId get() = CarrierId("city-air-express")
+        val GioExpress: CarrierId get() = CarrierId("gio-express")
+        val JpHome: CarrierId get() = CarrierId("jp-home")
+        val Overnite: CarrierId get() = CarrierId("overnite")
+        val Sway: CarrierId get() = CarrierId("sway")
+        val XingheFreight: CarrierId get() = CarrierId("xinghe-freight")
+        val AvisLogistics: CarrierId get() = CarrierId("avis-logistics")
+        val DakotaCargo: CarrierId get() = CarrierId("dakota-cargo")
+        val Depo: CarrierId get() = CarrierId("depo")
+        val ECargo: CarrierId get() = CarrierId("e-cargo")
+        val Instapack: CarrierId get() = CarrierId("instapack")
+        val Obibox: CarrierId get() = CarrierId("obibox")
+        val SentralCargo: CarrierId get() = CarrierId("sentral-cargo")
+        val SengiExpress: CarrierId get() = CarrierId("sengi-express")
+        val AceLt: CarrierId get() = CarrierId("ace-lt")
+        val AceLv: CarrierId get() = CarrierId("ace-lv")
+        val Airmee: CarrierId get() = CarrierId("airmee")
+        val AkisExpress: CarrierId get() = CarrierId("akis-express")
+        val Collicare: CarrierId get() = CarrierId("collicare")
+        val Fofr: CarrierId get() = CarrierId("fofr")
+        val IslandwideExpress: CarrierId get() = CarrierId("islandwide-express")
+        val KuayueExpress: CarrierId get() = CarrierId("kuayue-express")
+        val Pallex: CarrierId get() = CarrierId("pallex")
+        val PiggyExpress: CarrierId get() = CarrierId("piggy-express")
+        val TransOntario: CarrierId get() = CarrierId("trans-ontario")
+        val WesternBid: CarrierId get() = CarrierId("western-bid")
+        val Cargobus: CarrierId get() = CarrierId("cargobus")
+        val Hrx: CarrierId get() = CarrierId("hrx")
+        val Jetpak: CarrierId get() = CarrierId("jetpak")
+        val Okaken: CarrierId get() = CarrierId("okaken")
+        val RozetkaDelivery: CarrierId get() = CarrierId("rozetka-delivery")
+        val SavarExpress: CarrierId get() = CarrierId("savar-express")
+        val Tonami: CarrierId get() = CarrierId("tonami")
+        val Trexity: CarrierId get() = CarrierId("trexity")
+        val Xgs: CarrierId get() = CarrierId("xgs")
+        val Airroad: CarrierId get() = CarrierId("airroad")
+        val AtsHealthcare: CarrierId get() = CarrierId("ats-healthcare")
+        val CenturionTransport: CarrierId get() = CarrierId("centurion-transport")
+        val CopeSensitiveFreight: CarrierId get() = CarrierId("cope-sensitive-freight")
+        val InterExpressLogistics: CarrierId get() = CarrierId("inter-express-logistics")
+        val KiwiExpress: CarrierId get() = CarrierId("kiwi-express")
+        val OptimaOvernight: CarrierId get() = CarrierId("optima-overnight")
+        val PeninsulaTruckLines: CarrierId get() = CarrierId("peninsula-truck-lines")
+        val Plycon: CarrierId get() = CarrierId("plycon")
+        val RossExpress: CarrierId get() = CarrierId("ross-express")
+        val WhizDelivery: CarrierId get() = CarrierId("whiz-delivery")
+        val EtsExpress: CarrierId get() = CarrierId("ets-express")
+        val Rincos: CarrierId get() = CarrierId("rincos")
+        val AmsEgroup: CarrierId get() = CarrierId("ams-egroup")
+        val ApgEcommerce: CarrierId get() = CarrierId("apg-ecommerce")
+        val KecEcommerce: CarrierId get() = CarrierId("kec-ecommerce")
+        val Thelorry: CarrierId get() = CarrierId("thelorry")
+        val Toyou: CarrierId get() = CarrierId("toyou")
+        val Wizmo: CarrierId get() = CarrierId("wizmo")
+        val Alljoy: CarrierId get() = CarrierId("alljoy")
+        val DpeExpress: CarrierId get() = CarrierId("dpe-express")
+        val Goodmaji: CarrierId get() = CarrierId("goodmaji")
+        val ProfitFields: CarrierId get() = CarrierId("profit-fields")
+        val ZesExpress: CarrierId get() = CarrierId("zes-express")
+        val DexPk: CarrierId get() = CarrierId("dex-pk")
+        val EfsAsia: CarrierId get() = CarrierId("efs-asia")
+        val FasterAe: CarrierId get() = CarrierId("faster-ae")
+        val Hart2hartExpress: CarrierId get() = CarrierId("hart2hart-express")
+        val Kart2door: CarrierId get() = CarrierId("kart2door")
+        val LexMy: CarrierId get() = CarrierId("lex-my")
+        val Parxl: CarrierId get() = CarrierId("parxl")
+        val ShipglobalIn: CarrierId get() = CarrierId("shipglobal-in")
+        val TopLogisticsAu: CarrierId get() = CarrierId("top-logistics-au")
+        val AceEe: CarrierId get() = CarrierId("ace-ee")
+        val Deliverdirect: CarrierId get() = CarrierId("deliverdirect")
+        val EacCn: CarrierId get() = CarrierId("eac-cn")
+        val Emons: CarrierId get() = CarrierId("emons")
+        val Lbtx: CarrierId get() = CarrierId("lbtx")
+        val LinearLogistics: CarrierId get() = CarrierId("linear-logistics")
+        val Liuchen: CarrierId get() = CarrierId("liuchen")
+        val Noerpel: CarrierId get() = CarrierId("noerpel")
+        val RhenusIt: CarrierId get() = CarrierId("rhenus-it")
+        val Shipter: CarrierId get() = CarrierId("shipter")
+        val TondaGlobal: CarrierId get() = CarrierId("tonda-global")
+        val Transnatur: CarrierId get() = CarrierId("transnatur")
+        val Gcx: CarrierId get() = CarrierId("gcx")
+        val Onex: CarrierId get() = CarrierId("onex")
+        val RhenusDe: CarrierId get() = CarrierId("rhenus-de")
+        val SuperParcelTrack: CarrierId get() = CarrierId("super-parcel-track")
+        val Tusou: CarrierId get() = CarrierId("tusou")
+        val UralExpress: CarrierId get() = CarrierId("ural-express")
+        val WiseExpress: CarrierId get() = CarrierId("wise-express")
+        val AlandPost: CarrierId get() = CarrierId("aland-post")
+        val AmalgamatedDistribution: CarrierId get() = CarrierId("amalgamated-distribution")
+        val ArubaPost: CarrierId get() = CarrierId("aruba-post")
+        val BondsCouriers: CarrierId get() = CarrierId("bonds-couriers")
+        val BurundiPost: CarrierId get() = CarrierId("burundi-post")
+        val CorreoParaguayo: CarrierId get() = CarrierId("correo-paraguayo")
+        val Delivro: CarrierId get() = CarrierId("delivro")
+        val DgTransporte: CarrierId get() = CarrierId("dg-transporte")
+        val GibraltarPost: CarrierId get() = CarrierId("gibraltar-post")
+        val Holisol: CarrierId get() = CarrierId("holisol")
+        val Inntralog: CarrierId get() = CarrierId("inntralog")
+        val SamoaPost: CarrierId get() = CarrierId("samoa-post")
+        val Skybox: CarrierId get() = CarrierId("skybox")
+        val TforceIntegratedSolutions: CarrierId get() = CarrierId("tforce-integrated-solutions")
+        val TtkEurope: CarrierId get() = CarrierId("ttk-europe")
+        val UbxUk: CarrierId get() = CarrierId("ubx-uk")
+        val VictorianFreightSpecialists: CarrierId get() = CarrierId("victorian-freight-specialists")
+        val VtFreightExpress: CarrierId get() = CarrierId("vt-freight-express")
+        val Airspeed: CarrierId get() = CarrierId("airspeed")
+        val AseExpress: CarrierId get() = CarrierId("ase-express")
+        val BestExpressTh: CarrierId get() = CarrierId("best-express-th")
+        val CtcExpress: CarrierId get() = CarrierId("ctc-express")
+        val Egxpress: CarrierId get() = CarrierId("egxpress")
+        val Famiport: CarrierId get() = CarrierId("famiport")
+        val FezDelivery: CarrierId get() = CarrierId("fez-delivery")
+        val FmTransportes: CarrierId get() = CarrierId("fm-transportes")
+        val JAndTEg: CarrierId get() = CarrierId("j-and-t-eg")
+        val LexVn: CarrierId get() = CarrierId("lex-vn")
+        val MapleLogistics: CarrierId get() = CarrierId("maple-logistics")
+        val Movin: CarrierId get() = CarrierId("movin")
+        val PaketCl: CarrierId get() = CarrierId("paket-cl")
+        val Safexpress: CarrierId get() = CarrierId("safexpress")
+        val SeinoSuperExpress: CarrierId get() = CarrierId("seino-super-express")
+        val TaqbinHk: CarrierId get() = CarrierId("taqbin-hk")
+        val Tawssil: CarrierId get() = CarrierId("tawssil")
+        val TccCo: CarrierId get() = CarrierId("tcc-co")
+        val Xcargo: CarrierId get() = CarrierId("xcargo")
+        val Zimpost: CarrierId get() = CarrierId("zimpost")
+        val AirwingsIndia: CarrierId get() = CarrierId("airwings-india")
+        val ApxLogistics: CarrierId get() = CarrierId("apx-logistics")
+        val ArkExpress: CarrierId get() = CarrierId("ark-express")
+        val ChinzLogistics: CarrierId get() = CarrierId("chinz-logistics")
+        val CitiSprint: CarrierId get() = CarrierId("citi-sprint")
+        val CitymailPk: CarrierId get() = CarrierId("citymail-pk")
+        val Consegnia: CarrierId get() = CarrierId("consegnia")
+        val ElogLuxembourg: CarrierId get() = CarrierId("elog-luxembourg")
+        val Fastgo: CarrierId get() = CarrierId("fastgo")
+        val Fmx: CarrierId get() = CarrierId("fmx")
+        val FreightwaysGlobal: CarrierId get() = CarrierId("freightways-global")
+        val Hitch: CarrierId get() = CarrierId("hitch")
+        val JancoExpress: CarrierId get() = CarrierId("janco-express")
+        val JcwExpress: CarrierId get() = CarrierId("jcw-express")
+        val MXpress: CarrierId get() = CarrierId("m-xpress")
+        val MarkExpress: CarrierId get() = CarrierId("mark-express")
+        val Nege: CarrierId get() = CarrierId("nege")
+        val Patuen: CarrierId get() = CarrierId("patuen")
+        val PromedDelivery: CarrierId get() = CarrierId("promed-delivery")
+        val ShipxAsia: CarrierId get() = CarrierId("shipx-asia")
+        val SptLogistics: CarrierId get() = CarrierId("spt-logistics")
+        val Sptexp: CarrierId get() = CarrierId("sptexp")
+        val SuperbExpress: CarrierId get() = CarrierId("superb-express")
+        val TapuzDelivery: CarrierId get() = CarrierId("tapuz-delivery")
+        val ThabitLogistics: CarrierId get() = CarrierId("thabit-logistics")
+        val TogoPost: CarrierId get() = CarrierId("togo-post")
+        val Tuodatong: CarrierId get() = CarrierId("tuodatong")
+        val Turkmenpost: CarrierId get() = CarrierId("turkmenpost")
+        val Usasd: CarrierId get() = CarrierId("usasd")
+        val VXpress: CarrierId get() = CarrierId("v-xpress")
+        val WorldPackage: CarrierId get() = CarrierId("world-package")
+        val XdExpress: CarrierId get() = CarrierId("xd-express")
+        val Xlmiles: CarrierId get() = CarrierId("xlmiles")
+        val Yoseus: CarrierId get() = CarrierId("yoseus")
+        val YuemaExpress: CarrierId get() = CarrierId("yuema-express")
+        val DexI: CarrierId get() = CarrierId("dex-i")
+        val JyExpress: CarrierId get() = CarrierId("jy-express")
+        val UtecLogistics: CarrierId get() = CarrierId("utec-logistics")
+        val ArrowExpress: CarrierId get() = CarrierId("arrow-express")
+        val Citilogistics: CarrierId get() = CarrierId("citilogistics")
+        val ComoneExpress: CarrierId get() = CarrierId("comone-express")
+        val DpxLogistics: CarrierId get() = CarrierId("dpx-logistics")
+        val Geswl: CarrierId get() = CarrierId("geswl")
+        val Fastwl: CarrierId get() = CarrierId("fastwl")
+        val TigFreight: CarrierId get() = CarrierId("tig-freight")
+        val Uvan: CarrierId get() = CarrierId("uvan")
+        val Yha: CarrierId get() = CarrierId("yha")
+        val Bombax: CarrierId get() = CarrierId("bombax")
+        val CanadaAirExpress: CarrierId get() = CarrierId("canada-air-express")
+        val EcomLogistics: CarrierId get() = CarrierId("ecom-logistics")
+        val Fragilepak: CarrierId get() = CarrierId("fragilepak")
+        val HkdExpress: CarrierId get() = CarrierId("hkd-express")
+        val SmExpress: CarrierId get() = CarrierId("sm-express")
+        val ThreeSixtyLion: CarrierId get() = CarrierId("360lion")
+        val Asiafly: CarrierId get() = CarrierId("asiafly")
+        val Cititrans: CarrierId get() = CarrierId("cititrans")
+        val ShunbangExpress: CarrierId get() = CarrierId("shunbang-express")
+        val Syd: CarrierId get() = CarrierId("syd")
+        val TopexLogistics: CarrierId get() = CarrierId("topex-logistics")
+        val Vnlin: CarrierId get() = CarrierId("vnlin")
+        val WeWorldExpress: CarrierId get() = CarrierId("we-world-express")
+        val Xingyunyi: CarrierId get() = CarrierId("xingyunyi")
+        val Aquiline: CarrierId get() = CarrierId("aquiline")
+        val Btd: CarrierId get() = CarrierId("btd")
+        val UkpWorldwide: CarrierId get() = CarrierId("ukp-worldwide")
+        val Wiio: CarrierId get() = CarrierId("wiio")
+        val Xyl: CarrierId get() = CarrierId("xyl")
+        val Bel: CarrierId get() = CarrierId("bel")
+        val Ecohai: CarrierId get() = CarrierId("ecohai")
+        val KomonExpress: CarrierId get() = CarrierId("komon-express")
+        val Pago: CarrierId get() = CarrierId("pago")
+        val Parcelabc: CarrierId get() = CarrierId("parcelabc")
+        val SafewayExpressCargo: CarrierId get() = CarrierId("safeway-express-cargo")
+        val WExpressPh: CarrierId get() = CarrierId("w-express-ph")
+        val E24metroCa: CarrierId get() = CarrierId("e24metro-ca")
+        val Expedico: CarrierId get() = CarrierId("expedico")
+        val FrontierCa: CarrierId get() = CarrierId("frontier-ca")
+        val HecnyEcom: CarrierId get() = CarrierId("hecny-ecom")
+        val Hongsuda: CarrierId get() = CarrierId("hongsuda")
+        val Jaskipin: CarrierId get() = CarrierId("jaskipin")
+        val LetterTrack: CarrierId get() = CarrierId("letter-track")
+        val Parceljet: CarrierId get() = CarrierId("parceljet")
+        val Pasarex: CarrierId get() = CarrierId("pasarex")
+        val QlsQuince: CarrierId get() = CarrierId("qls-quince")
+        val FlashbirdCa: CarrierId get() = CarrierId("flashbird-ca")
+        val EmiratesCourierExpress: CarrierId get() = CarrierId("emirates-courier-express")
+        val Espoirer: CarrierId get() = CarrierId("espoirer")
+        val LmParcel: CarrierId get() = CarrierId("lm-parcel")
+        val VietAnExpress: CarrierId get() = CarrierId("viet-an-express")
+        val PerformanceFreight: CarrierId get() = CarrierId("performance-freight")
+        val Senyu: CarrierId get() = CarrierId("senyu")
+        val StgLtl: CarrierId get() = CarrierId("stg-ltl")
+        val TsbEs: CarrierId get() = CarrierId("tsb-es")
+        val BfeExpress: CarrierId get() = CarrierId("bfe-express")
+        val Diakinisis: CarrierId get() = CarrierId("diakinisis")
+        val GlobalDeliveryNetwork: CarrierId get() = CarrierId("global-delivery-network")
+        val MaxPakket: CarrierId get() = CarrierId("max-pakket")
+        val PaisleyFreight: CarrierId get() = CarrierId("paisley-freight")
+        val SfydExpress: CarrierId get() = CarrierId("sfyd-express")
+        val VipPosta: CarrierId get() = CarrierId("vip-posta")
+        val Zippd: CarrierId get() = CarrierId("zippd")
+        val ThreeSixtyZebra: CarrierId get() = CarrierId("360zebra")
+        val AneLogistics: CarrierId get() = CarrierId("ane-logistics")
+        val Auexpress: CarrierId get() = CarrierId("auexpress")
+        val BqcLogistics: CarrierId get() = CarrierId("bqc-logistics")
+        val ChangjiangExpress: CarrierId get() = CarrierId("changjiang-express")
+        val ChinaRailwayExpress: CarrierId get() = CarrierId("china-railway-express")
+        val Elianpost: CarrierId get() = CarrierId("elianpost")
+        val Espeedpost: CarrierId get() = CarrierId("espeedpost")
+        val KingKongExpress: CarrierId get() = CarrierId("king-kong-express")
+        val Lhtex: CarrierId get() = CarrierId("lhtex")
+        val LibangLogistics: CarrierId get() = CarrierId("libang-logistics")
+        val RrsLogistics: CarrierId get() = CarrierId("rrs-logistics")
+        val Shipgce: CarrierId get() = CarrierId("shipgce")
+        val Showl: CarrierId get() = CarrierId("showl")
+        val Sumxpress: CarrierId get() = CarrierId("sumxpress")
+        val SuningLogistics: CarrierId get() = CarrierId("suning-logistics")
+        val Annto: CarrierId get() = CarrierId("annto")
+        val EesLogistics: CarrierId get() = CarrierId("ees-logistics")
+        val Jdiex: CarrierId get() = CarrierId("jdiex")
+        val BridgeIntl: CarrierId get() = CarrierId("bridge-intl")
+        val CelChangda: CarrierId get() = CarrierId("cel-changda")
+        val Cpszy: CarrierId get() = CarrierId("cpszy")
+        val JiachenExpress: CarrierId get() = CarrierId("jiachen-express")
+        val Jiufang: CarrierId get() = CarrierId("jiufang")
+        val Longcps: CarrierId get() = CarrierId("longcps")
+        val SxjdFreight: CarrierId get() = CarrierId("sxjd-freight")
+        val Valueway: CarrierId get() = CarrierId("valueway")
+        val Banling: CarrierId get() = CarrierId("banling")
+        val GoWorldExpress: CarrierId get() = CarrierId("go-world-express")
+        val Hye: CarrierId get() = CarrierId("hye")
+        val Hzt: CarrierId get() = CarrierId("hzt")
+        val JetGlobal: CarrierId get() = CarrierId("jet-global")
+        val Jikuaida: CarrierId get() = CarrierId("jikuaida")
+        val Shenghang: CarrierId get() = CarrierId("shenghang")
+        val TooExpress: CarrierId get() = CarrierId("too-express")
+        val Wangjing3cq: CarrierId get() = CarrierId("wangjing-3cq")
+        val WldExpress: CarrierId get() = CarrierId("wld-express")
+        val CmtExpress: CarrierId get() = CarrierId("cmt-express")
+        val KuayuanExpress: CarrierId get() = CarrierId("kuayuan-express")
+        val TwoEbox: CarrierId get() = CarrierId("2ebox")
+        val Antaria: CarrierId get() = CarrierId("antaria")
+        val BeeFast: CarrierId get() = CarrierId("bee-fast")
+        val Beexprss: CarrierId get() = CarrierId("beexprss")
+        val CarryFlap: CarrierId get() = CarrierId("carry-flap")
+        val ChoirExpress: CarrierId get() = CarrierId("choir-express")
+        val Ckeex: CarrierId get() = CarrierId("ckeex")
+        val CorporateCouriers: CarrierId get() = CarrierId("corporate-couriers")
+        val CorreiosAngola: CarrierId get() = CarrierId("correios-angola")
+        val CorreosEcuador: CarrierId get() = CarrierId("correos-ecuador")
+        val Danniao: CarrierId get() = CarrierId("danniao")
+        val DduExpress: CarrierId get() = CarrierId("ddu-express")
+        val DtdPk: CarrierId get() = CarrierId("dtd-pk")
+        val EndeavourDelivery: CarrierId get() = CarrierId("endeavour-delivery")
+        val Etomars: CarrierId get() = CarrierId("etomars")
+        val Ezship: CarrierId get() = CarrierId("ezship")
+        val FareRata: CarrierId get() = CarrierId("fare-rata")
+        val FasttrackAr: CarrierId get() = CarrierId("fasttrack-ar")
+        val FxdcPost: CarrierId get() = CarrierId("fxdc-post")
+        val GlobalBusinessTw: CarrierId get() = CarrierId("global-business-tw")
+        val Honducor: CarrierId get() = CarrierId("honducor")
+        val HyExpress: CarrierId get() = CarrierId("hy-express")
+        val Indopaket: CarrierId get() = CarrierId("indopaket")
+        val Ipostel: CarrierId get() = CarrierId("ipostel")
+        val LibyaPost: CarrierId get() = CarrierId("libya-post")
+        val MacauPost: CarrierId get() = CarrierId("macau-post")
+        val Mikropakket: CarrierId get() = CarrierId("mikropakket")
+        val MobiLogistica: CarrierId get() = CarrierId("mobi-logistica")
+        val MyanmarPost: CarrierId get() = CarrierId("myanmar-post")
+        val PaositraMalagasy: CarrierId get() = CarrierId("paositra-malagasy")
+        val RedboxMv: CarrierId get() = CarrierId("redbox-mv")
+        val RoyaleInternational: CarrierId get() = CarrierId("royale-international")
+        val Shippify: CarrierId get() = CarrierId("shippify")
+        val SutoLogistics: CarrierId get() = CarrierId("suto-logistics")
+        val Swftbox: CarrierId get() = CarrierId("swftbox")
+        val Tolos: CarrierId get() = CarrierId("tolos")
+        val VaticanPost: CarrierId get() = CarrierId("vatican-post")
+        val Viaxpress: CarrierId get() = CarrierId("viaxpress")
+        val Wepost: CarrierId get() = CarrierId("wepost")
+        val Xpressen: CarrierId get() = CarrierId("xpressen")
+        val SixtySixPost: CarrierId get() = CarrierId("66post")
+        val AhlCourier: CarrierId get() = CarrierId("ahl-courier")
+        val BluestreakCouriers: CarrierId get() = CarrierId("bluestreak-couriers")
+        val BrandingWorldwide: CarrierId get() = CarrierId("branding-worldwide")
+        val CzlExpress: CarrierId get() = CarrierId("czl-express")
+        val DidaInternational: CarrierId get() = CarrierId("dida-international")
+        val EliExpress: CarrierId get() = CarrierId("eli-express")
+        val ExplusLogistics: CarrierId get() = CarrierId("explus-logistics")
+        val Flickpost: CarrierId get() = CarrierId("flickpost")
+        val GoRush: CarrierId get() = CarrierId("go-rush")
+        val Jiehang: CarrierId get() = CarrierId("jiehang")
+        val JunfengInternational: CarrierId get() = CarrierId("junfeng-international")
+        val LjxExpress: CarrierId get() = CarrierId("ljx-express")
+        val Maxzeego: CarrierId get() = CarrierId("maxzeego")
+        val OndotCourier: CarrierId get() = CarrierId("ondot-courier")
+        val PenguinBox: CarrierId get() = CarrierId("penguin-box")
+        val PostaEKosoves: CarrierId get() = CarrierId("posta-e-kosoves")
+        val Rayspeed: CarrierId get() = CarrierId("rayspeed")
+        val RexIndonesia: CarrierId get() = CarrierId("rex-indonesia")
+        val RyderLastMile: CarrierId get() = CarrierId("ryder-last-mile")
+        val ShipglobalUs: CarrierId get() = CarrierId("shipglobal-us")
+        val SjlExpress: CarrierId get() = CarrierId("sjl-express")
+        val SolExpress: CarrierId get() = CarrierId("sol-express")
+        val Tiui: CarrierId get() = CarrierId("tiui")
+        val TplRider: CarrierId get() = CarrierId("tpl-rider")
+        val UnionExpress: CarrierId get() = CarrierId("union-express")
+        val UofExpress: CarrierId get() = CarrierId("uof-express")
+        val Yingtu: CarrierId get() = CarrierId("yingtu")
+        val CargoExpreso: CarrierId get() = CarrierId("cargo-expreso")
+        val Cupost: CarrierId get() = CarrierId("cupost")
+        val Rtt: CarrierId get() = CarrierId("rtt")
+        val Gofast: CarrierId get() = CarrierId("gofast")
+        val Hiyes: CarrierId get() = CarrierId("hiyes")
+        val HttLogistics: CarrierId get() = CarrierId("htt-logistics")
+        val NasExpress: CarrierId get() = CarrierId("nas-express")
+        val OdmExpress: CarrierId get() = CarrierId("odm-express")
+        val OnlineWorldwideLogistics: CarrierId get() = CarrierId("online-worldwide-logistics")
+        val OntaskExpress: CarrierId get() = CarrierId("ontask-express")
+        val SevenHoursExpress: CarrierId get() = CarrierId("7hours-express")
+        val A2bExpress: CarrierId get() = CarrierId("a2b-express")
+        val Acex: CarrierId get() = CarrierId("acex")
+        val Aics: CarrierId get() = CarrierId("aics")
+        val ApgGlobal: CarrierId get() = CarrierId("apg-global")
+        val Barq: CarrierId get() = CarrierId("barq")
+        val BasicShipping: CarrierId get() = CarrierId("basic-shipping")
+        val BlueskyParcel: CarrierId get() = CarrierId("bluesky-parcel")
+        val BoltKargo: CarrierId get() = CarrierId("bolt-kargo")
+        val BtcLogistic: CarrierId get() = CarrierId("btc-logistic")
+        val ConveyorUniExpress: CarrierId get() = CarrierId("conveyor-uni-express")
+        val CoupangLogistics: CarrierId get() = CarrierId("coupang-logistics")
+        val DerKurierSk: CarrierId get() = CarrierId("der-kurier-sk")
+        val Ecparcel: CarrierId get() = CarrierId("ecparcel")
+        val Emiro: CarrierId get() = CarrierId("emiro")
+        val Fimile: CarrierId get() = CarrierId("fimile")
+        val Flipxpress: CarrierId get() = CarrierId("flipxpress")
+        val FrontdoorCollective: CarrierId get() = CarrierId("frontdoor-collective")
+        val FurnitureLogis: CarrierId get() = CarrierId("furniture-logis")
+        val GoLogisticsAu: CarrierId get() = CarrierId("go-logistics-au")
+        val Golilla: CarrierId get() = CarrierId("golilla")
+        val HeyCouriers: CarrierId get() = CarrierId("hey-couriers")
+        val LogistaParcel: CarrierId get() = CarrierId("logista-parcel")
+        val LuckyFastExpress: CarrierId get() = CarrierId("lucky-fast-express")
+        val MegacityCourier: CarrierId get() = CarrierId("megacity-courier")
+        val MglExpress: CarrierId get() = CarrierId("mgl-express")
+        val MillerDeliveries: CarrierId get() = CarrierId("miller-deliveries")
+        val MobelServices: CarrierId get() = CarrierId("mobel-services")
+        val NkLogistic: CarrierId get() = CarrierId("nk-logistic")
+        val PentaExpress: CarrierId get() = CarrierId("penta-express")
+        val PxcPacific: CarrierId get() = CarrierId("pxc-pacific")
+        val Servex: CarrierId get() = CarrierId("servex")
+        val Skladusa: CarrierId get() = CarrierId("skladusa")
+        val Tamex: CarrierId get() = CarrierId("tamex")
+        val Transfera: CarrierId get() = CarrierId("transfera")
+        val UEnvios: CarrierId get() = CarrierId("u-envios")
+        val UsCargo: CarrierId get() = CarrierId("us-cargo")
+        val VertChezVous: CarrierId get() = CarrierId("vert-chez-vous")
+        val Wassel: CarrierId get() = CarrierId("wassel")
+        val Widect: CarrierId get() = CarrierId("widect")
+        val XpressCourierLink: CarrierId get() = CarrierId("xpress-courier-link")
+        val Zajel: CarrierId get() = CarrierId("zajel")
+        val Ahamove: CarrierId get() = CarrierId("ahamove")
+        val AncDelivers: CarrierId get() = CarrierId("anc-delivers")
+        val Bestfulfill: CarrierId get() = CarrierId("bestfulfill")
+        val Braspress: CarrierId get() = CarrierId("braspress")
+        val C807Xpress: CarrierId get() = CarrierId("c807-xpress")
+        val Cathedis: CarrierId get() = CarrierId("cathedis")
+        val CpsLastmile: CarrierId get() = CarrierId("cps-lastmile")
+        val Daiichi: CarrierId get() = CarrierId("daiichi")
+        val Deliveright: CarrierId get() = CarrierId("deliveright")
+        val EcourierUk: CarrierId get() = CarrierId("ecourier-uk")
+        val GleColombia: CarrierId get() = CarrierId("gle-colombia")
+        val GreenwayVn: CarrierId get() = CarrierId("greenway-vn")
+        val Jamef: CarrierId get() = CarrierId("jamef")
+        val KerryExpressTw: CarrierId get() = CarrierId("kerry-express-tw")
+        val LatamGlobalExpress: CarrierId get() = CarrierId("latam-global-express")
+        val LexId: CarrierId get() = CarrierId("lex-id")
+        val M24Logistics: CarrierId get() = CarrierId("m24-logistics")
+        val MensajerosUrbanos: CarrierId get() = CarrierId("mensajeros-urbanos")
+        val Moova: CarrierId get() = CarrierId("moova")
+        val Moovin: CarrierId get() = CarrierId("moovin")
+        val Multientrega: CarrierId get() = CarrierId("multientrega")
+        val OmLogistics: CarrierId get() = CarrierId("om-logistics")
+        val OtsChile: CarrierId get() = CarrierId("ots-chile")
+        val PeruBoxAir: CarrierId get() = CarrierId("peru-box-air")
+        val PremierDeliveriesUk: CarrierId get() = CarrierId("premier-deliveries-uk")
+        val ProductCareGroup: CarrierId get() = CarrierId("product-care-group")
+        val Rangel: CarrierId get() = CarrierId("rangel")
+        val Rodonaves: CarrierId get() = CarrierId("rodonaves")
+        val Route1Fulfilment: CarrierId get() = CarrierId("route1-fulfilment")
+        val SeabourneLogistics: CarrierId get() = CarrierId("seabourne-logistics")
+        val SgkHomeDelivery: CarrierId get() = CarrierId("sgk-home-delivery")
+        val ShalomPe: CarrierId get() = CarrierId("shalom-pe")
+        val Sorthub: CarrierId get() = CarrierId("sorthub")
+        val Spfly: CarrierId get() = CarrierId("spfly")
+        val StopStart: CarrierId get() = CarrierId("stop-start")
+        val Svuum: CarrierId get() = CarrierId("svuum")
+        val TaqbinSg: CarrierId get() = CarrierId("taqbin-sg")
+        val TheHumanExpress: CarrierId get() = CarrierId("the-human-express")
+        val Uparcel: CarrierId get() = CarrierId("uparcel")
+        val ValueLogistics: CarrierId get() = CarrierId("value-logistics")
+        val Welivery: CarrierId get() = CarrierId("welivery")
+        val XpectSameDay: CarrierId get() = CarrierId("xpect-same-day")
+        val AlilPost: CarrierId get() = CarrierId("alil-post")
+        val Dimex: CarrierId get() = CarrierId("dimex")
+        val DniproLlc: CarrierId get() = CarrierId("dnipro-llc")
+        val EmuExpress: CarrierId get() = CarrierId("emu-express")
+        val ExpressRu: CarrierId get() = CarrierId("express-ru")
+        val FlechaAmarilla: CarrierId get() = CarrierId("flecha-amarilla")
+        val Garantpost: CarrierId get() = CarrierId("garantpost")
+        val Kargoturk: CarrierId get() = CarrierId("kargoturk")
+        val Korexgarant: CarrierId get() = CarrierId("korexgarant")
+        val Motorex: CarrierId get() = CarrierId("motorex")
+        val Porlor: CarrierId get() = CarrierId("porlor")
+        val SparkKz: CarrierId get() = CarrierId("spark-kz")
+        val Tinypack: CarrierId get() = CarrierId("tinypack")
+        val Topdelivery: CarrierId get() = CarrierId("topdelivery")
+        val AgtKurye: CarrierId get() = CarrierId("agt-kurye")
+        val AqxLogistics: CarrierId get() = CarrierId("aqx-logistics")
+        val Domesa: CarrierId get() = CarrierId("domesa")
+        val HeronaExpress: CarrierId get() = CarrierId("herona-express")
+        val HubGroupFinalMile: CarrierId get() = CarrierId("hub-group-final-mile")
+        val Jetizz: CarrierId get() = CarrierId("jetizz")
+        val Mailex: CarrierId get() = CarrierId("mailex")
+        val JiayingExpress: CarrierId get() = CarrierId("jiaying-express")
+        val LtlKr: CarrierId get() = CarrierId("ltl-kr")
+        val OkayParcel: CarrierId get() = CarrierId("okay-parcel")
+        val TntAu: CarrierId get() = CarrierId("tnt-au")
+        val Znlogic: CarrierId get() = CarrierId("znlogic")
+        val MagicTrans: CarrierId get() = CarrierId("magic-trans")
+        val RedExpress: CarrierId get() = CarrierId("red-express")
+        val QatarPost: CarrierId get() = CarrierId("qatar-post")
+        val DpdGr: CarrierId get() = CarrierId("dpd-gr")
+        val GlobalParcelService: CarrierId get() = CarrierId("global-parcel-service")
+        val LogisticsSolution: CarrierId get() = CarrierId("logistics-solution")
+        val QuickFort: CarrierId get() = CarrierId("quick-fort")
+        val WpGround: CarrierId get() = CarrierId("wp-ground")
+        val FlightLogistics: CarrierId get() = CarrierId("flight-logistics")
+        val PeregrineShip: CarrierId get() = CarrierId("peregrine-ship")
+        val SouthwesternMotorTransport: CarrierId get() = CarrierId("southwestern-motor-transport")
+        val CraneWorldwide: CarrierId get() = CarrierId("crane-worldwide")
+        val MagnumTransportation: CarrierId get() = CarrierId("magnum-transportation")
+        val Topnic: CarrierId get() = CarrierId("topnic")
+        val Dhx: CarrierId get() = CarrierId("dhx")
+        val JbHunt: CarrierId get() = CarrierId("jb-hunt")
+        val Rohlig: CarrierId get() = CarrierId("rohlig")
+        val AllianceAirFreight: CarrierId get() = CarrierId("alliance-air-freight")
+        val Matson: CarrierId get() = CarrierId("matson")
+        val Schneider: CarrierId get() = CarrierId("schneider")
+        val Wooliiporter: CarrierId get() = CarrierId("wooliiporter")
+        val MountainMovers: CarrierId get() = CarrierId("mountain-movers")
+        val CargoTransLogistik: CarrierId get() = CarrierId("cargo-trans-logistik")
+        val EdiExpress: CarrierId get() = CarrierId("edi-express")
+        val FmdDistribution: CarrierId get() = CarrierId("fmd-distribution")
+        val JasWorldwide: CarrierId get() = CarrierId("jas-worldwide")
+        val Tiptop: CarrierId get() = CarrierId("tiptop")
+        val JumppointInternational: CarrierId get() = CarrierId("jumppoint-international")
+        val Westweg: CarrierId get() = CarrierId("westweg")
+        val Bigpost: CarrierId get() = CarrierId("bigpost")
+        val Coship: CarrierId get() = CarrierId("coship")
+        val ApdParcel: CarrierId get() = CarrierId("apd-parcel")
+        val BigfootExpress: CarrierId get() = CarrierId("bigfoot-express")
+        val BrinkTransport: CarrierId get() = CarrierId("brink-transport")
+        val CamposCadilhe: CarrierId get() = CarrierId("campos-cadilhe")
+        val Carrybee: CarrierId get() = CarrierId("carrybee")
+        val ExpressFreightNi: CarrierId get() = CarrierId("express-freight-ni")
+        val FasterShipe: CarrierId get() = CarrierId("faster-shipe")
+        val FozPost: CarrierId get() = CarrierId("foz-post")
+        val Garudavega: CarrierId get() = CarrierId("garudavega")
+        val GruberLogistics: CarrierId get() = CarrierId("gruber-logistics")
+        val Huuneh: CarrierId get() = CarrierId("huuneh")
+        val IntertownTransport: CarrierId get() = CarrierId("intertown-transport")
+        val KingSolutions: CarrierId get() = CarrierId("king-solutions")
+        val Lafasta: CarrierId get() = CarrierId("lafasta")
+        val LaserLogistics: CarrierId get() = CarrierId("laser-logistics")
+        val MoranTransportation: CarrierId get() = CarrierId("moran-transportation")
+        val MteXpress: CarrierId get() = CarrierId("mte-xpress")
+        val NovaKargo: CarrierId get() = CarrierId("nova-kargo")
+        val OxpertaExpress: CarrierId get() = CarrierId("oxperta-express")
+        val Puntopost: CarrierId get() = CarrierId("puntopost")
+        val RikaExpress: CarrierId get() = CarrierId("rika-express")
+        val RocketShipping: CarrierId get() = CarrierId("rocket-shipping")
+        val SouthPost: CarrierId get() = CarrierId("south-post")
+        val TmaCompanies: CarrierId get() = CarrierId("tma-companies")
+        val TotalTransportation: CarrierId get() = CarrierId("total-transportation")
+        val TransportesRapex: CarrierId get() = CarrierId("transportes-rapex")
+        val VelocityExpressIn: CarrierId get() = CarrierId("velocity-express-in")
+        val WalkerLogistics: CarrierId get() = CarrierId("walker-logistics")
+        val XpressFreightManagement: CarrierId get() = CarrierId("xpress-freight-management")
+        val YuexiLogistics: CarrierId get() = CarrierId("yuexi-logistics")
+        val Dongdu: CarrierId get() = CarrierId("dongdu")
+        val Zecheng: CarrierId get() = CarrierId("zecheng")
+        val Suhu: CarrierId get() = CarrierId("suhu")
+        val AlliedExpress: CarrierId get() = CarrierId("allied-express")
+        val SkynetMy: CarrierId get() = CarrierId("skynet-my")
+        val HubDelivery: CarrierId get() = CarrierId("hub-delivery")
+        val Kuqi: CarrierId get() = CarrierId("kuqi")
+        val NationalDeliverySystems: CarrierId get() = CarrierId("national-delivery-systems")
+        val BestExpressKh: CarrierId get() = CarrierId("best-express-kh")
+        val BestExpressSg: CarrierId get() = CarrierId("best-express-sg")
+        val FirstLogistics: CarrierId get() = CarrierId("first-logistics")
+        val FlashExpressLa: CarrierId get() = CarrierId("flash-express-la")
+        val JAndTCo: CarrierId get() = CarrierId("j-and-t-co")
+        val KyrgyzExpressPost: CarrierId get() = CarrierId("kyrgyz-express-post")
+        val WmgGroup: CarrierId get() = CarrierId("wmg-group")
+        val YtoPh: CarrierId get() = CarrierId("yto-ph")
+        val Aeronet: CarrierId get() = CarrierId("aeronet")
+        val ArcoSpedizioni: CarrierId get() = CarrierId("arco-spedizioni")
+        val Boxc: CarrierId get() = CarrierId("boxc")
+        val BraunsExpress: CarrierId get() = CarrierId("brauns-express")
+        val Crossflight: CarrierId get() = CarrierId("crossflight")
+        val DooraLogistics: CarrierId get() = CarrierId("doora-logistics")
+        val FastshipTh: CarrierId get() = CarrierId("fastship-th")
+        val MeitetsuUnyu: CarrierId get() = CarrierId("meitetsu-unyu")
+        val Runforint: CarrierId get() = CarrierId("runforint")
+        val TheDeliveryGroup: CarrierId get() = CarrierId("the-delivery-group")
+        val Trumpcard: CarrierId get() = CarrierId("trumpcard")
+        val Blitznow: CarrierId get() = CarrierId("blitznow")
+        val Borzo: CarrierId get() = CarrierId("borzo")
+        val Fillo: CarrierId get() = CarrierId("fillo")
+        val HlogTransportes: CarrierId get() = CarrierId("hlog-transportes")
+        val InternationalBridge: CarrierId get() = CarrierId("international-bridge")
+        val Kunzendorf: CarrierId get() = CarrierId("kunzendorf")
+        val MzzBriefdienst: CarrierId get() = CarrierId("mzz-briefdienst")
+        val PostModern: CarrierId get() = CarrierId("post-modern")
+        val Qwqer: CarrierId get() = CarrierId("qwqer")
+        val ShopiniWorld: CarrierId get() = CarrierId("shopini-world")
+        val Wpx: CarrierId get() = CarrierId("wpx")
+        val Zippee: CarrierId get() = CarrierId("zippee")
+        val DagoExpress: CarrierId get() = CarrierId("dago-express")
+        val F2Logistics: CarrierId get() = CarrierId("f2-logistics")
+        val Jlog: CarrierId get() = CarrierId("jlog")
+        val Lexship: CarrierId get() = CarrierId("lexship")
+        val Makesend: CarrierId get() = CarrierId("makesend")
+        val Navata: CarrierId get() = CarrierId("navata")
+        val TciFreight: CarrierId get() = CarrierId("tci-freight")
+        val Teleport: CarrierId get() = CarrierId("teleport")
+        val TimeMatters: CarrierId get() = CarrierId("time-matters")
+        val Vichare: CarrierId get() = CarrierId("vichare")
+        val Alphastline: CarrierId get() = CarrierId("alphastline")
+        val Dpdex: CarrierId get() = CarrierId("dpdex")
+        val CrcPost: CarrierId get() = CarrierId("crc-post")
+        val Integraa: CarrierId get() = CarrierId("integraa")
+        val Csomagpiac: CarrierId get() = CarrierId("csomagpiac")
+        val Gyujtoszallitas: CarrierId get() = CarrierId("gyujtoszallitas")
+        val HomeDeliveryTeam: CarrierId get() = CarrierId("home-delivery-team")
+        val Mixpakk: CarrierId get() = CarrierId("mixpakk")
+        val QtExpress: CarrierId get() = CarrierId("qt-express")
+        val SzamiGroup: CarrierId get() = CarrierId("szami-group")
+        val TransPack: CarrierId get() = CarrierId("trans-pack")
+        val XlsFutar: CarrierId get() = CarrierId("xls-futar")
+        val TwentyFourCurier: CarrierId get() = CarrierId("24curier")
+        val Albatomi: CarrierId get() = CarrierId("albatomi")
+        val BestCourierRo: CarrierId get() = CarrierId("best-courier-ro")
+        val Cautcurier: CarrierId get() = CarrierId("cautcurier")
+        val CorlanPostExpress: CarrierId get() = CarrierId("corlan-post-express")
+        val Curiera: CarrierId get() = CarrierId("curiera")
+        val IntelligentLogistik: CarrierId get() = CarrierId("intelligent-logistik")
+        val IrsRomexpress: CarrierId get() = CarrierId("irs-romexpress")
+        val MatyExpress: CarrierId get() = CarrierId("maty-express")
+        val OptimusCourier: CarrierId get() = CarrierId("optimus-courier")
+        val PinkPost: CarrierId get() = CarrierId("pink-post")
+        val PostaPanduri: CarrierId get() = CarrierId("posta-panduri")
+        val Sinapseria: CarrierId get() = CarrierId("sinapseria")
+        val TimeCriticalLine: CarrierId get() = CarrierId("time-critical-line")
+        val TransilvaniaPost: CarrierId get() = CarrierId("transilvania-post")
+        val WorldCourier: CarrierId get() = CarrierId("world-courier")
+        val Xpedist: CarrierId get() = CarrierId("xpedist")
+        val ActArgos: CarrierId get() = CarrierId("act-argos")
+        val AetosCourier: CarrierId get() = CarrierId("aetos-courier")
+        val AiolosCourier: CarrierId get() = CarrierId("aiolos-courier")
+        val AntCourier: CarrierId get() = CarrierId("ant-courier")
+        val AsapCouriers: CarrierId get() = CarrierId("asap-couriers")
+        val Athinaiki: CarrierId get() = CarrierId("athinaiki")
+        val BcsCourier: CarrierId get() = CarrierId("bcs-courier")
+        val BizCourier: CarrierId get() = CarrierId("biz-courier")
+        val CityCourierGr: CarrierId get() = CarrierId("city-courier-gr")
+        val Cityxpress: CarrierId get() = CarrierId("cityxpress")
+        val DirectCourierGr: CarrierId get() = CarrierId("direct-courier-gr")
+        val DkExpressGr: CarrierId get() = CarrierId("dk-express-gr")
+        val HappyCourierGr: CarrierId get() = CarrierId("happy-courier-gr")
+        val IccCourierGr: CarrierId get() = CarrierId("icc-courier-gr")
+        val KangaServices: CarrierId get() = CarrierId("kanga-services")
+        val MvpCourier: CarrierId get() = CarrierId("mvp-courier")
+        val PrismaCourier: CarrierId get() = CarrierId("prisma-courier")
+        val RapidCourierGr: CarrierId get() = CarrierId("rapid-courier-gr")
+        val RedCourierGr: CarrierId get() = CarrierId("red-courier-gr")
+        val SkyexGr: CarrierId get() = CarrierId("skyex-gr")
+        val Spourgitis: CarrierId get() = CarrierId("spourgitis")
+        val WestPostal: CarrierId get() = CarrierId("west-postal")
+        val XpCourier: CarrierId get() = CarrierId("xp-courier")
+        val OlzaLogistic: CarrierId get() = CarrierId("olza-logistic")
+        val Pointpack: CarrierId get() = CarrierId("pointpack")
+        val Quriers: CarrierId get() = CarrierId("quriers")
+        val RgwExpress: CarrierId get() = CarrierId("rgw-express")
+        val RidersExpress: CarrierId get() = CarrierId("riders-express")
+        val Crosswin: CarrierId get() = CarrierId("crosswin")
+        val EmoleExpress: CarrierId get() = CarrierId("emole-express")
+        val JetDp: CarrierId get() = CarrierId("jet-dp")
+        val Maraton: CarrierId get() = CarrierId("maraton")
+        val GordomLogistika: CarrierId get() = CarrierId("gordom-logistika")
+        val IntimeHr: CarrierId get() = CarrierId("intime-hr")
+        val Webrinq: CarrierId get() = CarrierId("webrinq")
+        val Jiayang: CarrierId get() = CarrierId("jiayang")
+        val MsgPost: CarrierId get() = CarrierId("msg-post")
+        val UPost: CarrierId get() = CarrierId("u-post")
+        val BhPosta: CarrierId get() = CarrierId("bh-posta")
+        val Cvc: CarrierId get() = CarrierId("cvc")
+        val Transpress: CarrierId get() = CarrierId("transpress")
+        val GlsUs: CarrierId get() = CarrierId("gls-us")
+        val PosteSrpske: CarrierId get() = CarrierId("poste-srpske")
+        val Trustexpress: CarrierId get() = CarrierId("trustexpress")
+        val SxwExpress: CarrierId get() = CarrierId("sxw-express")
+        val XuchuanLogistics: CarrierId get() = CarrierId("xuchuan-logistics")
+        val DkLogisticsEe: CarrierId get() = CarrierId("dk-logistics-ee")
+        val JetExpressEe: CarrierId get() = CarrierId("jet-express-ee")
+        val Samus: CarrierId get() = CarrierId("samus")
+        val SiuntosAutobusais: CarrierId get() = CarrierId("siuntos-autobusais")
+        val Zipasgo: CarrierId get() = CarrierId("zipasgo")
+        val FanCourierInternational: CarrierId get() = CarrierId("fan-courier-international")
+        val AdexAl: CarrierId get() = CarrierId("adex-al")
+        val Bypost: CarrierId get() = CarrierId("bypost")
+        val CargoExpressMk: CarrierId get() = CarrierId("cargo-express-mk")
+        val DeliveryAuto: CarrierId get() = CarrierId("delivery-auto")
+        val DmExpressMe: CarrierId get() = CarrierId("dm-express-me")
+        val ElitPost: CarrierId get() = CarrierId("elit-post")
+        val ElitePostAl: CarrierId get() = CarrierId("elite-post-al")
+        val Europoshta: CarrierId get() = CarrierId("europoshta")
+        val ExpressOneMe: CarrierId get() = CarrierId("express-one-me")
+        val FanCourierMd: CarrierId get() = CarrierId("fan-courier-md")
+        val GlobexPost: CarrierId get() = CarrierId("globex-post")
+        val Greenposta: CarrierId get() = CarrierId("greenposta")
+        val Hopexpress: CarrierId get() = CarrierId("hopexpress")
+        val IcsCouriersUa: CarrierId get() = CarrierId("ics-couriers-ua")
+        val IntexCourier: CarrierId get() = CarrierId("intex-courier")
+        val JakeluyhtioSuomi: CarrierId get() = CarrierId("jakeluyhtio-suomi")
+        val MrCourierAl: CarrierId get() = CarrierId("mr-courier-al")
+        val NtcExpress: CarrierId get() = CarrierId("ntc-express")
+        val PostInternational: CarrierId get() = CarrierId("post-international")
+        val SofexPost: CarrierId get() = CarrierId("sofex-post")
+        val TribexCourier: CarrierId get() = CarrierId("tribex-courier")
+        val UnipostExpress: CarrierId get() = CarrierId("unipost-express")
+        val XExpressRs: CarrierId get() = CarrierId("x-express-rs")
+        val XpressLogisticsLu: CarrierId get() = CarrierId("xpress-logistics-lu")
+        val FuduLogistics: CarrierId get() = CarrierId("fudu-logistics")
+        val XylShips: CarrierId get() = CarrierId("xyl-ships")
+        val BaikalService: CarrierId get() = CarrierId("baikal-service")
+        val Citytrans: CarrierId get() = CarrierId("citytrans")
+        val DalliService: CarrierId get() = CarrierId("dalli-service")
+        val DerKurier: CarrierId get() = CarrierId("der-kurier")
+        val Kurierzentrale: CarrierId get() = CarrierId("kurierzentrale")
+        val Logsis: CarrierId get() = CarrierId("logsis")
+        val LvzPost: CarrierId get() = CarrierId("lvz-post")
+        val MagnitPost: CarrierId get() = CarrierId("magnit-post")
+        val NightStarExpress: CarrierId get() = CarrierId("night-star-express")
+        val Nordbrief: CarrierId get() = CarrierId("nordbrief")
+        val Peshkariki: CarrierId get() = CarrierId("peshkariki")
+        val RailContinent: CarrierId get() = CarrierId("rail-continent")
+        val SkifCargo: CarrierId get() = CarrierId("skif-cargo")
+        val Swissconnect: CarrierId get() = CarrierId("swissconnect")
+        val Veloblitz: CarrierId get() = CarrierId("veloblitz")
+        val YandexDelivery: CarrierId get() = CarrierId("yandex-delivery")
+        val Begad: CarrierId get() = CarrierId("begad")
+        val Brics56: CarrierId get() = CarrierId("brics56")
+        val Cargomini: CarrierId get() = CarrierId("cargomini")
+        val Extrans: CarrierId get() = CarrierId("extrans")
+        val Ghapex: CarrierId get() = CarrierId("ghapex")
+        val Ruiqi: CarrierId get() = CarrierId("ruiqi")
+        val SantosEVale: CarrierId get() = CarrierId("santos-e-vale")
+        val Xinsu: CarrierId get() = CarrierId("xinsu")
+        val Yqs: CarrierId get() = CarrierId("yqs")
+        val Yusuda: CarrierId get() = CarrierId("yusuda")
+        val MemphisCourier: CarrierId get() = CarrierId("memphis-courier")
+        val FourAExpress: CarrierId get() = CarrierId("4a-express")
+        val A2bFi: CarrierId get() = CarrierId("a2b-fi")
+        val A3Transport: CarrierId get() = CarrierId("a3-transport")
+        val Afimex: CarrierId get() = CarrierId("afimex")
+        val Airtrans: CarrierId get() = CarrierId("airtrans")
+        val ApolloBudbiler: CarrierId get() = CarrierId("apollo-budbiler")
+        val BlaKurer: CarrierId get() = CarrierId("bla-kurer")
+        val BuhoLogistics: CarrierId get() = CarrierId("buho-logistics")
+        val ChicExpress: CarrierId get() = CarrierId("chic-express")
+        val CourierExpressMalta: CarrierId get() = CarrierId("courier-express-malta")
+        val Duxiuexp: CarrierId get() = CarrierId("duxiuexp")
+        val DyloExpress: CarrierId get() = CarrierId("dylo-express")
+        val Easycourier: CarrierId get() = CarrierId("easycourier")
+        val Enset: CarrierId get() = CarrierId("enset")
+        val EnviopackAr: CarrierId get() = CarrierId("enviopack-ar")
+        val EnviopackMx: CarrierId get() = CarrierId("enviopack-mx")
+        val EsbjergGods: CarrierId get() = CarrierId("esbjerg-gods")
+        val Freja: CarrierId get() = CarrierId("freja")
+        val GfLogistikk: CarrierId get() = CarrierId("gf-logistikk")
+        val GlsCa: CarrierId get() = CarrierId("gls-ca")
+        val Golucky: CarrierId get() = CarrierId("golucky")
+        val HartmannInternational: CarrierId get() = CarrierId("hartmann-international")
+        val HssTransport: CarrierId get() = CarrierId("hss-transport")
+        val HurtigGutta: CarrierId get() = CarrierId("hurtig-gutta")
+        val Interfjord: CarrierId get() = CarrierId("interfjord")
+        val ItcDelivery: CarrierId get() = CarrierId("itc-delivery")
+        val Itide: CarrierId get() = CarrierId("itide")
+        val Kaukokiito: CarrierId get() = CarrierId("kaukokiito")
+        val KurerAs: CarrierId get() = CarrierId("kurer-as")
+        val Leman: CarrierId get() = CarrierId("leman")
+        val Lillebil: CarrierId get() = CarrierId("lillebil")
+        val MebelTaxi: CarrierId get() = CarrierId("mebel-taxi")
+        val Meyership: CarrierId get() = CarrierId("meyership")
+        val MilesExpress: CarrierId get() = CarrierId("miles-express")
+        val OckCn: CarrierId get() = CarrierId("ock-cn")
+        val Ocolchonespack: CarrierId get() = CarrierId("ocolchonespack")
+        val Oohpod: CarrierId get() = CarrierId("oohpod")
+        val Pakettipiste: CarrierId get() = CarrierId("pakettipiste")
+        val Premo: CarrierId get() = CarrierId("premo")
+        val Primewell: CarrierId get() = CarrierId("primewell")
+        val QuickCouriersPk: CarrierId get() = CarrierId("quick-couriers-pk")
+        val QuickTransport: CarrierId get() = CarrierId("quick-transport")
+        val Ramberg: CarrierId get() = CarrierId("ramberg")
+        val Sandahls: CarrierId get() = CarrierId("sandahls")
+        val SendaInsular: CarrierId get() = CarrierId("senda-insular")
+        val Shiplowcost: CarrierId get() = CarrierId("shiplowcost")
+        val Smafrakt: CarrierId get() = CarrierId("smafrakt")
+        val TjwFragt: CarrierId get() = CarrierId("tjw-fragt")
+        val TmgJp: CarrierId get() = CarrierId("tmg-jp")
+        val TransgoMx: CarrierId get() = CarrierId("transgo-mx")
+        val TransportesCondesa: CarrierId get() = CarrierId("transportes-condesa")
+        val TransportsBesson: CarrierId get() = CarrierId("transports-besson")
+        val TravelExpress: CarrierId get() = CarrierId("travel-express")
+        val Trobud: CarrierId get() = CarrierId("trobud")
+        val Veoy: CarrierId get() = CarrierId("veoy")
+        val Xwwt: CarrierId get() = CarrierId("xwwt")
+        val Ziegler: CarrierId get() = CarrierId("ziegler")
+        val Zufall: CarrierId get() = CarrierId("zufall")
+        val Doobalhero: CarrierId get() = CarrierId("doobalhero")
+        val KakaoTSameDay: CarrierId get() = CarrierId("kakao-t-same-day")
+        val KurlyNextmile: CarrierId get() = CarrierId("kurly-nextmile")
+        val LxPantos: CarrierId get() = CarrierId("lx-pantos")
+        val SlxKr: CarrierId get() = CarrierId("slx-kr")
+        val YongmaLogis: CarrierId get() = CarrierId("yongma-logis")
+        val BirGundeKargo: CarrierId get() = CarrierId("bir-gunde-kargo")
+        val Cargox: CarrierId get() = CarrierId("cargox")
+        val EtkinDagitim: CarrierId get() = CarrierId("etkin-dagitim")
+        val InterGlobalKargo: CarrierId get() = CarrierId("inter-global-kargo")
+        val PamukkaleKargo: CarrierId get() = CarrierId("pamukkale-kargo")
+        val PostAnatolia: CarrierId get() = CarrierId("post-anatolia")
+        val YolKargo: CarrierId get() = CarrierId("yol-kargo")
+        val GlsNl: CarrierId get() = CarrierId("gls-nl")
+        val Akropost: CarrierId get() = CarrierId("akropost")
+        val AltcampExpress: CarrierId get() = CarrierId("altcamp-express")
+        val Fiscourier: CarrierId get() = CarrierId("fiscourier")
+        val KaizenExpress: CarrierId get() = CarrierId("kaizen-express")
+        val Kilbourne: CarrierId get() = CarrierId("kilbourne")
+        val LogisticaAlatec: CarrierId get() = CarrierId("logistica-alatec")
+        val MaamEnvios: CarrierId get() = CarrierId("maam-envios")
+        val MayCourier: CarrierId get() = CarrierId("may-courier")
+        val MundiExpress: CarrierId get() = CarrierId("mundi-express")
+        val Paqline: CarrierId get() = CarrierId("paqline")
+        val PaquexpressUrgente: CarrierId get() = CarrierId("paquexpress-urgente")
+        val RojasExpress: CarrierId get() = CarrierId("rojas-express")
+        val Servipost: CarrierId get() = CarrierId("servipost")
+        val SitraEs: CarrierId get() = CarrierId("sitra-es")
+        val TrablisaExpres: CarrierId get() = CarrierId("trablisa-expres")
+        val AlftaFrakt: CarrierId get() = CarrierId("alfta-frakt")
+        val BergenTransportSentral: CarrierId get() = CarrierId("bergen-transport-sentral")
+        val BftLogistik: CarrierId get() = CarrierId("bft-logistik")
+        val BhsLogistics: CarrierId get() = CarrierId("bhs-logistics")
+        val CtsGroup: CarrierId get() = CarrierId("cts-group")
+        val Diera: CarrierId get() = CarrierId("diera")
+        val EekLogistikk: CarrierId get() = CarrierId("eek-logistikk")
+        val EmDistribusjon: CarrierId get() = CarrierId("em-distribusjon")
+        val Fennoroad: CarrierId get() = CarrierId("fennoroad")
+        val HadelandBud: CarrierId get() = CarrierId("hadeland-bud")
+        val LoadmasterNo: CarrierId get() = CarrierId("loadmaster-no")
+        val PartsExpress: CarrierId get() = CarrierId("parts-express")
+        val ScanGlobalLogistics: CarrierId get() = CarrierId("scan-global-logistics")
+        val SpedTrans: CarrierId get() = CarrierId("sped-trans")
+        val SvennsTransport: CarrierId get() = CarrierId("svenns-transport")
+        val TotenTransport: CarrierId get() = CarrierId("toten-transport")
+        val TromsoBudbilSentral: CarrierId get() = CarrierId("tromso-budbil-sentral")
+        val TsnGroen: CarrierId get() = CarrierId("tsn-groen")
+        val Ubsend: CarrierId get() = CarrierId("ubsend")
+        val Varubud: CarrierId get() = CarrierId("varubud")
+        val Aeropaq: CarrierId get() = CarrierId("aeropaq")
+        val AlfaTransportes: CarrierId get() = CarrierId("alfa-transportes")
+        val AndesmarCargas: CarrierId get() = CarrierId("andesmar-cargas")
+        val AtivaLogistica: CarrierId get() = CarrierId("ativa-logistica")
+        val BauerExpress: CarrierId get() = CarrierId("bauer-express")
+        val BmCargo: CarrierId get() = CarrierId("bm-cargo")
+        val BrazilBorder: CarrierId get() = CarrierId("brazil-border")
+        val Buslog: CarrierId get() = CarrierId("buslog")
+        val CaribePack: CarrierId get() = CarrierId("caribe-pack")
+        val CivaCargo: CarrierId get() = CarrierId("civa-cargo")
+        val CorreosPanama: CarrierId get() = CarrierId("correos-panama")
+        val CotUy: CarrierId get() = CarrierId("cot-uy")
+        val CruzDelSurPe: CarrierId get() = CarrierId("cruz-del-sur-pe")
+        val DacUy: CarrierId get() = CarrierId("dac-uy")
+        val DialogoLogistica: CarrierId get() = CarrierId("dialogo-logistica")
+        val DomexDo: CarrierId get() = CarrierId("domex-do")
+        val EPick: CarrierId get() = CarrierId("e-pick")
+        val EuEntrego: CarrierId get() = CarrierId("eu-entrego")
+        val FavoritaTransportes: CarrierId get() = CarrierId("favorita-transportes")
+        val FlashCourier: CarrierId get() = CarrierId("flash-courier")
+        val Flechacarga: CarrierId get() = CarrierId("flechacarga")
+        val Gollog: CarrierId get() = CarrierId("gollog")
+        val HopEnvios: CarrierId get() = CarrierId("hop-envios")
+        val Iflow: CarrierId get() = CarrierId("iflow")
+        val JAndTCargoBr: CarrierId get() = CarrierId("j-and-t-cargo-br")
+        val LatamCargo: CarrierId get() = CarrierId("latam-cargo")
+        val LibertyExpress: CarrierId get() = CarrierId("liberty-express")
+        val Liftit: CarrierId get() = CarrierId("liftit")
+        val Marvisur: CarrierId get() = CarrierId("marvisur")
+        val MiraTransportes: CarrierId get() = CarrierId("mira-transportes")
+        val Movvi: CarrierId get() = CarrierId("movvi")
+        val MrwVe: CarrierId get() = CarrierId("mrw-ve")
+        val Nobordist: CarrierId get() = CarrierId("nobordist")
+        val Pickit: CarrierId get() = CarrierId("pickit")
+        val PrincesaDosCampos: CarrierId get() = CarrierId("princesa-dos-campos")
+        val Rapiboy: CarrierId get() = CarrierId("rapiboy")
+        val RapidoOchoa: CarrierId get() = CarrierId("rapido-ochoa")
+        val Recibelo: CarrierId get() = CarrierId("recibelo")
+        val Samex: CarrierId get() = CarrierId("samex")
+        val Sharf: CarrierId get() = CarrierId("sharf")
+        val Tecmar: CarrierId get() = CarrierId("tecmar")
+        val Tracopa: CarrierId get() = CarrierId("tracopa")
+        val Tramaco: CarrierId get() = CarrierId("tramaco")
+        val TransportesBertolini: CarrierId get() = CarrierId("transportes-bertolini")
+        val Treggo: CarrierId get() = CarrierId("treggo")
+        val Tupaq: CarrierId get() = CarrierId("tupaq")
+        val Uello: CarrierId get() = CarrierId("uello")
+        val UrbanoAr: CarrierId get() = CarrierId("urbano-ar")
+        val AbcCargoExpress: CarrierId get() = CarrierId("abc-cargo-express")
+        val Breaze: CarrierId get() = CarrierId("breaze")
+        val Celero: CarrierId get() = CarrierId("celero")
+        val CharkExpress: CarrierId get() = CarrierId("chark-express")
+        val ChronopostMa: CarrierId get() = CarrierId("chronopost-ma")
+        val CnExpressZa: CarrierId get() = CarrierId("cn-express-za")
+        val CorreiosCaboVerde: CarrierId get() = CarrierId("correios-cabo-verde")
+        val CtmMessagerie: CarrierId get() = CarrierId("ctm-messagerie")
+        val FastwayZa: CarrierId get() = CarrierId("fastway-za")
+        val Guepex: CarrierId get() = CarrierId("guepex")
+        val Intigo: CarrierId get() = CarrierId("intigo")
+        val MaystroDelivery: CarrierId get() = CarrierId("maystro-delivery")
+        val MmCargoServices: CarrierId get() = CarrierId("mm-cargo-services")
+        val OzonExpressMa: CarrierId get() = CarrierId("ozon-express-ma")
+        val Paps: CarrierId get() = CarrierId("paps")
+        val PickupMtaani: CarrierId get() = CarrierId("pickup-mtaani")
+        val PostnetZa: CarrierId get() = CarrierId("postnet-za")
+        val RedStarExpress: CarrierId get() = CarrierId("red-star-express")
+        val AlfaDeliveryKz: CarrierId get() = CarrierId("alfa-delivery-kz")
+        val Chapar: CarrierId get() = CarrierId("chapar")
+        val Citypak: CarrierId get() = CarrierId("citypak")
+        val FardarExpressLk: CarrierId get() = CarrierId("fardar-express-lk")
+        val Gaaubesi: CarrierId get() = CarrierId("gaaubesi")
+        val GeorgianPost: CarrierId get() = CarrierId("georgian-post")
+        val GfsExpress: CarrierId get() = CarrierId("gfs-express")
+        val JanaPost: CarrierId get() = CarrierId("jana-post")
+        val JananiExpress: CarrierId get() = CarrierId("janani-express")
+        val Koombiyo: CarrierId get() = CarrierId("koombiyo")
+        val KuwaitPost: CarrierId get() = CarrierId("kuwait-post")
+        val Mahex: CarrierId get() = CarrierId("mahex")
+        val MnpostMn: CarrierId get() = CarrierId("mnpost-mn")
+        val MongolPost: CarrierId get() = CarrierId("mongol-post")
+        val NepalCanMove: CarrierId get() = CarrierId("nepal-can-move")
+        val NomexKg: CarrierId get() = CarrierId("nomex-kg")
+        val OnwayGe: CarrierId get() = CarrierId("onway-ge")
+        val QuickboxKg: CarrierId get() = CarrierId("quickbox-kg")
+        val SendoKg: CarrierId get() = CarrierId("sendo-kg")
+        val Tipax: CarrierId get() = CarrierId("tipax")
+        val TmCargoPk: CarrierId get() = CarrierId("tm-cargo-pk")
+        val TrackingsGe: CarrierId get() = CarrierId("trackings-ge")
+        val TransExpressLk: CarrierId get() = CarrierId("trans-express-lk")
+        val TurboEg: CarrierId get() = CarrierId("turbo-eg")
+        val UnitedAz: CarrierId get() = CarrierId("united-az")
+        val Wakilni: CarrierId get() = CarrierId("wakilni")
+        val XalqGlobal: CarrierId get() = CarrierId("xalq-global")
+        val ZmcExpress: CarrierId get() = CarrierId("zmc-express")
+        val OnlogExpress: CarrierId get() = CarrierId("onlog-express")
+        val Whatsship: CarrierId get() = CarrierId("whatsship")
+        val AmazonOrder: CarrierId get() = CarrierId("amazon-order")
+        val AtualCargas: CarrierId get() = CarrierId("atual-cargas")
+        val Azems: CarrierId get() = CarrierId("azems")
+        val BestFreightCn: CarrierId get() = CarrierId("best-freight-cn")
+        val Domina: CarrierId get() = CarrierId("domina")
+        val G4sKenya: CarrierId get() = CarrierId("g4s-kenya")
+        val Khazenly: CarrierId get() = CarrierId("khazenly")
+        val MaldivesPost: CarrierId get() = CarrierId("maldives-post")
+        val Patrus: CarrierId get() = CarrierId("patrus")
+        val ReunidasCargas: CarrierId get() = CarrierId("reunidas-cargas")
+        val SilpoPack: CarrierId get() = CarrierId("silpo-pack")
+        val SprintEg: CarrierId get() = CarrierId("sprint-eg")
+        val ViaPajucara: CarrierId get() = CarrierId("via-pajucara")
+        val FtdNz: CarrierId get() = CarrierId("ftd-nz")
+        val Ader: CarrierId get() = CarrierId("ader")
+        val Aparcels: CarrierId get() = CarrierId("aparcels")
+        val CargoInternational: CarrierId get() = CarrierId("cargo-international")
+        val Cargoboard: CarrierId get() = CarrierId("cargoboard")
+        val ColisGrosVolume: CarrierId get() = CarrierId("colis-gros-volume")
+        val ConwestLogistics: CarrierId get() = CarrierId("conwest-logistics")
+        val EcCourierNetwork: CarrierId get() = CarrierId("ec-courier-network")
+        val Expressgodo: CarrierId get() = CarrierId("expressgodo")
+        val FiegeNetherlands: CarrierId get() = CarrierId("fiege-netherlands")
+        val Furdeco: CarrierId get() = CarrierId("furdeco")
+        val GuernseyPost: CarrierId get() = CarrierId("guernsey-post")
+        val Hellmann: CarrierId get() = CarrierId("hellmann")
+        val Hintzen: CarrierId get() = CarrierId("hintzen")
+        val IsleOfManPost: CarrierId get() = CarrierId("isle-of-man-post")
+        val Jidi11000miles: CarrierId get() = CarrierId("jidi-11000miles")
+        val KdzExpress: CarrierId get() = CarrierId("kdz-express")
+        val KleineSpedition: CarrierId get() = CarrierId("kleine-spedition")
+        val Lionwheel: CarrierId get() = CarrierId("lionwheel")
+        val Mazet: CarrierId get() = CarrierId("mazet")
+        val MeyerJumbo: CarrierId get() = CarrierId("meyer-jumbo")
+        val Multidrop: CarrierId get() = CarrierId("multidrop")
+        val Palletforce: CarrierId get() = CarrierId("palletforce")
+        val Palletonline: CarrierId get() = CarrierId("palletonline")
+        val PdsDirect: CarrierId get() = CarrierId("pds-direct")
+        val PosteSanMarino: CarrierId get() = CarrierId("poste-san-marino")
+        val Pwb: CarrierId get() = CarrierId("pwb")
+        val Schaeflein: CarrierId get() = CarrierId("schaeflein")
+        val TdvGroup: CarrierId get() = CarrierId("tdv-group")
+        val TransnetCouriers: CarrierId get() = CarrierId("transnet-couriers")
+        val Trusk: CarrierId get() = CarrierId("trusk")
+        val Tuffnells: CarrierId get() = CarrierId("tuffnells")
+        val UnitedPalletNetwork: CarrierId get() = CarrierId("united-pallet-network")
+        val WalkersTransport: CarrierId get() = CarrierId("walkers-transport")
+        val AltexCurier: CarrierId get() = CarrierId("altex-curier")
+        val AtcExpress: CarrierId get() = CarrierId("atc-express")
+        val GbsBroker: CarrierId get() = CarrierId("gbs-broker")
+        val RohligSuus: CarrierId get() = CarrierId("rohlig-suus")
+        val Szendex: CarrierId get() = CarrierId("szendex")
+        val Unitrade: CarrierId get() = CarrierId("unitrade")
+        val Viapost: CarrierId get() = CarrierId("viapost")
+        val AlohaFreight: CarrierId get() = CarrierId("aloha-freight")
+        val TwoDayTransportation: CarrierId get() = CarrierId("two-day-transportation")
+        val WesternPost: CarrierId get() = CarrierId("western-post")
+        val ActLogistics: CarrierId get() = CarrierId("act-logistics")
+        val AdsIntl: CarrierId get() = CarrierId("ads-intl")
+        val AirwaysCourierIn: CarrierId get() = CarrierId("airways-courier-in")
+        val AlphaCargoTh: CarrierId get() = CarrierId("alpha-cargo-th")
+        val AslAsia: CarrierId get() = CarrierId("asl-asia")
+        val Chemcouriers: CarrierId get() = CarrierId("chemcouriers")
+        val CristaoShipping: CarrierId get() = CarrierId("cristao-shipping")
+        val Deleo: CarrierId get() = CarrierId("deleo")
+        val Delibox: CarrierId get() = CarrierId("delibox")
+        val DpdHk: CarrierId get() = CarrierId("dpd-hk")
+        val FastExpressCargo: CarrierId get() = CarrierId("fast-express-cargo")
+        val FastExpressTr: CarrierId get() = CarrierId("fast-express-tr")
+        val FocusLogisticsIl: CarrierId get() = CarrierId("focus-logistics-il")
+        val Fynex: CarrierId get() = CarrierId("fynex")
+        val GkGlobalKr: CarrierId get() = CarrierId("gk-global-kr")
+        val IntrasJp: CarrierId get() = CarrierId("intras-jp")
+        val JpLogistics: CarrierId get() = CarrierId("jp-logistics")
+        val KexpressIl: CarrierId get() = CarrierId("kexpress-il")
+        val KhubaniAirPack: CarrierId get() = CarrierId("khubani-air-pack")
+        val LexTh: CarrierId get() = CarrierId("lex-th")
+        val Line1Logistics: CarrierId get() = CarrierId("line-1-logistics")
+        val Litexpress: CarrierId get() = CarrierId("litexpress")
+        val M5Continent: CarrierId get() = CarrierId("m5-continent")
+        val MaxExpressAe: CarrierId get() = CarrierId("max-express-ae")
+        val Movicarga: CarrierId get() = CarrierId("movicarga")
+        val NewayTransport: CarrierId get() = CarrierId("neway-transport")
+        val PmlTw: CarrierId get() = CarrierId("pml-tw")
+        val QiantongHk: CarrierId get() = CarrierId("qiantong-hk")
+        val RelayExpress: CarrierId get() = CarrierId("relay-express")
+        val Sgxpress: CarrierId get() = CarrierId("sgxpress")
+        val ShipwaysIn: CarrierId get() = CarrierId("shipways-in")
+        val ShivaInnovatrix: CarrierId get() = CarrierId("shiva-innovatrix")
+        val UseaExpress: CarrierId get() = CarrierId("usea-express")
+        val Wyngs: CarrierId get() = CarrierId("wyngs")
+        val Xindus: CarrierId get() = CarrierId("xindus")
+        val Xportel: CarrierId get() = CarrierId("xportel")
+        val Starintlship: CarrierId get() = CarrierId("starintlship")
+        val Jetspeed: CarrierId get() = CarrierId("jetspeed")
+        val Pdu: CarrierId get() = CarrierId("pdu")
+        val Byt: CarrierId get() = CarrierId("byt")
+        val Jch: CarrierId get() = CarrierId("jch")
+        val Ywbz: CarrierId get() = CarrierId("ywbz")
+        val GlsHu: CarrierId get() = CarrierId("gls-hu")
+        val Muser: CarrierId get() = CarrierId("muser")
+        val ZhongzhouLogistics: CarrierId get() = CarrierId("zhongzhou-logistics")
+        val AHartrodt: CarrierId get() = CarrierId("a-hartrodt")
+        val AerolineasArgentinasCargo: CarrierId get() = CarrierId("aerolineas-argentinas-cargo")
+        val AirEuropaCargo: CarrierId get() = CarrierId("air-europa-cargo")
+        val AirGreenland: CarrierId get() = CarrierId("air-greenland")
+        val AkasaAirCargo: CarrierId get() = CarrierId("akasa-air-cargo")
+        val AlfaMensajes: CarrierId get() = CarrierId("alfa-mensajes")
+        val AstralAviation: CarrierId get() = CarrierId("astral-aviation")
+        val AtlanticContainerLine: CarrierId get() = CarrierId("atlantic-container-line")
+        val Benben: CarrierId get() = CarrierId("benben")
+        val BermudaContainerLine: CarrierId get() = CarrierId("bermuda-container-line")
+        val BobGo: CarrierId get() = CarrierId("bob-go")
+        val CadenaCourier: CarrierId get() = CarrierId("cadena-courier")
+        val CalidexCourier: CarrierId get() = CarrierId("calidex-courier")
+        val Certipostal: CarrierId get() = CarrierId("certipostal")
+        val CescoLogistics: CarrierId get() = CarrierId("cesco-logistics")
+        val CitilinkCargo: CarrierId get() = CarrierId("citilink-cargo")
+        val ConexionesEmpresariales: CarrierId get() = CarrierId("conexiones-empresariales")
+        val Cootranstame: CarrierId get() = CarrierId("cootranstame")
+        val CordeliaShipping: CarrierId get() = CarrierId("cordelia-shipping")
+        val Cotaxi: CarrierId get() = CarrierId("cotaxi")
+        val CourieritNz: CarrierId get() = CarrierId("courierit-nz")
+        val DongjinShipping: CarrierId get() = CarrierId("dongjin-shipping")
+        val DpdBy: CarrierId get() = CarrierId("dpd-by")
+        val DpdRu: CarrierId get() = CarrierId("dpd-ru")
+        val Dypaq: CarrierId get() = CarrierId("dypaq")
+        val Eimskip: CarrierId get() = CarrierId("eimskip")
+        val EllermanCityLiners: CarrierId get() = CarrierId("ellerman-city-liners")
+        val EnviamosComunicaciones: CarrierId get() = CarrierId("enviamos-comunicaciones")
+        val EpexColombia: CarrierId get() = CarrierId("epex-colombia")
+        val EsmLogistica: CarrierId get() = CarrierId("esm-logistica")
+        val EthiopianCargo: CarrierId get() = CarrierId("ethiopian-cargo")
+        val EvergreenLine: CarrierId get() = CarrierId("evergreen-line")
+        val Feima: CarrierId get() = CarrierId("feima")
+        val FlowProgressiveLogistics: CarrierId get() = CarrierId("flow-progressive-logistics")
+        val FreightClub: CarrierId get() = CarrierId("freight-club")
+        val G2Ocean: CarrierId get() = CarrierId("g2-ocean")
+        val GarudaIndonesiaCargo: CarrierId get() = CarrierId("garuda-indonesia-cargo")
+        val Genei: CarrierId get() = CarrierId("genei")
+        val Globkurier: CarrierId get() = CarrierId("globkurier")
+        val HecnyShipping: CarrierId get() = CarrierId("hecny-shipping")
+        val HedeShipping: CarrierId get() = CarrierId("hede-shipping")
+        val HeungALine: CarrierId get() = CarrierId("heung-a-line")
+        val Hgd: CarrierId get() = CarrierId("hgd")
+        val HoeghAutoliners: CarrierId get() = CarrierId("hoegh-autoliners")
+        val HonourLaneShipping: CarrierId get() = CarrierId("honour-lane-shipping")
+        val HuaExpress: CarrierId get() = CarrierId("hua-express")
+        val IbexExpressBo: CarrierId get() = CarrierId("ibex-express-bo")
+        val IcasaCargo: CarrierId get() = CarrierId("icasa-cargo")
+        val IndigoCargo: CarrierId get() = CarrierId("indigo-cargo")
+        val KLineRoro: CarrierId get() = CarrierId("k-line-roro")
+        val KenyaAirwaysCargo: CarrierId get() = CarrierId("kenya-airways-cargo")
+        val LaljiMuljiTransport: CarrierId get() = CarrierId("lalji-mulji-transport")
+        val Lerdex: CarrierId get() = CarrierId("lerdex")
+        val Leschaco: CarrierId get() = CarrierId("leschaco")
+        val Marken: CarrierId get() = CarrierId("marken")
+        val MolAce: CarrierId get() = CarrierId("mol-ace")
+        val Navex: CarrierId get() = CarrierId("navex")
+        val Navlungo: CarrierId get() = CarrierId("navlungo")
+        val OtsAstracon: CarrierId get() = CarrierId("ots-astracon")
+        val PacificInternationalLines: CarrierId get() = CarrierId("pacific-international-lines")
+        val Paqmex: CarrierId get() = CarrierId("paqmex")
+        val PaqueteriaVencedor: CarrierId get() = CarrierId("paqueteria-vencedor")
+        val Parcel2go: CarrierId get() = CarrierId("parcel2go")
+        val Parcelninja: CarrierId get() = CarrierId("parcelninja")
+        val ProconExpressLines: CarrierId get() = CarrierId("procon-express-lines")
+        val ProntoEnvios: CarrierId get() = CarrierId("pronto-envios")
+        val QatarAirwaysCargo: CarrierId get() = CarrierId("qatar-airways-cargo")
+        val Redecarga: CarrierId get() = CarrierId("redecarga")
+        val RmLogistics: CarrierId get() = CarrierId("rm-logistics")
+        val RosaliaExpress: CarrierId get() = CarrierId("rosalia-express")
+        val SacoShippingLine: CarrierId get() = CarrierId("saco-shipping-line")
+        val SalamPacificIndonesiaLines: CarrierId get() = CarrierId("salam-pacific-indonesia-lines")
+        val SallaumLines: CarrierId get() = CarrierId("sallaum-lines")
+        val SeaLegendLine: CarrierId get() = CarrierId("sea-legend-line")
+        val SflWorldwide: CarrierId get() = CarrierId("sfl-worldwide")
+        val Sheensync: CarrierId get() = CarrierId("sheensync")
+        val SinokorMerchantMarine: CarrierId get() = CarrierId("sinokor-merchant-marine")
+        val SmLine: CarrierId get() = CarrierId("sm-line")
+        val SpeditionMoeller: CarrierId get() = CarrierId("spedition-moeller")
+        val TailwindShippingLines: CarrierId get() = CarrierId("tailwind-shipping-lines")
+        val TantoIntimLine: CarrierId get() = CarrierId("tanto-intim-line")
+        val ThaiAirwaysCargo: CarrierId get() = CarrierId("thai-airways-cargo")
+        val Transdirect: CarrierId get() = CarrierId("transdirect")
+        val TranslinkShipping: CarrierId get() = CarrierId("translink-shipping")
+        val TransportesChevalier: CarrierId get() = CarrierId("transportes-chevalier")
+        val Tuomeida: CarrierId get() = CarrierId("tuomeida")
+        val UmacCargo: CarrierId get() = CarrierId("umac-cargo")
+        val UnitedAfricaFeederLine: CarrierId get() = CarrierId("united-africa-feeder-line")
+        val VolarisCargo: CarrierId get() = CarrierId("volaris-cargo")
+        val WalleniusWilhelmsen: CarrierId get() = CarrierId("wallenius-wilhelmsen")
+        val WestjetCargo: CarrierId get() = CarrierId("westjet-cargo")
+        val Whwdt: CarrierId get() = CarrierId("whwdt")
+        val Xingyou: CarrierId get() = CarrierId("xingyou")
+        val Yitu: CarrierId get() = CarrierId("yitu")
+        val Yuanpeng: CarrierId get() = CarrierId("yuanpeng")
+        val Ywd: CarrierId get() = CarrierId("ywd")
+        val Pigeonship: CarrierId get() = CarrierId("pigeonship")
+        val TwentyOneExpressId: CarrierId get() = CarrierId("21-express-id")
+        val AcplCargo: CarrierId get() = CarrierId("acpl-cargo")
+        val AirInuit: CarrierId get() = CarrierId("air-inuit")
+        val CoscoShippingLines: CarrierId get() = CarrierId("cosco-shipping-lines")
+        val Hmm: CarrierId get() = CarrierId("hmm")
+        val JtlExpressId: CarrierId get() = CarrierId("jtl-express-id")
+        val Kmtc: CarrierId get() = CarrierId("kmtc")
+        val Maersk: CarrierId get() = CarrierId("maersk")
+        val Msc: CarrierId get() = CarrierId("msc")
+        val OceanNetworkExpress: CarrierId get() = CarrierId("ocean-network-express")
+        val Oocl: CarrierId get() = CarrierId("oocl")
+        val Spedire: CarrierId get() = CarrierId("spedire")
+        val SwireShipping: CarrierId get() = CarrierId("swire-shipping")
+        val WanHai: CarrierId get() = CarrierId("wan-hai")
+        val YangMing: CarrierId get() = CarrierId("yang-ming")
+        val Zim: CarrierId get() = CarrierId("zim")
+        val Amass: CarrierId get() = CarrierId("amass")
+        val CkLine: CarrierId get() = CarrierId("ck-line")
+        val Danx: CarrierId get() = CarrierId("danx")
+        val GaintLogistic: CarrierId get() = CarrierId("gaint-logistic")
+        val Milaha: CarrierId get() = CarrierId("milaha")
+        val PhantomCouriers: CarrierId get() = CarrierId("phantom-couriers")
+        val Romocean: CarrierId get() = CarrierId("romocean")
+        val SarjakContainerLines: CarrierId get() = CarrierId("sarjak-container-lines")
+        val Topparcel: CarrierId get() = CarrierId("topparcel")
+        val UsendChile: CarrierId get() = CarrierId("usend-chile")
+        val VascoMaritime: CarrierId get() = CarrierId("vasco-maritime")
+        val ApmLogistics: CarrierId get() = CarrierId("apm-logistics")
+        val BimanBangladesh: CarrierId get() = CarrierId("biman-bangladesh")
+        val Gintracom: CarrierId get() = CarrierId("gintracom")
+        val HapagLloyd: CarrierId get() = CarrierId("hapag-lloyd")
+        val TransglobalExpress: CarrierId get() = CarrierId("transglobal-express")
+        val TurkonLine: CarrierId get() = CarrierId("turkon-line")
+        val AirasiaCargo: CarrierId get() = CarrierId("airasia-cargo")
+        val Cargolux: CarrierId get() = CarrierId("cargolux")
+        val CopaAirlinesCargo: CarrierId get() = CarrierId("copa-airlines-cargo")
+        val DaytonaExpress: CarrierId get() = CarrierId("daytona-express")
+        val DragonflyNl: CarrierId get() = CarrierId("dragonfly-nl")
+        val DoraGate: CarrierId get() = CarrierId("dora-gate")
+        val Huiyu: CarrierId get() = CarrierId("huiyu")
+        val EmoTrans: CarrierId get() = CarrierId("emo-trans")
+        val NumarkTransportation: CarrierId get() = CarrierId("numark-transportation")
+        val PolarExpress: CarrierId get() = CarrierId("polar-express")
+        val GoodExpressUs: CarrierId get() = CarrierId("good-express-us")
+        val SwissUniversalExpress: CarrierId get() = CarrierId("swiss-universal-express")
+        val KongaKxpress: CarrierId get() = CarrierId("konga-kxpress")
+        val WooriTaekbae: CarrierId get() = CarrierId("woori-taekbae")
+        val DatianLogistics: CarrierId get() = CarrierId("datian-logistics")
+        val HongtaiLogistics: CarrierId get() = CarrierId("hongtai-logistics")
+        val JingguangLogistics: CarrierId get() = CarrierId("jingguang-logistics")
+        val Padtf: CarrierId get() = CarrierId("padtf")
+        val SutengExpress: CarrierId get() = CarrierId("suteng-express")
+        val YaoqiLogistics: CarrierId get() = CarrierId("yaoqi-logistics")
+        val YuxinLogistics: CarrierId get() = CarrierId("yuxin-logistics")
+        val ZtoFreight: CarrierId get() = CarrierId("zto-freight")
+        val Activos24: CarrierId get() = CarrierId("activos24")
+        val BenniaoExpress: CarrierId get() = CarrierId("benniao-express")
+        val DisuLogistics: CarrierId get() = CarrierId("disu-logistics")
+        val FeibaoLogistics: CarrierId get() = CarrierId("feibao-logistics")
+        val HuaqiExpress: CarrierId get() = CarrierId("huaqi-express")
+        val LindaoExpress: CarrierId get() = CarrierId("lindao-express")
+        val RiyuLogistics: CarrierId get() = CarrierId("riyu-logistics")
+        val WanjiaLogistics: CarrierId get() = CarrierId("wanjia-logistics")
+        val Fsqh: CarrierId get() = CarrierId("fsqh")
+        val LedaExpress: CarrierId get() = CarrierId("leda-express")
+        val Qlgj: CarrierId get() = CarrierId("qlgj")
+        val Coretrails: CarrierId get() = CarrierId("coretrails")
+        val Warp: CarrierId get() = CarrierId("warp")
+        val AtcLogistical: CarrierId get() = CarrierId("atc-logistical")
+        val CorreosGuatemala: CarrierId get() = CarrierId("correos-guatemala")
+        val JustShipSg: CarrierId get() = CarrierId("just-ship-sg")
+        val Prd: CarrierId get() = CarrierId("prd")
+        val ChinaAirlinesCargo: CarrierId get() = CarrierId("china-airlines-cargo")
+        val Cargologic: CarrierId get() = CarrierId("cargologic")
+        val CuLines: CarrierId get() = CarrierId("cu-lines")
+        val Marfret: CarrierId get() = CarrierId("marfret")
+        val Skyquick: CarrierId get() = CarrierId("skyquick")
+        val TsLines: CarrierId get() = CarrierId("ts-lines")
+        val Gti: CarrierId get() = CarrierId("gti")
+        val Yji: CarrierId get() = CarrierId("yji")
+        val Arkas: CarrierId get() = CarrierId("arkas")
+        val PashaHawaii: CarrierId get() = CarrierId("pasha-hawaii")
+        val SeaboardMarine: CarrierId get() = CarrierId("seaboard-marine")
+        val AirArabiaCargo: CarrierId get() = CarrierId("air-arabia-cargo")
+        val GoldStarLine: CarrierId get() = CarrierId("gold-star-line")
+        val SrilankanCargo: CarrierId get() = CarrierId("srilankan-cargo")
+        val Callcourier: CarrierId get() = CarrierId("callcourier")
+        val Aquantuo: CarrierId get() = CarrierId("aquantuo")
+        val HitCargoNicaragua: CarrierId get() = CarrierId("hit-cargo-nicaragua")
+        val InterparcelAu: CarrierId get() = CarrierId("interparcel-au")
+        val InterparcelUk: CarrierId get() = CarrierId("interparcel-uk")
+        val Kargolife: CarrierId get() = CarrierId("kargolife")
+        val ShipagentIn: CarrierId get() = CarrierId("shipagent-in")
+        val CambodiaPost: CarrierId get() = CarrierId("cambodia-post")
+        val CommerciveParcel: CarrierId get() = CarrierId("commercive-parcel")
+        val MbeEs: CarrierId get() = CarrierId("mbe-es")
+        val PlaneteCourrier: CarrierId get() = CarrierId("planete-courrier")
+        val BoothsLogistics: CarrierId get() = CarrierId("booths-logistics")
+        val DragonflyAu: CarrierId get() = CarrierId("dragonfly-au")
+        val CtlGroupPl: CarrierId get() = CarrierId("ctl-group-pl")
+        val Shengao: CarrierId get() = CarrierId("shengao")
+        val Chengchain: CarrierId get() = CarrierId("chengchain")
+        val EdPost: CarrierId get() = CarrierId("ed-post")
+        val Hcrd: CarrierId get() = CarrierId("hcrd")
+        val Hdgj: CarrierId get() = CarrierId("hdgj")
+        val Hhh: CarrierId get() = CarrierId("hhh")
+        val Hjyt: CarrierId get() = CarrierId("hjyt")
+        val Hytd: CarrierId get() = CarrierId("hytd")
+        val Jgex: CarrierId get() = CarrierId("jgex")
+        val Jthq: CarrierId get() = CarrierId("jthq")
+        val LuluExpress: CarrierId get() = CarrierId("lulu-express")
+        val Qqwy: CarrierId get() = CarrierId("qqwy")
+        val Qyun: CarrierId get() = CarrierId("qyun")
+        val Shilianxin: CarrierId get() = CarrierId("shilianxin")
+        val Suocang: CarrierId get() = CarrierId("suocang")
+        val Szctc: CarrierId get() = CarrierId("szctc")
+        val Vyang: CarrierId get() = CarrierId("vyang")
+        val Wokexp: CarrierId get() = CarrierId("wokexp")
+        val XsExpress: CarrierId get() = CarrierId("xs-express")
+        val Zxsy: CarrierId get() = CarrierId("zxsy")
+        val AslTrack: CarrierId get() = CarrierId("asl-track")
+        val Bulongguoji: CarrierId get() = CarrierId("bulongguoji")
+        val Huayutong: CarrierId get() = CarrierId("huayutong")
+        val Jytd: CarrierId get() = CarrierId("jytd")
+        val KekeInternational: CarrierId get() = CarrierId("keke-international")
+        val Meitongda: CarrierId get() = CarrierId("meitongda")
+        val SdhExpress: CarrierId get() = CarrierId("sdh-express")
+        val SdkExpress: CarrierId get() = CarrierId("sdk-express")
+        val Wcxex: CarrierId get() = CarrierId("wcxex")
+        val WeLogistics: CarrierId get() = CarrierId("we-logistics")
+        val XysLogistics: CarrierId get() = CarrierId("xys-logistics")
+        val Ycex: CarrierId get() = CarrierId("ycex")
+        val Centex: CarrierId get() = CarrierId("centex")
+        val GsmNton: CarrierId get() = CarrierId("gsm-nton")
+        val Arriival: CarrierId get() = CarrierId("arriival")
+        val Babyxpress: CarrierId get() = CarrierId("babyxpress")
+        val SendyExpress: CarrierId get() = CarrierId("sendy-express")
+        val SpcWorldwideExpress: CarrierId get() = CarrierId("spc-worldwide-express")
+        val Srj: CarrierId get() = CarrierId("srj")
+        val UniconExpressUs: CarrierId get() = CarrierId("unicon-express-us")
+        val Xendnow: CarrierId get() = CarrierId("xendnow")
+        val Ylexp: CarrierId get() = CarrierId("ylexp")
+        val Z1Express: CarrierId get() = CarrierId("z1-express")
+        val Austway: CarrierId get() = CarrierId("austway")
+        val Topest: CarrierId get() = CarrierId("topest")
+        val Expeditors: CarrierId get() = CarrierId("expeditors")
+        val Jomkirim: CarrierId get() = CarrierId("jomkirim")
+        val NextSmartShip: CarrierId get() = CarrierId("next-smart-ship")
+        val FstExpress: CarrierId get() = CarrierId("fst-express")
+        val HighEnergyTransport: CarrierId get() = CarrierId("high-energy-transport")
+        val Iberomail: CarrierId get() = CarrierId("iberomail")
+        val Iqfulfillment: CarrierId get() = CarrierId("iqfulfillment")
+        val KingDelivery: CarrierId get() = CarrierId("king-delivery")
+        val LatamYou: CarrierId get() = CarrierId("latam-you")
+        val PassTheParcel: CarrierId get() = CarrierId("pass-the-parcel")
+        val Tfmxpress: CarrierId get() = CarrierId("tfmxpress")
+        val HuahaiExpress: CarrierId get() = CarrierId("huahai-express")
+        val Blackhaul: CarrierId get() = CarrierId("blackhaul")
+        val PrimetimeExpress: CarrierId get() = CarrierId("primetime-express")
+        val TmwExpress: CarrierId get() = CarrierId("tmw-express")
+        val Daraii: CarrierId get() = CarrierId("daraii")
+        val Masspack: CarrierId get() = CarrierId("masspack")
+        val SkynetIn: CarrierId get() = CarrierId("skynet-in")
+        val GlsCz: CarrierId get() = CarrierId("gls-cz")
+        val AnhuaInternational: CarrierId get() = CarrierId("anhua-international")
+        val GlsSk: CarrierId get() = CarrierId("gls-sk")
+        val LingxunLogistics: CarrierId get() = CarrierId("lingxun-logistics")
+        val Ljs: CarrierId get() = CarrierId("ljs")
+        val Sunson: CarrierId get() = CarrierId("sunson")
+        val Tongxi: CarrierId get() = CarrierId("tongxi")
+        val GlsSi: CarrierId get() = CarrierId("gls-si")
+        val DpdCn: CarrierId get() = CarrierId("dpd-cn")
+        val DyjExpress: CarrierId get() = CarrierId("dyj-express")
+        val Eudore: CarrierId get() = CarrierId("eudore")
+        val HdExpress: CarrierId get() = CarrierId("hd-express")
+        val Jytwl: CarrierId get() = CarrierId("jytwl")
+        val QinhangTransportation: CarrierId get() = CarrierId("qinhang-transportation")
+        val USpeedExpress: CarrierId get() = CarrierId("u-speed-express")
+        val XunTianInternational: CarrierId get() = CarrierId("xun-tian-international")
+        val AbxExpress: CarrierId get() = CarrierId("abx-express")
+        val Bjytsywl: CarrierId get() = CarrierId("bjytsywl")
+        val BluegraceLogistics: CarrierId get() = CarrierId("bluegrace-logistics")
+        val BvcLogistics: CarrierId get() = CarrierId("bvc-logistics")
+        val Hjwl: CarrierId get() = CarrierId("hjwl")
+        val Hotwms: CarrierId get() = CarrierId("hotwms")
+        val YjsChina: CarrierId get() = CarrierId("yjs-china")
+        val GlsRo: CarrierId get() = CarrierId("gls-ro")
+        val InfotecServizi: CarrierId get() = CarrierId("infotec-servizi")
+        val LaNuovaPosta: CarrierId get() = CarrierId("la-nuova-posta")
+        val MailExpressIt: CarrierId get() = CarrierId("mail-express-it")
+        val MailRunner: CarrierId get() = CarrierId("mail-runner")
+        val PostAndPost: CarrierId get() = CarrierId("post-and-post")
+        val PostaExpress: CarrierId get() = CarrierId("posta-express")
+        val PostaNetwork: CarrierId get() = CarrierId("posta-network")
+        val Sicilposte: CarrierId get() = CarrierId("sicilposte")
+        val SmartpostGenova: CarrierId get() = CarrierId("smartpost-genova")
+        val SpikeExpress: CarrierId get() = CarrierId("spike-express")
+        val Zerodistanze: CarrierId get() = CarrierId("zerodistanze")
+        val ClassPackage: CarrierId get() = CarrierId("class-package")
+        val ExigentExpress: CarrierId get() = CarrierId("exigent-express")
+        val HainanAirlinesCargo: CarrierId get() = CarrierId("hainan-airlines-cargo")
+        val RanExpress: CarrierId get() = CarrierId("ran-express")
+        val AbestExpress: CarrierId get() = CarrierId("abest-express")
+        val Anjiexin56: CarrierId get() = CarrierId("anjiexin56")
+        val Annengyuntong: CarrierId get() = CarrierId("annengyuntong")
+        val AtlasShippers: CarrierId get() = CarrierId("atlas-shippers")
+        val Chinastarlogistics: CarrierId get() = CarrierId("chinastarlogistics")
+        val Cloudlogistics365: CarrierId get() = CarrierId("cloudlogistics365")
+        val Cyxfx: CarrierId get() = CarrierId("cyxfx")
+        val DarnaExpress: CarrierId get() = CarrierId("darna-express")
+        val ForexCargo: CarrierId get() = CarrierId("forex-cargo")
+        val ForexCargoAu: CarrierId get() = CarrierId("forex-cargo-au")
+        val FutaExpress: CarrierId get() = CarrierId("futa-express")
+        val Global99: CarrierId get() = CarrierId("global99")
+        val Gopost: CarrierId get() = CarrierId("gopost")
+        val HighlightExpress: CarrierId get() = CarrierId("highlight-express")
+        val HopNhat: CarrierId get() = CarrierId("hop-nhat")
+        val Hpexpress: CarrierId get() = CarrierId("hpexpress")
+        val Hubologistics: CarrierId get() = CarrierId("hubologistics")
+        val JohnnyAirCargo: CarrierId get() = CarrierId("johnny-air-cargo")
+        val Longtengus: CarrierId get() = CarrierId("longtengus")
+        val ManilaForwarder: CarrierId get() = CarrierId("manila-forwarder")
+        val NascoExpress: CarrierId get() = CarrierId("nasco-express")
+        val NetcoPost: CarrierId get() = CarrierId("netco-post")
+        val NewPostVn: CarrierId get() = CarrierId("new-post-vn")
+        val PinasCargo: CarrierId get() = CarrierId("pinas-cargo")
+        val Pinoy24: CarrierId get() = CarrierId("pinoy24")
+        val PlusCargo: CarrierId get() = CarrierId("plus-cargo")
+        val ProshipVn: CarrierId get() = CarrierId("proship-vn")
+        val RafPh: CarrierId get() = CarrierId("raf-ph")
+        val Supership: CarrierId get() = CarrierId("supership")
+        val TikinowLogistics: CarrierId get() = CarrierId("tikinow-logistics")
+        val Torbon: CarrierId get() = CarrierId("torbon")
+        val Wlkgo: CarrierId get() = CarrierId("wlkgo")
+        val Yijiangky: CarrierId get() = CarrierId("yijiangky")
+        val Ztcce: CarrierId get() = CarrierId("ztcce")
+        val TwentyFourPlus: CarrierId get() = CarrierId("24plus")
+        val AccurateCourier: CarrierId get() = CarrierId("accurate-courier")
+        val AirTahitiNuiCargo: CarrierId get() = CarrierId("air-tahiti-nui-cargo")
+        val Akaz: CarrierId get() = CarrierId("akaz")
+        val AlaskaAirCargo: CarrierId get() = CarrierId("alaska-air-cargo")
+        val AlohaAirCargo: CarrierId get() = CarrierId("aloha-air-cargo")
+        val Bejot: CarrierId get() = CarrierId("bejot")
+        val Bester: CarrierId get() = CarrierId("bester")
+        val BmExpress: CarrierId get() = CarrierId("bm-express")
+        val Boxme: CarrierId get() = CarrierId("boxme")
+        val Buyer1688: CarrierId get() = CarrierId("buyer1688")
+        val CargoPartner: CarrierId get() = CarrierId("cargo-partner")
+        val Cargo24: CarrierId get() = CarrierId("cargo24")
+        val Chinaqingguan: CarrierId get() = CarrierId("chinaqingguan")
+        val CourierConnection: CarrierId get() = CarrierId("courier-connection")
+        val Crowley: CarrierId get() = CarrierId("crowley")
+        val Crst: CarrierId get() = CarrierId("crst")
+        val CsLogistics: CarrierId get() = CarrierId("cs-logistics")
+        val Diakon: CarrierId get() = CarrierId("diakon")
+        val DiamondLine: CarrierId get() = CarrierId("diamond-line")
+        val DouglasExpress: CarrierId get() = CarrierId("douglas-express")
+        val Dyexpress: CarrierId get() = CarrierId("dyexpress")
+        val Epaka: CarrierId get() = CarrierId("epaka")
+        val Esoway: CarrierId get() = CarrierId("esoway")
+        val Eurosender: CarrierId get() = CarrierId("eurosender")
+        val EvertsAirCargo: CarrierId get() = CarrierId("everts-air-cargo")
+        val Express2global: CarrierId get() = CarrierId("express2global")
+        val FastEst: CarrierId get() = CarrierId("fast-est")
+        val Fracht: CarrierId get() = CarrierId("fracht")
+        val GeisPl: CarrierId get() = CarrierId("geis-pl")
+        val Globalexp: CarrierId get() = CarrierId("globalexp")
+        val Guisnel: CarrierId get() = CarrierId("guisnel")
+        val Hailify: CarrierId get() = CarrierId("hailify")
+        val HellmannPl: CarrierId get() = CarrierId("hellmann-pl")
+        val Hyeship: CarrierId get() = CarrierId("hyeship")
+        val InvioHome: CarrierId get() = CarrierId("invio-home")
+        val JasFbg: CarrierId get() = CarrierId("jas-fbg")
+        val Jdexpressusa: CarrierId get() = CarrierId("jdexpressusa")
+        val Jdxexpress: CarrierId get() = CarrierId("jdxexpress")
+        val JetDelivery: CarrierId get() = CarrierId("jet-delivery")
+        val Lynden: CarrierId get() = CarrierId("lynden")
+        val MailAlliance: CarrierId get() = CarrierId("mail-alliance")
+        val MbeIt: CarrierId get() = CarrierId("mbe-it")
+        val Meixi: CarrierId get() = CarrierId("meixi")
+        val MessengerDe: CarrierId get() = CarrierId("messenger-de")
+        val MrSpedag: CarrierId get() = CarrierId("mr-spedag")
+        val NgNetwork: CarrierId get() = CarrierId("ng-network")
+        val NorthernAirCargo: CarrierId get() = CarrierId("northern-air-cargo")
+        val NowCourierUs: CarrierId get() = CarrierId("now-courier-us")
+        val OnlineSystemlogistik: CarrierId get() = CarrierId("online-systemlogistik")
+        val Overseaex: CarrierId get() = CarrierId("overseaex")
+        val PallexIt: CarrierId get() = CarrierId("pallex-it")
+        val Paxy: CarrierId get() = CarrierId("paxy")
+        val PegasusLogistics: CarrierId get() = CarrierId("pegasus-logistics")
+        val Pickwings: CarrierId get() = CarrierId("pickwings")
+        val Quehenberger: CarrierId get() = CarrierId("quehenberger")
+        val QuickCourierPa: CarrierId get() = CarrierId("quick-courier-pa")
+        val RdsDelivery: CarrierId get() = CarrierId("rds-delivery")
+        val Roh56: CarrierId get() = CarrierId("roh56")
+        val SaettaVerde: CarrierId get() = CarrierId("saetta-verde")
+        val SanMarinoMail: CarrierId get() = CarrierId("san-marino-mail")
+        val SavinoDelBene: CarrierId get() = CarrierId("savino-del-bene")
+        val Schoeni: CarrierId get() = CarrierId("schoeni")
+        val Senpex: CarrierId get() = CarrierId("senpex")
+        val Shunjie: CarrierId get() = CarrierId("shunjie")
+        val SouthwestCargo: CarrierId get() = CarrierId("southwest-cargo")
+        val SpanAlaska: CarrierId get() = CarrierId("span-alaska")
+        val Spediamo: CarrierId get() = CarrierId("spediamo")
+        val Spedirecomodo: CarrierId get() = CarrierId("spedirecomodo")
+        val Streck: CarrierId get() = CarrierId("streck")
+        val SwissWorldcargo: CarrierId get() = CarrierId("swiss-worldcargo")
+        val TrailerBridge: CarrierId get() = CarrierId("trailer-bridge")
+        val Transportami: CarrierId get() = CarrierId("transportami")
+        val UbnSpeed: CarrierId get() = CarrierId("ubn-speed")
+        val Ubuy: CarrierId get() = CarrierId("ubuy")
+        val Upela: CarrierId get() = CarrierId("upela")
+        val Urbify: CarrierId get() = CarrierId("urbify")
+        val Velocite: CarrierId get() = CarrierId("velocite")
+        val VelokurierStGallen: CarrierId get() = CarrierId("velokurier-st-gallen")
+        val VemoLogistik: CarrierId get() = CarrierId("vemo-logistik")
+        val Vtl: CarrierId get() = CarrierId("vtl")
+        val Wing: CarrierId get() = CarrierId("wing")
+        val Xiongda: CarrierId get() = CarrierId("xiongda")
+        val Yhtlogistics: CarrierId get() = CarrierId("yhtlogistics")
+        val Zadbano: CarrierId get() = CarrierId("zadbano")
+        val Zgtux: CarrierId get() = CarrierId("zgtux")
+        val Zsda56: CarrierId get() = CarrierId("zsda56")
+        val Bmxps: CarrierId get() = CarrierId("bmxps")
+        val Hltop: CarrierId get() = CarrierId("hltop")
+        val LotCargo: CarrierId get() = CarrierId("lot-cargo")
+        val Morelink56: CarrierId get() = CarrierId("morelink56")
+        val Sunspeedy: CarrierId get() = CarrierId("sunspeedy")
+        val Sutongst: CarrierId get() = CarrierId("sutongst")
+        val EmiratesSkycargo: CarrierId get() = CarrierId("emirates-skycargo")
+        val KoreanAirCargo: CarrierId get() = CarrierId("korean-air-cargo")
+        val LufthansaCargo: CarrierId get() = CarrierId("lufthansa-cargo")
+        val JAndTSg: CarrierId get() = CarrierId("j-and-t-sg")
+        val Dragonfe: CarrierId get() = CarrierId("dragonfe")
+        val NanbeiExpress: CarrierId get() = CarrierId("nanbei-express")
+        val OmgExpress: CarrierId get() = CarrierId("omg-express")
+        val Tobkk: CarrierId get() = CarrierId("tobkk")
+        val Yadex: CarrierId get() = CarrierId("yadex")
+        val IagCargo: CarrierId get() = CarrierId("iag-cargo")
+        val KalittaAir: CarrierId get() = CarrierId("kalitta-air")
+        val Aae: CarrierId get() = CarrierId("aae")
+        val Cdxinchen56: CarrierId get() = CarrierId("cdxinchen56")
+        val DybExpress: CarrierId get() = CarrierId("dyb-express")
+        val Gdqwwl: CarrierId get() = CarrierId("gdqwwl")
+        val HongshuExpress: CarrierId get() = CarrierId("hongshu-express")
+        val HuaxiaExpress: CarrierId get() = CarrierId("huaxia-express")
+        val Parcel100: CarrierId get() = CarrierId("parcel100")
+        val Stwles: CarrierId get() = CarrierId("stwles")
+        val Xhongda56: CarrierId get() = CarrierId("xhongda56")
+        val Caifengwl: CarrierId get() = CarrierId("caifengwl")
+        val Gjsguoji: CarrierId get() = CarrierId("gjsguoji")
+        val Huaxintai: CarrierId get() = CarrierId("huaxintai")
+        val Kqtwl: CarrierId get() = CarrierId("kqtwl")
+        val Ks2home: CarrierId get() = CarrierId("ks2home")
+        val Mengxiangtong: CarrierId get() = CarrierId("mengxiangtong")
+        val Renyuanwuliu: CarrierId get() = CarrierId("renyuanwuliu")
+        val Szhst56: CarrierId get() = CarrierId("szhst56")
+        val Xmlxswl: CarrierId get() = CarrierId("xmlxswl")
+        val Xsb56: CarrierId get() = CarrierId("xsb56")
+        val Xydwl: CarrierId get() = CarrierId("xydwl")
+        val Chengyangex: CarrierId get() = CarrierId("chengyangex")
+        val Flyingparcel: CarrierId get() = CarrierId("flyingparcel")
+        val Hlyex: CarrierId get() = CarrierId("hlyex")
+        val Juyuanwuliu: CarrierId get() = CarrierId("juyuanwuliu")
+        val Qalwl: CarrierId get() = CarrierId("qalwl")
+        val Qingewuliu: CarrierId get() = CarrierId("qingewuliu")
+        val Tcxfx: CarrierId get() = CarrierId("tcxfx")
+        val Yiluyz: CarrierId get() = CarrierId("yiluyz")
+        val Yulongwuliu: CarrierId get() = CarrierId("yulongwuliu")
+        val Kylm360: CarrierId get() = CarrierId("kylm360")
+        val Gdkl: CarrierId get() = CarrierId("gdkl")
+        val Fuliyuan: CarrierId get() = CarrierId("fuliyuan")
+        val Jiajisong: CarrierId get() = CarrierId("jiajisong")
+        val Suyoukd: CarrierId get() = CarrierId("suyoukd")
+        val Gyjjwl: CarrierId get() = CarrierId("gyjjwl")
+        val Pengyuntong: CarrierId get() = CarrierId("pengyuntong")
+        val Gdjida56: CarrierId get() = CarrierId("gdjida56")
+        val Ikyi: CarrierId get() = CarrierId("ikyi")
+        val Rensu56: CarrierId get() = CarrierId("rensu56")
+        val Szxpwl: CarrierId get() = CarrierId("szxpwl")
+        val Adiexpress: CarrierId get() = CarrierId("adiexpress")
+        val Auod: CarrierId get() = CarrierId("auod")
+        val Bgy: CarrierId get() = CarrierId("bgy")
+        val Bovo: CarrierId get() = CarrierId("bovo")
+        val Boxinda: CarrierId get() = CarrierId("boxinda")
+        val Changwooair: CarrierId get() = CarrierId("changwooair")
+        val Homecourier: CarrierId get() = CarrierId("homecourier")
+        val Shengtongscm: CarrierId get() = CarrierId("shengtongscm")
+        val Yuansuhy: CarrierId get() = CarrierId("yuansuhy")
+        val AlibabaComLogistics: CarrierId get() = CarrierId("alibaba-com-logistics")
+        val Yinghui: CarrierId get() = CarrierId("yinghui")
+        val Ahgbwl: CarrierId get() = CarrierId("ahgbwl")
+        val Jiachi56: CarrierId get() = CarrierId("jiachi56")
+        val PostaBezHranic: CarrierId get() = CarrierId("posta-bez-hranic")
+        val PurolatorFreight: CarrierId get() = CarrierId("purolator-freight")
+        val Runbail: CarrierId get() = CarrierId("runbail")
+        val Zhongbang: CarrierId get() = CarrierId("zhongbang")
+        val BluecareExpress: CarrierId get() = CarrierId("bluecare-express")
+        val Fandaguoji: CarrierId get() = CarrierId("fandaguoji")
+        val Stonewzealand: CarrierId get() = CarrierId("stonewzealand")
+        val SmurfsExpress: CarrierId get() = CarrierId("smurfs-express")
+        val Unieuro: CarrierId get() = CarrierId("unieuro")
+        val BruneiPost: CarrierId get() = CarrierId("brunei-post")
+        val BoxSupplyChain: CarrierId get() = CarrierId("box-supply-chain")
+        val Changjun: CarrierId get() = CarrierId("changjun")
+        val Chuangzhan: CarrierId get() = CarrierId("chuangzhan")
+        val Chuanshanjia: CarrierId get() = CarrierId("chuanshanjia")
+        val EFunLogistics: CarrierId get() = CarrierId("e-fun-logistics")
+        val EcgExpress: CarrierId get() = CarrierId("ecg-express")
+        val Ecgo: CarrierId get() = CarrierId("ecgo")
+        val EmaLogistics: CarrierId get() = CarrierId("ema-logistics")
+        val Fanglian: CarrierId get() = CarrierId("fanglian")
+        val Gorto: CarrierId get() = CarrierId("gorto")
+        val Hanbang: CarrierId get() = CarrierId("hanbang")
+        val HongxingExpress: CarrierId get() = CarrierId("hongxing-express")
+        val Hosto: CarrierId get() = CarrierId("hosto")
+        val Jiahao: CarrierId get() = CarrierId("jiahao")
+        val Lanjing: CarrierId get() = CarrierId("lanjing")
+        val Lezhong: CarrierId get() = CarrierId("lezhong")
+        val OctopusLogistics: CarrierId get() = CarrierId("octopus-logistics")
+        val Ppex: CarrierId get() = CarrierId("ppex")
+        val Saiyascm: CarrierId get() = CarrierId("saiyascm")
+        val Wanmeng: CarrierId get() = CarrierId("wanmeng")
+        val Xxz365: CarrierId get() = CarrierId("xxz365")
+        val Yuanzk: CarrierId get() = CarrierId("yuanzk")
+        val Yunant: CarrierId get() = CarrierId("yunant")
+        val AirAlgerieCargo: CarrierId get() = CarrierId("air-algerie-cargo")
+        val AirAstanaCargo: CarrierId get() = CarrierId("air-astana-cargo")
+        val Airzeta: CarrierId get() = CarrierId("airzeta")
+        val AsianaCargo: CarrierId get() = CarrierId("asiana-cargo")
+        val AtlasAirCargo: CarrierId get() = CarrierId("atlas-air-cargo")
+        val Ausdirect: CarrierId get() = CarrierId("ausdirect")
+        val Feijiang: CarrierId get() = CarrierId("feijiang")
+        val Gox: CarrierId get() = CarrierId("gox")
+        val HstExpress: CarrierId get() = CarrierId("hst-express")
+        val HuaweiYinxiang: CarrierId get() = CarrierId("huawei-yinxiang")
+        val JkjExpress: CarrierId get() = CarrierId("jkj-express")
+        val Lianhang: CarrierId get() = CarrierId("lianhang")
+        val MakeFly: CarrierId get() = CarrierId("make-fly")
+        val PolarAirCargo: CarrierId get() = CarrierId("polar-air-cargo")
+        val Shengyu: CarrierId get() = CarrierId("shengyu")
+        val TaromCargo: CarrierId get() = CarrierId("tarom-cargo")
+        val WseLogistics: CarrierId get() = CarrierId("wse-logistics")
+        val Aiya: CarrierId get() = CarrierId("aiya")
+        val Chengtian: CarrierId get() = CarrierId("chengtian")
+        val Europarcel: CarrierId get() = CarrierId("europarcel")
+        val Hualihang: CarrierId get() = CarrierId("hualihang")
+        val HxExpress: CarrierId get() = CarrierId("hx-express")
+        val IstoreIsend: CarrierId get() = CarrierId("istore-isend")
+        val Knl: CarrierId get() = CarrierId("knl")
+        val MoreLogistics: CarrierId get() = CarrierId("more-logistics")
+        val Myline: CarrierId get() = CarrierId("myline")
+        val WingsExpress: CarrierId get() = CarrierId("wings-express")
+        val Xiangcheng: CarrierId get() = CarrierId("xiangcheng")
+        val Yme: CarrierId get() = CarrierId("yme")
+        val Yuex: CarrierId get() = CarrierId("yuex")
+        val ZhongYuanExpress: CarrierId get() = CarrierId("zhong-yuan-express")
+        val Accufrate: CarrierId get() = CarrierId("accufrate")
+        val FitsCargo: CarrierId get() = CarrierId("fits-cargo")
+        val Huiyangda: CarrierId get() = CarrierId("huiyangda")
+        val ReliableLogistics: CarrierId get() = CarrierId("reliable-logistics")
+        val S7Cargo: CarrierId get() = CarrierId("s7-cargo")
+        val Shennuo: CarrierId get() = CarrierId("shennuo")
+        val SilkWayWest: CarrierId get() = CarrierId("silk-way-west")
+        val Solitair: CarrierId get() = CarrierId("solitair")
+        val TapCargo: CarrierId get() = CarrierId("tap-cargo")
+        val TdTruck: CarrierId get() = CarrierId("td-truck")
+        val UralAirlinesCargo: CarrierId get() = CarrierId("ural-airlines-cargo")
+        val Airmia: CarrierId get() = CarrierId("airmia")
+        val Bolai: CarrierId get() = CarrierId("bolai")
+        val Bsb: CarrierId get() = CarrierId("bsb")
+        val Dajuxing: CarrierId get() = CarrierId("dajuxing")
+        val Fujie: CarrierId get() = CarrierId("fujie")
+        val Gaohangda: CarrierId get() = CarrierId("gaohangda")
+        val HengyuanJiayun: CarrierId get() = CarrierId("hengyuan-jiayun")
+        val Huicheng: CarrierId get() = CarrierId("huicheng")
+        val JifeiLogistics: CarrierId get() = CarrierId("jifei-logistics")
+        val Jintaida: CarrierId get() = CarrierId("jintaida")
+        val Junya: CarrierId get() = CarrierId("junya")
+        val Kuashisu: CarrierId get() = CarrierId("kuashisu")
+        val Meijie: CarrierId get() = CarrierId("meijie")
+        val Meisheng: CarrierId get() = CarrierId("meisheng")
+        val Mingyang: CarrierId get() = CarrierId("mingyang")
+        val Rheymah: CarrierId get() = CarrierId("rheymah")
+        val Sanmuzi: CarrierId get() = CarrierId("sanmuzi")
+        val TongdaSupplyChain: CarrierId get() = CarrierId("tongda-supply-chain")
+        val Wanjingda: CarrierId get() = CarrierId("wanjingda")
+        val Wanxiangyi: CarrierId get() = CarrierId("wanxiangyi")
+        val Weijie: CarrierId get() = CarrierId("weijie")
+        val XingyaoLianchang: CarrierId get() = CarrierId("xingyao-lianchang")
+        val Yifei: CarrierId get() = CarrierId("yifei")
+        val YwSupplyChain: CarrierId get() = CarrierId("yw-supply-chain")
+        val ZdExpress: CarrierId get() = CarrierId("zd-express")
+        val ZhongyunTongda: CarrierId get() = CarrierId("zhongyun-tongda")
+        val LionQueen: CarrierId get() = CarrierId("lion-queen")
+        val Rongding: CarrierId get() = CarrierId("rongding")
+        val Tengyun: CarrierId get() = CarrierId("tengyun")
+        val Tianzheng: CarrierId get() = CarrierId("tianzheng")
+        val Shengtu: CarrierId get() = CarrierId("shengtu")
+        val Szst: CarrierId get() = CarrierId("szst")
+        val Ybdexpress: CarrierId get() = CarrierId("ybdexpress")
+        val Zhenna: CarrierId get() = CarrierId("zhenna")
+        val Easyship: CarrierId get() = CarrierId("easyship")
+        val DekunLogistics: CarrierId get() = CarrierId("dekun-logistics")
+        val ShengfengLogistics: CarrierId get() = CarrierId("shengfeng-logistics")
+        val Beiyi: CarrierId get() = CarrierId("beiyi")
+        val ChengdaInternational: CarrierId get() = CarrierId("chengda-international")
+        val Dingju: CarrierId get() = CarrierId("dingju")
+        val Haibeitong: CarrierId get() = CarrierId("haibeitong")
+        val Huanshi: CarrierId get() = CarrierId("huanshi")
+        val HuanyuJiamei: CarrierId get() = CarrierId("huanyu-jiamei")
+        val Jiashida: CarrierId get() = CarrierId("jiashida")
+        val Nuoyu: CarrierId get() = CarrierId("nuoyu")
+        val Shanggeng: CarrierId get() = CarrierId("shanggeng")
+        val Shifeng: CarrierId get() = CarrierId("shifeng")
+        val Sixu: CarrierId get() = CarrierId("sixu")
+        val Stong: CarrierId get() = CarrierId("stong")
+        val Suer: CarrierId get() = CarrierId("suer")
+        val Xianghui: CarrierId get() = CarrierId("xianghui")
+        val Xiaojing: CarrierId get() = CarrierId("xiaojing")
+        val Xingqian: CarrierId get() = CarrierId("xingqian")
+        val Xinyan: CarrierId get() = CarrierId("xinyan")
+        val Yamaxun: CarrierId get() = CarrierId("yamaxun")
+        val Yingshun: CarrierId get() = CarrierId("yingshun")
+        val YitaiSupplyChain: CarrierId get() = CarrierId("yitai-supply-chain")
+        val Yuetu: CarrierId get() = CarrierId("yuetu")
+        val Zhenghao: CarrierId get() = CarrierId("zhenghao")
+        val Haokangwl: CarrierId get() = CarrierId("haokangwl")
+        val Ltexp: CarrierId get() = CarrierId("ltexp")
+        val Tongyhang: CarrierId get() = CarrierId("tongyhang")
+        val Glex: CarrierId get() = CarrierId("glex")
+        val GplLogistics: CarrierId get() = CarrierId("gpl-logistics")
+        val HuashengInt: CarrierId get() = CarrierId("huasheng-int")
+        val Invete: CarrierId get() = CarrierId("invete")
+        val Jianzhan: CarrierId get() = CarrierId("jianzhan")
+        val Logtt: CarrierId get() = CarrierId("logtt")
+        val Qiangyan: CarrierId get() = CarrierId("qiangyan")
+        val Shuojia: CarrierId get() = CarrierId("shuojia")
+        val Yuanchuan: CarrierId get() = CarrierId("yuanchuan")
+        val Zhenhang: CarrierId get() = CarrierId("zhenhang")
+        val SeventeenExp: CarrierId get() = CarrierId("17exp")
+        val Ldlog: CarrierId get() = CarrierId("ldlog")
+        val Qingbei: CarrierId get() = CarrierId("qingbei")
+        val ShanghaiQuanna: CarrierId get() = CarrierId("shanghai-quanna")
+        val UjdLogistics: CarrierId get() = CarrierId("ujd-logistics")
+        val Zhijieda: CarrierId get() = CarrierId("zhijieda")
+        val AdaInternational: CarrierId get() = CarrierId("ada-international")
+        val EpsCrossBorder: CarrierId get() = CarrierId("eps-cross-border")
+        val Haoyu: CarrierId get() = CarrierId("haoyu")
+        val HongHaiChain: CarrierId get() = CarrierId("hong-hai-chain")
+        val Jiazhi: CarrierId get() = CarrierId("jiazhi")
+        val Meiyi: CarrierId get() = CarrierId("meiyi")
+        val Shenglitong: CarrierId get() = CarrierId("shenglitong")
+        val Skuare: CarrierId get() = CarrierId("skuare")
+        val Yatatong: CarrierId get() = CarrierId("yatatong")
+        val Zhichu: CarrierId get() = CarrierId("zhichu")
+        val Zonace: CarrierId get() = CarrierId("zonace")
+        val FengchiJiyun: CarrierId get() = CarrierId("fengchi-jiyun")
+        val Fulai: CarrierId get() = CarrierId("fulai")
+        val Kuaiyan: CarrierId get() = CarrierId("kuaiyan")
+        val SjxExpress: CarrierId get() = CarrierId("sjx-express")
+        val WynnExpress: CarrierId get() = CarrierId("wynn-express")
+        val Zhiteng: CarrierId get() = CarrierId("zhiteng")
+        val SeventeenPost: CarrierId get() = CarrierId("17post")
+        val AoyingInternational: CarrierId get() = CarrierId("aoying-international")
+        val Chunhong: CarrierId get() = CarrierId("chunhong")
+        val DomainWide: CarrierId get() = CarrierId("domain-wide")
+        val Fengcai: CarrierId get() = CarrierId("fengcai")
+        val FuxInternational: CarrierId get() = CarrierId("fux-international")
+        val Gande: CarrierId get() = CarrierId("gande")
+        val GaoxiangLogistics: CarrierId get() = CarrierId("gaoxiang-logistics")
+        val Jiashenghong: CarrierId get() = CarrierId("jiashenghong")
+        val Jinyangcheng: CarrierId get() = CarrierId("jinyangcheng")
+        val KrexiInternational: CarrierId get() = CarrierId("krexi-international")
+        val LeiyiInternational: CarrierId get() = CarrierId("leiyi-international")
+        val LfExpress: CarrierId get() = CarrierId("lf-express")
+        val Maxway: CarrierId get() = CarrierId("maxway")
+        val Paitongda: CarrierId get() = CarrierId("paitongda")
+        val Qianliniao: CarrierId get() = CarrierId("qianliniao")
+        val Safly: CarrierId get() = CarrierId("safly")
+        val Shenfengxue: CarrierId get() = CarrierId("shenfengxue")
+        val YiwuPengyuan: CarrierId get() = CarrierId("yiwu-pengyuan")
+        val ZhejiangYitong: CarrierId get() = CarrierId("zhejiang-yitong")
+        val ZhongshengInternational: CarrierId get() = CarrierId("zhongsheng-international")
+        val HanrunLogistics: CarrierId get() = CarrierId("hanrun-logistics")
+        val TwoHundredEighteenWl: CarrierId get() = CarrierId("218wl")
+        val AbujaErrands: CarrierId get() = CarrierId("abuja-errands")
+        val GlobeOneCourier: CarrierId get() = CarrierId("globe-one-courier")
+        val HaixinExpress: CarrierId get() = CarrierId("haixin-express")
+        val HoldenLogistics: CarrierId get() = CarrierId("holden-logistics")
+        val IasGhana: CarrierId get() = CarrierId("ias-ghana")
+        val JetraExpress: CarrierId get() = CarrierId("jetra-express")
+        val KaribuParcels: CarrierId get() = CarrierId("karibu-parcels")
+        val KcoLogistics: CarrierId get() = CarrierId("kco-logistics")
+        val Locqar: CarrierId get() = CarrierId("locqar")
+        val Maohong: CarrierId get() = CarrierId("maohong")
+        val MarisLogistics: CarrierId get() = CarrierId("maris-logistics")
+        val OptispeedLogistics: CarrierId get() = CarrierId("optispeed-logistics")
+        val Parcelgrid: CarrierId get() = CarrierId("parcelgrid")
+        val RollingCargo: CarrierId get() = CarrierId("rolling-cargo")
+        val ShaqExpress: CarrierId get() = CarrierId("shaq-express")
+        val StandardCargoExpress: CarrierId get() = CarrierId("standard-cargo-express")
+        val TayariCourier: CarrierId get() = CarrierId("tayari-courier")
+        val Tumaboda: CarrierId get() = CarrierId("tumaboda")
+        val Vipex: CarrierId get() = CarrierId("vipex")
+        val Yahua: CarrierId get() = CarrierId("yahua")
+        val Blex56: CarrierId get() = CarrierId("blex56")
+        val BainianYuntong: CarrierId get() = CarrierId("bainian-yuntong")
+        val Baiyanda: CarrierId get() = CarrierId("baiyanda")
+        val BossExpress: CarrierId get() = CarrierId("boss-express")
+        val ChengzhiSupplyChain: CarrierId get() = CarrierId("chengzhi-supply-chain")
+        val ChenxiInternational: CarrierId get() = CarrierId("chenxi-international")
+        val Gianspeed: CarrierId get() = CarrierId("gianspeed")
+        val Gzfst: CarrierId get() = CarrierId("gzfst")
+        val HuayueInternational: CarrierId get() = CarrierId("huayue-international")
+        val JiaxinInternational: CarrierId get() = CarrierId("jiaxin-international")
+        val Kuaiyitong: CarrierId get() = CarrierId("kuaiyitong")
+        val KunshanDpe: CarrierId get() = CarrierId("kunshan-dpe")
+        val Lucksoon: CarrierId get() = CarrierId("lucksoon")
+        val LvseInternational: CarrierId get() = CarrierId("lvse-international")
+        val MaifengInternational: CarrierId get() = CarrierId("maifeng-international")
+        val McExpress: CarrierId get() = CarrierId("mc-express")
+        val Scic: CarrierId get() = CarrierId("scic")
+        val Shenglixin: CarrierId get() = CarrierId("shenglixin")
+        val VpsLogistics: CarrierId get() = CarrierId("vps-logistics")
+        val Xhf56: CarrierId get() = CarrierId("xhf56")
+        val YixiangInternational: CarrierId get() = CarrierId("yixiang-international")
+        val Auhawk: CarrierId get() = CarrierId("auhawk")
+        val Jialin56: CarrierId get() = CarrierId("jialin56")
+        val Lianyeint: CarrierId get() = CarrierId("lianyeint")
+        val AfrexExpress: CarrierId get() = CarrierId("afrex-express")
+        val AifolaExpress: CarrierId get() = CarrierId("aifola-express")
+        val Amezam: CarrierId get() = CarrierId("amezam")
+        val GlobalExpressTz: CarrierId get() = CarrierId("global-express-tz")
+        val HozacLogistics: CarrierId get() = CarrierId("hozac-logistics")
+        val HygieneCourier: CarrierId get() = CarrierId("hygiene-courier")
+        val Macspeedys: CarrierId get() = CarrierId("macspeedys")
+        val Makizto: CarrierId get() = CarrierId("makizto")
+        val MercuryExpressZm: CarrierId get() = CarrierId("mercury-express-zm")
+        val OptionCouriers: CarrierId get() = CarrierId("option-couriers")
+        val PlatinumCourier: CarrierId get() = CarrierId("platinum-courier")
+        val SatcoExpress: CarrierId get() = CarrierId("satco-express")
+        val Tinikaa: CarrierId get() = CarrierId("tinikaa")
+        val Zampost: CarrierId get() = CarrierId("zampost")
+        val OneJ1log: CarrierId get() = CarrierId("1j1log")
+        val Anyangda: CarrierId get() = CarrierId("anyangda")
+        val AnyidaInternational: CarrierId get() = CarrierId("anyida-international")
+        val AolinInternational: CarrierId get() = CarrierId("aolin-international")
+        val AusenInternational: CarrierId get() = CarrierId("ausen-international")
+        val BahaoInternational: CarrierId get() = CarrierId("bahao-international")
+        val BaijingLogistics: CarrierId get() = CarrierId("baijing-logistics")
+        val Baishun: CarrierId get() = CarrierId("baishun")
+        val Baisiyu: CarrierId get() = CarrierId("baisiyu")
+        val Baiyunda: CarrierId get() = CarrierId("baiyunda")
+        val CbsExpress: CarrierId get() = CarrierId("cbs-express")
+        val ChangfuFreight: CarrierId get() = CarrierId("changfu-freight")
+        val ChaojiBaoguo: CarrierId get() = CarrierId("chaoji-baoguo")
+        val Chengxian: CarrierId get() = CarrierId("chengxian")
+        val DageZhihui: CarrierId get() = CarrierId("dage-zhihui")
+        val DongdiInternational: CarrierId get() = CarrierId("dongdi-international")
+        val FanouLianyun: CarrierId get() = CarrierId("fanou-lianyun")
+        val Feitu: CarrierId get() = CarrierId("feitu")
+        val GaodengJienuo: CarrierId get() = CarrierId("gaodeng-jienuo")
+        val GesDongfangHuanqiu: CarrierId get() = CarrierId("ges-dongfang-huanqiu")
+        val HangpaiInternational: CarrierId get() = CarrierId("hangpai-international")
+        val HaohuiLogistics: CarrierId get() = CarrierId("haohui-logistics")
+        val HaoyunInternational: CarrierId get() = CarrierId("haoyun-international")
+        val Heiliu: CarrierId get() = CarrierId("heiliu")
+        val HexingInternational: CarrierId get() = CarrierId("hexing-international")
+        val HongchenLianyun: CarrierId get() = CarrierId("hongchen-lianyun")
+        val HongjieLogistics: CarrierId get() = CarrierId("hongjie-logistics")
+        val Huanqiudi: CarrierId get() = CarrierId("huanqiudi")
+        val JiedeScm: CarrierId get() = CarrierId("jiede-scm")
+        val JimiCrossBorder: CarrierId get() = CarrierId("jimi-cross-border")
+        val Jingchenen: CarrierId get() = CarrierId("jingchenen")
+        val JitongExpress: CarrierId get() = CarrierId("jitong-express")
+        val JiyuanScm: CarrierId get() = CarrierId("jiyuan-scm")
+        val KleExpress: CarrierId get() = CarrierId("kle-express")
+        val KuaichuanInternational: CarrierId get() = CarrierId("kuaichuan-international")
+        val KuaikaiInternational: CarrierId get() = CarrierId("kuaikai-international")
+        val KuaimeiLogistics: CarrierId get() = CarrierId("kuaimei-logistics")
+        val Kunyuan: CarrierId get() = CarrierId("kunyuan")
+        val LetongCrossBorder: CarrierId get() = CarrierId("letong-cross-border")
+        val LiankeSupplyChain: CarrierId get() = CarrierId("lianke-supply-chain")
+        val Lianpaida: CarrierId get() = CarrierId("lianpaida")
+        val LideInternational: CarrierId get() = CarrierId("lide-international")
+        val LingyunSupplyChain: CarrierId get() = CarrierId("lingyun-supply-chain")
+        val MegaSwift: CarrierId get() = CarrierId("mega-swift")
+        val MeihuanInternational: CarrierId get() = CarrierId("meihuan-international")
+        val MeijiaCrossBorder: CarrierId get() = CarrierId("meijia-cross-border")
+        val Nanbotu: CarrierId get() = CarrierId("nanbotu")
+        val Onewhale: CarrierId get() = CarrierId("onewhale")
+        val OuchiScm: CarrierId get() = CarrierId("ouchi-scm")
+        val Ougu: CarrierId get() = CarrierId("ougu")
+        val OukeCrossBorder: CarrierId get() = CarrierId("ouke-cross-border")
+        val QianhaiGongxiang: CarrierId get() = CarrierId("qianhai-gongxiang")
+        val QiflyLogistics: CarrierId get() = CarrierId("qifly-logistics")
+        val QihangCrossBorder: CarrierId get() = CarrierId("qihang-cross-border")
+        val RuizhanSupplyChain: CarrierId get() = CarrierId("ruizhan-supply-chain")
+        val Saijing: CarrierId get() = CarrierId("saijing")
+        val Shandianmao: CarrierId get() = CarrierId("shandianmao")
+        val ShengdaCrossBorder: CarrierId get() = CarrierId("shengda-cross-border")
+        val Shunsu: CarrierId get() = CarrierId("shunsu")
+        val Tenghui: CarrierId get() = CarrierId("tenghui")
+        val Xiangtai: CarrierId get() = CarrierId("xiangtai")
+        val XinghuoScm: CarrierId get() = CarrierId("xinghuo-scm")
+        val Xinguofeng: CarrierId get() = CarrierId("xinguofeng")
+        val Xuanfeng: CarrierId get() = CarrierId("xuanfeng")
+        val YingtaiCrossBorder: CarrierId get() = CarrierId("yingtai-cross-border")
+        val Yinuoda: CarrierId get() = CarrierId("yinuoda")
+        val YitongLogistics: CarrierId get() = CarrierId("yitong-logistics")
+        val YiwuJieda: CarrierId get() = CarrierId("yiwu-jieda")
+        val Yongshengda: CarrierId get() = CarrierId("yongshengda")
+        val Youlaiyouwang: CarrierId get() = CarrierId("youlaiyouwang")
+        val YuantengYuntong: CarrierId get() = CarrierId("yuanteng-yuntong")
+        val Yuntuo: CarrierId get() = CarrierId("yuntuo")
+        val YunyiScm: CarrierId get() = CarrierId("yunyi-scm")
+        val ZhixuanYuncang: CarrierId get() = CarrierId("zhixuan-yuncang")
+        val ZhiyeScm: CarrierId get() = CarrierId("zhiye-scm")
+        val ZhongnanTongda: CarrierId get() = CarrierId("zhongnan-tongda")
+        val DafangInternational: CarrierId get() = CarrierId("dafang-international")
+        val XinshiTongda: CarrierId get() = CarrierId("xinshi-tongda")
+        val YingfengdaSupplyChain: CarrierId get() = CarrierId("yingfengda-supply-chain")
+        val Azucourier: CarrierId get() = CarrierId("azucourier")
+        val CliExpress: CarrierId get() = CarrierId("cli-express")
+        val DalotoExpress: CarrierId get() = CarrierId("daloto-express")
+        val FreewayCouriers: CarrierId get() = CarrierId("freeway-couriers")
+        val FwlCargo: CarrierId get() = CarrierId("fwl-cargo")
+        val Geacargo: CarrierId get() = CarrierId("geacargo")
+        val GeroGroupTime: CarrierId get() = CarrierId("gero-group-time")
+        val JhCourier: CarrierId get() = CarrierId("jh-courier")
+        val LastmilleExpress: CarrierId get() = CarrierId("lastmille-express")
+        val LmLogistica: CarrierId get() = CarrierId("lm-logistica")
+        val LogisticaValdeorras: CarrierId get() = CarrierId("logistica-valdeorras")
+        val Mandalop: CarrierId get() = CarrierId("mandalop")
+        val McmCourier: CarrierId get() = CarrierId("mcm-courier")
+        val MensajeriaLasRozas: CarrierId get() = CarrierId("mensajeria-las-rozas")
+        val PackDone: CarrierId get() = CarrierId("pack-done")
+        val QcsGhana: CarrierId get() = CarrierId("qcs-ghana")
+        val RepackSierra: CarrierId get() = CarrierId("repack-sierra")
+        val RoninEnvios: CarrierId get() = CarrierId("ronin-envios")
+        val StackCurier: CarrierId get() = CarrierId("stack-curier")
+        val Strongo: CarrierId get() = CarrierId("strongo")
+        val TamarindoExpress: CarrierId get() = CarrierId("tamarindo-express")
+        val TenMensajeria: CarrierId get() = CarrierId("ten-mensajeria")
+        val TmeLogisticsInnovation: CarrierId get() = CarrierId("tme-logistics-innovation")
+        val TransporteUrgenteJaen: CarrierId get() = CarrierId("transporte-urgente-jaen")
+        val VarineyLogistica: CarrierId get() = CarrierId("variney-logistica")
+        val Vilaolimpica: CarrierId get() = CarrierId("vilaolimpica")
+        val VipCourier: CarrierId get() = CarrierId("vip-courier")
+        val XdCourier: CarrierId get() = CarrierId("xd-courier")
+        val ZoomCurier: CarrierId get() = CarrierId("zoom-curier")
+        val SixHundredFifteenScm: CarrierId get() = CarrierId("615-scm")
+        val Anjieyun: CarrierId get() = CarrierId("anjieyun")
+        val Anyida: CarrierId get() = CarrierId("anyida")
+        val Anzhijie: CarrierId get() = CarrierId("anzhijie")
+        val AohaiInternational: CarrierId get() = CarrierId("aohai-international")
+        val AthensOneCourier: CarrierId get() = CarrierId("athens-one-courier")
+        val AunExpress: CarrierId get() = CarrierId("aun-express")
+        val BafangDingsheng: CarrierId get() = CarrierId("bafang-dingsheng")
+        val BaichengBangyun: CarrierId get() = CarrierId("baicheng-bangyun")
+        val BaihangInternational: CarrierId get() = CarrierId("baihang-international")
+        val Baijiade: CarrierId get() = CarrierId("baijiade")
+        val BohangInternational: CarrierId get() = CarrierId("bohang-international")
+        val ChangdaCrossBorder: CarrierId get() = CarrierId("changda-cross-border")
+        val ChangyiLogistics: CarrierId get() = CarrierId("changyi-logistics")
+        val ChaodaShanghai: CarrierId get() = CarrierId("chaoda-shanghai")
+        val ChengfengFreight: CarrierId get() = CarrierId("chengfeng-freight")
+        val ChenyuFreight: CarrierId get() = CarrierId("chenyu-freight")
+        val Dahuangfeng: CarrierId get() = CarrierId("dahuangfeng")
+        val DaoyiInternational: CarrierId get() = CarrierId("daoyi-international")
+        val DashuInternational: CarrierId get() = CarrierId("dashu-international")
+        val DixinInternational: CarrierId get() = CarrierId("dixin-international")
+        val DongangInternational: CarrierId get() = CarrierId("dongang-international")
+        val DongfeiInternational: CarrierId get() = CarrierId("dongfei-international")
+        val DonghaoShenzhen: CarrierId get() = CarrierId("donghao-shenzhen")
+        val DonghaoZhejiang: CarrierId get() = CarrierId("donghao-zhejiang")
+        val DuxiuKaixin: CarrierId get() = CarrierId("duxiu-kaixin")
+        val DwCargo: CarrierId get() = CarrierId("dw-cargo")
+        val ErmisGr: CarrierId get() = CarrierId("ermis-gr")
+        val Expvia: CarrierId get() = CarrierId("expvia")
+        val FangyuanTongda: CarrierId get() = CarrierId("fangyuan-tongda")
+        val FasiteSupplyChain: CarrierId get() = CarrierId("fasite-supply-chain")
+        val FeifanCrossBorder: CarrierId get() = CarrierId("feifan-cross-border")
+        val FeixiangHenan: CarrierId get() = CarrierId("feixiang-henan")
+        val FeiyueGlobal: CarrierId get() = CarrierId("feiyue-global")
+        val FengxingFreight: CarrierId get() = CarrierId("fengxing-freight")
+        val FerryboatLogistics: CarrierId get() = CarrierId("ferryboat-logistics")
+        val FulinmenLogistics: CarrierId get() = CarrierId("fulinmen-logistics")
+        val Fuyuantong: CarrierId get() = CarrierId("fuyuantong")
+        val GuanyuGlobal: CarrierId get() = CarrierId("guanyu-global")
+        val Haichengda: CarrierId get() = CarrierId("haichengda")
+        val HanghuiLogistics: CarrierId get() = CarrierId("hanghui-logistics")
+        val HaohaiFreight: CarrierId get() = CarrierId("haohai-freight")
+        val HaohangYuntong: CarrierId get() = CarrierId("haohang-yuntong")
+        val Hengjieshi: CarrierId get() = CarrierId("hengjieshi")
+        val Hengshengtong: CarrierId get() = CarrierId("hengshengtong")
+        val HengtongSupplyChain: CarrierId get() = CarrierId("hengtong-supply-chain")
+        val HengyiInternational: CarrierId get() = CarrierId("hengyi-international")
+        val HhmExpress: CarrierId get() = CarrierId("hhm-express")
+        val HongbangCrossBorder: CarrierId get() = CarrierId("hongbang-cross-border")
+        val HongshengSupplyChain: CarrierId get() = CarrierId("hongsheng-supply-chain")
+        val HonzaLogistics: CarrierId get() = CarrierId("honza-logistics")
+        val HuafengXintai: CarrierId get() = CarrierId("huafeng-xintai")
+        val HuaguoCrossBorder: CarrierId get() = CarrierId("huaguo-cross-border")
+        val HuanfangXingtong: CarrierId get() = CarrierId("huanfang-xingtong")
+        val HuanxingSuda: CarrierId get() = CarrierId("huanxing-suda")
+        val Huipaida: CarrierId get() = CarrierId("huipaida")
+        val JiaheFreight: CarrierId get() = CarrierId("jiahe-freight")
+        val Jiashite: CarrierId get() = CarrierId("jiashite")
+        val JiashunHengtong: CarrierId get() = CarrierId("jiashun-hengtong")
+        val JiegaoYuntong: CarrierId get() = CarrierId("jiegao-yuntong")
+        val JieshunLianyun: CarrierId get() = CarrierId("jieshun-lianyun")
+        val Jieshunrong: CarrierId get() = CarrierId("jieshunrong")
+        val JingzhouHuiyuan: CarrierId get() = CarrierId("jingzhou-huiyuan")
+        val JinhaiFreight: CarrierId get() = CarrierId("jinhai-freight")
+        val JinhongShipping: CarrierId get() = CarrierId("jinhong-shipping")
+        val Jinshida: CarrierId get() = CarrierId("jinshida")
+        val JintaidaGroup: CarrierId get() = CarrierId("jintaida-group")
+        val Junyuhang: CarrierId get() = CarrierId("junyuhang")
+        val KaisuInternational: CarrierId get() = CarrierId("kaisu-international")
+        val Kuaduobang: CarrierId get() = CarrierId("kuaduobang")
+        val Kuaikeli: CarrierId get() = CarrierId("kuaikeli")
+        val KuaixinJieyun: CarrierId get() = CarrierId("kuaixin-jieyun")
+        val Kuayida: CarrierId get() = CarrierId("kuayida")
+        val Kuayunbang: CarrierId get() = CarrierId("kuayunbang")
+        val KyaKenyaShipping: CarrierId get() = CarrierId("kya-kenya-shipping")
+        val LandLogistics: CarrierId get() = CarrierId("land-logistics")
+        val Lantuotianxia: CarrierId get() = CarrierId("lantuotianxia")
+        val Leanda: CarrierId get() = CarrierId("leanda")
+        val LeyiInternational: CarrierId get() = CarrierId("leyi-international")
+        val LianguSupplyChain: CarrierId get() = CarrierId("liangu-supply-chain")
+        val Lianhangda: CarrierId get() = CarrierId("lianhangda")
+        val Lianshuncheng: CarrierId get() = CarrierId("lianshuncheng")
+        val LichengInternational: CarrierId get() = CarrierId("licheng-international")
+        val Linchengda: CarrierId get() = CarrierId("linchengda")
+        val Lingqihang: CarrierId get() = CarrierId("lingqihang")
+        val Lishunda: CarrierId get() = CarrierId("lishunda")
+        val LitianFreight: CarrierId get() = CarrierId("litian-freight")
+        val LklExpress: CarrierId get() = CarrierId("lkl-express")
+        val LongmoSupplyChain: CarrierId get() = CarrierId("longmo-supply-chain")
+        val Longxinda: CarrierId get() = CarrierId("longxinda")
+        val LongyunSutong: CarrierId get() = CarrierId("longyun-sutong")
+        val LulongInternational: CarrierId get() = CarrierId("lulong-international")
+        val LuluYuntong: CarrierId get() = CarrierId("lulu-yuntong")
+        val ManzhouliYuanhao: CarrierId get() = CarrierId("manzhouli-yuanhao")
+        val Meiyoutong: CarrierId get() = CarrierId("meiyoutong")
+        val MenghuiFreight: CarrierId get() = CarrierId("menghui-freight")
+        val MengtuSupplyChain: CarrierId get() = CarrierId("mengtu-supply-chain")
+        val NikolasExpress: CarrierId get() = CarrierId("nikolas-express")
+        val OujingYuncang: CarrierId get() = CarrierId("oujing-yuncang")
+        val Oumeijia: CarrierId get() = CarrierId("oumeijia")
+        val PaijiaInternational: CarrierId get() = CarrierId("paijia-international")
+        val Pengchengda: CarrierId get() = CarrierId("pengchengda")
+        val PengyiCrossBorder: CarrierId get() = CarrierId("pengyi-cross-border")
+        val QideSupplyChain: CarrierId get() = CarrierId("qide-supply-chain")
+        val QihangTengfei: CarrierId get() = CarrierId("qihang-tengfei")
+        val Rishenghui: CarrierId get() = CarrierId("rishenghui")
+        val Rixinda: CarrierId get() = CarrierId("rixinda")
+        val Rongjiada: CarrierId get() = CarrierId("rongjiada")
+        val RuidaZhengzhou: CarrierId get() = CarrierId("ruida-zhengzhou")
+        val SanheYuntong: CarrierId get() = CarrierId("sanhe-yuntong")
+        val SantongYida: CarrierId get() = CarrierId("santong-yida")
+        val ShenzhenXinsu: CarrierId get() = CarrierId("shenzhen-xinsu")
+        val ShihuaFreight: CarrierId get() = CarrierId("shihua-freight")
+        val ShinaInternational: CarrierId get() = CarrierId("shina-international")
+        val ShunhengSupplyChain: CarrierId get() = CarrierId("shunheng-supply-chain")
+        val SijiInternational: CarrierId get() = CarrierId("siji-international")
+        val Suketong: CarrierId get() = CarrierId("suketong")
+        val Sulianda: CarrierId get() = CarrierId("sulianda")
+        val TianhaoFreight: CarrierId get() = CarrierId("tianhao-freight")
+        val TongdaYuntong: CarrierId get() = CarrierId("tongda-yuntong")
+        val TongtuInternational: CarrierId get() = CarrierId("tongtu-international")
+        val Tongwangda: CarrierId get() = CarrierId("tongwangda")
+        val WanguoYoulian: CarrierId get() = CarrierId("wanguo-youlian")
+        val WanshangSupplyChain: CarrierId get() = CarrierId("wanshang-supply-chain")
+        val Xinghongyun: CarrierId get() = CarrierId("xinghongyun")
+        val Xingruitong: CarrierId get() = CarrierId("xingruitong")
+        val XinhangSupplyChain: CarrierId get() = CarrierId("xinhang-supply-chain")
+        val Xuanlongxiang: CarrierId get() = CarrierId("xuanlongxiang")
+        val YameiInternational: CarrierId get() = CarrierId("yamei-international")
+        val YichenFreight: CarrierId get() = CarrierId("yichen-freight")
+        val YihengInternational: CarrierId get() = CarrierId("yiheng-international")
+        val YimaiSupplyChain: CarrierId get() = CarrierId("yimai-supply-chain")
+        val YingnuoSupplyChain: CarrierId get() = CarrierId("yingnuo-supply-chain")
+        val Yingsutong: CarrierId get() = CarrierId("yingsutong")
+        val YinruiFreight: CarrierId get() = CarrierId("yinrui-freight")
+        val Yixunda: CarrierId get() = CarrierId("yixunda")
+        val YoudaoSupplyChain: CarrierId get() = CarrierId("youdao-supply-chain")
+        val Youxianda: CarrierId get() = CarrierId("youxianda")
+        val Youyisu: CarrierId get() = CarrierId("youyisu")
+        val Yuanfeixing: CarrierId get() = CarrierId("yuanfeixing")
+        val YuanfengInternational: CarrierId get() = CarrierId("yuanfeng-international")
+        val YuanshengAncheng: CarrierId get() = CarrierId("yuansheng-ancheng")
+        val YueanInternational: CarrierId get() = CarrierId("yuean-international")
+        val YundatongTruck: CarrierId get() = CarrierId("yundatong-truck")
+        val Yunhangtong: CarrierId get() = CarrierId("yunhangtong")
+        val YutengWorldwide: CarrierId get() = CarrierId("yuteng-worldwide")
+        val Yuxiantong: CarrierId get() = CarrierId("yuxiantong")
+        val YuzeInternational: CarrierId get() = CarrierId("yuze-international")
+        val ZhaochiSupplyChain: CarrierId get() = CarrierId("zhaochi-supply-chain")
+        val ZhonghangJieyun: CarrierId get() = CarrierId("zhonghang-jieyun")
+        val Zhongnanxing: CarrierId get() = CarrierId("zhongnanxing")
+        val Zhongxianlian: CarrierId get() = CarrierId("zhongxianlian")
+        val ZhongyaTongda: CarrierId get() = CarrierId("zhongya-tongda")
+        val Zhongyida: CarrierId get() = CarrierId("zhongyida")
+        val A1Delivery: CarrierId get() = CarrierId("a-1-delivery")
+        val AdlDelivery: CarrierId get() = CarrierId("adl-delivery")
+        val AirportCourierService: CarrierId get() = CarrierId("airport-courier-service")
+        val AmericanExpediting: CarrierId get() = CarrierId("american-expediting")
+        val AtlCourier: CarrierId get() = CarrierId("atl-courier")
+        val Biotrans: CarrierId get() = CarrierId("biotrans")
+        val CaduceusMedicalLogistics: CarrierId get() = CarrierId("caduceus-medical-logistics")
+        val CharlieCourier: CarrierId get() = CarrierId("charlie-courier")
+        val CourrierSlr: CarrierId get() = CarrierId("courrier-slr")
+        val DataRush: CarrierId get() = CarrierId("data-rush")
+        val DcCourrier: CarrierId get() = CarrierId("dc-courrier")
+        val DeSousaLogistics: CarrierId get() = CarrierId("de-sousa-logistics")
+        val ExpediteDeliverySystem: CarrierId get() = CarrierId("expedite-delivery-system")
+        val FAndGTruckAndCrane: CarrierId get() = CarrierId("f-and-g-truck-and-crane")
+        val IntermountainExpress: CarrierId get() = CarrierId("intermountain-express")
+        val LocalTransports: CarrierId get() = CarrierId("local-transports")
+        val Mailpak: CarrierId get() = CarrierId("mailpak")
+        val MeadowlarkLogistics: CarrierId get() = CarrierId("meadowlark-logistics")
+        val Novaxpress: CarrierId get() = CarrierId("novaxpress")
+        val PaceUsa: CarrierId get() = CarrierId("pace-usa")
+        val Pacex: CarrierId get() = CarrierId("pacex")
+        val PackageExpress: CarrierId get() = CarrierId("package-express")
+        val PersonalTouchCourier: CarrierId get() = CarrierId("personal-touch-courier")
+        val ProntoDelivery: CarrierId get() = CarrierId("pronto-delivery")
+        val QuickMessengerService: CarrierId get() = CarrierId("quick-messenger-service")
+        val ReinkeCourierServices: CarrierId get() = CarrierId("reinke-courier-services")
+        val RsExpress: CarrierId get() = CarrierId("rs-express")
+        val TAndTLogistics: CarrierId get() = CarrierId("t-and-t-logistics")
+        val TheCourierCompany: CarrierId get() = CarrierId("the-courier-company")
+        val TransportLevasse: CarrierId get() = CarrierId("transport-levasse")
+        val UrgenceCourrierColisCargo: CarrierId get() = CarrierId("urgence-courrier-colis-cargo")
+        val AltimaxCourier: CarrierId get() = CarrierId("altimax-courier")
+        val AltoSystems: CarrierId get() = CarrierId("alto-systems")
+        val BestYetExpress: CarrierId get() = CarrierId("best-yet-express")
+        val BspTrans: CarrierId get() = CarrierId("bsp-trans")
+        val CmForwarding: CarrierId get() = CarrierId("cm-forwarding")
+        val ConceptFreight: CarrierId get() = CarrierId("concept-freight")
+        val ContactCartage: CarrierId get() = CarrierId("contact-cartage")
+        val CrhTransportation: CarrierId get() = CarrierId("crh-transportation")
+        val CxiTrucking: CarrierId get() = CarrierId("cxi-trucking")
+        val DedicatedDeliveryProfessionals: CarrierId get() = CarrierId("dedicated-delivery-professionals")
+        val DiversifiedTransferStorage: CarrierId get() = CarrierId("diversified-transfer-storage")
+        val DoubleDExpress: CarrierId get() = CarrierId("double-d-express")
+        val EagleAirFreight: CarrierId get() = CarrierId("eagle-air-freight")
+        val Gardewine: CarrierId get() = CarrierId("gardewine")
+        val GoXpressit: CarrierId get() = CarrierId("go-xpressit")
+        val IpsLogistics: CarrierId get() = CarrierId("ips-logistics")
+        val JaFrate: CarrierId get() = CarrierId("ja-frate")
+        val JtsExpress: CarrierId get() = CarrierId("jts-express")
+        val MinimaxExpress: CarrierId get() = CarrierId("minimax-express")
+        val MylesTransportation: CarrierId get() = CarrierId("myles-transportation")
+        val PaceMotorLines: CarrierId get() = CarrierId("pace-motor-lines")
+        val Pavxpress: CarrierId get() = CarrierId("pavxpress")
+        val RistTransport: CarrierId get() = CarrierId("rist-transport")
+        val SpecializedFreightCarriers: CarrierId get() = CarrierId("specialized-freight-carriers")
+        val SunLogistics: CarrierId get() = CarrierId("sun-logistics")
+        val TaxAir: CarrierId get() = CarrierId("tax-air")
+        val TitanFreightSystems: CarrierId get() = CarrierId("titan-freight-systems")
+        val TransCal: CarrierId get() = CarrierId("trans-cal")
+        val WayServices: CarrierId get() = CarrierId("way-services")
+        val WcsDistribution: CarrierId get() = CarrierId("wcs-distribution")
+        val One800Courier: CarrierId get() = CarrierId("1-800-courier")
+        val FiveThDimensionLogistix: CarrierId get() = CarrierId("5th-dimension-logistix")
+        val ATDelivery: CarrierId get() = CarrierId("a-t-delivery")
+        val ATruckExpress: CarrierId get() = CarrierId("a-truck-express")
+        val A1Sameday: CarrierId get() = CarrierId("a1-sameday")
+        val AlliedCouriersAndLogistics: CarrierId get() = CarrierId("allied-couriers-and-logistics")
+        val AmPlusServices: CarrierId get() = CarrierId("am-plus-services")
+        val AmpmCourier: CarrierId get() = CarrierId("ampm-courier")
+        val Angelsxpress: CarrierId get() = CarrierId("angelsxpress")
+        val ApolloCouriers: CarrierId get() = CarrierId("apollo-couriers")
+        val ApolloMessengerService: CarrierId get() = CarrierId("apollo-messenger-service")
+        val AptekorCouriers: CarrierId get() = CarrierId("aptekor-couriers")
+        val AtlasExpressCourier: CarrierId get() = CarrierId("atlas-express-courier")
+        val BeeLineDeliveryService: CarrierId get() = CarrierId("bee-line-delivery-service")
+        val BigTexDeliveryService: CarrierId get() = CarrierId("big-tex-delivery-service")
+        val BlueMarbleGlobalServices: CarrierId get() = CarrierId("blue-marble-global-services")
+        val BrightDeliveryService: CarrierId get() = CarrierId("bright-delivery-service")
+        val BulletCourier: CarrierId get() = CarrierId("bullet-courier")
+        val CapitolExpressAndWarehousing: CarrierId get() = CarrierId("capitol-express-and-warehousing")
+        val CardinalMessenger: CarrierId get() = CarrierId("cardinal-messenger")
+        val CasellaExpress: CarrierId get() = CarrierId("casella-express")
+        val ChfGlobalLogistics: CarrierId get() = CarrierId("chf-global-logistics")
+        val ChicagoMessengerService: CarrierId get() = CarrierId("chicago-messenger-service")
+        val CloudLogisticsZa: CarrierId get() = CarrierId("cloud-logistics-za")
+        val CodeTransport: CarrierId get() = CarrierId("code-transport")
+        val CourierNow: CarrierId get() = CarrierId("courier-now")
+        val CourierSolutionsZa: CarrierId get() = CarrierId("courier-solutions-za")
+        val Couriernet: CarrierId get() = CarrierId("couriernet")
+        val CrosstownCourierService: CarrierId get() = CarrierId("crosstown-courier-service")
+        val CwiqCargo: CarrierId get() = CarrierId("cwiq-cargo")
+        val DedicatedLogisticSolutions: CarrierId get() = CarrierId("dedicated-logistic-solutions")
+        val DelicateCourier: CarrierId get() = CarrierId("delicate-courier")
+        val DerochersTruckingAndCourierServices: CarrierId get() = CarrierId("derochers-trucking-and-courier-services")
+        val DirectCouriersInc: CarrierId get() = CarrierId("direct-couriers-inc")
+        val DirectRush: CarrierId get() = CarrierId("direct-rush")
+        val DirectTransport: CarrierId get() = CarrierId("direct-transport")
+        val DistributionSolution: CarrierId get() = CarrierId("distribution-solution")
+        val DmcLogistics: CarrierId get() = CarrierId("dmc-logistics")
+        val DobleExpressTransport: CarrierId get() = CarrierId("doble-express-transport")
+        val DtSolutions: CarrierId get() = CarrierId("dt-solutions")
+        val EasternMedicalCourier: CarrierId get() = CarrierId("eastern-medical-courier")
+        val ElExpress: CarrierId get() = CarrierId("el-express")
+        val EpxCourier: CarrierId get() = CarrierId("epx-courier")
+        val ErcDeliveryService: CarrierId get() = CarrierId("erc-delivery-service")
+        val EvereadyExpress: CarrierId get() = CarrierId("eveready-express")
+        val EwsLogistics: CarrierId get() = CarrierId("ews-logistics")
+        val ExpakLogistics: CarrierId get() = CarrierId("expak-logistics")
+        val ExpedientLogistics: CarrierId get() = CarrierId("expedient-logistics")
+        val ExpertDeliveryServices: CarrierId get() = CarrierId("expert-delivery-services")
+        val ExpressitDelivery: CarrierId get() = CarrierId("expressit-delivery")
+        val Fftm: CarrierId get() = CarrierId("fftm")
+        val FirstDeliveryAndLogistics: CarrierId get() = CarrierId("first-delivery-and-logistics")
+        val FirstLightCouriers: CarrierId get() = CarrierId("first-light-couriers")
+        val FreightInnovations: CarrierId get() = CarrierId("freight-innovations")
+        val FtlExpress: CarrierId get() = CarrierId("ftl-express")
+        val FusionLogistics: CarrierId get() = CarrierId("fusion-logistics")
+        val GoGirlCouriers: CarrierId get() = CarrierId("go-girl-couriers")
+        val GoldCrossCourier: CarrierId get() = CarrierId("gold-cross-courier")
+        val GraniteStateShuttleService: CarrierId get() = CarrierId("granite-state-shuttle-service")
+        val HotlineDeliverySystems: CarrierId get() = CarrierId("hotline-delivery-systems")
+        val IctSouthAfrica: CarrierId get() = CarrierId("ict-south-africa")
+        val IndyStealthLogistics: CarrierId get() = CarrierId("indy-stealth-logistics")
+        val InterstateExpressMessengerService: CarrierId get() = CarrierId("interstate-express-messenger-service")
+        val KlmExpress: CarrierId get() = CarrierId("klm-express")
+        val LocalFreight: CarrierId get() = CarrierId("local-freight")
+        val Logistics365: CarrierId get() = CarrierId("logistics-365")
+        val MercuryService: CarrierId get() = CarrierId("mercury-service")
+        val MmsCourier: CarrierId get() = CarrierId("mms-courier")
+        val MultiTransportLogistics: CarrierId get() = CarrierId("multi-transport-logistics")
+        val NaleLogisticsAndExpedite: CarrierId get() = CarrierId("nale-logistics-and-expedite")
+        val NextDayExpress: CarrierId get() = CarrierId("next-day-express")
+        val OnTimeMessengerService: CarrierId get() = CarrierId("on-time-messenger-service")
+        val PennStarTransport: CarrierId get() = CarrierId("penn-star-transport")
+        val PowerHouseCourier: CarrierId get() = CarrierId("power-house-courier")
+        val PrestigeDeliveryService: CarrierId get() = CarrierId("prestige-delivery-service")
+        val PrestigeExpeditors: CarrierId get() = CarrierId("prestige-expeditors")
+        val PrimetimeDeliveryAndWarehouse: CarrierId get() = CarrierId("primetime-delivery-and-warehouse")
+        val PriorityDispatch: CarrierId get() = CarrierId("priority-dispatch")
+        val ReliableDelivery: CarrierId get() = CarrierId("reliable-delivery")
+        val ReymarFreight: CarrierId get() = CarrierId("reymar-freight")
+        val RhenusZa: CarrierId get() = CarrierId("rhenus-za")
+        val RiverCityRush: CarrierId get() = CarrierId("river-city-rush")
+        val RouteMessengersOfPennsylvania: CarrierId get() = CarrierId("route-messengers-of-pennsylvania")
+        val Rush247Courier: CarrierId get() = CarrierId("rush-247-courier")
+        val SeNationalTransport: CarrierId get() = CarrierId("se-national-transport")
+        val SecaInternational: CarrierId get() = CarrierId("seca-international")
+        val SemMoving: CarrierId get() = CarrierId("sem-moving")
+        val ShalomExpress: CarrierId get() = CarrierId("shalom-express")
+        val SmartDeliveryService: CarrierId get() = CarrierId("smart-delivery-service")
+        val SupremeSystems: CarrierId get() = CarrierId("supreme-systems")
+        val SweZa: CarrierId get() = CarrierId("swe-za")
+        val TransportersLogistics: CarrierId get() = CarrierId("transporters-logistics")
+        val UnionFreightServices: CarrierId get() = CarrierId("union-freight-services")
+        val UrgentgoCourier: CarrierId get() = CarrierId("urgentgo-courier")
+        val Uspack: CarrierId get() = CarrierId("uspack")
+        val VeloxExpress: CarrierId get() = CarrierId("velox-express")
+        val Waltco: CarrierId get() = CarrierId("waltco")
+        val WashingtonExpress: CarrierId get() = CarrierId("washington-express")
+        val WpeFreightServices: CarrierId get() = CarrierId("wpe-freight-services")
+        val OneBestLogistics: CarrierId get() = CarrierId("1-best-logistics")
+        val AssociatedLogisticsGroup: CarrierId get() = CarrierId("associated-logistics-group")
+        val ChangxingFreight: CarrierId get() = CarrierId("changxing-freight")
+        val CrossLogistics: CarrierId get() = CarrierId("cross-logistics")
+        val Dongzhilin: CarrierId get() = CarrierId("dongzhilin")
+        val ExpeditedLogistics: CarrierId get() = CarrierId("expedited-logistics")
+        val FeihuLogistics: CarrierId get() = CarrierId("feihu-logistics")
+        val Fenichey: CarrierId get() = CarrierId("fenichey")
+        val Freightzy: CarrierId get() = CarrierId("freightzy")
+        val GetLogistics: CarrierId get() = CarrierId("get-logistics")
+        val HAndFLogistics: CarrierId get() = CarrierId("h-and-f-logistics")
+        val HaoxiangInternational: CarrierId get() = CarrierId("haoxiang-international")
+        val HuahongyuSupplyChain: CarrierId get() = CarrierId("huahongyu-supply-chain")
+        val Jisuyunda: CarrierId get() = CarrierId("jisuyunda")
+        val JunceFreight: CarrierId get() = CarrierId("junce-freight")
+        val KassLogistics: CarrierId get() = CarrierId("kass-logistics")
+        val Lymans: CarrierId get() = CarrierId("lymans")
+        val RenanLogistics: CarrierId get() = CarrierId("renan-logistics")
+        val RonmeLogistics: CarrierId get() = CarrierId("ronme-logistics")
+        val ShenchengFreight: CarrierId get() = CarrierId("shencheng-freight")
+        val Shyexpress: CarrierId get() = CarrierId("shyexpress")
+        val SudaInternational: CarrierId get() = CarrierId("suda-international")
+        val SuhuiInternational: CarrierId get() = CarrierId("suhui-international")
+        val Tfww: CarrierId get() = CarrierId("tfww")
+        val TianjingSupplyChain: CarrierId get() = CarrierId("tianjing-supply-chain")
+        val TianlidaInternational: CarrierId get() = CarrierId("tianlida-international")
+        val TransportExpress: CarrierId get() = CarrierId("transport-express")
+        val UnovySupplyChain: CarrierId get() = CarrierId("unovy-supply-chain")
+        val XihongshiInternational: CarrierId get() = CarrierId("xihongshi-international")
+        val XinliFreight: CarrierId get() = CarrierId("xinli-freight")
+        val YihuaLogistics: CarrierId get() = CarrierId("yihua-logistics")
+        val YufeidaLogistics: CarrierId get() = CarrierId("yufeida-logistics")
+        val ZhengqingLogistics: CarrierId get() = CarrierId("zhengqing-logistics")
+        val ZhitongSupplyChain: CarrierId get() = CarrierId("zhitong-supply-chain")
+        val ZhongqiInternational: CarrierId get() = CarrierId("zhongqi-international")
+        val ZhuojieInternational: CarrierId get() = CarrierId("zhuojie-international")
+        val Zoosam: CarrierId get() = CarrierId("zoosam")
+        val TwoThousandSixHundredSixtyExpress: CarrierId get() = CarrierId("2660-express")
+        val AbacusExpressLogistics: CarrierId get() = CarrierId("abacus-express-logistics")
+        val AcrTransportes: CarrierId get() = CarrierId("acr-transportes")
+        val AncorasEMargens: CarrierId get() = CarrierId("ancoras-e-margens")
+        val AssociatedAirServices: CarrierId get() = CarrierId("associated-air-services")
+        val Avfast: CarrierId get() = CarrierId("avfast")
+        val AxisGlobalFreight: CarrierId get() = CarrierId("axis-global-freight")
+        val BnmLogistics: CarrierId get() = CarrierId("bnm-logistics")
+        val CeCouriers: CarrierId get() = CarrierId("ce-couriers")
+        val DeadlineCouriers: CarrierId get() = CarrierId("deadline-couriers")
+        val DespatchPoint: CarrierId get() = CarrierId("despatch-point")
+        val DxPartners: CarrierId get() = CarrierId("dx-partners")
+        val EastwestCargo: CarrierId get() = CarrierId("eastwest-cargo")
+        val EpisodioVolumoso: CarrierId get() = CarrierId("episodio-volumoso")
+        val EstafetasAoMinuto: CarrierId get() = CarrierId("estafetas-ao-minuto")
+        val Expressair: CarrierId get() = CarrierId("expressair")
+        val FlyTime: CarrierId get() = CarrierId("fly-time")
+        val Gallytrans: CarrierId get() = CarrierId("gallytrans")
+        val GatewayInternationalUk: CarrierId get() = CarrierId("gateway-international-uk")
+        val Gigantexpress: CarrierId get() = CarrierId("gigantexpress")
+        val HrAir: CarrierId get() = CarrierId("hr-air")
+        val IcrWorldwide: CarrierId get() = CarrierId("icr-worldwide")
+        val IctGb: CarrierId get() = CarrierId("ict-gb")
+        val ImpactExpressUk: CarrierId get() = CarrierId("impact-express-uk")
+        val InterCompanyDespatch: CarrierId get() = CarrierId("inter-company-despatch")
+        val LcaInternational: CarrierId get() = CarrierId("lca-international")
+        val LeiriLogistica: CarrierId get() = CarrierId("leiri-logistica")
+        val Logbox: CarrierId get() = CarrierId("logbox")
+        val LogixCouriers: CarrierId get() = CarrierId("logix-couriers")
+        val Mark3International: CarrierId get() = CarrierId("mark-3-international")
+        val MinsterWorldwide: CarrierId get() = CarrierId("minster-worldwide")
+        val MiracleInternational: CarrierId get() = CarrierId("miracle-international")
+        val MissionExpress: CarrierId get() = CarrierId("mission-express")
+        val Mudacarga: CarrierId get() = CarrierId("mudacarga")
+        val NationwideCourierService: CarrierId get() = CarrierId("nationwide-courier-service")
+        val OneStopLogistics: CarrierId get() = CarrierId("one-stop-logistics")
+        val OnflightCouriers: CarrierId get() = CarrierId("onflight-couriers")
+        val PearlCouriers: CarrierId get() = CarrierId("pearl-couriers")
+        val PerformWorldwide: CarrierId get() = CarrierId("perform-worldwide")
+        val QuickshiftUk: CarrierId get() = CarrierId("quickshift-uk")
+        val RapidDespatch: CarrierId get() = CarrierId("rapid-despatch")
+        val RlrExpress: CarrierId get() = CarrierId("rlr-express")
+        val RstDirect: CarrierId get() = CarrierId("rst-direct")
+        val SentidoDoTempo: CarrierId get() = CarrierId("sentido-do-tempo")
+        val Ship2u: CarrierId get() = CarrierId("ship2u")
+        val SuperiorLogistics: CarrierId get() = CarrierId("superior-logistics")
+        val SurespeedCouriers: CarrierId get() = CarrierId("surespeed-couriers")
+        val TaTransportes: CarrierId get() = CarrierId("ta-transportes")
+        val TeamAirExpress: CarrierId get() = CarrierId("team-air-express")
+        val TeamGlobalUk: CarrierId get() = CarrierId("team-global-uk")
+        val ThinkWorldwide: CarrierId get() = CarrierId("think-worldwide")
+        val TimeDefiniteLogistics: CarrierId get() = CarrierId("time-definite-logistics")
+        val Transagueda: CarrierId get() = CarrierId("transagueda")
+        val Transam: CarrierId get() = CarrierId("transam")
+        val Transcruzado: CarrierId get() = CarrierId("transcruzado")
+        val TrilhosDinamicos: CarrierId get() = CarrierId("trilhos-dinamicos")
+        val Trivialscore: CarrierId get() = CarrierId("trivialscore")
+        val Ttmb: CarrierId get() = CarrierId("ttmb")
+        val Velta: CarrierId get() = CarrierId("velta")
+        val Zedcarz: CarrierId get() = CarrierId("zedcarz")
+        val ThreePlfulfill: CarrierId get() = CarrierId("3plfulfill")
+        val Anhengyou: CarrierId get() = CarrierId("anhengyou")
+        val AnshuoSupplyChain: CarrierId get() = CarrierId("anshuo-supply-chain")
+        val AnyunInternational: CarrierId get() = CarrierId("anyun-international")
+        val Aoguang: CarrierId get() = CarrierId("aoguang")
+        val Aomeng: CarrierId get() = CarrierId("aomeng")
+        val Baicangda: CarrierId get() = CarrierId("baicangda")
+        val Bailiyang: CarrierId get() = CarrierId("bailiyang")
+        val BeijieInternational: CarrierId get() = CarrierId("beijie-international")
+        val BeiranSupplyChain: CarrierId get() = CarrierId("beiran-supply-chain")
+        val BlueairLogistics: CarrierId get() = CarrierId("blueair-logistics")
+        val Bohangda: CarrierId get() = CarrierId("bohangda")
+        val BojueCargo: CarrierId get() = CarrierId("bojue-cargo")
+        val BotaiRuiyang: CarrierId get() = CarrierId("botai-ruiyang")
+        val Chrissell: CarrierId get() = CarrierId("chrissell")
+        val ChuanhangLogistics: CarrierId get() = CarrierId("chuanhang-logistics")
+        val CnkExpress: CarrierId get() = CarrierId("cnk-express")
+        val DashuaiLianyun: CarrierId get() = CarrierId("dashuai-lianyun")
+        val DingxinYuntong: CarrierId get() = CarrierId("dingxin-yuntong")
+        val Ditongda: CarrierId get() = CarrierId("ditongda")
+        val DiwuzhouInternational: CarrierId get() = CarrierId("diwuzhou-international")
+        val DongnanNuoda: CarrierId get() = CarrierId("dongnan-nuoda")
+        val DuoleTrade: CarrierId get() = CarrierId("duole-trade")
+        val Eazport: CarrierId get() = CarrierId("eazport")
+        val Edasun: CarrierId get() = CarrierId("edasun")
+        val FeihongSupplyChain: CarrierId get() = CarrierId("feihong-supply-chain")
+        val FeishuSupplyChain: CarrierId get() = CarrierId("feishu-supply-chain")
+        val ForestLeopard: CarrierId get() = CarrierId("forest-leopard")
+        val GangjieKuaikuai: CarrierId get() = CarrierId("gangjie-kuaikuai")
+        val GuangzhouMeihuan: CarrierId get() = CarrierId("guangzhou-meihuan")
+        val Haiwaitong: CarrierId get() = CarrierId("haiwaitong")
+        val HaizhiExpress: CarrierId get() = CarrierId("haizhi-express")
+        val Halosend: CarrierId get() = CarrierId("halosend")
+        val HangzhouDahuangfeng: CarrierId get() = CarrierId("hangzhou-dahuangfeng")
+        val HaozhongLogistics: CarrierId get() = CarrierId("haozhong-logistics")
+        val HengshuCloudWarehouse: CarrierId get() = CarrierId("hengshu-cloud-warehouse")
+        val HengyunCrossBorder: CarrierId get() = CarrierId("hengyun-cross-border")
+        val HexiInternational: CarrierId get() = CarrierId("hexi-international")
+        val HongguangSupplyChain: CarrierId get() = CarrierId("hongguang-supply-chain")
+        val HonghuiYuntong: CarrierId get() = CarrierId("honghui-yuntong")
+        val HongjunInternational: CarrierId get() = CarrierId("hongjun-international")
+        val HongxinInternational: CarrierId get() = CarrierId("hongxin-international")
+        val HongyangInternational: CarrierId get() = CarrierId("hongyang-international")
+        val Hualinsheng: CarrierId get() = CarrierId("hualinsheng")
+        val HuayiLianda: CarrierId get() = CarrierId("huayi-lianda")
+        val HwatonSpeed: CarrierId get() = CarrierId("hwaton-speed")
+        val JiashuoInternational: CarrierId get() = CarrierId("jiashuo-international")
+        val JiedanLogistics: CarrierId get() = CarrierId("jiedan-logistics")
+        val JinlanGlobal: CarrierId get() = CarrierId("jinlan-global")
+        val JinxindaInternational: CarrierId get() = CarrierId("jinxinda-international")
+        val Jinyangsheng: CarrierId get() = CarrierId("jinyangsheng")
+        val JiujiangInternational: CarrierId get() = CarrierId("jiujiang-international")
+        val JiuyouLogistics: CarrierId get() = CarrierId("jiuyou-logistics")
+        val JiyunQixing: CarrierId get() = CarrierId("jiyun-qixing")
+        val Jufeiteng: CarrierId get() = CarrierId("jufeiteng")
+        val KaiyiInternational: CarrierId get() = CarrierId("kaiyi-international")
+        val KdgjExpress: CarrierId get() = CarrierId("kdgj-express")
+        val KuajingExpress: CarrierId get() = CarrierId("kuajing-express")
+        val LanshengLogistics: CarrierId get() = CarrierId("lansheng-logistics")
+        val LianyuInternational: CarrierId get() = CarrierId("lianyu-international")
+        val LightconeScm: CarrierId get() = CarrierId("lightcone-scm")
+        val LingkeLike: CarrierId get() = CarrierId("lingke-like")
+        val LuojieLogistics: CarrierId get() = CarrierId("luojie-logistics")
+        val MaimaiLogistics: CarrierId get() = CarrierId("maimai-logistics")
+        val MengaoInternational: CarrierId get() = CarrierId("mengao-international")
+        val Minfeihang: CarrierId get() = CarrierId("minfeihang")
+        val MinghongLogistics: CarrierId get() = CarrierId("minghong-logistics")
+        val MinyaExpress: CarrierId get() = CarrierId("minya-express")
+        val MonsoonLogistics: CarrierId get() = CarrierId("monsoon-logistics")
+        val Paisibo: CarrierId get() = CarrierId("paisibo")
+        val PanexWd: CarrierId get() = CarrierId("panex-wd")
+        val QianhaiBojian: CarrierId get() = CarrierId("qianhai-bojian")
+        val QianyiMujie: CarrierId get() = CarrierId("qianyi-mujie")
+        val Qianyunfan: CarrierId get() = CarrierId("qianyunfan")
+        val QinshunInternational: CarrierId get() = CarrierId("qinshun-international")
+        val Quanqiuda: CarrierId get() = CarrierId("quanqiuda")
+        val Quanyoutong: CarrierId get() = CarrierId("quanyoutong")
+        val Qunxinda: CarrierId get() = CarrierId("qunxinda")
+        val RongbangInternational: CarrierId get() = CarrierId("rongbang-international")
+        val RuichiSupplyChain: CarrierId get() = CarrierId("ruichi-supply-chain")
+        val RuitongGlobal: CarrierId get() = CarrierId("ruitong-global")
+        val SevenDaysSupplyChain: CarrierId get() = CarrierId("seven-days-supply-chain")
+        val ShanghaiWanqing: CarrierId get() = CarrierId("shanghai-wanqing")
+        val Shangruiyuan: CarrierId get() = CarrierId("shangruiyuan")
+        val ShijiHualian: CarrierId get() = CarrierId("shiji-hualian")
+        val ShimianLogistics: CarrierId get() = CarrierId("shimian-logistics")
+        val Shuangzimen: CarrierId get() = CarrierId("shuangzimen")
+        val ShunfeidaInternational: CarrierId get() = CarrierId("shunfeida-international")
+        val ShunjinSupplyChain: CarrierId get() = CarrierId("shunjin-supply-chain")
+        val SijieExpress: CarrierId get() = CarrierId("sijie-express")
+        val SijitongInternational: CarrierId get() = CarrierId("sijitong-international")
+        val Singho: CarrierId get() = CarrierId("singho")
+        val Sinodidi: CarrierId get() = CarrierId("sinodidi")
+        val SitongInternational: CarrierId get() = CarrierId("sitong-international")
+        val SiyuanInternational: CarrierId get() = CarrierId("siyuan-international")
+        val Slicity: CarrierId get() = CarrierId("slicity")
+        val Soonstar: CarrierId get() = CarrierId("soonstar")
+        val StarSpeed: CarrierId get() = CarrierId("star-speed")
+        val Sunlinkgo: CarrierId get() = CarrierId("sunlinkgo")
+        val SupersonicLogistics: CarrierId get() = CarrierId("supersonic-logistics")
+        val TanyouInternational: CarrierId get() = CarrierId("tanyou-international")
+        val TaojingExpress: CarrierId get() = CarrierId("taojing-express")
+        val TengHong: CarrierId get() = CarrierId("teng-hong")
+        val TengyuanInternational: CarrierId get() = CarrierId("tengyuan-international")
+        val WaikaiInternational: CarrierId get() = CarrierId("waikai-international")
+        val WanhuiInternational: CarrierId get() = CarrierId("wanhui-international")
+        val Wensuyi: CarrierId get() = CarrierId("wensuyi")
+        val WhiteDolphin: CarrierId get() = CarrierId("white-dolphin")
+        val WulubaInternational: CarrierId get() = CarrierId("wuluba-international")
+        val XParcel: CarrierId get() = CarrierId("x-parcel")
+        val Xiangjieyun: CarrierId get() = CarrierId("xiangjieyun")
+        val Xiangxiqing: CarrierId get() = CarrierId("xiangxiqing")
+        val XiaomanSupplyChain: CarrierId get() = CarrierId("xiaoman-supply-chain")
+        val Xindabao: CarrierId get() = CarrierId("xindabao")
+        val XinghaiLogistics: CarrierId get() = CarrierId("xinghai-logistics")
+        val XingjiTonglian: CarrierId get() = CarrierId("xingji-tonglian")
+        val XingyiInternational: CarrierId get() = CarrierId("xingyi-international")
+        val Xinjiada: CarrierId get() = CarrierId("xinjiada")
+        val XinyongInternational: CarrierId get() = CarrierId("xinyong-international")
+        val Xinyuanda: CarrierId get() = CarrierId("xinyuanda")
+        val XuanchenInternational: CarrierId get() = CarrierId("xuanchen-international")
+        val XunjingInternational: CarrierId get() = CarrierId("xunjing-international")
+        val Yaleda: CarrierId get() = CarrierId("yaleda")
+        val YijinInternational: CarrierId get() = CarrierId("yijin-international")
+        val Yiluqihang: CarrierId get() = CarrierId("yiluqihang")
+        val Yitongda: CarrierId get() = CarrierId("yitongda")
+        val YongchengInternational: CarrierId get() = CarrierId("yongcheng-international")
+        val Yongtongcheng: CarrierId get() = CarrierId("yongtongcheng")
+        val YoukeCrossBorder: CarrierId get() = CarrierId("youke-cross-border")
+        val YouyiIndustrial: CarrierId get() = CarrierId("youyi-industrial")
+        val ZhejiangYiming: CarrierId get() = CarrierId("zhejiang-yiming")
+        val Zhiliansheng: CarrierId get() = CarrierId("zhiliansheng")
+        val Zhiliantong: CarrierId get() = CarrierId("zhiliantong")
+        val ZhonghangSupplyChain: CarrierId get() = CarrierId("zhonghang-supply-chain")
+        val Zhongjiamei: CarrierId get() = CarrierId("zhongjiamei")
+        val ZonghengTianxia: CarrierId get() = CarrierId("zongheng-tianxia")
+        val Zoship: CarrierId get() = CarrierId("zoship")
 
-        val entries: List<CarrierId> = listOf(
-            SwissPost,
-            SwissPostCargo,
-            Quickpac,
-            Planzer,
-            Aliexpress,
-            Sunyou,
-            Hermes,
-            SpringGDS,
-            Postlogistics,
-            Dachser,
-            Dhl,
-            DhlEcommerce,
-            Ups,
-            AmazonLogistics,
-            AmazonShipping,
-            Fedex,
-            GlsCh,
-            Dpd,
-            DpdFr,
-            MondialRelay,
-            RelaisColis,
-            LaPoste,
-            Chronopost,
-            GlsFr,
-            ColisPrive,
-            Geodis,
-            Colisweb,
-            CChezVous,
-            Heppner,
-            Ciblex,
-            Paack,
-            Asendia,
-            Shipup,
-            IndiaPost,
-            HermesDe,
-            GlsDe,
-            Delivengo,
-            AnPost,
-            Aramex,
-            AustraliaPost,
-            AustrianPost,
-            BlueDart,
-            Bpost,
-            BringPosten,
-            Brt,
-            CanadaPost,
-            Canpar,
-            ChinaPost,
-            CorreiosBr,
-            CorreosChile,
-            CorreosExpress,
-            CorreosSpain,
-            Ctt,
-            CttExpress,
-            Delhivery,
-            Dtdc,
-            Ecoscooting,
-            Estafeta,
-            Evri,
-            FourPx,
-            Gofo,
-            HongkongPost,
-            Inpost,
-            JAndT,
-            JapanPost,
-            JdLogistics,
-            KoreaPost,
-            LandmarkGlobal,
-            Mrw,
-            Nacex,
-            NinjaVan,
-            NzPost,
-            OldDominion,
-            Ontrac,
-            Packeta,
-            Parcelforce,
-            PocztaPolska,
-            PosMalaysia,
-            PosteItaliane,
-            Posti,
-            Postnord,
-            Purolator,
-            RoyalMail,
-            Seur,
-            SfExpress,
-            SingaporePost,
-            SpeeDee,
-            Speedx,
-            Sto,
-            ThailandPost,
-            TheCourierGuy,
-            Tipsa,
-            Tnt,
-            Ukrposhta,
-            Uniuni,
-            Usps,
-            Yamato,
-            Yanwen,
-            Yto,
-            Yunda,
-            Yunexpress,
-            Zto,
-            InternationalPost,
-            Unknown,
-            Ems,
-            Omgo,
-            DhlExpress,
-            Cne,
-            DpdDe,
-            DpdUk,
-            Ekart,
-            EvriUk,
-            Intelcom,
-            LbcExpress,
-            NovaPoshta,
-            Sagawa,
-            Speedpak,
-            SpxPh,
-            Xpressbees,
-            JAndTCargo,
-            DhlEcommerceEs,
-            DhlEcommerceNl,
-            DhlEcommercePl,
-            DhlEcommerceUk,
-            DpdPl,
-            Emile,
-            GofoFr,
-            GofoIt,
-            AbfFreight,
-            AcsCourier,
-            AllegroOne,
-            ApcOvernight,
-            ArasKargo,
-            BoxNow,
-            Cdek,
-            CeskaPosta,
-            ChitChats,
-            CorreosDeMexico,
-            CyprusPost,
-            DayRoss,
-            Dsv,
-            Dx,
-            Dynalogic,
-            Envialia,
-            EpostGlobal,
-            Estes,
-            FanCourier,
-            GebruederWeiss,
-            GenikiTaxydromiki,
-            GlsEs,
-            GlsIt,
-            Jitsu,
-            KuehneNagel,
-            LatvijasPasts,
-            LoomisExpress,
-            Lso,
-            MagyarPosta,
-            Meest,
-            MngKargo,
-            Nationex,
-            PostLuxembourg,
-            PostaSlovenije,
-            PostaSrbije,
-            Ptt,
-            Redpack,
-            RlCarriers,
-            RussianPost,
-            Saia,
-            Sameday,
-            Speedy,
-            TransOFlex,
-            UbiSmartParcel,
-            Wanbexpress,
-            Whistl,
-            Xdp,
-            XpoLtl,
-            YurticiKargo,
-            Zeleris,
-            NinetyNineMinutos,
-            Cargus,
-            Cdl,
-            Dao,
-            DpdIe,
-            EarlyBird,
-            Econt,
-            Elta,
-            ExpressOne,
-            Foxpost,
-            Geis,
-            GoExpress,
-            Helthjem,
-            HrvatskaPosta,
-            Instabox,
-            LietuvosPastas,
-            Maltapost,
-            Matkahuolto,
-            Omniva,
-            OrlenPaczka,
-            OsmWorldwide,
-            Paquetexpress,
-            Passport,
-            Ppl,
-            SlovakParcelService,
-            SlovenskaPosta,
-            StallionExpress,
-            Venipak,
-            VintedGo,
-            Cacesa,
-            AramexAu,
-            DaiPost,
-            FivePost,
-            ADuiePyle,
-            AaaCooper,
-            Andreani,
-            Anjun,
-            Anteraja,
-            ApcPostalLogistics,
-            ArrowXl,
-            Averitt,
-            AzulCargo,
-            BaridAlMaghrib,
-            Belpost,
-            BestTransport,
-            BetterTrucks,
-            BexExpress,
-            BlueExpress,
-            BulgarianPosts,
-            BurdDelivery,
-            Castores,
-            CentralTransport,
-            CevaLogistics,
-            Chilexpress,
-            ChunghwaPost,
-            CitylinkExpress,
-            Citysprint,
-            CjLogistics,
-            CjPacket,
-            Coordinadora,
-            CorreoArgentino,
-            CourierCenter,
-            Couriersplease,
-            Cycloon,
-            DExpress,
-            DanskeFragtmaend,
-            DaytonFreight,
-            Dellin,
-            Deppon,
-            DhlFreight,
-            DirectFreightExpress,
-            EgyptPost,
-            EmiratesPost,
-            FlashExpress,
-            ForwardAir,
-            Fukuyama,
-            Gati,
-            Gdex,
-            Ghn,
-            Ghtk,
-            Hanjin,
-            Hepsijet,
-            HunterExpress,
-            IcsCourier,
-            IdsLogistik,
-            Imile,
-            Interrapidisimo,
-            IsraelPost,
-            Jadlog,
-            JerseyPost,
-            Jne,
-            Kazpost,
-            Kex,
-            KolayGelsin,
-            Logen,
-            Loggi,
-            LotteGlobal,
-            Mainfreight,
-            MaritimeOntario,
-            Naqel,
-            Nipost,
-            NipponExpress,
-            NzCouriers,
-            Oca,
-            OlvaCourier,
-            OverseasExpress,
-            Palletways,
-            Pecom,
-            PilotFreight,
-            PittOhio,
-            PosIndonesia,
-            PostHaste,
-            PostaMoldovei,
-            PostaNorthMacedonia,
-            PostaRomana,
-            PostaShqiptare,
-            Posturinn,
-            ProfessionalCouriers,
-            Raben,
-            RamHandToHand,
-            Roadrunner,
-            SaudiPost,
-            Seino,
-            Seko,
-            Sendex,
-            Sending,
-            Serpost,
-            Servientrega,
-            Sfc,
-            Shadowfax,
-            ShreeMaruti,
-            Sicepat,
-            SkynetWorldwide,
-            SmsaExpress,
-            SouthAfricanPostOffice,
-            SoutheasternFreightLines,
-            Speedex,
-            Starken,
-            SuratKargo,
-            TeamGlobalExpress,
-            TforceFreight,
-            Toptrans,
-            TotalExpress,
-            Trackon,
-            TrendyolExpress,
-            VaspExpresso,
-            ViettelPost,
-            Vnpost,
-            WardTrucking,
-            AramexNz,
-            SeventeenFeia,
-            Celeritas,
-            Dhlink,
-            GeodisPl,
-            Gzyl,
-            Hywl,
-            Jhgj,
-            Jrt,
-            Ktd,
-            Swiftx,
-            Thhy,
-            Tsjy,
-            AsyadExpress,
-            BorderExpress,
-            Bosta,
-            CorreoUruguayo,
-            CourierIt,
-            DaylightTransport,
-            Deprisa,
-            EnviaColombia,
-            Europochta,
-            MidlandTransport,
-            OakHarbor,
-            SkroutzLastMile,
-            TciExpress,
-            Urbano,
-            VrlLogistics,
-            Mtscn,
-            Speedaf,
-            Mailamericas,
-            OneThirtyNineExpress,
-            TwoGo,
-            AkashGanga,
-            AlemTat,
-            BangladeshPost,
-            Blueex,
-            BuffaloEx,
-            Chunil,
-            Domex,
-            Dropp,
-            EcmsExpress,
-            Ecourier,
-            EnergiaTk,
-            Equick,
-            FargoCourier,
-            FlashExpressPh,
-            GsPostbox,
-            Hapdong,
-            HctLogistics,
-            Idexpress,
-            IlyangLogis,
-            InternetExpress,
-            JAndTCn,
-            Janio,
-            JrsExpress,
-            KerryTj,
-            KexExpressHk,
-            KitTk,
-            Kunyoung,
-            LeopardsCourier,
-            LineClear,
-            LionParcel,
-            MAndP,
-            MadhurCourier,
-            MdsCollivery,
-            NepalPost,
-            PakistanPost,
-            Paperfly,
-            PathaoCourier,
-            Paxi,
-            PelicanExpress,
-            PfcExpress,
-            Postex,
-            PromptXpress,
-            ProntoLanka,
-            QuantiumSolutions,
-            Redx,
-            SapxExpress,
-            SatUkraine,
-            SbsSokuhai,
-            SevenElevenTw,
-            ShreeNandan,
-            Slgtrax,
-            SpxBr,
-            SriLankaPost,
-            StCourier,
-            Steadfast,
-            SundarbanCourier,
-            TCat,
-            Taxydema,
-            TcsPakistan,
-            Tiki,
-            TirupatiCourier,
-            TracxLogis,
-            Wahana,
-            Winit,
-            XdeLogistics,
-            Yalidine,
-            Zheldor,
-            ZrExpress,
-            Aeropost,
-            AksExpress,
-            AlgeriePoste,
-            Aymakan,
-            Azerpost,
-            BestExpressVn,
-            CityExpressRs,
-            CseRussia,
-            DohrnTransfer,
-            EmsVietnam,
-            EthiopianPost,
-            EuroexpressBa,
-            Followmont,
-            GhanaPost,
-            GroupeGuilbault,
-            Haypost,
-            HiTrans,
-            JordanPost,
-            LaPosteTunisienne,
-            Libanpost,
-            MauritiusPost,
-            Mylerz,
-            NcsCourier,
-            NhatTin,
-            NimExpress,
-            Northline,
-            OzonLogistics,
-            Pargo,
-            Pbt,
-            PolarisTransport,
-            PostaKenya,
-            Postaplus,
-            Quiqup,
-            Roadie,
-            RpxIndonesia,
-            Saee,
-            ScgExpress,
-            SkynetSa,
-            SpxId,
-            SpxMy,
-            SpxTh,
-            SpxTw,
-            SpxVn,
-            TanzaniaPosts,
-            TntIt,
-            TstCfExpress,
-            UzbekistanPost,
-            Zajil,
-            FourSeventyTwo,
-            AexParaguay,
-            Ampm,
-            Chazki,
-            CruzDelSur,
-            ForzaDelivery,
-            Guatex,
-            JAndTBr,
-            JAndTMx,
-            JamaicaPost,
-            LaarCourier,
-            PullmanCargo,
-            Tealca,
-            Tufesa,
-            ViaCargo,
-            Yimidida,
-            ZoomVe,
-            Mayiyinfu,
-            Cttyex,
-            Ameex,
-            Amerijet,
-            Anousith,
-            ApCargo,
-            Bookurier,
-            BotswanaPost,
-            BtsUz,
-            Budbee,
-            Bussgods,
-            Campost,
-            CorreosBolivia,
-            CourierPlusNg,
-            Credifin,
-            DaewooFastex,
-            DpdZa,
-            EasyMail,
-            Evropat,
-            ExlineKz,
-            FargoUz,
-            Fastfrate,
-            FirstDeliveryTn,
-            FranchExpress,
-            GelExpress,
-            Gobolt,
-            GogoXpress,
-            Horoz,
-            IntegralPack,
-            Jeebly,
-            Kargoist,
-            LaPosteCi,
-            LaPosteSenegal,
-            MailplusAu,
-            MajorExpress,
-            Mandae,
-            MessengerCz,
-            NordWheel,
-            Ocasa,
-            OptNc,
-            Pmm,
-            PonyExpress,
-            Shipa,
-            ShreeAnjani,
-            UesUy,
-            Upaya,
-            Vimenpaq,
-            Vozovoz,
-            XExpressBa,
-            Packlink,
-            DpdBe,
-            JsExpress,
-            Relaytech,
-            DpdNl,
-            MetropolitanWarehouse,
-            Citymail,
-            CorreosCuba,
-            CorreosElSalvador,
-            Delnext,
-            Hispapost,
-            Intereuropa,
-            IranPost,
-            KronosExpress,
-            MOne,
-            PackMan,
-            PannonXp,
-            Phlpost,
-            Redur,
-            Torrestir,
-            AfghanPost,
-            Corre,
-            CorreosNicaragua,
-            DpdPt,
-            GlsPl,
-            KyrgyzPost,
-            LaPosteBurkinaFaso,
-            LaoPost,
-            PitneyBowes,
-            A1Post,
-            Direx,
-            Fermopoint,
-            FgDelivery,
-            Go4,
-            HappyPost,
-            HpMostar,
-            HrParcel,
-            IntexPaketdienst,
-            Liccardi,
-            Logoix,
-            Nox,
-            Peddler,
-            PigeonExpress,
-            PostaFaroe,
-            Tusass,
-            TwsExpress,
-            Byhd,
-            Linhan,
-            DpdAt,
-            Drop2shop,
-            Eurodis,
-            FedexPl,
-            GlsAt,
-            HermesAt,
-            NeighbourExpress,
-            PackliPunkt,
-            Parcelpoint,
-            YilongLogistics,
-            Codexpress,
-            DesignerTransport,
-            DirectCouriers,
-            Ewe,
-            Homexpress,
-            PostmediaParcelServices,
-            PrecisionDeliveries,
-            TransportRdl,
-            Energo,
-            Method,
-            Sailpost,
-            TGroup,
-            BestOverniteExpress,
-            EstesForwarding,
-            Globalpost,
-            TforceLogistics,
-            UnitedDeliveryService,
-            Tamdis,
-            TwentyFourSevenExpress,
-            Ajex,
-            Exelot,
-            GtlGoto,
-            KwickBox,
-            Labaih,
-            Paxel,
-            Pickupp,
-            PickuppSg,
-            Shipblu,
-            SpxSg,
-            Starlinks,
-            AbCourier,
-            AppleExpress,
-            Fleetoptics,
-            LightningExpress,
-            Straightship,
-            Kyoungdong,
-            SagawaGlobal,
-            YcDelivery,
-            CopaCourier,
-            HoundExpress,
-            PdqChile,
-            Skyking,
-            Veloces,
-            Bombino,
-            IccWorldwide,
-            MarutiAir,
-            Noest,
-            Rivigo,
-            ShreeMahavir,
-            Tccs,
-            TejCouriers,
-            Valmo,
-            BjsHomeDelivery,
-            NorskGlobal,
-            OneWorldExpress,
-            Packs,
-            Transmission,
-            Xlcourier,
-            CblLogistica,
-            ConnectCouriers,
-            DragonStarCurier,
-            Fastdrop,
-            InterCourier,
-            SpExpress,
-            Tdn,
-            ATuHoraExpress,
-            Chronodiali,
-            CloserLogistics,
-            CstItalia,
-            ProCarrier,
-            Teleship,
-            Transaher,
-            Urvaam,
-            GofoNl,
-            NextLevelDelivery,
-            TmmExpress,
-            JAndTMiddleEast,
-            Hovership,
-            PdnExpress,
-            XTrac,
-            BigSmart,
-            EvdemoLojistik,
-            GtaAirskip,
-            NovaGlobal,
-            Proships,
-            PtsWorldwideExpress,
-            Shipentegra,
-            BringerParcel,
-            DomainLogistics,
-            Fleetex,
-            MicroExpress,
-            Postplus,
-            FourSides,
-            Dobropost,
-            Flippost,
-            JetLogistic,
-            LPost,
-            MongolInfinityPost,
-            PeqasusAz,
-            StarexAz,
-            Vestovoy,
-            AirStarXpress,
-            C3x,
-            EcoExpressAe,
-            FirstFlyExpress,
-            Flyking,
-            GoodluckCourier,
-            GrandSlamExpress,
-            JetlineCouriers,
-            Logistiq,
-            PavanCourier,
-            QuicksilverSa,
-            SaharaExpress,
-            ShreeMahabaliExpress,
-            SkyexAe,
-            SpeedAndSafe,
-            TeamExpressAe,
-            TfmExpress,
-            Transcorp,
-            AtlanticCourier,
-            DailyXpress,
-            DnxCargo,
-            GmsWorldwide,
-            IclExpress,
-            OcsAna,
-            PushpakCourier,
-            UnitedWorldwideCouriers,
-            AirpakExpress,
-            BestExpressMy,
-            HoungAhLoun,
-            IndahLogistik,
-            MakatiExpress,
-            NetpostVn,
-            PanduLogistics,
-            PcpExpress,
-            PcsLogisticsVn,
-            RoyalExpressMm,
-            RrExpressSg,
-            TpLogisticsTh,
-            AciExpressKr,
-            EparcelKr,
-            Exmate,
-            GsiExpress,
-            LastOneMileCoop,
-            TodayKr,
-            WinionLogis,
-            Dpex,
-            Fliway,
-            MorningGlobal,
-            MrlGlobal,
-            MontenegroPost,
-            RpxHk,
-            VitranExpress,
-            AmHomeDelivery,
-            AmericanWestExpress,
-            Ccfs,
-            CustomCompanies,
-            HerculesFreight,
-            Gaash,
-            Orian,
-            FedexFreight,
-            AitWorldwide,
-            Qwintry,
-            Skypostal,
-            TeamWorldwide,
-            DpdRo,
-            Huahan,
-            Anserx,
-            Chukou1,
-            Jumppoint,
-            YcsLogistics,
-            JAndTAu,
-            Lingdong,
-            Jcex,
-            Shiprocket,
-            FirstLine,
-            JAndTDe,
-            KunExpress,
-            JuxiExpress,
-            Techlink,
-            ZLeading,
-            CorreosCostaRica,
-            Fercam,
-            GigLogistics,
-            Inposdom,
-            Sendle,
-            Trunkrs,
-            ZtoInternational,
-            Dayone,
-            Shouwu,
-            MeihooPegasus,
-            Yypost,
-            Ywe,
-            FarInternational,
-            CastleParcels,
-            NowCouriers,
-            IntelValley,
-            Stone3pl,
-            MaerskEcommerce,
-            DpdHu,
-            FedexInternationalConnect,
-            Pengyou,
-            PinAg,
-            TuskLogistics,
-            GofoCa,
-            Topyou,
-            Yfhex,
-            Eushipments,
-            NoLimit,
-            StarlinksGlobal,
-            TimelyTitan,
-            Boxtal,
-            ECommerceInternational,
-            Mhi,
-            HuayaExpress,
-            QuickRabbit,
-            Dealersend,
-            ExpressOneBg,
-            Pactic,
-            GofoEs,
-            JAndTUk,
-            Logisimple,
-            Viadireta,
-            MesoGlobal,
-            Jifan,
-            YoubangExpress,
-            Fastbox,
-            CheetahDelivery,
-            FlytExpress,
-            Hfd,
-            JoomLogistics,
-            ParcelOne,
-            Takesend,
-            Veho,
-            Ydh,
-            DdExpress,
-            Famafutar,
-            FirstFlightMe,
-            Polonez,
-            PostOne,
-            TasCourier,
-            Wedo,
-            YamatoAmerica,
-            Boyuan,
-            Asigna,
-            CostcoLogistics,
-            Emex,
-            Interlogistica,
-            IntimeBg,
-            Pflogistics,
-            QualityPost,
-            RunnerExpress,
-            Rxo,
-            ThreePeExpress,
-            AitHomeDelivery,
-            AmbroExpress,
-            Ameriship,
-            Cargoline,
-            CityAirExpress,
-            GioExpress,
-            JpHome,
-            Overnite,
-            Sway,
-            XingheFreight,
-            AvisLogistics,
-            DakotaCargo,
-            Depo,
-            ECargo,
-            Instapack,
-            Obibox,
-            SentralCargo,
-            SengiExpress,
-            AceLt,
-            AceLv,
-            Airmee,
-            AkisExpress,
-            Collicare,
-            Fofr,
-            IslandwideExpress,
-            KuayueExpress,
-            Pallex,
-            PiggyExpress,
-            TransOntario,
-            WesternBid,
-            Cargobus,
-            Hrx,
-            Jetpak,
-            Okaken,
-            RozetkaDelivery,
-            SavarExpress,
-            Tonami,
-            Trexity,
-            Xgs,
-            Airroad,
-            AtsHealthcare,
-            CenturionTransport,
-            CopeSensitiveFreight,
-            InterExpressLogistics,
-            KiwiExpress,
-            OptimaOvernight,
-            PeninsulaTruckLines,
-            Plycon,
-            RossExpress,
-            WhizDelivery,
-            EtsExpress,
-            Rincos,
-            AmsEgroup,
-            ApgEcommerce,
-            KecEcommerce,
-            Thelorry,
-            Toyou,
-            Wizmo,
-            Alljoy,
-            DpeExpress,
-            Goodmaji,
-            ProfitFields,
-            ZesExpress,
-            DexPk,
-            EfsAsia,
-            FasterAe,
-            Hart2hartExpress,
-            Kart2door,
-            LexMy,
-            Parxl,
-            ShipglobalIn,
-            TopLogisticsAu,
-            AceEe,
-            Deliverdirect,
-            EacCn,
-            Emons,
-            Lbtx,
-            LinearLogistics,
-            Liuchen,
-            Noerpel,
-            RhenusIt,
-            Shipter,
-            TondaGlobal,
-            Transnatur,
-            Gcx,
-            Onex,
-            RhenusDe,
-            SuperParcelTrack,
-            Tusou,
-            UralExpress,
-            WiseExpress,
-            AlandPost,
-            AmalgamatedDistribution,
-            ArubaPost,
-            BondsCouriers,
-            BurundiPost,
-            CorreoParaguayo,
-            Delivro,
-            DgTransporte,
-            GibraltarPost,
-            Holisol,
-            Inntralog,
-            SamoaPost,
-            Skybox,
-            TforceIntegratedSolutions,
-            TtkEurope,
-            UbxUk,
-            VictorianFreightSpecialists,
-            VtFreightExpress,
-            Airspeed,
-            AseExpress,
-            BestExpressTh,
-            CtcExpress,
-            Egxpress,
-            Famiport,
-            FezDelivery,
-            FmTransportes,
-            JAndTEg,
-            LexVn,
-            MapleLogistics,
-            Movin,
-            PaketCl,
-            Safexpress,
-            SeinoSuperExpress,
-            TaqbinHk,
-            Tawssil,
-            TccCo,
-            Xcargo,
-            Zimpost,
-            AirwingsIndia,
-            ApxLogistics,
-            ArkExpress,
-            ChinzLogistics,
-            CitiSprint,
-            CitymailPk,
-            Consegnia,
-            ElogLuxembourg,
-            Fastgo,
-            Fmx,
-            FreightwaysGlobal,
-            Hitch,
-            JancoExpress,
-            JcwExpress,
-            MXpress,
-            MarkExpress,
-            Nege,
-            Patuen,
-            PromedDelivery,
-            ShipxAsia,
-            SptLogistics,
-            Sptexp,
-            SuperbExpress,
-            TapuzDelivery,
-            ThabitLogistics,
-            TogoPost,
-            Tuodatong,
-            Turkmenpost,
-            Usasd,
-            VXpress,
-            WorldPackage,
-            XdExpress,
-            Xlmiles,
-            Yoseus,
-            YuemaExpress,
-            DexI,
-            JyExpress,
-            UtecLogistics,
-            ArrowExpress,
-            Citilogistics,
-            ComoneExpress,
-            DpxLogistics,
-            Geswl,
-            Fastwl,
-            TigFreight,
-            Uvan,
-            Yha,
-            Bombax,
-            CanadaAirExpress,
-            EcomLogistics,
-            Fragilepak,
-            HkdExpress,
-            SmExpress,
-            ThreeSixtyLion,
-            Asiafly,
-            Cititrans,
-            ShunbangExpress,
-            Syd,
-            TopexLogistics,
-            Vnlin,
-            WeWorldExpress,
-            Xingyunyi,
-            Aquiline,
-            Btd,
-            UkpWorldwide,
-            Wiio,
-            Xyl,
-            Bel,
-            Ecohai,
-            KomonExpress,
-            Pago,
-            Parcelabc,
-            SafewayExpressCargo,
-            WExpressPh,
-            E24metroCa,
-            Expedico,
-            FrontierCa,
-            HecnyEcom,
-            Hongsuda,
-            Jaskipin,
-            LetterTrack,
-            Parceljet,
-            Pasarex,
-            QlsQuince,
-            FlashbirdCa,
-            EmiratesCourierExpress,
-            Espoirer,
-            LmParcel,
-            VietAnExpress,
-            PerformanceFreight,
-            Senyu,
-            StgLtl,
-            TsbEs,
-            BfeExpress,
-            Diakinisis,
-            GlobalDeliveryNetwork,
-            MaxPakket,
-            PaisleyFreight,
-            SfydExpress,
-            VipPosta,
-            Zippd,
-            ThreeSixtyZebra,
-            AneLogistics,
-            Auexpress,
-            BqcLogistics,
-            ChangjiangExpress,
-            ChinaRailwayExpress,
-            Elianpost,
-            Espeedpost,
-            KingKongExpress,
-            Lhtex,
-            LibangLogistics,
-            RrsLogistics,
-            Shipgce,
-            Showl,
-            Sumxpress,
-            SuningLogistics,
-            Annto,
-            EesLogistics,
-            Jdiex,
-            BridgeIntl,
-            CelChangda,
-            Cpszy,
-            JiachenExpress,
-            Jiufang,
-            Longcps,
-            SxjdFreight,
-            Valueway,
-            Banling,
-            GoWorldExpress,
-            Hye,
-            Hzt,
-            JetGlobal,
-            Jikuaida,
-            Shenghang,
-            TooExpress,
-            Wangjing3cq,
-            WldExpress,
-            CmtExpress,
-            KuayuanExpress,
-            TwoEbox,
-            Antaria,
-            BeeFast,
-            Beexprss,
-            CarryFlap,
-            ChoirExpress,
-            Ckeex,
-            CorporateCouriers,
-            CorreiosAngola,
-            CorreosEcuador,
-            Danniao,
-            DduExpress,
-            DtdPk,
-            EndeavourDelivery,
-            Etomars,
-            Ezship,
-            FareRata,
-            FasttrackAr,
-            FxdcPost,
-            GlobalBusinessTw,
-            Honducor,
-            HyExpress,
-            Indopaket,
-            Ipostel,
-            LibyaPost,
-            MacauPost,
-            Mikropakket,
-            MobiLogistica,
-            MyanmarPost,
-            PaositraMalagasy,
-            RedboxMv,
-            RoyaleInternational,
-            Shippify,
-            SutoLogistics,
-            Swftbox,
-            Tolos,
-            VaticanPost,
-            Viaxpress,
-            Wepost,
-            Xpressen,
-            SixtySixPost,
-            AhlCourier,
-            BluestreakCouriers,
-            BrandingWorldwide,
-            CzlExpress,
-            DidaInternational,
-            EliExpress,
-            ExplusLogistics,
-            Flickpost,
-            GoRush,
-            Jiehang,
-            JunfengInternational,
-            LjxExpress,
-            Maxzeego,
-            OndotCourier,
-            PenguinBox,
-            PostaEKosoves,
-            Rayspeed,
-            RexIndonesia,
-            RyderLastMile,
-            ShipglobalUs,
-            SjlExpress,
-            SolExpress,
-            Tiui,
-            TplRider,
-            UnionExpress,
-            UofExpress,
-            Yingtu,
-            CargoExpreso,
-            Cupost,
-            Rtt,
-            Gofast,
-            Hiyes,
-            HttLogistics,
-            NasExpress,
-            OdmExpress,
-            OnlineWorldwideLogistics,
-            OntaskExpress,
-            SevenHoursExpress,
-            A2bExpress,
-            Acex,
-            Aics,
-            ApgGlobal,
-            Barq,
-            BasicShipping,
-            BlueskyParcel,
-            BoltKargo,
-            BtcLogistic,
-            ConveyorUniExpress,
-            CoupangLogistics,
-            DerKurierSk,
-            Ecparcel,
-            Emiro,
-            Fimile,
-            Flipxpress,
-            FrontdoorCollective,
-            FurnitureLogis,
-            GoLogisticsAu,
-            Golilla,
-            HeyCouriers,
-            LogistaParcel,
-            LuckyFastExpress,
-            MegacityCourier,
-            MglExpress,
-            MillerDeliveries,
-            MobelServices,
-            NkLogistic,
-            PentaExpress,
-            PxcPacific,
-            Servex,
-            Skladusa,
-            Tamex,
-            Transfera,
-            UEnvios,
-            UsCargo,
-            VertChezVous,
-            Wassel,
-            Widect,
-            XpressCourierLink,
-            Zajel,
-            Ahamove,
-            AncDelivers,
-            Bestfulfill,
-            Braspress,
-            C807Xpress,
-            Cathedis,
-            CpsLastmile,
-            Daiichi,
-            Deliveright,
-            EcourierUk,
-            GleColombia,
-            GreenwayVn,
-            Jamef,
-            KerryExpressTw,
-            LatamGlobalExpress,
-            LexId,
-            M24Logistics,
-            MensajerosUrbanos,
-            Moova,
-            Moovin,
-            Multientrega,
-            OmLogistics,
-            OtsChile,
-            PeruBoxAir,
-            PremierDeliveriesUk,
-            ProductCareGroup,
-            Rangel,
-            Rodonaves,
-            Route1Fulfilment,
-            SeabourneLogistics,
-            SgkHomeDelivery,
-            ShalomPe,
-            Sorthub,
-            Spfly,
-            StopStart,
-            Svuum,
-            TaqbinSg,
-            TheHumanExpress,
-            Uparcel,
-            ValueLogistics,
-            Welivery,
-            XpectSameDay,
-            AlilPost,
-            Dimex,
-            DniproLlc,
-            EmuExpress,
-            ExpressRu,
-            FlechaAmarilla,
-            Garantpost,
-            Kargoturk,
-            Korexgarant,
-            Motorex,
-            Porlor,
-            SparkKz,
-            Tinypack,
-            Topdelivery,
-            AgtKurye,
-            AqxLogistics,
-            Domesa,
-            HeronaExpress,
-            HubGroupFinalMile,
-            Jetizz,
-            Mailex,
-            JiayingExpress,
-            LtlKr,
-            OkayParcel,
-            TntAu,
-            Znlogic,
-            MagicTrans,
-            RedExpress,
-            QatarPost,
-            DpdGr,
-            GlobalParcelService,
-            LogisticsSolution,
-            QuickFort,
-            WpGround,
-            FlightLogistics,
-            PeregrineShip,
-            SouthwesternMotorTransport,
-            CraneWorldwide,
-            MagnumTransportation,
-            Topnic,
-            Dhx,
-            JbHunt,
-            Rohlig,
-            AllianceAirFreight,
-            Matson,
-            Schneider,
-            Wooliiporter,
-            MountainMovers,
-            CargoTransLogistik,
-            EdiExpress,
-            FmdDistribution,
-            JasWorldwide,
-            Tiptop,
-            JumppointInternational,
-            Westweg,
-            Bigpost,
-            Coship,
-            ApdParcel,
-            BigfootExpress,
-            BrinkTransport,
-            CamposCadilhe,
-            Carrybee,
-            ExpressFreightNi,
-            FasterShipe,
-            FozPost,
-            Garudavega,
-            GruberLogistics,
-            Huuneh,
-            IntertownTransport,
-            KingSolutions,
-            Lafasta,
-            LaserLogistics,
-            MoranTransportation,
-            MteXpress,
-            NovaKargo,
-            OxpertaExpress,
-            Puntopost,
-            RikaExpress,
-            RocketShipping,
-            SouthPost,
-            TmaCompanies,
-            TotalTransportation,
-            TransportesRapex,
-            VelocityExpressIn,
-            WalkerLogistics,
-            XpressFreightManagement,
-            YuexiLogistics,
-            Dongdu,
-            Zecheng,
-            Suhu,
-            AlliedExpress,
-            SkynetMy,
-            HubDelivery,
-            Kuqi,
-            NationalDeliverySystems,
-            BestExpressKh,
-            BestExpressSg,
-            FirstLogistics,
-            FlashExpressLa,
-            JAndTCo,
-            KyrgyzExpressPost,
-            WmgGroup,
-            YtoPh,
-            Aeronet,
-            ArcoSpedizioni,
-            Boxc,
-            BraunsExpress,
-            Crossflight,
-            DooraLogistics,
-            FastshipTh,
-            MeitetsuUnyu,
-            Runforint,
-            TheDeliveryGroup,
-            Trumpcard,
-            Blitznow,
-            Borzo,
-            Fillo,
-            HlogTransportes,
-            InternationalBridge,
-            Kunzendorf,
-            MzzBriefdienst,
-            PostModern,
-            Qwqer,
-            ShopiniWorld,
-            Wpx,
-            Zippee,
-            DagoExpress,
-            F2Logistics,
-            Jlog,
-            Lexship,
-            Makesend,
-            Navata,
-            TciFreight,
-            Teleport,
-            TimeMatters,
-            Vichare,
-            Alphastline,
-            Dpdex,
-            CrcPost,
-            Integraa,
-            Csomagpiac,
-            Gyujtoszallitas,
-            HomeDeliveryTeam,
-            Mixpakk,
-            QtExpress,
-            SzamiGroup,
-            TransPack,
-            XlsFutar,
-            TwentyFourCurier,
-            Albatomi,
-            BestCourierRo,
-            Cautcurier,
-            CorlanPostExpress,
-            Curiera,
-            IntelligentLogistik,
-            IrsRomexpress,
-            MatyExpress,
-            OptimusCourier,
-            PinkPost,
-            PostaPanduri,
-            Sinapseria,
-            TimeCriticalLine,
-            TransilvaniaPost,
-            WorldCourier,
-            Xpedist,
-            ActArgos,
-            AetosCourier,
-            AiolosCourier,
-            AntCourier,
-            AsapCouriers,
-            Athinaiki,
-            BcsCourier,
-            BizCourier,
-            CityCourierGr,
-            Cityxpress,
-            DirectCourierGr,
-            DkExpressGr,
-            HappyCourierGr,
-            IccCourierGr,
-            KangaServices,
-            MvpCourier,
-            PrismaCourier,
-            RapidCourierGr,
-            RedCourierGr,
-            SkyexGr,
-            Spourgitis,
-            WestPostal,
-            XpCourier,
-            OlzaLogistic,
-            Pointpack,
-            Quriers,
-            RgwExpress,
-            RidersExpress,
-            Crosswin,
-            EmoleExpress,
-            JetDp,
-            Maraton,
-            GordomLogistika,
-            IntimeHr,
-            Webrinq,
-            Jiayang,
-            MsgPost,
-            UPost,
-            BhPosta,
-            Cvc,
-            Transpress,
-            GlsUs,
-            PosteSrpske,
-            Trustexpress,
-            SxwExpress,
-            XuchuanLogistics,
-            DkLogisticsEe,
-            JetExpressEe,
-            Samus,
-            SiuntosAutobusais,
-            Zipasgo,
-            FanCourierInternational,
-            AdexAl,
-            Bypost,
-            CargoExpressMk,
-            DeliveryAuto,
-            DmExpressMe,
-            ElitPost,
-            ElitePostAl,
-            Europoshta,
-            ExpressOneMe,
-            FanCourierMd,
-            GlobexPost,
-            Greenposta,
-            Hopexpress,
-            IcsCouriersUa,
-            IntexCourier,
-            JakeluyhtioSuomi,
-            MrCourierAl,
-            NtcExpress,
-            PostInternational,
-            SofexPost,
-            TribexCourier,
-            UnipostExpress,
-            XExpressRs,
-            XpressLogisticsLu,
-            FuduLogistics,
-            XylShips,
-            BaikalService,
-            Citytrans,
-            DalliService,
-            DerKurier,
-            Kurierzentrale,
-            Logsis,
-            LvzPost,
-            MagnitPost,
-            NightStarExpress,
-            Nordbrief,
-            Peshkariki,
-            RailContinent,
-            SkifCargo,
-            Swissconnect,
-            Veloblitz,
-            YandexDelivery,
-            Begad,
-            Brics56,
-            Cargomini,
-            Extrans,
-            Ghapex,
-            Ruiqi,
-            SantosEVale,
-            Xinsu,
-            Yqs,
-            Yusuda,
-            MemphisCourier,
-            FourAExpress,
-            A2bFi,
-            A3Transport,
-            Afimex,
-            Airtrans,
-            ApolloBudbiler,
-            BlaKurer,
-            BuhoLogistics,
-            ChicExpress,
-            CourierExpressMalta,
-            Duxiuexp,
-            DyloExpress,
-            Easycourier,
-            Enset,
-            EnviopackAr,
-            EnviopackMx,
-            EsbjergGods,
-            Freja,
-            GfLogistikk,
-            GlsCa,
-            Golucky,
-            HartmannInternational,
-            HssTransport,
-            HurtigGutta,
-            Interfjord,
-            ItcDelivery,
-            Itide,
-            Kaukokiito,
-            KurerAs,
-            Leman,
-            Lillebil,
-            MebelTaxi,
-            Meyership,
-            MilesExpress,
-            OckCn,
-            Ocolchonespack,
-            Oohpod,
-            Pakettipiste,
-            Premo,
-            Primewell,
-            QuickCouriersPk,
-            QuickTransport,
-            Ramberg,
-            Sandahls,
-            SendaInsular,
-            Shiplowcost,
-            Smafrakt,
-            TjwFragt,
-            TmgJp,
-            TransgoMx,
-            TransportesCondesa,
-            TransportsBesson,
-            TravelExpress,
-            Trobud,
-            Veoy,
-            Xwwt,
-            Ziegler,
-            Zufall,
-            Doobalhero,
-            KakaoTSameDay,
-            KurlyNextmile,
-            LxPantos,
-            SlxKr,
-            YongmaLogis,
-            BirGundeKargo,
-            Cargox,
-            EtkinDagitim,
-            InterGlobalKargo,
-            PamukkaleKargo,
-            PostAnatolia,
-            YolKargo,
-            GlsNl,
-            Akropost,
-            AltcampExpress,
-            Fiscourier,
-            KaizenExpress,
-            Kilbourne,
-            LogisticaAlatec,
-            MaamEnvios,
-            MayCourier,
-            MundiExpress,
-            Paqline,
-            PaquexpressUrgente,
-            RojasExpress,
-            Servipost,
-            SitraEs,
-            TrablisaExpres,
-            AlftaFrakt,
-            BergenTransportSentral,
-            BftLogistik,
-            BhsLogistics,
-            CtsGroup,
-            Diera,
-            EekLogistikk,
-            EmDistribusjon,
-            Fennoroad,
-            HadelandBud,
-            LoadmasterNo,
-            PartsExpress,
-            ScanGlobalLogistics,
-            SpedTrans,
-            SvennsTransport,
-            TotenTransport,
-            TromsoBudbilSentral,
-            TsnGroen,
-            Ubsend,
-            Varubud,
-            Aeropaq,
-            AlfaTransportes,
-            AndesmarCargas,
-            AtivaLogistica,
-            BauerExpress,
-            BmCargo,
-            BrazilBorder,
-            Buslog,
-            CaribePack,
-            CivaCargo,
-            CorreosPanama,
-            CotUy,
-            CruzDelSurPe,
-            DacUy,
-            DialogoLogistica,
-            DomexDo,
-            EPick,
-            EuEntrego,
-            FavoritaTransportes,
-            FlashCourier,
-            Flechacarga,
-            Gollog,
-            HopEnvios,
-            Iflow,
-            JAndTCargoBr,
-            LatamCargo,
-            LibertyExpress,
-            Liftit,
-            Marvisur,
-            MiraTransportes,
-            Movvi,
-            MrwVe,
-            Nobordist,
-            Pickit,
-            PrincesaDosCampos,
-            Rapiboy,
-            RapidoOchoa,
-            Recibelo,
-            Samex,
-            Sharf,
-            Tecmar,
-            Tracopa,
-            Tramaco,
-            TransportesBertolini,
-            Treggo,
-            Tupaq,
-            Uello,
-            UrbanoAr,
-            AbcCargoExpress,
-            Breaze,
-            Celero,
-            CharkExpress,
-            ChronopostMa,
-            CnExpressZa,
-            CorreiosCaboVerde,
-            CtmMessagerie,
-            FastwayZa,
-            Guepex,
-            Intigo,
-            MaystroDelivery,
-            MmCargoServices,
-            OzonExpressMa,
-            Paps,
-            PickupMtaani,
-            PostnetZa,
-            RedStarExpress,
-            AlfaDeliveryKz,
-            Chapar,
-            Citypak,
-            FardarExpressLk,
-            Gaaubesi,
-            GeorgianPost,
-            GfsExpress,
-            JanaPost,
-            JananiExpress,
-            Koombiyo,
-            KuwaitPost,
-            Mahex,
-            MnpostMn,
-            MongolPost,
-            NepalCanMove,
-            NomexKg,
-            OnwayGe,
-            QuickboxKg,
-            SendoKg,
-            Tipax,
-            TmCargoPk,
-            TrackingsGe,
-            TransExpressLk,
-            TurboEg,
-            UnitedAz,
-            Wakilni,
-            XalqGlobal,
-            ZmcExpress,
-            OnlogExpress,
-            Whatsship,
-            AmazonOrder,
-            AtualCargas,
-            Azems,
-            BestFreightCn,
-            Domina,
-            G4sKenya,
-            Khazenly,
-            MaldivesPost,
-            Patrus,
-            ReunidasCargas,
-            SilpoPack,
-            SprintEg,
-            ViaPajucara,
-            FtdNz,
-            Ader,
-            Aparcels,
-            CargoInternational,
-            Cargoboard,
-            ColisGrosVolume,
-            ConwestLogistics,
-            EcCourierNetwork,
-            Expressgodo,
-            FiegeNetherlands,
-            Furdeco,
-            GuernseyPost,
-            Hellmann,
-            Hintzen,
-            IsleOfManPost,
-            Jidi11000miles,
-            KdzExpress,
-            KleineSpedition,
-            Lionwheel,
-            Mazet,
-            MeyerJumbo,
-            Multidrop,
-            Palletforce,
-            Palletonline,
-            PdsDirect,
-            PosteSanMarino,
-            Pwb,
-            Schaeflein,
-            TdvGroup,
-            TransnetCouriers,
-            Trusk,
-            Tuffnells,
-            UnitedPalletNetwork,
-            WalkersTransport,
-            AltexCurier,
-            AtcExpress,
-            GbsBroker,
-            RohligSuus,
-            Szendex,
-            Unitrade,
-            Viapost,
-            AlohaFreight,
-            TwoDayTransportation,
-            WesternPost,
-            ActLogistics,
-            AdsIntl,
-            AirwaysCourierIn,
-            AlphaCargoTh,
-            AslAsia,
-            Chemcouriers,
-            CristaoShipping,
-            Deleo,
-            Delibox,
-            DpdHk,
-            FastExpressCargo,
-            FastExpressTr,
-            FocusLogisticsIl,
-            Fynex,
-            GkGlobalKr,
-            IntrasJp,
-            JpLogistics,
-            KexpressIl,
-            KhubaniAirPack,
-            LexTh,
-            Line1Logistics,
-            Litexpress,
-            M5Continent,
-            MaxExpressAe,
-            Movicarga,
-            NewayTransport,
-            PmlTw,
-            QiantongHk,
-            RelayExpress,
-            Sgxpress,
-            ShipwaysIn,
-            ShivaInnovatrix,
-            UseaExpress,
-            Wyngs,
-            Xindus,
-            Xportel,
-            Starintlship,
-            Jetspeed,
-            Pdu,
-            Byt,
-            Jch,
-            Ywbz,
-            GlsHu,
-            Muser,
-            ZhongzhouLogistics,
-            AHartrodt,
-            AerolineasArgentinasCargo,
-            AirEuropaCargo,
-            AirGreenland,
-            AkasaAirCargo,
-            AlfaMensajes,
-            AstralAviation,
-            AtlanticContainerLine,
-            Benben,
-            BermudaContainerLine,
-            BobGo,
-            CadenaCourier,
-            CalidexCourier,
-            Certipostal,
-            CescoLogistics,
-            CitilinkCargo,
-            ConexionesEmpresariales,
-            Cootranstame,
-            CordeliaShipping,
-            Cotaxi,
-            CourieritNz,
-            DongjinShipping,
-            DpdBy,
-            DpdRu,
-            Dypaq,
-            Eimskip,
-            EllermanCityLiners,
-            EnviamosComunicaciones,
-            EpexColombia,
-            EsmLogistica,
-            EthiopianCargo,
-            EvergreenLine,
-            Feima,
-            FlowProgressiveLogistics,
-            FreightClub,
-            G2Ocean,
-            GarudaIndonesiaCargo,
-            Genei,
-            Globkurier,
-            HecnyShipping,
-            HedeShipping,
-            HeungALine,
-            Hgd,
-            HoeghAutoliners,
-            HonourLaneShipping,
-            HuaExpress,
-            IbexExpressBo,
-            IcasaCargo,
-            IndigoCargo,
-            KLineRoro,
-            KenyaAirwaysCargo,
-            LaljiMuljiTransport,
-            Lerdex,
-            Leschaco,
-            Marken,
-            MolAce,
-            Navex,
-            Navlungo,
-            OtsAstracon,
-            PacificInternationalLines,
-            Paqmex,
-            PaqueteriaVencedor,
-            Parcel2go,
-            Parcelninja,
-            ProconExpressLines,
-            ProntoEnvios,
-            QatarAirwaysCargo,
-            Redecarga,
-            RmLogistics,
-            RosaliaExpress,
-            SacoShippingLine,
-            SalamPacificIndonesiaLines,
-            SallaumLines,
-            SeaLegendLine,
-            SflWorldwide,
-            Sheensync,
-            SinokorMerchantMarine,
-            SmLine,
-            SpeditionMoeller,
-            TailwindShippingLines,
-            TantoIntimLine,
-            ThaiAirwaysCargo,
-            Transdirect,
-            TranslinkShipping,
-            TransportesChevalier,
-            Tuomeida,
-            UmacCargo,
-            UnitedAfricaFeederLine,
-            VolarisCargo,
-            WalleniusWilhelmsen,
-            WestjetCargo,
-            Whwdt,
-            Xingyou,
-            Yitu,
-            Yuanpeng,
-            Ywd,
-            Pigeonship,
-            TwentyOneExpressId,
-            AcplCargo,
-            AirInuit,
-            CoscoShippingLines,
-            Hmm,
-            JtlExpressId,
-            Kmtc,
-            Maersk,
-            Msc,
-            OceanNetworkExpress,
-            Oocl,
-            Spedire,
-            SwireShipping,
-            WanHai,
-            YangMing,
-            Zim,
-            Amass,
-            CkLine,
-            Danx,
-            GaintLogistic,
-            Milaha,
-            PhantomCouriers,
-            Romocean,
-            SarjakContainerLines,
-            Topparcel,
-            UsendChile,
-            VascoMaritime,
-            ApmLogistics,
-            BimanBangladesh,
-            Gintracom,
-            HapagLloyd,
-            TransglobalExpress,
-            TurkonLine,
-            AirasiaCargo,
-            Cargolux,
-            CopaAirlinesCargo,
-            DaytonaExpress,
-            DragonflyNl,
-            DoraGate,
-            Huiyu,
-            EmoTrans,
-            NumarkTransportation,
-            PolarExpress,
-            GoodExpressUs,
-            SwissUniversalExpress,
-            KongaKxpress,
-            WooriTaekbae,
-            DatianLogistics,
-            HongtaiLogistics,
-            JingguangLogistics,
-            Padtf,
-            SutengExpress,
-            YaoqiLogistics,
-            YuxinLogistics,
-            ZtoFreight,
-            Activos24,
-            BenniaoExpress,
-            DisuLogistics,
-            FeibaoLogistics,
-            HuaqiExpress,
-            LindaoExpress,
-            RiyuLogistics,
-            WanjiaLogistics,
-            Fsqh,
-            LedaExpress,
-            Qlgj,
-            Coretrails,
-            Warp,
-            AtcLogistical,
-            CorreosGuatemala,
-            JustShipSg,
-            Prd,
-            ChinaAirlinesCargo,
-            Cargologic,
-            CuLines,
-            Marfret,
-            Skyquick,
-            TsLines,
-            Gti,
-            Yji,
-            Arkas,
-            PashaHawaii,
-            SeaboardMarine,
-            AirArabiaCargo,
-            GoldStarLine,
-            SrilankanCargo,
-            Callcourier,
-            Aquantuo,
-            HitCargoNicaragua,
-            InterparcelAu,
-            InterparcelUk,
-            Kargolife,
-            ShipagentIn,
-            CambodiaPost,
-            CommerciveParcel,
-            MbeEs,
-            PlaneteCourrier,
-            BoothsLogistics,
-            DragonflyAu,
-            CtlGroupPl,
-            Shengao,
-            Chengchain,
-            EdPost,
-            Hcrd,
-            Hdgj,
-            Hhh,
-            Hjyt,
-            Hytd,
-            Jgex,
-            Jthq,
-            LuluExpress,
-            Qqwy,
-            Qyun,
-            Shilianxin,
-            Suocang,
-            Szctc,
-            Vyang,
-            Wokexp,
-            XsExpress,
-            Zxsy,
-            AslTrack,
-            Bulongguoji,
-            Huayutong,
-            Jytd,
-            KekeInternational,
-            Meitongda,
-            SdhExpress,
-            SdkExpress,
-            Wcxex,
-            WeLogistics,
-            XysLogistics,
-            Ycex,
-            Centex,
-            GsmNton,
-            Arriival,
-            Babyxpress,
-            SendyExpress,
-            SpcWorldwideExpress,
-            Srj,
-            UniconExpressUs,
-            Xendnow,
-            Ylexp,
-            Z1Express,
-            Austway,
-            Topest,
-            Expeditors,
-            Jomkirim,
-            NextSmartShip,
-            FstExpress,
-            HighEnergyTransport,
-            Iberomail,
-            Iqfulfillment,
-            KingDelivery,
-            LatamYou,
-            PassTheParcel,
-            Tfmxpress,
-            HuahaiExpress,
-            Blackhaul,
-            PrimetimeExpress,
-            TmwExpress,
-            Daraii,
-            Masspack,
-            SkynetIn,
-            GlsCz,
-            AnhuaInternational,
-            GlsSk,
-            LingxunLogistics,
-            Ljs,
-            Sunson,
-            Tongxi,
-            GlsSi,
-            DpdCn,
-            DyjExpress,
-            Eudore,
-            HdExpress,
-            Jytwl,
-            QinhangTransportation,
-            USpeedExpress,
-            XunTianInternational,
-            AbxExpress,
-            Bjytsywl,
-            BluegraceLogistics,
-            BvcLogistics,
-            Hjwl,
-            Hotwms,
-            YjsChina,
-            GlsRo,
-            InfotecServizi,
-            LaNuovaPosta,
-            MailExpressIt,
-            MailRunner,
-            PostAndPost,
-            PostaExpress,
-            PostaNetwork,
-            Sicilposte,
-            SmartpostGenova,
-            SpikeExpress,
-            Zerodistanze,
-            ClassPackage,
-            ExigentExpress,
-            HainanAirlinesCargo,
-            RanExpress,
-            AbestExpress,
-            Anjiexin56,
-            Annengyuntong,
-            AtlasShippers,
-            Chinastarlogistics,
-            Cloudlogistics365,
-            Cyxfx,
-            DarnaExpress,
-            ForexCargo,
-            ForexCargoAu,
-            FutaExpress,
-            Global99,
-            Gopost,
-            HighlightExpress,
-            HopNhat,
-            Hpexpress,
-            Hubologistics,
-            JohnnyAirCargo,
-            Longtengus,
-            ManilaForwarder,
-            NascoExpress,
-            NetcoPost,
-            NewPostVn,
-            PinasCargo,
-            Pinoy24,
-            PlusCargo,
-            ProshipVn,
-            RafPh,
-            Supership,
-            TikinowLogistics,
-            Torbon,
-            Wlkgo,
-            Yijiangky,
-            Ztcce,
-            TwentyFourPlus,
-            AccurateCourier,
-            AirTahitiNuiCargo,
-            Akaz,
-            AlaskaAirCargo,
-            AlohaAirCargo,
-            Bejot,
-            Bester,
-            BmExpress,
-            Boxme,
-            Buyer1688,
-            CargoPartner,
-            Cargo24,
-            Chinaqingguan,
-            CourierConnection,
-            Crowley,
-            Crst,
-            CsLogistics,
-            Diakon,
-            DiamondLine,
-            DouglasExpress,
-            Dyexpress,
-            Epaka,
-            Esoway,
-            Eurosender,
-            EvertsAirCargo,
-            Express2global,
-            FastEst,
-            Fracht,
-            GeisPl,
-            Globalexp,
-            Guisnel,
-            Hailify,
-            HellmannPl,
-            Hyeship,
-            InvioHome,
-            JasFbg,
-            Jdexpressusa,
-            Jdxexpress,
-            JetDelivery,
-            Lynden,
-            MailAlliance,
-            MbeIt,
-            Meixi,
-            MessengerDe,
-            MrSpedag,
-            NgNetwork,
-            NorthernAirCargo,
-            NowCourierUs,
-            OnlineSystemlogistik,
-            Overseaex,
-            PallexIt,
-            Paxy,
-            PegasusLogistics,
-            Pickwings,
-            Quehenberger,
-            QuickCourierPa,
-            RdsDelivery,
-            Roh56,
-            SaettaVerde,
-            SanMarinoMail,
-            SavinoDelBene,
-            Schoeni,
-            Senpex,
-            Shunjie,
-            SouthwestCargo,
-            SpanAlaska,
-            Spediamo,
-            Spedirecomodo,
-            Streck,
-            SwissWorldcargo,
-            TrailerBridge,
-            Transportami,
-            UbnSpeed,
-            Ubuy,
-            Upela,
-            Urbify,
-            Velocite,
-            VelokurierStGallen,
-            VemoLogistik,
-            Vtl,
-            Wing,
-            Xiongda,
-            Yhtlogistics,
-            Zadbano,
-            Zgtux,
-            Zsda56,
-            Bmxps,
-            Hltop,
-            LotCargo,
-            Morelink56,
-            Sunspeedy,
-            Sutongst,
-            EmiratesSkycargo,
-            KoreanAirCargo,
-            LufthansaCargo,
-            JAndTSg,
-            Dragonfe,
-            NanbeiExpress,
-            OmgExpress,
-            Tobkk,
-            Yadex,
-            IagCargo,
-            KalittaAir,
-            Aae,
-            Cdxinchen56,
-            DybExpress,
-            Gdqwwl,
-            HongshuExpress,
-            HuaxiaExpress,
-            Parcel100,
-            Stwles,
-            Xhongda56,
-            Caifengwl,
-            Gjsguoji,
-            Huaxintai,
-            Kqtwl,
-            Ks2home,
-            Mengxiangtong,
-            Renyuanwuliu,
-            Szhst56,
-            Xmlxswl,
-            Xsb56,
-            Xydwl,
-            Chengyangex,
-            Flyingparcel,
-            Hlyex,
-            Juyuanwuliu,
-            Qalwl,
-            Qingewuliu,
-            Tcxfx,
-            Yiluyz,
-            Yulongwuliu,
-            Kylm360,
-            Gdkl,
-            Fuliyuan,
-            Jiajisong,
-            Suyoukd,
-            Gyjjwl,
-            Pengyuntong,
-            Gdjida56,
-            Ikyi,
-            Rensu56,
-            Szxpwl,
-            Adiexpress,
-            Auod,
-            Bgy,
-            Bovo,
-            Boxinda,
-            Changwooair,
-            Homecourier,
-            Shengtongscm,
-            Yuansuhy,
-            AlibabaComLogistics,
-            Yinghui,
-            Ahgbwl,
-            Jiachi56,
-            PostaBezHranic,
-            PurolatorFreight,
-            Runbail,
-            Zhongbang,
-            BluecareExpress,
-            Fandaguoji,
-            Stonewzealand,
-            SmurfsExpress,
-            Unieuro,
-            BruneiPost,
-            BoxSupplyChain,
-            Changjun,
-            Chuangzhan,
-            Chuanshanjia,
-            EFunLogistics,
-            EcgExpress,
-            Ecgo,
-            EmaLogistics,
-            Fanglian,
-            Gorto,
-            Hanbang,
-            HongxingExpress,
-            Hosto,
-            Jiahao,
-            Lanjing,
-            Lezhong,
-            OctopusLogistics,
-            Ppex,
-            Saiyascm,
-            Wanmeng,
-            Xxz365,
-            Yuanzk,
-            Yunant,
-            AirAlgerieCargo,
-            AirAstanaCargo,
-            Airzeta,
-            AsianaCargo,
-            AtlasAirCargo,
-            Ausdirect,
-            Feijiang,
-            Gox,
-            HstExpress,
-            HuaweiYinxiang,
-            JkjExpress,
-            Lianhang,
-            MakeFly,
-            PolarAirCargo,
-            Shengyu,
-            TaromCargo,
-            WseLogistics,
-            Aiya,
-            Chengtian,
-            Europarcel,
-            Hualihang,
-            HxExpress,
-            IstoreIsend,
-            Knl,
-            MoreLogistics,
-            Myline,
-            WingsExpress,
-            Xiangcheng,
-            Yme,
-            Yuex,
-            ZhongYuanExpress,
-            Accufrate,
-            FitsCargo,
-            Huiyangda,
-            ReliableLogistics,
-            S7Cargo,
-            Shennuo,
-            SilkWayWest,
-            Solitair,
-            TapCargo,
-            TdTruck,
-            UralAirlinesCargo,
-            Airmia,
-            Bolai,
-            Bsb,
-            Dajuxing,
-            Fujie,
-            Gaohangda,
-            HengyuanJiayun,
-            Huicheng,
-            JifeiLogistics,
-            Jintaida,
-            Junya,
-            Kuashisu,
-            Meijie,
-            Meisheng,
-            Mingyang,
-            Rheymah,
-            Sanmuzi,
-            TongdaSupplyChain,
-            Wanjingda,
-            Wanxiangyi,
-            Weijie,
-            XingyaoLianchang,
-            Yifei,
-            YwSupplyChain,
-            ZdExpress,
-            ZhongyunTongda,
-            LionQueen,
-            Rongding,
-            Tengyun,
-            Tianzheng,
-            Shengtu,
-            Szst,
-            Ybdexpress,
-            Zhenna,
-            Easyship,
-            DekunLogistics,
-            ShengfengLogistics,
-            Beiyi,
-            ChengdaInternational,
-            Dingju,
-            Haibeitong,
-            Huanshi,
-            HuanyuJiamei,
-            Jiashida,
-            Nuoyu,
-            Shanggeng,
-            Shifeng,
-            Sixu,
-            Stong,
-            Suer,
-            Xianghui,
-            Xiaojing,
-            Xingqian,
-            Xinyan,
-            Yamaxun,
-            Yingshun,
-            YitaiSupplyChain,
-            Yuetu,
-            Zhenghao,
-            Haokangwl,
-            Ltexp,
-            Tongyhang,
-            Glex,
-            GplLogistics,
-            HuashengInt,
-            Invete,
-            Jianzhan,
-            Logtt,
-            Qiangyan,
-            Shuojia,
-            Yuanchuan,
-            Zhenhang,
-            SeventeenExp,
-            Ldlog,
-            Qingbei,
-            ShanghaiQuanna,
-            UjdLogistics,
-            Zhijieda,
-            AdaInternational,
-            EpsCrossBorder,
-            Haoyu,
-            HongHaiChain,
-            Jiazhi,
-            Meiyi,
-            Shenglitong,
-            Skuare,
-            Yatatong,
-            Zhichu,
-            Zonace,
-            FengchiJiyun,
-            Fulai,
-            Kuaiyan,
-            SjxExpress,
-            WynnExpress,
-            Zhiteng,
-            SeventeenPost,
-            AoyingInternational,
-            Chunhong,
-            DomainWide,
-            Fengcai,
-            FuxInternational,
-            Gande,
-            GaoxiangLogistics,
-            Jiashenghong,
-            Jinyangcheng,
-            KrexiInternational,
-            LeiyiInternational,
-            LfExpress,
-            Maxway,
-            Paitongda,
-            Qianliniao,
-            Safly,
-            Shenfengxue,
-            YiwuPengyuan,
-            ZhejiangYitong,
-            ZhongshengInternational,
-            HanrunLogistics,
-            TwoHundredEighteenWl,
-            AbujaErrands,
-            GlobeOneCourier,
-            HaixinExpress,
-            HoldenLogistics,
-            IasGhana,
-            JetraExpress,
-            KaribuParcels,
-            KcoLogistics,
-            Locqar,
-            Maohong,
-            MarisLogistics,
-            OptispeedLogistics,
-            Parcelgrid,
-            RollingCargo,
-            ShaqExpress,
-            StandardCargoExpress,
-            TayariCourier,
-            Tumaboda,
-            Vipex,
-            Yahua,
-            Blex56,
-            BainianYuntong,
-            Baiyanda,
-            BossExpress,
-            ChengzhiSupplyChain,
-            ChenxiInternational,
-            Gianspeed,
-            Gzfst,
-            HuayueInternational,
-            JiaxinInternational,
-            Kuaiyitong,
-            KunshanDpe,
-            Lucksoon,
-            LvseInternational,
-            MaifengInternational,
-            McExpress,
-            Scic,
-            Shenglixin,
-            VpsLogistics,
-            Xhf56,
-            YixiangInternational,
-            Auhawk,
-            Jialin56,
-            Lianyeint,
-            AfrexExpress,
-            AifolaExpress,
-            Amezam,
-            GlobalExpressTz,
-            HozacLogistics,
-            HygieneCourier,
-            Macspeedys,
-            Makizto,
-            MercuryExpressZm,
-            OptionCouriers,
-            PlatinumCourier,
-            SatcoExpress,
-            Tinikaa,
-            Zampost,
-            OneJ1log,
-            Anyangda,
-            AnyidaInternational,
-            AolinInternational,
-            AusenInternational,
-            BahaoInternational,
-            BaijingLogistics,
-            Baishun,
-            Baisiyu,
-            Baiyunda,
-            CbsExpress,
-            ChangfuFreight,
-            ChaojiBaoguo,
-            Chengxian,
-            DageZhihui,
-            DongdiInternational,
-            FanouLianyun,
-            Feitu,
-            GaodengJienuo,
-            GesDongfangHuanqiu,
-            HangpaiInternational,
-            HaohuiLogistics,
-            HaoyunInternational,
-            Heiliu,
-            HexingInternational,
-            HongchenLianyun,
-            HongjieLogistics,
-            Huanqiudi,
-            JiedeScm,
-            JimiCrossBorder,
-            Jingchenen,
-            JitongExpress,
-            JiyuanScm,
-            KleExpress,
-            KuaichuanInternational,
-            KuaikaiInternational,
-            KuaimeiLogistics,
-            Kunyuan,
-            LetongCrossBorder,
-            LiankeSupplyChain,
-            Lianpaida,
-            LideInternational,
-            LingyunSupplyChain,
-            MegaSwift,
-            MeihuanInternational,
-            MeijiaCrossBorder,
-            Nanbotu,
-            Onewhale,
-            OuchiScm,
-            Ougu,
-            OukeCrossBorder,
-            QianhaiGongxiang,
-            QiflyLogistics,
-            QihangCrossBorder,
-            RuizhanSupplyChain,
-            Saijing,
-            Shandianmao,
-            ShengdaCrossBorder,
-            Shunsu,
-            Tenghui,
-            Xiangtai,
-            XinghuoScm,
-            Xinguofeng,
-            Xuanfeng,
-            YingtaiCrossBorder,
-            Yinuoda,
-            YitongLogistics,
-            YiwuJieda,
-            Yongshengda,
-            Youlaiyouwang,
-            YuantengYuntong,
-            Yuntuo,
-            YunyiScm,
-            ZhixuanYuncang,
-            ZhiyeScm,
-            ZhongnanTongda,
-            DafangInternational,
-            XinshiTongda,
-            YingfengdaSupplyChain,
-            Azucourier,
-            CliExpress,
-            DalotoExpress,
-            FreewayCouriers,
-            FwlCargo,
-            Geacargo,
-            GeroGroupTime,
-            JhCourier,
-            LastmilleExpress,
-            LmLogistica,
-            LogisticaValdeorras,
-            Mandalop,
-            McmCourier,
-            MensajeriaLasRozas,
-            PackDone,
-            QcsGhana,
-            RepackSierra,
-            RoninEnvios,
-            StackCurier,
-            Strongo,
-            TamarindoExpress,
-            TenMensajeria,
-            TmeLogisticsInnovation,
-            TransporteUrgenteJaen,
-            VarineyLogistica,
-            Vilaolimpica,
-            VipCourier,
-            XdCourier,
-            ZoomCurier,
-            SixHundredFifteenScm,
-            Anjieyun,
-            Anyida,
-            Anzhijie,
-            AohaiInternational,
-            AthensOneCourier,
-            AunExpress,
-            BafangDingsheng,
-            BaichengBangyun,
-            BaihangInternational,
-            Baijiade,
-            BohangInternational,
-            ChangdaCrossBorder,
-            ChangyiLogistics,
-            ChaodaShanghai,
-            ChengfengFreight,
-            ChenyuFreight,
-            Dahuangfeng,
-            DaoyiInternational,
-            DashuInternational,
-            DixinInternational,
-            DongangInternational,
-            DongfeiInternational,
-            DonghaoShenzhen,
-            DonghaoZhejiang,
-            DuxiuKaixin,
-            DwCargo,
-            ErmisGr,
-            Expvia,
-            FangyuanTongda,
-            FasiteSupplyChain,
-            FeifanCrossBorder,
-            FeixiangHenan,
-            FeiyueGlobal,
-            FengxingFreight,
-            FerryboatLogistics,
-            FulinmenLogistics,
-            Fuyuantong,
-            GuanyuGlobal,
-            Haichengda,
-            HanghuiLogistics,
-            HaohaiFreight,
-            HaohangYuntong,
-            Hengjieshi,
-            Hengshengtong,
-            HengtongSupplyChain,
-            HengyiInternational,
-            HhmExpress,
-            HongbangCrossBorder,
-            HongshengSupplyChain,
-            HonzaLogistics,
-            HuafengXintai,
-            HuaguoCrossBorder,
-            HuanfangXingtong,
-            HuanxingSuda,
-            Huipaida,
-            JiaheFreight,
-            Jiashite,
-            JiashunHengtong,
-            JiegaoYuntong,
-            JieshunLianyun,
-            Jieshunrong,
-            JingzhouHuiyuan,
-            JinhaiFreight,
-            JinhongShipping,
-            Jinshida,
-            JintaidaGroup,
-            Junyuhang,
-            KaisuInternational,
-            Kuaduobang,
-            Kuaikeli,
-            KuaixinJieyun,
-            Kuayida,
-            Kuayunbang,
-            KyaKenyaShipping,
-            LandLogistics,
-            Lantuotianxia,
-            Leanda,
-            LeyiInternational,
-            LianguSupplyChain,
-            Lianhangda,
-            Lianshuncheng,
-            LichengInternational,
-            Linchengda,
-            Lingqihang,
-            Lishunda,
-            LitianFreight,
-            LklExpress,
-            LongmoSupplyChain,
-            Longxinda,
-            LongyunSutong,
-            LulongInternational,
-            LuluYuntong,
-            ManzhouliYuanhao,
-            Meiyoutong,
-            MenghuiFreight,
-            MengtuSupplyChain,
-            NikolasExpress,
-            OujingYuncang,
-            Oumeijia,
-            PaijiaInternational,
-            Pengchengda,
-            PengyiCrossBorder,
-            QideSupplyChain,
-            QihangTengfei,
-            Rishenghui,
-            Rixinda,
-            Rongjiada,
-            RuidaZhengzhou,
-            SanheYuntong,
-            SantongYida,
-            ShenzhenXinsu,
-            ShihuaFreight,
-            ShinaInternational,
-            ShunhengSupplyChain,
-            SijiInternational,
-            Suketong,
-            Sulianda,
-            TianhaoFreight,
-            TongdaYuntong,
-            TongtuInternational,
-            Tongwangda,
-            WanguoYoulian,
-            WanshangSupplyChain,
-            Xinghongyun,
-            Xingruitong,
-            XinhangSupplyChain,
-            Xuanlongxiang,
-            YameiInternational,
-            YichenFreight,
-            YihengInternational,
-            YimaiSupplyChain,
-            YingnuoSupplyChain,
-            Yingsutong,
-            YinruiFreight,
-            Yixunda,
-            YoudaoSupplyChain,
-            Youxianda,
-            Youyisu,
-            Yuanfeixing,
-            YuanfengInternational,
-            YuanshengAncheng,
-            YueanInternational,
-            YundatongTruck,
-            Yunhangtong,
-            YutengWorldwide,
-            Yuxiantong,
-            YuzeInternational,
-            ZhaochiSupplyChain,
-            ZhonghangJieyun,
-            Zhongnanxing,
-            Zhongxianlian,
-            ZhongyaTongda,
-            Zhongyida,
-            A1Delivery,
-            AdlDelivery,
-            AirportCourierService,
-            AmericanExpediting,
-            AtlCourier,
-            Biotrans,
-            CaduceusMedicalLogistics,
-            CharlieCourier,
-            CourrierSlr,
-            DataRush,
-            DcCourrier,
-            DeSousaLogistics,
-            ExpediteDeliverySystem,
-            FAndGTruckAndCrane,
-            IntermountainExpress,
-            LocalTransports,
-            Mailpak,
-            MeadowlarkLogistics,
-            Novaxpress,
-            PaceUsa,
-            Pacex,
-            PackageExpress,
-            PersonalTouchCourier,
-            ProntoDelivery,
-            QuickMessengerService,
-            ReinkeCourierServices,
-            RsExpress,
-            TAndTLogistics,
-            TheCourierCompany,
-            TransportLevasse,
-            UrgenceCourrierColisCargo,
-            AltimaxCourier,
-            AltoSystems,
-            BestYetExpress,
-            BspTrans,
-            CmForwarding,
-            ConceptFreight,
-            ContactCartage,
-            CrhTransportation,
-            CxiTrucking,
-            DedicatedDeliveryProfessionals,
-            DiversifiedTransferStorage,
-            DoubleDExpress,
-            EagleAirFreight,
-            Gardewine,
-            GoXpressit,
-            IpsLogistics,
-            JaFrate,
-            JtsExpress,
-            MinimaxExpress,
-            MylesTransportation,
-            PaceMotorLines,
-            Pavxpress,
-            RistTransport,
-            SpecializedFreightCarriers,
-            SunLogistics,
-            TaxAir,
-            TitanFreightSystems,
-            TransCal,
-            WayServices,
-            WcsDistribution,
-            One800Courier,
-            FiveThDimensionLogistix,
-            ATDelivery,
-            ATruckExpress,
-            A1Sameday,
-            AlliedCouriersAndLogistics,
-            AmPlusServices,
-            AmpmCourier,
-            Angelsxpress,
-            ApolloCouriers,
-            ApolloMessengerService,
-            AptekorCouriers,
-            AtlasExpressCourier,
-            BeeLineDeliveryService,
-            BigTexDeliveryService,
-            BlueMarbleGlobalServices,
-            BrightDeliveryService,
-            BulletCourier,
-            CapitolExpressAndWarehousing,
-            CardinalMessenger,
-            CasellaExpress,
-            ChfGlobalLogistics,
-            ChicagoMessengerService,
-            CloudLogisticsZa,
-            CodeTransport,
-            CourierNow,
-            CourierSolutionsZa,
-            Couriernet,
-            CrosstownCourierService,
-            CwiqCargo,
-            DedicatedLogisticSolutions,
-            DelicateCourier,
-            DerochersTruckingAndCourierServices,
-            DirectCouriersInc,
-            DirectRush,
-            DirectTransport,
-            DistributionSolution,
-            DmcLogistics,
-            DobleExpressTransport,
-            DtSolutions,
-            EasternMedicalCourier,
-            ElExpress,
-            EpxCourier,
-            ErcDeliveryService,
-            EvereadyExpress,
-            EwsLogistics,
-            ExpakLogistics,
-            ExpedientLogistics,
-            ExpertDeliveryServices,
-            ExpressitDelivery,
-            Fftm,
-            FirstDeliveryAndLogistics,
-            FirstLightCouriers,
-            FreightInnovations,
-            FtlExpress,
-            FusionLogistics,
-            GoGirlCouriers,
-            GoldCrossCourier,
-            GraniteStateShuttleService,
-            HotlineDeliverySystems,
-            IctSouthAfrica,
-            IndyStealthLogistics,
-            InterstateExpressMessengerService,
-            KlmExpress,
-            LocalFreight,
-            Logistics365,
-            MercuryService,
-            MmsCourier,
-            MultiTransportLogistics,
-            NaleLogisticsAndExpedite,
-            NextDayExpress,
-            OnTimeMessengerService,
-            PennStarTransport,
-            PowerHouseCourier,
-            PrestigeDeliveryService,
-            PrestigeExpeditors,
-            PrimetimeDeliveryAndWarehouse,
-            PriorityDispatch,
-            ReliableDelivery,
-            ReymarFreight,
-            RhenusZa,
-            RiverCityRush,
-            RouteMessengersOfPennsylvania,
-            Rush247Courier,
-            SeNationalTransport,
-            SecaInternational,
-            SemMoving,
-            ShalomExpress,
-            SmartDeliveryService,
-            SupremeSystems,
-            SweZa,
-            TransportersLogistics,
-            UnionFreightServices,
-            UrgentgoCourier,
-            Uspack,
-            VeloxExpress,
-            Waltco,
-            WashingtonExpress,
-            WpeFreightServices,
-            OneBestLogistics,
-            AssociatedLogisticsGroup,
-            ChangxingFreight,
-            CrossLogistics,
-            Dongzhilin,
-            ExpeditedLogistics,
-            FeihuLogistics,
-            Fenichey,
-            Freightzy,
-            GetLogistics,
-            HAndFLogistics,
-            HaoxiangInternational,
-            HuahongyuSupplyChain,
-            Jisuyunda,
-            JunceFreight,
-            KassLogistics,
-            Lymans,
-            RenanLogistics,
-            RonmeLogistics,
-            ShenchengFreight,
-            Shyexpress,
-            SudaInternational,
-            SuhuiInternational,
-            Tfww,
-            TianjingSupplyChain,
-            TianlidaInternational,
-            TransportExpress,
-            UnovySupplyChain,
-            XihongshiInternational,
-            XinliFreight,
-            YihuaLogistics,
-            YufeidaLogistics,
-            ZhengqingLogistics,
-            ZhitongSupplyChain,
-            ZhongqiInternational,
-            ZhuojieInternational,
-            Zoosam,
-            TwoThousandSixHundredSixtyExpress,
-            AbacusExpressLogistics,
-            AcrTransportes,
-            AncorasEMargens,
-            AssociatedAirServices,
-            Avfast,
-            AxisGlobalFreight,
-            BnmLogistics,
-            CeCouriers,
-            DeadlineCouriers,
-            DespatchPoint,
-            DxPartners,
-            EastwestCargo,
-            EpisodioVolumoso,
-            EstafetasAoMinuto,
-            Expressair,
-            FlyTime,
-            Gallytrans,
-            GatewayInternationalUk,
-            Gigantexpress,
-            HrAir,
-            IcrWorldwide,
-            IctGb,
-            ImpactExpressUk,
-            InterCompanyDespatch,
-            LcaInternational,
-            LeiriLogistica,
-            Logbox,
-            LogixCouriers,
-            Mark3International,
-            MinsterWorldwide,
-            MiracleInternational,
-            MissionExpress,
-            Mudacarga,
-            NationwideCourierService,
-            OneStopLogistics,
-            OnflightCouriers,
-            PearlCouriers,
-            PerformWorldwide,
-            QuickshiftUk,
-            RapidDespatch,
-            RlrExpress,
-            RstDirect,
-            SentidoDoTempo,
-            Ship2u,
-            SuperiorLogistics,
-            SurespeedCouriers,
-            TaTransportes,
-            TeamAirExpress,
-            TeamGlobalUk,
-            ThinkWorldwide,
-            TimeDefiniteLogistics,
-            Transagueda,
-            Transam,
-            Transcruzado,
-            TrilhosDinamicos,
-            Trivialscore,
-            Ttmb,
-            Velta,
-            Zedcarz,
-            ThreePlfulfill,
-            Anhengyou,
-            AnshuoSupplyChain,
-            AnyunInternational,
-            Aoguang,
-            Aomeng,
-            Baicangda,
-            Bailiyang,
-            BeijieInternational,
-            BeiranSupplyChain,
-            BlueairLogistics,
-            Bohangda,
-            BojueCargo,
-            BotaiRuiyang,
-            Chrissell,
-            ChuanhangLogistics,
-            CnkExpress,
-            DashuaiLianyun,
-            DingxinYuntong,
-            Ditongda,
-            DiwuzhouInternational,
-            DongnanNuoda,
-            DuoleTrade,
-            Eazport,
-            Edasun,
-            FeihongSupplyChain,
-            FeishuSupplyChain,
-            ForestLeopard,
-            GangjieKuaikuai,
-            GuangzhouMeihuan,
-            Haiwaitong,
-            HaizhiExpress,
-            Halosend,
-            HangzhouDahuangfeng,
-            HaozhongLogistics,
-            HengshuCloudWarehouse,
-            HengyunCrossBorder,
-            HexiInternational,
-            HongguangSupplyChain,
-            HonghuiYuntong,
-            HongjunInternational,
-            HongxinInternational,
-            HongyangInternational,
-            Hualinsheng,
-            HuayiLianda,
-            HwatonSpeed,
-            JiashuoInternational,
-            JiedanLogistics,
-            JinlanGlobal,
-            JinxindaInternational,
-            Jinyangsheng,
-            JiujiangInternational,
-            JiuyouLogistics,
-            JiyunQixing,
-            Jufeiteng,
-            KaiyiInternational,
-            KdgjExpress,
-            KuajingExpress,
-            LanshengLogistics,
-            LianyuInternational,
-            LightconeScm,
-            LingkeLike,
-            LuojieLogistics,
-            MaimaiLogistics,
-            MengaoInternational,
-            Minfeihang,
-            MinghongLogistics,
-            MinyaExpress,
-            MonsoonLogistics,
-            Paisibo,
-            PanexWd,
-            QianhaiBojian,
-            QianyiMujie,
-            Qianyunfan,
-            QinshunInternational,
-            Quanqiuda,
-            Quanyoutong,
-            Qunxinda,
-            RongbangInternational,
-            RuichiSupplyChain,
-            RuitongGlobal,
-            SevenDaysSupplyChain,
-            ShanghaiWanqing,
-            Shangruiyuan,
-            ShijiHualian,
-            ShimianLogistics,
-            Shuangzimen,
-            ShunfeidaInternational,
-            ShunjinSupplyChain,
-            SijieExpress,
-            SijitongInternational,
-            Singho,
-            Sinodidi,
-            SitongInternational,
-            SiyuanInternational,
-            Slicity,
-            Soonstar,
-            StarSpeed,
-            Sunlinkgo,
-            SupersonicLogistics,
-            TanyouInternational,
-            TaojingExpress,
-            TengHong,
-            TengyuanInternational,
-            WaikaiInternational,
-            WanhuiInternational,
-            Wensuyi,
-            WhiteDolphin,
-            WulubaInternational,
-            XParcel,
-            Xiangjieyun,
-            Xiangxiqing,
-            XiaomanSupplyChain,
-            Xindabao,
-            XinghaiLogistics,
-            XingjiTonglian,
-            XingyiInternational,
-            Xinjiada,
-            XinyongInternational,
-            Xinyuanda,
-            XuanchenInternational,
-            XunjingInternational,
-            Yaleda,
-            YijinInternational,
-            Yiluqihang,
-            Yitongda,
-            YongchengInternational,
-            Yongtongcheng,
-            YoukeCrossBorder,
-            YouyiIndustrial,
-            ZhejiangYiming,
-            Zhiliansheng,
-            Zhiliantong,
-            ZhonghangSupplyChain,
-            Zhongjiamei,
-            ZonghengTianxia,
-            Zoship,
-        )
+        val entries: List<CarrierId> by lazy {
+            listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
+                .flatMap { ids -> ids.map { CarrierId(it) } }
+        }
     }
+}
+
+private object CarrierIdEntries0 {
+    val ids = arrayOf(
+        "swiss-post",
+        "swiss-post-cargo",
+        "quickpac",
+        "planzer",
+        "aliexpress",
+        "sunyou",
+        "hermes",
+        "spring-gds",
+        "postlogistics",
+        "dachser",
+        "dhl",
+        "dhl-ecommerce",
+        "ups",
+        "amazon-logistics",
+        "amazon-shipping",
+        "fedex",
+        "gls-ch",
+        "dpd",
+        "dpd-fr",
+        "mondial-relay",
+        "relais-colis",
+        "la-poste",
+        "chronopost",
+        "gls-fr",
+        "colis-prive",
+        "geodis",
+        "colisweb",
+        "c-chez-vous",
+        "heppner",
+        "ciblex",
+        "paack",
+        "asendia",
+        "shipup",
+        "india-post",
+        "hermes-de",
+        "gls-de",
+        "delivengo",
+        "an-post",
+        "aramex",
+        "australia-post",
+        "austrian-post",
+        "blue-dart",
+        "bpost",
+        "bring-posten",
+        "brt",
+        "canada-post",
+        "canpar",
+        "china-post",
+        "correios-br",
+        "correos-chile",
+        "correos-express",
+        "correos-spain",
+        "ctt",
+        "ctt-express",
+        "delhivery",
+        "dtdc",
+        "ecoscooting",
+        "estafeta",
+        "evri",
+        "four-px",
+        "gofo",
+        "hongkong-post",
+        "inpost",
+        "j-and-t",
+        "japan-post",
+        "jd-logistics",
+        "korea-post",
+        "landmark-global",
+        "mrw",
+        "nacex",
+        "ninja-van",
+        "nz-post",
+        "old-dominion",
+        "ontrac",
+        "packeta",
+        "parcelforce",
+        "poczta-polska",
+        "pos-malaysia",
+        "poste-italiane",
+        "posti",
+        "postnord",
+        "purolator",
+        "royal-mail",
+        "seur",
+        "sf-express",
+        "singapore-post",
+        "spee-dee",
+        "speedx",
+        "sto",
+        "thailand-post",
+        "the-courier-guy",
+        "tipsa",
+        "tnt",
+        "ukrposhta",
+        "uniuni",
+        "usps",
+        "yamato",
+        "yanwen",
+        "yto",
+        "yunda",
+        "yunexpress",
+        "zto",
+        "intl-post",
+        "unknown",
+        "ems",
+        "omgo",
+        "dhl-express",
+        "cne",
+        "dpd-de",
+        "dpd-uk",
+        "ekart",
+        "evri-uk",
+        "intelcom",
+        "lbc-express",
+        "nova-poshta",
+        "sagawa",
+        "speedpak",
+        "spx-ph",
+        "xpressbees",
+        "j-and-t-cargo",
+        "dhl-ecommerce-es",
+        "dhl-ecommerce-nl",
+        "dhl-ecommerce-pl",
+        "dhl-ecommerce-uk",
+        "dpd-pl",
+        "emile",
+        "gofo-fr",
+        "gofo-it",
+        "abf-freight",
+        "acs-courier",
+        "allegro-one",
+        "apc-overnight",
+        "aras-kargo",
+        "box-now",
+        "cdek",
+        "ceska-posta",
+        "chit-chats",
+        "correos-de-mexico",
+        "cyprus-post",
+        "day-ross",
+        "dsv",
+        "dx",
+        "dynalogic",
+        "envialia",
+        "epost-global",
+        "estes",
+        "fan-courier",
+        "gebrueder-weiss",
+        "geniki-taxydromiki",
+        "gls-es",
+        "gls-it",
+        "jitsu",
+        "kuehne-nagel",
+        "latvijas-pasts",
+        "loomis-express",
+        "lso",
+        "magyar-posta",
+        "meest",
+        "mng-kargo",
+        "nationex",
+        "post-luxembourg",
+        "posta-slovenije",
+        "posta-srbije",
+        "ptt",
+        "redpack",
+        "rl-carriers",
+        "russian-post",
+        "saia",
+        "sameday",
+        "speedy",
+        "trans-o-flex",
+        "ubi-smart-parcel",
+        "wanbexpress",
+        "whistl",
+        "xdp",
+        "xpo-ltl",
+        "yurtici-kargo",
+        "zeleris",
+        "99minutos",
+        "cargus",
+        "cdl",
+        "dao",
+        "dpd-ie",
+        "early-bird",
+        "econt",
+        "elta",
+        "express-one",
+        "foxpost",
+        "geis",
+        "go-express",
+        "helthjem",
+        "hrvatska-posta",
+        "instabox",
+        "lietuvos-pastas",
+        "maltapost",
+        "matkahuolto",
+        "omniva",
+        "orlen-paczka",
+        "osm-worldwide",
+        "paquetexpress",
+        "passport",
+        "ppl",
+        "slovak-parcel-service",
+        "slovenska-posta",
+        "stallion-express",
+        "venipak",
+        "vinted-go",
+        "cacesa",
+        "aramex-au",
+        "dai-post",
+        "5post",
+        "a-duie-pyle",
+        "aaa-cooper",
+        "andreani",
+        "anjun",
+        "anteraja",
+        "apc-postal-logistics",
+        "arrow-xl",
+        "averitt",
+        "azul-cargo",
+        "barid-al-maghrib",
+        "belpost",
+        "best-transport",
+        "better-trucks",
+        "bex-express",
+        "blue-express",
+        "bulgarian-posts",
+        "burd-delivery",
+        "castores",
+        "central-transport",
+        "ceva-logistics",
+        "chilexpress",
+        "chunghwa-post",
+        "citylink-express",
+        "citysprint",
+        "cj-logistics",
+        "cj-packet",
+        "coordinadora",
+        "correo-argentino",
+        "courier-center",
+        "couriersplease",
+        "cycloon",
+        "d-express",
+        "danske-fragtmaend",
+        "dayton-freight",
+        "dellin",
+        "deppon",
+        "dhl-freight",
+        "direct-freight-express",
+        "egypt-post",
+        "emirates-post",
+        "flash-express",
+        "forward-air",
+        "fukuyama",
+        "gati",
+        "gdex",
+        "ghn",
+        "ghtk",
+        "hanjin",
+        "hepsijet",
+        "hunter-express",
+        "ics-courier",
+        "ids-logistik",
+        "imile",
+        "interrapidisimo",
+        "israel-post",
+        "jadlog",
+        "jersey-post",
+        "jne",
+        "kazpost",
+        "kex",
+        "kolay-gelsin",
+        "logen",
+        "loggi",
+        "lotte-global",
+        "mainfreight",
+        "maritime-ontario",
+        "naqel",
+        "nipost",
+        "nippon-express",
+        "nz-couriers",
+        "oca",
+        "olva-courier",
+        "overseas-express",
+        "palletways",
+        "pecom",
+        "pilot-freight",
+        "pitt-ohio",
+        "pos-indonesia",
+        "post-haste",
+        "posta-moldovei",
+        "posta-north-macedonia",
+        "posta-romana",
+        "posta-shqiptare",
+        "posturinn",
+        "professional-couriers",
+        "raben",
+        "ram-hand-to-hand",
+        "roadrunner",
+        "saudi-post",
+        "seino",
+        "seko",
+        "sendex",
+        "sending",
+        "serpost",
+        "servientrega",
+        "sfc",
+        "shadowfax",
+        "shree-maruti",
+        "sicepat",
+        "skynet-worldwide",
+        "smsa-express",
+        "south-african-post-office",
+        "southeastern-freight-lines",
+        "speedex",
+        "starken",
+        "surat-kargo",
+        "team-global-express",
+        "tforce-freight",
+        "toptrans",
+        "total-express",
+        "trackon",
+        "trendyol-express",
+        "vasp-expresso",
+        "viettel-post",
+        "vnpost",
+        "ward-trucking",
+        "aramex-nz",
+        "17feia",
+        "celeritas",
+        "dhlink",
+        "geodis-pl",
+        "gzyl",
+        "hywl",
+        "jhgj",
+        "jrt",
+        "ktd",
+        "swiftx",
+        "thhy",
+        "tsjy",
+        "asyad-express",
+        "border-express",
+        "bosta",
+        "correo-uruguayo",
+        "courier-it",
+        "daylight-transport",
+        "deprisa",
+        "envia-colombia",
+        "europochta",
+        "midland-transport",
+        "oak-harbor",
+        "skroutz-last-mile",
+        "tci-express",
+        "urbano",
+        "vrl-logistics",
+        "mtscn",
+        "speedaf",
+        "mailamericas",
+        "139express",
+        "2go",
+        "akash-ganga",
+        "alem-tat",
+        "bangladesh-post",
+        "blueex",
+        "buffalo-ex",
+        "chunil",
+        "domex",
+        "dropp",
+        "ecms-express",
+        "ecourier",
+        "energia-tk",
+        "equick",
+        "fargo-courier",
+        "flash-express-ph",
+        "gs-postbox",
+        "hapdong",
+        "hct-logistics",
+        "idexpress",
+        "ilyang-logis",
+        "internet-express",
+        "j-and-t-cn",
+        "janio",
+        "jrs-express",
+        "kerry-tj",
+        "kex-express-hk",
+        "kit-tk",
+        "kunyoung",
+        "leopards-courier",
+        "line-clear",
+        "lion-parcel",
+        "m-and-p",
+        "madhur-courier",
+        "mds-collivery",
+        "nepal-post",
+        "pakistan-post",
+        "paperfly",
+        "pathao-courier",
+        "paxi",
+        "pelican-express",
+        "pfc-express",
+        "postex",
+        "prompt-xpress",
+        "pronto-lanka",
+        "quantium-solutions",
+        "redx",
+        "sapx-express",
+        "sat-ukraine",
+        "sbs-sokuhai",
+        "seven-eleven-tw",
+        "shree-nandan",
+        "slgtrax",
+        "spx-br",
+        "sri-lanka-post",
+        "st-courier",
+        "steadfast",
+        "sundarban-courier",
+        "t-cat",
+        "taxydema",
+        "tcs-pakistan",
+        "tiki",
+        "tirupati-courier",
+        "tracx-logis",
+        "wahana",
+        "winit",
+        "xde-logistics",
+        "yalidine",
+        "zheldor",
+        "zr-express",
+        "aeropost",
+        "aks-express",
+        "algerie-poste",
+        "aymakan",
+        "azerpost",
+        "best-express-vn",
+        "city-express-rs",
+        "cse-russia",
+        "dohrn-transfer",
+        "ems-vietnam",
+        "ethiopian-post",
+        "euroexpress-ba",
+        "followmont",
+        "ghana-post",
+        "groupe-guilbault",
+        "haypost",
+        "hi-trans",
+        "jordan-post",
+        "la-poste-tunisienne",
+        "libanpost",
+        "mauritius-post",
+        "mylerz",
+        "ncs-courier",
+        "nhat-tin",
+        "nim-express",
+        "northline",
+        "ozon-logistics",
+        "pargo",
+        "pbt",
+        "polaris-transport",
+        "posta-kenya",
+        "postaplus",
+        "quiqup",
+        "roadie",
+        "rpx-indonesia",
+        "saee",
+        "scg-express",
+        "skynet-sa",
+        "spx-id",
+        "spx-my",
+        "spx-th",
+        "spx-tw",
+        "spx-vn",
+        "tanzania-posts",
+        "tnt-it",
+        "tst-cf-express",
+        "uzbekistan-post",
+        "zajil",
+        "4-72",
+        "aex-paraguay",
+        "ampm",
+        "chazki",
+        "cruz-del-sur",
+        "forza-delivery",
+        "guatex",
+        "j-and-t-br",
+        "j-and-t-mx",
+        "jamaica-post",
+        "laar-courier",
+        "pullman-cargo",
+        "tealca",
+        "tufesa",
+        "via-cargo",
+        "yimidida",
+        "zoom-ve",
+        "mayiyinfu",
+        "cttyex",
+        "ameex",
+        "amerijet",
+        "anousith",
+        "ap-cargo",
+        "bookurier",
+        "botswana-post",
+        "bts-uz",
+        "budbee",
+        "bussgods",
+        "campost",
+        "correos-bolivia",
+        "courier-plus-ng",
+        "credifin",
+        "daewoo-fastex",
+        "dpd-za",
+        "easy-mail",
+        "evropat",
+        "exline-kz",
+        "fargo-uz",
+        "fastfrate",
+        "first-delivery-tn",
+        "franch-express",
+        "gel-express",
+        "gobolt",
+        "gogo-xpress",
+        "horoz",
+        "integral-pack",
+        "jeebly",
+        "kargoist",
+        "la-poste-ci",
+        "la-poste-senegal",
+        "mailplus-au",
+        "major-express",
+        "mandae",
+        "messenger-cz",
+        "nord-wheel",
+        "ocasa",
+        "opt-nc",
+        "pmm",
+        "pony-express",
+        "shipa",
+        "shree-anjani",
+        "ues-uy",
+        "upaya",
+        "vimenpaq",
+        "vozovoz",
+        "x-express-ba",
+        "packlink",
+        "dpd-be",
+        "js-express",
+        "relaytech",
+        "dpd-nl",
+        "metropolitan-warehouse",
+        "citymail",
+        "correos-cuba",
+        "correos-el-salvador",
+        "delnext",
+        "hispapost",
+        "intereuropa",
+        "iran-post",
+        "kronos-express",
+        "m-one",
+        "pack-man",
+        "pannon-xp",
+        "phlpost",
+        "redur",
+        "torrestir",
+        "afghan-post",
+        "corre",
+        "correos-nicaragua",
+        "dpd-pt",
+        "gls-pl",
+        "kyrgyz-post",
+        "la-poste-burkina-faso",
+        "lao-post",
+        "pitney-bowes",
+        "a1-post",
+        "direx",
+        "fermopoint",
+        "fg-delivery",
+        "go4",
+        "happy-post",
+        "hp-mostar",
+        "hr-parcel",
+        "intex-paketdienst",
+        "liccardi",
+        "logoix",
+        "nox",
+        "peddler",
+        "pigeon-express",
+        "posta-faroe",
+        "tusass",
+        "tws-express",
+        "byhd",
+        "linhan",
+        "dpd-at",
+        "drop2shop",
+        "eurodis",
+        "fedex-pl",
+        "gls-at",
+        "hermes-at",
+        "neighbour-express",
+        "packli-punkt",
+        "parcelpoint",
+        "yilong-logistics",
+        "codexpress",
+        "designer-transport",
+        "direct-couriers",
+        "ewe",
+        "homexpress",
+        "postmedia-parcel-services",
+        "precision-deliveries",
+        "transport-rdl",
+        "energo",
+        "method",
+        "sailpost",
+        "t-group",
+        "best-overnite-express",
+        "estes-forwarding",
+        "globalpost",
+        "tforce-logistics",
+        "united-delivery-service",
+        "tamdis",
+        "247express",
+        "ajex",
+        "exelot",
+        "gtl-goto",
+        "kwick-box",
+        "labaih",
+        "paxel",
+        "pickupp",
+        "pickupp-sg",
+        "shipblu",
+        "spx-sg",
+        "starlinks",
+        "ab-courier",
+        "apple-express",
+        "fleetoptics",
+        "lightning-express",
+        "straightship",
+        "kyoungdong",
+        "sagawa-global",
+        "yc-delivery",
+        "copa-courier",
+        "hound-express",
+        "pdq-chile",
+        "skyking",
+        "veloces",
+        "bombino",
+        "icc-worldwide",
+        "maruti-air",
+        "noest",
+        "rivigo",
+        "shree-mahavir",
+        "tccs",
+        "tej-couriers",
+        "valmo",
+        "bjs-home-delivery",
+        "norsk-global",
+        "one-world-express",
+        "packs",
+        "transmission",
+        "xlcourier",
+        "cbl-logistica",
+        "connect-couriers",
+        "dragon-star-curier",
+        "fastdrop",
+        "inter-courier",
+        "sp-express",
+        "tdn",
+        "a-tu-hora-express",
+        "chronodiali",
+        "closer-logistics",
+        "cst-italia",
+        "pro-carrier",
+        "teleship",
+        "transaher",
+        "urvaam",
+        "gofo-nl",
+        "next-level-delivery",
+        "tmm-express",
+        "j-and-t-middle-east",
+        "hovership",
+        "pdn-express",
+        "x-trac",
+        "big-smart",
+        "evdemo-lojistik",
+        "gta-airskip",
+        "nova-global",
+        "proships",
+        "pts-worldwide-express",
+        "shipentegra",
+        "bringer-parcel",
+        "domain-logistics",
+        "fleetex",
+        "micro-express",
+        "postplus",
+        "4sides",
+        "dobropost",
+        "flippost",
+        "jet-logistic",
+        "l-post",
+        "mongol-infinity-post",
+        "peqasus-az",
+        "starex-az",
+        "vestovoy",
+        "air-star-xpress",
+        "c3x",
+        "eco-express-ae",
+        "first-fly-express",
+        "flyking",
+        "goodluck-courier",
+        "grand-slam-express",
+        "jetline-couriers",
+        "logistiq",
+        "pavan-courier",
+        "quicksilver-sa",
+        "sahara-express",
+        "shree-mahabali-express",
+        "skyex-ae",
+        "speed-and-safe",
+        "team-express-ae",
+        "tfm-express",
+        "transcorp",
+        "atlantic-courier",
+        "daily-xpress",
+        "dnx-cargo",
+        "gms-worldwide",
+        "icl-express",
+        "ocs-ana",
+        "pushpak-courier",
+        "united-worldwide-couriers",
+        "airpak-express",
+        "best-express-my",
+        "houng-ah-loun",
+        "indah-logistik",
+        "makati-express",
+        "netpost-vn",
+        "pandu-logistics",
+        "pcp-express",
+        "pcs-logistics-vn",
+        "royal-express-mm",
+        "rr-express-sg",
+        "tp-logistics-th",
+        "aci-express-kr",
+        "eparcel-kr",
+        "exmate",
+        "gsi-express",
+        "last-one-mile-coop",
+        "today-kr",
+        "winion-logis",
+        "dpex",
+        "fliway",
+        "morning-global",
+        "mrl-global",
+        "montenegro-post",
+        "rpx-hk",
+        "vitran-express",
+        "am-home-delivery",
+        "american-west-express",
+        "ccfs",
+        "custom-companies",
+        "hercules-freight",
+        "gaash",
+        "orian",
+        "fedex-freight",
+        "ait-worldwide",
+        "qwintry",
+        "skypostal",
+        "team-worldwide",
+        "dpd-ro",
+        "huahan",
+        "anserx",
+        "chukou1",
+        "jumppoint",
+        "ycs-logistics",
+        "j-and-t-au",
+        "lingdong",
+        "jcex",
+        "shiprocket",
+        "first-line",
+        "j-and-t-de",
+        "kun-express",
+        "juxi-express",
+        "techlink",
+        "z-leading",
+        "correos-costa-rica",
+        "fercam",
+        "gig-logistics",
+        "inposdom",
+        "sendle",
+        "trunkrs",
+        "zto-international",
+        "dayone",
+        "shouwu",
+        "meihoo-pegasus",
+        "yypost",
+        "ywe",
+        "far-international",
+        "castle-parcels",
+        "now-couriers",
+        "intel-valley",
+        "stone3pl",
+        "maersk-ecommerce",
+        "dpd-hu",
+        "fedex-international-connect",
+        "pengyou",
+        "pin-ag",
+        "tusk-logistics",
+        "gofo-ca",
+        "topyou",
+        "yfhex",
+        "eushipments",
+        "no-limit",
+        "starlinks-global",
+        "timely-titan",
+        "boxtal",
+        "e-commerce-international",
+        "mhi",
+        "huaya-express",
+        "quick-rabbit",
+        "dealersend",
+        "express-one-bg",
+        "pactic",
+        "gofo-es",
+        "j-and-t-uk",
+        "logisimple",
+        "viadireta",
+        "meso-global",
+        "jifan",
+        "youbang-express",
+        "fastbox",
+        "cheetah-delivery",
+        "flyt-express",
+        "hfd",
+        "joom-logistics",
+        "parcel-one",
+        "takesend",
+        "veho",
+        "ydh",
+        "dd-express",
+        "famafutar",
+        "first-flight-me",
+        "polonez",
+        "post-one",
+        "tas-courier",
+        "wedo",
+        "yamato-america",
+        "boyuan",
+        "asigna",
+        "costco-logistics",
+        "emex",
+        "interlogistica",
+        "intime-bg",
+        "pflogistics",
+        "quality-post",
+        "runner-express",
+        "rxo",
+        "3pe-express",
+        "ait-home-delivery",
+        "ambro-express",
+        "ameriship",
+        "cargoline",
+        "city-air-express",
+        "gio-express",
+        "jp-home",
+        "overnite",
+        "sway",
+        "xinghe-freight",
+        "avis-logistics",
+        "dakota-cargo",
+        "depo",
+        "e-cargo",
+        "instapack",
+        "obibox",
+        "sentral-cargo",
+        "sengi-express",
+        "ace-lt",
+        "ace-lv",
+        "airmee",
+        "akis-express",
+        "collicare",
+        "fofr",
+        "islandwide-express",
+        "kuayue-express",
+        "pallex",
+        "piggy-express",
+        "trans-ontario",
+        "western-bid",
+        "cargobus",
+        "hrx",
+        "jetpak",
+        "okaken",
+        "rozetka-delivery",
+        "savar-express",
+        "tonami",
+        "trexity",
+        "xgs",
+        "airroad",
+        "ats-healthcare",
+        "centurion-transport",
+        "cope-sensitive-freight",
+        "inter-express-logistics",
+        "kiwi-express",
+        "optima-overnight",
+        "peninsula-truck-lines",
+        "plycon",
+        "ross-express",
+        "whiz-delivery",
+        "ets-express",
+        "rincos",
+        "ams-egroup",
+        "apg-ecommerce",
+        "kec-ecommerce",
+        "thelorry",
+        "toyou",
+        "wizmo",
+        "alljoy",
+        "dpe-express",
+        "goodmaji",
+        "profit-fields",
+        "zes-express",
+        "dex-pk",
+        "efs-asia",
+        "faster-ae",
+        "hart2hart-express",
+        "kart2door",
+        "lex-my",
+        "parxl",
+        "shipglobal-in",
+        "top-logistics-au",
+        "ace-ee",
+        "deliverdirect",
+        "eac-cn",
+        "emons",
+        "lbtx",
+        "linear-logistics",
+        "liuchen",
+        "noerpel",
+        "rhenus-it",
+        "shipter",
+        "tonda-global",
+        "transnatur",
+        "gcx",
+        "onex",
+        "rhenus-de",
+        "super-parcel-track",
+        "tusou",
+        "ural-express",
+        "wise-express",
+        "aland-post",
+        "amalgamated-distribution",
+        "aruba-post",
+        "bonds-couriers",
+        "burundi-post",
+        "correo-paraguayo",
+        "delivro",
+        "dg-transporte",
+        "gibraltar-post",
+        "holisol",
+        "inntralog",
+        "samoa-post",
+        "skybox",
+        "tforce-integrated-solutions",
+        "ttk-europe",
+        "ubx-uk",
+        "victorian-freight-specialists",
+        "vt-freight-express",
+        "airspeed",
+        "ase-express",
+        "best-express-th",
+        "ctc-express",
+        "egxpress",
+        "famiport",
+        "fez-delivery",
+        "fm-transportes",
+        "j-and-t-eg",
+        "lex-vn",
+        "maple-logistics",
+        "movin",
+        "paket-cl",
+        "safexpress",
+        "seino-super-express",
+        "taqbin-hk",
+        "tawssil",
+        "tcc-co",
+        "xcargo",
+        "zimpost",
+        "airwings-india",
+        "apx-logistics",
+        "ark-express",
+        "chinz-logistics",
+        "citi-sprint",
+        "citymail-pk",
+        "consegnia",
+        "elog-luxembourg",
+        "fastgo",
+        "fmx",
+        "freightways-global",
+        "hitch",
+        "janco-express",
+        "jcw-express",
+        "m-xpress",
+        "mark-express",
+        "nege",
+    )
+}
+
+private object CarrierIdEntries1 {
+    val ids = arrayOf(
+        "patuen",
+        "promed-delivery",
+        "shipx-asia",
+        "spt-logistics",
+        "sptexp",
+        "superb-express",
+        "tapuz-delivery",
+        "thabit-logistics",
+        "togo-post",
+        "tuodatong",
+        "turkmenpost",
+        "usasd",
+        "v-xpress",
+        "world-package",
+        "xd-express",
+        "xlmiles",
+        "yoseus",
+        "yuema-express",
+        "dex-i",
+        "jy-express",
+        "utec-logistics",
+        "arrow-express",
+        "citilogistics",
+        "comone-express",
+        "dpx-logistics",
+        "geswl",
+        "fastwl",
+        "tig-freight",
+        "uvan",
+        "yha",
+        "bombax",
+        "canada-air-express",
+        "ecom-logistics",
+        "fragilepak",
+        "hkd-express",
+        "sm-express",
+        "360lion",
+        "asiafly",
+        "cititrans",
+        "shunbang-express",
+        "syd",
+        "topex-logistics",
+        "vnlin",
+        "we-world-express",
+        "xingyunyi",
+        "aquiline",
+        "btd",
+        "ukp-worldwide",
+        "wiio",
+        "xyl",
+        "bel",
+        "ecohai",
+        "komon-express",
+        "pago",
+        "parcelabc",
+        "safeway-express-cargo",
+        "w-express-ph",
+        "e24metro-ca",
+        "expedico",
+        "frontier-ca",
+        "hecny-ecom",
+        "hongsuda",
+        "jaskipin",
+        "letter-track",
+        "parceljet",
+        "pasarex",
+        "qls-quince",
+        "flashbird-ca",
+        "emirates-courier-express",
+        "espoirer",
+        "lm-parcel",
+        "viet-an-express",
+        "performance-freight",
+        "senyu",
+        "stg-ltl",
+        "tsb-es",
+        "bfe-express",
+        "diakinisis",
+        "global-delivery-network",
+        "max-pakket",
+        "paisley-freight",
+        "sfyd-express",
+        "vip-posta",
+        "zippd",
+        "360zebra",
+        "ane-logistics",
+        "auexpress",
+        "bqc-logistics",
+        "changjiang-express",
+        "china-railway-express",
+        "elianpost",
+        "espeedpost",
+        "king-kong-express",
+        "lhtex",
+        "libang-logistics",
+        "rrs-logistics",
+        "shipgce",
+        "showl",
+        "sumxpress",
+        "suning-logistics",
+        "annto",
+        "ees-logistics",
+        "jdiex",
+        "bridge-intl",
+        "cel-changda",
+        "cpszy",
+        "jiachen-express",
+        "jiufang",
+        "longcps",
+        "sxjd-freight",
+        "valueway",
+        "banling",
+        "go-world-express",
+        "hye",
+        "hzt",
+        "jet-global",
+        "jikuaida",
+        "shenghang",
+        "too-express",
+        "wangjing-3cq",
+        "wld-express",
+        "cmt-express",
+        "kuayuan-express",
+        "2ebox",
+        "antaria",
+        "bee-fast",
+        "beexprss",
+        "carry-flap",
+        "choir-express",
+        "ckeex",
+        "corporate-couriers",
+        "correios-angola",
+        "correos-ecuador",
+        "danniao",
+        "ddu-express",
+        "dtd-pk",
+        "endeavour-delivery",
+        "etomars",
+        "ezship",
+        "fare-rata",
+        "fasttrack-ar",
+        "fxdc-post",
+        "global-business-tw",
+        "honducor",
+        "hy-express",
+        "indopaket",
+        "ipostel",
+        "libya-post",
+        "macau-post",
+        "mikropakket",
+        "mobi-logistica",
+        "myanmar-post",
+        "paositra-malagasy",
+        "redbox-mv",
+        "royale-international",
+        "shippify",
+        "suto-logistics",
+        "swftbox",
+        "tolos",
+        "vatican-post",
+        "viaxpress",
+        "wepost",
+        "xpressen",
+        "66post",
+        "ahl-courier",
+        "bluestreak-couriers",
+        "branding-worldwide",
+        "czl-express",
+        "dida-international",
+        "eli-express",
+        "explus-logistics",
+        "flickpost",
+        "go-rush",
+        "jiehang",
+        "junfeng-international",
+        "ljx-express",
+        "maxzeego",
+        "ondot-courier",
+        "penguin-box",
+        "posta-e-kosoves",
+        "rayspeed",
+        "rex-indonesia",
+        "ryder-last-mile",
+        "shipglobal-us",
+        "sjl-express",
+        "sol-express",
+        "tiui",
+        "tpl-rider",
+        "union-express",
+        "uof-express",
+        "yingtu",
+        "cargo-expreso",
+        "cupost",
+        "rtt",
+        "gofast",
+        "hiyes",
+        "htt-logistics",
+        "nas-express",
+        "odm-express",
+        "online-worldwide-logistics",
+        "ontask-express",
+        "7hours-express",
+        "a2b-express",
+        "acex",
+        "aics",
+        "apg-global",
+        "barq",
+        "basic-shipping",
+        "bluesky-parcel",
+        "bolt-kargo",
+        "btc-logistic",
+        "conveyor-uni-express",
+        "coupang-logistics",
+        "der-kurier-sk",
+        "ecparcel",
+        "emiro",
+        "fimile",
+        "flipxpress",
+        "frontdoor-collective",
+        "furniture-logis",
+        "go-logistics-au",
+        "golilla",
+        "hey-couriers",
+        "logista-parcel",
+        "lucky-fast-express",
+        "megacity-courier",
+        "mgl-express",
+        "miller-deliveries",
+        "mobel-services",
+        "nk-logistic",
+        "penta-express",
+        "pxc-pacific",
+        "servex",
+        "skladusa",
+        "tamex",
+        "transfera",
+        "u-envios",
+        "us-cargo",
+        "vert-chez-vous",
+        "wassel",
+        "widect",
+        "xpress-courier-link",
+        "zajel",
+        "ahamove",
+        "anc-delivers",
+        "bestfulfill",
+        "braspress",
+        "c807-xpress",
+        "cathedis",
+        "cps-lastmile",
+        "daiichi",
+        "deliveright",
+        "ecourier-uk",
+        "gle-colombia",
+        "greenway-vn",
+        "jamef",
+        "kerry-express-tw",
+        "latam-global-express",
+        "lex-id",
+        "m24-logistics",
+        "mensajeros-urbanos",
+        "moova",
+        "moovin",
+        "multientrega",
+        "om-logistics",
+        "ots-chile",
+        "peru-box-air",
+        "premier-deliveries-uk",
+        "product-care-group",
+        "rangel",
+        "rodonaves",
+        "route1-fulfilment",
+        "seabourne-logistics",
+        "sgk-home-delivery",
+        "shalom-pe",
+        "sorthub",
+        "spfly",
+        "stop-start",
+        "svuum",
+        "taqbin-sg",
+        "the-human-express",
+        "uparcel",
+        "value-logistics",
+        "welivery",
+        "xpect-same-day",
+        "alil-post",
+        "dimex",
+        "dnipro-llc",
+        "emu-express",
+        "express-ru",
+        "flecha-amarilla",
+        "garantpost",
+        "kargoturk",
+        "korexgarant",
+        "motorex",
+        "porlor",
+        "spark-kz",
+        "tinypack",
+        "topdelivery",
+        "agt-kurye",
+        "aqx-logistics",
+        "domesa",
+        "herona-express",
+        "hub-group-final-mile",
+        "jetizz",
+        "mailex",
+        "jiaying-express",
+        "ltl-kr",
+        "okay-parcel",
+        "tnt-au",
+        "znlogic",
+        "magic-trans",
+        "red-express",
+        "qatar-post",
+        "dpd-gr",
+        "global-parcel-service",
+        "logistics-solution",
+        "quick-fort",
+        "wp-ground",
+        "flight-logistics",
+        "peregrine-ship",
+        "southwestern-motor-transport",
+        "crane-worldwide",
+        "magnum-transportation",
+        "topnic",
+        "dhx",
+        "jb-hunt",
+        "rohlig",
+        "alliance-air-freight",
+        "matson",
+        "schneider",
+        "wooliiporter",
+        "mountain-movers",
+        "cargo-trans-logistik",
+        "edi-express",
+        "fmd-distribution",
+        "jas-worldwide",
+        "tiptop",
+        "jumppoint-international",
+        "westweg",
+        "bigpost",
+        "coship",
+        "apd-parcel",
+        "bigfoot-express",
+        "brink-transport",
+        "campos-cadilhe",
+        "carrybee",
+        "express-freight-ni",
+        "faster-shipe",
+        "foz-post",
+        "garudavega",
+        "gruber-logistics",
+        "huuneh",
+        "intertown-transport",
+        "king-solutions",
+        "lafasta",
+        "laser-logistics",
+        "moran-transportation",
+        "mte-xpress",
+        "nova-kargo",
+        "oxperta-express",
+        "puntopost",
+        "rika-express",
+        "rocket-shipping",
+        "south-post",
+        "tma-companies",
+        "total-transportation",
+        "transportes-rapex",
+        "velocity-express-in",
+        "walker-logistics",
+        "xpress-freight-management",
+        "yuexi-logistics",
+        "dongdu",
+        "zecheng",
+        "suhu",
+        "allied-express",
+        "skynet-my",
+        "hub-delivery",
+        "kuqi",
+        "national-delivery-systems",
+        "best-express-kh",
+        "best-express-sg",
+        "first-logistics",
+        "flash-express-la",
+        "j-and-t-co",
+        "kyrgyz-express-post",
+        "wmg-group",
+        "yto-ph",
+        "aeronet",
+        "arco-spedizioni",
+        "boxc",
+        "brauns-express",
+        "crossflight",
+        "doora-logistics",
+        "fastship-th",
+        "meitetsu-unyu",
+        "runforint",
+        "the-delivery-group",
+        "trumpcard",
+        "blitznow",
+        "borzo",
+        "fillo",
+        "hlog-transportes",
+        "international-bridge",
+        "kunzendorf",
+        "mzz-briefdienst",
+        "post-modern",
+        "qwqer",
+        "shopini-world",
+        "wpx",
+        "zippee",
+        "dago-express",
+        "f2-logistics",
+        "jlog",
+        "lexship",
+        "makesend",
+        "navata",
+        "tci-freight",
+        "teleport",
+        "time-matters",
+        "vichare",
+        "alphastline",
+        "dpdex",
+        "crc-post",
+        "integraa",
+        "csomagpiac",
+        "gyujtoszallitas",
+        "home-delivery-team",
+        "mixpakk",
+        "qt-express",
+        "szami-group",
+        "trans-pack",
+        "xls-futar",
+        "24curier",
+        "albatomi",
+        "best-courier-ro",
+        "cautcurier",
+        "corlan-post-express",
+        "curiera",
+        "intelligent-logistik",
+        "irs-romexpress",
+        "maty-express",
+        "optimus-courier",
+        "pink-post",
+        "posta-panduri",
+        "sinapseria",
+        "time-critical-line",
+        "transilvania-post",
+        "world-courier",
+        "xpedist",
+        "act-argos",
+        "aetos-courier",
+        "aiolos-courier",
+        "ant-courier",
+        "asap-couriers",
+        "athinaiki",
+        "bcs-courier",
+        "biz-courier",
+        "city-courier-gr",
+        "cityxpress",
+        "direct-courier-gr",
+        "dk-express-gr",
+        "happy-courier-gr",
+        "icc-courier-gr",
+        "kanga-services",
+        "mvp-courier",
+        "prisma-courier",
+        "rapid-courier-gr",
+        "red-courier-gr",
+        "skyex-gr",
+        "spourgitis",
+        "west-postal",
+        "xp-courier",
+        "olza-logistic",
+        "pointpack",
+        "quriers",
+        "rgw-express",
+        "riders-express",
+        "crosswin",
+        "emole-express",
+        "jet-dp",
+        "maraton",
+        "gordom-logistika",
+        "intime-hr",
+        "webrinq",
+        "jiayang",
+        "msg-post",
+        "u-post",
+        "bh-posta",
+        "cvc",
+        "transpress",
+        "gls-us",
+        "poste-srpske",
+        "trustexpress",
+        "sxw-express",
+        "xuchuan-logistics",
+        "dk-logistics-ee",
+        "jet-express-ee",
+        "samus",
+        "siuntos-autobusais",
+        "zipasgo",
+        "fan-courier-international",
+        "adex-al",
+        "bypost",
+        "cargo-express-mk",
+        "delivery-auto",
+        "dm-express-me",
+        "elit-post",
+        "elite-post-al",
+        "europoshta",
+        "express-one-me",
+        "fan-courier-md",
+        "globex-post",
+        "greenposta",
+        "hopexpress",
+        "ics-couriers-ua",
+        "intex-courier",
+        "jakeluyhtio-suomi",
+        "mr-courier-al",
+        "ntc-express",
+        "post-international",
+        "sofex-post",
+        "tribex-courier",
+        "unipost-express",
+        "x-express-rs",
+        "xpress-logistics-lu",
+        "fudu-logistics",
+        "xyl-ships",
+        "baikal-service",
+        "citytrans",
+        "dalli-service",
+        "der-kurier",
+        "kurierzentrale",
+        "logsis",
+        "lvz-post",
+        "magnit-post",
+        "night-star-express",
+        "nordbrief",
+        "peshkariki",
+        "rail-continent",
+        "skif-cargo",
+        "swissconnect",
+        "veloblitz",
+        "yandex-delivery",
+        "begad",
+        "brics56",
+        "cargomini",
+        "extrans",
+        "ghapex",
+        "ruiqi",
+        "santos-e-vale",
+        "xinsu",
+        "yqs",
+        "yusuda",
+        "memphis-courier",
+        "4a-express",
+        "a2b-fi",
+        "a3-transport",
+        "afimex",
+        "airtrans",
+        "apollo-budbiler",
+        "bla-kurer",
+        "buho-logistics",
+        "chic-express",
+        "courier-express-malta",
+        "duxiuexp",
+        "dylo-express",
+        "easycourier",
+        "enset",
+        "enviopack-ar",
+        "enviopack-mx",
+        "esbjerg-gods",
+        "freja",
+        "gf-logistikk",
+        "gls-ca",
+        "golucky",
+        "hartmann-international",
+        "hss-transport",
+        "hurtig-gutta",
+        "interfjord",
+        "itc-delivery",
+        "itide",
+        "kaukokiito",
+        "kurer-as",
+        "leman",
+        "lillebil",
+        "mebel-taxi",
+        "meyership",
+        "miles-express",
+        "ock-cn",
+        "ocolchonespack",
+        "oohpod",
+        "pakettipiste",
+        "premo",
+        "primewell",
+        "quick-couriers-pk",
+        "quick-transport",
+        "ramberg",
+        "sandahls",
+        "senda-insular",
+        "shiplowcost",
+        "smafrakt",
+        "tjw-fragt",
+        "tmg-jp",
+        "transgo-mx",
+        "transportes-condesa",
+        "transports-besson",
+        "travel-express",
+        "trobud",
+        "veoy",
+        "xwwt",
+        "ziegler",
+        "zufall",
+        "doobalhero",
+        "kakao-t-same-day",
+        "kurly-nextmile",
+        "lx-pantos",
+        "slx-kr",
+        "yongma-logis",
+        "bir-gunde-kargo",
+        "cargox",
+        "etkin-dagitim",
+        "inter-global-kargo",
+        "pamukkale-kargo",
+        "post-anatolia",
+        "yol-kargo",
+        "gls-nl",
+        "akropost",
+        "altcamp-express",
+        "fiscourier",
+        "kaizen-express",
+        "kilbourne",
+        "logistica-alatec",
+        "maam-envios",
+        "may-courier",
+        "mundi-express",
+        "paqline",
+        "paquexpress-urgente",
+        "rojas-express",
+        "servipost",
+        "sitra-es",
+        "trablisa-expres",
+        "alfta-frakt",
+        "bergen-transport-sentral",
+        "bft-logistik",
+        "bhs-logistics",
+        "cts-group",
+        "diera",
+        "eek-logistikk",
+        "em-distribusjon",
+        "fennoroad",
+        "hadeland-bud",
+        "loadmaster-no",
+        "parts-express",
+        "scan-global-logistics",
+        "sped-trans",
+        "svenns-transport",
+        "toten-transport",
+        "tromso-budbil-sentral",
+        "tsn-groen",
+        "ubsend",
+        "varubud",
+        "aeropaq",
+        "alfa-transportes",
+        "andesmar-cargas",
+        "ativa-logistica",
+        "bauer-express",
+        "bm-cargo",
+        "brazil-border",
+        "buslog",
+        "caribe-pack",
+        "civa-cargo",
+        "correos-panama",
+        "cot-uy",
+        "cruz-del-sur-pe",
+        "dac-uy",
+        "dialogo-logistica",
+        "domex-do",
+        "e-pick",
+        "eu-entrego",
+        "favorita-transportes",
+        "flash-courier",
+        "flechacarga",
+        "gollog",
+        "hop-envios",
+        "iflow",
+        "j-and-t-cargo-br",
+        "latam-cargo",
+        "liberty-express",
+        "liftit",
+        "marvisur",
+        "mira-transportes",
+        "movvi",
+        "mrw-ve",
+        "nobordist",
+        "pickit",
+        "princesa-dos-campos",
+        "rapiboy",
+        "rapido-ochoa",
+        "recibelo",
+        "samex",
+        "sharf",
+        "tecmar",
+        "tracopa",
+        "tramaco",
+        "transportes-bertolini",
+        "treggo",
+        "tupaq",
+        "uello",
+        "urbano-ar",
+        "abc-cargo-express",
+        "breaze",
+        "celero",
+        "chark-express",
+        "chronopost-ma",
+        "cn-express-za",
+        "correios-cabo-verde",
+        "ctm-messagerie",
+        "fastway-za",
+        "guepex",
+        "intigo",
+        "maystro-delivery",
+        "mm-cargo-services",
+        "ozon-express-ma",
+        "paps",
+        "pickup-mtaani",
+        "postnet-za",
+        "red-star-express",
+        "alfa-delivery-kz",
+        "chapar",
+        "citypak",
+        "fardar-express-lk",
+        "gaaubesi",
+        "georgian-post",
+        "gfs-express",
+        "jana-post",
+        "janani-express",
+        "koombiyo",
+        "kuwait-post",
+        "mahex",
+        "mnpost-mn",
+        "mongol-post",
+        "nepal-can-move",
+        "nomex-kg",
+        "onway-ge",
+        "quickbox-kg",
+        "sendo-kg",
+        "tipax",
+        "tm-cargo-pk",
+        "trackings-ge",
+        "trans-express-lk",
+        "turbo-eg",
+        "united-az",
+        "wakilni",
+        "xalq-global",
+        "zmc-express",
+        "onlog-express",
+        "whatsship",
+        "amazon-order",
+        "atual-cargas",
+        "azems",
+        "best-freight-cn",
+        "domina",
+        "g4s-kenya",
+        "khazenly",
+        "maldives-post",
+        "patrus",
+        "reunidas-cargas",
+        "silpo-pack",
+        "sprint-eg",
+        "via-pajucara",
+        "ftd-nz",
+        "ader",
+        "aparcels",
+        "cargo-international",
+        "cargoboard",
+        "colis-gros-volume",
+        "conwest-logistics",
+        "ec-courier-network",
+        "expressgodo",
+        "fiege-netherlands",
+        "furdeco",
+        "guernsey-post",
+        "hellmann",
+        "hintzen",
+        "isle-of-man-post",
+        "jidi-11000miles",
+        "kdz-express",
+        "kleine-spedition",
+        "lionwheel",
+        "mazet",
+        "meyer-jumbo",
+        "multidrop",
+        "palletforce",
+        "palletonline",
+        "pds-direct",
+        "poste-san-marino",
+        "pwb",
+        "schaeflein",
+        "tdv-group",
+        "transnet-couriers",
+        "trusk",
+        "tuffnells",
+        "united-pallet-network",
+        "walkers-transport",
+        "altex-curier",
+        "atc-express",
+        "gbs-broker",
+        "rohlig-suus",
+        "szendex",
+        "unitrade",
+        "viapost",
+        "aloha-freight",
+        "two-day-transportation",
+        "western-post",
+        "act-logistics",
+        "ads-intl",
+        "airways-courier-in",
+        "alpha-cargo-th",
+        "asl-asia",
+        "chemcouriers",
+        "cristao-shipping",
+        "deleo",
+        "delibox",
+        "dpd-hk",
+        "fast-express-cargo",
+        "fast-express-tr",
+        "focus-logistics-il",
+        "fynex",
+        "gk-global-kr",
+        "intras-jp",
+        "jp-logistics",
+        "kexpress-il",
+        "khubani-air-pack",
+        "lex-th",
+        "line-1-logistics",
+        "litexpress",
+        "m5-continent",
+        "max-express-ae",
+        "movicarga",
+        "neway-transport",
+        "pml-tw",
+        "qiantong-hk",
+        "relay-express",
+        "sgxpress",
+        "shipways-in",
+        "shiva-innovatrix",
+        "usea-express",
+        "wyngs",
+        "xindus",
+        "xportel",
+        "starintlship",
+        "jetspeed",
+        "pdu",
+        "byt",
+        "jch",
+        "ywbz",
+        "gls-hu",
+        "muser",
+        "zhongzhou-logistics",
+        "a-hartrodt",
+        "aerolineas-argentinas-cargo",
+        "air-europa-cargo",
+        "air-greenland",
+        "akasa-air-cargo",
+        "alfa-mensajes",
+        "astral-aviation",
+        "atlantic-container-line",
+        "benben",
+        "bermuda-container-line",
+        "bob-go",
+        "cadena-courier",
+        "calidex-courier",
+        "certipostal",
+        "cesco-logistics",
+        "citilink-cargo",
+        "conexiones-empresariales",
+        "cootranstame",
+        "cordelia-shipping",
+        "cotaxi",
+        "courierit-nz",
+        "dongjin-shipping",
+        "dpd-by",
+        "dpd-ru",
+        "dypaq",
+        "eimskip",
+        "ellerman-city-liners",
+        "enviamos-comunicaciones",
+        "epex-colombia",
+        "esm-logistica",
+        "ethiopian-cargo",
+        "evergreen-line",
+        "feima",
+        "flow-progressive-logistics",
+        "freight-club",
+        "g2-ocean",
+        "garuda-indonesia-cargo",
+        "genei",
+        "globkurier",
+        "hecny-shipping",
+        "hede-shipping",
+        "heung-a-line",
+        "hgd",
+        "hoegh-autoliners",
+        "honour-lane-shipping",
+        "hua-express",
+        "ibex-express-bo",
+        "icasa-cargo",
+        "indigo-cargo",
+        "k-line-roro",
+        "kenya-airways-cargo",
+        "lalji-mulji-transport",
+        "lerdex",
+        "leschaco",
+        "marken",
+        "mol-ace",
+        "navex",
+        "navlungo",
+        "ots-astracon",
+        "pacific-international-lines",
+        "paqmex",
+        "paqueteria-vencedor",
+        "parcel2go",
+        "parcelninja",
+        "procon-express-lines",
+        "pronto-envios",
+        "qatar-airways-cargo",
+        "redecarga",
+        "rm-logistics",
+        "rosalia-express",
+        "saco-shipping-line",
+        "salam-pacific-indonesia-lines",
+        "sallaum-lines",
+        "sea-legend-line",
+        "sfl-worldwide",
+        "sheensync",
+        "sinokor-merchant-marine",
+        "sm-line",
+        "spedition-moeller",
+        "tailwind-shipping-lines",
+        "tanto-intim-line",
+        "thai-airways-cargo",
+        "transdirect",
+        "translink-shipping",
+        "transportes-chevalier",
+        "tuomeida",
+        "umac-cargo",
+        "united-africa-feeder-line",
+        "volaris-cargo",
+        "wallenius-wilhelmsen",
+        "westjet-cargo",
+        "whwdt",
+        "xingyou",
+        "yitu",
+        "yuanpeng",
+        "ywd",
+        "pigeonship",
+        "21-express-id",
+        "acpl-cargo",
+        "air-inuit",
+        "cosco-shipping-lines",
+        "hmm",
+        "jtl-express-id",
+        "kmtc",
+        "maersk",
+        "msc",
+        "ocean-network-express",
+        "oocl",
+        "spedire",
+        "swire-shipping",
+        "wan-hai",
+        "yang-ming",
+        "zim",
+        "amass",
+        "ck-line",
+        "danx",
+        "gaint-logistic",
+        "milaha",
+        "phantom-couriers",
+        "romocean",
+        "sarjak-container-lines",
+        "topparcel",
+        "usend-chile",
+        "vasco-maritime",
+        "apm-logistics",
+        "biman-bangladesh",
+        "gintracom",
+        "hapag-lloyd",
+        "transglobal-express",
+        "turkon-line",
+        "airasia-cargo",
+        "cargolux",
+        "copa-airlines-cargo",
+        "daytona-express",
+        "dragonfly-nl",
+        "dora-gate",
+        "huiyu",
+        "emo-trans",
+        "numark-transportation",
+        "polar-express",
+    )
+}
+
+private object CarrierIdEntries2 {
+    val ids = arrayOf(
+        "good-express-us",
+        "swiss-universal-express",
+        "konga-kxpress",
+        "woori-taekbae",
+        "datian-logistics",
+        "hongtai-logistics",
+        "jingguang-logistics",
+        "padtf",
+        "suteng-express",
+        "yaoqi-logistics",
+        "yuxin-logistics",
+        "zto-freight",
+        "activos24",
+        "benniao-express",
+        "disu-logistics",
+        "feibao-logistics",
+        "huaqi-express",
+        "lindao-express",
+        "riyu-logistics",
+        "wanjia-logistics",
+        "fsqh",
+        "leda-express",
+        "qlgj",
+        "coretrails",
+        "warp",
+        "atc-logistical",
+        "correos-guatemala",
+        "just-ship-sg",
+        "prd",
+        "china-airlines-cargo",
+        "cargologic",
+        "cu-lines",
+        "marfret",
+        "skyquick",
+        "ts-lines",
+        "gti",
+        "yji",
+        "arkas",
+        "pasha-hawaii",
+        "seaboard-marine",
+        "air-arabia-cargo",
+        "gold-star-line",
+        "srilankan-cargo",
+        "callcourier",
+        "aquantuo",
+        "hit-cargo-nicaragua",
+        "interparcel-au",
+        "interparcel-uk",
+        "kargolife",
+        "shipagent-in",
+        "cambodia-post",
+        "commercive-parcel",
+        "mbe-es",
+        "planete-courrier",
+        "booths-logistics",
+        "dragonfly-au",
+        "ctl-group-pl",
+        "shengao",
+        "chengchain",
+        "ed-post",
+        "hcrd",
+        "hdgj",
+        "hhh",
+        "hjyt",
+        "hytd",
+        "jgex",
+        "jthq",
+        "lulu-express",
+        "qqwy",
+        "qyun",
+        "shilianxin",
+        "suocang",
+        "szctc",
+        "vyang",
+        "wokexp",
+        "xs-express",
+        "zxsy",
+        "asl-track",
+        "bulongguoji",
+        "huayutong",
+        "jytd",
+        "keke-international",
+        "meitongda",
+        "sdh-express",
+        "sdk-express",
+        "wcxex",
+        "we-logistics",
+        "xys-logistics",
+        "ycex",
+        "centex",
+        "gsm-nton",
+        "arriival",
+        "babyxpress",
+        "sendy-express",
+        "spc-worldwide-express",
+        "srj",
+        "unicon-express-us",
+        "xendnow",
+        "ylexp",
+        "z1-express",
+        "austway",
+        "topest",
+        "expeditors",
+        "jomkirim",
+        "next-smart-ship",
+        "fst-express",
+        "high-energy-transport",
+        "iberomail",
+        "iqfulfillment",
+        "king-delivery",
+        "latam-you",
+        "pass-the-parcel",
+        "tfmxpress",
+        "huahai-express",
+        "blackhaul",
+        "primetime-express",
+        "tmw-express",
+        "daraii",
+        "masspack",
+        "skynet-in",
+        "gls-cz",
+        "anhua-international",
+        "gls-sk",
+        "lingxun-logistics",
+        "ljs",
+        "sunson",
+        "tongxi",
+        "gls-si",
+        "dpd-cn",
+        "dyj-express",
+        "eudore",
+        "hd-express",
+        "jytwl",
+        "qinhang-transportation",
+        "u-speed-express",
+        "xun-tian-international",
+        "abx-express",
+        "bjytsywl",
+        "bluegrace-logistics",
+        "bvc-logistics",
+        "hjwl",
+        "hotwms",
+        "yjs-china",
+        "gls-ro",
+        "infotec-servizi",
+        "la-nuova-posta",
+        "mail-express-it",
+        "mail-runner",
+        "post-and-post",
+        "posta-express",
+        "posta-network",
+        "sicilposte",
+        "smartpost-genova",
+        "spike-express",
+        "zerodistanze",
+        "class-package",
+        "exigent-express",
+        "hainan-airlines-cargo",
+        "ran-express",
+        "abest-express",
+        "anjiexin56",
+        "annengyuntong",
+        "atlas-shippers",
+        "chinastarlogistics",
+        "cloudlogistics365",
+        "cyxfx",
+        "darna-express",
+        "forex-cargo",
+        "forex-cargo-au",
+        "futa-express",
+        "global99",
+        "gopost",
+        "highlight-express",
+        "hop-nhat",
+        "hpexpress",
+        "hubologistics",
+        "johnny-air-cargo",
+        "longtengus",
+        "manila-forwarder",
+        "nasco-express",
+        "netco-post",
+        "new-post-vn",
+        "pinas-cargo",
+        "pinoy24",
+        "plus-cargo",
+        "proship-vn",
+        "raf-ph",
+        "supership",
+        "tikinow-logistics",
+        "torbon",
+        "wlkgo",
+        "yijiangky",
+        "ztcce",
+        "24plus",
+        "accurate-courier",
+        "air-tahiti-nui-cargo",
+        "akaz",
+        "alaska-air-cargo",
+        "aloha-air-cargo",
+        "bejot",
+        "bester",
+        "bm-express",
+        "boxme",
+        "buyer1688",
+        "cargo-partner",
+        "cargo24",
+        "chinaqingguan",
+        "courier-connection",
+        "crowley",
+        "crst",
+        "cs-logistics",
+        "diakon",
+        "diamond-line",
+        "douglas-express",
+        "dyexpress",
+        "epaka",
+        "esoway",
+        "eurosender",
+        "everts-air-cargo",
+        "express2global",
+        "fast-est",
+        "fracht",
+        "geis-pl",
+        "globalexp",
+        "guisnel",
+        "hailify",
+        "hellmann-pl",
+        "hyeship",
+        "invio-home",
+        "jas-fbg",
+        "jdexpressusa",
+        "jdxexpress",
+        "jet-delivery",
+        "lynden",
+        "mail-alliance",
+        "mbe-it",
+        "meixi",
+        "messenger-de",
+        "mr-spedag",
+        "ng-network",
+        "northern-air-cargo",
+        "now-courier-us",
+        "online-systemlogistik",
+        "overseaex",
+        "pallex-it",
+        "paxy",
+        "pegasus-logistics",
+        "pickwings",
+        "quehenberger",
+        "quick-courier-pa",
+        "rds-delivery",
+        "roh56",
+        "saetta-verde",
+        "san-marino-mail",
+        "savino-del-bene",
+        "schoeni",
+        "senpex",
+        "shunjie",
+        "southwest-cargo",
+        "span-alaska",
+        "spediamo",
+        "spedirecomodo",
+        "streck",
+        "swiss-worldcargo",
+        "trailer-bridge",
+        "transportami",
+        "ubn-speed",
+        "ubuy",
+        "upela",
+        "urbify",
+        "velocite",
+        "velokurier-st-gallen",
+        "vemo-logistik",
+        "vtl",
+        "wing",
+        "xiongda",
+        "yhtlogistics",
+        "zadbano",
+        "zgtux",
+        "zsda56",
+        "bmxps",
+        "hltop",
+        "lot-cargo",
+        "morelink56",
+        "sunspeedy",
+        "sutongst",
+        "emirates-skycargo",
+        "korean-air-cargo",
+        "lufthansa-cargo",
+        "j-and-t-sg",
+        "dragonfe",
+        "nanbei-express",
+        "omg-express",
+        "tobkk",
+        "yadex",
+        "iag-cargo",
+        "kalitta-air",
+        "aae",
+        "cdxinchen56",
+        "dyb-express",
+        "gdqwwl",
+        "hongshu-express",
+        "huaxia-express",
+        "parcel100",
+        "stwles",
+        "xhongda56",
+        "caifengwl",
+        "gjsguoji",
+        "huaxintai",
+        "kqtwl",
+        "ks2home",
+        "mengxiangtong",
+        "renyuanwuliu",
+        "szhst56",
+        "xmlxswl",
+        "xsb56",
+        "xydwl",
+        "chengyangex",
+        "flyingparcel",
+        "hlyex",
+        "juyuanwuliu",
+        "qalwl",
+        "qingewuliu",
+        "tcxfx",
+        "yiluyz",
+        "yulongwuliu",
+        "kylm360",
+        "gdkl",
+        "fuliyuan",
+        "jiajisong",
+        "suyoukd",
+        "gyjjwl",
+        "pengyuntong",
+        "gdjida56",
+        "ikyi",
+        "rensu56",
+        "szxpwl",
+        "adiexpress",
+        "auod",
+        "bgy",
+        "bovo",
+        "boxinda",
+        "changwooair",
+        "homecourier",
+        "shengtongscm",
+        "yuansuhy",
+        "alibaba-com-logistics",
+        "yinghui",
+        "ahgbwl",
+        "jiachi56",
+        "posta-bez-hranic",
+        "purolator-freight",
+        "runbail",
+        "zhongbang",
+        "bluecare-express",
+        "fandaguoji",
+        "stonewzealand",
+        "smurfs-express",
+        "unieuro",
+        "brunei-post",
+        "box-supply-chain",
+        "changjun",
+        "chuangzhan",
+        "chuanshanjia",
+        "e-fun-logistics",
+        "ecg-express",
+        "ecgo",
+        "ema-logistics",
+        "fanglian",
+        "gorto",
+        "hanbang",
+        "hongxing-express",
+        "hosto",
+        "jiahao",
+        "lanjing",
+        "lezhong",
+        "octopus-logistics",
+        "ppex",
+        "saiyascm",
+        "wanmeng",
+        "xxz365",
+        "yuanzk",
+        "yunant",
+        "air-algerie-cargo",
+        "air-astana-cargo",
+        "airzeta",
+        "asiana-cargo",
+        "atlas-air-cargo",
+        "ausdirect",
+        "feijiang",
+        "gox",
+        "hst-express",
+        "huawei-yinxiang",
+        "jkj-express",
+        "lianhang",
+        "make-fly",
+        "polar-air-cargo",
+        "shengyu",
+        "tarom-cargo",
+        "wse-logistics",
+        "aiya",
+        "chengtian",
+        "europarcel",
+        "hualihang",
+        "hx-express",
+        "istore-isend",
+        "knl",
+        "more-logistics",
+        "myline",
+        "wings-express",
+        "xiangcheng",
+        "yme",
+        "yuex",
+        "zhong-yuan-express",
+        "accufrate",
+        "fits-cargo",
+        "huiyangda",
+        "reliable-logistics",
+        "s7-cargo",
+        "shennuo",
+        "silk-way-west",
+        "solitair",
+        "tap-cargo",
+        "td-truck",
+        "ural-airlines-cargo",
+        "airmia",
+        "bolai",
+        "bsb",
+        "dajuxing",
+        "fujie",
+        "gaohangda",
+        "hengyuan-jiayun",
+        "huicheng",
+        "jifei-logistics",
+        "jintaida",
+        "junya",
+        "kuashisu",
+        "meijie",
+        "meisheng",
+        "mingyang",
+        "rheymah",
+        "sanmuzi",
+        "tongda-supply-chain",
+        "wanjingda",
+        "wanxiangyi",
+        "weijie",
+        "xingyao-lianchang",
+        "yifei",
+        "yw-supply-chain",
+        "zd-express",
+        "zhongyun-tongda",
+        "lion-queen",
+        "rongding",
+        "tengyun",
+        "tianzheng",
+        "shengtu",
+        "szst",
+        "ybdexpress",
+        "zhenna",
+        "easyship",
+        "dekun-logistics",
+        "shengfeng-logistics",
+        "beiyi",
+        "chengda-international",
+        "dingju",
+        "haibeitong",
+        "huanshi",
+        "huanyu-jiamei",
+        "jiashida",
+        "nuoyu",
+        "shanggeng",
+        "shifeng",
+        "sixu",
+        "stong",
+        "suer",
+        "xianghui",
+        "xiaojing",
+        "xingqian",
+        "xinyan",
+        "yamaxun",
+        "yingshun",
+        "yitai-supply-chain",
+        "yuetu",
+        "zhenghao",
+        "haokangwl",
+        "ltexp",
+        "tongyhang",
+        "glex",
+        "gpl-logistics",
+        "huasheng-int",
+        "invete",
+        "jianzhan",
+        "logtt",
+        "qiangyan",
+        "shuojia",
+        "yuanchuan",
+        "zhenhang",
+        "17exp",
+        "ldlog",
+        "qingbei",
+        "shanghai-quanna",
+        "ujd-logistics",
+        "zhijieda",
+        "ada-international",
+        "eps-cross-border",
+        "haoyu",
+        "hong-hai-chain",
+        "jiazhi",
+        "meiyi",
+        "shenglitong",
+        "skuare",
+        "yatatong",
+        "zhichu",
+        "zonace",
+        "fengchi-jiyun",
+        "fulai",
+        "kuaiyan",
+        "sjx-express",
+        "wynn-express",
+        "zhiteng",
+        "17post",
+        "aoying-international",
+        "chunhong",
+        "domain-wide",
+        "fengcai",
+        "fux-international",
+        "gande",
+        "gaoxiang-logistics",
+        "jiashenghong",
+        "jinyangcheng",
+        "krexi-international",
+        "leiyi-international",
+        "lf-express",
+        "maxway",
+        "paitongda",
+        "qianliniao",
+        "safly",
+        "shenfengxue",
+        "yiwu-pengyuan",
+        "zhejiang-yitong",
+        "zhongsheng-international",
+        "hanrun-logistics",
+        "218wl",
+        "abuja-errands",
+        "globe-one-courier",
+        "haixin-express",
+        "holden-logistics",
+        "ias-ghana",
+        "jetra-express",
+        "karibu-parcels",
+        "kco-logistics",
+        "locqar",
+        "maohong",
+        "maris-logistics",
+        "optispeed-logistics",
+        "parcelgrid",
+        "rolling-cargo",
+        "shaq-express",
+        "standard-cargo-express",
+        "tayari-courier",
+        "tumaboda",
+        "vipex",
+        "yahua",
+        "blex56",
+        "bainian-yuntong",
+        "baiyanda",
+        "boss-express",
+        "chengzhi-supply-chain",
+        "chenxi-international",
+        "gianspeed",
+        "gzfst",
+        "huayue-international",
+        "jiaxin-international",
+        "kuaiyitong",
+        "kunshan-dpe",
+        "lucksoon",
+        "lvse-international",
+        "maifeng-international",
+        "mc-express",
+        "scic",
+        "shenglixin",
+        "vps-logistics",
+        "xhf56",
+        "yixiang-international",
+        "auhawk",
+        "jialin56",
+        "lianyeint",
+        "afrex-express",
+        "aifola-express",
+        "amezam",
+        "global-express-tz",
+        "hozac-logistics",
+        "hygiene-courier",
+        "macspeedys",
+        "makizto",
+        "mercury-express-zm",
+        "option-couriers",
+        "platinum-courier",
+        "satco-express",
+        "tinikaa",
+        "zampost",
+        "1j1log",
+        "anyangda",
+        "anyida-international",
+        "aolin-international",
+        "ausen-international",
+        "bahao-international",
+        "baijing-logistics",
+        "baishun",
+        "baisiyu",
+        "baiyunda",
+        "cbs-express",
+        "changfu-freight",
+        "chaoji-baoguo",
+        "chengxian",
+        "dage-zhihui",
+        "dongdi-international",
+        "fanou-lianyun",
+        "feitu",
+        "gaodeng-jienuo",
+        "ges-dongfang-huanqiu",
+        "hangpai-international",
+        "haohui-logistics",
+        "haoyun-international",
+        "heiliu",
+        "hexing-international",
+        "hongchen-lianyun",
+        "hongjie-logistics",
+        "huanqiudi",
+        "jiede-scm",
+        "jimi-cross-border",
+        "jingchenen",
+        "jitong-express",
+        "jiyuan-scm",
+        "kle-express",
+        "kuaichuan-international",
+        "kuaikai-international",
+        "kuaimei-logistics",
+        "kunyuan",
+        "letong-cross-border",
+        "lianke-supply-chain",
+        "lianpaida",
+        "lide-international",
+        "lingyun-supply-chain",
+        "mega-swift",
+        "meihuan-international",
+        "meijia-cross-border",
+        "nanbotu",
+        "onewhale",
+        "ouchi-scm",
+        "ougu",
+        "ouke-cross-border",
+        "qianhai-gongxiang",
+        "qifly-logistics",
+        "qihang-cross-border",
+        "ruizhan-supply-chain",
+        "saijing",
+        "shandianmao",
+        "shengda-cross-border",
+        "shunsu",
+        "tenghui",
+        "xiangtai",
+        "xinghuo-scm",
+        "xinguofeng",
+        "xuanfeng",
+        "yingtai-cross-border",
+        "yinuoda",
+        "yitong-logistics",
+        "yiwu-jieda",
+        "yongshengda",
+        "youlaiyouwang",
+        "yuanteng-yuntong",
+        "yuntuo",
+        "yunyi-scm",
+        "zhixuan-yuncang",
+        "zhiye-scm",
+        "zhongnan-tongda",
+        "dafang-international",
+        "xinshi-tongda",
+        "yingfengda-supply-chain",
+        "azucourier",
+        "cli-express",
+        "daloto-express",
+        "freeway-couriers",
+        "fwl-cargo",
+        "geacargo",
+        "gero-group-time",
+        "jh-courier",
+        "lastmille-express",
+        "lm-logistica",
+        "logistica-valdeorras",
+        "mandalop",
+        "mcm-courier",
+        "mensajeria-las-rozas",
+        "pack-done",
+        "qcs-ghana",
+        "repack-sierra",
+        "ronin-envios",
+        "stack-curier",
+        "strongo",
+        "tamarindo-express",
+        "ten-mensajeria",
+        "tme-logistics-innovation",
+        "transporte-urgente-jaen",
+        "variney-logistica",
+        "vilaolimpica",
+        "vip-courier",
+        "xd-courier",
+        "zoom-curier",
+        "615-scm",
+        "anjieyun",
+        "anyida",
+        "anzhijie",
+        "aohai-international",
+        "athens-one-courier",
+        "aun-express",
+        "bafang-dingsheng",
+        "baicheng-bangyun",
+        "baihang-international",
+        "baijiade",
+        "bohang-international",
+        "changda-cross-border",
+        "changyi-logistics",
+        "chaoda-shanghai",
+        "chengfeng-freight",
+        "chenyu-freight",
+        "dahuangfeng",
+        "daoyi-international",
+        "dashu-international",
+        "dixin-international",
+        "dongang-international",
+        "dongfei-international",
+        "donghao-shenzhen",
+        "donghao-zhejiang",
+        "duxiu-kaixin",
+        "dw-cargo",
+        "ermis-gr",
+        "expvia",
+        "fangyuan-tongda",
+        "fasite-supply-chain",
+        "feifan-cross-border",
+        "feixiang-henan",
+        "feiyue-global",
+        "fengxing-freight",
+        "ferryboat-logistics",
+        "fulinmen-logistics",
+        "fuyuantong",
+        "guanyu-global",
+        "haichengda",
+        "hanghui-logistics",
+        "haohai-freight",
+        "haohang-yuntong",
+        "hengjieshi",
+        "hengshengtong",
+        "hengtong-supply-chain",
+        "hengyi-international",
+        "hhm-express",
+        "hongbang-cross-border",
+        "hongsheng-supply-chain",
+        "honza-logistics",
+        "huafeng-xintai",
+        "huaguo-cross-border",
+        "huanfang-xingtong",
+        "huanxing-suda",
+        "huipaida",
+        "jiahe-freight",
+        "jiashite",
+        "jiashun-hengtong",
+        "jiegao-yuntong",
+        "jieshun-lianyun",
+        "jieshunrong",
+        "jingzhou-huiyuan",
+        "jinhai-freight",
+        "jinhong-shipping",
+        "jinshida",
+        "jintaida-group",
+        "junyuhang",
+        "kaisu-international",
+        "kuaduobang",
+        "kuaikeli",
+        "kuaixin-jieyun",
+        "kuayida",
+        "kuayunbang",
+        "kya-kenya-shipping",
+        "land-logistics",
+        "lantuotianxia",
+        "leanda",
+        "leyi-international",
+        "liangu-supply-chain",
+        "lianhangda",
+        "lianshuncheng",
+        "licheng-international",
+        "linchengda",
+        "lingqihang",
+        "lishunda",
+        "litian-freight",
+        "lkl-express",
+        "longmo-supply-chain",
+        "longxinda",
+        "longyun-sutong",
+        "lulong-international",
+        "lulu-yuntong",
+        "manzhouli-yuanhao",
+        "meiyoutong",
+        "menghui-freight",
+        "mengtu-supply-chain",
+        "nikolas-express",
+        "oujing-yuncang",
+        "oumeijia",
+        "paijia-international",
+        "pengchengda",
+        "pengyi-cross-border",
+        "qide-supply-chain",
+        "qihang-tengfei",
+        "rishenghui",
+        "rixinda",
+        "rongjiada",
+        "ruida-zhengzhou",
+        "sanhe-yuntong",
+        "santong-yida",
+        "shenzhen-xinsu",
+        "shihua-freight",
+        "shina-international",
+        "shunheng-supply-chain",
+        "siji-international",
+        "suketong",
+        "sulianda",
+        "tianhao-freight",
+        "tongda-yuntong",
+        "tongtu-international",
+        "tongwangda",
+        "wanguo-youlian",
+        "wanshang-supply-chain",
+        "xinghongyun",
+        "xingruitong",
+        "xinhang-supply-chain",
+        "xuanlongxiang",
+        "yamei-international",
+        "yichen-freight",
+        "yiheng-international",
+        "yimai-supply-chain",
+        "yingnuo-supply-chain",
+        "yingsutong",
+        "yinrui-freight",
+        "yixunda",
+        "youdao-supply-chain",
+        "youxianda",
+        "youyisu",
+        "yuanfeixing",
+        "yuanfeng-international",
+        "yuansheng-ancheng",
+        "yuean-international",
+        "yundatong-truck",
+        "yunhangtong",
+        "yuteng-worldwide",
+        "yuxiantong",
+        "yuze-international",
+        "zhaochi-supply-chain",
+        "zhonghang-jieyun",
+        "zhongnanxing",
+        "zhongxianlian",
+        "zhongya-tongda",
+        "zhongyida",
+        "a-1-delivery",
+        "adl-delivery",
+        "airport-courier-service",
+        "american-expediting",
+        "atl-courier",
+        "biotrans",
+        "caduceus-medical-logistics",
+        "charlie-courier",
+        "courrier-slr",
+        "data-rush",
+        "dc-courrier",
+        "de-sousa-logistics",
+        "expedite-delivery-system",
+        "f-and-g-truck-and-crane",
+        "intermountain-express",
+        "local-transports",
+        "mailpak",
+        "meadowlark-logistics",
+        "novaxpress",
+        "pace-usa",
+        "pacex",
+        "package-express",
+        "personal-touch-courier",
+        "pronto-delivery",
+        "quick-messenger-service",
+        "reinke-courier-services",
+        "rs-express",
+        "t-and-t-logistics",
+        "the-courier-company",
+        "transport-levasse",
+        "urgence-courrier-colis-cargo",
+        "altimax-courier",
+        "alto-systems",
+        "best-yet-express",
+        "bsp-trans",
+        "cm-forwarding",
+        "concept-freight",
+        "contact-cartage",
+        "crh-transportation",
+        "cxi-trucking",
+        "dedicated-delivery-professionals",
+        "diversified-transfer-storage",
+        "double-d-express",
+        "eagle-air-freight",
+        "gardewine",
+        "go-xpressit",
+        "ips-logistics",
+        "ja-frate",
+        "jts-express",
+        "minimax-express",
+        "myles-transportation",
+        "pace-motor-lines",
+        "pavxpress",
+        "rist-transport",
+        "specialized-freight-carriers",
+        "sun-logistics",
+        "tax-air",
+        "titan-freight-systems",
+        "trans-cal",
+        "way-services",
+        "wcs-distribution",
+        "1-800-courier",
+        "5th-dimension-logistix",
+        "a-t-delivery",
+        "a-truck-express",
+        "a1-sameday",
+        "allied-couriers-and-logistics",
+        "am-plus-services",
+        "ampm-courier",
+        "angelsxpress",
+        "apollo-couriers",
+        "apollo-messenger-service",
+        "aptekor-couriers",
+        "atlas-express-courier",
+        "bee-line-delivery-service",
+        "big-tex-delivery-service",
+        "blue-marble-global-services",
+        "bright-delivery-service",
+        "bullet-courier",
+        "capitol-express-and-warehousing",
+        "cardinal-messenger",
+        "casella-express",
+        "chf-global-logistics",
+        "chicago-messenger-service",
+        "cloud-logistics-za",
+        "code-transport",
+        "courier-now",
+        "courier-solutions-za",
+        "couriernet",
+        "crosstown-courier-service",
+        "cwiq-cargo",
+        "dedicated-logistic-solutions",
+        "delicate-courier",
+        "derochers-trucking-and-courier-services",
+        "direct-couriers-inc",
+        "direct-rush",
+        "direct-transport",
+        "distribution-solution",
+        "dmc-logistics",
+        "doble-express-transport",
+        "dt-solutions",
+        "eastern-medical-courier",
+        "el-express",
+        "epx-courier",
+        "erc-delivery-service",
+        "eveready-express",
+        "ews-logistics",
+        "expak-logistics",
+        "expedient-logistics",
+        "expert-delivery-services",
+        "expressit-delivery",
+        "fftm",
+        "first-delivery-and-logistics",
+        "first-light-couriers",
+        "freight-innovations",
+        "ftl-express",
+        "fusion-logistics",
+        "go-girl-couriers",
+        "gold-cross-courier",
+        "granite-state-shuttle-service",
+        "hotline-delivery-systems",
+        "ict-south-africa",
+        "indy-stealth-logistics",
+        "interstate-express-messenger-service",
+        "klm-express",
+        "local-freight",
+        "logistics-365",
+        "mercury-service",
+        "mms-courier",
+        "multi-transport-logistics",
+        "nale-logistics-and-expedite",
+        "next-day-express",
+        "on-time-messenger-service",
+        "penn-star-transport",
+        "power-house-courier",
+        "prestige-delivery-service",
+        "prestige-expeditors",
+    )
+}
+
+private object CarrierIdEntries3 {
+    val ids = arrayOf(
+        "primetime-delivery-and-warehouse",
+        "priority-dispatch",
+        "reliable-delivery",
+        "reymar-freight",
+        "rhenus-za",
+        "river-city-rush",
+        "route-messengers-of-pennsylvania",
+        "rush-247-courier",
+        "se-national-transport",
+        "seca-international",
+        "sem-moving",
+        "shalom-express",
+        "smart-delivery-service",
+        "supreme-systems",
+        "swe-za",
+        "transporters-logistics",
+        "union-freight-services",
+        "urgentgo-courier",
+        "uspack",
+        "velox-express",
+        "waltco",
+        "washington-express",
+        "wpe-freight-services",
+        "1-best-logistics",
+        "associated-logistics-group",
+        "changxing-freight",
+        "cross-logistics",
+        "dongzhilin",
+        "expedited-logistics",
+        "feihu-logistics",
+        "fenichey",
+        "freightzy",
+        "get-logistics",
+        "h-and-f-logistics",
+        "haoxiang-international",
+        "huahongyu-supply-chain",
+        "jisuyunda",
+        "junce-freight",
+        "kass-logistics",
+        "lymans",
+        "renan-logistics",
+        "ronme-logistics",
+        "shencheng-freight",
+        "shyexpress",
+        "suda-international",
+        "suhui-international",
+        "tfww",
+        "tianjing-supply-chain",
+        "tianlida-international",
+        "transport-express",
+        "unovy-supply-chain",
+        "xihongshi-international",
+        "xinli-freight",
+        "yihua-logistics",
+        "yufeida-logistics",
+        "zhengqing-logistics",
+        "zhitong-supply-chain",
+        "zhongqi-international",
+        "zhuojie-international",
+        "zoosam",
+        "2660-express",
+        "abacus-express-logistics",
+        "acr-transportes",
+        "ancoras-e-margens",
+        "associated-air-services",
+        "avfast",
+        "axis-global-freight",
+        "bnm-logistics",
+        "ce-couriers",
+        "deadline-couriers",
+        "despatch-point",
+        "dx-partners",
+        "eastwest-cargo",
+        "episodio-volumoso",
+        "estafetas-ao-minuto",
+        "expressair",
+        "fly-time",
+        "gallytrans",
+        "gateway-international-uk",
+        "gigantexpress",
+        "hr-air",
+        "icr-worldwide",
+        "ict-gb",
+        "impact-express-uk",
+        "inter-company-despatch",
+        "lca-international",
+        "leiri-logistica",
+        "logbox",
+        "logix-couriers",
+        "mark-3-international",
+        "minster-worldwide",
+        "miracle-international",
+        "mission-express",
+        "mudacarga",
+        "nationwide-courier-service",
+        "one-stop-logistics",
+        "onflight-couriers",
+        "pearl-couriers",
+        "perform-worldwide",
+        "quickshift-uk",
+        "rapid-despatch",
+        "rlr-express",
+        "rst-direct",
+        "sentido-do-tempo",
+        "ship2u",
+        "superior-logistics",
+        "surespeed-couriers",
+        "ta-transportes",
+        "team-air-express",
+        "team-global-uk",
+        "think-worldwide",
+        "time-definite-logistics",
+        "transagueda",
+        "transam",
+        "transcruzado",
+        "trilhos-dinamicos",
+        "trivialscore",
+        "ttmb",
+        "velta",
+        "zedcarz",
+        "3plfulfill",
+        "anhengyou",
+        "anshuo-supply-chain",
+        "anyun-international",
+        "aoguang",
+        "aomeng",
+        "baicangda",
+        "bailiyang",
+        "beijie-international",
+        "beiran-supply-chain",
+        "blueair-logistics",
+        "bohangda",
+        "bojue-cargo",
+        "botai-ruiyang",
+        "chrissell",
+        "chuanhang-logistics",
+        "cnk-express",
+        "dashuai-lianyun",
+        "dingxin-yuntong",
+        "ditongda",
+        "diwuzhou-international",
+        "dongnan-nuoda",
+        "duole-trade",
+        "eazport",
+        "edasun",
+        "feihong-supply-chain",
+        "feishu-supply-chain",
+        "forest-leopard",
+        "gangjie-kuaikuai",
+        "guangzhou-meihuan",
+        "haiwaitong",
+        "haizhi-express",
+        "halosend",
+        "hangzhou-dahuangfeng",
+        "haozhong-logistics",
+        "hengshu-cloud-warehouse",
+        "hengyun-cross-border",
+        "hexi-international",
+        "hongguang-supply-chain",
+        "honghui-yuntong",
+        "hongjun-international",
+        "hongxin-international",
+        "hongyang-international",
+        "hualinsheng",
+        "huayi-lianda",
+        "hwaton-speed",
+        "jiashuo-international",
+        "jiedan-logistics",
+        "jinlan-global",
+        "jinxinda-international",
+        "jinyangsheng",
+        "jiujiang-international",
+        "jiuyou-logistics",
+        "jiyun-qixing",
+        "jufeiteng",
+        "kaiyi-international",
+        "kdgj-express",
+        "kuajing-express",
+        "lansheng-logistics",
+        "lianyu-international",
+        "lightcone-scm",
+        "lingke-like",
+        "luojie-logistics",
+        "maimai-logistics",
+        "mengao-international",
+        "minfeihang",
+        "minghong-logistics",
+        "minya-express",
+        "monsoon-logistics",
+        "paisibo",
+        "panex-wd",
+        "qianhai-bojian",
+        "qianyi-mujie",
+        "qianyunfan",
+        "qinshun-international",
+        "quanqiuda",
+        "quanyoutong",
+        "qunxinda",
+        "rongbang-international",
+        "ruichi-supply-chain",
+        "ruitong-global",
+        "seven-days-supply-chain",
+        "shanghai-wanqing",
+        "shangruiyuan",
+        "shiji-hualian",
+        "shimian-logistics",
+        "shuangzimen",
+        "shunfeida-international",
+        "shunjin-supply-chain",
+        "sijie-express",
+        "sijitong-international",
+        "singho",
+        "sinodidi",
+        "sitong-international",
+        "siyuan-international",
+        "slicity",
+        "soonstar",
+        "star-speed",
+        "sunlinkgo",
+        "supersonic-logistics",
+        "tanyou-international",
+        "taojing-express",
+        "teng-hong",
+        "tengyuan-international",
+        "waikai-international",
+        "wanhui-international",
+        "wensuyi",
+        "white-dolphin",
+        "wuluba-international",
+        "x-parcel",
+        "xiangjieyun",
+        "xiangxiqing",
+        "xiaoman-supply-chain",
+        "xindabao",
+        "xinghai-logistics",
+        "xingji-tonglian",
+        "xingyi-international",
+        "xinjiada",
+        "xinyong-international",
+        "xinyuanda",
+        "xuanchen-international",
+        "xunjing-international",
+        "yaleda",
+        "yijin-international",
+        "yiluqihang",
+        "yitongda",
+        "yongcheng-international",
+        "yongtongcheng",
+        "youke-cross-border",
+        "youyi-industrial",
+        "zhejiang-yiming",
+        "zhiliansheng",
+        "zhiliantong",
+        "zhonghang-supply-chain",
+        "zhongjiamei",
+        "zongheng-tianxia",
+        "zoship",
+    )
 }
 
 @Serializable

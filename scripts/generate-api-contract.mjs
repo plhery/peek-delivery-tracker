@@ -799,20 +799,38 @@ function generatedKotlinEnum(schemaName, kotlinName, schema) {
 
 // Open like the Swift CarrierID: a carrier the scraper adds after a release
 // still decodes, and the published ones read as CarrierId.Dhl.
+// The ids are getters, and entries is read lazily from arrays of a thousand
+// ids each, because one class initializer that stores every id goes past the
+// JVM's 64 KB limit on a method once the catalog holds about 3,300 carriers.
+const KOTLIN_CARRIER_ID_CHUNK = 1000;
+
 function generatedKotlinCarrierIdentifier(schema) {
   const cases = kotlinEnumCases('CarrierId', schema.enum);
+  const chunks = [];
+  for (let start = 0; start < cases.length; start += KOTLIN_CARRIER_ID_CHUNK) {
+    chunks.push(cases.slice(start, start + KOTLIN_CARRIER_ID_CHUNK));
+  }
   return [
     '@Serializable',
     '@JvmInline',
     'value class CarrierId(val rawValue: String) {',
     '    companion object {',
-    ...cases.map((item) => `        val ${item.name} = CarrierId(${JSON.stringify(item.value)})`),
+    ...cases.map((item) => `        val ${item.name}: CarrierId get() = CarrierId(${JSON.stringify(item.value)})`),
     '',
-    '        val entries: List<CarrierId> = listOf(',
-    ...cases.map((item) => `            ${item.name},`),
-    '        )',
+    '        val entries: List<CarrierId> by lazy {',
+    `            listOf(${chunks.map((_, index) => `CarrierIdEntries${index}.ids`).join(', ')})`,
+    '                .flatMap { ids -> ids.map { CarrierId(it) } }',
+    '        }',
     '    }',
     '}',
+    ...chunks.flatMap((chunk, index) => [
+      '',
+      `private object CarrierIdEntries${index} {`,
+      '    val ids = arrayOf(',
+      ...chunk.map((item) => `        ${JSON.stringify(item.value)},`),
+      '    )',
+      '}',
+    ]),
   ];
 }
 

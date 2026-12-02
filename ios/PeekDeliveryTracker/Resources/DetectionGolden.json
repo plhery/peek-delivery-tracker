@@ -28402,10 +28402,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ],
     "asked": [
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ]
   },
   {
@@ -48903,10 +48905,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ],
     "asked": [
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ]
   },
   {
@@ -86219,11 +86223,13 @@
     "confidence": "low",
     "candidates": [
       "aliexpress",
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ],
     "asked": [
       "poste-italiane",
-      "aliexpress"
+      "aliexpress",
+      "sengi-express"
     ]
   },
   {
@@ -86231,10 +86237,27 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ],
     "asked": [
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
+    ]
+  },
+  {
+    "input": "9C2000J999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "aliexpress",
+      "poste-italiane",
+      "sengi-express"
+    ],
+    "asked": [
+      "poste-italiane",
+      "aliexpress",
+      "sengi-express"
     ]
   },
   {
@@ -86243,11 +86266,13 @@
     "confidence": "low",
     "candidates": [
       "aliexpress",
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ],
     "asked": [
       "poste-italiane",
-      "aliexpress"
+      "aliexpress",
+      "sengi-express"
     ]
   },
   {
@@ -86256,11 +86281,13 @@
     "confidence": "low",
     "candidates": [
       "aliexpress",
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ],
     "asked": [
       "poste-italiane",
-      "aliexpress"
+      "aliexpress",
+      "sengi-express"
     ]
   },
   {
@@ -86269,11 +86296,13 @@
     "confidence": "low",
     "candidates": [
       "aliexpress",
-      "poste-italiane"
+      "poste-italiane",
+      "sengi-express"
     ],
     "asked": [
       "poste-italiane",
-      "aliexpress"
+      "aliexpress",
+      "sengi-express"
     ]
   },
   {
@@ -107521,6 +107550,14 @@
     ]
   },
   {
+    "input": "LONGM9999999980YQ",
+    "carrier": "longmao-international",
+    "confidence": "high",
+    "candidates": [
+      "longmao-international"
+    ]
+  },
+  {
     "input": "LP00061214526423",
     "carrier": "unknown",
     "confidence": "low",
@@ -113963,8 +114000,13 @@
   {
     "input": "PRE260619CZGQ1",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "precision-deliveries"
+    ],
+    "asked": [
+      "precision-deliveries"
+    ]
   },
   {
     "input": "PRO18216642",
@@ -126763,8 +126805,13 @@
   {
     "input": "YT20260000014144YT",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "ywd"
+    ],
+    "asked": [
+      "ywd"
+    ]
   },
   {
     "input": "YT2508501277000294",
@@ -128367,8 +128414,13 @@
   {
     "input": "ZY2600505069205538",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "z1-express"
+    ],
+    "asked": [
+      "z1-express"
+    ]
   },
   {
     "input": "ZYIL0000000093533",

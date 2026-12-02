@@ -26748,6 +26748,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^ASL\\d{10}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^PRE\\d{6}[0-9A-Z]{5}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://track.precisiondeliveries.com/",
@@ -36434,7 +36438,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "sengi-express",
       "recognitionRank": 119,
-      "recognitionPattern": "^\\d{3}C\\d{8}F$"
+      "recognitionPattern": "^(?:\\d{3}C\\d{8}F|[139]C\\d{4}[A-Z]\\d{6})$"
     },
     "linkRules": [],
     "detectionRules": [
@@ -36444,6 +36448,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^\\d{3}C\\d{8}F$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^[139]C\\d{4}[A-Z]\\d{6}$",
         "confidence": "low"
       }
     ],
@@ -67631,7 +67639,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "YWD",
     "aliases": [
       "Yiwangda",
-      "易网达"
+      "易网达",
+      "ESM"
     ],
     "countries": [
       "CN"
@@ -67641,7 +67650,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "ywd"
+      "adapter": "ywd",
+      "recognitionRank": 107
     },
     "linkRules": [
       {
@@ -67654,7 +67664,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^YT\\d{14}YT$",
+        "confidence": "low"
+      }
+    ],
     "trackingUrlTemplate": "http://www.yiwangda.cn/track.html?c={trackingNumber}",
     "trackingSearchUrl": "http://www.yiwangda.cn/track.html"
   },
@@ -71697,7 +71712,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "z1-express"
+      "adapter": "z1-express",
+      "recognitionRank": 101
     },
     "linkRules": [
       {
@@ -71709,7 +71725,12 @@ export const CARRIER_CAPABILITIES = {
         "query": "^(?=(?:.*&)?c=Search(?:&|$))(?=(?:.*&)?a=track(?:&|$))(?:.*&)?trackNumber=([^&]+)(?=&|$)"
       }
     ],
-    "detectionRules": []
+    "detectionRules": [
+      {
+        "pattern": "^ZY\\d{16}$",
+        "confidence": "low"
+      }
+    ]
   },
   "austway": {
     "displayName": "Austway",
@@ -108539,7 +108560,9 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Longmao International",
     "aliases": [
       "龙猫国际",
-      "深圳市龙猫国际物流有限公司"
+      "深圳市龙猫国际物流有限公司",
+      "Longmao International Logistics",
+      "Longmaoguojiwuliu"
     ],
     "countries": [
       "CN"
@@ -108563,7 +108586,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^LONGM\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "http://159.75.54.38:8888/WebTrack"
   },
   "lousheng-international": {

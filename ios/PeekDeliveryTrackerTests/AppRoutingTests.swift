@@ -581,4 +581,98 @@ final class ServerSettingTests: XCTestCase {
         CountingID(id: UUID().uuidString, made: "2026-12-02").save(in: defaults, suffix: other.storageSuffix)
         XCTAssertNotEqual(CountingID.stored(in: defaults), CountingID.stored(in: defaults, suffix: other.storageSuffix))
     }
+
+    func testTheChoiceIsKeptForTheNextLaunchAndPeeksOwnServerKeepsNothing() throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let (defaults, suite) = try scratchDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        XCTAssertNil(ServerSetting.storedChoice(in: defaults, builtIn: builtIn))
+        let choice = ServerChoice(origin: URL(string: "https://parcels.example")!, instance: instance)
+        ServerSetting.save(choice, in: defaults, builtIn: builtIn)
+        XCTAssertEqual(ServerSetting.storedChoice(in: defaults, builtIn: builtIn), choice)
+        ServerSetting.save(ServerChoice(origin: URL(string: "https://peektracker.com")!, instance: instance), in: defaults, builtIn: builtIn)
+        XCTAssertNil(defaults.object(forKey: ServerSetting.choiceKey), "Peek's own server is no choice")
+        ServerSetting.save(choice, in: defaults, builtIn: builtIn)
+        ServerSetting.save(nil, in: defaults, builtIn: builtIn)
+        XCTAssertNil(defaults.object(forKey: ServerSetting.choiceKey))
+        defaults.set(Data("{}".utf8), forKey: ServerSetting.choiceKey)
+        XCTAssertNil(ServerSetting.storedChoice(in: defaults, builtIn: builtIn), "An unreadable choice falls back to Peek's server")
+    }
+
+    func testALaunchKeepsTheServersNewAnswerAndAnUnreachableServersLast() async throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let choice = ServerChoice(origin: URL(string: "https://server.test")!, instance: instance)
+        let (defaults, suite) = try scratchDefaults()
+        defer { defaults.removePersistentDomain(forName: suite); ServerTestURLProtocol.handler = nil }
+        ServerSetting.save(choice, in: defaults)
+        let renamed = Data(String(decoding: answer, as: UTF8.self).replacingOccurrences(of: "\"Parcels\"", with: "\"Renamed\"").utf8)
+
+        ServerTestURLProtocol.handler = { _ in (503, Data()) }
+        var tooOld = await ServerSetting.recheck(session: ServerTestURLProtocol.transport(), defaults: defaults)
+        XCTAssertFalse(tooOld)
+        XCTAssertEqual(ServerSetting.storedChoice(in: defaults), choice, "An unreachable server keeps its last answer")
+
+        ServerTestURLProtocol.handler = { request in
+            XCTAssertEqual(request.url?.absoluteString, "https://server.test/api/public/instance")
+            return (200, renamed)
+        }
+        tooOld = await ServerSetting.recheck(session: ServerTestURLProtocol.transport(), defaults: defaults)
+        XCTAssertFalse(tooOld)
+        XCTAssertEqual(ServerSetting.storedChoice(in: defaults)?.instance.name, "Renamed")
+
+        let older = Data(String(decoding: answer, as: UTF8.self).replacingOccurrences(of: "\"apiVersion\":1", with: "\"apiVersion\":0").utf8)
+        ServerTestURLProtocol.handler = { _ in (200, older) }
+        tooOld = await ServerSetting.recheck(session: ServerTestURLProtocol.transport(), defaults: defaults)
+        XCTAssertTrue(tooOld)
+        XCTAssertEqual(ServerSetting.storedChoice(in: defaults)?.instance.name, "Renamed")
+
+        // A switch made while the server answered wins over its answer.
+        let switched = ServerChoice(origin: URL(string: "https://elsewhere.example")!, instance: instance)
+        ServerTestURLProtocol.handler = { _ in
+            ServerSetting.save(switched, in: defaults)
+            return (200, self.answer)
+        }
+        _ = await ServerSetting.recheck(session: ServerTestURLProtocol.transport(), defaults: defaults)
+        XCTAssertEqual(ServerSetting.storedChoice(in: defaults), switched)
+    }
+
+    func testCrashesFromAnotherServerReachPeekOnlyOnceTheReaderAgrees() throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let other = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://parcels.example")!, instance: instance))
+        let (defaults, suite) = try scratchDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        XCTAssertTrue(ServerSetting.reportsCrashes(builtIn, builtIn: builtIn, defaults: defaults))
+        XCTAssertFalse(ServerSetting.reportsCrashes(other, builtIn: builtIn, defaults: defaults))
+        defaults.set(true, forKey: ServerSetting.crashReportsKey)
+        XCTAssertTrue(ServerSetting.reportsCrashes(other, builtIn: builtIn, defaults: defaults))
+        let dsn = "https://public@o1.ingest.sentry.io/2"
+        XCTAssertNil(CrashReports.dsn(infoValue: dsn, debugBuild: false, optedIn: false, underTests: false, serverAllows: false))
+        XCTAssertEqual(CrashReports.dsn(infoValue: dsn, debugBuild: false, optedIn: false, underTests: false, serverAllows: true), dsn)
+    }
+
+    private func scratchDefaults() throws -> (UserDefaults, String) {
+        let suite = "ServerSettingTests-\(UUID().uuidString)"
+        return (try XCTUnwrap(UserDefaults(suiteName: suite)), suite)
+    }
+}
+
+private final class ServerTestURLProtocol: URLProtocol {
+    nonisolated(unsafe) static var handler: ((URLRequest) -> (Int, Data))?
+
+    static func transport() -> URLSession {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [ServerTestURLProtocol.self]
+        return URLSession(configuration: configuration)
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "server.test" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let (status, data) = Self.handler?(request) ?? (500, Data())
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil,
+                                                              headerFields: ["Content-Type": "application/json"])!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
 }

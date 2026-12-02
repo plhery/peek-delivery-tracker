@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import os
 import SwiftUI
 
 /// The device the app lays itself out for. The Mac app follows the iPad's layouts and copy.
@@ -81,7 +82,11 @@ struct AppConfiguration: Sendable {
     /// empty on the build's own server, where nothing moves.
     var storageSuffix: String = ""
 
-    static let current: AppConfiguration = {
+    /// The server the app works with now: the build's own, or the one chosen in Settings (`ServerSetting.use`).
+    static var current: AppConfiguration { ServerSetting.current }
+
+    /// The build's own server and sign-in, from its Info.plist.
+    static let builtIn: AppConfiguration = {
         let useAPI = value("SDTUseAPI").uppercased() == "YES"
         let baseURL = URL(string: value("SDTAPIBaseURL"))
             ?? URL(string: "https://peektracker.com")!
@@ -236,6 +241,73 @@ enum ServerSetting {
             return .failure(.unreachable)
         }
         return instance(from: data, status: status)
+    }
+
+    /// The chosen server, with its last answer. Nothing is kept for the build's own server.
+    static let choiceKey = "sdt.server.v1"
+    /// Whether crashes on another server reach Peek's Sentry. It stays off until the reader turns it on.
+    static let crashReportsKey = "sdt.server.crashReports"
+
+    private static let chosen = OSAllocatedUnfairLock<AppConfiguration?>(initialState: nil)
+
+    /// The configuration on the kept choice, read once and then set by `use`.
+    static var current: AppConfiguration {
+        chosen.withLock { value in
+            if let value { return value }
+            let read = configuration(.builtIn, choice: storedChoice())
+            value = read
+            return read
+        }
+    }
+
+    /// The server chosen on this device, unless it is the build's own or unreadable.
+    static func storedChoice(in defaults: UserDefaults = .standard, builtIn: AppConfiguration = .builtIn) -> ServerChoice? {
+        guard let data = defaults.data(forKey: choiceKey),
+              let choice = try? JSONDecoder().decode(ServerChoice.self, from: data),
+              !isBuiltIn(choice.origin, builtIn) else { return nil }
+        return choice
+    }
+
+    /// Keeps a choice for the next launch; nil, or the build's own server, removes it.
+    static func save(_ choice: ServerChoice?, in defaults: UserDefaults = .standard, builtIn: AppConfiguration = .builtIn) {
+        guard let choice, !isBuiltIn(choice.origin, builtIn), let data = try? JSONEncoder().encode(choice) else {
+            defaults.removeObject(forKey: choiceKey)
+            return
+        }
+        defaults.set(data, forKey: choiceKey)
+    }
+
+    /// Switches the app's configuration to a server: the stores made after this call work with it.
+    static func use(_ choice: ServerChoice?) {
+        save(choice)
+        let next = configuration(.builtIn, choice: choice)
+        chosen.withLock { $0 = next }
+    }
+
+    /// A server's answer at launch. A new answer replaces the kept one; an unreachable server keeps it. `tooOld` says
+    /// the server now runs a version this app can't use.
+    static func refreshed(_ choice: ServerChoice, answer: Result<InstanceResponse, Failure>) -> (choice: ServerChoice, tooOld: Bool) {
+        switch answer {
+        case .success(let instance): (ServerChoice(origin: choice.origin, instance: instance), false)
+        case .failure(.tooOld): (choice, true)
+        case .failure: (choice, false)
+        }
+    }
+
+    /// At launch on another server, asks it again what it offers and keeps the answer for the next launch, so the
+    /// stores of this one don't change under the reader. Returns whether the server is now too old for the app.
+    static func recheck(session: URLSession = .shared, defaults: UserDefaults = .standard) async -> Bool {
+        guard let choice = storedChoice(in: defaults) else { return false }
+        let (fresh, tooOld) = refreshed(choice, answer: await ask(choice.origin, session: session))
+        // A switch made while the server answered wins.
+        if fresh != choice, storedChoice(in: defaults) == choice { save(fresh, in: defaults) }
+        return tooOld
+    }
+
+    /// Whether crashes reach Peek's Sentry: always on the build's own server, on another once the reader agreed.
+    static func reportsCrashes(_ configuration: AppConfiguration = .current, builtIn: AppConfiguration = .builtIn,
+                               defaults: UserDefaults = .standard) -> Bool {
+        isBuiltIn(configuration.apiBaseURL, builtIn) || defaults.bool(forKey: crashReportsKey)
     }
 
     /// Whether an origin is the build's own server, which needs no choice.

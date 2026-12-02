@@ -20,7 +20,8 @@ enum CrashReports {
             infoValue: Bundle.main.object(forInfoDictionaryKey: dsnInfoKey) as? String,
             debugBuild: debugBuild,
             optedIn: UserDefaults.standard.bool(forKey: debugOptInKey),
-            underTests: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+            underTests: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil,
+            serverAllows: ServerSetting.reportsCrashes()
         ) else { return }
         SentrySDK.start { options in
             options.dsn = dsn
@@ -54,8 +55,9 @@ enum CrashReports {
         #endif
     }
 
-    static func dsn(infoValue: String?, debugBuild: Bool, optedIn: Bool, underTests: Bool) -> String? {
-        guard !underTests, !debugBuild || optedIn else { return nil }
+    /// `serverAllows` is false on another server until its reader agreed (`ServerSetting.reportsCrashes`).
+    static func dsn(infoValue: String?, debugBuild: Bool, optedIn: Bool, underTests: Bool, serverAllows: Bool = true) -> String? {
+        guard !underTests, !debugBuild || optedIn, serverAllows else { return nil }
         let dsn = (infoValue ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         guard dsn.hasPrefix("https://"), !dsn.contains("$(") else { return nil }
         return dsn

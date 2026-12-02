@@ -56,4 +56,4 @@ $migration$;
 
 notify pgrst, 'reload schema';
 
-insert into public.applied_migrations (name) values ('20261202083500_register_carriers_changtong_international') on conflict do nothing;
+insert into public.applied_migrations (name) values ('20261202084000_register_carriers_changtong_international') on conflict do nothing;

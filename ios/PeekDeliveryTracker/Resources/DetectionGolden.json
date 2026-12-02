@@ -86970,7 +86970,8 @@
       "team-global-express"
     ],
     "asked": [
-      "team-global-express"
+      "team-global-express",
+      "post-haste"
     ]
   },
   {
@@ -96195,7 +96196,8 @@
       "team-global-express"
     ],
     "asked": [
-      "team-global-express"
+      "team-global-express",
+      "post-haste"
     ]
   },
   {
@@ -99420,7 +99422,8 @@
       "team-global-express"
     ],
     "asked": [
-      "team-global-express"
+      "team-global-express",
+      "post-haste"
     ]
   },
   {
@@ -105725,7 +105728,8 @@
       "team-global-express"
     ],
     "asked": [
-      "team-global-express"
+      "team-global-express",
+      "post-haste"
     ]
   },
   {
@@ -109206,9 +109210,24 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "aliexpress",
       "meest"
     ],
     "asked": [
+      "aliexpress",
+      "meest"
+    ]
+  },
+  {
+    "input": "MGRAE8000000053YQ",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "aliexpress",
+      "meest"
+    ],
+    "asked": [
+      "aliexpress",
       "meest"
     ]
   },
@@ -118113,6 +118132,17 @@
     ]
   },
   {
+    "input": "RU9999999990Z",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "israel-post"
+    ],
+    "asked": [
+      "israel-post"
+    ]
+  },
+  {
     "input": "RUN10001202229377",
     "carrier": "unknown",
     "confidence": "none",
@@ -125071,7 +125101,8 @@
       "team-global-express"
     ],
     "asked": [
-      "team-global-express"
+      "team-global-express",
+      "post-haste"
     ]
   },
   {
@@ -126103,7 +126134,8 @@
       "team-global-express"
     ],
     "asked": [
-      "team-global-express"
+      "team-global-express",
+      "post-haste"
     ]
   },
   {
@@ -126997,6 +127029,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "YWEOOOO9999999975",
+    "carrier": "ywe",
+    "confidence": "high",
+    "candidates": [
+      "ywe"
+    ]
   },
   {
     "input": "YWLAS010024580083",

@@ -319,6 +319,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^MGR[A-Z]{2}\\d{10}YQ$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^ECSC00AARO\\d{8}$",
         "confidence": "low"
       },
@@ -4814,7 +4818,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
-      "adapter": "dtdc"
+      "adapter": "dtdc",
+      "browserRecognitionRank": 600,
+      "browserRecognitionPattern": "^(?:[BCDHPRTUV]\\d{10}|[B-DFHIKMPVXZ]\\d{8})$"
     },
     "linkRules": [
       {
@@ -13051,6 +13057,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
+        "pattern": "^RU\\d{10}Z$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^[A-Z]{2}\\d{9}IL$",
         "confidence": "low",
         "checksum": "s10",
@@ -14066,7 +14076,9 @@ export const CARRIER_CAPABILITIES = {
           "placeholder": "https://receiver.posthaste.co.nz/?consignmentid=CU..…",
           "help": "The link in the shipping email names the sender's account, which some parcels need to be found."
         }
-      ]
+      ],
+      "recognitionRank": 692,
+      "recognitionPattern": "^[A-Z]{3}[A-IK-TV-Y]\\d{7}$"
     },
     "trackingUrlTemplate": "https://posthaste.co.nz/track?query={trackingNumber}",
     "linkRules": [
@@ -17080,7 +17092,9 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "mailamericas",
-      "recognitionRank": 985
+      "recognitionRank": 985,
+      "browserRecognitionRank": 620,
+      "browserRecognitionPattern": "^[A-Z]{2}\\d{9}MH$"
     },
     "trackingUrlTemplate": "https://mailamericas.com/tracking?number_id={trackingNumber}",
     "linkRules": [
@@ -32667,7 +32681,8 @@ export const CARRIER_CAPABILITIES = {
       "出口易",
       "CK1",
       "Chukou1 Logistics",
-      "ChuKou1"
+      "ChuKou1",
+      "EC-FirstClass"
     ],
     "countries": [
       "CN"

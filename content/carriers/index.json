@@ -24,7 +24,7 @@
   { "id": "ctt", "catalog": "ctt", "name": "CTT", "languages": ["en", "pt", "es", "fr", "de", "it", "pl", "zh", "pt-br"] },
   { "id": "packeta", "catalog": "packeta", "name": "Packeta", "languages": ["en", "pl", "cs", "sk", "hu", "ro", "de", "fr", "es", "it", "pt", "zh", "pt-br"] },
   { "id": "dpd-pl", "catalog": "dpd-pl", "name": "DPD Poland", "languages": ["en", "pl", "fr", "de", "es", "it", "pt", "zh", "pt-br", "lv"] },
-  { "id": "4px", "catalog": "four-px", "name": "4PX", "languages": ["en", "bg", "de", "es", "fr", "it", "pl", "pt", "pt-br", "zh"] },
+  { "id": "4px", "catalog": "four-px", "name": "4PX", "languages": ["en", "bg", "de", "es", "fr", "it", "pl", "pt", "pt-br", "zh", "uk", "nl", "ru", "sv", "da", "nb", "fi", "cs", "sk"] },
   { "id": "swiss-post", "catalog": "swiss-post", "name": "Swiss Post", "languages": ["en", "de", "fr", "it", "pt", "es", "pl", "zh", "pt-br"] },
   { "id": "ctt-express", "catalog": "ctt-express", "name": "CTT Express", "languages": ["en", "es", "pt", "fr", "de", "it", "pl", "zh", "pt-br", "nl", "ru"] },
   { "id": "dpd-fr", "catalog": "dpd-fr", "name": "DPD France", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ro"] },

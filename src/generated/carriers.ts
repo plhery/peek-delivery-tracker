@@ -20274,6 +20274,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#19133b"
     },
     {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-otslezhivanie",
+      "title": "Отслеживание 4PX: номера, статусы и куда обращаться",
+      "name": "4PX",
+      "color": "#005add"
+    },
+    {
       "id": "ctt-express",
       "catalog": "ctt-express",
       "slug": "ctt-express-otslezhivanie",
@@ -23542,6 +23550,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063b3"
     },
     {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-vidstezhennia",
+      "title": "Відстеження 4PX: номери, статуси та до кого звертатися",
+      "name": "4PX",
+      "color": "#005add"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-vidstezhennia",
@@ -23982,6 +23998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SEUR tracking: nummers, statussen en Pickup-punten",
       "name": "SEUR",
       "color": "#0063b3"
+    },
+    {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-pakket-volgen",
+      "title": "4PX pakket volgen: nummers, statussen en contact",
+      "name": "4PX",
+      "color": "#005add"
     },
     {
       "id": "ctt-express",
@@ -24530,6 +24554,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063b3"
     },
     {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-spara-paket",
+      "title": "4PX spårning: nummer, statusar och vem du kontaktar",
+      "name": "4PX",
+      "color": "#005add"
+    },
+    {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
       "slug": "orlen-paczka-spara-paket",
@@ -24972,6 +25004,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063b3"
     },
     {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-sporing",
+      "title": "4PX sporing: numre, statusser og hvem du kontakter",
+      "name": "4PX",
+      "color": "#005add"
+    },
+    {
       "id": "orlen-paczka",
       "catalog": "orlen-paczka",
       "slug": "orlen-paczka-sporing",
@@ -25374,6 +25414,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063b3"
     },
     {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-sporing",
+      "title": "4PX sporing: numre, statuser og hvem du kontakter",
+      "name": "4PX",
+      "color": "#005add"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-sporing",
@@ -25774,6 +25822,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "SEUR seuranta: numerot, tilat ja Pickup-pisteet",
       "name": "SEUR",
       "color": "#0063b3"
+    },
+    {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-paketin-seuranta",
+      "title": "4PX-seuranta: numerot, tilat ja yhteystiedot",
+      "name": "4PX",
+      "color": "#005add"
     },
     {
       "id": "orlen-paczka",
@@ -26210,6 +26266,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ba1b02"
     },
     {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-sledovani-zasilek",
+      "title": "Sledování 4PX: čísla, stavy a na koho se obrátit",
+      "name": "4PX",
+      "color": "#005add"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-sledovani-zasilek",
@@ -26578,6 +26642,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie zásielky Packeta: číslo Z, stavy a Z-BOX",
       "name": "Packeta",
       "color": "#ba1b02"
+    },
+    {
+      "id": "4px",
+      "catalog": "four-px",
+      "slug": "4px-sledovanie-zasielok",
+      "title": "Sledovanie 4PX: čísla, statusy a na koho sa obrátiť",
+      "name": "4PX",
+      "color": "#005add"
     },
     {
       "id": "yanwen",

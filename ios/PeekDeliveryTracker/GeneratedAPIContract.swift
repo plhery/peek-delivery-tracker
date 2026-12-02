@@ -3536,6 +3536,33 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let zhongtuanyun = CarrierID(rawValue: "zhongtuanyun")
     static let zhongyingFreight = CarrierID(rawValue: "zhongying-freight")
     static let zhuoyueGaopin = CarrierID(rawValue: "zhuoyue-gaopin")
+    static let amaInternational = CarrierID(rawValue: "ama-international")
+    static let beone = CarrierID(rawValue: "beone")
+    static let changtongInternational = CarrierID(rawValue: "changtong-international")
+    static let chituInternational = CarrierID(rawValue: "chitu-international")
+    static let ecwharf = CarrierID(rawValue: "ecwharf")
+    static let fanqiangda = CarrierID(rawValue: "fanqiangda")
+    static let grenadaPost = CarrierID(rawValue: "grenada-post")
+    static let kaishengda = CarrierID(rawValue: "kaishengda")
+    static let liberiaPost = CarrierID(rawValue: "liberia-post")
+    static let pinpointParcels = CarrierID(rawValue: "pinpoint-parcels")
+    static let qsexp = CarrierID(rawValue: "qsexp")
+    static let qyzw = CarrierID(rawValue: "qyzw")
+    static let scoreJapan = CarrierID(rawValue: "score-japan")
+    static let servicargaDoral = CarrierID(rawValue: "servicarga-doral")
+    static let shengyue = CarrierID(rawValue: "shengyue")
+    static let shexp = CarrierID(rawValue: "shexp")
+    static let sufan = CarrierID(rawValue: "sufan")
+    static let szcyex = CarrierID(rawValue: "szcyex")
+    static let szkj = CarrierID(rawValue: "szkj")
+    static let tclogx = CarrierID(rawValue: "tclogx")
+    static let tongzhiInternational = CarrierID(rawValue: "tongzhi-international")
+    static let unLine = CarrierID(rawValue: "un-line")
+    static let vanuatuPost = CarrierID(rawValue: "vanuatu-post")
+    static let wfExpress = CarrierID(rawValue: "wf-express")
+    static let xinyunInternational = CarrierID(rawValue: "xinyun-international")
+    static let youyiex = CarrierID(rawValue: "youyiex")
+    static let ysf = CarrierID(rawValue: "ysf")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7005,6 +7032,33 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .zhongtuanyun,
         .zhongyingFreight,
         .zhuoyueGaopin,
+        .amaInternational,
+        .beone,
+        .changtongInternational,
+        .chituInternational,
+        .ecwharf,
+        .fanqiangda,
+        .grenadaPost,
+        .kaishengda,
+        .liberiaPost,
+        .pinpointParcels,
+        .qsexp,
+        .qyzw,
+        .scoreJapan,
+        .servicargaDoral,
+        .shengyue,
+        .shexp,
+        .sufan,
+        .szcyex,
+        .szkj,
+        .tclogx,
+        .tongzhiInternational,
+        .unLine,
+        .vanuatuPost,
+        .wfExpress,
+        .xinyunInternational,
+        .youyiex,
+        .ysf,
     ]
 
     init(from decoder: Decoder) throws {

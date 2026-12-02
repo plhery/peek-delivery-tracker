@@ -66393,7 +66393,8 @@
       "aliases": [
         "HUAEXPRESS",
         "华联万通",
-        "华联万通国际供应链(深圳)有限公司"
+        "华联万通国际供应链(深圳)有限公司",
+        "HUA"
       ],
       "countries": [
         "CN"
@@ -66951,7 +66952,8 @@
       "aliases": [
         "荣贸",
         "荣贸供应链",
-        "金华市荣贸供应链管理有限公司"
+        "金华市荣贸供应链管理有限公司",
+        "Rongmao"
       ],
       "countries": [
         "CN"
@@ -67564,7 +67566,8 @@
         "义途",
         "义途供应链",
         "义乌市义途供应链管理有限公司",
-        "Yiwu Yitu Supply Chain"
+        "Yiwu Yitu Supply Chain",
+        "YTGYL"
       ],
       "countries": [
         "CN"
@@ -71046,7 +71049,8 @@
         "HYT",
         "华羽通",
         "深圳华羽通",
-        "深圳市华羽通国际供应链有限公司"
+        "深圳市华羽通国际供应链有限公司",
+        "SZHYT"
       ],
       "countries": [
         "CN"
@@ -79665,7 +79669,8 @@
       "aliases": [
         "华威印象",
         "华威国际物流",
-        "广州华威印象网络有限公司"
+        "广州华威印象网络有限公司",
+        "HUAWEI"
       ],
       "countries": [
         "CN"
@@ -81640,7 +81645,8 @@
       "aliases": [
         "Zhenna",
         "ZNGYL",
-        "臻纳"
+        "臻纳",
+        "ZN AXD"
       ],
       "countries": [
         "CN"
@@ -83743,7 +83749,8 @@
       "aliases": [
         "枫彩",
         "枫彩供应链",
-        "枫彩（上海）供应链管理有限公司"
+        "枫彩（上海）供应链管理有限公司",
+        "FC"
       ],
       "countries": [
         "CN"
@@ -85012,7 +85019,8 @@
       "displayName": "Chenxi International",
       "aliases": [
         "宸汐国际",
-        "浙江宸汐国际物流有限公司"
+        "浙江宸汐国际物流有限公司",
+        "CXGJ"
       ],
       "countries": [
         "CN"
@@ -85076,7 +85084,8 @@
       "aliases": [
         "法斯特",
         "法斯特国际货运",
-        "广州法斯特国际货运代理有限公司"
+        "广州法斯特国际货运代理有限公司",
+        "FSTCARGO"
       ],
       "countries": [
         "CN"
@@ -85297,7 +85306,8 @@
       "displayName": "Maifeng International",
       "aliases": [
         "迈峰国际",
-        "浙江迈峰国际物流有限公司"
+        "浙江迈峰国际物流有限公司",
+        "MF"
       ],
       "countries": [
         "CN"
@@ -86439,7 +86449,8 @@
       "displayName": "Gaodeng Jienuo",
       "aliases": [
         "高登捷诺",
-        "高登捷诺国际物流"
+        "高登捷诺国际物流",
+        "GDJN"
       ],
       "countries": [
         "CN",
@@ -87654,7 +87665,8 @@
       "displayName": "Yuanteng Yuntong International Logistics",
       "aliases": [
         "远腾运通",
-        "远腾运通国际物流"
+        "远腾运通国际物流",
+        "Yuanteng Logistics"
       ],
       "countries": [
         "CN"
@@ -87805,7 +87817,8 @@
       "aliases": [
         "新时通达",
         "新时通达国际物流",
-        "深圳市新时通达国际物流有限公司"
+        "深圳市新时通达国际物流有限公司",
+        "XSTD"
       ],
       "countries": [
         "CN"
@@ -87837,7 +87850,8 @@
       "aliases": [
         "盈风达",
         "盈风达供应链",
-        "深圳盈风达供应链管理有限公司"
+        "深圳盈风达供应链管理有限公司",
+        "YFD"
       ],
       "countries": [
         "CN"
@@ -88892,7 +88906,8 @@
       "aliases": [
         "八方鼎盛",
         "八方鼎盛国际物流",
-        "深圳市八方鼎盛国际物流有限公司"
+        "深圳市八方鼎盛国际物流有限公司",
+        "BFDS"
       ],
       "countries": [
         "CN"
@@ -90673,7 +90688,8 @@
       "displayName": "Kaisu International Logistics",
       "aliases": [
         "凯速国际物流",
-        "深圳市凯速货运代理有限公司"
+        "深圳市凯速货运代理有限公司",
+        "KSUEXP"
       ],
       "countries": [
         "CN"
@@ -101951,7 +101967,9 @@
     "hongguang-supply-chain": {
       "displayName": "Hongguang Supply Chain",
       "aliases": [
-        "弘光供应链"
+        "弘光供应链",
+        "Hongguang",
+        "义乌市弘光供应链有限公司"
       ],
       "countries": [
         "CN"
@@ -102544,7 +102562,8 @@
       "displayName": "Kuajing International Express",
       "aliases": [
         "跨境国际速递",
-        "深圳市跨境国际速递有限公司"
+        "深圳市跨境国际速递有限公司",
+        "KJGJSD"
       ],
       "countries": [
         "CN"
@@ -102700,7 +102719,8 @@
       "displayName": "Luojie Logistics",
       "aliases": [
         "逻捷物流",
-        "深圳市逻捷国际物流有限公司"
+        "深圳市逻捷国际物流有限公司",
+        "LJWL"
       ],
       "countries": [
         "CN"
@@ -103539,7 +103559,9 @@
       "displayName": "Sijie Express",
       "aliases": [
         "思捷快递",
-        "义乌思捷国际快递"
+        "义乌思捷国际快递",
+        "SJKD",
+        "义乌思捷货运有限公司"
       ],
       "countries": [
         "CN"
@@ -111310,6 +111332,715 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://zygj56.ollogistic.com/tracking"
+    },
+    "ama-international": {
+      "displayName": "AMA International",
+      "aliases": [
+        "阿玛国际物流",
+        "AMA"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#7a3e9d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ama-international"
+      },
+      "trackingUrlTemplate": "http://order.express168.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "order.express168.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://order.express168.com/track_query.aspx"
+    },
+    "beone": {
+      "displayName": "Beone",
+      "aliases": [
+        "Beone Logistics",
+        "BEONE",
+        "iBeone"
+      ],
+      "countries": [
+        "AE"
+      ],
+      "color": "#363c74",
+      "selectable": true,
+      "timezone": "Asia/Dubai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "trackingUrlTemplate": "https://ibeone.com/en/tracking?tracking_references={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ibeone.com",
+            "www.ibeone.com"
+          ],
+          "pathPattern": "^/(?:en|zh)/tracking/?$",
+          "params": [
+            "tracking_references"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ibeone.com/en/tracking"
+    },
+    "changtong-international": {
+      "displayName": "Changtong International",
+      "aliases": [
+        "ZJCTE",
+        "昶通国际",
+        "浙江昶通物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#7a3e9d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "changtong-international"
+      },
+      "trackingUrlTemplate": "http://ctgj.rtb56.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "ctgj.rtb56.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://ctgj.rtb56.com/track_query.aspx"
+    },
+    "chitu-international": {
+      "displayName": "Chitu International",
+      "aliases": [
+        "Chitu",
+        "赤兔国际",
+        "义乌赤兔国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#6a1b9a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "chitu-international"
+      },
+      "trackingUrlTemplate": "http://134.175.244.145:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://134.175.244.145:8082/trackIndex.htm"
+    },
+    "ecwharf": {
+      "displayName": "ECWHARF",
+      "aliases": [
+        "一达通运",
+        "山东一达通运供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#7a3e9d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ecwharf"
+      },
+      "trackingUrlTemplate": "http://shandong.ydhex.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "shandong.ydhex.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://shandong.ydhex.com/track_query.aspx"
+    },
+    "fanqiangda": {
+      "displayName": "Fanqiangda",
+      "aliases": [
+        "FSDGZ",
+        "凡强达",
+        "广州凡强达货运代理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#00838f",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fanqiangda"
+      },
+      "trackingUrlTemplate": "http://www.fqd56.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "www.fqd56.com"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.fqd56.com:8082/trackIndex.htm"
+    },
+    "grenada-post": {
+      "displayName": "Grenada Post",
+      "aliases": [
+        "Grenada Postal Corporation",
+        "Grenada Postal Service",
+        "GPC Grenada"
+      ],
+      "countries": [
+        "GD"
+      ],
+      "color": "#ec1f27",
+      "selectable": true,
+      "timezone": "America/Grenada",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://grenadapostal.com/track-package/",
+      "helpUrl": "https://grenadapostal.com/contact-us/"
+    },
+    "kaishengda": {
+      "displayName": "Kaishengda International",
+      "aliases": [
+        "KSD",
+        "凯胜达国际",
+        "深圳市凯胜达国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#2e7d32",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "kaishengda"
+      },
+      "trackingUrlTemplate": "http://106.55.103.89:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "106.55.103.89"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://106.55.103.89:8082/trackIndex.htm"
+    },
+    "liberia-post": {
+      "displayName": "Liberia Post",
+      "aliases": [
+        "Liberia Postal Service",
+        "Ministry of Posts and Telecommunications",
+        "MOPT Liberia"
+      ],
+      "countries": [
+        "LR"
+      ],
+      "color": "#007527",
+      "selectable": true,
+      "timezone": "Africa/Monrovia",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mopt.ndpas.cloud/our-services/mail-tracking/",
+      "helpUrl": "https://mopt.ndpas.cloud/our-services/mail-tracking/"
+    },
+    "pinpoint-parcels": {
+      "displayName": "PinPoint Parcels",
+      "aliases": [
+        "Pinpoint Parcels UK"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "color": "#00d4aa",
+      "selectable": true,
+      "timezone": "Europe/London",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://pinpointparcels.co.uk/track"
+    },
+    "qsexp": {
+      "displayName": "Qishen International Freight",
+      "aliases": [
+        "QSEXP",
+        "齐申国际",
+        "齊申國際",
+        "齐申国际货运",
+        "上海齐申国际货运代理有限公司",
+        "Qishen International Freight Forwarding"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0066cc",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "qsexp"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.qsexp.com/TrackQuery/",
+      "helpUrl": "https://www.qsexp.com/"
+    },
+    "qyzw": {
+      "displayName": "QYZW International Supply Chain",
+      "aliases": [
+        "QYZW",
+        "勤燕泽巍",
+        "勤燕澤巍",
+        "勤燕泽巍国际供应链管理（广州）有限公司",
+        "QYZW Logistics"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1d5fa8",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "qyzw"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.qyzw56.com/track.html",
+      "helpUrl": "https://www.qyzw56.com/"
+    },
+    "score-japan": {
+      "displayName": "Score Japan",
+      "aliases": [
+        "SCORE JAPAN",
+        "Score Jp",
+        "流通王",
+        "中国流通王",
+        "スコア・ジャパン"
+      ],
+      "countries": [
+        "JP"
+      ],
+      "color": "#a50000",
+      "selectable": true,
+      "timezone": "Asia/Tokyo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.shuka.scorejp.com/SCJTrace/"
+    },
+    "servicarga-doral": {
+      "displayName": "ServiCarga Miami",
+      "aliases": [
+        "Servicarga Doral",
+        "ServiCarga",
+        "Servicarga Miami"
+      ],
+      "countries": [
+        "US",
+        "CO"
+      ],
+      "color": "#2ea3f2",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "servicarga-doral"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.servicargamiami.com/rastreo/",
+      "helpUrl": "https://www.servicargamiami.com/"
+    },
+    "shengyue": {
+      "displayName": "Shengyue International",
+      "aliases": [
+        "SYGJWL",
+        "Shengyue Logistics",
+        "盛越国际",
+        "盛越國際",
+        "盛越物流",
+        "深圳市盛越国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#2563eb",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shengyue"
+      },
+      "trackingUrlTemplate": "https://shengyue56.com/pages/tracking.html?no={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "shengyue56.com",
+            "www.shengyue56.com"
+          ],
+          "pathPattern": "^/pages/tracking\\.html$",
+          "params": [
+            "no"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://shengyue56.com/pages/tracking.html"
+    },
+    "shexp": {
+      "displayName": "Shenghe Logistics",
+      "aliases": [
+        "SHEXP",
+        "盛和物流",
+        "Singhot Express"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#c8161d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shexp"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.singhotexp.com/query/track.htm"
+    },
+    "sufan": {
+      "displayName": "Sufan International Supply Chain",
+      "aliases": [
+        "SFGYL",
+        "速帆国际供应链"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#7a3e9d",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sufan"
+      },
+      "trackingUrlTemplate": "http://szsf.rtb56.com/track_query.aspx",
+      "linkRules": [
+        {
+          "domains": [
+            "szsf.rtb56.com"
+          ],
+          "pathPattern": "^/track_query\\.aspx$",
+          "params": [
+            "track_number"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://szsf.rtb56.com/track_query.aspx"
+    },
+    "szcyex": {
+      "displayName": "Chengyun International",
+      "aliases": [
+        "SZCYEX",
+        "成运国际",
+        "成運國際",
+        "成运国际物流供应链（深圳）有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#ff8100",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "szcyex"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://user.szcyex.com/trackInfo"
+    },
+    "szkj": {
+      "displayName": "Suzhen Technology",
+      "aliases": [
+        "速臻科技",
+        "速臻",
+        "SJKJ",
+        "SZKJ"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0099ff",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "szkj"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.szkj18.com/hwc_track.php"
+    },
+    "tclogx": {
+      "displayName": "Tclogx",
+      "aliases": [
+        "唐朝物流",
+        "Tangchao Logistics"
+      ],
+      "countries": [
+        "CN",
+        "US",
+        "MX"
+      ],
+      "color": "#f97e15",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tclogx"
+      },
+      "trackingUrlTemplate": "https://track.tclogx.com/tracking.html?track={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://track.tclogx.com/",
+      "helpUrl": "https://www.tclogx.com/"
+    },
+    "tongzhi-international": {
+      "displayName": "Tongzhi International",
+      "aliases": [
+        "Tongzhi",
+        "同智国际",
+        "同智国际物流（深圳）集团有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#2e7d32",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tongzhi-international"
+      },
+      "trackingUrlTemplate": "https://tongzhi.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tongzhi.kingtrans.net"
+          ],
+          "pathPattern": "^/WebTrack$",
+          "params": [
+            "bills"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tongzhi.kingtrans.net/WebTrack"
+    },
+    "un-line": {
+      "displayName": "Un-line",
+      "aliases": [
+        "Global Un-line Express",
+        "Un-line（Global Un-line Express）",
+        "Un-line Express"
+      ],
+      "countries": [
+        "HK",
+        "AE",
+        "GB"
+      ],
+      "color": "#1c3728",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.un-line.com/NewTrack.asp"
+    },
+    "vanuatu-post": {
+      "displayName": "Vanuatu Post",
+      "aliases": [
+        "Vanuatu Post Limited",
+        "Vanuatu Post Ltd"
+      ],
+      "countries": [
+        "VU"
+      ],
+      "color": "#0345bf",
+      "selectable": true,
+      "timezone": "Pacific/Efate",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "universal"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.vanuatupost.vu/index.php/track-and-trace",
+      "helpUrl": "https://www.vanuatupost.vu/index.php/track-and-trace"
+    },
+    "wf-express": {
+      "displayName": "WF Express",
+      "aliases": [
+        "WF",
+        "务沣国际",
+        "務沣國際",
+        "务沣国际物流",
+        "青田务沣供应链管理有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#3561d4",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wf-express"
+      },
+      "trackingUrlTemplate": "https://www.wf-express.com.cn/cn/tracking/?no={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.wf-express.com.cn/cn/tracking/",
+      "helpUrl": "https://www.wf-express.com.cn/"
+    },
+    "xinyun-international": {
+      "displayName": "Xinyun International",
+      "aliases": [
+        "Xinyun",
+        "信云国际",
+        "广州信云国际物流有限公司"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1565c0",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "xinyun-international"
+      },
+      "trackingUrlTemplate": "http://124.222.212.21:8082/trackIndex.htm?documentCode={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "124.222.212.21"
+          ],
+          "pathPattern": "^/trackIndex\\.htm$",
+          "params": [
+            "documentCode"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://124.222.212.21:8082/trackIndex.htm"
+    },
+    "youyiex": {
+      "displayName": "Youyiex",
+      "aliases": [
+        "邮易保税",
+        "邮易仓",
+        "郵易倉",
+        "邮易国际",
+        "南昌邮易保税供应链",
+        "Youyi Bonded Supply Chain"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1f4e9a",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "youyiex"
+      },
+      "trackingUrlTemplate": "http://track.youyiex.com/information.html?waybills={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://track.youyiex.com/"
+    },
+    "ysf": {
+      "displayName": "YSF",
+      "aliases": [
+        "易斯福",
+        "YSF Advanced Logistics",
+        "YSF (Shenzhen) Scm",
+        "YSF (Shenzhen) Scm Co.,Ltd."
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#0056ef",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ysf"
+      },
+      "trackingUrlTemplate": "https://www.ysf56.com/track/?tracking={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.ysf56.com/track/",
+      "helpUrl": "https://www.ysf56.com/"
     }
   }
 }

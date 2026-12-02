@@ -2678,6 +2678,11 @@ class CarrierCatalogTests {
         assertEquals("YWE0000J99999999", CarrierCatalog.normalize("YWE0000J99999999"))
         assertEquals("STRCA6096486792700", CarrierCatalog.normalize("strca 6096 4867 9270 0 s"))
         assertEquals("STRCA6096486792701S", CarrierCatalog.normalize("STRCA6096486792701S"))
+        assertEquals("JXCYI0000000001YQ", CarrierCatalog.normalize("jxcy1 0000000001 yq"))
+        assertEquals("JXCZO0000000001YQ", CarrierCatalog.normalize("JXCZ00000000001YQ"))
+        for (typed in listOf("JXCY20000000001YQ", "JXCY1000000001YQ", "JXDY10000000001YQ", "JXCY10000000001YT")) {
+            assertEquals(typed, CarrierCatalog.normalize(typed))
+        }
         assertEquals("JD00003099999999999999999", CarrierCatalog.normalize("JD00003099999999999999999"))
     }
 

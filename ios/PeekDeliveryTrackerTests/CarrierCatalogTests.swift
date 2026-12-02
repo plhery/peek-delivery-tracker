@@ -2854,6 +2854,11 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("YWE0000J99999999"), "YWE0000J99999999")
         XCTAssertEqual(CarrierCatalog.normalize("strca 6096 4867 9270 0 s"), "STRCA6096486792700")
         XCTAssertEqual(CarrierCatalog.normalize("STRCA6096486792701S"), "STRCA6096486792701S")
+        XCTAssertEqual(CarrierCatalog.normalize("jxcy1 0000000001 yq"), "JXCYI0000000001YQ")
+        XCTAssertEqual(CarrierCatalog.normalize("JXCZ00000000001YQ"), "JXCZO0000000001YQ")
+        for typed in ["JXCY20000000001YQ", "JXCY1000000001YQ", "JXDY10000000001YQ", "JXCY10000000001YT"] {
+            XCTAssertEqual(CarrierCatalog.normalize(typed), typed)
+        }
         XCTAssertEqual(CarrierCatalog.normalize("JD00003099999999999999999"), "JD00003099999999999999999")
     }
 

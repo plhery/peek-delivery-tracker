@@ -416,6 +416,7 @@ struct AccountView: View {
     @State private var confirmation = ""
     @State private var errorMessage: String?
     @State private var showingHomePage = false
+    @State private var showingServer = false
     #if os(iOS)
     @StateObject private var addByEmail = AddByEmailModel()
     @StateObject private var assistants = AssistantsModel()
@@ -479,6 +480,7 @@ struct AccountView: View {
             VStack(alignment: .leading, spacing: 24) {
                 profile
                 if session.isAuthenticated || store.isGuest { accountData }
+                if !store.isDemo { serverGroup }
                 SettingsGroup { siteRows }
             }
             .buttonStyle(.plain)
@@ -709,6 +711,7 @@ struct AccountView: View {
                 Text(store.isGuest ? localizer.text("native.guest.kept") : session.user?.email ?? localizer.text("app.demo"))
                     .font(.subheadline).foregroundStyle(Brand.secondaryText)
                 accountData
+                if !store.isDemo { serverGroup }
             }
             .buttonStyle(.plain)
             .padding(24)
@@ -767,6 +770,32 @@ struct AccountView: View {
             }
         }
         if let errorMessage { Text(errorMessage).font(.subheadline).foregroundStyle(.red) }
+    }
+
+    /// Settings › Account & data › Advanced › Server, signed in, as a guest and signed out, but not in the demo.
+    private var serverGroup: some View {
+        SettingsGroup(title: localizer.text("server.advanced")) {
+            let row = SettingsRow(title: localizer.text("server.title"),
+                                  value: ServerSetting.storedChoice()?.instance.name ?? localizer.text("server.peek"), chevron: true)
+            #if os(macOS)
+            Button { showingServer = true } label: { row }
+                .sheet(isPresented: $showingServer) {
+                    NavigationStack {
+                        ServerSettingsView()
+                            .toolbar {
+                                ToolbarItem(placement: .cancellationAction) {
+                                    Button(localizer.text("common.close")) { showingServer = false }
+                                }
+                            }
+                    }
+                    .frame(minWidth: 460, minHeight: 540)
+                }
+            #else
+            NavigationLink { ServerSettingsView() } label: { row }
+            #endif
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings.server")
     }
 
     private var accountInitial: String {
@@ -1342,3 +1371,157 @@ private struct GeneralSettings: View {
     }
 }
 #endif
+
+/// The server the app works with: Peek's, or another that runs its code (Settings › Account & data › Advanced ›
+/// Server). Connect asks the address what it offers; Switch leaves this server and makes the stores again for that one
+/// (`AppStores.switchServer`).
+struct ServerSettingsView: View {
+    @EnvironmentObject private var app: AppStores
+    @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var localizer: Localizer
+    @AppStorage(ServerSetting.crashReportsKey) private var crashReports = false
+    @State private var address = ""
+    @State private var asking = false
+    @State private var found: ServerChoice?
+    @State private var failure: ServerSetting.Failure?
+    @State private var confirming: Target?
+    @State private var switching = false
+    @State private var switchError: String?
+
+    /// Where Switch goes: another server, or back to Peek's (nil).
+    private struct Target { let choice: ServerChoice? }
+
+    private var onPeek: Bool { session.configuration.storageSuffix.isEmpty }
+    private var currentName: String {
+        onPeek ? localizer.text("server.peek") : ServerSetting.storedChoice()?.instance.name ?? session.configuration.apiBaseURL.host ?? ""
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Text(localizer.text("server.intro"))
+                    .font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                SettingsGroup {
+                    SettingsRow(title: currentName, badge: localizer.text("server.inUse"), detail: session.configuration.apiBaseURL.host)
+                    if !onPeek {
+                        settingsDivider
+                        Button { confirming = Target(choice: nil) } label: {
+                            SettingsRow(title: localizer.text("server.usePeek"), chevron: true)
+                        }
+                        .accessibilityIdentifier("server.usePeek")
+                    }
+                }
+                addressForm
+                if let found { foundServer(found) }
+                if !onPeek {
+                    SettingsGroup {
+                        Toggle(isOn: $crashReports) {
+                            SettingsRow(title: localizer.text("server.crashReports"), detail: localizer.text("server.crashReportsHint"),
+                                        padded: false)
+                        }
+                        .rowToggle()
+                        .padding(15)
+                    }
+                    .tint(settingsGreen)
+                }
+                if let switchError { Text(switchError).font(.subheadline).foregroundStyle(.red) }
+            }
+            .buttonStyle(.plain)
+            .padding(24)
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+        }
+        .sheetGround()
+        .disabled(switching)
+        .navigationTitle(localizer.text("server.title"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { if switching { ToolbarItem(placement: .primaryAction) { ProgressView() } } }
+        .onChange(of: crashReports) { _, _ in CrashReports.follow() }
+        .alert(localizer.text("server.switchTitle", ["name": confirming.map(name) ?? ""]),
+               isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }), presenting: confirming) { target in
+            Button(localizer.text("common.cancel"), role: .cancel) {}
+            Button(localizer.text("server.switch")) { switchServer(target) }
+        } message: { _ in
+            Text(localizer.text("server.switchBody"))
+        }
+    }
+
+    private var addressForm: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            TextField(localizer.text("server.address"), text: $address,
+                      prompt: Text(verbatim: "https://").foregroundStyle(Brand.secondaryText))
+                .drawnField()
+                .keyboardType(.URL)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.go)
+                .onSubmit(connect)
+                .onChange(of: address) { _, _ in found = nil; failure = nil }
+                .accessibilityIdentifier("server.address")
+            if let failure {
+                Text(localizer.text(failure.messageKey)).font(.footnote).foregroundStyle(Brand.warning)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Button(action: connect) {
+                SignInPrimaryLabel(title: localizer.text("server.connect"), working: asking)
+            }
+            .buttonStyle(TactileButtonStyle())
+            .disabled(asking || ServerSetting.origin(from: address) == nil)
+            .accessibilityIdentifier("server.connect")
+        }
+    }
+
+    @ViewBuilder private func foundServer(_ found: ServerChoice) -> some View {
+        let inUse = found.origin.host == session.configuration.apiBaseURL.host && found.origin.port == session.configuration.apiBaseURL.port
+        SettingsGroup {
+            SettingsRow(title: found.instance.name, badge: inUse ? localizer.text("server.inUse") : nil, detail: found.origin.host)
+            if !inUse {
+                settingsDivider
+                Button { confirming = Target(choice: found) } label: {
+                    SettingsRow(title: localizer.text("server.switch"), chevron: true)
+                }
+                .accessibilityIdentifier("server.switch")
+            }
+        }
+        if !inUse, !ServerSetting.isBuiltIn(found.origin, .builtIn), !ServerSetting.sendsAppNotifications(found.instance) {
+            Text(localizer.text("server.noAlerts")).font(.footnote).foregroundStyle(Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func name(_ target: Target) -> String {
+        guard let choice = target.choice, !ServerSetting.isBuiltIn(choice.origin, .builtIn) else { return localizer.text("server.peek") }
+        return choice.instance.name
+    }
+
+    private func connect() {
+        guard !asking, let origin = ServerSetting.origin(from: address) else { return }
+        asking = true
+        failure = nil
+        found = nil
+        Task {
+            let answer = await ServerSetting.ask(origin)
+            asking = false
+            switch answer {
+            case .success(let instance): found = ServerChoice(origin: origin, instance: instance)
+            case .failure(let refused): failure = refused
+            }
+        }
+    }
+
+    private func switchServer(_ target: Target) {
+        guard !switching else { return }
+        switching = true
+        switchError = nil
+        Task {
+            do {
+                // The views are made again with the new stores, this one with them.
+                try await app.switchServer(to: target.choice)
+            } catch {
+                switchError = localizer.errorMessage(error)
+                switching = false
+            }
+        }
+    }
+}

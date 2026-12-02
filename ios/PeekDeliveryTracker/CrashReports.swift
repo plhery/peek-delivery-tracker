@@ -56,6 +56,15 @@ enum CrashReports {
     }
 
     /// `serverAllows` is false on another server until its reader agreed (`ServerSetting.reportsCrashes`).
+    /// After a switch of servers or a change of the reader's consent: reports start or stop as the server allows.
+    static func follow() {
+        if ServerSetting.reportsCrashes() {
+            if !SentrySDK.isEnabled { start() }
+        } else if SentrySDK.isEnabled {
+            SentrySDK.close()
+        }
+    }
+
     static func dsn(infoValue: String?, debugBuild: Bool, optedIn: Bool, underTests: Bool, serverAllows: Bool = true) -> String? {
         guard !underTests, !debugBuild || optedIn, serverAllows else { return nil }
         let dsn = (infoValue ?? "").trimmingCharacters(in: .whitespacesAndNewlines)

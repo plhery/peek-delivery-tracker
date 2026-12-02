@@ -128,6 +128,7 @@ final class AppStores: ObservableObject {
     func switchServer(to choice: ServerChoice?) async throws {
         try await parcels.leaveServer()
         ServerSetting.use(choice)
+        CrashReports.follow()
         DeliveryAnalytics.shared.leaveServer()
         CarrierCatalog.shared.use(cacheURL: CarrierCatalog.defaultCacheURL(suffix: AppConfiguration.current.storageSuffix))
         (session, parcels, links, invitation, friendsActivity) = Self.make(localizer: localizer)
@@ -146,6 +147,8 @@ struct RootView: View {
     /// Kept with the window, so the tab is still there after the system closes the app and opens it again.
     @SceneStorage("tab") private var selectedTab = 0
     @State private var deliveries = LinkDeliveries()
+    /// The chosen server answered at launch with a version this app can't use.
+    @State private var serverTooOld = false
     private let carrierCatalog = CarrierCatalog.shared
 
     private var sessionContent: some View {
@@ -194,6 +197,11 @@ struct RootView: View {
             if await carrierCatalog.refresh(from: AppConfiguration.current.apiBaseURL) == .updated {
                 parcels.refreshDeliverySurfaces()
             }
+        }
+        // Another server is asked again what it offers; its answer counts from the next launch.
+        .task { serverTooOld = await ServerSetting.recheck() }
+        .alert(localizer.text("server.tooOld"), isPresented: $serverTooOld) {
+            Button(localizer.text("common.close"), role: .cancel) {}
         }
         .task(id: sessionIdentity + (invitation.isPresenting ? "-invitation" : "")) {
             guard session.isAuthenticated || session.isGuest else {

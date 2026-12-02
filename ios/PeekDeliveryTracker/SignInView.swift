@@ -855,7 +855,7 @@ private struct SignInField<Field: View>: View {
 }
 
 /// The form's one action, in the web's yellow: faded, not grey, until what it needs is typed.
-private struct SignInPrimaryLabel: View {
+struct SignInPrimaryLabel: View {
     @Environment(\.isEnabled) private var isEnabled
     let title: String
     let working: Bool

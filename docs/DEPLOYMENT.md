@@ -119,6 +119,11 @@ optional:
 - Sign in with Apple: `APPLE_SIGN_IN_*` revokes Apple's tokens when an iPhone account is
   deleted ([AUTHENTICATION.md](AUTHENTICATION.md)).
 
+`GET /api/public/instance` tells an app what the server offers: the version of the API it
+speaks, the Supabase values and sign-in methods its page uses (the `NEXT_PUBLIC_*` settings), and
+which apps it sends alerts to (the APNs bundle ID, the Firebase project and the VAPID key). All of
+it is public already.
+
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.
 [`.env.example`](../.env.example) lists everything. Copy it to `.env`, set the Supabase values and

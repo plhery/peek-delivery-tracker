@@ -117301,6 +117301,31 @@ export interface ApiPushConfigResponse {
   "publicKey": string | null;
 }
 
+export interface ApiInstanceResponse {
+  "apiVersion": number;
+  "name": string;
+  "auth": ApiInstanceAuth | null;
+  "push": {
+  "vapidPublicKey": string | null;
+  "apnsBundleId": string | null;
+  "fcmProjectId": string | null;
+};
+}
+
+export interface ApiInstanceAuth {
+  "supabaseUrl": string;
+  "publishableKey": string;
+  "email": boolean;
+  "google": boolean;
+  "apple": boolean;
+  "oidc": ApiInstanceOidc | null;
+}
+
+export interface ApiInstanceOidc {
+  "provider": string;
+  "name": string;
+}
+
 export type ApiNotificationStage = "registered" | "accepted" | "in_transit" | "customs" | "exception" | "out_for_delivery" | "failed_attempt" | "ready_for_pickup" | "delivered" | "returned";
 
 export interface ApiNotificationPreferences {

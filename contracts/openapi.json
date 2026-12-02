@@ -114895,6 +114895,28 @@
         }
       }
     },
+    "/api/public/instance": {
+      "get": {
+        "operationId": "getInstance",
+        "description": "What an app set to this server reads before it signs in: the API version it speaks, which the app refuses when lower than it needs; the Supabase values and sign-in methods the server's page offers; and which apps it sends alerts to, by APNs bundle ID and Firebase project, beside the VAPID key that browsers and UnifiedPush use.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "The server's description",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/public/detect": {
       "post": {
         "operationId": "detectCarrierWithoutAccount",
@@ -122888,6 +122910,125 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "InstanceResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "apiVersion",
+          "name",
+          "auth",
+          "push"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "auth": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InstanceAuth"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the server offers no sign-in."
+          },
+          "push": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "vapidPublicKey",
+              "apnsBundleId",
+              "fcmProjectId"
+            ],
+            "properties": {
+              "vapidPublicKey": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The key browsers subscribe with and the UnifiedPush messages are signed with; null when the server sends no Web Push."
+              },
+              "apnsBundleId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The app the server's APNs key sends alerts and Live Activity pushes to; null without APNs."
+              },
+              "fcmProjectId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The Firebase project the server's key sends Android alerts through; null without Firebase."
+              }
+            }
+          }
+        }
+      },
+      "InstanceAuth": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "supabaseUrl",
+          "publishableKey",
+          "email",
+          "google",
+          "apple",
+          "oidc"
+        ],
+        "properties": {
+          "supabaseUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publishableKey": {
+            "type": "string"
+          },
+          "email": {
+            "type": "boolean"
+          },
+          "google": {
+            "type": "boolean"
+          },
+          "apple": {
+            "type": "boolean"
+          },
+          "oidc": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InstanceOidc"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "InstanceOidc": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "name"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string",
+            "pattern": "^custom:[a-z0-9:-]+$"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },

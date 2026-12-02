@@ -7574,6 +7574,30 @@ data class PushConfigResponse(
 )
 
 @Serializable
+data class InstanceResponse(
+    val apiVersion: Int,
+    val name: String,
+    val auth: InstanceAuth? = null,
+    val push: InstanceResponsePush,
+)
+
+@Serializable
+data class InstanceAuth(
+    val supabaseUrl: String,
+    val publishableKey: String,
+    val email: Boolean,
+    val google: Boolean,
+    val apple: Boolean,
+    val oidc: InstanceOidc? = null,
+)
+
+@Serializable
+data class InstanceOidc(
+    val provider: String,
+    val name: String,
+)
+
+@Serializable
 enum class NotificationStage(val rawValue: String) {
     @SerialName("registered") Registered("registered"),
     @SerialName("accepted") Accepted("accepted"),
@@ -8661,6 +8685,13 @@ enum class ErrorResponseCode(val rawValue: String) {
         fun fromRawValue(rawValue: String): ErrorResponseCode? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
+
+@Serializable
+data class InstanceResponsePush(
+    val vapidPublicKey: String? = null,
+    val apnsBundleId: String? = null,
+    val fcmProjectId: String? = null,
+)
 
 @Serializable
 enum class NotificationPreferencesClock(val rawValue: String) {

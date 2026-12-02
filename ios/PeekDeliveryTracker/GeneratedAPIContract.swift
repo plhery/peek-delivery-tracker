@@ -7627,6 +7627,36 @@ struct PushConfigResponse: Codable, Equatable, Hashable, Sendable {
     var publicKey: String? = nil
 }
 
+struct InstanceResponse: Codable, Equatable, Hashable, Sendable {
+    var apiVersion: Int
+    var name: String
+    var auth: InstanceAuth? = nil
+    var push: InstanceResponsePush
+}
+
+struct InstanceAuth: Codable, Equatable, Hashable, Sendable {
+    var supabaseURL: String
+    var publishableKey: String
+    var email: Bool
+    var google: Bool
+    var apple: Bool
+    var oidc: InstanceOidc? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case supabaseURL = "supabaseUrl"
+        case publishableKey
+        case email
+        case google
+        case apple
+        case oidc
+    }
+}
+
+struct InstanceOidc: Codable, Equatable, Hashable, Sendable {
+    var provider: String
+    var name: String
+}
+
 enum NotificationStage: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case registered
     case accepted
@@ -8756,6 +8786,18 @@ enum ErrorResponseCode: String, Codable, CaseIterable, Hashable, Sendable, Ident
     case accountFilesFull = "account_files_full"
 
     var id: String { rawValue }
+}
+
+struct InstanceResponsePush: Codable, Equatable, Hashable, Sendable {
+    var vapidPublicKey: String? = nil
+    var apnsBundleID: String? = nil
+    var fcmProjectID: String? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case vapidPublicKey
+        case apnsBundleID = "apnsBundleId"
+        case fcmProjectID = "fcmProjectId"
+    }
 }
 
 enum NotificationPreferencesClock: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

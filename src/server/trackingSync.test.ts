@@ -877,7 +877,7 @@ describe('status observation collection', () => {
 
   it('reads a universal scan with the wording rules scoped to the carrier its answer is about, as the provider does', () => {
     const answer = (provider: string, description: string, stage: string, more: JsonObject = {}): CarrierResult => ({
-      tracking_provider: provider, discovered_carrier: 'buffalo-ex', status: stage, current_stage: stage,
+      tracking_provider: provider, discovered_carrier: 'buffalo-ex', status: stage as CarrierResult['status'], current_stage: stage,
       events: [{ time: '2026-01-01T13:00:00Z', description, stage, stage_source: 'wording:provider', ...more }],
     });
     const parcel = { id: 'package-1', carrier: 'buffalo-ex' };

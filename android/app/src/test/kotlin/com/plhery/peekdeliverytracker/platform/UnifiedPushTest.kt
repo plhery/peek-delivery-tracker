@@ -30,9 +30,10 @@ import org.unifiedpush.android.connector.data.PushMessage
 import java.util.UUID
 
 /**
- * F-Droid's pushes on a phone with no UnifiedPush distributor: the address is the inbox, under an installation token
- * kept until the address is deleted, and the inbox's check is scheduled (never run: WorkManager's test driver holds it
- * until its network is met, so nothing leaves the machine). A distributor's message is posted as a push's data is.
+ * The pushes without Firebase, F-Droid's and Google Play's on another server, on a phone with no UnifiedPush
+ * distributor: the address is the inbox, under an installation token kept until the address is deleted, and the
+ * inbox's check is scheduled (never run: WorkManager's test driver holds it until its network is met, so nothing leaves
+ * the machine). A distributor's message is posted as a push's data is.
  */
 @RunWith(AndroidJUnit4::class)
 class UnifiedPushTest {
@@ -43,7 +44,7 @@ class UnifiedPushTest {
         WorkManagerTestInitHelper.initializeTestWorkManager(context)
     }
 
-    /** The test driver goes with its database, so the tests after these run without WorkManager, as Google Play's do. */
+    /** The test driver goes with its database, so the tests after these run without WorkManager. */
     @After
     @SuppressLint("RestrictedApi")
     fun stop() {

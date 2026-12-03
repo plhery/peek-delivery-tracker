@@ -154,7 +154,7 @@ class AppContainer(
     webAuthentication: WebAuthenticating = (context as? PeekApplication)?.signInTab ?: CustomTabSignIn(),
     /**
      * The pushes' tokens: Firebase Cloud Messaging's in Google Play's build with its settings, UnifiedPush's or the
-     * inbox's in F-Droid's ([Store]), or a test's; null without them.
+     * inbox's in F-Droid's and in Google Play's on a server without Firebase ([Store]), or a test's; null without them.
      */
     pushTokens: PushTokens? = Store.pushTokens(context),
 ) {

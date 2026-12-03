@@ -492,8 +492,9 @@ dependencies {
     // The iPhone's crash reports: Sentry's Android SDK, its crashes alone (src/play/…/platform/CrashReports.kt). Google
     // Play's build alone; F-Droid's reports nothing.
     "playImplementation"(libs.sentry.android.core)
-    // F-Droid's notifications, through the UnifiedPush distributor the reader chose (src/fdroid).
-    "fdroidImplementation"(libs.unifiedpush.connector)
+    // The notifications through the UnifiedPush distributor the reader chose (platform/UnifiedPush.kt): F-Droid's, and
+    // Google Play's on a server that can't send them through Firebase.
+    implementation(libs.unifiedpush.connector)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
@@ -513,9 +514,8 @@ dependencies {
     testImplementation(libs.window.testing)
     // The widget's content as Glance composes it, without a launcher (runGlanceAppWidgetUnitTest).
     testImplementation(libs.glance.appwidget.testing)
-    // The inbox's check and Google Play's token handover scheduled without running them (src/testFdroid, src/testPlay).
-    "testFdroidImplementation"(libs.work.testing)
-    "testPlayImplementation"(libs.work.testing)
+    // The inbox's check and Google Play's token handover scheduled without running them.
+    testImplementation(libs.work.testing)
 
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.core)

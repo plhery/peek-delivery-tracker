@@ -149,7 +149,7 @@ internal fun DeliveryUpdatesPage(state: AccountHost, scroll: ScrollState, onBack
         if (source.pushAvailable) SettingsGroup {
             Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(systemStatusText(status, enabledOnDevice), color = colors.secondaryText, style = type.subheadline.sfLines())
-                // F-Droid's build: whether the pushes come through a UnifiedPush app or the inbox's check (platform/Store.kt).
+                // Without Firebase: whether the pushes come through a UnifiedPush app or the inbox's check (platform/Store.kt).
                 Store.pushRoute(localizer)?.let { Text(it, color = colors.secondaryText, style = type.footnote.sfLines()) }
                 if (status == NotificationAuthorizationStatus.Denied && !source.isDemo) {
                     Row(

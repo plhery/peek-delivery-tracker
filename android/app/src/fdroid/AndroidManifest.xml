@@ -10,17 +10,4 @@
         tools:ignore="PermissionImpliesUnsupportedChromeOsHardware"
         tools:node="remove" />
 
-    <application>
-        <!-- The pushes through the UnifiedPush distributor the reader chose (platform/UnifiedPush.kt): the connector's
-             own receiver, inside the app, hands this service each new endpoint and each message, so it isn't
-             exported. -->
-        <service
-            android:name=".platform.PeekPushService"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="org.unifiedpush.android.connector.PUSH_EVENT" />
-            </intent-filter>
-        </service>
-    </application>
-
 </manifest>

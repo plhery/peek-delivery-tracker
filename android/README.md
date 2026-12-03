@@ -11,7 +11,8 @@ The app comes in two flavors of the `store` dimension. `play`, the default, is G
 Firebase Cloud Messaging, Play In-App Review, Play Integrity (a token with the attested key's registration, where the
 server asks for one) and ML Kit's barcode model behind the label scanner, and it reports its crashes to Sentry as the
 iPhone app does ([OBSERVABILITY.md](../docs/OBSERVABILITY.md)). `fdroid` has none of them, for F-Droid's
-catalog: its notifications come through UnifiedPush or an inbox (see Pushes), its key registers on key attestation
+catalog: its notifications come through UnifiedPush or an inbox (see Pushes), as `play`'s do on a server without
+its Firebase project, its key registers on key attestation
 alone, it asks for no rating, scans no label and reports no crash. The Update button of a notice the server sets at the top of the
 parcel list ([DEPLOYMENT.md](../docs/DEPLOYMENT.md)) opens Peek's page on Google Play in `play`; in `fdroid`, its page
 in the app that installed it or in F-Droid, else the latest release on GitHub. Code only one build has lives in `app/src/play` or `app/src/fdroid`, each behind the same
@@ -60,8 +61,8 @@ build without all four has no pushes: nothing offers them, and a parcel's alerts
 without Google Play services, which Firebase gets its tokens from. The server sends
 through the same Firebase project ([docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md)).
 
-F-Droid's build names the phone by an installation token it makes and reaches it in one of two ways
-(`app/src/fdroid/.../platform/UnifiedPush.kt`). With a UnifiedPush distributor app on the phone (ntfy and the like),
+F-Droid's build, and Google Play's on another server that can't send it Firebase's pushes, names the phone by an
+installation token it makes and reaches it in one of two ways (`platform/UnifiedPush.kt`). With a UnifiedPush distributor app on the phone (ntfy and the like),
 the app registers with it, signed with the server's VAPID key from `/api/push/config`, and the server sends Web Push
 messages to the endpoint it gives. Without one, the server keeps the notifications in an inbox and a WorkManager job
 takes them about every 15 minutes, whenever the phone is online, Doze and battery saver spacing the checks out. With
@@ -83,16 +84,17 @@ still to be forgotten.
 
 ## Another server
 
-F-Droid's build can work with another server that runs Peek's code, as the iPhone app can: Settings › Account &
-data › Advanced › Server, or the server named under the sign-in, asks the address for `/api/public/instance` and
-switches to it. Google Play's build offers it once its notifications can reach the phone there. The choice and the
+Both builds can work with another server that runs Peek's code, as the iPhone app can: Settings › Account & data ›
+Advanced › Server, or the server named under the sign-in, asks the address for `/api/public/instance` and switches to
+it. The choice and the
 server's last answer stay in the app's preferences (`ServerSetting`); each launch on another server asks it again and
 keeps the new answer for the next one, and a server now too old for the app says so. A switch signs out of the old
 server, or takes the phone's parcels' notifications off it, takes the push address off, clears the widget and the
 shortcut, and makes the stores again (`PeekApplication.switchServer`). Peek's server keeps the app's usual files and
 keystore entries; another's sit under `servers/<host>/` and names ending in its host, with an installation id of its
 own, so a switch back finds each server's parcels as they were. Play Integrity stays with Peek's server. Notifications
-there come through UnifiedPush or the inbox, signed with that server's VAPID key.
+there come through UnifiedPush or the inbox, signed with that server's VAPID key, or, in Google Play's build, through
+Firebase from a server that holds its Firebase project (`Store.firebaseHere`).
 
 ## Shortcuts on the app's icon
 

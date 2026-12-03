@@ -2,12 +2,19 @@ package com.plhery.peekdeliverytracker.platform
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.util.Base64
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import com.plhery.peekdeliverytracker.BuildConfig
 import com.plhery.peekdeliverytracker.PeekApplication
+import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.HttpTransport
+import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.PushAddress
 import com.plhery.peekdeliverytracker.core.PushInbox
 import com.plhery.peekdeliverytracker.core.api.NativePushTransport
@@ -30,10 +37,10 @@ import org.unifiedpush.android.connector.data.ResolvedDistributor
 import java.security.SecureRandom
 
 /**
- * How the service reaches a phone without Google's services ([PushAddress]): through the UnifiedPush distributor app
- * the reader has (ntfy and the like), or else through the inbox the app reads about every quarter of an hour
- * ([InboxCheck]). The phone is named by an installation token made here, kept with the distributor's endpoint and Web
- * Push keys in preferences of their own.
+ * How the service reaches a phone without Google's services, or Google Play's build on a server that can't send it
+ * Firebase's pushes ([PushAddress]): through the UnifiedPush distributor app the reader has (ntfy and the like), or
+ * else through the inbox the app reads about every quarter of an hour ([InboxCheck]). The phone is named by an
+ * installation token made here, kept with the distributor's endpoint and Web Push keys in preferences of their own.
  *
  * Each ask for the address ([UnifiedPushTokens.token], at every return to the app while notifications are on) answers
  * at once: the endpoint where the distributor gave one, the inbox otherwise. Without an endpoint the app registers with
@@ -204,7 +211,7 @@ internal object PushRoute {
     private fun preferences(context: Context): SharedPreferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
 }
 
-/** [PushTokens] without Google's services: the address [PushRoute] gives, an endpoint or the inbox. */
+/** [PushTokens] without Firebase: the address [PushRoute] gives, an endpoint or the inbox. */
 internal class UnifiedPushTokens(private val context: Context) : PushTokens {
     override fun token(answer: (Result<String>) -> Unit) {
         answer(Result.success(PushRoute.asked(context)))
@@ -218,9 +225,34 @@ internal class UnifiedPushTokens(private val context: Context) : PushTokens {
 }
 
 /**
- * The distributor's side of the pushes, which Firebase's service takes in Google Play's build: each message's data,
- * the same JSON object FCM carries, goes to the notifications the app posts ([AppNotifications.post]); each endpoint,
- * failure and unregistration to [PushRoute]. Not exported: the connector's receiver hands it the events inside the app.
+ * The pushes' addresses through [PushRoute], F-Droid's and Google Play's on a server that can't reach Firebase: a
+ * UnifiedPush distributor's endpoint, or the inbox. None in a build without the service (`SDT_USE_API = NO`), which
+ * has nothing to send them.
+ */
+internal fun webPushTokens(context: Context): PushTokens? =
+    if (BuildSettings.configuration.mode == AppConfiguration.Mode.Api) UnifiedPushTokens(context.applicationContext) else null
+
+/** How the notifications come through [PushRoute], which Delivery updates says: the distributor app by its name, or the inbox. */
+@Composable
+internal fun webPushRoute(localizer: Localizer): String {
+    val context = LocalContext.current
+    val distributor by PushRoute.distributor.collectAsState()
+    return distributor?.let { localizer.text("notifications.route.unifiedpush", mapOf("app" to label(context, it))) }
+        ?: localizer.text("notifications.route.inbox")
+}
+
+private fun label(context: Context, packageName: String): String = try {
+    val manager = context.packageManager
+    manager.getApplicationLabel(manager.getApplicationInfo(packageName, 0)).toString()
+} catch (_: PackageManager.NameNotFoundException) {
+    packageName
+}
+
+/**
+ * The distributor's side of the pushes, which Firebase's service takes in Google Play's build on Peek's server: each
+ * message's data, the same JSON object FCM carries, goes to the notifications the app posts ([AppNotifications.post]);
+ * each endpoint, failure and unregistration to [PushRoute]. Not exported: the connector's receiver hands it the events
+ * inside the app.
  */
 class PeekPushService : PushService() {
     override fun onNewEndpoint(endpoint: PushEndpoint, instance: String) {

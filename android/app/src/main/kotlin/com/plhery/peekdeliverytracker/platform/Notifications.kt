@@ -170,7 +170,8 @@ class NotificationPermission(context: Context) {
  * window on screen ([NotificationPermission]), only where the permission isn't granted yet.
  *
  * The token is [tokens]': Firebase Cloud Messaging's in Google Play's build with Firebase's settings, the UnifiedPush or
- * inbox address in F-Droid's ([Store]); in a build without either, pushes are not
+ * inbox address in F-Droid's and in Google Play's on a server without Firebase ([Store]); in a build without either,
+ * pushes are not
  * [available] and nothing offers them. [registerForRemoteNotifications] asks for it and keeps the answer as
  * [currentDeviceToken], as AppDelegate keeps APNs', then hands it to [received], or tells [failed] that none came; a
  * token Firebase makes anew ([tokenRefreshed], from `FirebaseMessagingService.onNewToken`) goes the same way. An answer

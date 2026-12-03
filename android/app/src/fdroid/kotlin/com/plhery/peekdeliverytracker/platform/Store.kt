@@ -5,14 +5,9 @@ import android.app.Application
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.UriHandler
 import androidx.core.net.toUri
-import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.StandardIntegrity
@@ -36,12 +31,8 @@ internal object Store {
     @Suppress("UNUSED_PARAMETER")
     fun start(application: Application) = Unit
 
-    /**
-     * The pushes' addresses, on any phone: a UnifiedPush distributor's endpoint, or the inbox. None in a build without
-     * the service (`SDT_USE_API = NO`), which has nothing to send them, as Google Play's without Firebase's settings.
-     */
-    fun pushTokens(context: Context): PushTokens? =
-        if (BuildSettings.configuration.mode == AppConfiguration.Mode.Api) UnifiedPushTokens(context.applicationContext) else null
+    /** The pushes' addresses, on any phone and any server: a UnifiedPush distributor's endpoint, or the inbox. */
+    fun pushTokens(context: Context): PushTokens? = webPushTokens(context)
 
     /** No rating prompt: In-App Review is Play's alone, so nothing is ever asked. */
     @Suppress("UNUSED_PARAMETER")
@@ -71,12 +62,7 @@ internal object Store {
 
     /** How the notifications reach the phone, which Delivery updates says: the distributor app by its name, or the inbox. */
     @Composable
-    fun pushRoute(localizer: Localizer): String? {
-        val context = LocalContext.current
-        val distributor by PushRoute.distributor.collectAsState()
-        return distributor?.let { localizer.text("notifications.route.unifiedpush", mapOf("app" to label(context, it))) }
-            ?: localizer.text("notifications.route.inbox")
-    }
+    fun pushRoute(localizer: Localizer): String? = webPushRoute(localizer)
 
     /**
      * A notice's Update: Peek's page in the app that installed it, or in F-Droid's, either of which takes `market://`
@@ -100,11 +86,4 @@ internal object Store {
 
     private const val FDROID = "org.fdroid.fdroid"
     private const val RELEASES = "https://github.com/plhery/peek-delivery-tracker/releases/latest"
-
-    private fun label(context: Context, packageName: String): String = try {
-        val manager = context.packageManager
-        manager.getApplicationLabel(manager.getApplicationInfo(packageName, 0)).toString()
-    } catch (_: PackageManager.NameNotFoundException) {
-        packageName
-    }
 }

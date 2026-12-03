@@ -133,9 +133,10 @@ a reader can turn on notifications through Peek's relay in that same screen; wit
 ask for none. On a device, the parcels followed without an account stay with the server they were
 followed on, and crash reports go to Peek's Sentry only if the reader turns them on.
 
-The Android app from F-Droid reads it the same way and signs in the same ways, through the same
+The Android app reads it the same way and signs in the same ways, through the same
 `peekdeliverytracker://auth-callback`. It gets notifications from any server with VAPID keys,
-through a UnifiedPush app such as ntfy or the inbox it checks about every 15 minutes.
+through a UnifiedPush app such as ntfy or the inbox it checks about every 15 minutes; Google
+Play's build uses Firebase instead on a server holding the Firebase project it is built with.
 
 A server with APNs or FCM also relays alerts to its own apps when they are set to another server
 (`POST /api/public/relay`). The app registers its token with the VAPID key of the server it uses and

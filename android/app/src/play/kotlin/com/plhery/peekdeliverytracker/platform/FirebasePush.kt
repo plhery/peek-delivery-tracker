@@ -155,6 +155,8 @@ class PeekMessagingService : FirebaseMessagingService() {
     @Suppress("OVERRIDE_DEPRECATION")
     override fun onNewToken(token: String) {
         val app = application as PeekApplication
+        // On a server whose notifications come through UnifiedPush or the inbox, its address stays the stores'.
+        if (!Store.firebaseHere(app)) return
         ContextCompat.getMainExecutor(this).execute {
             if (app.container.value != null) app.pushTokenRefreshed(token) else PushTokenHandover.enqueue(app, token)
         }

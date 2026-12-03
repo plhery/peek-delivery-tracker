@@ -24618,6 +24618,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-spara-paket",
+      "title": "Chronopost spårning: nummer, statusar och Pickup-ombud",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-spara-paket",
@@ -25092,6 +25100,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-sporing",
+      "title": "Chronopost sporing: numre, statusser og afhentningssteder",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-spor-pakke",
@@ -25534,6 +25550,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-sporing",
+      "title": "Chronopost sporing: numre, statuser og hentesteder",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sporing",
@@ -25974,6 +25998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri-seuranta: tilat, ParcelShopit ja epäonnistunut toimitus",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-paketin-seuranta",
+      "title": "Chronopost seuranta: numerot, tilat ja noutopisteet",
+      "name": "Chronopost",
+      "color": "#0056a7"
     },
     {
       "id": "poste-italiane",
@@ -26442,6 +26474,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-sledovani-zasilek",
+      "title": "Chronopost sledování: čísla, stavy a výdejní místa Pickup",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sledovani-zasilek",
@@ -26852,6 +26892,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-sledovanie-zasielok",
+      "title": "Chronopost sledovanie: čísla, stavy a odberné miesta",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sledovanie-zasielok",
@@ -27260,6 +27308,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri csomagkövetés: státuszok, ParcelShopok, kézbesítés",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-csomagkovetes",
+      "title": "Chronopost csomagkövetés: számok, állapotok és átvétel",
+      "name": "Chronopost",
+      "color": "#0056a7"
     },
     {
       "id": "poste-italiane",
@@ -28200,6 +28256,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri проследяване: статуси, ParcelShop и пропуснати доставки",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-prosledyavane-na-pratka",
+      "title": "Проследяване на Chronopost: номера, статуси и пунктове",
+      "name": "Chronopost",
+      "color": "#0056a7"
     },
     {
       "id": "poste-italiane",

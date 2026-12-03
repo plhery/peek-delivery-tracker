@@ -94,7 +94,7 @@ On a parcel you've already added, use "Change carrier". Peek asks GLS US only ab
 
 **When GLS US doesn't answer.** If GLS US's tracker can't be reached, Peek asks [tracking services](guide:universal-tracker) and shows their history, in their own words.
 
-**How often.** While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks it up to every 10 minutes, and every 2 minutes from 6 a.m. local time on the day GLS US puts it on a delivery route; otherwise hourly. After two days without news (12 hours while it still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". Notifications can cover "Every scan", "Important steps" or "Delivery only".
+**How often.** While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks it up to every 10 minutes, and every 2 minutes from 6 a.m. local time on the day GLS US puts it on a delivery route, while GLS US's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while it still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". Notifications can cover "Every scan", "Important steps" or "Delivery only".
 
 Peek can't contact GLS US or the shop for you, change the delivery or file a claim.
 

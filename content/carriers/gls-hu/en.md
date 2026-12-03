@@ -68,7 +68,7 @@ Official contacts published on [GLS Hungary Contact](https://gls-group.com/HU/hu
 
 Peek asks GLS Hungary for the overview its tracking page shows without the postcode, and shows its stage ("Label created", "Received by carrier", "In transit", "Returned to sender", "Delivered") with GLS's wording. The overview holds no scans, places, expected day or Parcel Shop and Locker details: GLS shows those only with the delivery postcode, so open [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) with it for the scans, pickup addresses or a FlexDeliveryService redirection.
 
-Peek checks a GLS Hungary parcel at most once an hour, a refresh you start included, and waits 4 hours after a check that failed. After seven days at "Label created", it checks every 6 hours.
+Peek checks a GLS Hungary parcel at most once an hour, a refresh you start included, and waits 4 hours after a check that failed (through tracking services alone, hourly and every 3 hours after a quiet day). After seven days at "Label created", it checks every 6 hours.
 
 When GLS Hungary's status hasn't changed for four days and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with the day Peek last saw it change, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GLS Hungary" link to GLS Hungary's contact page. After three weeks with nothing new, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

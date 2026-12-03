@@ -20338,6 +20338,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f86300"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-tracking",
+      "title": "Отслеживание Ecoscooting: статусы, пункты выдачи и контакты",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "nova-poshta",
       "catalog": "nova-poshta",
       "slug": "nova-poshta-otslezhivanie",
@@ -23606,6 +23614,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d57"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-vidstezhennia",
+      "title": "Відстеження Ecoscooting: статуси, пункти видачі та контакти",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "meest",
       "catalog": "meest",
       "slug": "meest-vidstezhennia-posylky",
@@ -24102,6 +24118,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS tracking: 1G-nummer, statussen en bezorgopties",
       "name": "GEODIS",
       "color": "#3100e6"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-pakket-volgen",
+      "title": "Ecoscooting volgen: statussen, afhaalpunten en contact",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "swiss-post-cargo",
@@ -24658,6 +24682,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f86300"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-spara-paket",
+      "title": "Ecoscooting spårning: statusar, ombud och kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "matkahuolto",
       "catalog": "matkahuolto",
       "slug": "matkahuolto-spara-paket",
@@ -25100,6 +25132,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#56b529"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-sporing",
+      "title": "Ecoscooting sporing: statusser, pakkeshops og kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "dachser",
       "catalog": "dachser",
       "slug": "dachser-sporing",
@@ -25518,6 +25558,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#56b529"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-sporing",
+      "title": "Ecoscooting sporing: statuser, hentesteder og kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "slovenska-posta",
       "catalog": "slovenska-posta",
       "slug": "slovenska-posta-sporing",
@@ -25934,6 +25982,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Postin seuranta: lähetystunnus, tilat ja pakettiautomaatit",
       "name": "Posti",
       "color": "#ff8000"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-paketin-seuranta",
+      "title": "Ecoscooting seuranta: tilat, noutopisteet ja yhteystiedot",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "speedy",
@@ -26370,6 +26426,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#004b93"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-sledovani-zasilek",
+      "title": "Ecoscooting sledování: stavy, výdejní místa a kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "ceska-posta",
       "catalog": "ceska-posta",
       "slug": "ceska-posta-sledovani-zasilek",
@@ -26754,6 +26818,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledovanie Allegro One: One Box, One Punkt a One Kurier",
       "name": "Allegro One",
       "color": "#006d57"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-sledovanie-zasielok",
+      "title": "Ecoscooting sledovanie: stavy, výdajné miesta a kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "express-one",
@@ -27148,6 +27220,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Allegro One csomagkövetés: One Box, One Punkt, One Kurier",
       "name": "Allegro One",
       "color": "#006d57"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-csomagkovetes",
+      "title": "Ecoscooting csomagkövetés: állapotok, átvétel, elérhetőség",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "fan-courier",

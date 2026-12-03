@@ -20314,6 +20314,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-tracking",
+      "title": "Отслеживание DPD UK: статусы, пункты Pickup и контакты",
+      "name": "DPD UK",
+      "color": "#dc0032"
+    },
+    {
       "id": "gofo-fr",
       "catalog": "gofo-fr",
       "slug": "gofo-france-otslezhivanie",
@@ -23590,6 +23598,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-vidstezhennia",
+      "title": "Відстеження DPD UK: статуси, пункти Pickup і контакти",
+      "name": "DPD UK",
+      "color": "#dc0032"
+    },
+    {
       "id": "dhl-ecommerce-es",
       "catalog": "dhl-ecommerce-es",
       "slug": "dhl-ecommerce-iberia-vidstezhennia",
@@ -24062,6 +24078,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics pakket volgen: TBA-code, Locker & hulp",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-pakket-volgen",
+      "title": "DPD UK volgen: statussen, Pickup-shops en contact",
+      "name": "DPD UK",
+      "color": "#dc0032"
     },
     {
       "id": "bpost",
@@ -24634,6 +24658,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-spara-paket",
+      "title": "DPD UK spårning: statusar, Pickup-ombud och kontakt",
+      "name": "DPD UK",
+      "color": "#dc0032"
+    },
+    {
       "id": "gofo-fr",
       "catalog": "gofo-fr",
       "slug": "gofo-france-spara-paket",
@@ -25100,6 +25132,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ff9900"
     },
     {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-sporing",
+      "title": "DPD UK sporing: statusser, Pickup-shops og kontakt",
+      "name": "DPD UK",
+      "color": "#dc0032"
+    },
+    {
       "id": "gofo-fr",
       "catalog": "gofo-fr",
       "slug": "gofo-france-spor-pakke",
@@ -25516,6 +25556,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics sporing: hvor du finner pakken og hjelp",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-sporing",
+      "title": "DPD UK sporing: statuser, Pickup-steder og kontakt",
+      "name": "DPD UK",
+      "color": "#dc0032"
     },
     {
       "id": "gofo-fr",
@@ -25950,6 +25998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics -seuranta: mistä katsoa ja mitä tehdä",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-paketin-seuranta",
+      "title": "DPD UK seuranta: tilat, Pickup-pisteet ja yhteystiedot",
+      "name": "DPD UK",
+      "color": "#dc0032"
     },
     {
       "id": "gofo-fr",
@@ -26400,6 +26456,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledování Amazon Logistics: kde hledat a co dělat",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-sledovani-zasilek",
+      "title": "DPD UK sledování: stavy, výdejny Pickup a kontakt",
+      "name": "DPD UK",
+      "color": "#dc0032"
     },
     {
       "id": "gofo-fr",
@@ -27204,6 +27268,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Amazon Logistics követés: hol nézd meg és mit tegyél",
       "name": "Amazon Logistics",
       "color": "#ff9900"
+    },
+    {
+      "id": "dpd-uk",
+      "catalog": "dpd-uk",
+      "slug": "dpd-uk-csomagkovetes",
+      "title": "DPD UK csomagkövetés: állapotok, Pickup pontok, elérhetőség",
+      "name": "DPD UK",
+      "color": "#dc0032"
     },
     {
       "id": "gofo-fr",

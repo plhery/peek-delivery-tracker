@@ -20,7 +20,7 @@ A HYWL számai kétféle formátumban fordulnak elő, mindkettő 15 karakter hos
 
 A Peek katalógusában más fuvarozó nem használja egyik formátumot sem, de mindkettő csak gyenge egyezés, ezért a Peek előbb megkérdezi a HYWL nyomkövetőjét, mielőtt HYWL-számnak veszi (részletek lentebb). A szóközök, kötőjelek és kisbetűk a Peekben nem számítanak. A HYWL saját nyomkövetője pontosan a begépelt alakot olvassa, ezért ott nagybetűkkel írja be.
 
-**Hol találja meg.** Az eladó lefoglalja a csomagot a HYWL-nél, és elküldi a számot a feladási e-mailben vagy a rendelési oldalon. Ha nem találja, nézze meg, [hogyan találja meg a nyomkövetési számot](guide:find-tracking-number).
+**Hol találja meg.** Az eladó megrendeli a szállítást a HYWL-nél, és elküldi a számot a feladási e-mailben vagy a rendelési oldalon. Ha nem találja, nézze meg, [hogyan találja meg a nyomkövetési számot](guide:find-tracking-number).
 
 **Nyomkövetési link.** A HYWL nyomkövetőjére mutató, `?number=` vagy `?trackingNumber=` résszel és számmal végződő link azt az egy csomagot nyitja meg. Illessze be a teljes linket a Peekbe: kiolvassa a számot, és rögtön a Huiyi Logistics alá sorolja a csomagot.
 
@@ -55,7 +55,7 @@ A szövegek többet árulnak el. Abban a sorrendben, ahogyan egy csomag megkapja
 | `Dispatching`, `出门投递` | Kiszállítás alatt. | „Out for delivery” |
 | `Delivered`, `已妥投` | Kézbesítve. | „Delivered” |
 
-**Helyszínek.** A HYWL lépései az Ön országában a városát és irányítószámát adják meg, az első lépés pedig egy várost és irodakódot. A Peek csak a várost tartja meg, és levág minden nevet a „signed by” vagy 签收人 után.
+**Helyszínek.** A HYWL lépései az Ön országában a városát és irányítószámát adják meg, az első lépés pedig egy várost és irodakódot. A Peek minden lépésnél csak a várost adja meg helyként, a lépés szövege viszont megtartja az irányítószámot és a „signed by” vagy 签收人 utáni nevet, ahogy a HYWL írja. A megosztott link a kézbesítést „Delivered” felirattal mutatja, és kihagyja a többi lépést, amely az Ön városát és irányítószámát nevezi meg.
 
 **Kétnyelvű lépések.** Amikor a HYWL egy lépést angolul, majd kínaiul is kiír ugyanazzal a hellyel (például `Dispatching`, majd `出门投递`), a Peek csak az angol részt tartja meg, a helyszínt pedig szögletes zárójelben mutatja.
 
@@ -85,9 +85,9 @@ A HYWL saját lépései eljutnak a kézbesítésig: `Dispatching`, majd `Deliver
 
 ## HYWL telefonszám és ügyfélszolgálat
 
-A 2026. október 30-i adatok szerint a HYWL weboldala kínai nyelvű, és küldeményeket foglaló eladóknak szól. Megad egy címet Sencsen Yantian kerületében, a telefonszám és az e-mail helyén pedig 待补充 („hamarosan pótoljuk”) szerepel.
+A 2026. október 30-i adatok szerint a HYWL weboldala kínai nyelvű, és szállítást rendelő eladóknak szól. Megad egy címet Sencsen Yantian kerületében, a telefonszám és az e-mail helyén pedig 待补充 („pótlandó”) szerepel.
 
-Az eladó foglalta le a csomagot a HYWL-nél, így a rendelésével kapcsolatban őt keresse, vagy a piacteret, ha az eladó nem válaszol.
+Az eladó rendelte meg a szállítást a HYWL-nél, így a rendelésével kapcsolatban őt keresse, vagy a piacteret, ha az eladó nem válaszol.
 
 ## HYWL csomag követése a Peekkel
 
@@ -95,11 +95,11 @@ A [Peek](/) pusztán a forma alapján nem lehet biztos egy HYWL-számban. Ettől
 
 Ha fuvarozó kiválasztása nélkül ad hozzá egy TRK-számot, és a HYWL még nem listázza, a Peek a „Probably Huiyi Logistics” és a „Waiting for Huiyi Logistics’s first scan” feliratokat mutatja, és tovább kérdez. Egy hét elteltével megkéri, hogy ellenőrizze a számot, vagy válasszon másik fuvarozót.
 
-A Peek megmutatja a státuszt, minden lépést a helyével együtt, valamint a célországot, ha a HYWL nyilvántartása megadja. A kínai lépéseket pekingi idő szerint olvassa, a többiek óráját a helyből vagy az útszakaszból állapítja meg, és minden időpontot az Ön készülékének időzónájában jelenít meg, a legújabbal elöl; a peektracker.com oldalon, valamint az iPhone- és Android-alkalmazásokban az előzmények végén a „Times are in your time zone:” felirat és a zóna neve áll. Kihagyja az irányítószámokat és a feladási országot. A HYWL nem ad meg várható kézbesítési dátumot, súlyt, kézbesítő céget vagy annak számát, feladó- vagy címzettnevet, sem kézbesítési igazolást, ezért a Peek ezekből semmit nem jelenít meg.
+A Peek megmutatja a státuszt, minden lépést a helyével együtt, valamint a célországot, ha a HYWL nyilvántartása megadja. A kínai lépéseket pekingi idő szerint olvassa, a többiek óráját a helyből vagy az útszakaszból állapítja meg, és minden időpontot az Ön készülékének időzónájában jelenít meg, a legújabbal elöl; a peektracker.com oldalon, valamint az iPhone- és Android-alkalmazásokban az előzmények végén a „Times are in your time zone:” felirat és a zóna neve áll. Kihagyja a feladási országot. Amíg a csomag úton van, az Ön saját térképén az útvonal az Ön városánál érhet véget; a megosztott linkek ezt nem mutatják. A HYWL nem ad meg várható kézbesítési dátumot, súlyt, kézbesítő céget vagy annak számát, feladó- vagy címzettnevet, sem kézbesítési igazolást, ezért a Peek ezekből semmit nem jelenít meg.
 
 Amikor a HYWL nyomkövetője nem elérhető, a Peek nyomkövető szolgáltatásokat kérdez helyette, és az általuk tárolt előzményeket mutatja, az ő megfogalmazásukkal. A másolataikban szerepelhetnek előre dátumozott lépések, de a Peek ellenőrzésénél több mint egy órával későbbre dátumozott lépés soha nem válik a csomag státuszává. Ezért ellenőrizze minden lépés időpontját.
 
-A Peek a HYWL nyomkövetőjénél marad: ha az eladó megadja a kézbesítő cég számát, vegye fel külön csomagként. Amíg a csomag nyitva van, vagy a kézbesítés napján bekapcsolt értesítésekkel, a Peek akár 10 percenként ellenőriz. `Dispatching` vagy `出门投递` esetén a csomag „Out for delivery” állapotot mutat, és ugyanezekkel a feltételekkel a Peek akár 2 percenként ellenőriz, de csak amíg a HYWL saját nyomkövetője válaszol, az adott lépés napján és helyi idő szerint reggel 6:00-tól; amíg nyomkövető szolgáltatások válaszolnak, óránként, azon a napon pedig akár 15 percenként csak akkor, ha a csomag nyitva van vagy be vannak kapcsolva az értesítések. Egyébként, illetve két napnyi változatlanság után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotú) a Peek óránként ellenőriz. Értesítheti minden beolvasásról, csak a fontos lépésekről vagy csak a kézbesítésről: az „Important steps” a `Dispatching` és `Delivered` lépésekre vonatkozik, a HYWL kiviteli vámjára vagy válogatására nem. A Peek nem tud kapcsolatba lépni Ön helyett a HYWL-lel vagy az eladóval.
+A Peek a HYWL nyomkövetőjénél marad: ha az eladó megadja a kézbesítő cég számát, vegye fel külön csomagként. Amíg a csomag nyitva van, vagy a kézbesítés napján bekapcsolt értesítésekkel, a Peek akár 10 percenként ellenőriz. `Dispatching` vagy `出门投递` esetén a csomag „Out for delivery” állapotot mutat, és ugyanezekkel a feltételekkel a Peek akár 2 percenként ellenőriz, de csak amíg a HYWL saját nyomkövetője válaszol, az adott lépés napján és helyi idő szerint reggel 6:00-tól; amíg nyomkövető szolgáltatások válaszolnak, óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként csak akkor, ha a csomag nyitva van vagy be vannak kapcsolva az értesítések. Egyébként, illetve két napnyi változatlanság után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotú) a Peek óránként ellenőriz. Ha hét napja nincs újdonság, és a csomag még „Label created” állapotú, 6 óránként ellenőriz. Értesítheti minden beolvasásról, csak a fontos lépésekről vagy csak a kézbesítésről: az „Important steps” a `Dispatching` és `Delivered` lépésekre vonatkozik, a HYWL kiviteli vámjára vagy válogatására nem. A Peek nem tud kapcsolatba lépni Ön helyett a HYWL-lel vagy az eladóval.
 
 ## Kérdések a HYWL csomagkövetésről
 
@@ -121,10 +121,10 @@ A HYWL ezt nem közli, és nyomkövetője sem ad meg kézbesítő céget vagy sz
 
 ### Kihez forduljak eltűnt HYWL csomag esetén?
 
-Az eladóhoz, akitől rendelt: ő foglalta le a csomagot a HYWL-nél. A HYWL weboldala nem tüntet fel telefonszámot vagy e-mail-címet, csak a 待补充 („hamarosan pótoljuk”) feliratot.
+Az eladóhoz, akitől rendelt: ő rendelte meg a szállítást a HYWL-nél. A HYWL weboldala nem tüntet fel telefonszámot vagy e-mail-címet, csak a 待补充 („pótlandó”) feliratot.
 
 :::sources
-- [Huiyi Logistics: 深圳市汇一物流有限公司 (home page)](https://www.szhywl.it.com/) – cégnév, Sencsen, 2013, ügyfelek és szolgáltatások, külföldi kézbesítés, a nyomkövető két gombja, yantiani cím, telefon és e-mail „hamarosan pótoljuk”
+- [Huiyi Logistics: 深圳市汇一物流有限公司 (home page)](https://www.szhywl.it.com/) – cégnév, Sencsen, 2013, ügyfelek és szolgáltatások, külföldi kézbesítés, a nyomkövető két gombja, yantiani cím, telefon és e-mail „pótlandó”
 - [Huiyi Logistics: 物流轨迹查询 (tracking)](https://www.szhywl.it.com/track.html) – nyilvános nyomkövető, háttérrendszerben kezelt rendelések és követés, üzenetek, tárolt időpontok megjelenítése, egy csomagot megnyitó link
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 vám terméktípusonként €150-ig 2026. július 1. óta, €2 kezelési díj 2026. november 1. óta
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – nevek, számformátumok és gyenge egyezésük, linkek, kódok, szövegek és szakaszok, kétnyelvű lépések angol fele, helyszínek és irányítószámok, pekingi óra, előre dátumozott lépések visszatartása, nincs kézbesítő cég, mit mutat és mit hagy ki a Peek

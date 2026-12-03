@@ -32,7 +32,7 @@ Záznam HYWL dáva každému kroku status aj text. Jej sledovanie zobrazuje navr
 | --- | --- | --- |
 | `Picked Up` | Balík má HYWL. | „Received by carrier“ |
 | `In Transit` | Čokoľvek od odchodu z miesta prevzatia HYWL v Číne až po cestu vnútri vašej krajiny. | „In transit“ |
-| `Customs` | Colný krok. Tie v kóde Peeku znamenajú dokončenie čínskeho vývozného cla. | „In transit“ pre tieto, „At customs“ pre všetky ostatné |
+| `Customs` | Colný krok. Tie v kóde Peeku znamenajú dokončenie čínskeho vývozného colného konania. | „In transit“ pre tieto, „At customs“ pre všetky ostatné |
 | `Out for Delivery` | Na ceste k doručeniu. | „Out for delivery“ |
 | `Delivered` | Doručené. | „Delivered“ |
 
@@ -55,7 +55,7 @@ Texty hovoria viac. V poradí, v akom ich balík dostáva:
 | `Dispatching`, `出门投递` | Na ceste k doručeniu. | „Out for delivery“ |
 | `Delivered`, `已妥投` | Doručené. | „Delivered“ |
 
-**Miesta.** Kroky HYWL vo vašej krajine uvádzajú vaše mesto a PSČ, a prvý krok mesto a kód pobočky. Peek zachová iba mesto a odstráni akékoľvek meno za „signed by“ alebo 签收人.
+**Miesta.** Kroky HYWL vo vašej krajine uvádzajú vaše mesto a PSČ, a prvý krok mesto a kód pobočky. Ako miesto každého kroku uvádza Peek iba mesto, text kroku si však ponecháva PSČ aj meno za „signed by“ alebo 签收人 tak, ako ich píše HYWL. Zdieľaný odkaz ukáže doručenie ako „Delivered“ a vynechá ostatné kroky, ktoré uvádzajú vaše mesto a PSČ.
 
 **Kroky v dvoch jazykoch.** Keď HYWL zapíše krok po anglicky a potom po čínsky s rovnakým miestom (napríklad `Dispatching`, potom `出门投递`), Peek ponechá iba anglickú polovicu s miestom v hranatých zátvorkách.
 
@@ -95,11 +95,11 @@ Balík u HYWL objednal predajca, takže je tým správnym kontaktom k vašej obj
 
 Ak pridáte číslo TRK bez výberu dopravcu a HYWL ho ešte neeviduje, Peek zobrazí „Probably Huiyi Logistics“ a „Waiting for Huiyi Logistics’s first scan“ a naďalej sa pýta. Po týždni vás požiada o kontrolu čísla alebo výber iného dopravcu.
 
-Peek ukazuje status, každý krok s jeho miestom a cieľovú krajinu, keď ju záznam HYWL obsahuje. Kroky v Číne číta v pekinskom čase, pri ostatných určí čas podľa miesta alebo úseku cesty a každý čas zobrazuje v časovom pásme vášho zariadenia, od najnovších; na peektracker.com a v aplikáciách pre iPhone a Android končí história riadkom „Times are in your time zone:“ a názvom pásma. Vynecháva PSČ a krajinu pôvodu. HYWL neposkytuje očakávaný dátum doručenia, hmotnosť, doručujúcu spoločnosť ani jej číslo, meno odosielateľa či príjemcu ani potvrdenie o doručení, takže Peek nič z toho neukazuje.
+Peek ukazuje status, každý krok s jeho miestom a cieľovú krajinu, keď ju záznam HYWL obsahuje. Kroky v Číne číta v pekinskom čase, pri ostatných určí čas podľa miesta alebo úseku cesty a každý čas zobrazuje v časovom pásme vášho zariadenia, od najnovších; na peektracker.com a v aplikáciách pre iPhone a Android končí história riadkom „Times are in your time zone:“ a názvom pásma. Vynecháva krajinu pôvodu. Kým je balík na ceste, trasa na vašej vlastnej mape môže končiť vo vašom meste; zdieľané odkazy ju neukazujú. HYWL neposkytuje očakávaný dátum doručenia, hmotnosť, doručujúcu spoločnosť ani jej číslo, meno odosielateľa či príjemcu ani potvrdenie o doručení, takže Peek nič z toho neukazuje.
 
 Keď nie je sledovanie HYWL dostupné, spýta sa Peek namiesto toho sledovacích služieb a zobrazí históriu, ktorú majú uloženú, ich slovami. Ich kópie môžu obsahovať kroky datované dopredu, ale krok datovaný viac než hodinu po kontrole Peeku sa nikdy nestane statusom balíka. Skontrolujte preto čas každého kroku.
 
-Peek zostáva pri sledovaní HYWL: ak vám predajca dá číslo doručujúcej spoločnosti, pridajte ho ako samostatný balík. Kým máte balík otvorený alebo v deň doručenia so zapnutými notifikáciami, kontroluje Peek až každých 10 minút. So záznamom `Dispatching` alebo `出门投递` ukazuje balík „Out for delivery“ a za rovnakých podmienok kontroluje Peek až každé 2 minúty, ale len kým odpovedá vlastné sledovanie HYWL, v deň tohto kroku a od 6:00 miestneho času; kým odpovedajú sledovacie služby, je to každú hodinu a v ten deň až každých 15 minút len vtedy, keď máte balík otvorený alebo zapnuté notifikácie. Inak, a po dvoch dňoch bez správ (po 12 hodinách, kým balík stále ukazuje „Label created“ alebo „Received by carrier“), kontroluje Peek každú hodinu. Môže upozorňovať na každý sken, len na dôležité kroky alebo len na doručenie: „Important steps“ zahŕňa `Dispatching` a `Delivered`, nie vývozné clo či triedenie HYWL. Peek nemôže za vás kontaktovať HYWL ani predajcu.
+Peek zostáva pri sledovaní HYWL: ak vám predajca dá číslo doručujúcej spoločnosti, pridajte ho ako samostatný balík. Kým máte balík otvorený alebo v deň doručenia so zapnutými notifikáciami, kontroluje Peek až každých 10 minút. So záznamom `Dispatching` alebo `出门投递` ukazuje balík „Out for delivery“ a za rovnakých podmienok kontroluje Peek až každé 2 minúty, ale len kým odpovedá vlastné sledovanie HYWL, v deň tohto kroku a od 6:00 miestneho času; kým odpovedajú sledovacie služby, je to každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút len vtedy, keď máte balík otvorený alebo zapnuté notifikácie. Inak, a po dvoch dňoch bez správ (po 12 hodinách, kým balík stále ukazuje „Label created“ alebo „Received by carrier“), kontroluje Peek každú hodinu a po siedmich dňoch bez správ v stave „Label created“ raz za 6 hodín. Môže upozorňovať na každý sken, len na dôležité kroky alebo len na doručenie: „Important steps“ zahŕňa `Dispatching` a `Delivered`, nie vývozné colné konanie či triedenie HYWL. Peek nemôže za vás kontaktovať HYWL ani predajcu.
 
 ## Otázky o sledovaní HYWL
 

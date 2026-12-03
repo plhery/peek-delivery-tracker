@@ -20,7 +20,7 @@ HYWL:n numerot ovat kahta muotoa, molemmat 15 merkkiä pitkiä. Keksityillä mer
 
 Mikään muu Peekin luettelon kuljetusyhtiö ei käytä kumpaakaan muotoa, mutta molemmat ovat vain heikkoja osumia, joten Peek varmistaa asian HYWL:n seurannasta ennen kuin luokittelee numeron HYWL:n numeroksi (lisää alla). Välilyönnit, viivat ja pienet kirjaimet eivät haittaa Peekissä. HYWL:n oma seuranta lukee numeron täsmälleen kirjoitetussa muodossa, joten kirjoita se sinne isoilla kirjaimilla.
 
-**Mistä sen löytää.** Myyjä varaa paketin HYWL:ltä ja välittää numeron lähetyssähköpostissa tai tilaussivullasi. Jos et löydä sitä, katso [miten löydät seurantanumeron](guide:find-tracking-number).
+**Mistä sen löytää.** Myyjä varaa kuljetuksen HYWL:ltä ja välittää numeron lähetyssähköpostissa tai tilaussivullasi. Jos et löydä sitä, katso [miten löydät seurantanumeron](guide:find-tracking-number).
 
 **Seurantalinkki.** Linkki HYWL:n seurantaan, joka päättyy merkkijonoon `?number=` tai `?trackingNumber=` ja numeroon, avaa juuri kyseisen paketin. Liitä koko linkki Peekiin: se lukee numeron ja kirjaa paketin suoraan Huiyi Logisticsille.
 
@@ -55,7 +55,7 @@ Sanamuodot kertovat enemmän. Siinä järjestyksessä kuin paketti ne saa:
 | `Dispatching`, `出门投递` | Jakelussa. | "Out for delivery" |
 | `Delivered`, `已妥投` | Toimitettu. | "Delivered" |
 
-**Paikat.** HYWL:n vaiheet kotimaassasi mainitsevat paikkakuntasi ja postinumerosi, ja ensimmäinen vaihe paikkakunnan ja toimistokoodin. Peek säilyttää vain paikkakunnan ja leikkaa pois kaiken nimen sanojen "signed by" tai 签收人 perästä.
+**Paikat.** HYWL:n vaiheet kotimaassasi mainitsevat paikkakuntasi ja postinumerosi, ja ensimmäinen vaihe paikkakunnan ja toimistokoodin. Peek antaa kunkin vaiheen paikaksi vain paikkakunnan, mutta vaiheen teksti säilyttää postinumeron ja nimen sanojen "signed by" tai 签收人 perässä sellaisina kuin HYWL ne kirjoittaa. Jaettu linkki näyttää toimituksen muodossa "Delivered" ja jättää pois muut vaiheet, joissa mainitaan paikkakuntasi ja postinumerosi.
 
 **Kaksikieliset vaiheet.** Kun HYWL kirjoittaa vaiheen englanniksi ja sitten kiinaksi samalla paikalla (esimerkiksi `Dispatching`, sitten `出门投递`), Peek säilyttää vain englanninkielisen puoliskon ja paikan hakasuluissa.
 
@@ -81,13 +81,13 @@ HYWL:n omat vaiheet jatkuvat toimitukseen saakka: `Dispatching`, sitten `Deliver
 
 **`Delivered`, mutta mitään ei tullut.** Tarkista ensin vaiheen kellonaika: jos se on vielä tulevaisuudessa, vaihe ei ole tapahtunut. Jos aika on jo mennyt, kerro myyjälle ja kysy, mikä yhtiö teki toimituksen. Katso [merkitty toimitetuksi, mutta ei saapunut](guide:delivered-not-received).
 
-**Kadonnut tai palautettu.** Myyjä varasi paketin HYWL:ltä, joten myyjältä tai markkinapaikalta pyydät hyvitystä tai uutta pakettia. Katso [kadonneet paketit](guide:lost-parcel) ja [palautettu lähettäjälle](guide:returned-to-sender).
+**Kadonnut tai palautettu.** Myyjä varasi kuljetuksen HYWL:ltä, joten myyjältä tai markkinapaikalta pyydät hyvitystä tai uutta pakettia. Katso [kadonneet paketit](guide:lost-parcel) ja [palautettu lähettäjälle](guide:returned-to-sender).
 
 ## HYWL:n puhelinnumero ja asiakaspalvelu
 
-Tarkistettu 30. lokakuuta 2026: HYWL:n verkkosivusto on kiinankielinen ja suunnattu lähetyksiä varaaville myyjille. Se ilmoittaa osoitteen Shenzhenin Yantianin alueella sekä merkinnän 待补充 ("lisätään myöhemmin") puhelinnumeron ja sähköpostiosoitteen kohdalla.
+Tarkistettu 30. lokakuuta 2026: HYWL:n verkkosivusto on kiinankielinen ja suunnattu kuljetuksia varaaville myyjille. Se ilmoittaa osoitteen Shenzhenin Yantianin alueella sekä merkinnän 待补充 ("lisätään myöhemmin") puhelinnumeron ja sähköpostiosoitteen kohdalla.
 
-Myyjä varasi paketin HYWL:ltä ja vastaa tilaustasi koskeviin kysymyksiin, ja markkinapaikka, jollei myyjä vastaa.
+Myyjä varasi kuljetuksen HYWL:ltä ja vastaa tilaustasi koskeviin kysymyksiin, ja markkinapaikka, jollei myyjä vastaa.
 
 ## HYWL-paketin seuranta Peekissä
 
@@ -95,11 +95,11 @@ Myyjä varasi paketin HYWL:ltä ja vastaa tilaustasi koskeviin kysymyksiin, ja m
 
 Jos lisäät TRK-numeron valitsematta kuljetusyhtiötä eikä HYWL vielä listaa sitä, Peek näyttää tekstit "Probably Huiyi Logistics" ja "Waiting for Huiyi Logistics’s first scan" ja jatkaa kysymistä. Viikon kuluttua se pyytää tarkistamaan numeron tai valitsemaan toisen kuljetusyhtiön.
 
-Peek näyttää tilan, jokaisen vaiheen paikkakuntineen sekä kohdemaan, kun HYWL:n kirjaus sen antaa. Se lukee Kiinan vaiheet Pekingin ajassa, päättelee muiden kellonajan paikasta tai osuudesta ja näyttää jokaisen ajan laitteesi aikavyöhykkeessä uusin ylimpänä; osoitteessa peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy riviin "Times are in your time zone:" ja vyöhykkeen nimeen. Se jättää pois postinumerot ja lähtömaan. HYWL ei anna arvioitua toimituspäivää, painoa, toimitusyhtiötä tai sen numeroa, lähettäjän tai vastaanottajan nimeä eikä toimitustodistusta, joten Peek ei näytä mitään niistä.
+Peek näyttää tilan, jokaisen vaiheen paikkakuntineen sekä kohdemaan, kun HYWL:n kirjaus sen antaa. Se lukee Kiinan vaiheet Pekingin ajassa, päättelee muiden kellonajan paikasta tai osuudesta ja näyttää jokaisen ajan laitteesi aikavyöhykkeessä uusin ylimpänä; osoitteessa peektracker.com sekä iPhone- ja Android-sovelluksissa historia päättyy riviin "Times are in your time zone:" ja vyöhykkeen nimeen. Se jättää pois lähtömaan. Kun paketti on matkalla, oman karttasi reitti voi päättyä paikkakunnallesi; jaetut linkit eivät näytä sitä. HYWL ei anna arvioitua toimituspäivää, painoa, toimitusyhtiötä tai sen numeroa, lähettäjän tai vastaanottajan nimeä eikä toimitustodistusta, joten Peek ei näytä mitään niistä.
 
 Kun HYWL:n seurantaan ei saada yhteyttä, Peek kysyy sen sijaan seurantapalveluilta ja näyttää niiden tallentaman historian niiden omin sanoin. Niiden kopioissa voi olla eteenpäin päivättyjä vaiheita, mutta yli tuntia Peekin tarkistushetken jälkeiseksi päivätty vaihe ei koskaan muutu paketin tilaksi. Tarkista siis jokaisen vaiheen aika.
 
-Peek pysyy HYWL:n seurannassa: jos myyjä antaa sinulle toimitusyhtiön numeron, lisää se omaksi paketikseen. Kun paketti on sinulla auki tai toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa tilan jopa 10 minuutin välein. Vaiheella `Dispatching` tai `出门投递` paketti näyttää tilan "Out for delivery", ja samoilla ehdoilla Peek tarkistaa jopa 2 minuutin välein, mutta vain kun HYWL:n oma seuranta vastaa, kyseisen vaiheen päivänä ja klo 6:00 paikallista aikaa alkaen; seurantapalveluiden vastatessa tahti on kerran tunnissa ja sinä päivänä jopa 15 minuutin välein vain, kun paketti on sinulla auki tai ilmoitukset päällä. Muulloin ja kahden päivän hiljaisuuden jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä tilaa "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituksesta: "Important steps" kattaa kohdat `Dispatching` ja `Delivered`, ei HYWL:n vientitullausta tai lajittelua. Peek ei voi ottaa puolestasi yhteyttä HYWL:ään tai myyjään.
+Peek pysyy HYWL:n seurannassa: jos myyjä antaa sinulle toimitusyhtiön numeron, lisää se omaksi paketikseen. Kun paketti on sinulla auki tai toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa tilan jopa 10 minuutin välein. Vaiheella `Dispatching` tai `出门投递` paketti näyttää tilan "Out for delivery", ja samoilla ehdoilla Peek tarkistaa jopa 2 minuutin välein, mutta vain kun HYWL:n oma seuranta vastaa, kyseisen vaiheen päivänä ja klo 6:00 paikallista aikaa alkaen; seurantapalveluiden vastatessa tahti on kerran tunnissa, hiljaisen vuorokauden jälkeen 3 tunnin välein ja sinä päivänä jopa 15 minuutin välein vain, kun paketti on sinulla auki tai ilmoitukset päällä. Muulloin ja kahden päivän hiljaisuuden jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä tilaa "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituksesta: "Important steps" kattaa kohdat `Dispatching` ja `Delivered`, ei HYWL:n vientitullausta tai lajittelua. Peek ei voi ottaa puolestasi yhteyttä HYWL:ään tai myyjään.
 
 ## Kysymyksiä HYWL-seurannasta
 
@@ -121,7 +121,7 @@ HYWL ei kerro sitä, eikä sen seuranta anna toimitusyhtiötä tai numeroa; Peek
 
 ### Keneen otan yhteyttä kadonneesta HYWL-paketista?
 
-Myyjään, jolta tilasit: se varasi paketin HYWL:ltä. HYWL:n verkkosivustolla ei ole puhelinnumeroa tai sähköpostiosoitetta, vain 待补充 ("lisätään myöhemmin").
+Myyjään, jolta tilasit: se varasi kuljetuksen HYWL:ltä. HYWL:n verkkosivustolla ei ole puhelinnumeroa tai sähköpostiosoitetta, vain 待补充 ("lisätään myöhemmin").
 
 :::sources
 - [Huiyi Logistics: 深圳市汇一物流有限公司 (home page)](https://www.szhywl.it.com/) – yhtiön nimi, Shenzhen, 2013, asiakkaat ja palvelut, toimitus ulkomaille, seurannan kaksi painiketta, osoite Yantianissa, puhelin ja sähköposti "lisätään myöhemmin"

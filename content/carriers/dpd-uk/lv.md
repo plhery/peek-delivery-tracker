@@ -65,7 +65,7 @@ DPD UK izsekošana ir tikai angļu valodā. Šīs ir rindas, ko rāda lielākā 
 
 **Importa maksājumi.** Sūtījumiem no valstīm ārpus Apvienotās Karalistes var tikt piemērots PVN vai muitas nodoklis, ko izraksta piegādes uzņēmums. GOV.UK norāda, ka šis uzņēmums parasti glabā sūtījumu aptuveni 3 nedēļas un nesamaksāšanas gadījumā atgriež sūtītājam.
 
-> DPD nekad nelūdz Jums maksāt „redelivery fee“ caur saiti e-pastā, SMS vai iMessage. Ziņojums no e-pasta adreses vai nejauša numura „DPD“ vietā ir krāpšana. Pārsūtiet aizdomīgas SMS uz 7726. DPD norāda, ka tā automātiskie paziņojumi pienāk SMS, nevis iMessage, un tā saites izmanto tikai paša vietnes dpd.co.uk, dpdlocal.co.uk un dpdgroup.co.uk: līdzīgi rakstīti nosaukumi ir krāpšana. Ziņojiet par aizdomīgiem e-pastiem uz report@phishing.gov.uk.
+> DPD nekad nelūdz Jums maksāt „redelivery fee“ caur saiti e-pastā, SMS vai iMessage. Ziņojums no e-pasta adreses vai nejauša numura „DPD“ vietā ir krāpšana. Pārsūtiet aizdomīgas SMS uz 7726. DPD norāda, ka tagad sūta savus paziņojumus pa WhatsApp vai, ja neizmantojat WhatsApp, pa SMS, nekad pa iMessage, un tā saites izmanto tikai paša vietnes dpd.co.uk, dpdlocal.co.uk un dpdgroup.co.uk: līdzīgi rakstīti nosaukumi ir krāpšana. Ziņojiet par aizdomīgiem e-pastiem uz report@phishing.gov.uk.
 
 ## DPD UK kontakttālrunis un klientu apkalpošana
 
@@ -84,7 +84,7 @@ DPD UK skenējumos nav laika joslas: Peek tos lasa pēc Apvienotās Karalistes l
 
 DPD nenorāda vietu saviem skenējumiem, un Peek nelasa DPD paredzamo dienu vai Predict logu. Tas izlaiž Jūsu datus, atsauces un piegādes fotoattēlus. Peek rāda veikalu, kas pasūtīja piegādi, kā „From …“, kā to nosauc DPD lapa, izņemot sūtījumam, ko sūtītājs nodeva Pickup Shop punktā: konts, kas pasūtīja šo etiķeti, to nenosūtīja (uz atgriešanas etiķetes tas ir veikals, uz kuru sūtījums atgriežas). DPD atkārtoti izmanto numurus pēc dažiem mēnešiem, tāpēc vecs numurs var rādīt jaunāku sūtījumu.
 
-Kamēr sūtījums Jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz reizei ik pēc 10 minūtēm vai līdz reizei ik pēc 2 minūtēm no 6:00 pēc Apvienotās Karalistes laika dienā, kad DPD norāda, ka sūtījums ir nodots piegādei, kamēr atbild paša DPD UK izsekošanas rīks (caur izsekošanas servisiem – līdz reizei ik pēc 15 minūtēm); citādi reizi stundā. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā. Tā paziņojumi var aptvert katru skenējumu, tikai svarīgus soļus (piegādi, saņemšanu, muitu, neveiksmīgus mēģinājumus un atgriešanu) vai tikai piegādes dienu. Tas nevar Jūsu vietā mainīt piegādi: izmantojiet DPD izsekošanas lapu vai lietotni.
+Kamēr sūtījums Jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz reizei ik pēc 10 minūtēm vai līdz reizei ik pēc 2 minūtēm no 6:00 pēc Apvienotās Karalistes laika dienā, kad DPD norāda, ka sūtījums ir nodots piegādei, kamēr atbild paša DPD UK izsekošanas rīks; citādi reizi stundā. Caur izsekošanas servisiem Peek pārbauda reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz reizei ik pēc 15 minūtēm dienā, kad sūtījums ir nodots piegādei, ar to pašu nosacījumu. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Tā paziņojumi var aptvert katru skenējumu, tikai svarīgus soļus (piegādi, saņemšanu, muitu, neveiksmīgus mēģinājumus un atgriešanu) vai tikai piegādes dienu. Tas nevar Jūsu vietā mainīt piegādi: izmantojiet DPD izsekošanas lapu vai lietotni.
 
 ## Jautājumi par DPD UK izsekošanu
 
@@ -113,7 +113,7 @@ Nē. DPD UK pārvalda DPDgroup UK Ltd, un tas pieder Geopost, kas ir Francijas [
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – tālrunis, darba laiks un paredzamā gaidīšana, čats, lietotnes čats un zvani no lietotnes pirmie rindā (lasīts 2026. gada 14. novembrī)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – vienas stundas logs, 15 minūšu logs, šofera vārds, piegādes iespējas, uzlabojumi pirms 10:30 vai 12:00, pēcpusdienā, sestdienā vai svētdienā (lasīts 2026. gada 14. novembrī)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – izsekošanas lauki, saņemšanas termiņš, kavēšanās, importa maksājumi, statusu formulējumi
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS sūtītāju nosaukumi, brīdinājums par krāpšanu, 7726, paziņojumi SMS, saišu vietnes, report@phishing.gov.uk (lasīts 2026. gada 8. novembrī)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS sūtītāju nosaukumi, brīdinājums par krāpšanu, 7726, paziņojumi pa WhatsApp vai SMS, saišu vietnes, report@phishing.gov.uk (lasīts 2026. gada 3. decembrī)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – pārvirzīšana ceļā uz Pickup punktu
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – piegādes iespējas lietotnē, pakomāts
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – DPD UK un DPD Local sūtījumi, zvans un čats lietotnē

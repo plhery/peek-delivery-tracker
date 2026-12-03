@@ -65,7 +65,7 @@ DPD UK jälgimine on ainult inglise keeles. Need on read, mida enamik pakke jär
 
 **Impordimaksud.** Väljastpoolt Ühendkuningriiki tulevatele pakkidele võib lisanduda käibemaks või tollimaks, mille arve esitab tarneettevõte. GOV.UK ütleb, et see ettevõte hoiab pakki tavaliselt umbes 3 nädalat ja saadab maksmata jätmisel saatjale tagasi.
 
-> DPD ei palu sul kunagi maksta „redelivery fee“ tasu e-kirjas, SMS-is või iMessage'is oleva lingi kaudu. Sõnum e-posti aadressilt või suvaliselt numbrilt saatja „DPD“ asemel on pettus. Edasta kahtlased SMS-id numbrile 7726. DPD ütleb, et tema automaatsed teavitused tulevad SMS-iga, mitte iMessage'iga, ning tema lingid kasutavad ainult oma saite dpd.co.uk, dpdlocal.co.uk ja dpdgroup.co.uk: sarnased kirjapildid on pettused. Teata kahtlastest e-kirjadest aadressil report@phishing.gov.uk.
+> DPD ei palu sul kunagi maksta „redelivery fee“ tasu e-kirjas, SMS-is või iMessage'is oleva lingi kaudu. Sõnum e-posti aadressilt või suvaliselt numbrilt saatja „DPD“ asemel on pettus. Edasta kahtlased SMS-id numbrile 7726. DPD ütleb, et saadab nüüd oma teavitusi WhatsAppi kaudu või, kui sa WhatsAppi ei kasuta, SMS-iga, mitte kunagi iMessage'iga, ning tema lingid kasutavad ainult oma saite dpd.co.uk, dpdlocal.co.uk ja dpdgroup.co.uk: sarnased kirjapildid on pettused. Teata kahtlastest e-kirjadest aadressil report@phishing.gov.uk.
 
 ## DPD UK kontaktnumber ja klienditeenindus
 
@@ -84,7 +84,7 @@ DPD UK skaneeringutel puudub ajavöönd: Peek loeb neid Ühendkuningriigi aja j�
 
 DPD ei anna oma skaneeringutele asukohta ning Peek ei loe DPD eeldatavat päeva ega Predicti akent. See jätab välja sinu andmed, viited ja tarnefotod. Peek näitab tarne tellinud poodi kujul „From …“, nii nagu DPD leht seda nimetab, välja arvatud paki puhul, mille saatja andis üle Pickup Shopis: selle sildi tellinud konto ei saatnud pakki (tagastussildil on see pood, kuhu pakk tagasi läheb). DPD võtab numbrid mõne kuu pärast uuesti kasutusse, nii et vana number võib näidata uuemat pakki.
 
-Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või kuni iga 2 minuti järel alates kella 6:00 Ühendkuningriigi aja järgi päeval, mil DPD ütleb, et pakk on kohaletoimetamisel, kuni vastab DPD UK enda jälgimisleht (jälgimisteenuste kaudu kuni iga 15 minuti järel); muul ajal kord tunnis. Pärast kaht uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis. Selle teavitused võivad katta iga skaneeringu, ainult olulised sammud (tarne, järeletulemine, toll, ebaõnnestunud katsed ja tagastused) või ainult tarnepäeva. See ei saa sinu eest tarnet muuta: kasuta DPD jälgimislehte või äppi.
+Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel või kuni iga 2 minuti järel alates kella 6:00 Ühendkuningriigi aja järgi päeval, mil DPD ütleb, et pakk on kohaletoimetamisel, kuni vastab DPD UK enda jälgimisleht; muul ajal kord tunnis. Jälgimisteenuste kaudu kontrollib Peek kord tunnis, pärast vaikset päeva iga 3 tunni järel ja päeval, mil pakk on kohaletoimetamisel, kuni iga 15 minuti järel, samal tingimusel. Pärast kaht uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Selle teavitused võivad katta iga skaneeringu, ainult olulised sammud (tarne, järeletulemine, toll, ebaõnnestunud katsed ja tagastused) või ainult tarnepäeva. See ei saa sinu eest tarnet muuta: kasuta DPD jälgimislehte või äppi.
 
 ## Küsimused DPD UK jälgimise kohta
 
@@ -113,7 +113,7 @@ Ei. DPD UK-d haldab DPDgroup UK Ltd ja see kuulub Geopostile, mis on osa Prantsu
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – telefon, tööajad ja eeldatav ooteaeg, vestlus, äpivestlus ja kõned äpist järjekorra etteotsa (loetud 14. november 2026)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – ühetunnine aken, 15-minutiline vahemik, juhi nimi, tarnevalikud, täiendused enne 10:30 või 12:00, pärastlõuna, laupäev või pühapäev (loetud 14. november 2026)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – jälgimisväljad, järeletulemise tähtaeg, hilinemised, impordimaksud, staatuste sõnastused
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS-i saatjate nimed, pettusehoiatus, 7726, SMS-teavitused, linkide veebisaidid, report@phishing.gov.uk (loetud 8. november 2026)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS-i saatjate nimed, pettusehoiatus, 7726, teavitused WhatsAppi või SMS-i kaudu, linkide veebisaidid, report@phishing.gov.uk (loetud 3. detsember 2026)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – teel olles suunamine Pickup-punkti
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – äpi tarnevalikud, pakiautomaat
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – DPD UK ja DPD Local pakid, kõne ja vestlus äpis

@@ -63,15 +63,15 @@ Praćenje DPD UK-a dostupno je samo na engleskom. Ovo su reci koje pokazuje već
 
 **Nedostavljen.** DPD može vratiti paket koji ne može dostaviti nakon najmanje 5 kalendarskih dana.
 
-**Uvozne pristojbe.** Paketi izvan Ujedinjenog Kraljevstva mogu imati PDV ili carinu koje naplaćuje dostavna tvrtka. GOV.UK navodi da ta tvrtka paket obično drži oko 3 tjedna, a zatim ga vraća pošiljatelju ako ostane neplaćen.
+**Uvozne pristojbe.** Paketi iz zemalja izvan Ujedinjenog Kraljevstva mogu imati PDV ili carinu koje naplaćuje dostavna tvrtka. GOV.UK navodi da ta tvrtka paket obično drži oko 3 tjedna, a zatim ga vraća pošiljatelju ako ostane neplaćen.
 
-> DPD Vas nikada ne traži da platite „redelivery fee“ putem poveznice u e-poruci, SMS-u ili iMessageu. Poruka s adrese e-pošte ili nasumičnog broja umjesto „DPD“ je prijevara. Sumnjive SMS-ove proslijedite na 7726. DPD navodi da njegove automatske obavijesti stižu SMS-om, ne putem iMessagea, te da njegove poveznice koriste samo njegove vlastite stranice dpd.co.uk, dpdlocal.co.uk i dpdgroup.co.uk: slični nazivi su prijevare. Sumnjive e-poruke prijavite na report@phishing.gov.uk.
+> DPD Vas nikada ne traži da platite „redelivery fee“ putem poveznice u e-poruci, SMS-u ili iMessageu. Poruka s adrese e-pošte ili nasumičnog broja umjesto „DPD“ je prijevara. Sumnjive SMS-ove proslijedite na 7726. DPD navodi da sada svoje obavijesti šalje putem WhatsAppa ili, ako ne koristite WhatsApp, SMS-om, nikada putem iMessagea, te da njegove poveznice koriste samo njegove vlastite stranice dpd.co.uk, dpdlocal.co.uk i dpdgroup.co.uk: slični nazivi su prijevare. Sumnjive e-poruke prijavite na report@phishing.gov.uk.
 
 ## Kontakt telefon i korisnička služba DPD UK-a
 
 Kako je navedeno na dpd.co.uk 14. studenoga 2026.:
 
-- **Telefon:** 0121 275 0500, ponedjeljak do petak 8:00 do 18:30, subota 8:00 do 16:00, nedjelja 9:00 do 15:00, osim državnih praznika. DPD očekuje čekanje od 5 do 10 minuta. Pripremite broj paketa i poštanski broj.
+- **Telefon:** 0121 275 0500, ponedjeljak do petak 8:00 do 18:30, subota 8:00 do 16:00, nedjelja 9:00 do 15:00, osim državnih praznika. DPD navodi čekanje od 5 do 10 minuta. Pripremite broj paketa i poštanski broj.
 - **Chat:** na [stranici za kontakt](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp), koja navodi da radi 24/7; unesite referentni broj i poštanski broj dostave da biste započeli.
 - **DPD aplikacija:** chat ili poziv putem tipki ispod karte praćenja; DPD navodi da poziv iz aplikacije ide na početak reda čekanja.
 - **Pošta:** Customer Services, DPD UK, Roebuck Lane, Smethwick, B66 1BY.
@@ -84,7 +84,7 @@ Skeniranja DPD UK-a nemaju vremensku zonu: Peek ih čita po britanskom vremenu, 
 
 DPD ne navodi mjesto za svoja skeniranja, a Peek ne čita očekivani dan ni Predict termin DPD-a. Izostavlja Vaše podatke, reference i fotografije dostave. Peek prikazuje trgovinu koja je naručila dostavu kao „From …“, kako je navodi stranica DPD-a, osim kod paketa koji je pošiljatelj predao u Pickup Shopu: račun koji je naručio tu naljepnicu nije ga poslao (na povratnoj naljepnici to je trgovina kojoj se paket vraća). DPD ponovno koristi brojeve nakon nekoliko mjeseci, pa stari broj može prikazati noviji paket.
 
-Dok imate paket otvoren, ili na dan njegove dostave uz uključene obavijesti, Peek provjerava do svakih 10 minuta, ili do svake 2 minute od 6:00 po britanskom vremenu na dan kada DPD navodi da je paket na dostavi, dok odgovara vlastiti sustav praćenja DPD UK-a (putem servisa za praćenje do svakih 15 minuta); inače svakog sata. Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svakog sata. Njegove obavijesti mogu pokrivati svako skeniranje, samo važne korake (dostava, preuzimanje, carina, neuspjeli pokušaji i povrati) ili samo dan dostave. Ne može promijeniti dostavu umjesto Vas: upotrijebite DPD-ovu stranicu za praćenje ili aplikaciju.
+Dok imate paket otvoren, ili na dan njegove dostave uz uključene obavijesti, Peek provjerava do svakih 10 minuta, ili do svake 2 minute od 6:00 po britanskom vremenu na dan kada DPD navodi da je paket na dostavi, dok odgovara vlastiti sustav praćenja DPD UK-a; inače svakog sata. Putem servisa za praćenje provjerava svakog sata, svaka 3 sata nakon mirnog dana i do svakih 15 minuta na dan kada je paket na dostavi, pod istim uvjetom. Nakon dva dana bez novosti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“) Peek provjerava svakog sata, a svakih 6 sati nakon sedam dana bez novosti na „Label created“. Njegove obavijesti mogu pokrivati svako skeniranje, samo važne korake (dostava, preuzimanje, carina, neuspjeli pokušaji i povrati) ili samo dan dostave. Ne može promijeniti dostavu umjesto Vas: upotrijebite DPD-ovu stranicu za praćenje ili aplikaciju.
 
 ## Pitanja o praćenju DPD UK-a
 
@@ -113,7 +113,7 @@ Ne. DPD UK vodi DPDgroup UK Ltd i pripada Geopostu, koji je dio francuske grupe 
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – telefon, radno vrijeme i očekivano čekanje, chat, chat u aplikaciji i pozivi iz aplikacije prvi u redu (pročitano 14. studenoga 2026.)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – jednosatni termin, 15-minutni termin, ime vozača, opcije dostave, nadogradnje prije 10:30 ili 12:00, poslijepodne, subota ili nedjelja (pročitano 14. studenoga 2026.)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – polja praćenja, rok za preuzimanje, kašnjenja, uvozne pristojbe, tekstovi statusa
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – nazivi pošiljatelja SMS-a, upozorenje o prijevarama, 7726, obavijesti SMS-om, stranice koje poveznice koriste, report@phishing.gov.uk (pročitano 8. studenoga 2026.)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – nazivi pošiljatelja SMS-a, upozorenje o prijevarama, 7726, obavijesti putem WhatsAppa ili SMS-a, stranice koje poveznice koriste, report@phishing.gov.uk (pročitano 3. prosinca 2026.)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – preusmjeravanje u tranzitu na Pickup mjesto
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – mogućnosti dostave u aplikaciji, paketomat
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – paketi DPD UK i DPD Local, poziv i chat u aplikaciji

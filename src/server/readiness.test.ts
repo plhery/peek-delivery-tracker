@@ -107,3 +107,24 @@ it('logs a health check that fails while the server shuts down at info, and any 
     expect.objectContaining({ level: 'info', method: 'HEAD', route: '/health', status: 503 }),
   ]);
 });
+it('waits for a new server’s first worker poll at info for 120 s, then fails readiness at error', async () => {
+  const output = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  configure();
+  vi.mocked(background.backgroundState).mockReturnValue({ ...background.backgroundState()!, workerHeartbeat: null });
+  const probe = vi.spyOn(SupabaseServiceClient.prototype, 'probeReadiness');
+  const uptime = vi.spyOn(process, 'uptime').mockReturnValue(15);
+  expect(await deliveryServiceReadiness()).toBe('starting');
+  const response = await GET(new NextRequest('https://delivery.test/health'), { params: Promise.resolve({}) });
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({ ok: false, starting: true });
+  expect((await HEAD(new NextRequest('https://delivery.test/health', { method: 'HEAD' }), { params: Promise.resolve({}) })).status).toBe(503);
+  uptime.mockReturnValue(121);
+  expect(await deliveryServiceReadiness()).toBe('worker');
+  expect((await GET(new NextRequest('https://delivery.test/health'), { params: Promise.resolve({}) })).status).toBe(503);
+  expect(probe).not.toHaveBeenCalled();
+  const lines = (calls: unknown[][]) => calls.map(([line]) => JSON.parse(String(line)))
+    .filter((line) => line.event === 'http_request').map(({ level, method }) => ({ level, method }));
+  expect(lines(output.mock.calls)).toEqual([{ level: 'info', method: 'GET' }, { level: 'info', method: 'HEAD' }]);
+  expect(lines(errors.mock.calls)).toEqual([{ level: 'error', method: 'GET' }]);
+});

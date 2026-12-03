@@ -188,7 +188,9 @@ Google's servers fetch it like Apple's, so the same rule about edge protection a
 - Expose port `3000` behind HTTPS.
 - `GET /health` returns `{"ok": true}` when the database answers within 2.5 s and the
   worker has polled or renewed a job in the last 120 s. Otherwise it returns 503, with
-  `{"ok": false, "draining": true}` once the server is shutting down.
+  `{"ok": false, "starting": true}` until a server's worker first polls, in its first 120 s,
+  and `{"ok": false, "draining": true}` once the server is shutting down. Those two log at
+  info, any other 503 at error.
   `GET /health/live` checks the process only, and names the image's commit.
 - Set `TRUST_PROXY_HEADERS=true` only if a trusted proxy overwrites `CF-Connecting-IP`,
   `X-Real-IP` and `X-Forwarded-For`. Without it, every visitor without an account shares

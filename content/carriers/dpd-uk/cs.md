@@ -65,7 +65,7 @@ Sledování DPD UK je pouze v angličtině. Toto jsou řádky, které většina 
 
 **Dovozní poplatky.** Zásilky ze zemí mimo Spojené království mohou podléhat DPH nebo clu, které účtuje doručovací společnost. GOV.UK uvádí, že tato společnost balík běžně drží zhruba 3 týdny a při nezaplacení ho vrátí odesílateli.
 
-> DPD Vás nikdy nežádá o zaplacení „redelivery fee“ přes odkaz v e-mailu, SMS nebo iMessage. Zpráva z e-mailové adresy nebo náhodného čísla místo „DPD“ je podvod. Podezřelé SMS přepošlete na 7726. DPD uvádí, že jeho automatická upozornění chodí přes SMS, ne iMessage, a jeho odkazy používají pouze vlastní weby dpd.co.uk, dpdlocal.co.uk a dpdgroup.co.uk: podobné adresy jsou podvody. Podezřelé e-maily hlaste na report@phishing.gov.uk.
+> DPD Vás nikdy nežádá o zaplacení „redelivery fee“ přes odkaz v e-mailu, SMS nebo iMessage. Zpráva z e-mailové adresy nebo náhodného čísla místo „DPD“ je podvod. Podezřelé SMS přepošlete na 7726. DPD uvádí, že aktualizace nyní posílá přes WhatsApp, a pokud WhatsApp nepoužíváte, přes SMS, nikdy přes iMessage, a jeho odkazy používají pouze vlastní weby dpd.co.uk, dpdlocal.co.uk a dpdgroup.co.uk: podobné adresy jsou podvody. Podezřelé e-maily hlaste na report@phishing.gov.uk.
 
 ## Kontaktní číslo a zákaznický servis DPD UK
 
@@ -84,7 +84,7 @@ Skeny DPD UK nemají časové pásmo: Peek je čte podle britského času, zobra
 
 DPD neuvádí u svých skenů místo a Peek nenačítá očekávaný den ani okno Predict od DPD. Vynechává Vaše údaje, reference a fotografie z doručení. Peek zobrazuje obchod, který objednal doručení, jako „From …“ podle názvu na stránce DPD, kromě balíku, který odesílatel podal v Pickup Shopu: účet, který objednal daný štítek, ho neodeslal (u vratného štítku jde o obchod, kam se balík vrací). DPD po několika měsících čísla znovu používá, takže staré číslo může zobrazovat novější zásilku.
 
-Dokud máte zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek až každých 10 minut, nebo až každé 2 minuty od 6:00 britského času v den, kdy DPD hlásí zásilku na doručení, dokud odpovídá vlastní tracker DPD UK (přes sledovací služby až každých 15 minut); jinak každou hodinu. Po dvou dnech bez zpráv (po 12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu. Jeho upozornění mohou pokrývat každý sken, jen důležité kroky (doručení, vyzvednutí, celnice, neúspěšné pokusy a vratky) nebo jen den doručení. Nemůže za Vás změnit doručení: použijte sledovací stránku nebo aplikaci DPD.
+Dokud máte zásilku otevřenou, nebo v den jejího doručení se zapnutými oznámeními, kontroluje Peek až každých 10 minut, nebo až každé 2 minuty od 6:00 britského času v den, kdy DPD hlásí zásilku na doručení, dokud odpovídá vlastní tracker DPD UK; jinak každou hodinu. Přes sledovací služby je to každou hodinu, po dni klidu každé 3 hodiny a v den, kdy je zásilka na doručení, až každých 15 minut za stejné podmínky. Po dvou dnech bez zpráv (po 12 hodinách, dokud zásilka stále zobrazuje „Label created“ nebo „Received by carrier“) kontroluje Peek každou hodinu a po sedmi dnech bez novinek ve stavu „Label created“ každých 6 hodin. Jeho upozornění mohou pokrývat každý sken, jen důležité kroky (doručení, vyzvednutí, celnice, neúspěšné pokusy a vratky) nebo jen den doručení. Nemůže za Vás změnit doručení: použijte sledovací stránku nebo aplikaci DPD.
 
 ## Časté dotazy ke sledování DPD UK
 
@@ -113,7 +113,7 @@ Ne. DPD UK provozuje společnost DPDgroup UK Ltd a patří do skupiny Geopost, k
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – telefon, provozní doba a očekávané čekání, chat, chat v aplikaci a hovory z aplikace na začátek fronty (čteno 14. listopadu 2026)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – hodinové okno, 15minutový slot, jméno řidiče, možnosti doručení, příplatky před 10:30 nebo 12:00, odpoledne, sobota nebo neděle (čteno 14. listopadu 2026)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – pole sledování, datum vyzvednutí, zpoždění, dovozní poplatky, formulace stavů
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – jména odesílatelů SMS, varování před podvody, 7726, upozornění přes SMS, weby v odkazech, report@phishing.gov.uk (čteno 8. listopadu 2026)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – jména odesílatelů SMS, varování před podvody, 7726, aktualizace přes WhatsApp nebo SMS, weby v odkazech, report@phishing.gov.uk (čteno 3. prosince 2026)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – přesměrování během cesty na výdejnu Pickup
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – možnosti doručení v aplikaci, box
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – balíky DPD UK a DPD Local, volání a chat v aplikaci

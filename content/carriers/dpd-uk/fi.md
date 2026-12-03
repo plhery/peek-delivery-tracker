@@ -1,6 +1,6 @@
 ---
 title: DPD UK seuranta: tilat, Pickup-pisteet ja yhteystiedot
-description: Seuraa DPD UK -pakettia pakettinumerolla tai käyntikortilla: tilojen merkitykset, 1 tunnin Predict-aikaikkunat, 6 000+ Pickup-pistettä ja 0121 275 0500.
+description: Seuraa DPD UK -pakettia pakettinumerolla tai saapumisilmoituskortilla: tilojen merkitykset, 1 tunnin Predict-aikaikkunat, 6 000+ Pickup-pistettä ja 0121 275 0500.
 slug: dpd-uk-paketin-seuranta
 published: 2026-12-03
 updated: 2026-12-03
@@ -65,7 +65,7 @@ DPD UK:n seuranta on vain englanniksi. Nämä ovat rivit, jotka useimmat paketit
 
 **Tuontimaksut.** Ison-Britannian ulkopuolelta saapuviin paketteihin voi sisältyä arvonlisävero tai tulli, jonka kuljetusyhtiö laskuttaa. GOV.UK kertoo, että yhtiö säilyttää pakettia yleensä noin 3 viikkoa ja palauttaa sen lähettäjälle, jos maksua ei makseta.
 
-> DPD ei koskaan pyydä sinua maksamaan "redelivery fee" -maksua sähköpostissa, tekstiviestissä tai iMessage-viestissä olevan linkin kautta. Viesti sähköpostiosoitteesta tai satunnaisesta numerosta lähettäjän "DPD" sijaan on huijaus. Välitä epäilyttävät tekstiviestit numeroon 7726. DPD sanoo, että sen automaattiset ilmoitukset tulevat tekstiviestillä, eivät iMessagella, ja sen linkit käyttävät vain sen omia sivustoja dpd.co.uk, dpdlocal.co.uk ja dpdgroup.co.uk: samankaltaiset kirjoitusasut ovat huijauksia. Ilmoita epäilyttävistä sähköposteista osoitteeseen report@phishing.gov.uk.
+> DPD ei koskaan pyydä sinua maksamaan "redelivery fee" -maksua sähköpostissa, tekstiviestissä tai iMessage-viestissä olevan linkin kautta. Viesti sähköpostiosoitteesta tai satunnaisesta numerosta lähettäjän "DPD" sijaan on huijaus. Välitä epäilyttävät tekstiviestit numeroon 7726. DPD sanoo, että se lähettää päivitykset nyt WhatsAppilla tai, jos et käytä WhatsAppia, tekstiviestillä, ei koskaan iMessagella, ja sen linkit käyttävät vain sen omia sivustoja dpd.co.uk, dpdlocal.co.uk ja dpdgroup.co.uk: samankaltaiset kirjoitusasut ovat huijauksia. Ilmoita epäilyttävistä sähköposteista osoitteeseen report@phishing.gov.uk.
 
 ## DPD UK puhelinnumero ja asiakaspalvelu
 
@@ -84,7 +84,7 @@ DPD UK:n skannauksissa ei ole aikavyöhykettä: Peek lukee ne Ison-Britannian aj
 
 DPD ei anna paikkakuntaa skannauksilleen, eikä Peek lue DPD:n arvioitua päivää tai Predict-ikkunaa. Se jättää pois tietosi, viitteet ja toimituskuvat. Peek näyttää toimituksen tilanneen kaupan muodossa "From …" DPD:n sivun mukaisesti, paitsi paketissa, jonka lähettäjä vei Pickup Shopiin: sen etiketin tilannut tili ei lähettänyt sitä (palautusetiketissä se on kauppa, jonne paketti palaa). DPD kierrättää numeroita muutaman kuukauden jälkeen, joten vanha numero voi näyttää uudemman paketin.
 
-Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa enintään 10 minuutin välein tai enintään 2 minuutin välein kello 6:00 Ison-Britannian aikaa alkaen päivänä, jona DPD ilmoittaa paketin olevan jakelussa, kunhan DPD UK:n oma seuranta vastaa (seurantapalveluiden kautta enintään 15 minuutin välein); muutoin tunnin välein. Kahden uutisettoman päivän jälkeen (12 tunnin kuluttua, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein. Sen ilmoitukset voivat kattaa jokaisen skannauksen, vain tärkeät vaiheet (toimitus, nouto, tulli, epäonnistuneet yritykset ja palautukset) tai vain toimituspäivän. Se ei voi muuttaa toimitusta puolestasi: käytä DPD:n seurantasivua tai sovellusta.
+Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa enintään 10 minuutin välein tai enintään 2 minuutin välein kello 6:00 Ison-Britannian aikaa alkaen päivänä, jona DPD ilmoittaa paketin olevan jakelussa, kunhan DPD UK:n oma seuranta vastaa; muutoin tunnin välein. Seurantapalveluiden kautta tahti on tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja enintään 15 minuutin välein päivänä, jona paketti on jakelussa, samalla ehdolla. Kahden uutisettoman päivän jälkeen (12 tunnin kuluttua, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Sen ilmoitukset voivat kattaa jokaisen skannauksen, vain tärkeät vaiheet (toimitus, nouto, tulli, epäonnistuneet yritykset ja palautukset) tai vain toimituspäivän. Se ei voi muuttaa toimitusta puolestasi: käytä DPD:n seurantasivua tai sovellusta.
 
 ## Kysymyksiä DPD UK -seurannasta
 
@@ -109,11 +109,11 @@ Soita numeroon 0121 275 0500 (maanantaista perjantaihin 8:00–18:30, lauantaina
 Ei. DPD UK:ta ylläpitää DPDgroup UK Ltd, ja se kuuluu Geopostille, joka on osa ranskalaista [La Poste](carrier:la-poste) -konsernia.
 
 :::sources
-- [DPD UK: Help](https://www.dpd.co.uk/content/how-can-we-help/index.jsp) – pakettinumero, käyntikortti, tunnin aikaikkuna, naapuri, turvallinen paikka, Pickup-pisteet, henkilötodistus, epäonnistunut toimitus, minne kuljettaja jätti kortin, osoitteenmuutos, yritys (luettu 8. marraskuuta 2026)
+- [DPD UK: Help](https://www.dpd.co.uk/content/how-can-we-help/index.jsp) – pakettinumero, saapumisilmoituskortti, tunnin aikaikkuna, naapuri, turvallinen paikka, Pickup-pisteet, henkilötodistus, epäonnistunut toimitus, minne kuljettaja jätti kortin, osoitteenmuutos, yritys (luettu 8. marraskuuta 2026)
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – puhelin, aukioloajat ja arvioitu jonotusaika, chat, sovelluksen chat ja sovelluspuhelut jonon kärkeen (luettu 14. marraskuuta 2026)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – tunnin aikaikkuna, 15 minuutin aikaikkuna, kuljettajan nimi, toimitusvaihtoehdot, korotukset ennen 10:30 tai 12:00, iltapäivä, lauantai tai sunnuntai (luettu 14. marraskuuta 2026)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – seurantakentät, viimeinen noutopäivä, viivästykset, tuontimaksut, tilasanamuodot
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – tekstiviestien lähettäjänimet, huijausvaroitus, 7726, ilmoitukset tekstiviestillä, linkkien sivustot, report@phishing.gov.uk (luettu 8. marraskuuta 2026)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – tekstiviestien lähettäjänimet, huijausvaroitus, 7726, päivitykset WhatsAppilla tai tekstiviestillä, linkkien sivustot, report@phishing.gov.uk (luettu 3. joulukuuta 2026)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – ohjaus matkan aikana Pickup-pisteeseen
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – sovelluksen toimitusvaihtoehdot, pakettiautomaatti
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – DPD UK- ja DPD Local -paketit, puhelu ja chat sovelluksessa

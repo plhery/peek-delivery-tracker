@@ -65,7 +65,7 @@ DPD UK 查询页仅提供英文版本。以下是大多数包裹依次会出现�
 
 **进口税费。** 从英国境外寄入的包裹可能产生增值税或关税，由派送公司代收。GOV.UK 说明派送公司通常会保管约 3 周，逾期未缴则退回寄件人。
 
-> DPD 绝不会通过邮件、短信或 iMessage 里的链接向你收取“重新派送费”。若发件人是普通邮箱地址或陌生号码而非“DPD”，即为诈骗。可疑短信请转发至 7726。DPD 声明其自动通知通过普通短信而非 iMessage 发送，官方链接仅使用 dpd.co.uk、dpdlocal.co.uk 和 dpdgroup.co.uk，拼写近似的域名均为诈骗；可疑邮件请举报至 report@phishing.gov.uk。
+> DPD 绝不会通过邮件、短信或 iMessage 里的链接向你收取“重新派送费”。若发件人是普通邮箱地址或陌生号码而非“DPD”，即为诈骗。可疑短信请转发至 7726。DPD 声明其现在主要通过 WhatsApp 发送通知，未使用 WhatsApp 的用户改收普通短信，从不通过 iMessage 发送，官方链接仅使用 dpd.co.uk、dpdlocal.co.uk 和 dpdgroup.co.uk，拼写近似的域名均为诈骗；可疑邮件请举报至 report@phishing.gov.uk。
 
 ## DPD UK 客服电话与联系方式
 
@@ -84,7 +84,7 @@ DPD UK 的扫描记录不带时区：Peek 按英国时间解析，换算为你�
 
 DPD 不提供扫描地点，Peek 也不读取 DPD 的预计派送日或 Predict 1 小时时段，并会隐去你的个人信息、参考号和签收照片。Peek 会按 DPD 页面上的名称以“来自 …”显示下单商家，但由寄件人在 Pickup Shop 自投的包裹除外（预订该面单的账号并非实际发件方；在退货面单上，该账号就是包裹退回的商家）。DPD 会在数月后复用旧单号，因此旧单号可能会查到更新的包裹。
 
-在你打开包裹页面时，或在派送当天开启了通知时，Peek 最高每 10 分钟检查一次；在 DPD 标注今日派送的当天，只要 DPD UK 自己的查询系统有响应，自英国时间早上 6 点起最高每 2 分钟检查一次（通过物流查询服务时，最高每 15 分钟检查一次）；其余时候每小时检查一次。连续两天无新动态后（若仍停留在“已生成面单”或“已揽收”，则为 12 小时后），改为每小时检查一次。通知支持“每次扫描”、“重要环节”（派送、自提、清关、派送未成功与退件）或“仅派送当天”。Peek 无法代你更改派送，请在 DPD 网站或 App 中操作。
+在你打开包裹页面时，或在派送当天开启了通知时，Peek 最高每 10 分钟检查一次；在 DPD 标注今日派送的当天，只要 DPD UK 自己的查询系统有响应，自英国时间早上 6 点起最高每 2 分钟检查一次；其余时候每小时检查一次。仅通过物流查询服务时，每小时检查一次，连续一天无新动态后每 3 小时一次，派送当天在同样条件下最高每 15 分钟一次。连续两天无新动态后（若仍停留在“已生成面单”或“已揽收”，则为 12 小时后），改为每小时检查一次；停在“已生成面单”七天无新动态后，改为每 6 小时检查一次。通知支持“每次扫描”、“重要环节”（派送、自提、清关、派送未成功与退件）或“仅派送当天”。Peek 无法代你更改派送，请在 DPD 网站或 App 中操作。
 
 ## DPD UK 快递查询常见问题
 
@@ -109,7 +109,7 @@ DPD UK 未公布固定天数，跟踪页面上会明确标注该包裹的最晚�
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – 客服电话、服务时间、预计等候、24/7 在线聊天与 App 优先排队
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – 1 小时窗口、15 分钟时段、司机姓名、改派选项、10:30/12:00/下午/周六或周日升级
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – 查询字段、最晚取件日、延误、进口费与状态表述
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – 短信发件人名称、防诈骗警示、7726、短信提醒、官方链接域名与 report@phishing.gov.uk
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – 短信发件人名称、防诈骗警示、7726、WhatsApp 或短信通知、官方链接域名与 report@phishing.gov.uk
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – 途中改投 Pickup 自提点
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – App 派送选项与自提柜
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – DPD UK 与 DPD Local 包裹及 App 聊天/致电

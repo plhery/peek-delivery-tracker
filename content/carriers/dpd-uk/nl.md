@@ -65,7 +65,7 @@ De tracking van DPD UK is alleen in het Engels. Dit zijn de regels die de meeste
 
 **Invoerkosten.** Pakketten van buiten het Verenigd Koninkrijk kunnen btw of invoerrechten hebben, gefactureerd door het bezorgbedrijf. Volgens GOV.UK bewaart dat bedrijf het pakket normaal ongeveer 3 weken en stuurt het terug naar de afzender als er niet wordt betaald.
 
-> DPD vraagt je nooit een "redelivery fee" te betalen via een link in een e-mail, sms of iMessage. Een bericht van een e-mailadres of willekeurig nummer in plaats van "DPD" is oplichting. Stuur verdachte sms'jes door naar 7726. DPD zegt dat automatische meldingen per sms komen, niet via iMessage, en dat zijn links alleen zijn eigen sites dpd.co.uk, dpdlocal.co.uk en dpdgroup.co.uk gebruiken: gelijkende spellingen zijn oplichting. Meld verdachte e-mails bij report@phishing.gov.uk.
+> DPD vraagt je nooit een "redelivery fee" te betalen via een link in een e-mail, sms of iMessage. Een bericht van een e-mailadres of willekeurig nummer in plaats van "DPD" is oplichting. Stuur verdachte sms'jes door naar 7726. DPD zegt dat het updates nu via WhatsApp stuurt, of per sms als je geen WhatsApp gebruikt, nooit via iMessage, en dat zijn links alleen zijn eigen sites dpd.co.uk, dpdlocal.co.uk en dpdgroup.co.uk gebruiken: gelijkende spellingen zijn oplichting. Meld verdachte e-mails bij report@phishing.gov.uk.
 
 ## DPD UK contactnummer en klantenservice
 
@@ -84,7 +84,7 @@ De scans van DPD UK bevatten geen tijdzone: Peek leest ze in Britse tijd, toont 
 
 DPD geeft geen plaats bij zijn scans, en Peek leest de verwachte dag of het Predict-tijdvak van DPD niet uit. Het laat jouw gegevens, referenties en bezorgfoto's weg. Peek toont de winkel die de bezorging boekte als "From …", zoals de pagina van DPD die noemt, behalve bij een pakket dat de afzender bij een Pickup Shop heeft afgegeven: het account dat dat label boekte heeft het niet verzonden (bij een retourlabel is het de winkel waar het pakket naar teruggaat). DPD hergebruikt nummers na enkele maanden, dus een oud nummer kan een nieuwer pakket tonen.
 
-Zolang je het pakket open hebt staan, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, of tot elke 2 minuten vanaf 6:00 Britse tijd op de dag waarop DPD meldt dat het pakket onderweg is voor bezorging, zolang de eigen tracker van DPD UK antwoordt (via trackingdiensten tot elke 15 minuten); anders elk uur. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur. De meldingen kunnen elke scan dekken, alleen belangrijke stappen (bezorging, ophalen, douane, gemiste pogingen en retouren) of alleen de bezorgdag. Het kan de bezorging niet voor je wijzigen: gebruik daarvoor de trackingpagina of app van DPD.
+Zolang je het pakket open hebt staan, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, of tot elke 2 minuten vanaf 6:00 Britse tijd op de dag waarop DPD meldt dat het pakket onderweg is voor bezorging, zolang de eigen tracker van DPD UK antwoordt; anders elk uur. Via trackingdiensten is het elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op de dag dat het pakket onderweg is voor bezorging, onder dezelfde voorwaarde. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". De meldingen kunnen elke scan dekken, alleen belangrijke stappen (bezorging, ophalen, douane, gemiste pogingen en retouren) of alleen de bezorgdag. Het kan de bezorging niet voor je wijzigen: gebruik daarvoor de trackingpagina of app van DPD.
 
 ## Vragen over DPD UK-tracking
 
@@ -113,7 +113,7 @@ Nee. DPD UK wordt gerund door DPDgroup UK Ltd en hoort bij Geopost, dat onderdee
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – telefoon, openingstijden en verwachte wachttijd, chat, app-chat en bellen vanuit de app vooraan in de wachtrij (gelezen 14 november 2026)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – tijdvak van één uur, vak van 15 minuten, naam chauffeur, bezorgopties, upgrades vóór 10:30 of 12:00, middag, zaterdag of zondag (gelezen 14 november 2026)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – trackingvelden, uiterste ophaaldatum, vertragingen, invoerkosten, statusformuleringen
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – sms-afzendernamen, waarschuwing tegen oplichting, 7726, meldingen per sms, gebruikte domeinen in links, report@phishing.gov.uk (gelezen 8 november 2026)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – sms-afzendernamen, waarschuwing tegen oplichting, 7726, updates via WhatsApp of sms, gebruikte domeinen in links, report@phishing.gov.uk (gelezen 3 december 2026)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – onderweg omleiden naar een Pickup-punt
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – bezorgopties in de app, pakketkluis
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – pakketten van DPD UK en DPD Local, bellen en chatten in de app

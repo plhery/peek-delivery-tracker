@@ -65,7 +65,7 @@ DPD UK's tracking is in English only. These are the lines most parcels show, in 
 
 **Import charges.** Parcels from outside the UK can carry VAT or duty, billed by the delivery company. GOV.UK says that company normally holds the parcel for about 3 weeks, then returns it to the sender if unpaid.
 
-> DPD never asks you to pay a "redelivery fee" through a link in an email, text or iMessage. A message from an email address or a random number instead of "DPD" is a scam. Forward suspicious texts to 7726. DPD says its automatic alerts come by SMS, not iMessage, and its links only use its own sites, dpd.co.uk, dpdlocal.co.uk and dpdgroup.co.uk: look-alike spellings are scams. Report suspicious emails to report@phishing.gov.uk.
+> DPD never asks you to pay a "redelivery fee" through a link in an email, text or iMessage. A message from an email address or a random number instead of "DPD" is a scam. Forward suspicious texts to 7726. DPD says it now sends its updates by WhatsApp, or by SMS if you don't use WhatsApp, never by iMessage, and its links only use its own sites, dpd.co.uk, dpdlocal.co.uk and dpdgroup.co.uk: look-alike spellings are scams. Report suspicious emails to report@phishing.gov.uk.
 
 ## DPD UK contact number and customer service
 
@@ -84,7 +84,7 @@ DPD UK's scans carry no time zone: Peek reads them on UK time, shows them in you
 
 DPD gives no place for its scans, and Peek doesn't read DPD's expected day or Predict window. It drops your details, references and delivery photos. Peek shows the shop that booked the delivery as "From …", as DPD's page names it, except on a parcel its sender handed in at a Pickup Shop: the account that booked that label didn't send it (on a return label, it's the shop the parcel goes back to). DPD reuses numbers after some months, so an old number can show a newer parcel.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or up to every 2 minutes from 6 a.m. UK time on the day DPD says the parcel is out for delivery, while DPD UK's own tracker answers (through tracking services, up to every 15 minutes); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly. Its alerts can cover every scan, important steps only (delivery, pickup, customs, missed attempts and returns) or delivery day only. It can't change the delivery for you: use DPD's tracking page or app.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or up to every 2 minutes from 6 a.m. UK time on the day DPD says the parcel is out for delivery, while DPD UK's own tracker answers; otherwise hourly. Through tracking services, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it's out for delivery, under the same condition. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Its alerts can cover every scan, important steps only (delivery, pickup, customs, missed attempts and returns) or delivery day only. It can't change the delivery for you: use DPD's tracking page or app.
 
 ## Questions about DPD UK tracking
 
@@ -113,7 +113,7 @@ No. DPD UK is run by DPDgroup UK Ltd and belongs to Geopost, which is part of th
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – phone, hours and expected wait, chat, app chat and calls from the app first in the queue (read 14 November 2026)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – one-hour window, 15-minute slot, driver name, delivery options, upgrades before 10:30 or 12, afternoon, Saturday or Sunday (read 14 November 2026)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – tracking fields, collect-by date, delays, import charges, status wordings
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS sender names, scam warning, 7726, alerts by SMS, the sites its links use, report@phishing.gov.uk (read 8 November 2026)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS sender names, scam warning, 7726, updates by WhatsApp or SMS, the sites its links use, report@phishing.gov.uk (read 3 December 2026)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – in-flight diversion to a Pickup point
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – app delivery options, locker
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – DPD UK and DPD Local parcels, call and chat in the app

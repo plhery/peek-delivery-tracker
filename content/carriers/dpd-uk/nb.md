@@ -49,7 +49,7 @@ DPD UKs sporing er kun på engelsk. Her er linjene de fleste pakker viser, i rek
 
 **Predict.** DPD sender et én-times leveringsvindu på SMS og e-post. Det kommer på leveringsdagen så snart sjåføren har lastet varebilen, vanligvis innen kl. 12:00. Et livekart snevrer det deretter inn til et 15-minutters vindu. Du kan ikke endre selve tidsvinduet.
 
-**Endre leveringen.** Kvelden før og på selve dagen lar SMS-en, e-posten eller DPD-appen deg velge en annen dag, en nabo, et trygt sted eller en DPD Pickup Shop, eller oppgradere til levering før 10:30 eller før 12:00, på ettermiddagen, eller på lørdag eller søndag. Hvis avsenderen ba om signatur, tilbys ikke noen av disse valgene. For å sende den til [en annen adresse](guide:change-delivery-address), kontakt butikken.
+**Endre leveringen.** Kvelden før og på selve dagen lar SMS-en, e-posten eller DPD-appen deg velge en annen dag, en nabo, et trygt sted eller en DPD Pickup Shop, eller oppgradere til levering før 10:30 eller før 12:00, på ettermiddagen, eller på lørdag eller søndag. Hvis avsenderen ba om signatur, tilbys ikke alle disse valgene. For å sende den til [en annen adresse](guide:change-delivery-address), kontakt butikken.
 
 **Ikke hjemme.** DPD prøver automatisk en nabo. Vilkårene deres definerer en nabo som noen som bor eller jobber innen 50 meters gange. Du kan oppgi en foretrukket nabo eller et trygt sted på forhånd. Ellers legger sjåføren igjen et kort, og du kan velge en ny dato, et trygt sted, en nabo eller en Pickup Shop med referansenummeret og postnummeret ditt. DPDs sider sier ikke hvor mange forsøk de gjør. Hvis du var hjemme og sjåføren ikke kom, viser DPDs sporingsside hvor sjåføren la «sorry we missed you»-kortet og lar deg velge ny levering eller henting; sjåføren kan ikke komme tilbake samme dag. Sier sporingen levert, men du finner ikke pakken? Sjekk det trygge stedet ditt og naboene først, siden DPD prøver en nabo automatisk, og se deretter [levert men ikke mottatt](guide:delivered-not-received).
 
@@ -65,7 +65,7 @@ DPD UKs sporing er kun på engelsk. Her er linjene de fleste pakker viser, i rek
 
 **Importavgifter.** Pakker fra utenfor Storbritannia kan ha mva. eller toll, som faktureres av leveringsselskapet. GOV.UK sier at selskapet normalt holder pakken i rundt 3 uker og deretter sender den tilbake til avsenderen hvis den ikke betales.
 
-> DPD ber deg aldri betale en «redelivery fee» gjennom en lenke i en e-post, SMS eller iMessage. En melding fra en e-postadresse eller et tilfeldig nummer i stedet for «DPD» er svindel. Videresend mistenkelige SMS-er til 7726. DPD sier at deres automatiske varsler kommer på SMS, ikke iMessage, og at lenkene deres bare bruker deres egne nettsteder dpd.co.uk, dpdlocal.co.uk og dpdgroup.co.uk: lignende stavemåter er svindel. Rapporter mistenkelige e-poster til report@phishing.gov.uk.
+> DPD ber deg aldri betale en «redelivery fee» gjennom en lenke i en e-post, SMS eller iMessage. En melding fra en e-postadresse eller et tilfeldig nummer i stedet for «DPD» er svindel. Videresend mistenkelige SMS-er til 7726. DPD sier at de nå sender oppdateringene sine på WhatsApp, eller på SMS hvis du ikke bruker WhatsApp, aldri som iMessage, og at lenkene deres bare bruker deres egne nettsteder dpd.co.uk, dpdlocal.co.uk og dpdgroup.co.uk: lignende stavemåter er svindel. Rapporter mistenkelige e-poster til report@phishing.gov.uk.
 
 ## DPD UK kontaktnummer og kundeservice
 
@@ -84,7 +84,7 @@ DPD UKs skanninger har ingen tidssone: Peek leser dem i britisk tid, viser dem i
 
 DPD oppgir ikke noe sted for skanningene sine, og Peek leser ikke DPDs forventede dag eller Predict-vindu. Det utelater dine opplysninger, referanser og leveringsbilder. Peek viser butikken som bestilte leveringen som «From …», slik DPDs side navngir den, bortsett fra på en pakke avsenderen leverte inn på en Pickup Shop: kontoen som bestilte den etiketten sendte den ikke (på en returetikett er det butikken pakken går tilbake til). DPD gjenbruker numre etter noen måneder, så et gammelt nummer kan vise en nyere pakke.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, eller opptil hvert 2. minutt fra kl. 6:00 britisk tid den dagen DPD sier pakken er ute til levering, så lenge DPD UKs egen sporing svarer (via sporingstjenester opptil hvert 15. minutt); ellers hver time. Etter to dager uten nytt (12 timer mens pakken fortsatt viser «Label created» eller «Received by carrier») sjekker Peek hver time. Varslene kan dekke hver skanning, bare viktige steg (levering, henting, toll, mislykkede forsøk og returer) eller bare leveringsdagen. Det kan ikke endre leveringen for deg: bruk DPDs sporingsside eller app.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek opptil hvert 10. minutt, eller opptil hvert 2. minutt fra kl. 6:00 britisk tid den dagen DPD sier pakken er ute til levering, så lenge DPD UKs egen sporing svarer; ellers hver time. Via sporingstjenester er det hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen pakken er ute til levering, på samme vilkår. Etter to dager uten nytt (12 timer mens pakken fortsatt viser «Label created» eller «Received by carrier») sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på «Label created». Varslene kan dekke hver skanning, bare viktige steg (levering, henting, toll, mislykkede forsøk og returer) eller bare leveringsdagen. Det kan ikke endre leveringen for deg: bruk DPDs sporingsside eller app.
 
 ## Spørsmål om DPD UK sporing
 
@@ -113,7 +113,7 @@ Nei. DPD UK drives av DPDgroup UK Ltd og tilhører Geopost, som er en del av den
 - [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – telefon, åpningstider og forventet ventetid, chat, app-chat og anrop fra appen først i køen (lest 14. november 2026)
 - [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – én-timesvindu, 15-minutters vindu, sjåførnavn, leveringsalternativer, oppgraderinger før 10:30 eller 12:00, ettermiddag, lørdag eller søndag (lest 14. november 2026)
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – sporingsfelter, siste hentedato, forsinkelser, importavgifter, statusformuleringer
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS-avsendernavn, svindeladvarsel, 7726, varsler på SMS, nettsteder i lenkene, report@phishing.gov.uk (lest 8. november 2026)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS-avsendernavn, svindeladvarsel, 7726, oppdateringer på WhatsApp eller SMS, nettsteder i lenkene, report@phishing.gov.uk (lest 3. desember 2026)
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – omdirigering underveis til Pickup-sted
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – leveringsalternativer i appen, pakkeboks
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – pakker fra DPD UK og DPD Local, anrop og chat i appen

@@ -23542,6 +23542,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffdd00"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-vidstezhennia",
+      "title": "Відстеження Hermes Німеччина: статуси, PaketShop, контакти",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-vidstezhennia",
@@ -24030,6 +24038,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Mondial Relay-pakket volgen: Afhaalpunt, status, klachten",
       "name": "Mondial Relay",
       "color": "#ef3026"
+    },
+    {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-pakket-volgen",
+      "title": "Hermes Duitsland tracking: Duitse statussen uitgelegd",
+      "name": "Hermes",
+      "color": "#0091cd"
     },
     {
       "id": "inpost",
@@ -24626,6 +24642,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-spara-paket",
+      "title": "Hermes Tyskland spårning: tyska statusar på svenska",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-spara-paket",
@@ -25116,6 +25140,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-sporing",
+      "title": "Hermes Tyskland sporing: tyske statusser på dansk",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-spor-pakke",
@@ -25574,6 +25606,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-sporing",
+      "title": "Hermes Tyskland sporing: tyske statuser på norsk",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-sporing",
@@ -26030,6 +26070,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Cainiao-seuranta: numerot, tilat ja asiakaspalvelu",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-paketin-seuranta",
+      "title": "Hermes Saksa seuranta: saksankieliset tilat suomeksi",
+      "name": "Hermes",
+      "color": "#0091cd"
     },
     {
       "id": "inpost",
@@ -26514,6 +26562,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-sledovani-zasilek",
+      "title": "Hermes Německo sledování: německé stavy česky",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-sledovani-zasilek",
@@ -26940,6 +26996,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-sledovanie-zasielok",
+      "title": "Hermes Nemecko sledovanie: nemecké stavy po slovensky",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-tracking",
@@ -27364,6 +27428,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Cainiao csomagkövetés: számok, státuszok és elérhetőségek",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-csomagkovetes",
+      "title": "Hermes Németország csomagkövetés: német állapotok magyarul",
+      "name": "Hermes",
+      "color": "#0091cd"
     },
     {
       "id": "inpost",

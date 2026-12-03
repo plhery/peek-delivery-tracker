@@ -75,7 +75,7 @@ Mondial Relay 官方查询页面仅提供法语（比利时站提供法语或荷
 
 使用 8 位单号查询时还需要填写“收件邮编”：先只输入单号，再在对应栏位填写邮编。Peek 会按你输入的原文与收件人邮编比对，支持各国邮编格式，但葡萄牙邮编必须填满全部七位数字（例如 `1234-567`，连字符可省略）。邮编错误会显示为查无此件。邮编会发送给 Mondial Relay，必要时也会发送给物流查询服务。
 
-Peek 会按原文显示 Mondial Relay 的法语状态（常见几条除外：`Colis en préparation chez l'expéditeur` 显示为“发件人正在准备包裹”，`En cours de livraison` 显示为“派送中”，`Disponible dans votre Point Relais` 显示为“待取件”，`Retiré par le destinataire` 显示为“收件人已取件”，`Colis livré au destinataire` 显示为“已签收”），并在地图上标出每条扫描对应的物流站点，同时在官方提供时显示预计送达日、签收时间和目的国。包裹待取期间会显示 Point Relais 或自提柜的名称和地址，但绝不会显示你的取件码或姓名。只要 Mondial Relay 官方查询正常响应，Peek 最高每 10 分钟检查一次，在 Mondial Relay 扫描包裹进入派送中的当天自巴黎时间早上 6 点起每隔几分钟检查一次（通过物流查询服务时，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次），并可在每次状态变化时通知你。若连续两天无新动态（包裹仍处于“已生成面单”或“已揽收”状态时为 12 小时），Peek 会转为每小时检查一次。包裹转交其他快递后，Peek 不会继续跟踪；它可以在 inpost.es 上读取 InPost 西班牙的 `FV` 单号，但不保证能查到 InPost 西班牙或葡萄牙的其他单号。
+Peek 会按原文显示 Mondial Relay 的法语状态（常见几条除外：`Colis en préparation chez l'expéditeur` 显示为“发件人正在准备包裹”，`En cours de livraison` 显示为“派送中”，`Disponible dans votre Point Relais` 显示为“待取件”，`Retiré par le destinataire` 显示为“收件人已取件”，`Colis livré au destinataire` 显示为“已签收”），并在地图上标出每条扫描对应的物流站点，同时在官方提供时显示预计送达日、签收时间和目的国。包裹待取期间会显示 Point Relais 或自提柜的名称和地址，但绝不会显示你的取件码或姓名。只要 Mondial Relay 官方查询正常响应，Peek 最高每 10 分钟检查一次，在 Mondial Relay 扫描包裹进入派送中的当天自巴黎时间早上 6 点起每隔几分钟检查一次（仅通过物流查询服务时，每小时检查一次，静默一天后每 3 小时一次，在派送当天打开页面或开启提醒时最高每 15 分钟检查一次），并可在每次状态变化时通知你。若连续两天无新动态（包裹仍处于“已生成面单”或“已揽收”状态时为 12 小时），Peek 会转为每小时检查一次。包裹转交其他快递后，Peek 不会继续跟踪；它可以在 inpost.es 上读取 InPost 西班牙的 `FV` 单号，但不保证能查到 InPost 西班牙或葡萄牙的其他单号。
 
 ## Mondial Relay 物流查询常见问题
 

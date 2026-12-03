@@ -57,6 +57,15 @@ internal object Store {
     /** No "Rate Peek" in Settings: Google Play's page rates Play's copies, and this build asks for no rating. */
     const val rates = false
 
+    /** Settings › Server: another server's notifications come through UnifiedPush or the inbox, as Peek's do. */
+    const val choosesServer = true
+
+    /** No crash reports to agree to on another server. */
+    const val reportsCrashes = false
+
+    /** No Firebase: no server sends this build Firebase's notifications. */
+    val firebaseProject: String? = null
+
     /** No label scanner: ML Kit's barcode model is Google's. */
     val scanner: LabelScanner = NoLabelScanner
 

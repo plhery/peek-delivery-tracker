@@ -68,6 +68,8 @@ import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalWindowArrangement
 import com.plhery.peekdeliverytracker.ui.deliveries.UnwrappingParcel
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
+import com.plhery.peekdeliverytracker.ui.settings.LocalServerChooser
+import com.plhery.peekdeliverytracker.ui.settings.ServerSheet
 import com.plhery.peekdeliverytracker.ui.sheet.REGULAR_HEIGHT
 import com.plhery.peekdeliverytracker.ui.sheet.REGULAR_WIDTH
 import com.plhery.peekdeliverytracker.ui.sheet.SheetMenus
@@ -120,7 +122,7 @@ internal enum class ArrivalScreen { Welcome, SignIn }
  * the arrival itself comes in. Its sends and checks run in [work], which outlives it.
  *
  * Everything the arrival draws is the backdrop of the language menu's glass, as the iPhone's menu shows the parcel and
- * the card through it.
+ * the card through it. The sign-in's server opens Settings' Server in a sheet over it all ([ServerSheet]).
  */
 @Composable
 internal fun ArrivalView(state: AuthenticationState, session: SessionStore, transaction: RootTransaction, work: CoroutineScope) {
@@ -130,6 +132,8 @@ internal fun ArrivalView(state: AuthenticationState, session: SessionStore, tran
     val frames = remember { ArrivalParcelFrames() }
     val menus = remember { SheetMenus() }
     val backdrop = rememberMaterialBackdrop()
+    val chooser = LocalServerChooser.current
+    var choosingServer by rememberSaveable { mutableStateOf(false) }
     val firstScreen = remember { screen }
     val active = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     // `greetingActive`: the welcome, which shows here only as the arrival fades out after the sign-in's back.
@@ -150,7 +154,8 @@ internal fun ArrivalView(state: AuthenticationState, session: SessionStore, tran
     ) {
         val welcome = rememberWelcomeAnchor(constraints.maxWidth, constraints.maxHeight)
         Box(Modifier.fillMaxSize().materialBackdrop(backdrop), propagateMinConstraints = true) {
-            Box(if (menus.content != null) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
+            val covered = menus.content != null || (chooser != null && choosingServer && screen == ArrivalScreen.SignIn)
+            Box(if (covered) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
                 if (screen == ArrivalScreen.SignIn) {
                     val appearance = remember { Animatable(if (firstScreen == ArrivalScreen.SignIn) 1f else 0f) }
                     LaunchedEffect(Unit) {
@@ -159,13 +164,17 @@ internal fun ArrivalView(state: AuthenticationState, session: SessionStore, tran
                         withContext(KeepMotion) { appearance.animateTo(1f, fade) }
                     }
                     Box(Modifier.graphicsLayer { alpha = appearance.value }, propagateMinConstraints = true) {
-                        SignInView(session, scroll, menus, work, onBack = goBack, onAnchor = { frames.place(ArrivalScreen.SignIn, it, scroll) })
+                        SignInView(
+                            session, scroll, menus, work, onBack = goBack, onAnchor = { frames.place(ArrivalScreen.SignIn, it, scroll) },
+                            onServer = { choosingServer = true },
+                        )
                     }
                 }
             }
             ArrivalParcel(screen, frames, { if (it == ArrivalScreen.Welcome) welcome else frames.anchor(it) }, tilt = tilt)
         }
         CompositionLocalProvider(LocalMaterialBackdrop provides backdrop) { menus.content?.invoke() }
+        if (chooser != null) ServerSheet(chooser, choosingServer && screen == ArrivalScreen.SignIn) { choosingServer = false }
     }
 }
 

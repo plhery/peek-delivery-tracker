@@ -189,11 +189,13 @@ parcels by email, assistants (MCP), usage analytics (Umami), Sentry, Turnstile, 
 FlareSolverr and tracking proxies for the carriers whose sites turn servers away.
 Each one is off until its settings are there; `.env.example` lists them.
 
-**Peek's apps on your server.** The iPhone, iPad and Mac apps can use your server: in
-Settings › Account & data › Advanced › Server, enter its address. They sign in the ways your
-page does, except with Apple. With Web Push set up, a reader can turn on notifications through
-Peek there: your server encrypts each one for the device, and Peek's server passes it on
-unread. Your site's Web Push also works from the Home Screen, or in Safari on a Mac.
+**Peek's apps on your server.** The iPhone, iPad and Mac apps, and the Android app from
+F-Droid, can use your server: in Settings › Account & data › Advanced › Server, or under the
+sign-in, enter its address. They sign in the ways your page does, except with Apple. With Web
+Push set up, a reader on an Apple device can turn on notifications through Peek there: your
+server encrypts each one for the device, and Peek's server passes it on unread. Your site's Web
+Push also works from the Home Screen, or in Safari on a Mac. The Android app gets them through a
+UnifiedPush app such as ntfy, or checks for them about every 15 minutes.
 [Deployment](docs/DEPLOYMENT.md) has what the apps need.
 
 **Off by default.** A copy starts with no App Store or Android app, no author links and

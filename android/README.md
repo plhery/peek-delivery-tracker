@@ -81,6 +81,19 @@ another link, even while the launch's round signs it up; someone else's that the
 told again on each refresh, and, once signed in, on each load of the account's list, as are this phone's own links
 still to be forgotten.
 
+## Another server
+
+F-Droid's build can work with another server that runs Peek's code, as the iPhone app can: Settings › Account &
+data › Advanced › Server, or the server named under the sign-in, asks the address for `/api/public/instance` and
+switches to it. Google Play's build offers it once its notifications can reach the phone there. The choice and the
+server's last answer stay in the app's preferences (`ServerSetting`); each launch on another server asks it again and
+keeps the new answer for the next one, and a server now too old for the app says so. A switch signs out of the old
+server, or takes the phone's parcels' notifications off it, takes the push address off, clears the widget and the
+shortcut, and makes the stores again (`PeekApplication.switchServer`). Peek's server keeps the app's usual files and
+keystore entries; another's sit under `servers/<host>/` and names ending in its host, with an installation id of its
+own, so a switch back finds each server's parcels as they were. Play Integrity stays with Peek's server. Notifications
+there come through UnifiedPush or the inbox, signed with that server's VAPID key.
+
 ## Shortcuts on the app's icon
 
 Long-pressing the icon offers the iPhone's two App Shortcuts (`ShortcutIntents.swift`) as launcher shortcuts:

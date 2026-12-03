@@ -50,6 +50,15 @@ internal object Store {
     /** Settings' "Rate Peek", which opens Peek's page on Google Play ([PlayListing]). */
     const val rates = true
 
+    /** No Server screen yet: another server's notifications reach this build once it shares F-Droid's way to them. */
+    const val choosesServer = false
+
+    /** Crash reports, which another server sends to Peek only once the reader agrees (Settings › Server). */
+    const val reportsCrashes = true
+
+    /** The build's Firebase project, whose server alone sends its notifications; null in a build without Firebase. */
+    val firebaseProject: String? get() = FirebaseSettings.build?.projectId
+
     /** A notice's Update: Peek's page on Google Play ([PlayListing]). */
     fun openUpdate(context: Context, elsewhere: UriHandler) = PlayListing.open(context, elsewhere)
 }

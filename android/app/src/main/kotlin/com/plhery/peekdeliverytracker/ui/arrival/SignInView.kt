@@ -119,6 +119,8 @@ import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.NoticeBanner
 import com.plhery.peekdeliverytracker.ui.draw.stroke
 import com.plhery.peekdeliverytracker.ui.setTextIfChanged
+import com.plhery.peekdeliverytracker.ui.settings.LocalServerChooser
+import com.plhery.peekdeliverytracker.ui.settings.signInName
 import com.plhery.peekdeliverytracker.ui.sheet.KeyboardScrollColumn
 import com.plhery.peekdeliverytracker.ui.sheet.MenuOption
 import com.plhery.peekdeliverytracker.ui.sheet.SheetMenu
@@ -277,6 +279,9 @@ internal class SignInInvitation(val nickname: String?, val errorKey: String?, va
  * "auth.configTitle" alone where sign-in isn't set up; or the code step or the ways in, 12 apart, the email option
  * without its cream, the email's longer intro, and each form on a card of its own. No short privacy line or demo:
  * the privacy notice stands 12 under it all ([PrivacyNotice]).
+ *
+ * Without one, the server it signs in to stands under the demo where the build offers another ([LocalServerChooser]),
+ * and [onServer] opens Settings' Server over it: on a first open, Settings is out of reach until a parcel is in.
  */
 @Composable
 internal fun SignInView(
@@ -287,6 +292,7 @@ internal fun SignInView(
     onBack: () -> Unit,
     onAnchor: (LayoutCoordinates) -> Unit,
     invitation: SignInInvitation? = null,
+    onServer: (() -> Unit)? = null,
 ) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -369,6 +375,8 @@ internal fun SignInView(
             }
             if (invitation == null) {
                 DemoLink(enabled = !form.working, Modifier.padding(top = 12.dp)) { session.enterDemo() }
+                val chooser = LocalServerChooser.current
+                if (chooser != null && onServer != null) ServerLink(chooser.signInName(), enabled = !form.working, onClick = onServer)
             } else {
                 PrivacyNotice(configuration.privacyUrl, Modifier.padding(top = 12.dp))
             }
@@ -824,7 +832,7 @@ internal fun SignInTextField(
  * it can't be pressed and nothing runs.
  */
 @Composable
-private fun SignInPrimaryButton(title: String, working: Boolean, enabled: Boolean, tag: String, onClick: () -> Unit) {
+internal fun SignInPrimaryButton(title: String, working: Boolean, enabled: Boolean, tag: String, onClick: () -> Unit) {
     val colors = PeekTheme.colors
     Row(
         Modifier
@@ -963,6 +971,40 @@ private fun DemoLink(enabled: Boolean, modifier: Modifier, onClick: () -> Unit) 
 }
 
 /**
+ * `serverButton` (`TactileButtonStyle`): `server.rack` in caption and the server's [name] in footnote, 6 apart, in the
+ * secondary grey, at least 44 high, read as "Server, [name]".
+ */
+@Composable
+private fun ServerLink(name: String, enabled: Boolean, onClick: () -> Unit) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val label = "${localized("server.title")}, $name"
+    Row(
+        Modifier
+            .testTag(AUTH_SERVER)
+            .button(interactionSource = null, indication = PressStyle.Tactile, enabled = enabled, role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = label
+                role = Role.Button
+                if (enabled) {
+                    onClick {
+                        onClick()
+                        true
+                    }
+                } else {
+                    disabled()
+                }
+            }
+            .heightIn(min = 44.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PeekSymbol("server.rack", font = type.caption, tint = colors.secondaryText)
+        Text(name, color = colors.secondaryText, style = type.footnote.sfLines())
+    }
+}
+
+/**
  * `SignInFormSurface`: a form on the page of an invitation's sign-in ([invited]) stands [padding] in on a card of its
  * own (`parcelCardSurface()`, all behind the form: paper with continuous corners of 16, the accent's 2-point band
  * along its top clipped to them, and over both a 0.7 hairline of the separator at 62 % centred on the edge, as
@@ -1066,6 +1108,7 @@ internal const val AUTH_CARD = "auth.card"
 internal const val GOOGLE_TAG = "auth.google"
 internal const val OIDC_TAG = "auth.oidc"
 internal const val AUTH_DEMO = "auth.demo"
+internal const val AUTH_SERVER = "auth.server"
 internal const val WELCOME_BACK = "signInBack"
 internal const val EMAIL_OPTION = "signInEmailOption"
 internal const val EMAIL_FIELD = "signInEmail"

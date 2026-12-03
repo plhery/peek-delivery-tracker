@@ -13,7 +13,7 @@ internal const val LARGE_SCALE = 1.27f
 /** SF's cap height at 100 pt, the height of a symbol's alignment rectangle: an image scale keeps its middle in place. */
 internal const val CAP_HEIGHT = 70.00f
 
-/** The SF Symbols Android draws (98), each as its Material Symbols outlines (156). */
+/** The SF Symbols Android draws (99), each as its Material Symbols outlines (157). */
 internal val materialSymbols: Map<String, SymbolArt> = mapOf(
     "archivebox" to SymbolArt(
         "inventory_2", fill = false, sf = floatArrayOf(122.00f, 108.00f, 12.50f, 9.25f, 96.50f, 90.00f, 89.00f),
@@ -522,6 +522,12 @@ internal val materialSymbols: Map<String, SymbolArt> = mapOf(
         "receipt_long", fill = false, sf = floatArrayOf(107.00f, 127.00f, 12.50f, 9.00f, 81.25f, 107.50f, 97.00f),
         outlines = listOf(
             MaterialOutline(400, 20, floatArrayOf(144.00f, -856.00f, 672.00f, 760.00f), "M240-96q-46 0-71-24.5T144-192v-108q0-15 10.5-25.5T180-336h60v-506q0-6 5-9t10 2l30 30q5 5 13 5t13-5l31-32q5-5 13-5t13 5l32 32q5 5 13 5t13-5l31-32q5-5 13-5t13 5l32 32q5 5 13 5t13-5l32-32q5-5 13-5t13 5l31 32q5 5 13 5t13-5l32-32q5-5 13-5t13 5l31 32q5 5 13 5t13-5l30-30q5-5 10-2t5 9v638q0 47-31 77.5T708-96H240Zm468-72q16 0 26-9.5t10-26.5v-540H312v408h324q15 0 25.5 10.5T672-300v96q0 17 10 26.5t26 9.5ZM396-672h144q15 0 25.5 10.5T576-636q0 15-10.5 25.5T540-600H396q-15 0-25.5-10.5T360-636q0-15 10.5-25.5T396-672Zm0 120h144q15 0 25.5 10.5T576-516q0 15-10.5 25.5T540-480H396q-15 0-25.5-10.5T360-516q0-15 10.5-25.5T396-552Zm264-48q-14 0-25-10.5T624-636q0-15 11-25.5t25-10.5q15 0 25.5 10.5T696-636q0 15-10.5 25.5T660-600Zm0 120q-14 0-25-10.5T624-516q0-15 11-25.5t25-10.5q15 0 25.5 10.5T696-516q0 15-10.5 25.5T660-480ZM240-168h360v-96H216v72q0 17 3.5 20.5T240-168Zm-24 0v-96 96Z"),
+        ),
+    ),
+    "server.rack" to SymbolArt(
+        "dns", fill = false, sf = floatArrayOf(140.00f, 108.00f, 12.50f, 9.25f, 114.00f, 90.00f, 89.00f),
+        outlines = listOf(
+            MaterialOutline(400, 20, floatArrayOf(144.00f, -816.00f, 672.00f, 720.00f), "M312-696q-20 0-34 14t-14 34q0 20 14 34t34 14q20 0 34-14t14-34q0-20-14-34t-34-14Zm0 384q-20 0-34 14t-14 34q0 20 14 34t34 14q20 0 34-14t14-34q0-20-14-34t-34-14ZM192-816h576q20.4 0 34.2 13.8Q816-788.4 816-768v240q0 20.4-13.8 34.2Q788.4-480 768-480H192q-20.4 0-34.2-13.8Q144-507.6 144-528v-240q0-20.4 13.8-34.2Q171.6-816 192-816Zm24 72v192h528v-192H216Zm-24 312h576q20.4 0 34.2 13.8Q816-404.4 816-384v240q0 20.4-13.8 34.2Q788.4-96 768-96H192q-20.4 0-34.2-13.8Q144-123.6 144-144v-240q0-20.4 13.8-34.2Q171.6-432 192-432Zm24 72v192h528v-192H216Zm0-384v192-192Zm0 384v192-192Z"),
         ),
     ),
     "shippingbox" to SymbolArt(

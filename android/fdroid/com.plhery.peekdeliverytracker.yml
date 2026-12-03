@@ -10,9 +10,7 @@ Changelog: https://github.com/plhery/peek-delivery-tracker/releases
 
 AntiFeatures:
   NonFreeNet:
-    en-US: A package's scans come from carriers' sites and from tracking services such as 17TRACK, through Peek's own server, whose code is free software but reads carriers with Universal Parcel Scraper, licensed for noncommercial use only. A new lookup can need Cloudflare's Turnstile check, sign-in can use Google, and directions to a pickup point open Google Maps.
-  TetheredNet:
-    en-US: Works only with peektracker.com. Its server is free software that anyone can host for noncommercial purposes (its carrier engine is licensed for noncommercial use only), but the app has no setting to use another one.
+    en-US: A package's scans come from carriers' sites and from tracking services such as 17TRACK, through Peek's own server or another that runs its code, which is free software but reads carriers with Universal Parcel Scraper, licensed for noncommercial use only. A new lookup can need Cloudflare's Turnstile check, sign-in can use Google, and directions to a pickup point open Google Maps.
   Tracking:
     en-US: Sends which screens and actions are used to the project's own Umami analytics, with no setting to turn it off. A new lookup can need Cloudflare's Turnstile check, which reads browser and network signals.
 
@@ -28,6 +26,8 @@ Description: |-
   No account needed. No ads.
 
   Will I know when it arrives? Peek notifies you when a package moves. This build has no Google libraries: with a UnifiedPush distributor such as ntfy on the phone, notifications come through it; without one, Peek checks for news about every 15 minutes. Settings › Notifications says which one is in use. Sign in with Google or a code sent to your email, and an email can tell you it has arrived too.
+
+  Running your own copy of Peek's server? Choose it in Settings › Account & data › Advanced › Server, or under the sign-in.
 
   Following more than one? They share one list, the next to arrive on top, riding on its map. With an account, the same list is on your phone and on the web at peektracker.com. A widget keeps your deliveries on the home screen.
 

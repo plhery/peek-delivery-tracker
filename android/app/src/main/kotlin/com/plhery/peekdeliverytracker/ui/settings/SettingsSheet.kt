@@ -153,6 +153,7 @@ internal fun AccountSheetHost(state: AccountHost) {
         pushed = rememberForLaunch<String?>(launch, null),
         alert = rememberForLaunch<String?>(launch, null),
         confirmation = rememberTextFieldStateForLaunch(launch),
+        nested = rememberForLaunch<String?>(launch, null),
     )
     // Each opening scrolls from the top, as a new AccountView does; a change of language and a window made again keep
     // the place.
@@ -162,7 +163,9 @@ internal fun AccountSheetHost(state: AccountHost) {
     val updates = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
     val inbox = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
     val assistants = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
-    val scrolls = remember(root, data, updates, inbox, assistants) { SettingsScrolls(root, data, updates, inbox, assistants) }
+    val server = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
+    val scrolls = remember(root, data, updates, inbox, assistants, server) { SettingsScrolls(root, data, updates, inbox, assistants, server) }
+    val switching = LocalServerChooser.current?.switching == true
     Sheet(
         visible = state.showingAccount,
         onDismiss = state::closeAccount,
@@ -170,6 +173,7 @@ internal fun AccountSheetHost(state: AccountHost) {
         detents = listOf(SheetDetent.Large),
         onClosed = {
             nav.pushed.value = null
+            nav.nested.value = null
             nav.alert.value = null
             nav.confirmation.clearText()
             work.forget(SETTINGS_PAGE)
@@ -178,7 +182,7 @@ internal fun AccountSheetHost(state: AccountHost) {
             state.source.assistants.dismiss()
             openings++
         },
-        dismissible = !work.working(SETTINGS_PAGE) && !work.working(ADD_BY_EMAIL_PAGE) && !assistantsWorking,
+        dismissible = !work.working(SETTINGS_PAGE) && !work.working(ADD_BY_EMAIL_PAGE) && !assistantsWorking && !switching,
         page = !state.sheetsAsForms,
         lit = true,
     ) {
@@ -188,16 +192,31 @@ internal fun AccountSheetHost(state: AccountHost) {
     }
 }
 
-/** What AccountView keeps through a window made again: the page pushed, the alert open and the address typed in it. */
-internal class SettingsNav(val pushed: MutableState<String?>, val alert: MutableState<String?>, val confirmation: TextFieldState)
+/**
+ * What AccountView keeps through a window made again: the page pushed, the alert open and the address typed in it, and
+ * the page pushed over the pushed one (Server, over the data page).
+ */
+internal class SettingsNav(
+    val pushed: MutableState<String?>,
+    val alert: MutableState<String?>,
+    val confirmation: TextFieldState,
+    val nested: MutableState<String?>,
+)
 
-private class SettingsScrolls(val root: ScrollState, val data: ScrollState, val updates: ScrollState, val inbox: ScrollState, val assistants: ScrollState)
+private class SettingsScrolls(
+    val root: ScrollState,
+    val data: ScrollState,
+    val updates: ScrollState,
+    val inbox: ScrollState,
+    val assistants: ScrollState,
+    val server: ScrollState,
+)
 
 /**
  * AccountView's `NavigationStack`: Settings, and the data page, Delivery updates, Add parcels by email or Assistants pushed over it,
  * coming in from the trailing side as Settings goes a third of the way out to the leading one, and back the same way
  * from the bar's ‹, the system's back (whose gesture it follows) or a drag from the leading edge; under Reduce Motion
- * one fades into the other. What it asked going well closes the sheet (`finish()`), and the export, once written, goes
+ * one fades into the other. Server comes over the data page the same way, and goes first. What it asked going well closes the sheet (`finish()`), and the export, once written, goes
  * to the share sheet. For an account, it reads whether the server offers it a forwarding address as it opens, and again
  * as the reader comes back to the app (`.onChange(of: scenePhase)`), and whether assistants may connect to it alongside
  * as it opens; a page goes back where its offer went.
@@ -209,7 +228,8 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
     val working = work.working(SETTINGS_PAGE)
     val inboxWorking = work.working(ADD_BY_EMAIL_PAGE)
     val assistantsWorking by source.assistants.workingFlow.collectAsState()
-    val busy = working || inboxWorking || assistantsWorking
+    val chooser = LocalServerChooser.current
+    val busy = working || inboxWorking || assistantsWorking || chooser?.switching == true
     val reduceMotion = PeekTheme.reduceMotion
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -235,6 +255,15 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
         push.animateTo(if (pushed != null) 1f else 0f, if (reduceMotion) Motion.easeOut(FADE_DURATION) else Motion.smooth(PUSH_DURATION))
         if (pushed == null) drawn = null
     }
+    // Server, over the data page: only there, and only while the build offers another server.
+    val nested = nav.nested.value?.takeIf { pushed == PAGE_DATA && chooser != null && !source.isDemo }
+    var drawnNested by remember { mutableStateOf(nested) }
+    if (nested != null) drawnNested = nested
+    val deeper = remember { Animatable(if (nested != null) 1f else 0f) }
+    LaunchedEffect(nested, reduceMotion) {
+        deeper.animateTo(if (nested != null) 1f else 0f, if (reduceMotion) Motion.easeOut(FADE_DURATION) else Motion.smooth(PUSH_DURATION))
+        if (nested == null) drawnNested = null
+    }
     LaunchedEffect(Unit) {
         source.refreshNotificationState()
         // A guest's preset is the phone's own: there are no account preferences to read.
@@ -255,9 +284,15 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
     val rowFocus = remember { AccessibilityFocus() }
     val inboxFocus = remember { AccessibilityFocus() }
     val assistantsFocus = remember { AccessibilityFocus() }
+    val serverFocus = remember { AccessibilityFocus() }
+    val popNested = {
+        nav.nested.value = null
+        serverFocus.request()
+    }
     val pop = {
         val from = nav.pushed.value
         nav.pushed.value = null
+        nav.nested.value = null
         when (from) {
             PAGE_INBOX -> inboxFocus.request()
             PAGE_ASSISTANTS -> assistantsFocus.request()
@@ -276,8 +311,20 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
             throw cancelled
         }
     }
+    // Composed after the first, so that the back takes the page on top first.
+    PredictiveBackHandler(enabled = nested != null && !busy) { progress ->
+        try {
+            progress.collect { if (!reduceMotion) deeper.snapTo(1f - it.progress) }
+            popNested()
+        } catch (cancelled: CancellationException) {
+            scope.launch { deeper.animateTo(1f, Motion.smooth(PUSH_DURATION)) }
+            throw cancelled
+        }
+    }
     val shownPage by remember { derivedStateOf { push.value > 0f } }
     val covered by remember { derivedStateOf { push.value >= 1f } }
+    val shownNested by remember { derivedStateOf { deeper.value > 0f } }
+    val coveredDeeper by remember { derivedStateOf { deeper.value >= 1f } }
     Layout(
         content = {
             Box(
@@ -295,15 +342,33 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
             if (page != null && (pushed != null || shownPage)) {
                 Box(
                     Modifier
-                        .graphicsLayer { if (reduceMotion) alpha = push.value else translationX = (1f - push.value) * size.width }
-                        .edgeSwipeBack(enabled = !busy, push = push, onBack = pop),
+                        .graphicsLayer {
+                            if (reduceMotion) {
+                                alpha = push.value * (1f - deeper.value)
+                            } else {
+                                translationX = (1f - push.value) * size.width - deeper.value * size.width * PUSH_PARALLAX
+                            }
+                        }
+                        .then(if (coveredDeeper) Modifier.clearAndSetSemantics {} else Modifier)
+                        .edgeSwipeBack(enabled = !busy && nested == null, push = push, onBack = pop),
                 ) {
                     when (page) {
-                        PAGE_DATA -> AccountDataPage(state, nav, scrolls.data, working, onBack = pop)
+                        PAGE_DATA -> AccountDataPage(state, nav, scrolls.data, working, serverFocus, onBack = pop)
                         PAGE_INBOX -> if (account != null) AddByEmailPage(state, account, scrolls.inbox, onBack = pop)
                         PAGE_ASSISTANTS -> if (account != null) AssistantsPage(state, account, scrolls.assistants, onBack = pop)
                         else -> DeliveryUpdatesPage(state, scrolls.updates, onBack = pop)
                     }
+                }
+            }
+            val over = drawnNested
+            if (page == PAGE_DATA && chooser != null && over != null && (nested != null || shownNested)) {
+                val back = accountTitle(source.isDemo, source.isGuest)
+                Box(
+                    Modifier
+                        .graphicsLayer { if (reduceMotion) alpha = deeper.value else translationX = (1f - deeper.value) * size.width }
+                        .edgeSwipeBack(enabled = !busy, push = deeper, onBack = popNested),
+                ) {
+                    ServerSettingsPage(chooser, scrolls.server, onBack = popNested, backLabel = back)
                 }
             }
         },
@@ -314,7 +379,8 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
             // Under the page pushed once it is in, Settings is kept as it was, out of sight, and its semantics are
             // cleared above: Compose still hands TalkBack an unplaced layout's nodes.
             if (!covered) placeables[0].place(0, 0)
-            placeables.getOrNull(1)?.place(0, 0)
+            placeables.getOrNull(1)?.let { if (!coveredDeeper || placeables.size < 3) it.place(0, 0) }
+            placeables.getOrNull(2)?.place(0, 0)
         }
     }
     SettingsAlerts(state, nav)
@@ -559,11 +625,19 @@ private fun SettingsRootPage(
  * AccountView's `accountPage` (C-S41): who it is about, the guest's "native.guest.kept", the address or "app.demo", in
  * subheadline secondary, over `accountData`: the export and the privacy notice; the demo's reset, which asks first,
  * and its way out; a guest's forget all, which asks first; an account's sign out, then its delete, which asks for the
- * address first; and why what it asked failed, in subheadline red. Its title is inline, a spinner at the bar's trailing
- * end while it waits, when nothing on it can be pressed.
+ * address first; and why what it asked failed, in subheadline red. Under it all but in the demo, Advanced › Server, with
+ * the server in use, where the build offers another ([LocalServerChooser]). Its title is inline, a spinner at the bar's
+ * trailing end while it waits, when nothing on it can be pressed.
  */
 @Composable
-private fun AccountDataPage(state: AccountHost, nav: SettingsNav, scroll: ScrollState, working: Boolean, onBack: () -> Unit) {
+private fun AccountDataPage(
+    state: AccountHost,
+    nav: SettingsNav,
+    scroll: ScrollState,
+    working: Boolean,
+    serverFocus: AccessibilityFocus,
+    onBack: () -> Unit,
+) {
     val source = state.source
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -638,14 +712,27 @@ private fun AccountDataPage(state: AccountHost, nav: SettingsNav, scroll: Scroll
         if (failure != null) {
             Text(failure, Modifier.testTag(SETTINGS_ERROR), color = colors.red, style = type.subheadline.sfLines())
         }
+        // `serverGroup`: signed in, as a guest and signed out, but not in the demo.
+        val chooser = LocalServerChooser.current
+        if (!demo && chooser != null) {
+            SettingsGroup(localized("server.advanced")) {
+                Box(Modifier.accessibilityFocus(serverFocus)) {
+                    SettingsButtonRow(
+                        localized("server.title"), SETTINGS_SERVER, { nav.nested.value = PAGE_SERVER },
+                        value = chooser.name(), chevron = true,
+                    )
+                }
+            }
+        }
     }
 }
 
 /**
  * A page pushed in Settings' stack: [title] inline in the bar with the stack's ‹ at its leading end, read by TalkBack as
- * "Settings", the page it goes back to, and [trailing], if any, at its trailing end; what it holds scrolls under the
- * bar as Settings' does, 24 apart and 24 in, 520 wide at most, on the app's ground. While it isn't [enabled]
- * (`.disabled(working)`) nothing on it takes a tap.
+ * the page it goes back to, "Settings" or [backLabel], and [trailing], if any, at its trailing end; what it holds
+ * scrolls under the bar as Settings' does, 24 apart and 24 in, 520 wide at most, on the app's ground. While it isn't
+ * [enabled] (`.disabled(working)`) nothing on it takes a tap. A page that stands alone in its sheet ([closes]) has
+ * Close in the ‹'s place, as `.cancellationAction`.
  */
 @Composable
 internal fun PushedPage(
@@ -655,14 +742,17 @@ internal fun PushedPage(
     onBack: () -> Unit,
     trailing: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
+    backLabel: String? = null,
+    closes: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = PeekTheme.colors
     val insets = LocalSheetInsets.current
     val barTop = insets.barTop + NAV_BAR_DROP
     val barHeight = barTop + BAR_ROW
+    val backdrop = rememberMaterialBackdrop()
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().background(colors.sheet)) {
+        Box(Modifier.fillMaxSize().then(if (closes) Modifier.materialBackdrop(backdrop) else Modifier).background(colors.sheet)) {
             Column(
                 Modifier
                     .fillMaxSize()
@@ -676,7 +766,16 @@ internal fun PushedPage(
         FormScrollEdge(barHeight) { scroll.value.toFloat() }
         Box(Modifier.padding(top = barTop).fillMaxWidth().height(BAR_ROW)) {
             ProvideDynamicTypeSize(DynamicTypeSize.Large) {
-                InlineBar(title, leading = { SettingsBack(backEnabled, onBack) })
+                InlineBar(
+                    title,
+                    leading = {
+                        if (closes) {
+                            BarButton(localized("common.close"), onBack, backdrop, FontWeight.Normal, backEnabled, SERVER_CLOSE)
+                        } else {
+                            SettingsBack(backEnabled, onBack, backLabel ?: localized("settings.title"))
+                        }
+                    },
+                )
             }
             if (trailing != null) Box(Modifier.align(Alignment.CenterEnd).padding(end = insets.barSide)) { trailing() }
         }
@@ -694,17 +793,16 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swallowT
 }
 
 /**
- * The stack's ‹ on its glass circle. TalkBack reads it by the page it goes back to, "Settings", as VoiceOver reads
+ * The stack's ‹ on its glass circle. TalkBack reads it by the page it goes back to ([label]), as VoiceOver reads
  * UIKit's back button, and goes there as the page comes in. Off while the data page waits, as the back is: a
  * deliberate difference from the iPhone, whose back button still pops the page while AccountView's run goes on
  * (`.disabled(working)` covers the page, not the bar).
  */
 @Composable
-private fun SettingsBack(enabled: Boolean, onBack: () -> Unit) {
+private fun SettingsBack(enabled: Boolean, onBack: () -> Unit, label: String) {
     val colors = PeekTheme.colors
     val focus = remember { AccessibilityFocus() }
     LaunchedEffect(Unit) { focus.request() }
-    val label = localized("settings.title")
     GlassSurface(CapsuleShape, Modifier.size(BAR_ROW), backdrop = null, behind = colors.sheet) {
         Box(
             Modifier
@@ -809,7 +907,7 @@ private fun accountTitle(demo: Boolean, guest: Boolean) =
     localized(if (demo) "settings.demoData" else if (guest) "peek.onThisDevice" else "settings.accountData")
 
 /** `homePageURL.host()`: the home page's host, as the row shows it. */
-private fun hostOf(url: String): String? = runCatching { java.net.URI(url).host }.getOrNull()
+internal fun hostOf(url: String): String? = runCatching { java.net.URI(url).host }.getOrNull()
 
 /**
  * `ActivityShareSheet(items: [exportURL])`: the export through the system's share sheet, read through the app's
@@ -840,6 +938,7 @@ internal const val PAGE_DATA = "data"
 internal const val PAGE_UPDATES = "deliveryUpdates"
 internal const val PAGE_INBOX = "addByEmail"
 internal const val PAGE_ASSISTANTS = "assistants"
+internal const val PAGE_SERVER = "server"
 private const val ALERT_FORGET = "forget"
 private const val ALERT_RESET = "reset"
 private const val ALERT_DELETE = "delete"
@@ -883,6 +982,7 @@ internal const val SETTINGS_ASSISTANTS = "$SETTINGS_SHEET.assistants"
 internal const val SETTINGS_MARK_NEW_UPDATES = "$SETTINGS_SHEET.markNewUpdates"
 internal const val SETTINGS_PEEK_AI = "$SETTINGS_SHEET.peekAi"
 internal const val SETTINGS_ACCOUNT_DATA = "$SETTINGS_SHEET.accountData"
+internal const val SETTINGS_SERVER = "$SETTINGS_SHEET.server"
 internal const val SETTINGS_HOME_PAGE = "$SETTINGS_SHEET.homePage"
 internal const val SETTINGS_RATE = "$SETTINGS_SHEET.rate"
 internal const val SETTINGS_FEEDBACK = "$SETTINGS_SHEET.feedback"

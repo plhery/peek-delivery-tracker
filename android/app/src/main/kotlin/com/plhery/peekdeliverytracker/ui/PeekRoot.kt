@@ -26,6 +26,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.plhery.peekdeliverytracker.AppContainer
+import com.plhery.peekdeliverytracker.PeekApplication
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
@@ -58,10 +60,12 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LocalLabelScanner
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalParcelLinkOpen
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalWindowArrangement
 import com.plhery.peekdeliverytracker.ui.deliveries.NoLabelScanner
+import com.plhery.peekdeliverytracker.ui.deliveries.NoticeAlert
 import com.plhery.peekdeliverytracker.ui.deliveries.ParcelLinkSheetHost
 import com.plhery.peekdeliverytracker.ui.deliveries.ParcelLinkSource
 import com.plhery.peekdeliverytracker.ui.deliveries.WindowArrangement
 import com.plhery.peekdeliverytracker.ui.deliveries.covers
+import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.deliveries.rememberFirstOpen
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.PeekMark
@@ -74,6 +78,10 @@ import com.plhery.peekdeliverytracker.ui.friends.InvitationShare
 import com.plhery.peekdeliverytracker.ui.passport.LocalPassportNews
 import com.plhery.peekdeliverytracker.ui.passport.PassportTab
 import com.plhery.peekdeliverytracker.ui.passport.rememberPassportNews
+import com.plhery.peekdeliverytracker.ui.settings.ContainerServerChooser
+import com.plhery.peekdeliverytracker.ui.settings.LocalServerChooser
+import com.plhery.peekdeliverytracker.ui.settings.SERVER_TOO_OLD
+import com.plhery.peekdeliverytracker.ui.settings.SERVER_TOO_OLD_CLOSE
 import com.plhery.peekdeliverytracker.ui.tabs.LocalTabOverlay
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowLayers
 import com.plhery.peekdeliverytracker.ui.tabs.LocalWindowOverlay
@@ -98,18 +106,25 @@ import kotlinx.coroutines.withContext
 /**
  * RootView (A-D20): what the session's state shows, from the container's stores, with the device's camera for the label
  * scanner. A parcel a link to this window asked for ([inbox]) brings the deliveries forward and opens there, and a
- * parcel's link opens its sheet over all of it.
+ * parcel's link opens its sheet over all of it. Where the build offers another server, Settings and the sign-in offer
+ * it ([ContainerServerChooser]); a server found too old for the app at launch says so over everything, with Close.
  */
 @Composable
 fun PeekRoot(container: AppContainer, inbox: DeliveriesInbox? = null) {
     val state by container.session.stateFlow.collectAsState()
     val source = remember(container) { ContainerDeliveries(container) }
     val links = remember(container) { ContainerParcelLinks(container) }
+    val app = LocalContext.current.applicationContext as? PeekApplication
+    val chooser = remember(container, app) { app?.takeIf { Store.choosesServer }?.let { ContainerServerChooser(it, container) } }
+    val tooOld by container.serverTooOld.collectAsState()
     LaunchedEffect(source) { container.parcels.frozenFlow.collect { source.frozen = it } }
-    CompositionLocalProvider(LocalArrivalMotion provides container.motion) {
+    CompositionLocalProvider(LocalArrivalMotion provides container.motion, LocalServerChooser provides chooser) {
         PeekRoot(
             state, container.localizer, container.session, onView = { container.analytics.view(it) }, inbox = inbox, browserCheck = container.turnstile,
             scanner = Store.scanner, links = links, source = source, work = container.scope,
+            alert = if (!tooOld) null else {
+                { NoticeAlert(localized("server.tooOld"), null, SERVER_TOO_OLD, SERVER_TOO_OLD_CLOSE, container::serverTooOldSeen) }
+            },
         ) {
             DeliveriesTab(source, inbox = inbox)
         }
@@ -141,7 +156,7 @@ fun PeekRoot(container: AppContainer, inbox: DeliveriesInbox? = null) {
  *
  * With the deliveries' [source], the first open stands over the tabs and their bar, whichever is chosen, for a guest
  * with nothing followed (TabsView's `showsFirstOpen`), from the first frame: the tab chosen stays as it was until the
- * first parcel it asks for chooses the deliveries, where Add opens.
+ * first parcel it asks for chooses the deliveries, where Add opens. An [alert] stands over all of it.
  */
 @Composable
 internal fun PeekRoot(
@@ -155,6 +170,7 @@ internal fun PeekRoot(
     links: ParcelLinkSource? = null,
     source: DeliveriesSource? = null,
     work: CoroutineScope = rememberCoroutineScope(),
+    alert: (@Composable () -> Unit)? = null,
     deliveries: @Composable () -> Unit,
 ) {
     val language by localizer.languageFlow.collectAsState()
@@ -294,6 +310,7 @@ internal fun PeekRoot(
                     CompositionLocalProvider(LocalWindowOverlay provides front, LocalTabOverlay provides front) { front.Content() }
                     // Each overlay's layers, the link's sheet's and the tabs', over all of it.
                     window.Content()
+                    alert?.invoke()
                 }
             }
             // What TalkBack is told, outside all that hides what it covers from TalkBack.

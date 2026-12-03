@@ -99,6 +99,7 @@ plus	add	0	ParcelListView:901 17 semibold; ParcelLinkSheet:170 17 semibold; Frie
 plus.circle	-	0	ShortcutIntents:21 none	not drawn: the App Shortcut's icon, which Siri and Shortcuts draw
 power	power_settings_new	0	SettingsViews:982 mac	close
 receipt	receipt_long	0	ParcelShareSheet:177 16 regular	close
+server.rack	dns	0	SignInView:540 12 regular	close: a rack of units with their lights, two in Material's where SF's has three
 shippingbox	package_2	0	PassportView:104 22 ultraLight; PassportView:261 22 ultraLight; PassportView:381 13 ultraLight; FriendsStore:219 22 ultraLight; ParcelLogic:57 15 regular; ParcelLogic:917 menu; DeliveryWidget:142 20 bold; ParcelDetailView:107 inherited; MacMenuBar:205 mac	close
 shippingbox.fill	package_2	1	ParcelListView:26 tab; ParcelListView:2854 15 regular; ParcelPassDesignSystem:241 11 bold; DeliveryWidget:231 12 bold; DeliveryWidget:471 phase	close
 slider.horizontal.3	tune	0	FriendsView:136 13 regular	close

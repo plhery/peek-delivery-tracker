@@ -1,0 +1,336 @@
+package com.plhery.peekdeliverytracker.ui.settings
+
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.AuthUser
+import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.ServerAnswer
+import com.plhery.peekdeliverytracker.core.ServerChoice
+import com.plhery.peekdeliverytracker.core.ServerSetting
+import com.plhery.peekdeliverytracker.core.api.InstanceResponse
+import com.plhery.peekdeliverytracker.core.api.InstanceResponsePush
+import com.plhery.peekdeliverytracker.ui.PHONE
+import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.arrival.AUTH_SERVER
+import com.plhery.peekdeliverytracker.ui.arrival.signInSession
+import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
+import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
+import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
+import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
+import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
+import java.io.IOException
+import java.util.UUID
+import kotlinx.coroutines.CompletableDeferred
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Settings › Account & data › Advanced › Server (`ServerSettingsView`) and the sign-in's server: the row and its value,
+ * Connect and what the server answered, Switch and Use Peek's server through their question, the spinner and the error
+ * of a switch, crash reports on another server, and where the row isn't offered.
+ */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = PHONE)
+class ServerSettingsTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private lateinit var deliveries: DeliveriesState
+    private val localizer = Localizer(AppLanguage.En, variant = "android")
+    private val reader = AuthenticationState.SignedIn(AuthUser(UUID(0, 7), email = "reader@example.com"))
+    private val parcels = InstanceResponse(apiVersion = 1, name = "Parcels", push = InstanceResponsePush())
+
+    /** The app's side of the page, on Peek's server unless told otherwise. */
+    private class Chooser(
+        override val origin: String = "https://peek.example.test",
+        override val chosenName: String? = null,
+        reports: Boolean? = null,
+    ) : ServerChooser {
+        override val onPeek = chosenName == null
+        override var switching by mutableStateOf(false)
+        var answer: ServerAnswer = ServerAnswer.Refused(ServerSetting.Failure.Unreachable)
+        val asked = mutableListOf<String>()
+        val switched = mutableListOf<ServerChoice?>()
+        var leaving: CompletableDeferred<Unit>? = null
+        var reported = mutableListOf<Boolean>()
+
+        override suspend fun ask(origin: String): ServerAnswer {
+            asked += origin
+            return answer
+        }
+
+        override suspend fun switchTo(choice: ServerChoice?) {
+            switched += choice
+            switching = true
+            try {
+                leaving?.await()
+            } finally {
+                switching = false
+            }
+        }
+
+        override fun isPeek(origin: String) = origin == "https://peek.example.test"
+
+        override fun notifies(instance: InstanceResponse) = false
+
+        override var crashReports: Boolean? = reports
+
+        override fun reportCrashes(on: Boolean) {
+            reported += on
+            crashReports = on
+        }
+    }
+
+    private fun show(chooser: ServerChooser?, session: AuthenticationState = reader) {
+        val source = FakeDeliveries(DemoCards.parcels(), session)
+        compose.waitsForMaps()
+        compose.setContent {
+            CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }, LocalServerChooser provides chooser) {
+                RootHost(state = session, source = source)
+            }
+        }
+        settle()
+    }
+
+    private fun settle() {
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    private fun text(key: String, variables: Map<String, Any> = emptyMap()) = localizer.text(key, variables)
+
+    private fun node(tag: String): SemanticsNodeInteraction = compose.onNodeWithTag(tag)
+
+    private fun exists(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun shows(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
+
+    /** A group's title and a badge, which show in capitals. */
+    private fun badge(key: String) = hasText(text(key), ignoreCase = true)
+
+    private fun tap(tag: String) {
+        node(tag).performScrollTo().performClick()
+        settle()
+    }
+
+    private fun back() {
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+    }
+
+    /** Settings › Account & data › Server. */
+    private fun openServer() {
+        compose.runOnUiThread { deliveries.account() }
+        settle()
+        tap(SETTINGS_ACCOUNT_DATA)
+        tap(SETTINGS_SERVER)
+    }
+
+    private fun type(address: String) {
+        node(SERVER_ADDRESS).performTextReplacement(address)
+        settle()
+    }
+
+    @Test
+    fun theDataPageNamesTheServerAndItsPageConnectsAndSwitches() {
+        val chooser = Chooser().apply { answer = ServerAnswer.Offers(parcels) }
+        show(chooser)
+        compose.runOnUiThread { deliveries.account() }
+        settle()
+        tap(SETTINGS_ACCOUNT_DATA)
+        assertTrue(compose.onAllNodes(badge("server.advanced")).fetchSemanticsNodes().isNotEmpty())
+        node(SETTINGS_SERVER).assert(hasText(text("server.peek")))
+        tap(SETTINGS_SERVER)
+
+        assertTrue(shows(text("server.intro")))
+        node(SERVER_IN_USE).assert(hasText(text("server.peek"))).assert(badge("server.inUse")).assert(hasText("peek.example.test"))
+        assertFalse("Already on Peek's", exists(SERVER_USE_PEEK))
+        assertFalse("No crash reports to ask about on Peek's", exists(SERVER_CRASH_REPORTS))
+        node(SERVER_CONNECT).assertIsNotEnabled()
+        type("http://parcels.example")
+        node(SERVER_CONNECT).assertIsNotEnabled()
+
+        type(" Parcels.example/app ")
+        node(SERVER_CONNECT).assertIsEnabled()
+        tap(SERVER_CONNECT)
+        assertEquals(listOf("https://parcels.example"), chooser.asked)
+        node(SERVER_FOUND).assert(hasText("Parcels")).assert(hasText("parcels.example"))
+        assertTrue("A server that can't notify the app says how the notifications come", exists(SERVER_NO_ALERTS))
+        assertTrue(shows(text("server.noAlerts.android")))
+
+        tap(SERVER_SWITCH)
+        assertTrue(shows(text("server.switchTitle", mapOf("name" to "Parcels"))))
+        assertTrue(shows(text("server.switchBody")))
+        assertTrue("Nothing switches before the answer", chooser.switched.isEmpty())
+        tap(SERVER_SWITCH_ACTION)
+        assertEquals(listOf<ServerChoice?>(ServerChoice("https://parcels.example", parcels)), chooser.switched)
+    }
+
+    @Test
+    fun anAddressThatIsntPeekSaysWhyAndAnotherForgetsIt() {
+        val chooser = Chooser().apply { answer = ServerAnswer.Refused(ServerSetting.Failure.NotPeek) }
+        show(chooser)
+        openServer()
+        type("example.org")
+        tap(SERVER_CONNECT)
+        node(SERVER_FAILURE).assert(hasText(text("server.notPeek")))
+        assertFalse(exists(SERVER_FOUND))
+        type("example.net")
+        assertFalse(exists(SERVER_FAILURE))
+    }
+
+    @Test
+    fun theServerInUseAnswersWithoutSwitch() {
+        val chooser = Chooser().apply { answer = ServerAnswer.Offers(parcels.copy(name = "Peek")) }
+        show(chooser)
+        openServer()
+        type("peek.example.test")
+        tap(SERVER_CONNECT)
+        node(SERVER_FOUND).assert(badge("server.inUse"))
+        assertFalse(exists(SERVER_SWITCH))
+        assertFalse(exists(SERVER_NO_ALERTS))
+    }
+
+    @Test
+    fun anotherServerOffersPeeksBackAndAsksAboutCrashReports() {
+        val chooser = Chooser(origin = "https://parcels.example", chosenName = "Parcels", reports = false)
+        show(chooser)
+        compose.runOnUiThread { deliveries.account() }
+        settle()
+        tap(SETTINGS_ACCOUNT_DATA)
+        node(SETTINGS_SERVER).assert(hasText("Parcels"))
+        tap(SETTINGS_SERVER)
+        node(SERVER_IN_USE).assert(hasText("Parcels")).assert(hasText("parcels.example"))
+
+        node(SERVER_CRASH_REPORTS).performScrollTo().performTouchInput { click(Offset(width - 40.dp.toPx(), height / 2f)) }
+        settle()
+        assertEquals(listOf(true), chooser.reported)
+
+        tap(SERVER_USE_PEEK)
+        assertTrue(shows(text("server.switchTitle", mapOf("name" to text("server.peek")))))
+        tap(SERVER_SWITCH_ACTION)
+        assertEquals(listOf<ServerChoice?>(null), chooser.switched)
+    }
+
+    @Test
+    fun aSwitchHoldsThePageAndSaysWhyItFailed() {
+        val leaving = CompletableDeferred<Unit>()
+        val chooser = Chooser(origin = "https://parcels.example", chosenName = "Parcels").apply { this.leaving = leaving }
+        show(chooser)
+        openServer()
+        tap(SERVER_USE_PEEK)
+        tap(SERVER_SWITCH_ACTION)
+        assertTrue(exists(SERVER_WORKING))
+        node(SETTINGS_BACK).assertIsNotEnabled()
+        back()
+        assertTrue("The back waits for the switch", exists(SERVER_ADDRESS))
+
+        compose.runOnUiThread { leaving.completeExceptionally(IOException("offline")) }
+        settle()
+        assertFalse(exists(SERVER_WORKING))
+        assertTrue(exists(SERVER_ERROR))
+        node(SETTINGS_BACK).assertIsEnabled()
+    }
+
+    @Test
+    fun theBackGoesToTheDataPageThenToSettings() {
+        show(Chooser())
+        openServer()
+        node(SETTINGS_BACK).assert(hasContentDescription(text("settings.accountData")))
+        back()
+        assertFalse(exists(SERVER_ADDRESS))
+        assertTrue(exists(SETTINGS_EXPORT))
+        back()
+        assertTrue(exists(SETTINGS_ACCOUNT_DATA))
+        assertFalse(exists(SETTINGS_EXPORT))
+    }
+
+    @Test
+    fun theDemoAndABuildWithoutAnotherServerOfferNone() {
+        show(Chooser(), session = AuthenticationState.Demo)
+        compose.runOnUiThread { deliveries.account() }
+        settle()
+        tap(SETTINGS_ACCOUNT_DATA)
+        assertTrue(exists(SETTINGS_EXPORT))
+        assertFalse(exists(SETTINGS_SERVER))
+    }
+
+    @Test
+    fun aBuildWithoutAnotherServerOffersNone() {
+        show(null)
+        compose.runOnUiThread { deliveries.account() }
+        settle()
+        tap(SETTINGS_ACCOUNT_DATA)
+        assertTrue(exists(SETTINGS_EXPORT))
+        assertFalse(exists(SETTINGS_SERVER))
+    }
+
+    @Test
+    fun theSignInNamesTheServerAndOpensItsPageInASheet() {
+        val chooser = Chooser(origin = "https://parcels.example", chosenName = "Parcels")
+        val guest = FakeDeliveries(emptyList(), AuthenticationState.Welcome)
+        compose.waitsForMaps()
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            val session = remember { signInSession(scope).also { it.showSignIn() } }
+            CompositionLocalProvider(LocalServerChooser provides chooser) { RootHost(session = session, source = guest) }
+        }
+        settle()
+        // Another server by its address, which its name may not tell from Peek.
+        val label = node(AUTH_SERVER).fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single()
+        assertEquals("${text("server.title")}, parcels.example", label)
+        tap(AUTH_SERVER)
+        assertTrue(shows(text("server.intro")))
+        assertTrue(exists(SERVER_CLOSE))
+        assertFalse(exists(SETTINGS_BACK))
+        node(SERVER_CLOSE).performClick()
+        settle()
+        assertFalse(exists(SERVER_ADDRESS))
+        assertTrue(exists(AUTH_SERVER))
+    }
+
+    @Test
+    fun aSignInWithoutAnotherServerShowsNone() {
+        val guest = FakeDeliveries(emptyList(), AuthenticationState.Welcome)
+        compose.waitsForMaps()
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            val session = remember { signInSession(scope).also { it.showSignIn() } }
+            RootHost(session = session, source = guest)
+        }
+        settle()
+        assertFalse(exists(AUTH_SERVER))
+    }
+}

@@ -1061,23 +1061,28 @@ private fun ActionErrorAlert(state: DeliveriesState, message: String) = ErrorAle
  * wide as the alert, which calls `close`, as the back does. TalkBack starts at the title and the words.
  */
 @Composable
-internal fun ErrorAlert(message: String, close: () -> Unit) {
+internal fun ErrorAlert(message: String, close: () -> Unit) =
+    NoticeAlert(LocalLocalizer.current.text("native.errorTitle"), message, ACTION_ERROR, ACTION_ERROR_CLOSE, close)
+
+/** An alert that only tells: [title], the words under it if any ([message]), and Close, as [ErrorAlert] draws one. */
+@Composable
+internal fun NoticeAlert(title: String, message: String?, tag: String, closeTag: String, close: () -> Unit) {
     val localizer = LocalLocalizer.current
-    val said = remember(message) { AccessibilityFocus() }
-    LaunchedEffect(message) { said.request() }
+    val said = remember(title, message) { AccessibilityFocus() }
+    LaunchedEffect(title, message) { said.request() }
     BackHandler(onBack = close)
     Box(
         Modifier
             .fillMaxSize()
-            .testTag(ACTION_ERROR)
+            .testTag(tag)
             .background(DIM)
             .pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center,
     ) {
-        AlertCard(localizer.text("native.errorTitle")) {
-            Box(Modifier.padding(horizontal = ALERT_BUTTON_SIDE - ALERT_SIDE)) { AlertWords(localizer.text("native.errorTitle"), message, said) }
+        AlertCard(title) {
+            Box(Modifier.padding(horizontal = ALERT_BUTTON_SIDE - ALERT_SIDE)) { AlertWords(title, message, said) }
             Spacer(Modifier.height(ALERT_WORDS_GAP))
-            AlertButton(localizer.text("common.close"), ACTION_ERROR_CLOSE, Modifier.padding(horizontal = ALERT_BUTTON_SIDE - ALERT_SIDE).fillMaxWidth(), close)
+            AlertButton(localizer.text("common.close"), closeTag, Modifier.padding(horizontal = ALERT_BUTTON_SIDE - ALERT_SIDE).fillMaxWidth(), close)
         }
     }
 }

@@ -122908,7 +122908,6 @@ export interface ApiPeekAi {
   "day"?: string;
   "time"?: string;
   "start_before"?: string;
-  "parcels"?: number;
   "parcels_about"?: ApiPeekAiParcelsAbout;
   "carrier_day"?: string;
   "out_since"?: string;

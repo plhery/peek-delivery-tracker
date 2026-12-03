@@ -260,7 +260,7 @@ fun Localizer.peekAiWhy(ai: PeekAi, carrier: String, now: Instant = AppClock.now
 
 /**
  * The sheet's Why: what Peek AI goes by, the parcels Peek has followed that were like this one, under the carrier's word
- * the sheet shows above it, with how many it stands on when the server says (`parcels`). Out for delivery, the
+ * the sheet shows above it, with about how many it stands on when the server says (`parcels_about`). Out for delivery, the
  * carrier's usual hour for rounds that left before `start_before` is the reason; the hour this one went out comes after.
  */
 fun Localizer.peekAiReason(ai: PeekAi, carrier: String, now: Instant = AppClock.now()): String {

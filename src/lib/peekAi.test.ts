@@ -133,8 +133,8 @@ describe('Peek AI’s words', () => {
       'Peek AI learned from thousands of parcels Peek has followed, and goes by how long those with scans like this one’s took. It reached the delivery depot 2 days ago.');
     // A missed date names none.
     expect(peekAiReason({ ...NO_DATE, why: 'missed_date', says: 'today_or_tomorrow', parcels_about: 'dozens' }, 'DPD', words())).toMatch(/^It was scanned in the last 24 hours\./);
-    // An exact count, which the server no longer sends, is never said.
-    expect(peekAiReason({ ...SOONER, parcels: 4988 }, 'DPD', words())).toBe('Most parcels Peek has followed with scans like this one’s came before the date their carrier gave.');
+    // Without a word for how many, the Why names none.
+    expect(peekAiReason(SOONER, 'DPD', words())).toBe('Most parcels Peek has followed with scans like this one’s came before the date their carrier gave.');
     const russian = inLanguage('ru', ru, 'ru-RU');
     expect(peekAiReason({ ...SOONER, parcels_about: 'thousands' }, 'DPD', russian)).toMatch(/^Peek AI учится на тысячах посылок,/);
     expect(peekAiReason({ ...NOT_TODAY, parcels_about: 'hundreds' }, 'DPD', russian)).toContain('Из сотен посылок,');

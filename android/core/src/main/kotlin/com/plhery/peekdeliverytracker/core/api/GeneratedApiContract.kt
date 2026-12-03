@@ -7767,7 +7767,6 @@ data class PeekAi(
     val day: String? = null,
     val time: String? = null,
     @SerialName("start_before") val startBefore: String? = null,
-    val parcels: Int? = null,
     @SerialName("parcels_about") val parcelsAbout: PeekAiParcelsAbout? = null,
     @SerialName("carrier_day") val carrierDay: String? = null,
     @SerialName("out_since") val outSince: String? = null,

@@ -256,8 +256,6 @@ class PeekAiTests {
         // A missed date names none.
         val missed = noDate.copy(why = PeekAiWhy.MissedDate, says = PeekAiSays.TodayOrTomorrow)
         assertEquals(english.peekAiReason(missed, "DPD", now), english.peekAiReason(missed.copy(parcelsAbout = PeekAiParcelsAbout.Dozens), "DPD", now))
-        // An exact count, which the server no longer sends, is never said.
-        assertEquals(english.peekAiReason(sooner, "DPD", now), english.peekAiReason(sooner.copy(parcels = 4988), "DPD", now))
         val russian = Localizer(AppLanguage.Ru)
         val thousands = russian.peekAiReason(sooner.copy(parcelsAbout = PeekAiParcelsAbout.Thousands), "DPD", now)
         assertTrue(thousands, thousands.startsWith("Peek AI учится на тысячах посылок,"))

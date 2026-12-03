@@ -378,6 +378,27 @@ describe('emails in the shapes readers forward', () => {
   });
 });
 
+describe('the reader\'s own message to their address', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  });
+
+  it('names its parcels after no shop: its sender is the reader', async () => {
+    const own = (mailer: string) => new TextEncoder().encode([
+      'From: "info@example-design.test" <info@example-design.test>', `To: ${recipient}`, 'Subject: Shipment status', `X-Mailer: ${mailer}`,
+      'Content-Type: text/plain; charset=utf-8', '', 'Status', 'UPS', UPS,
+    ].join('\r\n'));
+    let db = account();
+    await posted(own('iPhone Mail (22A100)'));
+    expect(db.create.mock.calls.map(([, number, label]) => [number, label])).toEqual([[UPS, '']]);
+    expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'example-design.test');
+    vi.restoreAllMocks();
+    db = account();
+    await posted(own('PHPMailer 6.9.1'));
+    expect(db.create.mock.calls.map(([, number, label]) => [number, label])).toEqual([[UPS, 'example-design.test']]);
+  });
+});
+
 function mail(from: string, subject: string, body: string): Uint8Array<ArrayBuffer> {
   return new TextEncoder().encode(`From: ${from}\r\nTo: ${recipient}\r\nSubject: ${subject}\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n${body}`);
 }

@@ -34,6 +34,11 @@ export interface InboundMail {
   redirectLinks: ShopTrackingLink[];
   /** Gmail asking to confirm that it may forward to the address, with its code and link when they are there. */
   confirmation: { code: string | null; link: string | null } | null;
+  /**
+   * Whether the reader wrote it: a message of their own to a Peek address, written in a mail app or marked as a
+   * forward, in which no other sender was found. Its sender is the reader, who names no shop.
+   */
+  byReader: boolean;
 }
 
 /** The longest label a parcel takes. */
@@ -77,6 +82,11 @@ const FORWARDED_HEADER_LINES = 6;
 const DATED_SENDER = /^[\s>*]*(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}-\d{1,2}-\d{1,2})[,\s]+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AaPp]\.?[Mm]\.?)?\s+([^<>]+<[^\s<>]+@[^\s<>]+>|[^\s<>@:]+@[^\s<>@:]+)\s*:\s*$/;
 /** That line opens the forwarded message: it is among the body's first lines with words. */
 const DATED_SENDER_LINES = 3;
+/**
+ * A mail app that writes an email by hand, as its X-Mailer or User-Agent names it. Shops and carriers send theirs with
+ * mailing tools that name none of these.
+ */
+const MAIL_APP = /^(?:i(?:Phone|Pad) Mail|Apple Mail|Microsoft Outlook|Microsoft Windows (?:Live )?Mail|Outlook for (?:iOS|Android)|K-9 Mail|Roundcube Webmail|eM Client|Mailspring|Postbox|Airmail|Canary Mail|Spark|BlueMail|Mailbird|Evolution|Claws Mail|Mutt)\b|(?:Thunderbird|Betterbird)\//i;
 /** Parts of a sender's domain that name the mail system rather than the shop. */
 const MAIL_SUBDOMAINS = /^(?:mail|email|e|em|info|news|newsletter|notify|notifications?|noreply|no-reply|delivery|shipping|track|tracking|orders?|mailer|bounce|post)$/i;
 
@@ -332,7 +342,24 @@ export function headerFromAddress(raw: Uint8Array): string {
   return address.toLowerCase();
 }
 
-export async function readInboundMail(raw: Uint8Array): Promise<InboundMail> {
+/** The addresses it was written to and copied to, in lower case. */
+function recipients(email: Email): string[] {
+  return [...email.to ?? [], ...email.cc ?? []]
+    .flatMap((address) => address.group ?? [address])
+    .map((mailbox) => mailbox.address.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+/** Whether a mail app wrote it by hand (`MAIL_APP`). */
+function writtenInMailApp(email: Email): boolean {
+  return email.headers.some(({ key, value }) => (key === 'x-mailer' || key === 'user-agent') && MAIL_APP.test(value.trim().slice(0, MOST_LINE_LENGTH)));
+}
+
+/**
+ * Reads an email. `inbox` says whether an address is a Peek address: an email written to one by hand, or forwarded to
+ * it with no other sender found, is the reader's own (`byReader`).
+ */
+export async function readInboundMail(raw: Uint8Array, inbox: (address: string) => boolean = () => false): Promise<InboundMail> {
   const email = await PostalMime.parse(raw, { attachmentEncoding: 'arraybuffer', maxPartCount: 500, maxNestingDepth: 32 });
   const html = email.html ?? '';
   // A mailing tool may write HTML's entities into the plain part too.
@@ -360,14 +387,18 @@ export async function readInboundMail(raw: Uint8Array): Promise<InboundMail> {
   const subject = (email.subject ?? '').slice(0, MOST_SUBJECT_LENGTH);
   const text = [subject, body.slice(0, BODY_SHARE), ...read].join('\n');
   const sender = senderOf(email, body);
+  const from = mailbox(email.from)?.address.trim().toLowerCase() ?? '';
+  const byReader = Boolean(from) && sender.address === from && recipients(email).some(inbox)
+    && (writtenInMailApp(email) || FORWARDED_SUBJECT.test(subject));
   return {
     sender: sender.name,
-    from: mailbox(email.from)?.address.trim().toLowerCase() ?? '',
+    from,
     origin: sender.address,
     subject,
     text,
     trackingLinks: read.filter((link) => carriers.has(link)),
     redirectLinks: redirects,
     confirmation: gmailConfirmation(email, body, links),
+    byReader,
   };
 }

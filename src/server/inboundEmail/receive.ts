@@ -181,7 +181,7 @@ export interface MailReading {
    * else (H&M's notice that a parcel is on its way may name only the order and its "Follow package" link).
    */
   linksOnly: boolean;
-  /** The name its parcels take: the shop's, tidied, or the one a carrier's email names. */
+  /** The name its parcels take: the shop's, tidied, or the one a carrier's email names; none for the reader's own (`byReader`). */
   label: string;
 }
 
@@ -190,7 +190,8 @@ export function mailReading(mail: InboundMail): MailReading {
   const delivered = deliveredSubject(mail.subject);
   const linksOnly = !own.length && !delivered && !shippingSubject(mail.subject);
   const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
-  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers)) : shopNameOf(mail.sender, mail.origin, mail.text);
+  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
+    : mail.byReader ? '' : shopNameOf(mail.sender, mail.origin, mail.text);
   return { carriers, delivered, linksOnly, label };
 }
 
@@ -281,7 +282,7 @@ export async function receiveInboundMail(
 
   let mail: InboundMail;
   try {
-    mail = await readInboundMail(raw);
+    mail = await readInboundMail(raw, (address) => tokenFromRecipient(settings, address) !== null);
   } catch {
     // An email the parser refuses, such as one of too many parts, names no number: sending it again changes nothing.
     await service.recordInboundMail(userId, 'none', 0);

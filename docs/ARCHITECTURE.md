@@ -504,8 +504,10 @@ Key server modules:
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop"), and without the team word a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"). A sender without a name, or with its
     address for one, is called by its domain, unless the shop's thanks for the order name it ("Thank you for shopping
-    at Example Shop", in the eight languages it reads); one the account follows already costs
-    nothing, and takes that name when it has none. A name it has is never changed.
+    at Example Shop", in the eight languages it reads). The reader's own message to a Peek address, written in a mail
+    app (its X-Mailer or User-Agent) or marked as a forward with no other sender found in it, names no shop: its
+    sender is the reader. One the account follows already costs nothing, and takes that name when it has none. A name
+    it has is never changed.
     A link to a shop's own tracking page (parcelLab's `delivery-status.com`, as H&M's "Follow
     package") adds the parcels the shop's platform names, with the carrier it names, after the
     text's own numbers; a number the text names itself keeps its place. At most three such links

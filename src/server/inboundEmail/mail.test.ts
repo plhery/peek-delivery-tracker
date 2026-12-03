@@ -128,6 +128,37 @@ describe('reading a forwarded shipping email', () => {
     expect(mail.sender).toBe('Alex Example');
   });
 
+  describe('the reader\'s own message to a Peek address', () => {
+    const inbox = (address: string) => address.endsWith('@in.example.com');
+    const own = (headers: Record<string, string>, body = `GLS\n${UPS}`) => readInboundMail(mime({
+      From: '"info@example-design.test" <info@example-design.test>', To: 'add+abcdefghijklmnop@in.example.com', Subject: 'Status', ...headers,
+    }, body), inbox);
+
+    it.each([
+      ['iPhone Mail', { 'X-Mailer': 'iPhone Mail (22A100)' }],
+      ['Outlook', { 'X-Mailer': 'Microsoft Outlook 16.0' }],
+      ['Thunderbird', { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Thunderbird/128.5.0' }],
+      ['a forward\'s subject, with no other sender found', { Subject: 'Fwd: Your shipment' }],
+    ])('is the reader\'s when written in %s', async (_, headers) => {
+      const mail = await own(headers);
+      expect(mail.byReader).toBe(true);
+      expect(mail.sender).toBe('example-design.test');
+    });
+
+    it('is a shop\'s when its mailing tool wrote it, when it went to another address, or when it names its sender', async () => {
+      expect((await own({ 'X-Mailer': 'PHPMailer 6.9.1' })).byReader).toBe(false);
+      expect((await own({ 'X-Mailer': 'iPhone Mail (22A100)', To: 'alex@example.com' })).byReader).toBe(false);
+      expect((await own({ 'X-Mailer': 'iPhone Mail (22A100)', To: 'alex@example.com', Cc: 'add+abcdefghijklmnop@in.example.com' })).byReader).toBe(true);
+      const forwarded = await own(
+        { 'X-Mailer': 'iPhone Mail (22A100)', Subject: 'Fwd: Shipped' },
+        `Begin forwarded message:\n\nFrom: "Example Shop" <orders@example-shop.com>\nSubject: Shipped\n\nTracking: ${UPS}`,
+      );
+      expect([forwarded.byReader, forwarded.sender]).toEqual([false, 'Example Shop']);
+      const unknown = await readInboundMail(mime({ From: 'info@example-design.test', To: 'add+abcdefghijklmnop@in.example.com', 'X-Mailer': 'iPhone Mail (22A100)' }, UPS));
+      expect(unknown.byReader).toBe(false);
+    });
+  });
+
   it('keeps a long sender name within a parcel name\'s 80 characters', async () => {
     const mail = await readInboundMail(mime({ From: `"${'Shop '.repeat(30)}" <a@example.com>`, Subject: 'x' }, UPS));
     expect([...mail.sender].length).toBeLessThanOrEqual(80);

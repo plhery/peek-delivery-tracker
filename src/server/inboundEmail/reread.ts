@@ -6,7 +6,7 @@ import { followedNumbers, needsPostcodeOnly, parcelNumbersInText, type ParcelAdd
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
 import { addFromMail, emailPostcode, mailReading, openTo, readText } from './receive';
-import type { InboundEmailSettings } from './settings';
+import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 
 /**
  * A kept email read again with today's rules, on the maintainer's go (scripts/reread-kept-email.mjs), once a fix reads
@@ -72,7 +72,7 @@ export async function rereadKeptMail(
   });
   let mail: InboundMail;
   try {
-    mail = await readInboundMail(kept.raw);
+    mail = await readInboundMail(kept.raw, (address) => tokenFromRecipient(settings, address) !== null);
   } catch {
     return report({ read: 'unreadable' });
   }

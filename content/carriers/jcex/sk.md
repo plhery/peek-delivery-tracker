@@ -84,7 +84,7 @@ Peek číta vlastné sledovanie JCEX a zobrazuje stav, históriu s miestom každ
 
 Keďže JCEX nemenuje doručujúceho dopravcu a Peek nečíta druhé číslo, Peek sleduje číslo JCEX až do konca namiesto prepnutia na USPS alebo Colissimo, ktorých skeny prichádzajú cez históriu JCEX. Pre JCEX neukazuje očakávaný dátum doručenia, službu ani potvrdenie o doručení.
 
-Kontroluje až každých 10 minút, alebo každé 2 minúty od 6:00 miestneho času v deň, keď balík vyjde na doručenie, kým odpovedá vlastné sledovanie JCEX (cez sledovacie služby každých 15 minút). Môže vás upozorňovať na každý sken, len dôležité kroky alebo „Delivery only“. Po dvoch dňoch bez správ (po 12 hodinách, kým balík stále ukazuje „Label created“ alebo „Received by carrier“) kontroluje Peek každú hodinu. Nemôže za vás kontaktovať JCEX ani predajcu.
+Kontroluje až každých 10 minút, alebo každé 2 minúty od 6:00 miestneho času v deň, keď balík vyjde na doručenie, kým odpovedá vlastné sledovanie JCEX (len cez sledovacie služby každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút). Môže vás upozorňovať na každý sken, len dôležité kroky alebo „Delivery only“. Po dvoch dňoch bez správ (po 12 hodinách, kým balík stále ukazuje „Label created“ alebo „Received by carrier“) kontroluje Peek každú hodinu. Nemôže za vás kontaktovať JCEX ani predajcu.
 
 ## Otázky o sledovaní JCEX
 

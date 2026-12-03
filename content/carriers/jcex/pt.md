@@ -84,7 +84,7 @@ O Peek lê o seguimento próprio da JCEX e mostra o estado, o histórico com o l
 
 Como a JCEX não identifica a transportadora final e o Peek não lê o segundo número, o Peek segue o número da JCEX até ao fim em vez de mudar para a USPS ou a Colissimo, cujos registos chegam pelo histórico da JCEX. Não mostra data prevista de entrega, serviço nem comprovativo de entrega para a JCEX.
 
-Verifica até de 10 em 10 minutos, ou de 2 em 2 minutos a partir das 6:00 hora local no dia em que a encomenda sai para distribuição, enquanto o próprio rastreador da JCEX responder (através de serviços de seguimento, de 15 em 15 minutos). Pode notificar-te de todos os registos, apenas passos importantes ou "Só a entrega". Após dois dias sem novidades (12 horas enquanto a encomenda continuar a mostrar "Etiqueta criada" ou "Aceite pela transportadora"), o Peek verifica de hora a hora. Não pode contactar a JCEX nem o vendedor por ti.
+Verifica até de 10 em 10 minutos, ou de 2 em 2 minutos a partir das 6:00 hora local no dia em que a encomenda sai para distribuição, enquanto o próprio rastreador da JCEX responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia). Pode notificar-te de todos os registos, apenas passos importantes ou "Só a entrega". Após dois dias sem novidades (12 horas enquanto a encomenda continuar a mostrar "Etiqueta criada" ou "Aceite pela transportadora"), o Peek verifica de hora a hora. Não pode contactar a JCEX nem o vendedor por ti.
 
 ## Perguntas sobre o seguimento da JCEX
 

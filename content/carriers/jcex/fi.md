@@ -84,7 +84,7 @@ Peek lukee JCEX:n omaa seurantaa ja näyttää tilan, historian kunkin skannauks
 
 Koska JCEX ei nimeä toimittavaa kuljettajaa eikä Peek lue toista numeroa, Peek seuraa JCEX-numeroa loppuun asti sen sijaan, että vaihtaisi USPS:ään tai Colissimoon, joiden skannaukset tulevat JCEX:n historian kautta. Se ei näytä arvioitua toimituspäivää, palvelua tai toimitustodistusta JCEX:lle.
 
-Se tarkistaa jopa 10 minuutin välein tai 2 minuutin välein klo 6.00 paikallista aikaa sinä päivänä, kun paketti menee jakeluun, kun JCEX:n oma seuranta vastaa (seurantapalvelujen kautta 15 minuutin välein). Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai valinnalla "Delivery only". Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein. Se ei voi ottaa yhteyttä JCEX:ään tai myyjään puolestasi.
+Se tarkistaa jopa 10 minuutin välein tai 2 minuutin välein klo 6.00 paikallista aikaa sinä päivänä, kun paketti menee jakeluun, kun JCEX:n oma seuranta vastaa (pelkkien seurantapalvelujen kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja sinä päivänä jopa 15 minuutin välein). Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai valinnalla "Delivery only". Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein. Se ei voi ottaa yhteyttä JCEX:ään tai myyjään puolestasi.
 
 ## Kysymyksiä JCEX-seurannasta
 

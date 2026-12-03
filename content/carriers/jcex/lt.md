@@ -84,7 +84,7 @@ Peek skaito paties JCEX sekimą ir rodo būseną, istoriją su kiekvieno skenavi
 
 Kadangi JCEX neįvardija pristatančio vežėjo, o Peek neskaito antrojo numerio, Peek seka JCEX numerį iki galo, užuot persijungęs prie USPS ar Colissimo, kurių skenavimai atkeliauja per JCEX istoriją. JCEX siuntoms jis nerodo numatomos pristatymo datos, paslaugos ar pristatymo įrodymo.
 
-Jis tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 vietos laiku dieną, kai siunta išvežama pristatyti, kol atsako paties JCEX sekiklis (per sekimo tarnybas — kas 15 minučių). Jis gali pranešti apie kiekvieną skenavimą, tik svarbius žingsnius arba „Delivery only“. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą. Jis negali susisiekti su JCEX ar pardavėju už tave.
+Jis tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 vietos laiku dieną, kai siunta išvežama pristatyti, kol atsako paties JCEX sekiklis (tik per sekimo tarnybas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną). Jis gali pranešti apie kiekvieną skenavimą, tik svarbius žingsnius arba „Delivery only“. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą. Jis negali susisiekti su JCEX ar pardavėju už tave.
 
 ## Klausimai apie JCEX sekimą
 

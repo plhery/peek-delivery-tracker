@@ -84,7 +84,7 @@ Peek citește urmărirea proprie a JCEX și arată statusul, istoricul cu locul 
 
 Întrucât JCEX nu numește un transportator care livrează și Peek nu citește al doilea număr, Peek urmărește numărul JCEX până la final în loc să treacă la USPS sau Colissimo, ale căror scanări ajung prin istoricul JCEX. Nu afișează o dată estimată de livrare, serviciu sau dovadă de livrare pentru JCEX.
 
-Verifică până la fiecare 10 minute, sau la fiecare 2 minute de la ora 6:00 ora locală în ziua în care coletul iese la livrare, cât timp propriul sistem de urmărire al JCEX răspunde (prin servicii de urmărire, la fiecare 15 minute). Te poate notifica la fiecare scanare, doar la pașii importanți sau „Delivery only”. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră. Nu poate contacta JCEX sau vânzătorul în locul tău.
+Verifică până la fiecare 10 minute, sau la fiecare 2 minute de la ora 6:00 ora locală în ziua în care coletul iese la livrare, cât timp propriul sistem de urmărire al JCEX răspunde (doar prin servicii de urmărire, din oră în oră, la fiecare 3 ore după o zi fără noutăți și până la fiecare 15 minute în acea zi). Te poate notifica la fiecare scanare, doar la pașii importanți sau „Delivery only”. După două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră. Nu poate contacta JCEX sau vânzătorul în locul tău.
 
 ## Întrebări despre urmărirea JCEX
 

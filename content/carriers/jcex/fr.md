@@ -84,7 +84,7 @@ Peek lit le suivi officiel de JCEX et affiche le statut, l'historique avec le li
 
 Comme JCEX ne nomme pas le transporteur local et que Peek ne lit pas le second numéro, Peek suit le numéro JCEX jusqu'au bout sans basculer sur Colissimo ni USPS, dont les scans arrivent via l'historique de JCEX. Peek n'affiche ni date de livraison prévue, ni service, ni preuve de livraison pour JCEX.
 
-Il vérifie jusqu'à toutes les 10 minutes, ou toutes les 2 minutes à partir de 6 h heure locale le jour où le colis passe en livraison, tant que le suivi de JCEX répond (via des services de suivi, toutes les 15 minutes). Il peut te prévenir pour « Chaque scan », les « Étapes importantes » ou la « Livraison seulement ». Après deux jours sans nouvelles (12 heures tant que le colis affiche « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures. Il ne peut contacter ni JCEX ni le vendeur à ta place.
+Il vérifie jusqu'à toutes les 10 minutes, ou toutes les 2 minutes à partir de 6 h heure locale le jour où le colis passe en livraison, tant que le suivi de JCEX répond (via des services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là). Il peut te prévenir pour « Chaque scan », les « Étapes importantes » ou la « Livraison seulement ». Après deux jours sans nouvelles (12 heures tant que le colis affiche « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures. Il ne peut contacter ni JCEX ni le vendeur à ta place.
 
 ## Questions sur le suivi JCEX
 

@@ -84,7 +84,7 @@ Peek läser JCEX:s egen spårning och visar statusen, historiken med varje skann
 
 Eftersom JCEX inte namnger någon utdelande transportör och Peek inte läser det andra numret följer Peek JCEX-numret ända till slutet i stället för att växla till USPS eller Colissimo, vars skanningar kommer via JCEX:s historik. Det visar inget förväntat leveransdatum, ingen tjänst och inget leveransbevis för JCEX.
 
-Peek kontrollerar upp till var 10:e minut, eller varannan minut från kl. 06.00 lokal tid den dag paketet går ut för leverans, medan JCEX:s egen spårning svarar (via spårningstjänster var 15:e minut). Det kan avisera dig om varje skanning, endast viktiga steg eller "Delivery only". Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme. Det kan inte kontakta JCEX eller säljaren åt dig.
+Peek kontrollerar upp till var 10:e minut, eller varannan minut från kl. 06.00 lokal tid den dag paketet går ut för leverans, medan JCEX:s egen spårning svarar (enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen). Det kan avisera dig om varje skanning, endast viktiga steg eller "Delivery only". Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme. Det kan inte kontakta JCEX eller säljaren åt dig.
 
 ## Frågor om spårning med JCEX
 

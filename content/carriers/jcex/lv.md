@@ -84,7 +84,7 @@ Peek nolasa paša JCEX izsekošanu un rāda statusu, vēsturi ar katra skenējum
 
 Tā kā JCEX nenosauc piegādājošo pārvadātāju un Peek nelasa otro numuru, Peek seko JCEX numuram līdz galam, nevis pārslēdzas uz USPS vai Colissimo, kuru skenējumi pienāk caur JCEX vēsturi. Tas nerāda paredzamo piegādes datumu, pakalpojumu vai piegādes pierādījumu priekš JCEX.
 
-Tas pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6.00 pēc vietējā laika tajā dienā, kad sūtījums iziet piegādei, kamēr atbild paša JCEX izsekotājs (caur izsekošanas servisiem — ik pēc 15 minūtēm). Tas var paziņot par katru skenējumu, tikai svarīgiem soļiem vai „Delivery only“. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā. Sazināties ar JCEX vai pārdevēju jūsu vietā tas nevar.
+Tas pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6.00 pēc vietējā laika tajā dienā, kad sūtījums iziet piegādei, kamēr atbild paša JCEX izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz pat ik pēc 15 minūtēm tajā dienā). Tas var paziņot par katru skenējumu, tikai svarīgiem soļiem vai „Delivery only“. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā. Sazināties ar JCEX vai pārdevēju jūsu vietā tas nevar.
 
 ## Jautājumi par JCEX izsekošanu
 

@@ -575,3 +575,63 @@ final class NotificationLogicTests: XCTestCase {
         )
     }
 }
+
+/// A notice another server sends through Peek's relay, as `web-push` (the servers' own library) encrypts it.
+final class SealedPushTests: XCTestCase {
+    private let keys = SealedPush.Keys(
+        privateKey: SealedPush.data(base64URL: "842tPQw2lnvLadPh8BZlNbXnEaCLwjFGpHw1PFSjCEw")!,
+        auth: SealedPush.data(base64URL: "ymdUbB3ZMp7zrRZ1MAKJ2A")!
+    )
+    private let message = "TjzmHgZwZ3AeSw8LwKAVCAAAEABBBDY89Ho4laqb2MoS1Uu_q6IkYzMSbMwM-jp5s7TP-OMwQKWQgSSiH8LGFgB4R0WqwCim5KhIA2CdNP5sbratPz7rVMbdJ_2UqSkBqBM80XOe0-sk353MWUZrwbFr1d3rZeNT6Pe1GpsUIsvV48P7syLEulF_V7LQFl3HQquVmMQCNBIaV6_lPUmEKP_S2JyJfg8xJ94ysN7HRooXktysjsuGr4DG1ti31re49HGElX8M3UzlObjJ8tTwh-Qnqru5Vhde0nbi7DzUGr6mH86le3vvF7-3"
+
+    func testOnlyThisDevicesKeysOpenWhatTheServerSealed() throws {
+        XCTAssertEqual(keys.p256dh, "BDytcCdeNF20c6qKh9yUtjG2bdxSshZJ3n98xHDR0hNa29qSypZaFQSP9ZTTVHX7Ce16afT2fP__aPurgXNVJ2g")
+        let sealed = try XCTUnwrap(SealedPush.data(base64URL: message))
+        let plain = try XCTUnwrap(SealedPush.open(sealed, with: keys))
+        XCTAssertEqual(String(decoding: plain, as: UTF8.self),
+                       #"{"title":"Delivered","body":"Left at the door","parcel_id":"11111111-2222-4333-8444-555555555555","scan_at":"2026-12-03T09:15:00Z"}"#)
+        XCTAssertNil(SealedPush.open(sealed, with: .make()), "Another device's keys")
+        XCTAssertNil(SealedPush.open(sealed, with: SealedPush.Keys(privateKey: keys.privateKey, auth: Data(count: 16))))
+        var changed = sealed
+        changed[changed.count - 20] ^= 1
+        XCTAssertNil(SealedPush.open(changed, with: keys))
+        XCTAssertNil(SealedPush.open(sealed.prefix(80), with: keys))
+    }
+
+    func testTheNoticeShowsItsOwnWordsAndOpensItsParcelOrTheRelaysLineWhenItCant() {
+        let content = UNMutableNotificationContent()
+        content.title = "Parcel update"
+        content.body = "Tap to see what’s new"
+        content.userInfo = ["aps": ["mutable-content": 1], "sealed": message]
+        SealedPush.reveal(content, keys: [.make(), keys])
+        XCTAssertEqual(content.title, "Delivered")
+        XCTAssertEqual(content.body, "Left at the door")
+        XCTAssertEqual(content.threadIdentifier, "11111111-2222-4333-8444-555555555555")
+        XCTAssertEqual(content.userInfo["parcel_id"] as? String, "11111111-2222-4333-8444-555555555555")
+        XCTAssertEqual(content.userInfo["scan_at"] as? String, "2026-12-03T09:15:00Z")
+        XCTAssertNil(content.userInfo["sealed"])
+
+        let unopened = UNMutableNotificationContent()
+        unopened.body = "Tap to see what’s new"
+        unopened.userInfo = ["sealed": message]
+        SealedPush.reveal(unopened, keys: [SealedPush.Keys.make()])
+        XCTAssertEqual(unopened.body, "Tap to see what’s new")
+        XCTAssertNotNil(unopened.userInfo["sealed"])
+    }
+
+    func testEachServersKeysAreKeptApartAndForgotten() throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: "relay-keys-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: file) }
+        let made = SealedPush.Keys.make()
+        XCTAssertEqual(made.p256dh?.count, 87)
+        XCTAssertEqual(made.authString.count, 22)
+        try SealedPush.save(made, for: "-parcels.example", in: file)
+        try SealedPush.save(keys, for: "-other.example", in: file)
+        XCTAssertEqual(SealedPush.storedKeys(in: file), ["-parcels.example": made, "-other.example": keys])
+        try SealedPush.save(nil, for: "-parcels.example", in: file)
+        XCTAssertEqual(SealedPush.storedKeys(in: file), ["-other.example": keys])
+        try SealedPush.save(nil, for: "-other.example", in: file)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+        XCTAssertEqual(SealedPush.storedKeys(in: nil), [:])
+    }
+}

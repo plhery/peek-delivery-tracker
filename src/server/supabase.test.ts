@@ -1472,6 +1472,21 @@ describe('guest postcode country', () => {
   });
 });
 
+describe('account parcel numbers', () => {
+  it('reads every parcel\'s number and carrier, open ones first, and drops rows without them', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request').mockResolvedValue([
+      { id: 'parcel-1', carrier: 'dpd-de', tracking_number: '09981234567452' }, { id: 'parcel-2', carrier: 'ups', tracking_number: null },
+    ]);
+    await expect(client.accountParcelNumbers('5c000000-0000-4000-a000-000000000001'))
+      .resolves.toEqual([{ id: 'parcel-1', carrier: 'dpd-de', trackingNumber: '09981234567452' }]);
+    const params = new URL(`https://database.example${request.mock.calls[0]![0]}`).searchParams;
+    expect(params.get('user_id')).toBe('eq.5c000000-0000-4000-a000-000000000001');
+    expect(params.get('order')).toBe('archived_at.desc.nullsfirst,created_at.desc,id.desc');
+    expect(params.get('limit')).toBe('500');
+  });
+});
+
 describe('account postcodes', () => {
   it('reads every postcode the account gave, newest parcel first, in a stable order', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');

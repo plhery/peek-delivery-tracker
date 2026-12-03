@@ -556,6 +556,9 @@ Key server modules:
     the pair merge ([ROUTING.md](ROUTING.md)). An email with more numbers, or two of the
     marketplace's, pairs none, and so does a text an assistant sends. The account's export
     lists the pairs; deleting the parcel deletes its pairs.
+  - A value that holds the number of a parcel the account follows with the same carrier, ten
+    characters or more, finds that parcel too, and adds none: a my.dpd.de link holds DPD's
+    14-digit number between letters and a date (`followedNumbers` in `parcelsFromText.ts`).
   - An email to the parcel's sender, as a marketplace or a parcel shop writes to a seller
     ("on its way to the buyer", "thanks for dropping off your parcel"), or as a shop or a
     carrier writes of a return the reader sends back ("your return has been received"), adds

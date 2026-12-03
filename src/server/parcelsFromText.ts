@@ -220,11 +220,39 @@ async function askPostcode(service: SupabaseServiceClient, parcel: JsonObject, c
   }
 }
 
+/** The shortest number of a parcel's that a longer number of a text's is taken to hold (followedNumbers). */
+const SHORTEST_HELD_NUMBER = 10;
+
+/**
+ * Which of a text's numbers the account already follows, with its parcel's id: those it follows under them
+ * (`accountTrackingNumbers`), and a longer value that holds the number of a parcel it follows with the same carrier,
+ * as a my.dpd.de link holds DPD's 14-digit number between letters and a date. An open parcel is preferred, then the
+ * newest.
+ */
+export async function followedNumbers(
+  service: SupabaseServiceClient,
+  userId: string,
+  numbers: readonly NumberInText[],
+): Promise<Map<string, string>> {
+  const known = await service.accountTrackingNumbers(userId, numbers.map(({ normalized }) => normalized));
+  const rest = numbers.filter(({ normalized, match }) =>
+    !known.has(normalized) && match.carrier !== 'unknown' && normalized.length > SHORTEST_HELD_NUMBER);
+  if (!rest.length) return known;
+  const parcels = await service.accountParcelNumbers(userId);
+  for (const { normalized, match } of rest) {
+    const held = parcels.find(({ carrier, trackingNumber }) => carrier === match.carrier
+      && trackingNumber.length >= SHORTEST_HELD_NUMBER && trackingNumber.length < normalized.length && normalized.includes(trackingNumber));
+    if (held) known.set(normalized, held.id);
+  }
+  return known;
+}
+
 /**
  * Adds the numbers to an account, each as the Add sheet would, with the same daily allowance, parcel limit and
- * first check. A number the account already follows is left as it is and costs nothing. Once the allowance or the
- * parcel limit stops one, the numbers after it are not tried. No request of the reader's comes with a text, so the
- * numbers are added as from the country the account's latest parcel was looked up from (`accountLookupCountry`).
+ * first check. A number the account already follows (followedNumbers) is left as it is and costs nothing. Once the
+ * allowance or the parcel limit stops one, the numbers after it are not tried. No request of the reader's comes with a
+ * text, so the numbers are added as from the country the account's latest parcel was looked up from
+ * (`accountLookupCountry`).
  */
 export async function addNumbersToAccount(
   service: SupabaseServiceClient,
@@ -233,7 +261,7 @@ export async function addNumbersToAccount(
   label: string,
   { addNew = true, retryEligibility = false, twins = false, postcode, emailPostcode }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
-  const known = await service.accountTrackingNumbers(userId, numbers.map(({ normalized }) => normalized));
+  const known = await followedNumbers(service, userId, numbers);
   const pair = twins && !numbers.some(({ normalized }) => reviewDemoCarrier(userId, normalized)) ? twinNumbers(numbers) : null;
   // The parcel that follows the pair's package: the account's under either number, else the one the marketplace's
   // number adds, tried first.

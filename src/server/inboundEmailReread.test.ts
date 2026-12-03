@@ -37,6 +37,7 @@ function kept(raw: Uint8Array, hours: number, known: string[] = []) {
   return {
     read: vi.spyOn(service, 'keptInboundMail').mockImplementation(async (id) => (id === 7 ? { userId, receivedAt: hoursAgo(hours), raw } : null)),
     known: vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async (_, numbers) => new Map(numbers.filter((n) => known.includes(n)).map((n) => [n, `known-${n}`]))),
+    parcels: vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]),
     country: vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null),
     claimReceived: vi.spyOn(service, 'claimReceivedInboundMail').mockResolvedValue(true),
     claimMail: vi.spyOn(service, 'claimInboundMail').mockResolvedValue({ allowed: true, scope: null }),

@@ -397,6 +397,7 @@ function account(options: { known?: string[]; allowance?: number; country?: stri
     // The country the account's latest parcel was looked up from.
     country: vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(options.country ?? null),
     known: vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async (_, numbers) => new Map(numbers.filter((n) => known.has(n)).map((n) => [n, known.get(n)!]))),
+    parcels: vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]),
     claim: vi.spyOn(service, 'claimAccountTracking').mockImplementation(async () => {
       allowance -= 1;
       return { allowed: allowance >= 0, scope: allowance >= 0 ? null : 'account', overallUsed: 1 };

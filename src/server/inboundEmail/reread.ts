@@ -2,7 +2,7 @@ import 'server-only';
 
 import { HttpError } from '../api';
 import { logOperationalEvent } from '../observability';
-import { needsPostcodeOnly, parcelNumbersInText, type ParcelAddition } from '../parcelsFromText';
+import { followedNumbers, needsPostcodeOnly, parcelNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
 import { addFromMail, emailPostcode, mailReading, openTo, readText } from './receive';
@@ -92,7 +92,7 @@ export async function rereadKeptMail(
 
   // What adding would do, without adding, claiming or following anything a reader would.
   const { numbers } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers);
-  const followed = await service.accountTrackingNumbers(kept.userId, numbers.map(({ normalized }) => normalized));
+  const followed = await followedNumbers(service, kept.userId, numbers);
   const postcode = emailPostcode(mail, reading) ? 'email' : 'asked';
   return report({
     read,

@@ -252,6 +252,8 @@ function forgotten(value: unknown): { links: number; packages: number } {
 
 /** A link and its whole package row, as the database returns them to the server. */
 export interface StoredParcelLink { link: JsonObject; package: JsonObject }
+/** One of an account's parcels, by the number and carrier it is followed under (accountParcelNumbers). */
+export interface AccountParcelNumber { id: string; carrier: string; trackingNumber: string }
 /**
  * Why someone waits for an open parcel (listWaitingPackages): it is on screen, an alert is on, or its link or
  * account's apps were only read lately.
@@ -1707,6 +1709,19 @@ export class SupabaseServiceClient extends SupabaseClient {
       if (typeof row.tracking_number === 'string' && typeof row.package_id === 'string') known.set(row.tracking_number, row.package_id);
     }
     return known;
+  }
+
+  /**
+   * The number and carrier of each of the account's parcels: open ones newest first, then archived ones, the latest
+   * archived first. All of them: an account holds at most 500 parcels.
+   */
+  async accountParcelNumbers(userId: string): Promise<AccountParcelNumber[]> {
+    return rows(await this.request(`/rest/v1/packages?${query({
+      select: 'id,carrier,tracking_number', user_id: `eq.${userId}`,
+      order: 'archived_at.desc.nullsfirst,created_at.desc,id.desc', limit: '500',
+    })}`)).flatMap((row) => typeof row.id === 'string' && typeof row.carrier === 'string' && typeof row.tracking_number === 'string'
+      ? [{ id: row.id, carrier: row.carrier, trackingNumber: row.tracking_number }]
+      : []);
   }
 
   /**

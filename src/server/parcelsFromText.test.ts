@@ -123,6 +123,7 @@ describe('a postcode that comes with a text', () => {
     const service = new SupabaseServiceClient('https://database.example', 'service-key');
     vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null);
     vi.spyOn(service, 'accountTrackingNumbers').mockResolvedValue(new Map());
+    vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue([]);
     vi.spyOn(service, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 } as never);
     const create = vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`);
     vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: null }));
@@ -204,5 +205,63 @@ describe('a postcode that comes with a text', () => {
       expect(created(create)).toEqual([[UPS, 'ups', null]]);
       expect(asked(update)).toEqual([]);
     });
+  });
+});
+
+describe('a value that holds the number of a parcel the account follows', () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  // A synthetic DPD Germany number, and the my.dpd.de link a DPD email gives for it: letters, the number, then a date.
+  const DPD = '09981234567452';
+  const MY_DPD = `https://my.dpd.de/redirect.aspx?action=1&parcelno=ABC${DPD}20261130&locale=de_DE`;
+
+  function database(parcels: { id: string; carrier: string; trackingNumber: string }[], known = new Map<string, string>()) {
+    const service = new SupabaseServiceClient('https://database.example', 'service-key');
+    vi.spyOn(service, 'latestLookupCountry').mockResolvedValue(null);
+    vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async (_, numbers) =>
+      new Map([...known].filter(([number]) => numbers.includes(number))));
+    const listed = vi.spyOn(service, 'accountParcelNumbers').mockResolvedValue(parcels);
+    vi.spyOn(service, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 } as never);
+    const create = vi.spyOn(service, 'createAccountPackage').mockImplementation(async (_, number) => `new-${number}`);
+    vi.spyOn(service, 'getPackage').mockImplementation(async (id) => ({ id, carrier_data: {}, dpd_postcode: null }));
+    vi.spyOn(service, 'updatePackage').mockResolvedValue(undefined as never);
+    vi.spyOn(service, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
+    vi.spyOn(service, 'enqueueSyncJob').mockImplementation(async ({ packageId }) => ({ row: { id: `job-${packageId}` }, queued: true }) as never);
+    return { service, create, listed };
+  }
+  const outcomes = (added: Awaited<ReturnType<typeof addParcelsFromText>>) =>
+    added.map((addition) => [addition.carrier, addition.outcome, 'packageId' in addition ? addition.packageId : null]);
+
+  it('is that parcel, and adds none, for a my.dpd.de link', async () => {
+    const { service, create } = database([{ id: 'other', carrier: 'ups', trackingNumber: UPS }, { id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }]);
+    const added = await addParcelsFromText(service, 'user', `Track your parcel: ${MY_DPD}`, 'Example Shop', [], { twins: true });
+    expect(outcomes(added)).toEqual([['dpd-de', 'known', 'kept']]);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('is that parcel when the email says it was delivered, and adds nothing', async () => {
+    const { service, create } = database([{ id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }]);
+    const added = await addParcelsFromText(service, 'user', `Delivered: ${MY_DPD}`, 'Example Shop', [], { addNew: false });
+    expect(outcomes(added)).toEqual([['dpd-de', 'known', 'kept']]);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('is found by its own number in a plain link, without reading the account\'s parcels', async () => {
+    const { service, create, listed } = database([{ id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }], new Map([[DPD, 'kept']]));
+    const added = await addParcelsFromText(service, 'user', `Track your parcel: https://tracking.dpd.de/status/de_DE/parcel/${DPD}`,
+      'Example Shop', [], { twins: true });
+    expect(outcomes(added)).toEqual([['dpd-de', 'known', 'kept']]);
+    expect(create).not.toHaveBeenCalled();
+    expect(listed).not.toHaveBeenCalled();
+  });
+
+  it('is a new parcel when the account follows that number with another carrier, or a shorter number', async () => {
+    for (const parcel of [{ id: 'dpd', carrier: 'dpd', trackingNumber: DPD }, { id: 'short', carrier: 'dpd-de', trackingNumber: DPD.slice(5) }]) {
+      const { service, create } = database([parcel]);
+      const added = await addParcelsFromText(service, 'user', `Track your parcel: ${MY_DPD}`, 'Example Shop', [], { twins: true });
+      expect(added).toMatchObject([{ carrier: 'dpd-de', outcome: 'added' }]);
+      expect(create).toHaveBeenCalledOnce();
+      vi.restoreAllMocks();
+    }
   });
 });

@@ -32,6 +32,7 @@ import {
   restagedNews,
   resultHasUpdate,
   scansMissing,
+  scopedCarrier,
   resultStage,
   stageShown,
   stageToSave,
@@ -872,6 +873,31 @@ describe('status observation collection', () => {
     expect(collectStatusObservations(rows, 'unknown').map((observation) => [observation.description_normalized, observation.chosen_stage]))
       .toEqual([['parcel handed', 'out_for_delivery'], ['sorted in regional hub', 'accepted']]);
     expect(collectMappedStatusKeys(rows.slice(1, 2), 'unknown')).toEqual([universalKey(rows[1]!)]);
+  });
+
+  it('reads a universal scan with the wording rules scoped to the carrier its answer is about, as the provider does', () => {
+    const answer = (provider: string, description: string, stage: string, more: JsonObject = {}): CarrierResult => ({
+      tracking_provider: provider, discovered_carrier: 'buffalo-ex', status: stage, current_stage: stage,
+      events: [{ time: '2026-01-01T13:00:00Z', description, stage, stage_source: 'wording:provider', ...more }],
+    });
+    const parcel = { id: 'package-1', carrier: 'buffalo-ex' };
+    const observed = (result: CarrierResult, carrier = scopedCarrier(result)) => {
+      const rows = buildEvents(parcel, result, 'unknown');
+      return [collectStatusObservations(rows, 'unknown', new Map(), carrier).map((observation) => observation.description_normalized),
+        collectMappedStatusKeys(rows, 'unknown', new Map(), carrier).length];
+    };
+    // BUFFALO's own statuses, which its rules read for every provider's copies.
+    expect(observed(answer('ParcelsApp', 'Dispatching', 'in_transit'))).toEqual([[], 1]);
+    expect(observed(answer('ParcelsApp', 'International Shipping', 'in_transit'))).toEqual([[], 1]);
+    expect(observed(answer('ParcelsApp', 'Dispatching', 'in_transit'), null)).toEqual([['dispatching'], 0]);
+    // A rule for ParcelsApp's copies alone reads no other provider's.
+    expect(observed(answer('ParcelsApp', 'Scan vehicle departure', 'out_for_delivery'))).toEqual([[], 1]);
+    expect(observed(answer('Ship24', 'Scan vehicle departure', 'out_for_delivery'))).toEqual([['scan vehicle departure'], 0]);
+    // A scan naming another carrier is read with that carrier's rules, and a rule's other stage is reviewed.
+    expect(observed(answer('ParcelsApp', 'Dispatching', 'in_transit', { reporting_carrier: 'Yanwen' }))).toEqual([['dispatching'], 0]);
+    expect(observed(answer('ParcelsApp', 'Dispatching', 'delivered'))).toEqual([['dispatching'], 0]);
+    // With several carriers named, the scans can be another leg's: none is the answer's.
+    expect(scopedCarrier({ ...answer('ParcelsApp', 'Dispatching', 'in_transit'), reported_carriers: ['BUFFALO', 'Yanwen'] })).toBeNull();
   });
 
   it('maps a copy of a carrier acceptance its map reads as accepted and the carrier\'s row files in transit', () => {

@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { statusMapAnswer } from 'universal-parcel-scraper/app';
+import { scopedWordingStage, statusMapAnswer, type WordingScope } from 'universal-parcel-scraper/app';
 import manifest from '../../package.json';
 import { isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
 import { captureOperationalError, databaseUnavailable, errorType, inBackgroundScope, logOperationalEvent } from './observability';
@@ -208,12 +208,16 @@ function sameReading(mapped: string, seen: unknown): boolean {
  * behind those scans: the scraper's universal map, the reading the providers
  * give a scan, is theirs. A scan it gives the stage the sync chose is mapped,
  * and so is a hand-over it reads as accepted that the sync filed in transit,
- * such as DPD's "parcel handed". Wording it does not read,
- * or reads as another stage, stays for review. Other carriers' scans are
- * mapped only by their own map.
+ * such as DPD's "parcel handed". A wording rule scoped to the carrier behind
+ * the scan, and to the provider that relayed it (`scope`), reads it first, as
+ * the provider's reading does: BUFFALO's "Dispatching" from ParcelsApp. Wording
+ * none of them reads, or reads as another stage, stays for review. Other
+ * carriers' scans are mapped only by their own map.
  */
-export function universalMapAgrees(observation: JsonObject): boolean {
+export function universalMapAgrees(observation: JsonObject, scope: WordingScope = {}): boolean {
   if (observation.carrier !== UNIVERSAL_CARRIER) return false;
+  const scoped = scopedWordingStage(String(observation.description_normalized ?? ''), scope);
+  if (scoped) return sameReading(scoped, observation.chosen_stage);
   const answer = observedAnswer(observation);
   return answer.kind === 'mapped' && sameReading(answer.stage, observation.chosen_stage);
 }

@@ -76,7 +76,7 @@ import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, ha
 import { carrierMovedAt, eventStage, keptNotices, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
 import { earlierCarrier } from './relayCopies';
-import { carrierBrand, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
+import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
 import { trackingSupportEvidence } from './trackingSupport';
 import { noteTypoCandidate } from './typoCandidate';
 import { confirmationLookup } from './trackingHealth';
@@ -1639,9 +1639,12 @@ function storedProviderCode(code: string): string {
 /**
  * How one event's wording is observed: its key, carrier, code, stage source
  * and whether a map gave its stage; null without wording or stage. A universal
- * provider's copy of a carrier's scan is observed as `copies` says.
+ * provider's copy of a carrier's scan is observed as `copies` says. A wording
+ * rule scoped to the carrier behind a universal provider's scan reads it as the
+ * provider's reading does (`withScopedWording`): the carrier the scan names
+ * (`reporting_carrier`), else the one the answer is about (`answerCarrier`).
  */
-function observedWording(event: JsonObject, fallbackCarrierId: string, copies: ReadonlyMap<string, CarrierCopy>) {
+function observedWording(event: JsonObject, fallbackCarrierId: string, copies: ReadonlyMap<string, CarrierCopy>, answerCarrier: string | null) {
   const raw = isRecord(event.raw_data) ? event.raw_data : {};
   const source = typeof raw.stage_source === 'string' ? raw.stage_source : '';
   const description = normalizeObservedDescription(String(event.description ?? ''));
@@ -1661,9 +1664,21 @@ function observedWording(event: JsonObject, fallbackCarrierId: string, copies: R
     .update(JSON.stringify([carrier, wholeCode ?? '', wording]))
     .digest('hex');
   const observation = { carrier, provider_code: wholeCode, description_normalized: description, chosen_stage: chosenStage };
-  const mapped = source === 'carrier_map' || (copy ? carrierMapAgrees(observation) : universalMapAgrees(observation));
+  const named = typeof raw.reporting_carrier === 'string' ? carrierIdFromName(raw.reporting_carrier) ?? null : answerCarrier;
+  const provider = typeof raw[UNIVERSAL_PROVIDER] === 'string' ? raw[UNIVERSAL_PROVIDER] : null;
+  const mapped = source === 'carrier_map'
+    || (copy ? carrierMapAgrees(observation) : universalMapAgrees(observation, { carrier: named, provider }));
   const providerCode = wholeCode === null ? null : storedProviderCode(wholeCode);
   return { key, carrier, providerCode, description: wording, source, chosenStage, eventId, mapped };
+}
+
+/**
+ * The carrier an answer is about, whose scoped wording rules read the scans that name none: its discovered carrier,
+ * while the provider names no more than one, as with several the scans can be another leg's (`withScopedWording`).
+ */
+export function scopedCarrier(result: CarrierResult): string | null {
+  const named = Array.isArray(result.reported_carriers) ? result.reported_carriers : [];
+  return typeof result.discovered_carrier === 'string' && named.length <= 1 ? result.discovered_carrier : null;
 }
 
 /**
@@ -1678,10 +1693,11 @@ export function collectStatusObservations(
   events: readonly JsonObject[],
   fallbackCarrierId: string,
   copies: ReadonlyMap<string, CarrierCopy> = new Map(),
+  answerCarrier: string | null = null,
 ): StatusObservation[] {
   const observations = new Map<string, StatusObservation>();
   for (const event of events) {
-    const observed = observedWording(event, fallbackCarrierId, copies);
+    const observed = observedWording(event, fallbackCarrierId, copies, answerCarrier);
     if (!observed || observed.mapped || observations.has(observed.key)) continue;
     observations.set(observed.key, {
       observation_key: observed.key,
@@ -1708,8 +1724,9 @@ export function collectMappedStatusKeys(
   events: readonly JsonObject[],
   fallbackCarrierId: string,
   copies: ReadonlyMap<string, CarrierCopy> = new Map(),
+  answerCarrier: string | null = null,
 ): string[] {
-  const observed = events.flatMap((event) => observedWording(event, fallbackCarrierId, copies) ?? []);
+  const observed = events.flatMap((event) => observedWording(event, fallbackCarrierId, copies, answerCarrier) ?? []);
   const unmapped = new Set(observed.filter(({ mapped }) => !mapped).map(({ key }) => key));
   const keys = new Set<string>();
   for (const { key, mapped } of observed) {
@@ -2587,6 +2604,8 @@ export class TrackingSyncService {
   // wording its carrier map leaves unmapped on purpose closes as recorded.
   // Each observation names the check that saw it (`attemptId`): wording no
   // stored row carries has no sample event to tell its parcel and provider.
+  // A universal answer's scans are read with the wording rules scoped to the
+  // carrier it is about (`answerCarrier`), as the provider's reading reads them.
   private async recordStatusObservations(
     events: JsonObject[],
     carrierId: string,
@@ -2596,6 +2615,7 @@ export class TrackingSyncService {
     stored: readonly JsonObject[] = [],
     reusedIdentities: ReadonlyMap<string, string> = new Map(),
     localEvents: JsonObject[] = [],
+    answerCarrier: string | null = null,
   ): Promise<void> {
     for (const event of events) {
       const raw = isRecord(event.raw_data) ? event.raw_data : {};
@@ -2603,11 +2623,11 @@ export class TrackingSyncService {
     }
     const all = [...events, ...localEvents];
     const copies = carrierCopies(parcel, all, stored, reusedIdentities);
-    const observations = collectStatusObservations(all, carrierId, copies).map((observation) => {
+    const observations = collectStatusObservations(all, carrierId, copies, answerCarrier).map((observation) => {
       const row = reusedIdentities.get(observation.provider_event_id);
       return { ...observation, ...(row ? { provider_event_id: row } : {}), attempt_id: attemptId };
     });
-    const mapped = collectMappedStatusKeys(all, carrierId, copies);
+    const mapped = collectMappedStatusKeys(all, carrierId, copies, answerCarrier);
     if (observations.length === 0 && mapped.length === 0) return;
     const version = deployedVersion();
     try {
@@ -3700,7 +3720,7 @@ export class TrackingSyncService {
         ...(fetched.earlierResult && fetched.earlierCarrierId
           ? localStatusObservationEvents(parcel, fetched.earlierResult, fetched.earlierCarrierId) : []),
         ...localStatusObservationEvents(parcel, result, sourceCarrierId),
-      ]);
+      ], scopedCarrier(result));
       const completion = {
         outcome,
         sourceCarrier: sourceCarrierId,

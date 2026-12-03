@@ -412,7 +412,9 @@ provider relays are filed under the carrier `unknown`, which has no carrier map:
 scraper's universal map, which reads them as the providers do, stands in for one. Such a
 scan is collected only when that map leaves its wording unread, or reads it as another
 stage than the scan's, short of a hand-over it reads as accepted that the sync filed in
-transit. A universal provider's copy of a direct carrier's scan is that carrier's wording
+transit. A wording rule scoped to the carrier behind the scan reads it first, as the
+provider's reading does: the carrier the scan names, else the one the answer is about while
+it names no other (BUFFALO's "Dispatching" from ParcelsApp). A universal provider's copy of a direct carrier's scan is that carrier's wording
 instead, filed under it and read by its map: a copy the sync matched to a row the carrier
 holds, with that row's code and stage, when it keeps the row's words or the map knows the
 copy's (other words it reads as another stage stay the provider's: Postal Ninja's

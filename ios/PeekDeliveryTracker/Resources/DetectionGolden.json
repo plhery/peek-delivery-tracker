@@ -28699,6 +28699,14 @@
     ]
   },
   {
+    "input": "1MSPXZZZ000000000000000001",
+    "carrier": "maersk-ecommerce",
+    "confidence": "high",
+    "candidates": [
+      "maersk-ecommerce"
+    ]
+  },
+  {
     "input": "1MX1234A90022351373",
     "carrier": "unknown",
     "confidence": "low",

@@ -34,7 +34,7 @@ Peek taip pat priima mažąsias raides ir tarpus. 4PX rezultatų puslapis gali r
 | `Hand over to airline.` | Perduota oro linijoms skrydžiui į užsienį. |
 | `Arrival to the destination airport` | Nusileido Jūsų šalyje. |
 | `Customs clearance agent received the shipment in destnation country.` | Muitinėje Jūsų šalyje (rašybos klaida yra pačios 4PX). |
-| `Released from customs: customs cleared.` | Muitinė baigta; siunta juda toliau. |
+| `Released from customs: customs cleared.` | Muitinės procedūros baigtos; siunta juda toliau. |
 | `In transit, it's progressing through post network` | Siuntą jau turi vietinis vežėjas. |
 | `Out for delivery` | Pas kurjerį, pakeliui pas Jus. |
 | `Delivery attempt unsuccessful` | Kurjeriui nepavyko pristatyti. |
@@ -74,9 +74,9 @@ Patikrinta 2026 m. spalio 11 d.: 4PX sekimo svetainė skiltyje Help, Contact Us 
 
 [Peek](/) iškart atpažįsta `4PX…CN` formato numerį. Kai numeris yra LP su galūne CN, programėlė parodo „Checking tracking services…“, o tada „4PX has this parcel.“, kai 4PX jį žino; jei ne, pasirinkite vežėją mygtuku „Change“. Nuoroda iš track.4px.com su `#/result/0/` ir numeriu skaitoma kaip 4PX nepriklausomai nuo numerio formato, tad tinka ir vietiniam „Tracking No.“. Kelių siuntų užsakymai nukreipiami į universalias sekimo paslaugas.
 
-Peek skaito 4PX anglų kalba ir rodo būseną, istoriją su kiekvieno skenavimo vieta žemėlapyje, pristatymo laiką, paskirties šalį bei vietinį vežėją su jo numeriu. Kai tas vežėjas yra Peek sąraše (pavyzdžiui, USPS), siuntą galima sekti ten, kai tik atsiranda naujesnių žingsnių. `Out for delivery` ir `Delivery attempt unsuccessful` rodomi pačios Peek formuluotėmis; kitos eilutės — taip, kaip jas rašo 4PX. 4PX nepateikia numatomos pristatymo datos ar svorio.
+Peek skaito 4PX anglų kalba ir rodo būseną, istoriją su kiekvieno skenavimo vieta žemėlapyje, pristatymo laiką, paskirties šalį bei vietinį vežėją su jo numeriu, kai tas vežėjas yra Peek sąraše (pavyzdžiui, USPS). Tada siuntą galima sekti ten, kai tik atsiranda naujesnių žingsnių. `Out for delivery`, `Delivery attempt unsuccessful` ir eilutė, kurioje parašyta tik `In transit`, rodomi pačios Peek formuluotėmis; kitos eilutės — taip, kaip jas rašo 4PX. 4PX nepateikia numatomos pristatymo datos ar svorio.
 
-Skenavimo laikai skaitomi 4PX laiko juostose (skenavimas be juostos — pagal tos vietos laiką) ir rodomi Jūsų įrenginio laiko juostoje. Kol siunta pas Jus atidaryta arba pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių, o tą dieną, kai siunta išvyksta pristatymui, nuo 6:00 vietos laiku iki kas 2 minutes, kol atsako pati 4PX sekimo sistema; kitu metu kas valandą. Per sekimo paslaugas tikrinama kas valandą, po ramios dienos kas 3 valandas ir pristatymo dieną tomis pačiomis sąlygomis iki kas 15 minučių. Kai pristatymą perima kitas vežėjas, Peek toliau seka pristatančio vežėjo ritmu. Jis gali pranešti apie kiekvieną skenavimą, tik svarbius etapus arba pasirinkimu „Delivery only“. Po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą. Jis negali susisiekti su 4PX ar parduotuve už Jus.
+Skenavimo laikai skaitomi 4PX laiko juostose (skenavimas be juostos — pagal tos vietos laiką) ir rodomi Jūsų įrenginio laiko juostoje. Kol siuntą laikote atidarytą arba pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių, o tą dieną, kai siunta išvyksta pristatymui, nuo 6:00 vietos laiku iki kas 2 minutes, kol atsako pati 4PX sekimo sistema; kitu metu kas valandą. Per sekimo paslaugas tikrinama kas valandą, po ramios dienos kas 3 valandas ir pristatymo dieną tomis pačiomis sąlygomis iki kas 15 minučių. Kai pristatymą perima kitas vežėjas, Peek toliau seka pristatančio vežėjo ritmu. Jis gali pranešti apie kiekvieną skenavimą, tik svarbius etapus arba pasirinkimu „Delivery only“. Po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Jis negali susisiekti su 4PX ar parduotuve už Jus.
 
 ## Klausimai apie 4PX sekimą
 

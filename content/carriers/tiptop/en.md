@@ -10,11 +10,12 @@ Track a TipTop (义乌壹皓国际物流有限公司, TipTop Express) parcel by 
 
 ## TipTop tracking number: what it looks like
 
-The numbers that fit TipTop in Peek start with `YHC`, followed by twelve digits and `CN` — 17 characters in all. With invented digits:
+Peek names TipTop from a number that starts with `YHC`, followed by twelve digits and `CN` — 17 characters in all. A number with `YH` instead of `YHC`, twelve digits and `CN` fits TipTop too, and Peek suggests TipTop for it. With invented digits:
 
 | Number | What it is |
 | --- | --- |
-| `YHC482917360514CN` | `YHC`, twelve digits and `CN`: TipTop's 17-character waybill layout. Peek lists TipTop under "Fits this number" and queries universal tracking services for it. |
+| `YHC482917360514CN` | `YHC`, twelve digits and `CN`: TipTop's 17-character waybill layout. Peek names TipTop from the number alone and queries universal tracking services for it. |
+| `YH482917360514CN` | `YH`, twelve digits and `CN`: a shorter TipTop layout. Peek lists TipTop under "Fits this number"; choose it to file the parcel under TipTop. |
 | `YHC48291736051CN` | Only eleven digits between `YHC` and `CN`: too short for TipTop's layout. Check for a missing digit. |
 
 Spaces, dashes and lower case don't matter when you paste the number into Peek.
@@ -67,7 +68,8 @@ Because `tiptop56.com` states it has suspended service and is not a courier comp
 
 ## Track a TipTop parcel with Peek
 
-- **A `YHC…CN` number:** Paste your 17-character number (for example `YHC482917360514CN`, invented) into [Peek](/). Because TipTop has no direct carrier adapter of its own, Peek queries universal tracking services ("Checking tracking services…") and lists TipTop under "Fits this number". Tap "Change" (or "Change carrier" on a saved parcel) and choose TipTop (searching `义乌壹皓国际物流有限公司` also finds it) if you want to file the parcel under TipTop explicitly.
+- **A `YHC…CN` number:** Paste your 17-character number (for example `YHC482917360514CN`, invented) into [Peek](/). Peek names TipTop from the number alone and, because TipTop has no direct carrier adapter of its own, queries universal tracking services ("Checking tracking services…").
+- **A `YH…CN` number:** Peek lists TipTop under "Fits this number". Choose it, or tap "Change" (or "Change carrier" on a saved parcel) and choose TipTop (searching `义乌壹皓国际物流有限公司` also finds it).
 - **Another carrier's number:** If the seller gave you a local courier's tracking number instead, paste it straight into Peek — Peek follows more than 4,500 carriers.
 
 Peek reads TipTop parcels through **universal tracking services** (ParcelsApp, Ship24, 17TRACK) and displays the relayed scan history, places and mapped stages ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Delivered", "Delivery attempted", "Needs attention", "Returned to sender") in your device's time zone.
@@ -103,5 +105,5 @@ Contact the online seller or marketplace where you placed your order — they ho
 - [TipTop: 欧洲专线 (Europe dedicated line)](https://www.tiptop56.com/product/product2/) – 30+ European countries, 5–10 day reference, DDP only, USD 165 cap, prohibited items and RMB 300 shipper loss cap (no delay/damage compensation)
 - [TipTop: 英国平邮快线 (UK light express line)](https://www.tiptop56.com/product/product3/) – UK route via Hong Kong, ≤100 g, size limits, 5–7 day reference, USD 165 cap, no overseas return service
 - [TipTop: 联系我们 (contact page)](https://www.tiptop56.com/aboutus/contact/) – phone `18858963860`, Yiwu office address and service-suspension notice
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 digits + `CN` low-confidence detection rule, universal-provider tracking mode (`adapter: "universal"`) and help URL
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 digits + `CN` detection rule, `YH` + 12 digits + `CN` low-confidence rule, universal-provider tracking mode (`adapter: "universal"`) and help URL
 :::

@@ -10,11 +10,12 @@ TipTop（TipTop Express / 义乌壹皓国际物流有限公司）是一家总部
 
 ## TipTop（义乌壹皓物流）单号格式：单号长什么样
 
-Peek 匹配 TipTop 的单号规则为 `YHC` 开头、中间 12 位数字、末尾 `CN`，共 17 位字符。以下示例数字均为虚构：
+`YHC` 开头、中间 12 位数字、末尾 `CN`（共 17 位字符）的单号，Peek 会直接识别为 TipTop；`YH` 开头、12 位数字、`CN` 结尾的单号也符合 TipTop 的格式，Peek 会推荐 TipTop。以下示例数字均为虚构：
 
 | 单号（虚构） | 格式说明 |
 | --- | --- |
-| `YHC482917360514CN` | `YHC` 加 12 位数字再加 `CN`：TipTop 的 17 位运单格式，Peek 会在“符合这个单号”下显示 TipTop 并通过聚合查询服务获取轨迹。 |
+| `YHC482917360514CN` | `YHC` 加 12 位数字再加 `CN`：TipTop 的 17 位运单格式，Peek 会直接识别为 TipTop 并通过聚合查询服务获取轨迹。 |
+| `YH482917360514CN` | `YH` 加 12 位数字再加 `CN`：TipTop 较短的运单格式，Peek 会在“符合这个单号”下显示 TipTop，选择它即可归入 TipTop。 |
 | `YHC48291736051CN` | 中间只有 11 位数字：长度不符，请检查是否漏掉了一位数字。 |
 
 在 Peek 中粘贴单号时，空格、连字符和字母大小写都不影响识别。
@@ -67,7 +68,8 @@ Peek 匹配 TipTop 的单号规则为 `YHC` 开头、中间 12 位数字、末�
 
 ## 用 Peek 跟踪 TipTop 包裹
 
-- **`YHC…CN` 单号**：把 17 位单号（如虚构单号 `YHC482917360514CN`）粘贴到 [Peek](/)。由于 TipTop 没有专属直连适配器，Peek 会显示“正在查询物流服务…”并通过聚合追踪服务查件，同时在“符合这个单号”下显示 TipTop；如需显式归入 TipTop，可点击“更换”（或添加后在详情页点击“更换快递公司”）并选择 TipTop（搜索“义乌壹皓国际物流有限公司”也能找到）。
+- **`YHC…CN` 单号**：把 17 位单号（如虚构单号 `YHC482917360514CN`）粘贴到 [Peek](/)。Peek 会直接识别为 TipTop；由于 TipTop 没有专属直连适配器，Peek 会显示“正在查询物流服务…”并通过聚合追踪服务查件。
+- **`YH…CN` 单号**：Peek 会在“符合这个单号”下显示 TipTop。选择它，或点击“更换”（或添加后在详情页点击“更换快递公司”）并选择 TipTop（搜索“义乌壹皓国际物流有限公司”也能找到）。
 - **当地尾程单号**：如果卖家另行给了目的国快递单号，直接粘贴即可——Peek 跟踪 4,500 多家快递公司。
 
 Peek 通过**聚合追踪服务**（ParcelsApp、Ship24、17TRACK）获取 TipTop 轨迹，并将转述的扫描节点、地点和标准阶段（“已生成面单”“已揽收”“运输中”“清关中”“派送中”“待取件”“已签收”“派送未成功”“需要留意”“已退回寄件人”）按你设备的本地时间展示。
@@ -103,5 +105,5 @@ Peek 没有 TipTop 的专属直连查询适配器，因此对 `YHC…CN` 单号�
 - [TipTop：欧洲专线](https://www.tiptop56.com/product/product2/) – 30 余欧洲国家覆盖、5–10 天参考时效、仅 DDP、165 美元申报上限、禁寄物及 300 元最高丢失赔付标准（延误破损不赔）
 - [TipTop：英国平邮快线](https://www.tiptop56.com/product/product3/) – 经香港直飞英国、100 克限重、尺寸要求、5–7 天参考时效、165 美元上限及不支持海外退件
 - [TipTop：联系我们](https://www.tiptop56.com/aboutus/contact/) – 电话 `18858963860`、义乌地址与暂停服务声明
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 位数字 + `CN` 低置信规则、聚合查询模式（`adapter: "universal"`）与帮助页链接
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `YHC` + 12 位数字 + `CN` 识别规则、`YH` + 12 位数字 + `CN` 低置信规则、聚合查询模式（`adapter: "universal"`）与帮助页链接
 :::

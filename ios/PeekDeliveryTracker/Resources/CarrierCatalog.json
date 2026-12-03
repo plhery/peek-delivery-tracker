@@ -43886,7 +43886,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "china-railway-express"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -44034,7 +44034,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "rrs-logistics"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -44174,7 +44174,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "annto"
       },
       "trackingUrlTemplate": "https://www.annto.com/order?orderNoFormMain={trackingNumber}",
       "linkRules": [
@@ -44999,7 +44999,7 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "ckeex"
       },
       "trackingUrlTemplate": "https://www.ckeex.com/track.html?nos={trackingNumber}",
       "linkRules": [
@@ -45142,7 +45142,7 @@
       "timezone": "Asia/Dubai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "ddu-express"
       },
       "trackingUrlTemplate": "https://ddu-express.com/track-shipment/?trackno={trackingNumber}",
       "linkRules": [
@@ -46182,7 +46182,7 @@
       "timezone": "Asia/Brunei",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "go-rush"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -47135,7 +47135,7 @@
       "timezone": "Asia/Kolkata",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "aics"
       },
       "trackingUrlTemplate": "https://aics.in/tracking/?tracking_number={trackingNumber}",
       "linkRules": [
@@ -64535,7 +64535,7 @@
       "timezone": "Asia/Kolkata",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "khubani-air-pack"
       },
       "trackingUrlTemplate": "https://www.khubaniairpack.com/tracking.html?awbno={trackingNumber}",
       "linkRules": [
@@ -64666,12 +64666,24 @@
       "timezone": "Asia/Dubai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "max-express-ae"
       },
-      "linkRules": [],
+      "linkRules": [
+        {
+          "domains": [
+            "maxexuae.com",
+            "www.maxexuae.com"
+          ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "trackno"
+          ]
+        }
+      ],
       "detectionRules": [],
       "trackingSearchUrl": "https://maxexuae.com/tracking/",
-      "helpUrl": "https://maxexuae.com/contact/"
+      "helpUrl": "https://maxexuae.com/contact/",
+      "trackingUrlTemplate": "https://maxexuae.com/tracking/?trackno={trackingNumber}"
     },
     "movicarga": {
       "displayName": "Movicarga",
@@ -117184,6 +117196,955 @@
       "detectionRules": [],
       "trackingSearchUrl": "https://www.deliver-e.com/ecomtracking",
       "helpUrl": "https://www.deliver-e.com/contactus"
+    },
+    "accord-global-express": {
+      "displayName": "Accord Global Express",
+      "aliases": [
+        "Accord Global Express Logistics"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#e31e24",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "accord-global-express"
+      },
+      "trackingUrlTemplate": "https://accordglobalexpress.com/Track.html?txtawbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "accordglobalexpress.com",
+            "www.accordglobalexpress.com"
+          ],
+          "pathPattern": "^/Track\\.html$",
+          "params": [
+            "txtawbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://accordglobalexpress.com/Track.html"
+    },
+    "agroxpress": {
+      "displayName": "AgroXpress",
+      "aliases": [
+        "Agro Xpress"
+      ],
+      "countries": [
+        "MY"
+      ],
+      "color": "#0A1F8F",
+      "selectable": true,
+      "timezone": "Asia/Kuala_Lumpur",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "agroxpress"
+      },
+      "trackingUrlTemplate": "https://agroxpress.delyva.app/customer/track?trackingNo={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "agroxpress.delyva.app"
+          ],
+          "pathPattern": "^/customer/track/?$",
+          "params": [
+            "trackingNo",
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://agroxpress.delyva.app/customer/track"
+    },
+    "air-dart": {
+      "displayName": "Air Dart",
+      "aliases": [
+        "Air Dart Logistics"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#046bd2",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "air-dart"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://airdartlogistics.com/tracking/index.html"
+    },
+    "atmad-global-cargo": {
+      "displayName": "ATMAD Global Cargo",
+      "aliases": [
+        "隆诚国际",
+        "深圳市隆诚国际货运代理有限公司",
+        "ATMAD"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "atmad-global-cargo"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.dtdtracking.com/"
+    },
+    "bhoomi-enterprises": {
+      "displayName": "Bhoomi Enterprises",
+      "aliases": [
+        "Bhoomi"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#d82c20",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bhoomi-enterprises"
+      },
+      "trackingUrlTemplate": "https://bhoomi-enterprises.in/Tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bhoomi-enterprises.in",
+            "www.bhoomi-enterprises.in"
+          ],
+          "pathPattern": "^/Tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bhoomi-enterprises.in/Tracking.html"
+    },
+    "bnl-air": {
+      "displayName": "BNL Air Service",
+      "aliases": [
+        "BNL Air"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#ff3d45",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bnl-air"
+      },
+      "trackingUrlTemplate": "http://www.bnlair.in/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bnlair.in",
+            "www.bnlair.in"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.bnlair.in/tracking.html"
+    },
+    "chips-international": {
+      "displayName": "Chips International",
+      "aliases": [
+        "Chips International Courier"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#e22c2e",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "chips-international"
+      },
+      "trackingUrlTemplate": "https://chipsinternational.in/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "chipsinternational.in",
+            "www.chipsinternational.in"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://chipsinternational.in/tracking.html"
+    },
+    "city-runners": {
+      "displayName": "International City Runners",
+      "aliases": [
+        "International City Runners (India) Pvt. Ltd.",
+        "City Runners"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#241332",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "city-runners"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cityrunners.net/tracking.html"
+    },
+    "clockwork-logistics": {
+      "displayName": "Clockwork Logistics",
+      "countries": [
+        "IN"
+      ],
+      "color": "#e57e19",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "clockwork-logistics"
+      },
+      "trackingUrlTemplate": "https://clockworklogistics.net/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "clockworklogistics.net",
+            "www.clockworklogistics.net"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://clockworklogistics.net/tracking.html"
+    },
+    "courierwala-express": {
+      "displayName": "Courierwala Express",
+      "aliases": [
+        "Courierwala"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#1c4d44",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "courierwala-express"
+      },
+      "trackingUrlTemplate": "https://courierwalaexpress.in/track-shipment.html?txtawbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "courierwalaexpress.in",
+            "www.courierwalaexpress.in"
+          ],
+          "pathPattern": "^/track-shipment\\.html$",
+          "params": [
+            "txtawbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://courierwalaexpress.in/track-shipment.html"
+    },
+    "d-square-logistics": {
+      "displayName": "D Square Logistics",
+      "aliases": [
+        "D square logistics"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#c8000e",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "d-square-logistics"
+      },
+      "trackingUrlTemplate": "https://dsquare.co.in/track-your-shipment.html?txtawbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dsquare.co.in",
+            "www.dsquare.co.in"
+          ],
+          "pathPattern": "^/track-your-shipment\\.html$",
+          "params": [
+            "txtawbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dsquare.co.in/track-your-shipment.html"
+    },
+    "delfast": {
+      "displayName": "DelFast Online",
+      "aliases": [
+        "DelFast Online LLP",
+        "DELFAST"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#001f3f",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "delfast"
+      },
+      "trackingUrlTemplate": "https://delfast.online/tracking.html?tracking_id={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "delfast.online",
+            "www.delfast.online"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "tracking_id"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://delfast.online/tracking.html"
+    },
+    "exway": {
+      "displayName": "Exway",
+      "aliases": [
+        "Exway Courier Services",
+        "ExWay"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#252559",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "exway"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://exway.in/Tracking.html"
+    },
+    "global-express-in": {
+      "displayName": "Global Express (India)",
+      "countries": [
+        "IN"
+      ],
+      "color": "#0090d1",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "global-express-in"
+      },
+      "trackingUrlTemplate": "https://globalexpresslogistic.com/tracking.html?txtawbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "globalexpresslogistic.com",
+            "www.globalexpresslogistic.com"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "txtawbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://globalexpresslogistic.com/tracking.html"
+    },
+    "gp-supply-chain": {
+      "displayName": "GP Supply Chain",
+      "countries": [
+        "IN"
+      ],
+      "color": "#031382",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gp-supply-chain"
+      },
+      "trackingUrlTemplate": "https://customer.gpsupplychain.com/tracking.aspx?txtAwb={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "customer.gpsupplychain.com"
+          ],
+          "pathPattern": "^/tracking\\.aspx$",
+          "params": [
+            "txtAwb"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://customer.gpsupplychain.com/tracking.aspx"
+    },
+    "gpm-xpress": {
+      "displayName": "GPM Xpress Logistics",
+      "aliases": [
+        "GPM Xpress"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#2a3564",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gpm-xpress"
+      },
+      "trackingUrlTemplate": "https://track.gpmxps.com/?tracking_id={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "track.gpmxps.com"
+          ],
+          "pathPattern": "^/$",
+          "params": [
+            "tracking_id"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://track.gpmxps.com/"
+    },
+    "hengxun-logistics": {
+      "displayName": "Hengxun Logistics",
+      "aliases": [
+        "恒巽物流",
+        "深圳市恒巽物流有限公司",
+        "HXLOG"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hengxun-logistics"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.hxlog.net/track"
+    },
+    "kawan-hantar": {
+      "displayName": "Kawan Hantar",
+      "aliases": [
+        "KawanHantar",
+        "Kawan Hantar International Sdn Bhd",
+        "Kawan Hantar Sdn Bhd"
+      ],
+      "countries": [
+        "MY"
+      ],
+      "color": "#FF9016",
+      "selectable": true,
+      "timezone": "Asia/Kuala_Lumpur",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "kawan-hantar"
+      },
+      "trackingUrlTemplate": "https://kawanhantar.delyva.app/customer/track?trackingNo={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "kawanhantar.delyva.app"
+          ],
+          "pathPattern": "^/customer/track/?$",
+          "params": [
+            "trackingNo",
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://kawanhantar.delyva.app/customer/track"
+    },
+    "ls-international": {
+      "displayName": "LS International Couriers",
+      "aliases": [
+        "LS International"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#672d27",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ls-international"
+      },
+      "trackingUrlTemplate": "https://lsinternational.in/home/tracking?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "lsinternational.in",
+            "www.lsinternational.in"
+          ],
+          "pathPattern": "^/home/tracking$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://lsinternational.in/home/tracking"
+    },
+    "ltl-couriers": {
+      "displayName": "LTL Couriers",
+      "aliases": [
+        "L T L Couriers",
+        "L T L"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#943993",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ltl-couriers"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ltlexpress.in/tracking.html"
+    },
+    "merchants-courier": {
+      "displayName": "Merchants Courier",
+      "aliases": [
+        "Merchants Courier Pvt. Ltd.",
+        "Merchants Courier Private Limited",
+        "Merchant Courier"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#2c208a",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "merchants-courier"
+      },
+      "trackingUrlTemplate": "http://www.merchantscourier.in/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "merchantscourier.in",
+            "www.merchantscourier.in"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.merchantscourier.in/tracking.html"
+    },
+    "new-creation-international": {
+      "displayName": "New Creation International",
+      "countries": [
+        "IN"
+      ],
+      "color": "#ed161e",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "new-creation-international"
+      },
+      "trackingUrlTemplate": "https://ncintl.co.in/tracking.aspx?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ncintl.co.in",
+            "www.ncintl.co.in"
+          ],
+          "pathPattern": "^/tracking\\.aspx$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ncintl.co.in/tracking.aspx"
+    },
+    "news-pack-india": {
+      "displayName": "News Pack India",
+      "aliases": [
+        "Newspack India"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#1a7efb",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "news-pack-india"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://newspackindia.com/track-now/"
+    },
+    "pcs-worldwide-express": {
+      "displayName": "PCS Worldwide Express",
+      "aliases": [
+        "PCS Express"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#cd0505",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "pcs-worldwide-express"
+      },
+      "trackingUrlTemplate": "http://www.pcsexp.in/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "pcsexp.in",
+            "www.pcsexp.in"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.pcsexp.in/tracking.html"
+    },
+    "quicktrack-global": {
+      "displayName": "QuickTrack Global",
+      "aliases": [
+        "QuickTrack",
+        "QuickTrack Logistics",
+        "Quick Track Global"
+      ],
+      "countries": [
+        "HK"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Hong_Kong",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "quicktrack-global"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://quicktrackglobal.com/track/"
+    },
+    "shipzii": {
+      "displayName": "Shipzii",
+      "aliases": [
+        "Shipezii",
+        "Shipezii Logistics",
+        "Shipzii Courier and Cargo"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#0090d1",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "shipzii"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://shipezii.com/tracking.html"
+    },
+    "sky-blue-express": {
+      "displayName": "Sky Blue Express",
+      "aliases": [
+        "WELIV Sky-Blue Express",
+        "Sky-Blue Express Private Limited"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#29365b",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sky-blue-express"
+      },
+      "trackingUrlTemplate": "https://skyblueex.com/tracking.html?txtawbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "skyblueex.com",
+            "www.skyblueex.com"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "txtawbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://skyblueex.com/tracking.html"
+    },
+    "skystock-services": {
+      "displayName": "Skystock Services",
+      "aliases": [
+        "SKYSTOCK SERVICES (India) Pvt. Ltd.",
+        "Skystock"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#e22c2e",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "skystock-services"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://skystockservices.in/tracking.html"
+    },
+    "sss-xpress": {
+      "displayName": "SSS Xpress",
+      "countries": [
+        "IN"
+      ],
+      "color": "#df0108",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sss-xpress"
+      },
+      "trackingUrlTemplate": "https://sssxpress.in/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "sssxpress.in",
+            "www.sssxpress.in"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://sssxpress.in/tracking.html"
+    },
+    "twb": {
+      "displayName": "TWB",
+      "aliases": [
+        "伯聚世通"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "twb"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.twbgo.com/web/track.html"
+    },
+    "twn-logistics": {
+      "displayName": "TWN Logistics",
+      "aliases": [
+        "TWN - Logistics Private Limited",
+        "TWN Logistics Private Limited"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#db2b15",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "twn-logistics"
+      },
+      "trackingUrlTemplate": "https://twnlog.com/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "twnlog.com",
+            "www.twnlog.com"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://twnlog.com/tracking.html"
+    },
+    "uniti-courier": {
+      "displayName": "Uniti Courier & Cargo",
+      "aliases": [
+        "Uniti Courier and Cargo",
+        "Uniti Courier"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#f17e00",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "uniti-courier"
+      },
+      "trackingUrlTemplate": "https://uniticourier.com/tracking.html?txtawbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "uniticourier.com",
+            "www.uniticourier.com"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "txtawbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://uniticourier.com/tracking.html"
+    },
+    "world-first": {
+      "displayName": "World First",
+      "aliases": [
+        "World First International Couriers",
+        "Worldfirst"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "color": "#033863",
+      "selectable": true,
+      "timezone": "Asia/Kolkata",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "world-first"
+      },
+      "trackingUrlTemplate": "https://worldfirst.in/tracking.html?awbno={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "worldfirst.in",
+            "www.worldfirst.in"
+          ],
+          "pathPattern": "^/tracking\\.html$",
+          "params": [
+            "awbno"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://worldfirst.in/tracking.html"
+    },
+    "yayu-international": {
+      "displayName": "Yayu International",
+      "aliases": [
+        "亚宇国际",
+        "亞宇國際"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yayu-international"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "http://www.yy566.com/#/logistics-query"
+    },
+    "yishun-supply-chain": {
+      "displayName": "Yishun Supply Chain",
+      "aliases": [
+        "ESL",
+        "奕顺供应链",
+        "深圳奕顺供应链有限公司",
+        "Shenzhen Yishun Supply Chain"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#333333",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yishun-supply-chain"
+      },
+      "trackingUrlTemplate": "https://www.flashexp.com.cn/track.html?q={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "flashexp.com.cn",
+            "www.flashexp.com.cn"
+          ],
+          "pathPattern": "^/track\\.html$",
+          "params": [
+            "q"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://www.flashexp.com.cn/track.html"
     }
   }
 }

@@ -3737,6 +3737,41 @@ value class CarrierId(val rawValue: String) {
         val YunjiInternational: CarrierId get() = CarrierId("yunji-international")
         val YunjianInternational: CarrierId get() = CarrierId("yunjian-international")
         val DeliverE: CarrierId get() = CarrierId("deliver-e")
+        val AccordGlobalExpress: CarrierId get() = CarrierId("accord-global-express")
+        val Agroxpress: CarrierId get() = CarrierId("agroxpress")
+        val AirDart: CarrierId get() = CarrierId("air-dart")
+        val AtmadGlobalCargo: CarrierId get() = CarrierId("atmad-global-cargo")
+        val BhoomiEnterprises: CarrierId get() = CarrierId("bhoomi-enterprises")
+        val BnlAir: CarrierId get() = CarrierId("bnl-air")
+        val ChipsInternational: CarrierId get() = CarrierId("chips-international")
+        val CityRunners: CarrierId get() = CarrierId("city-runners")
+        val ClockworkLogistics: CarrierId get() = CarrierId("clockwork-logistics")
+        val CourierwalaExpress: CarrierId get() = CarrierId("courierwala-express")
+        val DSquareLogistics: CarrierId get() = CarrierId("d-square-logistics")
+        val Delfast: CarrierId get() = CarrierId("delfast")
+        val Exway: CarrierId get() = CarrierId("exway")
+        val GlobalExpressIn: CarrierId get() = CarrierId("global-express-in")
+        val GpSupplyChain: CarrierId get() = CarrierId("gp-supply-chain")
+        val GpmXpress: CarrierId get() = CarrierId("gpm-xpress")
+        val HengxunLogistics: CarrierId get() = CarrierId("hengxun-logistics")
+        val KawanHantar: CarrierId get() = CarrierId("kawan-hantar")
+        val LsInternational: CarrierId get() = CarrierId("ls-international")
+        val LtlCouriers: CarrierId get() = CarrierId("ltl-couriers")
+        val MerchantsCourier: CarrierId get() = CarrierId("merchants-courier")
+        val NewCreationInternational: CarrierId get() = CarrierId("new-creation-international")
+        val NewsPackIndia: CarrierId get() = CarrierId("news-pack-india")
+        val PcsWorldwideExpress: CarrierId get() = CarrierId("pcs-worldwide-express")
+        val QuicktrackGlobal: CarrierId get() = CarrierId("quicktrack-global")
+        val Shipzii: CarrierId get() = CarrierId("shipzii")
+        val SkyBlueExpress: CarrierId get() = CarrierId("sky-blue-express")
+        val SkystockServices: CarrierId get() = CarrierId("skystock-services")
+        val SssXpress: CarrierId get() = CarrierId("sss-xpress")
+        val Twb: CarrierId get() = CarrierId("twb")
+        val TwnLogistics: CarrierId get() = CarrierId("twn-logistics")
+        val UnitiCourier: CarrierId get() = CarrierId("uniti-courier")
+        val WorldFirst: CarrierId get() = CarrierId("world-first")
+        val YayuInternational: CarrierId get() = CarrierId("yayu-international")
+        val YishunSupplyChain: CarrierId get() = CarrierId("yishun-supply-chain")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7433,6 +7468,41 @@ private object CarrierIdEntries3 {
         "yunji-international",
         "yunjian-international",
         "deliver-e",
+        "accord-global-express",
+        "agroxpress",
+        "air-dart",
+        "atmad-global-cargo",
+        "bhoomi-enterprises",
+        "bnl-air",
+        "chips-international",
+        "city-runners",
+        "clockwork-logistics",
+        "courierwala-express",
+        "d-square-logistics",
+        "delfast",
+        "exway",
+        "global-express-in",
+        "gp-supply-chain",
+        "gpm-xpress",
+        "hengxun-logistics",
+        "kawan-hantar",
+        "ls-international",
+        "ltl-couriers",
+        "merchants-courier",
+        "new-creation-international",
+        "news-pack-india",
+        "pcs-worldwide-express",
+        "quicktrack-global",
+        "shipzii",
+        "sky-blue-express",
+        "skystock-services",
+        "sss-xpress",
+        "twb",
+        "twn-logistics",
+        "uniti-courier",
+        "world-first",
+        "yayu-international",
+        "yishun-supply-chain",
     )
 }
 

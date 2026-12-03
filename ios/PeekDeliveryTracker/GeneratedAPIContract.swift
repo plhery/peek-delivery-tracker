@@ -3740,6 +3740,41 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let yunjiInternational = CarrierID(rawValue: "yunji-international")
     static let yunjianInternational = CarrierID(rawValue: "yunjian-international")
     static let deliverE = CarrierID(rawValue: "deliver-e")
+    static let accordGlobalExpress = CarrierID(rawValue: "accord-global-express")
+    static let agroxpress = CarrierID(rawValue: "agroxpress")
+    static let airDart = CarrierID(rawValue: "air-dart")
+    static let atmadGlobalCargo = CarrierID(rawValue: "atmad-global-cargo")
+    static let bhoomiEnterprises = CarrierID(rawValue: "bhoomi-enterprises")
+    static let bnlAir = CarrierID(rawValue: "bnl-air")
+    static let chipsInternational = CarrierID(rawValue: "chips-international")
+    static let cityRunners = CarrierID(rawValue: "city-runners")
+    static let clockworkLogistics = CarrierID(rawValue: "clockwork-logistics")
+    static let courierwalaExpress = CarrierID(rawValue: "courierwala-express")
+    static let dSquareLogistics = CarrierID(rawValue: "d-square-logistics")
+    static let delfast = CarrierID(rawValue: "delfast")
+    static let exway = CarrierID(rawValue: "exway")
+    static let globalExpressIn = CarrierID(rawValue: "global-express-in")
+    static let gpSupplyChain = CarrierID(rawValue: "gp-supply-chain")
+    static let gpmXpress = CarrierID(rawValue: "gpm-xpress")
+    static let hengxunLogistics = CarrierID(rawValue: "hengxun-logistics")
+    static let kawanHantar = CarrierID(rawValue: "kawan-hantar")
+    static let lsInternational = CarrierID(rawValue: "ls-international")
+    static let ltlCouriers = CarrierID(rawValue: "ltl-couriers")
+    static let merchantsCourier = CarrierID(rawValue: "merchants-courier")
+    static let newCreationInternational = CarrierID(rawValue: "new-creation-international")
+    static let newsPackIndia = CarrierID(rawValue: "news-pack-india")
+    static let pcsWorldwideExpress = CarrierID(rawValue: "pcs-worldwide-express")
+    static let quicktrackGlobal = CarrierID(rawValue: "quicktrack-global")
+    static let shipzii = CarrierID(rawValue: "shipzii")
+    static let skyBlueExpress = CarrierID(rawValue: "sky-blue-express")
+    static let skystockServices = CarrierID(rawValue: "skystock-services")
+    static let sssXpress = CarrierID(rawValue: "sss-xpress")
+    static let twb = CarrierID(rawValue: "twb")
+    static let twnLogistics = CarrierID(rawValue: "twn-logistics")
+    static let unitiCourier = CarrierID(rawValue: "uniti-courier")
+    static let worldFirst = CarrierID(rawValue: "world-first")
+    static let yayuInternational = CarrierID(rawValue: "yayu-international")
+    static let yishunSupplyChain = CarrierID(rawValue: "yishun-supply-chain")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7413,6 +7448,41 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .yunjiInternational,
         .yunjianInternational,
         .deliverE,
+        .accordGlobalExpress,
+        .agroxpress,
+        .airDart,
+        .atmadGlobalCargo,
+        .bhoomiEnterprises,
+        .bnlAir,
+        .chipsInternational,
+        .cityRunners,
+        .clockworkLogistics,
+        .courierwalaExpress,
+        .dSquareLogistics,
+        .delfast,
+        .exway,
+        .globalExpressIn,
+        .gpSupplyChain,
+        .gpmXpress,
+        .hengxunLogistics,
+        .kawanHantar,
+        .lsInternational,
+        .ltlCouriers,
+        .merchantsCourier,
+        .newCreationInternational,
+        .newsPackIndia,
+        .pcsWorldwideExpress,
+        .quicktrackGlobal,
+        .shipzii,
+        .skyBlueExpress,
+        .skystockServices,
+        .sssXpress,
+        .twb,
+        .twnLogistics,
+        .unitiCourier,
+        .worldFirst,
+        .yayuInternational,
+        .yishunSupplyChain,
     ]
 
     init(from decoder: Decoder) throws {

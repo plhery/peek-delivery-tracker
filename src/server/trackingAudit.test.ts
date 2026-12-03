@@ -552,6 +552,21 @@ describe('a check counted apart from failed refreshes', () => {
       .toMatchObject({ healthy: false });
   });
 
+  it('tells the failures a check kept from earlier ones from the lookups it made', async () => {
+    const database = client();
+    const audit = new TrackingSyncAudit(database as unknown as SupabaseServiceClient,
+      'synthetic-package', 'TEST1234', 'estafeta', 'exception', { trigger: 'scheduled' }, new Date());
+    // The carrier waits out an earlier check's failure: this one asks only a provider, which has no history.
+    await audit.observeFetch(async () => reportTrackingLookup('ParcelsApp', 'no_history'));
+    audit.record('fetch', 'failed', 100, {}, deferred);
+    await audit.finish({ outcome: 'error', sourceCarrier: 'estafeta', error: deferred,
+      providerFailures: { estafeta: { kind: 'transport', count: 3 }, ParcelsApp: { kind: 'no_history', count: 1 } } });
+    const sample = refresh(database);
+    expect(sample).toMatchObject({ subject: 'estafeta', healthy: false,
+      details: { error_type: 'RoutingDeferredError', provider_failures: 'estafeta:transport,ParcelsApp:no_history' } });
+    expect(sample).toMatchObject({ details: { lookups: 'ParcelsApp:no_history' } });
+  });
+
   it('tells nothing of the carrier for a parcel nothing has answered for since it was added', async () => {
     const check = async (unanswered: boolean) => {
       const database = client();

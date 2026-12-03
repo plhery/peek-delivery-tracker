@@ -188,14 +188,17 @@ function waitsOnRateLimit(failures: unknown): boolean {
 
 /**
  * What a failed refresh adds to its health sample beyond its error class: the
- * check's anomaly codes and routing's failure per source. A check that failed
- * because its answer lost progress has no error, and one that every tier
- * deferred names no failing tier of its own.
+ * check's anomaly codes, routing's failure per source (`provider_failures`), which keeps an earlier check's while its
+ * source waits it out, and the sources this check asked, with how each ended (`lookups`, as its attempt keeps them). A
+ * check that failed because its answer lost progress has no error, and one that every tier deferred names no failing
+ * tier of its own.
  */
-function refreshEvidence(completion: SyncAuditCompletion): JsonObject {
+function refreshEvidence(completion: SyncAuditCompletion, asked: ReadonlyMap<string, string>): JsonObject {
   const anomalies = [...new Set(completion.anomalyCodes ?? [])].join(',').slice(0, 200);
   const failures = providerFailureSummary(completion.providerFailures);
-  return { ...(anomalies ? { anomaly_codes: anomalies } : {}), ...(failures ? { provider_failures: failures } : {}) };
+  const lookups = [...asked].map(([source, outcome]) => `${source.slice(0, 40)}:${outcome}`).join(',').slice(0, 300);
+  return { ...(anomalies ? { anomaly_codes: anomalies } : {}), ...(failures ? { provider_failures: failures } : {}),
+    ...(lookups ? { lookups } : {}) };
 }
 
 function safeDetails(details: JsonObject): JsonObject {
@@ -586,13 +589,13 @@ export class TrackingSyncAudit {
         kind: 'refresh', subject, healthy,
         // The failing tier's own error class is better evidence than the attempt's summary, unless
         // its lookup recovered from it.
-        details: refused ? { category: 'input_required', ...refreshEvidence(completion) }
-          : repeated ? { category: 'repeated_answer', ...refreshEvidence(completion), ...thin }
-          : quiet ? { category: 'no_new_scans', ...refreshEvidence(completion) }
-          : apart ? { category: apart, ...(values.error_type ? { error_type: values.error_type } : {}), ...refreshEvidence(completion) }
+        details: refused ? { category: 'input_required', ...refreshEvidence(completion, this.#lookups) }
+          : repeated ? { category: 'repeated_answer', ...refreshEvidence(completion, this.#lookups), ...thin }
+          : quiet ? { category: 'no_new_scans', ...refreshEvidence(completion, this.#lookups) }
+          : apart ? { category: apart, ...(values.error_type ? { error_type: values.error_type } : {}), ...refreshEvidence(completion, this.#lookups) }
           : { ...(values.error_type ? { error_type: values.error_type } : {}),
             ...[...this.#healthSamples.values()].reverse().find(sample => !sample.healthy && !sample.recovered)?.details,
-            ...(healthy ? {} : refreshEvidence(completion)), ...thin },
+            ...(healthy ? {} : refreshEvidence(completion, this.#lookups)), ...thin },
       }])];
       if (samples.length) await this.writeAudit('evaluate_health', async () => {
         const incidents = await this.client.recordTrackingHealth(this.attemptId, this.packageId, samples);

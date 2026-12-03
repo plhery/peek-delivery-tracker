@@ -251,6 +251,28 @@ final class ParcelLogicTests: XCTestCase {
         }
     }
 
+    func testArchivePanThatStopsWithoutTheFingerNeverReadsWhereItWent() {
+        // UIKit cancels a card's pan while SwiftUI removes the card, where reading the converter stops the app.
+        for state in [UIGestureRecognizer.State.cancelled, .failed] {
+            let step = ArchivePanStep(state,
+                                      translation: { XCTFail("read the translation"); return .zero },
+                                      velocity: { XCTFail("read the velocity"); return .zero })
+            XCTAssertEqual(step, .cancelled)
+        }
+        XCTAssertNil(ArchivePanStep(.possible, translation: { XCTFail("read the translation"); return .zero },
+                                    velocity: { XCTFail("read the velocity"); return .zero }))
+    }
+
+    func testArchivePanReportsWhereTheFingerWentAndHowFastItLifted() {
+        let translation = { CGPoint(x: -42, y: 3) }
+        XCTAssertEqual(ArchivePanStep(.began, translation: translation, velocity: { XCTFail("read the velocity"); return .zero }),
+                       .moved(CGSize(width: -42, height: 3)))
+        XCTAssertEqual(ArchivePanStep(.changed, translation: translation, velocity: { XCTFail("read the velocity"); return .zero }),
+                       .moved(CGSize(width: -42, height: 3)))
+        XCTAssertEqual(ArchivePanStep(.ended, translation: translation, velocity: { CGPoint(x: -900, y: 0) }),
+                       .lifted(CGSize(width: -42, height: 3), velocity: CGPoint(x: -900, y: 0)))
+    }
+
     @MainActor
     func testArchiveRecognizerLetsTheListScrollUntilTheDragShowsItsDirection() {
         let delegate = ArchivePanGestureDelegate()

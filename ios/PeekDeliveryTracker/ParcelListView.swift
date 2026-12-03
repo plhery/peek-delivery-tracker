@@ -2810,18 +2810,46 @@ private struct ArchivePanGesture: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: ArchivePanGestureRecognizer, context: Context) {
-        let translation = context.converter.localTranslation ?? recognizer.translation(in: recognizer.view)
-        switch recognizer.state {
-        case .began, .changed:
-            onChanged(CGSize(width: translation.x, height: translation.y))
-        case .ended:
+        let step = ArchivePanStep(
+            recognizer.state,
+            translation: { context.converter.localTranslation ?? recognizer.translation(in: recognizer.view) },
+            velocity: { context.converter.localVelocity ?? recognizer.velocity(in: recognizer.view) }
+        )
+        switch step {
+        case .moved(let translation):
+            onChanged(translation)
+        case .lifted(let translation, let velocity):
             // The last change can trail the finger; decide from where it lifted.
-            onChanged(CGSize(width: translation.x, height: translation.y))
-            onEnded(context.converter.localVelocity ?? recognizer.velocity(in: recognizer.view))
-        case .cancelled, .failed:
+            onChanged(translation)
+            onEnded(velocity)
+        case .cancelled:
             onCancelled()
-        default:
+        case nil:
             break
+        }
+    }
+}
+
+/// What a card's pan reports, reading where the finger went only for a pan that is moving or has lifted. UIKit
+/// cancels a pan whose card SwiftUI is removing from within that removal, where the converter's local translation
+/// reads the card's coordinate space as it goes and stops the app.
+enum ArchivePanStep: Equatable {
+    case moved(CGSize)
+    case lifted(CGSize, velocity: CGPoint)
+    case cancelled
+
+    init?(_ state: UIGestureRecognizer.State, translation: () -> CGPoint, velocity: () -> CGPoint) {
+        switch state {
+        case .began, .changed:
+            let point = translation()
+            self = .moved(CGSize(width: point.x, height: point.y))
+        case .ended:
+            let point = translation()
+            self = .lifted(CGSize(width: point.x, height: point.y), velocity: velocity())
+        case .cancelled, .failed:
+            self = .cancelled
+        default:
+            return nil
         }
     }
 }

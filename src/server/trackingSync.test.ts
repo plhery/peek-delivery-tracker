@@ -1560,6 +1560,33 @@ describe('TrackingSyncService', () => {
     expect(client.accountPostcodes).not.toHaveBeenCalled();
   });
 
+  it('files an account parcel GLS asks the postcode for under GLS, with the postcode the account gave GLS', async () => {
+    const parcel: JsonObject = { id: 'asked', user_id: 'owner', carrier: 'unknown', tracking_number: '123459999981',
+      current_stage: 'pending', dpd_postcode: null, archived_at: null, carrier_data: {}, tracking_generation: 'generation' };
+    const client = { ...fakeClient([parcel]),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+      accountPostcodes: vi.fn().mockResolvedValue([{ carrier: 'dpd', dpd_postcode: '8000' }, { carrier: 'gls-de', dpd_postcode: '10115' }]),
+      giveAccountPostcode: vi.fn().mockResolvedValue(true), enqueueSyncJob: vi.fn().mockResolvedValue({ row: {}, queued: true }) };
+    // The parcel as the check stored it.
+    client.getPackage.mockImplementation(async () => ({ ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] }));
+    const adapter = { fetch: vi.fn().mockRejectedValue(new NotFoundError('gls-de')),
+      fetchUniversal: vi.fn().mockRejectedValue(new NotFoundError('ParcelsApp')),
+      recognize: vi.fn(async (carrier: string) => ({ known: carrier === 'gls-de' })) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-10-20T08:00:00Z'));
+    await service.syncPackage(parcel);
+    expect(client.updatePackage.mock.calls.at(-1)![1].carrier_data.routing.input_needed).toEqual({ carrier: 'gls-de', field: 'dpdPostcode' });
+    expect(client.accountPostcodes).toHaveBeenCalledExactlyOnceWith('owner');
+    expect(client.giveAccountPostcode).toHaveBeenCalledExactlyOnceWith('asked', 'generation', expect.objectContaining({
+      carrier: 'gls-de', dpd_postcode: '10115', last_synced_at: null, carrier_data: expect.objectContaining({ account_postcode: true }) }));
+    expect(client.enqueueSyncJob).toHaveBeenCalledExactlyOnceWith({ userId: 'owner', packageId: 'asked', reason: 'changed' });
+    // Without a postcode the account gave GLS, it stays asked.
+    client.accountPostcodes.mockResolvedValue([{ carrier: 'dpd', dpd_postcode: '8000' }]);
+    client.giveAccountPostcode.mockClear();
+    await service.syncPackage(parcel);
+    expect(client.giveAccountPostcode).not.toHaveBeenCalled();
+  });
+
   it('replaces the stage change it saw without a time once the carrier dates that scan by its day', async () => {
     const client = fakeClient();
     const answer: CarrierResult = { status: 'exception', current_stage: 'exception', last_status_text: 'Contacta con agencia',

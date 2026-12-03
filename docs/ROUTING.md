@@ -921,6 +921,11 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   the database when the postcode is emptied under the same carrier and number). The next check
   asks the carrier with it as with one the owner typed. With none to
   give, the parcel page says the carrier shows more with the postcode and offers to add it.
+  A parcel a carrier knows but shows only with the postcode, which its check asks the owner for
+  (`routing.input_needed`: GLS Germany's), filed under no carrier or under that one and saved
+  without a postcode, link or phone digits, is filed under that carrier with the postcode the
+  account last gave that same carrier, as the owner's answer would file it, once and marked the
+  same way. Never another carrier's, which may be another address, and never another account's.
   J&T Express Mexico and China show their scans only with the last four digits of the
   recipient's or sender's phone (`phone_digits`, the catalog's optional `phoneDigits`). The
   owner gives them on Add, on a carrier change or from the parcel page, which offers them once

@@ -85,8 +85,8 @@ import { isReviewDemoParcel } from './reviewDemo';
 import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, type ParcelLookups } from './sharedLookups';
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
 import {
-  accountPostcodeFor, accountPostcodeWrite, ACCOUNT_POSTCODE, HANDOFF_POSTCODE, handoffPostcodeFound, handoffPostcodeMark,
-  handoffPostcodeMissed, nextHandoffPostcodeMark, postcodeCleared, typedHandoffPostcode, wantsAccountPostcode, wantsHandoffPostcode,
+  accountPostcodeFor, accountPostcodeWrite, ACCOUNT_POSTCODE, askedPostcodeCarrier, askedPostcodeWrite, HANDOFF_POSTCODE,
+  handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark, postcodeCleared, typedHandoffPostcode, wantsAccountPostcode, wantsHandoffPostcode,
   type FittingPostcode, type HandoffPostcodeMark,
 } from './accountPostcode';
 import { storedPostcodeCountry } from '../lib/postcodeCountry';
@@ -2658,8 +2658,8 @@ export class TrackingSyncService {
     await audit.start();
     // A parcel just added, or looked up, with no progress saved yet: its first answer.
     const firstAnswer = context.trigger === 'added' && String(parcel.current_stage ?? 'pending') === 'pending';
-    // The carrier the check filed the parcel under, when it changed it.
-    const filed: { carrier?: string } = {};
+    // The carrier the check filed the parcel under, when it changed it, and whether it left a carrier asking the postcode.
+    const filed: { carrier?: string; asked?: boolean } = {};
     try {
       const outcome = await untilShutdown(withRoyalBrowserAdmission(String(parcel.carrier ?? ''), this.client,
         () => this.check(parcel, context, audit, now, lookups, filed, stored), context.signal), context.signal);
@@ -2669,7 +2669,7 @@ export class TrackingSyncService {
         noteTypoCandidate(String(parcel.tracking_number ?? ''), typeof parcel.user_id === 'string' ? 'account' : 'lookup',
           outcome === 'updated' ? 'answered' : 'unanswered');
       }
-      if (outcome !== 'superseded') await this.giveAccountPostcode(parcel, filed.carrier ?? String(parcel.carrier ?? ''));
+      if (outcome !== 'superseded') await this.giveAccountPostcode(parcel, filed.carrier ?? String(parcel.carrier ?? ''), filed.asked === true);
       return outcome;
     } catch (error) {
       // Shutdown ends the check now, whatever its carrier is still doing: the job goes back to the queue.
@@ -2683,17 +2683,22 @@ export class TrackingSyncService {
 
   /**
    * Gives an account's parcel its owner's postcode once its check filed it under a carrier that shows
-   * more with one (accountPostcode.ts), and queues the check that asks the carrier with it. A job of
-   * the parcel's that still runs leaves that check to the schedule, which finds it unchecked.
+   * more with one, or left a carrier asking for it (`asked`, accountPostcode.ts), and queues the check
+   * that asks the carrier with it. A job of the parcel's that still runs leaves that check to the
+   * schedule, which finds it unchecked.
    */
-  private async giveAccountPostcode(parcel: JsonObject, carrier: string): Promise<void> {
-    if (!wantsAccountPostcode(parcel, carrier)) return;
+  private async giveAccountPostcode(parcel: JsonObject, carrier: string, asked: boolean): Promise<void> {
+    if (!wantsAccountPostcode(parcel, carrier) && !(asked && typeof parcel.user_id === 'string' && parcel.one_off !== true)) return;
     try {
       const current = await this.client.getPackage(String(parcel.id));
       if (!current || typeof current.user_id !== 'string') return;
-      const write = accountPostcodeWrite(current, await this.client.accountPostcodes(current.user_id));
+      const asking = askedPostcodeCarrier(current);
+      if (!wantsAccountPostcode(current, String(current.carrier)) && !asking) return;
+      const given = await this.client.accountPostcodes(current.user_id);
+      const write = accountPostcodeWrite(current, given) ?? askedPostcodeWrite(current, given);
       if (!write || !await this.client.giveAccountPostcode(String(current.id), String(current.tracking_generation), write)) return;
-      logOperationalEvent('account_postcode_given', { package_id: String(current.id), carrier: String(current.carrier) });
+      logOperationalEvent('account_postcode_given', { package_id: String(current.id), carrier: String(write.carrier ?? current.carrier),
+        ...asking ? { asked: true } : {} });
       await this.client.enqueueSyncJob({ userId: current.user_id, packageId: String(current.id), reason: 'changed' });
     } catch (error) {
       captureOperationalError(error, { component: 'tracking', operation: 'give_account_postcode', carrier });
@@ -2713,7 +2718,7 @@ export class TrackingSyncService {
     audit: TrackingSyncAudit,
     now: Date,
     lookups: SharedLookups | undefined,
-    filed: { carrier?: string },
+    filed: { carrier?: string; asked?: boolean },
     stored?: () => void,
   ): Promise<SyncOutcome> {
     const carrierId = String(parcel.carrier ?? '');
@@ -2767,6 +2772,7 @@ export class TrackingSyncService {
       if (typeof values.carrier === 'string') filed.carrier = values.carrier;
       const saved = { ...parcel, ...values };
       const routing = routingState(saved);
+      filed.asked = routing.input_needed?.field === 'dpdPostcode';
       audit.filed(String(saved.carrier ?? '') || 'unknown',
         routing.confirmed_number === saved.tracking_number ? routing.confirmed_carrier ?? null : null);
       if (consumeAddition) {

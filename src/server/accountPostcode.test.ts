@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { IndeterminateError, TransportError } from 'universal-parcel-scraper';
 import type { StepRecord } from 'universal-parcel-scraper/node';
 import {
-  accountPostcodeFor, accountPostcodeWrite, handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark,
+  accountPostcodeFor, accountPostcodeWrite, askedPostcodeCarrier, askedPostcodeWrite, handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark,
   postcodeCleared, typedHandoffPostcode, wantsAccountPostcode,
   wantsHandoffPostcode,
 } from './accountPostcode';
@@ -68,6 +68,40 @@ describe('account postcode', () => {
       { carrier: 'spring-gds', dpd_postcode: '1011 AB', postcode_refused: { carrier: 'spring-gds' } },
     ])).toBeNull();
     expect(accountPostcodeWrite(parcel({ current_stage: 'delivered' }), [{ carrier: 'dpd', dpd_postcode: '8000' }])).toBeNull();
+  });
+
+  it('files a parcel a carrier asks the postcode for under it, with the one the account gave that carrier', () => {
+    const routing = { version: 1, input_needed: { carrier: 'gls-de', field: 'dpdPostcode' } };
+    const asked = (values: JsonObject = {}) => parcel({ carrier: 'unknown', tracking_number: '123459999981', current_stage: 'pending',
+      carrier_data: { routing }, ...values });
+    const given = [{ carrier: 'dpd', dpd_postcode: '8000' }, { carrier: 'gls-de', dpd_postcode: '10115' }];
+    expect(askedPostcodeCarrier(asked())).toBe('gls-de');
+    expect(askedPostcodeWrite(asked({ carrier_data: { routing, active_tracking_carrier: 'dhl' } }), given)).toEqual({
+      carrier: 'gls-de', dpd_postcode: '10115', last_synced_at: null, sync_status: 'pending', sync_error: null,
+      carrier_data: { account_postcode: true, routing },
+    });
+    // Filed under the asking carrier already, it keeps its carrier.
+    expect(askedPostcodeWrite(asked({ carrier: 'gls-de' }), given)).toEqual({
+      dpd_postcode: '10115', last_synced_at: null, sync_status: 'pending', sync_error: null, carrier_data: { account_postcode: true, routing },
+    });
+    // Never another carrier's postcode: it may be another address.
+    expect(askedPostcodeWrite(asked(), given.slice(0, 1))).toBeNull();
+    expect(askedPostcodeWrite(asked(), [{ carrier: 'gls-de', dpd_postcode: '10115', dpd_postcode_verified: false }])).toBeNull();
+    // Nothing asked, or not the postcode.
+    expect(askedPostcodeCarrier(parcel({ carrier: 'unknown' }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ carrier_data: { routing: { input_needed: { carrier: 'gls-de', field: 'trackingUrl' } } } }))).toBeNull();
+    // Filed by its owner under another carrier, or holding their link or phone digits.
+    expect(askedPostcodeCarrier(asked({ carrier: 'dhl' }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ tracking_url: 'https://example.com/track' }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ phone_digits: '1234' }))).toBeNull();
+    // A lookup's, an archived or delivered one, one with a postcode, and one given or cleared before.
+    expect(askedPostcodeCarrier(asked({ user_id: null }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ one_off: true }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ archived_at: '2026-10-01T00:00:00Z' }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ current_stage: 'delivered' }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ dpd_postcode: '10115' }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ carrier_data: { routing, account_postcode: true } }))).toBeNull();
+    expect(askedPostcodeCarrier(asked({ carrier_data: { routing, account_postcode: false } }))).toBeNull();
   });
 
   it('offers PostNL the postcode given it last, else the latest Dutch one', () => {

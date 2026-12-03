@@ -18,6 +18,11 @@ import { packageCarrierValues } from './validation';
  * postcode is emptied under the same carrier and number), so none is given in its place. The
  * next check asks the carrier with it, as with a postcode the owner typed, and a refused one
  * shows on the parcel page.
+ *
+ * A parcel a carrier knows but shows only with the delivery postcode, which its check asks the owner for (the router's
+ * `input_needed`: GLS Germany's), is filed under that carrier with the postcode its owner last gave that same carrier, as
+ * their answer to the ask would file it, when it is filed under no carrier or under that one and holds no postcode, link
+ * or phone digits. Only that carrier's: a postcode given another may be another address. Given once and kept as above.
  */
 
 /** carrier_data's mark of a parcel given its owner's postcode. */
@@ -28,12 +33,26 @@ function showsMorePostcode(carrier: string, number: string): boolean {
     .some(({ field, optional, showsMore }) => field === 'dpdPostcode' && optional === true && showsMore === true);
 }
 
-/** Whether the parcel, filed under `carrier` once checked, is to be given its owner's postcode. */
-export function wantsAccountPostcode(parcel: JsonObject, carrier: string): boolean {
+/** Whether the parcel is an account's open one saved without a postcode, given none of the account's and none cleared. */
+function openWithoutPostcode(parcel: JsonObject): boolean {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   return typeof parcel.user_id === 'string' && parcel.one_off !== true && parcel.archived_at == null
     && !['delivered', 'returned'].includes(String(parcel.current_stage ?? '')) && !String(parcel.dpd_postcode ?? '').trim()
-    && data[ACCOUNT_POSTCODE] == null && showsMorePostcode(carrier, String(parcel.tracking_number ?? ''));
+    && data[ACCOUNT_POSTCODE] == null;
+}
+
+/** Whether the parcel, filed under `carrier` once checked, is to be given its owner's postcode. */
+export function wantsAccountPostcode(parcel: JsonObject, carrier: string): boolean {
+  return openWithoutPostcode(parcel) && showsMorePostcode(carrier, String(parcel.tracking_number ?? ''));
+}
+
+/** The carrier the parcel's check asked its owner the postcode for, when it is to be given the account's for that carrier. */
+export function askedPostcodeCarrier(parcel: JsonObject): string | null {
+  const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
+  const asked = isRecord(data.routing) && isRecord(data.routing.input_needed) ? data.routing.input_needed : {};
+  const carrier = typeof asked.carrier === 'string' ? asked.carrier : '';
+  return asked.field === 'dpdPostcode' && Object.hasOwn(CARRIERS, carrier) && [carrier, 'unknown'].includes(String(parcel.carrier))
+    && !parcel.tracking_url && !parcel.phone_digits && openWithoutPostcode(parcel) ? carrier : null;
 }
 
 /** Whether the owner cleared the parcel's postcode: none of the account's is given in its place. */
@@ -93,7 +112,32 @@ export function accountPostcodeWrite(parcel: JsonObject, given: readonly JsonObj
   const carrier = String(parcel.carrier);
   if (!wantsAccountPostcode(parcel, carrier)) return null;
   const chosen = accountPostcodeFor(carrier, String(parcel.tracking_number ?? ''), given);
+  return chosen ? givenPostcodeWrite(parcel, carrier, chosen) : null;
+}
+
+/** What a carrier change takes from carrier_data (change_owned_package_carrier). */
+const CHANGED_CARRIER_FORGETS = ['active_tracking_carrier', 'active_tracking_number', 'swiss_post_ready', 'auto_changed_from',
+  'auto_changed_to', 'auto_changed_at'];
+
+/**
+ * The write that files the parcel its check asked the postcode for under the asking carrier, with the postcode its
+ * owner last gave that carrier, from `given` as above, or null when they gave it none that fits.
+ */
+export function askedPostcodeWrite(parcel: JsonObject, given: readonly JsonObject[]): JsonObject | null {
+  const carrier = askedPostcodeCarrier(parcel);
+  if (!carrier) return null;
+  const chosen = accountPostcodeFor(carrier, String(parcel.tracking_number ?? ''), given.filter((row) => row.carrier === carrier));
   if (!chosen) return null;
+  const write = givenPostcodeWrite(parcel, carrier, chosen);
+  if (parcel.carrier === carrier) return write;
+  // As a carrier change files it: what an earlier leg left goes.
+  const data = { ...write.carrier_data as JsonObject };
+  for (const key of CHANGED_CARRIER_FORGETS) delete data[key];
+  return { ...write, carrier, carrier_data: data };
+}
+
+/** The write that gives the parcel, filed under `carrier`, the account's postcode `chosen`, marked as given. */
+function givenPostcodeWrite(parcel: JsonObject, carrier: string, chosen: FittingPostcode): JsonObject {
   const data = withPostcodeCountry(parcel.carrier_data, chosen.postcode, chosen.country);
   data[ACCOUNT_POSTCODE] = true;
   // As for a postcode the owner types: their input for the confirmed carrier replaces the saved one.

@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos är Spaniens nationella post. Spåra ett paket på deras engelska [leveransspårning](https://www.correos.es/es/en/tools/tracker/items) eller klistra in numret i rutan ovan. Numret kommer via mejl, sms eller på pappersavin. Den här sidan gäller Correos i Spanien, inte Chile eller Mexiko; [Correos Express](carrier:correos-express) är ett systerföretag med egna nummer.
+Correos är Spaniens nationella post. Spåra ett paket på deras engelska [leveransspårning](https://www.correos.es/es/en/tools/tracker/items) eller klistra in numret i rutan ovan. Numret kommer via mejl, sms eller på pappersavin. Den här sidan gäller Correos i Spanien, inte Chile eller Mexiko; [Correos Express](carrier:correos-express) är ett dotterbolag till Correos med egna nummer.
 
 ## Correos spårningsnummerformat
 
@@ -17,7 +17,7 @@ Correos publicerar inget officiellt format, men deras nummer ser vanligtvis ut s
 | `PQ0ABC0000000000000000W` | 23 tecken: paketkoden. Börjar med en bokstav och slutar med en kontrollbokstav. |
 | `PQ0ABC000000000B` | 16 tecken: sändningskoden. En sändning kan innehålla flera paket, vart och ett med sin egen 23-teckenskod. |
 | `PR000000000000000C` | PR, 15 siffror och C. |
-| `RR000000005ES` | 2 bokstäver, 9 siffror, ES: ett internationellt postnummer från Spanien. |
+| `RR000000005ES` | 2 bokstäver, 9 siffror, ES: ett internationellt postförsändelsenummer från Spanien. |
 
 Correos skickar koden via mejl, sms eller bådadera och trycker den på ankomstavin (aviso de llegada); butiker lägger den i leveransmejlet. En Citypaq-pinkod öppnar bara skåpet: det är inget spårningsnummer.
 
@@ -75,11 +75,11 @@ Correos kontaktvägar, enligt uppgift den 13 oktober 2026, är desamma för enge
 
 ## Spåra Correos-paket med Peek
 
-[Peek](/) anger Correos direkt för 23-teckens paketkoder, 16-teckens sändningskoder, `PR`-nummer och postnummer som slutar på ES. En kod med fel kontrollbokstav anger ingen transportör: kontrollera efter stavfel eller välj Correos med "Change". För en sändningskod med ett paket följer Peek det paketet; med flera paket spårar du varje pakets 23-teckenskod. Länkar från correos.es med `tracking-number=` fungerar, liksom äldre länkar med `numero=`.
+[Peek](/) anger Correos direkt för 23-teckens paketkoder, 16-teckens sändningskoder, `PR`-nummer och postförsändelsenummer som slutar på ES. En kod med fel kontrollbokstav anger ingen transportör: kontrollera efter stavfel eller välj Correos med "Change". För en sändningskod med ett paket följer Peek det paketet; med flera paket spårar du varje pakets 23-teckenskod. Länkar från correos.es med `tracking-number=` fungerar, liksom äldre länkar med `numero=`.
 
 Peek visar Correos statusar med Correos egna ord: på spanska, portugisiska eller franska om du använder Peek på något av de språken, annars på engelska. Det visar de senaste 20 skanningarna (utan orter), vikt och mått, leveranstiden och, medan paketet väntar, postkontorets namn och adress. Det utelämnar din adress och signatur (ditt namn, när Correos lämnar det, visas under "Recipient" bara för den som lade till paketet, aldrig på en delad länk). Det visar inget förväntat leveransdatum och läser tider efter Madridtid, utom för ett utdelningskontor på Kanarieöarna (kanarisk tid) och avsändarlandets postskanningar på en utlandsförsändelse (det landets klocka).
 
-Ett postnummer från utlandet på väg till Spanien kan följas vidare till Correos så snart Correos visar framsteg. Peek kontrollerar upp till var 10:e minut (upp till varannan minut från 06:00 lokal tid den dag Correos skannar paketet som ute för leverans, så länge Correos egen spårning svarar; via spårningstjänster var 15:e minut) och kan meddela dig vid varje skanning, vid viktiga steg eller enbart på leveransdagen. Efter två dagar utan nytt (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme. Det kan inte betala tull eller ändra en leverans.
+Ett postförsändelsenummer från utlandet på väg till Spanien kan följas vidare till Correos så snart Correos visar framsteg. Peek kontrollerar upp till var 10:e minut (upp till varannan minut från 06:00 lokal tid den dag Correos skannar paketet som ute för leverans, så länge Correos egen spårning svarar; enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut den dagen) och kan meddela dig vid varje skanning, vid viktiga steg eller enbart på leveransdagen. Efter två dagar utan nytt (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var 6:e timme efter sju dagar utan nyheter i "Label created". Det kan inte betala tull eller ändra en leverans.
 
 ## Frågor om Correos-spårning
 

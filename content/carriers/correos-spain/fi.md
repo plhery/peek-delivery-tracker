@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos on Espanjan kansallinen posti. Seuraa pakettia sen englanninkielisessä [lähetysseurannassa](https://www.correos.es/es/en/tools/tracker/items) tai liitä numero yllä olevaan kenttään. Numero saapuu sähköpostilla, tekstiviestillä tai paperisessa saapumisilmoituksessa. Tämä sivu koskee Espanjan Correosia, ei Chilen tai Meksikon postia; [Correos Express](carrier:correos-express) on sisaryhtiö, jolla on omat numeronsa.
+Correos on Espanjan kansallinen posti. Seuraa pakettia sen englanninkielisessä [lähetysseurannassa](https://www.correos.es/es/en/tools/tracker/items) tai liitä numero yllä olevaan kenttään. Numero saapuu sähköpostilla, tekstiviestillä tai paperisessa saapumisilmoituksessa. Tämä sivu koskee Espanjan Correosia, ei Chilen tai Meksikon postia; [Correos Express](carrier:correos-express) on Correosin tytäryhtiö, jolla on omat numeronsa.
 
 ## Correosin seurantanumeron muoto
 
@@ -17,7 +17,7 @@ Correos ei julkaise virallista muotoa, mutta sen numerot näyttävät yleensä t
 | `PQ0ABC0000000000000000W` | 23 merkkiä: pakettikoodi. Alkaa kirjaimella ja päättyy tarkistuskirjaimeen. |
 | `PQ0ABC000000000B` | 16 merkkiä: lähetyskoodi. Yksi lähetys voi sisältää useita paketteja, joilla kullakin on oma 23-merkkinen koodinsa. |
 | `PR000000000000000C` | PR, 15 numeroa ja C. |
-| `RR000000005ES` | 2 kirjainta, 9 numeroa, ES: kansainvälinen postinumero Espanjasta. |
+| `RR000000005ES` | 2 kirjainta, 9 numeroa, ES: kansainvälinen postilähetysnumero Espanjasta. |
 
 Correos lähettää koodin sähköpostitse, tekstiviestitse tai molemmilla tavoilla ja tulostaa sen saapumisilmoitukseen (aviso de llegada); kaupat liittävät sen lähetysvahvistukseen. Citypaq-PIN-koodi avaa vain lokeron: se ei ole seurantanumero.
 
@@ -75,17 +75,17 @@ Correosin yhteyskanavat, luettuna 13. lokakuuta 2026, ovat samat englanninkielis
 
 ## Seuraa Correos-paketteja Peekillä
 
-[Peek](/) tunnistaa Correosin heti 23-merkkisistä pakettikoodeista, 16-merkkisistä lähetyskoodeista, `PR`-numeroista ja ES-päätteisistä postinumeroista. Koodi, jonka tarkistuskirjain on väärä, ei nimeä kuljetusyhtiötä: tarkista kirjoitusvirheet tai valitse Correos kohdasta "Change". Yhden paketin sisältävälle lähetyskoodille Peek seuraa kyseistä pakettia; usean paketin tapauksessa seuraa kunkin paketin 23-merkkistä koodia. Osoitteen correos.es linkit parametrilla `tracking-number=` toimivat, samoin vanhemmat linkit parametrilla `numero=`.
+[Peek](/) tunnistaa Correosin heti 23-merkkisistä pakettikoodeista, 16-merkkisistä lähetyskoodeista, `PR`-numeroista ja ES-päätteisistä postilähetysnumeroista. Koodi, jonka tarkistuskirjain on väärä, ei nimeä kuljetusyhtiötä: tarkista kirjoitusvirheet tai valitse Correos kohdasta "Change". Yhden paketin sisältävälle lähetyskoodille Peek seuraa kyseistä pakettia; usean paketin tapauksessa seuraa kunkin paketin 23-merkkistä koodia. Osoitteen correos.es linkit parametrilla `tracking-number=` toimivat, samoin vanhemmat linkit parametrilla `numero=`.
 
 Peek näyttää Correosin tilat Correosin omin sanoin: espanjaksi, portugaliksi tai ranskaksi, jos käytät Peekiä jollakin näistä kielistä, muuten englanniksi. Se näyttää viimeiset 20 skannausta (ilman paikkakuntia), painon ja mitat, toimitusajan sekä paketin odottaessa postitoimiston nimen ja osoitteen. Se jättää pois osoitteesi ja allekirjoituksesi (nimesi, kun Correos antaa sen, näkyy kohdassa "Recipient" vain paketin lisänneelle henkilölle, ei koskaan jaetussa linkissä). Se ei näytä arvioitua toimituspäivää ja lukee kellonajat Madridin ajan mukaan, lukuun ottamatta Kanariansaarten jakelutoimipaikkoja (Kanarian aika) ja ulkomailta tulevan lähetyksen lähtömaan postin skannauksia (kyseisen maan kellonaika).
 
-Ulkomailta Espanjaan matkalla olevaa postinumeroa voi seurata Correosille asti heti, kun Correos näyttää edistymistä. Peek tarkistaa jopa 10 minuutin välein (jopa 2 minuutin välein kello 06:00 paikallista aikaa alkaen sinä päivänä, kun Correos skannaa paketin jakeluun, kun Correosin oma seuranta vastaa; seurantapalveluiden kautta 15 minuutin välein) ja voi ilmoittaa sinulle jokaisesta skannauksesta, tärkeistä vaiheista tai vain toimituspäivänä. Kahden uutisettoman päivän jälkeen (12 tuntia, kun paketti näyttää yhä tilaa "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein. Se ei voi maksaa tullimaksuja tai muuttaa toimitusta.
+Ulkomailta Espanjaan matkalla olevaa postilähetysnumeroa voi seurata Correosille asti heti, kun Correos näyttää edistymistä. Peek tarkistaa jopa 10 minuutin välein (jopa 2 minuutin välein kello 06:00 paikallista aikaa alkaen sinä päivänä, kun Correos skannaa paketin jakeluun, kun Correosin oma seuranta vastaa; pelkkien seurantapalveluiden kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja sinä päivänä jopa 15 minuutin välein) ja voi ilmoittaa sinulle jokaisesta skannauksesta, tärkeistä vaiheista tai vain toimituspäivänä. Kahden uutisettoman päivän jälkeen (12 tuntia, kun paketti näyttää yhä tilaa "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein ja seitsemän uutisettoman päivän jälkeen tilassa "Label created" 6 tunnin välein. Se ei voi maksaa tullimaksuja tai muuttaa toimitusta.
 
 ## Kysymyksiä Correosin seurannasta
 
 ### Kuinka kauan Correosin toimitus kestää?
 
-Paquete Estándar kestää 48–72 tuntia, Correos kertoo, plus 5 päivää Kanariansaarille tai sieltä pois ja 6 päivää Ceutaan ja Melillaan ilman tullia. Varaa 24–72 tuntia Correosin kotiinkuljetustekstiviestin jälkeen.
+Paquete Estándar kestää 48–72 tuntia, Correos kertoo, plus 5 päivää Kanariansaarille tai sieltä pois ja 6 päivää Ceutaan ja Melillaan tai niistä, tulliselvitykseen kuluvaa aikaa laskematta. Varaa 24–72 tuntia Correosin kotiinkuljetustekstiviestin jälkeen.
 
 ### Miksi Correos-seurantanumeroni ei toimi?
 

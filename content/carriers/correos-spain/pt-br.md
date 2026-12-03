@@ -6,7 +6,7 @@ published: 2026-11-24
 updated: 2026-11-24
 ---
 
-A Correos é o serviço postal nacional da Espanha. Rastreie uma encomenda no [rastreador de entregas](https://www.correos.es/es/en/tools/tracker/items) em inglês ou cole o código na caixa acima. O número chega por e-mail, SMS ou no aviso em papel. Esta página trata da Correos da Espanha, não do Chile nem do México; a Correos Express é uma empresa irmã, com códigos próprios.
+A Correos é o serviço postal nacional da Espanha. Rastreie uma encomenda no [rastreador de entregas](https://www.correos.es/es/en/tools/tracker/items) em inglês ou cole o código na caixa acima. O número chega por e-mail, SMS ou no aviso em papel. Esta página trata da Correos da Espanha, não do Chile nem do México; a [Correos Express](carrier:correos-express) é uma subsidiária da Correos, com códigos próprios.
 
 ## Formato do código de rastreamento da Correos
 
@@ -79,7 +79,7 @@ O [Peek](/) identifica a Correos de imediato em códigos de pacote de 23 caracte
 
 O Peek exibe os status da Correos nas próprias palavras dela: em espanhol, português ou francês se você usar o Peek em um desses idiomas, e em inglês nos demais casos. Mostra as 20 movimentações mais recentes (sem localidades), peso e dimensões, horário da entrega e, enquanto o pacote aguarda retirada, o nome e o endereço da agência. Omite seu endereço e assinatura (seu nome, quando informado pela Correos, aparece no campo do destinatário apenas para quem adicionou o pacote, nunca em links compartilhados). Não mostra data prevista de entrega e lê os horários no relógio de Madri, exceto em agências das Ilhas Canárias (horário das Canárias) e nos registros dos correios de origem em envios do exterior (horário daquele país).
 
-Um código de rastreamento postal internacional do exterior destinado à Espanha pode ser acompanhado até a Correos assim que ela registrar avanço. O Peek verifica até a cada 10 minutos (até a cada 2 minutos a partir das 6h no horário local no dia em que a Correos registra saída para entrega, enquanto o rastreador da Correos responder; por serviços de rastreamento, até a cada 15 minutos nesse dia, enquanto o pacote estiver aberto ou com alertas ligados) e pode avisar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Após dois dias sem novidade (12 horas enquanto ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora. Ele não pode pagar taxas alfandegárias nem alterar uma entrega.
+Um código de rastreamento postal internacional do exterior destinado à Espanha pode ser acompanhado até a Correos assim que ela registrar avanço. O Peek verifica até a cada 10 minutos (até a cada 2 minutos a partir das 6h no horário local no dia em que a Correos registra saída para entrega, enquanto o rastreador da Correos responder; só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia, enquanto o pacote estiver aberto ou com alertas ligados) e pode avisar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Após dois dias sem novidade (12 horas enquanto ainda mostra "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Ele não pode pagar taxas alfandegárias nem alterar uma entrega.
 
 ## Perguntas sobre o rastreamento Correos
 

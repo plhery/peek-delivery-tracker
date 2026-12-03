@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos on Hispaania riiklik post. Jälgi pakki selle ingliskeelsel [tarnejälgimise lehel](https://www.correos.es/es/en/tools/tracker/items) või kleebi number ülalolevasse lahtrisse. Number tuleb e-kirjaga, SMS-iga või paberteatisel. See leht käsitleb Correost Hispaanias, mitte Tšiilis ega Mehhikos; [Correos Express](carrier:correos-express) on sõsarettevõte oma numbritega.
+Correos on Hispaania riiklik post. Jälgi pakki selle ingliskeelsel [tarnejälgimise lehel](https://www.correos.es/es/en/tools/tracker/items) või kleebi number ülalolevasse lahtrisse. Number tuleb e-kirjaga, SMS-iga või paberteatisel. See leht käsitleb Correost Hispaanias, mitte Tšiilis ega Mehhikos; [Correos Express](carrier:correos-express) on Correose tütarettevõte oma numbritega.
 
 ## Correose jälgimisnumbri vorming
 
@@ -50,7 +50,7 @@ Correos hoiab pakke 15 päeva alates sellele SMS-ile järgnevast päevast; teist
 
 Supermarketites, tanklates ja kaubanduskeskustes asuvad Citypaqi pakiautomaadid avanevad igal kellaajal ühekordse PIN-koodiga, mis saadetakse SMS-i, e-kirja või Correose rakenduse kaudu. Sul on 5 kalendripäeva. Kaotasid PIN-i? Kasuta Citypaqi lehel valikut „Resend PIN code“.
 
-Võta postkontorisse kaasa originaalne fotoga isikutunnistus (DNI, pass, juhiluba või elamisluba). Keegi teine saab paki kätte sinu allkirjastatud volikirja, sinu dokumendi koopia ja oma originaaldokumendiga, välja arvatud saadetiste puhul, mis on märgitud üleandmiseks üksnes saajale isiklikult.
+Võta postkontorisse kaasa fotoga isikut tõendava dokumendi originaal (DNI, pass, juhiluba või elamisluba). Keegi teine saab paki kätte sinu allkirjastatud volikirja, sinu dokumendi koopia ja oma originaaldokumendiga, välja arvatud saadetiste puhul, mis on märgitud üleandmiseks üksnes saajale isiklikult.
 
 Correos Modify abil laseb SMS-is või e-kirjas olev link (või Correose rakendus) sul muuta seda, mida pood lubab: teist aadressi, postkontorit või Citypaqi samas provintsis. Kui pakk on olekus `En reparto`, ei ole muudatused enam võimalikud.
 
@@ -79,13 +79,13 @@ Correose kanalid, seisuga 13. oktoober 2026, on samad ka inglise keele kõneleja
 
 Peek kuvab Correose staatused Correose enda sõnadega: hispaania, portugali või prantsuse keeles, kui kasutad Peeki ühes neist, muul juhul inglise keeles. See näitab viimast 20 skaneeringut (ilma asukohtadeta), kaalu ja mõõtmeid, kohaletoimetamise aega ning paki ootamise ajal postkontori nime ja aadressi. See jätab välja sinu aadressi ja allkirja (sinu nimi, kui Correos selle annab, kuvatakse jaotises „Recipient“ ainult paki lisanud inimesele, mitte kunagi jagatud lingil). See ei näita eeldatavat tarnekuupäeva ning loeb kellaaegu Madridi kella järgi, välja arvatud Kanaari saarte jaotusüksused (Kanaari aeg) ja välismaalt tuleva saadetise lähteposti skaneeringud (selle riigi kell).
 
-Välismaalt Hispaaniasse suunduvat postinumbrit saab edasi jälgida Correoses niipea, kui Correos näitab edenemist. Peek kontrollib kuni iga 10 minuti järel (kuni iga 2 minuti järel alates kella 6:00 kohaliku aja järgi päeval, mil Correos skaneerib paki kohaletoimetamisele, kuni Correose enda jälgimine vastab; jälgimisteenuste kaudu iga 15 minuti järel) ning saab sind teavitada igast skaneeringust, olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis. See ei saa tasuda tollimakse ega muuta tarnet.
+Välismaalt Hispaaniasse suunduvat postinumbrit saab edasi jälgida Correoses niipea, kui Correos näitab edenemist. Peek kontrollib kuni iga 10 minuti järel (kuni iga 2 minuti järel alates kella 6:00 kohaliku aja järgi päeval, mil Correos skaneerib paki kohaletoimetamisele, kuni Correose enda jälgimine vastab; ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel) ning saab sind teavitada igast skaneeringust, olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. See ei saa tasuda tollimakse ega muuta tarnet.
 
 ## Küsimused Correose jälgimise kohta
 
 ### Kui kaua Correos kohaletoimetamisega aega võtab?
 
-Paquete Estándar võtab Correose sõnul 48 kuni 72 tundi, lisaks 5 päeva Kanaari saartele või sealt tagasi ning 6 päeva Ceutasse ja Melillasse ilma tollita. Arvesta 24 kuni 72 tunniga pärast Correose kodutarne SMS-i.
+Paquete Estándar võtab Correose sõnul 48 kuni 72 tundi, lisaks 5 päeva Kanaari saartele või sealt tagasi ning 6 päeva Ceutasse ja Melillasse, tolli arvestamata. Arvesta 24 kuni 72 tunniga pärast Correose kodutarne SMS-i.
 
 ### Miks minu Correose jälgimisnumber ei tööta?
 
@@ -109,7 +109,7 @@ Jah, Correose rakendusega: selle jaotis Activity näitab automaatselt sulle kuul
 - [Correos: Citypaq](https://www.correos.es/es/en/individuals/receive/our-drop-off-and-collection-points/citypaq) – pakiautomaadid, PIN-i uuesti saatmine
 - [Correos: Oficina o Citypaq](https://www.correos.es/es/es/actualidad/2026/oficina-o-citypaq--elige-el-metodo-de-recogida-que-mejor-se-adap) – 5 kalendripäeva Citypaqis
 - [Correos: Paquete Estándar](https://www.correos.es/es/es/particulares/enviar/envios-nacionales/envios-economicos/paquete-estandar) – kaks katset, hoiuajad, 48 kuni 72 tundi
-- [Correos: ¿Cómo recoger un envío recibido con Correos?](https://www.correos.es/es/es/atencion-al-cliente/recibir/recoger-envio) – isikutunnistus, volikiri
+- [Correos: ¿Cómo recoger un envío recibido con Correos?](https://www.correos.es/es/es/atencion-al-cliente/recibir/recoger-envio) – isikut tõendav dokument, volikiri
 - [Correos: Correos Modify](https://www.correos.es/es/es/particulares/recibir/esperando-la-entrega/quiero-modificar-la-entrega) – tarnemuudatused
 - [Correos: Envíos Estacionados](https://www.correos.es/es/es/atencion-al-cliente/recibir/envios-estacionados) – ootel pakid
 - [Correos: Sigue tu paquete en tiempo real](https://www.correos.es/es/es/actualidad/2023/sigue-tu-paquete-en-tiempo-real-con-nuestra-herramienta-de-local) – number poe e-kirjas, staatuste selgitused

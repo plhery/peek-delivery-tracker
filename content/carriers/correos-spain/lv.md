@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos ir Spānijas nacionālais pasts. Izsekojiet paku tā angļu valodas [piegādes izsekošanas vietnē](https://www.correos.es/es/en/tools/tracker/items) vai ielīmējiet numuru augstāk esošajā lodziņā. Numurs pienāk e-pastā, SMS vai uz papīra paziņojuma. Šī lapa attiecas uz Correos Spānijā, nevis Čīlē vai Meksikā; [Correos Express](carrier:correos-express) ir māsas uzņēmums ar saviem numuriem.
+Correos ir Spānijas nacionālais pasts. Izsekojiet paku tā angļu valodas [piegādes izsekošanas vietnē](https://www.correos.es/es/en/tools/tracker/items) vai ielīmējiet numuru augstāk esošajā lodziņā. Numurs pienāk e-pastā, SMS vai uz papīra paziņojuma. Šī lapa attiecas uz Correos Spānijā, nevis Čīlē vai Meksikā; [Correos Express](carrier:correos-express) ir Correos meitasuzņēmums ar saviem numuriem.
 
 ## Correos izsekošanas numura formāts
 
@@ -79,7 +79,7 @@ Correos kanāli, pēc 2026. gada 13. oktobra datiem, ir tādi paši arī angļu 
 
 Peek rāda Correos statusus paša Correos vārdiem: spāņu, portugāļu vai franču valodā, ja lietojat Peek kādā no tām, pretējā gadījumā — angļu valodā. Tas rāda pēdējos 20 skenējumus (bez vietām), svaru un izmērus, piegādes laiku un, kamēr paka gaida, pasta nodaļas nosaukumu un adresi. Tas izlaiž Jūsu adresi un parakstu (Jūsu vārds, ja Correos to sniedz, rādās zem „Recipient“ tikai tam, kas paku pievienoja, nekad koplietotā saitē). Tas nerāda paredzamo piegādes datumu un lasa laikus pēc Madrides pulksteņa, izņemot Kanāriju salu piegādes nodaļas (Kanāriju laiks) un ārvalstu sūtījuma izcelsmes pasta skenējumus (attiecīgās valsts pulkstenis).
 
-Pasta numuru no ārzemēm ceļā uz Spāniju var izsekot tālāk pie Correos, tiklīdz Correos parāda progresu. Peek pārbauda līdz pat reizei 10 minūtēs (līdz pat reizei 2 minūtēs no plkst. 6:00 pēc vietējā laika dienā, kad Correos noskenē paku piegādei, kamēr atbild paša Correos izsekošana; caur izsekošanas servisiem ik pēc 15 minūtēm) un var Jums paziņot par katru skenējumu, svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez jaunumiem (12 stundām, kamēr paka vēl rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā. Tas nevar samaksāt muitu vai mainīt piegādi.
+Pasta numuru no ārzemēm ceļā uz Spāniju var izsekot tālāk pie Correos, tiklīdz Correos parāda progresu. Peek pārbauda līdz pat reizei 10 minūtēs (līdz pat reizei 2 minūtēs no plkst. 6:00 pēc vietējā laika dienā, kad Correos noskenē paku piegādei, kamēr atbild paša Correos izsekošana; tikai caur izsekošanas servisiem reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz pat reizei 15 minūtēs tajā dienā) un var Jums paziņot par katru skenējumu, svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez jaunumiem (12 stundām, kamēr paka vēl rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Tas nevar samaksāt muitu vai mainīt piegādi.
 
 ## Jautājumi par Correos izsekošanu
 

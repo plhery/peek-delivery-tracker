@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos is de nationale post van Spanje. Volg een pakket op de Engelstalige [bezorgtracker](https://www.correos.es/es/en/tools/tracker/items) of plak het nummer in het vak hierboven. Het nummer komt per e-mail, sms of op het papieren afhaalbericht. Deze pagina gaat over Correos in Spanje, niet Chili of Mexico; [Correos Express](carrier:correos-express) is een zusterbedrijf met eigen nummers.
+Correos is de nationale post van Spanje. Volg een pakket op de Engelstalige [bezorgtracker](https://www.correos.es/es/en/tools/tracker/items) of plak het nummer in het vak hierboven. Het nummer komt per e-mail, sms of op het papieren afhaalbericht. Deze pagina gaat over Correos in Spanje, niet Chili of Mexico; [Correos Express](carrier:correos-express) is een dochterbedrijf van Correos met eigen nummers.
 
 ## Formaat van het Correos-trackingnummer
 
@@ -79,7 +79,7 @@ De kanalen van Correos, zoals gelezen op 13 oktober 2026, zijn voor Engelstalige
 
 Peek toont de statussen van Correos in de eigen woorden van Correos: in het Spaans, Portugees of Frans als je Peek in een van die talen gebruikt, en anders in het Engels. Het toont de laatste 20 scans (zonder plaatsen), gewicht en afmetingen, het bezorgtijdstip en, zolang het pakket wacht, de naam en het adres van het postkantoor. Je adres en handtekening worden weggelaten (je naam, als Correos die doorgeeft, staat onder "Recipient" alleen voor wie het pakket heeft toegevoegd, nooit op een gedeelde link). Het toont geen verwachte bezorgdatum, en leest tijden naar de klok van Madrid, behalve bij een bezorgkantoor op de Canarische Eilanden (Canarische tijd) en de scans van de herkomstpost bij een zending uit het buitenland (de klok van dat land).
 
-Een postnummer uit het buitenland met bestemming Spanje kan verder worden gevolgd naar Correos zodra Correos voortgang toont. Peek controleert tot elke 10 minuten (tot elke 2 minuten vanaf 06:00 lokale tijd op de dag dat Correos het pakket als uit voor bezorging scant, zolang de eigen tracker van Correos antwoordt; via trackingdiensten elke 15 minuten) en kan je bij elke scan, bij belangrijke stappen of alleen op de bezorgdag een melding sturen. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur. Het kan geen douanekosten betalen of een bezorging wijzigen.
+Een postnummer uit het buitenland met bestemming Spanje kan verder worden gevolgd naar Correos zodra Correos voortgang toont. Peek controleert tot elke 10 minuten (tot elke 2 minuten vanaf 06:00 lokale tijd op de dag dat Correos het pakket als uit voor bezorging scant, zolang de eigen tracker van Correos antwoordt; alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag) en kan je bij elke scan, bij belangrijke stappen of alleen op de bezorgdag een melding sturen. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Het kan geen douanekosten betalen of een bezorging wijzigen.
 
 ## Vragen over Correos tracking
 

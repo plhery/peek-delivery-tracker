@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos je španielska národná pošta. Sledujte balík v jej anglickom [sledovaní zásielok](https://www.correos.es/es/en/tools/tracker/items) alebo vložte číslo do poľa vyššie. Číslo príde e-mailom, SMS alebo na papierovom oznámení. Táto stránka sa týka Correos v Španielsku, nie v Čile či Mexiku; [Correos Express](carrier:correos-express) je sesterská spoločnosť s vlastnými číslami.
+Correos je španielska národná pošta. Sledujte balík v jej anglickom [sledovaní zásielok](https://www.correos.es/es/en/tools/tracker/items) alebo vložte číslo do poľa vyššie. Číslo príde e-mailom, SMS alebo na papierovom oznámení. Táto stránka sa týka Correos v Španielsku, nie v Čile či Mexiku; [Correos Express](carrier:correos-express) je dcérska spoločnosť Correos s vlastnými číslami.
 
 ## Formát sledovacieho čísla Correos
 
@@ -56,7 +56,7 @@ Pomocou Correos Modify vám odkaz z SMS či e-mailu (alebo aplikácia Correos) u
 
 ## Balík Correos oneskorený, stratený, poškodený alebo na colnici
 
-Correos nestanovuje počet dní, po ktorých sa balík bez správ považuje za stratený: overte situáciu u odosielateľa a potom kontaktujte Correos (pozrite [sledovanie, ktoré sa neaktualizuje](guide:tracking-not-updating)). Balík so zlou adresou alebo iným problémom je odstavený („estacionado“) na 5 kalendárnych dní; opravte údaje v „Gestión de estacionados“ pomocou PIN kódu zaslaného Correos, alebo požiadajte odosielateľa.
+Correos nestanovuje počet dní, po ktorých sa balík bez správ považuje za stratený: overte situáciu u odosielateľa a potom kontaktujte Correos (pozrite [sledovanie, ktoré sa neaktualizuje](guide:tracking-not-updating)). Balík so zlou adresou alebo iným problémom je odstavený („estacionado“) na 5 kalendárnych dní; opravte údaje v „Gestión de estacionados“ pomocou PIN kódu, ktorý pošle Correos, alebo požiadajte odosielateľa.
 
 Correos vypláca odškodnenie odosielateľovi. Príjemca ho dostane len vtedy, ak odosielateľ podpíše žiadosť, ktorá na to splnomocňuje, preto požiadajte obchod o podanie reklamácie. Lehoty Correos: reklamácie meškania pri Paquete Premium a Estándar do 21 dní od prvého pokusu; poškodenie pri týchto dvoch pri doručení alebo do 7 kalendárnych dní; strata pri Paquete Estándar od 4 dní do 1 roka od podania.
 
@@ -79,7 +79,7 @@ Kanály Correos, ako boli zaznamenané 13. októbra 2026, sú rovnaké aj pre an
 
 Peek zobrazuje stavy Correos vlastnými slovami Correos: po španielsky, portugalsky alebo francúzsky, ak používate Peek v jednom z týchto jazykov, inak po anglicky. Ukazuje posledných 20 skenov (bez miest), hmotnosť a rozmery, čas doručenia a počas uloženia aj názov a adresu pošty. Vašu adresu a podpis vynecháva (vaše meno, keď ho Correos poskytne, sa zobrazí pod „Recipient“ len tomu, kto balík pridal, nikdy na zdieľanom odkaze). Nezobrazuje očakávaný dátum doručenia a časy číta podľa madridského času, okrem doručovacích pôšt na Kanárskych ostrovoch (kanársky čas) a skenov podacej pošty pri zásielke zo zahraničia (čas danej krajiny).
 
-Poštové číslo zo zahraničia smerujúce do Španielska možno sledovať ďalej k Correos, len čo Correos ukáže pokrok. Peek kontroluje až každých 10 minút (až každé 2 minúty od 6:00 miestneho času v deň, keď Correos naskenuje balík do rozvozu, kým odpovedá vlastné sledovanie Correos; cez sledovacie služby každých 15 minút) a môže vás upozorniť pri každom skene, pri dôležitých krokoch alebo len v deň doručenia. Po dvoch dňoch bez správ (12 hodín, kým balík stále zobrazuje „Label created“ alebo „Received by carrier“) kontroluje Peek každú hodinu. Nemôže zaplatiť clo ani zmeniť doručenie.
+Poštové číslo zo zahraničia smerujúce do Španielska možno sledovať ďalej k Correos, len čo Correos ukáže pokrok. Peek kontroluje až každých 10 minút (až každé 2 minúty od 6:00 miestneho času v deň, keď Correos naskenuje balík do rozvozu, kým odpovedá vlastné sledovanie Correos; len cez sledovacie služby každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút) a môže vás upozorniť pri každom skene, pri dôležitých krokoch alebo len v deň doručenia. Po dvoch dňoch bez správ (12 hodín, kým balík stále zobrazuje „Label created“ alebo „Received by carrier“) kontroluje Peek každú hodinu a po siedmich dňoch bez správ v stave „Label created“ raz za 6 hodín. Nemôže zaplatiť clo ani zmeniť doručenie.
 
 ## Otázky o sledovaní Correos
 

@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-A Correos Spanyolország nemzeti postája. Kövesse csomagját az angol nyelvű [kézbesítéskövetőben](https://www.correos.es/es/en/tools/tracker/items), vagy illessze be a számot a fenti mezőbe. A szám e-mailben, SMS-ben vagy a papíralapú értesítőn érkezik. Ez az oldal a spanyolországi Correosról szól, nem a chilei vagy mexikói postáról; a [Correos Express](carrier:correos-express) testvérvállalat saját számokkal.
+A Correos Spanyolország nemzeti postája. Kövesse csomagját az angol nyelvű [kézbesítéskövetőben](https://www.correos.es/es/en/tools/tracker/items), vagy illessze be a számot a fenti mezőbe. A szám e-mailben, SMS-ben vagy a papíralapú értesítőn érkezik. Ez az oldal a spanyolországi Correosról szól, nem a chilei vagy mexikói postáról; a [Correos Express](carrier:correos-express) a Correos leányvállalata, saját számokkal.
 
 ## A Correos követési szám formátuma
 
@@ -79,13 +79,13 @@ A [Peek](/) azonnal megnevezi a Correost a 23 karakteres csomagkódoknál, a 16 
 
 A Peek a Correos állapotait a Correos saját szavaival mutatja: spanyolul, portugálul vagy franciául, ha e nyelvek valamelyikén használja a Peeket, egyébként angolul. Megmutatja az utolsó 20 beolvasást (helyszínek nélkül), a súlyt és a méreteket, a kézbesítés idejét, valamint amíg a csomag várakozik, a postahivatal nevét és címét. Az Ön címét és aláírását elhagyja (a neve, ha a Correos megadja, csak annak jelenik meg a „Recipient” alatt, aki a csomagot hozzáadta, megosztott linken soha). Várható kézbesítési dátumot nem mutat, az időpontokat pedig madridi idő szerint olvassa, kivéve a Kanári-szigeteki kézbesítő hivatalokat (kanári idő) és a külföldről érkező küldeménynél a feladó ország postájának beolvasásait (annak az országnak az órája szerint).
 
-A külföldről Spanyolországba tartó postai szám tovább követhető a Correosnál, amint a Correos előrehaladást mutat. A Peek akár 10 percenként ellenőriz (helyi idő szerint 6:00-tól akár 2 percenként azon a napon, amikor a Correos kézbesítés alatt lévőnek olvassa be a csomagot, amíg a Correos saját követője válaszol; követési szolgáltatásokon keresztül 15 percenként), és értesítheti Önt minden beolvasásnál, fontos lépéseknél vagy csak a kézbesítés napján. Két napnyi hírmentesség után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotot mutat) a Peek óránként ellenőriz. Vámot nem tud fizetni és kézbesítést sem tud módosítani.
+A külföldről Spanyolországba tartó postai szám tovább követhető a Correosnál, amint a Correos előrehaladást mutat. A Peek akár 10 percenként ellenőriz (helyi idő szerint 6:00-tól akár 2 percenként azon a napon, amikor a Correos kézbesítés alatt lévőnek olvassa be a csomagot, amíg a Correos saját követője válaszol; csak követési szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként), és értesítheti Önt minden beolvasásnál, fontos lépéseknél vagy csak a kézbesítés napján. Két napnyi hírmentesség után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotot mutat) a Peek óránként ellenőriz, ha pedig a csomag hét napja újdonság nélkül áll „Label created” állapotban, 6 óránként. Vámot nem tud fizetni és kézbesítést sem tud módosítani.
 
 ## Kérdések a Correos csomagkövetésről
 
 ### Mennyi idő alatt kézbesít a Correos?
 
-A Paquete Estándar a Correos szerint 48–72 órát vesz igénybe, plusz 5 napot a Kanári-szigetekre vagy onnan, illetve 6 napot Ceutába és Melillába a vámkezelés nélkül. A Correos házhoz szállításról szóló SMS-e után 24–72 órával számoljon.
+A Paquete Estándar a Correos szerint 48–72 órát vesz igénybe, plusz 5 napot a Kanári-szigetekre vagy onnan, illetve 6 napot Ceutába és Melillába vagy onnan, a vámkezelés nélkül. A Correos házhoz szállításról szóló SMS-e után 24–72 órával számoljon.
 
 ### Miért nem működik a Correos követési számom?
 

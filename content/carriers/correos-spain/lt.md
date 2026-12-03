@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos yra nacionalinis Ispanijos paštas. Sekite siuntą jo angliškoje [pristatymo sekimo sistemoje](https://www.correos.es/es/en/tools/tracker/items) arba įklijuokite numerį viršuje esančiame laukelyje. Numeris atsiunčiamas el. paštu, SMS žinute arba nurodomas popieriniame pranešime. Šis puslapis skirtas Correos Ispanijoje, o ne Čilėje ar Meksikoje; [Correos Express](carrier:correos-express) yra seserinė bendrovė, turinti savus numerius.
+Correos yra nacionalinis Ispanijos paštas. Sekite siuntą jo angliškoje [pristatymo sekimo sistemoje](https://www.correos.es/es/en/tools/tracker/items) arba įklijuokite numerį viršuje esančiame laukelyje. Numeris atsiunčiamas el. paštu, SMS žinute arba nurodomas popieriniame pranešime. Šis puslapis skirtas Correos Ispanijoje, o ne Čilėje ar Meksikoje; [Correos Express](carrier:correos-express) yra dukterinė Correos įmonė, turinti savus numerius.
 
 ## Correos sekimo numerio formatas
 
@@ -48,7 +48,7 @@ Po Correos SMS apie pristatymą į namus siunta atvyksta per 24–72 valandas, p
 
 Correos saugo siuntas 15 dienų nuo kitos dienos po tos SMS žinutės; kitoms paslaugoms terminas gali skirtis, o pranešime nurodoma, kiek laiko. Po to siunta grąžinama siuntėjui.
 
-Citypaq paštomatai prekybos centruose, degalinėse ir parduotuvėse atsidaro bet kurią valandą naudojant vienkartinį PIN kodą, atsiųstą SMS, el. paštu arba Correos programėlėje. Turite 5 kalendorines dienas. Pametėte PIN? Naudokite „Resend PIN code“ Citypaq puslapyje.
+Citypaq paštomatai supermarketuose, degalinėse ir prekybos centruose atsidaro bet kurią valandą naudojant vienkartinį PIN kodą, atsiųstą SMS, el. paštu arba Correos programėlėje. Turite 5 kalendorines dienas. Pametėte PIN? Naudokite „Resend PIN code“ Citypaq puslapyje.
 
 Į pašto skyrių atsineškite originalų asmens dokumentą su nuotrauka (DNI, pasą, vairuotojo pažymėjimą arba leidimą gyventi). Kitas asmuo gali atsiimti siuntą su Jūsų pasirašytu įgaliojimu, Jūsų dokumento kopija ir savo originaliu dokumentu, išskyrus siuntas, pažymėtas įteikti tik asmeniškai adresatui.
 
@@ -79,7 +79,7 @@ Correos kanalai, kaip nurodyta 2026 m. spalio 13 d., yra tokie patys ir kalbanti
 
 Peek rodo Correos būsenas paties Correos žodžiais: ispanų, portugalų arba prancūzų kalba, jei naudojate Peek viena iš jų, kitu atveju – anglų kalba. Jis rodo paskutinius 20 skenavimų (be vietovių), svorį ir matmenis, pristatymo laiką ir, kol siunta laukia, pašto skyriaus pavadinimą bei adresą. Jis praleidžia Jūsų adresą ir parašą (Jūsų vardas, kai Correos jį pateikia, skiltyje „Recipient“ rodomas tik tam, kas pridėjo siuntą, niekada bendrinamoje nuorodoje). Numatomos pristatymo datos nerodo, o laikus skaito Madrido laiku, išskyrus Kanarų salų pristatymo skyrius (Kanarų laikas) ir užsienio siuntos kilmės pašto skenavimus (tos šalies laikas).
 
-Iš užsienio į Ispaniją siunčiamą pašto numerį galima sekti toliau per Correos, kai tik Correos parodo pažangą. Peek tikrina iki kas 10 minučių (iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai Correos nuskenuoja siuntą pristatymui, kol atsako paties Correos sekimo sistema; per sekimo tarnybas – kas 15 minučių) ir gali pranešti Jums apie kiekvieną skenavimą, svarbius žingsnius arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą. Jis negali sumokėti muitų ar pakeisti pristatymo.
+Iš užsienio į Ispaniją siunčiamą pašto numerį galima sekti toliau per Correos, kai tik Correos parodo pažangą. Peek tikrina iki kas 10 minučių (iki kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai Correos nuskenuoja siuntą pristatymui, kol atsako paties Correos sekimo sistema; tik per sekimo tarnybas – kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną) ir gali pranešti Jums apie kiekvieną skenavimą, svarbius žingsnius arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Jis negali sumokėti muitų ar pakeisti pristatymo.
 
 ## Klausimai apie Correos sekimą
 

@@ -6,7 +6,7 @@ published: 2026-12-03
 updated: 2026-12-03
 ---
 
-Correos je nacionalna pošta Španije. Pratite paket na njenom engleskom [sistemu za praćenje dostave](https://www.correos.es/es/en/tools/tracker/items) ili nalepite broj u polje iznad. Broj stiže imejlom, SMS-om ili na papirnom obaveštenju. Ova stranica odnosi se na Correos u Španiji, ne u Čileu ili Meksiku; [Correos Express](carrier:correos-express) je sestrinska kompanija sa sopstvenim brojevima.
+Correos je nacionalna pošta Španije. Pratite paket na njegovom engleskom [sistemu za praćenje dostave](https://www.correos.es/es/en/tools/tracker/items) ili nalepite broj u polje iznad. Broj stiže imejlom, SMS-om ili na papirnom obaveštenju. Ova stranica odnosi se na Correos u Španiji, ne u Čileu ili Meksiku; [Correos Express](carrier:correos-express) je zavisno društvo Correosa sa sopstvenim brojevima.
 
 ## Format broja za praćenje Correosa
 
@@ -17,7 +17,7 @@ Correos ne objavljuje zvanični format, ali njegovi brojevi obično izgledaju ov
 | `PQ0ABC0000000000000000W` | 23 znaka: šifra paketa. Počinje slovom i završava se kontrolnim slovom. |
 | `PQ0ABC000000000B` | 16 znakova: šifra pošiljke. Pošiljka može sadržati više paketa, svaki sa sopstvenom šifrom od 23 znaka. |
 | `PR000000000000000C` | PR, 15 cifara i C. |
-| `RR000000005ES` | 2 slova, 9 cifara, ES: međunarodni poštanski broj iz Španije. |
+| `RR000000005ES` | 2 slova, 9 cifara, ES: međunarodni broj poštanske pošiljke iz Španije. |
 
 Correos šalje šifru imejlom, SMS-om ili na oba načina i štampa je na obaveštenju o prispeću (aviso de llegada); prodavnice je stavljaju u imejl o slanju. Citypaq PIN otvara samo paketomat: nije broj za praćenje.
 
@@ -75,11 +75,11 @@ Kanali Correosa, pročitani 13. oktobra 2026., isti su i za govornike engleskog 
 
 ## Praćenje Correos paketa pomoću Peeka
 
-[Peek](/) odmah prepoznaje Correos za 23-znakovne šifre paketa, 16-znakovne šifre pošiljaka, `PR` brojeve i poštanske brojeve koji se završavaju na ES. Šifra sa pogrešnim kontrolnim slovom ne imenuje nijednog prevoznika: proverite da nema greške u kucanju ili izaberite Correos pomoću „Change”. Za šifru pošiljke sa jednim paketom Peek prati taj paket; sa više njih pratite 23-znakovnu šifru svakog paketa. Linkovi sa correos.es sa `tracking-number=` rade, kao i stariji linkovi sa `numero=`.
+[Peek](/) odmah prepoznaje Correos za 23-znakovne šifre paketa, 16-znakovne šifre pošiljaka, `PR` brojeve i brojeve poštanskih pošiljaka koji se završavaju na ES. Šifra sa pogrešnim kontrolnim slovom ne imenuje nijednog prevoznika: proverite da nema greške u kucanju ili izaberite Correos pomoću „Change”. Za šifru pošiljke sa jednim paketom Peek prati taj paket; sa više njih pratite 23-znakovnu šifru svakog paketa. Linkovi sa correos.es sa `tracking-number=` rade, kao i stariji linkovi sa `numero=`.
 
 Peek prikazuje statuse Correosa sopstvenim rečima Correosa: na španskom, portugalskom ili francuskom ako Peek koristite na nekom od tih jezika, inače na engleskom. Prikazuje poslednjih 20 skeniranja (bez mesta), težinu i dimenzije, vreme dostave i, dok paket čeka, naziv i adresu pošte. Izostavlja Vašu adresu i potpis (Vaše ime, kad ga Correos pošalje, prikazuje se pod „Recipient” samo osobi koja je dodala paket, nikada na podeljenom linku). Ne prikazuje očekivani datum dostave i čita vremena po madridskom satu, osim za dostavne pošte na Kanarskim ostrvima (kanarsko vreme) i skeniranja polazne pošte kod pošiljke iz inostranstva (sat te zemlje).
 
-Poštanski broj iz inostranstva upućen u Španiju može se dalje pratiti kod Correosa čim Correos pokaže napredak. Peek proverava do svakih 10 minuta (do svake 2 minute od 6:00 po lokalnom vremenu na dan kad Correos skenira paket za dostavu, dok sopstveni sistem praćenja Correosa odgovara; preko servisa za praćenje svakih 15 minuta) i može da Vas obaveštava pri svakom skeniranju, pri važnim koracima ili samo na dan dostave. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”), Peek proverava na sat vremena. Ne može da plati carinu ni da promeni dostavu.
+Broj poštanske pošiljke iz inostranstva upućene u Španiju može se dalje pratiti kod Correosa čim Correos pokaže napredak. Peek proverava do svakih 10 minuta (do svake 2 minute od 6:00 po lokalnom vremenu na dan kad Correos skenira paket za dostavu, dok sopstveni sistem praćenja Correosa odgovara; samo preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan) i može da Vas obaveštava pri svakom skeniranju, pri važnim koracima ili samo na dan dostave. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”), Peek proverava na sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Ne može da plati carinu ni da promeni dostavu.
 
 ## Pitanja o praćenju Correosa
 

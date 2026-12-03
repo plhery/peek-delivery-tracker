@@ -20194,6 +20194,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-otslezhivanie",
+      "title": "Отслеживание NACEX: номер, статусы и контакты",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-otslezhivanie",
@@ -23526,6 +23534,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-vidstezhennia",
+      "title": "Відстеження NACEX: номер, статуси та контакти",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-vidstezhennia",
@@ -24658,6 +24674,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-spara-paket",
+      "title": "Spåra NACEX: nummer, spanska statusar och kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-spara-paket",
@@ -25172,6 +25196,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-sporing",
+      "title": "NACEX-sporing: nummer, spanske statusser og kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-spor-pakke",
@@ -25654,6 +25686,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcd00"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-sporing",
+      "title": "NACEX-sporing: nummer, spanske statuser og kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sporing",
@@ -26134,6 +26174,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Correos Express -paketin seuranta: tilat ja yhteystiedot",
       "name": "Correos Express",
       "color": "#ffcd00"
+    },
+    {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-paketin-seuranta",
+      "title": "NACEX-seuranta: numero, espanjan tilat ja yhteystiedot",
+      "name": "NACEX",
+      "color": "#fe5000"
     },
     {
       "id": "yunexpress",
@@ -26642,6 +26690,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcd00"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-sledovani-zasilek",
+      "title": "Sledování NACEX: číslo, španělské stavy a kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sledovani-zasilek",
@@ -27092,6 +27148,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-sledovanie-zasielok",
+      "title": "Sledovanie NACEX: číslo, španielske stavy a kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sledovanie-zasielok",
@@ -27540,6 +27604,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "BRT nyomkövetés: számok, állapotok és kézbesítés",
       "name": "BRT",
       "color": "#dc0032"
+    },
+    {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-csomagkovetes",
+      "title": "NACEX követés: szám, spanyol állapotok és kapcsolat",
+      "name": "NACEX",
+      "color": "#fe5000"
     },
     {
       "id": "yunexpress",

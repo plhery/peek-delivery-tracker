@@ -1748,6 +1748,8 @@
   "server.noAlerts": "Dieser Server kann der App keine Mitteilungen schicken. Leg seine Website auf deinen Home-Bildschirm und schalte die Mitteilungen dort ein.",
   "server.noAlerts.mac": "Dieser Server kann der App keine Mitteilungen schicken. Öffne seine Website in Safari und schalte die Mitteilungen dort ein.",
   "server.noAlerts.android": "Mit diesem Server bekommt Peek Mitteilungen über eine UnifiedPush-App wie ntfy. Ohne sie sieht Peek etwa alle 15 Minuten nach Neuigkeiten.",
+  "server.relay": "Mitteilungen über Peek",
+  "server.relayHint": "Der Server von Peek leitet die Mitteilungen dieses Servers an dieses Gerät weiter. Sie sind für dieses Gerät verschlüsselt: Peek sieht, wann eine ankommt, aber nie, was darin steht.",
   "server.switchTitle": "Zu {{name}} wechseln?",
   "server.switchBody": "Du wirst auf diesem Gerät abgemeldet. Pakete, denen du ohne Konto folgst, bleiben bei ihrem Server und kommen zurück, wenn du zurückwechselst.",
   "server.switch": "Wechseln",

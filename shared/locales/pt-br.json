@@ -1748,6 +1748,8 @@
   "server.noAlerts": "Este servidor não consegue enviar notificações para o app. Adicione o site dele à Tela de Início e ative as notificações por lá.",
   "server.noAlerts.mac": "Este servidor não consegue enviar notificações para o app. Abra o site dele no Safari e ative as notificações por lá.",
   "server.noAlerts.android": "Com este servidor, o Peek recebe as notificações por um app UnifiedPush, como o ntfy. Sem ele, o Peek procura novidades a cada 15 minutos, mais ou menos.",
+  "server.relay": "Notificações pelo Peek",
+  "server.relayHint": "O servidor do Peek repassa as notificações deste servidor para este dispositivo. Elas são criptografadas para este dispositivo: o Peek vê quando uma chega, mas nunca o que ela diz.",
   "server.switchTitle": "Mudar para {{name}}?",
   "server.switchBody": "Você vai sair da conta neste dispositivo. As encomendas que você acompanha sem conta ficam no servidor delas e voltam quando você voltar para ele.",
   "server.switch": "Mudar",

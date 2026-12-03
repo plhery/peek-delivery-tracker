@@ -1748,6 +1748,8 @@
   "server.noAlerts": "Ten serwer nie może wysyłać powiadomień do aplikacji. Dodaj jego witrynę do ekranu początkowego i włącz tam powiadomienia.",
   "server.noAlerts.mac": "Ten serwer nie może wysyłać powiadomień do aplikacji. Otwórz jego witrynę w Safari i włącz tam powiadomienia.",
   "server.noAlerts.android": "Z tym serwerem Peek dostaje powiadomienia przez aplikację UnifiedPush, taką jak ntfy. Bez niej sprawdza nowości mniej więcej co 15 minut.",
+  "server.relay": "Powiadomienia przez Peek",
+  "server.relayHint": "Serwer Peek przekazuje powiadomienia z tego serwera na to urządzenie. Są zaszyfrowane dla tego urządzenia: Peek widzi, kiedy któreś przychodzi, ale nigdy, co zawiera.",
   "server.switchTitle": "Przełączyć na {{name}}?",
   "server.switchBody": "Nastąpi wylogowanie na tym urządzeniu. Przesyłki śledzone bez konta zostają na swoim serwerze i wrócą, gdy na niego wrócisz.",
   "server.switch": "Przełącz",

@@ -1748,6 +1748,8 @@
   "server.noAlerts": "这个服务器无法向 App 发送通知。请把它的网站添加到主屏幕，并在那里开启通知。",
   "server.noAlerts.mac": "这个服务器无法向 App 发送通知。请在 Safari 中打开它的网站，并在那里开启通知。",
   "server.noAlerts.android": "使用这个服务器时，Peek 通过 ntfy 等 UnifiedPush 应用接收通知。没有这类应用时，Peek 大约每 15 分钟检查一次更新。",
+  "server.relay": "通过 Peek 接收通知",
+  "server.relayHint": "Peek 的服务器会把这个服务器的通知转发到这台设备。通知只为这台设备加密：Peek 能看到通知何时到达，但看不到内容。",
   "server.switchTitle": "切换到{{name}}？",
   "server.switchBody": "你将在这台设备上退出登录。未登录时关注的包裹会留在各自的服务器上，切换回去后会重新出现。",
   "server.switch": "切换",

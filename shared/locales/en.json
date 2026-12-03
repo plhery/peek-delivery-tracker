@@ -1748,6 +1748,8 @@
   "server.noAlerts": "This server can’t send notifications to the app. Add its site to your Home Screen and turn notifications on there.",
   "server.noAlerts.mac": "This server can’t send notifications to the app. Open its site in Safari and turn notifications on there.",
   "server.noAlerts.android": "On this server, Peek gets notifications through a UnifiedPush app such as ntfy. Without one, it checks for news about every 15 minutes.",
+  "server.relay": "Notifications through Peek",
+  "server.relayHint": "Peek’s server passes this server’s notifications on to this device. They’re encrypted for this device, so Peek sees when one arrives but never what it says.",
   "server.switchTitle": "Switch to {{name}}?",
   "server.switchBody": "You’ll be signed out on this device. Parcels you follow without an account stay with their server and come back when you switch back.",
   "server.switch": "Switch",

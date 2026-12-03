@@ -25,7 +25,7 @@ Secondo [Metro Supply Chain](https://www.metroscg.com/):
 
 ## Cosa significano le fasi di tracciamento E24
 
-E24 non pubblica un elenco ufficiale di stati di tracciamento. Peek segue E24 tramite servizi di tracciamento, quindi le scansioni conservano la loro dicitura e Peek assegna a ciascuna la fase corrispondente.
+E24 non pubblica un elenco ufficiale di stati di tracciamento. Peek legge il tracker proprio di E24, e i servizi di tracciamento quando non risponde, quindi le scansioni conservano la loro dicitura e Peek assegna a ciascuna la fase corrispondente.
 
 ## Pacco E24 in ritardo, mancato o smarrito
 
@@ -48,7 +48,7 @@ Indirizzi ufficiali e portale contatti pubblicati su [Metro Supply Chain Contatt
 
 Peek non ha né formato di codice né regola link per E24: inserisci il codice in [Peek](/), tocca «Cambia» mentre aggiungi (o «Cambia corriere» nella schermata del pacco) e seleziona **E24** (cercare «Metro E24», «Metro E24 Solutions», «e24 Metro» o «Metro Supply Chain» lo trova ugualmente).
 
-Peek non dispone di una ricerca diretta su E24 e segue le spedizioni E24 tramite servizi di tracciamento, mostrando la fase («Etichetta creata», «Preso in carico», «In transito», «In consegna», «Tentativo di consegna», «Problema segnalato», «Restituito al mittente», «Consegnato») e le scansioni non appena sono disponibili aggiornamenti per il tuo riferimento.
+Peek interroga direttamente il tracker di E24 e, quando non risponde, i servizi di tracciamento, mostrando la fase («Etichetta creata», «Preso in carico», «In transito», «In consegna», «Tentativo di consegna», «Problema segnalato», «Restituito al mittente», «Consegnato») e le scansioni non appena sono disponibili aggiornamenti per il tuo riferimento.
 
 Mentre hai il pacco aperto, o nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 6:00 ora locale nel giorno in cui è in consegna, finché risponde il tracker di E24; altrimenti, e dopo due giorni senza novità (12 ore su «Etichetta creata» o «Preso in carico»), controlla ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando rispondono solo i servizi di tracciamento, controlla ogni ora, ogni 3 ore dopo un giorno senza nuove scansioni e fino a ogni 15 minuti il giorno della consegna, mentre hai il pacco aperto o le notifiche attive.
 
@@ -77,5 +77,5 @@ La sede canadese di Metro Supply Chain si trova al 1002 Sherbrooke St West, Suit
 :::sources
 - [Metro Supply Chain: sito ufficiale](https://www.metroscg.com/) – logistica 3PL, consegne white-glove e ultimo miglio, 22,5 M sq ft di magazzini, 190 sedi da 6 paesi, 7 M consegne/anno in Nord America e supporto «find my package»
 - [Metro Supply Chain: contatti](https://www.metroscg.com/contact-us/) – sede canadese di Montreal, ufficio UK e portale contatti online
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – alias (*Metro E24*, *Metro Supply Chain*), regione Canada (`America/Toronto`), routing universale e selezione manuale del corriere
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – alias (*Metro E24*, *Metro Supply Chain*), regione Canada (`America/Toronto`), tracker proprio di E24 e selezione manuale del corriere
 :::

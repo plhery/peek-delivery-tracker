@@ -25,7 +25,7 @@ Według [Metro Supply Chain](https://www.metroscg.com/):
 
 ## Co oznaczają etapy śledzenia E24
 
-E24 nie publikuje własnej listy statusów śledzenia. Peek śledzi E24 za pośrednictwem usług śledzenia, dlatego skany zachowują ich opisy, a Peek przypisuje każdemu skanowi odpowiedni etap.
+E24 nie publikuje własnej listy statusów śledzenia. Peek odczytuje własne śledzenie E24, a gdy ono nie odpowiada — usługi śledzenia, dlatego skany zachowują ich opisy, a Peek przypisuje każdemu skanowi odpowiedni etap.
 
 ## Przesyłka E24 opóźniona, nieudana lub zaginiona
 
@@ -48,7 +48,7 @@ Oficjalne adresy i formularz kontaktowy ze strony [Metro Supply Chain Kontakt](h
 
 Peek nie ma wzorca numeru ani reguły linku dla E24, więc wpisz swój numer referencyjny w [Peek](/), stuknij „Zmień” podczas dodawania (lub „Zmień przewoźnika” na ekranie przesyłki) i wybierz **E24** (wyszukanie „Metro E24”, „Metro E24 Solutions”, „e24 Metro” lub „Metro Supply Chain” także go znajduje).
 
-Peek nie ma bezpośredniego zapytania do E24 i śledzi przesyłki E24 przez zewnętrzne usługi śledzenia, pokazując etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Próba doręczenia”, „Zgłoszono problem”, „Zwrócona nadawcy”, „Dostarczona”) oraz skany, gdy tylko pojawią się aktualizacje dla Twojego numeru.
+Peek odpytuje bezpośrednio własne śledzenie E24, a gdy nie odpowiada — zewnętrzne usługi śledzenia, pokazując etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Próba doręczenia”, „Zgłoszono problem”, „Zwrócona nadawcy”, „Dostarczona”) oraz skany, gdy tylko pojawią się aktualizacje dla Twojego numeru.
 
 Dopóki masz przesyłkę otwartą lub w dniu doręczenia masz włączone powiadomienia, Peek sprawdza status do co 10 minut, a od 6:00 czasu lokalnego w dniu, gdy paczka jest w doręczeniu, do co 2 minut, dopóki odpowiada własne śledzenie E24; poza tym i po dwóch dniach bez nowości (12 godzinach przy statusie „Zarejestrowana” lub „Przyjęta przez przewoźnika”) sprawdza co godzinę, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. Gdy odpowiadają wyłącznie zewnętrzne usługi śledzenia, sprawdza status co godzinę, co 3 godziny po dniu bez nowego skanu i do co 15 minut w dniu dostawy, dopóki masz przesyłkę otwartą lub włączone powiadomienia.
 
@@ -77,5 +77,5 @@ Kanadyjska siedziba Metro Supply Chain znajduje się pod adresem 1002 Sherbrooke
 :::sources
 - [Metro Supply Chain: oficjalna strona](https://www.metroscg.com/) – fulfillment 3PL, dostawy white-glove i ostatniej mili, 22,5 mln sq ft magazynów, 190 obiektów z 6 krajów, 7 mln dostaw/rok w Ameryce Północnej i wsparcie „find my package”
 - [Metro Supply Chain: kontakt](https://www.metroscg.com/contact-us/) – siedziba w Montrealu, biuro w Wielkiej Brytanii i portal kontaktowy online
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – aliasy (*Metro E24*, *Metro Supply Chain*), region Kanada (`America/Toronto`), uniwersalne trasowanie i ręczny wybór przewoźnika
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – aliasy (*Metro E24*, *Metro Supply Chain*), region Kanada (`America/Toronto`), własne śledzenie E24 i ręczny wybór przewoźnika
 :::

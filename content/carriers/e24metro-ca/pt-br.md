@@ -25,7 +25,7 @@ De acordo com a [Metro Supply Chain](https://www.metroscg.com/):
 
 ## O que significam as etapas de rastreamento da E24
 
-A E24 não publica uma lista de seus status de rastreamento. O Peek acompanha a E24 por meio de serviços de rastreamento, de modo que as movimentações mantêm o texto fornecido por eles, e o Peek atribui a cada movimentação a etapa correspondente ao que o texto indica.
+A E24 não publica uma lista de seus status de rastreamento. O Peek lê o rastreador próprio da E24 — e serviços de rastreamento quando ele não responde —, de modo que as movimentações mantêm o texto fornecido, e o Peek atribui a cada movimentação a etapa correspondente ao que o texto indica.
 
 ## Encomenda da E24 atrasada, não entregue ou desaparecida
 
@@ -48,7 +48,7 @@ Endereços oficiais e portal de contato publicados em [Metro Supply Chain Contac
 
 Como o Peek não tem padrão de código nem regra de link para a E24, insira sua referência no [Peek](/), toque em "Trocar" ao adicionar (ou em "Trocar transportadora" na tela da encomenda) e selecione **E24** (buscar por "Metro E24", "Metro E24 Solutions", "e24 Metro" ou "Metro Supply Chain" também encontra a transportadora).
 
-O Peek não consulta a E24 diretamente e acompanha as remessas da E24 por meio de serviços de rastreamento, exibindo a etapa ("Etiqueta criada", "Recebida pela transportadora", "Em trânsito", "Saiu para entrega", "Tentativa de entrega", "Precisa de atenção", "Devolvida ao remetente", "Entregue") e as movimentações sempre que houver atualizações para a sua referência.
+O Peek consulta o rastreador próprio da E24 diretamente e, quando ele não responde, serviços de rastreamento, exibindo a etapa ("Etiqueta criada", "Recebida pela transportadora", "Em trânsito", "Saiu para entrega", "Tentativa de entrega", "Precisa de atenção", "Devolvida ao remetente", "Entregue") e as movimentações sempre que houver atualizações para a sua referência.
 
 Enquanto você estiver com a encomenda aberta, ou no dia da entrega com notificações ativadas, o Peek verifica até a cada 10 minutos, e até a cada 2 minutos a partir das 6h no horário local no dia em que sai para entrega, enquanto o rastreador próprio da E24 responder; fora disso, e após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), verifica a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando apenas serviços de rastreamento respondem, verifica a cada hora, passa a consultar a cada 3 horas depois de um dia sem nova movimentação e verifica até a cada 15 minutos no dia da entrega, enquanto você estiver com ela aberta ou com notificações ativadas.
 
@@ -77,5 +77,5 @@ A sede canadense da Metro Supply Chain fica em 1002 Sherbrooke St West, Suite 20
 :::sources
 - [Metro Supply Chain: Official Website](https://www.metroscg.com/) – fulfillment 3PL, entrega white-glove e de última milha, 22,5 milhões de pés quadrados de armazenagem, 190 unidades em 6 países, 7 milhões de entregas de última milha por ano na América do Norte e suporte "find my package"
 - [Metro Supply Chain: Contact Us](https://www.metroscg.com/contact-us/) – sede canadense em Montreal, escritório no Reino Unido e portal de contato on-line
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – nomes alternativos (*Metro E24*, *Metro Supply Chain*), região canadense (`America/Toronto`), roteamento por rastreamento universal e seleção manual da transportadora
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – nomes alternativos (*Metro E24*, *Metro Supply Chain*), região canadense (`America/Toronto`), rastreador próprio da E24 e seleção manual da transportadora
 :::

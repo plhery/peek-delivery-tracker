@@ -25,7 +25,7 @@ Laut [Metro Supply Chain](https://www.metroscg.com/):
 
 ## Was die E24-Trackingphasen bedeuten
 
-E24 veröffentlicht keine eigene Liste von Trackingstatus. Peek verfolgt E24 über Tracking-Dienste, sodass die Scans deren Wortlaut tragen und Peek jedem Scan die dazu passende Phase zuordnet.
+E24 veröffentlicht keine eigene Liste von Trackingstatus. Peek liest E24s eigenen Tracker aus – und Tracking-Dienste, wenn dieser nicht antwortet –, sodass die Scans deren Wortlaut tragen und Peek jedem Scan die dazu passende Phase zuordnet.
 
 ## E24-Paket verspätet, verpasst oder vermisst
 
@@ -48,7 +48,7 @@ Offizielle Firmenadressen und Kontaktportal auf [Metro Supply Chain Kontakt](htt
 
 Da Peek kein Nummernformat und keine Link-Regel für E24 hat, gib deine Referenz in [Peek](/) ein, tippe beim Hinzufügen auf „Ändern“ (oder in der Sendungsansicht auf „Paketdienst ändern“) und wähle **E24** (auch die Suche nach „Metro E24“, „Metro E24 Solutions“, „e24 Metro“ oder „Metro Supply Chain“ findet den Dienst).
 
-Peek hat keine direkte E24-Abfrage und verfolgt E24-Sendungen über Tracking-Dienste; sobald diese Updates zu deiner Referenz liefern, zeigt Peek die Phase („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Zustellversuch“, „Problem gemeldet“, „Zurück an Absender“, „Zugestellt“) und die Scans an.
+Peek fragt E24s eigenen Tracker direkt ab und, wenn dieser nicht antwortet, Tracking-Dienste; sobald Updates zu deiner Referenz vorliegen, zeigt Peek die Phase („Etikett erstellt“, „Beim Paketdienst eingegangen“, „Unterwegs“, „In Zustellung“, „Zustellversuch“, „Problem gemeldet“, „Zurück an Absender“, „Zugestellt“) und die Scans an.
 
 Solange du die Sendung geöffnet hast oder am Zustelltag Benachrichtigungen aktiviert sind, prüft Peek bis zu alle 10 Minuten, und ab 6:00 Uhr Ortszeit am Tag, an dem das Paket in Zustellung ist, bis zu alle 2 Minuten, solange der eigene Tracker von E24 antwortet; sonst und nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Wenn nur Tracking-Dienste antworten, fragt Peek stündlich nach, alle 3 Stunden nach einem Tag ohne neuen Scan und an dem Tag, an dem das Paket in Zustellung ist, bis zu alle 15 Minuten, solange du die Sendung geöffnet hast oder Benachrichtigungen aktiviert sind.
 
@@ -77,5 +77,5 @@ Der kanadische Hauptsitz von Metro Supply Chain befindet sich in 1002 Sherbrooke
 :::sources
 - [Metro Supply Chain: Offizielle Website](https://www.metroscg.com/) – 3PL-Fulfillment, White-Glove- & Last-Mile-Zustellung, 22,5 Mio. sq ft Lagerfläche, 190 Standorte von 6 Ländern aus, 7 Mio. Zustellungen/Jahr in Nordamerika und „find my package“-Hilfe
 - [Metro Supply Chain: Kontakt](https://www.metroscg.com/contact-us/) – kanadischer Hauptsitz Montreal, UK-Büro und Online-Kontaktportal
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – Aliase (*Metro E24*, *Metro Supply Chain*), Region Kanada (`America/Toronto`), universelles Routing und manuelle Paketdienst-Auswahl
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – Aliase (*Metro E24*, *Metro Supply Chain*), Region Kanada (`America/Toronto`), E24s eigener Tracker und manuelle Paketdienst-Auswahl
 :::

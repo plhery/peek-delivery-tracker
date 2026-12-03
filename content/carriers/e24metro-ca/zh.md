@@ -25,7 +25,7 @@ Peek 没有为 E24 配置固定单号格式或追踪链接识别规则：
 
 ## E24 追踪阶段含义
 
-E24 未公开发布其专属物流状态列表。Peek 通过追踪服务跟进 E24 包裹，因此各条扫描沿用追踪服务提供的措辞，Peek 会根据扫描措辞为其匹配对应的追踪阶段。
+E24 未公开发布其专属物流状态列表。Peek 会读取 E24 自己的追踪系统，在其无响应时再通过追踪服务跟进，因此各条扫描沿用对应来源的措辞，Peek 会根据扫描措辞为其匹配对应的追踪阶段。
 
 ## E24 包裹延误、派送未成功或遗失
 
@@ -48,7 +48,7 @@ E24 未公开发布其专属物流状态列表。Peek 通过追踪服务跟进 E
 
 由于 Peek 没有 E24 的单号格式或链接规则，请在 [Peek](/) 中输入追踪编号，添加时点击“更换”（或在包裹详情页点击“更换快递公司”）并选择 **E24**（搜索“Metro E24”、“Metro E24 Solutions”、“e24 Metro”或“Metro Supply Chain”也能找到）。
 
-Peek 不提供直连 E24 的查询，而是通过追踪服务跟进 E24 货件，在对方返回更新时显示对应阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）以及详细扫描记录。
+Peek 会直接查询 E24 自己的追踪系统，在其无响应时再通过追踪服务跟进，在返回更新时显示对应阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“派送未成功”、“需要留意”、“已退回寄件人”、“已签收”）以及详细扫描记录。
 
 当你打开包裹页面，或在派送当天已开启通知时，只要 E24 自己的追踪系统有响应，Peek 最高每 10 分钟检查一次，在进入派送当天自当地时间早上 6 点起最高每 2 分钟检查一次；其余时间以及连续两天没有新动态后（停留在“已生成面单”或“已揽收”满 12 小时）改为每小时检查一次，在“已生成面单”满七天无新动态后每 6 小时检查一次。仅通过追踪服务有结果时，每小时检查一次；若连续一天没有新扫描则改为每 3 小时一次；在派送当天且你打开着包裹页面或已开启通知时，最高每 15 分钟检查一次。
 
@@ -77,5 +77,5 @@ Metro Supply Chain 的加拿大总部位于 1002 Sherbrooke St West, Suite 2000,
 :::sources
 - [Metro Supply Chain: Official Website](https://www.metroscg.com/) – 3PL 履约、白手套与末端派送、2,250 万平方英尺仓储、6 国 190 处网点、北美年 700 万次末端派送及“find my package”支持说明
 - [Metro Supply Chain: Contact Us](https://www.metroscg.com/contact-us/) – 蒙特利尔加拿大总部、英国办事处及在线咨询联系入口
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – 别名（*Metro E24*、*Metro Supply Chain*）、加拿大地区（`America/Toronto`）、通用追踪路由与手动选择承运商规则
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – 别名（*Metro E24*、*Metro Supply Chain*）、加拿大地区（`America/Toronto`）、E24 自有追踪接口与手动选择承运商规则
 :::

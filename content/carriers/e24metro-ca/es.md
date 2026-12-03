@@ -25,7 +25,7 @@ Según [Metro Supply Chain](https://www.metroscg.com/):
 
 ## Qué significan las fases de seguimiento de E24
 
-E24 no publica un listado propio de estados de seguimiento. Peek sigue a E24 mediante servicios de seguimiento, por lo que los escaneos conservan su texto y Peek asigna a cada escaneo la fase que corresponde a su redacción.
+E24 no publica un listado propio de estados de seguimiento. Peek lee el propio rastreador de E24, y servicios de seguimiento cuando no responde, por lo que los escaneos conservan su texto y Peek asigna a cada escaneo la fase que corresponde a su redacción.
 
 ## Paquete de E24 retrasado, no entregado o desaparecido
 
@@ -48,7 +48,7 @@ Direcciones oficiales y portal de contacto publicados en [Metro Supply Chain Con
 
 Peek no tiene patrón de número ni regla de enlace para E24, así que introduce tu referencia en [Peek](/), pulsa «Cambiar» al añadirlo (o «Cambiar transportista» en la pantalla del paquete) y selecciona **E24** (buscar «Metro E24», «Metro E24 Solutions», «e24 Metro» o «Metro Supply Chain» también lo encuentra).
 
-Peek no tiene consulta directa con E24 y sigue los envíos de E24 a través de servicios de seguimiento, mostrando la fase («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En reparto», «Intento de entrega», «Incidencia», «Devuelto al remitente», «Entregado») y los escaneos en cuanto haya novedades para tu referencia.
+Peek consulta directamente el propio rastreador de E24 y, cuando no responde, servicios de seguimiento, mostrando la fase («Etiqueta creada», «Admitido por el transportista», «En tránsito», «En reparto», «Intento de entrega», «Incidencia», «Devuelto al remitente», «Entregado») y los escaneos en cuanto haya novedades para tu referencia.
 
 Mientras tengas el paquete abierto, o el día de su entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos, y hasta cada 2 minutos desde las 6:00 hora local el día en que está en reparto, mientras responda el propio rastreador de E24; en el resto de casos, y tras dos días sin novedades (12 horas en «Etiqueta creada» o «Admitido por el transportista»), consulta cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Cuando solo responden servicios de seguimiento, comprueba cada hora, cada 3 horas tras un día sin nuevos escaneos y hasta cada 15 minutos el día en que el paquete está en reparto, mientras tengas el paquete abierto o las notificaciones activadas.
 
@@ -77,5 +77,5 @@ La sede canadiense de Metro Supply Chain está en 1002 Sherbrooke St West, Suite
 :::sources
 - [Metro Supply Chain: sitio web oficial](https://www.metroscg.com/) – fulfillment 3PL, entregas de guante blanco y última milla, 22,5 M de pies cuadrados de almacén, 190 centros desde 6 países, 7 M de entregas/año en Norteamérica y soporte «find my package»
 - [Metro Supply Chain: contacto](https://www.metroscg.com/contact-us/) – sede canadiense en Montreal, oficina en Reino Unido y portal de contacto online
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – alias (*Metro E24*, *Metro Supply Chain*), región Canadá (`America/Toronto`), enrutamiento universal y selección manual del transportista
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – alias (*Metro E24*, *Metro Supply Chain*), región Canadá (`America/Toronto`), rastreador propio de E24 y selección manual del transportista
 :::

@@ -2308,12 +2308,34 @@ final class CarrierCatalogTests: XCTestCase {
     }
 
     /// The server sends the bundled catalog without indentation, its slashes as they are, and less
-    /// what the apps read no differently. It must stay below the limit with a margin, or every
-    /// refresh fails and the app keeps the catalog it has: 3.5 MiB, as the server's route test checks.
+    /// what the apps read no differently. Builds before the 16 MiB limit refuse more than 4 MiB, so it
+    /// must stay below that with a margin while they are in use, or their every refresh fails and they
+    /// keep the catalog they have: 3.5 MiB, as the server's route test checks.
     func testTheCatalogStaysBelowTheRefreshLimit() throws {
         let compact = try JSONSerialization.data(withJSONObject: JSONSerialization.jsonObject(with: Self.bundledCatalogData),
                                                  options: .withoutEscapingSlashes)
-        XCTAssertLessThan(compact.count, CarrierCatalog.maximumResponseBytes / 8 * 7)
+        XCTAssertLessThan(compact.count, 4 * 1_024 * 1_024 / 8 * 7)
+    }
+
+    /// A catalog over the 4 MiB earlier builds refused is read; one over the limit is refused, and the app keeps its own.
+    @MainActor
+    func testACatalogOverFourMiBRefreshesAndOneOverTheLimitIsRefused() async throws {
+        // JSON allows any run of spaces after the value.
+        func padded(to size: Int) -> Data {
+            Self.futureCatalogData + Data(repeating: UInt8(ascii: " "), count: size - Self.futureCatalogData.count)
+        }
+        let futureCarrier = CarrierID(rawValue: "future-express")
+        let large = padded(to: 5 * 1_024 * 1_024)
+        let read = try CarrierCatalog(data: Self.bundledCatalogData, loader: { request in (large, Self.response(for: request, status: 200)) })
+        let readResult = await read.refresh(from: URL(string: "https://delivery.example")!, force: true)
+        XCTAssertEqual(readResult, .updated)
+        XCTAssertEqual(read.info(for: futureCarrier).displayName, "Future Express")
+
+        let tooLarge = padded(to: CarrierCatalog.maximumResponseBytes + 1)
+        let refused = try CarrierCatalog(data: Self.bundledCatalogData, loader: { request in (tooLarge, Self.response(for: request, status: 200)) })
+        let refusedResult = await refused.refresh(from: URL(string: "https://delivery.example")!, force: true)
+        XCTAssertEqual(refusedResult, .failed)
+        XCTAssertNotEqual(refused.info(for: futureCarrier).displayName, "Future Express")
     }
 
     /// Link rules read as in the shared engine's `parseTrackingInput`.

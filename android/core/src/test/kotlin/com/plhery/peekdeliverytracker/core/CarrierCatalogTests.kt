@@ -2366,14 +2366,31 @@ class CarrierCatalogTests {
     }
 
     /**
-     * The server sends the bundled catalog without indentation, and less what the apps read no differently. It must
-     * stay below the limit with a margin, or every refresh fails and the app keeps the catalog it has: 3.5 MiB, as the
-     * server's route test checks.
+     * The server sends the bundled catalog without indentation, and less what the apps read no differently. Builds
+     * before the 16 MiB limit refuse more than 4 MiB, so it must stay below that with a margin while they are in use,
+     * or their every refresh fails and they keep the catalog they have: 3.5 MiB, as the server's route test checks.
      */
     @Test
     fun theCatalogStaysBelowTheRefreshLimit() {
         val compact = Json.parseToJsonElement(bundledCatalogData.decodeToString()).toString().toByteArray()
-        assertTrue(compact.size < CarrierCatalog.maximumResponseBytes / 8 * 7)
+        assertTrue(compact.size < 4 * 1_024 * 1_024 / 8 * 7)
+    }
+
+    /** A catalog over the 4 MiB earlier builds refused is read; one over the limit is refused, and the app keeps its own. */
+    @Test
+    fun aCatalogOverFourMiBRefreshesAndOneOverTheLimitIsRefused() = runTest {
+        // JSON allows any run of spaces after the value.
+        fun padded(size: Int) = futureCatalogData + ByteArray(size - futureCatalogData.size) { ' '.code.toByte() }
+        val futureCarrier = CarrierId("future-express")
+        val large = padded(5 * 1_024 * 1_024)
+        val read = CarrierCatalog(bundledCatalogData, loader = { CarrierCatalog.Response(200, body = large) })
+        assertEquals(CarrierCatalogRefreshResult.Updated, read.refresh("https://delivery.example", force = true))
+        assertEquals("Future Express", read.info(futureCarrier).displayName)
+
+        val tooLarge = padded(CarrierCatalog.maximumResponseBytes + 1)
+        val refused = CarrierCatalog(bundledCatalogData, loader = { CarrierCatalog.Response(200, body = tooLarge) })
+        assertEquals(CarrierCatalogRefreshResult.Failed, refused.refresh("https://delivery.example", force = true))
+        assertNotEquals("Future Express", refused.info(futureCarrier).displayName)
     }
 
     /** Link rules read as in the shared engine's `parseTrackingInput`. */

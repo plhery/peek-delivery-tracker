@@ -1,6 +1,7 @@
 /**
  * The carrier catalog the apps read from `/api/carriers`: every carrier, with what a released app reads no differently
- * left out, as the apps refuse a catalog over 4 MiB (the route's test keeps it under 3.5 MiB):
+ * left out, as apps built before their 16 MiB limit refuse a catalog over 4 MiB (the route's test keeps it under
+ * 3.5 MiB while they are in use):
  * - an adapter equal to the carrier's id, unless the apps' code names it (`APP_NAMED_ADAPTERS`): they read a missing
  *   adapter as none;
  * - a link rule's `www.` domain, when the same rules hold the domain without it: an app matches a link's host by

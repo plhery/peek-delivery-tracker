@@ -1124,8 +1124,9 @@ class CarrierCatalog private constructor(
         private val refreshInterval: Duration = Duration.ofMinutes(15)
 
         /** Far above the catalog, which grows with each scraper release: a larger answer is refused and the
-         * app keeps the catalog it has. */
-        const val maximumResponseBytes = 4 * 1_024 * 1_024
+         * app keeps the catalog it has. Builds before this one refuse more than 4 MiB, which the server keeps the
+         * catalog under while they are in use. */
+        const val maximumResponseBytes = 16 * 1_024 * 1_024
 
         @Volatile private var installed: CarrierCatalog? = null
 

@@ -555,8 +555,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     private static let refreshInterval: TimeInterval = 15 * 60
     /// Far above the catalog, which grows with each scraper release: a larger answer is
-    /// refused and the app keeps the catalog it has.
-    static let maximumResponseBytes = 4 * 1_024 * 1_024
+    /// refused and the app keeps the catalog it has. Builds before this one refuse more than
+    /// 4 MiB, which the server keeps the catalog under while they are in use.
+    static let maximumResponseBytes = 16 * 1_024 * 1_024
     private static let defaultLoader: Loader = { request in
         try await URLSession.shared.data(for: request)
     }

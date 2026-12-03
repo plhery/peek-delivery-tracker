@@ -102,7 +102,7 @@ Peek leser Morning Globals egen sporing med nummeret alene, uten postnummer. Det
 
 Siden Morning Global ikke oppgir noen leveringspartner, følger Peek pakken i Morning Globals sporing helt til slutt, selv når nummeret også består kontrollsifferet som internasjonale forsendelsesnumre bruker: det spør ikke posten i landet ditt om det.
 
-Peek sjekker høyst én gang i timen, også når pakken er ute til levering, og venter 2 timer etter en mislykket sjekk; en manuell oppdatering venter like lenge. Det kan varsle deg om "Every scan", "Important steps" eller "Delivery only": "Important steps" dekker `Customs Clearance Begins`, `Out for Delivery` og `Delivered`. Det kan ikke kontakte Morning Global eller butikken for deg.
+Peek sjekker høyst én gang i timen, også når pakken er ute til levering, og venter 2 timer etter en mislykket sjekk; en manuell oppdatering venter like lenge. Etter sju dager uten nytt på "Label created" sjekker det hver 6. time. Det kan varsle deg om "Every scan", "Important steps" eller "Delivery only": "Important steps" dekker `Customs Clearance Begins`, `Out for Delivery` og `Delivered`. Det kan ikke kontakte Morning Global eller butikken for deg.
 
 ## Spørsmål om Morning Global-sporing
 

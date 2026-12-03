@@ -88,7 +88,7 @@ O [Peek](/) não atribui a Morning Global apenas pelo formato `BR…MG` ou `BS�
 
 O Peek lê o localizador próprio da Morning Global sem código postal: mostra o estado, cada linha com o local, o país de destino e a hora de entrega, lê a hora pelo fuso UTC indicado junto ao país (e sem ele, pelo relógio do local, de uma linha vizinha ou de Hong Kong) e converte tudo para o fuso do teu dispositivo («Horas no teu fuso horário: …»). Deixa de fora origem, `Estimated Delivery`, peso, volumes, `Reference` e `Signed By` (sem data prevista de entrega) e acompanha a encomenda na Morning Global até ao fim sem perguntar aos correios do teu país.
 
-O Peek verifica no máximo uma vez por hora (também em «Em distribuição») e aguarda 2 horas após uma falha de consulta (o mesmo numa atualização manual). Podes escolher «Todos os registos», «Passos importantes» (`Customs Clearance Begins`, `Out for Delivery` e `Delivered`) ou «Só a entrega». O Peek não pode contactar a Morning Global nem a loja por ti.
+O Peek verifica no máximo uma vez por hora (também em «Em distribuição») e aguarda 2 horas após uma falha de consulta (o mesmo numa atualização manual). Após sete dias sem novidades em «Etiqueta criada», verifica de 6 em 6 horas. Podes escolher «Todos os registos», «Passos importantes» (`Customs Clearance Begins`, `Out for Delivery` e `Delivered`) ou «Só a entrega». O Peek não pode contactar a Morning Global nem a loja por ti.
 
 ## Perguntas frequentes sobre o seguimento da Morning Global
 

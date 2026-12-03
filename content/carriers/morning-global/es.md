@@ -88,7 +88,7 @@ Para consultas sobre envíos en la [página de contacto de Morning Global](https
 
 Peek lee el rastreador propio de Morning Global sin código postal: muestra el estado, cada línea con su lugar, el país de destino y la hora de entrega, interpreta la hora con el desplazamiento UTC indicado junto al país (y sin él, con el reloj del lugar, de un paso vecino o de Hong Kong) y convierte todo a la zona de tu dispositivo («Horas en tu zona horaria: …»). Descarta origen, `Estimated Delivery`, peso, bultos, `Reference` y `Signed By` (no muestra fecha estimada), y sigue el envío en Morning Global hasta el final sin consultar al correo de tu país.
 
-Peek comprueba como máximo una vez por hora (también en «En reparto») y espera 2 horas tras un fallo de consulta (igual al actualizar a mano). Puedes elegir «Cada escaneo», «Pasos importantes» (`Customs Clearance Begins`, `Out for Delivery` y `Delivered`) o «Solo la entrega». Peek no puede contactar con Morning Global ni con la tienda por ti.
+Peek comprueba como máximo una vez por hora (también en «En reparto») y espera 2 horas tras un fallo de consulta (igual al actualizar a mano). Tras siete días sin novedades en «Etiqueta creada», comprueba cada 6 horas. Puedes elegir «Cada escaneo», «Pasos importantes» (`Customs Clearance Begins`, `Out for Delivery` y `Delivered`) o «Solo la entrega». Peek no puede contactar con Morning Global ni con la tienda por ti.
 
 ## Preguntas frecuentes sobre el seguimiento de Morning Global
 

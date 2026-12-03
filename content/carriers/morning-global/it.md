@@ -88,7 +88,7 @@ Per informazioni sulle spedizioni nella [pagina Contact di Morning Global](https
 
 Peek legge il tracker di Morning Global senza CAP: mostra lo stato, ogni tappa col suo luogo, il Paese di destinazione e l'ora di consegna, legge l'orario in base al fuso UTC accanto al Paese (e senza fuso, sull'orologio del luogo, di una riga vicina o di Hong Kong) e converte tutto nel fuso del tuo dispositivo («Orari nel tuo fuso orario: …»). Esclude origine, `Estimated Delivery`, peso, colli, `Reference` e `Signed By` (nessuna data di consegna prevista) e segue il pacco su Morning Global fino alla fine senza interrogare le poste del tuo Paese.
 
-Peek controlla al massimo una volta all'ora (anche in «In consegna») e attende 2 ore dopo un controllo non riuscito (anche per l'aggiornamento manuale). Puoi attivare «Ogni scansione», «Passaggi importanti» (`Customs Clearance Begins`, `Out for Delivery` e `Delivered`) o «Solo la consegna». Peek non può contattare Morning Global o il negozio per te.
+Peek controlla al massimo una volta all'ora (anche in «In consegna») e attende 2 ore dopo un controllo non riuscito (anche per l'aggiornamento manuale). Dopo sette giorni senza novità su «Etichetta creata», controlla ogni 6 ore. Puoi attivare «Ogni scansione», «Passaggi importanti» (`Customs Clearance Begins`, `Out for Delivery` e `Delivered`) o «Solo la consegna». Peek non può contattare Morning Global o il negozio per te.
 
 ## Domande frequenti sul tracciamento Morning Global
 

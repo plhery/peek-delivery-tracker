@@ -88,7 +88,7 @@ Allein aus einer `BR…MG`- oder `BS…MG`-Nummer schließt [Peek](/) noch nicht
 
 Peek fragt Morning Globals Tracker ohne Postleitzahl ab, zeigt Status, jeden Schritt mit Ort, Zielland und Zustellzeit, liest Zeiten anhand des angegebenen UTC-Offsets neben dem Land (ohne Offset über die Uhr des Orts, eines Nachbarschritts oder Hongkongs) und rechnet alles in deine Gerätezeitzone um („Uhrzeiten in deiner Zeitzone: …“). Herkunftsort, `Estimated Delivery`, Gewicht, Stückzahl, `Reference` und `Signed By` lässt Peek weg (daher kein voraussichtliches Lieferdatum) und bleibt bis zum Schluss bei Morning Globals Tracker, ohne deine Landespost abzufragen.
 
-Peek prüft höchstens einmal pro Stunde (auch bei „In Zustellung“) und wartet nach einer fehlgeschlagenen Abfrage 2 Stunden (ebenso bei manueller Aktualisierung). Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ (`Customs Clearance Begins`, `Out for Delivery` und `Delivered`) oder „Nur die Zustellung“. Morning Global oder den Shop kontaktieren kann Peek nicht.
+Peek prüft höchstens einmal pro Stunde (auch bei „In Zustellung“) und wartet nach einer fehlgeschlagenen Abfrage 2 Stunden (ebenso bei manueller Aktualisierung). Nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ prüft Peek alle 6 Stunden. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ (`Customs Clearance Begins`, `Out for Delivery` und `Delivered`) oder „Nur die Zustellung“. Morning Global oder den Shop kontaktieren kann Peek nicht.
 
 ## Häufige Fragen zur Sendungsverfolgung von Morning Global
 

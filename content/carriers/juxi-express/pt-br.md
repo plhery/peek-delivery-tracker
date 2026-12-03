@@ -82,7 +82,7 @@ A Juxi não tem mais página própria de rastreamento que o Peek possa ler: o bo
 
 Se um serviço de rastreamento informar qual transportadora assumiu o pacote junto com o código próprio dela, o Peek mostra "Entrega por" seguido do nome e do código dela. Enquanto ela só tiver a pré-notificação, sem registro físico próprio, aparece "Anunciada a …, ainda não recebida". Sempre que o Peek puder ler o rastreamento direto dessa transportadora, ele também consulta lá e, assim que um evento lá for pelo menos tão recente quanto o mais recente do histórico, segue o pacote nela mantendo as leituras anteriores.
 
-Enquanto o Peek acompanha por serviços de rastreamento, verifica de hora em hora, a cada 3 horas após um dia sem novo registro e até a cada 15 minutos no dia em que o pacote sai para entrega enquanto o pacote estiver aberto ou com alertas ligados. Quando outra transportadora assume a entrega, o Peek acompanha no ritmo dela. O Peek pode avisar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Ele não pode contatar a Juxi Express nem o vendedor por você.
+Enquanto o Peek acompanha por serviços de rastreamento, verifica de hora em hora, a cada 3 horas após um dia sem novo registro e até a cada 15 minutos no dia em que o pacote sai para entrega enquanto o pacote estiver aberto ou com alertas ligados. Após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando outra transportadora assume a entrega, o Peek acompanha no ritmo dela. O Peek pode avisar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". Ele não pode contatar a Juxi Express nem o vendedor por você.
 
 ## Perguntas sobre o rastreamento Juxi Express
 

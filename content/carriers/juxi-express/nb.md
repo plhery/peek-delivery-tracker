@@ -82,7 +82,7 @@ Juxi har ingen sporingsside igjen som Peek kan lese: sporingsknappen på forside
 
 Hvis en sporingstjeneste navngir transportøren som overtok pakken, med den transportørens eget nummer, viser Peek «Delivery with» og navnet på den transportøren, sammen med nummeret dens. Så lenge den transportøren bare har forhåndsmeldingen av pakken uten egen skanning, vises i stedet «Announced to …, not received yet». Der Peek kan lese den transportørens egen sporing, spør den der også, og så snart en skanning der er minst like ny som den nyeste i historikken, følger den pakken der og beholder de tidligere skanningene.
 
-Mens Peek følger pakken gjennom sporingstjenester, sjekker den hver time, hver 3. time når det har gått en dag uten ny skanning, og opptil hvert 15. minutt på den dagen pakken er ute til levering, mens du har den åpen eller varsler er på. Når en annen transportør overtar leveringen, følger Peek tempoet til transportøren som leverer pakken. Peek kan varsle deg om hver skanning, bare viktige steg eller «Delivery only». Den kan ikke kontakte Juxi Express eller selgeren for deg.
+Mens Peek følger pakken gjennom sporingstjenester, sjekker den hver time, hver 3. time når det har gått en dag uten ny skanning, og opptil hvert 15. minutt på den dagen pakken er ute til levering, mens du har den åpen eller varsler er på. Etter sju dager uten nytt på «Label created» sjekker den hver 6. time. Når en annen transportør overtar leveringen, følger Peek tempoet til transportøren som leverer pakken. Peek kan varsle deg om hver skanning, bare viktige steg eller «Delivery only». Den kan ikke kontakte Juxi Express eller selgeren for deg.
 
 ## Spørsmål om Juxi Express-sporing
 

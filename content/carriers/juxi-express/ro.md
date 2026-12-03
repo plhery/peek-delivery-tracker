@@ -82,7 +82,7 @@ Juxi nu mai are nicio pagină de urmărire pe care Peek să o poată citi: buton
 
 Dacă un serviciu de urmărire numește curierul care a preluat coletul, cu numărul propriu al acelui curier, Peek afișează „Delivery with” și numele acelui curier, împreună cu numărul lui. Cât timp acel curier are doar anunțul coletului, fără o scanare proprie, afișează în schimb „Announced to …, not received yet”. Acolo unde Peek poate citi propria urmărire a acelui curier, întreabă și acolo, iar odată ce o scanare de acolo este cel puțin la fel de nouă ca cea mai recentă din istoric, urmărește coletul acolo și păstrează scanările anterioare.
 
-Cât timp Peek urmărește coletul prin servicii de urmărire, verifică din oră în oră, la fiecare 3 ore după ce trece o zi fără o nouă scanare și până la fiecare 15 minute în ziua în care coletul este ieșit la livrare, cât timp îl ai deschis sau notificările sunt activate. Când alt curier preia livrarea, Peek urmează ritmul curierului care livrează coletul. Peek te poate notifica la fiecare scanare, doar la pașii importanți sau „Delivery only”. Nu poate contacta Juxi Express sau vânzătorul în locul tău.
+Cât timp Peek urmărește coletul prin servicii de urmărire, verifică din oră în oră, la fiecare 3 ore după ce trece o zi fără o nouă scanare și până la fiecare 15 minute în ziua în care coletul este ieșit la livrare, cât timp îl ai deschis sau notificările sunt activate. După șapte zile fără noutăți la „Label created”, verifică la fiecare 6 ore. Când alt curier preia livrarea, Peek urmează ritmul curierului care livrează coletul. Peek te poate notifica la fiecare scanare, doar la pașii importanți sau „Delivery only”. Nu poate contacta Juxi Express sau vânzătorul în locul tău.
 
 ## Întrebări despre urmărirea Juxi Express
 

@@ -82,7 +82,7 @@ Juxi nebeturi jokio sekimo puslapio, kurį Peek galėtų nuskaityti: sekimo mygt
 
 Jei sekimo paslauga įvardija siuntą perėmusį vežėją su jo paties numeriu, Peek rodo „Delivery with“ ir to vežėjo pavadinimą su jo numeriu. Kol tas vežėjas turi tik siuntos pranešimą be savo skenavimo, vietoj to rodoma „Announced to …, not received yet“. Ten, kur Peek gali nuskaityti to vežėjo sekimą, ji paklausia ir ten, o kai tik ten atsiranda skenavimas, bent toks pat naujas kaip naujausias istorijoje, ji seka siuntą ten ir išsaugo ankstesnius skenavimus.
 
-Kol Peek seka siuntą per sekimo paslaugas, ji tikrina kas valandą, kas 3 valandas praėjus dienai be naujo skenavimo, ir iki kas 15 minučių tą dieną, kai siunta iškeliauja į pristatymą, kol laikai ją atidarytą arba įjungti pranešimai. Kai pristatymą perima kitas vežėjas, Peek laikosi siuntą pristatančio vežėjo tempo. Peek gali pranešti apie kiekvieną skenavimą, tik svarbius žingsnius arba „Delivery only“. Ji negali susisiekti su Juxi Express ar pardavėju už tave.
+Kol Peek seka siuntą per sekimo paslaugas, ji tikrina kas valandą, kas 3 valandas praėjus dienai be naujo skenavimo, ir iki kas 15 minučių tą dieną, kai siunta iškeliauja į pristatymą, kol laikai ją atidarytą arba įjungti pranešimai. Po septynių dienų be naujienų ties „Label created“ tikrina kas 6 valandas. Kai pristatymą perima kitas vežėjas, Peek laikosi siuntą pristatančio vežėjo tempo. Peek gali pranešti apie kiekvieną skenavimą, tik svarbius žingsnius arba „Delivery only“. Ji negali susisiekti su Juxi Express ar pardavėju už tave.
 
 ## Klausimai apie Juxi Express sekimą
 

@@ -82,7 +82,7 @@ Juxi vairs nav izsekošanas lapas, ko Peek varētu nolasīt: izsekošanas poga t
 
 Ja izsekošanas serviss nosauc pārvadātāju, kas pārņēmis paku, kopā ar tā paša numuru, Peek rāda „Delivery with“ un šī pārvadātāja nosaukumu ar tā numuru. Kamēr šim pārvadātājam ir tikai sūtījuma pieteikums bez sava skenējuma, tā vietā rādās „Announced to …, not received yet“. Tur, kur Peek spēj nolasīt šī pārvadātāja paša izsekošanu, tas pārbauda arī tur, un, tiklīdz tur parādās vismaz tikpat jauns skenējums kā jaunākais vēsturē, tas izseko sūtījumu tur un saglabā agrākos skenējumus.
 
-Kamēr Peek izseko sūtījumu caur izsekošanas servisiem, tas pārbauda reizi stundā, ik pēc 3 stundām, kad pagājusi diena bez jauna skenējuma, un līdz katrām 15 minūtēm tajā dienā, kad sūtījums ir izvests piegādei, kamēr tev tas ir atvērts vai paziņojumi ir ieslēgti. Kad piegādi pārņem cits pārvadātājs, Peek seko paku piegādājošā pārvadātāja tempam. Peek var paziņot par katru skenējumu, tikai svarīgiem soļiem vai „Delivery only“. Tas nevar sazināties ar Juxi Express vai pārdevēju tavā vietā.
+Kamēr Peek izseko sūtījumu caur izsekošanas servisiem, tas pārbauda reizi stundā, ik pēc 3 stundām, kad pagājusi diena bez jauna skenējuma, un līdz katrām 15 minūtēm tajā dienā, kad sūtījums ir izvests piegādei, kamēr tev tas ir atvērts vai paziņojumi ir ieslēgti. Pēc septiņām dienām bez jaunumiem pie „Label created“ tas pārbauda ik pēc 6 stundām. Kad piegādi pārņem cits pārvadātājs, Peek seko paku piegādājošā pārvadātāja tempam. Peek var paziņot par katru skenējumu, tikai svarīgiem soļiem vai „Delivery only“. Tas nevar sazināties ar Juxi Express vai pārdevēju tavā vietā.
 
 ## Jautājumi par Juxi Express izsekošanu
 

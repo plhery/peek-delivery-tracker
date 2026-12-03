@@ -82,7 +82,7 @@ Juxi nima več nobene strani za sledenje, ki bi jo Peek lahko prebral: gumb za s
 
 Če storitev za sledenje poimenuje prevoznika, ki je prevzel paket, z njegovo lastno številko, Peek prikaže »Delivery with« in ime tega prevoznika z njegovo številko. Dokler ima ta prevoznik le najavo paketa brez lastnega skeniranja, namesto tega prikaže »Announced to …, not received yet«. Kjer lahko Peek bere lastno sledenje tega prevoznika, povpraša tudi tam, in takoj ko je tamkajšnje skeniranje vsaj tako novo kot najnovejše v zgodovini, sledi paketu tam in ohrani prejšnja skeniranja.
 
-Dokler Peek sledi paketu prek storitev za sledenje, preverja vsako uro, vsake 3 ure, ko mine dan brez novega skeniranja, in do vsakih 15 minut na dan, ko je paket na dostavi, dokler ga imaš odprtega ali so vklopljena obvestila. Ko dostavo prevzame drug prevoznik, Peek sledi tempu prevoznika, ki paket dostavlja. Peek te lahko obvešča o vsakem skeniranju, samo o pomembnih korakih ali »Delivery only«. Namesto tebe ne more stopiti v stik z Juxi Expressom ali prodajalcem.
+Dokler Peek sledi paketu prek storitev za sledenje, preverja vsako uro, vsake 3 ure, ko mine dan brez novega skeniranja, in do vsakih 15 minut na dan, ko je paket na dostavi, dokler ga imaš odprtega ali so vklopljena obvestila. Po sedmih dneh brez novosti pri »Label created« preverja vsakih 6 ur. Ko dostavo prevzame drug prevoznik, Peek sledi tempu prevoznika, ki paket dostavlja. Peek te lahko obvešča o vsakem skeniranju, samo o pomembnih korakih ali »Delivery only«. Namesto tebe ne more stopiti v stik z Juxi Expressom ali prodajalcem.
 
 ## Vprašanja o sledenju Juxi Express
 

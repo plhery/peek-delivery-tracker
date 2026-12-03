@@ -82,7 +82,7 @@ Juxi už nemá žádnou sledovací stránku, kterou by Peek mohl číst: tlačí
 
 Pokud sledovací služba uvede dopravce, který zásilku převzal, včetně jeho vlastního čísla, Peek zobrazí „Delivery with“ a název tohoto dopravce s jeho číslem. Dokud má tento dopravce jen avízo zásilky bez vlastního skenu, zobrazuje místo toho „Announced to …, not received yet“. Tam, kde Peek umí číst vlastní sledování tohoto dopravce, dotazuje se také tam, a jakmile je tamní sken alespoň tak nový jako nejnovější v historii, sleduje zásilku tam a zachová starší skeny.
 
-Dokud Peek sleduje zásilku přes sledovací služby, kontroluje ji každou hodinu, každé 3 hodiny poté, co uplyne den bez nového skenu, a až každých 15 minut v den, kdy zásilka vyjíždí k doručení, zatímco ji máš otevřenou nebo máš zapnutá oznámení. Když doručení převezme jiný dopravce, Peek sleduje tempo dopravce, který zásilku doručuje. Peek tě může upozorňovat na každý sken, jen na důležité kroky nebo „Delivery only“. Nemůže za tebe kontaktovat Juxi Express ani prodejce.
+Dokud Peek sleduje zásilku přes sledovací služby, kontroluje ji každou hodinu, každé 3 hodiny poté, co uplyne den bez nového skenu, a až každých 15 minut v den, kdy zásilka vyjíždí k doručení, zatímco ji máš otevřenou nebo máš zapnutá oznámení. Po sedmi dnech bez novinek ve stavu „Label created“ kontroluje každých 6 hodin. Když doručení převezme jiný dopravce, Peek sleduje tempo dopravce, který zásilku doručuje. Peek tě může upozorňovat na každý sken, jen na důležité kroky nebo „Delivery only“. Nemůže za tebe kontaktovat Juxi Express ani prodejce.
 
 ## Otázky ke sledování Juxi Express
 

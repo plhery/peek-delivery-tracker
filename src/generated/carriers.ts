@@ -20450,6 +20450,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc00"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-tracking",
+      "title": "Отслеживание Correos: почта Испании, номера и статусы",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "uniuni",
       "catalog": "uniuni",
       "slug": "uniuni-otslezhivanie",
@@ -23686,6 +23694,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffbe0c"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-vidstezhennia",
+      "title": "Відстеження Correos: пошта Іспанії, номери та статуси",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-tracking",
@@ -24264,6 +24280,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc00"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-pakket-volgen",
+      "title": "Correos tracking: Spaanse post, nummers en statussen",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "canada-post",
       "catalog": "canada-post",
       "slug": "canada-post-pakket-volgen",
@@ -24754,6 +24778,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#001e60"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-spara-paket",
+      "title": "Correos spårning: Spaniens post, nummer och statusar",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-spara-paket",
@@ -25236,6 +25268,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffbe0c"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-sporing",
+      "title": "Correos sporing: Spaniens post, numre og statusser",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-spor-pakke",
@@ -25686,6 +25726,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffb202"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-sporing",
+      "title": "Correos sporing: Spanias post, numre og statuser",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-sporing",
@@ -26134,6 +26182,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Matkahuollon seuranta: lähetystunnus, nouto ja tilat",
       "name": "Matkahuolto",
       "color": "#001e60"
+    },
+    {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-paketin-seuranta",
+      "title": "Correos seuranta: Espanjan posti, numerot ja tilat",
+      "name": "Correos",
+      "color": "#ffcd00"
     },
     {
       "id": "gofo",
@@ -26594,6 +26650,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0063a9"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-sledovani-zasilek",
+      "title": "Correos sledování: španělská pošta, čísla a stavy",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-sledovani-zasilek",
@@ -27020,6 +27084,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0c72ba"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-sledovanie-zasielok",
+      "title": "Correos sledovanie: španielska pošta, čísla a stavy",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-sledovanie-zasielok",
@@ -27436,6 +27508,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Foxpost csomagkövetés: státuszok, nyitókód, átvétel",
       "name": "Foxpost",
       "color": "#b70100"
+    },
+    {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-csomagkovetes",
+      "title": "Correos csomagkövetés: spanyol posta, számok, állapotok",
+      "name": "Correos",
+      "color": "#ffcd00"
     },
     {
       "id": "gofo",

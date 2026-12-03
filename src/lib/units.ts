@@ -93,14 +93,28 @@ export function browserWeightUnit(locale: string | undefined, timeZone: string |
 
 const KILOGRAMS_PER_POUND = 0.45359237;
 
+const UNIT_SYMBOLS = { kilometer: 'km', mile: 'mi', kilogram: 'kg', pound: 'lb' } as const;
+
+/**
+ * `value` in `unit`, in the language's digits: "450 km". A browser that formats no units (Pale Moon throws a
+ * RangeError) gets the number and the unit's symbol.
+ */
+export function formatUnit(value: number, unit: keyof typeof UNIT_SYMBOLS, languageTag: string, maximumFractionDigits: number): string {
+  try {
+    return new Intl.NumberFormat(languageTag, { style: 'unit', unit, maximumFractionDigits }).format(value);
+  } catch {
+    return `${new Intl.NumberFormat(languageTag, { maximumFractionDigits }).format(value)} ${UNIT_SYMBOLS[unit]}`;
+  }
+}
+
 /**
  * A weight Peek read as a number of kilograms, in `unit` and the language's digits: kilograms to three decimals,
  * pounds to one, or to three under a tenth of a pound. The iPhone and Android apps write it the same way.
  */
 export function formatWeight(kilograms: number, unit: WeightUnit, languageTag: string): string {
-  if (unit === 'kg') return new Intl.NumberFormat(languageTag, { style: 'unit', unit: 'kilogram', maximumFractionDigits: 3 }).format(kilograms);
+  if (unit === 'kg') return formatUnit(kilograms, 'kilogram', languageTag, 3);
   const pounds = kilograms / KILOGRAMS_PER_POUND;
-  return new Intl.NumberFormat(languageTag, { style: 'unit', unit: 'pound', maximumFractionDigits: pounds < 0.1 ? 3 : 1 }).format(pounds);
+  return formatUnit(pounds, 'pound', languageTag, pounds < 0.1 ? 3 : 1);
 }
 
 const CENTIMETRES_PER_INCH = 2.54;

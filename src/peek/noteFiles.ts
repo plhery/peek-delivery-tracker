@@ -61,7 +61,8 @@ function database(): Promise<IDBDatabase | null> {
         if (!request.result.objectStoreNames.contains(STORE)) request.result.createObjectStore(STORE, { keyPath: 'id' });
       };
       request.onsuccess = () => resolve(request.result);
-      request.onerror = () => resolve(null);
+      // Handled: Firefox and Pale Moon would otherwise report the failed opening as an uncaught error.
+      request.onerror = (event) => { event.preventDefault(); resolve(null); };
       request.onblocked = () => resolve(null);
     } catch {
       resolve(null);

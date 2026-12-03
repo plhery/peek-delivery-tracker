@@ -86,6 +86,8 @@ describe("a guest's note files", () => {
     idb.refuseOpen = true;
     expect(await problemOf(addDeviceNoteFile('link-1', picked('Box.jpg')))).toBe('device-full');
     expect(await deviceNoteFileBlob('anything')).toBeNull();
+    // Handled, so Firefox and Pale Moon report no uncaught error.
+    expect(idb.uncaughtErrors).toBe(0);
   });
 
   it('deletes a forgotten parcel’s files, and all of them with the list, but keeps those on their way to an account', async () => {

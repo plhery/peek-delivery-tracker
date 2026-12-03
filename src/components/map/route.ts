@@ -1,5 +1,6 @@
 import { geoDistance } from 'd3-geo';
 import { withoutGeneratedScans } from '../../lib/generatedTrack';
+import { formatUnit } from '../../lib/units';
 import { sortEventsDesc } from '../../lib/stages';
 import type { EventPlace, Stage, TrackingEvent } from '../../types';
 import type { Coordinate } from './geography';
@@ -197,9 +198,7 @@ export function formatKm(km: number, languageTag = 'en', unit: DistanceUnit = 'k
   const distance = unit === 'mi' ? km / 1.609344 : km;
   const step = distance < 100 ? 1 : distance < 1000 ? 10 : 100;
   const rounded = Math.round(distance / step) * step;
-  return new Intl.NumberFormat(languageTag, {
-    style: 'unit', unit: unit === 'mi' ? 'mile' : 'kilometer', maximumFractionDigits: 0,
-  }).format(Math.max(rounded, 1));
+  return formatUnit(Math.max(rounded, 1), unit === 'mi' ? 'mile' : 'kilometer', languageTag, 0);
 }
 
 export function flag(code: string): string {

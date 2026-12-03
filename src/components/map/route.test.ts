@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { EventPlace, Stage, TrackingEvent } from '../../types';
 import { buildRoute, countryPlace, defaultMode, flag, formatKm, hasNearView, placeFromEvent, placeName, routeFromEvents, type Place, type Scan } from './route';
 
@@ -177,6 +177,15 @@ describe('formatting', () => {
     expect(formatKm(9321, 'de-CH')).toMatch(/^9.300 km$/);
     expect(formatKm(0.2, 'en', 'mi')).toBe('1 mi');
     expect(formatKm(447, 'en', 'mi')).toBe('280 mi');
+    // A browser that formats no units (Pale Moon) gets the number and the unit's symbol.
+    const NumberFormat = Intl.NumberFormat;
+    const plain = vi.spyOn(Intl, 'NumberFormat').mockImplementation(function (locale, options) {
+      if (options?.style === 'unit') throw new RangeError('invalid value unit for option style');
+      return new NumberFormat(locale, options);
+    } as typeof Intl.NumberFormat);
+    expect(formatKm(9321)).toBe('9,300 km');
+    expect(formatKm(447, 'en', 'mi')).toBe('280 mi');
+    plain.mockRestore();
     expect(flag('CH')).toBe('🇨🇭');
   });
 });

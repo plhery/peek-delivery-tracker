@@ -131,13 +131,17 @@ export class MemoryIndexedDB {
   failWrites: DOMException | null = null;
   /** Set to refuse opening, as a private window can. */
   refuseOpen = false;
+  /** Refused openings whose error event no handler cancelled, which Firefox reports to the page as uncaught errors. */
+  uncaughtErrors = 0;
 
   open(name: string, version = 1) {
     const request = new MemoryRequest<MemoryDatabase>();
     setTimeout(() => {
       if (this.refuseOpen) {
         request.error = new DOMException('No database here', 'InvalidStateError');
-        request.onerror?.(new Event('error'));
+        const event = new Event('error', { cancelable: true });
+        request.onerror?.(event);
+        if (!event.defaultPrevented) this.uncaughtErrors += 1;
         return;
       }
       let database = this.databases.get(name);

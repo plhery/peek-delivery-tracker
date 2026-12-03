@@ -93,7 +93,7 @@ Un numero di 15 cifre da solo non dice a [Peek](/) che si tratta di Andreani. In
 
 **Quando Andreani non risponde.** Peek interroga invece i servizi di tracciamento, mostrando le loro righe nel loro testo originale. Peek non conosce passaggi da Andreani a un altro corriere, quindi segue il pacco con Andreani fino alla fine.
 
-**Controlli e notifiche.** Finché il pacco è aperto in Peek, o nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e ogni 2 minuti dalle 6:00, ora argentina, nel giorno in cui Andreani registra il pacco in consegna, finché il tracciamento di Andreani risponde. Un pacco senza novità per due giorni, o per 12 ore in «Etichetta creata» o «Preso in carico», viene controllato ogni ora, e dopo sette giorni senza novità in «Etichetta creata», ogni 6 ore. Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare Andreani né il negozio al posto tuo.
+**Controlli e notifiche.** Finché il pacco è aperto in Peek, o nel giorno della consegna con le notifiche attive, Peek controlla fino a ogni 10 minuti, e ogni 2 minuti dalle 6:00, ora argentina, nel giorno in cui Andreani registra il pacco in consegna, finché il tracciamento di Andreani risponde (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno); altrimenti ogni ora. Un pacco senza novità per due giorni, o per 12 ore in «Etichetta creata» o «Preso in carico», viene controllato ogni ora, e dopo sette giorni senza novità in «Etichetta creata», ogni 6 ore. Può avvisarti con «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare Andreani né il negozio al posto tuo.
 
 ## Domande sul tracciamento Andreani
 

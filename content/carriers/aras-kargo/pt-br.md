@@ -105,7 +105,7 @@ Adicionado sem transportadora, o pacote exibe "Ainda sem histórico de rastreame
 
 Quando o rastreador da Aras fica indisponível, o Peek consulta serviços de rastreamento e exibe o histórico deles nas palavras deles.
 
-Enquanto o pacote estiver aberto, ou no dia da entrega com notificações ativadas, o Peek consulta a Aras até a cada 10 minutos; nos demais casos, e após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora. Pode notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a Aras Kargo nem a loja por você.
+Enquanto o pacote estiver aberto, ou no dia da entrega com notificações ativadas, o Peek consulta a Aras até a cada 10 minutos enquanto o próprio rastreador da Aras responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega); nos demais casos, e após dois dias sem novidades (12 horas em "Etiqueta criada" ou "Recebida pela transportadora"), consulta de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Pode notificar em "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a Aras Kargo nem a loja por você.
 
 ## Perguntas sobre o rastreamento da Aras Kargo
 

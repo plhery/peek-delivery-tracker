@@ -92,7 +92,7 @@ BOX NOW 各国网站公布的信息（希腊、塞浦路斯和保加利亚为东
 
 随后 Peek 会展示当前状态、带地点的扫描历史、在途预计送达日、目的国、签收时间，以及包裹待取或已取时的快递柜名称。快递柜地址与定位、取件截止时间、格口尺寸、付款信息、寄件人和邮编均不显示，因此最晚取件时间请查看 BOX NOW 网站。
 
-Peek 的文案可能与 BOX NOW 网站略有不同：待取件显示为 `Parcel has reached its final destination, waiting for pickup`，已取件显示为 `Parcel has been delivered`。`Expired`、`Delivery has expired`、`Lost`、`Parcel search - We will update you shortly` 以及寄件人取消均归在“需要留意”下。当你打开包裹页，或在派送当天开启通知时，Peek 最多每 10 分钟查询一次。连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时查询一次，在“已生成面单”下连续七天无动态后改为每 6 小时一次。如果包裹在“已生成面单”、“已揽收”或“运输中”状态下连续四天无新记录，Peek 会显示“自……起没有物流更新”（附该记录日期）以及“向 BOX NOW 寻求帮助”链接。通知可选“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法替你延长取件时间或重发 PIN 码。
+Peek 的文案可能与 BOX NOW 网站略有不同：待取件显示为 `Parcel has reached its final destination, waiting for pickup`，已取件显示为 `Parcel has been delivered`。`Expired`、`Delivery has expired`、`Lost`、`Parcel search - We will update you shortly` 以及寄件人取消均归在“需要留意”下。当你打开包裹页，或在派送当天开启通知时，只要 BOX NOW 自己的查件系统正常响应，Peek 最多每 10 分钟查询一次（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次，派送当天最高每 15 分钟一次）。其余时间以及连续两天无新动态（在“已生成面单”或“已揽收”状态下为 12 小时）后改为每小时查询一次，在“已生成面单”下连续七天无动态后改为每 6 小时一次。如果包裹在“已生成面单”、“已揽收”或“运输中”状态下连续四天无新记录，Peek 会显示“自……起没有物流更新”（附该记录日期）以及“向 BOX NOW 寻求帮助”链接。通知可选“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法替你延长取件时间或重发 PIN 码。
 
 ## 关于 BOX NOW 物流查询的常见问题
 

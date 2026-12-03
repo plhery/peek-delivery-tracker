@@ -105,7 +105,7 @@ Ajouté sans transporteur, un colis affiche « Aucun historique de suivi pour le
 
 Lorsque le suivi d’Aras est injoignable, Peek interroge des services de suivi et affiche l’historique qu’ils fournissent, dans leurs propres termes.
 
-Tant que la fiche du colis est ouverte à l’écran — ou le jour de la livraison si les notifications sont activées — Peek interroge directement Aras Kargo jusqu’à toutes les 10 minutes (sans cadence de 2 minutes, car Aras n’envoie pas d’étape de mise en livraison). Sinon, ainsi qu’après deux jours sans nouvelle (12 heures tant que le colis reste sur « Étiquette créée » ou « Pris en charge »), il vérifie toutes les heures. Pour les notifications, tu peux choisir « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Peek ne peut pas contacter Aras Kargo ni le vendeur à ta place.
+Tant que la fiche du colis est ouverte à l’écran — ou le jour de la livraison si les notifications sont activées — Peek interroge directement Aras Kargo jusqu’à toutes les 10 minutes tant que le suivi propre d’Aras répond (via les services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu’à toutes les 15 minutes le jour de la livraison ; sans cadence de 2 minutes, car Aras n’envoie pas d’étape de mise en livraison). Sinon, ainsi qu’après deux jours sans nouvelle (12 heures tant que le colis reste sur « Étiquette créée » ou « Pris en charge »), il vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelle sur « Étiquette créée ». Pour les notifications, tu peux choisir « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Peek ne peut pas contacter Aras Kargo ni le vendeur à ta place.
 
 ## Questions sur le suivi Aras Kargo
 

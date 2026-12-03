@@ -1078,6 +1078,7 @@ class CarrierCatalog private constructor(
     private class ReadingRules(
         val shops: List<Shop>,
         val storedOrders: List<StoredOrder>,
+        val sheinPackage: Pattern? = null,
         val numberWords: String,
         val lookalikes: Lookalikes,
         val candidates: List<Shape>,
@@ -1087,6 +1088,9 @@ class CarrierCatalog private constructor(
 
         @Serializable
         class StoredOrder(val shop: String, val pattern: String)
+
+        @Serializable
+        class Pattern(val pattern: String)
 
         @Serializable
         class Shape(val source: String, val flags: String)
@@ -1441,6 +1445,10 @@ class CarrierCatalog private constructor(
             readingRules?.storedOrders?.map { StoredOrderNumber(it.shop, it.pattern) } ?: emptyList()
         }
 
+        /** Shein's package number as a lookup stores it, which only a parcel no carrier answered for is taken for:
+         * Paack answers some in Spain. */
+        val sheinPackagePattern: String? by lazy { readingRules?.sheinPackage?.pattern }
+
         /** The shapes of a number in a text, as the shared engine tries them (`TRACKING_CANDIDATE_PATTERNS`). */
         val candidatePatterns: List<CandidatePattern> by lazy {
             readingRules?.candidates?.map { CandidatePattern(it.source, it.flags.contains("i")) } ?: emptyList()
@@ -1477,13 +1485,15 @@ class CarrierCatalog private constructor(
         fun orderShop(text: String): OrderShop? =
             orderNumbers.firstOrNull { matches(text, it.pattern, caseInsensitive = true) }?.shop
 
-        /** Whether a normalized number no carrier answered for looks like a shop's order number or a shipping
-         * container's, starts like one carrier's numbers with one character too few or too many, or a post's with
-         * one digit, or is shorter than tracking numbers are: the parcel says so instead of waiting for a carrier. */
+        /** Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package
+         * number or a shipping container's, starts like one carrier's numbers with one character too few or too
+         * many, or a post's with one digit, or is shorter than tracking numbers are: the parcel says so instead of
+         * waiting for a carrier. */
         fun nonTrackingShape(normalized: String, catalog: CarrierCatalog = shared): NonTrackingShape? {
             val shop = orderShop(normalized)?.rawValue
                 ?: storedOrderNumbers.firstOrNull { matches(normalized, it.pattern) }?.shop
             if (shop != null) return NonTrackingShape.Order(shop)
+            if (sheinPackagePattern?.let { matches(normalized, it) } == true) return NonTrackingShape.SheinPackage
             if (isContainerNumber(normalized)) return NonTrackingShape.Container
             catalog.mistypedNumber(normalized)?.let { return it }
             return if (normalized.characterCount < 8) NonTrackingShape.Short else null

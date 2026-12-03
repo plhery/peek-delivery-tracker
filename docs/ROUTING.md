@@ -966,7 +966,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   check the number or choose another carrier; a link's owner chooses at the front door, which
   takes the number back with its picker open and moves that same link to the carrier chosen.
   A number no carrier answered for that has a shop's order number shape (`shops` and
-  `storedOrders` in `shared/reading.json`), is a shipping container's (three letters, U and
+  `storedOrders` in `shared/reading.json`), Shein's package number shape (`sheinPackage`,
+  which Paack answers for some parcels in Spain; the carrier's number is on the order in
+  Shein's app), is a shipping container's (three letters, U and
   seven digits whose ISO 6346 check digit adds up) or has fewer than eight characters: the
   parcel page and the detail (web, iPhone and Android) say where the tracking number is,
   rather than that Peek keeps looking, and offer to choose the carrier. A likely carrier

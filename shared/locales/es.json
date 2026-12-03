@@ -458,6 +458,7 @@
   "link.notTracking.digitMissing": "Parece un número de seguimiento de {{carrier}}, pero le falta un dígito: puede que tenga una errata. Compáralo con tu mensaje de envío.",
   "link.notTracking.digitExtra": "Parece un número de seguimiento de {{carrier}}, pero le sobra un dígito: puede que tenga una errata. Compáralo con tu mensaje de envío.",
   "link.notTracking.mercadolibre": "Parece un número de compra de Mercado Libre, que ningún transportista sigue. Abre la compra en «Mis compras»: la sección de envío muestra el número de seguimiento si la entrega un transportista.",
+  "link.notTracking.sheinPackage": "Parece un número de paquete de Shein, no el número de seguimiento del transportista. En «Mis pedidos», toca «Seguimiento» en el pedido: Shein muestra el transportista y su número de seguimiento por paquete. Sigue ese número.",
   "link.notTracking.missing": "Empieza como un número de seguimiento de {{carrier}}, pero le falta un carácter: puede que tenga una errata. Compáralo con tu mensaje de envío.",
   "link.notTracking.order": "Parece un número de pedido de {{shop}}. El número de seguimiento está en el correo de envío o en la página del pedido.",
   "link.notTracking.short": "Es más corto que la mayoría de los números de seguimiento. Si es un número de pedido, mira el correo de envío o la página del pedido.",

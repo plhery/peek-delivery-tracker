@@ -43,6 +43,10 @@
       "pattern": "^2000[0-9]{12}$"
     }
   ],
+  "sheinPackage": {
+    "shape": "C2, the date (YYMMDD) and 8 digits: Shein's package number, not a carrier's. Paack answers some in Spain with the delivery postcode, so only a parcel no carrier answered for is taken for one.",
+    "pattern": "^C2[0-9](?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{8}$"
+  },
   "numberWords": "track|parcel|shipment|sendung|paket|suivi|colis|tracciamento|spedizione|pacco|seguimiento|env[ií]o|paquete|seguimento|encomenda|rastre(?:io|amento)|pacote|śledzeni|przesyłk|paczk|трек|отслеж|посылк|отправлени|відстеж|посилк|відправленн|运单|快递|物流|包裹|跟踪|追踪",
   "lookalikes": {
     "digitForLetter": {

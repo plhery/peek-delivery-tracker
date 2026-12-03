@@ -125,6 +125,12 @@ const orderShop = (text: string) => ORDER_NUMBERS.find(({ pattern }) => pattern.
  */
 const STORED_ORDER_NUMBERS = rules.storedOrders.map(({ shop, pattern }) => ({ shop: shop as StoredOrderShop, pattern: new RegExp(pattern) }));
 
+/**
+ * Shein's package number as a lookup stores it, which a parcel page tells from tracking numbers once no carrier
+ * answered for one: Paack answers some in Spain.
+ */
+const SHEIN_PACKAGE = new RegExp(rules.sheinPackage.pattern);
+
 /** A shop whose order numbers a parcel page tells from tracking numbers once no carrier answered for one. */
 export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre';
 
@@ -140,7 +146,8 @@ const LOCAL_SHOP_NAMES: Partial<Record<string, Partial<Record<StoredOrderShop, s
 export const shopName = (shop: StoredOrderShop, locale?: string) => (locale && LOCAL_SHOP_NAMES[locale]?.[shop]) || SHOP_NAMES[shop];
 
 /** What a looked-up number no carrier answered for looks like instead of a tracking number. */
-export type NonTrackingShape = { kind: 'order'; shop: StoredOrderShop } | { kind: 'container' } | MistypedNumber | { kind: 'short' };
+export type NonTrackingShape = { kind: 'order'; shop: StoredOrderShop } | { kind: 'sheinPackage' } | { kind: 'container' } | MistypedNumber
+  | { kind: 'short' };
 
 /** A number that starts like one carrier's numbers and is one character short of their length or one over it, or one digit off a post's. */
 export interface MistypedNumber {
@@ -282,13 +289,14 @@ export function mistypedNumber(normalized: string): MistypedNumber | null {
 }
 
 /**
- * Whether a normalized number no carrier answered for looks like a shop's order number or a shipping container's,
- * starts like one carrier's numbers with one character too few or too many, or a post's with one digit, or is shorter
+ * Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package number or a
+ * shipping container's, starts like one carrier's numbers with one character too few or too many, or a post's with one digit, or is shorter
  * than tracking numbers are: the parcel page says so instead of waiting for a carrier.
  */
 export function nonTrackingShape(normalized: string): NonTrackingShape | null {
   const shop = orderShop(normalized) ?? STORED_ORDER_NUMBERS.find(({ pattern }) => pattern.test(normalized))?.shop;
   if (shop) return { kind: 'order', shop };
+  if (SHEIN_PACKAGE.test(normalized)) return { kind: 'sheinPackage' };
   if (isContainerNumber(normalized)) return { kind: 'container' };
   return mistypedNumber(normalized) ?? (normalized.length < SHORTEST_TRACKING_NUMBER ? { kind: 'short' } : null);
 }
@@ -296,6 +304,7 @@ export function nonTrackingShape(normalized: string): NonTrackingShape | null {
 /** What a parcel says about its number's shape, where it would say that no carrier knows the number yet. */
 export function nonTrackingNote(shape: NonTrackingShape, t: Translate, locale?: string): string {
   if (shape.kind === 'order' && shape.shop === 'mercadolibre') return t('link.notTracking.mercadolibre');
+  if (shape.kind === 'sheinPackage') return t('link.notTracking.sheinPackage');
   if (shape.kind === 'order') return t('link.notTracking.order', { shop: shopName(shape.shop, locale) });
   if (shape.kind === 'mistyped' && shape.suggestion) {
     return t('link.notTracking.extraSuggested', { carrier: carrierInfo(shape.carrier, locale).name, number: shape.suggestion });

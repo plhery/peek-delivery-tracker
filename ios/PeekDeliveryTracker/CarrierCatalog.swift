@@ -267,8 +267,9 @@ enum OrderShop: String, Decodable, Sendable {
 }
 
 /// What a looked-up number no carrier answered for looks like instead of a tracking number: a shop's
-/// order number, a shipping container's, one carrier's with a character missing or one too many, a post's
-/// with a digit, or one shorter than tracking numbers are (`nonTrackingShape` in src/peek/lookup/reading.ts).
+/// order number, Shein's package number, a shipping container's, one carrier's with a character missing
+/// or one too many, a post's with a digit, or one shorter than tracking numbers are (`nonTrackingShape` in
+/// src/peek/lookup/reading.ts).
 enum NonTrackingShape: Equatable, Sendable {
     /// A character missing from a number, or one too many.
     enum Change: String, Sendable {
@@ -277,6 +278,8 @@ enum NonTrackingShape: Equatable, Sendable {
 
     /// The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee or temu.
     case order(shop: String)
+    /// Shein's package number: the carrier's tracking number is on the order in Shein's app.
+    case sheinPackage
     case container
     /// The number starts like the carrier's numbers and is one character short of their length, or one over it;
     /// or, `postal`, it is a digit off the international postal shape the post's numbers have. One over, the
@@ -1748,6 +1751,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             let shop: String
             let pattern: String
         }
+        struct Pattern: Decodable {
+            let pattern: String
+        }
         struct Shape: Decodable {
             let source: String
             let flags: String
@@ -1758,6 +1764,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         let shops: [Shop]
         let storedOrders: [StoredOrder]
+        let sheinPackage: Pattern?
         let numberWords: String
         let lookalikes: Lookalikes
         let candidates: [Shape]
@@ -1774,6 +1781,10 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
 
     /// Order numbers as a lookup stores them, without hyphens, which only a parcel no carrier answered for is taken for.
     static let storedOrderNumbers: [(shop: String, pattern: String)] = readingRules?.storedOrders.map { ($0.shop, $0.pattern) } ?? []
+
+    /// Shein's package number as a lookup stores it, which only a parcel no carrier answered for is taken for: Paack
+    /// answers some in Spain.
+    static let sheinPackagePattern = readingRules?.sheinPackage?.pattern
 
     /// The shapes of a number in a text, as the shared engine tries them (`TRACKING_CANDIDATE_PATTERNS`).
     static let candidatePatterns: [(pattern: String, caseInsensitive: Bool)] =
@@ -1828,14 +1839,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         orderNumbers.first { matches(text, pattern: $0.pattern, caseInsensitive: true) }?.shop
     }
 
-    /// Whether a normalized number no carrier answered for looks like a shop's order number or a shipping
-    /// container's, starts like one carrier's numbers with one character too few or too many, or a post's with one
-    /// digit, or is shorter than tracking numbers are: the parcel says so instead of waiting for a carrier.
+    /// Whether a normalized number no carrier answered for looks like a shop's order number, Shein's package number
+    /// or a shipping container's, starts like one carrier's numbers with one character too few or too many, or a
+    /// post's with one digit, or is shorter than tracking numbers are: the parcel says so instead of waiting for a
+    /// carrier.
     static func nonTrackingShape(_ normalized: String, catalog: CarrierCatalog = .shared) -> NonTrackingShape? {
         if let shop = orderShop(in: normalized)?.rawValue
             ?? storedOrderNumbers.first(where: { matches(normalized, pattern: $0.pattern) })?.shop {
             return .order(shop: shop)
         }
+        if let pattern = sheinPackagePattern, matches(normalized, pattern: pattern) { return .sheinPackage }
         if isContainerNumber(normalized) { return .container }
         if let mistyped = catalog.mistypedNumber(normalized) {
             return .mistyped(carrier: mistyped.carrier, change: mistyped.change, postal: mistyped.postal,

@@ -848,6 +848,8 @@ struct ParcelDetailView: View {
             switch shape {
             case .order(let shop):
                 Text(NonTrackingShape.orderNote(shop, localizer: localizer))
+            case .sheinPackage:
+                Text(localizer.text("link.notTracking.sheinPackage"))
             case .container:
                 Text(localizer.text("link.notTracking.container"))
             case .mistyped(let carrier, _, _, let suggestion?):

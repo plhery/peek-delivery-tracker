@@ -934,6 +934,10 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(NonTrackingShape.orderNote("aliexpress", localizer: localizer),
                        localizer.text("link.notTracking.order", ["shop": "AliExpress"]))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("PO00012345678901234567"), .order(shop: "temu"))
+        // Synthetic Shein package numbers: C2, a date and 8 digits; a month that is no date's isn't one.
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("C25120374019286"), .sheinPackage)
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("C25130374019286"))
+        XCTAssertTrue(localizer.text("link.notTracking.sheinPackage").contains("My orders"))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("10293"), .short)
         XCTAssertNil(CarrierCatalog.nonTrackingShape("99945719832294617"))
         XCTAssertNil(CarrierCatalog.nonTrackingShape("12345678"))

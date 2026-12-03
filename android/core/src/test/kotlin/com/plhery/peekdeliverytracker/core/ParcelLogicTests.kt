@@ -822,6 +822,10 @@ class ParcelLogicTests {
             localizer.text("link.notTracking.order", mapOf("shop" to "AliExpress")), NonTrackingShape.orderNote("aliexpress", localizer, AppLanguage.En),
         )
         assertEquals(NonTrackingShape.Order(shop = "temu"), CarrierCatalog.nonTrackingShape("PO00012345678901234567"))
+        // Synthetic Shein package numbers: C2, a date and 8 digits; a month that is no date's isn't one.
+        assertEquals(NonTrackingShape.SheinPackage, CarrierCatalog.nonTrackingShape("C25120374019286"))
+        assertNull(CarrierCatalog.nonTrackingShape("C25130374019286"))
+        assertTrue(localizer.text("link.notTracking.sheinPackage").contains("My orders"))
         assertEquals(NonTrackingShape.Short, CarrierCatalog.nonTrackingShape("10293"))
         assertNull(CarrierCatalog.nonTrackingShape("99945719832294617"))
         assertNull(CarrierCatalog.nonTrackingShape("12345678"))

@@ -258,8 +258,8 @@ enum class OrderShop(val rawValue: String) {
 
 /**
  * What a looked-up number no carrier answered for looks like instead of a tracking number: a shop's order number,
- * a shipping container's, one carrier's with a character missing or one too many, or one shorter than tracking
- * numbers are (`nonTrackingShape` in src/peek/lookup/reading.ts).
+ * Shein's package number, a shipping container's, one carrier's with a character missing or one too many, or one
+ * shorter than tracking numbers are (`nonTrackingShape` in src/peek/lookup/reading.ts).
  */
 sealed interface NonTrackingShape {
     /** A character missing from a number, or one too many. */
@@ -267,6 +267,9 @@ sealed interface NonTrackingShape {
 
     /** The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee or temu. */
     data class Order(val shop: String) : NonTrackingShape
+
+    /** Shein's package number: the carrier's tracking number is on the order in Shein's app. */
+    data object SheinPackage : NonTrackingShape
 
     data object Container : NonTrackingShape
 

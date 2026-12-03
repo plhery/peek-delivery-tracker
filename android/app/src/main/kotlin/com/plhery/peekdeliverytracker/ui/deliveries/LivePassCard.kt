@@ -632,6 +632,7 @@ internal fun carrierPrompt(
     val suggestion = (shape as? NonTrackingShape.Mistyped)?.suggestion
     val text = when (shape) {
         is NonTrackingShape.Order -> NonTrackingShape.orderNote(shape.shop, localizer, language)
+        NonTrackingShape.SheinPackage -> localizer.text("link.notTracking.sheinPackage")
         NonTrackingShape.Container -> localizer.text("link.notTracking.container")
         is NonTrackingShape.Mistyped -> localizer.text(
             shape.noteKey,

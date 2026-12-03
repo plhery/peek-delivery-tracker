@@ -175,6 +175,14 @@ describe('a looked-up number no carrier answered for', () => {
     ['PO00012345678901234567', { kind: 'order', shop: 'temu' }],
     ['GSH0A1B2C3D4E5F', { kind: 'order', shop: 'shein' }],
     ['261025ABCD1234', { kind: 'order', shop: 'shopee' }],
+    // Synthetic Shein package numbers: C2, a date and 8 digits. A month or day that is no date's, or a digit fewer or
+    // more, isn't one.
+    ['C25120374019286', { kind: 'sheinPackage' }],
+    ['C26013158204713', { kind: 'sheinPackage' }],
+    ['C25130374019286', null],
+    ['C25120074019286', null],
+    ['C2512037401928', null],
+    ['C251203740192865', null],
     ['10293', { kind: 'short' }],
     ['AB12C3', { kind: 'short' }],
     // Synthetic shipping container numbers whose ISO 6346 check digit adds up, one through its remainder of 10.
@@ -231,6 +239,7 @@ describe('a looked-up number no carrier answered for', () => {
     expect(shopName('mercadolibre', 'pt-br')).toBe('Mercado Livre');
     expect(shopName('mercadolibre', 'pt')).toBe('Mercado Libre');
     expect(nonTrackingNote({ kind: 'order', shop: 'amazon' }, t, 'pt-br')).toBe('link.notTracking.order:Amazon');
+    expect(nonTrackingNote({ kind: 'sheinPackage' }, t)).toBe('link.notTracking.sheinPackage');
     expect(nonTrackingNote({ kind: 'container' }, t)).toBe('link.notTracking.container');
     expect(nonTrackingNote({ kind: 'short' }, t)).toBe('link.notTracking.short');
   });

@@ -27824,6 +27824,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-urmarire-colet",
+      "title": "Urmărire HYWL: numere TRK și scanări Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-urmarire-colet",
@@ -28232,6 +28240,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване GEODIS Poland: PL номер, статуси, доставка",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-prosledyavane-na-pratka",
+      "title": "Проследяване HYWL: TRK номера и сканирания Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ecms-express",
@@ -28692,6 +28708,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-entopismos-dematos",
+      "title": "Εντοπισμός HYWL: αριθμοί TRK και σαρώσεις Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-entopismos-dematos",
@@ -29076,6 +29100,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland praćenje: PL broj, statusi i dostava",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-pracenje-posiljke",
+      "title": "HYWL praćenje: TRK brojevi i skeniranja Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ecms-express",
@@ -29464,6 +29496,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-sledenje-posiljki",
+      "title": "HYWL sledenje: številke TRK in skeniranja Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sledenje-posiljki",
@@ -29848,6 +29888,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland sekimas: PL numeris, būsenos ir pristatymas",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-siuntos-sekimas",
+      "title": "HYWL sekimas: Huiyi Logistics TRK numeriai ir skenavimai",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ecms-express",
@@ -30260,6 +30308,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3100e6"
     },
     {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-sutijuma-sekosana",
+      "title": "HYWL izsekošana: Huiyi Logistics TRK numuri un skenējumi",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sutijuma-sekosana",
@@ -30644,6 +30700,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland jälgimine: PL-number, staatused ja tarne",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-paki-jalgimine",
+      "title": "HYWL jälgimine: Huiyi Logistics TRK-numbrid ja skaneeringud",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ecms-express",
@@ -31054,6 +31118,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GEODIS Poland praćenje: PL broj, statusi i dostava",
       "name": "GEODIS Poland",
       "color": "#3100e6"
+    },
+    {
+      "id": "hywl",
+      "catalog": "hywl",
+      "slug": "hywl-pracenje-posiljke",
+      "title": "HYWL praćenje: TRK brojevi i skeniranja Huiyi Logistics",
+      "name": "Huiyi Logistics",
+      "color": "#0b8f91"
     },
     {
       "id": "ecms-express",

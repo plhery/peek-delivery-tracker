@@ -68,7 +68,7 @@ Recapiti ufficiali pubblicati su [GLS Hungary Contatti](https://gls-group.com/HU
 
 Peek chiede a GLS Hungary la panoramica che la pagina mostra senza codice postale e visualizza la fase («Etichetta creata», «Preso in carico», «In transito», «Restituito al mittente», «Consegnato») con il testo di GLS. La panoramica non contiene singole scansioni, località, giorno previsto né dettagli di Parcel Shop o Locker: GLS mostra quei dati solo con il codice postale di consegna, perciò apri [gls-group.com/HU/en/parcel-tracking/](https://gls-group.com/HU/en/parcel-tracking/) con il codice postale per scansioni, indirizzi di ritiro o reindirizzamenti FlexDeliveryService.
 
-Peek controlla un pacco GLS Hungary al massimo una volta all’ora, incluso l’aggiornamento manuale, e attende 4 ore dopo un controllo non riuscito. Dopo sette giorni su «Etichetta creata», controlla ogni 6 ore.
+Peek controlla un pacco GLS Hungary al massimo una volta all’ora, incluso l’aggiornamento manuale, e attende 4 ore dopo un controllo non riuscito (tramite i soli servizi di tracciamento, ogni ora e ogni 3 ore dopo un giorno senza novità). Dopo sette giorni su «Etichetta creata», controlla ogni 6 ore.
 
 Quando lo stato GLS Hungary non cambia da quattro giorni e il pacco è ancora su «Etichetta creata», «Preso in carico» o «In transito», Peek lo segnala con il giorno dell’ultimo cambio osservato, ad esempio «Nessun aggiornamento da lun 12 ott». La pagina del pacco mostra allora: «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.», con il link «Chiedi aiuto a GLS Hungary» alla pagina contatti di GLS Hungary. Dopo tre settimane senza novità mostra: «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.»
 

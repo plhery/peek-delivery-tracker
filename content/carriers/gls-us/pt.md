@@ -94,7 +94,7 @@ Numa encomenda já adicionada usa «Alterar transportadora». O Peek consulta a 
 
 **Quando a GLS US não responde.** Se o seguimento estiver indisponível, o Peek consulta [serviços de seguimento](guide:universal-tracker) e mostra o histórico nas palavras deles.
 
-**Frequência.** Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com as notificações ativas, o Peek verifica-a até de 10 em 10 minutos, e de 2 em 2 minutos a partir das 6:00, hora local, no dia em que a GLS US a põe em rota; nos restantes casos, de hora a hora. Após dois dias sem novidades (12 horas em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». As notificações cobrem «Todos os registos», «Passos importantes» ou «Só a entrega».
+**Frequência.** Enquanto a encomenda estiver aberta no Peek, ou no dia da entrega com as notificações ativas, o Peek verifica-a até de 10 em 10 minutos, e de 2 em 2 minutos a partir das 6:00, hora local, no dia em que a GLS US a põe em rota, enquanto o seguimento próprio da GLS US responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia); nos restantes casos, de hora a hora. Após dois dias sem novidades (12 horas em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». As notificações cobrem «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 O Peek não pode contactar a GLS US nem a loja, alterar entregas nem apresentar reclamações.
 

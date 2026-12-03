@@ -94,7 +94,7 @@ Bei einem bereits hinzugefügten Paket nutze „Paketdienst ändern“. Peek fra
 
 **Wenn GLS US nicht antwortet.** Ist der Tracker nicht erreichbar, fragt Peek [Tracking-Dienste](guide:universal-tracker) und zeigt deren Verlauf in ihren eigenen Worten.
 
-**Häufigkeit.** Solange das Paket in Peek geöffnet ist, oder an seinem Zustelltag mit aktiven Benachrichtigungen, prüft Peek es bis zu alle 10 Minuten, und alle 2 Minuten ab 6:00 Uhr Ortszeit an dem Tag, an dem GLS US es auf Zustelltour schickt; sonst stündlich. Nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Benachrichtigungen decken „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ ab.
+**Häufigkeit.** Solange das Paket in Peek geöffnet ist, oder an seinem Zustelltag mit aktiven Benachrichtigungen, prüft Peek es bis zu alle 10 Minuten, und alle 2 Minuten ab 6:00 Uhr Ortszeit an dem Tag, an dem GLS US es auf Zustelltour schickt, solange der eigene Tracker von GLS US antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten); sonst stündlich. Nach zwei Tagen ohne Neuigkeiten (12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Benachrichtigungen decken „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ ab.
 
 Peek kann weder GLS US oder den Shop kontaktieren noch die Zustellung ändern oder Reklamationen einreichen.
 

@@ -86,7 +86,7 @@ Klientų aptarnavimą Allegro Delivery siuntoms, įskaitant Allegro One, atlieka
 
 Ji skaito Allegro sekimą anglų kalba, arba lenkų kalba, jei naudoji Peek lenkiškai, ir rodo formuluotes taip, kaip jos parašytos, kartu su istorija ir pristatymo laiku. Allegro nepateikia vietovių, tad žemėlapyje nėra ko pažymėti, taip pat nepateikia atsiėmimo punkto pavadinimo, numatomo pristatymo, svorio ar siuntėjo.
 
-Kol laikai siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, ji tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai Allegro One nuskenuoja siuntą pristatymui, kol atsako paties Allegro One sekimas (tik per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu atveju kas valandą. Ji gali pranešti apie kiekvieną skenavimą, tik svarbius žingsnius arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą.
+Kol laikai siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, ji tikrina iki kas 10 minučių arba kas 2 minutes nuo 6:00 vietos laiku tą dieną, kai Allegro One nuskenuoja siuntą pristatymui, kol atsako paties Allegro One sekimas (tik per sekimo paslaugas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu atveju kas valandą. Ji gali pranešti apie kiekvieną skenavimą, tik svarbius žingsnius arba tik pristatymo dieną. Po dviejų dienų be naujienų (12 valandų, kol siunta dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas.
 
 ## Klausimai apie Allegro One sekimą
 

@@ -84,7 +84,7 @@ Peek liest JCEXs eigenes Tracking aus und zeigt den Status, den Verlauf mit dem 
 
 Da JCEX keinen zustellenden Paketdienst benennt und Peek die zweite Nummer nicht liest, bleibt Peek bis zum Schluss bei der JCEX-Nummer, statt auf USPS oder Colissimo umzuschalten, deren Scans über JCEXs Verlauf einlaufen. Ein voraussichtliches Lieferdatum, den Tarif oder einen Zustellnachweis zeigt Peek für JCEX nicht an.
 
-Peek prüft bis zu alle 10 Minuten — oder ab 6:00 Uhr Ortszeit an dem Tag, an dem das Paket in Zustellung geht, alle 2 Minuten —, solange JCEXs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Du kannst dich über „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ benachrichtigen lassen. Nach zwei Tagen ohne Neuigkeiten (12 Stunden, solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich. Peek kann weder JCEX noch den Verkäufer für dich kontaktieren.
+Peek prüft bis zu alle 10 Minuten — oder ab 6:00 Uhr Ortszeit an dem Tag, an dem das Paket in Zustellung geht, alle 2 Minuten —, solange JCEXs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Du kannst dich über „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ benachrichtigen lassen. Nach zwei Tagen ohne Neuigkeiten (12 Stunden, solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Peek kann weder JCEX noch den Verkäufer für dich kontaktieren.
 
 ## Fragen zur JCEX-Sendungsverfolgung
 

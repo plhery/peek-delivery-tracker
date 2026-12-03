@@ -84,7 +84,7 @@ A Peek a JCEX saját nyomkövetését olvassa, és megmutatja az állapotot, az 
 
 Mivel a JCEX nem nevez meg kézbesítő fuvarozót, és a Peek nem olvassa a második számot, a Peek a végéig a JCEX-számot követi ahelyett, hogy átváltana a USPS-re vagy a Colissimóra, amelyek szkenjei a JCEX előzményein keresztül érkeznek. A JCEX-nél nem mutat várható kézbesítési dátumot, szolgáltatást vagy kézbesítési igazolást.
 
-Akár 10 percenként ellenőriz, vagy helyi idő szerint reggel 6 órától 2 percenként azon a napon, amikor a csomag kiszállításra kerül, amíg a JCEX saját nyomkövetője válaszol (csak nyomkövető szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként). Értesíthet minden szkennelésről, csak a fontos lépésekről vagy „Delivery only” módban. Két nap hírek nélkül (12 óra, amíg a csomag még „Label created” vagy „Received by carrier” állapotot mutat) a Peek óránként ellenőriz. Nem tud helyetted kapcsolatba lépni a JCEX-szel vagy az eladóval.
+Akár 10 percenként ellenőriz, vagy helyi idő szerint reggel 6 órától 2 percenként azon a napon, amikor a csomag kiszállításra kerül, amíg a JCEX saját nyomkövetője válaszol (csak nyomkövető szolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként). Értesíthet minden szkennelésről, csak a fontos lépésekről vagy „Delivery only” módban. Két nap hírek nélkül (12 óra, amíg a csomag még „Label created” vagy „Received by carrier” állapotot mutat) a Peek óránként ellenőriz, ha pedig a csomag hét napja újdonság nélkül áll „Label created” állapotban, 6 óránként. Nem tud helyetted kapcsolatba lépni a JCEX-szel vagy az eladóval.
 
 ## Kérdések a JCEX csomagkövetésről
 

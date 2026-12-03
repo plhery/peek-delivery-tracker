@@ -84,7 +84,7 @@ Peek čita sopstveno praćenje JCEX-a i prikazuje status, istoriju sa mestom sva
 
 Pošto JCEX ne imenuje dostavnog prevoznika i Peek ne čita drugi broj, Peek prati JCEX broj do kraja umesto prebacivanja na USPS ili Colissimo, čiji skenovi stižu kroz istoriju JCEX-a. Za JCEX ne prikazuje očekivani datum dostave, uslugu ni dokaz o dostavi.
 
-Proverava do svakih 10 minuta, ili na svaka 2 minuta od 6.00 po lokalnom vremenu na dan kad paket krene na dostavu, dok odgovara sopstveno praćenje JCEX-a (samo preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan). Može da vas obaveštava o svakom skenu, samo važnim koracima ili „Delivery only”. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”) Peek proverava na sat vremena. Ne može umesto vas kontaktirati JCEX ni prodavca.
+Proverava do svakih 10 minuta, ili na svaka 2 minuta od 6.00 po lokalnom vremenu na dan kad paket krene na dostavu, dok odgovara sopstveno praćenje JCEX-a (samo preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan). Može da vas obaveštava o svakom skenu, samo važnim koracima ili „Delivery only”. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”) Peek proverava na sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Ne može umesto vas kontaktirati JCEX ni prodavca.
 
 ## Pitanja o praćenju JCEX
 

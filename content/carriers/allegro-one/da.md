@@ -86,7 +86,7 @@ Allegro håndterer kundeservice for Allegro Delivery-pakker, herunder Allegro On
 
 Den læser Allegros sporing på engelsk, eller på polsk hvis du bruger Peek på polsk, og viser formuleringerne som skrevet, med historikken og leveringstiden. Allegro opgiver ingen steder, så der er intet at sætte på kortet, og heller ikke navn på afhentningssted, forventet levering, vægt eller afsender.
 
-Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker den op til hvert 10. minut, eller hvert 2. minut fra kl. 6.00 lokal tid på den dag Allegro One scanner pakken ude til levering, så længe Allegro Ones egen sporer svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. Den kan give dig besked om hver scanning, kun vigtige trin eller kun på leveringsdagen. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time.
+Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået til, tjekker den op til hvert 10. minut, eller hvert 2. minut fra kl. 6.00 lokal tid på den dag Allegro One scanner pakken ude til levering, så længe Allegro Ones egen sporer svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag); ellers hver time. Den kan give dig besked om hver scanning, kun vigtige trin eller kun på leveringsdagen. Efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created".
 
 ## Spørgsmål om Allegro One-sporing
 

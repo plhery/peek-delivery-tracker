@@ -84,7 +84,7 @@ Peek leest de eigen tracking van JCEX en toont de status, de geschiedenis met de
 
 Omdat JCEX geen bezorgende vervoerder noemt en Peek het tweede nummer niet leest, volgt Peek het JCEX-nummer tot het einde in plaats van over te schakelen op USPS of Colissimo, waarvan de scans via de geschiedenis van JCEX binnenkomen. Het toont voor JCEX geen verwachte bezorgdatum, dienst of afleverbewijs.
 
-Peek controleert tot eens per 10 minuten, of elke 2 minuten vanaf 6:00 lokale tijd op de dag dat het pakket onderweg is voor bezorging, zolang de eigen tracker van JCEX antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag). Peek kan je een melding sturen voor elke scan, alleen belangrijke stappen of "Delivery only". Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur. Het kan niet namens jou contact opnemen met JCEX of de verkoper.
+Peek controleert tot eens per 10 minuten, of elke 2 minuten vanaf 6:00 lokale tijd op de dag dat het pakket onderweg is voor bezorging, zolang de eigen tracker van JCEX antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag). Peek kan je een melding sturen voor elke scan, alleen belangrijke stappen of "Delivery only". Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Het kan niet namens jou contact opnemen met JCEX of de verkoper.
 
 ## Vragen over JCEX-tracking
 

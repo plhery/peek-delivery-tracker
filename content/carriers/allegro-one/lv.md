@@ -86,7 +86,7 @@ Klientu servisu Allegro Delivery pakām, tostarp Allegro One, nodrošina Allegro
 
 Tā lasa Allegro izsekošanu angļu valodā vai poļu valodā, ja lieto Peek poļu valodā, un rāda formulējumus tā, kā tie uzrakstīti, ar vēsturi un piegādes laiku. Allegro nesniedz vietas, tāpēc kartē nav nekā atzīmējama, kā arī nedod saņemšanas punkta nosaukumu, paredzamo piegādi, svaru vai sūtītāju.
 
-Kamēr sūtījums tev ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tā pārbauda līdz katrām 10 minūtēm vai ik pēc 2 minūtēm no 6:00 pēc vietējā laika tajā dienā, kad Allegro One noskenē sūtījumu piegādei, kamēr atbild paša Allegro One izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz katrām 15 minūtēm tajā dienā); citādi reizi stundā. Tā var paziņot par katru skenējumu, tikai svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā.
+Kamēr sūtījums tev ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, tā pārbauda līdz katrām 10 minūtēm vai ik pēc 2 minūtēm no 6:00 pēc vietējā laika tajā dienā, kad Allegro One noskenē sūtījumu piegādei, kamēr atbild paša Allegro One izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz katrām 15 minūtēm tajā dienā); citādi reizi stundā. Tā var paziņot par katru skenējumu, tikai svarīgiem soļiem vai tikai piegādes dienā. Pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“.
 
 ## Jautājumi par Allegro One izsekošanu
 

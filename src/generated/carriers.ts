@@ -24240,6 +24240,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e30613"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-pakket-volgen",
+      "title": "Econt volgen: zendingsnummer, statussen en kantoren",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "ceska-posta",
       "catalog": "ceska-posta",
       "slug": "ceska-posta-pakket-volgen",
@@ -24826,6 +24834,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3fa7ff"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-spara-paket",
+      "title": "Spåra Econt: försändelsenummer, statusar och kontor",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "matkahuolto",
       "catalog": "matkahuolto",
       "slug": "matkahuolto-spara-paket",
@@ -25324,6 +25340,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005ca9"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-sporing",
+      "title": "Econt-sporing: forsendelsesnummer, statusser og kontorer",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "dao",
       "catalog": "dao",
       "slug": "dao-spor-pakke",
@@ -25788,6 +25812,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Ecoscooting sporing: statuser, hentesteder og kontakt",
       "name": "Ecoscooting",
       "color": "#3fa7ff"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-sporing",
+      "title": "Econt-sporing: sendingsnummer, statuser og kontorer",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "slovenska-posta",
@@ -26272,6 +26304,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-paketin-seuranta",
+      "title": "Econt-seuranta: lähetysnumero, tilat ja toimipisteet",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "slovenska-posta",
       "catalog": "slovenska-posta",
       "slug": "slovenska-posta-lahetyksen-seuranta",
@@ -26754,6 +26794,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3fa7ff"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-sledovani-zasilek",
+      "title": "Sledování Econt: číslo zásilky, stavy a pobočky",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "ceska-posta",
       "catalog": "ceska-posta",
       "slug": "ceska-posta-sledovani-zasilek",
@@ -27186,6 +27234,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Ecoscooting sledovanie: stavy, výdajné miesta a kontakt",
       "name": "Ecoscooting",
       "color": "#3fa7ff"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-sledovanie-zasielok",
+      "title": "Sledovanie Econt: číslo zásielky, stavy a pobočky",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "express-one",
@@ -27644,6 +27700,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "FAN Courier csomagkövetés: AWB szám, státuszok és FANbox",
       "name": "FAN Courier",
       "color": "#0f2345"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-csomagkovetes",
+      "title": "Econt követés: küldeményszám, állapotok és irodák",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "express-one",

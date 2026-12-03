@@ -1250,6 +1250,10 @@ language decides.
 
 `contracts/openapi.json` generates the TypeScript and Swift API types and the iPhone's
 offline carrier catalog. `/api/carriers` serves the catalog with ETag so installed apps pick
-up new carriers without a release; native carrier ids are plain strings, so unknown values
-decode safely. `contracts/fixtures/delivery-api.json` is decoded by both TypeScript and
+up carrier changes without a release; native carrier ids are plain strings, so unknown values
+decode safely. The released apps refuse a catalog over 4 MiB and read every carrier in it, so
+it serves the carriers it served when it neared 2 MiB
+([`servedCarrierIds.json`](../src/server/servedCarrierIds.json)), without what they read no
+differently ([`servedCarrierCatalog.ts`](../src/server/servedCarrierCatalog.ts)). An app shows
+a parcel of a carrier added since as the unknown carrier's. `contracts/fixtures/delivery-api.json` is decoded by both TypeScript and
 Swift tests to catch payload drift.

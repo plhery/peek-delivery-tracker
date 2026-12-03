@@ -2,11 +2,13 @@ import { createHash } from 'node:crypto';
 import contract from '../../../contracts/openapi.json';
 import { apiRoute } from '../../../src/server/api';
 import { guidePagesOn } from '../../../src/server/guideSettings';
+import { type CatalogCarrier, servedCarriers } from '../../../src/server/servedCarrierCatalog';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const carriers = contract['x-carriers'];
+/** The released apps' format, whose carriers and fields stay as they were (`servedCarriers`). */
+const carriers = servedCarriers(contract['x-carriers'] as unknown as Record<string, CatalogCarrier>);
 const digest = createHash('sha256').update(JSON.stringify(carriers)).digest('hex');
 /**
  * The catalog's fingerprint, which also covers whether the site serves its guides and carriers' pages, so an app that

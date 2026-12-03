@@ -82,6 +82,14 @@ describe('Native localization references', () => {
     assert.deepEqual([...nativeLocalizationReferences(source, catalogKeys)], ['welcome.title']);
   });
 
+  it('ignores SF Symbol names that share a localization prefix', () => {
+    const source = `
+      Image(systemName: "welcome.rack").font(.caption)
+      Label(localizer.text("auth.title"), systemImage: "auth.circle")
+    `;
+    assert.deepEqual([...nativeLocalizationReferences(source, catalogKeys)], ['auth.title']);
+  });
+
   it('keeps missing translations in labels and accessibility copy', () => {
     const source = `
       Text(localizer.text("welcome.missingTitle"))

@@ -781,7 +781,7 @@ struct AccountView: View {
     private var serverGroup: some View {
         SettingsGroup(title: localizer.text("server.advanced")) {
             let row = SettingsRow(title: localizer.text("server.title"),
-                                  value: ServerSetting.storedChoice()?.instance.name ?? localizer.text("server.peek"), chevron: true)
+                                  value: ServerSettingsView.name(of: session.configuration, localizer: localizer), chevron: true)
             #if os(macOS)
             Button { showingServer = true } label: { row }
                 .sheet(isPresented: $showingServer) {
@@ -1406,8 +1406,12 @@ struct ServerSettingsView: View {
     private struct Target { let choice: ServerChoice? }
 
     private var onPeek: Bool { session.configuration.storageSuffix.isEmpty }
-    private var currentName: String {
-        onPeek ? localizer.text("server.peek") : ServerSetting.storedChoice()?.instance.name ?? session.configuration.apiBaseURL.host ?? ""
+    private var currentName: String { Self.name(of: session.configuration, localizer: localizer) }
+
+    /// The server the app works with, by name: Peek's, or the one chosen here.
+    static func name(of configuration: AppConfiguration, localizer: Localizer) -> String {
+        configuration.storageSuffix.isEmpty ? localizer.text("server.peek")
+            : ServerSetting.storedChoice()?.instance.name ?? configuration.apiBaseURL.host ?? ""
     }
 
     var body: some View {

@@ -492,6 +492,8 @@ final class ServerSettingTests: XCTestCase {
         let instance = try ServerSetting.instance(from: answer, status: 200).get()
         XCTAssertEqual(instance.name, "Parcels")
         XCTAssertEqual(ServerSetting.instance(from: answer, status: 503), .failure(.unreachable))
+        XCTAssertEqual(ServerSetting.instance(from: answer, status: 429), .failure(.unreachable))
+        XCTAssertEqual(ServerSetting.instance(from: Data("<html>".utf8), status: 404), .failure(.notPeek))
         XCTAssertEqual(ServerSetting.instance(from: Data("<html>".utf8), status: 200), .failure(.notPeek))
         let older = Data(String(decoding: answer, as: UTF8.self).replacingOccurrences(of: "\"apiVersion\":1", with: "\"apiVersion\":0").utf8)
         XCTAssertEqual(ServerSetting.instance(from: older, status: 200), .failure(.tooOld))

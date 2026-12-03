@@ -431,6 +431,7 @@ struct SignInView: View {
     @State private var working = false
     @State private var activeProvider: String?
     @State private var errorMessage: String?
+    @State private var choosingServer = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// VoiceOver goes to the code's field once the code is sent, as the form it replaces leaves.
     @AccessibilityFocusState private var codeFocused: Bool
@@ -505,6 +506,7 @@ struct SignInView: View {
                         .accessibilityHint(localizer.text("welcome.demoDescription"))
                         .disabled(working)
                         .padding(.top, 12)
+                        serverButton
                     } else {
                         privacyNotice.padding(.top, 12)
                     }
@@ -524,6 +526,40 @@ struct SignInView: View {
             guard step == .code else { return }
             do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
             codeFocused = true
+        }
+    }
+
+    /// The server the reader signs in to, which they can change before ever using Peek's: on a first open, Settings
+    /// is out of reach until a parcel is in. Another server shows by its address, which its name may not tell from Peek.
+    private var serverButton: some View {
+        let configuration = session.configuration
+        let name = configuration.storageSuffix.isEmpty ? ServerSettingsView.name(of: configuration, localizer: localizer)
+            : configuration.apiBaseURL.host ?? ServerSettingsView.name(of: configuration, localizer: localizer)
+        return Button { choosingServer = true } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "server.rack").font(.caption)
+                Text(name)
+            }
+            .font(.footnote)
+            .foregroundStyle(Brand.secondaryText)
+            .frame(minHeight: 44)
+        }
+        .buttonStyle(TactileButtonStyle())
+        .accessibilityLabel(Text(verbatim: "\(localizer.text("server.title")), \(name)"))
+        .accessibilityIdentifier("auth.server")
+        .disabled(working)
+        .sheet(isPresented: $choosingServer) {
+            NavigationStack {
+                ServerSettingsView()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(localizer.text("common.close")) { choosingServer = false }
+                        }
+                    }
+            }
+            #if os(macOS)
+            .frame(minWidth: 460, minHeight: 540)
+            #endif
         }
     }
 

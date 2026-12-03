@@ -237,9 +237,12 @@ enum ServerSetting {
         return origin.url
     }
 
-    /// What a server's answer to `/api/public/instance` means.
+    /// What a server's answer to `/api/public/instance` means. A site that refuses the address, such as with a 404, is
+    /// there but not Peek; one that fails, is too busy or timed out may be Peek, down for now.
     static func instance(from data: Data, status: Int) -> Result<InstanceResponse, Failure> {
-        guard (200..<300).contains(status) else { return .failure(.unreachable) }
+        guard (200..<300).contains(status) else {
+            return .failure((400..<500).contains(status) && status != 408 && status != 429 ? .notPeek : .unreachable)
+        }
         guard let instance = try? JSONDecoder().decode(InstanceResponse.self, from: data) else {
             return .failure(.notPeek)
         }

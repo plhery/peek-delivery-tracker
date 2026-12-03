@@ -20330,6 +20330,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-otslezhivanie",
+      "title": "Отслеживание GOFO Italy: номера GFIT, статусы и жалобы",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-otslezhivanie",
@@ -23646,6 +23654,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-vidstezhennia",
+      "title": "Відстеження GOFO Italy: номери GFIT, статуси і скарги",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-vidstezhennia",
@@ -24149,6 +24165,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-pakket-volgen",
       "title": "GOFO France volgen: GFFR-nummers, statussen en hulp",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-pakket-volgen",
+      "title": "GOFO Italy volgen: GFIT-nummers, statussen en klachten",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {
@@ -24746,6 +24770,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-spara-paket",
+      "title": "Spåra GOFO Italy: GFIT-nummer, statusar och klagomål",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-spara-paket",
@@ -25244,6 +25276,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-sporing",
+      "title": "GOFO Italy-sporing: GFIT-numre, statusser og klager",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-spor-pakke",
@@ -25699,6 +25739,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-sporing",
       "title": "GOFO France sporing: GFFR-numre, statuser og hjelp",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-sporing",
+      "title": "GOFO Italy-sporing: GFIT-numre, statuser og klager",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {
@@ -26173,6 +26221,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-paketin-seuranta",
       "title": "GOFO France -seuranta: GFFR-numerot, tilat ja apu",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-paketin-seuranta",
+      "title": "GOFO Italy -seuranta: GFIT-numerot, tilat ja valitukset",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {
@@ -26666,6 +26722,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-sledovani-zasilek",
+      "title": "Sledování GOFO Italy: čísla GFIT, stavy a reklamace",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-sledovani-zasilek",
@@ -27097,6 +27161,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-sledovanie-zasielok",
       "title": "Sledovanie GOFO France: čísla GFFR, stavy a pomoc",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-sledovanie-zasielok",
+      "title": "Sledovanie GOFO Italy: čísla GFIT, stavy a sťažnosti",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {
@@ -27539,6 +27611,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-nyomkovetes",
       "title": "GOFO France nyomkövetés: GFFR számok, állapotok",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-csomagkovetes",
+      "title": "GOFO Italy követés: GFIT számok, állapotok és panaszok",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {

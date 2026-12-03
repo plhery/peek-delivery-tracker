@@ -39,7 +39,7 @@ GOFO adds its support phone and email to some scan lines; Peek drops that line, 
 
 ## GOFO Canada parcel late, missed or missing
 
-**Not moving.** If only `Shipping Label Created` shows, GOFO doesn't have the parcel yet: the shop still has to hand it over. Peek keeps asking GOFO, and if four days pass without a new scan before the parcel is out for delivery, Peek's parcel page says so. More on [tracking that isn't updating](guide:tracking-not-updating).
+**Not moving.** If only `Shipping Label Created` shows, GOFO doesn't have the parcel yet: the shop still has to hand it over, and from the next day Peek says "The sender hasn’t handed it to GOFO Canada yet." Peek keeps asking GOFO, and if four days pass without a new scan once GOFO has the parcel, before it is out for delivery, Peek's parcel page says so. More on [tracking that isn't updating](guide:tracking-not-updating).
 
 **Missed delivery.** A failed attempt shows as "Delivery attempted", with GOFO's reason in the scan line. GOFO says a parcel that was out for delivery typically gets a new attempt within 24 hours; with an address problem, such as a missing apartment number, it may go back to the local warehouse while the address is checked. What happens next is up to GOFO and the shop: see [missed deliveries](guide:missed-delivery) for what to check. If a text asks you to pay to get a GOFO parcel redelivered, read [delivery scam texts](guide:delivery-scam-texts) before you click anything.
 
@@ -68,7 +68,7 @@ Peek reads GOFO Canada's own tracking: the status, each scan with its time and t
 
 While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day GOFO scans it out for delivery, from 6 a.m. local time at the newest scan's place, every 2 minutes while GOFO's own tracker answers. Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly however you follow it, and every 6 hours after seven days at "Label created".
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GOFO Canada" link to GOFO's Canadian customer service page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GOFO Canada" link to GOFO's Canadian customer service page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A parcel showing only `Shipping Label Created` gets neither note: Peek says "The sender hasn’t handed it to GOFO Canada yet."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't book a redelivery or contact GOFO or the shop for you.
 

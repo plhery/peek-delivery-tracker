@@ -46,7 +46,7 @@ Jeśli [YunExpress](carrier:yunexpress) przekazał paczkę do GOFO Italy, śledz
 
 ## Paczka GOFO opóźniona, niedoręczona, zaginiona lub uszkodzona
 
-**Brak aktualizacji.** Peek nadal pyta GOFO. Jeśli przed wyjazdem do doręczenia miną cztery dni bez nowego skanu, Peek to sygnalizuje („Brak aktualizacji od …” z dniem ostatniego skanu) i wyświetla link do strony pomocy GOFO Italy („Poproś przewoźnika GOFO Italy o pomoc”). Zobacz też [dlaczego śledzenie nie aktualizuje się](guide:tracking-not-updating).
+**Brak aktualizacji.** Peek nadal pyta GOFO. Jeśli przed wyjazdem do doręczenia miną cztery dni bez nowego skanu, Peek to sygnalizuje („Brak aktualizacji od …” z dniem ostatniego skanu) i wyświetla link do strony pomocy GOFO Italy („Poproś przewoźnika GOFO Italy o pomoc”). Gdy widać tylko wiersz o przygotowaniu paczki przez nadawcę, Peek od następnego dnia pisze na stronie paczki zamiast tego „Nadawca nie przekazał jej jeszcze przewoźnikowi GOFO Italy.” Zobacz też [dlaczego śledzenie nie aktualizuje się](guide:tracking-not-updating).
 
 **Nieudane doręczenie.** Po każdym wpisie `Consegna fallita` z kodem alertu GOFO — niezależnie czy po `tipo:` widnieje `Destinatario assente`, `L'indirizzo è errato`, czy inny powód — Peek wyświetla „Próba doręczenia”. Dalsze kroki zależą od GOFO: sprawdź [nieudane doręczenie](guide:missed-delivery).
 
@@ -68,7 +68,7 @@ AGCOM może nakazać zwrot kosztów lub przewidziane przepisami odszkodowanie, a
 
 ## Obsługa klienta GOFO Italy
 
-Strona pomocy GOFO Italy znajduje się na jej włoskim serwisie gofo.com, a Peek linkuje do niej jako „Poproś przewoźnika GOFO Italy o pomoc”, gdy przed wyjazdem do doręczenia miną cztery dni bez nowego skanu. Spółka GOFO Italia s.r.l. ma siedzibę pod adresem Via Juan Manuel Fangio 11, 20045 Lainate (MI). Przygotuj numer `GFIT` lub `CIIT` oraz numer zamówienia. AGCOM przypomina też, że każdy operator pocztowy musi zapewniać użytkownikom bezpłatne kanały komunikacji.
+Strona pomocy GOFO Italy znajduje się na jej włoskim serwisie gofo.com, a Peek linkuje do niej jako „Poproś przewoźnika GOFO Italy o pomoc”, gdy GOFO ma już paczkę, a przed wyjazdem do doręczenia miną cztery dni bez nowego skanu. Spółka GOFO Italia s.r.l. ma siedzibę pod adresem Via Juan Manuel Fangio 11, 20045 Lainate (MI). Przygotuj numer `GFIT` lub `CIIT` oraz numer zamówienia. AGCOM przypomina też, że każdy operator pocztowy musi zapewniać użytkownikom bezpłatne kanały komunikacji.
 
 ## Śledzenie przesyłki GOFO Italy w Peek
 

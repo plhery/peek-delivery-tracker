@@ -46,7 +46,7 @@ GOFO 查询系统还会把包裹归入大类状态：`Avviso` 表示 GOFO 标记
 
 ## GOFO Italy 包裹延误、派送未成功、丢失或破损
 
-**没有新动态。** Peek 会持续向 GOFO 查询。如果包裹在进入派送前连续四天没有新扫描，Peek 包裹页面会给出提示，并提供指向 GOFO Italy 帮助页的“向 GOFO Italy 寻求帮助”链接。另见[为什么物流停止更新](guide:tracking-not-updating)（英文）。
+**没有新动态。** Peek 会持续向 GOFO 查询。如果包裹在进入派送前连续四天没有新扫描，Peek 包裹页面会给出提示，并提供指向 GOFO Italy 帮助页的“向 GOFO Italy 寻求帮助”链接。如果只有寄件人备货的那一行，包裹页面从第二天起改为显示“寄件人还没有把包裹交给 GOFO Italy。”另见[为什么物流停止更新](guide:tracking-not-updating)（英文）。
 
 **派送未成功。** 出现 `Consegna fallita, tipo:Destinatario assente`、`Consegna fallita, tipo:L'indirizzo è errato` 或 `tipo:` 后带其他原因的失败记录时，Peek 均显示为“派送未成功”。后续安排由 GOFO 决定，排查建议见[错过派送怎么办](guide:missed-delivery)（英文）。
 
@@ -68,7 +68,7 @@ AGCOM 可裁定按规退款或赔偿，但不裁定额外损害赔偿；如需�
 
 ## GOFO Italy 客服与公司信息
 
-GOFO Italy 的帮助页面位于其意大利网站 gofo.com；包裹在派送前连续四天无新扫描时，Peek 会通过“向 GOFO Italy 寻求帮助”直接链接到该页。背后运营主体为 GOFO Italia s.r.l.，注册地址为 Via Juan Manuel Fangio 11, 20045 Lainate (MI)。联系前请准备好 `GFIT` 或 `CIIT` 单号以及订单号。
+GOFO Italy 的帮助页面位于其意大利网站 gofo.com；包裹已在 GOFO 手中、派送前连续四天无新扫描时，Peek 会通过“向 GOFO Italy 寻求帮助”直接链接到该页。背后运营主体为 GOFO Italia s.r.l.，注册地址为 Via Juan Manuel Fangio 11, 20045 Lainate (MI)。联系前请准备好 `GFIT` 或 `CIIT` 单号以及订单号。
 
 ## 使用 Peek 跟踪 GOFO Italy 包裹
 

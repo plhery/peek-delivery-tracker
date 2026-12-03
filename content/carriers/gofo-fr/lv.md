@@ -47,7 +47,7 @@ GOFO izsekošana sūtījumus iedala arī plašās kategorijās. `Alerte` ir GOFO
 
 **Cik ilgi tas aizņem?** GOFO norāda, ka sūtījums parasti tiek piegādāts trīs līdz piecu darba dienu laikā pēc ierašanās Francijā un vienas līdz divu darba dienu laikā pēc tam, kad izsekošana parāda „En cours de livraison“ (GOFO termins, ne Peek statuss); precīzu piegādes laiku GOFO nevar sniegt. Sūtījumam no ārpuses ES vispirms jāiziet muita: kamēr tas nav reģistrēts GOFO noliktavā, izsekošana var nekustēties. Par muitu, PVN un kopš 2026. gada 1. novembra spēkā esošo 2 € apstrādes maksu par produkta veidu skatiet [muitā aizturēti sūtījumi](guide:customs).
 
-**Nekustas.** Peek turpina jautāt GOFO. Ja paiet četras dienas bez jauna skenējuma, pirms sūtījums ir izbraucis piegādē, Peek sūtījuma lapa par to paziņo un sniedz saiti uz GOFO France palīdzības lapu („Get help from GOFO France“). GOFO lūdz ar to sazināties, ja Francijā vai ES nekas nemainās ilgāk par piecām darba dienām. Skatiet arī [kāpēc izsekošana pārstāj atjaunoties](guide:tracking-not-updating).
+**Nekustas.** Peek turpina jautāt GOFO. Ja paiet četras dienas bez jauna skenējuma, pirms sūtījums ir izbraucis piegādē, Peek sūtījuma lapa par to paziņo un sniedz saiti uz GOFO France palīdzības lapu („Get help from GOFO France“). Ja redzams tikai `Votre colis est en cours de préparation par l'expéditeur` vai `Expédition en transit vers GOFO`, no nākamās dienas lapa tā vietā raksta „The sender hasn’t handed it to GOFO France yet.“ GOFO lūdz ar to sazināties, ja Francijā vai ES nekas nemainās ilgāk par piecām darba dienām. Skatiet arī [kāpēc izsekošana pārstāj atjaunoties](guide:tracking-not-updating).
 
 **Nokavēta piegāde.** Pēc `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek rāda „Delivery attempted“; neveiksmīgs mēģinājums ar citu iemeslu aiz `motif :` parādās kā „Needs attention“. GOFO veic līdz trim piegādes mēģinājumiem; ja tie neizdodas, tas glabā sūtījumu noliktavā 14 dienas: šajā laikā sazinieties, lai vienotos par jaunu piegādi, citādi sūtījums dodas atpakaļ pie sūtītāja. GOFO nepiedāvā saņemšanas punktu, piegādes datuma maiņu vai atgriešanu pēc pieprasījuma: lai nosūtītu atpakaļ nevajadzīgu sūtījumu, kārtojiet to caur veikalu. Kad neesat mājās, kurjers var atstāt sūtījumu arī jūsu pastkastītē vai pie kaimiņa: paziņojiet GOFO iepriekš, ja to nevēlaties. Lai mainītu adresi, izmantojiet veidlapu, kas nosūtīta no cs@fr.gofo.com, pirms sūtījums tiek nodots kurjeram; ja to nesaņēmāt vai saite ir beigusies, ātri sazinieties ar GOFO. Ko pārbaudīt, skatiet [nokavēta piegāde](guide:missed-delivery).
 
@@ -59,7 +59,7 @@ GOFO izsekošana sūtījumus iedala arī plašās kategorijās. `Alerte` ir GOFO
 
 ## GOFO France klientu apkalpošana
 
-GOFO France palīdzības lapa atrodas GOFO Francijas vietnē gofo.com, un Peek uz to ved ar „Get help from GOFO France“, kad paiet četras dienas bez jauna skenējuma, pirms sūtījums dodas piegādē. Uz 2026. gada 10. novembri saņēmējiem tika norādīti šādi kontakti:
+GOFO France palīdzības lapa atrodas GOFO Francijas vietnē gofo.com, un Peek uz to ved ar „Get help from GOFO France“, kad sūtījums jau ir pie GOFO un paiet četras dienas bez jauna skenējuma, pirms tas dodas piegādē. Uz 2026. gada 10. novembri saņēmējiem tika norādīti šādi kontakti:
 
 - **Tālrunis:** +33 9 70 70 90 65, no pirmdienas līdz piektdienai plkst. 9.00–18.00, izņemot svētku dienas;
 - **E-pasts:** cs@fr.gofo.com.

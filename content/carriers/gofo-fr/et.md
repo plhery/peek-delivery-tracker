@@ -47,7 +47,7 @@ GOFO jälgimine jaotab pakid ka laiematesse kategooriatesse. `Alerte` on GOFO m�
 
 **Kui kaua see aega võtab?** GOFO sõnul toimetatakse pakk tavaliselt kohale kolme kuni viie tööpäeva jooksul pärast Prantsusmaale jõudmist ning ühe kuni kahe tööpäeva jooksul pärast seda, kui jälgimine näitab „En cours de livraison“ (GOFO enda väljend, mitte Peeki staatus); täpset tarneaega GOFO anda ei saa. Väljastpoolt EL-i saabuv pakk peab esmalt läbima tolli: kuni seda pole GOFO laos registreeritud, ei pruugi jälgimine liikuda. Tollimaksude, käibemaksu ja alates 1. novembrist 2026 kehtiva 2 € käitlemistasu kohta tooteliigi pealt vaata [tollis kinni peetud pakid](guide:customs).
 
-**Ei liigu.** Peek küsib GOFO-lt edasi. Kui enne paki kohaletoimetamisele minekut möödub neli päeva uue skaneeringuta, annab Peeki pakileht sellest teada ja lingib GOFO France'i abilehele („Get help from GOFO France“). GOFO palub ühendust võtta, kui Prantsusmaal või EL-is ei muutu midagi kauem kui viis tööpäeva. Vaata ka [miks jälgimine enam ei uuene](guide:tracking-not-updating).
+**Ei liigu.** Peek küsib GOFO-lt edasi. Kui enne paki kohaletoimetamisele minekut möödub neli päeva uue skaneeringuta, annab Peeki pakileht sellest teada ja lingib GOFO France'i abilehele („Get help from GOFO France“). Kui näha on ainult `Votre colis est en cours de préparation par l'expéditeur` või `Expédition en transit vers GOFO`, kirjutab leht järgmisest päevast hoopis „The sender hasn’t handed it to GOFO France yet.“ GOFO palub ühendust võtta, kui Prantsusmaal või EL-is ei muutu midagi kauem kui viis tööpäeva. Vaata ka [miks jälgimine enam ei uuene](guide:tracking-not-updating).
 
 **Luhtunud tarne.** Pärast `Échec de la livraison, motif : Le destinataire n'est pas chez lui` näitab Peek „Delivery attempted“; ebaõnnestunud katse mõne muu põhjusega sõna `motif :` järel kuvatakse olekuna „Needs attention“. GOFO teeb kuni kolm tarnekatset; kui need nurjuvad, hoiab ta pakki oma laos 14 päeva: võta selle aja jooksul ühendust uue tarne kokkuleppimiseks, muidu läheb pakk saatjale tagasi. GOFO ei paku väljastuspunkti, tarnekuupäeva muutmist ega tagastamist nõudmisel: kui sa pakki enam ei soovi, korralda tagastus poe kaudu. Kui sind pole kodus, võib kuller jätta paki ka sinu postkasti või naabri kätte: teavita GOFO-t ette, kui sa seda ei soovi. Aadressi muutmiseks kasuta enne paki kullerile üleandmist aadressilt cs@fr.gofo.com saadetud vormi; kui sa seda ei saanud või link on aegunud, võta kiiresti ühendust GOFO-ga. Mida kontrollida, vaata lehelt [luhtunud tarne](guide:missed-delivery).
 
@@ -59,7 +59,7 @@ GOFO jälgimine jaotab pakid ka laiematesse kategooriatesse. `Alerte` on GOFO m�
 
 ## GOFO France'i klienditugi
 
-GOFO France'i abileht asub tema Prantsuse saidil gofo.com ja Peek lingib sellele tekstiga „Get help from GOFO France“, kui enne paki kohaletoimetamisele minekut möödub neli päeva uue skaneeringuta. Seisuga 10. november 2026 andis see saajatele järgmised kontaktid:
+GOFO France'i abileht asub tema Prantsuse saidil gofo.com ja Peek lingib sellele tekstiga „Get help from GOFO France“, kui pakk on juba GOFO käes ja enne kohaletoimetamisele minekut möödub neli päeva uue skaneeringuta. Seisuga 10. november 2026 andis see saajatele järgmised kontaktid:
 
 - **Telefon:** +33 9 70 70 90 65, esmaspäevast reedeni kell 9.00–18.00, välja arvatud riigipühad;
 - **E-post:** cs@fr.gofo.com.

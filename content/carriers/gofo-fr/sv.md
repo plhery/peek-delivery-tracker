@@ -47,7 +47,7 @@ GOFO:s spårning delar också in paket i breda kategorier. `Alerte` är ett prob
 
 **Hur lång tid tar det?** GOFO anger att ett paket vanligtvis levereras inom tre till fem arbetsdagar efter ankomst till Frankrike, och en till två arbetsdagar efter att spårningen visar "En cours de livraison" (GOFO:s term, inte en Peek-status); GOFO kan inte ge någon exakt leveranstid. Ett paket från utanför EU måste tullklareras först: tills det är registrerat på ett GOFO-lager rör sig spårningen kanske inte. Om tull, moms och hanteringsavgiften på 2 € per produktslag som gäller sedan den 1 november 2026, se [paket som fastnat i tullen](guide:customs).
 
-**Rör sig inte.** Peek fortsätter fråga GOFO. Om fyra dagar går utan ny skanning innan paketet är ute för leverans meddelar Peeks paketsida det och länkar till GOFO Frances hjälpsida ("Get help from GOFO France"). GOFO ber dig kontakta dem om inget ändras på mer än fem arbetsdagar i Frankrike eller EU. Se även [varför spårningen slutar uppdateras](guide:tracking-not-updating).
+**Rör sig inte.** Peek fortsätter fråga GOFO. Om fyra dagar går utan ny skanning innan paketet är ute för leverans meddelar Peeks paketsida det och länkar till GOFO Frances hjälpsida ("Get help from GOFO France"). Står det bara `Votre colis est en cours de préparation par l'expéditeur` eller `Expédition en transit vers GOFO` skriver sidan i stället från dagen efter "The sender hasn’t handed it to GOFO France yet." GOFO ber dig kontakta dem om inget ändras på mer än fem arbetsdagar i Frankrike eller EU. Se även [varför spårningen slutar uppdateras](guide:tracking-not-updating).
 
 **Missad leverans.** Efter `Échec de la livraison, motif : Le destinataire n'est pas chez lui` visar Peek "Delivery attempted"; ett misslyckat försök med en annan orsak efter `motif :` visas som "Needs attention". GOFO gör upp till tre leveransförsök; om de misslyckas förvaras paketet på lagret i 14 dagar: kontakta dem inom den tiden för att boka en ny leverans, annars går paketet tillbaka till avsändaren. GOFO erbjuder inget utlämningsställe, inget byte av leveransdag och ingen retur på begäran: för att skicka tillbaka ett paket du inte längre vill ha går du via butiken. När du inte är hemma kan chauffören även lämna paketet i din brevlåda eller hos en granne: säg till GOFO i förväg om du inte vill det. För att ändra adress använder du formuläret som skickats från cs@fr.gofo.com innan paketet lämnas över till chauffören; om du inte fått det eller om länken har löpt ut, kontakta GOFO snabbt. Se [missad leverans](guide:missed-delivery) för vad du bör kontrollera.
 
@@ -59,7 +59,7 @@ GOFO:s spårning delar också in paket i breda kategorier. `Alerte` är ett prob
 
 ## GOFO France kundtjänst
 
-GOFO Frances hjälpsida finns på den franska webbplatsen gofo.com, och Peek länkar till den som "Get help from GOFO France" när fyra dagar går utan ny skanning innan paketet är ute för leverans. Den 10 november 2026 angav den följande uppgifter för mottagare:
+GOFO Frances hjälpsida finns på den franska webbplatsen gofo.com, och Peek länkar till den som "Get help from GOFO France" när paketet finns hos GOFO och fyra dagar går utan ny skanning innan det är ute för leverans. Den 10 november 2026 angav den följande uppgifter för mottagare:
 
 - **Telefon:** +33 9 70 70 90 65, måndag till fredag kl. 9.00–18.00, utom helgdagar;
 - **E-post:** cs@fr.gofo.com.

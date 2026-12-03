@@ -46,7 +46,7 @@ Se a [YunExpress](carrier:yunexpress) entregou seu pacote à GOFO Italy, o rastr
 
 ## Pacote GOFO atrasado, entrega não realizada, extravio ou avaria
 
-**Sem movimento.** O Peek continua consultando a GOFO. Se passarem quatro dias sem nova leitura antes da saída para entrega, a página do pacote no Peek avisa e traz o link "Pedir ajuda a GOFO Italy" para a página de suporte italiana. Veja também [por que o rastreamento para de atualizar](guide:tracking-not-updating).
+**Sem movimento.** O Peek continua consultando a GOFO. Se passarem quatro dias sem nova leitura antes da saída para entrega, a página do pacote no Peek avisa e traz o link "Pedir ajuda a GOFO Italy" para a página de suporte italiana. Se aparecer só a linha de preparação do remetente, a partir do dia seguinte a página mostra, em vez disso, "O remetente ainda não entregou a encomenda a GOFO Italy." Veja também [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
 **Entrega não realizada.** Após `Consegna fallita, tipo:Destinatario assente` ou `Consegna fallita, tipo:L'indirizzo è errato`, o Peek exibe "Tentativa de entrega" — o mesmo vale para qualquer outro motivo após `tipo:`. O passo seguinte depende da GOFO: veja [entregas não realizadas](guide:missed-delivery) para saber o que conferir.
 
@@ -68,7 +68,7 @@ A AGCOM pode determinar reembolsos ou indenizações previstas nas normas, mas n
 
 ## Atendimento ao cliente da GOFO Italy
 
-A página de ajuda da GOFO Italy fica no site italiano em gofo.com, e o Peek exibe o link "Pedir ajuda a GOFO Italy" quando passam quatro dias sem novidade antes da saída para entrega. A empresa responsável, GOFO Italia s.r.l., tem sede registrada na Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tenha em mãos o código `GFIT` ou `CIIT` e o número do pedido.
+A página de ajuda da GOFO Italy fica no site italiano em gofo.com, e o Peek exibe o link "Pedir ajuda a GOFO Italy" quando o pacote, já com a GOFO, passa quatro dias sem novidade antes da saída para entrega. A empresa responsável, GOFO Italia s.r.l., tem sede registrada na Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tenha em mãos o código `GFIT` ou `CIIT` e o número do pedido.
 
 ## Como rastrear um pacote da GOFO Italy no Peek
 

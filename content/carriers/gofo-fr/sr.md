@@ -47,7 +47,7 @@ Praćenje GOFO-a razvrstava pošiljke i u široke kategorije. `Alerte` je proble
 
 **Koliko traje?** GOFO navodi da se pošiljka obično isporučuje za tri do pet radnih dana nakon dolaska u Francusku i jedan do dva radna dana pošto praćenje pokaže „En cours de livraison” (GOFO-ov izraz, ne status Peeka); GOFO ne može da da tačno vreme isporuke. Pošiljka iz zemalja van EU prvo mora da prođe carinu: dok nije zavedena u skladištu GOFO-a, njeno praćenje se možda neće pomerati. Za carine, PDV i naknadu za obradu od 2 € po vrsti proizvoda koja važi od 1. novembra 2026., pogledajte [pošiljke zadržane na carini](guide:customs).
 
-**Ne pomera se.** Peek nastavlja da pita GOFO. Ako prođu četiri dana bez novog skeniranja pre nego što pošiljka krene na isporuku, stranica pošiljke u Peeku to navodi i vodi na stranicu za pomoć GOFO Francea („Get help from GOFO France”). GOFO traži da ga kontaktirate ako se u Francuskoj ili EU ništa ne menja duže od pet radnih dana. Pogledajte i [zašto praćenje prestaje da se ažurira](guide:tracking-not-updating).
+**Ne pomera se.** Peek nastavlja da pita GOFO. Ako prođu četiri dana bez novog skeniranja pre nego što pošiljka krene na isporuku, stranica pošiljke u Peeku to navodi i vodi na stranicu za pomoć GOFO Francea („Get help from GOFO France”). Ako se vidi samo `Votre colis est en cours de préparation par l'expéditeur` ili `Expédition en transit vers GOFO`, stranica od sledećeg dana umesto toga piše „The sender hasn’t handed it to GOFO France yet.” GOFO traži da ga kontaktirate ako se u Francuskoj ili EU ništa ne menja duže od pet radnih dana. Pogledajte i [zašto praćenje prestaje da se ažurira](guide:tracking-not-updating).
 
 **Propuštena isporuka.** Posle `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek prikazuje „Delivery attempted”; neuspešan pokušaj sa drugim razlogom posle `motif :` prikazuje se kao „Needs attention”. GOFO obavlja do tri pokušaja isporuke; ako ne uspeju, čuva pošiljku u svom skladištu 14 dana: kontaktirajte ga u tom roku da dogovorite novu isporuku, ili se pošiljka vraća pošiljaocu. GOFO ne nudi tačku preuzimanja, promenu datuma isporuke niti povraćaj na zahtev: da biste vratili pošiljku koju više ne želite, obratite se prodavnici. Kada niste kod kuće, vozač može da ostavi pošiljku i u vašem poštanskom sandučetu ili kod komšije: javite GOFO-u unapred ako to ne želite. Za promenu adrese koristite obrazac poslat sa adrese cs@fr.gofo.com pre nego što pošiljka bude predata vozaču; ako ga niste dobili ili je link istekao, brzo kontaktirajte GOFO. Pogledajte [propuštena isporuka](guide:missed-delivery) za ono što treba proveriti.
 
@@ -59,7 +59,7 @@ Praćenje GOFO-a razvrstava pošiljke i u široke kategorije. `Alerte` je proble
 
 ## Korisnička podrška GOFO Francea
 
-Stranica za pomoć GOFO Francea nalazi se na njegovom francuskom sajtu gofo.com, a Peek povezuje na nju kao „Get help from GOFO France” kada prođu četiri dana bez novog skeniranja pre nego što pošiljka krene na isporuku. Dana 10. novembra 2026. primaocima je nudila:
+Stranica za pomoć GOFO Francea nalazi se na njegovom francuskom sajtu gofo.com, a Peek povezuje na nju kao „Get help from GOFO France” kada pošiljka koja je već kod GOFO-a ostane četiri dana bez novog skeniranja pre nego što krene na isporuku. Dana 10. novembra 2026. primaocima je nudila:
 
 - **Telefon:** +33 9 70 70 90 65, od ponedeljka do petka 9:00 – 18:00, osim državnih praznika;
 - **Imejl:** cs@fr.gofo.com.

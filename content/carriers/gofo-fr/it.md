@@ -45,7 +45,7 @@ Il sistema di GOFO raggruppa inoltre le spedizioni in macrocategorie. `Alerte` i
 
 ## Pacco GOFO in ritardo, non consegnato, perso o danneggiato
 
-**Il tracciamento non avanza.** Peek continua a interrogare GOFO. Se passano quattro giorni senza nuove scansioni prima che il pacco esca in consegna, la scheda del pacco su Peek lo segnala («Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.») e rimanda alla pagina di assistenza con «Chiedi aiuto a GOFO France». Dopo tre settimane senza scansioni scrive invece «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.» Leggi anche [il tracciamento non si aggiorna](guide:tracking-not-updating).
+**Il tracciamento non avanza.** Peek continua a interrogare GOFO. Se passano quattro giorni senza nuove scansioni prima che il pacco esca in consegna, la scheda del pacco su Peek lo segnala («Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.») e rimanda alla pagina di assistenza con «Chiedi aiuto a GOFO France». Dopo tre settimane senza scansioni scrive invece «Niente di nuovo da più di tre settimane. Se il pacco non è ancora arrivato, contatta il venditore.» Se c’è solo `Votre colis est en cours de préparation par l'expéditeur` o `Expédition en transit vers GOFO`, il pacco non riceve nessuno dei due messaggi: dal giorno dopo Peek scrive «Il mittente non l’ha ancora affidato a GOFO France.» Leggi anche [il tracciamento non si aggiorna](guide:tracking-not-updating).
 
 **Tentativo di consegna fallito.** Dopo `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek mostra «Tentativo di consegna»; se dopo `motif :` GOFO indica una causale diversa, lo stato diventa «Problema segnalato». I passaggi successivi dipendono da GOFO; vedi cosa controllare in [consegna mancata](guide:missed-delivery).
 
@@ -59,7 +59,7 @@ Il sistema di GOFO raggruppa inoltre le spedizioni in macrocategorie. `Alerte` i
 
 ## Assistenza clienti GOFO France
 
-La pagina di supporto di GOFO France si trova sul suo sito francese gofo.com, a cui Peek rimanda tramite «Chiedi aiuto a GOFO France» quando trascorrono quattro giorni senza nuove scansioni prima della messa in consegna. Se il tuo ordine è in ritardo, smarrito o danneggiato, rivolgiti prima al negozio da cui hai acquistato, che è responsabile della consegna nei tuoi confronti. Tieni a portata di mano il codice `GFFR` o `CIFR` e il numero d’ordine.
+La pagina di supporto di GOFO France si trova sul suo sito francese gofo.com, a cui Peek rimanda tramite «Chiedi aiuto a GOFO France» quando un pacco già in mano a GOFO resta quattro giorni senza nuove scansioni prima della messa in consegna. Se il tuo ordine è in ritardo, smarrito o danneggiato, rivolgiti prima al negozio da cui hai acquistato, che è responsabile della consegna nei tuoi confronti. Tieni a portata di mano il codice `GFFR` o `CIFR` e il numero d’ordine.
 
 ## Seguire un pacco GOFO France con Peek
 

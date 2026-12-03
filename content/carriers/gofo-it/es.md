@@ -46,7 +46,7 @@ Si [YunExpress](carrier:yunexpress) entregó tu paquete a GOFO Italy, el seguimi
 
 ## Paquete GOFO retrasado, fallido, perdido o dañado
 
-**Sin movimiento.** Peek sigue preguntando a GOFO. Si pasan cuatro días sin nuevos escaneos antes de salir a reparto, Peek lo avisa («Sin novedades desde el …», con el día del último escaneo) y enlaza a la página de ayuda de GOFO Italy («Pide ayuda a GOFO Italy»). Más en [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
+**Sin movimiento.** Peek sigue preguntando a GOFO. Si pasan cuatro días sin nuevos escaneos antes de salir a reparto, Peek lo avisa («Sin novedades desde el …», con el día del último escaneo) y enlaza a la página de ayuda de GOFO Italy («Pide ayuda a GOFO Italy»). Si solo figura la línea de preparación del remitente, la página dice en cambio, desde el día siguiente, «El remitente aún no lo ha entregado a GOFO Italy.» Más en [por qué el seguimiento no se actualiza](guide:tracking-not-updating).
 
 **Entrega fallida.** Tras cualquier línea `Consegna fallita` bajo el código de alerta de GOFO —sea `Destinatario assente`, `L'indirizzo è errato` u otro motivo tras `tipo:`— Peek muestra «Intento de entrega». Lo que ocurra después depende de GOFO: consulta [entrega fallida](guide:missed-delivery) para ver qué revisar.
 
@@ -68,7 +68,7 @@ AGCOM puede ordenar reembolsos o indemnizaciones reglamentarias, pero no daños 
 
 ## Atención al cliente de GOFO Italy
 
-La página de ayuda de GOFO Italy está en su web italiana, gofo.com, y Peek la enlaza como «Pide ayuda a GOFO Italy» cuando pasan cuatro días sin nuevos escaneos antes de salir a reparto. La sociedad detrás del servicio, GOFO Italia s.r.l., tiene su domicilio social en Via Juan Manuel Fangio 11, 20045 Lainate (MI). Ten a mano tu código `GFIT` o `CIIT` y el número de pedido. AGCOM recuerda además que todo operador postal debe ofrecer canales de comunicación gratuitos a los usuarios.
+La página de ayuda de GOFO Italy está en su web italiana, gofo.com, y Peek la enlaza como «Pide ayuda a GOFO Italy» cuando el paquete, ya en manos de GOFO, pasa cuatro días sin nuevos escaneos antes de salir a reparto. La sociedad detrás del servicio, GOFO Italia s.r.l., tiene su domicilio social en Via Juan Manuel Fangio 11, 20045 Lainate (MI). Ten a mano tu código `GFIT` o `CIIT` y el número de pedido. AGCOM recuerda además que todo operador postal debe ofrecer canales de comunicación gratuitos a los usuarios.
 
 ## Seguir un paquete de GOFO Italy con Peek
 

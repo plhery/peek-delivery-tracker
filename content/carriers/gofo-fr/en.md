@@ -47,7 +47,7 @@ GOFO's tracking also sorts parcels into broad categories. `Alerte` is a problem 
 
 **How long?** GOFO says a parcel is usually delivered three to five working days after it arrives in France, and one to two working days after its tracking shows "En cours de livraison" (GOFO's term, not a Peek status); GOFO can't give an exact delivery time. A parcel from outside the EU must clear customs first: until it's registered in a GOFO warehouse, its tracking may not move. For duties, VAT and the €2 handling fee per kind of product due since 1 November 2026, see [parcels held at customs](guide:customs).
 
-**Not moving.** Peek keeps asking GOFO. If four days pass without a new scan before the parcel is out for delivery, Peek's parcel page says so and links to GOFO France's help page ("Get help from GOFO France"). GOFO asks you to contact it if nothing changes for more than five working days in France or the EU. See also [why tracking stops updating](guide:tracking-not-updating).
+**Not moving.** Peek keeps asking GOFO. If four days pass without a new scan before the parcel is out for delivery, Peek's parcel page says so and links to GOFO France's help page ("Get help from GOFO France"). If only `Votre colis est en cours de préparation par l'expéditeur` or `Expédition en transit vers GOFO` shows, the page says instead, from the next day, "The sender hasn’t handed it to GOFO France yet." GOFO asks you to contact it if nothing changes for more than five working days in France or the EU. See also [why tracking stops updating](guide:tracking-not-updating).
 
 **Missed delivery.** After `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek shows "Delivery attempted"; a failed attempt with another reason after `motif :` shows as "Needs attention". GOFO makes up to three delivery attempts; if they fail, it keeps the parcel at its warehouse for 14 days: contact it within that time to arrange a new delivery, or the parcel goes back to the sender. GOFO offers no pickup point, no change of delivery date and no return on request: to send back a parcel you no longer want, go through the shop. When you're out, the driver may also leave the parcel in your letterbox or with a neighbour: tell GOFO in advance if you don't want that. To change the address, use the form sent from cs@fr.gofo.com before the parcel is handed to the driver; if you didn't get it or the link has expired, contact GOFO quickly. See [missed deliveries](guide:missed-delivery) for what to check.
 
@@ -59,7 +59,7 @@ GOFO's tracking also sorts parcels into broad categories. `Alerte` is a problem 
 
 ## GOFO France customer service
 
-GOFO France's help page is on its French site, gofo.com, and Peek links to it as "Get help from GOFO France" when four days pass without a new scan before the parcel is out for delivery. On 10 November 2026, it gave recipients:
+GOFO France's help page is on its French site, gofo.com, and Peek links to it as "Get help from GOFO France" when four days pass without a new scan, once GOFO has the parcel, before it is out for delivery. On 10 November 2026, it gave recipients:
 
 - **Phone:** +33 9 70 70 90 65, Monday to Friday 9:00 to 18:00, except public holidays;
 - **Email:** cs@fr.gofo.com.

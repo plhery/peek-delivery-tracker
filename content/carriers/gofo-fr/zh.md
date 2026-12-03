@@ -47,7 +47,7 @@ GOFO 查询系统还会给包裹标注大类状态。`Alerte` 表示 GOFO 标记
 
 **时效多久？** GOFO 说明，包裹抵达法国后通常在 3 至 5 个工作日内送达，在其网站出现“En cours de livraison”（GOFO 的表述，并非 Peek 状态名）后通常 1 至 2 个工作日内送达；GOFO 无法提供精确到小时的送达时间。来自欧盟以外的包裹需先清关，在入库 GOFO 仓库前物流可能暂时不动。关于关税、增值税以及自 2026 年 11 月 1 日起按商品类别每类征收的 2 欧元欧盟处理费，请参阅[清关中的包裹指南](guide:customs)（英文）。
 
-**物流不更新。** Peek 会持续向 GOFO 查询。如果包裹在进入派送前连续四天没有新扫描记录，Peek 的包裹页面会给出提示并提供 GOFO France 帮助页链接（“向 GOFO France 寻求帮助”）。GOFO 建议在法国或欧盟境内超过五个工作日无更新时联系其客服。另请参阅[物流为什么停止更新](guide:tracking-not-updating)（英文）。
+**物流不更新。** Peek 会持续向 GOFO 查询。如果包裹在进入派送前连续四天没有新扫描记录，Peek 的包裹页面会给出提示并提供 GOFO France 帮助页链接（“向 GOFO France 寻求帮助”）。如果只显示 `Votre colis est en cours de préparation par l'expéditeur` 或 `Expédition en transit vers GOFO`，页面从第二天起会改为显示“寄件人还没有把包裹交给 GOFO France。”GOFO 建议在法国或欧盟境内超过五个工作日无更新时联系其客服。另请参阅[物流为什么停止更新](guide:tracking-not-updating)（英文）。
 
 **派送未成功。** 当出现 `Échec de la livraison, motif : Le destinataire n'est pas chez lui` 时，Peek 显示“派送未成功”；若 `motif :` 后跟其他失败原因，则显示“需要留意”。GOFO 最多尝试三次派送；若仍未送达，包裹会在仓库保管 14 天，请在此期间联系 GOFO 安排再次派送，否则包裹会退回寄件人。GOFO 不提供取件点自提、不支持更改派送日期，也不接受主动申请退回：若不再需要商品，请通过商家办理退货。你不在家时，司机也可能将包裹投入信箱或交由邻居代收；如不希望如此，请提前通知 GOFO。如需修改地址，请在包裹交给司机前使用 `cs@fr.gofo.com` 发来的表单链接；若未收到或链接已过期，请尽快联系 GOFO。另请参阅[派送未成功指南](guide:missed-delivery)（英文）。
 
@@ -59,7 +59,7 @@ GOFO 查询系统还会给包裹标注大类状态。`Alerte` 表示 GOFO 标记
 
 ## GOFO France 客服联系
 
-GOFO France 帮助页面位于其法国网站 gofo.com；当包裹在派送前连续四天无新扫描时，Peek 会通过“向 GOFO France 寻求帮助”直接链接到该页面。其向收件人提供的联系渠道如下：
+GOFO France 帮助页面位于其法国网站 gofo.com；当包裹已在 GOFO 手中、在派送前连续四天无新扫描时，Peek 会通过“向 GOFO France 寻求帮助”直接链接到该页面。其向收件人提供的联系渠道如下：
 
 - **电话：** +33 9 70 70 90 65，周一至周五 9:00 至 18:00（法定节假日除外）；
 - **邮箱：** cs@fr.gofo.com。

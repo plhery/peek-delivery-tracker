@@ -47,7 +47,7 @@ GOFO sekimas taip pat skirsto siuntas į plačias kategorijas. `Alerte` yra GOFO
 
 **Kiek tai trunka?** GOFO nurodo, kad siunta paprastai pristatoma per tris–penkias darbo dienas nuo atvykimo į Prancūziją ir per vieną–dvi darbo dienas po to, kai sekimas parodo „En cours de livraison“ (GOFO terminas, ne Peek būsena); tikslaus pristatymo laiko GOFO negali pasakyti. Siunta iš už ES ribų pirmiausia turi pereiti muitinę: kol ji neužregistruota GOFO sandėlyje, sekimas gali nejudėti. Apie muitus, PVM ir nuo 2026 m. lapkričio 1 d. taikomą 2 € tvarkymo mokestį už produkto rūšį žr. [muitinėje sulaikytos siuntos](guide:customs).
 
-**Nejuda.** Peek toliau klausinėja GOFO. Jei praeina keturios dienos be naujo skenavimo prieš siuntai išvykstant pristatymui, Peek siuntos puslapis tai nurodo ir pateikia nuorodą į GOFO France pagalbos puslapį („Get help from GOFO France“). GOFO prašo susisiekti, jei Prancūzijoje ar ES niekas nesikeičia ilgiau nei penkias darbo dienas. Taip pat žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
+**Nejuda.** Peek toliau klausinėja GOFO. Jei praeina keturios dienos be naujo skenavimo prieš siuntai išvykstant pristatymui, Peek siuntos puslapis tai nurodo ir pateikia nuorodą į GOFO France pagalbos puslapį („Get help from GOFO France“). Jei matyti tik `Votre colis est en cours de préparation par l'expéditeur` arba `Expédition en transit vers GOFO`, nuo kitos dienos puslapis vietoj to rašo „The sender hasn’t handed it to GOFO France yet.“ GOFO prašo susisiekti, jei Prancūzijoje ar ES niekas nesikeičia ilgiau nei penkias darbo dienas. Taip pat žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
 
 **Praleistas pristatymas.** Po `Échec de la livraison, motif : Le destinataire n'est pas chez lui` Peek rodo „Delivery attempted“; nepavykęs bandymas su kita priežastimi po `motif :` rodomas kaip „Needs attention“. GOFO atlieka iki trijų pristatymo bandymų; jei jie nepavyksta, siuntą sandėlyje laiko 14 dienų: per tą laiką susisiekite dėl naujo pristatymo, kitaip siunta grįžta siuntėjui. GOFO nesiūlo atsiėmimo punkto, pristatymo datos keitimo nei grąžinimo pagal prašymą: norėdami grąžinti nebenorimą siuntą, kreipkitės per parduotuvę. Kai jūsų nėra namuose, vairuotojas gali palikti siuntą ir pašto dėžutėje arba pas kaimyną: iš anksto praneškite GOFO, jei to nenorite. Norėdami pakeisti adresą, naudokite formą, atsiųstą iš cs@fr.gofo.com prieš perduodant siuntą vairuotojui; jei jos negavote arba nuoroda nebegalioja, greitai susisiekite su GOFO. Ką patikrinti, žr. [praleistas pristatymas](guide:missed-delivery).
 
@@ -59,7 +59,7 @@ GOFO sekimas taip pat skirsto siuntas į plačias kategorijas. `Alerte` yra GOFO
 
 ## GOFO France klientų aptarnavimas
 
-GOFO France pagalbos puslapis yra prancūziškoje GOFO svetainėje gofo.com, o Peek į jį nukreipia nuoroda „Get help from GOFO France“, kai praeina keturios dienos be naujo skenavimo prieš siuntai išvykstant pristatymui. Pagal 2026 m. lapkričio 10 d. duomenis gavėjams buvo nurodyta:
+GOFO France pagalbos puslapis yra prancūziškoje GOFO svetainėje gofo.com, o Peek į jį nukreipia nuoroda „Get help from GOFO France“, kai siunta jau yra pas GOFO ir praeina keturios dienos be naujo skenavimo prieš jai išvykstant pristatymui. Pagal 2026 m. lapkričio 10 d. duomenis gavėjams buvo nurodyta:
 
 - **Telefonas:** +33 9 70 70 90 65, pirmadieniais–penktadieniais 9:00–18:00, išskyrus švenčių dienas;
 - **El. paštas:** cs@fr.gofo.com.

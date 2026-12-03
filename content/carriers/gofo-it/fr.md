@@ -46,7 +46,7 @@ Si [YunExpress](carrier:yunexpress) a remis ton colis à GOFO Italy, le suivi de
 
 ## Colis GOFO en retard, manqué, perdu ou endommagé
 
-**Aucune mise à jour.** Peek continue d'interroger GOFO. Si quatre jours s'écoulent sans nouveau scan avant la mise en livraison, Peek le signale (« Aucune mise à jour depuis … » avec le jour du dernier scan) et propose un lien vers la page d'aide de GOFO Italy (« Demande de l’aide à GOFO Italy »). Voir aussi [pourquoi le suivi ne se met plus à jour](guide:tracking-not-updating).
+**Aucune mise à jour.** Peek continue d'interroger GOFO. Si quatre jours s'écoulent sans nouveau scan avant la mise en livraison, Peek le signale (« Aucune mise à jour depuis … » avec le jour du dernier scan) et propose un lien vers la page d'aide de GOFO Italy (« Demande de l’aide à GOFO Italy »). Si seule la ligne de préparation de l'expéditeur s'affiche, la fiche du colis indique plutôt, dès le lendemain, « L’expéditeur ne l’a pas encore remis à GOFO Italy. » Voir aussi [pourquoi le suivi ne se met plus à jour](guide:tracking-not-updating).
 
 **Livraison manquée.** Après une ligne `Consegna fallita` sous le code d'alerte de GOFO — qu'il s'agisse de `Destinatario assente`, de `L'indirizzo è errato` ou d'un autre motif après `tipo:` — Peek affiche « Tentative de livraison ». La suite dépend de GOFO : consulte [livraison manquée](guide:missed-delivery) pour savoir quoi vérifier.
 
@@ -68,7 +68,7 @@ L'AGCOM peut ordonner des remboursements ou des indemnités prévus par les règ
 
 ## Service client GOFO Italy
 
-La page d'aide de GOFO Italy se trouve sur son site italien, gofo.com, et Peek la relie via « Demande de l’aide à GOFO Italy » après quatre jours sans nouveau scan avant la mise en livraison. La société exploitante, GOFO Italia s.r.l., a son siège social Via Juan Manuel Fangio 11, 20045 Lainate (MI). Garde ton numéro `GFIT` ou `CIIT` et ton numéro de commande à portée de main. L'AGCOM rappelle également que tout opérateur postal doit proposer aux utilisateurs des canaux de communication gratuits.
+La page d'aide de GOFO Italy se trouve sur son site italien, gofo.com, et Peek la relie via « Demande de l’aide à GOFO Italy » après quatre jours sans nouveau scan, une fois le colis chez GOFO, avant la mise en livraison. La société exploitante, GOFO Italia s.r.l., a son siège social Via Juan Manuel Fangio 11, 20045 Lainate (MI). Garde ton numéro `GFIT` ou `CIIT` et ton numéro de commande à portée de main. L'AGCOM rappelle également que tout opérateur postal doit proposer aux utilisateurs des canaux de communication gratuits.
 
 ## Suivre un colis GOFO Italy avec Peek
 

@@ -46,7 +46,7 @@ Se a [YunExpress](carrier:yunexpress) entregou a tua encomenda à GOFO Italy, o 
 
 ## Encomenda GOFO atrasada, falhada, perdida ou danificada
 
-**Sem novidades.** O Peek continua a consultar a GOFO. Se passarem quatro dias sem novos registos antes da saída para entrega, o Peek assinala-o («Sem atualizações desde …», com o dia do último registo) e inclui uma ligação para a página de ajuda da GOFO Italy («Pede ajuda a GOFO Italy»). Vê também [porque o seguimento não atualiza](guide:tracking-not-updating).
+**Sem novidades.** O Peek continua a consultar a GOFO. Se passarem quatro dias sem novos registos antes da saída para entrega, o Peek assinala-o («Sem atualizações desde …», com o dia do último registo) e inclui uma ligação para a página de ajuda da GOFO Italy («Pede ajuda a GOFO Italy»). Se só aparecer a linha de preparação do remetente, a página diz antes, a partir do dia seguinte, «O remetente ainda não a entregou a GOFO Italy.» Vê também [porque o seguimento não atualiza](guide:tracking-not-updating).
 
 **Entrega falhada.** Após qualquer linha `Consegna fallita` sob o código de alerta da GOFO — seja `Destinatario assente`, `L'indirizzo è errato` ou outro motivo após `tipo:` — o Peek mostra «Tentativa de entrega». O passo seguinte cabe à GOFO: vê [entrega falhada](guide:missed-delivery) para saber o que verificar.
 
@@ -68,7 +68,7 @@ A AGCOM pode determinar reembolsos ou indemnizações regulamentares, mas não i
 
 ## Apoio ao cliente GOFO Italy
 
-A página de ajuda da GOFO Italy encontra-se no site italiano, gofo.com, e o Peek liga para ela através de «Pede ajuda a GOFO Italy» quando passam quatro dias sem novos registos antes da distribuição. A empresa responsável, GOFO Italia s.r.l., tem sede social na Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tem à mão o código `GFIT` ou `CIIT` e o número da compra. A AGCOM recorda também que todos os operadores postais têm de disponibilizar canais de comunicação gratuitos aos utilizadores.
+A página de ajuda da GOFO Italy encontra-se no site italiano, gofo.com, e o Peek liga para ela através de «Pede ajuda a GOFO Italy» quando a encomenda, já nas mãos da GOFO, passa quatro dias sem novos registos antes da distribuição. A empresa responsável, GOFO Italia s.r.l., tem sede social na Via Juan Manuel Fangio 11, 20045 Lainate (MI). Tem à mão o código `GFIT` ou `CIIT` e o número da compra. A AGCOM recorda também que todos os operadores postais têm de disponibilizar canais de comunicação gratuitos aos utilizadores.
 
 ## Seguir uma encomenda GOFO Italy com o Peek
 

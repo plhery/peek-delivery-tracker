@@ -47,7 +47,7 @@ Sledovanie GOFO tiež triedi balíky do širších kategórií. `Alerte` je prob
 
 **Ako dlho to trvá?** GOFO uvádza, že balík sa zvyčajne doručí tri až päť pracovných dní po príchode do Francúzska a jeden až dva pracovné dni po tom, čo sledovanie ukáže „En cours de livraison“ (výraz GOFO, nie stav Peeku); presný čas doručenia GOFO nevie uviesť. Balík z krajín mimo EÚ musí najprv prejsť colným konaním: kým nie je zaregistrovaný v sklade GOFO, sledovanie sa nemusí pohnúť. O cle, DPH a manipulačnom poplatku 2 € za druh výrobku platnom od 1. novembra 2026 si pozrite [balíky zadržané na colnici](guide:customs).
 
-**Nehýbe sa.** Peek sa GOFO ďalej pýta. Ak pred výjazdom balíka na doručenie uplynú štyri dni bez nového skenu, stránka balíka v Peeku to uvedie a odkáže na stránku pomoci GOFO France („Get help from GOFO France“). GOFO vás žiada, aby ste ho kontaktovali, ak sa vo Francúzsku alebo v EÚ nič nezmení dlhšie ako päť pracovných dní. Pozrite si aj [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
+**Nehýbe sa.** Peek sa GOFO ďalej pýta. Ak pred výjazdom balíka na doručenie uplynú štyri dni bez nového skenu, stránka balíka v Peeku to uvedie a odkáže na stránku pomoci GOFO France („Get help from GOFO France“). Ak je vidieť iba `Votre colis est en cours de préparation par l'expéditeur` alebo `Expédition en transit vers GOFO`, stránka od nasledujúceho dňa namiesto toho uvedie „The sender hasn’t handed it to GOFO France yet.“ GOFO vás žiada, aby ste ho kontaktovali, ak sa vo Francúzsku alebo v EÚ nič nezmení dlhšie ako päť pracovných dní. Pozrite si aj [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
 
 **Zmeškané doručenie.** Po `Échec de la livraison, motif : Le destinataire n'est pas chez lui` zobrazí Peek „Delivery attempted“; neúspešný pokus s iným dôvodom za `motif :` sa zobrazí ako „Needs attention“. GOFO robí až tri pokusy o doručenie; ak zlyhajú, uloží balík vo svojom sklade na 14 dní: ozvite sa v tejto lehote, aby ste dohodli nové doručenie, inak sa balík vráti odosielateľovi. GOFO neponúka žiadne výdajné miesto, žiadnu zmenu dátumu doručenia ani vrátenie na požiadanie: ak chcete poslať späť balík, ktorý už nechcete, riešte to cez obchod. Keď nie ste doma, vodič môže balík nechať aj vo vašej poštovej schránke alebo u suseda: povedzte GOFO vopred, ak si to neželáte. Na zmenu adresy použite formulár zaslaný z cs@fr.gofo.com skôr, než bude balík odovzdaný vodičovi; ak ste ho nedostali alebo odkaz vypršal, kontaktujte GOFO rýchlo. Pozrite si [zmeškané doručenie](guide:missed-delivery), čo skontrolovať.
 
@@ -59,7 +59,7 @@ Sledovanie GOFO tiež triedi balíky do širších kategórií. `Alerte` je prob
 
 ## Zákaznícka podpora GOFO France
 
-Stránka pomoci GOFO France je na jej francúzskom webe gofo.com a Peek na ňu odkazuje ako „Get help from GOFO France“, keď pred výjazdom balíka na doručenie uplynú štyri dni bez nového skenu. K 10. novembru 2026 uvádzala pre príjemcov tieto kontakty:
+Stránka pomoci GOFO France je na jej francúzskom webe gofo.com a Peek na ňu odkazuje ako „Get help from GOFO France“, keď balík, ktorý už má GOFO, pred výjazdom na doručenie zostane štyri dni bez nového skenu. K 10. novembru 2026 uvádzala pre príjemcov tieto kontakty:
 
 - **Telefón:** +33 9 70 70 90 65, pondelok až piatok 9:00 – 18:00 okrem štátnych sviatkov;
 - **E-mail:** cs@fr.gofo.com.

@@ -45,7 +45,7 @@ El seguimiento de GOFO también clasifica los paquetes en grandes categorías. `
 
 ## Paquete de GOFO con retraso, sin entregar, perdido o dañado
 
-**No se mueve.** Peek sigue consultando a GOFO. Si pasan cuatro días sin escaneos nuevos antes de que el paquete salga a reparto, su página en Peek lo indica y enlaza con la página de ayuda de GOFO France («Pide ayuda a GOFO France»). Mira también [el seguimiento de mi paquete no se actualiza](guide:tracking-not-updating).
+**No se mueve.** Peek sigue consultando a GOFO. Si pasan cuatro días sin escaneos nuevos antes de que el paquete salga a reparto, su página en Peek lo indica y enlaza con la página de ayuda de GOFO France («Pide ayuda a GOFO France»). Si solo figura `Votre colis est en cours de préparation par l'expéditeur` o `Expédition en transit vers GOFO`, la página dice en cambio, desde el día siguiente, «El remitente aún no lo ha entregado a GOFO France.» Mira también [el seguimiento de mi paquete no se actualiza](guide:tracking-not-updating).
 
 **Intento de entrega fallido.** Tras `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, Peek muestra «Intento de entrega»; si GOFO da otro motivo después de `motif :` (motivo), el estado es «Incidencia». Lo que pasa después lo decide GOFO; mira qué comprobar en [qué hacer tras un intento de entrega fallido](guide:missed-delivery).
 
@@ -59,7 +59,7 @@ El seguimiento de GOFO también clasifica los paquetes en grandes categorías. `
 
 ## Atención al cliente de GOFO France
 
-La página de ayuda de GOFO France está en su web francesa, gofo.com, y Peek te lleva a ella con «Pide ayuda a GOFO France» si pasan cuatro días sin escaneos nuevos antes de que el paquete salga a reparto. Si tu pedido llega tarde, se pierde o llega dañado, empieza por la tienda que te lo envió: es ella quien responde de la entrega. Ten a mano tu número `GFFR` o `CIFR` y tu número de pedido.
+La página de ayuda de GOFO France está en su web francesa, gofo.com, y Peek te lleva a ella con «Pide ayuda a GOFO France» si el paquete, ya en manos de GOFO, pasa cuatro días sin escaneos nuevos antes de salir a reparto. Si tu pedido llega tarde, se pierde o llega dañado, empieza por la tienda que te lo envió: es ella quien responde de la entrega. Ten a mano tu número `GFFR` o `CIFR` y tu número de pedido.
 
 ## Seguir un paquete de GOFO France con Peek
 

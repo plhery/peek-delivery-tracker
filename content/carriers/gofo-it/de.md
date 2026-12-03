@@ -46,7 +46,7 @@ Hat [YunExpress](carrier:yunexpress) das Paket an GOFO Italy übergeben, kann da
 
 ## GOFO-Paket verspätet, verpasst, verloren oder beschädigt
 
-**Keine Bewegung.** Peek fragt weiter bei GOFO nach. Vergehen vor der Zustelltour vier Tage ohne neuen Scan, meldet Peek das („Keine Aktualisierung seit …“ mit dem Tag des letzten Scans) und verlinkt auf die Hilfeseite von GOFO Italy („Hol dir Hilfe bei GOFO Italy“). Siehe auch [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+**Keine Bewegung.** Peek fragt weiter bei GOFO nach. Vergehen vor der Zustelltour vier Tage ohne neuen Scan, meldet Peek das („Keine Aktualisierung seit …“ mit dem Tag des letzten Scans) und verlinkt auf die Hilfeseite von GOFO Italy („Hol dir Hilfe bei GOFO Italy“). Zeigt GOFO nur die Vorbereitungszeile des Absenders, schreibt die Paketseite ab dem nächsten Tag stattdessen „Der Absender hat es noch nicht an GOFO Italy übergeben.“ Siehe auch [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **Verpasste Zustellung.** Nach einer Meldung mit `Consegna fallita` unter dem Hinweiscode von GOFO – ob `Destinatario assente`, `L'indirizzo è errato` oder ein anderer Grund nach `tipo:` – zeigt Peek „Zustellversuch“. Wie es weitergeht, liegt bei GOFO: Hinweise stehen unter [verpasste Zustellung](guide:missed-delivery).
 
@@ -68,7 +68,7 @@ Die AGCOM kann Erstattungen oder vorgesehene Entschädigungen anordnen, jedoch k
 
 ## GOFO Italy Kundenservice
 
-Die Hilfeseite von GOFO Italy liegt auf der italienischen Website gofo.com; Peek verlinkt sie als „Hol dir Hilfe bei GOFO Italy“, wenn vor der Zustelltour vier Tage kein neuer Scan erscheint. Die Gesellschaft dahinter, GOFO Italia s.r.l., hat ihren eingetragenen Sitz in der Via Juan Manuel Fangio 11, 20045 Lainate (MI). Halte deine `GFIT`- oder `CIIT`-Nummer sowie deine Bestellnummer bereit. Die AGCOM erinnert zudem daran, dass jeder Postbetreiber den Nutzern kostenlose Kommunikationskanäle bereitstellen muss.
+Die Hilfeseite von GOFO Italy liegt auf der italienischen Website gofo.com; Peek verlinkt sie als „Hol dir Hilfe bei GOFO Italy“, wenn das Paket schon bei GOFO ist und vor der Zustelltour vier Tage kein neuer Scan erscheint. Die Gesellschaft dahinter, GOFO Italia s.r.l., hat ihren eingetragenen Sitz in der Via Juan Manuel Fangio 11, 20045 Lainate (MI). Halte deine `GFIT`- oder `CIIT`-Nummer sowie deine Bestellnummer bereit. Die AGCOM erinnert zudem daran, dass jeder Postbetreiber den Nutzern kostenlose Kommunikationskanäle bereitstellen muss.
 
 ## Ein GOFO-Italy-Paket mit Peek verfolgen
 

@@ -47,7 +47,7 @@ O sistema da GOFO também classifica encomendas em categorias amplas. `Alerte` i
 
 **Quanto tempo leva?** A GOFO afirma que a entrega costuma ocorrer de três a cinco dias úteis após a chegada à França, e em um a dois dias úteis depois de o rastreamento indicar "En cours de livraison" (termo da GOFO, não um status do Peek); a empresa não informa horário exato de entrega. Encomendas de fora da União Europeia passam antes pela alfândega e podem ficar sem movimentação até darem entrada em um depósito da GOFO. Sobre tarifas alfandegárias, IVA e a taxa de manuseio de € 2 por categoria de produto em vigor desde 1º de novembro de 2026, veja [encomendas paradas na alfândega](guide:customs).
 
-**Sem movimentação.** O Peek continua consultando a GOFO. Se passarem quatro dias sem nova leitura antes de o pacote sair para entrega, a página da encomenda no Peek avisa e exibe um link para a ajuda da GOFO France ("Pedir ajuda a GOFO France"). A GOFO pede que você entre em contato se não houver atualização por mais de cinco dias úteis na França ou na UE. Veja também [por que o rastreamento para de atualizar](guide:tracking-not-updating).
+**Sem movimentação.** O Peek continua consultando a GOFO. Se passarem quatro dias sem nova leitura antes de o pacote sair para entrega, a página da encomenda no Peek avisa e exibe um link para a ajuda da GOFO France ("Pedir ajuda a GOFO France"). Se só aparecer `Votre colis est en cours de préparation par l'expéditeur` ou `Expédition en transit vers GOFO`, a página mostra em vez disso, a partir do dia seguinte, "O remetente ainda não entregou a encomenda a GOFO France." A GOFO pede que você entre em contato se não houver atualização por mais de cinco dias úteis na França ou na UE. Veja também [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
 **Entrega sem sucesso.** Após `Échec de la livraison, motif : Le destinataire n'est pas chez lui`, o Peek mostra "Tentativa de entrega"; uma falha com outro motivo depois de `motif :` aparece como "Precisa de atenção". A GOFO faz até três tentativas de entrega; se falharem, guarda o pacote no depósito por 14 dias: entre em contato nesse prazo para combinar nova entrega ou o pacote volta ao remetente. A GOFO não oferece ponto de retirada, mudança de data nem devolução a pedido: para devolver algo que não quer mais, trate com a loja. Quando você não está, o motorista também pode deixar na caixa de correio ou com um vizinho: avise a GOFO antes se não quiser isso. Para alterar o endereço, use o formulário enviado por cs@fr.gofo.com antes de o pacote sair com o motorista; se não recebeu ou o link expirou, fale com a GOFO rapidamente. Veja o que conferir em [entregas sem sucesso](guide:missed-delivery).
 
@@ -59,7 +59,7 @@ O sistema da GOFO também classifica encomendas em categorias amplas. `Alerte` i
 
 ## Atendimento ao cliente da GOFO France
 
-A página de ajuda da GOFO France fica no site francês gofo.com, e o Peek direciona para ela como "Pedir ajuda a GOFO France" quando passam quatro dias sem nova leitura antes da saída para entrega. Os canais oferecidos aos destinatários são:
+A página de ajuda da GOFO France fica no site francês gofo.com, e o Peek direciona para ela como "Pedir ajuda a GOFO France" quando o pacote já está com a GOFO e passam quatro dias sem nova leitura antes da saída para entrega. Os canais oferecidos aos destinatários são:
 
 - **Telefone:** +33 9 70 70 90 65, de segunda a sexta, das 9h às 18h, exceto feriados;
 - **E-mail:** cs@fr.gofo.com.

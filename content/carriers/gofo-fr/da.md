@@ -47,7 +47,7 @@ GOFO's sporing inddeler også pakker i brede kategorier. `Alerte` er et problem,
 
 **Hvor lang tid tager det?** GOFO siger, at en pakke normalt leveres tre til fem arbejdsdage efter ankomst til Frankrig og en til to arbejdsdage efter, at sporingen viser "En cours de livraison" (GOFO's eget udtryk, ikke en Peek-status); GOFO kan ikke oplyse et præcist leveringstidspunkt. En pakke fra lande uden for EU skal fortoldes først: før den er registreret på et GOFO-lager, rykker sporingen sig måske ikke. Om told, moms og ekspeditionsgebyret på 2 € pr. varetype, der har været gældende siden 1. november 2026, se [pakker tilbageholdt i tolden](guide:customs).
 
-**Rykker sig ikke.** Peek bliver ved med at spørge GOFO. Hvis der går fire dage uden en ny scanning, før pakken er ude til levering, siger Peeks pakkeside det og linker til GOFO Frances hjælpeside ("Get help from GOFO France"). GOFO beder dig kontakte dem, hvis intet ændrer sig i mere end fem arbejdsdage i Frankrig eller EU. Se også [hvorfor sporingen holder op med at opdatere](guide:tracking-not-updating).
+**Rykker sig ikke.** Peek bliver ved med at spørge GOFO. Hvis der går fire dage uden en ny scanning, før pakken er ude til levering, siger Peeks pakkeside det og linker til GOFO Frances hjælpeside ("Get help from GOFO France"). Står der kun `Votre colis est en cours de préparation par l'expéditeur` eller `Expédition en transit vers GOFO`, skriver siden i stedet fra dagen efter "The sender hasn’t handed it to GOFO France yet." GOFO beder dig kontakte dem, hvis intet ændrer sig i mere end fem arbejdsdage i Frankrig eller EU. Se også [hvorfor sporingen holder op med at opdatere](guide:tracking-not-updating).
 
 **Misset levering.** Efter `Échec de la livraison, motif : Le destinataire n'est pas chez lui` viser Peek "Delivery attempted"; et mislykket forsøg med en anden årsag efter `motif :` vises som "Needs attention". GOFO gør op til tre leveringsforsøg; mislykkes de, opbevares pakken på lageret i 14 dage: kontakt dem inden for den frist for at aftale ny levering, ellers sendes pakken tilbage til afsenderen. GOFO tilbyder intet afhentningssted, ingen ændring af leveringsdato og ingen returnering på anmodning: vil du sende en uønsket pakke tilbage, skal du gå gennem butikken. Når du ikke er hjemme, kan chaufføren også lægge pakken i din postkasse eller hos en nabo: giv GOFO besked på forhånd, hvis du ikke ønsker det. For at ændre adressen skal du bruge formularen sendt fra cs@fr.gofo.com, før pakken overdrages til chaufføren; har du ikke fået den, eller er linket udløbet, så kontakt GOFO hurtigt. Se [misset levering](guide:missed-delivery) for, hvad du bør tjekke.
 
@@ -59,7 +59,7 @@ GOFO's sporing inddeler også pakker i brede kategorier. `Alerte` er et problem,
 
 ## GOFO France kundeservice
 
-GOFO Frances hjælpeside ligger på den franske hjemmeside gofo.com, og Peek linker til den som "Get help from GOFO France", når der går fire dage uden en ny scanning, før pakken er ude til levering. Den 10. november 2026 oplyste den følgende til modtagere:
+GOFO Frances hjælpeside ligger på den franske hjemmeside gofo.com, og Peek linker til den som "Get help from GOFO France", når pakken er hos GOFO, og der går fire dage uden en ny scanning, før den er ude til levering. Den 10. november 2026 oplyste den følgende til modtagere:
 
 - **Telefon:** +33 9 70 70 90 65, mandag til fredag kl. 9.00–18.00, undtagen helligdage;
 - **E-mail:** cs@fr.gofo.com.

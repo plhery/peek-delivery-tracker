@@ -28716,6 +28716,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-entopismos-dematos",
+      "title": "Εντοπισμός Chronopost: αριθμοί, καταστάσεις, σημεία Pickup",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-entopismos-dematos",
@@ -29182,6 +29190,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-pracenje-posiljke",
+      "title": "Chronopost praćenje: brojevi, statusi i Pickup mjesta",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-pracenje-posiljke",
@@ -29616,6 +29632,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-sledenje-posiljki",
+      "title": "Chronopost sledenje: številke, statusi in prevzemna mesta",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sledenje-posiljki",
@@ -30000,6 +30024,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri sekimas: būsenos, ParcelShop ir praleisti pristatymai",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-siuntos-sekimas",
+      "title": "Chronopost sekimas: numeriai, būsenos ir Pickup punktai",
+      "name": "Chronopost",
+      "color": "#0056a7"
     },
     {
       "id": "poste-italiane",
@@ -30444,6 +30476,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00014d"
     },
     {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-sutijuma-sekosana",
+      "title": "Chronopost izsekošana: numuri, statusi un Pickup punkti",
+      "name": "Chronopost",
+      "color": "#0056a7"
+    },
+    {
       "id": "poste-italiane",
       "catalog": "poste-italiane",
       "slug": "poste-italiane-sutijuma-sekosana",
@@ -30868,6 +30908,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri jälgimine: staatused, ParcelShopid ja luhtunud tarned",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-paki-jalgimine",
+      "title": "Chronopost jälgimine: numbrid, staatused ja Pickup-punktid",
+      "name": "Chronopost",
+      "color": "#0056a7"
     },
     {
       "id": "poste-italiane",
@@ -31310,6 +31358,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Evri praćenje paketa: statusi, ParcelShop i dostava",
       "name": "Evri",
       "color": "#00014d"
+    },
+    {
+      "id": "chronopost",
+      "catalog": "chronopost",
+      "slug": "chronopost-pracenje-posiljke",
+      "title": "Chronopost praćenje: brojevi, statusi i Pickup mesta",
+      "name": "Chronopost",
+      "color": "#0056a7"
     },
     {
       "id": "poste-italiane",

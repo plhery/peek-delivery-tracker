@@ -79,7 +79,7 @@
   { "id": "speedy", "catalog": "speedy", "name": "Speedy", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "bg", "ro", "zh", "pt-br", "fi"] },
   { "id": "cargus", "catalog": "cargus", "name": "Cargus", "languages": ["en", "ro", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "fan-courier", "catalog": "fan-courier", "name": "FAN Courier", "languages": ["en", "ro", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "hu"] },
-  { "id": "econt", "catalog": "econt", "name": "Econt", "languages": ["en", "bg", "de", "es", "fr", "it", "pl", "pt", "pt-br", "ru", "uk", "zh", "ro", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
+  { "id": "econt", "catalog": "econt", "name": "Econt", "languages": ["en", "bg", "de", "es", "fr", "it", "pl", "pt", "pt-br", "ru", "uk", "zh", "ro", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "ceska-posta", "catalog": "ceska-posta", "name": "Česká pošta", "languages": ["en", "cs", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl"] },
   { "id": "express-one", "catalog": "express-one", "name": "Express One", "languages": ["en", "hu", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "sk"] },
   { "id": "foxpost", "catalog": "foxpost", "name": "Foxpost", "languages": ["en", "hu", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },

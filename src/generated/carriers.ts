@@ -29188,6 +29188,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e92427"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-entopismos-dematos",
+      "title": "Εντοπισμός Econt: αριθμός αποστολής, στάδια και γραφεία",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "hrvatska-posta",
       "catalog": "hrvatska-posta",
       "slug": "hrvatska-posta-entopismos-dematos",
@@ -29678,6 +29686,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3fa7ff"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-pracenje-posiljke",
+      "title": "Praćenje Econt pošiljki: broj pošiljke, statusi i uredi",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "hrvatska-posta",
       "catalog": "hrvatska-posta",
       "slug": "hrvatska-posta-pracenje-posiljke",
@@ -30136,6 +30152,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3fa7ff"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-sledenje-posiljki",
+      "title": "Sledenje Econt: številka pošiljke, statusi in poslovalnice",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "posta-slovenije",
       "catalog": "posta-slovenije",
       "slug": "posta-slovenije-sledenje-posiljk",
@@ -30568,6 +30592,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Ecoscooting sekimas: būsenos, atsiėmimo punktai, kontaktai",
       "name": "Ecoscooting",
       "color": "#3fa7ff"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-siuntos-sekimas",
+      "title": "Econt sekimas: siuntos numeris, statusai ir skyriai",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "venipak",
@@ -31044,6 +31076,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#3fa7ff"
     },
     {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-sutijuma-sekosana",
+      "title": "Econt izsekošana: sūtījuma numurs, statusi un biroji",
+      "name": "Econt",
+      "color": "#234182"
+    },
+    {
       "id": "venipak",
       "catalog": "venipak",
       "slug": "venipak-sutijumu-izsekosana",
@@ -31492,6 +31532,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Ecoscooting jälgimine: staatused, väljastuspunktid, kontakt",
       "name": "Ecoscooting",
       "color": "#3fa7ff"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-paki-jalgimine",
+      "title": "Econti jälgimine: saadetise number, staatused ja kontorid",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "venipak",
@@ -31950,6 +31998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Ecoscooting praćenje: statusi, mesta preuzimanja i kontakt",
       "name": "Ecoscooting",
       "color": "#3fa7ff"
+    },
+    {
+      "id": "econt",
+      "catalog": "econt",
+      "slug": "econt-pracenje-posiljke",
+      "title": "Praćenje Econt pošiljki: broj pošiljke, statusi i poslovnice",
+      "name": "Econt",
+      "color": "#234182"
     },
     {
       "id": "hrvatska-posta",

@@ -10,7 +10,7 @@ Chronopost on Prantsuse kontserni La Poste Groupe ekspresspakivedaja (kuulub DPD
 
 ## Chronoposti jälgimisnumbri vorming
 
-Chronoposti numbril on tavaliselt 13 märki (kaks tähte, üheksa numbrit, kaks tähte) või 15 DPD vormingus. Kui sul seda ei ole, küsi poest või vaata, [kuidas leida jälgimisnumber](guide:find-tracking-number).
+Chronoposti numbril on tavaliselt 13 märki (kaks tähte, üheksa numbrit, kaks tähte) või 15 DPD vormingus. Kui sul seda ei ole, küsi poelt või vaata, [kuidas leida jälgimisnumber](guide:find-tracking-number).
 
 | Kuju (väljamõeldud) | Mis see on |
 | --- | --- |
@@ -51,7 +51,7 @@ Kui sind pole kohal, võib pakk oodata väljastuspunktis: Prantsusmaal on Chrono
 
 Pärast seda tähtaega liigub pakk automaatselt saatjale tagasi.
 
-Pickup-punktis või pakiautomaadis vajad Pickup Passi (QR-koodi) või e-kirja või SMS-iga saadetud koode; väljastuspunktis sobib ka sinu originaal-isikutunnistus. Pakiautomaadid on iseteeninduslikud ja võivad olla avatud ööpäev läbi. Keegi teine võib paki kätte saada sinu Pickup Passi või koodidega või väljastuspunktist nii enda kui ka sinu originaal-isikutunnistusega; Pickup ei aktsepteeri kirjalikku volikirja.
+Pickup-punktis või pakiautomaadis vajad Pickup Passi (QR-koodi) või e-kirja või SMS-iga saadetud koode; väljastuspunktis sobib ka sinu isikut tõendava dokumendi originaal. Pakiautomaadid on iseteeninduslikud ja võivad olla avatud ööpäev läbi. Keegi teine võib paki kätte saada sinu Pickup Passi või koodidega või väljastuspunktist nii enda kui ka sinu isikut tõendava dokumendi originaaliga; Pickup ei aktsepteeri kirjalikku volikirja.
 
 ## Chronoposti pakk kinni jäänud, tarnimata või kadunud
 
@@ -71,7 +71,7 @@ Chronoposti enda kontaktileht asub aadressil chronopost.fr. La Poste Groupe ja P
 
 Kui Chronopost jätab kirjaliku, kuupäevastatud ja allkirjastatud kaebuse vähemalt kaheks kuuks vastuseta või sa vaidlustad selle vastuse, pöördu aasta jooksul pärast kaebust Médiateur du Groupe La Poste poole.
 
-> Pettus-SMS-id ja e-kirjad kasutavad Chronoposti nime. Chronopost ütleb, et ei küsi Prantsusmaa tarnete puhul isikutunnistust ega tarnetasusid. Edasta kahtlased e-kirjad aadressile abuse@chronopost.fr ja teata pettus-SMS-idest numbrile 33700.
+> Pettus-SMS-id ja e-kirjad kasutavad Chronoposti nime. Chronopost ütleb, et ei küsi Prantsusmaa tarnete puhul isikut tõendavat dokumenti ega tarnetasusid. Edasta kahtlased e-kirjad aadressile abuse@chronopost.fr ja teata pettus-SMS-idest numbrile 33700.
 
 ## Chronoposti pakkide jälgimine Peekiga
 
@@ -79,7 +79,7 @@ Kui Chronopost jätab kirjaliku, kuupäevastatud ja allkirjastatud kaebuse vähe
 
 Sõnastused jäävad prantsuskeelseks, välja arvatud levinumad, mida Peek näitab inglise keeles: `Colis en cours d'acheminement` ja `Colis en transit` kujul „On the way“, `Colis en cours de livraison` kujul „Out for delivery“, `Colis remis au destinataire au point de retrait` kujul „Collected by the recipient“ ja `Livraison effectuée` kujul „Delivered“. Peek kannab kaardile iga skaneeringu esinduse ning näitab sihtriiki, tarneaega, partneri numbrit Saksamaal või Portugalis ja paki ootamise ajal ka väljastuspunkti või pakiautomaadi nime ja aadressi. Eeldatav päev ilmub alles siis, kui on kokku lepitud uus tarnepäev või tarneaken või kui Chronopost kirjutab reede ja pühapäeva vahel `Livraison prévue lundi prochain`. See jätab välja sinu aadressi ja punkti kontaktid. Saksamaale või Portugali minevat partnerinumbriga pakki saab jälgida edasi selle riigi DPD juures. Pärast tagastuse algust loetakse tarne saatjale tagastatuks.
 
-Peek kontrollib kuni iga 10 minuti järel ja saab sind muudatustest teavitada. Kohaletoimetamise ajal kontrollib see alates kella 06:00 Prantsusmaa aja järgi kuni iga 2 minuti järel seni, kuni Chronoposti enda jälgimine vastab, kuid ootab pärast ebaõnnestunud kontrolli 15 minutit; jälgimisteenuste kaudu kontrollib see iga 15 minuti järel. See hoiab seda tempot kuni 30 minutit enne Chronoposti antud tarneakna algust ning seni, kuni pakk on kohaletoimetamisel olnud juba varasemast päevast. Kui kohaletoimetamise võtab üle teine vedaja, järgib Peek pakki kohale toimetava vedaja rütmi. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis. Skaneeringut, mille Chronopost annab ajavööndita, loetakse selle paiga kohaliku kella järgi.
+Peek kontrollib kuni iga 10 minuti järel ja saab sind muudatustest teavitada. Kohaletoimetamise ajal kontrollib see alates kella 06:00 Prantsusmaa aja järgi kuni iga 2 minuti järel seni, kuni Chronoposti enda jälgimine vastab, kuid ootab pärast ebaõnnestunud kontrolli 15 minutit; ainult jälgimisteenuste kaudu kontrollib see tarnepäeval kuni iga 15 minuti järel, muul ajal kord tunnis või pärast vaikset päeva iga 3 tunni järel. Tavapärast tempot, kuni iga 10 minuti järel, hoiab see seni, kuni Chronoposti antud tarneakna alguseni jääb 30 minutit. Pakki, mis on kohaletoimetamisel olnud juba varasemast päevast, kontrollib Peek kord tunnis, kuni Chronopost selle uuesti skaneerib. Kui kohaletoimetamise võtab üle teine vedaja, järgib Peek pakki kohale toimetava vedaja rütmi. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Skaneeringut, mille Chronopost annab ajavööndita, loetakse selle paiga kohaliku kella järgi.
 
 ## Küsimused Chronoposti jälgimise kohta
 
@@ -97,7 +97,7 @@ Pickup ütleb, et järeletulemise tähtaeg ei ole kunagi pikem kui **8 päeva** 
 
 ### Kas keegi teine saab minu Chronoposti paki Pickup-punktist välja võtta?
 
-Jah: sinu Pickup Passi (QR-koodi) või e-kirja/SMS-i koodidega väljastuspunktist või automaadist, või Pickup-punktist nii tema enda kui ka sinu originaal-isikutunnistusega (Pickup ei aktsepteeri kirjalikke volikirju).
+Jah: sinu Pickup Passi (QR-koodi) või e-kirja/SMS-i koodidega väljastuspunktist või automaadist, või Pickup-punktist nii tema enda kui ka sinu isikut tõendava dokumendi originaaliga (Pickup ei aktsepteeri kirjalikke volikirju).
 
 ### Kuidas võtta Chronopostiga ühendust või teatada kadunud või kahjustatud pakist?
 
@@ -109,7 +109,7 @@ Veebitellimuse puhul võta kõigepealt ühendust poega — Prantsusmaal vastutab
 - [Pickup: FAQ](https://www.pickup.fr/faq-particulier/) – teade valmisolekust, 8 päeva punktis Chronopostile, 5 automaadis, tagastus saatjale, Pickup Pass ja koodid, järeletulemine kellegi teise eest, automaadid kuni 24/7, Chronoposti telefoninumber, kahjustus väljastuspunktis
 - [Service-Public: Achat à distance, livraison du bien](https://www.service-public.gouv.fr/particuliers/vosdroits/F10037) – müüja vastutab tarne eest, kahjustatud ja kadunud pakid
 - [Médiateur du groupe La Poste: Conditions de saisine](https://mediateur.groupelaposte.com/pages/conditions-requises-a-la-saisine-du-mediateur-de-la-consommation-du-groupe-la-poste) – Chronoposti vaidlused, kaks kuud, üks aasta
-- [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – ei mingit isikutunnistust ega tasusid Prantsusmaal, abuse@chronopost.fr, 33700
+- [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – ei mingit isikut tõendavat dokumenti ega tasusid Prantsusmaal, abuse@chronopost.fr, 33700
 - [Geopost: leboncoin is teaming up with Chronopost](https://www.geopost.com/en/news/leboncoin-is-teaming-up-with-chronopost/) – Chronopost Geopostis, Shop2Shop
 - [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost kuulub La Poste Groupe koosseisu
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – mida Peek loeb

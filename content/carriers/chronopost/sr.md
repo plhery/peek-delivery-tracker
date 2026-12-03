@@ -51,7 +51,7 @@ Ako niste kod kuće, paket može čekati na mestu za preuzimanje: u Francuskoj s
 
 Posle tog roka paket se automatski vraća pošiljaocu.
 
-Na Pickup mestu ili paketomatu potreban Vam je Pickup Pass (QR kod) ili kodovi poslati imejlom ili SMS-om; na Pickup mestu važi i original Vašeg ličnog dokumenta. Paketomati su samouslužni i mogu biti otvoreni non-stop. Neko drugi može preuzeti paket sa Vašim Pickup Passom ili kodovima, ili na Pickup mestu sa originalima svoje i Vaše lične karte; Pickup ne prihvata pisano punomoćje.
+Na Pickup mestu ili paketomatu potreban Vam je Pickup Pass (QR kod) ili kodovi poslati imejlom ili SMS-om; na Pickup mestu važi i original Vašeg ličnog dokumenta. Paketomati su samouslužni i mogu biti otvoreni non-stop. Neko drugi može preuzeti paket sa Vašim Pickup Passom ili kodovima, ili na Pickup mestu sa originalima svog i Vašeg ličnog dokumenta; Pickup ne prihvata pisano punomoćje.
 
 ## Chronopost paket zaglavljen, nije dostavljen ili je izgubljen
 
@@ -71,7 +71,7 @@ Sopstvena stranica za kontakt Chronoposta nalazi se na chronopost.fr. La Poste G
 
 Ako Chronopost pisanu, datiranu i potpisanu žalbu ostavi bez odgovora najmanje dva meseca ili osporavate njegov odgovor, obratite se telu Médiateur du Groupe La Poste u roku od godinu dana od žalbe.
 
-> Lažni SMS-ovi i imejlovi koriste ime Chronoposta. Chronopost navodi da za dostave u Francuskoj ne traži ličnu kartu niti naknade za dostavu. Sumnjive imejlove prosledite na abuse@chronopost.fr, a lažne SMS-ove prijavite na 33700.
+> Lažni SMS-ovi i imejlovi koriste ime Chronoposta. Chronopost navodi da za dostave u Francuskoj ne traži lični dokument niti naknade za dostavu. Sumnjive imejlove prosledite na abuse@chronopost.fr, a lažne SMS-ove prijavite na 33700.
 
 ## Praćenje Chronopost paketa pomoću Peeka
 
@@ -79,7 +79,7 @@ Ako Chronopost pisanu, datiranu i potpisanu žalbu ostavi bez odgovora najmanje 
 
 Formulacije ostaju na francuskom, osim najčešćih, koje Peek prikazuje na engleskom: `Colis en cours d'acheminement` i `Colis en transit` kao „On the way”, `Colis en cours de livraison` kao „Out for delivery”, `Colis remis au destinataire au point de retrait` kao „Collected by the recipient” i `Livraison effectuée` kao „Delivered”. Peek na mapi prikazuje poslovnicu svakog skeniranja i pokazuje odredišnu zemlju, vreme dostave, broj partnera u Nemačkoj ili Portugalu i, dok paket čeka, naziv i adresu mesta za preuzimanje ili paketomata. Očekivani dan pojavljuje se tek kad je zakazan novi dan dostave ili termin, ili kad Chronopost između petka i nedelje napiše `Livraison prévue lundi prochain`. Izostavlja Vašu adresu i kontakte mesta za preuzimanje. Paket za Nemačku ili Portugal sa brojem partnera može se dalje pratiti kod DPD-a te zemlje. Kad povrat započne, dostava se računa kao vraćena pošiljaocu.
 
-Peek proverava do svakih 10 minuta i može da Vas obavesti o promenama. Kad je na dostavi, proverava do svake 2 minute od 06:00 po francuskom vremenu dok sopstveni sistem praćenja Chronoposta odgovara, ali posle neuspele provere čeka 15 minuta; preko servisa za praćenje proverava svakih 15 minuta. Taj ritam drži do 30 minuta pre početka termina dostave koji daje Chronopost i dok je paket na dostavi od ranijeg dana. Kad dostavu preuzme drugi prevoznik, Peek prati ritam prevoznika koji isporučuje paket. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”), Peek proverava na sat vremena. Skeniranje koje Chronopost daje bez vremenske zone čita se po lokalnom vremenu tog mesta.
+Peek proverava do svakih 10 minuta i može da Vas obavesti o promenama. Kad je na dostavi, proverava do svake 2 minute od 06:00 po francuskom vremenu dok sopstveni sistem praćenja Chronoposta odgovara, ali posle neuspele provere čeka 15 minuta; samo preko servisa za praćenje proverava do svakih 15 minuta na dan dostave, a inače na sat vremena ili svaka 3 sata posle mirnog dana. Svoj uobičajeni ritam, do svakih 10 minuta, drži do 30 minuta pre početka termina dostave koji daje Chronopost. Paket koji je na dostavi od ranijeg dana Peek proverava na sat vremena, dok ga Chronopost ponovo ne skenira. Kad dostavu preuzme drugi prevoznik, Peek prati ritam prevoznika koji isporučuje paket. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”), Peek proverava na sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created”. Skeniranje koje Chronopost daje bez vremenske zone čita se po lokalnom vremenu tog mesta.
 
 ## Pitanja o praćenju Chronoposta
 
@@ -97,7 +97,7 @@ Pickup navodi da rok za preuzimanje nikada nije duži od **8 dana** na Pickup me
 
 ### Može li neko drugi da preuzme moj Chronopost paket na Pickup mestu?
 
-Da: sa Vašim Pickup Passom (QR kodom) ili kodovima iz imejla/SMS-a na Pickup mestu ili u paketomatu, ili na Pickup mestu sa originalima i svoje i Vaše lične karte (Pickup ne prihvata pisana punomoćja).
+Da: sa Vašim Pickup Passom (QR kodom) ili kodovima iz imejla/SMS-a na Pickup mestu ili u paketomatu, ili na Pickup mestu sa originalima i svog i Vašeg ličnog dokumenta (Pickup ne prihvata pisana punomoćja).
 
 ### Kako da kontaktiram Chronopost ili prijavim izgubljen ili oštećen paket?
 
@@ -109,7 +109,7 @@ Za onlajn porudžbinu prvo kontaktirajte prodavnicu — u Francuskoj prodavac od
 - [Pickup: FAQ](https://www.pickup.fr/faq-particulier/) – obaveštenje kad je spremno, 8 dana na Pickup mestu za Chronopost, 5 u paketomatu, povrat pošiljaocu, Pickup Pass i kodovi, preuzimanje za drugu osobu, paketomati do 24/7, broj telefona Chronoposta, oštećenje na Pickup mestu
 - [Service-Public: Achat à distance, livraison du bien](https://www.service-public.gouv.fr/particuliers/vosdroits/F10037) – prodavac odgovara za dostavu, oštećene i izgubljene pakete
 - [Médiateur du groupe La Poste: Conditions de saisine](https://mediateur.groupelaposte.com/pages/conditions-requises-a-la-saisine-du-mediateur-de-la-consommation-du-groupe-la-poste) – sporovi sa Chronopostom, dva meseca, jedna godina
-- [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – bez lične karte ili naknada u Francuskoj, abuse@chronopost.fr, 33700
+- [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – bez ličnog dokumenta ili naknada u Francuskoj, abuse@chronopost.fr, 33700
 - [Geopost: leboncoin is teaming up with Chronopost](https://www.geopost.com/en/news/leboncoin-is-teaming-up-with-chronopost/) – Chronopost u Geopostu, Shop2Shop
 - [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost pripada grupi La Poste Groupe
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – šta Peek čita

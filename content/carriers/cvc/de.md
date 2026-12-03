@@ -75,7 +75,7 @@ Bei einem bereits gespeicherten Paket nutze „Paketdienst ändern“. Für CVC 
 
 **Anderer Paketdienst.** Kennt CVCs Tracking die Nummer nicht, fragt Peek in den ersten 30 Tagen auch die Dienste an, deren Nummernformat zu deiner Nummer passt. Zeigt einer von ihnen das Paket unterwegs, wechselt Peek dorthin und vermerkt „Automatisch von CVC gewechselt“.
 
-**Wie oft.** Solange das Paket in Peek geöffnet ist, oder mit aktivierten Benachrichtigungen an dem Tag, an dem CVC es mit `Приета за разнос` scannt, prüft Peek es bis zu alle 10 Minuten, an diesem Tag ab 6 Uhr bulgarischer Zeit alle 2 Minuten. Nach zwei Tagen ohne Neuigkeiten (oder 12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Benachrichtigungen können „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ folgen.
+**Wie oft.** Solange das Paket in Peek geöffnet ist, oder mit aktivierten Benachrichtigungen an dem Tag, an dem CVC es mit `Приета за разнос` scannt, prüft Peek es bis zu alle 10 Minuten, an diesem Tag ab 6 Uhr bulgarischer Zeit alle 2 Minuten, solange CVCs eigener Tracker antwortet (über Tracking-Dienste allein stündlich, nach einem Tag ohne Neuigkeiten alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten). Sonst, und nach zwei Tagen ohne Neuigkeiten (oder 12 Stunden bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“) prüft Peek stündlich, nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ alle 6 Stunden. Benachrichtigungen können „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ folgen.
 
 Peek kann weder CVC noch den Shop oder Absender für dich kontaktieren, keine Zustellung ändern und keine Reklamation einreichen.
 

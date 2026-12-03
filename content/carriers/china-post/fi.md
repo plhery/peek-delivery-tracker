@@ -100,7 +100,7 @@ Se näyttää tilan, historian jokaisen skannauksen toimipaikkoineen (kiinaksi k
 
 `CN`-päätteisessä numerossa heti kun China Post nimeää maasi, Peek kysyy samalla numerolla myös kansalliselta postiltasi (USPS, Royal Mail, An Post, Canada Post tai Australia Post; Parcelforce Isoon-Britanniaan meneville EMS-numeroille) ja vaihtaa siihen heti kun se näyttää uusia skannauksia, säilyttäen China Postin historian. Jos China Post ei nimeä maata, Peek käyttää omaasi: iPhone- ja Android-sovelluksissa puhelimeesi asetettua aluetta; sivustolla peektracker.com maata, josta lisäsit paketin.
 
-Peek tarkistaa China Postin tunnin välein, myös jakelun aikana. Kun oma postisi ottaa toimituksen haltuunsa, Peek noudattaa paketin toimittavan kuljetusyhtiön tahtia. Peek voi ilmoittaa sinulle vaihtoehdoilla "Every scan", "Important steps" tai "Delivery only". Se ei voi ottaa yhteyttä China Postiin, postiisi tai kauppaan puolestasi.
+Peek tarkistaa China Postin tunnin välein, myös jakelun aikana, ja manuaalinen päivitys odottaa saman ajan (pelkkien seurantapalveluiden kautta tunnin välein ja hiljaisen vuorokauden jälkeen 3 tunnin välein); seitsemän uutisettoman päivän jälkeen tilassa "Label created" Peek tarkistaa 6 tunnin välein. Kun oma postisi ottaa toimituksen haltuunsa, Peek noudattaa paketin toimittavan kuljetusyhtiön tahtia. Peek voi ilmoittaa sinulle vaihtoehdoilla "Every scan", "Important steps" tai "Delivery only". Se ei voi ottaa yhteyttä China Postiin, postiisi tai kauppaan puolestasi.
 
 ## Kysymyksiä China Post -seurannasta
 

@@ -100,7 +100,7 @@ Megjeleníti a státuszt, az előzményeket minden szkennelés hivatalával (kí
 
 `CN` végű számnál, amint a China Post megnevezi az országodat, a Peek ugyanezzel a számmal megkérdezi a nemzeti postádat is (USPS, Royal Mail, An Post, Canada Post vagy Australia Post; az Egyesült Királyságba menő EMS számoknál Parcelforce), és átvált rá, amint friss szkenneléseket mutat, megtartva a China Post előzményeit. Ha a China Post nem nevez meg országot, a Peek a tiédből indul ki: az iPhone és Android alkalmazásokban a telefonon beállított régióból; a peektracker.com oldalon abból az országból, ahonnan a csomagot hozzáadtad.
 
-A Peek óránként ellenőrzi a China Postot, kiszállítás közben is. Amikor a saját postád veszi át a kézbesítést, a Peek a csomagot kézbesítő futár ütemét követi. A Peek „Every scan”, „Important steps” vagy „Delivery only” értesítéseket küldhet. Nem tud helyetted kapcsolatba lépni a China Posttal, a postáddal vagy az üzlettel.
+A Peek óránként ellenőrzi a China Postot, kiszállítás közben is, és a kézi frissítés ugyanennyit vár (csak követési szolgáltatásokon keresztül óránként, egy csendes nap után pedig 3 óránként); hét napnyi újdonság nélküli „Label created” állapot után 6 óránként ellenőriz. Amikor a saját postád veszi át a kézbesítést, a Peek a csomagot kézbesítő futár ütemét követi. A Peek „Every scan”, „Important steps” vagy „Delivery only” értesítéseket küldhet. Nem tud helyetted kapcsolatba lépni a China Posttal, a postáddal vagy az üzlettel.
 
 ## Kérdések a China Post csomagkövetésről
 

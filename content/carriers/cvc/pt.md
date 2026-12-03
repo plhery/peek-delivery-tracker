@@ -75,7 +75,7 @@ Se deixares a escolha ao Peek, ele consulta serviços de seguimento: se mostrare
 
 **Outra transportadora.** Se o seguimento da CVC não conhecer o número, nos primeiros 30 dias da encomenda o Peek pergunta também às transportadoras cujo formato coincida com o número. Se uma delas mostrar a encomenda em curso, o Peek transfere-a e mostra «Alterado automaticamente de CVC».
 
-**Frequência.** Enquanto a encomenda está aberta no Peek, ou com as notificações ativas no dia em que a CVC a regista `Приета за разнос`, o Peek verifica-a até de 10 em 10 minutos, e nesse dia de 2 em 2 minutos a partir das 6h, hora da Bulgária. Após dois dias sem novidades (12 horas em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». As notificações podem seguir «Todos os registos», «Passos importantes» ou «Só a entrega».
+**Frequência.** Enquanto a encomenda está aberta no Peek, ou com as notificações ativas no dia em que a CVC a regista `Приета за разнос`, o Peek verifica-a até de 10 em 10 minutos, e nesse dia de 2 em 2 minutos a partir das 6h, hora da Bulgária, enquanto o seguimento próprio da CVC responder (só através de serviços de seguimento, de hora a hora, de 3 em 3 horas após um dia sem novidades e até de 15 em 15 minutos nesse dia). Fora disso, e após dois dias sem novidades (12 horas em «Etiqueta criada» ou «Aceite pela transportadora»), verifica de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». As notificações podem seguir «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 O Peek não pode contactar a CVC, a loja ou o remetente por ti, nem alterar a entrega ou abrir reclamação.
 

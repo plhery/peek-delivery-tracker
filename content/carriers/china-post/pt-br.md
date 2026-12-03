@@ -100,7 +100,7 @@ O Peek exibe a etapa, o histórico com a unidade de cada leitura (traduzindo o n
 
 Em códigos terminados em `CN`, assim que a China Post informa o país de destino, o Peek também consulta o correio nacional desse país com o mesmo código (os Correios, no Brasil) e passa a segui-lo quando ele registra leituras mais novas, preservando o histórico da China Post. Se a China Post não informar o país, o Peek usa o seu: nos apps para iPhone e Android, a região configurada no celular; em peektracker.com, o país de onde você adicionou a encomenda.
 
-O Peek consulta a China Post de hora em hora, inclusive no dia da entrega; quando o correio local assume a entrega, o Peek passa a seguir o ritmo daquela transportadora. Você pode ativar alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a China Post, o correio local nem a loja em seu nome.
+O Peek consulta a China Post de hora em hora, inclusive no dia da entrega, e uma atualização manual respeita a mesma espera (só por serviços de rastreamento, de hora em hora e a cada 3 horas após um dia sem novidades); após sete dias sem novidades em "Etiqueta criada", consulta a cada 6 horas. Quando o correio local assume a entrega, o Peek passa a seguir o ritmo daquela transportadora. Você pode ativar alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode contatar a China Post, o correio local nem a loja em seu nome.
 
 ## Perguntas frequentes sobre o rastreamento China Post
 

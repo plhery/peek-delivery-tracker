@@ -112,7 +112,7 @@ Peek pokazuje status, historię z urzędem przy każdym skanie (urząd zapisany 
 
 Jeśli numer kończy się na `CN`, a China Post poda Polskę jako kraj przeznaczenia, Peek pyta też Pocztę Polską o ten sam numer. Przechodzi na nią, gdy pokaże świeże skany, i zachowuje historię z China Post. Pocztę Polską Peek pyta po polsku, gdy używasz go po polsku: jej zdarzenia zobaczysz wtedy pod jej polskimi nazwami, a w innym języku po angielsku. Jeśli China Post nie poda kraju albo nie odpowie, Peek bierze twój kraj: w aplikacji na iPhone’a lub Androida region ustawiony w telefonie, w przeglądarce kraj, z którego dodajesz paczkę.
 
-Peek sprawdza paczkę co godzinę, także gdy jest w doręczeniu. Gdy doręczenie przejmuje inny przewoźnik, na przykład Poczta Polska, Peek sprawdza paczkę w tempie tego, który ją doręcza. Powiadomienia możesz ustawić na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie z China Post, Pocztą Polską ani sklepem.
+Peek sprawdza paczkę co godzinę, także gdy jest w doręczeniu, a ręczne odświeżenie czeka tyle samo (przez same usługi śledzenia co godzinę, a po dniu bez nowości co 3 godziny); po siedmiu dniach bez nowości na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy doręczenie przejmuje inny przewoźnik, na przykład Poczta Polska, Peek sprawdza paczkę w tempie tego, który ją doręcza. Powiadomienia możesz ustawić na „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie z China Post, Pocztą Polską ani sklepem.
 
 ## Pytania o śledzenie China Post
 

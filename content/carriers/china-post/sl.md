@@ -100,7 +100,7 @@ Prikazuje status, zgodovino z uradom vsakega skena (urad, zapisan v kitajščini
 
 Za številko, ki se konča s `CN`, takoj ko China Post imenuje vašo državo, Peek z isto številko vpraša tudi vašo nacionalno pošto (USPS, Royal Mail, An Post, Canada Post ali Australia Post; Parcelforce za številke EMS v Združeno kraljestvo) in preklopi nanjo, ko pokaže sveže skene, pri čemer ohrani zgodovino China Post. Če China Post ne imenuje nobene države, se Peek ravna po vaši: v aplikacijah za iPhone in Android po regiji, nastavljeni v telefonu; na peektracker.com po državi, iz katere ste dodali paket.
 
-Peek preverja China Post vsako uro, tudi med dostavo. Ko dostavo prevzame vaša pošta, Peek sledi ritmu prevoznika, ki paket dostavlja. Peek vas lahko obvešča za »Every scan«, »Important steps« ali »Delivery only«. Namesto vas ne more stopiti v stik s China Post, vašo pošto ali trgovino.
+Peek preverja China Post vsako uro, tudi med dostavo, ročna osvežitev pa čaka enako dolgo (samo prek storitev sledenja vsako uro in po mirnem dnevu vsake 3 ure); po sedmih dneh brez novosti pri »Label created« preverja vsakih 6 ur. Ko dostavo prevzame vaša pošta, Peek sledi ritmu prevoznika, ki paket dostavlja. Peek vas lahko obvešča za »Every scan«, »Important steps« ali »Delivery only«. Namesto vas ne more stopiti v stik s China Post, vašo pošto ali trgovino.
 
 ## Vprašanja o sledenju China Post
 

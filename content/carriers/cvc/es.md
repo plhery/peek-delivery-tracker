@@ -75,7 +75,7 @@ Si dejas que Peek elija el transportista, consulta servicios de seguimiento: si 
 
 **Otro transportista.** Si el rastreador de CVC no conoce el número, durante los primeros 30 días del paquete Peek también pregunta a los transportistas cuyo formato encaje con el número. Si alguno muestra el paquete en camino con ese número, Peek lo cambia allí y muestra «Cambiado automáticamente desde CVC».
 
-**Frecuencia.** Mientras el paquete está abierto en Peek, o con las notificaciones activadas el día en que CVC lo escanea `Приета за разнос`, Peek lo comprueba hasta cada 10 minutos, y ese día cada 2 minutos desde las 6:00, hora de Bulgaria. Tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), revisa cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Las notificaciones pueden seguir «Cada escaneo», «Pasos importantes» o «Solo la entrega».
+**Frecuencia.** Mientras el paquete está abierto en Peek, o con las notificaciones activadas el día en que CVC lo escanea `Приета за разнос`, Peek lo comprueba hasta cada 10 minutos, y ese día cada 2 minutos desde las 6:00, hora de Bulgaria, mientras responda el propio rastreador de CVC (solo a través de servicios de seguimiento, cada hora, cada 3 horas tras un día sin novedades y hasta cada 15 minutos ese día). En el resto de casos, y tras dos días sin novedades (12 horas mientras siga en «Etiqueta creada» o «Admitido por el transportista»), revisa cada hora, y cada 6 horas tras siete días sin novedades en «Etiqueta creada». Las notificaciones pueden seguir «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 
 Peek no puede contactar a CVC, a la tienda ni al remitente por ti, ni cambiar la entrega o abrir una reclamación.
 

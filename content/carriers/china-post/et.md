@@ -100,7 +100,7 @@ Ta näitab staatust, ajalugu iga skänni kontoriga (hiina keeles kirjutatud kont
 
 `CN`-lõpuga numbri puhul, niipea kui China Post nimetab sinu riigi, küsib Peek sama numbriga ka sinu riiklikult postilt (USPS, Royal Mail, An Post, Canada Post või Australia Post; Parcelforce Ühendkuningriiki minevate EMS-numbrite puhul) ja lülitub sellele üle, kui see näitab värskeid skänne, säilitades China Posti ajaloo. Kui China Post ei nimeta ühtegi riiki, lähtub Peek sinu omast: iPhone'i ja Androidi rakendustes telefonis seatud piirkonnast; lehel peektracker.com riigist, kust sa paki lisasid.
 
-Peek kontrollib China Posti iga tund, ka siis, kui pakk on kulleriga teel. Kui sinu post võtab tarne üle, järgib Peek pakki kohale toimetava vedaja tempot. Peek võib sind teavitada režiimides „Every scan“, „Important steps“ või „Delivery only“. Ta ei saa sinu eest China Posti, sinu posti ega poega ühendust võtta.
+Peek kontrollib China Posti iga tund, ka siis, kui pakk on kulleriga teel, ja käsitsi värskendamine ootab sama kaua (ainult jälgimisteenuste kaudu kord tunnis ja pärast vaikset päeva iga 3 tunni järel); pärast seitset uudisteta päeva staatuses „Label created“ kontrollib Peek iga 6 tunni järel. Kui sinu post võtab tarne üle, järgib Peek pakki kohale toimetava vedaja tempot. Peek võib sind teavitada režiimides „Every scan“, „Important steps“ või „Delivery only“. Ta ei saa sinu eest China Posti, sinu posti ega poega ühendust võtta.
 
 ## Küsimused China Posti jälgimise kohta
 

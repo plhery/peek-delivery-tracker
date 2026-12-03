@@ -106,7 +106,7 @@ Du siehst den Status, den Verlauf mit dem Amt jedes Scans (ein auf Chinesisch ge
 
 Endet die Nummer auf `CN` und nennt China Post Deutschland, Österreich oder die Schweiz als Ziel, fragt Peek mit derselben Nummer auch DHL, die Österreichische Post bzw. die Schweizerische Post. Zeigt diese frische Scans, wechselt Peek dorthin und behält China Posts Verlauf. DHL und die Schweizerische Post fragt Peek auf Deutsch, wenn du Peek auf Deutsch nutzt (DHL sonst auf Englisch): Ihre Scans erscheinen dann mit ihren deutschen Texten; die Österreichische Post liefert ihre Texte ohnehin auf Deutsch. Nennt China Post kein Ziel oder antwortet nicht, nimmt Peek dein Land: in der iPhone- und der Android-App die eingestellte Region, im Browser das Land, aus dem du das Paket hinzugefügt hast.
 
-Peek fragt stündlich bei China Post nach, auch wenn das Paket in Zustellung ist. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. China Post, deine Post oder den Shop kontaktieren kann Peek nicht für dich.
+Peek fragt stündlich bei China Post nach, auch wenn das Paket in Zustellung ist, und ein manueller Abruf wartet genauso lange (über Tracking-Dienste allein stündlich und nach einem Tag ohne Neuigkeiten alle 3 Stunden); nach sieben Tagen ohne Neuigkeiten bei „Etikett erstellt“ prüft Peek alle 6 Stunden. Übernimmt ein anderer Paketdienst die Zustellung, richtet sich Peek nach dem Takt dessen, der das Paket zustellt. Mitteilungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“. China Post, deine Post oder den Shop kontaktieren kann Peek nicht für dich.
 
 ## Fragen zur China Post Sendungsverfolgung
 

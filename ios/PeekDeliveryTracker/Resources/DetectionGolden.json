@@ -47224,6 +47224,14 @@
     ]
   },
   {
+    "input": "3699Z999999901004999992",
+    "carrier": "australia-post",
+    "confidence": "high",
+    "candidates": [
+      "australia-post"
+    ]
+  },
+  {
     "input": "36GMB353861501000935107",
     "carrier": "australia-post",
     "confidence": "high",

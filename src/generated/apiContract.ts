@@ -4912,6 +4912,11 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "australia-post"
       },
       {
+        "pattern": "^\\d{2}(?=[A-Z0-9]{0,2}[A-Z])[A-Z0-9]{3}\\d{9}00[1-9]\\d{6}$",
+        "confidence": "high",
+        "checksum": "australia-post"
+      },
+      {
         "pattern": "^\\d{2}(?!\\d{3})[A-Z0-9]{3}\\d{7}$",
         "confidence": "low",
         "preferred": true
@@ -61329,7 +61334,8 @@ export const CARRIER_CAPABILITIES = {
   "cn-express-za": {
     "displayName": "CN Express",
     "aliases": [
-      "CN Express International"
+      "CN Express International",
+      "CN Express Intl"
     ],
     "countries": [
       "CN",

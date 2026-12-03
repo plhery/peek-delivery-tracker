@@ -102386,27 +102386,35 @@
   },
   {
     "input": "HC0003010989RD",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "hcrd",
+    "confidence": "high",
+    "candidates": [
+      "hcrd"
+    ]
   },
   {
     "input": "HC0003011885RD",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "hcrd",
+    "confidence": "high",
+    "candidates": [
+      "hcrd"
+    ]
   },
   {
     "input": "HC0003013565RD",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "hcrd",
+    "confidence": "high",
+    "candidates": [
+      "hcrd"
+    ]
   },
   {
     "input": "HC0003031059RD",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "hcrd",
+    "confidence": "high",
+    "candidates": [
+      "hcrd"
+    ]
   },
   {
     "input": "HC019942965LT",
@@ -113352,6 +113360,20 @@
     "confidence": "high",
     "candidates": [
       "correos-spain"
+    ]
+  },
+  {
+    "input": "PHC999999998",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "purolator",
+      "post-haste",
+      "tnt-au"
+    ],
+    "asked": [
+      "tnt-au",
+      "purolator"
     ]
   },
   {

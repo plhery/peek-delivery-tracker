@@ -5832,6 +5832,12 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "my.dpd.de"
         ],
+        "query": "(?:^|&)parcelno=MPS(\\d{14})\\d{8}(?=&|$)"
+      },
+      {
+        "domains": [
+          "my.dpd.de"
+        ],
         "params": [
           "parcelno"
         ]
@@ -14135,6 +14141,11 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^[A-Z]{3}[A-IK-TV-Y]\\d{7}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^PHC\\d{9}$",
         "confidence": "low",
         "servedCountriesOnly": true
       }
@@ -70509,7 +70520,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^HC\\d{10}RD$",
+        "confidence": "high"
+      }
+    ],
     "trackingUrlTemplate": "http://www.xchcrd.com:8082/trackIndex.htm?documentCode={trackingNumber}",
     "trackingSearchUrl": "http://www.xchcrd.com:8082/trackIndex.htm"
   },

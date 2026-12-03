@@ -1814,6 +1814,38 @@ final class ParcelStore: ObservableObject {
         DeliveryAnalytics.shared.action("notifications-disable", .success)
     }
 
+    /// Turns Peek's relay on or off for this server, which can't notify the app itself (`PushRelay`). On, notifications
+    /// start as on a server that sends them: those allowed and on sign up through the relay. Off, the server is first
+    /// told to send this device nothing more; when it can't be, this throws and the relay stays on.
+    func usePushRelay(_ on: Bool) async throws {
+        let suffix = configuration.storageSuffix
+        guard configuration.relayKey != nil, on != (configuration.pushRelay?.isOn == true) else { return }
+        if on {
+            PushRelay.choose(true, for: suffix)
+            objectWillChange.send()
+            await refreshNotificationState()
+            return
+        }
+        if !isDemo {
+            nativePushGeneration += 1
+            let token = AppDelegate.currentDeviceToken ?? UserDefaults.standard.string(forKey: forwardedTokenKey)
+            do {
+                if session.isAuthenticated, let token { try await api.unregisterNativePushToken(token) }
+                await device.alertsOff()
+                guard !device.hasAlertsOn else { throw DeliveryAPIError.serviceFailed(503) }
+            } catch {
+                // Signed up again as before.
+                await refreshNotificationState()
+                throw error
+            }
+        }
+        PushRelay.choose(false, for: suffix)
+        UserDefaults.standard.removeObject(forKey: forwardedTokenKey)
+        UserDefaults.standard.set(false, forKey: nativePushRegisteredKey)
+        notificationsEnabledOnDevice = false
+        objectWillChange.send()
+    }
+
     var shouldInviteNotifications: Bool {
         configuration.appNotifications && !loading && errorMessage == nil && !authenticationRequired
             && NotificationInvitationPolicy.shouldPresent(

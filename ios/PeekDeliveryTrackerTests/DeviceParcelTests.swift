@@ -3348,7 +3348,7 @@ final class DeviceParcelTests: XCTestCase {
         var registered = 0
         let notifications = DeviceNotificationAccess(status: { .authorized }, request: {}, register: { registered += 1 }, token: { "token1" })
         var configuration = PostcodeTestURLProtocol.configuration
-        configuration.appNotifications = false
+        configuration.serverNotifies = false
         let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
@@ -3362,6 +3362,64 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("alert") }, [])
         XCTAssertEqual(registered, 0)
         XCTAssertFalse(store.shouldInviteNotifications)
+    }
+
+    /// Peek's relay (`PushRelay`) on a server that can't notify the app: turned on, the parcels followed here sign up;
+    /// turned off, they are taken off first, and while the server can't be told the relay stays on.
+    func testPeeksRelayLetsAServerNotifyTheAppAndTellsItBeforeTurningOff() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        final class Refusing: @unchecked Sendable { var on = false }
+        let refusing = Refusing()
+        let shown = PublicParcelResponse(link: reader("33333333333A"), package: package(UUID(), stage: .registered))
+        let calls = Calls()
+        let device = DeviceParcels(client: client(calls, read: { _ in shown }, alert: { _ in .on }, unalert: { _ in
+            if refusing.on { throw DeliveryAPIError.serviceFailed(503) }
+        }), storage: Memory())
+        var registered = 0
+        let notifications = DeviceNotificationAccess(status: { .authorized }, request: {}, register: { registered += 1 }, token: { "token1" })
+        var configuration = PostcodeTestURLProtocol.configuration
+        configuration.storageSuffix = "-relay.test"
+        configuration.serverNotifies = false
+        configuration.relayKey = "BKey"
+        PushRelay.choose(false, for: configuration.storageSuffix)
+        defer { PushRelay.choose(false, for: configuration.storageSuffix) }
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: notifications)
+        store.setDeliveryLiveActivitiesEnabled(false)
+        func alerts() -> [String] { calls.all.filter { $0.hasPrefix("alert") || $0.hasPrefix("unalert") } }
+
+        _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
+        for _ in 0..<200 { await Task.yield() }
+        XCTAssertFalse(configuration.appNotifications)
+        XCTAssertEqual(registered, 0)
+
+        try await store.usePushRelay(true)
+        XCTAssertTrue(configuration.appNotifications)
+        XCTAssertEqual(configuration.pushRelay?.serverKey, "BKey")
+        XCTAssertEqual(registered, 1, "Allowed and on: iOS is asked for the token")
+        await store.registerDeviceAlerts(token: "token1", language: .en)
+        XCTAssertEqual(alerts().count, 1)
+        XCTAssertTrue(device.hasAlertsOn)
+
+        refusing.on = true
+        do {
+            try await store.usePushRelay(false)
+            XCTFail("A server that can't be told keeps sending")
+        } catch {}
+        XCTAssertEqual(configuration.pushRelay?.isOn, true)
+        XCTAssertTrue(device.hasAlertsOn)
+
+        refusing.on = false
+        try await store.usePushRelay(false)
+        XCTAssertEqual(configuration.pushRelay?.isOn, false, "Off, removals still go through the relay")
+        XCTAssertFalse(configuration.appNotifications)
+        XCTAssertEqual(alerts().last, "unalert 33333333333A token1")
+        XCTAssertFalse(device.hasAlertsOn)
+        XCTAssertFalse(store.notificationsEnabledOnDevice)
     }
 
     /// The switch and the preset on a guest's Notifications page in Settings.

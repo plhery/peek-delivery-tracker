@@ -128,8 +128,9 @@ The iPhone, iPad and Mac apps read it when someone chooses this server (Settings
 › Advanced › Server), over HTTPS only. They sign in with its Supabase and the methods its page
 offers, except Sign in with Apple, which stays off in them. Google and OpenID Connect in the apps
 need `peekdeliverytracker://auth-callback` in GoTrue's redirect allow list. The apps get
-notifications only from a server whose `APNS_BUNDLE_ID` is their own, so on any other they ask
-for none. On a device, the parcels followed without an account stay with the server they were
+notifications from a server whose `APNS_BUNDLE_ID` is their own. On any other with VAPID keys,
+a reader can turn on notifications through Peek's relay in that same screen; without it they
+ask for none. On a device, the parcels followed without an account stay with the server they were
 followed on, and crash reports go to Peek's Sentry only if the reader turns them on.
 
 A server with APNs or FCM also relays alerts to its own apps when they are set to another server
@@ -141,6 +142,11 @@ list of devices: the endpoint holds the token, sealed with a key drawn from `APN
 and the apps register again. A message too large to pass on goes as the line the phone shows when it
 can't open one. `PUSH_RELAY_REFUSED_KEYS` (VAPID public keys, comma-separated) refuses
 those servers. Live Activities don't go through the relay.
+
+The Apple apps keep the keys each server encrypts to in their App Group, and their notification
+service opens each alert there. The server knows the device by a token derived from its APNs token
+and those keys, never by the APNs token itself. Turning the relay off first takes the device's
+alerts off that server; while the server can't be reached, the relay stays on.
 
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.

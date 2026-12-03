@@ -266,6 +266,7 @@ struct DeviceParcelClient: Sendable {
                 guard response.statusCode == 204 else { throw failure(data, response) }
             },
             setAlert: { linkID, key, alert in
+                let alert = try await configuration.pushRelay?.relayed(alert) ?? alert
                 let (data, response) = try await send("api/public/parcels/\(linkID)/app-alerts", method: "PUT", key: key, body: try JSONEncoder.deliveryTracker.encode(alert))
                 switch response.statusCode {
                 case 204: return .on
@@ -277,6 +278,12 @@ struct DeviceParcelClient: Sendable {
                 }
             },
             removeAlert: { linkID, alert in
+                var alert = alert
+                if let relay = configuration.pushRelay {
+                    // Without keys, nothing was asked through the relay.
+                    guard let relayed = try relay.relayed(alert) else { return }
+                    alert = relayed
+                }
                 let (data, response) = try await send("api/public/parcels/\(linkID)/app-alerts", method: "DELETE", body: try JSONEncoder.deliveryTracker.encode(alert))
                 guard response.statusCode == 204 else { throw failure(data, response) }
             },

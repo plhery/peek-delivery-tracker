@@ -535,6 +535,36 @@ final class ServerSettingTests: XCTestCase {
         XCTAssertFalse(ServerSetting.sendsAppNotifications(instance, bundleID: "com.example.other"))
     }
 
+    /// Peek's relay serves a server that can't notify the app, once the reader turns it on for that server.
+    func testPeeksRelayServesOnlyAServerThatCantNotifyTheAppOnceTurnedOn() throws {
+        var instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let origin = URL(string: "https://parcels.example")!
+        let suffix = ServerSetting.storageSuffix(for: origin)
+        PushRelay.choose(false, for: suffix)
+        defer { PushRelay.choose(false, for: suffix) }
+        let silent = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance))
+        XCTAssertEqual(silent.relayKey, "BKey")
+        XCTAssertEqual(silent.pushRelay?.isOn, false, "Off, the relay only takes tokens off: the server never gets an APNs token")
+        XCTAssertEqual(silent.pushRelay?.suffix, suffix)
+        XCTAssertFalse(silent.appNotifications)
+        PushRelay.choose(true, for: suffix)
+        XCTAssertEqual(silent.pushRelay?.serverKey, "BKey")
+        XCTAssertTrue(silent.appNotifications)
+        XCTAssertEqual(ServerSetting.configuration(builtIn, choice: ServerChoice(origin: URL(string: "https://other.example")!, instance: instance))
+            .pushRelay?.isOn, false, "Each server is turned on by itself")
+        XCTAssertNil(builtIn.relayKey)
+        XCTAssertNil(builtIn.pushRelay)
+        instance.push.apnsBundleID = Bundle.main.bundleIdentifier
+        let notifying = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance))
+        XCTAssertNil(notifying.relayKey, "A server that notifies the app needs no relay")
+        XCTAssertNil(notifying.pushRelay)
+        instance.push.apnsBundleID = nil
+        instance.push.vapidPublicKey = nil
+        let withoutWebPush = ServerSetting.configuration(builtIn, choice: ServerChoice(origin: origin, instance: instance))
+        XCTAssertEqual(withoutWebPush.pushRelay?.isOn, false)
+        XCTAssertFalse(withoutWebPush.appNotifications)
+    }
+
     @MainActor
     func testEachServerKeepsItsOwnParcelsAndIdsWhilePeeksStayWhereTheyWere() throws {
         let instance = try ServerSetting.instance(from: answer, status: 200).get()

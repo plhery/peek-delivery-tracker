@@ -1389,6 +1389,7 @@ private struct GeneralSettings: View {
 struct ServerSettingsView: View {
     @EnvironmentObject private var app: AppStores
     @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
     @AppStorage(ServerSetting.crashReportsKey) private var crashReports = false
     @State private var address = ""
@@ -1398,6 +1399,8 @@ struct ServerSettingsView: View {
     @State private var confirming: Target?
     @State private var switching = false
     @State private var switchError: String?
+    @State private var relaying = false
+    @State private var relayError: String?
 
     /// Where Switch goes: another server, or back to Peek's (nil).
     private struct Target { let choice: ServerChoice? }
@@ -1425,6 +1428,20 @@ struct ServerSettingsView: View {
                 }
                 addressForm
                 if let found { foundServer(found) }
+                // A server that can't notify the app may have Peek's relay pass its notices on.
+                if session.configuration.relayKey != nil {
+                    SettingsGroup {
+                        Toggle(isOn: Binding(get: { session.configuration.pushRelay?.isOn == true }, set: { useRelay($0) })) {
+                            SettingsRow(title: localizer.text("server.relay"), detail: localizer.text("server.relayHint"), padded: false)
+                        }
+                        .rowToggle()
+                        .padding(15)
+                        .disabled(relaying)
+                        .accessibilityIdentifier("server.relay")
+                    }
+                    .tint(settingsGreen)
+                    if let relayError { Text(relayError).font(.subheadline).foregroundStyle(.red) }
+                }
                 if !onPeek {
                     SettingsGroup {
                         Toggle(isOn: $crashReports) {
@@ -1518,6 +1535,16 @@ struct ServerSettingsView: View {
             case .success(let instance): found = ServerChoice(origin: origin, instance: instance)
             case .failure(let refused): failure = refused
             }
+        }
+    }
+
+    private func useRelay(_ on: Bool) {
+        guard !relaying else { return }
+        relaying = true
+        relayError = nil
+        Task {
+            do { try await store.usePushRelay(on) } catch { relayError = localizer.errorMessage(error) }
+            relaying = false
         }
     }
 

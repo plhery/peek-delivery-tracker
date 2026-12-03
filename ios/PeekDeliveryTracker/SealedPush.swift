@@ -88,14 +88,21 @@ enum SealedPush {
     }
 
     static func storedKeys(in file: URL?) -> [String: Keys] {
-        guard let file, let data = try? Data(contentsOf: file) else { return [:] }
-        return (try? JSONDecoder().decode([String: Keys].self, from: data)) ?? [:]
+        guard let file else { return [:] }
+        return (try? keptKeys(in: file)) ?? [:]
+    }
+
+    /// The keys kept in `file`: none without the file, and an error when it is there but can't be read, such as before
+    /// the device's first unlock, so that the app neither makes keys over it nor takes a registration off on a guess.
+    static func keptKeys(in file: URL) throws -> [String: Keys] {
+        guard FileManager.default.fileExists(atPath: file.path) else { return [:] }
+        return try JSONDecoder().decode([String: Keys].self, from: Data(contentsOf: file))
     }
 
     /// Keeps a server's keys, or forgets them with nil.
     static func save(_ keys: Keys?, for suffix: String, in file: URL?) throws {
         guard let file else { return }
-        var stored = storedKeys(in: file)
+        var stored = try keptKeys(in: file)
         stored[suffix] = keys
         if stored.isEmpty {
             try? FileManager.default.removeItem(at: file)

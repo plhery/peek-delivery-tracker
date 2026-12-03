@@ -588,27 +588,26 @@ final class DeliveryAPIClient {
         language: AppLanguage,
         sendTest: Bool
     ) async throws -> Bool {
-        let response: PushSubscriptionResponse = try await request(
-            "/api/push/devices",
-            method: "POST",
-            body: NativePushDeviceRequest(
-                token: token,
-                installationID: installationID,
-                environment: .current,
-                locale: NativePushLocale(language),
-                deviceName: Self.deviceName,
-                sendTest: sendTest
-            )
+        var device = NativePushDeviceRequest(
+            token: token,
+            installationID: installationID,
+            environment: .current,
+            locale: NativePushLocale(language),
+            deviceName: Self.deviceName,
+            sendTest: sendTest
         )
+        if let relay = configuration.pushRelay { device = try await relay.relayed(device) }
+        let response: PushSubscriptionResponse = try await request("/api/push/devices", method: "POST", body: device)
         return response.testSent
     }
 
     func unregisterNativePushToken(_ token: String) async throws {
-        let _: OKResponse = try await request(
-            "/api/push/devices",
-            method: "DELETE",
-            body: DeleteNativePushDeviceRequest(token: token)
-        )
+        var removal = DeleteNativePushDeviceRequest(token: token)
+        if let relay = configuration.pushRelay {
+            guard let relayed = try relay.relayed(removal) else { return }
+            removal = relayed
+        }
+        let _: OKResponse = try await request("/api/push/devices", method: "DELETE", body: removal)
     }
 
     func registerLiveActivityDevice(

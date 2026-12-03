@@ -635,3 +635,111 @@ final class SealedPushTests: XCTestCase {
         XCTAssertEqual(SealedPush.storedKeys(in: nil), [:])
     }
 }
+
+/// Peek's relay (`PushRelay`): what another server is told of this device, and what Peek's server is asked.
+final class PushRelayTests: XCTestCase {
+    private final class RelayProtocol: URLProtocol {
+        nonisolated(unsafe) static var asked: [[String: String]] = []
+
+        override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "relay.test" }
+        override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+        override func startLoading() {
+            var body = request.httpBody ?? Data()
+            if let stream = request.httpBodyStream {
+                stream.open()
+                var bytes = [UInt8](repeating: 0, count: 1024)
+                while stream.hasBytesAvailable {
+                    let count = stream.read(&bytes, maxLength: bytes.count)
+                    if count <= 0 { break }
+                    body.append(contentsOf: bytes.prefix(count))
+                }
+                stream.close()
+            }
+            var asked = (try? JSONDecoder().decode([String: String].self, from: body)) ?? [:]
+            asked["path"] = request.url?.path
+            Self.asked.append(asked)
+            let answer = Data(#"{"endpoint":"https://relay.test/api/public/relay/a\#(Self.asked.count)"}"#.utf8)
+            client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!,
+                                cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: answer)
+            client?.urlProtocolDidFinishLoading(self)
+        }
+        override func stopLoading() {}
+    }
+
+    private let apnsToken = String(repeating: "ab", count: 32)
+
+    func testTheServerIsToldOfTheRelaysEndpointAndKeysNeverOfTheAPNsToken() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let file = folder.appending(path: "relay-keys.json")
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [RelayProtocol.self]
+        let transport = URLSession(configuration: configuration)
+        defer { transport.invalidateAndCancel() }
+        RelayProtocol.asked = []
+        let suffix = "-\(UUID().uuidString.lowercased()).example"
+        // A key of its own for each run: the endpoints the relay made are kept while the app runs.
+        let serverKey = "B" + UUID().uuidString
+        let relay = PushRelay(serverKey: serverKey, suffix: suffix, keysFile: file, relay: URL(string: "https://relay.test")!, transport: transport)
+
+        let alert = try await relay.relayed(ParcelAppAlertRequest(token: apnsToken, environment: .development, preset: .important, locale: .fr))
+        XCTAssertEqual(RelayProtocol.asked, [["path": "/api/public/relay", "transport": "apns", "token": apnsToken, "environment": "development",
+                                              "serverKey": serverKey, "locale": "fr"]])
+        XCTAssertEqual(alert.transport, .unifiedpush)
+        XCTAssertEqual(alert.endpoint, "https://relay.test/api/public/relay/a1")
+        XCTAssertEqual(alert.environment, .production)
+        XCTAssertEqual(alert.preset, .important)
+        XCTAssertEqual(alert.locale, .fr)
+        XCTAssertNotNil(alert.token.range(of: "^[A-Za-z0-9_-]{43}$", options: .regularExpression), "An installation token, as the server takes")
+        XCTAssertFalse(alert.token.contains(apnsToken))
+        // The keys the server encrypts to are those the notification service opens with.
+        let kept = try XCTUnwrap(SealedPush.storedKeys(in: file)[suffix])
+        XCTAssertEqual(alert.keys, PushSubscriptionKeys(p256dh: try XCTUnwrap(kept.p256dh), auth: kept.authString))
+
+        // The same token in the same language asks the relay nothing more, and the account knows the device by the same token.
+        let device = try await relay.relayed(NativePushDeviceRequest(token: apnsToken, installationID: UUID(), environment: .development,
+                                                                     locale: .fr, deviceName: "iPhone", sendTest: true))
+        XCTAssertEqual(RelayProtocol.asked.count, 1)
+        XCTAssertEqual(device.token, alert.token)
+        XCTAssertEqual(device.endpoint, alert.endpoint)
+        XCTAssertEqual(device.keys, alert.keys)
+        XCTAssertEqual(device.transport, .unifiedpush)
+        XCTAssertEqual(device.deviceName, "iPhone")
+        XCTAssertEqual(device.sendTest, true)
+
+        // A removal needs no relay; another APNs token is another device, as it is with APNs.
+        XCTAssertEqual(try relay.relayed(DeleteParcelAppAlertRequest(token: apnsToken)), DeleteParcelAppAlertRequest(token: alert.token, transport: .unifiedpush))
+        XCTAssertEqual(try relay.relayed(DeleteNativePushDeviceRequest(token: apnsToken)), DeleteNativePushDeviceRequest(token: alert.token, transport: .unifiedpush))
+        XCTAssertNotEqual(try relay.relayed(DeleteParcelAppAlertRequest(token: String(repeating: "cd", count: 32)))?.token, alert.token)
+
+        // Another server has its own keys, and knows the device by another token.
+        let other = PushRelay(serverKey: serverKey + "2", suffix: suffix + "2", keysFile: file, relay: URL(string: "https://relay.test")!, transport: transport)
+        let elsewhere = try await other.relayed(ParcelAppAlertRequest(token: apnsToken, environment: .development, preset: .important, locale: .fr))
+        XCTAssertEqual(RelayProtocol.asked.count, 2)
+        XCTAssertNotEqual(elsewhere.token, alert.token)
+        XCTAssertNotEqual(elsewhere.keys, alert.keys)
+
+        // Off, the relay signs nothing up, and still takes off what it did: the server never gets the APNs token.
+        let off = PushRelay(serverKey: nil, suffix: suffix, keysFile: file, relay: URL(string: "https://relay.test")!, transport: transport)
+        do {
+            _ = try await off.relayed(ParcelAppAlertRequest(token: apnsToken, environment: .development, preset: .important, locale: .fr))
+            XCTFail("Off, nothing is signed up")
+        } catch is PushRelay.Off {}
+        XCTAssertEqual(try off.relayed(DeleteParcelAppAlertRequest(token: apnsToken))?.token, alert.token)
+        XCTAssertNil(try PushRelay(serverKey: nil, suffix: "-never.example", keysFile: file).relayed(DeleteParcelAppAlertRequest(token: apnsToken)),
+                     "Never turned on: nothing to take off")
+
+        // A file there but unreadable, as before the first unlock, is neither written over nor read as no keys.
+        try Data("locked".utf8).write(to: file)
+        XCTAssertThrowsError(try off.relayed(DeleteNativePushDeviceRequest(token: apnsToken)))
+        do {
+            _ = try await PushRelay(serverKey: serverKey, suffix: suffix + "3", keysFile: file, relay: URL(string: "https://relay.test")!,
+                                    transport: transport).relayed(ParcelAppAlertRequest(token: apnsToken, environment: .development,
+                                                                                        preset: .important, locale: .fr))
+            XCTFail("No keys are made over a file that can't be read")
+        } catch {}
+        XCTAssertEqual(try Data(contentsOf: file), Data("locked".utf8))
+    }
+}

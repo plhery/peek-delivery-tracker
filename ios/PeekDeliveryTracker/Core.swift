@@ -81,9 +81,20 @@ struct AppConfiguration: Sendable {
     /// Ends the names of what the app keeps for one server, so another server's parcels, ids and caches stay apart:
     /// empty on the build's own server, where nothing moves.
     var storageSuffix: String = ""
-    /// Whether the server can notify this app (`ServerSetting.sendsAppNotifications`). Without it the app asks for no
-    /// notifications and gives the server no token.
-    var appNotifications = true
+    /// Whether the server's own APNs key notifies this app (`ServerSetting.sendsAppNotifications`).
+    var serverNotifies = true
+    /// The Web Push key of a server that can't notify this app itself, through which Peek's relay may pass its notices on.
+    var relayKey: String?
+
+    /// Whether the app gets the server's notifications: from the server itself, or through Peek's relay once the reader
+    /// turned it on. Without them the app asks for no notifications and gives the server no token.
+    var appNotifications: Bool { serverNotifies || (relayKey != nil && PushRelay.chosen(for: storageSuffix)) }
+
+    /// How this app's tokens reach a server that can't notify it itself: through Peek's relay, which signs them up only
+    /// while on, and takes them off even once off (`PushRelay`). Nil for a server that sends to the app itself.
+    var pushRelay: PushRelay? {
+        serverNotifies ? nil : PushRelay(serverKey: appNotifications ? relayKey : nil, suffix: storageSuffix)
+    }
 
     /// The server the app works with now: the build's own, or the one chosen in Settings (`ServerSetting.use`).
     static var current: AppConfiguration { ServerSetting.current }
@@ -335,7 +346,8 @@ enum ServerSetting {
             oidcProvider: auth?.oidc?.provider ?? "",
             oidcName: auth?.oidc?.name ?? "",
             storageSuffix: storageSuffix(for: choice.origin),
-            appNotifications: sendsAppNotifications(choice.instance)
+            serverNotifies: sendsAppNotifications(choice.instance),
+            relayKey: sendsAppNotifications(choice.instance) ? nil : choice.instance.push.vapidPublicKey
         )
     }
 

@@ -28,6 +28,10 @@ internal object Store {
     @Suppress("UNUSED_PARAMETER")
     fun reportCrashes(application: Application) = Unit
 
+    /** No crash reports to start or stop. */
+    @Suppress("UNUSED_PARAMETER")
+    fun followCrashReports(application: Application) = Unit
+
     /** Nothing to start: the distributor's connector and WorkManager start themselves. */
     @Suppress("UNUSED_PARAMETER")
     fun start(application: Application) = Unit

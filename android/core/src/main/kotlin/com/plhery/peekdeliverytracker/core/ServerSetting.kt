@@ -1,0 +1,169 @@
+package com.plhery.peekdeliverytracker.core
+
+import com.plhery.peekdeliverytracker.core.api.ApiJson
+import com.plhery.peekdeliverytracker.core.api.InstanceResponse
+import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.Serializable
+
+/** Another server that runs Peek's code, with what it said it offers at `/api/public/instance`. */
+@Serializable
+data class ServerChoice(val origin: String, val instance: InstanceResponse)
+
+/** What a server answered at `/api/public/instance`: what it offers, or why the app can't use it. */
+sealed interface ServerAnswer {
+    data class Offers(val instance: InstanceResponse) : ServerAnswer
+
+    data class Refused(val failure: ServerSetting.Failure) : ServerAnswer
+}
+
+/**
+ * Which server the app works with: the build's own, Peek's, or another one the reader chose (Settings › Account & data
+ * › Advanced › Server). The choice is kept in the app's defaults with the server's last answer, and the stores made
+ * after it work with that server.
+ */
+object ServerSetting {
+    /** The oldest API the app accepts from another server; raised when the app relies on something older servers lack. */
+    const val MINIMUM_API_VERSION = 1
+
+    /** The chosen server, with its last answer. Nothing is kept for the build's own server. */
+    const val CHOICE_KEY = "sdt.server.v1"
+
+    /** Whether crashes on another server reach Peek's Sentry. It stays off until the reader turns it on. */
+    const val CRASH_REPORTS_KEY = "sdt.server.crashReports"
+
+    enum class Failure(val messageKey: String) {
+        Unreachable("server.unreachable"),
+        NotPeek("server.notPeek"),
+        TooOld("server.tooOld"),
+    }
+
+    /**
+     * The origin an address someone typed names, over HTTPS alone: `https://` when no scheme is given, and no path,
+     * query, fragment or credentials.
+     */
+    fun origin(text: String): String? {
+        var value = text.trimmingWhitespacesAndNewlines()
+        if (value.isEmpty() || value.any { it.isWhitespace() }) return null
+        if (!value.contains("://")) value = "https://$value"
+        val typed = Url.parse(value) ?: return null
+        if (typed.scheme?.lowercase() != "https" || typed.user != null || typed.password != null) return null
+        val host = typed.host?.lowercase()?.ifEmpty { null } ?: return null
+        val port = typed.port?.takeIf { it != 443L }
+        val named = if (host.contains(':')) "[$host]" else host
+        return "https://$named" + (port?.let { ":$it" } ?: "")
+    }
+
+    /** What a server's answer to `/api/public/instance` means. */
+    fun instance(body: ByteArray, status: Int): ServerAnswer {
+        if (status !in 200..299) return ServerAnswer.Refused(Failure.Unreachable)
+        val instance = try {
+            ApiJson.decodeFromString(InstanceResponse.serializer(), body.decodeToString())
+        } catch (_: Exception) {
+            return ServerAnswer.Refused(Failure.NotPeek)
+        }
+        return if (instance.apiVersion >= MINIMUM_API_VERSION) ServerAnswer.Offers(instance) else ServerAnswer.Refused(Failure.TooOld)
+    }
+
+    /** Asks a server what it offers, with no cookie. */
+    suspend fun ask(origin: String, transport: HttpTransport): ServerAnswer {
+        val request = HttpRequest(
+            origin.appendingPath("api/public/instance"), "GET", linkedMapOf("Accept" to "application/json"),
+            timeout = 15.0, handlesCookies = false,
+        )
+        val response = try {
+            transport.data(request)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            return ServerAnswer.Refused(Failure.Unreachable)
+        }
+        return instance(response.body, response.statusCode)
+    }
+
+    /** Whether an origin is the build's own server, which needs no choice. */
+    fun isBuiltIn(origin: String, builtIn: AppConfiguration): Boolean {
+        val chosen = Url.parse(origin) ?: return false
+        val own = Url.parse(builtIn.apiBaseUrl) ?: return false
+        return chosen.host?.lowercase() == own.host?.lowercase() && chosen.port == own.port
+    }
+
+    /** What tells another server's data on this device from Peek's: `-host`, with `:port` when the origin names one. */
+    fun storageSuffix(origin: String): String {
+        val url = Url.parse(origin)
+        return "-" + (url?.host?.lowercase().orEmpty()) + (url?.port?.let { ":$it" } ?: "")
+    }
+
+    /**
+     * The app's configuration on the chosen server. Another server signs in with its own Supabase and the methods its
+     * page offers, never with Apple, which Android doesn't offer; its links are its own alone.
+     */
+    fun configuration(builtIn: AppConfiguration, choice: ServerChoice?): AppConfiguration {
+        if (choice == null || isBuiltIn(choice.origin, builtIn)) return builtIn
+        val auth = choice.instance.auth
+        return AppConfiguration(
+            mode = AppConfiguration.Mode.Api,
+            apiBaseUrl = choice.origin,
+            supabaseUrl = auth?.supabaseUrl?.let { UrlComponents.parse(it)?.url },
+            supabasePublishableKey = auth?.publishableKey.orEmpty(),
+            googleAuthEnabled = auth?.google ?: false,
+            appleAuthEnabled = false,
+            emailOtpEnabled = auth?.email ?: false,
+            appGroupIdentifier = builtIn.appGroupIdentifier,
+            oidcProvider = auth?.oidc?.provider.orEmpty(),
+            oidcName = auth?.oidc?.name.orEmpty(),
+            storageSuffix = storageSuffix(choice.origin),
+        )
+    }
+
+    /** The server chosen on this device, unless it is the build's own or unreadable. */
+    fun storedChoice(defaults: UserDefaults, builtIn: AppConfiguration): ServerChoice? {
+        val data = defaults.data(CHOICE_KEY) ?: return null
+        val choice = try {
+            ApiJson.decodeFromString(ServerChoice.serializer(), data.decodeToString())
+        } catch (_: Exception) {
+            return null
+        }
+        return choice.takeUnless { isBuiltIn(it.origin, builtIn) }
+    }
+
+    /** Keeps a choice for the next launch; null, or the build's own server, removes it. */
+    fun save(choice: ServerChoice?, defaults: UserDefaults, builtIn: AppConfiguration) {
+        if (choice == null || isBuiltIn(choice.origin, builtIn)) {
+            defaults.removeObject(CHOICE_KEY)
+            return
+        }
+        defaults.set(ApiJson.encodeToString(ServerChoice.serializer(), choice).encodeToByteArray(), forKey = CHOICE_KEY)
+    }
+
+    /**
+     * A server's answer at launch: a new answer replaces the kept one; an unreachable server keeps it. The flag says the
+     * server now runs a version this app can't use.
+     */
+    fun refreshed(choice: ServerChoice, answer: ServerAnswer): Pair<ServerChoice, Boolean> = when (answer) {
+        is ServerAnswer.Offers -> ServerChoice(choice.origin, answer.instance) to false
+        is ServerAnswer.Refused -> choice to (answer.failure == Failure.TooOld)
+    }
+
+    /**
+     * At launch on another server, asks it again what it offers and keeps the answer for the next launch, so the stores
+     * of this one don't change under the reader. Returns whether the server is now too old for the app.
+     */
+    suspend fun recheck(transport: HttpTransport, defaults: UserDefaults, builtIn: AppConfiguration): Boolean {
+        val choice = storedChoice(defaults, builtIn) ?: return false
+        val (fresh, tooOld) = refreshed(choice, ask(choice.origin, transport))
+        // A switch made while the server answered wins.
+        if (fresh != choice && storedChoice(defaults, builtIn) == choice) save(fresh, defaults, builtIn)
+        return tooOld
+    }
+
+    /** Whether crashes reach Peek's Sentry: always on the build's own server, on another once the reader agreed. */
+    fun reportsCrashes(configuration: AppConfiguration, builtIn: AppConfiguration, defaults: UserDefaults): Boolean =
+        isBuiltIn(configuration.apiBaseUrl, builtIn) || defaults.bool(CRASH_REPORTS_KEY)
+
+    /**
+     * Whether the server sends this app's Firebase Cloud Messaging pushes, which only a server holding the app's own
+     * Firebase project does; `project` is the build's (`SDT_FIREBASE_PROJECT_ID`), null without Firebase.
+     */
+    fun sendsAppNotifications(instance: InstanceResponse, project: String?): Boolean =
+        project != null && instance.push.fcmProjectId == project
+}

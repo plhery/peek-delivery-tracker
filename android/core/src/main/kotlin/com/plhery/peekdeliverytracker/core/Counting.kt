@@ -52,17 +52,20 @@ object InstallCounting {
     fun sighting(id: CountingId, signedIn: Boolean, parcels: Int): InstallSighting =
         InstallSighting(id.id, InstallSightingPlatform.Android, signedIn, parcels.coerceIn(0, 100_000))
 
-    /** The kept id, or null when there is none or it is not one. */
-    fun read(defaults: UserDefaults): CountingId? {
-        val value = runCatching { Json.parseToJsonElement(defaults.string(STORAGE_KEY) ?: return null) }.getOrNull() as? JsonObject ?: return null
+    /**
+     * The kept id, or null when there is none or it is not one. Each server counts the install with its own id: `suffix`
+     * is its [AppConfiguration.storageSuffix].
+     */
+    fun read(defaults: UserDefaults, suffix: String = ""): CountingId? {
+        val value = runCatching { Json.parseToJsonElement(defaults.string(STORAGE_KEY + suffix) ?: return null) }.getOrNull() as? JsonObject ?: return null
         fun string(key: String) = (value[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
         val id = string("id")?.takeIf { ID.matches(it) } ?: return null
         val made = string("made")?.takeIf { DAY.matches(it) && date(it) != null } ?: return null
         return CountingId(id, made, string("sent"), (value["signedIn"] as? JsonPrimitive)?.booleanOrNull)
     }
 
-    fun keep(id: CountingId, defaults: UserDefaults) {
-        defaults.set(JsonEncoder().encode(CountingId.serializer(), id).decodeToString(), forKey = STORAGE_KEY)
+    fun keep(id: CountingId, defaults: UserDefaults, suffix: String = "") {
+        defaults.set(JsonEncoder().encode(CountingId.serializer(), id).decodeToString(), forKey = STORAGE_KEY + suffix)
     }
 
     private fun day(now: Instant): String = now.atOffset(ZoneOffset.UTC).toLocalDate().toString()

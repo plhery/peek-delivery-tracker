@@ -13,6 +13,9 @@ import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.ClockPreference
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DistanceUnit
+import com.plhery.peekdeliverytracker.core.ServerChoice
+import com.plhery.peekdeliverytracker.core.ServerSetting
+import com.plhery.peekdeliverytracker.core.UserDefaults
 import com.plhery.peekdeliverytracker.core.WeightUnit
 import java.util.Locale
 
@@ -103,7 +106,8 @@ object Device {
 
 /**
  * The iPhone build's settings (ios/Configuration/Shared.xcconfig, then a developer's Local.xcconfig), which the
- * build gives as BuildConfig fields under their Info.plist keys, read by `AppConfiguration.from` as the iPhone's are.
+ * build gives as BuildConfig fields under their Info.plist keys, read by `AppConfiguration.from` as the iPhone's are;
+ * and the server chosen in their place (`ServerSetting`).
  */
 object BuildSettings {
     private val values: Map<String, String> = mapOf(
@@ -120,5 +124,32 @@ object BuildSettings {
         "SDTOIDCName" to BuildConfig.SDTOIDCName,
     )
 
-    val configuration: AppConfiguration by lazy { AppConfiguration.from { values[it] } }
+    /** The build's own server and sign-in. */
+    val builtIn: AppConfiguration by lazy { AppConfiguration.from { values[it] } }
+
+    @Volatile
+    private var chosen: AppConfiguration? = null
+
+    /**
+     * The server the app works with now: the build's own, or the one chosen in Settings ([use]), read from the app's
+     * defaults as the process starts ([load]).
+     */
+    val configuration: AppConfiguration get() = chosen ?: builtIn
+
+    /** Reads the server chosen on this device ([ServerSetting.storedChoice]), before anything asks a server. */
+    fun load(defaults: UserDefaults) {
+        chosen = ServerSetting.configuration(builtIn, ServerSetting.storedChoice(defaults, builtIn))
+    }
+
+    /** Keeps a choice for the next launch and switches to it: the stores made after this call work with that server. */
+    fun use(choice: ServerChoice?, defaults: UserDefaults) {
+        ServerSetting.save(choice, defaults, builtIn)
+        chosen = ServerSetting.configuration(builtIn, choice)
+    }
 }
+
+/**
+ * Where another server's files go in one of the app's folders, `servers/<host>/` ([AppConfiguration.storageSuffix]
+ * without its dash); on the build's own server, nothing, so its files stay where they were.
+ */
+internal fun serverFolder(suffix: String): String = if (suffix.isEmpty()) "" else "servers/${suffix.removePrefix("-")}/"

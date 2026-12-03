@@ -212,6 +212,17 @@ class PersistenceTest {
         caches.delete(user)
         assertNull(caches.read(user))
 
+        // Another server's parcels and caches are its own, under servers/<host>/.
+        val other = DeviceParcelsFile.of(context, "-parcels.example:8443")
+        assertNull(other.read())
+        other.write("[]".toByteArray())
+        assertEquals("[]", File(context.filesDir, "servers/parcels.example:8443/FollowedParcels/parcels.json").readText())
+        assertNull(device.read())
+        other.delete()
+        ParcelCacheFolder.of(context, "-parcels.example").write(user, "[2]".toByteArray())
+        assertEquals("[2]", File(context.filesDir, "servers/parcels.example/ParcelCache/0A1B2C3D-4E5F-6071-8293-A4B5C6D7E8F9.json").readText())
+        assertNull(caches.read(user))
+
         val rules = context.resources.getXml(com.plhery.peekdeliverytracker.R.xml.data_extraction_rules)
         val excluded = mutableListOf<String>()
         while (rules.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
@@ -221,8 +232,11 @@ class PersistenceTest {
         }
         // In the cloud backup and in a transfer to a new phone. The device's parcels go, as the iPhone's
         // Application Support does: those followed through someone else's link need no key. A guest's note files, up to
-        // 200 MB, stay out of the cloud backup alone, whose 25 MB they would break; a transfer takes them.
-        val folders = listOf("file:Keychain/", "file:ParcelCache/", "file:DeviceParcels/", "sharedpref:unifiedpush.xml", "sharedpref:push-route.xml")
+        // 200 MB, stay out of the cloud backup alone, whose 25 MB they would break; a transfer takes them. Another
+        // server's files stay on the phone.
+        val folders = listOf(
+            "file:Keychain/", "file:ParcelCache/", "file:DeviceParcels/", "file:servers/", "sharedpref:unifiedpush.xml", "sharedpref:push-route.xml",
+        )
         val cloud = folders.take(3) + "file:ParcelNotes/" + folders.drop(3)
         assertEquals(cloud + folders, excluded)
     }

@@ -120,10 +120,10 @@ internal fun updatedInPlace(context: Context): Boolean = try {
 }
 
 /** Full local parcel records and the copy that can follow a reader to another phone. */
-class DeviceParcelsFile private constructor(private val context: Context) : DeviceParcelFile {
-    private val local = AtomicBytesFile(File(context.noBackupFilesDir, "DeviceParcels/parcels.json"))
-    private val backup = AtomicBytesFile(File(context.filesDir, "FollowedParcels/parcels.json"))
-    private val legacy = AtomicBytesFile(File(context.filesDir, "DeviceParcels/parcels.json"))
+class DeviceParcelsFile private constructor(private val context: Context, folder: String) : DeviceParcelFile {
+    private val local = AtomicBytesFile(File(context.noBackupFilesDir, "${folder}DeviceParcels/parcels.json"))
+    private val backup = AtomicBytesFile(File(context.filesDir, "${folder}FollowedParcels/parcels.json"))
+    private val legacy = AtomicBytesFile(File(context.filesDir, "${folder}DeviceParcels/parcels.json"))
 
     override fun read(): ByteArray? {
         local.read()?.let { return it }
@@ -157,7 +157,8 @@ class DeviceParcelsFile private constructor(private val context: Context) : Devi
     }
 
     companion object {
-        fun of(context: Context) = DeviceParcelsFile(context)
+        /** The parcels this phone follows on the server whose storage suffix is `suffix` ([serverFolder]). */
+        fun of(context: Context, suffix: String = "") = DeviceParcelsFile(context, serverFolder(suffix))
     }
 }
 
@@ -179,7 +180,10 @@ class QueuedDeviceParcelStorage(
     }
 }
 
-/** Each account's list, in `filesDir/ParcelCache/<user ID>.json` with the ID in upper case, as `uuidString` writes it. */
+/**
+ * Each account's list, in `filesDir/ParcelCache/<user ID>.json` (another server's under its [serverFolder]) with the ID
+ * in upper case, as `uuidString` writes it.
+ */
 class ParcelCacheFolder(private val folder: File) : ParcelCacheFiles {
     private fun path(userId: UUID) = File(folder, "${userId.toString().uppercase(Locale.ROOT)}.json")
 
@@ -198,7 +202,8 @@ class ParcelCacheFolder(private val folder: File) : ParcelCacheFiles {
     }
 
     companion object {
-        fun of(context: Context): ParcelCacheFolder = ParcelCacheFolder(File(context.filesDir, "ParcelCache"))
+        fun of(context: Context, suffix: String = ""): ParcelCacheFolder =
+            ParcelCacheFolder(File(context.filesDir, serverFolder(suffix) + "ParcelCache"))
     }
 }
 

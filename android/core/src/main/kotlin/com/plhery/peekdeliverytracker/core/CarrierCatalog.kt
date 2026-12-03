@@ -1139,9 +1139,10 @@ class CarrierCatalog private constructor(
 
         /** Where the app keeps the refreshed catalog in its caches directory. The cache is re-encoded from the
          * decoded classes, so a file written by a build that did not know a catalog field has lost it. Bump
-         * the name when one is added. */
-        fun cacheFile(cachesDirectory: File): File =
-            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v8.json")
+         * the name when one is added. Each server's catalog is its own: `suffix` is its
+         * [AppConfiguration.storageSuffix]. */
+        fun cacheFile(cachesDirectory: File, suffix: String = ""): File =
+            File(File(cachesDirectory, "delivery-tracker"), "carrier-catalog-v8$suffix.json")
 
         /** Carriers the detect route asks at once. */
         const val maximumRecognitions = 5

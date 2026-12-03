@@ -5,6 +5,7 @@
     Account caches, owner keys, sessions and transport credentials stay on the original phone.
     ParcelNotes holds a guest's note photos and PDFs, up to 200 MB: past the cloud backup's 25 MB it would stop the whole
     backup, so it goes only from phone to phone.
+    servers/ holds another server's caches, parcels and notes, which stay on the phone whole.
 -->
 <data-extraction-rules>
     <cloud-backup>
@@ -12,6 +13,7 @@
         <exclude domain="file" path="ParcelCache/" />
         <exclude domain="file" path="DeviceParcels/" />
         <exclude domain="file" path="ParcelNotes/" />
+        <exclude domain="file" path="servers/" />
         <exclude domain="sharedpref" path="unifiedpush.xml" />
         <exclude domain="sharedpref" path="push-route.xml" />
     </cloud-backup>
@@ -19,6 +21,7 @@
         <exclude domain="file" path="Keychain/" />
         <exclude domain="file" path="ParcelCache/" />
         <exclude domain="file" path="DeviceParcels/" />
+        <exclude domain="file" path="servers/" />
         <exclude domain="sharedpref" path="unifiedpush.xml" />
         <exclude domain="sharedpref" path="push-route.xml" />
     </device-transfer>

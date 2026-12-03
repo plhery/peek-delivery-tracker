@@ -283,10 +283,10 @@ class DeliveryAnalytics(
     private fun count(signedIn: Boolean) {
         val url = seenUrl ?: return
         if (counting) return
-        val plan = InstallCounting.plan(InstallCounting.read(defaults), now(), signedIn) ?: return
+        val plan = InstallCounting.plan(InstallCounting.read(defaults, app.storageSuffix), now(), signedIn) ?: return
         counting = true
         // Kept before it goes, so that the next try counts the same install.
-        InstallCounting.keep(plan.id, defaults)
+        InstallCounting.keep(plan.id, defaults, app.storageSuffix)
         val sighting = InstallCounting.sighting(plan.id, signedIn, deviceParcels())
         scope.launch {
             try {
@@ -298,7 +298,7 @@ class DeliveryAnalytics(
                     timeout = 5.0,
                     handlesCookies = false,
                 )
-                if (transport.data(request).statusCode == 204) InstallCounting.keep(plan.counted, defaults)
+                if (transport.data(request).statusCode == 204) InstallCounting.keep(plan.counted, defaults, app.storageSuffix)
             } catch (error: Exception) {
                 // Counting never affects the app.
                 if (error is CancellationException) throw error

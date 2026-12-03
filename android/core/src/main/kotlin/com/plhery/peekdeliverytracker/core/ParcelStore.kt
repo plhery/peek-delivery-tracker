@@ -565,7 +565,8 @@ class ParcelStore(
     // The iPhone's Live Activity generation and pending removal guard the registration of their tokens, which Android,
     // without Live Activities, never makes.
     private var deliveryLiveActivitySystemDisabled = false
-    private val installationId: UUID = installationIdentifier(defaults)
+    /** Each server knows this device by its own id ([AppConfiguration.storageSuffix]). */
+    private val installationId: UUID = installationIdentifier(defaults, installationIdKey + configuration.storageSuffix)
     private val notificationOptOutKey = NotificationDeviceKeys.OPT_OUT
     private val nativePushRegisteredKey = "sdt.notificationsNativePushRegistered.v1"
     private val notificationOwnerKey = NotificationDeviceKeys.OWNER
@@ -2650,10 +2651,10 @@ class ParcelStore(
             return DeliveryWidgetStage.of(stage, status, localizer.widgetShortStatus(key, status))
         }
 
-        private fun installationIdentifier(defaults: UserDefaults): UUID {
-            defaults.string(forKey = installationIdKey)?.let(::uuid)?.let { return it }
+        private fun installationIdentifier(defaults: UserDefaults, key: String): UUID {
+            defaults.string(forKey = key)?.let(::uuid)?.let { return it }
             val value = UUID.randomUUID()
-            defaults.set(value.uuidString, forKey = installationIdKey)
+            defaults.set(value.uuidString, forKey = key)
             return value
         }
     }

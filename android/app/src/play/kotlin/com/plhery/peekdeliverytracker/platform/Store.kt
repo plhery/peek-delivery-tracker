@@ -19,6 +19,9 @@ internal object Store {
     /** Crash reports to Sentry, before anything else can crash ([CrashReports]). */
     fun reportCrashes(application: Application) = CrashReports.start(application)
 
+    /** After a switch of servers or a change of the reader's consent: crash reports start or stop as the server allows. */
+    fun followCrashReports(application: Application) = CrashReports.follow(application)
+
     /** Firebase, which the manifest no longer starts: before a push or a new token reaches PeekMessagingService. */
     fun start(application: Application) {
         FirebaseSettings.build?.let { FirebasePushTokens.start(application, it) }

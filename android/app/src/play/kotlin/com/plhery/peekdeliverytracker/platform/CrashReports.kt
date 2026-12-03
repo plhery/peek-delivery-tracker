@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import com.plhery.peekdeliverytracker.BuildConfig
+import com.plhery.peekdeliverytracker.core.ServerSetting
+import io.sentry.Sentry
 import io.sentry.SentryEvent
 import io.sentry.android.core.SentryAndroid
 import io.sentry.android.core.SentryAndroidOptions
@@ -25,15 +27,38 @@ import io.sentry.protocol.User
  * alone: F-Droid's has no Sentry.
  */
 internal object CrashReports {
-    /** Called first at launch. Without a DSN (a debug build that didn't opt in, a benchmark) or under tests, it does nothing. */
+    /**
+     * Called first at launch. Without a DSN (a debug build that didn't opt in, a benchmark), under tests, or on another
+     * server until its reader agreed ([ServerSetting.reportsCrashes]), it does nothing.
+     */
     fun start(application: Application) {
-        val dsn = dsn(BuildConfig.SDTCrashReportsDSN, underTests = Build.FINGERPRINT == "robolectric") ?: return
+        val dsn = dsn(BuildConfig.SDTCrashReportsDSN, underTests = Build.FINGERPRINT == "robolectric", serverAllows = serverAllows(application))
+            ?: return
         SentryAndroid.init(application) { configure(it, dsn, BuildConfig.DEBUG, BuildConfig.SDTCrashReportsMappingID) }
-        if (BuildConfig.DEBUG) crashWhenAsked(application)
+        if (BuildConfig.DEBUG && !crashButton) {
+            crashButton = true
+            crashWhenAsked(application)
+        }
     }
 
-    fun dsn(value: String, underTests: Boolean): String? {
-        if (underTests) return null
+    /** After a switch of servers or a change of the reader's consent: reports start or stop as the server allows. */
+    fun follow(application: Application) {
+        if (serverAllows(application)) {
+            if (!Sentry.isEnabled()) start(application)
+        } else if (Sentry.isEnabled()) {
+            Sentry.close()
+        }
+    }
+
+    /** Whether the debug build's crash on request is set up, once for the process. */
+    private var crashButton = false
+
+    private fun serverAllows(application: Application): Boolean =
+        ServerSetting.reportsCrashes(BuildSettings.configuration, BuildSettings.builtIn, PreferencesDefaults.standard(application))
+
+    /** `serverAllows` is false on another server until its reader agreed ([ServerSetting.reportsCrashes]). */
+    fun dsn(value: String, underTests: Boolean, serverAllows: Boolean = true): String? {
+        if (underTests || !serverAllows) return null
         return value.trim().takeIf { it.startsWith("https://") && "$(" !in it }
     }
 

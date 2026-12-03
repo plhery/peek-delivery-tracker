@@ -91,6 +91,7 @@ import com.plhery.peekdeliverytracker.platform.ReadAheadSecretStore
 import com.plhery.peekdeliverytracker.platform.SensorArrivalMotion
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.platform.WebViewTurnstilePages
+import com.plhery.peekdeliverytracker.platform.serverFolder
 import com.plhery.peekdeliverytracker.ui.TurnstileSheet
 import com.plhery.peekdeliverytracker.ui.arrival.ArrivalMotionSource
 import com.plhery.peekdeliverytracker.ui.deliveries.AccountInvitationVisit
@@ -156,6 +157,12 @@ class AppContainer(
 ) {
     /** `UserDefaults.standard`. */
     val defaults: UserDefaults = PreferencesDefaults.standard(context)
+
+    /**
+     * Ends the names of what the stores keep for this server: its secrets, its files under `servers/<host>/`, its ids
+     * and its catalog. Empty on the build's own server, whose names stay as they were.
+     */
+    private val suffix = configuration.storageSuffix
 
     /** The app group's defaults, which the iPhone shares with its widget. */
     private val groupDefaults: UserDefaults = PreferencesDefaults.appGroup(context, configuration.appGroupIdentifier)
@@ -226,7 +233,7 @@ class AppContainer(
     val session = SessionStore(
         configuration = configuration,
         defaults = defaults,
-        persistence = ReadAheadSecretStore(KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.auth")),
+        persistence = ReadAheadSecretStore(KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.auth" + suffix)),
         transport = transport,
         appleSignIn = NoAppleSignIn,
         webAuthentication = webAuthentication,
@@ -245,13 +252,14 @@ class AppContainer(
     val verification = NativeVerification(
         provider = KeystoreAttestation(
             defaults,
-            tokens = Store.standardIntegrity(context)?.let { api ->
+            // Play Integrity's tokens are readable by Peek's Cloud project alone: another server gets the attestation alone.
+            tokens = (if (suffix.isEmpty()) Store.standardIntegrity(context) else null)?.let { api ->
                 PlayIntegrityTokens(api, report = { code -> Log.w("NativeVerification", "Play Integrity error $code") })
             },
             keys = AndroidAttestationKeys(context),
         ),
         present = turnstile,
-        persistence = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.appAttest"),
+        persistence = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.appAttest" + suffix),
         language = { localizer.language },
     )
 
@@ -323,8 +331,8 @@ class AppContainer(
             },
             storage = QueuedDeviceParcelStorage(
                 DeviceParcelFiles(
-                    KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.deviceParcels"), DeviceParcelsFile.of(context),
-                    forgets = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.deviceParcelForgets"),
+                    KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.deviceParcels" + suffix), DeviceParcelsFile.of(context, suffix),
+                    forgets = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.deviceParcelForgets" + suffix),
                     log = { line -> Log.w("PeekDeviceParcels", line) },
                 ),
             ),
@@ -332,7 +340,7 @@ class AppContainer(
             scope = scope,
             region = region,
             language = { localizer.language },
-            noteFiles = DeviceNoteFiles(java.io.File(context.filesDir, "ParcelNotes")),
+            noteFiles = DeviceNoteFiles(java.io.File(context.filesDir, serverFolder(suffix) + "ParcelNotes")),
         )
         ParcelStore(
             configuration = configuration,
@@ -341,11 +349,11 @@ class AppContainer(
             api = api,
             device = deviceParcels,
             liveActivityRevocations = LiveActivityRevocations(
-                configuration, transport, KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.liveActivityRevocations"),
+                configuration, transport, KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.liveActivityRevocations" + suffix),
             ),
             defaults = defaults,
             deliveryWidgetStore = deliveryWidgetStore,
-            cacheFiles = ParcelCacheFolder.of(context),
+            cacheFiles = ParcelCacheFolder.of(context, suffix),
             notifications = notifications,
             widgetCenter = LauncherShortcuts.widgetCenter(context, deliveryWidgetStore, scope, GlanceWidgetCenter(context)),
             exportFiles = CacheExportFiles.of(context),
@@ -487,7 +495,7 @@ class AppContainer(
         }
         scope.launch {
             val catalog = withContext(Dispatchers.Default) {
-                CarrierCatalog(CarrierCatalog.cacheFile(context.cacheDir), CarrierCatalogLoader(transport))
+                CarrierCatalog(CarrierCatalog.cacheFile(context.cacheDir, suffix), CarrierCatalogLoader(transport))
             }
             CarrierCatalog.install(catalog)
             catalogState.value = catalog

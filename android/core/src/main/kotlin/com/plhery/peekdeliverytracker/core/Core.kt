@@ -55,6 +55,11 @@ data class AppConfiguration(
     val linkHosts: List<String> = emptyList(),
     val oidcProvider: String = "",
     val oidcName: String = "",
+    /**
+     * Ends the names of what the app keeps for one server, so another server's parcels, ids and caches stay apart
+     * ([ServerSetting.storageSuffix]): empty on the build's own server, where nothing moves.
+     */
+    val storageSuffix: String = "",
 ) {
     enum class Mode { Demo, Api }
 

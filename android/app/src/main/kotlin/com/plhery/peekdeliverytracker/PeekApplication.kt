@@ -104,6 +104,8 @@ open class PeekApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // The server chosen on this device, which the crash reports and every store follow.
+        BuildSettings.load(PreferencesDefaults.standard(this))
         // Google Play's build reports a crash from here on, as the iPhone's does; F-Droid's reports none.
         Store.reportCrashes(this)
         // Compose keeps whether the emoji font has loaded in a state it makes the first time any text is measured. Made

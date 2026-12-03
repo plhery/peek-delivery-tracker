@@ -531,7 +531,8 @@ Key server modules:
     for following to help. Only the past counts, in the languages of the Gmail filter
     (`inboundEmail/delivered.ts`): a delivery to come, one that failed and one to a pickup
     point are read as on the way. A parcel it names that the account follows is named as
-    above.
+    above, and when a carrier sent the email, checked at once as a refresh is, within its
+    carrier's interval.
   - A carrier's own email is read with what its sender says. The sender is a carrier when
     its domain is one of the carrier's sites in the catalogue, or has that site's name under
     another country's ending when the name is one company's, not a word several posts use

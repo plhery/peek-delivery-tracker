@@ -335,16 +335,23 @@ describe('emails in the shapes readers forward', () => {
     expect(created(db)).toEqual([[COLISSIMO, 'Exemple Boutique', 'la-poste']]);
   });
 
-  it('takes a DPD notice\'s number as DPD\'s, named after the shop in its subject, and its delivered notice as about a followed parcel', async () => {
+  it('takes a DPD notice\'s number as DPD\'s, named after the shop in its subject, and its delivered notice as about a followed parcel, checked at once', async () => {
     let db = account();
     await posted(mail('"DPD Schweiz" <noreply@dpd.ch>', 'Ihr Paket von Beispiel Versand kommt heute', `Paketnummer ${DPD} wird heute zwischen 10 und 13 Uhr zugestellt.`));
     expect(created(db)).toEqual([[DPD, 'Beispiel Versand', 'dpd']]);
     vi.restoreAllMocks();
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
     db = account({ known: [DPD] });
+    const wake = vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
     await posted(mail('"DPD Schweiz" <noreply@dpd.ch>', 'Ihr Paket von Beispiel Versand wurde zugestellt', `Paketnummer ${DPD} wurde zugestellt.`));
     expect(db.create).not.toHaveBeenCalled();
     expect(db.record).toHaveBeenCalledWith(userId, 'known', 0, null, 'Beispiel Versand');
+    expect(db.queue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: `known-${DPD}`, reason: 'refresh' });
+    expect(wake).toHaveBeenCalledOnce();
+    // Its notice of the parcel on its way leaves the check to the schedule.
+    db.queue.mockClear();
+    await posted(mail('"DPD Schweiz" <noreply@dpd.ch>', 'Ihr Paket von Beispiel Versand kommt heute', `Paketnummer ${DPD} wird heute zugestellt.`));
+    expect(db.queue).not.toHaveBeenCalled();
   });
 
   it('adds a GLS number with the postcode its forwarder signs with, and asks the reader for it when the email gives none', async () => {
@@ -733,6 +740,8 @@ describe('an email to a forwarding address', () => {
     expect(db.create).not.toHaveBeenCalled();
     expect(db.name).toHaveBeenCalledExactlyOnceWith(userId, `known-${UPS}`, 'Example Shop');
     expect(db.record).toHaveBeenCalledWith(userId, 'named', 0, null, 'Example Shop');
+    // A shop's word is not the carrier's: the schedule checks the parcel.
+    expect(db.queue).not.toHaveBeenCalled();
     // A delivery still to come adds its parcel.
     await posted(mail('"Example Shop" <orders@example-shop.com>', 'Your parcel will be delivered today', `Tracking: ${DHL}`));
     expect(db.create.mock.calls.map(([, number]) => number)).toEqual([DHL]);

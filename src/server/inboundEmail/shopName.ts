@@ -35,6 +35,10 @@ const SENDER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LABELS})\s*:?
  * in a sentence, "shipped from" is followed by a place. The name stands on the label's line.
  */
 const SHIPPED_FROM_LABEL = new RegExp(String.raw`(?<![\p{L}])package\s+shipped\s+from\s*:[^\S\n]*(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+/** A warehouse's code, capitals then digits as fulfilment centres are numbered: "TX1", "ONT8". */
+const WAREHOUSE_CODE = /^\p{Lu}{1,4}\d{1,3}$/u;
+/** A fulfilment programme's code before it: "FBX". */
+const PROGRAMME_CODE = /^\p{Lu}{2,4}$/u;
 /**
  * A shop's thanks for an order, which names it: "Thank you for shopping at X", "Thanks for your order from X", "Merci
  * pour votre commande chez X", "Vielen Dank für Ihren Einkauf bei X", "Bedankt voor je bestelling bij X", "Gracias por
@@ -137,16 +141,29 @@ function tidy(name: string): string {
  * The first place the wording names somebody. `whole` is for a name that stands between two words of the wording
  * ("Your X shipment"): every word between them must then be the name's.
  */
-function named(pattern: RegExp, text: string, whole = false): string {
+function named(pattern: RegExp, text: string, whole = false, trim = (name: string) => name): string {
   let tries = 0;
   for (const found of text.matchAll(pattern)) {
     if ((tries += 1) > MOST_TRIES) break;
     const rest = found[1]!.replace(EMPHASIS, '$1');
-    const name = whole ? nameBetween(rest) : nameAtStart(rest);
+    const name = trim(whole ? nameBetween(rest) : nameAtStart(rest));
     if (!name || !/\p{L}/u.test(name)) continue;
     return tidy(name);
   }
   return '';
+}
+
+/**
+ * A post's notice names a marketplace's fulfilment centre as the shipper: its name, then the warehouse's code and the
+ * programme's before it ("Example Market FBX TX1"). The shop is the name without them; a name of nothing but the codes
+ * stays as it was.
+ */
+function withoutWarehouse(name: string): string {
+  const words = name.split(' ');
+  if (!WAREHOUSE_CODE.test(words.at(-1)!)) return name;
+  words.pop();
+  if (PROGRAMME_CODE.test(words.at(-1) ?? '')) words.pop();
+  return words.length ? words.join(' ') : name;
 }
 
 /**
@@ -206,7 +223,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(YOUR_PARCEL_FROM, body),
     () => named(NUMBER_FROM, body),
     () => named(SENDER_LABEL, body),
-    () => named(SHIPPED_FROM_LABEL, body),
+    () => named(SHIPPED_FROM_LABEL, body, false, withoutWarehouse),
   ];
   for (const candidate of candidates) {
     const name = candidate();

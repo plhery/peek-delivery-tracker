@@ -3,7 +3,7 @@ import 'server-only';
 import type { CarrierId } from '../../types';
 import { tagLocale } from '../../lib/locale';
 import { HttpError } from '../api';
-import { wakeEmailAddedWorker } from '../background';
+import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
@@ -89,6 +89,23 @@ async function announce(service: SupabaseServiceClient, userId: string, addition
   } catch (error) {
     logOperationalEvent('inbound_email_announce_failed', { error_type: errorType(error) }, 'error');
     captureOperationalError(error, { component: 'inbound-email', operation: 'announce' });
+  }
+}
+
+/**
+ * A carrier's email saying the parcels it names were delivered: each the account follows is checked at once, as a refresh
+ * is, so its page shows the delivery without waiting for the schedule. The carrier's own interval between checks still
+ * holds. A failure leaves the parcels to the schedule, and is reported.
+ */
+async function checkDelivered(service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[]): Promise<void> {
+  const parcels = new Set(additions.flatMap((addition) => (addition.outcome === 'known' && addition.packageId ? [addition.packageId] : [])));
+  if (!parcels.size) return;
+  try {
+    for (const packageId of parcels) await service.enqueueSyncJob({ userId, packageId, reason: 'refresh' });
+    wakeSyncWorker();
+  } catch (error) {
+    logOperationalEvent('inbound_email_check_failed', { error_type: errorType(error) }, 'error');
+    captureOperationalError(error, { component: 'inbound-email', operation: 'check_delivered' });
   }
 }
 
@@ -226,6 +243,7 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
   await announce(service, userId, additions);
+  if (delivered && carriers.length) await checkDelivered(service, userId, additions);
   return { additions, named, noted, result: mailResult(additions, { named, delivered, waiting }) };
 }
 

@@ -60,6 +60,12 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: *EXAMPLE SHOP*'))).toBe('Example Shop');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Shop LLC'))).toBe('Example Shop');
     expect(shopNamedIn('Expected delivery', notice('Package shipped from: _ABCD_'))).toBe('ABCD');
+    // A marketplace's fulfilment centre, with its programme's and its warehouse's codes.
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: ExampleMart FBX TX1'))).toBe('ExampleMart');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: EXAMPLE MART FBX ONT8'))).toBe('Example Mart');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example Mart ONT8'))).toBe('Example Mart');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: Example B2B'))).toBe('Example B2B');
+    expect(shopNamedIn('Expected delivery', notice('Package Shipped from: FBX TX1'))).toBe('FBX TX1');
     expect(shopNamedIn('Expected delivery', notice('Package Shipped from:'))).toBe('');
     expect(shopNamedIn('In transit', notice('Your package shipped from Exampleton, CA on Monday.'))).toBe('');
     expect(shopNamedIn('Info', 'Absender: *Example Shop GmbH*')).toBe('Example Shop');

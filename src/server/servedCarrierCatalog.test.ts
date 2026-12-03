@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import contract from '../../contracts/openapi.json';
 import { APP_NAMED_ADAPTERS, type CatalogCarrier, type CatalogLinkRule, servedCarriers } from './servedCarrierCatalog';
-import servedIds from './servedCarrierIds.json';
 
 const catalog = contract['x-carriers'] as unknown as Record<string, CatalogCarrier>;
 
@@ -13,11 +12,6 @@ const carrier = (changes: Partial<CatalogCarrier> = {}): CatalogCarrier => ({
 });
 
 describe('served carrier catalog', () => {
-  it('serves only the carriers it served when the catalog neared 2 MiB', () => {
-    const served = servedCarriers({ 'la-poste': carrier(), 'zz-new-post': carrier() });
-    expect(Object.keys(served)).toEqual(['la-poste']);
-  });
-
   it("leaves out an adapter equal to the carrier's id, unless the apps name it", () => {
     const served = servedCarriers({
       'la-poste': carrier({ tracking: { mode: 'automatic', adapter: 'la-poste' } }),
@@ -54,8 +48,7 @@ describe('served carrier catalog', () => {
 
   it('keeps every carrier and field of the catalog but for those it leaves out', () => {
     const served = servedCarriers(catalog);
-    const frozen = new Set(servedIds);
-    expect(Object.keys(served)).toEqual(Object.keys(catalog).filter((id) => frozen.has(id)));
+    expect(Object.keys(served)).toEqual(Object.keys(catalog));
     for (const [id, entry] of Object.entries(served)) {
       const full = catalog[id];
       const restored: CatalogCarrier = {

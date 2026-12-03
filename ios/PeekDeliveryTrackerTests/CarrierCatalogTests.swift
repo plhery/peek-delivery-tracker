@@ -2307,13 +2307,13 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(requirement.showsMore, true)
     }
 
-    /// The server sends the bundled catalog without indentation, and its slashes as they are. It
-    /// must stay far below the limit, or every refresh fails and the app keeps the catalog it has:
-    /// half of it, as the server's route test checks.
-    func testTheCatalogStaysFarBelowTheRefreshLimit() throws {
+    /// The server sends the bundled catalog without indentation, its slashes as they are, and less
+    /// what the apps read no differently. It must stay below the limit with a margin, or every
+    /// refresh fails and the app keeps the catalog it has: 3.5 MiB, as the server's route test checks.
+    func testTheCatalogStaysBelowTheRefreshLimit() throws {
         let compact = try JSONSerialization.data(withJSONObject: JSONSerialization.jsonObject(with: Self.bundledCatalogData),
                                                  options: .withoutEscapingSlashes)
-        XCTAssertLessThan(compact.count, CarrierCatalog.maximumResponseBytes / 2)
+        XCTAssertLessThan(compact.count, CarrierCatalog.maximumResponseBytes / 8 * 7)
     }
 
     /// Link rules read as in the shared engine's `parseTrackingInput`.

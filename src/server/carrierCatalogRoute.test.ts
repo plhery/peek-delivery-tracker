@@ -27,8 +27,9 @@ describe('public carrier catalog route', () => {
     };
     expect(body.version).toMatch(/^sha256-[0-9a-f]{64}$/);
     expect(body.guidePages).toBe(false);
-    // The iPhone app refuses a catalog over 4 MiB (CarrierCatalog.maximumResponseBytes).
-    expect(Buffer.byteLength(JSON.stringify(body))).toBeLessThan(2 * 1024 * 1024);
+    // Both apps refuse a catalog over 4 MiB as received, unzipped (CarrierCatalog.maximumResponseBytes): every refresh
+    // would fail and they would keep the catalog they have.
+    expect(Buffer.byteLength(JSON.stringify(body))).toBeLessThan(3.5 * 1024 * 1024);
     expect(body['x-carriers']['amazon-logistics']?.displayName).toBe('Amazon Logistics');
     expect(body['x-carriers']['india-post']?.displayName).toBe('India Post');
     expect(body['x-carriers'].unknown).toBeDefined();

@@ -2366,13 +2366,14 @@ class CarrierCatalogTests {
     }
 
     /**
-     * The server sends the bundled catalog without indentation. It must stay far below the limit, or every refresh
-     * fails and the app keeps the catalog it has: half of it, as the server's route test checks.
+     * The server sends the bundled catalog without indentation, and less what the apps read no differently. It must
+     * stay below the limit with a margin, or every refresh fails and the app keeps the catalog it has: 3.5 MiB, as the
+     * server's route test checks.
      */
     @Test
-    fun theCatalogStaysFarBelowTheRefreshLimit() {
+    fun theCatalogStaysBelowTheRefreshLimit() {
         val compact = Json.parseToJsonElement(bundledCatalogData.decodeToString()).toString().toByteArray()
-        assertTrue(compact.size < CarrierCatalog.maximumResponseBytes / 2)
+        assertTrue(compact.size < CarrierCatalog.maximumResponseBytes / 8 * 7)
     }
 
     /** Link rules read as in the shared engine's `parseTrackingInput`. */

@@ -1,9 +1,6 @@
-import servedIds from './servedCarrierIds.json';
-
 /**
- * The carrier catalog the apps read from `/api/carriers`. Released apps refuse a catalog over 4 MiB and read every
- * carrier in it, so this format serves the carriers it served when the catalog neared 2 MiB (`servedCarrierIds.json`),
- * with what a released app reads no differently left out:
+ * The carrier catalog the apps read from `/api/carriers`: every carrier, with what a released app reads no differently
+ * left out, as the apps refuse a catalog over 4 MiB (the route's test keeps it under 3.5 MiB):
  * - an adapter equal to the carrier's id, unless the apps' code names it (`APP_NAMED_ADAPTERS`): they read a missing
  *   adapter as none;
  * - a link rule's `www.` domain, when the same rules hold the domain without it: an app matches a link's host by
@@ -28,10 +25,8 @@ export interface CatalogCarrier {
   linkRules: CatalogLinkRule[];
 }
 
-const served: ReadonlySet<string> = new Set(servedIds);
-
 export function servedCarriers(carriers: Readonly<Record<string, CatalogCarrier>>): Record<string, CatalogCarrier> {
-  const ids = Object.keys(carriers).filter((id) => served.has(id));
+  const ids = Object.keys(carriers);
   // The rules holding each domain, across carriers.
   const holders = new Map<string, Set<CatalogLinkRule>>();
   for (const id of ids) {

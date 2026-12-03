@@ -4,7 +4,7 @@ import { carrierErrorKind, retryAfterMsOf, normalizeCarrierResult, universalPlan
 import { latestResultTime } from 'universal-parcel-scraper/app';
 import { UniversalTracker, type AdapterEnvironment, type StepRecorder } from 'universal-parcel-scraper/node';
 import { universalAdapterEnvironment } from './adapterRegistry';
-import { foreignHistory, plausibleInputRequest, type ProviderHealth } from './trackingRouting';
+import { answeredWithoutHistory, foreignHistory, plausibleInputRequest, type ProviderHealth } from './trackingRouting';
 import type { ApiCarrierId } from '../generated/apiContract';
 import { providerCarrier } from './providerCarrier';
 import { refusesNumber } from './numberRefusal';
@@ -86,7 +86,7 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       bounded.throwIfAborted();
       const acquiring = health.acquireTrackingProvider(provider);
       void acquiring.then((late) => {
-        if (bounded.aborted && late.token) void health.finishTrackingProvider(provider, late.token, 'not_found', 0, 0).catch(() => undefined);
+        if (bounded.aborted && late.token) void health.finishTrackingProvider(provider, late.token, 'unanswered', 0, 0).catch(() => undefined);
       }).catch(() => undefined);
       lease = await withinSignal(acquiring, bounded);
     }
@@ -123,21 +123,23 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       return { provider, outcome: 'history' };
     } catch (error) {
       // Cancelled because nobody waits any more, or because the other provider answered: not this provider's failure.
-      if (stop.aborted) { kind = 'not_found'; return signal.aborted ? { provider, outcome: 'unavailable' } : null; }
+      if (stop.aborted) { kind = 'unanswered'; return signal.aborted ? { provider, outcome: 'unavailable' } : null; }
       const failure = carrierErrorKind(error);
       if (carrierErrorReason(error) === 'guest_refused') providerRefusedGuest(provider);
       retryAfterMs = Math.max(0, Math.min(7 * 86_400_000, retryAfterMsOf(error) ?? 0));
       // Missing recipient data is an answer about one parcel, never an upstream outage.
       if (failure === 'input_required') { kind = 'not_found'; return { provider, outcome: plausibleInputRequest(number) ? 'input_required' : 'no_history' }; }
       // A refused number is an answer about this number too: it has no history there, asking again cannot change
-      // that, and it keeps the provider's circuit closed.
+      // that, and it keeps the provider's circuit closed. A provider's other inconclusive answers (busy, a guest request
+      // refused) keep it closed too, but they are no answer, so they end no run of failures.
       if (failure === 'not_found' || failure === 'indeterminate' || failure === 'invalid_input') {
-        kind = 'not_found'; missed(); return { provider, outcome: 'no_history' };
+        kind = failure === 'indeterminate' && !answeredWithoutHistory(error) ? 'unanswered' : 'not_found';
+        missed(); return { provider, outcome: 'no_history' };
       }
       // The sheet's short wait ended the call, which a lookup reports as a network failure: the provider was still
       // working on its answer and rests no longer than after any answer. A saved parcel's check gives it its full
       // budget (universalSourceBudget) and counts the failure if it has one.
-      if (failure !== 'rate_limited' && performance.now() >= deadline - CUT_MARGIN_MS) { kind = 'not_found'; return { provider, outcome: 'unavailable' }; }
+      if (failure !== 'rate_limited' && performance.now() >= deadline - CUT_MARGIN_MS) { kind = 'unanswered'; return { provider, outcome: 'unavailable' }; }
       kind = failure === 'rate_limited' ? 'rate_limited'
         : failure === 'challenge' ? 'verification' : failure === 'schema' ? 'schema' : 'transport';
       return { provider, outcome: 'unavailable' };

@@ -2345,8 +2345,8 @@ describe('persistent tracking routing', () => {
       expect(scraper.universalSourcePatience('Ordertracker')).toBeLessThan(scraper.universalSourceBudget('Ordertracker'));
       expect(result.result).toMatchObject({ tracking_provider: 'Ordertracker', routing: { preferred_provider: 'Ordertracker' } });
       expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ordertracker');
-      // Its first call ends as an answer without history does: spaced, with no failure counted and no rest.
-      expect(finished(health)).toEqual(['not_found', null]);
+      // Its first call ends without an answer: spaced, with no failure counted, no rest and no run of failures ended.
+      expect(finished(health)).toEqual(['unanswered', null]);
       expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('provider_reading', expect.objectContaining({ provider: 'Ordertracker' }));
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_failed', expect.objectContaining({ provider: 'Ordertracker' }));
     });
@@ -2359,7 +2359,7 @@ describe('persistent tracking routing', () => {
       expect(asked(universal).map(([source]) => source)).toEqual(['Ordertracker', 'ParcelsApp']);
       expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp' });
       expect((result.result.routing as JsonObject).failures).not.toHaveProperty('Ordertracker');
-      expect(finished(health)).toEqual(['not_found']);
+      expect(finished(health)).toEqual(['unanswered']);
     });
 
     it('keeps its whole budget when nobody waits for the check, and when no other provider is left to ask', async () => {
@@ -2387,7 +2387,7 @@ describe('persistent tracking routing', () => {
       // ParcelsApp's "not found" holds a day: the check comes back for what Ordertracker read.
       expect(routing.failures).toHaveProperty('ParcelsApp');
       expect(routing.next_check_at).toBe('2026-09-10T12:15:00.000Z');
-      expect(finished(health)).toEqual(['not_found', 'not_found']);
+      expect(finished(health)).toEqual(['unanswered', 'unanswered']);
     });
 
     it('is asked again within what its read still takes, not its whole budget, when the check waits for its spacing', async () => {
@@ -5069,7 +5069,7 @@ describe('a provider refusing numbers it tracked', () => {
     expect(again.result).toMatchObject({ tracking_provider: 'Ship24',
       routing: { failures: { ParcelsApp: { kind: 'rate_limited', retry_at: '2026-09-10T13:00:00.000Z' } } } });
     // The provider does not rest, nor is the answer spent from its budget.
-    expect(parcelsApp(later.health)).toEqual([['not_found', 1_800_000]]);
+    expect(parcelsApp(later.health)).toEqual([['unanswered', 1_800_000]]);
     expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('provider_blocked', expect.anything());
     expect(missed).not.toHaveBeenCalled();
   });

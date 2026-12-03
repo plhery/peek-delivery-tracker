@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { InputRequiredError, InvalidInputError, NotFoundError, RateLimitedError, UpstreamNetworkError, type CarrierResult, type UniversalSource } from 'universal-parcel-scraper';
+import { IndeterminateError, InputRequiredError, InvalidInputError, NotFoundError, RateLimitedError, UpstreamNetworkError, type CarrierResult, type UniversalSource } from 'universal-parcel-scraper';
 import { UniversalTracker } from 'universal-parcel-scraper/node';
 import type { ProviderHealth } from './trackingRouting';
 import { preflightInputNeeded, preflightTracking, takePreflightHistory } from './trackingPreflight';
@@ -66,6 +66,16 @@ it('takes a refused number as no history and keeps the provider circuit closed',
   expect(await preflightTracking('9876000061', service)).toEqual({ providers: [{ provider: 'Ship24', outcome: 'no_history' }, { provider: 'ParcelsApp', outcome: 'no_history' }] });
   expect(service.finishTrackingProvider.mock.calls.map((call) => call[2])).toEqual(['not_found', 'not_found']);
 });
+it('ends a provider\'s run of failures on its answer without history, not on a busy reply', async () => {
+  vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockImplementation(async (source) => {
+    if (source === 'Ship24') throw new IndeterminateError(source, 'Ship24 is busy');
+    throw new IndeterminateError(source, 'ParcelsApp lists no history', { reason: 'no_history' });
+  });
+  const service = health();
+  expect(await preflightTracking('9876000079', service)).toEqual({ providers: [{ provider: 'Ship24', outcome: 'no_history' }, { provider: 'ParcelsApp', outcome: 'no_history' }] });
+  expect(Object.fromEntries(service.finishTrackingProvider.mock.calls.map(([provider, , kind]) => [provider, kind])))
+    .toEqual({ Ship24: 'unanswered', ParcelsApp: 'not_found' });
+});
 it('asks only the providers the setting allows, and none once it stops them', async () => {
   const lookup = vi.spyOn(UniversalTracker.prototype, 'fetchSource').mockRejectedValue(new NotFoundError('Ship24'));
   vi.stubEnv('TRACKING_UNIVERSAL_PROVIDERS', 'ship24');
@@ -102,7 +112,8 @@ it('cancels abandoned work without counting a provider outage or retaining histo
   controller.abort();
   await expect(result).rejects.toThrow();
   await vi.waitFor(() => expect(service.finishTrackingProvider).toHaveBeenCalledTimes(2));
-  expect(service.finishTrackingProvider.mock.calls.map((call) => call[2])).toEqual(['not_found', 'not_found']);
+  // No answer came: the providers' runs of failures neither grow nor end.
+  expect(service.finishTrackingProvider.mock.calls.map((call) => call[2])).toEqual(['unanswered', 'unanswered']);
   expect(takePreflightHistory('Ship24', '1234500099', null)).toBeUndefined();
 });
 
@@ -177,7 +188,7 @@ it('answers once one provider has dated history and cancels the other a second l
   expect(await answer).toEqual({ providers: [{ provider: 'ParcelsApp', outcome: 'history' }], trackingFound: true });
   expect(signals.get('Ship24')?.aborted).toBe(true);
   expect(service.finishTrackingProvider.mock.calls.map(([provider, , kind]) => [provider, kind]))
-    .toEqual([['ParcelsApp', null], ['Ship24', 'not_found']]);
+    .toEqual([['ParcelsApp', null], ['Ship24', 'unanswered']]);
   expect(telemetry.lookup.mock.calls.map(([record]) => [record.carrier, record.outcome])).toEqual([['ParcelsApp', 'ok']]);
   expect(takePreflightHistory('Ship24', '1234500401', null)).toBeUndefined();
   expect(takePreflightHistory('ParcelsApp', '1234500401', null)).toMatchObject({ discovered_carrier: 'dhl-express' });
@@ -207,7 +218,7 @@ it('takes a provider its own short wait cut off as unanswered, without counting 
   await vi.advanceTimersByTimeAsync(7_995);
   expect(await answer).toEqual({ providers: [{ provider: 'Ship24', outcome: 'unavailable' }, { provider: 'ParcelsApp', outcome: 'unavailable' }] });
   expect(service.finishTrackingProvider.mock.calls.map(([provider, , kind]) => [provider, kind]))
-    .toEqual([['Ship24', 'transport'], ['ParcelsApp', 'not_found']]);
+    .toEqual([['Ship24', 'transport'], ['ParcelsApp', 'unanswered']]);
 });
 
 it('waits for both providers while neither has dated history', async () => {

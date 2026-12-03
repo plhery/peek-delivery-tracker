@@ -40,6 +40,23 @@ begin
   perform public.finish_tracking_provider('Ship24', token, 'transport', 0, 200);
   second := public.acquire_tracking_provider('Ship24');
   if second->>'token' is not null or (second->>'held')::boolean then raise exception 'A failure''s backoff read as held'; end if;
+  -- A provider back from an outage: a lookup that ends without its answer keeps the count, a not-found ends it.
+  update public.tracking_provider_health set failures = 20, next_allowed_at = now() - interval '1 second' where provider = 'Ship24';
+  token := (public.acquire_tracking_provider('Ship24')->>'token')::uuid;
+  perform public.finish_tracking_provider('Ship24', token, 'unanswered', 0, 200);
+  if (select failures from public.tracking_provider_health where provider = 'Ship24') <> 20 then raise exception 'A lookup without an answer ended the failures'; end if;
+  if (select next_allowed_at from public.tracking_provider_health where provider = 'Ship24') > now() + interval '10 seconds' then raise exception 'A lookup without an answer rested the provider'; end if;
+  if (public.acquire_tracking_provider('Ship24')->>'held')::boolean is not true then raise exception 'Spacing after a lookup without an answer read as a rest'; end if;
+  update public.tracking_provider_health set next_allowed_at = now() - interval '1 second' where provider = 'Ship24';
+  token := (public.acquire_tracking_provider('Ship24')->>'token')::uuid;
+  perform public.finish_tracking_provider('Ship24', token, 'not_found', 0, 200);
+  if (select failures from public.tracking_provider_health where provider = 'Ship24') <> 0 then raise exception 'A not-found answer kept the failures'; end if;
+  update public.tracking_provider_health set next_allowed_at = now() - interval '1 second' where provider = 'Ship24';
+  token := (public.acquire_tracking_provider('Ship24')->>'token')::uuid;
+  perform public.finish_tracking_provider('Ship24', token, 'transport', 0, 30000);
+  if (select next_allowed_at from public.tracking_provider_health where provider = 'Ship24') > now() + interval '2 minutes' then
+    raise exception 'A slow lookup after a not-found rested the provider as after its outage';
+  end if;
   token := (public.acquire_tracking_provider('UPU')->>'token')::uuid;
   if token is null then raise exception 'UPU request not admitted'; end if;
   if public.acquire_tracking_provider('UPU')->>'token' is not null then raise exception 'Concurrent UPU request admitted'; end if;

@@ -57,6 +57,8 @@ const KNOWN_REASONS: ReadonlySet<string> = new Set(['listed', 'written_ahead']);
 // no_history: a universal provider, or the carrier listing the parcel without scans, answered without any history.
 // invalid_input: the source refused the number or an input as one it does not issue, or found several parcels under it.
 export type RoutingFailureKind = 'rate_limited' | 'not_found' | 'no_history' | 'input_required' | 'invalid_input' | 'verification' | 'schema' | 'transport';
+/** How a provider's lookup ended, for its health (`ProviderHealth.finishTrackingProvider`). */
+export type ProviderLookupEnd = Exclude<RoutingFailureKind, 'no_history' | 'input_required' | 'invalid_input'> | 'unanswered' | null;
 export interface ProviderHealth {
   /**
    * A lease on a provider's next lookup. `background`: nobody waits for the answer, and the lookup leaves the reserve
@@ -65,7 +67,12 @@ export interface ProviderHealth {
    * neither the provider rests (a cooldown after a failure).
    */
   acquireTrackingProvider(provider: string, background?: boolean): Promise<{ token: string | null; retry_at: string; held?: boolean; limited?: true }>;
-  finishTrackingProvider(provider: string, token: string, kind: Exclude<RoutingFailureKind, 'no_history' | 'input_required' | 'invalid_input'> | null, retryAfterMs: number, durationMs: number): Promise<void>;
+  /**
+   * Ends a lease. `kind` null: the provider answered with history; `not_found`: it answered for the number without any,
+   * which ends its run of failures too; `unanswered`: the lookup ended without its answer (cancelled, cut by the
+   * caller's wait, behind the provider's block, the provider still reading), which neither counts nor ends that run.
+   */
+  finishTrackingProvider(provider: string, token: string, kind: ProviderLookupEnd, retryAfterMs: number, durationMs: number): Promise<void>;
 }
 export interface RoutedResult {
   correction?: { carrier: string; trackingUrl: string | null; postcode: string | null };
@@ -2313,8 +2320,11 @@ export class TrackingRouter {
             recordProviderInput(source, step);
             report('provider_input_lookup', source, step);
           }
-          // An answer about this number, a refusal included, keeps the provider's circuit closed, like not-found.
-          try { await this.options.health.finishTrackingProvider(source, token, behindBlock || left || kind === 'no_history' || kind === 'input_required' || kind === 'invalid_input' ? 'not_found' : kind, retryAfterMs, performance.now() - before); }
+          // An answer about this number, a refusal included, ends the provider's run of failures, like not-found. A number
+          // behind its block, or one it is still reading, is no answer: it keeps that run as it is.
+          const end = behindBlock || left ? 'unanswered'
+            : kind === 'no_history' || kind === 'input_required' || kind === 'invalid_input' ? 'not_found' : kind;
+          try { await this.options.health.finishTrackingProvider(source, token, end, retryAfterMs, performance.now() - before); }
           catch { report('health_store_unavailable', source, 'transport'); }
         }
       }

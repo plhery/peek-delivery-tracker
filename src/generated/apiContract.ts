@@ -35491,7 +35491,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "boyuan"
     },
     "linkRules": [
       {
@@ -42040,12 +42040,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hkd-express"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "www.hkdexpress.net"
+        ],
+        "pathPattern": "^/tracking-api/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.hkdexpress.net/track",
-    "helpUrl": "https://www.hkdexpress.net/contact"
+    "helpUrl": "https://www.hkdexpress.net/contact",
+    "trackingUrlTemplate": "https://www.hkdexpress.net/tracking-api/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}"
   },
   "sm-express": {
     "displayName": "SM Express",
@@ -63896,7 +63907,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Moscow",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "unitrade"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -71176,7 +71187,8 @@ export const CARRIER_CAPABILITIES = {
   "meitongda": {
     "displayName": "MEITONGDA",
     "aliases": [
-      "美通达"
+      "美通达",
+      "Metooda"
     ],
     "countries": [
       "CN"
@@ -71209,7 +71221,8 @@ export const CARRIER_CAPABILITIES = {
       "SDH Express",
       "闪电猴",
       "闪电猴跨境物流",
-      "浙江闪电猴供应链有限公司"
+      "浙江闪电猴供应链有限公司",
+      "SDH"
     ],
     "countries": [
       "CN"
@@ -71240,7 +71253,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "SDK Express",
     "aliases": [
       "斯德克",
-      "斯德克（深圳）国际物流有限公司"
+      "斯德克（深圳）国际物流有限公司",
+      "SDK"
     ],
     "countries": [
       "CN"
@@ -71312,7 +71326,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "WE Logistics",
     "aliases": [
       "世航国际",
-      "Shihang International"
+      "Shihang International",
+      "WEL"
     ],
     "countries": [
       "CN"
@@ -71375,7 +71390,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "YCEX",
     "aliases": [
       "永财国际物流",
-      "广州永财国际供应链有限公司"
+      "广州永财国际供应链有限公司",
+      "YCGJ"
     ],
     "countries": [
       "CN"
@@ -79086,7 +79102,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Fanglian International Logistics",
     "aliases": [
       "FLGJ",
-      "方联国际物流"
+      "方联国际物流",
+      "GZFL"
     ],
     "countries": [
       "CN"
@@ -79680,7 +79697,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "HST Express",
     "aliases": [
       "宏世通",
-      "深圳市宏世通国际货运代理有限公司"
+      "深圳市宏世通国际货运代理有限公司",
+      "HST LOGISTICS"
     ],
     "countries": [
       "CN"
@@ -80489,7 +80507,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Novosibirsk",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "s7-cargo"
     },
     "linkRules": [
       {
@@ -80553,7 +80571,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Baku",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "silk-way-west"
     },
     "linkRules": [
       {
@@ -80656,7 +80674,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Yekaterinburg",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ural-airlines-cargo"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -80921,7 +80939,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jifei Logistics",
     "aliases": [
       "极飞物流",
-      "广州极飞国际物流有限公司"
+      "广州极飞国际物流有限公司",
+      "JF packet"
     ],
     "countries": [
       "CN"
@@ -81270,7 +81289,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "WXY",
       "万祥驿",
-      "湖州市万祥驿国际货运代理有限公司"
+      "湖州市万祥驿国际货运代理有限公司",
+      "WXYEXPRESS"
     ],
     "countries": [
       "CN"
@@ -81417,12 +81437,16 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "http://120.79.77.94:8888/WebTrack"
+    "trackingSearchUrl": "http://120.79.77.94:8888/WebTrack",
+    "aliases": [
+      "YW"
+    ]
   },
   "zd-express": {
     "displayName": "ZD Express",
     "aliases": [
-      "洲道速递"
+      "洲道速递",
+      "ZDSD"
     ],
     "countries": [
       "CN"
@@ -82798,7 +82822,8 @@ export const CARRIER_CAPABILITIES = {
       "QEP Express",
       "强焱国际",
       "强焱国际物流",
-      "上海强焱国际物流有限公司"
+      "上海强焱国际物流有限公司",
+      "QEP"
     ],
     "countries": [
       "CN"
@@ -84084,7 +84109,8 @@ export const CARRIER_CAPABILITIES = {
   "maxway": {
     "displayName": "Maxway",
     "aliases": [
-      "华路物流"
+      "华路物流",
+      "MAXPRESS"
     ],
     "countries": [
       "CN"
@@ -84415,7 +84441,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Lagos",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "abuja-errands"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -84544,7 +84570,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Nairobi",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "karibu-parcels"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -84723,7 +84749,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Nairobi",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "parcelgrid"
     },
     "trackingUrlTemplate": "https://escrowcourier.com/track?tracking={trackingNumber}",
     "linkRules": [
@@ -84770,7 +84796,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Accra",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "shaq-express"
     },
     "trackingUrlTemplate": "https://tracking.shaqexpress.com/packages/{trackingNumber}",
     "linkRules": [
@@ -84834,7 +84860,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Nairobi",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tumaboda"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -84854,7 +84880,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Accra",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "vipex"
     },
     "trackingUrlTemplate": "https://vipexparcels.com/track/{trackingNumber}",
     "linkRules": [
@@ -85031,7 +85057,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "承致国际",
       "承致供应链",
-      "深圳市承致供应链管理有限公司"
+      "深圳市承致供应链管理有限公司",
+      "CZ"
     ],
     "countries": [
       "CN"
@@ -85095,7 +85122,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "金客来",
       "金客来国际货运",
-      "深圳市金客来国际货运代理有限公司"
+      "深圳市金客来国际货运代理有限公司",
+      "JKL"
     ],
     "countries": [
       "CN"
@@ -85190,7 +85218,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jiaxin International",
     "aliases": [
       "嘉欣国际",
-      "深圳市嘉欣国际货运代理有限公司"
+      "深圳市嘉欣国际货运代理有限公司",
+      "JIAXINGUOJI"
     ],
     "countries": [
       "CN"
@@ -85221,7 +85250,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Kuaiyitong",
     "aliases": [
       "快驿通",
-      "厦门快驿通供应链管理有限公司"
+      "厦门快驿通供应链管理有限公司",
+      "AHC"
     ],
     "countries": [
       "CN"
@@ -85815,7 +85845,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Lusaka",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "macspeedys"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -85836,7 +85866,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Kampala",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "makizto"
     },
     "trackingUrlTemplate": "https://makizto-track-and-tr-bbgb.bolt.host/#/track/{trackingNumber}",
     "linkRules": [
@@ -85988,7 +86018,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Lusaka",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tinikaa"
     },
     "trackingUrlTemplate": "https://tinikaa.com/track?ref={trackingNumber}",
     "linkRules": [
@@ -86390,7 +86420,8 @@ export const CARRIER_CAPABILITIES = {
   "dage-zhihui": {
     "displayName": "Dage Zhihui",
     "aliases": [
-      "大戈智慧"
+      "大戈智慧",
+      "DGZH"
     ],
     "countries": [
       "CN"
@@ -86786,7 +86817,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jitong Express",
     "aliases": [
       "际通国际速递",
-      "际通(宁波)物流服务有限公司"
+      "际通(宁波)物流服务有限公司",
+      "NBJT"
     ],
     "countries": [
       "CN"
@@ -86837,7 +86869,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "KLE Express",
     "aliases": [
       "昆仑速达",
-      "昆仑速达供应链管理（深圳）有限公司"
+      "昆仑速达供应链管理（深圳）有限公司",
+      "KLE"
     ],
     "countries": [
       "CN",
@@ -87066,7 +87099,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Lide International",
     "aliases": [
       "立德国际物流",
-      "广州立德国际物流有限公司"
+      "广州立德国际物流有限公司",
+      "LEADER"
     ],
     "countries": [
       "CN",
@@ -87213,7 +87247,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "南波兔",
       "南波兔国际物流",
-      "深圳南波兔国际物流有限公司"
+      "深圳南波兔国际物流有限公司",
+      "NBTSZ"
     ],
     "countries": [
       "CN"
@@ -91399,7 +91434,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "元昊经贸",
       "满洲里元昊",
-      "满洲里元昊经贸有限责任公司"
+      "满洲里元昊经贸有限责任公司",
+      "YuanHao Logistics"
     ],
     "countries": [
       "CN"
@@ -92481,7 +92517,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "英诺",
       "英诺供应链",
-      "深圳市英诺供应链有限公司"
+      "深圳市英诺供应链有限公司",
+      "lnon Supply Chain"
     ],
     "countries": [
       "CN"
@@ -100887,7 +100924,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Anshuo Supply Chain",
     "aliases": [
       "安硕供应链",
-      "广州市安硕供应链有限公司"
+      "广州市安硕供应链有限公司",
+      "AnShuo"
     ],
     "countries": [
       "CN"
@@ -100949,7 +100987,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Aoguang",
     "aliases": [
       "澳广",
-      "上海澳广信息科技有限公司"
+      "上海澳广信息科技有限公司",
+      "AOG"
     ],
     "countries": [
       "CN"
@@ -100980,7 +101019,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Aomeng International",
     "aliases": [
       "澳盟",
-      "澳盟（深圳）国际物流有限公司"
+      "澳盟（深圳）国际物流有限公司",
+      "Aomeng"
     ],
     "countries": [
       "CN"
@@ -101012,7 +101052,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "佰舱达",
       "上海佰舱达国际货物运输代理有限公司",
-      "BCD Express"
+      "BCD Express",
+      "BCD"
     ],
     "countries": [
       "CN"
@@ -101074,7 +101115,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Beijie International",
     "aliases": [
       "备捷国际",
-      "义乌市备捷供应链管理有限公司"
+      "义乌市备捷供应链管理有限公司",
+      "BJ"
     ],
     "countries": [
       "CN"
@@ -101106,7 +101148,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "贝然",
       "义乌市贝然供应链管理",
-      "义乌市贝然供应链管理有限公司"
+      "义乌市贝然供应链管理有限公司",
+      "Beiran"
     ],
     "countries": [
       "CN"
@@ -101138,7 +101181,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Blueair Logistics",
     "aliases": [
       "蓝航中日物流",
-      "杭州蓝航国际物流"
+      "杭州蓝航国际物流",
+      "BLUEAIR"
     ],
     "countries": [
       "CN"
@@ -101169,7 +101213,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Bohangda Supply Chain",
     "aliases": [
       "博航达",
-      "深圳市博航达供应链管理有限公司"
+      "深圳市博航达供应链管理有限公司",
+      "BHD"
     ],
     "countries": [
       "CN"
@@ -101231,7 +101276,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Botai Ruiyang",
     "aliases": [
       "博泰睿阳",
-      "深圳市博泰睿阳网络科技有限公司"
+      "深圳市博泰睿阳网络科技有限公司",
+      "BTRY"
     ],
     "countries": [
       "CN"
@@ -101262,7 +101308,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Chrissell International",
     "aliases": [
       "科赛尔国际",
-      "广州科赛尔国际物流有限公司"
+      "广州科赛尔国际物流有限公司",
+      "CRS"
     ],
     "countries": [
       "CN"
@@ -101294,7 +101341,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "川航物流",
       "深圳市川航物流运输有限公司",
-      "CHL Cargo"
+      "CHL Cargo",
+      "CHL"
     ],
     "countries": [
       "CN"
@@ -101387,7 +101435,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Dingxin Yuntong",
     "aliases": [
       "鼎信运通",
-      "深圳市鼎信运通国际供应链有限公司"
+      "深圳市鼎信运通国际供应链有限公司",
+      "DXG"
     ],
     "countries": [
       "CN"
@@ -101451,7 +101500,8 @@ export const CARRIER_CAPABILITIES = {
       "DWZ Express",
       "递五洲",
       "递五洲国际物流",
-      "深圳市递五洲国际物流有限公司"
+      "深圳市递五洲国际物流有限公司",
+      "DWZ Expres"
     ],
     "countries": [
       "CN"
@@ -101482,7 +101532,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Dongnan Nuoda",
     "aliases": [
       "东南诺达",
-      "深圳市东南诺达供应链管理有限公司"
+      "深圳市东南诺达供应链管理有限公司",
+      "SZDNND"
     ],
     "countries": [
       "CN"
@@ -101513,7 +101564,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Duole Trade Supply Chain",
     "aliases": [
       "多乐贸易",
-      "深圳市多乐贸易供应链有限公司"
+      "深圳市多乐贸易供应链有限公司",
+      "DLMY"
     ],
     "countries": [
       "CN"
@@ -101607,7 +101659,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Feihong Supply Chain",
     "aliases": [
       "飞宏科技",
-      "深圳市飞宏科技供应链有限公司"
+      "深圳市飞宏科技供应链有限公司",
+      "Feihong Technology"
     ],
     "countries": [
       "CN"
@@ -101638,7 +101691,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Feishu Supply Chain",
     "aliases": [
       "飞数供应链",
-      "厦门飞数供应链有限公司"
+      "厦门飞数供应链有限公司",
+      "Feishu"
     ],
     "countries": [
       "CN"
@@ -101761,7 +101815,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Haiwaitong International",
     "aliases": [
       "海外通",
-      "海外通国际供应链有限公司"
+      "海外通国际供应链有限公司",
+      "GSC"
     ],
     "countries": [
       "CN"
@@ -101856,7 +101911,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "杭州大黄蜂国际物流",
       "杭州大黄蜂",
-      "杭州大黄蜂国际货运代理有限公司"
+      "杭州大黄蜂国际货运代理有限公司",
+      "HZDHF"
     ],
     "countries": [
       "CN"
@@ -101887,7 +101943,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Haozhong Logistics",
     "aliases": [
       "浩中物流",
-      "郑州浩中物流有限公司"
+      "郑州浩中物流有限公司",
+      "HZ"
     ],
     "countries": [
       "CN"
@@ -101949,7 +102006,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Hengyun Cross-Border",
     "aliases": [
       "恒运跨境",
-      "广州恒运跨境供应链有限公司"
+      "广州恒运跨境供应链有限公司",
+      "HYEX"
     ],
     "countries": [
       "CN"
@@ -102043,7 +102101,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Honghui Yuntong",
     "aliases": [
       "宏汇运通",
-      "深圳市宏汇运通国际物流有限公司"
+      "深圳市宏汇运通国际物流有限公司",
+      "HHYT"
     ],
     "countries": [
       "CN"
@@ -102105,7 +102164,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Hongxin International",
     "aliases": [
       "鸿锌国际",
-      "上海鸿锌国际货运代理有限公司"
+      "上海鸿锌国际货运代理有限公司",
+      "Hxin"
     ],
     "countries": [
       "CN"
@@ -102137,7 +102197,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "宏扬国际",
       "宏扬国际物流",
-      "深圳市宏扬国际物流有限公司"
+      "深圳市宏扬国际物流有限公司",
+      "HY"
     ],
     "countries": [
       "CN"
@@ -102168,7 +102229,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Hualinsheng International",
     "aliases": [
       "桦林盛",
-      "深圳市桦林盛国际物流有限公司"
+      "深圳市桦林盛国际物流有限公司",
+      "Hualin Sheng"
     ],
     "countries": [
       "CN"
@@ -102199,7 +102261,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Huayi Lianda",
     "aliases": [
       "华易联达",
-      "深圳市华易联达供应链有限公司"
+      "深圳市华易联达供应链有限公司",
+      "HYLD"
     ],
     "countries": [
       "CN"
@@ -102230,7 +102293,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Hwaton Speed",
     "aliases": [
       "华通速达",
-      "深圳市华通速达跨境物流有限公司"
+      "深圳市华通速达跨境物流有限公司",
+      "HTSD"
     ],
     "countries": [
       "CN"
@@ -102385,7 +102449,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jinyangsheng",
     "aliases": [
       "锦洋圣",
-      "深圳市锦洋圣国际货运代理有限公司"
+      "深圳市锦洋圣国际货运代理有限公司",
+      "JINYANSHENG"
     ],
     "countries": [
       "CN"
@@ -102417,7 +102482,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "玖江",
       "玖江国际物流",
-      "深圳市玖江国际物流有限公司"
+      "深圳市玖江国际物流有限公司",
+      "jiuliang"
     ],
     "countries": [
       "CN"
@@ -102448,7 +102514,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jiuyou Logistics",
     "aliases": [
       "九游物流",
-      "广州九游国际物流有限公司"
+      "广州九游国际物流有限公司",
+      "jiuyou"
     ],
     "countries": [
       "CN"
@@ -102574,7 +102641,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "KDGJ Express",
     "aliases": [
       "快滴国际",
-      "快滴国际物流"
+      "快滴国际物流",
+      "KDGJ"
     ],
     "countries": [
       "CN"
@@ -102794,7 +102862,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Mai Mai Logistics",
     "aliases": [
       "麦麦供应链",
-      "麦麦供应链管理有限公司"
+      "麦麦供应链管理有限公司",
+      "Mai Mai"
     ],
     "countries": [
       "CN"
@@ -102826,7 +102895,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "梦傲",
       "浙江梦傲国际物流有限公司",
-      "Zhejiang Meng Ao International Logistics"
+      "Zhejiang Meng Ao International Logistics",
+      "MA"
     ],
     "countries": [
       "CN"
@@ -102857,7 +102927,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Minfeihang Supply Chain",
     "aliases": [
       "闽菲航",
-      "厦门闽菲航供应链管理有限公司"
+      "厦门闽菲航供应链管理有限公司",
+      "MFH"
     ],
     "countries": [
       "CN"
@@ -102888,7 +102959,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Minghong Logistics",
     "aliases": [
       "明鸿物流",
-      "深圳市明鸿国际货运代理有限公司"
+      "深圳市明鸿国际货运代理有限公司",
+      "MHWL"
     ],
     "countries": [
       "CN"
@@ -102951,7 +103023,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Monsoon International Logistics",
     "aliases": [
       "季风国际物流",
-      "深圳市季风国际物流有限公司"
+      "深圳市季风国际物流有限公司",
+      "MONSOON"
     ],
     "countries": [
       "CN"
@@ -102982,7 +103055,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Paisibo Supply Chain",
     "aliases": [
       "派思博",
-      "深圳市派思博供应链有限公司"
+      "深圳市派思博供应链有限公司",
+      "PSGJ"
     ],
     "countries": [
       "CN"
@@ -103013,7 +103087,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Panex WD International",
     "aliases": [
       "泛鼎国际",
-      "泛鼎供应链"
+      "泛鼎供应链",
+      "Panex"
     ],
     "countries": [
       "CN"
@@ -103043,7 +103118,8 @@ export const CARRIER_CAPABILITIES = {
   "qianhai-bojian": {
     "displayName": "Qianhai Bojian",
     "aliases": [
-      "前海搏建"
+      "前海搏建",
+      "QHBJ"
     ],
     "countries": [
       "CN"
@@ -103105,7 +103181,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Qianyunfan International",
     "aliases": [
       "千云帆",
-      "深圳市千云帆国际物流有限公司"
+      "深圳市千云帆国际物流有限公司",
+      "QYF"
     ],
     "countries": [
       "CN"
@@ -103136,7 +103213,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Qinshun International",
     "aliases": [
       "钦顺国际",
-      "钦顺物流"
+      "钦顺物流",
+      "QS"
     ],
     "countries": [
       "CN"
@@ -103167,7 +103245,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Quanqiuda Logistics",
     "aliases": [
       "全球达",
-      "莆田市全球达物流有限公司"
+      "莆田市全球达物流有限公司",
+      "QQT56"
     ],
     "countries": [
       "CN"
@@ -103198,7 +103277,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Quanyoutong International",
     "aliases": [
       "全邮通",
-      "全邮通（深圳）国际物流有限公司"
+      "全邮通（深圳）国际物流有限公司",
+      "QYT"
     ],
     "countries": [
       "CN"
@@ -103229,7 +103309,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Qunxinda Supply Chain",
     "aliases": [
       "群信达",
-      "深圳市群信达供应链管理有限公司"
+      "深圳市群信达供应链管理有限公司",
+      "QXD"
     ],
     "countries": [
       "CN"
@@ -103260,7 +103341,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Rongbang International",
     "aliases": [
       "荣邦国际",
-      "义乌市荣邦国际快递有限公司"
+      "义乌市荣邦国际快递有限公司",
+      "RBEX"
     ],
     "countries": [
       "CN"
@@ -103384,7 +103466,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Shanghai Wanqing",
     "aliases": [
       "上海皖卿",
-      "上海皖卿国际货运代理有限公司"
+      "上海皖卿国际货运代理有限公司",
+      "SHWQ"
     ],
     "countries": [
       "CN"
@@ -103416,7 +103499,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "上瑞源",
       "上瑞源国际物流",
-      "深圳市上瑞源国际物流有限公司"
+      "深圳市上瑞源国际物流有限公司",
+      "SRY"
     ],
     "countries": [
       "CN"
@@ -103447,7 +103531,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Shiji Hualian International",
     "aliases": [
       "世纪华联",
-      "深圳市世纪华联国际物流有限公司"
+      "深圳市世纪华联国际物流有限公司",
+      "SJHL"
     ],
     "countries": [
       "CN"
@@ -103478,7 +103563,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Shimian Logistics",
     "aliases": [
       "世面物流",
-      "广州世面国际货运有限责任公司"
+      "广州世面国际货运有限责任公司",
+      "SMGJ"
     ],
     "countries": [
       "CN"
@@ -103509,7 +103595,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Shuangzimen Supply Chain",
     "aliases": [
       "双梓门",
-      "厦门双梓门供应链管理有限公司"
+      "厦门双梓门供应链管理有限公司",
+      "SZM"
     ],
     "countries": [
       "CN"
@@ -103540,7 +103627,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Shunfeida International",
     "aliases": [
       "顺飞达国际",
-      "莆田飞顺达国际"
+      "莆田飞顺达国际",
+      "SFDKD"
     ],
     "countries": [
       "CN"
@@ -103571,7 +103659,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Shunjin Supply Chain",
     "aliases": [
       "顺锦供应链",
-      "上海顺锦供应链管理有限公司"
+      "上海顺锦供应链管理有限公司",
+      "SHSJSC"
     ],
     "countries": [
       "CN"
@@ -103729,7 +103818,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Sitong International",
     "aliases": [
       "四通货代",
-      "深圳四通国际货运代理有限公司"
+      "深圳四通国际货运代理有限公司",
+      "SITONG lOGISTICS"
     ],
     "countries": [
       "CN"
@@ -103948,7 +104038,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Tanyou International",
     "aliases": [
       "探优国际",
-      "深圳探优国际供应链有限公司"
+      "深圳探优国际供应链有限公司",
+      "TYGJ"
     ],
     "countries": [
       "CN"
@@ -103981,7 +104072,8 @@ export const CARRIER_CAPABILITIES = {
       "淘晶货运",
       "淘晶国际快递",
       "上海淘晶国际快递",
-      "上海淘晶国际货运代理有限公司"
+      "上海淘晶国际货运代理有限公司",
+      "TJ-EXP"
     ],
     "countries": [
       "CN"
@@ -104042,7 +104134,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Tengyuan International",
     "aliases": [
       "腾元国际",
-      "深圳市腾元供应链有限公司"
+      "深圳市腾元供应链有限公司",
+      "Tengyuan"
     ],
     "countries": [
       "CN"
@@ -104075,7 +104168,8 @@ export const CARRIER_CAPABILITIES = {
       "外凯国际物流",
       "外凯国际货运",
       "上海外凯国际货运代理有限公司",
-      "外凯（上海）国际货物运输代理有限公司"
+      "外凯（上海）国际货物运输代理有限公司",
+      "WKGJ"
     ],
     "countries": [
       "CN"
@@ -104106,7 +104200,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Wanhui International",
     "aliases": [
       "万辉国际",
-      "万辉国际物流"
+      "万辉国际物流",
+      "WHGJ"
     ],
     "countries": [
       "CN"
@@ -104167,7 +104262,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "White Dolphin Supply Chain",
     "aliases": [
       "白海豚",
-      "白海豚供应链有限公司"
+      "白海豚供应链有限公司",
+      "BHT"
     ],
     "countries": [
       "CN"
@@ -104198,7 +104294,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Wuluba International",
     "aliases": [
       "伍陆捌国际",
-      "深圳市伍陆捌国际货运代理有限公司"
+      "深圳市伍陆捌国际货运代理有限公司",
+      "WLBGJ"
     ],
     "countries": [
       "CN"
@@ -104260,7 +104357,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Xiangjieyun International",
     "aliases": [
       "湘捷运",
-      "深圳市湘捷运国际物流有限公司"
+      "深圳市湘捷运国际物流有限公司",
+      "XJY"
     ],
     "countries": [
       "CN"
@@ -104384,7 +104482,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Xinghai Logistics",
     "aliases": [
       "星海物流",
-      "莆田市星海国际物流服务有限公司"
+      "莆田市星海国际物流服务有限公司",
+      "XHWL"
     ],
     "countries": [
       "CN"
@@ -104415,7 +104514,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Xingji Tonglian Supply Chain",
     "aliases": [
       "星际通联",
-      "福建省星际通联供应链有限公司"
+      "福建省星际通联供应链有限公司",
+      "Stellar"
     ],
     "countries": [
       "CN"
@@ -104478,7 +104578,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "鑫佳达",
       "鑫佳达国际物流",
-      "深圳市鑫佳达国际物流有限公司"
+      "深圳市鑫佳达国际物流有限公司",
+      "XJD"
     ],
     "countries": [
       "CN"
@@ -104542,7 +104643,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "深圳鑫远达",
       "鑫远达",
-      "深圳市鑫远达国际货运代理有限公司"
+      "深圳市鑫远达国际货运代理有限公司",
+      "SZXYDGJ"
     ],
     "countries": [
       "CN"
@@ -104573,7 +104675,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Xuanchen International",
     "aliases": [
       "轩宸国际",
-      "深圳市轩宸国际货运代理有限公司"
+      "深圳市轩宸国际货运代理有限公司",
+      "XUANCHEN"
     ],
     "countries": [
       "CN"
@@ -104635,7 +104738,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Yaleda International",
     "aliases": [
       "雅乐达",
-      "深圳市雅乐达国际货运代理有限公司"
+      "深圳市雅乐达国际货运代理有限公司",
+      "SZYLD"
     ],
     "countries": [
       "CN"
@@ -104666,7 +104770,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Yijin International",
     "aliases": [
       "懿瑾国际",
-      "义乌市懿瑾国际物流有限公司"
+      "义乌市懿瑾国际物流有限公司",
+      "YJGJ"
     ],
     "countries": [
       "CN"
@@ -104697,7 +104802,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Yiluqihang Logistics",
     "aliases": [
       "一路起航",
-      "深圳市一路起航物流有限公司"
+      "深圳市一路起航物流有限公司",
+      "YLQH"
     ],
     "countries": [
       "CN"
@@ -104821,7 +104927,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Youke Cross-Border",
     "aliases": [
       "优科跨境",
-      "优科逸"
+      "优科逸",
+      "UCE"
     ],
     "countries": [
       "CN"
@@ -104852,7 +104959,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Youyi Industrial",
     "aliases": [
       "优一实业",
-      "优一实业发展有限公司"
+      "优一实业发展有限公司",
+      "U1"
     ],
     "countries": [
       "CN"
@@ -104913,7 +105021,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Zhiliansheng",
     "aliases": [
       "智联盛",
-      "深圳市智联盛国际供应链管理有限公司"
+      "深圳市智联盛国际供应链管理有限公司",
+      "ZLS"
     ],
     "countries": [
       "CN"
@@ -104944,7 +105053,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Zhiliantong Supply Chain",
     "aliases": [
       "智链通",
-      "深圳市智链通供应链管理有限公司"
+      "深圳市智链通供应链管理有限公司",
+      "ZLT"
     ],
     "countries": [
       "CN"
@@ -104975,7 +105085,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Zhonghang Supply Chain",
     "aliases": [
       "中航供应链",
-      "广州中航国际供应链有限公司"
+      "广州中航国际供应链有限公司",
+      "ZH"
     ],
     "countries": [
       "CN"
@@ -105006,7 +105117,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Zhongjiamei Supply Chain",
     "aliases": [
       "中加美",
-      "中加美供应链"
+      "中加美供应链",
+      "TGSC"
     ],
     "countries": [
       "CN"
@@ -107562,7 +107674,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Anbeiqi",
     "aliases": [
       "安贝琪",
-      "深圳市安贝琪科技有限公司"
+      "深圳市安贝琪科技有限公司",
+      "ABQ"
     ],
     "countries": [
       "CN"
@@ -107818,7 +107931,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Chenghang International",
     "aliases": [
       "呈航国际",
-      "深圳市呈航国际物流有限公司"
+      "深圳市呈航国际物流有限公司",
+      "Chenghang"
     ],
     "countries": [
       "CN"
@@ -108326,7 +108440,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jinchi Supply Chain",
     "aliases": [
       "金驰供应链",
-      "浙江金驰供应链有限公司"
+      "浙江金驰供应链有限公司",
+      "jinchi"
     ],
     "countries": [
       "CN"
@@ -108357,7 +108472,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jindouyun International",
     "aliases": [
       "筋斗云国际物流",
-      "浙江筋斗云供应链管理有限公司"
+      "浙江筋斗云供应链管理有限公司",
+      "Jindouyun"
     ],
     "countries": [
       "CN"
@@ -108965,7 +109081,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Safida Logistics",
     "aliases": [
       "萨菲达",
-      "萨菲达国际货运代理（上海）有限公司"
+      "萨菲达国际货运代理（上海）有限公司",
+      "Safida"
     ],
     "countries": [
       "CN"
@@ -109476,7 +109593,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Yuhong Express",
       "豫虹国际",
-      "上海豫虹国际货运代理有限公司"
+      "上海豫虹国际货运代理有限公司",
+      "Yuhong"
     ],
     "countries": [
       "CN"
@@ -110368,7 +110486,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Chenfeiyang International Logistics",
     "aliases": [
       "深圳市辰飞洋国际物流有限公司",
-      "辰飞洋"
+      "辰飞洋",
+      "CFY LOGISTICS"
     ],
     "countries": [
       "CN"
@@ -110562,7 +110681,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Hongxin Cross-border Supply Chain",
     "aliases": [
       "宏信跨境",
-      "深圳市宏信跨境供应链有限公司"
+      "深圳市宏信跨境供应链有限公司",
+      "HX LOGISTICS"
     ],
     "countries": [
       "CN"
@@ -110955,7 +111075,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "VAU-Express",
       "惠州华威国际",
-      "惠州市华威国际货运代理有限公司"
+      "惠州市华威国际货运代理有限公司",
+      "VAU"
     ],
     "countries": [
       "CN"
@@ -113888,7 +114009,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Benda Logistics",
     "aliases": [
       "奔达物流",
-      "莆田市奔达物流供应链有限公司"
+      "莆田市奔达物流供应链有限公司",
+      "BENDA"
     ],
     "countries": [
       "CN"
@@ -113919,7 +114041,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Dongyi International",
     "aliases": [
       "东一国际货运",
-      "义乌东一国际货运代理有限公司"
+      "义乌东一国际货运代理有限公司",
+      "DY"
     ],
     "countries": [
       "CN"
@@ -114046,7 +114169,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Huashuo International",
     "aliases": [
       "启航华硕国际物流",
-      "启航华硕国际物流有限公司"
+      "启航华硕国际物流有限公司",
+      "AUS"
     ],
     "countries": [
       "CN"
@@ -114318,7 +114442,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Saifei Logistics",
     "aliases": [
       "赛飞物流",
-      "莆田市赛飞物流供应链有限公司"
+      "莆田市赛飞物流供应链有限公司",
+      "SFWL"
     ],
     "countries": [
       "CN"
@@ -114412,7 +114537,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Shangliu Supply Chain",
     "aliases": [
       "商流供应链",
-      "广州商流供应链管理有限公司"
+      "广州商流供应链管理有限公司",
+      "SL"
     ],
     "countries": [
       "CN"
@@ -114506,7 +114632,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Wangtong Freight",
     "aliases": [
       "旺通货运",
-      "镇平县旺通货运站"
+      "镇平县旺通货运站",
+      "Wangtong"
     ],
     "countries": [
       "CN"
@@ -116604,7 +116731,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Chengxiao International",
     "aliases": [
       "城晓国际",
-      "义乌城晓国际货运代理有限公司"
+      "义乌城晓国际货运代理有限公司",
+      "chengxiao"
     ],
     "countries": [
       "CN"

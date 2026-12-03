@@ -19,7 +19,7 @@ data class ParcelTrackingLink(
     companion object {
         /**
          * Each carrier's page under its own tracking number: the one the parcel is followed on under the first
-         * number, an earlier carrier's under its own. `loose` are the pages with no number of their own, such
+         * number, an earlier carrier's under its own; a number merged in as the same parcel has none. `loose` are the pages with no number of their own, such
          * as a carrier not ready yet.
          */
         fun byNumber(links: List<ParcelTrackingLink>, numbers: List<ParcelTrackingNumber>): Pages {
@@ -29,7 +29,7 @@ data class ParcelTrackingLink(
                 val row = if (link.role == Role.Active) {
                     numbers.indices.firstOrNull()
                 } else {
-                    numbers.indices.drop(1).firstOrNull { !numbers[it].tracksAs && numbers[it].carrier == link.carrier }
+                    numbers.indices.drop(1).firstOrNull { !numbers[it].tracksAs && !numbers[it].merged && numbers[it].carrier == link.carrier }
                 }
                 if (row != null) own[row].add(link) else loose.add(link)
             }

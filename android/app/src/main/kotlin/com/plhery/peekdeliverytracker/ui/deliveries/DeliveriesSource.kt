@@ -55,6 +55,7 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestApp
+import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.LauncherShortcuts
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
@@ -200,6 +201,12 @@ interface DeliveriesSource {
 
     /** `store.setEmailMuted(_:muted:)`: switches the delivery email off, or back on, for this parcel only. */
     suspend fun setEmailMuted(parcel: Parcel, muted: Boolean)
+
+    /**
+     * `store.answerSameParcel(_:_:)`: one parcel under two numbers, an account's only. Merge leaves the kept parcel and
+     * Undo brings the other back, and both load the list again; Keep both and Hide change this parcel alone.
+     */
+    suspend fun answerSameParcel(parcel: Parcel, answer: SameParcelRequestAnswer)
 
     /**
      * `store.changeCarrier(_:carrier:trackingURL:dpdPostcode:dpdPostcodeCountry:phoneDigits:providerPostcode:)`: moves the
@@ -620,6 +627,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val notes: ParcelNoteWork get() = NOTES
 
     override suspend fun setMuted(parcel: Parcel, muted: Boolean) = container.parcels.setMuted(parcel, muted)
+
+    override suspend fun answerSameParcel(parcel: Parcel, answer: SameParcelRequestAnswer) = container.parcels.answerSameParcel(parcel, answer)
 
     override suspend fun setEmailMuted(parcel: Parcel, muted: Boolean) = container.parcels.setEmailMuted(parcel, muted)
 

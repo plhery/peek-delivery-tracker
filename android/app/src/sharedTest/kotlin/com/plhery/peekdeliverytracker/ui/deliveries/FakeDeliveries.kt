@@ -56,6 +56,7 @@ import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestApp
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
+import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
@@ -390,6 +391,17 @@ class FakeDeliveries(
         failure?.let { throw it }
         mutes += parcel.id to muted
         parcels.value = parcels.value.map { if (it.id == parcel.id) it.copy(notificationsMuted = muted) else it }
+    }
+
+    /** The answers about one parcel under two numbers, in order, and the parcels the server answers each with. */
+    val sameParcelAnswers = mutableListOf<Pair<UUID, SameParcelRequestAnswer>>()
+    var sameParcelAnswer: (Parcel, SameParcelRequestAnswer) -> List<Parcel> = { _, _ -> this.parcels.value }
+
+    override suspend fun answerSameParcel(parcel: Parcel, answer: SameParcelRequestAnswer) {
+        muting?.await()
+        failure?.let { throw it }
+        sameParcelAnswers += parcel.id to answer
+        parcels.value = sameParcelAnswer(parcel, answer)
     }
 
     override suspend fun setEmailMuted(parcel: Parcel, muted: Boolean) {

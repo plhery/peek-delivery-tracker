@@ -58,6 +58,7 @@ import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.parcelName
@@ -1208,10 +1209,11 @@ internal class DeliveriesState(
 
     /**
      * The parcel the page with `parcelId` shows (ParcelDetailView's `parcel`): the sample, else the parcel in `parcels`
-     * with that id, or that had it before its carrier changed (`originalPackageID`).
+     * with that id, or that had it before its carrier changed (`originalPackageID`), or the one it was merged into as the
+     * same parcel (`mergedPackageID`).
      */
     fun pageParcel(parcelId: UUID, parcels: List<Parcel>): Parcel? =
-        sample(parcelId) ?: parcels.firstOrNull { it.id == parcelId || it.carrierData?.originalPackageId == parcelId }
+        sample(parcelId) ?: parcels.firstOrNull { it.answersTo(parcelId) }
 
     /**
      * The parcel of the deliveries the page with `parcelId` acts on, its ••• menu and its keys (ParcelDetailView's
@@ -1437,6 +1439,15 @@ internal class DeliveriesState(
         source.setMuted(parcel, muted)
         saved()
         announce(text(if (muted) "detail.mutedAnnouncement" else "detail.unmutedAnnouncement"))
+    }
+
+    /**
+     * The answer the page with `pageId` gives about one parcel under two numbers (`store.answerSameParcel(_:_:)` in the
+     * page's `run`): Merge or Keep both a suggested pair, Undo a merge or Hide its line, one change at a time with the
+     * bell; an alert says why it failed. A merge leaves the page on the kept parcel ([pageParcel]).
+     */
+    fun answerSameParcelOnPage(pageId: UUID, parcel: Parcel, answer: SameParcelRequestAnswer) = workOnPage(pageId) {
+        source.answerSameParcel(parcel, answer)
     }
 
     /**
@@ -2047,14 +2058,18 @@ internal class DeliveriesState(
     }
 
     /**
-     * Leaves the page showing `parcel`, by its id or the one it had before, if one does (ParcelDetailView's `leave()`):
+     * Leaves the page showing `parcel`, by its id, the one it had before or one merged into it, if one does (ParcelDetailView's `leave()`):
      * over the list it goes back into its card, as `dismiss()` pops it; beside the list the next of `cards` shows in its
      * place, or the one before at the end, as its `release` does ([DeliveriesNavigation.leave]).
      */
     fun leave(parcel: Parcel, cards: List<UUID>) {
         val page = navigator.navigation.shown ?: return
-        if (page == parcel.id || parcel.carrierData?.originalPackageId == page) leaveShown(cards)
+        if (parcel.answersTo(page)) leaveShown(cards)
     }
+
+    /** Whether a page opened under `id` shows this parcel: its own, the one it had before, or one merged into it. */
+    private fun Parcel.answersTo(id: UUID): Boolean =
+        this.id == id || carrierData?.originalPackageId == id || carrierData?.mergedPackageId == id
 
     /**
      * The page with `pageId` saved a change that leaves it ([PageWork.leaving]): it leaves, if it shows in this window.

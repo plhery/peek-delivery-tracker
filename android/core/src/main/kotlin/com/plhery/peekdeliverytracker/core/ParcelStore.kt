@@ -13,6 +13,7 @@ import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
+import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -1358,6 +1359,21 @@ class ParcelStore(
         val updated = if (isDemo) demo.setMuted(parcel.id, muted) else api.setMuted(parcel.id, muted)
         session.checkGeneration(generation)
         upsert(updated)
+    }
+
+    /**
+     * One parcel under two numbers, an account's only: merging leaves the kept parcel, and Undo brings the other back,
+     * so the list loads again.
+     */
+    suspend fun answerSameParcel(parcel: Parcel, answer: SameParcelRequestAnswer) {
+        if (isDemo || isGuest) return
+        val generation = session.generation
+        val updated = api.answerSameParcel(parcel.id, answer)
+        session.checkGeneration(generation)
+        val merged = updated.carrierData?.mergedPackageId
+        parcels = parcels.filter { it.id == updated.id || (it.id != parcel.id && it.id != merged) }
+        upsert(updated)
+        if (answer == SameParcelRequestAnswer.Merge || answer == SameParcelRequestAnswer.Undo) load()
     }
 
     /** Switches the delivery email off, or back on, for this parcel only. */

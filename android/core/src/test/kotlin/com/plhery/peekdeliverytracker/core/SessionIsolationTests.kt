@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.EmailNote
@@ -10,6 +11,7 @@ import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
 import com.plhery.peekdeliverytracker.core.api.PackageListResponse
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.QueueResponse
+import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.SyncJobListResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
@@ -1098,6 +1100,58 @@ class SessionIsolationTests {
         runCurrent()
         assertEquals(false, store.deliveryEmail?.choice)
         assertEquals(listOf("GET"), transport.requests.drop(before).filter { it.path == "/api/push/preferences" }.map { it.method })
+    }
+
+    /**
+     * One parcel under two numbers (`store.answerSameParcel(_:_:)`): Merge posts the answer, leaves the kept parcel in
+     * the list in the other's place and loads the list again; Undo brings the other back; Hide changes the kept parcel
+     * alone, with no list loaded. The demo asks nothing.
+     */
+    @Test
+    fun aMergeLeavesTheKeptParcelAndUndoBringsTheOtherBack() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport, email = "alex@example.com")
+        val store = store(session, transport)
+        val kept = parcel()
+        val other = parcel().copy(trackingNumber = "87654321", label = "", carrierData = CarrierData(sameParcelAs = kept.id))
+        val merged = kept.copy(
+            carrierData = CarrierData(mergedPackageId = other.id, mergedTrackingNumber = other.trackingNumber, mergedAt = "2026-12-02T12:00:00Z"),
+        )
+        var list = listOf(kept, other)
+        var answer = merged
+        transport.handler = { request ->
+            if (request.method == "POST") jsonResponse(200, json(Parcel.serializer(), answer)) else jsonResponse(200, packageList(*list.toTypedArray()))
+        }
+        store.load()
+        assertEquals(listOf(kept.id, other.id), store.parcels.map { it.id })
+
+        var before = transport.requests.size
+        list = listOf(merged)
+        store.answerSameParcel(other, SameParcelRequestAnswer.Merge)
+        var log = transport.requests.drop(before)
+        assertEquals("/api/packages/${other.id.uuidString}/same-parcel", log.first().path)
+        assertEquals("POST", log.first().method)
+        assertEquals(JsonObject(mapOf("answer" to JsonPrimitive("merge"))), body(log.first()))
+        assertEquals(listOf("GET"), log.drop(1).filter { it.path == "/api/packages" }.map { it.method })
+        assertEquals(listOf(kept.id), store.parcels.map { it.id })
+        assertEquals(other.id, store.parcels.single().carrierData?.mergedPackageId)
+
+        before = transport.requests.size
+        list = listOf(kept, other.copy(carrierData = null))
+        answer = kept
+        store.answerSameParcel(merged, SameParcelRequestAnswer.Undo)
+        log = transport.requests.drop(before)
+        assertEquals(JsonObject(mapOf("answer" to JsonPrimitive("undo"))), body(log.first()))
+        assertEquals(setOf(kept.id, other.id), store.parcels.map { it.id }.toSet())
+        assertNull(store.parcels.first { it.id == kept.id }.carrierData?.mergedPackageId)
+
+        before = transport.requests.size
+        answer = merged.copy(carrierData = merged.carrierData?.copy(mergedDismissedAt = "2026-12-02T13:00:00Z"))
+        store.answerSameParcel(merged, SameParcelRequestAnswer.Dismiss)
+        log = transport.requests.drop(before)
+        assertEquals(listOf("POST"), log.map { it.method })
+        assertEquals("2026-12-02T13:00:00Z", store.parcels.first { it.id == kept.id }.carrierData?.mergedDismissedAt)
     }
 
     @Test

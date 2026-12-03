@@ -143,8 +143,8 @@ internal class PassBell(
  *   is laid out; at the accessibility sizes it goes as much lower as the buttons' line adds. It fades in over 0.5 s
  *   once drawn (B-AN03, B-AN04), at once under Reduce Motion, and a tap on it opens the map. Decorative: the globe is
  *   TalkBack's way in.
- * - The carrier the app swapped from, and what the parcel's carrier needs (B-S73, B-S74) where it is the reader's to
- *   change. The name, which a tap renames (B-G01), beside the stamp; the sender and who delivers; the postcode the
+ * - The carrier the app swapped from, one parcel under two numbers ([SameParcelNotice]) where `sameParcel` asks, and what
+ *   the parcel's carrier needs (B-S73, B-S74) where it is the reader's to change. The name, which a tap renames (B-G01), beside the stamp; the sender and who delivers; the postcode the
  *   carrier refused or couldn't check (B-ST09), and that the carrier shows more with one, or else with the last 4
  *   digits of a phone; the status and its date;
  *   that the sender still has it; what the carrier waits on; that the scans are made up (B-ST11); the journey's steps.
@@ -157,7 +157,8 @@ internal class PassBell(
  * `onMap` opens the map, TalkBack going back to the given element once it closes, `onEditCarrier` the carrier
  * editor, on the carrier a prompt names, TalkBack going back to the mark or the button that opened it, `onRename`
  * the rename alert, TalkBack going back to the name, `onShare` the share sheet, or the reader link's own share,
- * TalkBack going back to the share button, and `onTrackSuggested` Add with the number a mistyped one's note suggests.
+ * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests, and
+ * `sameParcel` the answers about one parcel under two numbers.
  */
 @Composable
 internal fun LivePassCard(
@@ -176,6 +177,7 @@ internal fun LivePassCard(
     onShare: (AccessibilityFocus?) -> Unit,
     modifier: Modifier = Modifier,
     onTrackSuggested: ((number: String) -> Unit)? = null,
+    sameParcel: SameParcelAnswers? = null,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -317,6 +319,7 @@ internal fun LivePassCard(
             // Room for the route engraved behind this part of the card.
             if (placed) Spacer(Modifier.height(metrics.spacer.dp))
             AutomaticCarrierNotice(parcel)
+            if (editable && sameParcel != null) SameParcelNotice(parcel, sameParcel.suggested, ink, working, sameParcel.answer)
             val needed = parcel.carrierData?.routing?.providerInputNeeded
             if (editable && needed != null && !parcel.isArchived) {
                 val refused = parcel.providerRefusedPostcode
@@ -775,7 +778,7 @@ internal data class PassRouteMetrics(val room: Double, val lower: Double) {
 
 private val CARD_RADIUS = 18.dp
 private val CARD_PADDING = 18.dp
-private val HEADER_BUTTON = 44.dp
+internal val HEADER_BUTTON = 44.dp
 
 /** What the pass card's buttons are tapped round what they draw: half the room between two, which makes a 44 one 48. */
 internal val HEADER_TAP_ROOM = 2.dp

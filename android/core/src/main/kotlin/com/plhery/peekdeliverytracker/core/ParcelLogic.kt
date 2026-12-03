@@ -343,8 +343,8 @@ val Parcel.isDelivered: Boolean get() = currentStage == TrackingStage.Delivered
 val Parcel.isReturned: Boolean get() = currentStage == TrackingStage.Returned
 val Parcel.isActive: Boolean get() = !isArchived && !(currentStage?.isFinal ?: false)
 
-/** One of a parcel's numbers: Swift's `(carrier:, number:, tracksAs:)`. */
-data class ParcelTrackingNumber(val carrier: CarrierId, val number: String, val tracksAs: Boolean)
+/** One of a parcel's numbers: Swift's `ParcelNumber`. */
+data class ParcelTrackingNumber(val carrier: CarrierId, val number: String, val tracksAs: Boolean, val merged: Boolean = false)
 
 /** The carrier the followed one names as delivering, and the number it gave. */
 data class NamedDelivery(val carrier: CarrierId, val number: String?)
@@ -353,7 +353,8 @@ data class NamedDelivery(val carrier: CarrierId, val number: String?)
  * Distinct numbers, the followed one first, then the named delivering carrier's own, and last the number the
  * followed carrier tracks the parcel by when it is none of them. That one is `tracksAs`: a reference the
  * carrier's search resolved to a parcel, or a number typed with more or less than the carrier's own, shown so
- * the reader can tell which parcel the carrier answered for.
+ * the reader can tell which parcel the carrier answered for. A number merged into the parcel as the same parcel
+ * comes after them, as `merged`.
  */
 val Parcel.trackingNumbers: List<ParcelTrackingNumber>
     get() {
@@ -364,21 +365,34 @@ val Parcel.trackingNumbers: List<ParcelTrackingNumber>
         val numbers = if (delivery.number == original.number) mutableListOf(delivery) else mutableListOf(delivery, original)
         val named = namedDelivery
         if (named?.number != null) numbers += ParcelTrackingNumber(named.carrier, named.number, false)
+        fun listed(number: String) = numbers.any { CarrierCatalog.normalize(it.number) == CarrierCatalog.normalize(number) }
         val canonical = carrierData?.canonicalTrackingNumber?.nonEmpty
-        if (canonical == null ||
-            numbers.any { CarrierCatalog.normalize(it.number) == CarrierCatalog.normalize(canonical) }
-        ) return numbers
-        return numbers + ParcelTrackingNumber(delivery.carrier, canonical, true)
+        if (canonical != null && !listed(canonical)) numbers += ParcelTrackingNumber(delivery.carrier, canonical, true)
+        val merged = carrierData?.mergedTrackingNumber?.nonEmpty
+        if (merged != null && !listed(merged)) numbers += ParcelTrackingNumber(delivery.carrier, merged, tracksAs = false, merged = true)
+        return numbers
     }
 
 /**
- * What a number is called beside it: the carrier's name once there are several, and what the carrier tracks
- * the parcel as for the number it resolved the typed one to.
+ * What a number is called beside it: the carrier's name once there are several, what the carrier tracks the
+ * parcel as for the number it resolved the typed one to, and the other number for one merged in.
  */
 fun Parcel.trackingNumberLabel(entry: ParcelTrackingNumber, localizer: Localizer): String {
+    if (entry.merged) return localizer.text("detail.mergedNumber")
     val name = CarrierCatalog.shared.info(entry.carrier, localizer.language).displayName
     if (entry.tracksAs) return localizer.text("detail.tracksAs", mapOf("carrier" to name))
-    return if (trackingNumbers.count { !it.tracksAs } > 1) name else localizer.text("detail.trackingNumber")
+    return if (trackingNumbers.count { !it.tracksAs && !it.merged } > 1) name else localizer.text("detail.trackingNumber")
+}
+
+/** How long the line of a parcel merged into another as the same parcel stays, with its Undo: a week. */
+const val MERGED_LINE_MILLIS = 7 * 24 * 60 * 60 * 1000L
+
+/** A parcel merged into this one as the same parcel: its line, with Undo, stays a week unless closed first. */
+fun Parcel.showsMergedLine(now: Instant): Boolean {
+    val data = carrierData ?: return false
+    if (data.mergedPackageId == null || data.mergedDismissedAt != null || isArchived) return false
+    val at = data.mergedAt?.let(DateParser::date) ?: return false
+    return Duration.between(at, now).toMillis() < MERGED_LINE_MILLIS
 }
 
 val Parcel.displayedCarrier: CarrierId get() = carrierData?.originalCarrier ?: activeTrackingCarrier

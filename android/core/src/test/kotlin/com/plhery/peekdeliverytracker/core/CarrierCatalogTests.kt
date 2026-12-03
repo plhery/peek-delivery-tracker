@@ -22,6 +22,8 @@ import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.unknownChe
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.unreadableCarrierCatalogData
 import java.io.File
 import java.io.IOException
+import java.time.Duration
+import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
@@ -406,6 +408,25 @@ class CarrierCatalogTests {
             ),
         )
         assertEquals(listOf("00000000000001", "H0000000000001"), shared.trackingNumbers.map { it.number })
+
+        // A number merged in as the same parcel is the other number, with no page of its own; its line stays a week.
+        reference = reference.copy(
+            carrierData = reference.carrierData?.copy(
+                mergedPackageId = UUID.randomUUID(), mergedTrackingNumber = "00000000000002", mergedAt = "2026-12-02T12:00:00Z",
+            ),
+        )
+        assertEquals(listOf(false, true), reference.trackingNumbers.map { it.merged })
+        assertEquals(listOf("Tracking number", "Other number"), reference.trackingNumbers.map { reference.trackingNumberLabel(it, localizer) })
+        assertEquals(
+            listOf(1, 0),
+            ParcelTrackingLink.byNumber(catalog.trackingLinks(reference, AppLanguage.En), numbers = reference.trackingNumbers).own.map { it.size },
+        )
+        val merged = Instant.parse("2026-12-02T12:00:00Z")
+        assertTrue(reference.showsMergedLine(merged.plus(Duration.ofDays(6))))
+        assertFalse(reference.showsMergedLine(merged.plusMillis(MERGED_LINE_MILLIS)))
+        assertFalse(reference.copy(archivedAt = "2026-12-02T13:00:00Z").showsMergedLine(merged))
+        reference = reference.copy(carrierData = reference.carrierData?.copy(mergedDismissedAt = "2026-12-02T13:00:00Z"))
+        assertFalse(reference.showsMergedLine(merged))
     }
 
     @Test

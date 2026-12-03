@@ -48,6 +48,8 @@ import com.plhery.peekdeliverytracker.core.api.PushSubscriptionResponse
 import com.plhery.peekdeliverytracker.core.api.QueueResponse
 import com.plhery.peekdeliverytracker.core.api.RenamePackageRequest
 import com.plhery.peekdeliverytracker.core.api.RevokeLiveActivityDeviceRequest
+import com.plhery.peekdeliverytracker.core.api.SameParcelRequest
+import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
@@ -526,6 +528,15 @@ class DeliveryApiClient(
                 dpdPostcodeCountry = dpdPostcodeCountry, phoneDigits = phoneDigits, providerPostcode = providerPostcode,
             ),
         ),
+    )
+
+    /**
+     * The owner's answer about one parcel under two numbers: merge a suggested pair, keep them apart, undo a merge or
+     * close its line. Returns the parcel kept after a merge, and this one otherwise.
+     */
+    suspend fun answerSameParcel(id: UUID, answer: SameParcelRequestAnswer): Parcel = request(
+        "/api/packages/${id.uuidString}/same-parcel", Parcel.serializer(), "POST",
+        encode(SameParcelRequest.serializer(), SameParcelRequest(answer)),
     )
 
     suspend fun setMuted(id: UUID, muted: Boolean): Parcel = request(

@@ -422,7 +422,8 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
  * ([DeliveriesSource.pushAvailable]); without one it needs pushes, and turns the parcel's notifications on this phone
  * off or back on. The share and the carrier where the parcel is the reader's own, rather than followed through someone
  * else's link; and the map once the atlas is read. A copy the service forgot has no bell, share or carrier to change:
- * its notifications and its link went with the lookup.
+ * its notifications and its link went with the lookup. An account's parcel answers about one parcel under two numbers
+ * ([SameParcelAnswers]), with the open parcel the server takes for the same one.
  */
 @Composable
 private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
@@ -442,13 +443,23 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     } else {
         null
     }
+    // One parcel under two numbers, on an account's parcel: the demo and a guest's phone merge nothing.
+    val parcels by state.source.parcels.collectAsState()
+    val sameParcel = if (!sample && !frozen && !state.source.isDemo && !state.source.isGuest) {
+        val suggested = parcel.carrierData?.sameParcelAs?.let { id -> parcels.firstOrNull { it.id == id && !it.isArchived } }
+        remember(state, pageId, parcel, suggested) {
+            SameParcelAnswers(suggested) { state.answerSameParcelOnPage(pageId, parcel, it) }
+        }
+    } else {
+        null
+    }
     LivePassCard(
         parcel, atlas, sample = sample, readerLink = state.source.viewerLink(parcel) != null, frozen = frozen, bell = bell,
         working = state.pageWorking(pageId), guest = state.source.isGuest, postcodeGiven = state.source.postcodeGiven(parcel),
         onMap = { state.openMap(pageId, it) },
         onEditCarrier = { carrier, focus -> state.editCarrier(pageId, carrier, focus) }, onRename = { state.renameOnPage(pageId, it) },
         onShare = { state.shareOnPage(pageId, it) },
-        onTrackSuggested = { state.trackSuggested(it, parcel.label) },
+        onTrackSuggested = { state.trackSuggested(it, parcel.label) }, sameParcel = sameParcel,
     )
 }
 

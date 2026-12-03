@@ -18103,6 +18103,7 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JT\\d{13}$",
         "confidence": "low",
+        "preferred": true,
         "servedCountriesOnly": true
       }
     ],
@@ -55041,7 +55042,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Warsaw",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "emole-express"
     },
     "trackingUrlTemplate": "https://www.emole-express.com/pl/tracking?number={trackingNumber}&autoSearch=true",
     "linkRules": [
@@ -56753,7 +56754,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "brics56"
     },
     "trackingUrlTemplate": "https://www.brics56.com/track.html?no={trackingNumber}",
     "linkRules": [
@@ -85739,7 +85740,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Dar_es_Salaam",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "global-express-tz"
     },
     "trackingUrlTemplate": "https://globalexpress.co.tz/tracking?number={trackingNumber}",
     "linkRules": [

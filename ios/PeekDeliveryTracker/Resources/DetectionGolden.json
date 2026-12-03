@@ -100275,6 +100275,12 @@
     "candidates": []
   },
   {
+    "input": "GEL-2026-000001",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "GEO/KU9907603812489",
     "carrier": "unknown",
     "confidence": "none",
@@ -105034,7 +105040,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "j-and-t",
+      "j-and-t-cn",
+      "j-and-t"
+    ],
+    "preferred": [
       "j-and-t-cn"
     ],
     "asked": [
@@ -105070,7 +105079,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "j-and-t",
+      "j-and-t-cn",
+      "j-and-t"
+    ],
+    "preferred": [
       "j-and-t-cn"
     ],
     "asked": [
@@ -105114,7 +105126,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "j-and-t",
+      "j-and-t-cn",
+      "j-and-t"
+    ],
+    "preferred": [
       "j-and-t-cn"
     ],
     "asked": [
@@ -105126,7 +105141,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "j-and-t",
+      "j-and-t-cn",
+      "j-and-t"
+    ],
+    "preferred": [
       "j-and-t-cn"
     ],
     "asked": [
@@ -128959,7 +128977,10 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "j-and-t",
+      "j-and-t-cn",
+      "j-and-t"
+    ],
+    "preferred": [
       "j-and-t-cn"
     ],
     "asked": [

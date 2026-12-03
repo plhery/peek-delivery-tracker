@@ -49,3 +49,6 @@ a3e648c740d12fc7b33813d0a6386654ce59f146:scripts/indexnow.mjs:generic-api-key:20
 # The defaults key that holds a push token to take off, named in the test of a forced sign-out: a key's name, no secret.
 85e182c336a69c9fb231190217361570c7a33be5:ios/PeekDeliveryTrackerTests/ParcelLogicTests.swift:generic-api-key:4930
 85e182c336a69c9fb231190217361570c7a33be5:ios/PeekDeliveryTrackerTests/ParcelLogicTests.swift:generic-api-key:4947
+
+# The Web Push key of the relay test's vector, which web-push made for the test: a public key, no secret.
+193d60655031f92ee2c1a0188a9a60dbc3f606eb:ios/PeekDeliveryTrackerTests/NotificationLogicTests.swift:generic-api-key:588

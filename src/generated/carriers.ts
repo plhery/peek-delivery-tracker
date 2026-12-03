@@ -28016,6 +28016,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e4a50e"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-urmarire-colet",
+      "title": "Urmărire Correos: poșta Spaniei, numere și statusuri",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-urmarire-colet",
@@ -28456,6 +28464,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на пратка Еконт — номера, офиси и Еконтомат",
       "name": "Econt",
       "color": "#234182"
+    },
+    {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-prosledyavane-na-pratka",
+      "title": "Проследяване на Correos: испанската поща, номера, статуси",
+      "name": "Correos",
+      "color": "#ffcd00"
     },
     {
       "id": "gofo",
@@ -28956,6 +28972,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fd4f00"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-entopismos-dematos",
+      "title": "Εντοπισμός Correos: ισπανικά ταχυδρομεία, αριθμοί, στάδια",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-entopismos-dematos",
@@ -29390,6 +29414,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fbba00"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-pracenje-posiljke",
+      "title": "Correos praćenje: španjolska pošta, brojevi i statusi",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-pracenje-posiljke",
@@ -29816,6 +29848,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffc600"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-sledenje-posiljki",
+      "title": "Correos sledenje: španska pošta, številke in statusi",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-sledenje-posiljki",
@@ -30240,6 +30280,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "APC Overnight sekimas: numeriai, būsenos ir pristatymas",
       "name": "APC Overnight",
       "color": "#243269"
+    },
+    {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-siuntos-sekimas",
+      "title": "Correos sekimas: Ispanijos paštas, numeriai ir būsenos",
+      "name": "Correos",
+      "color": "#ffcd00"
     },
     {
       "id": "gofo",
@@ -30692,6 +30740,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0c72ba"
     },
     {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-sutijuma-sekosana",
+      "title": "Correos izsekošana: Spānijas pasts, numuri un statusi",
+      "name": "Correos",
+      "color": "#ffcd00"
+    },
+    {
       "id": "gofo",
       "catalog": "gofo",
       "slug": "gofo-express-sutijuma-sekosana",
@@ -31116,6 +31172,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "UPS paki jälgimine: 1Z-numbrid, staatused ja Access Point",
       "name": "UPS",
       "color": "#351c15"
+    },
+    {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-paki-jalgimine",
+      "title": "Correos jälgimine: Hispaania post, numbrid ja staatused",
+      "name": "Correos",
+      "color": "#ffcd00"
     },
     {
       "id": "gofo",
@@ -31558,6 +31622,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "MaltaPost praćenje pošiljke: brojevi, statusi i kontakt",
       "name": "MaltaPost",
       "color": "#d43b2c"
+    },
+    {
+      "id": "correos-spain",
+      "catalog": "correos-spain",
+      "slug": "correos-spain-pracenje-posiljke",
+      "title": "Correos praćenje: španska pošta, brojevi i statusi",
+      "name": "Correos",
+      "color": "#ffcd00"
     },
     {
       "id": "gofo",

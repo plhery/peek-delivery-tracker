@@ -11,6 +11,8 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
   it('reads an email for the numbers a carrier claims or a label names, never for one standing alone', () => {
     expect(read(`Shipped with UPS: ${UPS}`)).toEqual([`${UPS} ups`]);
     expect(read('Tracking number: 1234567899')).toEqual(['1234567899 unknown']);
+    // A label that names the carrier names it, when the number fits it.
+    expect(read('Your DPD parcel number: 01538729460317')).toEqual(['01538729460317 dpd-de']);
     expect(read('1234567899')).toEqual([]);
     // A labelled number no carrier's shape fits is not an email's to add.
     expect(read('Tracking ID: AB12CD34EF')).toEqual([]);
@@ -31,8 +33,9 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     const row = (number: string, glue: string) => `1234567\nIN12345678 / LE12345678\nDPD\n${number}${glue}Example Shop BV\nAlex Example\n6.90\n`;
     const numbers = ['01234567890128', '01234567890135'];
     const table = (glue: string) => `Referentie\nVolgnummer\nPakketdienst\n${numbers.map((number) => row(number, glue)).join('')}`;
-    expect(read(table(''))).toEqual(numbers.map((number) => `${number} unknown`));
-    expect(read(table('\n'))).toEqual(numbers.map((number) => `${number} unknown`));
+    // The carrier's name above each number names it: numbers with a German depot are DPD Germany's.
+    expect(read(table(''))).toEqual(numbers.map((number) => `${number} dpd-de`));
+    expect(read(table('\n'))).toEqual(numbers.map((number) => `${number} dpd-de`));
     // A number in capitals and digits, as UPS's, is one too.
     expect(read(`1234567\nUPS\n${UPS}Example Shop BV\nAlex Example\n`)).toEqual([`${UPS} ups`]);
     // Digits glued to capitals, a short run, and a run inside a line or a link stay as they are.

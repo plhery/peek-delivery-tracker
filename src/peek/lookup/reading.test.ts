@@ -128,6 +128,18 @@ describe('reading the field', () => {
     ]) expect(labelled(text), text).toEqual([]);
   });
 
+  it('names the carrier a label names, when the number fits it', () => {
+    // Synthetic numbers: a DPD parcel number with a German depot, and twelve digits FedEx's check digit fits.
+    const carrier = (text: string) => labelledNumbersInText(text).map(({ normalized, match }) => `${normalized} ${match.carrier} ${match.confidence}`);
+    for (const text of ['DPD tracking number: 01538729460317', 'Ihre DPD Paketnummer: 01538729460317', 'Transporteur DPD : 01538729460317']) {
+      expect(carrier(text), text).toEqual(['01538729460317 dpd-de high']);
+    }
+    expect(carrier('FedEx Fulfilled by Example Shop - Standard Shipping: 395728164037')).toEqual(['395728164037 fedex high']);
+    // A label that names no carrier, or one the number does not fit, leaves the carriers to be asked.
+    expect(carrier('Tracking number: 01538729460317')).toEqual(['01538729460317 unknown low']);
+    expect(carrier('Royal Mail tracking number: 01538729460317')).toEqual(['01538729460317 unknown low']);
+  });
+
   it('sets a typed number in the label’s type, and prose as prose', () => {
     expect(looksLikeNumber('1ZDEMO2026')).toBe(true);
     expect(looksLikeNumber('99.34.123456.78901234')).toBe(true);

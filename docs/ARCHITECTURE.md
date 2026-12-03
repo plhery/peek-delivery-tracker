@@ -493,7 +493,8 @@ Key server modules:
     calls a tracking number ("Sendungsnummer 1234567899", in bold or italics too), on its line
     or alone on the line above it as a shop's table prints one, when its shape fits a carrier
     without proving one, as most couriers' plain digits do; the carriers are then asked. A
-    number holds a digit, so no word is ever one. A number read out of a link stands whole in
+    label that names a carrier or a brand ("DPD tracking number:", "FedEx:") names the one of
+    them the number fits, or the one its shape prefers. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one. A line that opens with a long run of
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
     run together, holds that run as its own number. Invisible padding is dropped before the

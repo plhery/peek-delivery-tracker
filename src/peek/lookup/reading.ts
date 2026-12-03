@@ -1,5 +1,5 @@
 import {
-  CARRIER_DEFINITIONS, followsTaxLabel, keywordNumberInText, recognizedNumberInText, TRACKING_CANDIDATE_PATTERNS, validTrackingNumber,
+  CARRIER_DEFINITIONS, followsTaxLabel, keywordNumberMatchInText, recognizedNumberInText, TRACKING_CANDIDATE_PATTERNS, validTrackingNumber,
 } from 'universal-parcel-scraper';
 import {
   type CarrierDetection,
@@ -442,9 +442,10 @@ function numberEnd(prose: string, number: string): number {
  * The numbers a text's own words call tracking numbers, whose shape fits a carrier without proving one:
  * "Sendungsnummer 1234567899", "Votre colis 01234567890123 arrive demain". Most couriers' numbers are plain
  * digits, which only such a label tells from an order number or a phone number, so a shipping email is read for
- * them. The label stands right before its number, as the parser reads one (`keywordNumberInText`); the number is
- * as long as tracking numbers are and is no shop's order number. The carriers are then asked. Numbers a carrier
- * claims with certainty are `numbersInText`'s.
+ * them. The label stands right before its number, as the parser reads one (`keywordNumberMatchInText`); the number
+ * is as long as tracking numbers are and is no shop's order number. The carriers are then asked. A label that names
+ * a carrier or a brand ("DPD tracking number:", "FedEx:") narrows them to the one the number fits. Numbers a carrier
+ * claims with certainty by their shape alone are `numbersInText`'s.
  *
  * A text someone chose to send (`trust`) may label a number whose shape fits no carrier: it is taken too, for the
  * universal providers to look for.
@@ -454,16 +455,15 @@ export function labelledNumbersInText(text: string, trust?: TextTrust): NumberIn
   for (const line of text.split(/\r?\n/)) {
     let prose = withoutOrders(withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' '));
     for (let label = 0; label < MOST_LABELS_PER_LINE && found.size < MOST_CANDIDATES_READ; label += 1) {
-      const number = keywordNumberInText(prose);
-      if (!number) break;
+      const match = keywordNumberMatchInText(prose);
+      if (!match) break;
+      const number = match.trackingNumber;
       prose = prose.slice(numberEnd(prose, number));
       const normalized = normalizeTrackingNumber(number);
       if (!normalized || found.has(normalized) || YEAR_FIRST_DATE.test(number.trim())) continue;
       if (trust === 'named' ? neverTracked(normalized) : nonTrackingShape(normalized)) continue;
-      const detection = detectCarrierMatch(number, IN_TEXT);
-      if (detection.confidence === 'low' || (trust && detection.confidence === 'none')) {
-        found.set(normalized, { normalized, match: { trackingNumber: number, source: 'text', ...detection } });
-      }
+      const shape = detectCarrierMatch(number, IN_TEXT).confidence;
+      if (shape === 'low' || (trust && shape === 'none')) found.set(normalized, { normalized, match });
     }
   }
   return [...found.values()];
@@ -557,8 +557,10 @@ function parse(text: string): TrackingInputMatch {
   const parsed = parseTrackingInput(text);
   if (parsed.source !== 'text' || !orderShop(text)) return parsed;
   const prose = withoutOrders(text);
-  const number = recognizedNumberInText(prose) ?? keywordNumberInText(prose);
-  if (number) return { trackingNumber: number, source: 'text', ...detectCarrierMatch(number, IN_TEXT) };
+  const recognized = recognizedNumberInText(prose);
+  if (recognized) return { trackingNumber: recognized, source: 'text', ...detectCarrierMatch(recognized, IN_TEXT) };
+  const labelled = keywordNumberMatchInText(prose);
+  if (labelled) return labelled;
   const whole = text.trim();
   return !whole.includes('://') && validTrackingNumber(whole) ? { trackingNumber: whole, source: 'number', ...detectCarrierMatch(whole) } : NOTHING;
 }

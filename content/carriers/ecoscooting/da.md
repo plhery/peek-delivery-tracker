@@ -10,7 +10,7 @@ Ecoscooting er et leveringsfirma for netordrer fra grænseoverskridende platform
 
 ## Ecoscooting sporingsnummer
 
-Nummeret står i Ecoscootings mails, som begynder, så snart pakken sætter i gang; i leveringsmailen står det i emnelinjen. Ecoscooting oplyser intet sms-afsendernavn.
+Nummeret står i Ecoscootings mails, som begynder at komme, så snart pakken er på vej; i leveringsmailen står det i emnelinjen. Ecoscooting oplyser intet sms-afsendernavn.
 
 Ecoscooting offentliggør intet nummerformat. Numrene har disse former (cifre er opdigtede):
 
@@ -87,9 +87,9 @@ Ecoscootings juridiske meddelelse angiver et andet nummer, 931 222 879, til fore
 
 Når Cainiao eller CACESA giver et `CNESP`- eller `CNPRT`-nummer, eller en etiket Peek genkender som Ecoscootings, følger Peek pakken videre til Ecoscooting; et andet 18-cifret nummer følges kun videre, når Cainiao eller CACESA nævner Ecoscooting som transportør.
 
-Peek viser status, historikken med Ecoscootings præcise tidspunkter men uden steder, vægten, leveringstidspunktet og, når pakken når en pakkeshop, dens navn og adresse, som bevares, efter du har hentet den. Der er ingen forventet leveringsdato. Tidspunkter vises i din tidszone; på peektracker.com og i iPhone- og Android-appene siger en linje nederst i historikken det: "Times are in your time zone: …". Når buddet afleverer pakken ved afhentningsstedet (`Delivered to PUDO`), viser Peek stadig "Out for delivery"; det skifter først til "Ready for pickup", når stedet har registreret den. Vent alligevel på mailen eller sms'en med PIN-koden. Peek udelader PIN-koden, butikkens telefon og åbningstider, postnumre og ordrereferencer. Linjerne vises på Ecoscootings engelsk, bortset fra et rent `Out for delivery`, som vises med Peeks egne ord. Ecoscooting melder aldrig, at et nummer ikke findes, så et forkert nummer bliver blot stående uden opdateringer.
+Peek viser status, historikken med Ecoscootings præcise tidspunkter men uden steder, vægten, leveringstidspunktet og, når pakken når en pakkeshop, dens navn og adresse, som bevares, efter du har hentet den. Der er ingen forventet leveringsdato. Tidspunkter vises i din tidszone; på peektracker.com og i iPhone- og Android-appene siger en linje nederst i historikken det: "Times are in your time zone: …". Når buddet afleverer pakken ved afhentningsstedet (`Delivered to PUDO`), viser Peek stadig "Out for delivery"; det skifter først til "Ready for pickup", når stedet har registreret den. Vent alligevel på mailen eller sms'en med PIN-koden. Peek udelader PIN-koden, pakkeshoppens telefon og åbningstider, dit postnummer og ordrereferencer. Mens pakken er på vej, kan ruten på dit eget kort ende i din by; delte links viser den ikke. Linjerne vises på Ecoscootings engelsk, bortset fra et rent `Out for delivery`, som vises med Peeks egne ord. Ecoscooting melder aldrig, at et nummer ikke findes, så et forkert nummer bliver blot stående uden opdateringer.
 
-Peek tjekker op til hvert 10. minut, eller hvert 2. minut fra kl. 6:00 lokal tid på den dag, hvor Ecoscooting scanner pakken som ude til levering, så længe Ecoscootings egen sporing svarer (via sporingstjenester hvert 15. minut), og kan give dig besked ved hver scanning, kun vigtige trin eller kun på leveringsdagen. Efter to dage uden nyt (12 timer, mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek en gang i timen.
+Peek tjekker op til hvert 10. minut, eller hvert 2. minut fra kl. 6:00 UTC på den dag, hvor Ecoscooting scanner pakken som ude til levering, så længe Ecoscootings egen sporing svarer (via sporingstjenester hver time, hver 3. time efter en stille dag, og op til hvert 15. minut den dag), og kan give dig besked ved hver scanning, kun vigtige trin eller kun på leveringsdagen. Efter to dage uden nyt (12 timer, mens pakken stadig viser "Label created" eller "Received by carrier") tjekker Peek en gang i timen, og hver 6. time efter syv dage uden nyt på "Label created".
 
 ## Spørgsmål om Ecoscooting sporing
 

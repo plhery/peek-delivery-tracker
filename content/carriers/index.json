@@ -10,7 +10,7 @@
   { "id": "mondial-relay", "catalog": "mondial-relay", "name": "Mondial Relay", "languages": ["en", "fr", "es", "pt", "nl", "de", "it", "pl", "zh", "pt-br"] },
   { "id": "gls-de", "catalog": "gls-de", "name": "GLS Germany", "languages": ["en", "de", "uk", "fr", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "ro"] },
   { "id": "dpd-de", "catalog": "dpd-de", "name": "DPD Germany", "languages": ["en", "de", "fr", "it", "es", "pl", "pt", "zh", "pt-br"] },
-  { "id": "hermes-de", "catalog": "hermes-de", "name": "Hermes", "languages": ["en", "de", "es", "fr", "it", "pl", "pt", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
+  { "id": "hermes-de", "catalog": "hermes-de", "name": "Hermes", "languages": ["en", "de", "es", "fr", "it", "pl", "pt", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "gls-ch", "catalog": "gls-ch", "name": "GLS Switzerland", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "zh", "pt-br"] },
   { "id": "dpd-ch", "catalog": "dpd", "name": "DPD Switzerland", "languages": ["en", "de", "fr", "it", "pt", "es", "pl", "zh", "pt-br", "hr", "sr"] },
   {"id": "inpost", "catalog": "inpost", "name": "InPost", "languages": ["en", "pl", "it", "pt", "es", "fr", "de", "zh", "pt-br", "sk", "cs", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr", "uk", "nl", "sv", "da", "nb", "fi", "ru"]},

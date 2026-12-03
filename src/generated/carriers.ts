@@ -27904,6 +27904,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffdd00"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-urmarire-colet",
+      "title": "Urmărire Hermes: statusurile germane explicate în română",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-urmarire-colet",
@@ -28402,6 +28410,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-prosledyavane-na-pratka",
+      "title": "Проследяване на Hermes: немските статуси на български",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-prosledyavane",
@@ -28866,6 +28882,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση Cainiao: αριθμοί, καταστάσεις, επικοινωνία",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-entopismos-dematos",
+      "title": "Εντοπισμός Hermes: τα γερμανικά στάδια στα ελληνικά",
+      "name": "Hermes",
+      "color": "#0091cd"
     },
     {
       "id": "inpost",
@@ -29342,6 +29366,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-pracenje-posiljke",
+      "title": "Praćenje Hermes pošiljki: njemački statusi na hrvatskom",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "dpd-ch",
       "catalog": "dpd",
       "slug": "dpd-switzerland-pracenje-posiljke",
@@ -29800,6 +29832,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-sledenje-posiljki",
+      "title": "Sledenje Hermes: nemški statusi pojasnjeni v slovenščini",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-sledenje-posiljki",
@@ -30200,6 +30240,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Cainiao sekimas: numeriai, būsenos ir kontaktai",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-siuntos-sekimas",
+      "title": "Hermes sekimas: vokiški statusai lietuviškai",
+      "name": "Hermes",
+      "color": "#0091cd"
     },
     {
       "id": "inpost",
@@ -30660,6 +30708,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62e04"
     },
     {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-sutijuma-sekosana",
+      "title": "Hermes izsekošana: vācu statusi skaidroti latviski",
+      "name": "Hermes",
+      "color": "#0091cd"
+    },
+    {
       "id": "inpost",
       "catalog": "inpost",
       "slug": "inpost-sutijuma-izsekosana",
@@ -31100,6 +31156,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Cainiao jälgimine: numbrid, staatused ja kontaktid",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-paki-jalgimine",
+      "title": "Hermese jälgimine: saksa staatused eesti keeles",
+      "name": "Hermes",
+      "color": "#0091cd"
     },
     {
       "id": "inpost",
@@ -31550,6 +31614,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje Cainiao pošiljke: brojevi, statusi i kontakt",
       "name": "Cainiao",
       "color": "#e62e04"
+    },
+    {
+      "id": "hermes-de",
+      "catalog": "hermes-de",
+      "slug": "hermes-de-pracenje-posiljke",
+      "title": "Praćenje Hermes pošiljki: nemački statusi na srpskom",
+      "name": "Hermes",
+      "color": "#0091cd"
     },
     {
       "id": "dpd-ch",

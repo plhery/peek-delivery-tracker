@@ -558,22 +558,21 @@ final class ServerSettingTests: XCTestCase {
         XCTAssertEqual(CarrierCatalog.defaultCacheURL(suffix: other.storageSuffix)?.lastPathComponent,
                        "carrier-catalog-v7-parcels.example:8443.json")
 
-        // Two servers' files and keys stay apart.
+        // Two servers' files stay apart. Their keys are apart by the services' names above: the Keychain needs a signed
+        // build, which CI doesn't make.
         let first = DeviceParcelFiles(suffix: "-first-\(UUID().uuidString).example")
         let second = DeviceParcelFiles(suffix: "-second-\(UUID().uuidString).example")
         let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
         defer {
             for files in [first, second] {
-                try? FileManager.default.removeItem(at: support.appending(path: files.folder, directoryHint: .isDirectory))
-                KeychainStore(service: files.forgettingService).delete()
+                let folder = support.appending(path: files.folder, directoryHint: .isDirectory)
+                if FileManager.default.fileExists(atPath: folder.path) { try? FileManager.default.removeItem(at: folder) }
             }
         }
         try first.saveUnqueuedForgetIDs(["first-link"])
-        try first.saveForgetting(["first-link": "first-key"])
         XCTAssertEqual(first.loadUnqueuedForgetIDs(), ["first-link"])
-        XCTAssertEqual(first.loadForgetting(), ["first-link": "first-key"])
         XCTAssertEqual(second.loadUnqueuedForgetIDs(), [])
-        XCTAssertEqual(second.loadForgetting(), [:])
+        XCTAssertNotEqual(first.forgettingService, second.forgettingService)
 
         // Each server knows this device by its own ids, and Peek's are the ones it already had.
         let suite = "ServerSettingTests-\(UUID().uuidString)"

@@ -90,7 +90,7 @@ Peek hält jeden Schritt zurück, der mehr als zwölf Stunden vor seiner eigenen
 
 Ohne Übergabe an die Schweizerische Post bleibt Peek bei GZYL: Gibt dir der Shop die Nummer des Paketdiensts, der zustellt, füg sie als eigenes Paket hinzu.
 
-Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Benachrichtigungen, schaut Peek bis zu alle 10 Minuten nach, sonst stündlich. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach. Als Benachrichtigung wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“: „Wichtige Schritte“ umfasst die beiden Zollschritte von GZYL und die Zustellung, nicht die Flüge oder die Sortierung. GZYL oder den Shop kontaktieren kann Peek nicht für dich.
+Solange du das Paket geöffnet hast oder am Zustelltag mit aktivierten Benachrichtigungen, schaut Peek bis zu alle 10 Minuten nach (solange der eigene Tracker von GZYL oder Swiss Post antwortet; über Tracking-Dienste stündlich, alle 3 Stunden nach einem ruhigen Tag und am Zustelltag unter derselben Bedingung bis zu alle 15 Minuten), sonst stündlich. Kommt zwei Tage lang nichts Neues (solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt, schon nach 12 Stunden), schaut Peek nur noch stündlich nach, und nach sieben Tagen ohne Neuigkeiten auf „Etikett erstellt“ alle 6 Stunden. Als Benachrichtigung wählst du „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“: „Wichtige Schritte“ umfasst die beiden Zollschritte von GZYL und die Zustellung, nicht die Flüge oder die Sortierung. GZYL oder den Shop kontaktieren kann Peek nicht für dich.
 
 ## Fragen zur GZYL Sendungsverfolgung
 

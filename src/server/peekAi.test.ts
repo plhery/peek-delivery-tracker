@@ -74,7 +74,7 @@ describe('the carrier says today', () => {
   it('says not today once nothing has gone out for delivery in the afternoon, a check having just looked', () => {
     const today = row({ expected_delivery: '2026-11-20' });
     expect(ai(today, '2026-11-20T14:30:00Z')).toEqual({
-      says: 'not_today', why: 'no_out_for_delivery', carrier_day: '2026-11-20', sure: 0.875, parcels: 89, ends_at: '2026-11-21T00:00:00+01:00',
+      says: 'not_today', why: 'no_out_for_delivery', carrier_day: '2026-11-20', sure: 0.875, parcels_about: 'dozens', ends_at: '2026-11-21T00:00:00+01:00',
     });
     // Late in the evening: right every time it said so, shown as at most 95 in 100.
     expect(ai(row({ expected_delivery: '2026-11-20', last_synced_at: '2026-11-20T19:00:00Z' }), '2026-11-20T19:30:00Z')?.sure).toBe(0.95);
@@ -107,7 +107,7 @@ describe('out for delivery', () => {
   it("says by the hour the carrier's deliveries mostly come by, with the share of each hour", () => {
     const said = ai(out(), '2026-11-20T09:00:00Z')!;
     expect(said).toMatchObject({
-      says: 'by_time', why: 'out_for_delivery', time: '15:30', start_before: '10:00', sure: 0.946, parcels: 290,
+      says: 'by_time', why: 'out_for_delivery', time: '15:30', start_before: '10:00', sure: 0.946, parcels_about: 'hundreds',
       out_since: '2026-11-20T08:10:00+01:00', ends_at: '2026-11-20T15:30:00+01:00',
     });
     expect(said.hours).toHaveLength(13);
@@ -134,7 +134,7 @@ describe('out for delivery', () => {
     const said = leftAt('2026-11-20T09:40:00Z', unbounded);
     expect(said).toMatchObject({ says: 'by_time', time: '15:30' });
     expect(said).not.toHaveProperty('start_before');
-    expect(said).not.toHaveProperty('parcels');
+    expect(said).not.toHaveProperty('parcels_about');
   });
 
   it('names no hour for a parcel the carrier sent out on a day with no time, which may have left after it', () => {
@@ -149,11 +149,22 @@ describe('out for delivery', () => {
 
   it('says not today when still out late in the evening', () => {
     expect(ai(out(), '2026-11-20T19:15:00Z')).toEqual({
-      says: 'not_today', why: 'late_out', sure: 0.885, parcels: 508, out_since: '2026-11-20T08:10:00+01:00', ends_at: '2026-11-21T00:00:00+01:00',
+      says: 'not_today', why: 'late_out', sure: 0.885, parcels_about: 'hundreds', out_since: '2026-11-20T08:10:00+01:00', ends_at: '2026-11-21T00:00:00+01:00',
     });
     // Not inside the carrier's own slot, and again once it has passed.
     expect(ai(out({ expected_delivery: '2026-11-20 19:00-21:00' }), '2026-11-20T19:15:00Z')).toBeNull();
     expect(ai(out({ expected_delivery: '2026-11-20 17:00-19:00' }), '2026-11-20T19:15:00Z')).toMatchObject({ why: 'late_out' });
+  });
+
+  it('says about how many parcels a call stands on, never how many: none under two dozen', () => {
+    const about = (parcels: number) => {
+      const model = blob();
+      model.lateOut.default = { from: 20, sure: 0.885, parcels };
+      const said = ai(out(), '2026-11-20T19:15:00Z', model);
+      expect(said).not.toHaveProperty('parcels');
+      return said?.parcels_about ?? null;
+    };
+    expect([23, 24, 99, 100, 999, 1_000, 40_000].map(about)).toEqual([null, 'dozens', 'dozens', 'hundreds', 'hundreds', 'thousands', 'thousands']);
   });
 });
 
@@ -212,7 +223,7 @@ describe('the model', () => {
   it('names a day when the carrier gives none, from the latest morning or afternoon it was trained at', () => {
     const said = ai(row(), '2026-11-20T14:30:00Z');
     expect(said).toEqual({
-      says: 'today_or_tomorrow', why: 'no_date', day: '2026-11-21', sure: 0.89, parcels: 1000, last: { kind: 'scan', at: '2026-11-19T19:00:00+01:00' },
+      says: 'today_or_tomorrow', why: 'no_date', day: '2026-11-21', sure: 0.89, parcels_about: 'thousands', last: { kind: 'scan', at: '2026-11-19T19:00:00+01:00' },
       days: [{ day: '2026-11-20', p: 0.1 }, { day: '2026-11-21', p: 0.75 }, { day: '2026-11-23', p: 0.1 }, { day: '2026-11-24', p: 0.04 }],
       ends_at: '2026-11-22T00:00:00+01:00',
     });
@@ -231,7 +242,7 @@ describe('the model', () => {
   it("says maybe sooner when parcels like it usually come well before the carrier's day", () => {
     const later = (expected_delivery: string, F: number[]) => ai(row({ expected_delivery }), '2026-11-20T14:30:00Z', blob(F));
     expect(later('2026-11-24', [0.02, 0.85, 0.95, 0.99])).toMatchObject({
-      says: 'sooner', why: 'ahead', carrier_day: '2026-11-24', day: '2026-11-21', sure: 0.88, parcels: 1000, ends_at: '2026-11-24T00:00:00+01:00',
+      says: 'sooner', why: 'ahead', carrier_day: '2026-11-24', day: '2026-11-21', sure: 0.88, parcels_about: 'thousands', ends_at: '2026-11-24T00:00:00+01:00',
     });
     // Not two days ahead, or not likely enough before it.
     expect(later('2026-11-21', [0.02, 0.85, 0.95, 0.99])).toBeNull();

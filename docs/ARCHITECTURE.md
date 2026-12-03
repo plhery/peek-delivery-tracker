@@ -996,7 +996,7 @@ number, which no carrier tracks.
   date or in its place (beside the status on Next up), guests' lists too, and the parcel's
   page and a link's a short card that opens what Peek AI expects, the days or hours shaded by their
   chance, those gone by faded (hours on the parcel's clock), why (what parcels like it did,
-  and how many: `parcels`) and how sure. Each estimate ends at
+  and about how many in words, never the number: `parcels_about`, "thousands of parcels") and how sure. Each estimate ends at
   `ends_at`, a moment on the parcel's clock, and the apps drop it then, even on a screen left
   open and whatever the device's zone. Settings can switch it off: the device keeps the
   choice, and an account's follows it to its other devices (`show_peek_ai`).

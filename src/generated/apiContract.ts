@@ -120894,6 +120894,8 @@ export type ApiPeekAiSays = "not_today" | "by_time" | "by_day" | "today_or_tomor
 
 export type ApiPeekAiWhy = "no_out_for_delivery" | "out_for_delivery" | "late_out" | "missed_date" | "ahead" | "no_date";
 
+export type ApiPeekAiParcelsAbout = "dozens" | "hundreds" | "thousands";
+
 export interface ApiPeekAi {
   "says": ApiPeekAiSays;
   "why": ApiPeekAiWhy;
@@ -120902,6 +120904,7 @@ export interface ApiPeekAi {
   "time"?: string;
   "start_before"?: string;
   "parcels"?: number;
+  "parcels_about"?: ApiPeekAiParcelsAbout;
   "carrier_day"?: string;
   "out_since"?: string;
   "ends_at"?: string;

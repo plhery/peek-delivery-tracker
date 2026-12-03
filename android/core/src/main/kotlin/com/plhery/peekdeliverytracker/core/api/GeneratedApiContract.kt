@@ -7598,6 +7598,18 @@ enum class PeekAiWhy(val rawValue: String) {
 }
 
 @Serializable
+enum class PeekAiParcelsAbout(val rawValue: String) {
+    @SerialName("dozens") Dozens("dozens"),
+    @SerialName("hundreds") Hundreds("hundreds"),
+    @SerialName("thousands") Thousands("thousands"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): PeekAiParcelsAbout? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
 data class PeekAi(
     val says: PeekAiSays,
     val why: PeekAiWhy,
@@ -7606,6 +7618,7 @@ data class PeekAi(
     val time: String? = null,
     @SerialName("start_before") val startBefore: String? = null,
     val parcels: Int? = null,
+    @SerialName("parcels_about") val parcelsAbout: PeekAiParcelsAbout? = null,
     @SerialName("carrier_day") val carrierDay: String? = null,
     @SerialName("out_since") val outSince: String? = null,
     @SerialName("ends_at") val endsAt: String? = null,

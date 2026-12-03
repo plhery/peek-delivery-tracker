@@ -3,7 +3,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { DateTime, FixedOffsetZone, IANAZone, type Zone } from 'luxon';
 import { placesForEvents, placeTimeZone, type EventPoint } from 'universal-parcel-scraper/places';
-import type { ApiPackageRow, ApiPeekAi, ApiPeekAiSays } from '../generated/apiContract';
+import type { ApiPackageRow, ApiPeekAi, ApiPeekAiParcelsAbout, ApiPeekAiSays } from '../generated/apiContract';
 import { currentEvent } from '../lib/stages';
 import { toParcel } from '../store/apiRepo';
 import { scanDay } from './eventIdentity';
@@ -28,7 +28,7 @@ import { isRecord, type JsonObject } from './types';
  *
  * The model and its tables are trained in private on production data and stored in the database (`peek_ai_models`);
  * the server loads the newest at start and every hour (`keepPeekAiModel`). With none loaded, Peek AI says nothing.
- * Each call carries the parcels it was measured on (`parcels`), which its "Why" names.
+ * Each call carries about how many parcels it was measured on (`parcels_about`), which its "Why" names in words.
  */
 
 /** What Peek AI says of a parcel, as the API serves it (`peek_ai`, contracts/openapi.json). */
@@ -200,8 +200,14 @@ export function peekAiBlobFrom(value: unknown): PeekAiBlob | null {
 const mod = (a: number, b: number) => ((a % b) + b) % b;
 const round2 = (x: number) => Math.round(x * 100) / 100;
 const capped = (sure: number) => Math.min(MAX_SURE, sure);
-/** The parcels behind a call, for its "Why": left out when the table does not say. */
-const counted = (parcels: number | undefined) => typeof parcels === 'number' && Number.isInteger(parcels) && parcels >= 1 ? { parcels } : {};
+/**
+ * About how many parcels a call stands on, for its "Why", which says it in words and never as a number ("thousands of
+ * parcels"): left out under two dozen, and when the table does not say.
+ */
+function counted(parcels: number | undefined): { parcels_about?: ApiPeekAiParcelsAbout } {
+  if (typeof parcels !== 'number' || !Number.isInteger(parcels) || parcels < 24) return {};
+  return { parcels_about: parcels >= 1_000 ? 'thousands' : parcels >= 100 ? 'hundreds' : 'dozens' };
+}
 /** A wall time "HH:MM" as hours, or null. */
 const wallHours = (time: unknown) => {
   const hm = typeof time === 'string' ? /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time) : null;

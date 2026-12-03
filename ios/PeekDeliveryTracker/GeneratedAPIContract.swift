@@ -7583,6 +7583,14 @@ enum PeekAiWhy: String, Codable, CaseIterable, Hashable, Sendable, Identifiable 
     var id: String { rawValue }
 }
 
+enum PeekAiParcelsAbout: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case dozens
+    case hundreds
+    case thousands
+
+    var id: String { rawValue }
+}
+
 struct PeekAi: Codable, Equatable, Hashable, Sendable {
     var says: PeekAiSays
     var why: PeekAiWhy
@@ -7591,6 +7599,7 @@ struct PeekAi: Codable, Equatable, Hashable, Sendable {
     var time: String? = nil
     var startBefore: String? = nil
     var parcels: Int? = nil
+    var parcelsAbout: PeekAiParcelsAbout? = nil
     var carrierDay: String? = nil
     var outSince: String? = nil
     var endsAt: String? = nil

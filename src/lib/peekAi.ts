@@ -188,23 +188,24 @@ export function peekAiWhy(ai: PeekAi, carrier: string, wording: PeekAiWording): 
 
 /**
  * The sheet's Why: what Peek AI goes by, the parcels Peek has followed that were like this one, under the carrier's word
- * the sheet shows above it, with how many it stands on when the server says (`parcels`). Out for delivery, the carrier's
- * usual hour for rounds that left before `start_before` is the reason; the hour this one went out comes after.
+ * the sheet shows above it, with about how many it stands on when the server says (`parcels_about`): "thousands of
+ * parcels", never the number. Out for delivery, the carrier's usual hour for rounds that left before `start_before` is
+ * the reason; the hour this one went out comes after.
  */
 export function peekAiReason(ai: PeekAi, carrier: string, wording: PeekAiWording): string {
-  const { t, languageTag } = wording;
-  if (ai.parcels !== undefined) {
-    const counted = { count: ai.parcels, number: ai.parcels.toLocaleString(languageTag) };
+  const { t } = wording;
+  const about = ai.parcels_about;
+  if (about) {
     switch (ai.why) {
-      case 'no_out_for_delivery': return t('peekAi.counted.noOutForDelivery.many', counted);
+      case 'no_out_for_delivery': return t(`peekAi.counted.noOutForDelivery.${about}`);
       case 'out_for_delivery':
         if (!ai.start_before) break;
-        return t('peekAi.counted.outForDelivery.many', {
-          ...counted, carrier, start: clock(ai.start_before, wording), time: clock(ai.time ?? '', wording), since: clock(ai.out_since ?? '', wording),
+        return t(`peekAi.counted.outForDelivery.${about}`, {
+          carrier, start: clock(ai.start_before, wording), time: clock(ai.time ?? '', wording), since: clock(ai.out_since ?? '', wording),
         });
-      case 'late_out': return t('peekAi.counted.lateOut.many', counted);
-      case 'ahead': return t('peekAi.counted.ahead.many', counted);
-      case 'no_date': return withLastStep(t('peekAi.counted.noDate.many', counted), ai, wording);
+      case 'late_out': return t(`peekAi.counted.lateOut.${about}`);
+      case 'ahead': return t(`peekAi.counted.ahead.${about}`);
+      case 'no_date': return withLastStep(t(`peekAi.counted.noDate.${about}`), ai, wording);
       case 'missed_date': break;
     }
   }

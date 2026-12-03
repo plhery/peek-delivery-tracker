@@ -125573,6 +125573,15 @@
         ],
         "description": "The hint behind it. no_out_for_delivery: the carrier says today and nothing has gone out for delivery this afternoon. out_for_delivery: out for delivery since `out_since`, and the carrier's deliveries mostly come by `time`. late_out: out for delivery since `out_since` and still not there late in the day. missed_date: the carrier's day (`carrier_day`) passed yesterday and a scan came since. ahead: parcels like it usually come before the carrier's day. no_date: the carrier gives no date; `last` names how far it has come."
       },
+      "PeekAiParcelsAbout": {
+        "type": "string",
+        "enum": [
+          "dozens",
+          "hundreds",
+          "thousands"
+        ],
+        "description": "About how many parcels Peek has followed a call stands on, which the sheet's \"Why\" says in words (\"thousands of parcels\"), never as a number: dozens from 24, hundreds from 100, thousands from 1,000. For no_out_for_delivery, those its carrier dated that day and not out for delivery by this hour; for out_for_delivery, the carrier's that went out before `start_before`; for late_out, those still out for delivery this late; for ahead and no_date, those the model learned from. Absent under 24, when the model does not say, and for missed_date."
+      },
       "PeekAi": {
         "type": "object",
         "additionalProperties": false,
@@ -125613,7 +125622,11 @@
           "parcels": {
             "type": "integer",
             "minimum": 1,
-            "description": "How many parcels Peek has followed the call stands on, which the sheet's \"Why\" names: for no_out_for_delivery, those its carrier dated that day and not out for delivery by this hour; for out_for_delivery, the carrier's that went out before `start_before`; for late_out, those still out for delivery this late; for ahead and no_date, those the model learned from. Absent when the model does not say, and for missed_date."
+            "deprecated": true,
+            "description": "No longer sent: an exact count the sheet's \"Why\" named. The apps that read it say the Why without a count; the others read `parcels_about`."
+          },
+          "parcels_about": {
+            "$ref": "#/components/schemas/PeekAiParcelsAbout"
           },
           "carrier_day": {
             "type": "string",

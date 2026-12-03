@@ -96,7 +96,7 @@ Peek læser YTO's egen sporing i Kina, ikke YTO Internationals. Den viser status
 
 YTO giver ingen forventet leveringsdato. Peek udelader kurerers navne og telefonnumre, modtagerens oplysninger og afhentningsadresser: dem har YTO's egen sporing. YTO besvarer ethvert nummer i en gyldig form, så at der endnu ingen scanninger er, betyder ikke, at nummeret er forkert: Peek bliver ved med at tjekke. Hvis en pakke registreret under YTO stadig ikke har nogen post hos YTO to dage senere, og intet andet har svaret for den, viser Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." og tjekker den derefter dagligt, og ugentligt, når der er gået en uge, siden du tilføjede den.
 
-Peek tjekker op til hvert 10. minut, eller hvert 2. minut fra kl. 06.00 kinesisk tid den dag, YTO scanner pakken ude til levering, mens YTO's egen sporing svarer (via sporingstjenester hvert 15. minut). Efter to dage uden en ny scanning (12 timer, mens den viser "Received by carrier") tjekker den hver time. Den kan give dig besked med "Every scan", "Important steps" eller "Delivery only". Den kan ikke kontakte YTO eller sælgeren for dig.
+Peek tjekker op til hvert 10. minut, eller hvert 2. minut fra kl. 06.00 kinesisk tid den dag, YTO scanner pakken ude til levering, mens YTO's egen sporing svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag). Efter to dage uden en ny scanning (12 timer, mens den viser "Received by carrier") tjekker den hver time. Den kan give dig besked med "Every scan", "Important steps" eller "Delivery only". Den kan ikke kontakte YTO eller sælgeren for dig.
 
 ## Spørgsmål om sporing med YTO Express
 

@@ -96,7 +96,7 @@ Peek bere lastno sledenje YTO na Kitajskem, ne sledenja YTO International. Prika
 
 YTO ne daje predvidenega datuma dostave. Peek izpusti imena in telefonske številke kurirjev, podatke prejemnika in prevzemne naslove: te ima lastno sledenje YTO. YTO odgovori na vsako številko v veljavni obliki, zato to, da skenov še ni, ne dokazuje napake: Peek preverja naprej. Če paket pod YTO dva dni pozneje še vedno nima zapisa pri YTO in zanj ni odgovorilo nič drugega, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« in ga od takrat preverja dnevno, ter tedensko, ko mine teden dni, odkar ste ga dodali.
 
-Preverja do vsakih 10 minut, ali vsaki 2 minuti od 6.00 po kitajskem času na dan, ko YTO paket skenira kot predan v dostavo, dokler odgovarja lastno sledenje YTO (prek sledilnih storitev vsakih 15 minut). Po dveh dneh brez novega skena (12 urah, dokler kaže »Received by carrier«) preverja enkrat na uro. Obvešča vas lahko z »Every scan«, »Important steps« ali »Delivery only«. Namesto vas pa ne more stopiti v stik z YTO ali prodajalcem.
+Preverja do vsakih 10 minut, ali vsaki 2 minuti od 6.00 po kitajskem času na dan, ko YTO paket skenira kot predan v dostavo, dokler odgovarja lastno sledenje YTO (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in na tisti dan do vsakih 15 minut). Po dveh dneh brez novega skena (12 urah, dokler kaže »Received by carrier«) preverja enkrat na uro. Obvešča vas lahko z »Every scan«, »Important steps« ali »Delivery only«. Namesto vas pa ne more stopiti v stik z YTO ali prodajalcem.
 
 ## Vprašanja o sledenju YTO Express
 

@@ -96,7 +96,7 @@ Peek nolasa paša YTO izsekošanu Ķīnā, nevis YTO International. Tas rāda st
 
 YTO nedod paredzamo piegādes datumu. Peek izlaiž kurjeru vārdus un tālruņa numurus, saņēmēja datus un saņemšanas adreses: tie ir paša YTO izsekotājā. YTO atbild uz jebkuru derīgas formas numuru, tāpēc skenējumu trūkums vēl nepierāda kļūdu: Peek turpina pārbaudīt. Ja zem YTO saglabātam sūtījumam divas dienas vēlāk YTO sistēmā joprojām nav neviena ieraksta un nekas cits par to nav atbildējis, Peek parāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ un turpmāk to pārbauda katru dienu, bet pēc nedēļas kopš pievienošanas — katru nedēļu.
 
-Tas pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6.00 pēc Ķīnas laika tajā dienā, kad YTO noskenē sūtījumu kā nodotu piegādei, kamēr atbild paša YTO izsekotājs (caur izsekošanas servisiem — ik pēc 15 minūtēm). Pēc divām dienām bez jauna skenējuma (12 stundām, kamēr rāda „Received by carrier“) tas pārbauda reizi stundā. Tas var paziņot par „Every scan“, „Important steps“ vai „Delivery only“. Sazināties ar YTO vai pārdevēju jūsu vietā tas nevar.
+Tas pārbauda līdz pat ik pēc 10 minūtēm vai ik pēc 2 minūtēm no plkst. 6.00 pēc Ķīnas laika tajā dienā, kad YTO noskenē sūtījumu kā nodotu piegādei, kamēr atbild paša YTO izsekotājs (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz pat ik pēc 15 minūtēm tajā dienā). Pēc divām dienām bez jauna skenējuma (12 stundām, kamēr rāda „Received by carrier“) tas pārbauda reizi stundā. Tas var paziņot par „Every scan“, „Important steps“ vai „Delivery only“. Sazināties ar YTO vai pārdevēju jūsu vietā tas nevar.
 
 ## Jautājumi par YTO Express izsekošanu
 

@@ -88,9 +88,9 @@ Citizens Advice gives these details for Royal Mail:
 
 ## Tracking Royal Mail parcels with Peek
 
-[Peek](/) names Royal Mail at once for a valid `AB000000005GB`-style number and shows "Detected carrier". With a wrong check digit, it says "This number’s check digit doesn’t add up.": compare it with your shipping message, or choose "Track it as typed" and pick Royal Mail with "Change". When a letter may have been read as a digit, such as `O` for `0`, it suggests the number that adds up. For 21- and 16-character references it asks tracking services first and Royal Mail's site last, so this can take a little while; if nothing answers, or a rare reference is named [Australia Post](carrier:australia-post), pick Royal Mail with "Change". A Royal Mail tracking link with `trackNumber=` names Royal Mail at once with any of these numbers; a `#/tracking-results/` link works only with a number ending `GB`.
+[Peek](/) names Royal Mail at once for a valid `AB000000005GB`-style number and shows "Detected carrier". With a wrong check digit, it says "This number’s check digit doesn’t add up.": compare it with your shipping message, or choose "Track it as typed" and pick Royal Mail with "Change". When a letter may have been read as a digit, such as `O` for `0`, it suggests the number that adds up. For 21- and 16-character references it asks tracking services first and Royal Mail's site last, so this can take a little while; if nothing answers, or a rare reference is named [Australia Post](carrier:australia-post), pick Royal Mail with "Change". A Royal Mail tracking link with `trackNumber=` or `#/tracking-results/` names Royal Mail at once with any of these numbers.
 
-Peek opens Royal Mail's site in a browser on its own server. Royal Mail often refuses automated visits, so Peek checks a Royal Mail parcel on its own about once an hour, on an ordinary day and on delivery day alike, even when Royal Mail gives a delivery window; a refresh by hand can check it sooner. Tracking services hold little of its history, so it can stay on its last status for hours.
+Peek opens Royal Mail's site in a browser on its own server. Royal Mail often refuses automated visits, so Peek checks a Royal Mail parcel on its own about once an hour, on an ordinary day and on delivery day alike, even when Royal Mail gives a delivery window, and refreshing by hand doesn't make it check sooner. Tracking services hold little of its history, so it can stay on its last status for hours.
 
 You see the status, each scan on a map with its place (postcodes removed), the expected delivery day (with Royal Mail's time window when it gives one), the delivery time and the destination country. UK scans carry exact times. Delivered lines read "Delivered", without who signed, and the recipient, address and photo are dropped. Other statuses keep Royal Mail's wording. Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
@@ -100,7 +100,7 @@ A parcel from abroad with a postal number can be followed on Royal Mail once Roy
 
 ### How long does Royal Mail tracking take to update?
 
-There is no fixed interval: tracking updates only when the item receives its next scan. Peek checks a Royal Mail parcel automatically about once an hour, including on delivery day, and you can refresh it manually sooner.
+There is no fixed interval: tracking updates only when the item receives its next scan. Peek checks a Royal Mail parcel automatically about once an hour, including on delivery day, and refreshing by hand doesn't make it check sooner.
 
 ### What time does Royal Mail deliver parcels?
 

@@ -16,7 +16,7 @@ PostNL usa due tipi di codice a barre, secondo la sua documentazione per i negoz
 | --- | --- |
 | `3SABCD0000000` | 3S, il codice cliente del mittente in lettere, poi cifre: 13 caratteri. È Parcel EU, il servizio pacchi di PostNL dai Paesi Bassi verso gli altri Paesi dell'UE, Italia compresa. |
 | `3SABCD000000000` | Lo stesso tipo di codice a barre di PostNL, nella forma da 15 caratteri. |
-| `LA000000005NL` | Due lettere, nove cifre e NL: il codice postale internazionale di PostNL. L: un pacchetto o una lettera con tracking. Anche `LW`. |
+| `LA000000005NL` | Due lettere, nove cifre e NL: il codice internazionale di PostNL. L: un pacchetto o una lettera con tracking. Anche `LW`. |
 | `RI000000005NL` | R: una raccomandata. Anche `RF`. |
 | `UL000000005NL` | U: un pacchetto non tracciato. Non contare su scansioni in Italia. |
 
@@ -50,7 +50,7 @@ postnl.post mostra una barra di avanzamento, `Pre-advised`, `Preparing`, `Depart
 
 PostNL o Spring GDS portano il pacco fino in Italia. Chi lo consegna dipende dal codice:
 
-- **Codice NL**: è un codice postale internazionale, nel formato S10 che le poste usano tra loro. In Italia di solito lo consegna [Poste Italiane](carrier:poste-italiane): su poste.it inserisci il codice nel Cerca Spedizioni. Poste mostra un pacco dal momento in cui lo prende in carico in Italia; per la corrispondenza con merce, anche la tratta estera, ma solo se il Paese d'origine l'ha resa disponibile.
+- **Codice NL**: è un codice internazionale, nel formato S10 che le poste usano tra loro. In Italia di solito lo consegna [Poste Italiane](carrier:poste-italiane): su poste.it inserisci il codice nel Cerca Spedizioni. Poste mostra un pacco dal momento in cui lo prende in carico in Italia; per la corrispondenza con merce, anche la tratta estera, ma solo se il Paese d'origine l'ha resa disponibile.
 - **Codice 3S (Parcel EU)**: lo consegna un partner di PostNL in Italia. PostNL non dice chi è: lo chiama solo il suo partner all'estero. Il codice del partner ce l'ha il negozio.
 - **Pacchi da negozi fuori dai Paesi Bassi (Spring GDS)**: Spring GDS gestisce la tratta internazionale e un partner locale la consegna finale. Una volta entrato nel tuo Paese, scrive, il pacco passa spesso al servizio postale locale. Il nome del corriere compare nella cronologia del tracking.
 

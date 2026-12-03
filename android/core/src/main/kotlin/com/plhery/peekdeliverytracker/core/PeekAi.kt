@@ -279,27 +279,26 @@ fun Localizer.peekAiReason(ai: PeekAi, carrier: String, now: Instant = AppClock.
 }
 
 /**
- * The Why naming how many parcels it stands on (`parcels`), the number in the language's digits as the iPhone writes
- * it ("4,988", "4 981") and its count picking the form. None for a missed date, nor out for delivery without the
- * round's start (`start_before`): the sentence without a count says it then.
+ * The Why saying about how many parcels it stands on when the server says (`parcels_about`), as the iPhone does:
+ * "thousands of parcels", never the number. None for a missed date, nor out for delivery without the round's start
+ * (`start_before`): the sentence without it says it then.
  */
 private fun Localizer.peekAiCounted(ai: PeekAi, carrier: String, now: Instant): String? {
-    val parcels = ai.parcels ?: return null
-    val counted = mapOf("count" to parcels, "number" to foundationDecimal(parcels.toDouble(), 0, language))
+    val about = ai.parcelsAbout?.rawValue ?: return null
     return when (ai.why) {
-        PeekAiWhy.NoOutForDelivery -> text("peekAi.counted.noOutForDelivery.many", counted)
+        PeekAiWhy.NoOutForDelivery -> text("peekAi.counted.noOutForDelivery.$about")
         PeekAiWhy.OutForDelivery -> ai.startBefore?.takeIf { it.isNotEmpty() }?.let { start ->
             text(
-                "peekAi.counted.outForDelivery.many",
-                counted + mapOf(
+                "peekAi.counted.outForDelivery.$about",
+                mapOf(
                     "carrier" to carrier, "start" to peekAiClock(start), "time" to peekAiClock(ai.time ?: ""),
                     "since" to peekAiClock(ai.outSince ?: ""),
                 ),
             )
         }
-        PeekAiWhy.LateOut -> text("peekAi.counted.lateOut.many", counted)
-        PeekAiWhy.Ahead -> text("peekAi.counted.ahead.many", counted)
-        PeekAiWhy.NoDate -> withLastStep(text("peekAi.counted.noDate.many", counted), ai, now)
+        PeekAiWhy.LateOut -> text("peekAi.counted.lateOut.$about")
+        PeekAiWhy.Ahead -> text("peekAi.counted.ahead.$about")
+        PeekAiWhy.NoDate -> withLastStep(text("peekAi.counted.noDate.$about"), ai, now)
         PeekAiWhy.MissedDate -> null
     }
 }

@@ -38238,7 +38238,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/New_York",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kart2door"
     },
     "trackingUrlTemplate": "https://www.kart2door.com/EcomTracking?axb={trackingNumber}",
     "linkRules": [
@@ -38248,9 +38248,7 @@ export const CARRIER_CAPABILITIES = {
           "kart2door.com"
         ],
         "pathPattern": "^/EcomTracking/?$",
-        "params": [
-          "axb"
-        ]
+        "query": "^(?!(?:.*&)?awbPrefix=)(?:.*&)?(?:axb|awbNumber)=([^&]+)(?=&|$)"
       }
     ],
     "detectionRules": [],
@@ -38444,7 +38442,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/New_York",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "deliverdirect"
     },
     "trackingUrlTemplate": "https://www.deliverdirect.com/EcomTracking?axb={trackingNumber}",
     "linkRules": [
@@ -38453,10 +38451,8 @@ export const CARRIER_CAPABILITIES = {
           "www.deliverdirect.com",
           "deliverdirect.com"
         ],
-        "pathPattern": "^/EcomTracking/?$",
-        "params": [
-          "axb"
-        ]
+        "pathPattern": "^/(?:EcomTracking|tracking)/?$",
+        "query": "^(?!(?:.*&)?awbPrefix=)(?:.*&)?(?:axb|awbNumber)=([^&]+)(?=&|$)"
       }
     ],
     "detectionRules": [],
@@ -117021,6 +117017,38 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "http://japan-cargo.com/?waybill_6/"
+  },
+  "deliver-e": {
+    "displayName": "deliver-e",
+    "aliases": [
+      "Deliver E",
+      "IAG Cargo deliver-e"
+    ],
+    "countries": [
+      "GB",
+      "US"
+    ],
+    "color": "#40c1ac",
+    "selectable": true,
+    "timezone": "Europe/London",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "deliver-e"
+    },
+    "trackingUrlTemplate": "https://www.deliver-e.com/ecomtracking?axb={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.deliver-e.com",
+          "deliver-e.com"
+        ],
+        "pathPattern": "^/EcomTracking/?$",
+        "query": "^(?!(?:.*&)?awbPrefix=)(?:.*&)?(?:axb|awbNumber)=([^&]+)(?=&|$)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.deliver-e.com/ecomtracking",
+    "helpUrl": "https://www.deliver-e.com/contactus"
   }
 } as const;
 
@@ -120748,7 +120776,8 @@ export const CARRIER_IDS = [
   "quanmin-jiyun",
   "tjz-supply-chain",
   "yunji-international",
-  "yunjian-international"
+  "yunjian-international",
+  "deliver-e"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -68,7 +68,7 @@ Peek reads BYHD's own tracker and shows each line in BYHD's words with its place
 
 Once BYHD lists scans of its own, Peek stays with BYHD and asks no other company. A second number in BYHD's record, which may be the delivering company's, shows in the parcel's details under "BYHD tracks this as": add it as a parcel of its own to follow the delivery.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks BYHD up to every 10 minutes; otherwise, and once BYHD goes quiet, hourly: after 12 hours with nothing past the first line or first scan, or two days with nothing new later on. If BYHD's record still holds only its first line two days on, Peek also asks tracking services, and shows their history if it goes further. BYHD's known lines are all early steps, so only "Every scan" alerts you to them; "Important steps" (delivery, pickup, customs, missed attempts and returns) and "Delivery only" wait for later steps.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks BYHD up to every 10 minutes; otherwise, and once BYHD goes quiet, hourly: after 12 hours with nothing past the first line or first scan, or two days with nothing new later on, and every 6 hours after seven days without news at "Label created". If BYHD's record still holds only its first line two days on, Peek also asks tracking services, and shows their history if it goes further. BYHD's known lines are all early steps, so only "Every scan" alerts you to them; "Important steps" (delivery, pickup, customs, missed attempts and returns) and "Delivery only" wait for later steps.
 
 ## Questions about BYHD tracking
 

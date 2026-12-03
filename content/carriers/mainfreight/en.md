@@ -116,7 +116,7 @@ Peek shows the status, each step in Mainfreight's wording with its place, and th
 
 Road steps that name a New Zealand, Australian or US time zone (`NZDT`, `AEST`, `PST` and the like) give their exact time. Others have no zone: Peek reads them on the clock of the step's place or the steps around it when it knows one, else on New Zealand time, as for European road scans and air and ocean milestones, whose hour can then be several hours off.
 
-While you have the shipment open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. on the clock of Mainfreight's latest scan on the day Mainfreight scans the shipment out for delivery, while Mainfreight's own tracker answers. Otherwise, and after two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Mainfreight for you, book a delivery or file a claim.
+While you have the shipment open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. on the clock of Mainfreight's latest scan on the day Mainfreight scans the shipment out for delivery, while Mainfreight's own tracker answers. Otherwise, and after two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Mainfreight for you, book a delivery or file a claim.
 
 ## Questions about Mainfreight tracking
 

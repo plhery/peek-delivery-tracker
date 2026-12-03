@@ -102,7 +102,7 @@ Peek reads Morning Global's own tracker by the number alone, with no postcode. I
 
 As Morning Global names no delivering partner, Peek follows the parcel on Morning Global's tracker to the end, even when the number also passes the check digit postal numbers carry: it doesn't ask your country's post about it.
 
-Peek checks at most once an hour, out for delivery too, and waits 2 hours after a failed check; a manual refresh waits the same. It can notify you of "Every scan", "Important steps" or "Delivery only": "Important steps" covers `Customs Clearance Begins`, `Out for Delivery` and `Delivered`. It can't contact Morning Global or the shop for you.
+Peek checks at most once an hour, out for delivery too, and waits 2 hours after a failed check; a manual refresh waits the same. After seven days without news at "Label created", it checks every 6 hours. It can notify you of "Every scan", "Important steps" or "Delivery only": "Important steps" covers `Customs Clearance Begins`, `Out for Delivery` and `Delivered`. It can't contact Morning Global or the shop for you.
 
 ## Questions about Morning Global tracking
 

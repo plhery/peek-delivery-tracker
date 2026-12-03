@@ -88,7 +88,7 @@ Peek holds back any step dated after the moment it checks, and any step written 
 
 Apart from the GOFO Express and Swiss Post hand-overs above, Peek stays with SXW's tracker. If the seller gives you the delivering company's number, add it to Peek as a parcel of its own.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes; otherwise, and once the parcel has gone quiet, hourly. It can notify you of every scan, important steps only or the delivery only. "Important steps" covers customs, problems, the delivery round, missed deliveries, pickup, the delivery and returns, so none of the steps in the table above sets one off, `Customs declaration completed` included. "Delivery only" covers the delivery round and the delivery. Peek can't contact SXW Express or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes; otherwise, and once the parcel has gone quiet, hourly, and every 6 hours after seven days without news at "Label created". It can notify you of every scan, important steps only or the delivery only. "Important steps" covers customs, problems, the delivery round, missed deliveries, pickup, the delivery and returns, so none of the steps in the table above sets one off, `Customs declaration completed` included. "Delivery only" covers the delivery round and the delivery. Peek can't contact SXW Express or the seller for you.
 
 ## Questions about SXW Express tracking
 

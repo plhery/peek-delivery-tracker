@@ -86,7 +86,7 @@ Allegro handles customer service for Allegro Delivery parcels, Allegro One's inc
 
 It reads Allegro's tracking in English, or in Polish if you use Peek in Polish, and shows the wordings as written, with the history and the delivery time. Allegro gives no places, so there's nothing to pin on the map, and no pickup point name, expected delivery, weight or sender.
 
-While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day Allegro One scans the parcel out for delivery, while Allegro One's own tracker answers (through tracking services, up to every 15 minutes that day); otherwise hourly. It can notify you of every scan, important steps only, or on delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly.
+While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day Allegro One scans the parcel out for delivery, while Allegro One's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of every scan, important steps only, or on delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created".
 
 ## Questions about Allegro One tracking
 

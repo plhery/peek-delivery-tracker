@@ -50,7 +50,7 @@ Peek has no number pattern or link rule for E24, so enter your reference in [Pee
 
 Peek has no direct E24 lookup and follows E24 shipments through tracking services, showing the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered") and the scans whenever they have updates for your reference.
 
-While Peek follows the parcel through tracking services, it checks hourly, every 3 hours once a day passes without a new scan, and up to every 15 minutes on the day the parcel is out for delivery, while you have it open or notifications are on.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day it's out for delivery, while E24's own tracker answers; otherwise, and after two days without news (12 hours at "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When only tracking services answer, it checks hourly, every 3 hours once a day passes without a new scan, and up to every 15 minutes on the delivery day while you have it open or notifications are on.
 
 When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

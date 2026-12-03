@@ -89,7 +89,7 @@ When R+L's tracer can't be reached or can't read the shipment, Peek asks [tracki
 
 R+L's lines have a date and a time but no time zone. Peek reads each one on the clock of its terminal's town, else of the terminal's state (the main one where a state has more than one), else of the line before or after it, else on Eastern time, and shows every time in your device's time zone.
 
-Peek checks up to every 10 minutes while you have the shipment open, or on its delivery day with notifications on; otherwise, and once a shipment has had no new line for two days (12 hours while it still shows "Label created" or "Received by carrier"), it checks hourly. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact R+L, the shop or the shipper for you, book a delivery or file a claim.
+Peek checks up to every 10 minutes while you have the shipment open, or on its delivery day with notifications on; otherwise, and once a shipment has had no new line for two days (12 hours while it still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact R+L, the shop or the shipper for you, book a delivery or file a claim.
 
 ## Questions about R+L Carriers tracking
 

@@ -106,7 +106,7 @@ Peek fetches Correios' history and shows the status, each scan with its town and
 
 Correios doesn't tell Peek where a parcel is going, so outside Brazil Peek also asks your national post (USPS, Royal Mail, Canada Post, An Post or Australia Post, for example) with the same code and switches once it shows a scan no older than Correios' newest, keeping Correios' history. A parcel coming into Brazil under another post's code is followed on that post; Peek also asks Correios once that post names Brazil as the destination (or, if it names none, when you're in Brazil).
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks Correios up to every 10 minutes, or every 2 (every 5 when it has to open Correios' tracker in a browser) from 6 a.m. on the clock of the latest scan on the day Correios scans the parcel out for delivery, while Correios' own tracker answers. Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days at "Label created" with nothing new. It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact Correios, pay taxes or file a claim for you.
+Peek checks Correios at most once an hour, and up to every 30 minutes on the day Correios scans the parcel out for delivery while you have it open in Peek or with notifications on; a refresh by hand waits the same. After seven days at "Label created" with nothing new, it checks every 6 hours. It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact Correios, pay taxes or file a claim for you.
 
 ## Questions about Correios Brazil tracking
 

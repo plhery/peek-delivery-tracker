@@ -86,7 +86,7 @@ Allegro vodi korisničku službu za pakete Allegro Delivery, uključujući i pak
 
 Čita Allegrovo praćenje na engleskom, ili na poljskom ako koristiš Peek na poljskom, i prikazuje formulacije kako su napisane, sa istorijom i vremenom isporuke. Allegro ne daje mesta, pa nema ničega za obeležavanje na mapi, niti naziv mesta preuzimanja, očekivanu isporuku, težinu ili pošiljaoca.
 
-Dok imaš paket otvoren ili na dan njegove isporuke sa uključenim obaveštenjima, proverava do svakih 10 minuta ili svake 2 minute od 6:00 po lokalnom vremenu na dan kada Allegro One skenira paket za isporuku, dok sopstveni traker Allegro Onea odgovara (preko servisa za praćenje do svakih 15 minuta tog dana); inače na svaki sat. Može da te obavesti o svakom skeniranju, samo o važnim koracima ili samo na dan isporuke. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”) Peek proverava na svaki sat.
+Dok imaš paket otvoren ili na dan njegove isporuke sa uključenim obaveštenjima, proverava do svakih 10 minuta ili svake 2 minute od 6:00 po lokalnom vremenu na dan kada Allegro One skenira paket za isporuku, dok sopstveni traker Allegro Onea odgovara (samo preko servisa za praćenje na svaki sat, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana); inače na svaki sat. Može da te obavesti o svakom skeniranju, samo o važnim koracima ili samo na dan isporuke. Posle dva dana bez novosti (12 sati dok paket još prikazuje „Label created” ili „Received by carrier”) Peek proverava na svaki sat.
 
 ## Pitanja o praćenju Allegro Onea
 

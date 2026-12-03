@@ -86,7 +86,7 @@ Klienditeenindust Allegro Delivery pakkidele, sealhulgas Allegro One'ile, haldab
 
 See loeb Allegro jälgimist inglise keeles või poola keeles, kui kasutad Peeki poola keeles, ja näitab sõnastusi kirjutatud kujul koos ajaloo ja tarneajaga. Allegro ei anna kohti, nii et kaardile pole midagi märkida, ega ka väljastuspunkti nime, eeldatavat tarnet, kaalu ega saatjat.
 
-Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 10 minuti järel või iga 2 minuti järel alates kell 6.00 kohaliku aja järgi päeval, mil Allegro One skannib paki kättetoimetamisele, niikaua kui Allegro One'i enda jälgija vastab (jälgimisteenuste kaudu kuni iga 15 minuti järel sel päeval); muidu kord tunnis. See saab sind teavitada igast skannimisest, ainult olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis.
+Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib see kuni iga 10 minuti järel või iga 2 minuti järel alates kell 6.00 kohaliku aja järgi päeval, mil Allegro One skannib paki kättetoimetamisele, niikaua kui Allegro One'i enda jälgija vastab (ainult jälgimisteenuste kaudu kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel); muidu kord tunnis. See saab sind teavitada igast skannimisest, ainult olulistest sammudest või ainult tarnepäeval. Pärast kahte uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis.
 
 ## Küsimused Allegro One jälgimise kohta
 

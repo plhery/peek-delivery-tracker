@@ -86,7 +86,7 @@ Allegro hoitaa asiakaspalvelun Allegro Delivery -paketeille, Allegro One mukaan 
 
 Se lukee Allegron seurannan englanniksi tai puolaksi, jos käytät Peekiä puolaksi, ja näyttää sanamuodot kirjoitetussa muodossaan historian ja toimitusajan kanssa. Allegro ei anna paikkoja, joten kartalle ei voi merkitä mitään, eikä noutopisteen nimeä, arvioitua toimituspäivää, painoa tai lähettäjää.
 
-Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, se tarkistaa enintään 10 minuutin välein tai 2 minuutin välein klo 6.00 paikallista aikaa alkaen sinä päivänä, jona Allegro One skannaa paketin jakeluun, kun Allegro Onen oma seuranta vastaa (seurantapalvelujen kautta enintään 15 minuutin välein tuona päivänä); muutoin tunnin välein. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituspäivänä. Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein.
+Kun pidät pakettia auki tai sen toimituspäivänä ilmoitusten ollessa päällä, se tarkistaa enintään 10 minuutin välein tai 2 minuutin välein klo 6.00 paikallista aikaa alkaen sinä päivänä, jona Allegro One skannaa paketin jakeluun, kun Allegro Onen oma seuranta vastaa (pelkkien seurantapalvelujen kautta tunnin välein, hiljaisen vuorokauden jälkeen 3 tunnin välein ja tuona päivänä enintään 15 minuutin välein); muutoin tunnin välein. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituspäivänä. Kahden uutisettoman päivän jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein.
 
 ## Kysymyksiä Allegro One -seurannasta
 

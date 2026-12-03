@@ -105644,9 +105644,19 @@
   },
   {
     "input": "JYDIL5000307459YQ",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "jytd",
+    "confidence": "high",
+    "candidates": [
+      "jytd"
+    ]
+  },
+  {
+    "input": "JYDXB9999999990YQ",
+    "carrier": "jytd",
+    "confidence": "high",
+    "candidates": [
+      "jytd"
+    ]
   },
   {
     "input": "JYGJ9958314702YQ",

@@ -4110,7 +4110,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://rastreamento.correios.com.br/app/index.php",
     "aliases": [
       "Brazil Post",
-      "Brazil Correios"
+      "Brazil Correios",
+      "Correios (Brazil Post)"
     ],
     "helpUrl": "https://www.correios.com.br/falecomoscorreios/central-de-atendimento"
   },
@@ -71193,7 +71194,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^JYD[A-Z]{2}\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ],
     "trackingUrlTemplate": "http://123.207.50.250:8082/trackIndex.htm?documentCode={trackingNumber}",
     "trackingSearchUrl": "http://123.207.50.250:8082/trackIndex.htm"
   },

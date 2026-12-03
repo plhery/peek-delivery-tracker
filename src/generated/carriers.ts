@@ -27664,6 +27664,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006d57"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-urmarire-colet",
+      "title": "Urmărire Ecoscooting: statusuri, ridicare și contact",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "sameday",
       "catalog": "sameday",
       "slug": "urmarire-colet-sameday",
@@ -28114,6 +28122,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#44d62c"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-prosledyavane-na-pratka",
+      "title": "Проследяване на Ecoscooting: статуси, пунктове и контакти",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "sameday",
       "catalog": "sameday",
       "slug": "sameday-prosledyavane-na-pratka",
@@ -28546,6 +28562,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Εντοπισμός δέματος BOX NOW: αριθμός, καταστάσεις, PIN",
       "name": "BOX NOW",
       "color": "#44d62c"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-entopismos-dematos",
+      "title": "Εντοπισμός Ecoscooting: καταστάσεις, παραλαβή, επικοινωνία",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "sameday",
@@ -28990,6 +29014,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#44d62c"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-pracenje-posiljke",
+      "title": "Ecoscooting praćenje: statusi, mjesta preuzimanja i kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "hrvatska-posta",
       "catalog": "hrvatska-posta",
       "slug": "hrvatska-posta-pracenje-posiljke",
@@ -29392,6 +29424,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#44d62c"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-sledenje-posiljki",
+      "title": "Ecoscooting sledenje: statusi, prevzemna mesta in kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "posta-slovenije",
       "catalog": "posta-slovenije",
       "slug": "posta-slovenije-sledenje-posiljk",
@@ -29768,6 +29808,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Omniva siuntų sekimas: statusai, paštomatai ir kontaktai",
       "name": "Omniva",
       "color": "#f86300"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-siuntos-sekimas",
+      "title": "Ecoscooting sekimas: būsenos, atsiėmimo punktai, kontaktai",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "venipak",
@@ -30188,6 +30236,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f86300"
     },
     {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-sutijuma-sekosana",
+      "title": "Ecoscooting izsekošana: statusi, punkti un kontakti",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
+    },
+    {
       "id": "venipak",
       "catalog": "venipak",
       "slug": "venipak-sutijumu-izsekosana",
@@ -30580,6 +30636,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Omniva saadetise jälgimine: olekud, pakiautomaat ja toll",
       "name": "Omniva",
       "color": "#f86300"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-paki-jalgimine",
+      "title": "Ecoscooting jälgimine: staatused, väljastuspunktid, kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "venipak",
@@ -30982,6 +31046,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Allegro One praćenje: One Box, One Punkt i One Kurier",
       "name": "Allegro One",
       "color": "#006d57"
+    },
+    {
+      "id": "ecoscooting",
+      "catalog": "ecoscooting",
+      "slug": "ecoscooting-pracenje-posiljke",
+      "title": "Ecoscooting praćenje: statusi, mesta preuzimanja i kontakt",
+      "name": "Ecoscooting",
+      "color": "#3fa7ff"
     },
     {
       "id": "hrvatska-posta",

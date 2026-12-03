@@ -589,6 +589,16 @@ describe('when an alert ends', () => {
     expect(handled).toHaveBeenCalledTimes(3);
   });
 
+  it('stays on for a while after telling a return, in case the carrier calls it off', async () => {
+    pending([row({ event_id: 'event-1', stage: 'returned', package_stage: 'returned', return_followed: true })]);
+    expect(await alerts.dispatch()).toMatchObject({ attempted: 1, sent: 1 });
+    expect(send.mock.calls[0]![0]).toMatchObject({ event_id: 'event-1', stage: 'returned' });
+    expect(removed).not.toHaveBeenCalled();
+    pending([row({ event_id: 'event-2', stage: 'returned', package_stage: 'returned', return_followed: false })]);
+    await alerts.dispatch();
+    expect(removed).toHaveBeenCalledExactlyOnceWith('alert-1');
+  });
+
   it('ends with the journey even when its preset does not announce the last scan', async () => {
     pending([row({ preset: 'delivery', stage: 'returned', package_stage: 'returned' })]);
     expect(await alerts.dispatch()).toMatchObject({ attempted: 0, sent: 0 });

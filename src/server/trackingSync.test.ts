@@ -2290,6 +2290,7 @@ describe('TrackingSyncService', () => {
       const after = await sync('2026-11-09T10:00:00Z', answer('out_for_delivery', round, back));
       expect(after.parcel).toMatchObject({ current_stage: 'out_for_delivery' });
       expect(after.parcel.carrier_data).not.toHaveProperty('return_held');
+      expect(after.parcel.carrier_data).not.toHaveProperty('return_followed_until');
       expect(after.values.anomalies ?? []).not.toContain('terminal_stage_regression');
     });
 
@@ -2318,13 +2319,20 @@ describe('TrackingSyncService', () => {
       }
     });
 
-    it('leaves a return its carrier states off the schedule', async () => {
+    it('follows a return its carrier states for three days, then leaves it off the schedule', async () => {
       // DPD states a return in its exception status.
       for (const status of ['in_transit', 'exception'] as const) {
-        const { parcel } = await checks()('2026-11-07T18:00:00Z', { ...answer('returned', back), status });
-        expect(parcel).toMatchObject({ current_stage: 'returned' });
+        const sync = checks();
+        const { parcel } = await sync('2026-11-07T18:00:00Z', { ...answer('returned', back), status });
+        expect(parcel).toMatchObject({ current_stage: 'returned', carrier_data: { return_followed_until: '2026-11-10T18:00:00.000Z' } });
         expect(parcel.carrier_data).not.toHaveProperty('return_held');
-        expect(isOpenedParcelSyncDue(parcel, new Date('2026-11-08T18:00:00Z'))).toBe(false);
+        // A return read in error, or one the carrier calls off, is read again hourly.
+        expect(isOpenedParcelSyncDue(parcel, new Date('2026-11-07T18:30:00Z'))).toBe(false);
+        expect(isOpenedParcelSyncDue(parcel, new Date('2026-11-08T18:00:00Z'))).toBe(true);
+        // The checks after it keep the first one's date.
+        const again = await sync('2026-11-09T18:00:00Z', { ...answer('returned', back), status });
+        expect(again.parcel.carrier_data).toMatchObject({ return_followed_until: '2026-11-10T18:00:00.000Z' });
+        expect(isOpenedParcelSyncDue(again.parcel, new Date('2026-11-10T18:00:00Z'))).toBe(false);
       }
     });
   });
@@ -5070,6 +5078,12 @@ describe('TrackingSyncService', () => {
     expect(isOpenedParcelSyncDue(unconfirmed, at('12:00:00'))).toBe(false);
     expect(isOpenedParcelSyncDue(unconfirmed, new Date('2026-09-10T11:00:00Z'))).toBe(true);
     expect(isOpenedParcelSyncDue(unconfirmed, new Date('2026-09-11T11:00:00Z'))).toBe(false);
+    // Read as returned lately: hourly, until the follow-up ends.
+    const returned = { ...parcel, current_stage: 'returned', carrier_data: { return_followed_until: '2026-09-11T10:00:00Z' } };
+    expect(isOpenedParcelSyncDue(returned, at('10:30:00'))).toBe(false);
+    expect(isOpenedParcelSyncDue(returned, at('11:30:00'))).toBe(true);
+    expect(isOpenedParcelSyncDue({ ...returned, current_stage: 'delivered' }, at('11:30:00'))).toBe(false);
+    expect(isOpenedParcelSyncDue(returned, new Date('2026-09-11T11:00:00Z'))).toBe(false);
     // Out for delivery, the carrier's own adapter answering: every 2 minutes.
     const delivering = { ...parcel, current_stage: 'out_for_delivery' };
     expect(isOpenedParcelSyncDue(delivering, at('10:01:59'))).toBe(false);

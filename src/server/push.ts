@@ -1280,7 +1280,9 @@ export class ParcelLinkAlertService {
       const app = transport === 'web' ? null : this.appService(transport);
       const channel = app?.app ?? 'web';
       // A return held on the schedule (`return_held`) is still followed: its alert stays for the scan that ends the hold.
-      const finished = FINISHED_STAGES.has(stringField(events[0]!, 'package_stage')) && events[0]!.return_held !== true;
+      // So is one read lately (`return_followed`), for a while, in case the carrier calls it off.
+      const finished = FINISHED_STAGES.has(stringField(events[0]!, 'package_stage')) && events[0]!.return_held !== true
+        && events[0]!.return_followed !== true;
       const failures = Number(events[0]!.failures ?? 0);
       const eventIds = events.map((event) => stringField(event, 'event_id')).filter(Boolean);
       const remove = async (reason: 'delivered' | 'expired' | 'failed') => {

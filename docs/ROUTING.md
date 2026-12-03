@@ -656,7 +656,10 @@ checks tell their owner nothing ([ARCHITECTURE.md](ARCHITECTURE.md)). One shared
 someone who turned its link's alerts on keeps its regular cadence, as does one brought back
 to the list. Archived or not, a delivered or returned parcel is not checked, but for a
 delivery only a provider reported that the parcel's carrier did not show, checked daily for
-3 days in case the carrier disputes it (Scenarios, below).
+3 days in case the carrier disputes it (Scenarios, below), and a return, checked hourly
+(daily once archived) for 3 days after the check that first read it
+(`return_followed_until`): a return read in error, or one its carrier calls off, would
+otherwise end the checks of a parcel someone waits for.
 
 **Parcels followed without an account** are checked only while one of their links was
 opened in the last 24 hours or has an alert on. Otherwise a parcel waits until a link is
@@ -682,7 +685,7 @@ on is checked every 3 hours: nobody reads it, and a number no carrier is known f
 provider in turn. A scheduled run takes at most twenty lookups, the longest due, whether someone waits
 for them or not, and checks them in its order (above). Their own checks queue behind every account's
 own check and go ahead of the scheduled run (above). A delivered or returned one is not checked, but for a
-delivery only a provider reported (above).
+delivery only a provider reported and a return read lately (above).
 
 **An account's parcel whose number nobody has seen for a day**, with
 `TRACKING_ENABLE_UNSEEN_RECHECKS=true` (off by default), leaves that cadence for three

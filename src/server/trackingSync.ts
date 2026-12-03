@@ -221,6 +221,12 @@ const ARCHIVED_FOLLOWED_MS = 30 * 24 * 60 * 60 * 1_000;
  */
 const POSTCODE_UNANSWERED_MS = 24 * 60 * 60 * 1_000;
 /**
+ * A parcel is checked hourly for this long after a check first reads it as returned (`return_followed_until`): a
+ * return read in error, or one its carrier calls off, would otherwise end the checks of a parcel someone has an alert
+ * on until a fix restages it.
+ */
+export const RETURN_FOLLOWED_MS = 3 * 24 * 60 * 60 * 1_000;
+/**
  * A parcel still at its label, pending or registered, is checked every STALE_LABEL_HOURS once this long has passed
  * since its newest scan, or since it was added: a label a week old rarely moves within the hour, and some forwarders'
  * never do, their route written in advance their only rows.
@@ -920,6 +926,8 @@ function scheduledSyncDue(
   if (minimum && now.getTime() < lastChecked + minimum * 60_000 - RUN_SPREAD_MS) return false;
   // Archived, daily around the clock, as is a delivery its carrier may yet dispute.
   if (archived || unconfirmedDelivery(parcel, now)) return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+  // Returned lately: hourly, whoever waits for it, until `return_followed_until`.
+  if (followedReturn(parcel, now)) return lastChecked < hourStart.toMillis();
   // A carrier waits for the parcel's delivery postcode, which the parcel asks the owner for, or its
   // own refuses the one stored, and nothing has answered for the parcel for a day: the providers are
   // asked daily. Adding or changing the postcode checks it at once.
@@ -1049,6 +1057,15 @@ function returnHeld(parcel: JsonObject): boolean {
 }
 
 /**
+ * A parcel returned lately, checked hourly until `return_followed_until` (RETURN_FOLLOWED_MS): the carrier's next
+ * answer may call the return off, or a scraper fix read it as another stage.
+ */
+function followedReturn(parcel: JsonObject, now: Date): boolean {
+  const until = isRecord(parcel.carrier_data) ? Date.parse(String(parcel.carrier_data.return_followed_until ?? '')) : Number.NaN;
+  return parcel.current_stage === 'returned' && until > now.getTime();
+}
+
+/**
  * A delivery only a provider reported, which the parcel's carrier did not show: checked
  * daily until `unconfirmed_delivery_until`, in case the carrier disputes it.
  */
@@ -1110,7 +1127,8 @@ function measureOverdue(
  */
 export function isOpenedParcelSyncDue(parcel: JsonObject, now: Date): boolean {
   const open = !['delivered', 'returned'].includes(String(parcel.current_stage))
-    || parcel.last_status_text === 'TO_BE_DELIVERED' || unconfirmedDelivery(parcel, now) || returnHeld(parcel);
+    || parcel.last_status_text === 'TO_BE_DELIVERED' || unconfirmedDelivery(parcel, now) || returnHeld(parcel)
+    || followedReturn(parcel, now);
   return open && parcel.archived_at == null && isScheduledTrackingSyncDue(parcel, now, { opened: true });
 }
 
@@ -3573,6 +3591,12 @@ export class TrackingSyncService {
           && directCarrier(owner) && !result.original_carrier && !showsDelivery(answerOf(owner))) carrierData.unconfirmed_delivery_until = followed;
         // A return the scans after it only carry back keeps the parcel checked (`returnHeld`).
         if (heldReturn && (values.current_stage ?? previousStage) === 'returned') carrierData.return_held = true;
+        // Any return keeps it checked hourly for a while, counted from the check that first read it (`followedReturn`).
+        const returnFollowed = previousStage === 'returned' ? previousData.return_followed_until
+          : new Date(now.getTime() + RETURN_FOLLOWED_MS).toISOString();
+        if ((values.current_stage ?? previousStage) === 'returned' && typeof returnFollowed === 'string') {
+          carrierData.return_followed_until = returnFollowed;
+        }
         // A parcel collected from its pickup point keeps the point once the carrier stops naming it.
         const collectedAt = collectedPickupPoint(parcel, carrierData, String(values.current_stage ?? previousStage),
           fetched.correction?.carrier ?? carrierId, [...stored, ...events]);

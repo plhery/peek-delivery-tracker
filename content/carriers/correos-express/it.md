@@ -97,7 +97,7 @@ Assistenza e siti esistono solo in spagnolo e portoghese:
 
 Con un codice a 16 cifre [Peek](/) interroga insieme i cinque corrieri compatibili; un 23 cifre valido punta invece subito a Correos Express (esclusa la serie `000` di Australia Post).
 
-Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 06:00 locali nel giorno «In consegna» finché risponde il tracciamento diretto di Correos Express (tramite servizi di tracciamento, fino a ogni 15 minuti). Dopo due giorni senza novità — o dopo 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora. Puoi attivare avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek mostra stato in italiano, consegna stimata in transito e ogni scansione su mappa. Peek esclude prova di consegna, recapiti e commenti di consegna e non contatta Correos Express per te.
+Peek controlla fino a ogni 10 minuti, e fino a ogni 2 minuti dalle 06:00 locali nel giorno «In consegna» finché risponde il tracciamento diretto di Correos Express (tramite i soli servizi di tracciamento, ogni ora, ogni 3 ore dopo un giorno senza novità e fino a ogni 15 minuti quel giorno). Dopo due giorni senza novità — o dopo 12 ore su «Etichetta creata» o «Preso in carico» — controlla ogni ora. Puoi attivare avvisi per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek mostra stato in italiano, consegna stimata in transito e ogni scansione su mappa. Peek esclude prova di consegna, recapiti e commenti di consegna e non contatta Correos Express per te.
 
 ## Domande frequenti sul tracciamento Correos Express
 

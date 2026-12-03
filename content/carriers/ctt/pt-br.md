@@ -95,7 +95,7 @@ O Peek mostra o status e as 20 movimentações mais recentes com local aproximad
 
 Os códigos de 22 e 25 dígitos da CTT Express (`00`, quatro dígitos, `00`, 14 dígitos e `001` no de 25) vão para a entrada separada da CTT Express no Peek, que mostra histórico sem locais, previsão de entrega, peso, horário da entrega e textos em espanhol como `El envío fue entregado correctamente`.
 
-O Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h no horário local no dia em que os CTT registram saída para entrega, enquanto o próprio rastreador dos CTT responde (pelos serviços de rastreamento, a cada 15 minutos). Ele pode avisar quando o status muda. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora.
+O Peek verifica até a cada 10 minutos, ou a cada 2 minutos a partir das 6h no horário local no dia em que os CTT registram saída para entrega, enquanto o próprio rastreador dos CTT responde (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia). Ele pode avisar quando o status muda. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora.
 
 ## Perguntas frequentes sobre rastreamento CTT
 

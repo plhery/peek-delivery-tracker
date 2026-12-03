@@ -97,7 +97,7 @@ L'assistance fonctionne uniquement en espagnol et en portugais :
 
 Sur 16 chiffres, [Peek](/) interroge les cinq transporteurs compatibles ; un 23 chiffres valide cible Correos Express seul (hors plage `000` d'Australia Post).
 
-Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes dès 6 h 00 locales le jour « En livraison » tant que le suivi direct Correos Express répond (via des services de suivi, jusqu'à toutes les 15 minutes). Après deux jours sans nouveauté — ou 12 heures sur « Étiquette créée » ou « Pris en charge » — le relevé devient horaire. Choisis des alertes pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Peek traduit le statut, affiche la livraison prévue en transit et place chaque scan sur une carte. Peek laisse de côté preuve de livraison, coordonnées et commentaires de livraison, et ne contacte pas Correos Express pour toi.
+Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes dès 6 h 00 locales le jour « En livraison » tant que le suivi direct Correos Express répond (via des services de suivi seuls, toutes les heures, toutes les 3 heures après un jour sans nouvelle et jusqu'à toutes les 15 minutes ce jour-là). Après deux jours sans nouveauté — ou 12 heures sur « Étiquette créée » ou « Pris en charge » — le relevé devient horaire. Choisis des alertes pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Peek traduit le statut, affiche la livraison prévue en transit et place chaque scan sur une carte. Peek laisse de côté preuve de livraison, coordonnées et commentaires de livraison, et ne contacte pas Correos Express pour toi.
 
 ## Questions fréquentes sur le suivi Correos Express
 

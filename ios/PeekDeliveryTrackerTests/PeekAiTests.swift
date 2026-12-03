@@ -261,9 +261,8 @@ final class PeekAiTests: XCTestCase {
         // A missed date names none.
         XCTAssertEqual(english.peekAiReason(with(noDate) { $0.why = .missedDate; $0.says = .todayOrTomorrow; $0.parcelsAbout = .dozens }, carrier: "DPD", now: now),
                        english.text("peekAi.reason.missedDate"))
-        // An exact count, which the server no longer sends, is never said.
-        XCTAssertEqual(english.peekAiReason(with(sooner) { $0.parcels = 4988 }, carrier: "DPD", now: now),
-                       english.text("peekAi.reason.ahead"))
+        // Without a word for how many, the Why names none.
+        XCTAssertEqual(english.peekAiReason(sooner, carrier: "DPD", now: now), english.text("peekAi.reason.ahead"))
 
         english.language = .ru
         let thousands = english.peekAiReason(with(sooner) { $0.parcelsAbout = .thousands }, carrier: "DPD", now: now)

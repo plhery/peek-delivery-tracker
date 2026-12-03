@@ -80,7 +80,7 @@ Pega el número en [Peek](/): Peek sigue más de 4500 transportistas. Tanto los 
 
 Peek muestra el estado, el historial, el día de entrega previsto (hasta que sale a reparto, llega a un punto de recogida o surge una incidencia), el nombre del remitente, la hora de entrega y, mientras espera, el nombre y la dirección del Relais GLS, la taquilla o la delegación. Los escaneos de GLS solo traen códigos internos como `FR0012` y no ciudades, así que no aparece nada en el mapa. Como GLS France solo envía códigos de estado, los textos de cada paso son los propios de Peek. Tus datos de contacto y las instrucciones de entrega se descartan, y no hay peso.
 
-Peek consulta a GLS France como máximo una vez por hora, o cada 4 horas tras un intento fallido. Puedes elegir notificaciones para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Si un envío queda detenido, Peek enlaza la ayuda de GLS France como «Pide ayuda a GLS France». Los paquetes antiguos desaparecen del seguimiento de GLS y Peek no continúa el seguimiento en otro transportista.
+Peek consulta a GLS France aproximadamente una vez por hora, incluido el día de entrega (cada 4 horas tras un intento fallido), y actualizar manualmente no adelanta la consulta; tras siete días sin novedades en «Etiqueta creada», comprueba cada 6 horas. Puedes elegir notificaciones para «Cada escaneo», «Pasos importantes» o «Solo la entrega». Si un envío queda detenido, Peek enlaza la ayuda de GLS France como «Pide ayuda a GLS France». Los paquetes antiguos desaparecen del seguimiento de GLS y Peek no continúa el seguimiento en otro transportista.
 
 ## Preguntas sobre el seguimiento de GLS en Francia
 

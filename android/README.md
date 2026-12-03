@@ -96,6 +96,14 @@ own, so a switch back finds each server's parcels as they were. Play Integrity s
 there come through UnifiedPush or the inbox, signed with that server's VAPID key, or, in Google Play's build, through
 Firebase from a server that holds its Firebase project (`Store.firebaseHere`).
 
+On any other server with a VAPID key, Google Play's build offers Peek's relay, as the iPhone does: a switch in Delivery
+updates and in Server, off at first (`platform/PushRelay.kt`). Turned on, Peek's server makes a Web Push endpoint from
+the phone's FCM token, and the app registers it with that server as a UnifiedPush device under its installation token,
+with Web Push keys of its own for that server, sealed by the Keystore and kept once the relay is off. The server never
+gets the FCM token. Firebase brings each notice encrypted, beside a line of its own, and the app opens it
+(`SealedPush`) or shows that line. Each launch and each new FCM token asks the relay again. Turning it off first
+registers the UnifiedPush or inbox address with that server; while the server can't be reached, the relay stays on.
+
 ## Shortcuts on the app's icon
 
 Long-pressing the icon offers the iPhone's two App Shortcuts (`ShortcutIntents.swift`) as launcher shortcuts:

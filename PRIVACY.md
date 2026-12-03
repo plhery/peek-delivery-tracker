@@ -222,13 +222,14 @@ most. Those payloads can contain a parcel label, carrier, status, location, the 
 of the latest scan, and expected delivery text, but Peek does not put the
 tracking number in them.
 
-When Peek's iPhone, iPad or Mac app uses another server that runs Peek's code,
-and you turn on notifications through Peek (Settings › Account & data ›
-Advanced › Server), that server sends each notification to the service, which
-passes it on to the app through APNs. The server encrypts it for your device
-alone, so Peek can't read it. The service learns when one arrives and the
-device's APNs token, which is sealed in the address the app gave that server,
-and keeps no list of those devices or notifications.
+When Peek's iPhone, iPad or Mac app, or the Android app from Google Play,
+uses another server that runs Peek's code, and you turn on notifications
+through Peek (Settings › Account & data › Advanced › Server), that server sends
+each notification to the service, which passes it on to the app through APNs
+or Firebase Cloud Messaging. The server encrypts it for your device alone, so
+Peek can't read it. The service learns when one arrives and the device's APNs
+or FCM token, which is sealed in the address the app gave that server, and
+keeps no list of those devices or notifications.
 
 Error reports go to Sentry (Functional Software, Inc.), which stores them in
 the United States for up to 90 days. Sentry is certified under the EU–US and

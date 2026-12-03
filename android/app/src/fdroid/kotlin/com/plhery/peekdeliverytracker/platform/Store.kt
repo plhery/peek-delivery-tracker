@@ -54,6 +54,12 @@ internal object Store {
     /** No crash reports to agree to on another server. */
     const val reportsCrashes = false
 
+    /** No Peek's relay, which passes notices on through Firebase. */
+    const val relays = false
+
+    @Suppress("UNUSED_PARAMETER")
+    fun relayTokens(context: Context): PushTokens? = null
+
     /** No Firebase: no server sends this build Firebase's notifications. */
     val firebaseProject: String? = null
 

@@ -4,6 +4,9 @@ import com.plhery.peekdeliverytracker.core.api.NativePushTransport
 import com.plhery.peekdeliverytracker.core.api.PushConfigResponse
 import com.plhery.peekdeliverytracker.core.api.PushInboxRequest
 import com.plhery.peekdeliverytracker.core.api.PushInboxResponse
+import com.plhery.peekdeliverytracker.core.api.PushRelayRequest
+import com.plhery.peekdeliverytracker.core.api.PushRelayRequestTransport
+import com.plhery.peekdeliverytracker.core.api.PushRelayResponse
 import com.plhery.peekdeliverytracker.core.api.PushSubscriptionKeys
 
 /**
@@ -52,8 +55,9 @@ data class PushAddress(
 }
 
 /**
- * What the build without Google's services asks the service for outside the stores, from the background, as public
- * requests with no cookie and no `Authorization`, as the public parcel API's.
+ * What the app asks the service for outside the stores, from the background, as public requests with no cookie and no
+ * `Authorization`, as the public parcel API's: the inbox and the VAPID key of a phone reached without Firebase, and
+ * Peek's relay.
  */
 object PushInbox {
     /**
@@ -81,6 +85,23 @@ object PushInbox {
             timeout = 30.0, handlesCookies = false,
         )
         return decoded(transport.data(request)) { body -> decodeJson(PushConfigResponse.serializer(), body).takeIf { it.available }?.publicKey }
+    }
+
+    /**
+     * Peek's relay's endpoint for this phone's FCM [token] on another server, which the build's own server makes
+     * (`POST /api/public/relay`): the address that server sends Web Push to as to any UnifiedPush device, encrypted to
+     * this phone's keys, and Peek passes on through FCM unread. The server's VAPID key is [serverKey]; [locale] is the
+     * language of the line shown for a notice too large to pass on.
+     */
+    suspend fun relayEndpoint(builtIn: AppConfiguration, transport: HttpTransport, token: String, serverKey: String, locale: String): String {
+        val body = PushRelayRequest(transport = PushRelayRequestTransport.Fcm, token = token, serverKey = serverKey, locale = locale)
+        val request = HttpRequest(
+            builtIn.apiBaseUrl.appendingPath("api/public/relay"), "POST",
+            linkedMapOf("Accept" to "application/json", "Content-Type" to "application/json"),
+            JsonEncoder.deliveryTracker.encode(PushRelayRequest.serializer(), body),
+            timeout = 30.0, handlesCookies = false,
+        )
+        return decoded(transport.data(request)) { decodeJson(PushRelayResponse.serializer(), it).endpoint }
     }
 
     private inline fun <T> decoded(response: HttpResponse, decode: (ByteArray) -> T): T {

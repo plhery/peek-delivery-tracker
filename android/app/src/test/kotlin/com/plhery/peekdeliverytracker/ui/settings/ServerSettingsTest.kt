@@ -77,6 +77,7 @@ class ServerSettingsTest {
         override val origin: String = "https://peek.example.test",
         override val chosenName: String? = null,
         reports: Boolean? = null,
+        relay: Boolean? = null,
     ) : ServerChooser {
         override val onPeek = chosenName == null
         override var switching by mutableStateOf(false)
@@ -111,6 +112,19 @@ class ServerSettingsTest {
             reported += on
             crashReports = on
         }
+
+        override var relay by mutableStateOf(relay)
+        override var relaying by mutableStateOf(false)
+        override var relayError: String? by mutableStateOf(null)
+        val relayed = mutableListOf<Boolean>()
+
+        /** Why the server refuses to turn the relay off, if it does. */
+        var refusal: String? = null
+
+        override fun useRelay(on: Boolean) {
+            relayed += on
+            refusal?.let { relayError = it } ?: run { relay = on }
+        }
     }
 
     private fun show(chooser: ServerChooser?, session: AuthenticationState = reader) {
@@ -142,6 +156,12 @@ class ServerSettingsTest {
 
     private fun tap(tag: String) {
         node(tag).performScrollTo().performClick()
+        settle()
+    }
+
+    /** A tap on a row's switch, at its trailing end. */
+    private fun flip(tag: String) {
+        node(tag).performScrollTo().performTouchInput { click(Offset(width - 40.dp.toPx(), height / 2f)) }
         settle()
     }
 
@@ -234,14 +254,42 @@ class ServerSettingsTest {
         tap(SETTINGS_SERVER)
         node(SERVER_IN_USE).assert(hasText("Parcels")).assert(hasText("parcels.example"))
 
-        node(SERVER_CRASH_REPORTS).performScrollTo().performTouchInput { click(Offset(width - 40.dp.toPx(), height / 2f)) }
-        settle()
+        flip(SERVER_CRASH_REPORTS)
         assertEquals(listOf(true), chooser.reported)
 
         tap(SERVER_USE_PEEK)
         assertTrue(shows(text("server.switchTitle", mapOf("name" to text("server.peek")))))
         tap(SERVER_SWITCH_ACTION)
         assertEquals(listOf<ServerChoice?>(null), chooser.switched)
+    }
+
+    @Test
+    fun aServerThatCantNotifyOffersPeeksRelayInItsPageAndInDeliveryUpdates() {
+        val chooser = Chooser(origin = "https://parcels.example", chosenName = "Parcels", relay = false)
+        show(chooser)
+        openServer()
+        node(SERVER_RELAY).assert(hasText(text("server.relay"))).assert(hasText(text("server.relayHint")))
+        flip(SERVER_RELAY)
+        assertEquals(listOf(true), chooser.relayed)
+        back()
+        back()
+
+        tap(SETTINGS_DELIVERY_UPDATES)
+        chooser.refusal = "The server can’t be reached."
+        flip(SERVER_RELAY)
+        assertEquals("Still on, and why", listOf(true, false), chooser.relayed)
+        assertEquals(true, chooser.relay)
+        node(SERVER_RELAY_ERROR).assert(hasText("The server can’t be reached."))
+        compose.runOnUiThread { chooser.relaying = true }
+        settle()
+        node(SERVER_RELAY).assertIsNotEnabled()
+    }
+
+    @Test
+    fun peeksServerAndOneThatNotifiesTheAppOfferNoRelay() {
+        show(Chooser())
+        openServer()
+        assertFalse(exists(SERVER_RELAY))
     }
 
     @Test

@@ -142,21 +142,25 @@ class FirebasePushTokens private constructor(private val defaults: UserDefaults)
 
 /**
  * Firebase Cloud Messaging's side of the pushes, which the iPhone's AppDelegate and notification service take: each
- * push's data goes to the notifications the app posts ([AppNotifications.post]), on the thread it comes on, and each
- * token Firebase makes to the stores, on the main thread ([PeekApplication.pushTokenRefreshed]). The service sends data
- * alone, so the app writes every notification itself, in front or not. Not exported: Firebase's receiver hands it the
- * pushes inside the app.
+ * push's data, a notice Peek's relay passed on opened ([PushRelay.opened]), goes to the notifications the app posts
+ * ([AppNotifications.post]), on the thread it comes on, and each token Firebase makes to the stores, on the main thread
+ * ([PeekApplication.pushTokenRefreshed]). The service sends data alone, so the app writes every notification itself, in
+ * front or not. Not exported: Firebase's receiver hands it the pushes inside the app.
  */
 class PeekMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
-        (application as PeekApplication).posted.post(message.data)
+        (application as PeekApplication).posted.post(PushRelay.opened(this, message.data))
     }
 
     @Suppress("OVERRIDE_DEPRECATION")
     override fun onNewToken(token: String) {
         val app = application as PeekApplication
-        // On a server whose notifications come through UnifiedPush or the inbox, its address stays the stores'.
-        if (!Store.firebaseHere(app)) return
+        // On a server whose notifications come through UnifiedPush, the inbox or Peek's relay, its address stays the
+        // stores', a new endpoint of the relay's included.
+        if (!Store.firebaseHere(app)) {
+            PushRoute.relayTokenChanged(app)
+            return
+        }
         ContextCompat.getMainExecutor(this).execute {
             if (app.container.value != null) app.pushTokenRefreshed(token) else PushTokenHandover.enqueue(app, token)
         }

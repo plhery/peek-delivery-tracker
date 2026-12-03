@@ -10,9 +10,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import com.plhery.peekdeliverytracker.AppContainer
 import com.plhery.peekdeliverytracker.BuildConfig
 import com.plhery.peekdeliverytracker.PeekApplication
 import com.plhery.peekdeliverytracker.core.AppConfiguration
+import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.HttpTransport
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.PushAddress
@@ -59,6 +61,11 @@ internal object PushRoute {
     private const val P256DH = "p256dh"
     private const val AUTH = "auth"
 
+    /** Peek's relay's endpoint for this phone, with the public halves of the server's keys ([PushRelay]). */
+    private const val RELAY_ENDPOINT = "relay-endpoint"
+    private const val RELAY_P256DH = "relay-p256dh"
+    private const val RELAY_AUTH = "relay-auth"
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val random = SecureRandom()
 
@@ -66,17 +73,40 @@ internal object PushRoute {
     @Volatile
     private var registering = false
 
+    /** Whether an ask to Peek's relay is under way, and whether one went through since the process started. */
+    @Volatile
+    private var askingRelay = false
+
+    @Volatile
+    private var relayAsked = false
+
     private val distributorState = MutableStateFlow<String?>(null)
 
-    /** The package of the distributor the pushes come through; null while they wait in the inbox. */
+    /** The package of the distributor the pushes come through; null while they wait in the inbox or go through Peek's relay. */
     val distributor: StateFlow<String?> = distributorState.asStateFlow()
 
-    /** The phone's address now, its installation token made the first time. */
+    private val relayingState = MutableStateFlow(false)
+
+    /** Whether the pushes come through Peek's relay ([PushRelay]). */
+    val relaying: StateFlow<Boolean> = relayingState.asStateFlow()
+
+    /**
+     * The phone's address now, its installation token made the first time: Peek's relay's endpoint where the reader
+     * turned it on ([relay]) and it made one, else the distributor's, else the inbox.
+     */
     @Synchronized
-    fun address(context: Context): PushAddress {
+    fun address(context: Context, relay: Boolean = PushRelay.chosen(context)): PushAddress {
         val preferences = preferences(context)
         if (!preferences.contains(INSTALLATION)) adoptLegacy(context, preferences)
         val token = preferences.getString(INSTALLATION, null) ?: newToken().also { preferences.edit { putString(INSTALLATION, it) } }
+        val relayed = preferences.getString(RELAY_ENDPOINT, null)?.takeIf { relay }
+        val relayP256dh = preferences.getString(RELAY_P256DH, null)
+        val relayAuth = preferences.getString(RELAY_AUTH, null)
+        relayingState.value = relay
+        if (relayed != null && relayP256dh != null && relayAuth != null) {
+            distributorState.value = null
+            return PushAddress(token, NativePushTransport.Unifiedpush, relayed, PushSubscriptionKeys(p256dh = relayP256dh, auth = relayAuth))
+        }
         val endpoint = preferences.getString(ENDPOINT, null)
         val p256dh = preferences.getString(P256DH, null)
         val auth = preferences.getString(AUTH, null)
@@ -92,15 +122,90 @@ internal object PushRoute {
 
     /**
      * The address to hand the stores, and the work it needs: the inbox checked, and, where the stores asked for it
-     * ([registers]), the distributor asked for an endpoint.
+     * ([registers]), Peek's relay asked for its endpoint once a launch while the reader has it on, or else the
+     * distributor asked for one.
      */
     fun asked(context: Context, registers: Boolean = true): String {
-        val address = address(context)
+        val relay = PushRelay.chosen(context)
+        val address = address(context, relay)
         InboxCheck.schedule(context)
-        if (address.transport == NativePushTransport.Inbox) {
-            if (registers) register(context.applicationContext)
+        if (registers && relay) {
+            askRelay(context.applicationContext, again = false)
+        } else if (registers && address.transport == NativePushTransport.Inbox) {
+            register(context.applicationContext)
         }
         return address.text
+    }
+
+    /** Firebase made a new token: while the relay is on, it makes a new endpoint, which the stores register. */
+    fun relayTokenChanged(context: Context) {
+        if (existingAddress(context) != null && PushRelay.chosen(context)) askRelay(context.applicationContext, again = true)
+    }
+
+    /**
+     * Turns Peek's relay on or off for the server in use, which can't send this build's pushes itself. On, the relay
+     * makes this phone's endpoint, and the stores register it in place of the inbox or the distributor's. Off, the server
+     * is first told to send this phone's notices the other way; when it can't be, this throws and the relay stays on.
+     */
+    suspend fun useRelay(context: Context, stores: AppContainer, on: Boolean) {
+        val registered = existingAddress(context) != null
+        if (on) {
+            PushRelay.choose(context, true)
+            try {
+                updateRelay(context)
+            } catch (error: Exception) {
+                PushRelay.choose(context, false)
+                throw error
+            }
+        } else {
+            val relayed = existingAddress(context)?.takeIf { it.endpoint != null && it.endpoint == preferences(context).getString(RELAY_ENDPOINT, null) }
+            if (relayed != null) {
+                val other = address(context, relay = false).text
+                val language = stores.localizer.language
+                if (!stores.parcels.forwardNativePushToken(other, language) || !stores.parcels.registerDeviceAlerts(other, language)) {
+                    relayingState.value = true
+                    throw DeliveryApiError.ServiceFailed(503)
+                }
+            }
+            PushRelay.choose(context, false)
+        }
+        if (registered) {
+            refreshed(context)
+        } else {
+            relayingState.value = PushRelay.chosen(context)
+        }
+    }
+
+    /** Asks the relay for this phone's endpoint and keeps it with the server's keys: whether they changed. */
+    private suspend fun updateRelay(context: Context): Boolean {
+        val keys = PushRelay.keys(context)
+        val endpoint = PushRelay.endpoint(context)
+        val preferences = preferences(context)
+        val kept = preferences.getString(RELAY_ENDPOINT, null) == endpoint &&
+            preferences.getString(RELAY_P256DH, null) == keys.p256dh && preferences.getString(RELAY_AUTH, null) == keys.authString
+        if (kept) return false
+        preferences.edit {
+            putString(RELAY_ENDPOINT, endpoint)
+            putString(RELAY_P256DH, keys.p256dh)
+            putString(RELAY_AUTH, keys.authString)
+        }
+        return true
+    }
+
+    /** Asks the relay in the background; a new endpoint goes to the stores as a new address. */
+    private fun askRelay(context: Context, again: Boolean) {
+        if (askingRelay || (relayAsked && !again)) return
+        askingRelay = true
+        scope.launch {
+            try {
+                if (updateRelay(context)) refreshed(context)
+                relayAsked = true
+            } catch (_: Exception) {
+                // Peek's server out of reach, or no FCM token: the address before carries on, and the next return to the app asks again.
+            } finally {
+                askingRelay = false
+            }
+        }
     }
 
     fun acknowledged(context: Context, address: PushAddress) =
@@ -136,14 +241,20 @@ internal object PushRoute {
         refreshed(context)
     }
 
-    /** `deleteToken()`: the distributor's registration goes, and the next address is a new one. */
+    /**
+     * `deleteToken()`: the distributor's registration goes, and the next address is a new one. An FCM token the relay
+     * passed notices on to goes too, so that an endpoint left with a server ends.
+     */
     fun delete(context: Context) {
         try {
             UnifiedPush.unregister(context)
         } catch (_: Exception) {
             // A registration the distributor already forgot.
         }
-        preferences(context).edit { clear() }
+        val preferences = preferences(context)
+        if (preferences.contains(RELAY_ENDPOINT)) Store.relayTokens(context)?.delete()
+        preferences.edit { clear() }
+        relayAsked = false
         distributorState.value = null
         InboxCheck.cancel(context)
     }
@@ -232,11 +343,16 @@ internal class UnifiedPushTokens(private val context: Context) : PushTokens {
 internal fun webPushTokens(context: Context): PushTokens? =
     if (BuildSettings.configuration.mode == AppConfiguration.Mode.Api) UnifiedPushTokens(context.applicationContext) else null
 
-/** How the notifications come through [PushRoute], which Delivery updates says: the distributor app by its name, or the inbox. */
+/**
+ * How the notifications come through [PushRoute], which Delivery updates says: the distributor app by its name, or the
+ * inbox; nothing through Peek's relay, whose switch says so.
+ */
 @Composable
-internal fun webPushRoute(localizer: Localizer): String {
+internal fun webPushRoute(localizer: Localizer): String? {
     val context = LocalContext.current
     val distributor by PushRoute.distributor.collectAsState()
+    val relaying by PushRoute.relaying.collectAsState()
+    if (relaying) return null
     return distributor?.let { localizer.text("notifications.route.unifiedpush", mapOf("app" to label(context, it))) }
         ?: localizer.text("notifications.route.inbox")
 }

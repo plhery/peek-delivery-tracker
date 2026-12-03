@@ -295,6 +295,21 @@ class APIClientTests {
     }
 
     @Test
+    fun peeksRelayMakesAnEndpointForAnFcmTokenOnAnotherServer() = runTest {
+        val relay = serving(jsonResponse(200, """{"endpoint":"https://peek.example/api/public/relay/f1"}"""))
+        assertEquals("https://peek.example/api/public/relay/f1", PushInbox.relayEndpoint(configuration, relay, "synthetic-fcm", "BKey", "fr"))
+        val made = relay.requests.single()
+        assertEquals("POST https://peek.example/api/public/relay", "${made.method} ${made.url}")
+        assertEquals(
+            Json.parseToJsonElement("""{"transport":"fcm","token":"synthetic-fcm","serverKey":"BKey","locale":"fr"}"""),
+            Json.parseToJsonElement(requireNotNull(made.body).decodeToString()),
+        )
+        assertFalse(made.handlesCookies)
+        val refused = runCatching { PushInbox.relayEndpoint(configuration, serving(jsonResponse(503, """{"error":"unavailable"}""")), "t", "BKey", "fr") }
+        assertEquals(503, (refused.exceptionOrNull() as DeliveryApiError.ServiceFailed).status)
+    }
+
+    @Test
     fun aPushAddressKeepsItsWayInTheStoresOneString() {
         val keys = PushSubscriptionKeys(p256dh = "B".repeat(87), auth = "C".repeat(22))
         val fcm = "synthetic-fcm:" + "a".repeat(40)

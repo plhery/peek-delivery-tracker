@@ -43,6 +43,8 @@ import com.plhery.peekdeliverytracker.core.ServerChoice
 import com.plhery.peekdeliverytracker.core.ServerSetting
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
 import com.plhery.peekdeliverytracker.platform.BuildSettings
+import com.plhery.peekdeliverytracker.platform.PushRelay
+import com.plhery.peekdeliverytracker.platform.PushRoute
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.NoSuggestions
@@ -96,6 +98,17 @@ internal interface ServerChooser {
     val crashReports: Boolean?
 
     fun reportCrashes(on: Boolean)
+
+    /** Whether Peek's relay brings this server's notifications ([PushRelay]); null where it isn't offered. */
+    val relay: Boolean? get() = null
+
+    /** The relay being turned on or off, which the switch waits for. */
+    val relaying: Boolean get() = false
+
+    /** Why the relay couldn't be turned on or off. */
+    val relayError: String? get() = null
+
+    fun useRelay(on: Boolean) = Unit
 }
 
 /** Settings › Server's app, in a build that offers another server; null in one that doesn't yet. */
@@ -134,6 +147,50 @@ internal class ContainerServerChooser(private val app: PeekApplication, private 
         crashes = on
         Store.followCrashReports(app)
     }
+
+    override var relay: Boolean? by mutableStateOf(if (PushRelay.offered(app)) PushRelay.chosen(app) else null)
+        private set
+
+    override var relaying by mutableStateOf(false)
+        private set
+
+    override var relayError: String? by mutableStateOf(null)
+        private set
+
+    override fun useRelay(on: Boolean) {
+        if (relaying || relay == null || relay == on) return
+        relaying = true
+        relayError = null
+        container.scope.launch {
+            try {
+                PushRoute.useRelay(app, container, on)
+                relay = on
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                relayError = container.localizer.errorMessage(error)
+            } finally {
+                relaying = false
+            }
+        }
+    }
+}
+
+/**
+ * Peek's relay for a server that can't notify the app itself, as iOS's PushRelayToggle: in its Server settings and in
+ * Delivery updates. Turning it off may fail while the server can't be reached; it then stays on and says why.
+ */
+@Composable
+internal fun PushRelayToggle(chooser: ServerChooser) {
+    val on = chooser.relay ?: return
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    SettingsGroup {
+        SettingsToggleRow(
+            on, chooser::useRelay, localized("server.relay"), SERVER_RELAY, detail = localized("server.relayHint"), enabled = !chooser.relaying,
+        )
+    }
+    chooser.relayError?.let { Text(it, Modifier.testTag(SERVER_RELAY_ERROR), color = colors.red, style = type.subheadline.sfLines()) }
 }
 
 /** The server in use, by name: Peek's, or the one chosen (`ServerSettingsView.name(of:)`). */
@@ -240,6 +297,8 @@ internal fun ServerSettingsPage(
                 Text(localized("server.noAlerts"), Modifier.testTag(SERVER_NO_ALERTS), color = colors.secondaryText, style = type.footnote.sfLines())
             }
         }
+        // A server that can't notify the app may have Peek's relay pass its notices on.
+        PushRelayToggle(chooser)
         chooser.crashReports?.let { on ->
             SettingsGroup {
                 SettingsToggleRow(
@@ -354,6 +413,8 @@ internal const val SERVER_NO_ALERTS = "$SERVER_PAGE.noAlerts"
 internal const val SERVER_CRASH_REPORTS = "$SERVER_PAGE.crashReports"
 internal const val SERVER_WORKING = "$SERVER_PAGE.working"
 internal const val SERVER_ERROR = "$SERVER_PAGE.error"
+internal const val SERVER_RELAY = "server.relay"
+internal const val SERVER_RELAY_ERROR = "$SERVER_PAGE.relayError"
 internal const val SERVER_CLOSE = "$SERVER_PAGE.close"
 internal const val SERVER_TOO_OLD = "$SERVER_PAGE.tooOld"
 internal const val SERVER_TOO_OLD_CLOSE = "$SERVER_PAGE.tooOld.close"

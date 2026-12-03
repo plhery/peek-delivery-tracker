@@ -136,7 +136,8 @@ followed on, and crash reports go to Peek's Sentry only if the reader turns them
 The Android app reads it the same way and signs in the same ways, through the same
 `peekdeliverytracker://auth-callback`. It gets notifications from any server with VAPID keys,
 through a UnifiedPush app such as ntfy or the inbox it checks about every 15 minutes; Google
-Play's build uses Firebase instead on a server holding the Firebase project it is built with.
+Play's build uses Firebase instead on a server holding the Firebase project it is built with, and
+on any other a reader can turn on notifications through Peek's relay, in Server or Delivery updates.
 
 A server with APNs or FCM also relays alerts to its own apps when they are set to another server
 (`POST /api/public/relay`). The app registers its token with the VAPID key of the server it uses and
@@ -150,8 +151,11 @@ those servers. Live Activities don't go through the relay.
 
 The Apple apps keep the keys each server encrypts to in their App Group, and their notification
 service opens each alert there. The server knows the device by a token derived from its APNs token
-and those keys, never by the APNs token itself. Turning the relay off first takes the device's
-alerts off that server; while the server can't be reached, the relay stays on.
+and those keys, never by the APNs token itself. The Android app keeps them sealed by its Keystore and
+opens each alert as Firebase brings it; the server knows it by the installation token it gives a
+UnifiedPush device, never by its FCM token. Turning the relay off first takes the device's alerts off
+that server, or moves them to its UnifiedPush app or inbox; while the server can't be reached, the
+relay stays on.
 
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.

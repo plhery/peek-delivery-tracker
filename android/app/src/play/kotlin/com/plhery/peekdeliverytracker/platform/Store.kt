@@ -71,6 +71,12 @@ internal object Store {
     /** Crash reports, which another server sends to Peek only once the reader agrees (Settings › Server). */
     const val reportsCrashes = true
 
+    /** Peek's relay, on a server that can't send this build's Firebase pushes itself ([PushRelay]): a build with Firebase. */
+    val relays: Boolean get() = FirebaseSettings.build != null
+
+    /** The FCM tokens Peek's relay passes another server's notices on to; null without Firebase on the phone. */
+    fun relayTokens(context: Context): PushTokens? = FirebasePushTokens.of(context, FirebaseSettings.build)
+
     /** The build's Firebase project, whose server alone sends its notifications; null in a build without Firebase. */
     val firebaseProject: String? get() = FirebaseSettings.build?.projectId
 

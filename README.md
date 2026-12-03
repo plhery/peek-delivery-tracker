@@ -191,10 +191,11 @@ Each one is off until its settings are there; `.env.example` lists them.
 
 **Peek's apps on your server.** The iPhone, iPad, Mac and Android apps can use your server:
 in Settings › Account & data › Advanced › Server, or under the sign-in, enter its address. They sign in the ways your page does, except with Apple. With Web
-Push set up, a reader on an Apple device can turn on notifications through Peek there: your
-server encrypts each one for the device, and Peek's server passes it on unread. Your site's Web
-Push also works from the Home Screen, or in Safari on a Mac. The Android app gets them through a
-UnifiedPush app such as ntfy, or checks for them about every 15 minutes.
+Push set up, a reader on an Apple device or in the Android app from Google Play can turn on
+notifications through Peek there: your server encrypts each one for the device, and Peek's server
+passes it on unread. Your site's Web Push also works from the Home Screen, or in Safari on a Mac.
+Otherwise the Android app gets them through a UnifiedPush app such as ntfy, or checks for them
+about every 15 minutes.
 [Deployment](docs/DEPLOYMENT.md) has what the apps need.
 
 **Off by default.** A copy starts with no App Store or Android app, no author links and

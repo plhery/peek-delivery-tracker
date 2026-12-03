@@ -179,6 +179,8 @@ internal fun DeliveryUpdatesPage(state: AccountHost, scroll: ScrollState, onBack
                 }
             }
         }
+        // On a server that can't notify the app, Peek's relay may pass its notices on (Google Play's build).
+        if (source.pushAvailable) LocalServerChooser.current?.let { PushRelayToggle(it) }
         if ((preferences != null || guest) && source.pushAvailable) {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 SettingsGroup(localized("notifications.preferencesTitle")) {

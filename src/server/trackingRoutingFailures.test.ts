@@ -120,7 +120,7 @@ it('defers a check our own pacing refused to when the next search frees up, aski
     { reason: 'self_paced' }));
   const paced = await missed(run.router(), parcel({ consecutive_failures: 1 }));
   expect(paced).toMatchObject({ stale: false, attempted: 0,
-    routing: { consecutive_failures: 1, next_check_at: '2026-09-10T11:20:00.000Z', slot_minute: 20 } });
+    routing: { consecutive_failures: 1, next_check_at: '2026-09-10T11:20:00.000Z', slot_minute: 20, paced_turn: true } });
   expect(paced.routing.failures).toEqual({});
   expect(run.direct).toHaveBeenCalledTimes(1);
   expect(run.universal).not.toHaveBeenCalled();
@@ -128,10 +128,23 @@ it('defers a check our own pacing refused to when the next search frees up, aski
   // The carrier's own rate limit, which carries no reason, is a failed check that providers answer for.
   run.advance(20 * 60_000);
   run.direct.mockRejectedValue(new RateLimitedError('Poste Italiane', 20 * 60_000, 'Too many requests'));
-  const limited = await missed(run.router(), parcel({ consecutive_failures: 1 }));
+  const limited = await missed(run.router(), parcel({ consecutive_failures: 1, paced_turn: true }));
   expect(limited).toMatchObject({ attempted: 4, routing: { consecutive_failures: 2, failures: { 'la-poste': { kind: 'rate_limited' } } } });
   expect(limited.routing.slot_minute).toBeUndefined();
+  expect(limited.routing.paced_turn).toBeUndefined();
   expect(run.universal).toHaveBeenCalled();
+});
+
+it('brings a check our own pacing refused back at the turn it is given, its later hours at that minute', async () => {
+  const run = setup('2026-09-10T10:40:00.000Z');
+  run.direct.mockRejectedValue(new RateLimitedError('Poste Italiane', 8 * 60_000, 'Searched as often as an hour allows',
+    { reason: 'self_paced' }));
+  const pacedTurn = vi.fn().mockReturnValue(Date.parse('2026-09-10T10:52:00.000Z'));
+  const router = new TrackingRouter({ direct: run.direct, universal: run.universal, health: run.health,
+    now: () => new Date('2026-09-10T10:40:00.000Z'), pacedTurn });
+  const paced = await missed(router, parcel());
+  expect(pacedTurn).toHaveBeenCalledWith('la-poste', Date.parse('2026-09-10T10:48:00.000Z'));
+  expect(paced.routing).toMatchObject({ next_check_at: '2026-09-10T10:52:00.000Z', slot_minute: 52, paced_turn: true });
 });
 
 describe('an account parcel our own pacing refuses once nothing has answered for an hour', () => {

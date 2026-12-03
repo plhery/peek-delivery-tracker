@@ -35,6 +35,7 @@ import { refusesNumber } from './numberRefusal';
 import { recognizeBrowser, takeBrowserHistory } from './browserRecognition';
 import { requireRoyalBrowser, royalBrowserAllowed, usesRoyalBrowser, withRoyalBrowserAdmission } from './royalBrowserAdmission';
 import { carrierRests } from './carrierRests';
+import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
 import { recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
 import { takePreflightRecognition } from './preflightRecognition';
@@ -538,6 +539,7 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
   if (parcel.sync_status === 'unsupported' && requiresAmazonAccount(String(parcel.carrier), String(parcel.tracking_number ?? ''))) return Infinity;
   const deferred = Date.parse(String(routingState(parcel).next_check_at ?? ''));
   const after = Number.isFinite(deferred) ? deferred : 0;
+  if (awaitsPacedTurn(parcel)) return after;
   const refresh = refreshLimit(parcel);
   if (!refresh) return after;
   const lastChecked = Date.parse(String(parcel.last_synced_at ?? ''));
@@ -550,6 +552,15 @@ export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number 
   // check counts a limit alone (scheduledSyncDue).
   const interval = (parcel.sync_status === 'error' ? refresh.afterFailureMinutes ?? refresh.minMinutes : minimumMinutes(parcel, now)!) * 60_000;
   return Math.max(after, lastChecked + interval - RUN_SPREAD_MS);
+}
+
+/**
+ * Whether the parcel's last check was deferred by its own carrier's pacing, which asked nobody, and none has run since
+ * its turn (`next_check_at`): it is due at that turn, whatever its cadence and its carrier's interval (pacedTurns.ts).
+ */
+function awaitsPacedTurn(parcel: JsonObject): boolean {
+  const routing = routingState(parcel);
+  return routing.paced_turn === true && Date.parse(String(parcel.last_synced_at ?? '')) < Date.parse(String(routing.next_check_at ?? ''));
 }
 
 /** Whether the first carrier error in the chain is an inconclusive answer, such as a national post's miss. */
@@ -828,7 +839,7 @@ export async function allRead<T extends readonly unknown[] | []>(reads: T): Prom
  * at a minute of its own: the parcels checked hourly or less often, and those of a carrier that spaces its lookups
  * out, are spread over the window rather than all due at its start, so no run takes them all or asks such a carrier
  * for all of its parcels at once. Copies of one number open at the same minute and still share their lookups. Once its
- * carrier's pacing deferred a check, the parcel opens at the minute that carrier's search freed up (`slot_minute`).
+ * carrier's pacing deferred a check, the parcel opens at the minute of the turn it came back at (`slot_minute`).
  */
 function parcelWindowStart(parcel: JsonObject, local: DateTime, minutes = 60): DateTime {
   const number = normalizeTrackingNumber(String(parcel.tracking_number ?? ''));
@@ -879,6 +890,7 @@ function scheduledSyncDue(
   // Every source a scheduled check may ask still waits its turn: it would ask nobody. Opening one of
   // the parcel's links still checks it as before.
   if (!opened && quietUntil(parcel) > now.getTime()) return false;
+  if (awaitsPacedTurn(parcel)) return true;
   const unseen = unseenFor(parcel, now);
   if (oneOff && unseen !== null && (unfollowed || unseen >= UNSEEN_HOURLY_MS)) {
     // A carrier recognition asked gave no answer (its outage): a lookup someone follows is checked at that
@@ -2931,6 +2943,8 @@ export class TrackingSyncService {
               if (end) audit.noteRested(carrier);
               return end;
             } } : {}),
+            // The checks a carrier's own pacing deferred come back a run apart (pacedTurns.ts).
+            pacedTurn: (carrier: string, free: number) => pacedTurns.take(carrier, subjectNumber, free, this.now().getTime()),
             ...(unseen !== null ? { hourlyUntil: now.getTime() - unseen + UNSEEN_HOURLY_MS } : {}),
             takePrefetchedUniversal: takePreflightHistory, preflightInputNeeded, refuses: refusesNumber,
             ...(this.adapter.plannedScans ? { plannedScans: (carrier: string) => this.adapter.plannedScans!(carrier) } : {}),

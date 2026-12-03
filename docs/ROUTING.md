@@ -447,13 +447,17 @@ retry time runs out. Otherwise the router tries another provider. It never retri
 throttled one early.
 
 A lookup our own pacing refuses before any request (`reason: 'self_paced'`: Poste Italiane's
-searches an hour or its pause after a CAPTCHA, a DHL Express key's turn, USPS's pause while
+searches an hour or its pause after a CAPTCHA, Correios's reads in ten minutes through its
+browser, a DHL Express key's turn, USPS's pause while
 both its routes meet its outage page) is no failure and no 429 of the carrier's. For the
-parcel's own carrier, the check is deferred to the refusal's `retryAfterMs`, when the next
-search frees up, with no provider asked meanwhile, so a busy hour's parcels spread over it; it
-ends `skipped`. The deferral counts as the hour's check, so a parcel checked hourly or less often
-opens its later hours at the minute the search frees up (`routing.slot_minute`): the parcels a
-busy minute deferred don't meet there again each hour. Pauses can follow one another for hours,
+parcel's own carrier, the check is deferred, with no provider asked meanwhile, and ends `skipped`.
+It comes back at a turn of its own ([`pacedTurns.ts`](../src/server/pacedTurns.ts)): from the
+refusal's `retryAfterMs`, when the next search frees up, a scheduled run apart from the minutes of
+the other checks that carrier deferred in the last hour (copies of one number share one turn). The
+deferral asked nobody, so the carrier's interval doesn't count from it: the parcel is due at its turn
+(`routing.paced_turn`), and its later hours open at that minute (`routing.slot_minute`). The parcels
+a busy minute deferred don't all come back when one search frees up, nor meet again each hour.
+Pauses can follow one another for hours,
 as through USPS's outage spells: an
 account's parcel that nothing has answered for an hour, as for a 429, asks the providers
 meanwhile, and a check they leave unanswered comes back when the carrier's search frees up. A
@@ -518,7 +522,7 @@ from whichever asked the carrier about the number last, in this check or an earl
 own pacing refuses sends nothing and starts no wait.
 
 A parcel checked hourly or less often has an hour of its own, opening at a minute its
-number gives, or the minute its carrier's search freed up after its pacing deferred a check
+number gives, or the minute of the turn its carrier's pacing gave a check it deferred
 (above), so those checks spread over the hour rather than all falling in its
 first runs. A carrier's own interval opens at the parcel's minute too, so a run does not
 ask it for all of its parcels at once. Copies of one number open together and share their lookups. A carrier tracked only through its own browser, such

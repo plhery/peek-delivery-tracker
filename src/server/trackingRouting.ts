@@ -157,9 +157,14 @@ export interface RoutingState extends JsonObject {
   paced_asks?: Record<string, string>;
   /**
    * The minute the parcel's hour opens at (trackingSync's parcelWindowStart), once its own carrier's pacing deferred a
-   * check: the minute its next search freed up. Unset, its number gives the minute.
+   * check: the minute of the turn it came back at (`paced_turn`). Unset, its number gives the minute.
    */
   slot_minute?: number;
+  /**
+   * The parcel's last check was deferred by its own carrier's pacing and asked nobody: it is due again at its turn
+   * (`next_check_at`), not after its carrier's interval, until a check runs from that turn on.
+   */
+  paced_turn?: true;
   /** A carrier that knows the number but cannot track it without the user's input. */
   input_needed?: { carrier: string; field: string };
   /** The filed carrier refused the delivery postcode stored for it, until it answers. */
@@ -359,7 +364,7 @@ export function routingState(parcel: JsonObject): RoutingState {
     discovery_cursor: Number.isSafeInteger(state.discovery_cursor) ? state.discovery_cursor! : 0,
     consecutive_failures: !changed && Number.isSafeInteger(state.consecutive_failures) && state.consecutive_failures! > 0
       ? Math.min(20, state.consecutive_failures!) : 0,
-    ...(changed ? { direct_retry_at: undefined, next_check_at: undefined, browser_check: undefined } : {}),
+    ...(changed ? { direct_retry_at: undefined, next_check_at: undefined, browser_check: undefined, paced_turn: undefined } : {}),
     // Migration compatibility: an ok fetch is a success; failed attempts are not.
     last_success_at: typeof state.last_success_at === 'string' ? state.last_success_at
       : parcel.sync_status === 'ok' && typeof parcel.last_synced_at === 'string' ? parcel.last_synced_at : undefined,
@@ -933,6 +938,11 @@ export class TrackingRouter {
     /** Until when the check leaves a carrier resting from a spell of refusals, as epoch milliseconds, zero when it
      * doesn't (carrierRests.ts): given to scheduled checks only. */
     restsUntil?: (carrier: string) => number;
+    /**
+     * The turn of a check the parcel's own carrier's pacing deferred until `free`, as epoch milliseconds: a run apart
+     * from the other checks that carrier deferred (pacedTurns.ts). Without it, `free`.
+     */
+    pacedTurn?: (carrier: string, free: number) => number;
     /** Whether a carrier enters some scans at their planned time, which its own lookup holds back until due (its adapter's `plannedScans`). */
     plannedScans?: (carrier: string) => boolean;
     /**
@@ -980,6 +990,7 @@ export class TrackingRouter {
     }
     delete state.carrier_named_at;
     delete state.quiet_until;
+    delete state.paced_turn;
     // A carrier whose minimum interval has passed may be asked again: its ask is forgotten.
     const pacedAsks = Object.entries(isRecord(state.paced_asks) ? state.paced_asks : {})
       .filter(([carrier, at]) => millis(at) + minimumInterval(carrier) > now().getTime());
@@ -1606,10 +1617,13 @@ export class TrackingRouter {
             report('paced_fallback', carrier, 'rate_limited', error);
             return null;
           }
-          state.next_check_at = iso(free);
-          // The deferral counts as the hour's check, so the parcel's later hours open when the search freed up: the
-          // parcels a busy minute deferred no longer meet there each hour. Zurich's offsets are whole hours.
-          state.slot_minute = new Date(free).getUTCMinutes();
+          // The check comes back at a turn of its own, a run apart from the others the carrier deferred, rather than
+          // with them all when its next search frees up, and its later hours open at that minute: the parcels a busy
+          // minute deferred no longer meet there each hour. Zurich's offsets are whole hours.
+          const turn = this.options.pacedTurn?.(carrier, free) ?? free;
+          state.next_check_at = iso(turn);
+          state.slot_minute = new Date(turn).getUTCMinutes();
+          state.paced_turn = true;
           report('paced_deferred', carrier, 'rate_limited', error);
           // Nobody answered, so the parcel's chip stays as the last answered checks left it.
           defer();

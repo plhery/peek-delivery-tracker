@@ -4714,6 +4714,25 @@ describe('TrackingSyncService', () => {
     await expect(service.sync()).resolves.toMatchObject({ checked });
   });
 
+  it.each([
+    // Correios's pacing deferred the check at 10:00, asking nobody, and gave it its turn at 10:08: it comes back then,
+    // not 55 minutes after the deferral with the others deferred alongside it.
+    { last: '10:00:15', time: '10:06:00', checked: 0 },
+    { last: '10:00:15', time: '10:08:00', checked: 1 },
+    // Checked at its turn, it keeps its carrier's hour, which now opens at :08.
+    { last: '10:08:15', time: '10:50:00', checked: 0 },
+    { last: '10:08:15', time: '11:08:00', checked: 1 },
+  ])('brings a check its carrier\'s pacing deferred back at its turn: $checked checks at $time', async ({ last, time, checked }) => {
+    const client = fakeClient([{ id: 'paced', user_id: 'a', carrier: 'correios-br', current_stage: 'in_transit', tracking_number: 'TEST1234',
+      last_synced_at: `2026-09-09T${last}Z`, sync_status: 'ok',
+      carrier_data: { routing: { version: 1, configured_carrier: 'correios-br', next_check_at: '2026-09-09T10:08:00.000Z', slot_minute: 8,
+        paced_turn: true } } }]);
+    client.listUnwatchedPackageIds.mockResolvedValue(['paced']);
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
+    await expect(service.sync()).resolves.toMatchObject({ checked });
+  });
+
   // The longest due first: the lookup someone opened since 00:00, the account's parcel nobody reads
   // since 00:48, and the lookup nobody opened since 02:48.
   it.each([

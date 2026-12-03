@@ -123046,6 +123046,7 @@ export interface ApiPackageRow {
   "next_check_at"?: string;
 };
   "return_held"?: boolean | null;
+  "return_followed_until"?: string | null;
 };
   "archived_at": string | null;
   "notifications_muted": boolean;
@@ -123547,6 +123548,7 @@ export interface ApiPublicPackage {
   "destination_country"?: string;
   "likely_carrier"?: ApiLikelyCarrier;
   "return_held"?: boolean;
+  "return_followed_until"?: string;
 };
   "archived_at": string | null;
   "notifications_muted": boolean;

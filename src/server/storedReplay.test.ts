@@ -441,7 +441,9 @@ describe('stored scan replay', () => {
     const followed = followedScans([open], [restage]);
     expect(followed).toEqual([{ parcel: 'parcel-1', from: 'exception', to: 'returned' }]);
     const sql = replaySql([restage], followed, [snapshot]);
-    expect(sql).toContain("update public.packages set current_stage = 'returned'\n   where id = 'parcel-1' and current_stage = 'exception';");
+    // As a return, it is followed for a while (below).
+    expect(sql).toContain("update public.packages set current_stage = 'returned', carrier_data = coalesce(carrier_data, '{}'::jsonb) || jsonb_build_object('return_followed_until',");
+    expect(sql).toContain("\n   where id = 'parcel-1' and current_stage = 'exception';");
     expect(sql).toContain('if stepped <> 1 then raise exception');
 
     // An older scan restaged, a saved stage the current scan did not give (the carrier's summary), a delivered or returned
@@ -474,12 +476,28 @@ describe('stored scan replay', () => {
     const moved = followedScans([{ ...parcel(attempt, back, trip), stage: 'in_transit' }], [restage]);
     expect(moved).toEqual([{ parcel: 'parcel-1', from: 'in_transit', to: 'returned', hold: 'return' }]);
     const sql = replaySql([restage], moved, [snapshot]);
-    expect(sql).toContain(`update public.packages set current_stage = 'returned', carrier_data = coalesce(carrier_data, '{}'::jsonb) || '{"return_held": true}'::jsonb
+    expect(sql).toContain(`update public.packages set current_stage = 'returned', carrier_data = coalesce(carrier_data, '{}'::jsonb) || '{"return_held": true}'::jsonb || jsonb_build_object('return_followed_until',
+    to_char((now() + interval '259200 seconds') at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
    where id = 'parcel-1' and current_stage = 'in_transit';`);
     expect(sql).toContain("'return_held', p.carrier_data->'return_held'");
     // The return as the newest scan finishes the parcel.
     expect(followedScans([{ ...parcel(attempt, back), stage: 'exception' }], [restage]))
       .toEqual([{ parcel: 'parcel-1', from: 'exception', to: 'returned' }]);
+  });
+
+  it('follows a parcel it moves to returned for a while, as a check that first reads the return does', () => {
+    const back = scan('back', 'dpd-pl', '2026-09-09T15:00:00Z', 'exception', 'Return to sender', { provider_code: 'R1', stage: 'exception' });
+    const restage = { kind: 'stage', parcel: 'parcel-1', row: 'back', source: 'dpd-pl', open: true, from: 'exception', to: 'returned',
+      code: 'R1', reason: 'mapped', declared: 'returned', stageSource: 'carrier_map', read: { description: '', raw: {} } } as const;
+    const moved = followedScans([{ ...parcel(back), stage: 'exception' }], [restage]);
+    const sql = replaySql([restage], moved, [snapshot]);
+    expect(sql).toContain(`update public.packages set current_stage = 'returned', carrier_data = coalesce(carrier_data, '{}'::jsonb) || jsonb_build_object('return_followed_until',
+    to_char((now() + interval '259200 seconds') at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))
+   where id = 'parcel-1' and current_stage = 'exception';`);
+    // Its backup keeps the follow-up as it stood.
+    expect(sql).toContain("'return_followed_until', p.carrier_data->'return_followed_until'");
+    // A return stepped back to another stage starts none.
+    expect(replaySql([restage], [{ parcel: 'parcel-1', from: 'returned', to: 'exception' }], [snapshot])).not.toContain('return_followed_until');
   });
 
   it('checks a delivery only a universal provider\'s row shows daily for a while, as the sync does', () => {

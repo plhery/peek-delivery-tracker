@@ -9144,6 +9144,7 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
     var destinationCountry: String? = nil
     var routing: CarrierDataRouting? = nil
     var returnHeld: Bool? = nil
+    var returnFollowedUntil: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case activeTrackingCarrier
@@ -9182,6 +9183,7 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
         case destinationCountry
         case routing
         case returnHeld
+        case returnFollowedUntil
     }
 }
 
@@ -9318,6 +9320,7 @@ struct PublicPackageCarrierData: Codable, Equatable, Hashable, Sendable {
     var destinationCountry: String? = nil
     var likelyCarrier: LikelyCarrier? = nil
     var returnHeld: Bool? = nil
+    var returnFollowedUntil: String? = nil
 }
 
 enum ClaimParcelResultOutcome: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

@@ -657,9 +657,10 @@ someone who turned its link's alerts on keeps its regular cadence, as does one b
 to the list. Archived or not, a delivered or returned parcel is not checked, but for a
 delivery only a provider reported that the parcel's carrier did not show, checked daily for
 3 days in case the carrier disputes it (Scenarios, below), and a return, checked hourly
-(daily once archived) for 3 days after the check that first read it
-(`return_followed_until`): a return read in error, or one its carrier calls off, would
-otherwise end the checks of a parcel someone waits for.
+(daily once archived) for 3 days after the check, or the replay of stored scans, that first
+read it (`return_followed_until`): a return read in error, or one its carrier calls off, would
+otherwise end the checks of a parcel someone waits for. A guest can turn a link's alert on
+until then.
 
 **Parcels followed without an account** are checked only while one of their links was
 opened in the last 24 hours or has an alert on. Otherwise a parcel waits until a link is

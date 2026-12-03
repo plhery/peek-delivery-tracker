@@ -36,7 +36,7 @@ import { carrierHomeZone, dateLocalClocks } from 'universal-parcel-scraper/place
 import { STAGES } from '../generated/apiContract';
 import { currentScan, sortEventsDesc, tieOrder } from '../lib/stages';
 import type { Stage } from '../types';
-import { KEEPS_STAGE, scanStages, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
+import { KEEPS_STAGE, RETURN_FOLLOWED_MS, scanStages, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { providerEventId, scanDay, UNIVERSAL_PROVIDER, unnamedRowCarrier } from './eventIdentity';
 import { datedAfterCheck } from './futureScans';
 import { keptStage } from './stageNotices';
@@ -506,11 +506,18 @@ function backupSql(changes: readonly ReplayedChange[], placed: readonly CopyChan
     ...stepBacks.length ? [`select json_build_object('table', 'packages', 'row', jsonb_build_object('id', p.id, 'current_stage', p.current_stage))
   from public.packages p where p.id = any(${idList(stepBacks.map((step) => step.parcel))}) order by p.id;`] : [],
     // The holds a move sets, as they stood.
-    ...stepBacks.some((step) => step.hold) ? [`select json_build_object('table', 'packages', 'row', jsonb_build_object('id', p.id,
-    'return_held', p.carrier_data->'return_held', 'unconfirmed_delivery_until', p.carrier_data->'unconfirmed_delivery_until'))
-  from public.packages p where p.id = any(${idList(stepBacks.filter((step) => step.hold).map((step) => step.parcel))}) order by p.id;`] : [],
+    ...stepBacks.some(holds) ? [`select json_build_object('table', 'packages', 'row', jsonb_build_object('id', p.id,
+    'return_held', p.carrier_data->'return_held', 'unconfirmed_delivery_until', p.carrier_data->'unconfirmed_delivery_until',
+    'return_followed_until', p.carrier_data->'return_followed_until'))
+  from public.packages p where p.id = any(${idList(stepBacks.filter(holds).map((step) => step.parcel))}) order by p.id;`] : [],
   ].join('\n');
 }
+
+/** A move to returned, which starts the return's follow-up as a check that first reads it does (`followedReturn`, trackingSync.ts). */
+const followsReturn = (step: StepBack) => step.to === 'returned' && step.from !== 'returned';
+
+/** Whether a move sets anything on the parcel besides its stage. */
+const holds = (step: StepBack) => !!step.hold || followsReturn(step);
 
 /** The raw fields a clock change writes. */
 const CLOCK_FIELDS = ['time', 'time_zone', 'time_zone_basis'] as const;
@@ -572,12 +579,15 @@ end $$;`;
     provider_event_id = ${literal(copy.providerEventId)}, raw_data = raw_data || ${literal(JSON.stringify({ location: copy.location }))}::jsonb
    where id = ${literal(copy.to)} and coalesce(location, '') = '' and provider_event_id = ${literal(copy.keptProviderEventId)};
   get diagnostics n = row_count; filled := filled + n;`);
-  const held = (step: StepBack) => step.hold === 'return'
-    ? `, carrier_data = coalesce(carrier_data, '{}'::jsonb) || '{"return_held": true}'::jsonb`
-    : step.hold === 'delivery'
-      ? `, carrier_data = coalesce(carrier_data, '{}'::jsonb) || jsonb_build_object('unconfirmed_delivery_until',
-    to_char((now() + interval '${UNCONFIRMED_DELIVERY_MS / 1000} seconds') at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))`
-      : '';
+  const until = (ms: number) => `to_char((now() + interval '${ms / 1000} seconds') at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`;
+  const held = (step: StepBack) => {
+    const set = [
+      ...step.hold === 'return' ? [`'{"return_held": true}'::jsonb`] : [],
+      ...step.hold === 'delivery' ? [`jsonb_build_object('unconfirmed_delivery_until',\n    ${until(UNCONFIRMED_DELIVERY_MS)})`] : [],
+      ...followsReturn(step) ? [`jsonb_build_object('return_followed_until',\n    ${until(RETURN_FOLLOWED_MS)})`] : [],
+    ];
+    return set.length ? `, carrier_data = coalesce(carrier_data, '{}'::jsonb) || ${set.join(' || ')}` : '';
+  };
   const parcels = stepBacks.map((step) => `  update public.packages set current_stage = ${literal(step.to)}${held(step)}
    where id = ${literal(step.parcel)} and current_stage = ${literal(step.from)};
   get diagnostics n = row_count; stepped := stepped + n;`);

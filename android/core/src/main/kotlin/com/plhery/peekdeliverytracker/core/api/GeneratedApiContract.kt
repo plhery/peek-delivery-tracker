@@ -9074,6 +9074,7 @@ data class CarrierData(
     @SerialName("destination_country") val destinationCountry: String? = null,
     val routing: CarrierDataRouting? = null,
     @SerialName("return_held") val returnHeld: Boolean? = null,
+    @SerialName("return_followed_until") val returnFollowedUntil: String? = null,
 )
 
 @Serializable
@@ -9252,6 +9253,7 @@ data class PublicPackageCarrierData(
     @SerialName("destination_country") val destinationCountry: String? = null,
     @SerialName("likely_carrier") val likelyCarrier: LikelyCarrier? = null,
     @SerialName("return_held") val returnHeld: Boolean? = null,
+    @SerialName("return_followed_until") val returnFollowedUntil: String? = null,
 )
 
 @Serializable

@@ -210,6 +210,14 @@ export function heldReturn(parcel: Pick<Parcel, 'returnHeld'>, stage: Stage | nu
   return stage === 'returned' && parcel.returnHeld === true;
 }
 
+/**
+ * Whether a parcel shown as returned is still followed (`returnFollowedUntil`): the server checks it hourly for three
+ * days after the return was first read, and its link can still take an alert.
+ */
+export function followedReturn(parcel: Pick<Parcel, 'returnFollowedUntil'>, stage: Stage | null | undefined, now: number): boolean {
+  return stage === 'returned' && Date.parse(parcel.returnFollowedUntil ?? '') > now;
+}
+
 /** Stages that move a parcel: notices (announced, posted), problem reports and a delivery itself do not. */
 const MOVEMENTS: ReadonlySet<Stage> = new Set<Stage>([...MOVING_STAGES, 'returned']);
 

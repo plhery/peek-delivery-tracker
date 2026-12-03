@@ -128304,6 +128304,14 @@
                   "null"
                 ],
                 "description": "The parcel is returned only because the scans after its return carry it back, over a summary in transit, at customs or of a problem: it stays on the schedule, since a delivery round, a problem or a new label after the return ends the hold."
+              },
+              "return_followed_until": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "Until when a parcel read as returned is still checked hourly and takes a new alert for its link: three days after the return was first read, by a check or the replay of stored scans."
               }
             }
           },
@@ -130517,6 +130525,11 @@
               "return_held": {
                 "type": "boolean",
                 "description": "The parcel is returned only because the scans after its return carry it back, over a summary in transit, at customs or of a problem: it stays on the schedule, since a delivery round, a problem or a new label after the return ends the hold."
+              },
+              "return_followed_until": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Until when a parcel read as returned is still checked hourly and takes a new alert for its link: three days after the return was first read, by a check or the replay of stored scans."
               }
             }
           },

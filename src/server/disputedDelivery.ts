@@ -9,6 +9,13 @@ import { isRecord, type JsonObject } from './types';
  */
 export const UNCONFIRMED_DELIVERY_MS = 3 * 24 * 60 * 60_000;
 
+/**
+ * A parcel is checked hourly for this long once it is first read as returned, by a check or the replay of stored scans
+ * (`return_followed_until` in `carrier_data`): a return read in error, or one its carrier calls off, would otherwise end
+ * the checks of a parcel someone has an alert on until a fix restages it.
+ */
+export const RETURN_FOLLOWED_MS = 3 * 24 * 60 * 60_000;
+
 const FINAL_STAGES = new Set(['delivered', 'returned']);
 const VALID_STAGES = new Set<string>(STAGES);
 

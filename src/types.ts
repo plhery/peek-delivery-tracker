@@ -155,6 +155,8 @@ export interface Parcel {
    * delivery round, a problem or a new label ends the hold.
    */
   returnHeld?: boolean;
+  /** Until when a returned parcel is still checked hourly, and its link can still take an alert (`return_followed_until`). */
+  returnFollowedUntil?: string;
   archivedAt?: string;
   /** When the parcel's latest scan arrived, and when its owner last opened it: later news marks the parcel (newUpdate.ts). */
   newsAt?: string;

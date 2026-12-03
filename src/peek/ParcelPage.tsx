@@ -26,7 +26,7 @@ import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
 import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
-import { awaitingHandover, currentEvent, heldReturn, isFinal, sortEventsDesc } from '../lib/stages';
+import { awaitingHandover, currentEvent, followedReturn, heldReturn, isFinal, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
 import { deviceAlert } from './alerts';
 import { linkNote, noteLink, useLinkNote } from './deviceNotes';
@@ -485,8 +485,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const archiveInRow = !afterwards && (final || frozen);
 
   // Alerts and the calendar: for anyone with the link, until the journey is over. A held return's is not: the
-  // carrier still scans it on its way back, and the server keeps its alerts on.
-  const over = final && !heldReturn(parcel, stage);
+  // carrier still scans it on its way back, and the server keeps its alerts on. Nor is a return still followed.
+  const over = final && !heldReturn(parcel, stage) && !followedReturn(parcel, stage, now);
   const alert = useLinkNote(linkId).alert;
   const [alerting, setAlerting] = useState(false);
   const openAlerts = () => { trackAction('parcel-link-alerts-open'); setAlerting(true); };

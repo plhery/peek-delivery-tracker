@@ -73,7 +73,7 @@ import { collectedPickupPoint } from './collectedPickupPoint';
 import { afterSameDayScans } from './dayScans';
 import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
 import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, hasUnresolvedDirectCurrent, localClockCarrier } from './directLocalHistory';
-import { carrierMovedAt, eventStage, keptNotices, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
+import { carrierMovedAt, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
 import { earlierCarrier } from './relayCopies';
 import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
@@ -220,12 +220,6 @@ const ARCHIVED_FOLLOWED_MS = 30 * 24 * 60 * 60 * 1_000;
  * answered for it for this long: the providers asked hourly can't answer without it either.
  */
 const POSTCODE_UNANSWERED_MS = 24 * 60 * 60 * 1_000;
-/**
- * A parcel is checked hourly for this long after a check first reads it as returned (`return_followed_until`): a
- * return read in error, or one its carrier calls off, would otherwise end the checks of a parcel someone has an alert
- * on until a fix restages it.
- */
-export const RETURN_FOLLOWED_MS = 3 * 24 * 60 * 60 * 1_000;
 /**
  * A parcel still at its label, pending or registered, is checked every STALE_LABEL_HOURS once this long has passed
  * since its newest scan, or since it was added: a label a week old rarely moves within the hour, and some forwarders'

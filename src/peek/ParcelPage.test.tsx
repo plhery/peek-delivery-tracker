@@ -559,6 +559,16 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
   });
 
+  it('keeps alerts on offer while a return is followed, and not after', async () => {
+    await shown(view([...journey, scan('returned', 1)], { returnFollowedUntil: new Date(Date.now() + 48 * HOUR).toISOString() }));
+    expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
+    cleanup();
+
+    await shown(view([...journey, scan('returned', 1)], { returnFollowedUntil: ago(1) }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Returned to sender' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: /^Notify me/ })).toBeNull();
+  });
+
   it('explains a parcel that went quiet, and links its carrier’s help', async () => {
     await shown(view([scan('accepted', 140), scan('in_transit', 120)]));
     const day = new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short' }).formatToParts(new Date(ago(120)));

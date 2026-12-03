@@ -1048,8 +1048,8 @@ number, which no carrier tracks.
   no forget date.
 - **A link from an account** lasts until its parcel or account is deleted. Once its
   sharing is stopped it is deleted 30 days later, by the same maintenance pass.
-- **An alert for a link** is deleted when the parcel is delivered, or 3 days after a check
-  first read it as returned (`return_followed_until`, [ROUTING.md](ROUTING.md)), when its
+- **An alert for a link** is deleted when the parcel is delivered, or 3 days after it was
+  first read as returned (`return_followed_until`, [ROUTING.md](ROUTING.md)), when its
   browser unsubscribes, when its link goes and, for viewers, when sharing stops.
 - **An answer about a parcel** (whether its page is right, or who carries a parcel no
   carrier was found for) is stored with the tracking number and what the service held

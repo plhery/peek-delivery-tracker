@@ -548,7 +548,8 @@ struct AccountView: View {
                         }
                         .tint(settingsGreen)
                     }
-                    if !session.configuration.appNotifications {
+                    if offersRelay { PushRelayToggle() }
+                    else if !session.configuration.appNotifications {
                         Text(localizer.text("server.noAlerts")).font(.footnote).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -667,6 +668,8 @@ struct AccountView: View {
     /// An account's notifications, or those of the parcels followed without one where a service sends them.
     /// A server that can't notify the app says so in their place (`server.noAlerts`).
     private var hasNotifications: Bool { (!store.isGuest || store.tracksWithoutAccount) && session.configuration.appNotifications }
+    /// On a server that can't notify the app itself, Peek's relay is offered where its notifications would be.
+    private var offersRelay: Bool { (!store.isGuest || store.tracksWithoutAccount) && session.configuration.relayKey != nil }
 
     /// Nobody signed in gets the way to an account. On a Mac, Settings opens before anyone has.
     @ViewBuilder private var profile: some View {
@@ -876,6 +879,43 @@ private extension String {
 
 
 let settingsGreen = Brand.color(light: "#688363", dark: "#97B084")
+
+/// Peek's relay for a server that can't notify the app itself (`PushRelay`), in its Server settings and where its
+/// notifications would be. Turning it off may fail while the server can't be reached; it then stays on and says why.
+struct PushRelayToggle: View {
+    @EnvironmentObject private var session: SessionStore
+    @EnvironmentObject private var store: ParcelStore
+    @EnvironmentObject private var localizer: Localizer
+    @State private var relaying = false
+    @State private var relayError: String?
+
+    var body: some View {
+        Group {
+            SettingsGroup {
+                Toggle(isOn: Binding(get: { session.configuration.pushRelay?.isOn == true }, set: use)) {
+                    SettingsRow(title: localizer.text("server.relay"), detail: localizer.text("server.relayHint"), padded: false)
+                }
+                .rowToggle()
+                .padding(15)
+                .disabled(relaying)
+                .accessibilityIdentifier("server.relay")
+            }
+            .tint(settingsGreen)
+            if let relayError { Text(relayError).font(.subheadline).foregroundStyle(.red) }
+        }
+    }
+
+    private func use(_ on: Bool) {
+        guard !relaying else { return }
+        relaying = true
+        relayError = nil
+        Task {
+            do { try await store.usePushRelay(on) } catch { relayError = localizer.errorMessage(error) }
+            relaying = false
+        }
+    }
+}
+
 var settingsDivider: some View { Rectangle().fill(Brand.sheetLine(0.25)).frame(height: 0.5) }
 
 /// A word that marks a group or a row, such as "New" or "Experimental".
@@ -1269,6 +1309,9 @@ struct SettingsWindow: View {
                 Tab(localizer.text("settings.deliveryUpdates"), systemImage: "bell.badge") {
                     if session.configuration.appNotifications {
                         NotificationSettingsView(embedded: true).frame(height: 540)
+                    } else if session.configuration.relayKey != nil {
+                        VStack(alignment: .leading, spacing: 24) { PushRelayToggle() }
+                            .padding(24).frame(width: 460)
                     } else {
                         Text(localizer.text("server.noAlerts")).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
@@ -1389,7 +1432,6 @@ private struct GeneralSettings: View {
 struct ServerSettingsView: View {
     @EnvironmentObject private var app: AppStores
     @EnvironmentObject private var session: SessionStore
-    @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
     @AppStorage(ServerSetting.crashReportsKey) private var crashReports = false
     @State private var address = ""
@@ -1399,8 +1441,6 @@ struct ServerSettingsView: View {
     @State private var confirming: Target?
     @State private var switching = false
     @State private var switchError: String?
-    @State private var relaying = false
-    @State private var relayError: String?
 
     /// Where Switch goes: another server, or back to Peek's (nil).
     private struct Target { let choice: ServerChoice? }
@@ -1433,19 +1473,7 @@ struct ServerSettingsView: View {
                 addressForm
                 if let found { foundServer(found) }
                 // A server that can't notify the app may have Peek's relay pass its notices on.
-                if session.configuration.relayKey != nil {
-                    SettingsGroup {
-                        Toggle(isOn: Binding(get: { session.configuration.pushRelay?.isOn == true }, set: { useRelay($0) })) {
-                            SettingsRow(title: localizer.text("server.relay"), detail: localizer.text("server.relayHint"), padded: false)
-                        }
-                        .rowToggle()
-                        .padding(15)
-                        .disabled(relaying)
-                        .accessibilityIdentifier("server.relay")
-                    }
-                    .tint(settingsGreen)
-                    if let relayError { Text(relayError).font(.subheadline).foregroundStyle(.red) }
-                }
+                if session.configuration.relayKey != nil { PushRelayToggle() }
                 if !onPeek {
                     SettingsGroup {
                         Toggle(isOn: $crashReports) {
@@ -1539,16 +1567,6 @@ struct ServerSettingsView: View {
             case .success(let instance): found = ServerChoice(origin: origin, instance: instance)
             case .failure(let refused): failure = refused
             }
-        }
-    }
-
-    private func useRelay(_ on: Bool) {
-        guard !relaying else { return }
-        relaying = true
-        relayError = nil
-        Task {
-            do { try await store.usePushRelay(on) } catch { relayError = localizer.errorMessage(error) }
-            relaying = false
         }
     }
 

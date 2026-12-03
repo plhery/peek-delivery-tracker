@@ -155,6 +155,22 @@ describe('what the service held when an answer arrived', () => {
     expect((shown.events as JsonObject[]).map((event) => event.description)).toEqual(['Scan e2', 'Scan e1', 'Scan e5', 'Scan e4', 'Scan e3']);
   });
 
+  it('marks a scan the timeline shows as a line under another carrier\'s row of it', () => {
+    const at = '2026-10-01T10:00:00+00:00';
+    const row = (id: string, source: string) => ({
+      id, package_id: packageId, stage: 'accepted', description: 'Parcel handed to DPD', location: null, occurred_at: at,
+      provider_event_id: `${source}:${id}`,
+    });
+    const shown = shownParcel(storedPackage({
+      carrier: 'dpd-nl', carrier_data: { active_tracking_carrier: 'dpd-nl' }, tracking_events: [row('b1', 'brt'), row('d1', 'dpd-nl')],
+    }));
+    expect(shown.event_count).toBe(2);
+    expect((shown.events as JsonObject[]).map((event) => event.under ?? false).sort()).toEqual([false, true]);
+    expect(shownParcel(storedPackage({ tracking_events: [row('d1', 'dpd-nl')] })).events).toEqual([
+      { stage: 'accepted', description: 'Parcel handed to DPD', location: null, occurred_at: at },
+    ]);
+  });
+
   it('keeps the six newest scans of a long journey, each cut to size', () => {
     const events = Array.from({ length: 9 }, (_, index) => ({
       stage: 'in_transit', description: '🙂'.repeat(300), location: 'x'.repeat(300), occurred_at: `2026-10-0${index + 1}T10:00:00+00:00`,

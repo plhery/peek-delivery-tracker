@@ -761,6 +761,11 @@ function countImplausible(row: JsonObject, event: JsonObject): void {
     : typeof row.carrier === 'string' ? row.carrier : 'unknown');
 }
 
+/** Each of a stored parcel's rows its timeline shows as a line under another row, with that row's id. */
+export function rowsShownUnder(row: JsonObject): Map<string, string> {
+  return shownUnder(placedEvents(row));
+}
+
 function placedEvents(row: JsonObject): JsonObject {
   const stored = row;
   row = withoutPlaceholderAnswers(withoutServiceData(row));

@@ -3719,6 +3719,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let vmrTransportes = CarrierID(rawValue: "vmr-transportes")
     static let voam = CarrierID(rawValue: "voam")
     static let fourSeasonsFly = CarrierID(rawValue: "four-seasons-fly")
+    static let airfex = CarrierID(rawValue: "airfex")
+    static let andidaLogistics = CarrierID(rawValue: "andida-logistics")
+    static let bananaExpress = CarrierID(rawValue: "banana-express")
+    static let basaInternational = CarrierID(rawValue: "basa-international")
+    static let beiruiLogistics = CarrierID(rawValue: "beirui-logistics")
+    static let chengxiaoInternational = CarrierID(rawValue: "chengxiao-international")
+    static let hongyuInternational = CarrierID(rawValue: "hongyu-international")
+    static let huaxiangLogistics = CarrierID(rawValue: "huaxiang-logistics")
+    static let huayingtong = CarrierID(rawValue: "huayingtong")
+    static let hzcExpress = CarrierID(rawValue: "hzc-express")
+    static let jdyLogistics = CarrierID(rawValue: "jdy-logistics")
+    static let luyaoInternational = CarrierID(rawValue: "luyao-international")
+    static let oneflyLogistics = CarrierID(rawValue: "onefly-logistics")
+    static let oytLogistics = CarrierID(rawValue: "oyt-logistics")
+    static let phdLogistics = CarrierID(rawValue: "phd-logistics")
+    static let qqgylSupplyChain = CarrierID(rawValue: "qqgyl-supply-chain")
+    static let quanminJiyun = CarrierID(rawValue: "quanmin-jiyun")
+    static let tjzSupplyChain = CarrierID(rawValue: "tjz-supply-chain")
+    static let yunjiInternational = CarrierID(rawValue: "yunji-international")
+    static let yunjianInternational = CarrierID(rawValue: "yunjian-international")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7371,6 +7391,26 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .vmrTransportes,
         .voam,
         .fourSeasonsFly,
+        .airfex,
+        .andidaLogistics,
+        .bananaExpress,
+        .basaInternational,
+        .beiruiLogistics,
+        .chengxiaoInternational,
+        .hongyuInternational,
+        .huaxiangLogistics,
+        .huayingtong,
+        .hzcExpress,
+        .jdyLogistics,
+        .luyaoInternational,
+        .oneflyLogistics,
+        .oytLogistics,
+        .phdLogistics,
+        .qqgylSupplyChain,
+        .quanminJiyun,
+        .tjzSupplyChain,
+        .yunjiInternational,
+        .yunjianInternational,
     ]
 
     init(from decoder: Decoder) throws {

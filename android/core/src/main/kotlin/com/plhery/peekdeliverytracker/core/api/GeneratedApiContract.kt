@@ -3716,6 +3716,26 @@ value class CarrierId(val rawValue: String) {
         val VmrTransportes: CarrierId get() = CarrierId("vmr-transportes")
         val Voam: CarrierId get() = CarrierId("voam")
         val FourSeasonsFly: CarrierId get() = CarrierId("four-seasons-fly")
+        val Airfex: CarrierId get() = CarrierId("airfex")
+        val AndidaLogistics: CarrierId get() = CarrierId("andida-logistics")
+        val BananaExpress: CarrierId get() = CarrierId("banana-express")
+        val BasaInternational: CarrierId get() = CarrierId("basa-international")
+        val BeiruiLogistics: CarrierId get() = CarrierId("beirui-logistics")
+        val ChengxiaoInternational: CarrierId get() = CarrierId("chengxiao-international")
+        val HongyuInternational: CarrierId get() = CarrierId("hongyu-international")
+        val HuaxiangLogistics: CarrierId get() = CarrierId("huaxiang-logistics")
+        val Huayingtong: CarrierId get() = CarrierId("huayingtong")
+        val HzcExpress: CarrierId get() = CarrierId("hzc-express")
+        val JdyLogistics: CarrierId get() = CarrierId("jdy-logistics")
+        val LuyaoInternational: CarrierId get() = CarrierId("luyao-international")
+        val OneflyLogistics: CarrierId get() = CarrierId("onefly-logistics")
+        val OytLogistics: CarrierId get() = CarrierId("oyt-logistics")
+        val PhdLogistics: CarrierId get() = CarrierId("phd-logistics")
+        val QqgylSupplyChain: CarrierId get() = CarrierId("qqgyl-supply-chain")
+        val QuanminJiyun: CarrierId get() = CarrierId("quanmin-jiyun")
+        val TjzSupplyChain: CarrierId get() = CarrierId("tjz-supply-chain")
+        val YunjiInternational: CarrierId get() = CarrierId("yunji-international")
+        val YunjianInternational: CarrierId get() = CarrierId("yunjian-international")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7391,6 +7411,26 @@ private object CarrierIdEntries3 {
         "vmr-transportes",
         "voam",
         "four-seasons-fly",
+        "airfex",
+        "andida-logistics",
+        "banana-express",
+        "basa-international",
+        "beirui-logistics",
+        "chengxiao-international",
+        "hongyu-international",
+        "huaxiang-logistics",
+        "huayingtong",
+        "hzc-express",
+        "jdy-logistics",
+        "luyao-international",
+        "onefly-logistics",
+        "oyt-logistics",
+        "phd-logistics",
+        "qqgyl-supply-chain",
+        "quanmin-jiyun",
+        "tjz-supply-chain",
+        "yunji-international",
+        "yunjian-international",
     )
 }
 

@@ -855,7 +855,7 @@ class DeviceParcels(
             val key = keys.keyOf(entry.linkId)
             if (key == null && !entry.isViewer) continue
             val age = now().timeIntervalSinceReferenceDate - entry.checkedAt
-            val settled = entry.parcel.isOver
+            val settled = entry.parcel.isOver(now())
             val fresh = if (waiting(entry.parcel) || awaitsCheck(entry.linkId)) waitingFresh else if (settled) settledFresh else fresh
             if (!(all || only != null || age < 0 || age >= fresh)) continue
             try {
@@ -1405,7 +1405,7 @@ class DeviceParcels(
      * Whether a parcel is still on its way, with something left to tell: a held return still is, a copy the service
      * forgot never is.
      */
-    val hasParcelsOnTheirWay: Boolean get() = entries.any { !it.isFrozen && !it.parcel.isOver }
+    val hasParcelsOnTheirWay: Boolean get() = entries.any { !it.isFrozen && !it.parcel.isOver(now()) }
 
     /** What tells the service that this phone's address ([PushAddress], its [token]) hears nothing more of a parcel. */
     private fun removal(token: String) = PushAddress.of(token).let { DeleteParcelAppAlertRequest(token = it.token, transport = it.transport) }
@@ -1447,7 +1447,7 @@ class DeviceParcels(
         var pause: Double? = null
         try {
             val waiting = entries.filter {
-                !it.isFrozen && !it.isMuted && !asked.equalsCanonically(alertsAsked.keyOf(it.linkId)) && !it.parcel.isOver
+                !it.isFrozen && !it.isMuted && !asked.equalsCanonically(alertsAsked.keyOf(it.linkId)) && !it.parcel.isOver(now())
             }
             val due = waiting.take(alertsPerRound)
             for (entry in due) {
@@ -1513,7 +1513,7 @@ class DeviceParcels(
      * muted parcels and parcels that are over need nothing.
      */
     fun alertsSettled(token: String, locale: NativePushLocale, preset: ParcelAlertPreset? = null): Boolean = entries.all {
-        it.isFrozen || it.isMuted || it.parcel.isOver || alertsAsked.keyOf(it.linkId) == alertKey(token, locale, preset)
+        it.isFrozen || it.isMuted || it.parcel.isOver(now()) || alertsAsked.keyOf(it.linkId) == alertKey(token, locale, preset)
     }
 
     /**

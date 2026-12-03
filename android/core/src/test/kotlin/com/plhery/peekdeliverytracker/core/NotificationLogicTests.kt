@@ -370,6 +370,12 @@ class NotificationLogicTests {
         val held = parcel(TrackingStage.Returned).copy(carrierData = CarrierData(returnHeld = true))
         assertTrue(on.bellOpensAlerts(held))
         assertFalse(off.bellOpensAlerts(held))
+        // So is a return read lately, which the server follows a while in case the carrier calls it off, until then.
+        val followed = parcel(TrackingStage.Returned).copy(carrierData = CarrierData(returnFollowedUntil = "2999-01-01T00:00:00Z"))
+        assertTrue(on.bellOpensAlerts(followed))
+        assertFalse(off.bellOpensAlerts(followed))
+        assertFalse(on.bellOpensAlerts(followed.copy(carrierData = CarrierData(returnFollowedUntil = "2000-01-01T00:00:00Z"))))
+        assertFalse(on.bellOpensAlerts(parcel(TrackingStage.Returned)))
     }
 
     @Test

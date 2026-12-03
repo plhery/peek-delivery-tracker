@@ -287,6 +287,13 @@ final class NotificationLogicTests: XCTestCase {
         XCTAssertTrue(on.bellOpensAlerts(for: held))
         XCTAssertFalse(off.bellOpensAlerts(for: held))
         XCTAssertFalse(on.bellOpensAlerts(for: parcel(.returned)))
+        // So is a return read lately, which the server follows a while in case the carrier calls it off, until then.
+        var followed = parcel(.returned)
+        followed.carrierData = CarrierData(returnFollowedUntil: "2999-01-01T00:00:00Z")
+        XCTAssertTrue(on.bellOpensAlerts(for: followed))
+        XCTAssertFalse(off.bellOpensAlerts(for: followed))
+        followed.carrierData = CarrierData(returnFollowedUntil: "2000-01-01T00:00:00Z")
+        XCTAssertFalse(on.bellOpensAlerts(for: followed))
     }
 
     func testEmailIsOfferedOnlyOnADeliveredParcelWhileTheAccountHasNeverChosen() throws {

@@ -679,6 +679,16 @@ val Parcel.heldReturn: Boolean
     get() = currentStage == TrackingStage.Returned && carrierData?.returnHeld == true
 
 /**
+ * Whether the parcel, shown as returned, is still followed (`returnFollowedUntil`): the server checks it hourly for
+ * three days after the return was first read, and keeps alerting on it, in case the carrier calls the return off.
+ */
+fun Parcel.followedReturn(at: Instant = AppClock.now()): Boolean {
+    if (currentStage != TrackingStage.Returned) return false
+    val until = carrierData?.returnFollowedUntil?.let(DateParser::date) ?: return false
+    return at < until
+}
+
+/**
  * The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`, served while it lasts): its
  * views say so calmly, in place of a failed update, with the carrier's page for the number. None once the parcel is
  * delivered or returned.
@@ -688,9 +698,9 @@ val Parcel.shownCarrierOutage: CarrierOutage?
 
 /**
  * Whether the parcel has nothing more to tell: delivered, or returned with no scans to come. A held return is still on
- * its way back, and keeps its alerts.
+ * its way back, and a return read lately is still followed: both keep their alerts.
  */
-val Parcel.isOver: Boolean get() = currentStage?.isFinal == true && !heldReturn
+fun Parcel.isOver(at: Instant = AppClock.now()): Boolean = currentStage?.isFinal == true && !heldReturn && !followedReturn(at)
 
 private val expectedDayPattern: Pattern =
     Pattern.compile("^(\\d{4}-\\d{2}-\\d{2})(?:$|[ T])", unicodeCharacterClass)

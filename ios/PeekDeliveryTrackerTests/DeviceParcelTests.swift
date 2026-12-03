@@ -730,23 +730,32 @@ final class DeviceParcelTests: XCTestCase {
     }
 
     func testOnlyStaleParcelsAreReadAgainAndAForgottenLookupStaysNoLongerUpdated() async throws {
-        let moving = UUID(), arrived = UUID(), gone = UUID(), held = UUID()
+        let moving = UUID(), arrived = UUID(), gone = UUID(), held = UUID(), followed = UUID(), lapsed = UUID()
         var now = Date(timeIntervalSince1970: 1_800_000_000)
         let storage = Memory()
-        storage.keys = ["22222222222A": key, "22222222222B": key, "22222222222C": key, "22222222222D": key]
+        storage.keys = ["22222222222A": key, "22222222222B": key, "22222222222C": key, "22222222222D": key,
+                        "22222222222E": key, "22222222222F": key]
         // A return the server still follows, as the scans after it carry the parcel back, is read as one on its way.
         var heldReturn = package(held, stage: .returned)
         heldReturn.carrierData.returnHeld = true
+        // So is one read lately, until the time the server follows it to; then it rests as one that arrived.
+        var followedReturn = package(followed, stage: .returned)
+        followedReturn.carrierData.returnFollowedUntil = "2027-01-18T08:00:00Z"
+        var lapsedReturn = package(lapsed, stage: .returned)
+        lapsedReturn.carrierData.returnFollowedUntil = "2027-01-15T07:00:00Z"
         storage.parcels = [
             DeviceParcel(linkID: "22222222222A", label: "Moving", archivedAt: nil, parcel: Parcel(shared: package(moving)), checkedAt: now),
             DeviceParcel(linkID: "22222222222B", label: "Arrived", archivedAt: nil, parcel: Parcel(shared: package(arrived, stage: .delivered)), checkedAt: now),
             DeviceParcel(linkID: "22222222222C", label: "Gone", archivedAt: nil, parcel: Parcel(shared: package(gone)), checkedAt: now),
             DeviceParcel(linkID: "22222222222D", label: "Held", archivedAt: nil, parcel: Parcel(shared: heldReturn), checkedAt: now),
+            DeviceParcel(linkID: "22222222222E", label: "Followed", archivedAt: nil, parcel: Parcel(shared: followedReturn), checkedAt: now),
+            DeviceParcel(linkID: "22222222222F", label: "Lapsed", archivedAt: nil, parcel: Parcel(shared: lapsedReturn), checkedAt: now),
         ]
         let calls = Calls()
         let answers: [String: PublicParcelResponse] = [
             "22222222222A": PublicParcelResponse(link: link("22222222222A"), package: package(moving, stage: .outForDelivery)),
             "22222222222D": PublicParcelResponse(link: link("22222222222D"), package: heldReturn),
+            "22222222222E": PublicParcelResponse(link: link("22222222222E"), package: followedReturn),
         ]
         let device = DeviceParcels(client: client(calls, read: { answers[$0] }), storage: storage, now: { now })
 
@@ -756,8 +765,8 @@ final class DeviceParcelTests: XCTestCase {
         now += DeviceParcels.fresh + 1
         try await device.refresh()
         // A parcel that arrived rests for hours; the lookup the service forgot stays as it was, without its key.
-        XCTAssertEqual(calls.all, ["read 22222222222A k", "read 22222222222C k", "read 22222222222D k"])
-        XCTAssertEqual(device.list().map(\.label), ["Moving", "Arrived", "Gone", "Held"])
+        XCTAssertEqual(calls.all, ["read 22222222222A k", "read 22222222222C k", "read 22222222222D k", "read 22222222222E k"])
+        XCTAssertEqual(device.list().map(\.label), ["Moving", "Arrived", "Gone", "Held", "Followed", "Lapsed"])
         XCTAssertEqual(device.list().first?.currentStage, .outForDelivery)
         XCTAssertNil(storage.keys["22222222222C"])
         XCTAssertTrue(device.isFrozen(id: gone))
@@ -766,9 +775,9 @@ final class DeviceParcelTests: XCTestCase {
         // It is never read again.
         now += DeviceParcels.fresh + 1
         try await device.refresh(all: true)
-        XCTAssertFalse(calls.all.dropFirst(3).contains { $0.contains("22222222222C") })
+        XCTAssertFalse(calls.all.dropFirst(4).contains { $0.contains("22222222222C") })
         try await device.refresh(only: gone)
-        XCTAssertFalse(calls.all.dropFirst(3).contains { $0.contains("22222222222C") })
+        XCTAssertFalse(calls.all.dropFirst(4).contains { $0.contains("22222222222C") })
     }
 
     /// The server's notice comes with a parcel's read: the last read that answered says which shows, or that none does,

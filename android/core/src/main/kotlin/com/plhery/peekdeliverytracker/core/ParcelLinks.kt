@@ -87,6 +87,7 @@ fun Parcel(shared: PublicPackage): Parcel {
             destinationCountry = data.destinationCountry,
             routing = data.likelyCarrier?.let { CarrierDataRouting(likelyCarrier = it) },
             returnHeld = data.returnHeld,
+            returnFollowedUntil = data.returnFollowedUntil,
         ),
         archivedAt = shared.archivedAt,
         notificationsMuted = shared.notificationsMuted,

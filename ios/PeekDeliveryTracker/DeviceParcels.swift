@@ -660,7 +660,7 @@ final class DeviceParcels {
             let key = keys[entry.linkID]
             guard !entry.isFrozen, key != nil || entry.isViewer else { continue }
             let age = now().timeIntervalSince(entry.checkedAt)
-            let settled = Self.over(entry.parcel)
+            let settled = Self.over(entry.parcel, at: now())
             let fresh = waits(entry) ? Self.waitingFresh : settled ? Self.settledFresh : Self.fresh
             guard all || id != nil || age < 0 || age >= fresh else { continue }
             do {
@@ -1206,11 +1206,13 @@ final class DeviceParcels {
     }
 
     /// Whether a parcel's journey is over: it arrived or went back, unless its carrier still scans it on its way back
-    /// (`heldReturn`), which the server keeps checking and alerting on.
-    static func over(_ parcel: Parcel) -> Bool { parcel.currentStage?.isFinal == true && !parcel.heldReturn }
+    /// (`heldReturn`) or its return was read lately (`followedReturn`), which the server keeps checking and alerting on.
+    static func over(_ parcel: Parcel, at now: Date = Date()) -> Bool {
+        parcel.currentStage?.isFinal == true && !parcel.heldReturn && !parcel.followedReturn(at: now)
+    }
 
     /// Whether a parcel is still on its way, with something left to tell: a copy no longer updated has nothing.
-    var hasParcelsOnTheirWay: Bool { entries.contains { !$0.isFrozen && !Self.over($0.parcel) } }
+    var hasParcelsOnTheirWay: Bool { entries.contains { !$0.isFrozen && !Self.over($0.parcel, at: now()) } }
 
     /// Turns notifications on, on this iPhone's token and in its language, for every parcel still
     /// on its way: once a launch, and again when the token or the language changes. A parcel that
@@ -1238,7 +1240,7 @@ final class DeviceParcels {
         // How long the service asked to be left alone, when the round is cut short.
         var pause: TimeInterval?
         func waiting() -> [DeviceParcel] {
-            entries.filter { alertsAsked[$0.linkID] != asked && !Self.over($0.parcel) && !$0.isMuted && !$0.isFrozen }
+            entries.filter { alertsAsked[$0.linkID] != asked && !Self.over($0.parcel, at: now()) && !$0.isMuted && !$0.isFrozen }
         }
         // Parcels past this round, and those added or turned back on while it ran, whose own round found this one
         // under way, wait for the next one, as on Android.

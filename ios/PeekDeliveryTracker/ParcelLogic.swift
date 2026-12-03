@@ -592,6 +592,13 @@ extension Parcel {
         currentStage == .returned && carrierData?.returnHeld == true
     }
 
+    /// Whether the parcel, shown as returned, is still followed (`returnFollowedUntil`): the server checks it hourly for
+    /// three days after the return was first read, and keeps alerting on it, in case the carrier calls the return off.
+    func followedReturn(at now: Date = Date()) -> Bool {
+        guard currentStage == .returned, let until = carrierData?.returnFollowedUntil.flatMap(DateParser.date) else { return false }
+        return now < until
+    }
+
     /// The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`, served while it lasts): its
     /// views say so calmly, in place of a failed update, with the carrier's page for the number. None once the parcel is
     /// delivered or returned.

@@ -1049,21 +1049,31 @@ class DeviceParcelTests {
         val arrived = UUID.randomUUID()
         val gone = UUID.randomUUID()
         val held = UUID.randomUUID()
+        val followed = UUID.randomUUID()
+        val lapsed = UUID.randomUUID()
         var now = Instant.ofEpochSecond(1_800_000_000)
         val storage = Memory()
-        storage.keys = mapOf("22222222222A" to key, "22222222222B" to key, "22222222222C" to key, "22222222222D" to key)
+        storage.keys = listOf("A", "B", "C", "D", "E", "F").associate { "22222222222$it" to key }
         // A return the server still follows, as the scans after it carry the parcel back, is read as one on its way.
         val heldReturn = pkg(held, stage = TrackingStage.Returned).copy(carrierData = PublicPackageCarrierData(returnHeld = true))
+        // So is one read lately, until the time the server follows it to; then it rests as one that arrived.
+        val followedReturn = pkg(followed, stage = TrackingStage.Returned)
+            .copy(carrierData = PublicPackageCarrierData(returnFollowedUntil = "2027-01-18T08:00:00Z"))
+        val lapsedReturn = pkg(lapsed, stage = TrackingStage.Returned)
+            .copy(carrierData = PublicPackageCarrierData(returnFollowedUntil = "2027-01-15T07:00:00Z"))
         storage.parcels = listOf(
             parcel("22222222222A", "Moving", moving, date(now)),
             parcel("22222222222B", "Arrived", arrived, date(now), pkg(arrived, stage = TrackingStage.Delivered)),
             parcel("22222222222C", "Gone", gone, date(now)),
             parcel("22222222222D", "Held", held, date(now), heldReturn),
+            parcel("22222222222E", "Followed", followed, date(now), followedReturn),
+            parcel("22222222222F", "Lapsed", lapsed, date(now), lapsedReturn),
         )
         val calls = Calls()
         val answers = mapOf(
             "22222222222A" to PublicParcelResponse(link = link("22222222222A"), parcel = pkg(moving, stage = TrackingStage.OutForDelivery)),
             "22222222222D" to PublicParcelResponse(link = link("22222222222D"), parcel = heldReturn),
+            "22222222222E" to PublicParcelResponse(link = link("22222222222E"), parcel = followedReturn),
         )
         val device = device(client(calls, read = { answers[it] }), storage, this, now = { now })
 
@@ -1073,8 +1083,8 @@ class DeviceParcelTests {
         now = now.plusSeconds(DeviceParcels.fresh.toLong() + 1)
         device.refresh()
         // A parcel that arrived rests for hours; the one the service forgot stays, as it last was, without its key.
-        assertEquals(listOf("read 22222222222A k", "read 22222222222C k", "read 22222222222D k"), calls.all)
-        assertEquals(listOf("Moving", "Arrived", "Gone", "Held"), device.list().map { it.label })
+        assertEquals(listOf("read 22222222222A k", "read 22222222222C k", "read 22222222222D k", "read 22222222222E k"), calls.all)
+        assertEquals(listOf("Moving", "Arrived", "Gone", "Held", "Followed", "Lapsed"), device.list().map { it.label })
         assertEquals(TrackingStage.OutForDelivery, device.list().first().currentStage)
         assertNull(storage.keys["22222222222C"])
         assertTrue(device.isFrozen(gone))

@@ -41107,7 +41107,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Berlin",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "superb-express"
     },
     "trackingUrlTemplate": "https://superb-express.com/site/searchview?tracking_code={trackingNumber}",
     "linkRules": [
@@ -62989,7 +62989,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Berlin",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "conwest-logistics"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -116436,6 +116436,28 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://voam.pt/pt/tracking"
+  },
+  "four-seasons-fly": {
+    "displayName": "Four Seasons Fly",
+    "aliases": [
+      "四季正扬",
+      "深圳四季正扬网络科技有限公司",
+      "中安电子",
+      "深圳中安电子网络科技有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#567ebb",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "four-seasons-fly"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.fourseasonsfly.net/tracking"
   }
 } as const;
 
@@ -120142,7 +120164,8 @@ export const CARRIER_IDS = [
   "transsourense",
   "velocity-rush",
   "vmr-transportes",
-  "voam"
+  "voam",
+  "four-seasons-fly"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

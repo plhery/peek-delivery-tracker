@@ -49606,6 +49606,30 @@
     ]
   },
   {
+    "input": "403-39423171",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "postlogistics",
+      "gls-ch",
+      "gls-fr",
+      "gls-de",
+      "coordinadora",
+      "dhl-ecommerce-pl",
+      "gls-at",
+      "gls-pl",
+      "mainfreight",
+      "ppl"
+    ],
+    "asked": [
+      "dhl-ecommerce-pl",
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "postlogistics"
+    ]
+  },
+  {
     "input": "403-6846-2050",
     "carrier": "unknown",
     "confidence": "low",
@@ -65853,6 +65877,12 @@
       "inpost",
       "austrian-post"
     ]
+  },
+  {
+    "input": "64cdaa80-f87e-11ee-b920-25d5b7a15e43",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "65028237486600",
@@ -86778,6 +86808,17 @@
     "candidates": []
   },
   {
+    "input": "A936-220-379-403",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
+    ]
+  },
+  {
     "input": "A95983638AK",
     "carrier": "unknown",
     "confidence": "low",
@@ -99095,6 +99136,19 @@
     ]
   },
   {
+    "input": "FAST0172325",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "post-haste",
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express",
+      "post-haste"
+    ]
+  },
+  {
     "input": "FB1709150187001586",
     "carrier": "fastbox",
     "confidence": "high",
@@ -108283,6 +108337,18 @@
     ],
     "asked": [
       "cyprus-post",
+      "chronopost"
+    ]
+  },
+  {
+    "input": "LV102226384UZ",
+    "carrier": "intl-post",
+    "confidence": "high",
+    "candidates": [
+      "intl-post"
+    ],
+    "asked": [
+      "uzbekistan-post",
       "chronopost"
     ]
   },

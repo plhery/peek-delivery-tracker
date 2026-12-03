@@ -58,6 +58,7 @@ import com.plhery.peekdeliverytracker.core.PostcodeMemory
 import com.plhery.peekdeliverytracker.core.PushNotifications
 import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.ReviewRequester
+import com.plhery.peekdeliverytracker.core.ServerSetting
 import com.plhery.peekdeliverytracker.core.SessionStore
 import com.plhery.peekdeliverytracker.core.TextMeasurer
 import com.plhery.peekdeliverytracker.core.TrackingLocation
@@ -103,6 +104,7 @@ import com.plhery.peekdeliverytracker.widget.WidgetCardPictures
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -120,8 +122,9 @@ import okhttp3.OkHttpClient
 /**
  * The stores the iPhone app makes at launch (PeekDeliveryTrackerApp's `init`, `DeliveryAnalytics.shared`,
  * `NativeVerification.shared`, `CarrierCatalog.shared`) and what its root view starts with them (RootView's tasks), made
- * once for the process by PeekApplication. Every store shares `scope`, the one `MainScope()` the app keeps: on the main
- * thread, never cancelled while the app runs. The screens read the stores' StateFlows.
+ * by PeekApplication once for the process and again for each server it switches to. Every store shares `scope`, the
+ * `MainScope()` these stores keep: on the main thread, cancelled only once the app leaves their server ([close]). The
+ * screens read the stores' StateFlows.
  *
  * It is made off the main thread ([make]): the stores read their secrets and files as they are made, and the session's
  * is read then too, for the bootstrap ([ReadAheadSecretStore]). The device's parcels are saved on a thread of their own
@@ -461,6 +464,19 @@ class AppContainer(
     /** The app is in front (`scenePhase == .active`); it opens so unless it was left before its stores were made. */
     private var active = true
 
+    /** What the stores hear from the app and the phone once started, which [close] lets go. */
+    private var heard: (() -> Unit)? = null
+
+    private val serverTooOldState = MutableStateFlow(false)
+
+    /** The chosen server answered at launch with a version this app can't use ([ServerSetting.recheck]). */
+    val serverTooOld: StateFlow<Boolean> = serverTooOldState.asStateFlow()
+
+    /** The alert that says so was closed. */
+    fun serverTooOldSeen() {
+        serverTooOldState.value = false
+    }
+
     init {
         // Localizer's `saveSharedLanguage()`: the widget reads the app's language from the group.
         groupDefaults.set(localizer.language.rawValue, forKey = AppLanguage.storageKey)
@@ -482,10 +498,12 @@ class AppContainer(
         if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) sceneActive(false)
         // The notifications' channels, named in the app's language, before anything is posted in them.
         posted.updateChannels(localizer)
-        lifecycle.addObserver(object : DefaultLifecycleObserver {
+        val scene = object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) = sceneActive(true)
             override fun onStop(owner: LifecycleOwner) = sceneActive(false)
-        })
+        }
+        lifecycle.addObserver(scene)
+        heard = { lifecycle.removeObserver(scene) }
         // The iPhone's detached lookup tables, built before the first card or parcel needs them; the copy too.
         scope.launch(Dispatchers.Default) {
             CarrierBrandAssets.shared
@@ -533,7 +551,7 @@ class AppContainer(
         // The widgets' times and distances are the app's, written again.
         scope.launch { localizer.use24HourTimeFlow.drop(1).collect { parcels.refreshDeliverySurfaces() } }
         scope.launch { localizer.distanceUnitFlow.drop(1).collect { parcels.refreshDeliverySurfaces() } }
-        context.registerComponentCallbacks(object : ComponentCallbacks {
+        val formats = object : ComponentCallbacks {
             override fun onConfigurationChanged(newConfig: Configuration) {
                 deviceLanguagesChanged()
                 deviceFormatsChanged()
@@ -541,7 +559,8 @@ class AppContainer(
 
             @Deprecated("Deprecated in Java")
             override fun onLowMemory() = Unit
-        })
+        }
+        context.registerComponentCallbacks(formats)
         // Sent when the phone's 24-hour switch is turned, as when its time is set.
         val clockChanged = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) = deviceFormatsChanged()
@@ -552,7 +571,31 @@ class AppContainer(
             override fun onReceive(context: Context, intent: Intent) = parcels.timeZoneChanged()
         }
         ContextCompat.registerReceiver(context, zoneChanged, IntentFilter(Intent.ACTION_TIMEZONE_CHANGED), ContextCompat.RECEIVER_NOT_EXPORTED)
+        val scene = heard
+        heard = {
+            scene?.invoke()
+            context.unregisterComponentCallbacks(formats)
+            context.unregisterReceiver(clockChanged)
+            context.unregisterReceiver(zoneChanged)
+        }
         analytics()
+        // Another server is asked again what it offers; its answer counts from the next launch.
+        if (suffix.isNotEmpty()) {
+            scope.launch { if (ServerSetting.recheck(transport, defaults, BuildSettings.builtIn)) serverTooOldState.value = true }
+        }
+    }
+
+    /** Before the app switches servers ([PeekApplication.switchServer]): throws when the sign-out can't finish, and nothing changes. */
+    suspend fun leaveServer() = parcels.leaveServer()
+
+    /**
+     * Stops these stores once the app has left their server: their work in [scope], and what they heard from the app's
+     * windows and the phone. The next server's stores take over.
+     */
+    fun close() {
+        heard?.invoke()
+        heard = null
+        scope.cancel()
     }
 
     /**

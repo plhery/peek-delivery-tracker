@@ -53,9 +53,14 @@ object ServerSetting {
         return "https://$named" + (port?.let { ":$it" } ?: "")
     }
 
-    /** What a server's answer to `/api/public/instance` means. */
+    /**
+     * What a server's answer to `/api/public/instance` means. A site that refuses the address, such as with a 404, is
+     * there but not Peek; one that fails, is too busy or timed out may be Peek, down for now.
+     */
     fun instance(body: ByteArray, status: Int): ServerAnswer {
-        if (status !in 200..299) return ServerAnswer.Refused(Failure.Unreachable)
+        if (status !in 200..299) {
+            return ServerAnswer.Refused(if (status in 400..499 && status != 408 && status != 429) Failure.NotPeek else Failure.Unreachable)
+        }
         val instance = try {
             ApiJson.decodeFromString(InstanceResponse.serializer(), body.decodeToString())
         } catch (_: Exception) {

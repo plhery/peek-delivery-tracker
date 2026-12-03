@@ -23,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -117,7 +118,10 @@ class MainActivity : ComponentActivity() {
                 if (shows) {
                     // Landscape on a phone gives the screens the status bar's room, as on an iPhone.
                     StatusBarAsOnIPhone(window, isInMultiWindowMode) {
-                        CompositionLocalProvider(LocalWindowShortcuts provides shortcuts) { PeekRoot(container, inbox) }
+                        // A switch of servers makes the stores again: the screens start afresh with them.
+                        key(container) {
+                            CompositionLocalProvider(LocalWindowShortcuts provides shortcuts) { PeekRoot(container, inbox) }
+                        }
                     }
                 } else {
                     // Under the launch window.

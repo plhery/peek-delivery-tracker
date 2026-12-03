@@ -40,6 +40,8 @@ class ServerSettingTests {
     fun theServersAnswerSaysWhetherTheAppCanUseIt() {
         assertEquals("Parcels", instance().name)
         assertEquals(ServerAnswer.Refused(ServerSetting.Failure.Unreachable), ServerSetting.instance(answer.encodeToByteArray(), 503))
+        assertEquals(ServerAnswer.Refused(ServerSetting.Failure.Unreachable), ServerSetting.instance(answer.encodeToByteArray(), 429))
+        assertEquals(ServerAnswer.Refused(ServerSetting.Failure.NotPeek), ServerSetting.instance("<html>".encodeToByteArray(), 404))
         assertEquals(ServerAnswer.Refused(ServerSetting.Failure.NotPeek), ServerSetting.instance("<html>".encodeToByteArray(), 200))
         val older = answer.replace("\"apiVersion\":1", "\"apiVersion\":0").encodeToByteArray()
         assertEquals(ServerAnswer.Refused(ServerSetting.Failure.TooOld), ServerSetting.instance(older, 200))

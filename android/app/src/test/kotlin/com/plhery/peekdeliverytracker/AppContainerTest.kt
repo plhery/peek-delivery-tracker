@@ -31,12 +31,17 @@ import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackQuestion
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelSharePreview
+import com.plhery.peekdeliverytracker.core.ServerChoice
+import com.plhery.peekdeliverytracker.core.ServerSetting
 import com.plhery.peekdeliverytracker.core.WeightPreference
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.InstanceResponse
+import com.plhery.peekdeliverytracker.core.api.InstanceResponsePush
 import com.plhery.peekdeliverytracker.core.api.PackageFileType
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.platform.AppNotifications
+import com.plhery.peekdeliverytracker.platform.BuildSettings
 import com.plhery.peekdeliverytracker.platform.FakeAndroidKeyStore
 import com.plhery.peekdeliverytracker.platform.KeystoreSecretStore
 import com.plhery.peekdeliverytracker.platform.LauncherShortcuts
@@ -51,6 +56,7 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.withLock
@@ -360,6 +366,50 @@ class AppContainerTest {
         assertFalse(app.parcels.nativePushRegistrationFailedFlow.value)
         app.notifications.registerForRemoteNotifications()
         assertTrue(app.parcels.nativePushRegistrationFailedFlow.value)
+    }
+
+    /**
+     * A switch of servers: the stores leave this one, the phone's push address going with it, and stop; the choice is
+     * kept, and the stores made again work with the chosen server, under its own names.
+     */
+    @Test
+    fun aSwitchLeavesTheServerAndMakesTheStoresAgainForTheChosenOne() {
+        val app = context as PeekApplication
+        val defaults = PreferencesDefaults.standard(context)
+        var deleted = 0
+        val tokens = object : PushTokens {
+            override fun token(answer: (Result<String>) -> Unit) = answer(Result.success("synthetic-token"))
+
+            override fun delete() {
+                deleted++
+            }
+        }
+        val origin = server.url("/").toString().trimEnd('/')
+        val choice = ServerChoice(origin, InstanceResponse(apiVersion = 1, name = "Parcels", push = InstanceResponsePush()))
+        app.makeStores = {
+            val chosen = BuildSettings.configuration.takeUnless { it === BuildSettings.builtIn } ?: configuration()
+            AppContainer(it, chosen, scope = MainScope(), pushTokens = tokens)
+        }
+        try {
+            app.makeContainer()
+            idleUntil("the first stores") { app.container.value?.session?.state?.let { it != AuthenticationState.Loading } == true }
+            val first = app.container.value!!
+            var failure: Throwable? = null
+            MainScope().launch { runCatching { app.switchServer(choice) }.onFailure { failure = it } }
+            idleUntil("the next stores") { app.container.value.let { it != null && it !== first } }
+            assertNull(failure)
+            val next = app.container.value!!.also { container = it }
+            assertFalse("The first stores stopped", first.scope.isActive)
+            assertEquals(1, deleted)
+            assertEquals(choice, ServerSetting.storedChoice(defaults, BuildSettings.builtIn))
+            assertEquals(origin, next.configuration.apiBaseUrl)
+            assertEquals(ServerSetting.storageSuffix(origin), next.configuration.storageSuffix)
+            idleUntil("the next session") { next.session.state != AuthenticationState.Loading }
+            assertEquals(AuthenticationState.Welcome, next.session.state)
+        } finally {
+            BuildSettings.use(null, defaults)
+            app.makeStores = { AppContainer.make(it) }
+        }
     }
 
     /**

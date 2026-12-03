@@ -103,7 +103,7 @@ class PushTokenRevocationTests {
 
     private class Phone(val store: ParcelStore, val session: SessionStore, val transport: RecordingTransport, val push: PushNotifications)
 
-    private fun TestScope.phone(push: PushNotifications): Phone {
+    private fun TestScope.phone(push: PushNotifications, configuration: AppConfiguration = this@PushTokenRevocationTests.configuration): Phone {
         val transport = RecordingTransport()
         val session = testSessionStore(configuration, backgroundScope, transport = transport, now = { now })
         return Phone(testParcelStore(configuration, session, transport, backgroundScope, defaults, notifications = push, now = { now }), session, transport, push)
@@ -247,5 +247,41 @@ class PushTokenRevocationTests {
         assertNull(rows[token])
         assertEquals(listOf("POST as A", "DELETE as A"), deviceCalls)
         assertNull(defaults.string(forKey = NotificationDeviceKeys.REVOCATION))
+    }
+
+    @Test
+    fun leavingTheServerSignsOutTakesTheTokenOffAndForgetsTheAddress() = runTest {
+        val phone = phone(Inbox())
+        val token = registered(phone)
+        phone.store.leaveServer()
+        runCurrent()
+        assertEquals(listOf("POST as A", "DELETE as A"), deviceCalls)
+        assertEquals(emptyMap<String, UUID>(), rows)
+        assertNull(phone.session.user)
+        assertNull("The next server gets an address of its own", phone.push.savedDeviceToken)
+        assertFalse(token.isEmpty())
+    }
+
+    @Test
+    fun leavingTheServerWithoutAnAccountForgetsTheAddressToo() = runTest {
+        val phone = phone(Inbox())
+        phone.push.registerForRemoteNotifications()
+        phone.store.leaveServer()
+        runCurrent()
+        assertNull(phone.push.savedDeviceToken)
+        assertEquals(emptyList<String>(), deviceCalls)
+    }
+
+    @Test
+    fun aTokenLeftOnAnotherServerWaitsUnderThatServersName() = runTest {
+        val other = configuration.copy(storageSuffix = "-parcels.example")
+        val phone = phone(Firebase(), other)
+        val token = registered(phone)
+        online = false
+        phone.store.signOut()
+        runCurrent()
+        online = true
+        assertEquals(token, defaults.string(forKey = NotificationDeviceKeys.REVOCATION + "-parcels.example"))
+        assertNull("Peek's own server has none to take off", defaults.string(forKey = NotificationDeviceKeys.REVOCATION))
     }
 }

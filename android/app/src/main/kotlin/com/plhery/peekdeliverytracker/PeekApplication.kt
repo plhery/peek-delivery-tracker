@@ -17,6 +17,7 @@ import com.plhery.peekdeliverytracker.core.Maintenance
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ShareInbox
+import com.plhery.peekdeliverytracker.core.ServerChoice
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.UserDefaults
 import com.plhery.peekdeliverytracker.platform.AppNotifications
@@ -30,10 +31,12 @@ import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import java.io.FileNotFoundException
 import java.time.Instant
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The process: :core reads the shared data (brand, catalog, copy, map) from the app's assets. Open for the tests' own,
@@ -147,7 +150,8 @@ open class PeekApplication : Application() {
 
     /**
      * Makes the app's stores off the main thread and starts them on it: once, when the first window asks, as the
-     * iPhone makes its stores with the app, and not for every test's process. On the main thread.
+     * iPhone makes its stores with the app, and not for every test's process; and again after a switch of servers. On
+     * the main thread.
      */
     fun makeContainer() {
         if (making) return
@@ -167,6 +171,32 @@ open class PeekApplication : Application() {
             waitingNotificationOpens = 0
             containerState.value = container
         }
+    }
+
+    /** A switch of servers under way ([switchServer]): one at a time. */
+    private var switching = false
+
+    /**
+     * Settings › Server's Switch: leaves the server the stores work with ([AppContainer.leaveServer]), then works with
+     * `choice`, null for the build's own: the choice kept for the next launch, the crash reports following it, and the
+     * stores made again for it, the windows' screens with them. Leaving goes on if the screen that asked goes; nothing
+     * changes when it fails, such as a sign-out that couldn't finish, which this throws. On the main thread.
+     */
+    suspend fun switchServer(choice: ServerChoice?) {
+        val old = container.value ?: return
+        if (switching) return
+        switching = true
+        try {
+            withContext(NonCancellable) { old.leaveServer() }
+        } finally {
+            switching = false
+        }
+        BuildSettings.use(choice, PreferencesDefaults.standard(this))
+        Store.followCrashReports(this)
+        old.close()
+        containerState.value = null
+        making = false
+        makeContainer()
     }
 
     /**

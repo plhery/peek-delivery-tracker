@@ -570,7 +570,8 @@ class ParcelStore(
     private val notificationOptOutKey = NotificationDeviceKeys.OPT_OUT
     private val nativePushRegisteredKey = "sdt.notificationsNativePushRegistered.v1"
     private val notificationOwnerKey = NotificationDeviceKeys.OWNER
-    private val nativePushRevocationKey = NotificationDeviceKeys.REVOCATION
+    /** Kept per server ([AppConfiguration.storageSuffix]): a token left on one server is taken off that one. */
+    private val nativePushRevocationKey = NotificationDeviceKeys.REVOCATION + configuration.storageSuffix
     private val demoNotificationsKey = NotificationDeviceKeys.DEMO
 
     init {
@@ -1623,6 +1624,23 @@ class ParcelStore(
         session.user?.id?.let { cache.delete(it) }
         session.forceSignOut()
         parcels = emptyList()
+    }
+
+    /**
+     * Before the app switches servers. The parcels followed here without an account stop their notifications from this
+     * server and stay on its list, for a switch back; an account signs out, with its notifications. The phone's push
+     * address goes either way, as the next server gets one of its own; the widget and the shortcut clear, and the store
+     * stops. A sign-out that fails throws, and the app stays.
+     */
+    suspend fun leaveServer() {
+        if (!isDemo) device.alertsOff()
+        if (session.isAuthenticated && !isDemo) signOut()
+        nativePushGeneration += 1
+        appActive = false
+        for (task in listOf(pollingTask, jobMonitoringTask, refreshTask, downRetryTask)) task?.cancel()
+        notifications.unregisterForRemoteNotifications()
+        notifications.clearDeviceToken()
+        clearDeliverySurfaces()
     }
 
     suspend fun signOut() {

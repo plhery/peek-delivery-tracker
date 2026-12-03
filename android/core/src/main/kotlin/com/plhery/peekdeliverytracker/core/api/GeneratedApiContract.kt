@@ -3772,6 +3772,46 @@ value class CarrierId(val rawValue: String) {
         val WorldFirst: CarrierId get() = CarrierId("world-first")
         val YayuInternational: CarrierId get() = CarrierId("yayu-international")
         val YishunSupplyChain: CarrierId get() = CarrierId("yishun-supply-chain")
+        val AnguillaPost: CarrierId get() = CarrierId("anguilla-post")
+        val BahamasPost: CarrierId get() = CarrierId("bahamas-post")
+        val BelizePost: CarrierId get() = CarrierId("belize-post")
+        val BermudaPost: CarrierId get() = CarrierId("bermuda-post")
+        val CaymanIslandsPost: CarrierId get() = CarrierId("cayman-islands-post")
+        val ComorosPost: CarrierId get() = CarrierId("comoros-post")
+        val CookIslandsPost: CarrierId get() = CarrierId("cook-islands-post")
+        val EritreaPost: CarrierId get() = CarrierId("eritrea-post")
+        val EswatiniPost: CarrierId get() = CarrierId("eswatini-post")
+        val FalklandsPost: CarrierId get() = CarrierId("falklands-post")
+        val Gampost: CarrierId get() = CarrierId("gampost")
+        val GuyanaPost: CarrierId get() = CarrierId("guyana-post")
+        val IraqiPost: CarrierId get() = CarrierId("iraqi-post")
+        val KiribatiPost: CarrierId get() = CarrierId("kiribati-post")
+        val LaPosteBenin: CarrierId get() = CarrierId("la-poste-benin")
+        val LaPosteCongo: CarrierId get() = CarrierId("la-poste-congo")
+        val LaPosteHaiti: CarrierId get() = CarrierId("la-poste-haiti")
+        val LaPosteMali: CarrierId get() = CarrierId("la-poste-mali")
+        val LaPosteTchad: CarrierId get() = CarrierId("la-poste-tchad")
+        val MalawiPost: CarrierId get() = CarrierId("malawi-post")
+        val Mauripost: CarrierId get() = CarrierId("mauripost")
+        val MicronesiaPost: CarrierId get() = CarrierId("micronesia-post")
+        val MontserratPost: CarrierId get() = CarrierId("montserrat-post")
+        val Nampost: CarrierId get() = CarrierId("nampost")
+        val NigerPoste: CarrierId get() = CarrierId("niger-poste")
+        val OcptRdc: CarrierId get() = CarrierId("ocpt-rdc")
+        val PalauPost: CarrierId get() = CarrierId("palau-post")
+        val PostaUganda: CarrierId get() = CarrierId("posta-uganda")
+        val SaintHelenaPost: CarrierId get() = CarrierId("saint-helena-post")
+        val SaintKittsAndNevisPost: CarrierId get() = CarrierId("saint-kitts-and-nevis-post")
+        val SaintVincentPost: CarrierId get() = CarrierId("saint-vincent-post")
+        val Salpost: CarrierId get() = CarrierId("salpost")
+        val Socapost: CarrierId get() = CarrierId("socapost")
+        val SolomonPost: CarrierId get() = CarrierId("solomon-post")
+        val SomaliPost: CarrierId get() = CarrierId("somali-post")
+        val Sudapost: CarrierId get() = CarrierId("sudapost")
+        val Surpost: CarrierId get() = CarrierId("surpost")
+        val TimorLestePost: CarrierId get() = CarrierId("timor-leste-post")
+        val WallisAndFutunaPost: CarrierId get() = CarrierId("wallis-and-futuna-post")
+        val YemenPost: CarrierId get() = CarrierId("yemen-post")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7503,6 +7543,46 @@ private object CarrierIdEntries3 {
         "world-first",
         "yayu-international",
         "yishun-supply-chain",
+        "anguilla-post",
+        "bahamas-post",
+        "belize-post",
+        "bermuda-post",
+        "cayman-islands-post",
+        "comoros-post",
+        "cook-islands-post",
+        "eritrea-post",
+        "eswatini-post",
+        "falklands-post",
+        "gampost",
+        "guyana-post",
+        "iraqi-post",
+        "kiribati-post",
+        "la-poste-benin",
+        "la-poste-congo",
+        "la-poste-haiti",
+        "la-poste-mali",
+        "la-poste-tchad",
+        "malawi-post",
+        "mauripost",
+        "micronesia-post",
+        "montserrat-post",
+        "nampost",
+        "niger-poste",
+        "ocpt-rdc",
+        "palau-post",
+        "posta-uganda",
+        "saint-helena-post",
+        "saint-kitts-and-nevis-post",
+        "saint-vincent-post",
+        "salpost",
+        "socapost",
+        "solomon-post",
+        "somali-post",
+        "sudapost",
+        "surpost",
+        "timor-leste-post",
+        "wallis-and-futuna-post",
+        "yemen-post",
     )
 }
 

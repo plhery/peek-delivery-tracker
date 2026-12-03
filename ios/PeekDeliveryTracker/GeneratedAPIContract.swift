@@ -3775,6 +3775,46 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let worldFirst = CarrierID(rawValue: "world-first")
     static let yayuInternational = CarrierID(rawValue: "yayu-international")
     static let yishunSupplyChain = CarrierID(rawValue: "yishun-supply-chain")
+    static let anguillaPost = CarrierID(rawValue: "anguilla-post")
+    static let bahamasPost = CarrierID(rawValue: "bahamas-post")
+    static let belizePost = CarrierID(rawValue: "belize-post")
+    static let bermudaPost = CarrierID(rawValue: "bermuda-post")
+    static let caymanIslandsPost = CarrierID(rawValue: "cayman-islands-post")
+    static let comorosPost = CarrierID(rawValue: "comoros-post")
+    static let cookIslandsPost = CarrierID(rawValue: "cook-islands-post")
+    static let eritreaPost = CarrierID(rawValue: "eritrea-post")
+    static let eswatiniPost = CarrierID(rawValue: "eswatini-post")
+    static let falklandsPost = CarrierID(rawValue: "falklands-post")
+    static let gampost = CarrierID(rawValue: "gampost")
+    static let guyanaPost = CarrierID(rawValue: "guyana-post")
+    static let iraqiPost = CarrierID(rawValue: "iraqi-post")
+    static let kiribatiPost = CarrierID(rawValue: "kiribati-post")
+    static let laPosteBenin = CarrierID(rawValue: "la-poste-benin")
+    static let laPosteCongo = CarrierID(rawValue: "la-poste-congo")
+    static let laPosteHaiti = CarrierID(rawValue: "la-poste-haiti")
+    static let laPosteMali = CarrierID(rawValue: "la-poste-mali")
+    static let laPosteTchad = CarrierID(rawValue: "la-poste-tchad")
+    static let malawiPost = CarrierID(rawValue: "malawi-post")
+    static let mauripost = CarrierID(rawValue: "mauripost")
+    static let micronesiaPost = CarrierID(rawValue: "micronesia-post")
+    static let montserratPost = CarrierID(rawValue: "montserrat-post")
+    static let nampost = CarrierID(rawValue: "nampost")
+    static let nigerPoste = CarrierID(rawValue: "niger-poste")
+    static let ocptRdc = CarrierID(rawValue: "ocpt-rdc")
+    static let palauPost = CarrierID(rawValue: "palau-post")
+    static let postaUganda = CarrierID(rawValue: "posta-uganda")
+    static let saintHelenaPost = CarrierID(rawValue: "saint-helena-post")
+    static let saintKittsAndNevisPost = CarrierID(rawValue: "saint-kitts-and-nevis-post")
+    static let saintVincentPost = CarrierID(rawValue: "saint-vincent-post")
+    static let salpost = CarrierID(rawValue: "salpost")
+    static let socapost = CarrierID(rawValue: "socapost")
+    static let solomonPost = CarrierID(rawValue: "solomon-post")
+    static let somaliPost = CarrierID(rawValue: "somali-post")
+    static let sudapost = CarrierID(rawValue: "sudapost")
+    static let surpost = CarrierID(rawValue: "surpost")
+    static let timorLestePost = CarrierID(rawValue: "timor-leste-post")
+    static let wallisAndFutunaPost = CarrierID(rawValue: "wallis-and-futuna-post")
+    static let yemenPost = CarrierID(rawValue: "yemen-post")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7483,6 +7523,46 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .worldFirst,
         .yayuInternational,
         .yishunSupplyChain,
+        .anguillaPost,
+        .bahamasPost,
+        .belizePost,
+        .bermudaPost,
+        .caymanIslandsPost,
+        .comorosPost,
+        .cookIslandsPost,
+        .eritreaPost,
+        .eswatiniPost,
+        .falklandsPost,
+        .gampost,
+        .guyanaPost,
+        .iraqiPost,
+        .kiribatiPost,
+        .laPosteBenin,
+        .laPosteCongo,
+        .laPosteHaiti,
+        .laPosteMali,
+        .laPosteTchad,
+        .malawiPost,
+        .mauripost,
+        .micronesiaPost,
+        .montserratPost,
+        .nampost,
+        .nigerPoste,
+        .ocptRdc,
+        .palauPost,
+        .postaUganda,
+        .saintHelenaPost,
+        .saintKittsAndNevisPost,
+        .saintVincentPost,
+        .salpost,
+        .socapost,
+        .solomonPost,
+        .somaliPost,
+        .sudapost,
+        .surpost,
+        .timorLestePost,
+        .wallisAndFutunaPost,
+        .yemenPost,
     ]
 
     init(from decoder: Decoder) throws {

@@ -114776,6 +114776,1671 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "http://dgzs.rtb56.com/track_query.aspx"
+    },
+    "ahf": {
+      "displayName": "AHF",
+      "aliases": [
+        "AHF - Transportes Frigoríficos Europeus"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#0078b9",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ahf"
+      },
+      "trackingUrlTemplate": "https://ahf.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ahf.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ahf.pt/pt/tracking"
+    },
+    "albicarv": {
+      "displayName": "Albicarv",
+      "aliases": [
+        "Albicarv - Transportes e Logística Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#c55535",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "albicarv"
+      },
+      "trackingUrlTemplate": "https://portal.ibero4.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.ibero4.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.ibero4.pt/pt/tracking"
+    },
+    "arautoexpresso": {
+      "displayName": "Arautoexpresso",
+      "aliases": [
+        "Arauto Expresso",
+        "Arauto Expresso - Transportes, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#951914",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "arautoexpresso"
+      },
+      "trackingUrlTemplate": "https://arautoexpresso.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "arautoexpresso.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://arautoexpresso.pt/pt/tracking"
+    },
+    "atcs": {
+      "displayName": "ATCS",
+      "aliases": [
+        "ATCS - Transportes Pesados",
+        "Auto-Transportadora Central Sanjoanense Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#1d1d1b",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "atcs"
+      },
+      "trackingUrlTemplate": "https://atcs.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "atcs.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://atcs.pt/pt/tracking"
+    },
+    "ava-logistics": {
+      "displayName": "AVA Logistics",
+      "aliases": [
+        "AVA Transportes, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#003098",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ava-logistics"
+      },
+      "trackingUrlTemplate": "https://logistics.avatrans.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "logistics.avatrans.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://logistics.avatrans.pt/pt/tracking"
+    },
+    "brosimoes": {
+      "displayName": "Brosimões",
+      "aliases": [
+        "Brosimões Lda",
+        "Brosimões - Transportes"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#1d1d1b",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "brosimoes"
+      },
+      "trackingUrlTemplate": "https://brosimoes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "brosimoes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://brosimoes.pt/pt/tracking"
+    },
+    "bvb-expresso": {
+      "displayName": "BVB Expresso",
+      "aliases": [
+        "Bvb Expresso, Unipessoal Lda",
+        "BVBEXPRESSO - Estafetagem"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#012a62",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "bvb-expresso"
+      },
+      "trackingUrlTemplate": "https://bvbexpresso.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "bvbexpresso.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://bvbexpresso.pt/pt/tracking"
+    },
+    "canguru-expedito": {
+      "displayName": "Canguru Expedito",
+      "aliases": [
+        "Canguru Expedito - Lda",
+        "Canguru Expedito - Transportes Urgentes"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#161717",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "canguru-expedito"
+      },
+      "trackingUrlTemplate": "https://canguruexpedito.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "canguruexpedito.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://canguruexpedito.pt/pt/tracking"
+    },
+    "categorinauta": {
+      "displayName": "Categorinauta",
+      "countries": [
+        "PT"
+      ],
+      "color": "#13a868",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "categorinauta"
+      },
+      "trackingUrlTemplate": "https://categorinauta.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "categorinauta.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://categorinauta.com/pt/tracking"
+    },
+    "ccb-logistica": {
+      "displayName": "CCB Logística",
+      "aliases": [
+        "CCB - Operador Logística",
+        "CCB - Operador Logística, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#1a62aa",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ccb-logistica"
+      },
+      "trackingUrlTemplate": "https://ccblogistica.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "ccblogistica.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ccblogistica.pt/pt/tracking"
+    },
+    "cintilante-rota": {
+      "displayName": "Cintilante Rota",
+      "aliases": [
+        "Cintilante Rota Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#bb7c0a",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cintilante-rota"
+      },
+      "trackingUrlTemplate": "https://cintilanterota.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "cintilanterota.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cintilanterota.pt/pt/tracking"
+    },
+    "corrida-do-tempo": {
+      "displayName": "Corrida do Tempo",
+      "aliases": [
+        "Corrida do Tempo - Serviço de Estafetas"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#f6a800",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "corrida-do-tempo"
+      },
+      "trackingUrlTemplate": "https://corridadotempo.pt/seguir-servico?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "corridadotempo.pt"
+          ],
+          "pathPattern": "^/(?:(?:pt|en)/)?seguir-servico/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://corridadotempo.pt/seguir-servico"
+    },
+    "dgr-transportes": {
+      "displayName": "DGR Transportes",
+      "aliases": [
+        "DGR Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ed5617",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dgr-transportes"
+      },
+      "trackingUrlTemplate": "https://dgr.com.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "dgr.com.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dgr.com.pt/pt/tracking"
+    },
+    "dicargo": {
+      "displayName": "Dicargo",
+      "aliases": [
+        "Dicargo Transportes, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#71a848",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "dicargo"
+      },
+      "trackingUrlTemplate": "https://portal.dicargo.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.dicargo.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.dicargo.pt/pt/tracking"
+    },
+    "duartrans": {
+      "displayName": "Duartrans",
+      "aliases": [
+        "Duartrans - Transportes de Mercadorias Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#126312",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "duartrans"
+      },
+      "trackingUrlTemplate": "https://duartrans.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "duartrans.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://duartrans.pt/pt/tracking"
+    },
+    "elevate-pack": {
+      "displayName": "Elevate Pack",
+      "countries": [
+        "PT"
+      ],
+      "color": "#e53020",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "elevate-pack"
+      },
+      "trackingUrlTemplate": "https://logistica.elevatepack.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "logistica.elevatepack.com"
+          ],
+          "pathPattern": "^/(?:(?:pt|en)/)?tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://logistica.elevatepack.com/pt/tracking"
+    },
+    "expressdaire": {
+      "displayName": "Expressdaire",
+      "aliases": [
+        "Expressdaire - Transportes de Mercadorias"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#005f8e",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "expressdaire"
+      },
+      "trackingUrlTemplate": "https://expressdaire.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "expressdaire.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://expressdaire.pt/pt/tracking"
+    },
+    "expresso-lousaestradas": {
+      "displayName": "Expresso Lousaestradas",
+      "aliases": [
+        "Expresso Lousaestradas - Transporte de Mercadorias"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ee3325",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "expresso-lousaestradas"
+      },
+      "trackingUrlTemplate": "https://expresso.lousaestradas.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "expresso.lousaestradas.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://expresso.lousaestradas.pt/pt/tracking"
+    },
+    "final-mile-pt": {
+      "displayName": "Final Mile",
+      "aliases": [
+        "Final Mile Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#0b0b0b",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "final-mile-pt"
+      },
+      "trackingUrlTemplate": "https://finalmile.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "finalmile.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://finalmile.pt/pt/tracking"
+    },
+    "fvp-transportes": {
+      "displayName": "FVP Transportes",
+      "countries": [
+        "PT"
+      ],
+      "color": "#f8971d",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "fvp-transportes"
+      },
+      "trackingUrlTemplate": "https://fvptransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "fvptransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://fvptransportes.pt/pt/tracking"
+    },
+    "giro-carga": {
+      "displayName": "Giro Carga",
+      "aliases": [
+        "Giro Carga - Gestão de Cargas, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#293380",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "giro-carga"
+      },
+      "trackingUrlTemplate": "https://girocarga.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "girocarga.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://girocarga.pt/pt/tracking"
+    },
+    "gondostop": {
+      "displayName": "Gondostop",
+      "aliases": [
+        "Gondostop, Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#13528d",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "gondostop"
+      },
+      "trackingUrlTemplate": "https://gondostop.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "gondostop.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://gondostop.pt/pt/tracking"
+    },
+    "grupinter": {
+      "displayName": "Grupinter",
+      "aliases": [
+        "Grupinter - Transportes e Distribuição"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ee7c00",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "grupinter"
+      },
+      "trackingUrlTemplate": "https://grupinter.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "grupinter.pt"
+          ],
+          "pathPattern": "^/(?:(?:pt|en)/)?tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://grupinter.pt/pt/tracking"
+    },
+    "hd-transportes": {
+      "displayName": "HD Transportes",
+      "countries": [
+        "PT"
+      ],
+      "color": "#e8262c",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hd-transportes"
+      },
+      "trackingUrlTemplate": "https://hdtransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "hdtransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hdtransportes.pt/pt/tracking"
+    },
+    "hj-transportes": {
+      "displayName": "HJ Transportes",
+      "aliases": [
+        "Horas & Jornadas, Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#641311",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hj-transportes"
+      },
+      "trackingUrlTemplate": "https://hjtransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "hjtransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hjtransportes.pt/pt/tracking"
+    },
+    "ibero4-spain": {
+      "displayName": "Ibero4 Spain",
+      "aliases": [
+        "Ibero4 Logistics, S.L."
+      ],
+      "countries": [
+        "ES"
+      ],
+      "color": "#c55535",
+      "selectable": true,
+      "timezone": "Europe/Madrid",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ibero4-spain"
+      },
+      "trackingUrlTemplate": "https://spain.ibero4.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "spain.ibero4.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://spain.ibero4.pt/pt/tracking"
+    },
+    "impactexpress-pt": {
+      "displayName": "Impactexpress Portugal",
+      "aliases": [
+        "Impactexpress - Transportes e Logística",
+        "Wild Reasons - Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#009247",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "impactexpress-pt"
+      },
+      "trackingUrlTemplate": "https://impactexpress.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "impactexpress.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://impactexpress.pt/pt/tracking"
+    },
+    "installog": {
+      "displayName": "Installog",
+      "aliases": [
+        "Installog - Logística e Transporte"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#003a66",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "installog"
+      },
+      "trackingUrlTemplate": "https://installog.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "installog.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://installog.pt/pt/tracking"
+    },
+    "invicta-cargo": {
+      "displayName": "Invicta Cargo",
+      "aliases": [
+        "Enseada Insólita Transportes Unipessoal"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#211915",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "invicta-cargo"
+      },
+      "trackingUrlTemplate": "https://invictacargo.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "invictacargo.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://invictacargo.pt/pt/tracking"
+    },
+    "je-transportes": {
+      "displayName": "JE Transportes",
+      "aliases": [
+        "Jorge Esteves Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#da251c",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "je-transportes"
+      },
+      "trackingUrlTemplate": "https://jetransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "jetransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://jetransportes.pt/pt/tracking"
+    },
+    "magf-transportes": {
+      "displayName": "MAGF Transportes",
+      "aliases": [
+        "Marco Antonio Guedes da Fonte - Transportes Unipessoal"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#cb9c42",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "magf-transportes"
+      },
+      "trackingUrlTemplate": "https://magftransportes.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "magftransportes.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://magftransportes.com/pt/tracking"
+    },
+    "mar-dafrica": {
+      "displayName": "Mar Dafrica",
+      "aliases": [
+        "Mar Dafrica - Transportes, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#312783",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mar-dafrica"
+      },
+      "trackingUrlTemplate": "https://mardafrica.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mardafrica.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mardafrica.pt/pt/tracking"
+    },
+    "mascas-transportes": {
+      "displayName": "Mascas Transportes",
+      "countries": [
+        "PT"
+      ],
+      "color": "#faaf3b",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mascas-transportes"
+      },
+      "trackingUrlTemplate": "https://mascastransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mascastransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mascastransportes.pt/pt/tracking"
+    },
+    "metro-frotas": {
+      "displayName": "Metro Frotas",
+      "aliases": [
+        "Metrofrotas, Unipessoal, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#28509f",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "metro-frotas"
+      },
+      "trackingUrlTemplate": "https://metrofrotas.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "metrofrotas.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://metrofrotas.com/pt/tracking"
+    },
+    "milan-logistica": {
+      "displayName": "Milan Transportes e Logística",
+      "aliases": [
+        "Katleen Milan Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#993366",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "milan-logistica"
+      },
+      "trackingUrlTemplate": "https://milanlogistica.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "milanlogistica.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://milanlogistica.com/pt/tracking"
+    },
+    "mondego-express": {
+      "displayName": "Mondego Express",
+      "aliases": [
+        "Código Remoto - Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#e87018",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mondego-express"
+      },
+      "trackingUrlTemplate": "https://mondegoexpress.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "mondegoexpress.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mondegoexpress.pt/pt/tracking"
+    },
+    "nmx-transportes": {
+      "displayName": "NMX Transportes",
+      "countries": [
+        "PT"
+      ],
+      "color": "#f16522",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "nmx-transportes"
+      },
+      "trackingUrlTemplate": "https://nmxtransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "nmxtransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://nmxtransportes.pt/pt/tracking"
+    },
+    "on-time-services": {
+      "displayName": "On Time Services",
+      "countries": [
+        "PT"
+      ],
+      "color": "#d41116",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "on-time-services"
+      },
+      "trackingUrlTemplate": "https://on-time.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "on-time.pt"
+          ],
+          "pathPattern": "^/(?:pt|en|es)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://on-time.pt/pt/tracking"
+    },
+    "pedro-cambeiro": {
+      "displayName": "Pedro Cambeiro Transportes",
+      "aliases": [
+        "Pedro Cambeiro Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ec151e",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "pedro-cambeiro"
+      },
+      "trackingUrlTemplate": "https://pctransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "pctransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://pctransportes.pt/pt/tracking"
+    },
+    "postlog": {
+      "displayName": "PostLog",
+      "aliases": [
+        "Postlog - Serviços Postais, Unipessoal"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#f05223",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "postlog"
+      },
+      "trackingUrlTemplate": "https://postlog.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "postlog.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://postlog.pt/pt/tracking"
+    },
+    "roliberica": {
+      "displayName": "Rolibérica",
+      "aliases": [
+        "Rolibérica, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ed6e00",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "roliberica"
+      },
+      "trackingUrlTemplate": "https://roliberica.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "roliberica.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://roliberica.pt/pt/tracking"
+    },
+    "rota-invulgar": {
+      "displayName": "Rota Invulgar",
+      "aliases": [
+        "Algo Invulgar Unipessoal"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ec7013",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rota-invulgar"
+      },
+      "trackingUrlTemplate": "https://rotainvulgar.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rotainvulgar.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rotainvulgar.pt/pt/tracking"
+    },
+    "rotas-e-andancas": {
+      "displayName": "Rotas & Andanças",
+      "aliases": [
+        "Rotas & Andanças, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#ef6126",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rotas-e-andancas"
+      },
+      "trackingUrlTemplate": "https://rotaseandancas.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "rotaseandancas.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rotaseandancas.pt/pt/tracking"
+    },
+    "sopostal": {
+      "displayName": "Sopostal",
+      "aliases": [
+        "Sopostal - Transporte Urgente"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#f08220",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sopostal"
+      },
+      "trackingUrlTemplate": "https://sopostal.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "sopostal.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://sopostal.pt/pt/tracking"
+    },
+    "tomadica": {
+      "displayName": "Transportes Rodoviários Tomadica",
+      "aliases": [
+        "Tomadica"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#1877bd",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tomadica"
+      },
+      "trackingUrlTemplate": "https://portal.trtomadica.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.trtomadica.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.trtomadica.pt/pt/tracking"
+    },
+    "tortuga-veloz": {
+      "displayName": "Tortuga Veloz",
+      "aliases": [
+        "Tortuga Veloz, Unipessoal"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#1731af",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tortuga-veloz"
+      },
+      "trackingUrlTemplate": "https://tortugaveloz.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "tortugaveloz.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tortugaveloz.pt/pt/tracking"
+    },
+    "transjol": {
+      "displayName": "Transjol",
+      "aliases": [
+        "Transjol - Transportes e Equipamentos"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#e30613",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transjol"
+      },
+      "trackingUrlTemplate": "https://portal.transjol.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transjol.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.transjol.pt/pt/tracking"
+    },
+    "translamelas": {
+      "displayName": "Translamelas",
+      "aliases": [
+        "Translamelas - Transportes Rodoviários"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#fd0001",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "translamelas"
+      },
+      "trackingUrlTemplate": "https://translamelas.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "translamelas.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://translamelas.com/pt/tracking"
+    },
+    "transnate": {
+      "displayName": "Transnate",
+      "aliases": [
+        "Transnate - Transportes Internacionais S.A."
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#172983",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transnate"
+      },
+      "trackingUrlTemplate": "https://logistica.transnate.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "logistica.transnate.com"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://logistica.transnate.com/pt/tracking"
+    },
+    "transnil": {
+      "displayName": "Transnil",
+      "aliases": [
+        "Transnil Transportes S.A."
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#f58220",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transnil"
+      },
+      "trackingUrlTemplate": "https://portal.transnil.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "portal.transnil.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://portal.transnil.pt/pt/tracking"
+    },
+    "transnos": {
+      "displayName": "Transnos",
+      "aliases": [
+        "Transnos - Transporte & Logística"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#00963f",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transnos"
+      },
+      "trackingUrlTemplate": "https://transnos.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "transnos.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://transnos.pt/pt/tracking"
+    },
+    "transportes-cardoso-irmao": {
+      "displayName": "Transportes Cardoso & Irmão",
+      "aliases": [
+        "TCI - Transportes Cardoso e Irmão",
+        "TCI - Cardoso & Irmão, S.A."
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#fdbf0f",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transportes-cardoso-irmao"
+      },
+      "trackingUrlTemplate": "https://cardosoirmao.com/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "cardosoirmao.com"
+          ],
+          "pathPattern": "^/(?:(?:pt|en)/)?tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cardosoirmao.com/pt/tracking"
+    },
+    "transsourense": {
+      "displayName": "Transsourense",
+      "aliases": [
+        "Transsourense - Transportes Sourenses, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#1b4faf",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transsourense"
+      },
+      "trackingUrlTemplate": "https://transsourense.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "transsourense.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://transsourense.pt/pt/tracking"
+    },
+    "velocity-rush": {
+      "displayName": "Velocity Rush",
+      "aliases": [
+        "Velocityrush, Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#000000",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "velocity-rush"
+      },
+      "trackingUrlTemplate": "https://velocityrush.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "velocityrush.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://velocityrush.pt/pt/tracking"
+    },
+    "vmr-transportes": {
+      "displayName": "VMR Transportes",
+      "aliases": [
+        "VMR - Transporte Mercadorias",
+        "Virgulaominuto Unipessoal Lda"
+      ],
+      "countries": [
+        "PT"
+      ],
+      "color": "#0039d2",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "vmr-transportes"
+      },
+      "trackingUrlTemplate": "https://vmrtransportes.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "vmrtransportes.pt"
+          ],
+          "pathPattern": "^/(?:pt|en)/tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://vmrtransportes.pt/pt/tracking"
+    },
+    "voam": {
+      "displayName": "VOAM",
+      "countries": [
+        "PT"
+      ],
+      "color": "#474747",
+      "selectable": true,
+      "timezone": "Europe/Lisbon",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "voam"
+      },
+      "trackingUrlTemplate": "https://voam.pt/pt/tracking?tracking={trackingNumber}",
+      "linkRules": [
+        {
+          "domains": [
+            "voam.pt"
+          ],
+          "pathPattern": "^/(?:(?:pt|en)/)?tracking/?$",
+          "params": [
+            "tracking"
+          ]
+        }
+      ],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://voam.pt/pt/tracking"
     }
   },
   "servers": [
@@ -122815,7 +124480,63 @@
           "yiman-supply-chain",
           "yiya-international",
           "yunjiang-logistics",
-          "zhongsen"
+          "zhongsen",
+          "ahf",
+          "albicarv",
+          "arautoexpresso",
+          "atcs",
+          "ava-logistics",
+          "brosimoes",
+          "bvb-expresso",
+          "canguru-expedito",
+          "categorinauta",
+          "ccb-logistica",
+          "cintilante-rota",
+          "corrida-do-tempo",
+          "dgr-transportes",
+          "dicargo",
+          "duartrans",
+          "elevate-pack",
+          "expressdaire",
+          "expresso-lousaestradas",
+          "final-mile-pt",
+          "fvp-transportes",
+          "giro-carga",
+          "gondostop",
+          "grupinter",
+          "hd-transportes",
+          "hj-transportes",
+          "ibero4-spain",
+          "impactexpress-pt",
+          "installog",
+          "invicta-cargo",
+          "je-transportes",
+          "magf-transportes",
+          "mar-dafrica",
+          "mascas-transportes",
+          "metro-frotas",
+          "milan-logistica",
+          "mondego-express",
+          "nmx-transportes",
+          "on-time-services",
+          "pedro-cambeiro",
+          "postlog",
+          "roliberica",
+          "rota-invulgar",
+          "rotas-e-andancas",
+          "sopostal",
+          "tomadica",
+          "tortuga-veloz",
+          "transjol",
+          "translamelas",
+          "transnate",
+          "transnil",
+          "transnos",
+          "transportes-cardoso-irmao",
+          "transsourense",
+          "velocity-rush",
+          "vmr-transportes",
+          "voam"
         ]
       },
       "Stage": {

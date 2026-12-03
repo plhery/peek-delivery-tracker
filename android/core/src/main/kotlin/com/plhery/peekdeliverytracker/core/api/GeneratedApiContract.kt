@@ -3659,6 +3659,62 @@ value class CarrierId(val rawValue: String) {
         val YiyaInternational: CarrierId get() = CarrierId("yiya-international")
         val YunjiangLogistics: CarrierId get() = CarrierId("yunjiang-logistics")
         val Zhongsen: CarrierId get() = CarrierId("zhongsen")
+        val Ahf: CarrierId get() = CarrierId("ahf")
+        val Albicarv: CarrierId get() = CarrierId("albicarv")
+        val Arautoexpresso: CarrierId get() = CarrierId("arautoexpresso")
+        val Atcs: CarrierId get() = CarrierId("atcs")
+        val AvaLogistics: CarrierId get() = CarrierId("ava-logistics")
+        val Brosimoes: CarrierId get() = CarrierId("brosimoes")
+        val BvbExpresso: CarrierId get() = CarrierId("bvb-expresso")
+        val CanguruExpedito: CarrierId get() = CarrierId("canguru-expedito")
+        val Categorinauta: CarrierId get() = CarrierId("categorinauta")
+        val CcbLogistica: CarrierId get() = CarrierId("ccb-logistica")
+        val CintilanteRota: CarrierId get() = CarrierId("cintilante-rota")
+        val CorridaDoTempo: CarrierId get() = CarrierId("corrida-do-tempo")
+        val DgrTransportes: CarrierId get() = CarrierId("dgr-transportes")
+        val Dicargo: CarrierId get() = CarrierId("dicargo")
+        val Duartrans: CarrierId get() = CarrierId("duartrans")
+        val ElevatePack: CarrierId get() = CarrierId("elevate-pack")
+        val Expressdaire: CarrierId get() = CarrierId("expressdaire")
+        val ExpressoLousaestradas: CarrierId get() = CarrierId("expresso-lousaestradas")
+        val FinalMilePt: CarrierId get() = CarrierId("final-mile-pt")
+        val FvpTransportes: CarrierId get() = CarrierId("fvp-transportes")
+        val GiroCarga: CarrierId get() = CarrierId("giro-carga")
+        val Gondostop: CarrierId get() = CarrierId("gondostop")
+        val Grupinter: CarrierId get() = CarrierId("grupinter")
+        val HdTransportes: CarrierId get() = CarrierId("hd-transportes")
+        val HjTransportes: CarrierId get() = CarrierId("hj-transportes")
+        val Ibero4Spain: CarrierId get() = CarrierId("ibero4-spain")
+        val ImpactexpressPt: CarrierId get() = CarrierId("impactexpress-pt")
+        val Installog: CarrierId get() = CarrierId("installog")
+        val InvictaCargo: CarrierId get() = CarrierId("invicta-cargo")
+        val JeTransportes: CarrierId get() = CarrierId("je-transportes")
+        val MagfTransportes: CarrierId get() = CarrierId("magf-transportes")
+        val MarDafrica: CarrierId get() = CarrierId("mar-dafrica")
+        val MascasTransportes: CarrierId get() = CarrierId("mascas-transportes")
+        val MetroFrotas: CarrierId get() = CarrierId("metro-frotas")
+        val MilanLogistica: CarrierId get() = CarrierId("milan-logistica")
+        val MondegoExpress: CarrierId get() = CarrierId("mondego-express")
+        val NmxTransportes: CarrierId get() = CarrierId("nmx-transportes")
+        val OnTimeServices: CarrierId get() = CarrierId("on-time-services")
+        val PedroCambeiro: CarrierId get() = CarrierId("pedro-cambeiro")
+        val Postlog: CarrierId get() = CarrierId("postlog")
+        val Roliberica: CarrierId get() = CarrierId("roliberica")
+        val RotaInvulgar: CarrierId get() = CarrierId("rota-invulgar")
+        val RotasEAndancas: CarrierId get() = CarrierId("rotas-e-andancas")
+        val Sopostal: CarrierId get() = CarrierId("sopostal")
+        val Tomadica: CarrierId get() = CarrierId("tomadica")
+        val TortugaVeloz: CarrierId get() = CarrierId("tortuga-veloz")
+        val Transjol: CarrierId get() = CarrierId("transjol")
+        val Translamelas: CarrierId get() = CarrierId("translamelas")
+        val Transnate: CarrierId get() = CarrierId("transnate")
+        val Transnil: CarrierId get() = CarrierId("transnil")
+        val Transnos: CarrierId get() = CarrierId("transnos")
+        val TransportesCardosoIrmao: CarrierId get() = CarrierId("transportes-cardoso-irmao")
+        val Transsourense: CarrierId get() = CarrierId("transsourense")
+        val VelocityRush: CarrierId get() = CarrierId("velocity-rush")
+        val VmrTransportes: CarrierId get() = CarrierId("vmr-transportes")
+        val Voam: CarrierId get() = CarrierId("voam")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7277,6 +7333,62 @@ private object CarrierIdEntries3 {
         "yiya-international",
         "yunjiang-logistics",
         "zhongsen",
+        "ahf",
+        "albicarv",
+        "arautoexpresso",
+        "atcs",
+        "ava-logistics",
+        "brosimoes",
+        "bvb-expresso",
+        "canguru-expedito",
+        "categorinauta",
+        "ccb-logistica",
+        "cintilante-rota",
+        "corrida-do-tempo",
+        "dgr-transportes",
+        "dicargo",
+        "duartrans",
+        "elevate-pack",
+        "expressdaire",
+        "expresso-lousaestradas",
+        "final-mile-pt",
+        "fvp-transportes",
+        "giro-carga",
+        "gondostop",
+        "grupinter",
+        "hd-transportes",
+        "hj-transportes",
+        "ibero4-spain",
+        "impactexpress-pt",
+        "installog",
+        "invicta-cargo",
+        "je-transportes",
+        "magf-transportes",
+        "mar-dafrica",
+        "mascas-transportes",
+        "metro-frotas",
+        "milan-logistica",
+        "mondego-express",
+        "nmx-transportes",
+        "on-time-services",
+        "pedro-cambeiro",
+        "postlog",
+        "roliberica",
+        "rota-invulgar",
+        "rotas-e-andancas",
+        "sopostal",
+        "tomadica",
+        "tortuga-veloz",
+        "transjol",
+        "translamelas",
+        "transnate",
+        "transnil",
+        "transnos",
+        "transportes-cardoso-irmao",
+        "transsourense",
+        "velocity-rush",
+        "vmr-transportes",
+        "voam",
     )
 }
 

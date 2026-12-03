@@ -3662,6 +3662,62 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let yiyaInternational = CarrierID(rawValue: "yiya-international")
     static let yunjiangLogistics = CarrierID(rawValue: "yunjiang-logistics")
     static let zhongsen = CarrierID(rawValue: "zhongsen")
+    static let ahf = CarrierID(rawValue: "ahf")
+    static let albicarv = CarrierID(rawValue: "albicarv")
+    static let arautoexpresso = CarrierID(rawValue: "arautoexpresso")
+    static let atcs = CarrierID(rawValue: "atcs")
+    static let avaLogistics = CarrierID(rawValue: "ava-logistics")
+    static let brosimoes = CarrierID(rawValue: "brosimoes")
+    static let bvbExpresso = CarrierID(rawValue: "bvb-expresso")
+    static let canguruExpedito = CarrierID(rawValue: "canguru-expedito")
+    static let categorinauta = CarrierID(rawValue: "categorinauta")
+    static let ccbLogistica = CarrierID(rawValue: "ccb-logistica")
+    static let cintilanteRota = CarrierID(rawValue: "cintilante-rota")
+    static let corridaDoTempo = CarrierID(rawValue: "corrida-do-tempo")
+    static let dgrTransportes = CarrierID(rawValue: "dgr-transportes")
+    static let dicargo = CarrierID(rawValue: "dicargo")
+    static let duartrans = CarrierID(rawValue: "duartrans")
+    static let elevatePack = CarrierID(rawValue: "elevate-pack")
+    static let expressdaire = CarrierID(rawValue: "expressdaire")
+    static let expressoLousaestradas = CarrierID(rawValue: "expresso-lousaestradas")
+    static let finalMilePt = CarrierID(rawValue: "final-mile-pt")
+    static let fvpTransportes = CarrierID(rawValue: "fvp-transportes")
+    static let giroCarga = CarrierID(rawValue: "giro-carga")
+    static let gondostop = CarrierID(rawValue: "gondostop")
+    static let grupinter = CarrierID(rawValue: "grupinter")
+    static let hdTransportes = CarrierID(rawValue: "hd-transportes")
+    static let hjTransportes = CarrierID(rawValue: "hj-transportes")
+    static let ibero4Spain = CarrierID(rawValue: "ibero4-spain")
+    static let impactexpressPt = CarrierID(rawValue: "impactexpress-pt")
+    static let installog = CarrierID(rawValue: "installog")
+    static let invictaCargo = CarrierID(rawValue: "invicta-cargo")
+    static let jeTransportes = CarrierID(rawValue: "je-transportes")
+    static let magfTransportes = CarrierID(rawValue: "magf-transportes")
+    static let marDafrica = CarrierID(rawValue: "mar-dafrica")
+    static let mascasTransportes = CarrierID(rawValue: "mascas-transportes")
+    static let metroFrotas = CarrierID(rawValue: "metro-frotas")
+    static let milanLogistica = CarrierID(rawValue: "milan-logistica")
+    static let mondegoExpress = CarrierID(rawValue: "mondego-express")
+    static let nmxTransportes = CarrierID(rawValue: "nmx-transportes")
+    static let onTimeServices = CarrierID(rawValue: "on-time-services")
+    static let pedroCambeiro = CarrierID(rawValue: "pedro-cambeiro")
+    static let postlog = CarrierID(rawValue: "postlog")
+    static let roliberica = CarrierID(rawValue: "roliberica")
+    static let rotaInvulgar = CarrierID(rawValue: "rota-invulgar")
+    static let rotasEAndancas = CarrierID(rawValue: "rotas-e-andancas")
+    static let sopostal = CarrierID(rawValue: "sopostal")
+    static let tomadica = CarrierID(rawValue: "tomadica")
+    static let tortugaVeloz = CarrierID(rawValue: "tortuga-veloz")
+    static let transjol = CarrierID(rawValue: "transjol")
+    static let translamelas = CarrierID(rawValue: "translamelas")
+    static let transnate = CarrierID(rawValue: "transnate")
+    static let transnil = CarrierID(rawValue: "transnil")
+    static let transnos = CarrierID(rawValue: "transnos")
+    static let transportesCardosoIrmao = CarrierID(rawValue: "transportes-cardoso-irmao")
+    static let transsourense = CarrierID(rawValue: "transsourense")
+    static let velocityRush = CarrierID(rawValue: "velocity-rush")
+    static let vmrTransportes = CarrierID(rawValue: "vmr-transportes")
+    static let voam = CarrierID(rawValue: "voam")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7257,6 +7313,62 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .yiyaInternational,
         .yunjiangLogistics,
         .zhongsen,
+        .ahf,
+        .albicarv,
+        .arautoexpresso,
+        .atcs,
+        .avaLogistics,
+        .brosimoes,
+        .bvbExpresso,
+        .canguruExpedito,
+        .categorinauta,
+        .ccbLogistica,
+        .cintilanteRota,
+        .corridaDoTempo,
+        .dgrTransportes,
+        .dicargo,
+        .duartrans,
+        .elevatePack,
+        .expressdaire,
+        .expressoLousaestradas,
+        .finalMilePt,
+        .fvpTransportes,
+        .giroCarga,
+        .gondostop,
+        .grupinter,
+        .hdTransportes,
+        .hjTransportes,
+        .ibero4Spain,
+        .impactexpressPt,
+        .installog,
+        .invictaCargo,
+        .jeTransportes,
+        .magfTransportes,
+        .marDafrica,
+        .mascasTransportes,
+        .metroFrotas,
+        .milanLogistica,
+        .mondegoExpress,
+        .nmxTransportes,
+        .onTimeServices,
+        .pedroCambeiro,
+        .postlog,
+        .roliberica,
+        .rotaInvulgar,
+        .rotasEAndancas,
+        .sopostal,
+        .tomadica,
+        .tortugaVeloz,
+        .transjol,
+        .translamelas,
+        .transnate,
+        .transnil,
+        .transnos,
+        .transportesCardosoIrmao,
+        .transsourense,
+        .velocityRush,
+        .vmrTransportes,
+        .voam,
     ]
 
     init(from decoder: Decoder) throws {

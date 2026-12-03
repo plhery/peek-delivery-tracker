@@ -28378,6 +28378,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-prosledyavane-na-pratka",
+      "title": "Проследяване на PostNL: номера, статуси и пратки в чужбина",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-prosledyavane",
@@ -28860,6 +28868,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-entopismos-dematos",
+      "title": "Εντοπισμός PostNL: αριθμοί, καταστάσεις, διεθνής παράδοση",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-parakolouthisi",
@@ -29278,6 +29294,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-pracenje-posiljke",
+      "title": "PostNL praćenje: brojevi, statusi i dostava u inozemstvu",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-pracenje-posiljke",
@@ -29688,6 +29712,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-sledenje-posiljki",
+      "title": "PostNL sledenje: številke, statusi in dostava v tujini",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sledenje-posiljke",
@@ -30096,6 +30128,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "„iMile“ siuntų sekimas: numeriai, būsenos ir kas pristato",
       "name": "iMile",
       "color": "#0032a0"
+    },
+    {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-siuntos-sekimas",
+      "title": "PostNL sekimas: numeriai, būsenos ir pristatymas užsienyje",
+      "name": "PostNL",
+      "color": "#ef7d00"
     },
     {
       "id": "dhlink",
@@ -30532,6 +30572,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-sutijuma-sekosana",
+      "title": "PostNL izsekošana: numuri, statusi un piegāde ārzemēs",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sutijuma-izsekosana",
@@ -30940,6 +30988,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "iMile paki jälgimine: numbrid, staatused ja kohaletoimetaja",
       "name": "iMile",
       "color": "#0032a0"
+    },
+    {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-paki-jalgimine",
+      "title": "PostNL jälgimine: numbrid, staatused ja tarne välismaale",
+      "name": "PostNL",
+      "color": "#ef7d00"
     },
     {
       "id": "dhlink",
@@ -31366,6 +31422,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "iMile praćenje: brojevi, statusi i ko dostavlja",
       "name": "iMile",
       "color": "#0032a0"
+    },
+    {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-pracenje-posiljke",
+      "title": "PostNL praćenje: brojevi, statusi i dostava u inostranstvu",
+      "name": "PostNL",
+      "color": "#ef7d00"
     },
     {
       "id": "dhlink",

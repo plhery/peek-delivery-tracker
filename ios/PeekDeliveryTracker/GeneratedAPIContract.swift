@@ -3633,6 +3633,35 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let zhuoxunCrossBorder = CarrierID(rawValue: "zhuoxun-cross-border")
     static let huanyiInternational = CarrierID(rawValue: "huanyi-international")
     static let tocinda = CarrierID(rawValue: "tocinda")
+    static let bendaLogistics = CarrierID(rawValue: "benda-logistics")
+    static let dongyiInternational = CarrierID(rawValue: "dongyi-international")
+    static let fanzhirun = CarrierID(rawValue: "fanzhirun")
+    static let guangzhouHongshitong = CarrierID(rawValue: "guangzhou-hongshitong")
+    static let haoyao = CarrierID(rawValue: "haoyao")
+    static let huashuoInternational = CarrierID(rawValue: "huashuo-international")
+    static let huoyouTianxia = CarrierID(rawValue: "huoyou-tianxia")
+    static let jaspost = CarrierID(rawValue: "jaspost")
+    static let jieweiInternational = CarrierID(rawValue: "jiewei-international")
+    static let kcsExpress = CarrierID(rawValue: "kcs-express")
+    static let libaoTongxu = CarrierID(rawValue: "libao-tongxu")
+    static let ousuInternational = CarrierID(rawValue: "ousu-international")
+    static let qibingSupplyChain = CarrierID(rawValue: "qibing-supply-chain")
+    static let raydoLogistics = CarrierID(rawValue: "raydo-logistics")
+    static let saifeiLogistics = CarrierID(rawValue: "saifei-logistics")
+    static let senfan = CarrierID(rawValue: "senfan")
+    static let senlei = CarrierID(rawValue: "senlei")
+    static let shangliuSupplyChain = CarrierID(rawValue: "shangliu-supply-chain")
+    static let shiqiInternational = CarrierID(rawValue: "shiqi-international")
+    static let uclLogistics = CarrierID(rawValue: "ucl-logistics")
+    static let wangtongFreight = CarrierID(rawValue: "wangtong-freight")
+    static let weidaInternational = CarrierID(rawValue: "weida-international")
+    static let wochiInternational = CarrierID(rawValue: "wochi-international")
+    static let xingjiHangda = CarrierID(rawValue: "xingji-hangda")
+    static let xinlianLogistics = CarrierID(rawValue: "xinlian-logistics")
+    static let yimanSupplyChain = CarrierID(rawValue: "yiman-supply-chain")
+    static let yiyaInternational = CarrierID(rawValue: "yiya-international")
+    static let yunjiangLogistics = CarrierID(rawValue: "yunjiang-logistics")
+    static let zhongsen = CarrierID(rawValue: "zhongsen")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7199,6 +7228,35 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .zhuoxunCrossBorder,
         .huanyiInternational,
         .tocinda,
+        .bendaLogistics,
+        .dongyiInternational,
+        .fanzhirun,
+        .guangzhouHongshitong,
+        .haoyao,
+        .huashuoInternational,
+        .huoyouTianxia,
+        .jaspost,
+        .jieweiInternational,
+        .kcsExpress,
+        .libaoTongxu,
+        .ousuInternational,
+        .qibingSupplyChain,
+        .raydoLogistics,
+        .saifeiLogistics,
+        .senfan,
+        .senlei,
+        .shangliuSupplyChain,
+        .shiqiInternational,
+        .uclLogistics,
+        .wangtongFreight,
+        .weidaInternational,
+        .wochiInternational,
+        .xingjiHangda,
+        .xinlianLogistics,
+        .yimanSupplyChain,
+        .yiyaInternational,
+        .yunjiangLogistics,
+        .zhongsen,
     ]
 
     init(from decoder: Decoder) throws {

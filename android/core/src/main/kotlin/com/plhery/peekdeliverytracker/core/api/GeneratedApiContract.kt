@@ -3630,6 +3630,35 @@ value class CarrierId(val rawValue: String) {
         val ZhuoxunCrossBorder: CarrierId get() = CarrierId("zhuoxun-cross-border")
         val HuanyiInternational: CarrierId get() = CarrierId("huanyi-international")
         val Tocinda: CarrierId get() = CarrierId("tocinda")
+        val BendaLogistics: CarrierId get() = CarrierId("benda-logistics")
+        val DongyiInternational: CarrierId get() = CarrierId("dongyi-international")
+        val Fanzhirun: CarrierId get() = CarrierId("fanzhirun")
+        val GuangzhouHongshitong: CarrierId get() = CarrierId("guangzhou-hongshitong")
+        val Haoyao: CarrierId get() = CarrierId("haoyao")
+        val HuashuoInternational: CarrierId get() = CarrierId("huashuo-international")
+        val HuoyouTianxia: CarrierId get() = CarrierId("huoyou-tianxia")
+        val Jaspost: CarrierId get() = CarrierId("jaspost")
+        val JieweiInternational: CarrierId get() = CarrierId("jiewei-international")
+        val KcsExpress: CarrierId get() = CarrierId("kcs-express")
+        val LibaoTongxu: CarrierId get() = CarrierId("libao-tongxu")
+        val OusuInternational: CarrierId get() = CarrierId("ousu-international")
+        val QibingSupplyChain: CarrierId get() = CarrierId("qibing-supply-chain")
+        val RaydoLogistics: CarrierId get() = CarrierId("raydo-logistics")
+        val SaifeiLogistics: CarrierId get() = CarrierId("saifei-logistics")
+        val Senfan: CarrierId get() = CarrierId("senfan")
+        val Senlei: CarrierId get() = CarrierId("senlei")
+        val ShangliuSupplyChain: CarrierId get() = CarrierId("shangliu-supply-chain")
+        val ShiqiInternational: CarrierId get() = CarrierId("shiqi-international")
+        val UclLogistics: CarrierId get() = CarrierId("ucl-logistics")
+        val WangtongFreight: CarrierId get() = CarrierId("wangtong-freight")
+        val WeidaInternational: CarrierId get() = CarrierId("weida-international")
+        val WochiInternational: CarrierId get() = CarrierId("wochi-international")
+        val XingjiHangda: CarrierId get() = CarrierId("xingji-hangda")
+        val XinlianLogistics: CarrierId get() = CarrierId("xinlian-logistics")
+        val YimanSupplyChain: CarrierId get() = CarrierId("yiman-supply-chain")
+        val YiyaInternational: CarrierId get() = CarrierId("yiya-international")
+        val YunjiangLogistics: CarrierId get() = CarrierId("yunjiang-logistics")
+        val Zhongsen: CarrierId get() = CarrierId("zhongsen")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7219,6 +7248,35 @@ private object CarrierIdEntries3 {
         "zhuoxun-cross-border",
         "huanyi-international",
         "tocinda",
+        "benda-logistics",
+        "dongyi-international",
+        "fanzhirun",
+        "guangzhou-hongshitong",
+        "haoyao",
+        "huashuo-international",
+        "huoyou-tianxia",
+        "jaspost",
+        "jiewei-international",
+        "kcs-express",
+        "libao-tongxu",
+        "ousu-international",
+        "qibing-supply-chain",
+        "raydo-logistics",
+        "saifei-logistics",
+        "senfan",
+        "senlei",
+        "shangliu-supply-chain",
+        "shiqi-international",
+        "ucl-logistics",
+        "wangtong-freight",
+        "weida-international",
+        "wochi-international",
+        "xingji-hangda",
+        "xinlian-logistics",
+        "yiman-supply-chain",
+        "yiya-international",
+        "yunjiang-logistics",
+        "zhongsen",
     )
 }
 

@@ -20530,6 +20530,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-tracking",
+      "title": "Отслеживание PostNL: номера, статусы и доставка за границу",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-otslezhivanie",
@@ -23742,6 +23750,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-vidstezhennia",
+      "title": "Відстеження PostNL: номери, статуси й доставка за кордон",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-vidstezhennia",
@@ -25268,6 +25284,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-sporing",
+      "title": "PostNL sporing: numre, statusser og levering i udlandet",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-spor-pakke",
@@ -25702,6 +25726,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-sporing",
+      "title": "PostNL sporing: numre, statuser og levering i utlandet",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sporing",
@@ -26134,6 +26166,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "iMile seuranta: numerot, tilat ja kuka toimittaa",
       "name": "iMile",
       "color": "#0032a0"
+    },
+    {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-paketin-seuranta",
+      "title": "PostNL seuranta: numerot, tilat ja toimitus ulkomaille",
+      "name": "PostNL",
+      "color": "#ef7d00"
     },
     {
       "id": "dhlink",
@@ -26578,6 +26618,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-sledovani-zasilek",
+      "title": "PostNL sledování: čísla, stavy a doručení do zahraničí",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sledovani-zasilek",
@@ -26988,6 +27036,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0032a0"
     },
     {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-sledovanie-zasielok",
+      "title": "PostNL sledovanie: čísla, stavy a doručenie do zahraničia",
+      "name": "PostNL",
+      "color": "#ef7d00"
+    },
+    {
       "id": "dhlink",
       "catalog": "dhlink",
       "slug": "dhlink-sledovanie-zasielok",
@@ -27396,6 +27452,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "iMile csomagkövetés: számok, státuszok és kézbesítés",
       "name": "iMile",
       "color": "#0032a0"
+    },
+    {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-csomagkovetes",
+      "title": "PostNL csomagkövetés: számok, állapotok és kézbesítés",
+      "name": "PostNL",
+      "color": "#ef7d00"
     },
     {
       "id": "dhlink",
@@ -27878,6 +27942,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire iMile: numere, statusuri și cine livrează",
       "name": "iMile",
       "color": "#0032a0"
+    },
+    {
+      "id": "postnl",
+      "catalog": "spring-gds",
+      "slug": "postnl-urmarire-colet",
+      "title": "Urmărire PostNL: numere, statusuri și livrare externă",
+      "name": "PostNL",
+      "color": "#ef7d00"
     },
     {
       "id": "dhlink",

@@ -140,7 +140,7 @@
   { "id": "techlink", "catalog": "techlink", "name": "Techlink", "languages": ["en", "it", "fr", "de", "es", "pt", "pl", "zh", "pt-br", "nl", "uk", "ru", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "z-leading", "catalog": "z-leading", "name": "Z-Leading", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "pt-br", "zh"] },
   { "id": "imile", "catalog": "imile", "name": "iMile", "languages": ["en", "de", "es", "fr", "it", "pl", "pt", "pt-br", "ru", "uk", "zh", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
-  { "id": "postnl", "catalog": "spring-gds", "name": "PostNL", "languages": ["en", "nl", "it", "pl", "es", "fr", "de", "pt", "zh", "pt-br", "sv"] },
+  { "id": "postnl", "catalog": "spring-gds", "name": "PostNL", "languages": ["en", "nl", "it", "pl", "es", "fr", "de", "pt", "zh", "pt-br", "sv", "uk", "ru", "da", "nb", "fi", "cs", "sk", "hu", "ro"] },
   { "id": "dhlink", "catalog": "dhlink", "name": "DHLink", "languages": ["en", "fr", "pt", "de", "es", "it", "pl", "zh", "pt-br", "da", "nb", "nl", "uk", "sv", "fi", "cs", "sk", "sl", "lt", "lv", "et", "sr", "hu", "ro", "bg", "el", "hr", "ru"] },
   { "id": "dpd-pt", "catalog": "dpd-pt", "name": "DPD Portugal", "languages": ["en", "pt", "fr", "de", "es", "it", "pl", "zh", "pt-br"] },
   { "id": "tnt-it", "catalog": "tnt-it", "name": "TNT Italy", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },

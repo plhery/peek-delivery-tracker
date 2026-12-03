@@ -90,7 +90,7 @@ O [Peek](/) reconhece a CTTYEX logo pelo formato `CTTY…CN` («Transportadora d
 
 O Peek lê o estado, as leituras e o país de destino no localizador da CTTYEX: quando no estrangeiro uma linha começa pela cidade (ou cidade e estado), transforma-a no local da etapa retirando o código postal, elimina repetidos e telefones e converte cada hora da hora de Pequim (`UTC+8`) para o fuso do teu dispositivo («Horas no teu fuso horário: …»), alinhando as datas com o teu dia. O estado segue a leitura reconhecida mais recente (e o resumo apenas quando nenhuma tem etapa); como não há data prevista, peso nem segunda transportadora, o Peek acompanha sempre a encomenda na CTTYEX.
 
-O Peek verifica até a cada 10 minutos com a encomenda aberta ou no dia da entrega com notificações ativas; nos restantes casos, e após 12 horas em «Etiqueta criada» / «Aceite pela transportadora» ou dois dias sem novidades, de hora a hora. Nas notificações, escolhes «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não pode contactar a CTTYEX nem o vendedor por ti.
+O Peek verifica até a cada 10 minutos com a encomenda aberta ou no dia da entrega com notificações ativas; nos restantes casos, e após 12 horas em «Etiqueta criada» / «Aceite pela transportadora» ou dois dias sem novidades, de hora a hora, e de 6 em 6 horas após sete dias sem novidades em «Etiqueta criada». Nas notificações, escolhes «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek não pode contactar a CTTYEX nem o vendedor por ti.
 
 ## Perguntas frequentes sobre o seguimento da CTTYEX
 

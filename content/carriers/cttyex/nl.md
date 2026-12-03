@@ -96,7 +96,7 @@ De status van Peek volgt de nieuwste scan die het begrijpt, en de samenvatting a
 
 De tracker van CTTYEX toont geen bezorgschatting, gewicht of dienstnaam en noemt noch het bezorgende bedrijf noch een tweede nummer, dus Peek heeft die ook niet. Het blijft de tracker van CTTYEX onder het CTTY-nummer opvragen en verplaatst het pakket nooit naar een andere vervoerder.
 
-Terwijl je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot eens per 10 minuten; anders elk uur. Peek kan je een melding sturen voor elke scan, alleen belangrijke stappen of "Delivery only". Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur. Het kan niet namens jou contact opnemen met CTTYEX of de verkoper.
+Terwijl je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot eens per 10 minuten; anders elk uur. Peek kan je een melding sturen voor elke scan, alleen belangrijke stappen of "Delivery only". Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Het kan niet namens jou contact opnemen met CTTYEX of de verkoper.
 
 ## Vragen over CTTYEX-tracking
 

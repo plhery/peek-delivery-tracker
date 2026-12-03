@@ -38785,7 +38785,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "transnatur"
     },
     "trackingUrlTemplate": "https://portal.transnatur.com/crm/track/{trackingNumber}/",
     "linkRules": [

@@ -499,8 +499,8 @@ and providers scan parcels across every time zone.
 | Registered or accepted, no new event for 12 h (from when it was added) | hourly around the clock; manual refresh still allowed |
 | No new event for 48 h (from when it was added) | hourly around the clock; manual refresh still allowed |
 | Pending or registered, no new event for 7 days (from when it was added), or after 12 failed checks in a row (`consecutive_failures`), whether a source answered for it before or not, not expected today | every 6 h, whoever waits for it; opening a link checks it hourly; manual refresh still allowed |
-| Nobody waiting for it | hourly around the clock; manual refresh still allowed |
-| Followed without an account, no link opened for an hour and no alert on | every 3 h; opening a link queues a check at once |
+| Nobody waiting for it (below) | every 6 h around the clock, out for delivery too; opening the apps or a link checks it at its own cadence again; manual refresh still allowed |
+| Followed without an account, no link opened for an hour and no alert on | every 6 h; opening a link queues a check at once |
 | Without an account, filed under no carrier or one with no adapter of its own, added in the last 30 days, no link opened for a day and no alert on, once a carrier or provider answered for its number | every 6 h |
 | Without an account, filed under no carrier or one with no adapter of its own, newest scan over 14 days old, no link opened for an hour and no alert on | daily; opening a link queues a check at once |
 | A carrier waits for the delivery postcode (`routing.input_needed`): one that knows the number, whether the parcel is filed under it yet or not, or its own; or its own refuses the one stored (`routing.postcode_refused`); and nothing has answered for the parcel for a day since it was added | daily; adding or changing the postcode checks it at once |
@@ -591,7 +591,12 @@ browser or phone notifications or the delivery email on and the parcel is not mu
 them, the account has a Live Activity device, or one of the parcel's links has an alert on.
 So is someone who looked lately: for an hour after the account's apps read its parcels
 (recorded at most every five minutes) or one of the parcel's links was opened. Any other
-open parcel, a held return among them, is checked hourly
+open parcel, a held return among them, is checked every 6 hours until it is delivered, out for
+delivery too, but for a number nobody has seen, a postcode awaited, a label without a scan for
+7 days, which keep their own cadence (table above), and a return followed for 3 days (below):
+nobody would hear of a new scan before they look, and a look checks it. Opening the
+apps or a link puts it back on its cadence at the next run, and so does turning its
+notifications on; turned off, it waits 6 hours from its last check
 ([`unwatched_package_ids`](../supabase/migrations/20261116014500_link_alerts_read_once.sql), read in
 pages by id: the database's API ends each answer at its row limit, and a parcel left past it
 would keep the cadence of one someone is waiting for).
@@ -686,8 +691,8 @@ check at its cadence, daily rather than weekly after 7 days, since someone is lo
 `TRACKING_ENABLE_SPARSE_LOOKUP_RECHECKS=true` (off by default), a release's re-check of one
 past its hourly checks unseen, alert on or not, or the daily check of one with an alert on,
 contacts one universal provider at most, picked as for an account's recheck (below). One whose links nobody opened in the last hour and that has no alert
-on is checked every 3 hours: nobody reads it, and a number no carrier is known for asks every
-provider in turn. A scheduled run takes at most twenty lookups, the longest due, whether someone waits
+on is checked every 6 hours, as an account's parcel nobody waits for is (above): nobody reads it, and a number no
+carrier is known for asks every provider in turn. A scheduled run takes at most twenty lookups, the longest due, whether someone waits
 for them or not, and checks them in its order (above). Their own checks queue behind every account's
 own check and go ahead of the scheduled run (above). A delivered or returned one is not checked, but for a
 delivery only a provider reported and a return read lately (above).

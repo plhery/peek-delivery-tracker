@@ -513,9 +513,8 @@ where package.archived_at is null
 group by 1, 2, 3, 4
 order by parcels desc, kind, carrier;
 
-\echo '== Followed lookups not checked for 6 h to 24 h: twice the 3 h of one nobody waits for, none expected'
-\echo '   (new: added in the window); 7 h for one stuck at its label, checked every 6 h whoever waits (registered with no'
-\echo '   scan for 7 days, or 12 failed checks in a row). A lookup with a scan, an alert or a link opened in 24 h; routing'
+\echo '== Followed lookups not checked for 7 h to 24 h: an hour past the 6 h of one nobody waits for or one stuck at its'
+\echo '   label, none expected (new: added in the window). A lookup with a scan, an alert or a link opened in 24 h; routing'
 \echo '   deferrals, a delivery postcode awaited, scans over 14 days old, a check queued in the last hour and a hand fix'
 \echo '   reopening the lookup in the last hour left out. Many at once: the runs'' lookups are full.'
 select package.carrier, package.sync_status,
@@ -524,12 +523,7 @@ select package.carrier, package.sync_status,
 from public.packages as package
 where package.one_off and package.archived_at is null
   and (package.current_stage not in ('pending', 'delivered', 'returned') or package.carrier_data->>'return_held' = 'true')
-  and package.last_synced_at < now() - case when package.current_stage = 'registered' and (greatest(package.created_at,
-      case when pg_input_is_valid(package.carrier_data->'routing'->>'last_event_at', 'timestamptz')
-        then (package.carrier_data->'routing'->>'last_event_at')::timestamptz end) < now() - interval '7 days'
-      or coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'consecutive_failures', 'integer')
-        then (package.carrier_data->'routing'->>'consecutive_failures')::integer end, 0) >= 12)
-    then interval '7 hours' else interval '6 hours' end
+  and package.last_synced_at < now() - interval '7 hours'
   and package.last_synced_at >= now() - interval '24 hours'
   and package.sync_status is distinct from 'unsupported'
   and not coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'next_check_at', 'timestamptz')

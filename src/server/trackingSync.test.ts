@@ -4068,8 +4068,8 @@ describe('TrackingSyncService', () => {
     // Checked every 10 minutes: due since 10:10 and 10:00.
     const client = fakeClient([parcel('recent', 'TEST0001', '10:05:00', 'a'), parcel('older', 'TEST0002', '09:55:00', 'b')]);
     client.listFollowedOneOffPackages.mockResolvedValue([
-      // Nobody has read it, so it is checked every 3 hours, at the minute its number opens its hours (48): due since 05:48.
-      parcel('unread', 'TEST1234', '03:00:00', null),
+      // Nobody has read it, so it is checked every 6 hours, at the minute its number opens its hours (48): due since 05:48.
+      parcel('unread', 'TEST1234', '00:00:00', null),
       // Read or alerted, so checked every 10 minutes: due since 09:40, 10:00 and 10:10.
       parcel('waited', 'TEST0003', '09:35:00', null),
       parcel('tied', 'TEST0005', '09:55:00', null),
@@ -4111,8 +4111,8 @@ describe('TrackingSyncService', () => {
     // An account's parcel, checked every 10 minutes: due since 09:10.
     const client = fakeClient([{ ...due, id: 'a1', user_id: 'a', last_synced_at: '2026-09-09T09:00:00Z' }]);
     client.listFollowedOneOffPackages.mockResolvedValue([
-      // Nobody reads it, so it is checked every 3 hours, at the minute its number opens its hours (48): due since 05:48.
-      { ...due, id: 'unread', user_id: null, one_off: true, last_synced_at: '2026-09-09T03:00:00Z' },
+      // Nobody reads it, so it is checked every 6 hours, at the minute its number opens its hours (48): due since 05:48.
+      { ...due, id: 'unread', user_id: null, one_off: true, last_synced_at: '2026-09-09T00:00:00Z' },
       // Read, so checked every 10 minutes: due since 10:10.
       { ...due, id: 'read', user_id: null, one_off: true, last_synced_at: '2026-09-09T10:05:00Z' },
       // Checked within the current window: not due.
@@ -4232,14 +4232,14 @@ describe('TrackingSyncService', () => {
     const due = { carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: 'TEST1234',
       sync_status: 'ok', user_id: null, one_off: true };
     // In the order the database returns them: the least recently checked first. Nobody has
-    // read the first seven for hours, so they are due every 3 hours, since 05:48.
+    // read the first seven for hours, so they are due every 6 hours, since 05:48.
     const unread = Array.from({ length: 7 }, (_, index) => `unread-${index + 1}`);
     // Due every 10 minutes, since 09:50.
     const waited = Array.from({ length: 24 }, (_, index) => `alerted-${index + 1}`);
     const client = fakeClient([]);
     client.listFollowedOneOffPackages.mockResolvedValue([
       ...waited.map((id) => ({ ...due, id, last_synced_at: '2026-09-10T09:40:00Z' })),
-      ...unread.map((id) => ({ ...due, id, last_synced_at: '2026-09-10T03:00:00Z' })),
+      ...unread.map((id) => ({ ...due, id, last_synced_at: '2026-09-10T00:00:00Z' })),
     ]);
     client.listUnwatchedPackageIds.mockResolvedValue(unread);
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
@@ -4457,8 +4457,8 @@ describe('TrackingSyncService', () => {
     const unseen = lookup('unseen', { current_stage: 'pending', sync_status: 'waiting',
       carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {} } } });
     await expect(check('2026-09-09T12:00:00Z', [unseen])).resolves.toEqual([]);
-    // A followed lookup keeps its own cadence and goes first; the unfiled list does not check it twice.
-    const followed = lookup('followed', { last_synced_at: '2026-09-09T09:00:15Z' });
+    // A followed lookup goes first; the unfiled list does not check it twice.
+    const followed = lookup('followed', { last_synced_at: '2026-09-09T05:00:15Z' });
     await expect(check('2026-09-09T12:00:00Z', [lookup('seen'), followed], [followed])).resolves.toEqual(['followed', 'seen']);
   });
 
@@ -4489,11 +4489,11 @@ describe('TrackingSyncService', () => {
     // A summary time counts as a scan too; one 13 days old keeps the 6-hour cadence.
     await expect(check('2026-09-09T12:00:00Z', [lookup('recent', { carrier_data: { routing: routing('2026-08-20T09:00:00Z'),
       last_update: '2026-08-27T09:00:00Z' } })])).resolves.toEqual(['recent']);
-    // Followed, while nobody has opened its link for an hour: daily too, where it was every 3 hours.
-    const followed = lookup('followed', { last_synced_at: '2026-09-09T09:00:15Z' });
+    // Followed, while nobody has opened its link for an hour: daily too, where it was every 6 hours.
+    const followed = lookup('followed', { last_synced_at: '2026-09-09T05:00:15Z' });
     await expect(check('2026-09-09T12:00:00Z', [], [followed])).resolves.toEqual([]);
     // A lookup filed under a carrier keeps its cadence, as does one someone is watching.
-    const filed = lookup('filed', { carrier: 'swiss-post', last_synced_at: '2026-09-09T09:00:15Z' });
+    const filed = lookup('filed', { carrier: 'swiss-post', last_synced_at: '2026-09-09T06:00:15Z' });
     await expect(check('2026-09-09T12:00:00Z', [], [filed])).resolves.toEqual(['filed']);
     await expect(check('2026-09-09T12:00:00Z', [], [followed], ['followed'])).resolves.toEqual(['followed']);
     // Opening its link still queues a check as before.
@@ -4572,10 +4572,15 @@ describe('TrackingSyncService', () => {
     { name: 'a watched parcel', unwatched: false, stage: 'in_transit', time: '10:10:00', checked: 2 },
     { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '10:10:00', checked: 0 },
     { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '10:59:59', checked: 0 },
-    // The account's parcel hourly; the lookup without an account every 3 hours by day.
-    { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '11:00:00', checked: 1 },
-    { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '13:00:00', checked: 2 },
+    // The account's parcel and the lookup without an account every 6 hours, around the clock, out for delivery too.
+    { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '11:00:00', checked: 0 },
+    { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '13:00:00', checked: 0 },
+    { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '15:59:59', checked: 0 },
+    { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '16:00:00', checked: 2 },
+    { name: 'an unwatched parcel', unwatched: true, stage: 'in_transit', time: '22:00:00', checked: 2 },
     { name: 'an unwatched parcel out for delivery', unwatched: true, stage: 'out_for_delivery', time: '10:02:00', checked: 0 },
+    { name: 'an unwatched parcel out for delivery', unwatched: true, stage: 'out_for_delivery', time: '11:00:00', checked: 0 },
+    { name: 'an unwatched parcel out for delivery', unwatched: true, stage: 'out_for_delivery', time: '16:00:00', checked: 2 },
   ])('checks $name at $time: $checked checks', async ({ unwatched, stage, time, checked }) => {
     const parcel = { carrier: 'swiss-post', current_stage: stage, tracking_number: ON_THE_HOUR,
       last_synced_at: '2026-09-09T10:00:15Z', sync_status: 'ok' };
@@ -4591,6 +4596,31 @@ describe('TrackingSyncService', () => {
     expect(client.listFollowedOneOffPackages).toHaveBeenCalledExactlyOnceWith(new Date(now.getTime() - 86_400_000));
     // A manual refresh is never held back by it.
     if (!checked) await expect(service.syncPackage({ ...parcel, id: 'owned', user_id: 'a' })).resolves.toMatchObject({ checked: 1 });
+  });
+
+  // Nobody waiting for an account's parcel slows none of the cadences that come before: a return read lately hourly, a
+  // number nobody has seen hourly for 6 hours after it was added, a parcel waiting for its postcode daily, one at its
+  // label for a week every 6 hours. Opening the account's apps, or turning its notifications on, puts it back on its
+  // cadence at the next run.
+  it.each([
+    { name: 'returned lately', patch: { current_stage: 'returned', carrier_data: { return_followed_until: '2026-09-11T10:00:00Z' } },
+      time: '11:00:00', checked: 1 },
+    { name: 'its number unseen, added 2 hours ago', patch: { carrier: 'unknown', current_stage: 'pending', sync_status: 'waiting', created_at: '2026-09-09T09:00:00Z',
+      carrier_data: { routing: { version: 1, configured_carrier: 'unknown', failures: {} } } }, time: '11:00:00', checked: 1 },
+    { name: 'waiting for its postcode', patch: { carrier: 'unknown', created_at: '2026-09-05T10:00:00Z', carrier_data: { routing: {
+      version: 1, configured_carrier: 'unknown', failures: {}, preferred_provider: 'ParcelsApp', last_success_at: '2026-09-08T09:00:15Z',
+      last_event_at: '2026-09-08T08:00:00Z', input_needed: { carrier: 'dhl', field: 'dpdPostcode' } } } }, time: '16:00:00', checked: 0 },
+    { name: 'in transit', patch: {}, time: '11:00:00', waiting: 'on_screen', checked: 1 },
+    { name: 'in transit', patch: {}, time: '11:00:00', waiting: 'alert', checked: 1 },
+  ] as const)('checks an account parcel nobody waits for $name at $time: $checked checks', async ({ patch, time, waiting, checked }) => {
+    const parcel = { id: 'owned', user_id: 'a', carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: ON_THE_HOUR,
+      last_synced_at: '2026-09-09T10:00:15Z', sync_status: 'ok', ...patch };
+    const client = fakeClient([parcel]);
+    client.listUnwatchedPackageIds.mockResolvedValue(waiting ? [] : ['owned']);
+    if (waiting) client.listWaitingPackages.mockResolvedValue(new Map([['owned', waiting]]));
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
+    await expect(service.sync()).resolves.toMatchObject({ checked });
   });
 
   // Up to every 10 minutes, and on the last mile every 2, only while someone has the parcel on screen, or has an alert
@@ -4684,13 +4714,13 @@ describe('TrackingSyncService', () => {
     { time: '10:48:00', checked: ['at :48', 'its copy'] },
     { time: '11:00:00', checked: ['at :48', 'its copy', 'on the hour'] },
   ])('by day, checks the idle parcels whose hour opened by $time: $checked', async ({ time, checked }) => {
-    // Parcels checked hourly are spread over the hour by their number, so no run takes them
-    // all; copies of one number open together and share their lookups.
+    // Parcels checked hourly, as with an alert on, are spread over the hour by their number, so no
+    // run takes them all; copies of one number open together and share their lookups.
     const parcel = (id: string, number: string, last: string) => ({ id, user_id: 'a', carrier: 'swiss-post', current_stage: 'in_transit',
       tracking_number: number, last_synced_at: `2026-09-09T${last}Z`, sync_status: 'ok' });
     const client = fakeClient([parcel('on the hour', ON_THE_HOUR, '10:00:15'),
       parcel('at :48', 'TEST1234', '09:48:15'), parcel('its copy', 'test 1234', '09:48:15')]);
-    client.listUnwatchedPackageIds.mockResolvedValue(['on the hour', 'at :48', 'its copy']);
+    client.listWaitingPackages.mockResolvedValue(new Map(['on the hour', 'at :48', 'its copy'].map((id) => [id, 'alert'])));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
     await service.sync();
@@ -4708,7 +4738,7 @@ describe('TrackingSyncService', () => {
     const client = fakeClient([{ id: 'paced', user_id: 'a', carrier: 'aliexpress', current_stage: 'in_transit', tracking_number: 'TEST1234',
       last_synced_at: `2026-09-09T${last}Z`, sync_status: 'ok',
       carrier_data: { routing: { version: 1, configured_carrier: 'aliexpress', next_check_at: '2026-09-09T11:10:00.000Z', slot_minute: 10 } } }]);
-    client.listUnwatchedPackageIds.mockResolvedValue(['paced']);
+    client.listWaitingPackages.mockResolvedValue(new Map([['paced', 'alert']]));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
     await expect(service.sync()).resolves.toMatchObject({ checked });
@@ -4727,14 +4757,14 @@ describe('TrackingSyncService', () => {
       last_synced_at: `2026-09-09T${last}Z`, sync_status: 'ok',
       carrier_data: { routing: { version: 1, configured_carrier: 'correios-br', next_check_at: '2026-09-09T10:08:00.000Z', slot_minute: 8,
         paced_turn: true } } }]);
-    client.listUnwatchedPackageIds.mockResolvedValue(['paced']);
+    client.listWaitingPackages.mockResolvedValue(new Map([['paced', 'alert']]));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
     await expect(service.sync()).resolves.toMatchObject({ checked });
   });
 
-  // The longest due first: the lookup someone opened since 00:00, the account's parcel nobody reads
-  // since 00:48, and the lookup nobody opened since 02:48.
+  // The longest due first: the lookup someone opened since 00:05, the account's parcel with an alert on
+  // since 00:48, and the lookup nobody opened since 05:48.
   it.each([
     { time: '02:00:00', zurich: '04:00', checked: ['opened', 'owned'] },
     { time: '20:00:00', zurich: '22:00', checked: ['opened', 'owned', 'unopened'] },
@@ -4744,8 +4774,9 @@ describe('TrackingSyncService', () => {
       last_synced_at: '2026-09-08T23:55:00Z', sync_status: 'ok' };
     const client = fakeClient([{ ...parcel, id: 'owned', user_id: 'a' }]);
     client.listFollowedOneOffPackages.mockResolvedValue(['opened', 'unopened'].map((id) => ({ ...parcel, id, user_id: null, one_off: true })));
-    // A lookup without an account that nobody opened in the last hour waits 3 hours, overnight too.
-    client.listUnwatchedPackageIds.mockResolvedValue(['owned', 'unopened']);
+    // A lookup without an account that nobody opened in the last hour waits 6 hours, overnight too.
+    client.listUnwatchedPackageIds.mockResolvedValue(['unopened']);
+    client.listWaitingPackages.mockResolvedValue(new Map([['owned', 'alert']]));
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => new Date(`2026-09-09T${time}Z`));
     await expect(service.sync()).resolves.toMatchObject({ checked: checked.length });
@@ -5494,7 +5525,7 @@ describe('TrackingSyncService', () => {
     await expect(check([notFound('no_history')], '2026-09-09T14:30:00Z')).resolves.toBe(0);
     await expect(check([notFound('not_found')], '2026-09-09T16:00:00Z', true)).resolves.toBe(0);
     await expect(check([notFound('not_found')], '2026-09-10T12:00:00Z', true)).resolves.toBe(1);
-    await expect(check([notFound('transport')], '2026-09-09T14:30:00Z')).resolves.toBe(1);
+    await expect(check([notFound('transport')], '2026-09-09T16:30:00Z')).resolves.toBe(1);
     await expect(check([notFound('transport')], '2026-09-09T16:00:00Z', true)).resolves.toBe(1);
     expect(unseenFor({ ...notFound('not_found'), one_off: false, user_id: 'a' }, new Date('2026-09-09T16:00:00Z'))).toBeNull();
     expect(isOpenedParcelSyncDue(notFound('not_found'), new Date('2026-09-09T16:00:00Z'))).toBe(true);
@@ -11933,8 +11964,9 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
       current_stage: 'in_transit', tracking_number: `TEST${id}`, created_at: '2026-09-03T09:00:00Z',
       last_synced_at: '2026-09-04T05:00:00Z', sync_status: 'ok', archived_at: null, ...values });
     // Someone reads the first lookup, due since 05:10; nobody has read the second in the last hour, so
-    // it is checked every 3 hours, and has waited less.
-    const lookups = [parcel('read', { user_id: null, one_off: true }), parcel('unread', { user_id: null, one_off: true })];
+    // it is checked every 6 hours, and has waited less.
+    const lookups = [parcel('read', { user_id: null, one_off: true }),
+      parcel('unread', { user_id: null, one_off: true, last_synced_at: '2026-09-04T02:00:00Z' })];
     const client = fakeClient();
     client.listActivePackages.mockResolvedValueOnce([parcel('a'), parcel('b')])
       // The second run finds the first one checked, and another account's parcel just due.
@@ -12045,10 +12077,10 @@ describe('lookups as the scheduled run reads them', () => {
   it('takes a lookup off the schedule six hours after it was added while its carrier has not found the number, unless an alert keeps it daily for 30 days', async () => {
     await expect(run('2026-09-09T14:30:00Z', { followed: [lookup('quiet')] })).resolves.toEqual([]);
     await expect(run('2026-09-10T12:00:00Z', { followed: [lookup('quiet')] })).resolves.toEqual([]);
-    // A number a provider answered for keeps the schedule, every 3 hours while nobody reads it.
+    // A number a provider answered for keeps the schedule, every 6 hours while nobody reads it.
     const seen = lookup('seen', { ...unknown, current_stage: 'in_transit', sync_status: 'ok', carrier_data: { routing: {
       version: 1, configured_carrier: 'unknown', failures: {}, last_success_at: '2026-09-09T10:00:15Z', last_event_at: '2026-09-09T09:00:00Z' } } });
-    await expect(run('2026-09-09T14:30:00Z', { followed: [lookup('quiet'), seen] })).resolves.toEqual(['seen']);
+    await expect(run('2026-09-09T16:30:00Z', { followed: [lookup('quiet'), seen] })).resolves.toEqual(['seen']);
     // With an alert on, daily, until 30 days after it was added.
     await expect(run('2026-09-09T16:00:00Z', { followed: [lookup('alerted', alerted)] }, ['alerted'])).resolves.toEqual([]);
     await expect(run('2026-09-10T12:00:00Z', { followed: [lookup('alerted', alerted)] }, ['alerted'])).resolves.toEqual(['alerted']);

@@ -135,7 +135,7 @@ const ONE_OFF_FOLLOWED_MS = 24 * 60 * 60 * 1_000;
 const MAX_REDETECTIONS = 50;
 /**
  * Someone waits for a parcel no notification can reach this long after its account's apps or one of its links were
- * last opened: a lookup without an account is checked hourly until then, and every 3 hours after.
+ * last opened: it is checked hourly until then, and every UNWATCHED_HOURS after.
  */
 const WATCHED_AFTER_OPEN_MS = 60 * 60 * 1_000;
 /**
@@ -186,8 +186,12 @@ const NOT_YET_MOVING = new Set(['registered', 'accepted']);
 /** The stages a delivery date is shown at: a parcel on its way, not one held, at a pickup point or done. */
 const ON_THE_WAY: ReadonlySet<string> = new Set(['registered', 'accepted', 'in_transit', 'customs', 'out_for_delivery']);
 const HELD_STAGES: ReadonlySet<string> = new Set(['failed_attempt', 'exception']);
-/** A lookup without an account that nobody watches is checked this often. */
-const UNWATCHED_ONE_OFF_HOURS = 3;
+/**
+ * A parcel nobody waits for is checked this often until it is delivered: no notification, Live Activity or delivery
+ * email reaches anyone for it, and nobody opened its account's apps or one of its links in the last hour. Opening them
+ * puts it back on its cadence at the next run, and turning its notifications on at once.
+ */
+const UNWATCHED_HOURS = 6;
 /**
  * A parcel a universal provider alone answers for is checked hourly, whoever waits for it, and every this many
  * hours once its newest scan is PROVIDED_QUIET_AFTER_MS old: a provider has quotas and publishes scans late, and
@@ -852,8 +856,8 @@ function parcelWindowStart(parcel: JsonObject, local: DateTime, minutes = 60): D
 
 interface ScheduleContext {
   /**
-   * Nobody is waiting for the parcel, so it is checked hourly, as an idle one is, even out for
-   * delivery; a lookup without an account every 3 hours.
+   * Nobody is waiting for the parcel, so it is checked every UNWATCHED_HOURS, even out for delivery, once the
+   * slower cadences that hold whoever waits for it have had their say.
    */
   unwatched?: boolean;
   /** A lookup without an account, which leaves the schedule when nobody has seen its number for hours. */
@@ -951,9 +955,9 @@ function scheduledSyncDue(
   // asks, can name its carrier, or the carrier that delivers it.
   if (oneOff && unfollowed) return lastChecked < hourStart.minus({ hours: UNFILED_ONE_OFF_HOURS - 1 }).toMillis();
   // A lookup without an account that nobody opened in the last hour and that has no alert on:
-  // every 3 hours, when nobody reads it. A number no carrier is known for asks every provider in
+  // every 6 hours, when nobody reads it. A number no carrier is known for asks every provider in
   // turn. Opening its link still queues a check at once.
-  if (oneOff && unwatched) return lastChecked < hourStart.minus({ hours: UNWATCHED_ONE_OFF_HOURS - 1 }).toMillis();
+  if (oneOff && unwatched) return lastChecked < hourStart.minus({ hours: UNWATCHED_HOURS - 1 }).toMillis();
   if (unseen !== null) {
     // Hourly, then every 6 h, daily, then weekly, around the clock.
     return lastChecked < hourStart.minus({ hours: unseenIntervalHours(unseen, opened) - 1 }).toMillis();
@@ -963,6 +967,10 @@ function scheduledSyncDue(
   if (!opened && stuckAtLabel(parcel, now) && !expectedToday(parcel, now)) {
     return lastChecked < hourStart.minus({ hours: STALE_LABEL_HOURS - 1 }).toMillis();
   }
+  // An account's parcel nobody waits for: no notification or delivery email reaches anyone for it, and neither the
+  // account's apps nor one of its links were opened in the last hour: every 6 hours, out for delivery too. Opening
+  // the apps puts it back on its cadence at the next run.
+  if (unwatched) return lastChecked < hourStart.minus({ hours: UNWATCHED_HOURS - 1 }).toMillis();
   // Out for delivery, the news is the delivery. A carrier's own adapter is cheap and as fresh as
   // the carrier, so it is asked every 2 minutes, every 5 while its lookups open a browser, unless
   // the carrier sets a longer interval of its own. A universal provider has quotas and publishes
@@ -984,7 +992,7 @@ function scheduledSyncDue(
     : checkedInBrowser(parcel) ? BROWSER_LAST_MILE_MINUTES : LAST_MILE_MINUTES;
   const activity = lastActivity(parcel);
   const idleAfter = NOT_YET_MOVING.has(String(parcel.current_stage)) ? EARLY_IDLE_AFTER_MS : IDLE_AFTER_MS;
-  const idle = unwatched || (activity !== null && now.getTime() - activity >= idleAfter);
+  const idle = activity !== null && now.getTime() - activity >= idleAfter;
   // Up to every 10 minutes, and on the last mile every 2 or 5, only while someone has the parcel on screen, or has an
   // alert on and the parcel is out for delivery or expected today. Otherwise hourly, as an idle parcel is.
   const hurried = opened || waiting === undefined || waiting === 'on_screen'

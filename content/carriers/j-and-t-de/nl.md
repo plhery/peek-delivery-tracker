@@ -103,7 +103,7 @@ Peek toont de status, elke scan op zijn exacte tijdstip en het tijdstip van bezo
 
 Tot J&T het pakket scant blijft Peek vragen en toont het "Waiting for J&T Express Germany" (of, als J&T het nummer twee dagen later nog niet kent, een verzoek om het te controleren). Peek vraagt geen trackingdiensten voor J&T Express Germany: elke scan komt van de eigen tracker van J&T. Als de tracker van J&T later zonder scan antwoordt voor een pakket dat er al enkele heeft, bewaart Peek de gevonden scans en zegt het bij aanhouden: "The carrier has no new scans for now. The ones already found are kept, and Peek keeps checking."
 
-Peek controleert tot elke 10 minuten en tot elke 2 minuten vanaf 6:00 lokale tijd op de dag waarop J&T het pakket als onderweg voor bezorging scant. Na twee dagen zonder nieuwe scan (12 uur zolang het "Received by carrier" toont) controleert het elk uur. Het kan je melden bij "Every scan", "Important steps" of "Delivery only". Peek kan geen contact opnemen met J&T of de winkel voor je, geen adres wijzigen en geen nieuwe bezorging boeken.
+Peek controleert tot elke 10 minuten en tot elke 2 minuten vanaf 6:00 lokale tijd op de dag waarop J&T het pakket als onderweg voor bezorging scant, zolang de eigen tracker van J&T antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een stille dag en tot elke 15 minuten op die dag). Na twee dagen zonder nieuwe scan (12 uur zolang het "Received by carrier" toont) controleert het elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Het kan je melden bij "Every scan", "Important steps" of "Delivery only". Peek kan geen contact opnemen met J&T of de winkel voor je, geen adres wijzigen en geen nieuwe bezorging boeken.
 
 ## Vragen over J&T Express Germany volgen
 

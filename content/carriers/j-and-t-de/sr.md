@@ -103,7 +103,7 @@ Peek prikazuje status, svako skeniranje sa njegovim tačnim vremenom i vreme dos
 
 Dok J&T ne skenira paket, Peek nastavlja da pita i prikazuje „Waiting for J&T Express Germany“ (ili, ako J&T ni dva dana kasnije još ne poznaje broj, zahtev da ga proverite). Za J&T Express Germany Peek ne pita nijedan servis za praćenje: svako skeniranje dolazi iz sopstvenog tragača J&T-a. Ako kasnije J&T tragač odgovori bez skeniranja za paket koji ih već ima, Peek zadržava skeniranja koja je već pronašao i, ako to potraje, navodi „The carrier has no new scans for now. The ones already found are kept, and Peek keeps checking.“.
 
-Peek proverava do svakih 10 minuta, a od 6:00 po lokalnom vremenu na dan kada J&T skenira paket kao na dostavi do svaka 2 minuta. Posle dva dana bez novog skeniranja (12 sati dok pokazuje „Received by carrier“) proverava svakih sat vremena. Može da vas obaveštava za „Every scan“, „Important steps“ ili „Delivery only“. Peek ne može umesto vas da kontaktira J&T ili prodavnicu, da promeni adresu niti da zakaže novu dostavu.
+Peek proverava do svakih 10 minuta, a od 6:00 po lokalnom vremenu na dan kada J&T skenira paket kao na dostavi do svaka 2 minuta, dok sopstveni sistem praćenja J&T-a odgovara (samo preko servisa za praćenje na sat vremena, svaka 3 sata posle mirnog dana i do svakih 15 minuta na taj dan). Posle dva dana bez novog skeniranja (12 sati dok pokazuje „Received by carrier“) proverava svakih sat vremena, a svakih 6 sati posle sedam dana bez novosti na „Label created“. Može da vas obaveštava za „Every scan“, „Important steps“ ili „Delivery only“. Peek ne može umesto vas da kontaktira J&T ili prodavnicu, da promeni adresu niti da zakaže novu dostavu.
 
 ## Pitanja o praćenju J&T Express Germany
 

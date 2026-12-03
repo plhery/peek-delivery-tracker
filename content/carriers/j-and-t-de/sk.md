@@ -103,7 +103,7 @@ Peek zobrazuje stav, každý sken s jeho presným časom a čas doručenia. J&T 
 
 Kým J&T balík nenaskenuje, Peek sa pýta ďalej a ukazuje „Waiting for J&T Express Germany“ (alebo ak J&T číslo nepozná ani po dvoch dňoch, žiadosť o jeho kontrolu). Pri J&T Express Germany sa Peek nepýta žiadnych sledovacích služieb: každý sken pochádza z vlastného sledovania J&T. Ak sledovanie J&T neskôr odpovie bez skenu pri balíku, ktorý už nejaké má, Peek ponechá už nájdené skeny a ak to trvá, napíše „The carrier has no new scans for now. The ones already found are kept, and Peek keeps checking.“
 
-Peek kontroluje až každých 10 minút a až každé 2 minúty od 6:00 miestneho času v deň, keď J&T naskenuje balík na rozvoz. Po dvoch dňoch bez nového skenu (po 12 hodinách, kým ukazuje „Received by carrier“) kontroluje každú hodinu. Môže vás upozorňovať na „Every scan“, „Important steps“ alebo „Delivery only“. Peek za vás nemôže kontaktovať J&T ani obchod, zmeniť adresu ani objednať nové doručenie.
+Peek kontroluje až každých 10 minút a až každé 2 minúty od 6:00 miestneho času v deň, keď J&T naskenuje balík na rozvoz, kým odpovedá vlastné sledovanie J&T (len cez sledovacie služby každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút). Po dvoch dňoch bez nového skenu (po 12 hodinách, kým ukazuje „Received by carrier“) kontroluje každú hodinu a po siedmich dňoch bez noviniek v stave „Label created“ každých 6 hodín. Môže vás upozorňovať na „Every scan“, „Important steps“ alebo „Delivery only“. Peek za vás nemôže kontaktovať J&T ani obchod, zmeniť adresu ani objednať nové doručenie.
 
 ## Otázky k sledovaniu J&T Express Germany
 

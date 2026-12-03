@@ -103,7 +103,7 @@ Peek rāda statusu, katru skenēšanu tās precīzajā laikā un piegādes laiku
 
 Kamēr J&T nav noskenējis paku, Peek turpina vaicāt un rāda „Waiting for J&T Express Germany“ (vai, ja J&T pēc divām dienām joprojām nezina numuru, lūgumu to pārbaudīt). Par J&T Express Germany pakām Peek nevaicā nevienam izsekošanas servisam: katra skenēšana nāk no pašas J&T izsekošanas. Ja vēlāk J&T izsekošana atbild bez skenēšanām par paku, kurai jau tādas ir, Peek saglabā atrastās skenēšanas un, ja tas ieilgst, paziņo „The carrier has no new scans for now. The ones already found are kept, and Peek keeps checking.“
 
-Peek pārbauda līdz reizei 10 minūtēs un līdz reizei 2 minūtēs no plkst. 6:00 pēc vietējā laika dienā, kad J&T noskenē paku kā izsniegtu piegādei. Pēc divām dienām bez jaunas skenēšanas (12 stundām, kamēr rādās „Received by carrier“) tas pārbauda reizi stundā. Tas var brīdināt par „Every scan“, „Important steps“ vai „Delivery only“. Peek nevar tavā vietā sazināties ar J&T vai veikalu, mainīt adresi vai pasūtīt jaunu piegādi.
+Peek pārbauda līdz reizei 10 minūtēs un līdz reizei 2 minūtēs no plkst. 6:00 pēc vietējā laika dienā, kad J&T noskenē paku kā izsniegtu piegādei, kamēr atbild paša J&T izsekošana (tikai caur izsekošanas servisiem reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz reizei 15 minūtēs tajā dienā). Pēc divām dienām bez jaunas skenēšanas (12 stundām, kamēr rādās „Received by carrier“) tas pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Tas var brīdināt par „Every scan“, „Important steps“ vai „Delivery only“. Peek nevar tavā vietā sazināties ar J&T vai veikalu, mainīt adresi vai pasūtīt jaunu piegādi.
 
 ## Jautājumi par J&T Express Germany izsekošanu
 

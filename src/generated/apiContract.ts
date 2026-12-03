@@ -18814,7 +18814,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Taipei",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pelican-express"
     },
     "trackingUrlTemplate": "https://query2.e-can.com.tw/self_link/id_link.asp?txtMainID={trackingNumber}",
     "linkRules": [
@@ -20328,7 +20328,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Dohrn Transfer",
     "aliases": [
       "Dohrn",
-      "Dohrn Transfer Company"
+      "Dohrn Transfer Company",
+      "Sutton Transport"
     ],
     "countries": [
       "US"
@@ -40774,7 +40775,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "janco-express"
     },
     "trackingUrlTemplate": "https://track.jancoexpress.com/cargotracking_xp/itxp/xpop/xpordertrack?as_order_no={trackingNumber}",
     "linkRules": [
@@ -50947,6 +50948,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^YHC\\d{12}CN$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^YH\\d{12}CN$",
         "confidence": "low"
       }
     ],
@@ -113817,6 +113822,51 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://zxkj56.ollogistic.com/tracking"
+  },
+  "huanyi-international": {
+    "displayName": "Huanyi International",
+    "aliases": [
+      "Huanyi",
+      "HUANYIGUOJI",
+      "环易国际",
+      "环易国际物流",
+      "深圳市环易国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1f5fa8",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "huanyi-international"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://39.108.229.155/#/baseData/TrackQuery"
+  },
+  "tocinda": {
+    "displayName": "Tocinda",
+    "aliases": [
+      "至信达",
+      "至信达国际物流",
+      "深圳至信达国际物流",
+      "深圳市至信达国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#db0f31",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "tocinda"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://120.78.152.35/#/baseData/TrackQuery"
   }
 } as const;
 
@@ -117436,7 +117486,9 @@ export const CARRIER_IDS = [
   "yitong-anda",
   "yuyang-international",
   "zhuer-international",
-  "zhuoxun-cross-border"
+  "zhuoxun-cross-border",
+  "huanyi-international",
+  "tocinda"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

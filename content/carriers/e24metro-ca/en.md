@@ -25,7 +25,7 @@ According to [Metro Supply Chain](https://www.metroscg.com/):
 
 ## What E24 tracking stages mean
 
-E24 publishes no list of its tracking statuses. Peek follows E24 through tracking services, so the scans carry their wording, and Peek gives each scan the stage its wording says.
+E24 publishes no list of its tracking statuses. Peek reads E24's own tracker, and tracking services when it doesn't answer, so the scans carry their wording, and Peek gives each scan the stage its wording says.
 
 ## E24 parcel delayed, missed or missing
 
@@ -48,7 +48,7 @@ Official company addresses and contact portal published on [Metro Supply Chain C
 
 Peek has no number pattern or link rule for E24, so enter your reference in [Peek](/), tap "Change" while adding (or "Change carrier" on the parcel screen) and select **E24** (searching "Metro E24", "Metro E24 Solutions", "e24 Metro" or "Metro Supply Chain" finds it too).
 
-Peek has no direct E24 lookup and follows E24 shipments through tracking services, showing the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered") and the scans whenever they have updates for your reference.
+Peek asks E24's own tracker directly and, when it doesn't answer, tracking services, showing the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered") and the scans whenever they have updates for your reference.
 
 While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day it's out for delivery, while E24's own tracker answers; otherwise, and after two days without news (12 hours at "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When only tracking services answer, it checks hourly, every 3 hours once a day passes without a new scan, and up to every 15 minutes on the delivery day while you have it open or notifications are on.
 
@@ -68,7 +68,7 @@ Peek has no number pattern or tracking-link rule for E24. Paste your retailer's 
 
 ### How do I track or reschedule a Metro Supply Chain (E24) delivery?
 
-Track updates in Peek via tracking services after selecting E24, or for delivery support go to [metroscg.com/contact-us/](https://www.metroscg.com/contact-us/) and select "find my package" from the drop-down menu as Metro Supply Chain's FAQ instructs.
+Track updates in Peek after selecting E24, or for delivery support go to [metroscg.com/contact-us/](https://www.metroscg.com/contact-us/) and select "find my package" from the drop-down menu as Metro Supply Chain's FAQ instructs.
 
 ### Who should I contact if my E24 parcel is missing or damaged?
 
@@ -81,5 +81,5 @@ Metro Supply Chain Inc. is headquartered at 1002 Sherbrooke St West, Suite 2000,
 :::sources
 - [Metro Supply Chain: Official Website](https://www.metroscg.com/) – 3PL fulfillment, white-glove & last-mile delivery, 22.5M sq ft warehousing, 190 sites from 6 countries, 7M last-mile deliveries a year in North America and the "find my package" support
 - [Metro Supply Chain: Contact Us](https://www.metroscg.com/contact-us/) – Montreal Canadian headquarters, UK office and online consultation/contact portal
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – aliases (*Metro E24*, *Metro Supply Chain*), Canadian region (`America/Toronto`), universal tracking routing and manual carrier selection
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – aliases (*Metro E24*, *Metro Supply Chain*), Canadian region (`America/Toronto`), E24's own tracker and manual carrier selection
 :::

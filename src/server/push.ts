@@ -492,6 +492,15 @@ function pushCopy(locale: Locale): Record<string, string> {
 }
 
 /**
+ * What a notice relayed to an app on another server shows when the phone can't open it (`pushRelay.ts`): Peek's line
+ * for a parcel's news, since the relay never reads what the notice says.
+ */
+export function sealedNoticeCopy(locale: Locale): { title: string; body: string } {
+  const copy = pushCopy(locale);
+  return { title: copy.update!, body: capitalized(copy.body_update!, languageTags[locale]) };
+}
+
+/**
  * The pictures a browser draws with a notification. Android keeps only the
  * outline of the badge, for the status bar: the mark's eyes on nothing.
  */

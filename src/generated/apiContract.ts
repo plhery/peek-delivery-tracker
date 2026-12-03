@@ -117934,6 +117934,18 @@ export interface ApiPushInboxResponse {
   "messages": Array<Record<string, string>>;
 }
 
+export interface ApiPushRelayRequest {
+  "transport": "apns" | "fcm";
+  "token": string;
+  "environment"?: "development" | "production";
+  "serverKey": string;
+  "locale": string;
+}
+
+export interface ApiPushRelayResponse {
+  "endpoint": string;
+}
+
 export interface ApiLiveActivityDeviceRequest {
   "installationId": string;
   "token": string;

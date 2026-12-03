@@ -132,6 +132,16 @@ notifications only from a server whose `APNS_BUNDLE_ID` is their own, so on any 
 for none. On a device, the parcels followed without an account stay with the server they were
 followed on, and crash reports go to Peek's Sentry only if the reader turns them on.
 
+A server with APNs or FCM also relays alerts to its own apps when they are set to another server
+(`POST /api/public/relay`). The app registers its token with the VAPID key of the server it uses and
+gets a Web Push endpoint here, which it gives that server as a UnifiedPush device. That server encrypts
+each alert to the phone and signs it, so the relay passes on what it can't read, and it keeps no
+list of devices: the endpoint holds the token, sealed with a key drawn from `APNS_PRIVATE_KEY` or
+`FCM_PRIVATE_KEY`. A new key ends every endpoint made with the old one; the servers drop those devices
+and the apps register again. A message too large to pass on goes as the line the phone shows when it
+can't open one. `PUSH_RELAY_REFUSED_KEYS` (VAPID public keys, comma-separated) refuses
+those servers. Live Activities don't go through the relay.
+
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.
 [`.env.example`](../.env.example) lists everything. Copy it to `.env`, set the Supabase values and

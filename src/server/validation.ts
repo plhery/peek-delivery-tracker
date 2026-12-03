@@ -18,6 +18,7 @@ import { HttpError, parseUuid } from './api';
 import { normalizeCarrierInputs } from './carriers';
 import { normalizedLookupCountry } from './lookupCountry';
 import { isPublicHost, urlHost } from './publicAddress';
+import { vapidPublicKey, type RelayTarget } from './pushRelay';
 import type { SameParcelAnswer, WebPushKeys } from './supabase';
 import { isRecord, type JsonObject } from './types';
 import { MAX_NOTE_LENGTH } from './parcelNotes';
@@ -510,6 +511,23 @@ function nativePushEnvironment(value: unknown): NativePushEnvironment {
 function nativePushLocale(value: unknown): NativePushLocale {
   if (!isLocale(value)) throw new HttpError(400, 'Choose a supported notification locale');
   return value;
+}
+
+/**
+ * What an app on another server registers with Peek's relay (`pushRelay.ts`): its APNs or FCM token, and the VAPID key
+ * of the server that will send to it.
+ */
+export function pushRelayDevice(payload: JsonObject): RelayTarget {
+  const transport = payload.transport === 'fcm' ? 'fcm' : payload.transport === 'apns' ? 'apns' : null;
+  if (!transport) throw new HttpError(400, 'Choose apns or fcm as the transport');
+  if (!vapidPublicKey(payload.serverKey)) throw new HttpError(400, 'Send the server\'s VAPID public key');
+  return {
+    transport,
+    token: appToken(payload.token, transport),
+    environment: transport === 'apns' ? nativePushEnvironment(payload.environment) : 'production',
+    serverKey: payload.serverKey as string,
+    locale: nativePushLocale(payload.locale),
+  };
 }
 
 function installationId(value: unknown): string {

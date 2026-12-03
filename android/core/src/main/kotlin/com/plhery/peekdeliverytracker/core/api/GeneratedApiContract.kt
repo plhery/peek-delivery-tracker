@@ -7811,6 +7811,20 @@ data class PushInboxResponse(
 )
 
 @Serializable
+data class PushRelayRequest(
+    val transport: PushRelayRequestTransport,
+    val token: String,
+    val environment: PushRelayRequestEnvironment? = null,
+    val serverKey: String,
+    val locale: String,
+)
+
+@Serializable
+data class PushRelayResponse(
+    val endpoint: String,
+)
+
+@Serializable
 data class LiveActivityDeviceRequest(
     val installationId: UUID,
     val token: String,
@@ -8763,6 +8777,28 @@ enum class SentDeliveryEmailStage(val rawValue: String) {
 
     companion object {
         fun fromRawValue(rawValue: String): SentDeliveryEmailStage? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+enum class PushRelayRequestTransport(val rawValue: String) {
+    @SerialName("apns") Apns("apns"),
+    @SerialName("fcm") Fcm("fcm"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): PushRelayRequestTransport? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+enum class PushRelayRequestEnvironment(val rawValue: String) {
+    @SerialName("development") Development("development"),
+    @SerialName("production") Production("production"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): PushRelayRequestEnvironment? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
 

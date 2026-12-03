@@ -116281,6 +116281,101 @@
         }
       }
     },
+    "/api/public/relay": {
+      "post": {
+        "operationId": "registerPushRelay",
+        "summary": "Get a Web Push endpoint that reaches Peek's app through this server's APNs or FCM",
+        "description": "For an app set to another server, which can't send to Peek's apps itself. The app gives that server the endpoint as a UnifiedPush device with its own encryption keys. That server encrypts each alert to the phone and signs it with its VAPID key, so the relay passes on what it can't read. Nothing is stored: the endpoint holds the token, sealed.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushRelayRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The endpoint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushRelayResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/public/relay/{endpoint}": {
+      "post": {
+        "operationId": "relayPushMessage",
+        "summary": "Pass a Web Push message on to the app the endpoint was made for",
+        "description": "A Web Push request (RFC 8030) with an aes128gcm body (RFC 8291) and a VAPID authorization (RFC 8292) from the key the endpoint was made for, whose audience is this server's origin. The body reaches the app unread through APNs or FCM as `sealed`, beside a line the phone shows when it can't open it. A `Topic` header replaces an earlier message with the same one. A body over 2700 bytes goes as that line alone. 404 means the relay didn't make the endpoint and 410 that APNs or FCM dropped the token; 503 that this server can't send to that app for now. Each endpoint takes about 100 messages a day and each server key a few thousand an hour.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The last part of the endpoint `registerPushRelay` gave."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Passed on"
+          },
+          "403": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "410": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "415": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "503": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/public/parcels/{linkId}/feedback": {
       "parameters": [
         {
@@ -123983,6 +124078,59 @@
               },
               "description": "One alert as the FCM data of the same notification: `title` and `body` with the payload's own fields (`parcel_id`, `link_id`, `kind`, `friend_id` and the device clock fields), every value a string."
             }
+          }
+        }
+      },
+      "PushRelayRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transport",
+          "token",
+          "serverKey",
+          "locale"
+        ],
+        "properties": {
+          "transport": {
+            "type": "string",
+            "enum": [
+              "apns",
+              "fcm"
+            ]
+          },
+          "token": {
+            "type": "string",
+            "description": "The APNs device token in hex, or the FCM registration token."
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "development",
+              "production"
+            ],
+            "description": "The APNs environment; required with apns."
+          },
+          "serverKey": {
+            "type": "string",
+            "description": "The VAPID public key of the server the app uses, from its `/api/public/instance`: the only key that may send to the endpoint."
+          },
+          "locale": {
+            "type": "string",
+            "description": "The language of the line shown when the phone can't open a message."
+          }
+        }
+      },
+      "PushRelayResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "endpoint"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "format": "uri",
+            "description": "The Web Push endpoint to register with the other server as a UnifiedPush device."
           }
         }
       },

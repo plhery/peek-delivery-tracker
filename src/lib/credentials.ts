@@ -22,8 +22,8 @@ export function credentialName(name: string): boolean {
     .some((word) => CREDENTIAL_WORD.test(word));
 }
 
-/** Peek's paths whose id is a capability: a shared parcel's link, an invite's preview. */
-const CAPABILITY_ID = /^(\/(?:p|i)|\/api\/public\/parcels)\/[^/?#]+/;
+/** Peek's paths whose id is a capability: a shared parcel's link, an invite's preview, a relay's endpoint. */
+const CAPABILITY_ID = /^(\/(?:p|i)|\/api\/public\/(?:parcels|relay))\/[^/?#]+/;
 /** Peek's paths whose query is a capability: an unsubscribe token, an invite's preview. */
 const CAPABILITY_QUERY = /^\/(?:api\/email\/unsubscribe|api\/friends\/invite-image|invite)(?:\/|$)/;
 

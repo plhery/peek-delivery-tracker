@@ -7863,6 +7863,18 @@ struct PushInboxResponse: Codable, Equatable, Hashable, Sendable {
     var messages: [[String: String]]
 }
 
+struct PushRelayRequest: Codable, Equatable, Hashable, Sendable {
+    var transport: PushRelayRequestTransport
+    var token: String
+    var environment: PushRelayRequestEnvironment? = nil
+    var serverKey: String
+    var locale: String
+}
+
+struct PushRelayResponse: Codable, Equatable, Hashable, Sendable {
+    var endpoint: String
+}
+
 struct LiveActivityDeviceRequest: Codable, Equatable, Hashable, Sendable {
     var installationID: UUID
     var token: String
@@ -8857,6 +8869,20 @@ enum NotificationPreferencesDistance: String, Codable, CaseIterable, Hashable, S
 enum SentDeliveryEmailStage: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case delivered
     case readyForPickup = "ready_for_pickup"
+
+    var id: String { rawValue }
+}
+
+enum PushRelayRequestTransport: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case apns
+    case fcm
+
+    var id: String { rawValue }
+}
+
+enum PushRelayRequestEnvironment: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case development
+    case production
 
     var id: String { rawValue }
 }

@@ -287,12 +287,16 @@ function failure(error: unknown): Response {
   return apiResponse(500, { error: 'The request could not be completed' });
 }
 
-/** The route as logs and error tags name it: without ids, and never with a parcel link id, which is a capability. */
+/**
+ * The route as logs and error tags name it: without ids, and never with a parcel link id or a relay endpoint, which
+ * are capabilities.
+ */
 function routeLabel(request: Request): string {
   try {
     return new URL(request.url).pathname
       .replace(/\/[0-9a-f]{8}-[0-9a-f-]{27,}/gi, '/:id')
-      .replace(/^(\/api\/public\/parcels\/)[^/]+/, '$1:link');
+      .replace(/^(\/api\/public\/parcels\/)[^/]+/, '$1:link')
+      .replace(/^(\/api\/public\/relay\/)[^/]+/, '$1:endpoint');
   } catch {
     return 'unknown';
   }

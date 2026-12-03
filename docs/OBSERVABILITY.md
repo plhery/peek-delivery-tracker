@@ -933,6 +933,10 @@ Key JSON events:
   `payload_too_large` when a UnifiedPush distributor answered 413 and `non_public_address`
   when its endpoint resolved to an address that is not public, and the `error_type`; never
   the endpoint, keys or token. The scan stays pending and the next dispatch sends it again.
+- `push_relay_sent`: a message from another server relayed to an app ([DEPLOYMENT.md](DEPLOYMENT.md)), by
+  `transport` (`apns` or `fcm`) and `outcome`: `sent`, `too_large` (sent as the line alone), `expired` when APNs
+  or FCM dropped the token, or `limited` and `failed` (warnings) when it didn't take the message; never the endpoint,
+  token or server.
 - `push_dispatch_skipped` (`reason`: `lease_held`): another server, or a dispatch still
   running here, holds the push dispatch lease ([DEPLOYMENT.md](DEPLOYMENT.md)); the scans
   wait for the next dispatch. Expected while a deploy's two containers overlap.

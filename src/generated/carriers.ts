@@ -28096,6 +28096,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-urmarire-colet",
+      "title": "Urmărire GOFO Italy: numere GFIT, statusuri și reclamații",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-urmarire-colet",
@@ -28586,6 +28594,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-prosledyavane-na-pratka",
+      "title": "Проследяване на GOFO Italy: GFIT номера, статуси и жалби",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-prosledyavane",
@@ -29057,6 +29073,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-parakolouthisi",
       "title": "Παρακολούθηση GOFO France: αριθμοί GFFR και βοήθεια",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-entopismos-dematos",
+      "title": "Εντοπισμός GOFO Italy: αριθμοί GFIT, στάδια και παράπονα",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {
@@ -29550,6 +29574,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-pracenje-posiljke",
+      "title": "Praćenje GOFO Italy: GFIT brojevi, statusi i pritužbe",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-pracenje-posiljke",
@@ -30008,6 +30040,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-sledenje-posiljki",
+      "title": "Sledenje GOFO Italy: številke GFIT, statusi in pritožbe",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "allegro-one",
       "catalog": "allegro-one",
       "slug": "allegro-one-sledenje-posiljki",
@@ -30431,6 +30471,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-siuntos-sekimas",
       "title": "GOFO France sekimas: GFFR numeriai, būsenos, pagalba",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-siuntos-sekimas",
+      "title": "GOFO Italy sekimas: GFIT numeriai, statusai ir skundai",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {
@@ -30892,6 +30940,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-sutijuma-sekosana",
+      "title": "GOFO Italy izsekošana: GFIT numuri, statusi un sūdzības",
+      "name": "GOFO Italy",
+      "color": "#fc4c02"
+    },
+    {
       "id": "speedpak",
       "catalog": "speedpak",
       "slug": "speedpak-sutijuma-sekosana",
@@ -31331,6 +31387,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-paki-jalgimine",
       "title": "GOFO France jälgimine: GFFR-numbrid, staatused, abi",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-paki-jalgimine",
+      "title": "GOFO Italy jälgimine: GFIT-numbrid, staatused ja kaebused",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {
@@ -31797,6 +31861,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gofo-france-pracenje-posiljke",
       "title": "Praćenje GOFO France: brojevi GFFR, statusi i pomoć",
       "name": "GOFO France",
+      "color": "#fc4c02"
+    },
+    {
+      "id": "gofo-it",
+      "catalog": "gofo-it",
+      "slug": "gofo-italy-pracenje-posiljke",
+      "title": "Praćenje GOFO Italy: GFIT brojevi, statusi i pritužbe",
+      "name": "GOFO Italy",
       "color": "#fc4c02"
     },
     {

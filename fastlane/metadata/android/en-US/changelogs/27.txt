@@ -1,0 +1,4 @@
+You can now use Peek with another server running its code, such as one you host: Settings › Account & data › Advanced › Server.
+Added the same parcel under two numbers? Peek now offers to merge them, with Undo.
+A parcel on its way back to its sender keeps its alerts while Peek still follows the return.
+Over 850 more carriers are now on Peek’s list. Peek reads more mistyped tracking numbers, and a Shein package number tells you where to find the tracking number.

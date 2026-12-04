@@ -343,8 +343,10 @@ class TalkBackScreensTest {
                 "Save preferences [button]",
                 "BY EMAIL [heading]",
                 "An email when it arrives, Sign in, and Peek writes to the address you sign in with. [button]",
-                "Parcels are checked hourly, day and night, and up to every 10 minutes on their delivery day or while you look at them."
-                    .takeUnless { fdroid },
+                (
+                    "With notifications on, parcels are checked hourly, day and night, and up to every 10 minutes on their delivery day. " +
+                        "Otherwise, every few hours. Opening Peek checks them again, then up to every 10 minutes while you look at them."
+                    ).takeUnless { fdroid },
             ),
         )
     }

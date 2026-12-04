@@ -36,7 +36,7 @@ Diese Überschriften kennt Peek im Einzelnen:
 | `Abnormal Parcel` | Direkt nach `Delivering` eine erfolglose Zustelltour; an anderer Stelle ein Problemfall, dessen genauer Grund im Untertext auf J&Ts Tracker steht. | „Zustellversuch“ nach `Delivering`, sonst „Problem gemeldet“ |
 | `Signed` | Unterschrifts-Scan nach der Tour: an der Zieladresse zugestellt (der Untertext im Tracker nennt die unterzeichnende Person). | „Zugestellt“ |
 
-Weitere Überschriften ordnet Peek anhand ihrer Wörter ein (z. B. Zustellversuch als „Zustellversuch“, Rücksendung als „Zurück an Absender“); eine Überschrift, die Peek nicht einordnen kann, lässt das Paket auf dem bereits erreichten Schritt. Kennt J&T die Nummer noch nicht oder listet sie ohne Scans, steht zunächst „Warten auf J&T Express Middle East“; antwortet zwei Tage lang kein Dienst, zeigt Peek „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“
+Weitere Überschriften ordnet Peek anhand ihrer Wörter ein (z. B. Zustellversuch als „Zustellversuch“, Rücksendung als „Zurück an Absender“); eine Überschrift, die Peek nicht einordnen kann, lässt das Paket auf dem bereits erreichten Schritt. Kennt J&T die Nummer noch nicht oder listet sie ohne Scans, steht zunächst „Warten auf J&T Express Middle East“; kennt J&T sie nach zwei Tagen noch immer nicht und hat kein anderer Dienst geantwortet, zeigt Peek „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“
 
 ## Zustellung in Saudi-Arabien, den VAE und Kuwait
 

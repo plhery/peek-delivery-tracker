@@ -24,7 +24,7 @@ Tarpai ir mažosios raidės neturi reikšmės įklijuojant numerį į Peek. Nera
 
 J&T sekimo sistema išvardija siuntos skenavimus nuo naujausio. Kiekvienas skenavimas turi trumpą antraštę su sakiniu po ja, laiką bei jį nuskenavusio J&T padalinio miestą ir provinciją. Sekimas taip pat gali nurodyti kurjerį, pateikti kontaktinius duomenis ir parodyti pristatymo įrodymą.
 
-`Order creation` reiškia, kad siuntėjas, dažnai parduotuvė, sukūrė užsakymą, o J&T dar nepaėmė siuntos. Peek kodas atpažįsta šią antraštę pagal pavadinimą, kaip ir `Picked-up`, `Customs Declaration`, `Customs Clearance`, `In transit`, `Delivering` („Out for delivery“), `Signed` („Delivered“) ir `Abnormal Parcel` („Needs attention“). Kitas J&T antraštes jis skaito pagal žodžius, kad priskirtų siuntą vienam iš savo etapų:
+`Order creation` reiškia, kad siuntėjas, dažnai parduotuvė, sukūrė užsakymą, o J&T dar nepaėmė siuntos. Peek kodas atpažįsta šią antraštę pagal pavadinimą, kaip ir `Picked-up`, `Customs Declaration`, `Customs Clearance`, `In transit`, `Delivering` („Out for delivery“), `Signed` („Delivered“) ir `Abnormal Parcel` („Needs attention“, arba „Delivery attempted“ iškart po `Delivering`). Kitas J&T antraštes jis skaito pagal žodžius, kad priskirtų siuntą vienam iš savo etapų:
 
 | Peek rodo | Ką tai reiškia J&T siuntai |
 | --- | --- |
@@ -33,11 +33,11 @@ J&T sekimo sistema išvardija siuntos skenavimus nuo naujausio. Kiekvienas skena
 | „Received by carrier“ | J&T `Picked-up`: J&T paėmė siuntą. Siuntai iš užsienio `Picked-up` atsiranda po muitinės ir rodoma kaip „In transit“. |
 | „In transit“ | J&T turi siuntą ir gabena ją tarp savo padalinių. Skenavimai nurodo padalinio miestą ir provinciją. |
 | „Out for delivery“ | J&T `Delivering`: ją pristatyti turi J&T vairuotojas. Laikykite telefoną įjungtą: J&T bando susisiekti su gavėjais telefonu, el. paštu arba SMS. |
-| „Delivery attempted“ | Vairuotojui pristatyti nepavyko. J&T atlieka iki trijų bandymų. |
-| „Needs attention“ | J&T `Abnormal Parcel`, po pristatymo maršruto, kuriuo siunta nebuvo pristatyta. Priežastis nurodyta sakinyje po antrašte J&T sekime, kurio Peek nerodo. |
+| „Delivery attempted“ | J&T `Abnormal Parcel` iškart po `Delivering`: vairuotojui pristatyti nepavyko. J&T atlieka iki trijų bandymų. |
+| „Needs attention“ | J&T `Abnormal Parcel` bet kuriuo kitu metu: problema su siunta. Priežastis nurodyta sakinyje po antrašte J&T sekime, kurio Peek nerodo. |
 | „Delivered“ | J&T `Signed`, parašo skenavimas po vairuotojo maršruto: sakinys po juo J&T sekime nurodo, kas pasirašė už siuntą. Pristatyta adresu, nebūtinai Jums asmeniškai. |
 | „Returned to sender“ | Pakeliui atgal siuntėjui arba jau sugrįžusi ten. |
-| „Waiting for J&T Express Middle East“ | J&T dar nerodo šio numerio arba rodo jį be skenavimų. Tai pradinis užrašas; jei tai trunka dvi dienas ir niekas kitas į šį numerį neatsakė, Peek paprašo jį patikrinti. |
+| „Waiting for J&T Express Middle East“ | J&T dar nerodo šio numerio arba rodo jį be skenavimų. Tai pradinis užrašas; jei po dviejų dienų J&T vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek paprašo jį patikrinti. |
 
 Antraštė, kurios Peek negali priskirti, palieka siuntą pasiektame etape; istorijoje vis tiek matote J&T žodžius.
 
@@ -59,7 +59,7 @@ Antraštė, kurios Peek negali priskirti, palieka siuntą pasiektame etape; isto
 
 **Adreso ar dienos keitimas.** Viešuose J&T puslapiuose nepaaiškinta, kaip tai padaryti. Greitai susisiekite su J&T nurodę savo numerį (žemiau) arba paklauskite parduotuvės. Žr. [pristatymo adreso keitimas](guide:change-delivery-address).
 
-**Muitinė.** Tos pačios sąlygos muitinę priskiria siuntėjui: siuntėjas deklaruoja prekes ir kartu su siunta pateikia muitinės dokumentus, į J&T kainas neįskaičiuoti muitai, mokesčiai ir importo rinkliavos, o J&T juos sąskaita pateikia siuntėjui, kai jie taikomi. J&T arba siuntą gabenantis partneris gali ją atidaryti muitinės ar saugumo patikrinimui. Saudo Arabijoje J&T kompensavimo politika nemoka nieko už siuntą, kurią pakeliui konfiskuoja ar sulaiko valstybės institucija. J&T puslapiai gavėjams nieko nesako apie muitų mokėjimą už siuntas iš užsienio. Paklauskite parduotuvės, ar Jūsų kaina juos apėmė, ir žr. [muitinėje sulaikytos siuntos](guide:customs).
+**Muitinė.** Tos pačios sąlygos muitinę priskiria siuntėjui: siuntėjas deklaruoja prekes ir kartu su siunta pateikia muitinės dokumentus, į J&T kainas neįskaičiuoti muitai, mokesčiai ir importo rinkliavos, o J&T už juos išrašo sąskaitą siuntėjui, kai jie taikomi. J&T arba siuntą gabenantis partneris gali ją atidaryti muitinės ar saugumo patikrinimui. Saudo Arabijoje J&T kompensavimo politika nemoka nieko už siuntą, kurią pakeliui konfiskuoja ar sulaiko valstybės institucija. J&T puslapiai gavėjams nieko nesako apie muitų mokėjimą už siuntas iš užsienio. Paklauskite parduotuvės, ar Jūsų kaina juos apėmė, ir žr. [muitinėje sulaikytos siuntos](guide:customs).
 
 ## J&T Express siunta vėluoja, dingo arba grąžinta
 
@@ -96,7 +96,7 @@ Kaip nurodyta [J&T kontaktų puslapyje](https://www.jtexpress.me/KSA/contact-us)
 
 Įklijuokite `JTE` numerį į [Peek](/): jis iš karto nurodo J&T Express Middle East („Detected carrier“), nesvarbu, ar rašote su tarpais, ar mažosiomis raidėmis. Veikia ir sekimo nuoroda iš J&T svetainės, iš jtexpress.me arba jtexpress.ae, su numeriu po `waybillNo=`. Jei turėjote omenyje kitą vežėją, paspauskite „Change“.
 
-Peek klausia paties J&T sekimo per tą pačią užklausą, kurią naudoja jo sekimo puslapis, anglų kalba. Jis rodo kiekvieno skenavimo antraštę, tikslų laiką bei padalinio miestą ir provinciją, o labai ilgoje istorijoje išsaugo 100 naujausių skenavimų. Jis praleidžia sakinį po kiekviena antrašte, kurjerio vardą ir kontaktinius duomenis, kas pasirašė už siuntą bei pristatymo įrodymą. J&T nepateikia numatomos pristatymo dienos ar svorio, todėl Peek jų nerodo. Kol J&T nepateikia skenavimo, Peek toliau tikrina. Iš pradžių siunta rodo „Waiting for J&T Express Middle East“; jei po dviejų dienų J&T vis dar nežino numerio arba vis dar rodo jį be skenavimų, ir niekas kitas į jį neatsakė, Peek rodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ ir nuo tada tikrina kasdien, o praėjus savaitei nuo pridėjimo — kas savaitę. Kai J&T sekimas prašo captcha, Peek jos nesprendžia: vėliau vėl bando J&T, o tuo metu klausia kitų sekimo tarnybų.
+Peek klausia paties J&T sekimo per tą pačią užklausą, kurią naudoja jo sekimo puslapis, anglų kalba. Jis rodo kiekvieno skenavimo antraštę, tikslų laiką bei padalinio miestą ir provinciją, o labai ilgoje istorijoje išsaugo 100 naujausių skenavimų. Jis praleidžia sakinį po kiekviena antrašte, kurjerio vardą ir kontaktinius duomenis, kas pasirašė už siuntą bei pristatymo įrodymą. J&T nepateikia numatomos pristatymo dienos ar svorio, todėl Peek jų nerodo. Kol J&T nepateikia skenavimo, Peek toliau tikrina. Iš pradžių siunta rodo „Waiting for J&T Express Middle East“; jei po dviejų dienų J&T vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek rodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ ir nuo tada tikrina kasdien, o praėjus savaitei nuo pridėjimo — kas savaitę. Kai J&T sekimas prašo captcha, Peek jos nesprendžia: vėliau vėl bando J&T, o tuo metu klausia kitų sekimo tarnybų.
 
 Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina J&T iki kas 10 minučių arba kas 2 minutes nuo 6:00 Saudo Arabijos laiku (7:00 JAE) tą dieną, kai J&T nuskenuoja ją pristatymui, kol atsako paties J&T sekimo sistema (tik per sekimo tarnybas — kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių tą dieną); kitu metu — kas valandą. Po dviejų dienų be naujo skenavimo (12 valandų, kol rodo „Label created“ arba „Received by carrier“) tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti apie „Every scan“, „Important steps“ arba „Delivery only“. Jis negali susisiekti su J&T ar parduotuve už Jus.
 

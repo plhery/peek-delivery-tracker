@@ -24,7 +24,7 @@ Presledki in male črke pri lepljenju številke v Peek niso pomembni. Ne najdete
 
 Sledenje J&T razvršča skene paketa od najnovejšega. Vsak sken ima kratek naslov s stavkom pod njim, uro ter mesto in provinco poslovalnice J&T, ki ga je skenirala. Sledenje lahko navede tudi kurirja, kontaktne podatke in prikaže dokazilo o dostavi.
 
-`Order creation` pomeni, da je pošiljatelj, pogosto trgovina, ustvaril naročilo, J&T pa paketa še ni prevzel. Peekova koda pozna ta naslov po imenu, prav tako `Picked-up`, `Customs Declaration`, `Customs Clearance`, `In transit`, `Delivering` (»Out for delivery«), `Signed` (»Delivered«) in `Abnormal Parcel` (»Needs attention«). Druge naslove J&T bere po njihovih besedah, da paket umesti v enega od svojih korakov:
+`Order creation` pomeni, da je pošiljatelj, pogosto trgovina, ustvaril naročilo, J&T pa paketa še ni prevzel. Peekova koda pozna ta naslov po imenu, prav tako `Picked-up`, `Customs Declaration`, `Customs Clearance`, `In transit`, `Delivering` (»Out for delivery«), `Signed` (»Delivered«) in `Abnormal Parcel` (»Needs attention«, ali »Delivery attempted« takoj po `Delivering`). Druge naslove J&T bere po njihovih besedah, da paket umesti v enega od svojih korakov:
 
 | Peek prikaže | Kaj to pomeni za paket J&T |
 | --- | --- |
@@ -33,11 +33,11 @@ Sledenje J&T razvršča skene paketa od najnovejšega. Vsak sken ima kratek nasl
 | »Received by carrier« | J&T-jev `Picked-up`: J&T je prevzel paket. Za paket iz tujine pride `Picked-up` po carini in se prikaže kot »In transit«. |
 | »In transit« | J&T ima paket in ga premika med svojimi poslovalnicami. Skeni navajajo mesto in provinco poslovalnice. |
 | »Out for delivery« | J&T-jev `Delivering`: voznik J&T ga ima na dostavi. Imejte vklopljen telefon: J&T poskuša prejemnike doseči po telefonu, e-pošti ali SMS-u. |
-| »Delivery attempted« | Voznik ni mogel dostaviti. J&T opravi do tri poskuse. |
-| »Needs attention« | J&T-jev `Abnormal Parcel` po dostavni vožnji, ki ga ni dostavila. Razlog je v stavku pod njim na sledenju J&T, ki ga Peek ne prikaže. |
+| »Delivery attempted« | J&T-jev `Abnormal Parcel` takoj po `Delivering`: voznik ni mogel dostaviti. J&T opravi do tri poskuse. |
+| »Needs attention« | J&T-jev `Abnormal Parcel` kadar koli drugič: težava s paketom. Razlog je v stavku pod njim na sledenju J&T, ki ga Peek ne prikaže. |
 | »Delivered« | J&T-jev `Signed`, sken podpisa po voznikovi vožnji: stavek pod njim na sledenju J&T pove, kdo je podpisal za paket. Dostavljeno na naslov, ne nujno vam osebno. |
 | »Returned to sender« | Na poti nazaj k pošiljatelju ali že tam. |
-| »Waiting for J&T Express Middle East« | J&T številke še ne navaja ali jo navaja brez skenov. To je oznaka; če to traja dva dni in zanjo ni odgovorilo nič drugega, vas Peek namesto tega prosi, da jo preverite. |
+| »Waiting for J&T Express Middle East« | J&T številke še ne navaja ali jo navaja brez skenov. To je oznaka; če J&T številke ne pozna niti po dveh dneh in zanjo ni odgovorilo nič drugega, vas Peek namesto tega prosi, da jo preverite. |
 
 Naslov, ki ga Peek ne more uvrstiti, pusti paket na doseženem koraku; v zgodovini še vedno vidite besede J&T.
 
@@ -96,7 +96,7 @@ Kot je navedeno na [strani za stik J&T](https://www.jtexpress.me/KSA/contact-us)
 
 Prilepite številko `JTE` v [Peek](/): takoj prepozna J&T Express Middle East (»Detected carrier«), ne glede na to, ali jo vtipkate s presledki ali malimi črkami. Deluje tudi povezava za sledenje s spletnega mesta J&T, z jtexpress.me ali jtexpress.ae, s številko za `waybillNo=`. Če ste mislili drugega prevoznika, pritisnite »Change«.
 
-Peek vpraša lastno sledenje J&T prek iste poizvedbe, kot jo uporablja njegova stran za sledenje, v angleščini. Prikaže naslov vsakega skena, njegovo točno uro ter mesto in provinco poslovalnice, pri zelo dolgi zgodovini pa ohrani 100 najnovejših skenov. Izpusti stavek pod vsakim naslovom, ime in kontaktne podatke kurirja, kdo je podpisal za paket in dokazilo o dostavi. J&T ne daje pričakovanega dneva dostave ali teže, zato jih Peek ne prikaže. Dokler J&T ne navede skena, Peek še naprej preverja. Paket najprej kaže »Waiting for J&T Express Middle East«; če J&T številke ne pozna niti dva dni pozneje ali jo še vedno navaja brez skenov in zanjo ni odgovorilo nič drugega, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« in od takrat preverja dnevno, ter tedensko, ko mine teden dni, odkar ste ga dodali. Ko sledenje J&T zahteva captcho, je Peek ne rešuje: kasneje znova poskusi pri J&T in vmes vpraša druge storitve sledenja.
+Peek vpraša lastno sledenje J&T prek iste poizvedbe, kot jo uporablja njegova stran za sledenje, v angleščini. Prikaže naslov vsakega skena, njegovo točno uro ter mesto in provinco poslovalnice, pri zelo dolgi zgodovini pa ohrani 100 najnovejših skenov. Izpusti stavek pod vsakim naslovom, ime in kontaktne podatke kurirja, kdo je podpisal za paket in dokazilo o dostavi. J&T ne daje pričakovanega dneva dostave ali teže, zato jih Peek ne prikaže. Dokler J&T ne navede skena, Peek še naprej preverja. Paket najprej kaže »Waiting for J&T Express Middle East«; če J&T številke ne pozna niti dva dni pozneje in zanjo ni odgovorilo nič drugega, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« in od takrat preverja dnevno, ter tedensko, ko mine teden dni, odkar ste ga dodali. Ko sledenje J&T zahteva captcho, je Peek ne rešuje: kasneje znova poskusi pri J&T in vmes vpraša druge storitve sledenja.
 
 Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja J&T do vsakih 10 minut ali vsaki 2 minuti od 6:00 po savdskem času (7:00 v ZAE) na dan, ko ga J&T skenira kot na dostavi, dokler odgovarja lastno sledenje J&T (samo prek storitev sledenja vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Po dveh dneh brez novega skena (12 ur, dokler prikazuje »Label created« ali »Received by carrier«) preverja vsako uro, in vsakih 6 ur po sedmih dneh brez novosti pri »Label created«. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za »Every scan«, »Important steps« ali »Delivery only«. Namesto vas ne more stopiti v stik z J&T ali trgovino.
 

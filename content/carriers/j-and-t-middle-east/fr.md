@@ -36,7 +36,7 @@ Voici les intitulés reconnus par Peek et ce qu'ils signifient :
 | `Abnormal Parcel` | Juste après `Delivering`, signale l'échec de cette tournée de livraison ; ailleurs, un incident dont le motif détaillé figure uniquement dans la sous-ligne du traceur J&T. | « Tentative de livraison » après `Delivering`, sinon « Problème signalé » |
 | `Signed` | Scan de signature après la tournée : livré à l'adresse indiquée (la sous-ligne sur le site J&T nomme le signataire). | « Livré » |
 
-Les autres intitulés sont classés d'après leurs mots (tentative : « Tentative de livraison », retour à l'expéditeur : « Retourné à l’expéditeur ») ; un intitulé que Peek ne sait pas classer laisse le colis à l'étape déjà atteinte. Tant que J&T ne connaît pas le numéro ou ne liste aucun scan, Peek affiche « En attente de J&T Express Middle East » ; au bout de deux jours sans réponse d'aucun transporteur, Peek affiche « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. »
+Les autres intitulés sont classés d'après leurs mots (tentative : « Tentative de livraison », retour à l'expéditeur : « Retourné à l’expéditeur ») ; un intitulé que Peek ne sait pas classer laisse le colis à l'étape déjà atteinte. Tant que J&T ne connaît pas le numéro ou ne liste aucun scan, Peek affiche « En attente de J&T Express Middle East » ; si au bout de deux jours J&T ne connaît toujours pas le numéro et qu'aucun autre transporteur n'a répondu, Peek affiche « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. »
 
 ## Livraison J&T en Arabie saoudite, aux Émirats et au Koweït
 

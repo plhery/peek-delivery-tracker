@@ -36,7 +36,7 @@ Questi sono i titoli riconosciuti da Peek:
 | `Abnormal Parcel` | Subito dopo `Delivering` indica che il giro di consegna non è andato a buon fine; altrove segnala un'anomalia il cui motivo è scritto nella riga sottostante sul sito J&T. | «Tentativo di consegna» dopo `Delivering`, altrimenti «Problema segnalato» |
 | `Signed` | Scansione di firma dopo il giro: consegnato all'indirizzo indicato (la frase sotto sul sito J&T riporta chi ha firmato). | «Consegnato» |
 
-Gli altri titoli vengono classificati in base alle parole (ad esempio un tentativo come «Tentativo di consegna» e un reso come «Restituito al mittente»); un titolo che Peek non sa classificare lascia il collo al passaggio già raggiunto. Finché J&T non conosce il codice o lo elenca senza scansioni, compare «In attesa di J&T Express Middle East»; se dopo due giorni nessun corriere ha risposto, Peek avvisa: «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.»
+Gli altri titoli vengono classificati in base alle parole (ad esempio un tentativo come «Tentativo di consegna» e un reso come «Restituito al mittente»); un titolo che Peek non sa classificare lascia il collo al passaggio già raggiunto. Finché J&T non conosce il codice o lo elenca senza scansioni, compare «In attesa di J&T Express Middle East»; se dopo due giorni J&T non conosce ancora il codice e nessun altro corriere ha risposto, Peek avvisa: «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.»
 
 ## Consegna J&T in Arabia Saudita, EAU e Kuwait
 

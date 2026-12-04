@@ -36,7 +36,7 @@ Estos son los encabezados que reconoce Peek:
 | `Abnormal Parcel` | Justo después de `Delivering` indica que ese intento de reparto falló; en otro momento señala una incidencia cuyo motivo concreto figura en la frase inferior del rastreador de J&T. | «Intento de entrega» tras `Delivering`, o «Incidencia» |
 | `Signed` | Escaneo de firma tras el reparto: entregado en la dirección indicada (la frase inferior en la web de J&T nombra a quien firmó). | «Entregado» |
 
-Los demás encabezados se clasifican por sus palabras (por ejemplo, un intento como «Intento de entrega» y una devolución como «Devuelto al remitente»); un encabezado que Peek no sabe clasificar deja el envío en el paso ya alcanzado. Mientras J&T no conozca el código o lo liste sin escaneos, verás «Esperando a J&T Express Middle East»; si pasan dos días sin respuesta de ningún operador, Peek muestra «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.»
+Los demás encabezados se clasifican por sus palabras (por ejemplo, un intento como «Intento de entrega» y una devolución como «Devuelto al remitente»); un encabezado que Peek no sabe clasificar deja el envío en el paso ya alcanzado. Mientras J&T no conozca el código o lo liste sin escaneos, verás «Esperando a J&T Express Middle East»; si a los dos días J&T sigue sin conocer el código y ningún otro operador ha respondido, Peek muestra «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.»
 
 ## Entrega de J&T en Arabia Saudí, EAU y Kuwait
 

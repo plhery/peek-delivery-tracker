@@ -123587,6 +123587,19 @@
     ]
   },
   {
+    "input": "UD999999995BE",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost",
+      "landmark-global"
+    ],
+    "asked": [
+      "chronopost",
+      "landmark-global"
+    ]
+  },
+  {
     "input": "UE597256100NL",
     "carrier": "unknown",
     "confidence": "none",
@@ -123658,10 +123671,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "chronopost"
+      "chronopost",
+      "landmark-global"
     ],
     "asked": [
-      "chronopost"
+      "chronopost",
+      "landmark-global"
     ]
   },
   {

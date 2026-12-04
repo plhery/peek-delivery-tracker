@@ -2664,7 +2664,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "bpost",
       "recognitionRank": 810,
-      "recognitionPattern": "^(?:3232\\d{14}|(?:3232|3299)\\d{20}|[A-Z]{2}\\d{9}BE|JJBE[A-Z]\\d{18}(?:\\d{4})?)$"
+      "recognitionPattern": "^(?:3232\\d{14}|(?:3232|3299)\\d{20}|(?!U)[A-Z]{2}\\d{9}BE|JJBE[A-Z]\\d{18}(?:\\d{4})?)$"
     },
     "linkRules": [
       {
@@ -3874,6 +3874,7 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "landmark-global",
+      "recognitionRank": 56,
       "pageClock": true
     },
     "linkRules": [
@@ -3892,6 +3893,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^LTN\\d{8,9}(?:N1)?$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^U[A-Z]\\d{9}BE$",
+        "confidence": "low",
+        "checksum": "s10"
       }
     ],
     "trackingUrlTemplate": "https://track.landmarkglobal.com/?search={trackingNumber}",

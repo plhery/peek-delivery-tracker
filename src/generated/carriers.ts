@@ -20490,6 +20490,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-otslezhivanie",
+      "title": "Отслеживание Australia Post: номера, статусы и постаматы",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germaniya-otslezhivanie",
@@ -23758,6 +23766,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-vidstezhennia",
+      "title": "Відстеження Australia Post: номери, статуси й поштомати",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-vidstezhennia",
@@ -24408,6 +24424,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-pakket-volgen",
+      "title": "Australia Post volgen: nummers, statussen en pakketkluizen",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "nz-post",
       "catalog": "nz-post",
       "slug": "nz-post-tracking",
@@ -24952,6 +24976,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express spårning: statusar, foton och kundservice",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-spara-paket",
+      "title": "Australia Post spårning: nummer, statusar och paketskåp",
+      "name": "Australia Post",
+      "color": "#dc1928"
     },
     {
       "id": "j-and-t-de",
@@ -25508,6 +25540,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-sporing",
+      "title": "Australia Post sporing: numre, statusser og pakkebokse",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-spor-pakke",
@@ -26028,6 +26068,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express sporing: statuser, bilder og kundeservice",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-sporing",
+      "title": "Australia Post sporing: numre, statuser og pakkebokser",
+      "name": "Australia Post",
+      "color": "#dc1928"
     },
     {
       "id": "j-and-t-de",
@@ -26552,6 +26600,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-paketin-seuranta",
+      "title": "Australia Post -seuranta: numerot, tilat ja lokerot",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-paketin-seuranta",
@@ -27074,6 +27130,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-sledovani-zasilek",
+      "title": "Australia Post sledování: čísla, stavy a boxy Parcel Locker",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-sledovani-zasilek",
@@ -27572,6 +27636,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-sledovanie-zasielok",
+      "title": "Australia Post sledovanie: čísla, stavy a Parcel Locker",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-sledovanie-zasielok",
@@ -28060,6 +28132,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express csomagkövetés: státuszok, fotók és támogatás",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-csomagkovetes",
+      "title": "Australia Post csomagkövetés: számok, státuszok, automaták",
+      "name": "Australia Post",
+      "color": "#dc1928"
     },
     {
       "id": "magyar-posta",

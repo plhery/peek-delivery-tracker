@@ -615,7 +615,7 @@
   "notifications.save": "Save preferences",
   "notifications.saved": "Preferences saved",
   "notifications.saving": "Saving…",
-  "notifications.schedule": "Parcels are checked hourly, day and night, and up to every 10 minutes on their delivery day or while you look at them.",
+  "notifications.schedule": "With notifications on, parcels are checked hourly, day and night, and up to every 10 minutes on their delivery day. Otherwise, every few hours. Opening Peek checks them again, then up to every 10 minutes while you look at them.",
   "notifications.scope": "On all your devices",
   "notifications.state.blocked": "Notifications are blocked. Allow them in this app’s system settings.",
   "notifications.state.blockedBrowser": "Notifications are blocked. Allow them in your browser’s site settings.",

@@ -615,7 +615,7 @@
   "notifications.save": "Guardar preferencias",
   "notifications.saved": "Preferencias guardadas",
   "notifications.saving": "Guardando…",
-  "notifications.schedule": "Los paquetes se consultan cada hora, de día y de noche, y hasta cada 10 minutos el día de la entrega o mientras los miras.",
+  "notifications.schedule": "Con las notificaciones activadas, los paquetes se consultan cada hora, de día y de noche, y hasta cada 10 minutos el día de la entrega. Si no, cada pocas horas. Al abrir Peek se vuelven a consultar, y luego hasta cada 10 minutos mientras los miras.",
   "notifications.scope": "En todos tus dispositivos",
   "notifications.state.blocked": "Las notificaciones están bloqueadas. Permítelas en los ajustes del sistema de la app.",
   "notifications.state.blockedBrowser": "Las notificaciones están bloqueadas. Permítelas en los ajustes del sitio de tu navegador.",

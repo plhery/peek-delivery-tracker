@@ -615,7 +615,7 @@
   "notifications.save": "Zapisz ustawienia",
   "notifications.saved": "Zapisano ustawienia",
   "notifications.saving": "Zapisywanie…",
-  "notifications.schedule": "Przesyłki są sprawdzane co godzinę, w dzień i w nocy, a w dniu doręczenia lub gdy je przeglądasz — nawet co 10 minut.",
+  "notifications.schedule": "Przy włączonych powiadomieniach przesyłki są sprawdzane co godzinę, w dzień i w nocy, a w dniu doręczenia — nawet co 10 minut. W przeciwnym razie co kilka godzin. Gdy otworzysz Peek, są sprawdzane ponownie, a potem nawet co 10 minut, gdy je przeglądasz.",
   "notifications.scope": "Na wszystkich urządzeniach",
   "notifications.state.blocked": "Powiadomienia są zablokowane. Włącz je w ustawieniach systemowych aplikacji.",
   "notifications.state.blockedBrowser": "Powiadomienia są zablokowane. Zezwól na nie w ustawieniach witryny w przeglądarce.",

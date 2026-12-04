@@ -615,7 +615,7 @@
   "notifications.save": "保存偏好设置",
   "notifications.saved": "偏好设置已保存",
   "notifications.saving": "正在保存…",
-  "notifications.schedule": "包裹全天候每小时查询一次；在派送当天或你查看时，最快每 10 分钟查询一次。",
+  "notifications.schedule": "开启通知的包裹全天候每小时查询一次，派送当天最快每 10 分钟一次；其他包裹每隔几小时查询一次。打开 Peek 时会再查询一次，你查看期间最快每 10 分钟一次。",
   "notifications.scope": "在你的所有设备上",
   "notifications.state.blocked": "通知已被阻止。请在这个 App 的系统设置中允许通知。",
   "notifications.state.blockedBrowser": "通知已被阻止。请在浏览器的网站设置中允许通知。",

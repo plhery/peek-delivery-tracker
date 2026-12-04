@@ -615,7 +615,7 @@
   "notifications.save": "Salvar preferências",
   "notifications.saved": "Preferências salvas",
   "notifications.saving": "Salvando…",
-  "notifications.schedule": "As encomendas são verificadas a cada hora, dia e noite, e até a cada 10 minutos no dia da entrega ou enquanto você as acompanha.",
+  "notifications.schedule": "Com as notificações ativadas, as encomendas são verificadas a cada hora, dia e noite, e até a cada 10 minutos no dia da entrega. Caso contrário, a cada poucas horas. Ao abrir o Peek, elas são verificadas de novo, e depois até a cada 10 minutos enquanto você as acompanha.",
   "notifications.scope": "Em todos os seus dispositivos",
   "notifications.state.blocked": "As notificações estão bloqueadas. Permita nas configurações do sistema para este app.",
   "notifications.state.blockedBrowser": "As notificações estão bloqueadas. Permita nas configurações do site, no navegador.",

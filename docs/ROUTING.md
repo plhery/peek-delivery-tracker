@@ -1319,9 +1319,11 @@ A parcel often changes carrier at the border. The origin history is always kept.
 - Two parcels of one account under one carrier are the same parcel when the carrier's
   answer lists exactly one box for the shipment and both name that box, or its answer for
   one parcel's shipment number lists one box and the other parcel's number is that box (an
-  answer for a box number lists only that box, so it never vouches for the shipment). The
-  same check merges them into the parcel added first, or the one already merged with
-  another leg (`merge_same_parcels`). A shipment of several boxes never merges. Emails
+  answer for a box number lists only that box, so it never vouches for the shipment). Two
+  carriers read through one adapter count as one here (a Quickpac box and its Planzer
+  shipment: the catalog reads Quickpac through Planzer's adapter; the server passes these
+  families). The same check merges them into the parcel added first, or the one already
+  merged with another leg (`merge_same_parcels`). A shipment of several boxes never merges. Emails
   naming the merged number find the kept parcel. The kept parcel's page says "Merged with …" with Undo for a week, until closed;
   Undo brings the other parcel back with its history, note and alerts, and keeps the two
   apart. When every scan of one open parcel is also another's (same wording, same minute,

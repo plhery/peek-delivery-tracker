@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { databaseCall, STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, SupabaseUserClient } from './supabase';
+import { databaseCall, STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, SupabaseUserClient, TRACKING_FAMILIES } from './supabase';
 import { postgrestTables } from '../test/postgrest';
 import { ASSISTANT_NOTE_EMBED, NOTE_EMBED } from './parcelNotes';
 import type { JsonObject } from './types';
@@ -11,7 +11,7 @@ describe('guarded tracking writes', () => {
     await expect(client.autoLinkPackages('owner')).resolves.toBe(3);
     expect(request.mock.calls).toEqual([
       ['/rest/v1/rpc/auto_link_package_tracking', { method: 'POST', body: { p_user_id: 'owner' } }],
-      ['/rest/v1/rpc/merge_same_parcels', { method: 'POST', body: { p_user_id: 'owner' } }],
+      ['/rest/v1/rpc/merge_same_parcels', { method: 'POST', body: { p_user_id: 'owner', p_families: TRACKING_FAMILIES } }],
     ]);
     // A failed merge of the same parcel keeps the legs' count.
     request.mockClear().mockResolvedValueOnce(1).mockRejectedValueOnce(new SupabaseError('down', 500));
@@ -21,6 +21,14 @@ describe('guarded tracking writes', () => {
     expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/auto_link_package_tracking', {
       method: 'POST', body: { p_user_id: null },
     });
+  });
+
+  it('names the carriers read through another\'s adapter by that adapter, and none read through the universal providers', () => {
+    // Quickpac's box numbers are read through Planzer's API: a Quickpac box and its Planzer shipment can be one parcel.
+    expect(TRACKING_FAMILIES).toMatchObject({ quickpac: 'planzer' });
+    expect(TRACKING_FAMILIES).not.toHaveProperty('planzer');
+    expect(Object.values(TRACKING_FAMILIES)).not.toContain('universal');
+    expect(Object.entries(TRACKING_FAMILIES).every(([carrier, adapter]) => carrier !== adapter)).toBe(true);
   });
 
   it('passes on whether another check holds a refused provider lease', async () => {

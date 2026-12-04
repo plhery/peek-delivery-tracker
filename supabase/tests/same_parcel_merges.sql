@@ -23,10 +23,10 @@ begin
       select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
       from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f');
   end if;
-  if has_function_privilege('authenticated', 'public.merge_same_parcels(uuid)', 'EXECUTE')
+  if has_function_privilege('authenticated', 'public.merge_same_parcels(uuid,jsonb)', 'EXECUTE')
       or has_function_privilege('anon', 'public.undo_parcel_merge(uuid)', 'EXECUTE')
       or has_function_privilege('anon', 'public.merge_suggested_parcel(uuid)', 'EXECUTE')
-      or has_function_privilege('authenticated', 'private.merge_same_parcel(uuid,uuid,text)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'private.merge_same_parcel(uuid,uuid,text,jsonb)', 'EXECUTE')
       or has_function_privilege('authenticated', 'private.undo_same_parcel_merge(uuid)', 'EXECUTE')
       or has_table_privilege('authenticated', 'private.package_merges', 'SELECT') then
     raise exception 'A client may merge on its own or read the merges';
@@ -229,6 +229,53 @@ begin
         is distinct from '5a000000-0000-4000-8000-000000000092'
       or not exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000082') then
     raise exception 'A box''s answer merged its shipment, or the shipment''s one box did not merge';
+  end if;
+end;
+$$;
+
+-- Quickpac's box numbers are read through Planzer's API: a Quickpac box and the Planzer shipment listing it as its one
+-- box merge once the server names the two one family, and keep the box's carrier; Undo brings the shipment back under
+-- Planzer. Carriers of other adapters never merge, nor a shipment of several boxes across the two.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, carrier_data) values
+  ('5a000000-0000-4000-8000-000000000101', '5a000000-0000-4000-8000-000000000001', '440000000000000101', 'quickpac', '',
+    now() - interval '2 days', '{"shipment_number":"7300000101","piece_numbers":["440000000000000101"]}'),
+  ('5a000000-0000-4000-8000-000000000102', '5a000000-0000-4000-8000-000000000001', '427307300000101', 'planzer', 'Desk',
+    now() - interval '1 day', '{"shipment_number":"7300000101","piece_numbers":["440000000000000101"]}'),
+  ('5a000000-0000-4000-8000-000000000111', '5a000000-0000-4000-8000-000000000001', '440000000000000111', 'dhl', '',
+    now() - interval '2 days', '{"shipment_number":"7300000111","piece_numbers":["440000000000000111"]}'),
+  ('5a000000-0000-4000-8000-000000000112', '5a000000-0000-4000-8000-000000000001', '427307300000111', 'planzer', '',
+    now() - interval '1 day', '{"shipment_number":"7300000111","piece_numbers":["440000000000000111"]}'),
+  ('5a000000-0000-4000-8000-000000000121', '5a000000-0000-4000-8000-000000000001', '427307300000121', 'planzer', '',
+    now() - interval '2 days', '{"shipment_number":"7300000121","piece_numbers":["440000000000000121","440000000000000122"]}'),
+  ('5a000000-0000-4000-8000-000000000122', '5a000000-0000-4000-8000-000000000001', '440000000000000121', 'quickpac', '',
+    now() - interval '1 day', '{}');
+do $$
+declare
+  kept public.packages;
+begin
+  -- A server that names no family merges under one carrier only.
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 0 then
+    raise exception 'Two carriers merged with no family named';
+  end if;
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001', '{"quickpac":"planzer"}') <> 1 then
+    raise exception 'The Quickpac box and its Planzer shipment did not merge alone';
+  end if;
+  select * into kept from public.packages where id = '5a000000-0000-4000-8000-000000000101';
+  if kept.carrier <> 'quickpac' or kept.carrier_data ->> 'merged_package_id' is distinct from '5a000000-0000-4000-8000-000000000102'
+      or kept.carrier_data ->> 'merged_tracking_number' <> '427307300000101' or kept.label <> 'Desk'
+      or exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000102') then
+    raise exception 'The box did not keep the shipment: % %', kept.carrier, kept.carrier_data;
+  end if;
+  if exists (select 1 from public.packages where id in ('5a000000-0000-4000-8000-000000000111',
+      '5a000000-0000-4000-8000-000000000112', '5a000000-0000-4000-8000-000000000121', '5a000000-0000-4000-8000-000000000122')
+      and carrier_data ? 'merged_package_id')
+      or (select count(*) from public.packages where id in ('5a000000-0000-4000-8000-000000000111',
+      '5a000000-0000-4000-8000-000000000112', '5a000000-0000-4000-8000-000000000121', '5a000000-0000-4000-8000-000000000122')) <> 4 then
+    raise exception 'Carriers of other adapters, or a shipment of several boxes, merged';
+  end if;
+  if private.undo_same_parcel_merge(kept.id) is distinct from '5a000000-0000-4000-8000-000000000102'
+      or (select carrier from public.packages where id = '5a000000-0000-4000-8000-000000000102') <> 'planzer' then
+    raise exception 'Undo did not bring the shipment back under Planzer';
   end if;
 end;
 $$;

@@ -1,6 +1,6 @@
 import 'server-only';
 
-import type { ObservedCoverage } from 'universal-parcel-scraper';
+import { CARRIER_DEFINITIONS, type ObservedCoverage } from 'universal-parcel-scraper';
 import type { AdapterHold, DpdSession } from 'universal-parcel-scraper/node';
 import type { ApiGiftWords, ApiNativePushTransport, ApiTwinNumbers } from '../generated/apiContract';
 import { ALL_NOTIFICATION_STAGES } from '../lib/notificationPresets';
@@ -1472,6 +1472,20 @@ export const READER_SYNC_REASONS: readonly string[] = ['added', 'opened', 'refre
 /** A Friends profile that shares its Passport: the account behind it, and whether it shares the countries too. */
 export interface PassportSharer { owner: string; countries: boolean }
 
+/**
+ * The carriers read through another's tracking adapter, by that adapter's carrier (Quickpac's box numbers through
+ * Planzer's API): their answers tie two parcels to one box across the two carriers (`merge_same_parcels`). A carrier
+ * read through the universal providers has no adapter of its own, and ties none.
+ */
+export const TRACKING_FAMILIES: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
+  Object.entries(CARRIER_DEFINITIONS).flatMap(([id, carrier]) => {
+    const adapter = carrier.tracking.adapter;
+    const own = adapter && Object.hasOwn(CARRIER_DEFINITIONS, adapter)
+      ? CARRIER_DEFINITIONS[adapter as keyof typeof CARRIER_DEFINITIONS].tracking.adapter : null;
+    return adapter && adapter !== id && own === adapter ? [[id, adapter]] : [];
+  }),
+));
+
 export class SupabaseServiceClient extends SupabaseClient {
   /**
    * Adds a parcel to an account, with the checks create_owned_package makes
@@ -2292,8 +2306,8 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * Merges the legs a carrier confirms are one parcel, then, for one account, the parcels its carrier ties to one box,
-   * and refreshes the account's suggestions of parcels whose scans match (migration 20261202191000). Says how many
-   * pairs merged.
+   * under one carrier or two read through one adapter (`TRACKING_FAMILIES`), and refreshes the account's suggestions of
+   * parcels whose scans match (migrations 20261202191000, 20261204131500). Says how many pairs merged.
    */
   async autoLinkPackages(userId?: string): Promise<number> {
     const legs = Number(await this.request('/rest/v1/rpc/auto_link_package_tracking', {
@@ -2302,7 +2316,7 @@ export class SupabaseServiceClient extends SupabaseClient {
     if (!userId) return legs;
     try {
       return legs + Number(await this.request('/rest/v1/rpc/merge_same_parcels', {
-        method: 'POST', body: { p_user_id: userId },
+        method: 'POST', body: { p_user_id: userId, p_families: TRACKING_FAMILIES },
       }));
     } catch (error) {
       // The legs merged all the same; the account's next check merges these parcels.

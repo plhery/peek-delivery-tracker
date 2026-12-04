@@ -67660,7 +67660,8 @@ export const CARRIER_CAPABILITIES = {
       "义途供应链",
       "义乌市义途供应链管理有限公司",
       "Yiwu Yitu Supply Chain",
-      "YTGYL"
+      "YTGYL",
+      "ytgyl-cn"
     ],
     "countries": [
       "CN"
@@ -67670,7 +67671,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "yitu"
+      "adapter": "yitu",
+      "recognitionRank": 54
     },
     "linkRules": [
       {
@@ -67683,7 +67685,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^Y\\d{12}T$",
+        "confidence": "low"
+      }
+    ],
     "trackingUrlTemplate": "http://ytgyl.rtb56.com/track_query.aspx",
     "trackingSearchUrl": "http://ytgyl.rtb56.com/track_query.aspx"
   },

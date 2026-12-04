@@ -126726,8 +126726,13 @@
   {
     "input": "Y890911042243T",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "yitu"
+    ],
+    "asked": [
+      "yitu"
+    ]
   },
   {
     "input": "YAM0063108320",

@@ -100,7 +100,7 @@ It shows the status, the history with the office of each scan (an office written
 
 For a number ending in `CN`, once China Post names your country, Peek also asks your national post with the same number (USPS, Royal Mail, An Post, Canada Post or Australia Post; Parcelforce for EMS numbers going to the UK) and switches to it once it shows fresh scans, keeping China Post's history. If China Post names no country, Peek goes by yours: in the iPhone and Android apps, the region set on your phone; on peektracker.com, the country you added the parcel from.
 
-Peek checks China Post hourly, out for delivery too, and a refresh by hand waits the same (through tracking services alone, hourly and every 3 hours after a quiet day); after seven days without news at "Label created", it checks every 6 hours. When your post takes over the delivery, Peek follows the pace of the carrier delivering the parcel. Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact China Post, your post or the shop for you.
+Peek checks China Post hourly, out for delivery too, and a refresh by hand waits the same (through tracking services alone, hourly and every 3 hours after a quiet day); after seven days without news at "Label created", it checks every 6 hours. When your post takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact China Post, your post or the shop for you.
 
 ## Questions about China Post tracking
 

@@ -105,7 +105,7 @@ Added without a carrier, a parcel shows "No tracking history yet" while Peek kee
 
 When Aras's tracker can't be reached, Peek asks tracking services instead and shows the history they hold, in their own words.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks Aras up to every 10 minutes while Aras's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Aras Kargo or the shop for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks Aras up to every 10 minutes while Aras's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Aras Kargo or the shop for you.
 
 ## Questions about Aras Kargo tracking
 

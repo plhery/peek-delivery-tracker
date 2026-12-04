@@ -71,7 +71,7 @@ DHL 将运单号称为 *numer listu przewozowego*（运单编号）。波兰国�
 
 面对 11 位纯数字，[Peek](/) 会同时询问可能的快递公司（GLS France、GLS Germany、GLS Switzerland、瑞士邮政 PostLogistics 及 DHL eCommerce Poland；单号首位是 2 至 9 时还有 PPL；你在波兰时还有 GLS Poland），当只有 DHL 有记录时显示“DHL eCommerce Poland 有这个包裹的记录。”如果 GLS 网络也同时查到，请点击“更换”手动选择 DHL eCommerce Poland；手动选择后，11 至 34 位的其他字母数字单号同样可查。Allegro Delivery 的 `AD` 单号因由 Allegro 自行跟踪而不予受理；`JJD` 编号默认识别为德国 DHL（`JJD000090` 加 14 至 16 位数字识别为 DHL eCommerce 荷兰），除非手动指定波兰 DHL。可以粘贴 mojdhl.pl（`paczki=`）和 sprawdz.dhl.com.pl（`sn=`）查件链接；带 `tracking-id=` 的 dhl.com 链接会识别为德国 DHL，请直接输入纯单号。
 
-Peek 从 Mój DHL 读取波兰语或英语当前状态，并统一从 sprawdz.dhl.com.pl 以英文读取完整扫描历史（附 DHL 英文原文如 `The shipment is in transit to the delivery depot.`、地点及当地时间）。若历史暂不可读，Peek 仅展示当前状态（如 `Parcel has been delivered`），除已签收和已退回采用 DHL 时间外，其余记录标记为 Peek 获取时刻。无论哪种情况，Peek 均会补充预计送达日期（含 DHL 给出的时段）、寄件人（通常为网店）和签收时间。一个单号对应多件包裹时，无法这样跟踪。Peek 最多每小时检查一次（派送当天亦同），查询失败后等待 2 小时，手动刷新间隔相同（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次）；“已生成面单”满七天无新动态则每 6 小时检查一次。
+Peek 从 Mój DHL 读取波兰语或英语当前状态，并统一从 sprawdz.dhl.com.pl 以英文读取完整扫描历史（附 DHL 英文原文如 `The shipment is in transit to the delivery depot.`、地点及当地时间）。若历史暂不可读，Peek 仅展示当前状态（如 `Parcel has been delivered`），除已签收和已退回采用 DHL 时间外，其余记录标记为 Peek 获取时刻。无论哪种情况，Peek 均会补充预计送达日期（含 DHL 给出的时段）、寄件人（通常为网店）和签收时间。一个单号对应多件包裹时，无法这样跟踪。Peek 最多每小时检查一次（派送当天亦同），查询失败后等待 2 小时，手动刷新间隔相同（仅通过物流查询服务时，每小时一次，静默一天后每 3 小时一次）；“已生成面单”满七天无新动态则每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当包裹仍停留在“已生成面单”、“已揽收”或“运输中”且最新扫描已过四天，Peek 会按该次扫描日期提示（例如“自10月12日周一起没有物流更新”），并在详情页显示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”及指向 DHL 查件帮助页的“向 DHL eCommerce Poland 寻求帮助”链接。超过三周仍无新扫描时，显示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 

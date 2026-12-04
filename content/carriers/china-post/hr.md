@@ -100,7 +100,7 @@ Prikazuje status, povijest s uredom svakog skena (ured napisan na kineskom imeno
 
 Za broj koji završava na `CN`, čim China Post navede vašu državu, Peek s istim brojem pita i vašu nacionalnu poštu (USPS, Royal Mail, An Post, Canada Post ili Australia Post; Parcelforce za EMS brojeve za Ujedinjeno Kraljevstvo) i prebacuje se na nju čim pokaže nove skenove, zadržavajući povijest China Posta. Ako China Post ne navede nijednu državu, Peek polazi od vaše: u aplikacijama za iPhone i Android regije postavljene na telefonu; na peektracker.com države iz koje ste dodali paket.
 
-Peek provjerava China Post svaki sat, i dok je u dostavi, a ručno osvježavanje čeka jednako toliko (samo putem servisa za praćenje svakog sata i svaka 3 sata nakon mirnog dana); nakon sedam dana bez novosti na „Label created“ provjerava svakih 6 sati. Kad vaša pošta preuzme dostavu, Peek slijedi tempo prijevoznika koji dostavlja paket. Peek vas može obavještavati za „Every scan“, „Important steps“ ili „Delivery only“. Ne može umjesto vas kontaktirati China Post, vašu poštu ni trgovinu.
+Peek provjerava China Post svaki sat, i dok je u dostavi, a ručno osvježavanje čeka jednako toliko (samo putem servisa za praćenje svakog sata i svaka 3 sata nakon mirnog dana); nakon sedam dana bez novosti na „Label created“ provjerava svakih 6 sati. Kad vaša pošta preuzme dostavu, Peek slijedi tempo prijevoznika koji dostavlja paket. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Peek vas može obavještavati za „Every scan“, „Important steps“ ili „Delivery only“. Ne može umjesto vas kontaktirati China Post, vašu poštu ni trgovinu.
 
 ## Pitanja o praćenju China Post
 

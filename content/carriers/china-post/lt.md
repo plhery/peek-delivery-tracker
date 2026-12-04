@@ -100,7 +100,7 @@ Jis rodo būseną, istoriją su kiekvieno skenavimo skyriumi (kiniškai užrašy
 
 Numeriui su galūne `CN`, kai tik China Post nurodo tavo šalį, Peek tuo pačiu numeriu taip pat klausia tavo nacionalinio pašto (USPS, Royal Mail, An Post, Canada Post ar Australia Post; Parcelforce EMS siuntoms į JK) ir persijungia prie jo, kai tik šis parodo šviežių skenavimų, išsaugodamas China Post istoriją. Jei China Post šalies nenurodo, Peek remiasi tavąja: iPhone ir Android programėlėse — telefono regionu, svetainėje `peektracker.com` — šalimi, iš kurios pridėjai siuntą.
 
-Peek tikrina China Post kas valandą, taip pat ir pristatymo dieną, o rankinis atnaujinimas laukia tiek pat (tik per sekimo tarnybas – kas valandą ir kas 3 valandas po ramios dienos); po septynių dienų be naujienų ties „Label created“ tikrina kas 6 valandas. Kai pristatymą perima tavo paštas, Peek laikosi siuntą pristatančio vežėjo ritmo. Peek gali siųsti pranešimus „Every scan“, „Important steps“ arba „Delivery only“. Jis negali susisiekti su China Post, tavo paštu ar parduotuve už tave.
+Peek tikrina China Post kas valandą, taip pat ir pristatymo dieną, o rankinis atnaujinimas laukia tiek pat (tik per sekimo tarnybas – kas valandą ir kas 3 valandas po ramios dienos); po septynių dienų be naujienų ties „Label created“ tikrina kas 6 valandas. Kai pristatymą perima tavo paštas, Peek laikosi siuntą pristatančio vežėjo ritmo. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Peek gali siųsti pranešimus „Every scan“, „Important steps“ arba „Delivery only“. Jis negali susisiekti su China Post, tavo paštu ar parduotuve už tave.
 
 ## Klausimai apie China Post sekimą
 

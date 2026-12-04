@@ -106,7 +106,7 @@ Mostra lo stato, la cronologia con l'ufficio di ogni scansione (un ufficio scrit
 
 Per un codice che finisce con `CN`, quando China Post indica l'Italia come destinazione, Peek chiede anche a Poste Italiane con lo stesso codice. Passa a Poste appena mostra scansioni nuove e tiene la cronologia di China Post. Se China Post non indica una destinazione o non risponde, Peek usa il tuo Paese: nell'app per iPhone o Android la regione impostata, nel browser il Paese da cui hai aggiunto il pacco.
 
-Peek controlla una volta all'ora, anche il giorno della consegna, e un aggiornamento manuale attende lo stesso tempo (tramite i soli servizi di tracciamento, ogni ora e ogni 3 ore dopo un giorno senza novità); dopo sette giorni senza novità su «Etichetta creata» controlla ogni 6 ore. Se la consegna passa a un altro corriere, Peek segue il ritmo di quello che consegna il pacco. Puoi ricevere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare China Post, Poste o il negozio al posto tuo.
+Peek controlla una volta all'ora, anche il giorno della consegna, e un aggiornamento manuale attende lo stesso tempo (tramite i soli servizi di tracciamento, ogni ora e ogni 3 ore dopo un giorno senza novità); dopo sette giorni senza novità su «Etichetta creata» controlla ogni 6 ore. Se la consegna passa a un altro corriere, Peek segue il ritmo di quello che consegna il pacco. Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Puoi ricevere notifiche per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare China Post, Poste o il negozio al posto tuo.
 
 ## Domande sul tracking China Post
 

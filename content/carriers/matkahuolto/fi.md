@@ -96,6 +96,8 @@ SSCC-viivakoodista Peek kysyy Matkahuollolta, jos ensimmäisen numeron jälkeen 
 
 Peek näyttää paketin tilan ja tapahtumat sekä noutopisteen nimen ja katuosoitteen ja voi ilmoittaa muutoksista. Arviota saapumisesta tai painoa Peek ei saa Matkahuollolta, eikä se poimi viimeistä noutopäivää erikseen: katso se saapumisilmoituksesta. Peek ei seuraa pakettia toiselta yhtiöltä Matkahuollolle eikä voi ottaa yhteyttä Matkahuoltoon tai verkkokauppaan puolestasi.
 
+Kun paketti on auki Peekissä tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa enintään 10 minuutin välein, ja 2 minuutin välein klo 6.00 alkaen viimeisimmän tapahtuman kellonajassa (Suomessa Suomen aikaa) sinä päivänä, jona paketti menee jakeluun, kun Matkahuollon oma seuranta vastaa (pelkkien seurantapalveluiden kautta tunnin välein, hiljaisen päivän jälkeen 3 tunnin välein ja sinä päivänä enintään 15 minuutin välein). Muutoin sekä kahden päivän jälkeen ilman uutisia (12 tunnin jälkeen, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja seitsemän uutisettoman päivän jälkeen tilassa "Label created" 6 tunnin välein. Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa.
+
 ## Kysymyksiä Matkahuollon seurannasta
 
 ### Onko Matkahuollon viesti aito?

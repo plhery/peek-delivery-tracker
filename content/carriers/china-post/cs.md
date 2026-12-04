@@ -100,7 +100,7 @@ Zobrazuje stav, historii s provozovnou každého skenu (provozovna psaná číns
 
 U čísla končícího na `CN`, jakmile China Post uvede vaši zemi, Peek se stejným číslem osloví i vaši národní poštu (USPS, Royal Mail, An Post, Canada Post nebo Australia Post; Parcelforce u zásilek EMS do Spojeného království) a přepne na ni, jakmile zobrazí nové skeny, přičemž historii China Post zachová. Pokud China Post zemi neuvede, Peek se řídí vaší: v aplikacích pro iPhone a Android regionem nastaveným v telefonu; na peektracker.com zemí, ze které jste balík přidali.
 
-Peek kontroluje China Post každou hodinu, i když je balík na rozvozu, a ruční obnovení čeká stejně dlouho (pouze přes sledovací služby každou hodinu a po dni klidu každé 3 hodiny); po sedmi dnech bez novinek ve stavu „Label created“ kontroluje každých 6 hodin. Jakmile doručení převezme vaše pošta, Peek sleduje tempo dopravce, který balík doručuje. Peek vás může upozorňovat v režimu „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat China Post, vaši poštu ani obchod.
+Peek kontroluje China Post každou hodinu, i když je balík na rozvozu, a ruční obnovení čeká stejně dlouho (pouze přes sledovací služby každou hodinu a po dni klidu každé 3 hodiny); po sedmi dnech bez novinek ve stavu „Label created“ kontroluje každých 6 hodin. Jakmile doručení převezme vaše pošta, Peek sleduje tempo dopravce, který balík doručuje. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu. Peek vás může upozorňovat v režimu „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás kontaktovat China Post, vaši poštu ani obchod.
 
 ## Otázky ke sledování China Post
 

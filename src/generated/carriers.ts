@@ -29184,6 +29184,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-urmarire-colet",
+      "title": "Urmărire India Post: numere Speed Post și statusuri",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-urmarire-colet",
@@ -29720,6 +29728,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ePost Global проследяване: EPG номера и кой доставя",
       "name": "ePost Global",
       "color": "#27967a"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-prosledyavane-na-pratka",
+      "title": "Проследяване на India Post: Speed Post номера и статуси",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",
@@ -30308,6 +30324,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-entopismos-dematos",
+      "title": "Εντοπισμός India Post: αριθμοί Speed Post & καταστάσεις",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-entopismos-dematos",
@@ -30846,6 +30870,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-pracenje-posiljke",
+      "title": "Praćenje India Post: Speed Post brojevi i statusi",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-pracenje-posiljke",
@@ -31350,6 +31382,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics sledenje: številke HHW…YQ in kdo dostavlja",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-sledenje-posiljki",
+      "title": "Sledenje India Post: številke Speed Post in statusi",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",
@@ -31872,6 +31912,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics sekimas: HHW…YQ numeriai ir kas pristato",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-siuntos-sekimas",
+      "title": "India Post sekimas: Speed Post numeriai ir būsenos",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",
@@ -32420,6 +32468,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-sutijuma-sekosana",
+      "title": "India Post izsekošana: Speed Post numuri un statusi",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-sutijuma-sekosana",
@@ -32940,6 +32996,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics paki jälgimine: HHW…YQ numbrid ja tarne",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-paki-jalgimine",
+      "title": "India Posti jälgimine: Speed Posti numbrid ja staatused",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",
@@ -33486,6 +33550,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics praćenje: HHW…YQ brojevi i ko isporučuje",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-pracenje-posiljke",
+      "title": "Praćenje India Post: Speed Post brojevi i statusi",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",

@@ -189,7 +189,7 @@
   { "id": "huahan", "catalog": "huahan", "name": "HuaHan Logistics", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "cs", "nl", "ro", "ru", "sv", "bg", "et", "el", "hr", "sl", "lt", "lv", "sr", "uk", "da", "nb", "fi", "sk", "hu"] },
   { "id": "epost-global", "catalog": "epost-global", "name": "ePost Global", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "bg", "ru", "nb"] },
   { "id": "gls-at", "catalog": "gls-at", "name": "GLS Austria", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "india-post", "catalog": "india-post", "name": "India Post", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
+  { "id": "india-post", "catalog": "india-post", "name": "India Post", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "morning-global", "catalog": "morning-global", "name": "Morning Global", "languages": ["en", "de", "es", "fr", "it", "nb", "pl", "pt", "pt-br", "zh"] },
   { "id": "border-express", "catalog": "border-express", "name": "Border Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "delhivery", "catalog": "delhivery", "name": "Delhivery", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },

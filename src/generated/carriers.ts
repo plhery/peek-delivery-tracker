@@ -24054,6 +24054,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-vidstezhennia",
+      "title": "Відстеження ePost Global: номери EPG і хто доставляє",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-vidstezhennia",
@@ -24776,6 +24784,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-pakket-volgen",
+      "title": "ePost Global pakket volgen: EPG-nummers en wie bezorgt",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-pakket-volgen",
@@ -25360,6 +25376,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics spårning: HHW…YQ-nummer och leverans",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-spara-paket",
+      "title": "Spåra ePost Global-paket: EPG-nummer och vem som levererar",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "india-post",
@@ -25970,6 +25994,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Spor HuaHan Logistics: HHW…YQ-numre og hvem der leverer",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-sporing",
+      "title": "ePost Global-sporing: EPG-numre og hvem der leverer",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "india-post",
@@ -27120,6 +27152,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-paketin-seuranta",
+      "title": "ePost Global paketin seuranta: EPG-numerot ja jakelu",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-paketin-seuranta",
@@ -27698,6 +27738,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-sledovani-zasilky",
+      "title": "ePost Global sledování zásilky: čísla EPG a kdo doručuje",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-sledovani-zasilky",
@@ -28252,6 +28300,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-sledovanie-zasielky",
+      "title": "ePost Global sledovanie zásielky: čísla EPG a kto doručuje",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-sledovanie-zasielky",
@@ -28804,6 +28860,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics csomagkövetés: HHW…YQ számok, kézbesítés",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-csomagkovetes",
+      "title": "ePost Global csomagkövetés: EPG számok és ki kézbesít",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "india-post",

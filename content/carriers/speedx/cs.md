@@ -104,7 +104,7 @@ Ne u SpeedX: neumožňuje vyzvednutí ve svých střediscích, takže musí bal�
 
 ### Jak dlouho trvá doručení se SpeedX?
 
-SpeedX nezveřejňuje dobu doručení pro příjemce. Odesílatelům prodává doručení do druhého a třetího dne a jakékoli odhadované datum pochází z obchodu, o čemž SpeedX říká, že se nemusí shodovat se skutečným datem.
+SpeedX nezveřejňuje dobu doručení pro příjemce. Odesílatelům prodává doručení do dalšího a druhého dne a jakékoli odhadované datum pochází z obchodu, o čemž SpeedX říká, že se nemusí shodovat se skutečným datem.
 
 ### Proč moje sledovací číslo SpeedX nefunguje?
 

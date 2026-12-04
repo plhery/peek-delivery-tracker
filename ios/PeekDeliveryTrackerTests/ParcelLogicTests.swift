@@ -6113,7 +6113,7 @@ extension SessionIsolationTests {
         let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
         // An account that signed out offline left its token on this server.
-        UserDefaults.standard.set(UUID().uuidString, forKey: "sdt.notificationsOwner.v1")
+        UserDefaults.standard.set(UUID().uuidString, forKey: NotificationDeviceKeys.owner)
         UserDefaults.standard.set("synthetic-token", forKey: pending)
         try await authorize(session)
         let store = accountOnlyStore(session, transport, configuration)

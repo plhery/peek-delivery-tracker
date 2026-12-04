@@ -52,3 +52,7 @@ a3e648c740d12fc7b33813d0a6386654ce59f146:scripts/indexnow.mjs:generic-api-key:20
 
 # The Web Push key of the relay test's vector, which web-push made for the test: a public key, no secret.
 193d60655031f92ee2c1a0188a9a60dbc3f606eb:ios/PeekDeliveryTrackerTests/NotificationLogicTests.swift:generic-api-key:588
+
+# A test's made-up account id, stored under the public name of the device's notification owner: no credential.
+# The current line names the key by its constant; this covers its original commit.
+1705cd873c5c64c300af70cd76fc3886bb1410c0:ios/PeekDeliveryTrackerTests/ParcelLogicTests.swift:generic-api-key:6116

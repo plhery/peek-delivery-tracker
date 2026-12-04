@@ -102,7 +102,7 @@ Peek shows the status, each scan at its exact time and the delivery time. J&T gi
 
 Until J&T scans the parcel, Peek keeps asking and shows "Waiting for J&T Express Australia" (or, if J&T still doesn't know the number two days later, a request to check it). When J&T's tracker can't be reached or doesn't know the number, Peek asks tracking services and shows their history, in their own words.
 
-While the parcel is open, or on delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 from 6 a.m. local time on the day J&T scans it out for delivery, while J&T answers (through tracking services alone: hourly, every 3 hours after a quiet day, up to every 15 minutes that day); otherwise hourly. After two quiet days (12 hours at "Received by carrier"), hourly, and every 6 hours after seven days at "Label created". Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact J&T or the shop, change the address or rebook delivery.
+While the parcel is open, or on delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 from 6 a.m. local time on the day J&T scans it out for delivery, while J&T answers (through tracking services alone: hourly, every 3 hours after a quiet day, up to every 15 minutes that day); otherwise hourly. After two quiet days (12 hours at "Received by carrier"), hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact J&T or the shop, change the address or rebook delivery.
 
 ## Questions about J&T Express Australia tracking
 

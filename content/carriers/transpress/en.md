@@ -101,7 +101,7 @@ If you leave the carrier to Peek, it asks tracking services, and files the parce
 
 **Another carrier.** In the parcel's first 30 days, Peek also asks the carriers whose number shapes fit yours. If one of them shows the parcel moving under that number, Peek moves the parcel there and says "Swapped automatically from Transpress".
 
-**How often.** Peek checks the parcel hourly, every 3 hours once a day passes without news, and every 6 hours once it has spent seven days at "Label created". On the day it's out for delivery, Peek checks up to every 15 minutes while you have it open or notifications are on. Notifications can cover "Every scan", "Important steps" or "Delivery only".
+**How often.** Peek checks the parcel hourly, every 3 hours once a day passes without news, and every 6 hours once it has spent seven days at "Label created". On the day it's out for delivery, Peek checks up to every 15 minutes while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Notifications can cover "Every scan", "Important steps" or "Delivery only".
 
 Peek can't contact Transpress, the shop or the sender for you, change the delivery or file a claim.
 

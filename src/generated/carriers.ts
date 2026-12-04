@@ -20242,6 +20242,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-otslezhivanie",
+      "title": "Отслеживание Paack: номер заказа, индекс и интервалы",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-otslezhivanie",
@@ -23606,6 +23614,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-vidstezhennia",
+      "title": "Відстеження Paack: номер замовлення, індекс і часові вікна",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-vidstezhennia",
@@ -24190,6 +24206,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost pakket volgen: nummers, statussen en pakketkluis",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-pakket-volgen",
+      "title": "Paack pakket volgen: bestelnummer, postcode en tijdvakken",
+      "name": "Paack",
+      "color": "#5b2dee"
     },
     {
       "id": "evri",
@@ -24882,6 +24906,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-spara-paket",
+      "title": "Spåra Paack-paket: ordernummer, postnummer och tidsfönster",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-spara-paket",
@@ -25484,6 +25516,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-sporing",
+      "title": "Paack-sporing: ordrenummer, postnummer og tidsrum",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sporing",
@@ -26054,6 +26094,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-sporing",
+      "title": "Paack-sporing: ordrenummer, postnummer og tidsvinduer",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sporing",
@@ -26622,6 +26670,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost seuranta: numerot, tilat ja automaattinouto",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-paketin-seuranta",
+      "title": "Paack paketin seuranta: tilausnumero, postinumero ja ajat",
+      "name": "Paack",
+      "color": "#5b2dee"
     },
     {
       "id": "evri",
@@ -27210,6 +27266,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-sledovani-zasilky",
+      "title": "Paack sledování zásilky: číslo objednávky, PSČ a časy",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sledovani-zasilek",
@@ -27748,6 +27812,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-sledovanie-zasielky",
+      "title": "Paack sledovanie zásielky: číslo objednávky, PSČ a časy",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sledovanie-zasielok",
@@ -28284,6 +28356,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost csomagkövetés: számok, státuszok és automata",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-csomagkovetes",
+      "title": "Paack csomagkövetés: rendelésszám, irányítószám, idősávok",
+      "name": "Paack",
+      "color": "#5b2dee"
     },
     {
       "id": "evri",

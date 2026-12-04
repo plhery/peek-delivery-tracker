@@ -36353,7 +36353,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jerusalem",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "e-cargo",
+      "recognitionRank": 672
     },
     "trackingUrlTemplate": "https://tracking.e-cargo.co.il/CargoTracking/public-tracking/search?searchKey={trackingNumber}",
     "linkRules": [
@@ -36367,7 +36368,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^EC[A-Z]{2}\\d{7}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://tracking.e-cargo.co.il/CargoTracking/public-tracking/search",
     "helpUrl": "https://e-cargo.co.il/contact/"
   },

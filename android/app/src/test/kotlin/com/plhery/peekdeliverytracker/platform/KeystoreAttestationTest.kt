@@ -66,8 +66,10 @@ class KeystoreAttestationTest {
     private val defaults = MemoryDefaults()
     private val hash = MessageDigest.getInstance("SHA-256").digest("synthetic challenge".toByteArray())
 
-    private fun attestation(keys: Keys, system: String = "synthetic/phone:17/1:user/release-keys", version: Long = 13, tokens: PlayIntegrityTokens? = null) =
-        KeystoreAttestation(defaults, tokens, keys, system, version, io = EmptyCoroutineContext)
+    private fun attestation(
+        keys: Keys, system: String = "synthetic/phone:17/1:user/release-keys", version: Long = 13, tokens: PlayIntegrityTokens? = null,
+        server: String = "",
+    ) = KeystoreAttestation(defaults, tokens, keys, system, version, server, io = EmptyCoroutineContext)
 
     /** Play Integrity's stand-in: a token for each request hash. */
     private class Integrity(private val token: String = "synthetic.integrity-token") : StandardIntegrity {
@@ -135,6 +137,46 @@ class KeystoreAttestationTest {
         attestation.attest(first, hash, null)
         attestation.generateKey()
         assertEquals(listOf("peek.secret.com.plhery.PeekDeliveryTracker.auth"), keys.aliases())
+    }
+
+    /**
+     * Another server, by its storage suffix, has its own key and its own word on this phone: a new key, refusals or a
+     * system it stopped asking on take nothing from Peek's server, nor from a longer host's.
+     */
+    @Test
+    fun eachServerKeepsItsOwnKeyAndItsOwnWord() = runBlocking {
+        val keys = Keys(chain("frankel-tee-ecdsa-root"))
+        val peeks = attestation(keys)
+        val other = attestation(keys, server = "-parcels.example")
+        val longer = attestation(keys, server = "-parcels.example.org")
+        val peekKey = peeks.generateKey().also { peeks.attest(it, hash, null) }
+        val otherKey = other.generateKey().also { other.attest(it, hash, null) }
+        val longerKey = longer.generateKey().also { longer.attest(it, hash, null) }
+        assertEquals(3, keys.aliases().size)
+        other.generateKey()
+        assertEquals(2, keys.aliases().size)
+        peeks.assert(peekKey, hash)
+        longer.assert(longerKey, hash)
+        try {
+            other.assert(otherKey, hash)
+            fail("kept the replaced key")
+        } catch (_: DeviceAttestation.InvalidKey) {
+        }
+
+        repeat(KeystoreAttestation.MAX_REFUSALS) { other.registered(false) }
+        assertFalse(other.supported())
+        assertTrue(peeks.supported())
+        assertTrue(longer.supported())
+
+        keys.chain = chain("software-attestation")
+        val stopped = attestation(keys, server = "-boxes.example")
+        try {
+            stopped.attest(stopped.generateKey(), hash, null)
+            fail("sent an emulator's software attestation")
+        } catch (_: NativeVerificationFailed) {
+        }
+        assertFalse(stopped.supported())
+        assertTrue(peeks.supported())
     }
 
     @Test

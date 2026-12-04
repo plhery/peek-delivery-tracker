@@ -31,10 +31,12 @@ import kotlinx.coroutines.withContext
  * assertions do. The Play build adds Play Integrity's token for the same challenge and key ([tokens]) where the server
  * gives a Cloud project; the F-Droid build has no Google library and sends the attestation alone.
  *
- * One key per installation, under an alias of its own: a new key replaces the last. Without a token, a system whose
- * attestation no server takes (an emulator's software keys, a failed boot: KeyAttestation.stopsAsking) is remembered by
- * its build fingerprint, and the app stops asking there until the system changes; so does a build the server refused
- * 3 times in a row, until the system or the app changes. The browser check stands in.
+ * One key per installation and server, under an alias of its own: a new key replaces that server's last. Without a
+ * token, a system whose attestation no server takes (an emulator's software keys, a failed boot:
+ * KeyAttestation.stopsAsking) is remembered by its build fingerprint, and the app stops asking there until the system
+ * changes; so does a build the server refused 3 times in a row, until the system or the app changes. Each server keeps
+ * its own word on both: another server has no Play Integrity to vouch for a keystore it can't take. The browser check
+ * stands in.
  */
 class KeystoreAttestation(
     private val defaults: UserDefaults,
@@ -45,15 +47,23 @@ class KeystoreAttestation(
     private val system: String = Build.FINGERPRINT.orEmpty(),
     /** This app's build, its versionCode. */
     private val version: Long = BuildConfig.VERSION_CODE.toLong(),
+    /** The server's storage suffix ([com.plhery.peekdeliverytracker.core.AppConfiguration.storageSuffix]), "" on Peek's. */
+    private val server: String = "",
     private val random: SecureRandom = SecureRandom(),
     /** Where the Keystore is asked, off the main thread. */
     private val io: CoroutineContext = Dispatchers.IO,
 ) : DeviceAttestation {
-    override fun supported(): Boolean = defaults.string(STOPPED_SYSTEM) != system && refusals() < MAX_REFUSALS
+    /** This server's aliases start so: Peek's [ALIAS_PREFIX], `peek.attestation-<host>.` another's. */
+    private val prefix = "peek.attestation$server."
+    private val stoppedSystem = STOPPED_SYSTEM + server
+    private val refusalsKey = REFUSALS + server
+
+    override fun supported(): Boolean = defaults.string(stoppedSystem) != system && refusals() < MAX_REFUSALS
 
     override suspend fun generateKey(): String = withContext(io) {
+        // A key id has no dot, so a longer host's aliases (`-a.example.org.` beside `-a.example.`) are never this server's.
         for (alias in keys.aliases()) {
-            if (alias.startsWith(ALIAS_PREFIX)) runCatching { keys.delete(alias) }
+            if (alias.startsWith(prefix) && '.' !in alias.substring(prefix.length)) runCatching { keys.delete(alias) }
         }
         Base64.getEncoder().encodeToString(ByteArray(32).also(random::nextBytes))
     }
@@ -72,7 +82,7 @@ class KeystoreAttestation(
         }
         // Play Integrity can vouch for a phone whose keystore can't.
         if (token == null && KeyAttestation.stopsAsking(chain)) {
-            if (tokens == null || playIntegrityProject == null || tokens.unavailable) defaults.set(system, STOPPED_SYSTEM)
+            if (tokens == null || playIntegrityProject == null || tokens.unavailable) defaults.set(system, stoppedSystem)
             withContext(io) { runCatching { keys.delete(alias) } }
             throw NativeVerificationFailed()
         }
@@ -99,20 +109,21 @@ class KeystoreAttestation(
 
     /** Counts the server's refusals in a row on this build of the system and the app; a registration clears them. */
     override fun registered(accepted: Boolean) {
-        if (accepted) defaults.removeObject(REFUSALS) else defaults.set("${refusals() + 1} $build", REFUSALS)
+        if (accepted) defaults.removeObject(refusalsKey) else defaults.set("${refusals() + 1} $build", refusalsKey)
     }
 
     private val build: String get() = "$version $system"
 
     private fun refusals(): Int {
-        val saved = defaults.string(REFUSALS) ?: return 0
+        val saved = defaults.string(refusalsKey) ?: return 0
         return if (saved.substringAfter(' ') == build) saved.substringBefore(' ').toIntOrNull() ?: 0 else 0
     }
 
     /** The key id is random base64; its alias keeps Keystore's alias characters plain. */
-    private fun alias(keyId: String): String = ALIAS_PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(Base64.getDecoder().decode(keyId))
+    private fun alias(keyId: String): String = prefix + Base64.getUrlEncoder().withoutPadding().encodeToString(Base64.getDecoder().decode(keyId))
 
     companion object {
+        /** Peek's server's aliases. */
         const val ALIAS_PREFIX = "peek.attestation."
         const val STOPPED_SYSTEM = "sdt.keyAttestation.unsupportedSystem"
         const val REFUSALS = "sdt.keyAttestation.refusals"

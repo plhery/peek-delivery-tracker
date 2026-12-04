@@ -260,6 +260,7 @@ class AppContainer(
                 PlayIntegrityTokens(api, report = { code -> Log.w("NativeVerification", "Play Integrity error $code") })
             },
             keys = AndroidAttestationKeys(context),
+            server = suffix,
         ),
         present = turnstile,
         persistence = KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.appAttest" + suffix),

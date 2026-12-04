@@ -24022,6 +24022,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-vidstezhennia",
+      "title": "Відстеження India Post: номери Speed Post і статуси",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-vidstezhennia",
@@ -24720,6 +24728,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-pakket-volgen",
+      "title": "India Post volgen: Speed Post-nummers en statussen",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-pakket-volgen",
@@ -25272,6 +25288,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics spårning: HHW…YQ-nummer och leverans",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-spara-paket",
+      "title": "Spåra India Post: Speed Post-nummer och statusar",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",
@@ -25852,6 +25876,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-sporing",
+      "title": "India Post sporing: Speed Post-numre og statusser",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-sporing",
@@ -26398,6 +26430,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#27967a"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-sporing",
+      "title": "India Post sporing: Speed Post-numre og statuser",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "morning-global",
       "catalog": "morning-global",
       "slug": "morning-global-tracking",
@@ -26934,6 +26974,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics seuranta: HHW…YQ-numerot ja toimitus",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-paketin-seuranta",
+      "title": "India Post -seuranta: Speed Post -numerot ja tilat",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",
@@ -27482,6 +27530,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-sledovani-zasilky",
+      "title": "Sledování India Post: čísla Speed Post a stavy",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-sledovani-zasilek",
@@ -28004,6 +28060,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-sledovanie-zasielky",
+      "title": "Sledovanie India Post: čísla Speed Post a stavy",
+      "name": "India Post",
+      "color": "#b82025"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-sledovanie-zasielok",
@@ -28524,6 +28588,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics csomagkövetés: HHW…YQ számok, kézbesítés",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "india-post",
+      "catalog": "india-post",
+      "slug": "india-post-csomagkovetes",
+      "title": "India Post nyomkövetés: Speed Post számok és állapotok",
+      "name": "India Post",
+      "color": "#b82025"
     },
     {
       "id": "j-and-t-middle-east",

@@ -29242,6 +29242,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0b8f91"
     },
     {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-prosledyavane-na-pratka",
+      "title": "Проследяване на YWE (YanwenExpress): номера, сканирания",
+      "name": "YWE",
+      "color": "#055aa1"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-prosledyavane-na-pratka",
@@ -29796,6 +29804,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0b8f91"
     },
     {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-entopismos-dematos",
+      "title": "Εντοπισμός YWE (YanwenExpress): αριθμοί, σαρώσεις, επαφή",
+      "name": "YWE",
+      "color": "#055aa1"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-entopismos-dematos",
@@ -30276,6 +30292,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HYWL praćenje: TRK brojevi i skeniranja Huiyi Logistics",
       "name": "Huiyi Logistics",
       "color": "#0b8f91"
+    },
+    {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-pracenje-posiljke",
+      "title": "Praćenje YWE (YanwenExpress): brojevi, skenovi i kontakt",
+      "name": "YWE",
+      "color": "#055aa1"
     },
     {
       "id": "ecms-express",
@@ -30760,6 +30784,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0b8f91"
     },
     {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-sledenje-posiljki",
+      "title": "Sledenje YWE (YanwenExpress): številke, skeni in stik",
+      "name": "YWE",
+      "color": "#055aa1"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sledenje-posiljki",
@@ -31240,6 +31272,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HYWL sekimas: Huiyi Logistics TRK numeriai ir skenavimai",
       "name": "Huiyi Logistics",
       "color": "#0b8f91"
+    },
+    {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-siuntos-sekimas",
+      "title": "YWE (YanwenExpress) siuntos sekimas: numeriai ir būsenos",
+      "name": "YWE",
+      "color": "#055aa1"
     },
     {
       "id": "ecms-express",
@@ -31748,6 +31788,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0b8f91"
     },
     {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-sutijuma-sekosana",
+      "title": "YWE (YanwenExpress) sūtījuma sekošana: numuri un statusi",
+      "name": "YWE",
+      "color": "#055aa1"
+    },
+    {
       "id": "ecms-express",
       "catalog": "ecms-express",
       "slug": "ecms-express-sutijuma-sekosana",
@@ -32228,6 +32276,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HYWL jälgimine: Huiyi Logistics TRK-numbrid ja skaneeringud",
       "name": "Huiyi Logistics",
       "color": "#0b8f91"
+    },
+    {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-paki-jalgimine",
+      "title": "YWE (YanwenExpress) paki jälgimine: numbrid ja staatused",
+      "name": "YWE",
+      "color": "#055aa1"
     },
     {
       "id": "ecms-express",
@@ -32734,6 +32790,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HYWL praćenje: TRK brojevi i skeniranja Huiyi Logistics",
       "name": "Huiyi Logistics",
       "color": "#0b8f91"
+    },
+    {
+      "id": "ywe",
+      "catalog": "ywe",
+      "slug": "ywe-pracenje-posiljke",
+      "title": "YWE (YanwenExpress) praćenje pošiljke: brojevi i statusi",
+      "name": "YWE",
+      "color": "#055aa1"
     },
     {
       "id": "ecms-express",

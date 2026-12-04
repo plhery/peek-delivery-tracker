@@ -23910,6 +23910,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-vidstezhennia",
+      "title": "Відстеження Speedaf Express: номери, статуси й контакти",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-vidstezhennia",
@@ -24608,6 +24616,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0068AC"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-pakket-volgen",
+      "title": "Speedaf Express volgen: nummers, statussen en contact",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-pakket-volgen",
@@ -25168,6 +25184,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun spårning: AMTS-nummer, statusar och kontakt",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-spara-paket",
+      "title": "Spåra Speedaf Express: nummer, statusar och kontakter",
+      "name": "Speedaf",
+      "color": "#ff8300"
     },
     {
       "id": "huaya-express",
@@ -25756,6 +25780,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-sporing",
+      "title": "Speedaf Express sporing: numre, statusser og kontakter",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-spor-pakke",
@@ -26308,6 +26340,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun-sporing (MTSCN): AMTS…FS-nummer og statuser",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-sporing",
+      "title": "Speedaf Express sporing: numre, statuser og kontakter",
+      "name": "Speedaf",
+      "color": "#ff8300"
     },
     {
       "id": "huaya-express",
@@ -26864,6 +26904,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-paketin-seuranta",
+      "title": "Speedaf Express -seuranta: numerot, tilat ja yhteystiedot",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-paketin-seuranta",
@@ -27418,6 +27466,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-sledovani-zasilky",
+      "title": "Sledování Speedaf Express: čísla, stavy a kontakty",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-sledovani-zasilek",
@@ -27948,6 +28004,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-sledovanie-zasielky",
+      "title": "Sledovanie Speedaf Express: čísla, stavy a kontakty",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-sledovanie-zasielok",
@@ -28476,6 +28540,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun (MTSCN) csomagkövetés: AMTS szám és státuszok",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-csomagkovetes",
+      "title": "Speedaf Express nyomkövetés: számok, állapotok, elérhetőség",
+      "name": "Speedaf",
+      "color": "#ff8300"
     },
     {
       "id": "huaya-express",

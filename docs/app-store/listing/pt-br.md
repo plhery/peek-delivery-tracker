@@ -71,9 +71,10 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• O Peek agora está disponível em ucraniano.
-• Mais de 550 novas transportadoras agora estão na lista do Peek.
-• Se você compartilhar um número ou link de rastreio com o Peek enquanto Passaporte ou Amigos estiver aberto, o Peek agora mostra suas entregas com “Adicionar encomenda” aberto.
-• A aba Passaporte agora mostra um ponto quando há novidades no seu passaporte.
-• Na primeira abertura, o VoiceOver agora lê a tela de boas-vindas de cima para baixo.
+• Agora você pode usar o Peek com outro servidor que rode o código dele, como um que você hospeda: Configurações › Conta e dados › Avançado › Servidor. Se esse servidor não conseguir enviar notificações para o app, ative “Notificações pelo Peek” e elas chegam até você criptografadas para o seu dispositivo.
+• Adicionou a mesma encomenda com dois números? Quando parecem ser a mesma encomenda, o Peek agora sugere mesclá-las, com “Desfazer”.
+• Mais de 700 novas transportadoras agora estão na lista do Peek.
+• Uma encomenda em devolução ao remetente agora mantém as notificações enquanto o Peek ainda rastreia a devolução.
+• Deslizar o cartão de uma encomenda para arquivá-la não pode mais fechar o Peek.
+• O Peek reconhece mais alguns códigos de rastreamento digitados errado, e um número de pacote da Shein agora mostra onde encontrar o código de rastreamento.
 ```

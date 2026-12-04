@@ -73,9 +73,10 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• Peek now speaks Ukrainian.
-• Over 550 more carriers are now on Peek’s list.
-• If you share a tracking number or link with Peek while Passport or Friends is open, Peek now switches to your deliveries and opens Add a parcel.
-• The Passport tab now shows a dot when there’s something new in your passport.
-• On first open, VoiceOver now reads the welcome screen from the top down.
+• You can now use Peek with another server running Peek’s code, such as one you host: Settings › Account & data › Advanced › Server. If that server can’t send notifications to the app, turn on “Notifications through Peek” and they reach you encrypted for your device.
+• Added the same parcel under two numbers? When they look like the same parcel, Peek now offers to merge them, with Undo.
+• Over 700 more carriers are now on Peek’s list.
+• A parcel on its way back to its sender now keeps its alerts while Peek still follows the return.
+• Swiping a parcel card to archive it can no longer close Peek.
+• Peek reads a few more mistyped tracking numbers, and a Shein package number now tells you where to find the tracking number.
 ```

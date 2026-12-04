@@ -71,9 +71,10 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Peek ya está disponible en ucraniano.
-• Más de 550 transportistas nuevos están ahora en la lista de Peek.
-• Si compartes un número o enlace de seguimiento con Peek mientras Pasaporte o Amigos está abierto, Peek ahora muestra tus entregas con «Añadir un paquete» abierto.
-• La pestaña Pasaporte ahora muestra un punto cuando hay algo nuevo en tu pasaporte.
-• Al abrir Peek por primera vez, VoiceOver ahora lee la pantalla de bienvenida de arriba abajo.
+• Ahora puedes usar Peek con otro servidor que ejecute su código, como uno que alojes tú: Ajustes › Cuenta y datos › Avanzado › Servidor. Si ese servidor no puede enviar notificaciones a la app, activa «Notificaciones a través de Peek» y te llegarán cifradas para tu dispositivo.
+• ¿Has añadido el mismo paquete con dos números? Cuando parecen el mismo paquete, Peek ahora ofrece fusionarlos, con «Deshacer».
+• Más de 700 transportistas nuevos están ahora en la lista de Peek.
+• Un paquete de vuelta al remitente ahora mantiene sus notificaciones mientras Peek siga la devolución.
+• Deslizar la tarjeta de un paquete para archivarlo ya no puede cerrar Peek.
+• Peek reconoce unos cuantos números de seguimiento mal escritos más, y con un número de paquete de Shein ahora te dice dónde encontrar el número de seguimiento.
 ```

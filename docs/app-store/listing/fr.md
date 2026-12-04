@@ -73,9 +73,10 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Peek est désormais disponible en ukrainien.
-• Plus de 550 nouveaux transporteurs figurent désormais dans la liste de Peek.
-• Si tu partages un numéro ou un lien de suivi avec Peek alors que Passeport ou Amis est ouvert, Peek affiche maintenant tes livraisons avec « Ajouter un colis » ouvert.
-• L’onglet Passeport affiche maintenant un point quand il y a du nouveau dans ton passeport.
-• À la première ouverture, VoiceOver lit maintenant l’écran de bienvenue de haut en bas.
+• Tu peux désormais utiliser Peek avec un autre serveur qui fait tourner son code, comme un serveur que tu héberges : Réglages › Compte et données › Avancé › Serveur. Si ce serveur ne peut pas envoyer de notifications à l’app, active « Notifications via Peek » et elles t’arrivent chiffrées pour ton appareil.
+• Tu as ajouté le même colis sous deux numéros ? Quand les deux semblent être le même colis, Peek propose désormais de les fusionner, et tu peux revenir en arrière avec « Annuler ».
+• Plus de 700 nouveaux transporteurs figurent désormais dans la liste de Peek.
+• Un colis en retour vers son expéditeur garde désormais ses notifications tant que Peek suit encore le retour.
+• Balayer la carte d’un colis pour l’archiver ne peut plus fermer Peek.
+• Peek reconnaît quelques numéros de suivi mal saisis de plus, et pour un numéro de colis Shein, il t’indique désormais où trouver le numéro de suivi.
 ```

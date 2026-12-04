@@ -71,9 +71,10 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Peek è ora disponibile in ucraino.
-• Oltre 550 corrieri in più sono ora nell’elenco di Peek.
-• Se condividi un numero o un link di tracciamento con Peek mentre è aperto Passaporto o Amici, Peek ora mostra le tue consegne con «Aggiungi un pacco» aperto.
-• La scheda Passaporto ora mostra un punto quando c’è qualcosa di nuovo nel tuo passaporto.
-• Alla prima apertura, VoiceOver ora legge la schermata di benvenuto dall’alto in basso.
+• Ora puoi usare Peek con un altro server che esegue il suo codice, per esempio uno che gestisci tu: Impostazioni › Account e dati › Avanzate › Server. Se quel server non può inviare notifiche all’app, attiva «Notifiche tramite Peek» e ti arriveranno cifrate per il tuo dispositivo.
+• Hai aggiunto lo stesso pacco con due numeri? Quando sembrano lo stesso pacco, Peek ora propone di unirli, e puoi tornare indietro con «Annulla».
+• Oltre 700 corrieri in più sono ora nell’elenco di Peek.
+• Un pacco che torna al mittente ora mantiene le notifiche finché Peek ne segue ancora il ritorno.
+• Scorrere la scheda di un pacco per archiviarlo non può più chiudere Peek.
+• Peek riconosce qualche altro numero di tracciamento digitato male, e con un numero di pacco Shein ora ti dice dove trovare il numero di tracciamento.
 ```

@@ -119019,6 +119019,45 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "helpUrl": "https://www.post.ye/web/"
+  },
+  "horche-global": {
+    "displayName": "Horche Global",
+    "aliases": [
+      "HORCHE GLOBAL",
+      "寰驰国际",
+      "寰驰國際快運",
+      "寰驰國際快運有限公司"
+    ],
+    "countries": [
+      "HK",
+      "CN"
+    ],
+    "color": "#0a4f87",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "horche-global",
+      "recognitionRank": 673
+    },
+    "trackingUrlTemplate": "https://www.horche-global.com/search_kuai_di/search/orderid/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.horche-global.com",
+          "horche-global.com"
+        ],
+        "path": "^/search_kuai_di/search/orderid/([^/?#]+)/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^HRC\\d{12}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://www.horche-global.com/cms/c/orders",
+    "helpUrl": "https://www.horche-global.com/cms/c/contactus"
   }
 } as const;
 
@@ -122822,7 +122861,8 @@ export const CARRIER_IDS = [
   "surpost",
   "timor-leste-post",
   "wallis-and-futuna-post",
-  "yemen-post"
+  "yemen-post",
+  "horche-global"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

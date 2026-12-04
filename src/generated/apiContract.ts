@@ -23079,7 +23079,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Argentina/Buenos_Aires",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "credifin"
     },
     "trackingUrlTemplate": "https://credifin.com.ar/seguimiento/{trackingNumber}",
     "linkRules": [
@@ -23891,7 +23891,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Moscow",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "nord-wheel"
     },
     "trackingUrlTemplate": "https://nordw.ru/tracking/?n={trackingNumber}",
     "linkRules": [
@@ -25922,7 +25922,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Sofia",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pigeon-express"
     },
     "trackingUrlTemplate": "https://track.pigeonexpress.com/?tracking_number={trackingNumber}",
     "linkRules": [
@@ -30289,7 +30289,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Moscow",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "vestovoy"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -36673,9 +36673,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "collicare"
     },
-    "trackingUrlTemplate": "https://www.collicare.no/track-and-trace?s={trackingNumber}",
+    "trackingUrlTemplate": "https://www.collicare.no/track-and-trace#/s/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -48643,7 +48643,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Bogota",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gle-colombia"
     },
     "trackingUrlTemplate": "https://agile.glecolombia.com/GLEWeb/Home/DetailsGuia?guia={trackingNumber}",
     "linkRules": [
@@ -49523,7 +49523,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Moscow",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "dimex"
     },
     "trackingUrlTemplate": "https://www.dimex.ws/otslezhivanie-nakladnyh/?nomer={trackingNumber}&lng=rus",
     "linkRules": [
@@ -49975,7 +49975,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Caracas",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "domesa"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -53206,7 +53206,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Los_Angeles",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "wpx"
     },
     "trackingUrlTemplate": "https://01000.cxtsoftware.net/rapidship/#/track-order;trackingId={trackingNumber}",
     "linkRules": [
@@ -53903,7 +53903,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "albatomi"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -54127,7 +54127,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "optimus-courier"
     },
     "trackingUrlTemplate": "https://optimuscourier.ro/tracking/?awb_nr={trackingNumber}",
     "linkRules": [
@@ -54182,7 +54182,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "posta-panduri"
     },
     "trackingUrlTemplate": "https://static.livrarionline.ro/Tracking/?awb={trackingNumber}",
     "linkRules": [
@@ -54298,7 +54298,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bucharest",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "xpedist"
     },
     "trackingUrlTemplate": "https://www.xpedist.ro/awb?awb={trackingNumber}",
     "linkRules": [
@@ -54760,7 +54760,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Athens",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "mvp-courier"
     },
     "trackingUrlTemplate": "https://mvp.synlog.io/?barcode={trackingNumber}",
     "linkRules": [
@@ -55014,7 +55014,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Warsaw",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pointpack"
     },
     "trackingUrlTemplate": "https://www.pointpack.pl/sledz-przesylke/{trackingNumber}",
     "linkRules": [
@@ -55459,7 +55459,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Sofia",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "transpress"
     },
     "trackingUrlTemplate": "https://transpress.bg/bg/prosledjavane?track-number={trackingNumber}",
     "linkRules": [
@@ -55659,7 +55659,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Tallinn",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "dk-logistics-ee"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -55710,7 +55710,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Vilnius",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "samus"
     },
     "trackingUrlTemplate": "https://www.samus.lt/siuntu-sekimas/?id={trackingNumber}",
     "linkRules": [
@@ -55763,7 +55763,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Vilnius",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "zipasgo"
     },
     "trackingUrlTemplate": "https://zipasgo.com/lt/siuntimas?tid={trackingNumber}",
     "linkRules": [
@@ -55822,7 +55822,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Tirane",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "adex-al"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -55924,7 +55924,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Podgorica",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "dm-express-me"
     },
     "trackingUrlTemplate": "https://track.dmexpress.me/track?code={trackingNumber}",
     "linkRules": [
@@ -55954,7 +55954,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Chisinau",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "elit-post"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -56025,7 +56025,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Podgorica",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "express-one-me"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -56075,7 +56075,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Kyiv",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "globex-post"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -56127,7 +56127,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Belgrade",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hopexpress"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -56149,7 +56149,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Kyiv",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ics-couriers-ua"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -56229,7 +56229,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Tirane",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "mr-courier-al"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -57396,7 +57396,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Malta",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "courier-express-malta"
     },
     "trackingUrlTemplate": "https://track.courierexpressmalta.com/{trackingNumber}",
     "linkRules": [
@@ -58580,7 +58580,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Oslo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "veoy"
     },
     "trackingUrlTemplate": "https://login.smartsys.no/smartTrackAndTrace/PublicTrackAndTrace?TenantGUID=ad936210-03b6-4ca7-9776-a491c03d4ba6&SearchFor={trackingNumber}",
     "linkRules": [],
@@ -60375,7 +60375,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Montevideo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cot-uy"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -61131,7 +61131,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Costa_Rica",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tracopa"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -62750,7 +62750,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Bogota",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "domina"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -63572,7 +63572,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/London",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pds-direct"
     },
     "trackingUrlTemplate": "https://webportal.pdsdirect.co.uk/tracktrace?reference={trackingNumber}",
     "linkRules": [
@@ -63873,7 +63873,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Moscow",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "atc-express"
     },
     "trackingUrlTemplate": "https://atc.express/search/{trackingNumber}",
     "linkRules": [
@@ -73328,7 +73328,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Rome",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "mail-express-it"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -73978,7 +73978,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/London",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "highlight-express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -74820,7 +74820,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Vienna",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cargo-partner"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -75278,7 +75278,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Warsaw",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "geis-pl"
     },
     "trackingUrlTemplate": "https://www.geis.pl/pl/sledzenie-przesylki?packNumber={trackingNumber}",
     "linkRules": [
@@ -75460,7 +75460,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Warsaw",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jas-fbg"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -75912,7 +75912,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Chicago",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pegasus-logistics"
     },
     "trackingUrlTemplate": "https://partners.pegasuslogistics.com/Tracking/ShipmentTrackingWithoutLogin?ID={trackingNumber}",
     "linkRules": [
@@ -76380,7 +76380,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Zurich",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "swiss-worldcargo"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -76401,7 +76401,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/New_York",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "trailer-bridge"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -76560,7 +76560,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Zurich",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "velocite"
     },
     "linkRules": [],
     "detectionRules": [],

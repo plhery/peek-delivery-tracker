@@ -146,7 +146,9 @@ each alert to the phone and signs it, so the relay passes on what it can't read,
 list of devices: the endpoint holds the token, sealed with a key drawn from `APNS_PRIVATE_KEY` or
 `FCM_PRIVATE_KEY`. A new key ends every endpoint made with the old one; the servers drop those devices
 and the apps register again. A message too large to pass on goes as the line the phone shows when it
-can't open one. `PUSH_RELAY_REFUSED_KEYS` (VAPID public keys, comma-separated) refuses
+can't open one. The relay passes about a hundred messages a day to each phone and a few thousand an
+hour from each server and each address, under a ceiling for all; an address's first 200 of the hour pass
+even when the ceiling is reached. `PUSH_RELAY_REFUSED_KEYS` (VAPID public keys, comma-separated) refuses
 those servers. Live Activities don't go through the relay.
 
 The Apple apps keep the keys each server encrypts to in their App Group, and their notification

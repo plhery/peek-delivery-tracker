@@ -1,12 +1,13 @@
-import { createHash } from 'node:crypto';
-import { apiRoute, expectedFailure, HttpError, json, requireService, type RouteParameters } from '../../../../../src/server/api';
+import { isIP } from 'node:net';
+import {
+  apiRoute, clientIp, clientNetwork, expectedFailure, HttpError, json, requireService, type RouteParameters,
+} from '../../../../../src/server/api';
 import { FCMError } from '../../../../../src/server/fcm';
 import { logOperationalEvent } from '../../../../../src/server/observability';
 import { APNsError, pushServices, sealedNoticeCopy } from '../../../../../src/server/push';
 import {
-  handleTransport, openHandle, refusedServerKeys, relayAudiences, relayKey, sentByServer,
+  handleTransport, openHandle, refusedServerKeys, relayAllowance, relayAudiences, relayKey, sentByServer,
 } from '../../../../../src/server/pushRelay';
-import { RateLimiter } from '../../../../../src/server/rateLimit';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -15,20 +16,9 @@ interface HandleParameters extends RouteParameters {
   handle: string;
 }
 
-/** About a hundred notices a day for each phone, a few thousand an hour for each server, and a ceiling for all. */
-const phones = new RateLimiter();
-const servers = new RateLimiter(1_024);
-const everyone = new RateLimiter(1);
-const PHONE_LIMIT = { limit: 100, window: 86_400 };
-const SERVER_LIMIT = { limit: 3_000, window: 3_600 };
-const RELAY_LIMIT = { limit: 10_000, window: 3_600 };
+const allowance = relayAllowance();
 /** The longest sealed message that fits APNs' and FCM's 4 KB in base64url, beside the line shown without it. */
 const LONGEST_MESSAGE = 2_700;
-
-function limited(limiter: RateLimiter, key: string, limit: { limit: number; window: number }): void {
-  const retryAfter = limiter.retryAfter(createHash('sha256').update(key).digest('base64url').slice(0, 22), limit);
-  if (retryAfter) throw new HttpError(429, 'Too many messages. Try again later.', { 'Retry-After': String(retryAfter) });
-}
 
 /** The request's body, read no further than `LONGEST_MESSAGE` bytes, or null when it is longer. */
 async function body(request: Request): Promise<Uint8Array | null> {
@@ -83,9 +73,9 @@ export const POST = apiRoute<HandleParameters>(async (context) => {
   if (message?.byteLength && request.headers.get('content-encoding')?.toLowerCase() !== 'aes128gcm') {
     throw new HttpError(415, 'Encrypt the message with aes128gcm');
   }
-  limited(everyone, 'relay', RELAY_LIMIT);
-  limited(servers, target.serverKey, SERVER_LIMIT);
-  limited(phones, `${target.transport}:${target.token}`, PHONE_LIMIT);
+  const address = clientIp(request);
+  const wait = allowance(target, isIP(address) ? clientNetwork(address) : null);
+  if (wait) throw new HttpError(429, 'Too many messages. Try again later.', { 'Retry-After': String(wait) });
 
   const topic = request.headers.get('topic') ?? '';
   const payload = {

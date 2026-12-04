@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST as register } from '../../app/api/public/relay/route';
 import { POST as relay } from '../../app/api/public/relay/[handle]/route';
 import { APNsError } from './push';
-import { openHandle, relayKey, sealHandle, sentByServer, type RelayTarget } from './pushRelay';
+import { openHandle, relayAllowance, relayKey, sealHandle, sentByServer, type RelayTarget } from './pushRelay';
 
 const apps = vi.hoisted(() => ({
   sent: [] as { transport: string; row: Record<string, unknown>; payload: Record<string, unknown>; collapseId?: string }[],
@@ -220,5 +220,41 @@ describe('a message', () => {
     vi.stubEnv('APNS_PRIVATE_KEY', '');
     expect((await sent(at)).response.status).toBe(503);
     expect(apps.sent).toEqual([]);
+  });
+});
+
+describe('the relay’s allowance', () => {
+  const limits = {
+    phone: { limit: 100, window: 86_400 },
+    server: { limit: 100, window: 3_600 },
+    addressShare: { limit: 2, window: 3_600 },
+    relay: { limit: 5, window: 3_600 },
+  };
+  let now = 0;
+  let phone = 0;
+  /** A message to a phone of its own, from a server key of its own, as a flood through self-made endpoints sends. */
+  const own = () => {
+    phone += 1;
+    return { transport: 'apns' as const, token: `token-${phone}`, serverKey: `key-${phone}` };
+  };
+
+  it('keeps each address’s share of the hour once a few addresses have reached the ceiling', () => {
+    const allowance = relayAllowance(limits, () => now);
+    const flood = ['192.0.2.1', '192.0.2.2'].flatMap((network) => Array.from({ length: 4 }, () => allowance(own(), network)));
+    // The first address's share and the rest of the ceiling, then the second address's share alone.
+    expect(flood.map((wait) => wait === 0)).toEqual([true, true, true, true, true, true, false, false]);
+    expect(flood.at(-1)).toBe(3_600);
+    // A server elsewhere still sends its own share, and is held back beyond it; so is a sender whose address isn't known.
+    expect([allowance(own(), '2001:db8:1:1::/64'), allowance(own(), '2001:db8:1:1::/64'), allowance(own(), '2001:db8:1:1::/64')])
+      .toEqual([0, 0, 3_600]);
+    expect(allowance(own(), null)).toBe(3_600);
+    now += 3_600;
+    expect(allowance(own(), null)).toBe(0);
+  });
+
+  it('still holds a server and a phone to their own limits within an address’s share', () => {
+    const allowance = relayAllowance({ ...limits, server: { limit: 1, window: 3_600 }, addressShare: { limit: 10, window: 3_600 } }, () => now);
+    const target = own();
+    expect([allowance(target, '192.0.2.3'), allowance(target, '192.0.2.3')]).toEqual([0, 3_600]);
   });
 });

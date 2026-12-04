@@ -1,8 +1,11 @@
 import 'server-only';
 
-import { createCipheriv, createDecipheriv, createPrivateKey, createPublicKey, hkdfSync, randomBytes, type KeyObject } from 'node:crypto';
+import {
+  createCipheriv, createDecipheriv, createHash, createPrivateKey, createPublicKey, hkdfSync, randomBytes, type KeyObject,
+} from 'node:crypto';
 import { jwtVerify } from 'jose';
 import { isLocale, type Locale } from '../lib/locale';
+import { RateLimiter } from './rateLimit';
 import { canonicalOrigin, legacyHosts } from './siteHosts';
 
 /**
@@ -155,4 +158,51 @@ export async function sentByServer(
   } catch {
     return false;
   }
+}
+
+interface Limit { limit: number; window: number }
+
+export interface RelayLimits {
+  phone: Limit;
+  server: Limit;
+  /** What one address sends that the relay's ceiling never holds back. */
+  addressShare: Limit;
+  relay: Limit;
+}
+
+/**
+ * About a hundred notices a day for each phone, a few thousand an hour for each server, and a ceiling for all. An
+ * address's first 200 of the hour pass even once the ceiling is reached, so a few addresses sending through
+ * endpoints and VAPID keys of their own can't hold back every other server's alerts. The route also limits each
+ * address to a few thousand an hour.
+ */
+export const RELAY_LIMITS: RelayLimits = {
+  phone: { limit: 100, window: 86_400 },
+  server: { limit: 3_000, window: 3_600 },
+  addressShare: { limit: 200, window: 3_600 },
+  relay: { limit: 10_000, window: 3_600 },
+};
+
+/**
+ * Counts each message toward the relay's limits: it answers the seconds to wait when one is reached, or 0 when the
+ * message may go. `network` is the sender's address (its /64 for IPv6), null when it isn't known.
+ */
+export function relayAllowance(limits: RelayLimits = RELAY_LIMITS, clock?: () => number) {
+  const phones = new RateLimiter(4_096, clock);
+  const servers = new RateLimiter(1_024, clock);
+  const networks = new RateLimiter(4_096, clock);
+  const everyone = new RateLimiter(1, clock);
+  const count = (limiter: RateLimiter, key: string, limit: Limit) =>
+    limiter.retryAfter(createHash('sha256').update(key).digest('base64url').slice(0, 22), limit);
+  return (target: Pick<RelayTarget, 'transport' | 'token' | 'serverKey'>, network: string | null): number => {
+    if (network !== null && count(networks, network, limits.addressShare) === 0) {
+      // Within its address's share: counted toward the ceiling, never held back by it.
+      count(everyone, 'relay', limits.relay);
+    } else {
+      const wait = count(everyone, 'relay', limits.relay);
+      if (wait) return wait;
+    }
+    return count(servers, target.serverKey, limits.server)
+      || count(phones, `${target.transport}:${target.token}`, limits.phone);
+  };
 }

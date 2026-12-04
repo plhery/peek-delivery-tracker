@@ -24022,6 +24022,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-vidstezhennia",
+      "title": "Відстеження ZTO Express: номери 中通快递, статуси й 95311",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-vidstezhennia",
@@ -25306,6 +25314,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-spara-paket",
+      "title": "Spåra ZTO Express: 中通快递-nummer, statusar och kontakt",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-logistics-spara-paket",
@@ -25892,6 +25908,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-sporing",
+      "title": "ZTO Express sporing: 中通快递-numre, statusser og kontakt",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "cne",
       "catalog": "cne",
       "slug": "cne-express-sporing",
@@ -26452,6 +26476,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JD Logistics-sporing: JD-numre, statuser og kontakt",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-sporing",
+      "title": "ZTO Express sporing: 中通快递-numre, statuser og kontakt",
+      "name": "ZTO Express",
+      "color": "#0279ff"
     },
     {
       "id": "huahan",
@@ -27016,6 +27048,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-paketin-seuranta",
+      "title": "ZTO Express -seuranta: 中通快递-numerot, tilat ja tuki",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-paketin-seuranta",
@@ -27578,6 +27618,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-sledovani-zasilky",
+      "title": "Sledování ZTO Express: čísla 中通快递, stavy a kontakt",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-logistics-sledovani-zasilek",
@@ -28116,6 +28164,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-sledovanie-zasielky",
+      "title": "Sledovanie ZTO Express: čísla 中通快递, stavy a kontakt",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sledovanie-zasielok",
@@ -28652,6 +28708,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JD Logistics csomagkövetés: számok, státuszok és kontakt",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-csomagkovetes",
+      "title": "ZTO Express nyomkövetés: 中通快递 számok, állapotok, 95311",
+      "name": "ZTO Express",
+      "color": "#0279ff"
     },
     {
       "id": "huahan",
@@ -29246,6 +29310,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire JD Logistics: numere JD, statusuri și contact",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-urmarire-colet",
+      "title": "Urmărire ZTO Express: numere 中通快递, statusuri, 95311",
+      "name": "ZTO Express",
+      "color": "#0279ff"
     },
     {
       "id": "cne",

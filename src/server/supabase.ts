@@ -1113,16 +1113,15 @@ export class SupabaseClient {
   }
 
   /**
-   * The packages handed over from one carrier to another, each with its
-   * carriers and its stored scans, saying when each was stored, so a relay copy
-   * can be told from news (relayCopies.ts), with the words some pairs need. A package of one carrier is left out.
+   * The packages, each with its carriers and its stored scans, saying when each was stored, so a relay copy can be
+   * told from news (relayCopies.ts), with the words some pairs need: a handed-over parcel's, and the rows a parcel of
+   * one carrier holds from another, such as the carrier it was filed under before a correction.
    */
-  async handoffScans(packageIds: string[]): Promise<JsonObject[]> {
+  async relayScans(packageIds: string[]): Promise<JsonObject[]> {
     const ids = [...new Set(packageIds)];
     const pages = Array.from({ length: Math.ceil(ids.length / 100) }, (_, page) => ids.slice(page * 100, page * 100 + 100));
     const found = await Promise.all(pages.map(async (page) => rows(await this.request(`/rest/v1/packages?${query([
       ['id', `in.(${page.join(',')})`],
-      ['carrier_data->>original_carrier', 'not.is.null'],
       ['select', 'id,carrier,original_carrier:carrier_data->>original_carrier,active_tracking_carrier:carrier_data->>active_tracking_carrier,'
         + 'tracking_events(id,stage,description,location,occurred_at,created_at,provider_event_id)'],
     ])}`))));

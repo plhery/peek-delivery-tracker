@@ -70,7 +70,7 @@ beforeEach(() => {
   recipients = vi.spyOn(client, 'linkRecipientDetails').mockResolvedValue(new Map());
   vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map());
   vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map());
-  vi.spyOn(client, 'handoffScans').mockResolvedValue([]);
+  vi.spyOn(client, 'relayScans').mockResolvedValue([]);
   vi.spyOn(client, 'providerCopyScans').mockResolvedValue([]);
   vi.spyOn(client, 'recentScans').mockResolvedValue(new Map());
   vi.spyOn(client, 'archivedPackageIds').mockResolvedValue(new Set());
@@ -157,7 +157,7 @@ describe('what an alert announces', () => {
     const stored = (id: string, source: string, occurred_at: string, created_at: string) => ({
       id, stage: 'in_transit', occurred_at, created_at, provider_event_id: `${source}:${id}`,
     });
-    vi.mocked(client.handoffScans).mockResolvedValue([{
+    vi.mocked(client.relayScans).mockResolvedValue([{
       id: 'package-1', carrier: 'dhl', carrier_data: { original_carrier: 'dhl', active_tracking_carrier: 'swiss-post' }, tracking_events: [
         stored('scan', 'swiss-post', '2026-10-02T12:30:41Z', '2026-10-02T12:31:00Z'), stored('copy', 'dhl', '2026-10-02T12:30:00Z', '2026-10-02T12:39:00Z'),
       ],

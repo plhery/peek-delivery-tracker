@@ -322,7 +322,7 @@ describe('a parcel link\'s alert in the Android app without Google\'s services',
     vi.spyOn(client, 'linkRecipientDetails').mockResolvedValue(new Map());
     vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map());
     vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map());
-    vi.spyOn(client, 'handoffScans').mockResolvedValue([]);
+    vi.spyOn(client, 'relayScans').mockResolvedValue([]);
     vi.spyOn(client, 'providerCopyScans').mockResolvedValue([]);
     vi.spyOn(client, 'recentScans').mockResolvedValue(new Map());
     vi.spyOn(client, 'archivedPackageIds').mockResolvedValue(new Set());

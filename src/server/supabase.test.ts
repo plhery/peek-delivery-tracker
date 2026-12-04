@@ -1417,19 +1417,23 @@ describe('notification reads', () => {
     expect(packages[0]!.searchParams.get('carrier_data->direct_history->>held')).toBe('not.is.null');
   });
 
-  it('reads the scans of handed-over parcels, with their carriers, for relay copies', async () => {
+  it('reads the scans of the parcels, with their carriers, for relay copies', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
     const scan = { id: 'scan', stage: 'in_transit', occurred_at: '2026-09-09T14:16:00Z', created_at: '2026-09-09T15:30:01Z', provider_event_id: 'dhl:a' };
+    const copy = { ...scan, id: 'copy', provider_event_id: 'brt:a' };
     const request = vi.spyOn(client, 'request').mockResolvedValue([
       { id: 'package-1', carrier: 'dhl', original_carrier: 'dhl', active_tracking_carrier: 'swiss-post', tracking_events: [scan] },
+      { id: 'package-2', carrier: 'dpd-nl', original_carrier: null, active_tracking_carrier: 'dpd-nl', tracking_events: [copy] },
     ]);
-    await expect(client.handoffScans(['package-1', 'package-2', 'package-1'])).resolves.toEqual([{
+    await expect(client.relayScans(['package-1', 'package-2', 'package-1'])).resolves.toEqual([{
       id: 'package-1', carrier: 'dhl', carrier_data: { original_carrier: 'dhl', active_tracking_carrier: 'swiss-post' }, tracking_events: [scan],
+    }, {
+      id: 'package-2', carrier: 'dpd-nl', carrier_data: { original_carrier: null, active_tracking_carrier: 'dpd-nl' }, tracking_events: [copy],
     }]);
     const page = new URL(`https://database.example${String(request.mock.calls[0]![0])}`).searchParams;
     expect(page.get('id')).toBe('in.(package-1,package-2)');
-    // A parcel of one carrier has nothing to pair.
-    expect(page.get('carrier_data->>original_carrier')).toBe('not.is.null');
+    // A parcel no carrier handed over may hold the rows of the carrier it was filed under before a correction.
+    expect(page.has('carrier_data->>original_carrier')).toBe(false);
     // With the words: a copy in the scan's words, or a universal row repeating one, pairs only by them.
     expect(page.get('select')).toContain('tracking_events(id,stage,description,location,occurred_at,created_at,provider_event_id)');
   });

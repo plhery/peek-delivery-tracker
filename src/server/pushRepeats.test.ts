@@ -7,7 +7,7 @@ import { SupabaseServiceClient } from './supabase';
 // to this one.
 
 beforeEach(() => {
-  vi.spyOn(SupabaseServiceClient.prototype, 'handoffScans').mockResolvedValue([]);
+  vi.spyOn(SupabaseServiceClient.prototype, 'relayScans').mockResolvedValue([]);
   vi.spyOn(SupabaseServiceClient.prototype, 'providerCopyScans').mockResolvedValue([]);
   vi.spyOn(SupabaseServiceClient.prototype, 'recentScans').mockResolvedValue(new Map());
   vi.spyOn(SupabaseServiceClient.prototype, 'archivedPackageIds').mockResolvedValue(new Set());

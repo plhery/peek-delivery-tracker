@@ -879,8 +879,10 @@ function twinRepeats(scans: readonly RecentScan[], fresh: ReadonlySet<string>): 
 }
 
 /**
- * The scans of the batches whose news their parcel already had: a handed-over
- * parcel's relay repeats and late scans (relayCopies.ts) and the universal
+ * The scans of the batches whose news their parcel already had: the rows of a
+ * scan two carriers tell but the first stored, in a handed-over parcel or one
+ * that holds the rows of the carrier it was filed under before a correction,
+ * a handed-over parcel's late scans (relayCopies.ts), the universal
  * copies its timeline leaves out (providerCopies.ts) or shows under another
  * provider's row of the scan stored before (`twinRepeats`), a carrier's repeats
  * of a scan it had sent (scanRepeats.ts), its notices in the stage of the
@@ -914,13 +916,13 @@ export function storedLate(scans: readonly RecentScan[], notices: ReadonlySet<st
 async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObject[][]) {
   const eventIds = batches.flat().map((event) => stringField(event, 'event_id')).filter(Boolean);
   const moving = new Set(batchParcels(batches.filter((events) => events.some((event) => stringField(event, 'stage') === 'in_transit'))));
-  const [handoffs, copied, recent] = await Promise.all([
-    orNone(() => client.handoffScans(batchParcels(batches)), []),
+  const [relayed, copied, recent] = await Promise.all([
+    orNone(() => client.relayScans(batchParcels(batches)), []),
     orNone(() => client.providerCopyScans(eventIds), []),
     batches.length ? orNone(() => client.recentScans(batchParcels(batches)), NO_SCANS) : NO_SCANS,
   ]);
   const notices = noticesIn(recent);
-  const always = new Set([...handoffs.flatMap((row) => [...relayRepeats(row), ...lateScans(row)]),
+  const always = new Set([...relayed.flatMap((row) => [...relayRepeats(row), ...lateScans(row)]),
     ...copied.flatMap((row) => [...providerCopies(row)]),
     ...notices,
     ...[...recent].flatMap(([packageId, scans]) => moving.has(packageId) ? generatedScans(scans).map((scan) => scan.id) : [])]);

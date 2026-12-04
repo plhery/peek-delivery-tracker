@@ -8,7 +8,7 @@ import type { JsonObject } from './types';
 
 const privateKey = generateKeyPairSync('ec', { namedCurve: 'prime256v1' }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
 beforeEach(() => {
-  vi.spyOn(SupabaseServiceClient.prototype, 'handoffScans').mockResolvedValue([]);
+  vi.spyOn(SupabaseServiceClient.prototype, 'relayScans').mockResolvedValue([]);
   vi.spyOn(SupabaseServiceClient.prototype, 'providerCopyScans').mockResolvedValue([]);
   vi.spyOn(SupabaseServiceClient.prototype, 'recentScans').mockResolvedValue(new Map());
   vi.spyOn(SupabaseServiceClient.prototype, 'archivedPackageIds').mockResolvedValue(new Set());
@@ -344,7 +344,7 @@ it.each(['web', 'native'] as const)('records the row of a relay pair that reache
     stored('sorted', 'swiss-post', 'in_transit', '2026-09-09T15:40:38Z', '2026-09-09T15:44:00Z'),
     stored('customs', 'swiss-post', 'customs', '2026-09-09T15:20:00Z', '2026-09-09T15:44:00Z'),
   ];
-  const handoffs = vi.mocked(client.handoffScans).mockResolvedValue([{
+  const handoffs = vi.mocked(client.relayScans).mockResolvedValue([{
     id: 'pkg', carrier: 'dhl', carrier_data: { original_carrier: 'dhl', active_tracking_carrier: 'swiss-post' }, tracking_events: scans,
   }]);
   const dispatched = async (...ids: string[]) => {
@@ -367,6 +367,18 @@ it.each(['web', 'native'] as const)('records the row of a relay pair that reache
   // A failed lookup announces as before.
   handoffs.mockRejectedValueOnce(new Error('down'));
   expect(await dispatched('sorted')).toEqual(['sorted']);
+  // A parcel no carrier handed over, filed under BRT before a correction to DPD Netherlands: DPD's row of the scan
+  // BRT's told first is no news, and is news without BRT's.
+  const copy = stored('handed-copy', 'brt', 'in_transit', '2026-09-09T15:42:17Z', '2026-09-09T15:43:00Z');
+  const handed = stored('handed', 'dpd-nl', 'in_transit', '2026-09-09T15:42:17Z', '2026-09-09T15:44:30Z');
+  scans.push(handed);
+  const corrected = (tracking_events: object[]) => [{
+    id: 'pkg', carrier: 'dpd-nl', carrier_data: { original_carrier: null, active_tracking_carrier: 'dpd-nl' }, tracking_events,
+  }];
+  handoffs.mockResolvedValueOnce(corrected([copy, handed]));
+  expect(await dispatched('handed')).toEqual([]);
+  handoffs.mockResolvedValueOnce(corrected([handed]));
+  expect(await dispatched('handed')).toEqual(['handed']);
 });
 
 it.each(['web', 'native'] as const)('records a provider\'s copy the timeline leaves out as handled without announcing it, for %s', async (channel) => {
@@ -474,7 +486,7 @@ it.each(['web', 'native'] as const)('records an earlier carrier\'s scan told aft
     stored('late', 'chronopost', 'in_transit', '2026-10-08T14:12:00Z', '2026-10-08T15:25:00Z'),
     stored('newer', 'chronopost', 'out_for_delivery', '2026-10-08T14:40:00Z', '2026-10-08T15:25:00Z'),
   ];
-  const handoffs = vi.mocked(client.handoffScans).mockResolvedValue([{
+  const handoffs = vi.mocked(client.relayScans).mockResolvedValue([{
     id: 'pkg', carrier: 'chronopost', carrier_data: { original_carrier: 'chronopost', active_tracking_carrier: 'dpd-de' }, tracking_events: scans,
   }]);
   const dispatched = async (...ids: string[]) => {

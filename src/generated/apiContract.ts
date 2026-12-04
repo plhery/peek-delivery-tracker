@@ -29836,6 +29836,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^1SE\\d{9}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^5[89]\\d{7}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://track.shipentegra.com/",
@@ -40270,10 +40275,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Bogota",
     "tracking": {
       "mode": "automatic",
-      "adapter": "xcargo"
+      "adapter": "xcargo",
+      "recognitionRank": 603
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{16}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://x-cargo.co/",
     "helpUrl": "https://x-cargo.co/contact/"
   },
@@ -65313,7 +65325,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^3[34]\\d{8}$",
+        "pattern": "^3[034]\\d{8}$",
         "confidence": "low",
         "lastResort": true
       }

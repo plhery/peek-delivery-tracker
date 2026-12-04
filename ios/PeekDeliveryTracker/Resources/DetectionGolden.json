@@ -590,11 +590,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -713,11 +715,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -2902,11 +2906,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -2915,11 +2921,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -2928,11 +2936,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -3830,7 +3840,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -5239,14 +5250,16 @@
     "candidates": [
       "pin-ag",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -5259,7 +5272,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
@@ -5310,14 +5324,16 @@
     "candidates": [
       "pin-ag",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -5327,14 +5343,16 @@
     "candidates": [
       "pin-ag",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -5344,14 +5362,16 @@
     "candidates": [
       "pin-ag",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -5361,14 +5381,16 @@
     "candidates": [
       "pin-ag",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -5378,14 +5400,16 @@
     "candidates": [
       "pin-ag",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -5398,7 +5422,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "preferred": [
       "pin-ag"
@@ -5465,7 +5490,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -5711,7 +5737,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -5727,11 +5754,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -12930,7 +12959,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -13903,7 +13933,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -14628,11 +14659,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -14664,11 +14697,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -14798,11 +14833,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -14838,11 +14875,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -15204,11 +15243,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -15713,7 +15754,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -19888,11 +19930,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -20636,7 +20680,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -20930,11 +20975,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -20943,11 +20990,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -21334,11 +21383,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -22371,11 +22422,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -23257,11 +23310,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -24962,11 +25017,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -25862,14 +25919,16 @@
     "candidates": [
       "vinted-go",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "vinted-go"
     ],
     "asked": [
       "vinted-go",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -25878,10 +25937,12 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -26403,10 +26464,12 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -26434,14 +26497,16 @@
     "candidates": [
       "vinted-go",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "vinted-go"
     ],
     "asked": [
       "vinted-go",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -26451,14 +26516,16 @@
     "candidates": [
       "vinted-go",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "vinted-go"
     ],
     "asked": [
       "vinted-go",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -26468,14 +26535,16 @@
     "candidates": [
       "vinted-go",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "vinted-go"
     ],
     "asked": [
       "vinted-go",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -26538,14 +26607,16 @@
     "candidates": [
       "vinted-go",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "vinted-go"
     ],
     "asked": [
       "vinted-go",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -26555,14 +26626,16 @@
     "candidates": [
       "vinted-go",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "preferred": [
       "vinted-go"
     ],
     "asked": [
       "vinted-go",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -27502,13 +27575,15 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
       "evri-uk",
       "canada-post",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -27676,11 +27751,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -27689,11 +27766,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -30618,7 +30697,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -30832,7 +30912,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -32001,11 +32082,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -32980,11 +33063,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -33252,11 +33337,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -33265,11 +33352,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -34601,11 +34690,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -34651,11 +34742,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -34925,11 +35018,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -35031,11 +35126,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -35044,11 +35141,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -36782,7 +36881,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "preferred": [
       "dpd-fr"
@@ -37887,11 +37987,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -38237,7 +38339,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -39198,11 +39301,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39361,11 +39466,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39374,11 +39481,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39387,11 +39496,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39435,11 +39546,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39448,11 +39561,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39499,11 +39614,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39670,11 +39787,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39710,11 +39829,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39733,11 +39854,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39772,11 +39895,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -39819,11 +39944,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -41395,7 +41522,28 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
+    ]
+  },
+  {
+    "input": "3000000017",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "gls-hu"
+    ],
+    "asked": [
+      "packeta"
     ]
   },
   {
@@ -41569,7 +41717,8 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
     ],
     "asked": [
       "packeta"
@@ -41607,7 +41756,8 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
     ],
     "asked": [
       "packeta"
@@ -41671,7 +41821,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-hu"
     ],
     "preferred": [
       "dhl-express"
@@ -42080,7 +42231,8 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
     ],
     "asked": [
       "packeta"
@@ -42099,7 +42251,8 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
     ],
     "asked": [
       "packeta"
@@ -42195,7 +42348,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-hu"
     ],
     "preferred": [
       "dhl-express"
@@ -42366,7 +42520,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-hu"
     ],
     "preferred": [
       "dhl-express"
@@ -42510,7 +42665,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-hu"
     ],
     "preferred": [
       "dhl-express"
@@ -42574,7 +42730,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-hu"
     ],
     "preferred": [
       "dhl-express"
@@ -42599,7 +42756,8 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
     ],
     "asked": [
       "packeta"
@@ -42694,7 +42852,8 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
     ],
     "asked": [
       "packeta"
@@ -42761,7 +42920,8 @@
       "box-now",
       "dhl-ecommerce-es",
       "dhl-freight",
-      "dpd-ie"
+      "dpd-ie",
+      "gls-hu"
     ],
     "asked": [
       "packeta"
@@ -43172,11 +43332,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -44115,7 +44277,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44134,7 +44297,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44153,7 +44317,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44172,7 +44337,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44191,7 +44357,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44210,7 +44377,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44229,7 +44397,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44248,7 +44417,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44267,7 +44437,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44638,7 +44809,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -44736,7 +44908,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -45321,11 +45494,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -49434,7 +49609,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -49453,7 +49629,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -49561,7 +49738,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -49580,7 +49758,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -51906,11 +52085,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -52586,7 +52767,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -53932,11 +54114,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -54228,7 +54412,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -54466,11 +54651,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -60175,11 +60362,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -60315,7 +60504,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -60386,7 +60576,11 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
-      "jadlog"
+      "jadlog",
+      "shipentegra"
+    ],
+    "asked": [
+      "shipentegra"
     ]
   },
   {
@@ -60594,7 +60788,11 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
-      "jadlog"
+      "jadlog",
+      "shipentegra"
+    ],
+    "asked": [
+      "shipentegra"
     ]
   },
   {
@@ -60603,7 +60801,11 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
-      "jadlog"
+      "jadlog",
+      "shipentegra"
+    ],
+    "asked": [
+      "shipentegra"
     ]
   },
   {
@@ -60612,7 +60814,11 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
-      "jadlog"
+      "jadlog",
+      "shipentegra"
+    ],
+    "asked": [
+      "shipentegra"
     ]
   },
   {
@@ -60621,7 +60827,11 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
-      "jadlog"
+      "jadlog",
+      "shipentegra"
+    ],
+    "asked": [
+      "shipentegra"
     ]
   },
   {
@@ -60631,13 +60841,15 @@
     "candidates": [
       "tnt",
       "dpd-ie",
-      "jadlog"
+      "jadlog",
+      "shipentegra"
     ],
     "preferred": [
       "tnt"
     ],
     "asked": [
-      "tnt"
+      "tnt",
+      "shipentegra"
     ]
   },
   {
@@ -60872,7 +61084,11 @@
     "confidence": "low",
     "candidates": [
       "dpd-ie",
-      "jadlog"
+      "jadlog",
+      "shipentegra"
+    ],
+    "asked": [
+      "shipentegra"
     ]
   },
   {
@@ -63306,7 +63522,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -63753,11 +63970,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -65467,7 +65686,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -66329,11 +66549,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -67864,7 +68086,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "preferred": [
       "city-express-rs"
@@ -68226,11 +68449,13 @@
     "candidates": [
       "aliexpress",
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
       "dhl-ecommerce",
+      "xcargo",
       "aliexpress"
     ]
   },
@@ -69470,7 +69695,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -69547,7 +69773,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -69665,7 +69892,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -70677,7 +70905,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -70786,7 +71015,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -70905,7 +71135,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -70924,7 +71155,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -70943,7 +71175,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -70959,11 +71192,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -71597,11 +71832,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -71906,11 +72143,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -72520,7 +72759,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -74047,11 +74287,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -74153,7 +74395,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -74172,7 +74415,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -74592,7 +74836,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -74718,11 +74963,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -77056,7 +77303,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -77212,7 +77460,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -77494,7 +77743,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -79028,7 +79278,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -79574,11 +79825,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -80645,7 +80898,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -82013,7 +82267,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -82133,7 +82388,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -82149,11 +82405,13 @@
     "confidence": "low",
     "candidates": [
       "dhl-ecommerce",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -82165,7 +82423,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -82354,7 +82613,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -82451,7 +82711,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -82490,7 +82751,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -82688,11 +82950,13 @@
     "candidates": [
       "dhl-ecommerce",
       "paack",
-      "tnt"
+      "tnt",
+      "xcargo"
     ],
     "asked": [
       "tnt",
-      "dhl-ecommerce"
+      "dhl-ecommerce",
+      "xcargo"
     ]
   },
   {
@@ -83367,7 +83631,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -85037,7 +85302,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -85056,7 +85322,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",
@@ -85348,7 +85615,8 @@
       "correos-express",
       "canada-post",
       "tnt",
-      "evri-uk"
+      "evri-uk",
+      "xcargo"
     ],
     "asked": [
       "correos-express",

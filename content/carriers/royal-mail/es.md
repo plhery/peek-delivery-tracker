@@ -111,7 +111,7 @@ En la Península y Baleares, las compras enviadas desde Gran Bretaña pagan IVA 
 
 ### ¿Cada cuánto se actualiza el seguimiento de Royal Mail?
 
-El historial solo cambia cuando el paquete recibe un nuevo escaneo físico; entre `Item Leaving the UK` y la llegada a España pueden pasar varios días sin novedades. Por su parte, Peek consulta a Royal Mail como mucho aproximadamente una vez por hora y pasa al ritmo más frecuente de Correos cuando el envío entra en la red española.
+El historial solo cambia cuando el paquete recibe un nuevo escaneo físico; entre `Item Leaving the UK` y la llegada a España pueden pasar varios días sin novedades. Por su parte, Peek consulta a Royal Mail como mucho aproximadamente una vez por hora, también el día de reparto, y actualizar manualmente no adelanta la consulta; pasa al ritmo más frecuente de Correos cuando el envío entra en la red española.
 
 ### ¿Qué significan `Customs charges raised` y `Your item is currently with Customs`?
 

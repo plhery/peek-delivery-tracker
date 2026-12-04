@@ -105,7 +105,7 @@ Zakupy wysyłane z Anglii, Szkocji lub Walii podlegają w Polsce VAT-owi (23%, o
 
 ### Dlaczego śledzenie Royal Mail stoi na `Item Leaving the UK`?
 
-Nowy wpis pojawia się dopiero po kolejnym fizycznym skanie, a kilka dni przerwy między wylotem z Wielkiej Brytanii a skanem w polskim urzędzie wymiany jest normalne. Peek sprawdza Royal Mail najwyżej około raz na godzinę, a po przyjęciu paczki przez Pocztę Polską — nawet co 10 minut (co 2 minuty w dniu doręczenia).
+Nowy wpis pojawia się dopiero po kolejnym fizycznym skanie, a kilka dni przerwy między wylotem z Wielkiej Brytanii a skanem w polskim urzędzie wymiany jest normalne. Peek sprawdza Royal Mail najwyżej około raz na godzinę, także w dniu dostawy, a ręczne odświeżenie nie przyspiesza sprawdzenia. Po przyjęciu paczki przez Pocztę Polską sprawdza ją nawet co 10 minut (co 2 minuty w dniu doręczenia).
 
 ### Co oznacza `Customs charges raised` lub `Your item is currently with Customs`?
 

@@ -117,7 +117,7 @@ En France et en Belgique (UE), toute commande expédiée de Grande-Bretagne est 
 
 ### Pourquoi le suivi Royal Mail ne bouge-t-il plus après `Item Leaving the UK` ?
 
-Le suivi n'évolue qu'au scan physique suivant, et plusieurs jours sans mise à jour entre le départ du Royaume-Uni et l'arrivée chez La Poste, bpost ou La Poste suisse sont courants. Peek vérifie Royal Mail au plus environ une fois par heure, puis bascule sur la cadence plus rapide de ta poste locale dès sa prise en charge.
+Le suivi n'évolue qu'au scan physique suivant, et plusieurs jours sans mise à jour entre le départ du Royaume-Uni et l'arrivée chez La Poste, bpost ou La Poste suisse sont courants. Peek vérifie Royal Mail au plus environ une fois par heure, même le jour de la livraison, et rafraîchir manuellement ne fait pas consulter Royal Mail plus tôt ; il bascule ensuite sur la cadence plus rapide de ta poste locale dès sa prise en charge.
 
 ### Que signifie `Customs charges raised` ou `Your item is currently with Customs` ?
 

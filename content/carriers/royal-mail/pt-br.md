@@ -100,7 +100,7 @@ Uma encomenda vinda do exterior com código de rastreamento postal internacional
 
 ### Quanto tempo o rastreamento do Royal Mail leva para atualizar?
 
-Não há intervalo fixo: o status muda na próxima leitura física do objeto. O Peek verifica encomendas do Royal Mail automaticamente no máximo cerca de uma vez por hora, inclusive no dia da entrega.
+Não há intervalo fixo: o status muda na próxima leitura física do objeto. O Peek verifica encomendas do Royal Mail automaticamente no máximo cerca de uma vez por hora, inclusive no dia da entrega, e atualizar manualmente não faz o Peek verificar mais cedo.
 
 ### Em que horário o Royal Mail faz entregas?
 

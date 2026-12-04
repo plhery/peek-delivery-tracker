@@ -121,7 +121,7 @@ Zwischen dem Warenausgang in Großbritannien und dem ersten Eingangsscan im inte
 
 ### Wie oft aktualisiert sich die Royal-Mail-Sendungsverfolgung?
 
-Neue Einträge entstehen erst beim nächsten Scan der Sendung. Peek ruft Royal Mail automatisch höchstens rund einmal pro Stunde ab und schaltet nach der Übergabe an DHL, die Österreichische Post oder die Schweizerische Post auf deren schnelleren Abfragetakt um.
+Neue Einträge entstehen erst beim nächsten Scan der Sendung. Peek ruft Royal Mail automatisch höchstens rund einmal pro Stunde ab, auch am Zustelltag; auch wenn du von Hand aktualisierst, fragt Peek nicht früher nach. Nach der Übergabe an DHL, die Österreichische Post oder die Schweizerische Post schaltet Peek auf deren schnelleren Abfragetakt um.
 
 :::sources
 - [Citizens Advice: Check Royal Mail collection and delivery times](https://www.citizensadvice.org.uk/consumer/post-and-parcels/post-collection-delivery-times/) – Zustelltage und -zeiten in Großbritannien, 2nd Class an jedem zweiten Werktag, Customer Service Points, Telefon und Zeiten

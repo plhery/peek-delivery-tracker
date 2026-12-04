@@ -117,7 +117,7 @@ Sì, salvo esenzioni come i regali tra privati (fino a 45 € in Italia, 100 CHF
 
 ### Ogni quanto si aggiorna il tracciamento di Royal Mail?
 
-Gli stati avanzano solo a ogni nuova scansione fisica del pacco, e tra `Item Leaving the UK` e l'arrivo in Italia o Svizzera possono passare diversi giorni senza novità. Peek interroga Royal Mail (e anche Poste Italiane dopo la presa in carico in Italia) al massimo circa una volta all'ora, mentre per Posta Svizzera controlla fino a ogni 10 minuti (fino a ogni 2 minuti in consegna).
+Gli stati avanzano solo a ogni nuova scansione fisica del pacco, e tra `Item Leaving the UK` e l'arrivo in Italia o Svizzera possono passare diversi giorni senza novità. Peek interroga Royal Mail al massimo circa una volta all'ora, anche il giorno della consegna, e aggiornare manualmente non anticipa il controllo; dopo la presa in carico di Poste Italiane o della Posta Svizzera, Peek segue il ritmo di quella posta.
 
 ### Cosa significano `Customs charges raised` e `Your item is currently with Customs`?
 

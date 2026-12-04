@@ -275,16 +275,21 @@ private struct PassportPagePan: UIGestureRecognizerRepresentable {
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: ArchivePanGestureRecognizer, context: Context) {
-        let translation = context.converter.localTranslation ?? recognizer.translation(in: recognizer.view)
-        switch recognizer.state {
-        case .began, .changed:
-            changed(translation.x)
-        case .ended:
-            changed(translation.x)
-            ended(translation.x, (context.converter.localVelocity ?? recognizer.velocity(in: recognizer.view)).x)
-        case .cancelled, .failed:
+        // As a card's pan: where the finger went is read only for a pan that moves or lifts (ArchivePanStep).
+        let step = ArchivePanStep(
+            recognizer.state,
+            translation: { context.converter.localTranslation ?? recognizer.translation(in: recognizer.view) },
+            velocity: { context.converter.localVelocity ?? recognizer.velocity(in: recognizer.view) }
+        )
+        switch step {
+        case .moved(let translation):
+            changed(translation.width)
+        case .lifted(let translation, let velocity):
+            changed(translation.width)
+            ended(translation.width, velocity.x)
+        case .cancelled:
             cancelled()
-        default:
+        case nil:
             break
         }
     }

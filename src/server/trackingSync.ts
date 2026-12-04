@@ -3365,7 +3365,7 @@ export class TrackingSyncService {
         || (previousData.tracking_provider === 'UPU' && typeof previousData.last_update_local === 'string'
           && String(result.last_update_local ?? '') < previousData.last_update_local)
       );
-      const localOnlyFallback = result.direct_local_fallback === true && hasUnresolvedDirectCurrent(sourceCarrierId, result);
+      const localOnlyFallback = result.direct_local_fallback === true && hasUnresolvedDirectCurrent(sourceCarrierId, result, now);
       const previousLocalHistory = isRecord(previousData.direct_local_history) ? previousData.direct_local_history : {};
       const sameLocalSource = previousData.direct_local_fallback === true
         && previousLocalHistory.carrier === sourceCarrierId && previousLocalHistory.number === directHistoryNumber(parcel, result);

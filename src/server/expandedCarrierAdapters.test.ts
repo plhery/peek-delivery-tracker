@@ -93,19 +93,19 @@ describe('expanded direct coverage through the host', () => {
   it.each(cases.filter(entry => entry.unresolved))('$carrier saves unresolved direct dates while using dated provider progress', async entry => {
     vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
     const test = setup(entry);
-    // As the scraper answers when it cannot date the clocks.
+    // As the scraper answers when it cannot date the clocks, checked after them.
     const direct = undeduced(await test.adapter.fetch(entry.carrier, entry.number, null), test.record.result!);
     expect(hasUnresolvedDirectCurrent(entry.carrier, direct)).toBe(true);
     const universal = vi.fn().mockResolvedValue({ status: 'delivered', current_stage: 'delivered',
-      last_update: '2026-04-01T10:00:00Z', events: [{ time: '2026-04-01T10:00:00Z', stage: 'delivered', description: 'Delivered' }] });
+      last_update: '2026-10-01T10:00:00Z', events: [{ time: '2026-10-01T10:00:00Z', stage: 'delivered', description: 'Delivered' }] });
     const router = new TrackingRouter({ direct: async () => ({ result: direct, sourceCarrierId: entry.carrier,
       swissPostReady: null, handoffFallbackErrorType: null }), universal,
       health: { acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'synthetic-lease' }), finishTrackingProvider: vi.fn() },
-      now: () => new Date('2026-04-02T10:00:00Z') });
+      now: () => new Date('2026-10-02T10:00:00Z') });
     const parcel = { carrier: entry.carrier, tracking_number: entry.number };
     const value = await router.fetch(parcel, false);
     expect(universal).toHaveBeenCalledOnce();
-    expect(value.result).toMatchObject({ last_update: '2026-04-01T10:00:00Z', tracking_provider: universal.mock.calls[0][0],
+    expect(value.result).toMatchObject({ last_update: '2026-10-01T10:00:00Z', tracking_provider: universal.mock.calls[0][0],
       direct_local_history: { carrier: entry.carrier, number: entry.number, events: expect.any(Array) } });
     const archive = directLocalHistory(parcel, value.result)!;
     expect((archive.events as unknown[]).length).toBe(direct.events?.length);

@@ -51,15 +51,30 @@ export function hasUnresolvedDirectHistory(carrier: string, result: CarrierResul
   return CARRIERS.has(carrier) && Boolean(result.events?.some((event) => !instant(event.time)));
 }
 
+/** How far past the check a wall clock read on the earliest clock there is (UTC+14) stands when its carrier got the date wrong. */
+const MISDATED_LEAD_MS = 24 * 60 * 60 * 1_000;
+
+/**
+ * A scan on a wall clock still more than a day after the check on the earliest clock there is (UTC+14), which the
+ * scraper leaves undated as no zone dates it before the read: its carrier got the date wrong (a delivery dated weeks
+ * ahead), and a provider's copy of it carries the same date.
+ */
+function misdatedAhead(event: CarrierEvent, now: Date): boolean {
+  if (typeof event.local_time !== 'string') return false;
+  const local = DateTime.fromISO(event.local_time, { zone: 'UTC+14' });
+  return local.isValid && local.toMillis() > now.getTime() + MISDATED_LEAD_MS;
+}
+
 /**
  * Whether a provider could date the answer's current scans. A day alone from a carrier
- * that gives such scans no clock by design has none for any copy to add.
+ * that gives such scans no clock by design has none for any copy to add, and a wall clock
+ * its carrier dated days ahead (`misdatedAhead`) none that a copy would put right.
  */
-export function hasUnresolvedDirectCurrent(carrier: string, result: CarrierResult): boolean {
+export function hasUnresolvedDirectCurrent(carrier: string, result: CarrierResult, now: Date = new Date()): boolean {
   const dayByDesign = (event: CarrierEvent) => DAY_ONLY.has(carrier) && event.time == null
     && typeof event.local_time === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(event.local_time);
   return CARRIERS.has(carrier) && !instant(result.last_update) && (result.summary_only === true
-    || Boolean(result.events?.some((event) => !instant(event.time) && !dayByDesign(event))));
+    || Boolean(result.events?.some((event) => !instant(event.time) && !dayByDesign(event) && !misdatedAhead(event, now))));
 }
 
 /**

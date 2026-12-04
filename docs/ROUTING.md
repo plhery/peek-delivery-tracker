@@ -357,7 +357,12 @@ only when the copy is dated by it: 17TRACK also marks offsets the copy's reading
 (HYWL's "+00:00", Swiss Post's on the destination post's scans it relays).
 So does a day alone from a carrier the catalog says gives such scans no clock by design
 (`tracking.dateOnlyScans`, as BRT does a delivery round and NACEX its history): no copy has
-that clock, so the carrier's answer serves the parcel and no provider is asked for it. What
+that clock, so the carrier's answer serves the parcel and no provider is asked for it. So
+does a wall clock still more than a day after the check on the earliest clock there is
+(UTC+14), which the scraper leaves undated: the carrier got the date wrong (a delivery dated
+weeks ahead), and a copy carries the same date. The stage it gives is seen at the check that
+first meets it (`observed_without_timestamp`, flagged that once), as any stage change without
+a time ([`directLocalHistory.ts`](../src/server/directLocalHistory.ts)). What
 follows serves the scans it cannot date: a day alone from any other carrier, even one whose
 scans only sometimes lack a clock, an impossible clock, a date without its year.
 

@@ -67,3 +67,17 @@ it('leaves no current scan to date when the carrier gives its day alone no clock
     expect(hasUnresolvedDirectCurrent('brt', { ...round, events: [...round.events!, { ...event, description: 'Departed', stage: 'in_transit' }] })).toBe(true);
   }
 });
+
+it('leaves no current scan to date when its wall clock is over a day after the check on every clock', () => {
+  // A delivery the carrier dated weeks ahead, which the scraper leaves on its wall clock alone; the wording is invented.
+  const answer = (local: string): CarrierResult => ({ status: 'delivered', current_stage: 'delivered', last_update: null, last_update_local: local,
+    events: [
+      { local_time: local, description: 'Delivered', stage: 'delivered' },
+      { time: '2026-11-23T10:14:58+02:00', local_time: '2026-11-23T10:14:58', description: 'In transit', stage: 'in_transit' },
+    ] });
+  const now = new Date('2026-12-02T08:18:00Z');
+  expect(hasUnresolvedDirectCurrent('acs-courier', answer('2026-12-26T16:25:00'), now)).toBe(false);
+  expect(hasUnresolvedDirectCurrent('acs-courier', answer('2026-12-26'), now)).toBe(false);
+  // Hours ahead, some zone may date it before the read: a provider's copy is still asked for its offset.
+  expect(hasUnresolvedDirectCurrent('acs-courier', answer('2026-12-03T20:00:00'), now)).toBe(true);
+});

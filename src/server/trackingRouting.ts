@@ -1499,7 +1499,7 @@ export class TrackingRouter {
         // An empty summary archive binds the fallback to this parcel without
         // creating a scan; earlier real scans survive when it is merged.
         const capturedHistory = hasUnresolvedDirectHistory(value.sourceCarrierId, value.result)
-          || (value.result.summary_only === true && hasUnresolvedDirectCurrent(value.sourceCarrierId, value.result))
+          || (value.result.summary_only === true && hasUnresolvedDirectCurrent(value.sourceCarrierId, value.result, now()))
           ? captureDirectLocalHistory(value.sourceCarrierId, String(directHistoryNumber(lookupParcel, value.result)), value.result)
           : undefined;
         // A probe needs movement: a pre-advice ("Order created") proves the
@@ -1531,7 +1531,7 @@ export class TrackingRouter {
             state.confirmed_postcode = typeof parcel.dpd_postcode === 'string' ? parcel.dpd_postcode : null;
           }
         };
-        if (hasUnresolvedDirectCurrent(value.sourceCarrierId, value.result)) {
+        if (hasUnresolvedDirectCurrent(value.sourceCarrierId, value.result, now())) {
           // Preserve the direct evidence, but let timestamped or richer
           // providers supply the normal timeline and freshness watermark.
           // A discovered candidate with no instants cannot displace a source

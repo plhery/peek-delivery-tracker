@@ -1251,6 +1251,43 @@ describe('status observation collection', () => {
     expect([kept.current_stage ?? 'in_transit', kept.last_status_text ?? 'Synthetic departure']).toEqual(['in_transit', 'Synthetic departure']);
   });
 
+  it('shows a delivery its carrier dated weeks ahead on a wall clock at the check that first sees it, and flags it once', async () => {
+    const store = eventStore();
+    // A carrier on local clocks: the scraper dates each wall clock on the carrier's zone, but leaves one no zone dates
+    // before the read on its wall clock alone, as this delivery the carrier dated weeks ahead.
+    const scan = (local: string, description: string, stage: string) => ({ time: `${local}+02:00`, local_time: local,
+      time_zone: 'Asia/Nicosia', time_zone_basis: 'carrier', description, location: 'SYNTHETIC HUB', stage, stage_source: 'carrier_map' });
+    const transit = [scan('2026-11-23T10:14:58', 'Synthetic transit', 'in_transit'), scan('2026-11-20T11:01:13', 'Synthetic pickup', 'accepted')];
+    const delivery = { local_time: '2026-12-26T16:25:00', description: 'Synthetic delivery', location: 'SYNTHETIC BRANCH',
+      stage: 'delivered', stage_source: 'carrier_map' };
+    const adapter = { fetch: vi.fn().mockResolvedValueOnce({ status: 'in_transit', current_stage: 'in_transit', current_stage_source: 'carrier_map',
+      last_status_text: 'Synthetic transit', last_update: '2026-11-23T10:14:58+02:00', last_update_local: '2026-11-23T10:14:58', events: transit,
+    }).mockResolvedValue({ status: 'delivered', current_stage: 'delivered', current_stage_source: 'carrier_map', last_status_text: delivery.description,
+      last_update: null, last_update_local: delivery.local_time, events: [delivery, ...transit] }),
+    fetchUniversal: vi.fn().mockRejectedValue(new Error('not asked')) };
+    let now = new Date('2026-11-26T08:16:00Z');
+    const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    let parcel: JsonObject = { id: 'misdated', carrier: 'acs-courier', tracking_number: '7302145896', current_stage: 'pending' };
+    const check = async () => {
+      await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+      parcel = { ...parcel, ...store.client.updatePackage.mock.calls.at(-1)![1] };
+      for (const row of store.rows.values()) row.created_at ??= now.toISOString();
+      const delivered = [...store.rows.values()].filter((row) => row.stage === 'delivered')
+        .map((row) => [row.occurred_at, (row.raw_data as JsonObject).observed_without_provider_timestamp]);
+      return { stage: parcel.current_stage, line: parcel.last_status_text, delivered,
+        anomalies: (store.client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject).anomaly_codes };
+    };
+    expect(await check()).toEqual({ stage: 'in_transit', line: 'Synthetic transit', delivered: [], anomalies: [] });
+    // No provider dates the scan better: the carrier's answer serves the parcel, delivered when the check saw it.
+    now = new Date('2026-12-02T08:18:00Z');
+    expect(await check()).toEqual({ stage: 'delivered', line: delivery.description, delivered: [['2026-12-02T08:18:00.000Z', true]],
+      anomalies: ['observed_without_timestamp'] });
+    expect(adapter.fetchUniversal).not.toHaveBeenCalled();
+    now = new Date('2026-12-02T11:10:00Z');
+    expect(await check()).toEqual({ stage: 'delivered', line: delivery.description, delivered: [['2026-12-02T08:18:00.000Z', true]],
+      anomalies: [] });
+  });
+
   it('keeps the progress it read in a carrier answer no rule stages when the same answer comes again', async () => {
     const store = eventStore();
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'pending', current_stage: 'registered', events: [
@@ -12132,3 +12169,4 @@ describe('lookups as the scheduled run reads them', () => {
       && path.includes(`${STORED_EVENT_IDENTITIES}:tracking_events(`))).toHaveLength(1);
   });
 });
+

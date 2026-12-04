@@ -101,7 +101,7 @@ Jeśli zostawisz wybór przewoźnika aplikacji Peek, zapyta ona usługi śledzen
 
 **Inny przewoźnik.** Przez pierwsze 30 dni przesyłki Peek pyta również przewoźników, których wzorzec pasuje do Twojego numeru. Jeśli któryś pokaże przesyłkę w ruchu pod tym numerem, Peek przeniesie ją do tego przewoźnika i wyświetli „Automatycznie zmieniono przewoźnika (wcześniej: Transpress)”.
 
-**Jak często sprawdza.** Peek sprawdza paczkę co godzinę, co 3 godziny gdy minie dzień bez nowości, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. W dniu doręczenia Peek sprawdza nawet co 15 minut, gdy masz paczkę otwartą lub włączone powiadomienia. Powiadomienia mogą dotyczyć opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
+**Jak często sprawdza.** Peek sprawdza paczkę co godzinę, co 3 godziny gdy minie dzień bez nowości, a po siedmiu dniach bez nowości przy statusie „Zarejestrowana” — co 6 godzin. W dniu doręczenia Peek sprawdza nawet co 15 minut, gdy masz paczkę otwartą lub włączone powiadomienia. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Powiadomienia mogą dotyczyć opcji „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”.
 
 Peek nie wyświetla kodów odbioru ani danych osoby podpisującej, i nie może skontaktować się w Twoim imieniu z Transpress, sklepem lub nadawcą, zmienić dostawy ani złożyć reklamacji.
 

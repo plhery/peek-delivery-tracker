@@ -61,7 +61,7 @@ Peek 通过开源的 [universal-parcel-scraper OCA 适配器](https://github.com
 
 Peek 将 OCA 状态映射为清晰阶段：**已生成面单**（`En proceso de Retiro`）、**已揽收**（`Retirado`）、**运输中**（分拣中心及网点转运）、**派送中**（`Programado para visita a domicilio` 与 `Visita a Domicilio en Curso`）、**派送未成功**（`No entregado` 与 `Reprogramado para nueva visita`）、**待取件**（`En Espera de Retiro por Sucursal`）、**已签收**（`Entregado`）以及**已退回寄件人**（`Devolución en Proceso` / `Devuelto al Remitente`）。
 
-当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 OCA 显示 `Programado para visita a domicilio` 或 `Visita a Domicilio en Curso` 当天，只要 OCA 的追踪系统有响应，Peek 会从阿根廷时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，无论你以何种方式关注，均改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当OCA 无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。
+当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 OCA 显示 `Programado para visita a domicilio` 或 `Visita a Domicilio en Curso` 当天，只要 OCA 的追踪系统有响应，Peek 会从阿根廷时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当OCA 无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当最新扫描距今已满四天，且包裹仍处于“已生成面单”、“已揽收”或“运输中”时，Peek 会用该次扫描的日期加以标记，例如“自10月12日周一起没有物流更新”。包裹页面随后会显示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”，并附上指向 OCA 帮助中心的“向 OCA 寻求帮助”链接。如果三周没有新扫描，页面会显示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 

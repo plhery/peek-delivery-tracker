@@ -56,7 +56,7 @@ Peek 通过开源的 [universal-parcel-scraper TNT Australia 适配器](https://
 
 Peek 将节点映射为清晰阶段：**已生成面单**（`Your shipment data is lodged`）、**已揽收**（`We've collected your shipment`）、**运输中**（`We're processing your shipment`）、**派送中**（`Your shipment's with a driver`）、**需要留意**（`New delivery address required`）与**已签收**（`We've delivered your shipment` 或 `Your shipment was collected`）。预约通知（`Book-In Delivery Requested` 和 `Book-In Delivery Arranged`）会留在时间线中，不会回退已完成送达或改变当前阶段。
 
-当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 TNT Australia 显示 `Your shipment's with a driver` 当天，只要 TNT Australia 的追踪器有响应，会从最新扫描所在时钟的早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，无论你以何种方式关注，均改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当 TNT Australia 无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。
+当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 TNT Australia 显示 `Your shipment's with a driver` 当天，只要 TNT Australia 的追踪器有响应，会从最新扫描所在时钟的早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当 TNT Australia 无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当最新扫描距今已满四天，且包裹仍处于“已生成面单”、“已揽收”或“运输中”时，Peek 会用该次扫描的日期加以标记，例如“自10月12日周一起没有物流更新”。包裹页面随后会显示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”，并附上指向 TNT Australia 帮助中心的“向 TNT Australia 寻求帮助”链接。如果三周没有新扫描，页面会显示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 

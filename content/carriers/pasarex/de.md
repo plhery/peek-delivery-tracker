@@ -51,7 +51,7 @@ Da der PasarEX-Tracker bei jeder Abfrage ein reCAPTCHA erfordert, liest Peek ihn
 
 Peek überführt die Scan-Sätze von PasarEX in klare Phasen: **Etikett erstellt** für den Manifesteingang vor physischer Ankunft, **Unterwegs** von der Ankunft der Sammel-Importladung über Zollfreigabe und Lagereingang bis zum Landtransit (PasarEX springt vom Manifest direkt zum Importeingang ohne eigenen Scan **Beim Paketdienst eingegangen**), **Beim Zoll** während der Zollbearbeitung, **In Zustellung** bei Abfahrt auf die lokale Route und **Zugestellt** bei erfolgter Lieferung.
 
-Peek prüft den PasarEX-Tracker höchstens stündlich — der kürzeste von PasarEX zugelassene Abstand zwischen zwei Abfragen, auch nach einem Fehlschlag und unabhängig davon, ob du das Paket geöffnet hast; an dem Tag, an dem das Paket in Zustellung ist, fragt Peek nicht alle 2 Minuten nach. Nach sieben Tagen auf „Etikett erstellt“ prüft Peek alle 6 Stunden. Antwortet der PasarEX-Tracker nicht und Peek verfolgt das Paket allein über Tracking-Dienste, prüft Peek stündlich und nach einem ruhigen Tag alle 3 Stunden.
+Peek prüft den PasarEX-Tracker höchstens stündlich — der kürzeste von PasarEX zugelassene Abstand zwischen zwei Abfragen, auch nach einem Fehlschlag und unabhängig davon, ob du das Paket geöffnet hast; an dem Tag, an dem das Paket in Zustellung ist, fragt Peek nicht alle 2 Minuten nach. Nach sieben Tagen auf „Etikett erstellt“ prüft Peek alle 6 Stunden. Antwortet der PasarEX-Tracker nicht und Peek verfolgt das Paket allein über Tracking-Dienste, prüft Peek stündlich und nach einem ruhigen Tag alle 3 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist.
 
 Ist der neueste Scan vier Tage alt und das Paket steht noch auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, markiert Peek es mit dem Tag dieses Scans, etwa „Keine Aktualisierung seit Mo 12. Okt“. Auf der Paketseite steht dann „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ Nach drei Wochen ohne neuen Scan heißt es „Seit über drei Wochen nichts Neues. Ist das Paket noch nicht angekommen, frag beim Verkäufer nach.“
 
@@ -79,7 +79,7 @@ Das bedeutet, dass PasarEX das Sendungsmanifest erhalten hat, das physische Pake
 
 ### Warum aktualisiert Peek PasarEX seltener als manche andere Paketdienste?
 
-PasarEX erlaubt höchstens eine Abfrage pro Stunde, auch nach einem Fehlschlag, weshalb Peek stündlich prüft. Zudem erfordert der Tracker bei jeder Abfrage ein reCAPTCHA.
+PasarEX erlaubt höchstens eine Abfrage pro Stunde, auch nach einem Fehlschlag, weshalb Peek höchstens stündlich prüft. Zudem erfordert der Tracker bei jeder Abfrage ein reCAPTCHA.
 
 ### Wie lange habe ich Zeit, in Kolumbien einen Schaden bei PasarEX zu melden?
 

@@ -101,7 +101,7 @@ Se você deixar a transportadora em aberto, o Peek consulta serviços de rastrea
 
 **Outra transportadora.** Nos primeiros 30 dias, o Peek também consulta transportadoras cujo formato combine com o código e, se alguma delas mostrar a encomenda em movimento com esse código, passa a encomenda para ela ("Transportadora trocada automaticamente (antes: Transpress)").
 
-**Frequência.** Consulta de hora em hora, a cada 3 horas após um dia sem novidades e a cada 6 horas após sete dias em "Etiqueta criada". No dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto aberto ou com notificações ativas. Alertas cobrem "Cada movimentação", "Etapas importantes" ou "Só a entrega".
+**Frequência.** Consulta de hora em hora, a cada 3 horas após um dia sem novidades e a cada 6 horas após sete dias em "Etiqueta criada". No dia em que sai para entrega, verifica a cada 15 minutos no máximo enquanto aberto ou com notificações ativas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Alertas cobrem "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 
 O Peek não pode contatar a Transpress, a loja ou o remetente por você, alterar a entrega nem abrir reclamação.
 

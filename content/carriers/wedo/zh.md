@@ -56,7 +56,7 @@ Peek 通过开源的 [universal-parcel-scraper One by Allegro CZ 适配器](http
 
 Peek 将状态映射为：**已生成面单**（`Parcel has been prepared by the sender`）、**已揽收**（`Parcel has been picked up by the courier`）、**运输中**（发出、分拣中心与网点扫描）、**派送中**（`Parcel has been released for delivery`）、**待取件**（`Parcel is awaiting pick-up`）和**已签收**（`Parcel has been delivered`），也能读取 `Parcel has been returned to the sender` 等其他 Allegro One 措辞。
 
-当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 One by Allegro CZ 显示 `Parcel has been released for delivery` 当天，只要 One by Allegro CZ 的追踪器有响应，会从捷克时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，无论你以何种方式关注，均改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当 One by Allegro CZ 无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。
+当你在 Peek 中打开包裹页面，或在派送当日开启通知时，Peek 最多每 10 分钟检查一次；在 One by Allegro CZ 显示 `Parcel has been released for delivery` 当天，只要 One by Allegro CZ 的追踪器有响应，会从捷克时间早上 6 点起每 2 分钟检查一次。其余情况下每小时检查一次。若包裹停留在“已生成面单”或“已揽收”超过 12 小时，或连续两天没有新动态，改为每小时检查一次；若停留在“已生成面单”超过七天，则每 6 小时检查一次。当 One by Allegro CZ 无响应、Peek 仅通过追踪服务跟进时，每小时检查一次，静默一天后每 3 小时一次，派送当天最多每 15 分钟一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
 
 当最新扫描距今已满四天，且包裹仍处于“已生成面单”、“已揽收”或“运输中”时，Peek 会用该次扫描的日期加以标记，例如“自10月12日周一起没有物流更新”。包裹页面随后会显示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”，并附上指向 One by Allegro CZ 联系页面的“向 One by Allegro CZ 寻求帮助”链接。如果三周没有新扫描，页面会显示“已超过三周没有新动态。如果还没收到，请联系卖家。”
 

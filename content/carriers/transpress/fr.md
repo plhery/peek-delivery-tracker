@@ -101,7 +101,7 @@ Si vous laissez le choix du transporteur à Peek, il interroge les services de s
 
 **Un autre transporteur.** Pendant les 30 premiers jours du colis, Peek interroge aussi les transporteurs dont le format correspond à votre numéro. Si l’un d’eux montre le colis en mouvement sous ce numéro, Peek transfère le colis vers ce transporteur et affiche « Transporteur remplacé automatiquement (ancien : Transpress) ».
 
-**Fréquence des vérifications.** Peek vérifie le colis toutes les heures, et toutes les 3 heures dès qu’une journée passe sans nouvelles ; après sept jours sans nouvelles à l’étape « Étiquette créée », toutes les 6 heures. Le jour où il est en livraison, Peek vérifie jusqu’à toutes les 15 minutes tant que la page est ouverte ou que les notifications sont activées. Les notifications peuvent porter sur « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
+**Fréquence des vérifications.** Peek vérifie le colis toutes les heures, et toutes les 3 heures dès qu’une journée passe sans nouvelles ; après sept jours sans nouvelles à l’étape « Étiquette créée », toutes les 6 heures. Le jour où il est en livraison, Peek vérifie jusqu’à toutes les 15 minutes tant que la page est ouverte ou que les notifications sont activées. Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Les notifications peuvent porter sur « Chaque scan », « Étapes importantes » ou « Livraison seulement ».
 
 Peek n’affiche ni code de retrait ni nom du signataire, et ne peut ni contacter Transpress, la boutique ou l’expéditeur pour vous, ni modifier la livraison ou déposer une réclamation.
 

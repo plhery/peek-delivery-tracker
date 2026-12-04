@@ -101,7 +101,7 @@ Se deixar a escolha para o Peek, ele consulta os serviços de seguimento e atrib
 
 **Outra transportadora.** Nos primeiros 30 dias da encomenda, o Peek pergunta também às transportadoras cujo formato corresponde ao seu número. Se alguma mostrar a encomenda em movimento com esse número, o Peek transfere-a para lá e indica «Alterado automaticamente de Transpress».
 
-**Com que frequência verifica.** O Peek verifica a encomenda de hora a hora, de 3 em 3 horas assim que passe um dia sem novidades, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas. No dia em que sai para distribuição, o Peek verifica até de 15 em 15 minutos enquanto a mantiver aberta ou tiver as notificações ligadas. As notificações podem cobrir «Todos os registos», «Passos importantes» ou «Só a entrega».
+**Com que frequência verifica.** O Peek verifica a encomenda de hora a hora, de 3 em 3 horas assim que passe um dia sem novidades, e após sete dias sem novidades em «Etiqueta criada», de 6 em 6 horas. No dia em que sai para distribuição, o Peek verifica até de 15 em 15 minutos enquanto a mantiver aberta ou tiver as notificações ligadas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. As notificações podem cobrir «Todos os registos», «Passos importantes» ou «Só a entrega».
 
 O Peek não mostra códigos de levantamento nem quem assinou, e não pode contactar a Transpress, a loja ou o remetente por si, alterar a entrega ou apresentar reclamações.
 

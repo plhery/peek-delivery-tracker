@@ -51,7 +51,7 @@ O rastreador da PasarEX exige confirmação de reCAPTCHA em cada consulta, entã
 
 O Peek organiza os eventos da PasarEX em etapas limpas: **Etiqueta criada** para recebimento de manifesto antes da chegada física, **Em trânsito** da chegada consolidada de importação até liberação aduaneira, entrada em armazém e trânsito terrestre (o fluxo da PasarEX pula direto do manifesto para a chegada consolidada, sem etapa separada de **Recebida pela transportadora**), **Na alfândega** durante o processamento aduaneiro, **Saiu para entrega** ao sair em rota local e **Entregue** na entrega final.
 
-O Peek consulta o rastreador da PasarEX no máximo uma vez por hora — o menor intervalo permitido pela PasarEX, inclusive após falha, estando o pacote aberto ou não — e não faz verificações a cada 2 minutos no dia da entrega. Após sete dias em "Etiqueta criada", consulta a cada 6 horas. Quando o rastreador da PasarEX não responde e o Peek acompanha apenas por serviços de rastreamento, consulta de hora em hora e a cada 3 horas após um dia sem novidades.
+O Peek consulta o rastreador da PasarEX no máximo uma vez por hora — o menor intervalo permitido pela PasarEX, inclusive após falha, estando o pacote aberto ou não — e não faz verificações a cada 2 minutos no dia da entrega. Após sete dias em "Etiqueta criada", consulta a cada 6 horas. Quando o rastreador da PasarEX não responde e o Peek acompanha apenas por serviços de rastreamento, consulta de hora em hora e a cada 3 horas após um dia sem novidades. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
 Quando a leitura mais recente tem quatro dias e o pacote segue em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek sinaliza a data dessa leitura, como "Sem atualizações desde seg 12 out". A página do pacote então exibe "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." Após três semanas sem novas leituras, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
 
@@ -79,7 +79,7 @@ Significa que a PasarEX recebeu o manifesto da remessa, mas o pacote físico ain
 
 ### Por que o Peek atualiza a PasarEX com menos frequência do que outras transportadoras?
 
-A PasarEX permite consultar seu rastreador no máximo uma vez por hora, inclusive após falha, por isso o Peek consulta de hora em hora. Além disso, o rastreador exige verificação reCAPTCHA a cada consulta.
+A PasarEX permite consultar seu rastreador no máximo uma vez por hora, inclusive após falha, por isso o Peek consulta no máximo de hora em hora. Além disso, o rastreador exige verificação reCAPTCHA a cada consulta.
 
 ### Qual é o prazo para pedir indenização por dano à PasarEX na Colômbia?
 

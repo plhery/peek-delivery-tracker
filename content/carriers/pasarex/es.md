@@ -51,7 +51,7 @@ El rastreador de PasarEX pide marcar una casilla reCAPTCHA en cada consulta, as�
 
 Peek clasifica cada movimiento en etapas claras: **Etiqueta creada** al recibir el manifiesto electrónico, **En tránsito** desde la recepción de la carga consolidada hasta la liberación aduanera, el ingreso a bodega y el tránsito terrestre (PasarEX pasa directo del manifiesto al arribo de carga consolidada sin publicar un escaneo separado de **Admitido por el transportista**), **En aduanas** durante el trámite aduanero, **En reparto** cuando sale a ruta local y **Entregado** al confirmarse la entrega.
 
-Peek consulta el rastreador de PasarEX como mucho cada hora, el mínimo que PasarEX permite entre dos consultas, también tras una consulta fallida, tengas o no el paquete abierto; el día del reparto no hace consultas cada 2 minutos. Tras siete días en «Etiqueta creada», revisa cada 6 horas. Cuando el rastreador de PasarEX no responde y Peek sigue el paquete solo a través de servicios de seguimiento, revisa cada hora, y cada 3 horas tras un día sin novedades.
+Peek consulta el rastreador de PasarEX como mucho cada hora, el mínimo que PasarEX permite entre dos consultas, también tras una consulta fallida, tengas o no el paquete abierto; el día del reparto no hace consultas cada 2 minutos. Tras siete días en «Etiqueta creada», revisa cada 6 horas. Cuando el rastreador de PasarEX no responde y Peek sigue el paquete solo a través de servicios de seguimiento, revisa cada hora, y cada 3 horas tras un día sin novedades. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto.
 
 Cuando el escaneo más reciente tiene cuatro días y el paquete sigue en «Etiqueta creada», «Admitido por el transportista» o «En tránsito», Peek lo marca con el día de ese escaneo, como «Sin novedades desde el lun 12 oct». La página del paquete dice entonces «Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.» Tras tres semanas sin un escaneo nuevo, dice «Nada nuevo desde hace más de tres semanas. Si el paquete aún no ha llegado, contacta con el vendedor.»
 
@@ -79,7 +79,7 @@ Indica que PasarEX ya recibió el manifiesto electrónico del envío, pero el pa
 
 ### ¿Por qué Peek actualiza PasarEX cada hora y no cada pocos minutos?
 
-PasarEX permite consultar su rastreador como mucho una vez por hora, también tras una consulta fallida, así que Peek lo revisa cada hora. Además, su rastreador pide marcar una casilla reCAPTCHA en cada consulta.
+PasarEX permite consultar su rastreador como mucho una vez por hora, también tras una consulta fallida, así que Peek lo revisa como mucho cada hora. Además, su rastreador pide marcar una casilla reCAPTCHA en cada consulta.
 
 ### ¿Cuál es el plazo para presentar una PQR o reclamo por daño en PasarEX Colombia?
 

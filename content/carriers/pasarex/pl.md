@@ -51,7 +51,7 @@ Tracker PasarEX wymaga zaznaczenia reCAPTCHA przy każdym zapytaniu, dlatego Pee
 
 Peek przekłada zdania PasarEX na przejrzyste etapy: **Zarejestrowana** dla odbioru manifestu przed fizycznym przybyciem, **W transporcie** od przyjęcia skonsolidowanego importu przez zwolnienie celne, magazyn i transport drogowy (opisy PasarEX przechodzą bezpośrednio z manifestu do przylotu importowego bez osobnego skanu **Przyjęta przez przewoźnika**), **W urzędzie celnym** podczas odprawy celnej, **W doręczeniu** przy wyjeździe na trasę lokalną oraz **Dostarczona** po doręczeniu.
 
-Peek sprawdza tracker PasarEX najwyżej raz na godzinę — najkrótszy odstęp dopuszczany przez PasarEX między dwoma sprawdzeniami, także po nieudanej próbie, niezależnie od tego, czy masz przesyłkę otwartą; w dniu, w którym przesyłka jest w doręczeniu, nie sprawdza co 2 minuty. Po siedmiu dniach na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy tracker PasarEX nie odpowiada i Peek śledzi przesyłkę wyłącznie przez usługi śledzące, sprawdza co godzinę i co 3 godziny po spokojnym dniu.
+Peek sprawdza tracker PasarEX najwyżej raz na godzinę — najkrótszy odstęp dopuszczany przez PasarEX między dwoma sprawdzeniami, także po nieudanej próbie, niezależnie od tego, czy masz przesyłkę otwartą; w dniu, w którym przesyłka jest w doręczeniu, nie sprawdza co 2 minuty. Po siedmiu dniach na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy tracker PasarEX nie odpowiada i Peek śledzi przesyłkę wyłącznie przez usługi śledzące, sprawdza co godzinę i co 3 godziny po spokojnym dniu. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
 Jeśli najnowszy skan ma cztery dni, a przesyłka nadal widnieje jako „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją dniem tego skanu, np. „Brak aktualizacji od pon 12 paź”. Na stronie przesyłki pojawia się wtedy komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” Po trzech tygodniach bez nowego skanu pojawia się informacja „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 
@@ -79,7 +79,7 @@ Oznacza to, że PasarEX otrzymał manifest przesyłki, ale fizyczna paczka nie d
 
 ### Dlaczego Peek odświeża PasarEX rzadziej niż niektórych innych przewoźników?
 
-PasarEX pozwala sprawdzać swój tracker co najwyżej raz na godzinę, również po błędzie, dlatego Peek odpytuje go raz na godzinę. Tracker wymaga ponadto zaznaczenia reCAPTCHA przy każdym zapytaniu.
+PasarEX pozwala sprawdzać swój tracker co najwyżej raz na godzinę, również po błędzie, dlatego Peek odpytuje go najwyżej raz na godzinę. Tracker wymaga ponadto zaznaczenia reCAPTCHA przy każdym zapytaniu.
 
 ### Ile mam czasu na zgłoszenie uszkodzenia przesyłki w PasarEX w Kolumbii?
 

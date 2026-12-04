@@ -1477,6 +1477,35 @@ describe('scans a carrier and a universal provider both report', () => {
     expect(sharedScans([copy], [own, { ...own, provider_event_id: 'shiprocket:sorted', description: 'Sorted' }]).skipped.size).toBe(0);
   });
 
+  it('keeps a provider\'s copy that names the town of a carrier\'s scan that names none, in its minute', () => {
+    // China Post's preview words a step bare and to the minute; 17TRACK adds seconds and the office's town. Invented words.
+    const bare = scan('china-post:transit', '2026-11-20T19:02:00Z', 'In transit', 'in_transit');
+    const copy = { ...row('unknown:transit', '2026-11-20T19:02:12+00:00', 'Departed from the sorting centre', 'in_transit'),
+      location: 'Example Town', universal_provider: '17TRACK' };
+    const kept = sharedScans([bare], [copy]);
+    expect(pairs(kept.skipped)).toEqual([['china-post:transit', 'unknown:transit']]);
+    expect(kept.reused.size + kept.absorbed.size + kept.shifted.size).toBe(0);
+    // The provider's next answer finds its own row as it was.
+    const again = sharedScans([{ ...scan('unknown:transit', copy.occurred_at, copy.description, 'in_transit'), location: copy.location,
+      raw_data: { universal_provider: '17TRACK' } }], [copy]);
+    expect(again.skipped.size + again.reused.size + again.absorbed.size).toBe(0);
+    // A scan that names a town, a copy that names a country alone, in another stage or no provider's, is taken over.
+    for (const [own, other] of [[{ ...bare, location: 'Example Town' }, copy], [bare, { ...copy, location: 'CN' }],
+      [bare, { ...copy, stage: 'pending' }], [bare, { ...copy, universal_provider: undefined }]] as const) {
+      expect(pairs(sharedScans([own], [other]).reused)).toEqual([['china-post:transit', 'unknown:transit']]);
+    }
+  });
+
+  it('keeps a provider\'s copy that names the town of a carrier\'s scan that names none, at its instant', () => {
+    const at = '2026-11-23T11:08:00.000Z';
+    const bare = scan('china-post:arrived', at, 'Arrived in the destination country', 'in_transit');
+    const copy = { ...row('unknown:arrived', at, 'Arrived at the sorting centre', 'in_transit'), location: 'Example Town',
+      universal_provider: '17TRACK' };
+    const kept = sharedScans([bare], [copy]);
+    expect(pairs(kept.skipped)).toEqual([['china-post:arrived', 'unknown:arrived']]);
+    expect(kept.reused.size + kept.absorbed.size).toBe(0);
+  });
+
   it('matches a provider\'s copy to the minute that names the carrier\'s place in another language, whichever arrives first', () => {
     // Poczta Polska keeps seconds and words its scans in Polish; ParcelsApp keeps the minute and translates both.
     const own = { ...row('poczta-polska:sent', '2026-10-24T00:58:46+00:00', 'Wysłano z Polski', 'in_transit'), location: 'Sortownia Warszawa' };

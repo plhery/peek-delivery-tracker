@@ -1071,6 +1071,22 @@ function copies(scan: JsonObject, row: JsonObject): boolean {
   return instantOf(scan) === instantOf(row) && stageOf(scan) !== '' && !placesApart(scan, row);
 }
 
+/** Whether a scan's place names more than a country or a state. */
+function namesTown(row: JsonObject): boolean {
+  const { place, country } = trackingPlace(String(row.location ?? ''));
+  return withoutRegion(place, country).replace(/[\s,]+/g, '') !== '';
+}
+
+/**
+ * A provider's copy that tells more of a carrier's scan than the scan does: it names the town where the scan names
+ * none, in the scan's stage (17TRACK gives the office of a step China Post's preview words bare, "In transit"). It
+ * keeps its row, and the scan is left out.
+ */
+function fullerCopy(row: JsonObject, scan: JsonObject): boolean {
+  return sourceOf(identity(row)) === UNIVERSAL && providerOf(row) !== '' && sourceOf(identity(scan)) !== UNIVERSAL
+    && !namesTown(scan) && namesTown(row) && stageOf(scan) !== '' && stageOf(row) === stageOf(scan);
+}
+
 /** How much later a source may restate one of its scans: a correction of the scan's time, not the next round of scans. */
 const RETIMED_WITHIN_MS = 3 * HOUR_MS;
 /** How much earlier a carrier's answer may move a scan: USPS moved a facility arrival a minute earlier. */
@@ -1330,7 +1346,9 @@ export function rewordedScans(
  * carrier scans that way (`readsWallClock`). A row that two scans match is
  * ambiguous and stays unmatched.
  *
- * A carrier's scan takes over the universal row it matches. A universal scan
+ * A carrier's scan takes over the universal row it matches, unless the row is a provider's copy in the scan's minute,
+ * second or instant that names the town the scan does not, in its stage (`fullerCopy`): the copy keeps its row, and
+ * the scan is left out. A universal scan
  * that matches any row is left out, unless it states the offset of a carrier's
  * row whose zone the scraper deduced, at the row's wall clock: it takes the row
  * over, and the carrier's scan keeps that offset (`withStatedClocks`). A universal scan whose own identity
@@ -1558,7 +1576,9 @@ export function sharedScans(
     // (ParcelsApp's Russian Post delivery): the row takes it rather than staying pending beside the parcel's stage.
     const classified = instantOf(scan) === instantOf(row) && followsClock(row, scan) && stageOf(row) === 'pending'
       && !['', 'pending'].includes(stageOf(scan)) && !placesApart(scan, row);
-    if (sourceOf(id) !== UNIVERSAL || (offset && followsClock(row, scan)) || restated || classified) shared.reused.set(id, rowId);
+    // A carrier's scan takes the provider's copy over, on its own clock, unless the copy in its minute or second tells more.
+    const fuller = !offset && fullerCopy(row, scan);
+    if (!fuller && (sourceOf(id) !== UNIVERSAL || (offset && followsClock(row, scan)) || restated || classified)) shared.reused.set(id, rowId);
     else shared.skipped.set(id, rowId);
     if (offset && !restated && !dayAlone(row) && !dayAlone(scan)) shared.shifted.add(id);
   }
@@ -1579,7 +1599,8 @@ export function sharedScans(
       const fit = copied.filter((row) => copies(scan, row));
       const row = fit.find((candidate) => stageOf(candidate) === stageOf(scan)) ?? fit[0];
       if (!row) continue;
-      shared.reused.set(id, identity(row));
+      if (fullerCopy(row, scan)) shared.skipped.set(id, identity(row));
+      else shared.reused.set(id, identity(row));
       copied.splice(copied.indexOf(row), 1);
     }
     // The provider of a copy of the one scan a carrier gives and holds at the instant tells it again in its other rows
@@ -1587,7 +1608,7 @@ export function sharedScans(
     const [only] = scans;
     if (scans.length === 1 && only && stageOf(only) !== '' && ![...stored, ...events].some((row) => (
       heldByCarrier(row) && !observedOnly(row) && ((instantOf(row) === at && identity(row) !== identity(only)) || laterIn(at, row))))) {
-      const taken = storedById.get(shared.reused.get(identity(only)) ?? reused.get(identity(only)) ?? '');
+      const taken = storedById.get(shared.reused.get(identity(only)) ?? shared.skipped.get(identity(only)) ?? reused.get(identity(only)) ?? '');
       const told = [...copied, ...(taken && instantOf(taken) === at ? [taken] : [])];
       const providers = new Set(told.map(providerOf).filter(Boolean));
       copied.push(...rows.filter((row) => (

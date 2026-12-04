@@ -25,7 +25,7 @@ Zablokowane? Aplikacje pokazują przycisk prowadzący do ustawień systemu, np. 
 
 Włącz powiadomienia jak wyżej: wszystkie trzy opcje obejmują doręczenie, które przychodzi jako „Dotarła”. „Tylko doręczenie” wysyła tylko dwa etapy: w doręczeniu i dostarczona. Pod tytułem powiadomienie podaje nazwę przesyłki oraz przewidywany termin, jeśli przewoźnik go udostępnia. Kilka nowych skanów naraz daje jedno powiadomienie, o najnowszym etapie, który obejmuje twój wybór.
 
-To, jak szybko się dowiesz, zależy od tego, kiedy Peek znów sprawdzi przesyłkę. Jak mówi sam Peek: „Przesyłki są sprawdzane co godzinę, w dzień i w nocy, a w dniu doręczenia lub gdy je przeglądasz — nawet co 10 minut”. Poradniki [o której godzinie doręczane są przesyłki](guide:delivery-times) i [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) wyjaśniają to dokładniej.
+To, jak szybko się dowiesz, zależy od tego, kiedy Peek znów sprawdzi przesyłkę. Jak mówi sam Peek: „Przy włączonych powiadomieniach przesyłki są sprawdzane co godzinę, w dzień i w nocy, a w dniu doręczenia — nawet co 10 minut. W przeciwnym razie co kilka godzin. Gdy otworzysz Peek, są sprawdzane ponownie, a potem nawet co 10 minut, gdy je przeglądasz”. Poradniki [o której godzinie doręczane są przesyłki](guide:delivery-times) i [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) wyjaśniają to dokładniej.
 
 Na Androidzie wersja z Google Play potrzebuje do powiadomień usług Google Play. Wersja z F-Droid używa aplikacji UnifiedPush, takiej jak ntfy, jeśli ją masz; w przeciwnym razie „Peek sprawdza nowości mniej więcej co 15 minut, więc powiadomienie może przyjść z lekkim opóźnieniem”. Aplikacja na Androida jest na [peektracker.com/android](https://peektracker.com/android).
 

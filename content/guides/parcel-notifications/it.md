@@ -25,7 +25,7 @@ Bloccate? Le app mostrano un pulsante verso le impostazioni di sistema, come «A
 
 Attiva le notifiche come sopra: tutte e tre le scelte includono la consegna, annunciata da «È arrivato». «Solo la consegna» manda solo due passaggi: in consegna e consegnato. Sotto il titolo, una notifica indica il pacco e, se il corriere la fornisce, la sua stima di consegna. Più scansioni nuove insieme danno una sola notifica, per il passaggio più recente coperto dalla tua scelta.
 
-Quanto presto lo sai dipende da quando Peek controlla di nuovo. Con le sue parole: «I pacchi vengono controllati ogni ora, giorno e notte, e fino a ogni 10 minuti il giorno della consegna o mentre li guardi.» [A che ora consegna il corriere](guide:delivery-times) e [perché il tracking non si aggiorna](guide:tracking-not-updating) spiegano meglio.
+Quanto presto lo sai dipende da quando Peek controlla di nuovo. Con le sue parole: «Con le notifiche attive, i pacchi vengono controllati ogni ora, giorno e notte, e fino a ogni 10 minuti il giorno della consegna. Altrimenti, più volte al giorno. Quando apri Peek vengono controllati di nuovo, poi fino a ogni 10 minuti mentre li guardi.» [A che ora consegna il corriere](guide:delivery-times) e [perché il tracking non si aggiorna](guide:tracking-not-updating) spiegano meglio.
 
 Su Android, la versione di Google Play ha bisogno dei servizi Google Play per le notifiche. La versione F-Droid usa un'app UnifiedPush come ntfy, se ne hai una; altrimenti «Peek controlla le novità circa ogni 15 minuti, quindi una notifica può arrivare con un po’ di ritardo.» L'app Android è su [peektracker.com/android](https://peektracker.com/android).
 

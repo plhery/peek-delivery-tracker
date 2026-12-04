@@ -25,7 +25,7 @@ Peek también puede mostrarte una pequeña tarjeta, «Recibir novedades de entre
 
 Activa las notificaciones como se explica arriba: las tres opciones incluyen la entrega, que aparece como «Ha llegado». «Solo la entrega» envía solo dos pasos: en reparto y entregado. Bajo el título, la notificación nombra el paquete y, si el transportista la da, su fecha prevista. Varios escaneos nuevos a la vez dan una sola notificación, la del paso más reciente que cubre tu elección.
 
-Cuándo te enteras depende de cuándo vuelva a consultar Peek. En sus propias palabras: «Los paquetes se consultan cada hora, de día y de noche, y hasta cada 10 minutos el día de la entrega o mientras los miras». [A qué hora se entregan los paquetes](guide:delivery-times) y [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating) lo explican con más detalle.
+Cuándo te enteras depende de cuándo vuelva a consultar Peek. En sus propias palabras: «Con las notificaciones activadas, los paquetes se consultan cada hora, de día y de noche, y hasta cada 10 minutos el día de la entrega. Si no, cada pocas horas. Al abrir Peek se vuelven a consultar, y luego hasta cada 10 minutos mientras los miras». [A qué hora se entregan los paquetes](guide:delivery-times) y [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating) lo explican con más detalle.
 
 En Android, la versión de Google Play necesita los servicios de Google Play para las notificaciones. La versión de F-Droid usa una app de UnifiedPush como ntfy si tienes una; si no, «Peek busca novedades cada 15 minutos aproximadamente, así que una notificación puede llegar con algo de retraso». La app de Android está en [peektracker.com/android](https://peektracker.com/android).
 

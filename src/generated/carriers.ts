@@ -29048,6 +29048,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-urmarire-colet",
+      "title": "Urmărire R+L Carriers: numere PRO, statusuri și reclamații",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "posta-romana",
       "catalog": "posta-romana",
       "slug": "urmarire-colet-posta-romana",
@@ -29560,6 +29568,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express проследяване: Саудитска Арабия, ОАЕ и Кувейт",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-prosledyavane-na-pratka",
+      "title": "Проследяване на R+L Carriers: PRO номера, статуси и искове",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "j-and-t-cn",
@@ -30140,6 +30156,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00474f"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-entopismos-dematos",
+      "title": "Παρακολούθηση R+L Carriers: αριθμοί PRO και αξιώσεις",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-entopismos-dematos",
@@ -30654,6 +30678,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-pracenje-posiljke",
+      "title": "R+L Carriers praćenje: PRO brojevi, statusi i zahtjevi",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-pracenje-posiljke",
@@ -31142,6 +31174,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledenje J&T Express: Savdska Arabija, ZAE in Kuvajt",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-sledenje-posiljki",
+      "title": "R+L Carriers sledenje: številke PRO, statusi in zahtevki",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "j-and-t-cn",
@@ -31648,6 +31688,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express sekimas: Saudo Arabija, JAE ir Kuveitas",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-siuntos-sekimas",
+      "title": "R+L Carriers sekimas: PRO numeriai, būsenos ir pretenzijos",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "j-and-t-cn",
@@ -32180,6 +32228,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-sutijuma-sekosana",
+      "title": "R+L Carriers sekošana: PRO numuri, statusi un prasības",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "ozon-logistics",
       "catalog": "ozon-logistics",
       "slug": "ozon-logistics-sutijuma-sekosana",
@@ -32684,6 +32740,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express jälgimine: Saudi Araabia, AÜE ja Kuveit",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-paki-jalgimine",
+      "title": "R+L Carriers jälgimine: PRO numbrid, staatused ja nõuded",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "ozon-logistics",
@@ -33222,6 +33286,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Correos de Chile praćenje pošiljke: CL broj i statusi",
       "name": "Correos de Chile",
       "color": "#d9232d"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-pracenje-posiljke",
+      "title": "R+L Carriers praćenje: PRO brojevi, statusi i zahtevi",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "j-and-t-cn",

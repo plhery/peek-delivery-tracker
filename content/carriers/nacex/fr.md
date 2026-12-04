@@ -101,7 +101,7 @@ Peek vérifie jusqu'à toutes les 10 minutes, et jusqu'à toutes les 2 minutes d
 
 ### Qu'est-ce que NACEX et est-ce un transporteur fiable ?
 
-Oui. Créée en 1995 au sein du groupe Logista (DRONAS 2002, S.L.U.), NACEX compte plus de 300 franchises et 35 plateformes en Espagne, au Portugal, en Andorre et aux Pays-Bas/Benelux, avec les domaines officiels `nacex.es`, `nacex.pt`, `nacex.com` et des courriels en `@nacex.com`.
+Oui. Créée en 1995, NACEX (DRONAS 2002, S.L.U.) fait partie du groupe Logista et compte plus de 300 franchises et 35 plateformes en Espagne, au Portugal, en Andorre et aux Pays-Bas/Benelux, avec les domaines officiels `nacex.es`, `nacex.pt`, `nacex.com` et des courriels en `@nacex.com`.
 
 ### Quels sont les délais de livraison de NACEX ?
 

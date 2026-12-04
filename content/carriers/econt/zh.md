@@ -67,7 +67,7 @@ Econt 在其[客户服务中心页面](https://www.econt.com/en/client-center)�
 
 ## 用 Peek 跟踪 Econt 包裹
 
-[Peek](/) 无法仅凭 13 位数字识别出 Econt 包裹：它会询问 Delhivery 等其他承运商；只有当你在保加利亚访问网页，或在手机地区设为保加利亚的应用中添加单号时，才会先询问 Econt。在其他地区，Peek 会在其他快递公司和物流查询服务都查不到这个单号后，最后询问 Econt。如果都查不到，页面会显示“暂未找到 · Peek 会继续查询”：此时点击“更换”选择“Econt”。或者直接粘贴带有 `/services/track-shipment/`、`/tracking/` 或 `/tracking/?num=` 及单号的 econt.com 链接，Peek 会立刻识别为 Econt。
+[Peek](/) 无法仅凭 13 位数字识别出 Econt 包裹：它会询问 Delhivery 等其他承运商；当你在保加利亚访问网页，或在手机地区设为保加利亚的应用中添加单号时，它会先询问 Econt。在其他地区，Peek 会在其他快递公司和物流查询服务都查不到这个单号后，最后询问 Econt。只要把单号输入本页的输入框，无论你身处何地，Peek 都会先询问 Econt。如果都查不到，页面会显示“暂未找到 · Peek 会继续查询”：此时点击“更换”选择“Econt”。或者直接粘贴带有 `/services/track-shipment/`、`/tracking/` 或 `/tracking/?num=` 及单号的 econt.com 链接，Peek 会立刻识别为 Econt。
 
 随后 Peek 会展示自己的阶段（Econt 汇总能确定阶段时以汇总为准）、历史记录以及每次门店扫描对应的门店地图位置（Econt 用保加利亚语写的门店，只要 Peek 能定位就显示所在城镇）和签收时间。包裹待取期间，页面会显示存放它的 Econt 门店名称。Econt 不提供预计送达日期或重量。包裹件数、快递员姓名、寄件人与订单参考号会被略去；收件人姓名仅对添加该包裹的人显示在“收件人”一栏，分享链接会隐藏它。
 

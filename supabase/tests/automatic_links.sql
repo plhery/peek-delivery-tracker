@@ -2,6 +2,7 @@
 begin;
 insert into auth.users (id, email) values ('10000000-0000-0000-0000-000000000002', 'auto-link-test@example.test') on conflict (id) do nothing;
 insert into auth.users (id, email) values ('10000000-0000-0000-0000-000000000003', 'twin-test@example.test') on conflict (id) do nothing;
+insert into auth.users (id, email) values ('10000000-0000-0000-0000-000000000004', 'border-test@example.test') on conflict (id) do nothing;
 insert into auth.sessions (id, user_id) values ('82000000-0000-0000-0000-0000000000c1', '10000000-0000-0000-0000-000000000001');
 insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
   ('82000000-0000-0000-0000-0000000000d1', '82000000-0000-0000-0000-0000000000c1', '10000000-0000-0000-0000-000000000001',
@@ -228,6 +229,61 @@ begin
   if (select count(*) from packages where id in ('85000000-0000-0000-0000-000000000003','85000000-0000-0000-0000-000000000004',
     '85000000-0000-0000-0000-000000000007','85000000-0000-0000-0000-000000000008','85000000-0000-0000-0000-000000000009')) <> 5 then
     raise exception 'Merged a pair the marketplace contradicts, or a last mile two parcels name';
+  end if;
+end;
+$$;
+
+-- Across a border: La Poste names the Swiss Post number it hands the parcel over under. The two link as legs whichever
+-- the account added first, the Swiss Post parcel keeping La Poste's number and the first one's date. Adding La Poste's
+-- number again finds that parcel, and one number is never two parcels under two posts.
+insert into packages (id,user_id,tracking_number,label,carrier,current_stage,sync_status,created_at,carrier_data) values
+ ('86000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000004','CB471938264FR','Boots','la-poste','in_transit','ok',now() - interval '3 days','{"delivery_carrier":"swiss-post","delivery_tracking_number":"994817263950172846"}'),
+ ('86000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000004','995028461739205817','Lamp','swiss-post','in_transit','ok',now() - interval '4 days','{}'),
+ ('86000000-0000-0000-0000-000000000003','10000000-0000-0000-0000-000000000004','CB582046172FR','Lamp','la-poste','in_transit','ok',now() - interval '1 day','{"delivery_carrier":"swiss-post","delivery_tracking_number":"995028461739205817"}');
+
+do $$
+declare added public.packages;
+begin
+  -- The number La Poste names for the next leg is still added by hand; it links once Swiss Post has scanned it.
+  added := public.create_account_package('10000000-0000-0000-0000-000000000004', '99 4817 2639 5017 2846', '', 'swiss-post');
+  if public.auto_link_package_tracking('10000000-0000-0000-0000-000000000004') <> 1 then
+    raise exception 'Expected the La Poste parcel added after its Swiss Post leg to link, and nothing else';
+  end if;
+  if not exists (select 1 from packages where id='86000000-0000-0000-0000-000000000002'
+      and carrier_data->>'original_carrier'='la-poste' and carrier_data->>'original_tracking_number'='CB582046172FR'
+      and created_at = now() - interval '4 days')
+    or exists (select 1 from packages where id='86000000-0000-0000-0000-000000000003') then
+    raise exception 'La Poste''s parcel added after its Swiss Post leg stayed apart';
+  end if;
+  update packages set current_stage='in_transit' where id=added.id;
+  if public.auto_link_package_tracking('10000000-0000-0000-0000-000000000004') <> 1 then
+    raise exception 'Expected the Swiss Post parcel added after its La Poste leg to link';
+  end if;
+  if not exists (select 1 from packages where id=added.id
+      and carrier_data->>'original_carrier'='la-poste' and carrier_data->>'original_tracking_number'='CB471938264FR'
+      and created_at = now() - interval '3 days')
+    or exists (select 1 from packages where id='86000000-0000-0000-0000-000000000001') then
+    raise exception 'The Swiss Post parcel added after its La Poste leg stayed apart';
+  end if;
+  -- La Poste's number again: the parcel that holds it, not a second one.
+  begin
+    perform public.create_account_package('10000000-0000-0000-0000-000000000004', 'cb 471 938 264 fr', '', 'la-poste');
+    raise exception 'An earlier leg''s number was added as a second parcel';
+  exception when unique_violation then null;
+  end;
+  if (select package_id from public.account_tracking_numbers('10000000-0000-0000-0000-000000000004', array['CB471938264FR'])) is distinct from added.id then
+    raise exception 'An earlier leg''s number did not find its parcel';
+  end if;
+  -- One number under La Poste, then under Swiss Post: the account holds it once.
+  perform public.create_account_package('10000000-0000-0000-0000-000000000004', 'CB693157282FR', '', 'la-poste');
+  begin
+    perform public.create_account_package('10000000-0000-0000-0000-000000000004', 'CB693157282FR', '', 'swiss-post');
+    raise exception 'One number became two parcels under two posts';
+  exception when unique_violation then null;
+  end;
+  if public.merge_same_parcels('10000000-0000-0000-0000-000000000004', '{"quickpac":"planzer"}') <> 0
+    or (select count(*) from packages where user_id='10000000-0000-0000-0000-000000000004') <> 3 then
+    raise exception 'Expected the two linked parcels and the number added once, and no merge';
   end if;
 end;
 $$;

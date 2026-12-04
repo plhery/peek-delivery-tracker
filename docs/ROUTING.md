@@ -1315,7 +1315,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   Activity started on either leg, the numbers an email named with either and a same-parcel
   merge the earlier leg held, with its Undo (when the delivery leg holds one of its own, the
   earlier leg's is undone first), and the earlier parcel's id still finds it: a change sent
-  under that id applies to the merged parcel.
+  under that id applies to the merged parcel. Adding the earlier leg's number again opens the
+  merged parcel, as adding any number the account follows does (`create_account_package`).
 - Two parcels of one account under one carrier are the same parcel when the carrier's
   answer lists exactly one box for the shipment and both name that box, or its answer for
   one parcel's shipment number lists one box and the other parcel's number is that box (an
@@ -1329,7 +1330,7 @@ A parcel often changes carrier at the border. The origin history is always kept.
   apart. When every scan of one open parcel is also another's (same wording, same minute,
   at least three), both pages ask whether to merge or keep both; merging keeps the parcel
   with more scans. The merged number is listed as the other number, and its parcel's id
-  still finds the kept one.
+  and adding its number again find the kept one.
 
 ## UPU history
 

@@ -273,6 +273,12 @@ begin
       '5a000000-0000-4000-8000-000000000112', '5a000000-0000-4000-8000-000000000121', '5a000000-0000-4000-8000-000000000122')) <> 4 then
     raise exception 'Carriers of other adapters, or a shipment of several boxes, merged';
   end if;
+  -- The shipment's number is the box's now: adding it again finds the box, not a second parcel.
+  begin
+    perform public.create_account_package('5a000000-0000-4000-8000-000000000001', '4273 0730 0000 101', '', 'planzer');
+    raise exception 'A merged parcel''s number was added as a second parcel';
+  exception when unique_violation then null;
+  end;
   if private.undo_same_parcel_merge(kept.id) is distinct from '5a000000-0000-4000-8000-000000000102'
       or (select carrier from public.packages where id = '5a000000-0000-4000-8000-000000000102') <> 'planzer' then
     raise exception 'Undo did not bring the shipment back under Planzer';

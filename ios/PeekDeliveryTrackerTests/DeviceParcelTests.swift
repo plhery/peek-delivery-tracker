@@ -3431,6 +3431,48 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertFalse(store.notificationsEnabledOnDevice)
     }
 
+    /// Leaving the server (`AppStores.switchServer`): the parcels followed here are taken off its notifications first,
+    /// and while it can't be told, the app stays on it, signed up again as before.
+    func testLeavingAServerStaysWhileItCantBeToldToStopNotifyingTheParcelsFollowedHere() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        final class Refusing: @unchecked Sendable { var on = false }
+        let refusing = Refusing()
+        let shown = PublicParcelResponse(link: reader("33333333333A"), package: package(UUID(), stage: .registered))
+        let calls = Calls()
+        let device = DeviceParcels(client: client(calls, read: { _ in shown }, alert: { _ in .on }, unalert: { _ in
+            if refusing.on { throw DeliveryAPIError.serviceFailed(503) }
+        }), storage: Memory())
+        var registered = 0
+        let notifications = DeviceNotificationAccess(status: { .authorized }, request: {}, register: { registered += 1 }, token: { "token1" })
+        let session = SessionStore(configuration: PostcodeTestURLProtocol.configuration, persistence: PostcodeTestSessionPersistence(),
+                                   transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: PostcodeTestURLProtocol.configuration, session: session, localizer: Localizer(),
+                                transport: transport, device: device, deviceNotifications: notifications)
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
+        for _ in 0..<200 { await Task.yield() }
+        await store.registerDeviceAlerts(token: "token1", language: .en)
+        XCTAssertTrue(device.hasAlertsOn)
+
+        refusing.on = true
+        registered = 0
+        do {
+            try await store.leaveServer()
+            XCTFail("The server would go on notifying the parcels followed here")
+        } catch {}
+        XCTAssertTrue(device.hasAlertsOn)
+        XCTAssertEqual(registered, 1, "Signed up again as before")
+
+        refusing.on = false
+        try await store.leaveServer()
+        XCTAssertFalse(device.hasAlertsOn)
+        XCTAssertEqual(calls.all.last, "unalert 33333333333A token1")
+    }
+
     /// The switch and the preset on a guest's Notifications page in Settings.
     func testAGuestsSwitchTurnsEveryParcelOffAndBackOnWithThePresetChosen() async throws {
         let defaults = UserDefaults.standard

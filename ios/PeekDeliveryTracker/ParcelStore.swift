@@ -1594,10 +1594,21 @@ final class ParcelStore: ObservableObject {
 
     /// Before the app switches servers (`AppStores.switchServer`). The parcels followed here without an account stop
     /// their notifications from this server and stay on its list, for a switch back; an account signs out, with its
-    /// notifications and Live Activities; the widgets clear, and the store stops. A sign-out that fails throws, and
-    /// the app stays.
+    /// notifications and Live Activities; the widgets clear, and the store stops. When this server can't be told to
+    /// send the device nothing more, or the sign-out fails, this throws and the app stays.
     func leaveServer() async throws {
-        if !isDemo { await device.alertsOff() }
+        if !isDemo {
+            nativePushGeneration += 1
+            do {
+                await device.alertsOff()
+                guard !device.hasAlertsOn else { throw DeliveryAPIError.serviceFailed(503) }
+                if session.isAuthenticated { try await takeTokensOffTheAccount() }
+            } catch {
+                // The app stays: signed up again as before.
+                await refreshNotificationState()
+                throw error
+            }
+        }
         if session.isAuthenticated, !isDemo { try await signOut() }
         retired = true
         isActive = false
@@ -1737,6 +1748,24 @@ final class ParcelStore: ObservableObject {
         return true
     }
 
+    /// Takes the device's tokens off the account signed in, before this server stops being the one to notify it: the
+    /// account's own, and one an account before could not take off (`settleNativePushRevocation`), moved while the
+    /// relay, if any, can still move it. Throws while one is left on the service. With the relay off, that one can't
+    /// be moved, and waits for the relay turned on again.
+    private func takeTokensOffTheAccount() async throws {
+        let defaults = UserDefaults.standard
+        if let token = AppDelegate.currentDeviceToken ?? defaults.string(forKey: forwardedTokenKey) {
+            try await api.unregisterNativePushToken(token)
+        }
+        // This account's own token from before it signed out offline is taken off, not kept as its own.
+        if let left = defaults.string(forKey: nativePushRevocationKey), let user = session.user?.id, notificationOwner == user {
+            try await api.unregisterNativePushToken(left)
+            if defaults.string(forKey: nativePushRevocationKey) == left { defaults.removeObject(forKey: nativePushRevocationKey) }
+        }
+        guard configuration.appNotifications else { return }
+        guard await settleNativePushRevocation() else { throw DeliveryAPIError.serviceFailed(503) }
+    }
+
     func enableNotifications(language: AppLanguage) async throws -> Bool {
         guard configuration.appNotifications else { return false }
         DeliveryAnalytics.shared.action("notifications-enable", .started)
@@ -1816,7 +1845,8 @@ final class ParcelStore: ObservableObject {
 
     /// Turns Peek's relay on or off for this server, which can't notify the app itself (`PushRelay`). On, notifications
     /// start as on a server that sends them: those allowed and on sign up through the relay. Off, the server is first
-    /// told to send this device nothing more; when it can't be, this throws and the relay stays on.
+    /// told to send this device nothing more, a token an account before left on it included, which only the relay
+    /// can move; when it can't be, this throws and the relay stays on.
     func usePushRelay(_ on: Bool) async throws {
         let suffix = configuration.storageSuffix
         guard configuration.relayKey != nil, on != (configuration.pushRelay?.isOn == true) else { return }
@@ -1828,9 +1858,8 @@ final class ParcelStore: ObservableObject {
         }
         if !isDemo {
             nativePushGeneration += 1
-            let token = AppDelegate.currentDeviceToken ?? UserDefaults.standard.string(forKey: forwardedTokenKey)
             do {
-                if session.isAuthenticated, let token { try await api.unregisterNativePushToken(token) }
+                if session.isAuthenticated { try await takeTokensOffTheAccount() }
                 await device.alertsOff()
                 guard !device.hasAlertsOn else { throw DeliveryAPIError.serviceFailed(503) }
             } catch {

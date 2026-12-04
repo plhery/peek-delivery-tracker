@@ -3870,6 +3870,20 @@ private final class SessionTestURLProtocol: URLProtocol {
     override func stopLoading() {}
 }
 
+/// Peek's relay as the app reaches it, on the build's own server: an endpoint for any token.
+private final class RelayEndpointURLProtocol: URLProtocol {
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.path == "/api/public/relay" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil,
+                                                              headerFields: ["Content-Type": "application/json"])!,
+                            cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: Data(#"{"endpoint":"https://relay.test/api/public/relay/e1"}"#.utf8))
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
 @MainActor
 private final class StubAppleSignIn: AppleSignInAuthorizing {
     var nonces: [String] = []
@@ -5995,6 +6009,134 @@ extension SessionIsolationTests {
         try await store.signOut()
         XCTAssertEqual(calls, ["DELETE owner"])
         XCTAssertNil(UserDefaults.standard.string(forKey: NotificationDeviceKeys.revocation))
+    }
+
+    /// A store whose parcels followed without an account are none, and whose iOS notifications are off, so that only
+    /// the account's tokens reach the service.
+    @MainActor private func accountOnlyStore(_ session: SessionStore, _ transport: URLSession, _ configuration: AppConfiguration) -> ParcelStore {
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: nil, storage: DeviceParcelFiles(suffix: "-none.session.test")),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        store.setDeliveryLiveActivitiesEnabled(false)
+        return store
+    }
+
+    /// Leaving the server (`AppStores.switchServer`) takes the device's tokens off the account before signing out: its
+    /// own, and one an account before left there. While one can't come off, the app stays signed in on that server,
+    /// which would otherwise go on notifying the device.
+    @MainActor func testLeavingAServerTakesTheDevicesTokensOffTheAccountOrStays() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let keys = ["sdt.notificationsDeviceOptOut", "sdt.notificationsOwner.v1", "sdt.notificationsRevocationPending.v1",
+                    "sdt.notificationsForwardedToken.v1", "sdt.notificationsNativePushRegistered.v1"]
+        for key in keys { UserDefaults.standard.removeObject(forKey: key) }
+        defer { for key in keys { UserDefaults.standard.removeObject(forKey: key) } }
+        let owner = UUID()
+        nonisolated(unsafe) var calls: [String] = []
+        nonisolated(unsafe) var reachable = true
+        let answer: (URLRequest, @escaping (Result<(Int, Data), Error>) -> Void) -> Void = { request, complete in
+            guard request.url?.path == "/api/push/devices" else { return complete(.success((200, Data("{}".utf8)))) }
+            let bearer = request.value(forHTTPHeaderField: "Authorization") ?? ""
+            calls.append("\(request.httpMethod ?? "") \(bearer.hasSuffix(owner.uuidString) ? "owner" : "other")")
+            if reachable { complete(.success((200, Data(#"{"ok":true,"testSent":false}"#.utf8)))) }
+            else { complete(.failure(URLError(.notConnectedToInternet))) }
+        }
+        try await authorize(session, id: owner)
+        var store = accountOnlyStore(session, transport, configuration)
+        SessionTestURLProtocol.handler = answer
+        await store.forwardNativePushToken("synthetic-token", language: .en)
+
+        // The account's own token can't come off: the app stays, signed in.
+        reachable = false
+        calls = []
+        do {
+            try await store.leaveServer()
+            XCTFail("The server would go on notifying the device")
+        } catch {}
+        XCTAssertTrue(session.isAuthenticated)
+        XCTAssertEqual(calls, ["DELETE owner"])
+        reachable = true
+        calls = []
+        try await store.leaveServer()
+        XCTAssertFalse(session.isAuthenticated)
+        XCTAssertEqual(calls.first, "DELETE owner")
+        XCTAssertEqual(Set(calls), ["DELETE owner"])
+        XCTAssertNil(UserDefaults.standard.string(forKey: NotificationDeviceKeys.revocation))
+
+        // A token the owner signing out offline left is moved to the account signed in and taken off before it leaves.
+        try await authorize(session, id: owner)
+        store = accountOnlyStore(session, transport, configuration)
+        SessionTestURLProtocol.handler = answer
+        await store.forwardNativePushToken("synthetic-token", language: .en)
+        reachable = false
+        await store.revokeNativePushToken("synthetic-token")
+        session.forceSignOut()
+        try await authorize(session)
+        store = accountOnlyStore(session, transport, configuration)
+        SessionTestURLProtocol.handler = answer
+        calls = []
+        do {
+            try await store.leaveServer()
+            XCTFail("The token before would go on bringing that account's notifications")
+        } catch {}
+        XCTAssertTrue(session.isAuthenticated)
+        XCTAssertEqual(calls, ["POST other"])
+        XCTAssertEqual(UserDefaults.standard.string(forKey: NotificationDeviceKeys.revocation), "synthetic-token")
+        reachable = true
+        calls = []
+        try await store.leaveServer()
+        XCTAssertFalse(session.isAuthenticated)
+        XCTAssertEqual(calls, ["POST other", "DELETE other"])
+        XCTAssertNil(UserDefaults.standard.string(forKey: NotificationDeviceKeys.revocation))
+    }
+
+    /// Peek's relay (`PushRelay`) turned off: a token an account before left on the server is first moved to the account
+    /// signed in and taken off, as only the relay can move it; while it can't be, the relay stays on.
+    @MainActor func testTurningTheRelayOffWaitsForATokenAnAccountBeforeLeft() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        // A signed build makes the relay's keys and asks the relay; an unsigned one, as on CI, has no App Group for them.
+        URLProtocol.registerClass(RelayEndpointURLProtocol.self)
+        defer { URLProtocol.unregisterClass(RelayEndpointURLProtocol.self) }
+        var configuration = self.configuration
+        configuration.storageSuffix = "-relay-off.session.test"
+        configuration.serverNotifies = false
+        configuration.relayKey = "B" + UUID().uuidString
+        PushRelay.choose(true, for: configuration.storageSuffix)
+        defer { PushRelay.choose(false, for: configuration.storageSuffix) }
+        let pending = NotificationDeviceKeys.revocation + configuration.storageSuffix
+        let keys = ["sdt.notificationsOwner.v1", "sdt.notificationsForwardedToken.v1", pending]
+        for key in keys { UserDefaults.standard.removeObject(forKey: key) }
+        defer { for key in keys { UserDefaults.standard.removeObject(forKey: key) } }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        // An account that signed out offline left its token on this server.
+        UserDefaults.standard.set(UUID().uuidString, forKey: "sdt.notificationsOwner.v1")
+        UserDefaults.standard.set("synthetic-token", forKey: pending)
+        try await authorize(session)
+        let store = accountOnlyStore(session, transport, configuration)
+        SessionTestURLProtocol.handler = { _, complete in complete(.failure(URLError(.notConnectedToInternet))) }
+
+        do {
+            try await store.usePushRelay(false)
+            XCTFail("Off, the relay could no longer move the token")
+        } catch {}
+        XCTAssertEqual(configuration.pushRelay?.isOn, true)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: pending), "synthetic-token")
+
+        // Once it is off the service, the relay turns off.
+        UserDefaults.standard.removeObject(forKey: pending)
+        try await store.usePushRelay(false)
+        XCTAssertEqual(configuration.pushRelay?.isOn, false)
+
+        // Off, a token left since can't be moved: leaving the server doesn't wait for it, which stays for the relay on again.
+        UserDefaults.standard.set("synthetic-token", forKey: pending)
+        SessionTestURLProtocol.handler = { _, complete in complete(.success((200, Data("{}".utf8)))) }
+        try await store.leaveServer()
+        XCTAssertFalse(session.isAuthenticated)
+        XCTAssertEqual(UserDefaults.standard.string(forKey: pending), "synthetic-token")
     }
 
     @MainActor func testFailedAccountDeletionKeepsWatchingTheNextChecks() async throws {

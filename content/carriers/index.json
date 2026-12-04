@@ -160,7 +160,7 @@
   { "id": "yilong-logistics", "catalog": "yilong-logistics", "name": "Yilong Logistics", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "quick-rabbit", "catalog": "quick-rabbit", "name": "Quick Rabbit", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "huaya-express", "catalog": "huaya-express", "name": "Huaya Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "hr", "lv", "el", "nb", "uk", "nl", "sv", "da", "fi", "cs", "sk", "hu", "ro", "bg", "sl", "lt", "et", "sr"] },
-  { "id": "gofo-ca", "catalog": "gofo-ca", "name": "GOFO Canada", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
+  { "id": "gofo-ca", "catalog": "gofo-ca", "name": "GOFO Canada", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "metropolitan-warehouse", "catalog": "metropolitan-warehouse", "name": "Metropolitan Warehouse & Delivery", "languages": ["en", "de", "es", "fr", "it", "pl", "pt", "zh", "pt-br"] },
   {"id": "topyou", "catalog": "topyou", "name": "TopYou", "languages": ["en", "de", "fr", "it", "ru", "es", "sv", "pt", "pl", "zh", "pt-br", "da", "ro", "nb", "hr", "uk", "nl", "fi", "cs", "sk", "hu", "bg", "el", "sl", "lt", "lv", "et", "sr"]},
   { "id": "byhd", "catalog": "byhd", "name": "BYHD", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "pt-br", "zh"] },

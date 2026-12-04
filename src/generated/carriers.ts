@@ -28752,6 +28752,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-urmarire-colet",
+      "title": "Urmărire GOFO Canada: numere GFCA, statusuri și întârzieri",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-urmarire-colet",
@@ -29256,6 +29264,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на Huaya Express: номера HYYT и къде спират",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-prosledyavane-na-pratka",
+      "title": "Проследяване на GOFO Canada: номера GFCA и статуси",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
     },
     {
       "id": "topyou",
@@ -29812,6 +29828,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-entopismos-dematos",
+      "title": "Παρακολούθηση GOFO Canada: αριθμοί GFCA και καταστάσεις",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-entopismos-dematos",
@@ -30310,6 +30334,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-pracenje-posiljke",
+      "title": "GOFO Canada praćenje: GFCA brojevi, statusi i kašnjenja",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-tracking",
@@ -30800,6 +30832,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-sledenje-posiljki",
+      "title": "GOFO Canada sledenje: številke GFCA, statusi in zamude",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-sledenje-posiljki",
@@ -31288,6 +31328,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Huaya Express sekimas: HYYT numeriai ir kur jie sustoja",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-siuntos-sekimas",
+      "title": "GOFO Canada sekimas: GFCA numeriai, būsenos ir vėlavimai",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
     },
     {
       "id": "topyou",
@@ -31804,6 +31852,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-sutijuma-sekosana",
+      "title": "GOFO Canada sekošana: GFCA numuri, statusi un kavēšanās",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-sutijuma-sekosana",
@@ -32292,6 +32348,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Huaya Express jälgimine: HYYT-numbrid ja kus need peatuvad",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-paki-jalgimine",
+      "title": "GOFO Canada jälgimine: GFCA numbrid, staatused ja hilinemine",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
     },
     {
       "id": "topyou",
@@ -32806,6 +32870,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Huaya Express praćenje: HYYT brojevi i gde se zaustavljaju",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-pracenje-posiljke",
+      "title": "GOFO Canada praćenje: GFCA brojevi, statusi i kašnjenja",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
     },
     {
       "id": "topyou",

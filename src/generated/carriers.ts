@@ -28096,6 +28096,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-urmarire-colet",
+      "title": "Urmărire NACEX: număr, statusuri și contact",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-urmarire-colet",
@@ -28618,6 +28626,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-prosledyavane-na-pratka",
+      "title": "Проследяване на NACEX: номер, статуси и контакт",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-prosledyavane",
@@ -29098,6 +29114,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση BRT: αριθμοί, καταστάσεις και παράδοση",
       "name": "BRT",
       "color": "#dc0032"
+    },
+    {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-entopismos-dematos",
+      "title": "Παρακολούθηση NACEX: αριθμός, καταστάσεις και επαφή",
+      "name": "NACEX",
+      "color": "#fe5000"
     },
     {
       "id": "yunexpress",
@@ -29598,6 +29622,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-pracenje-posiljke",
+      "title": "Praćenje NACEX: broj, statusi i kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-pracenje-posiljke",
@@ -30080,6 +30112,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-sledenje-posiljki",
+      "title": "Sledenje NACEX: številka, statusi in stik",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sledenje-posiljke",
@@ -30504,6 +30544,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "BRT sekimas: numeriai, būsenos ir praleisti pristatymai",
       "name": "BRT",
       "color": "#dc0032"
+    },
+    {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-siuntos-sekimas",
+      "title": "NACEX sekimas: numeris, būsenos ir kontaktai",
+      "name": "NACEX",
+      "color": "#fe5000"
     },
     {
       "id": "yunexpress",
@@ -30988,6 +31036,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#dc0032"
     },
     {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-sutijuma-sekosana",
+      "title": "NACEX izsekošana: numurs, statusi un kontakti",
+      "name": "NACEX",
+      "color": "#fe5000"
+    },
+    {
       "id": "yunexpress",
       "catalog": "yunexpress",
       "slug": "yunexpress-sutijuma-izsekosana",
@@ -31452,6 +31508,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "BRT jälgimine: numbrid, staatused ja luhtunud tarned",
       "name": "BRT",
       "color": "#dc0032"
+    },
+    {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-paki-jalgimine",
+      "title": "NACEX jälgimine: number, staatused ja kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
     },
     {
       "id": "yunexpress",
@@ -31926,6 +31990,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje BRT pošiljke: brojevi, statusi i isporuka",
       "name": "BRT",
       "color": "#dc0032"
+    },
+    {
+      "id": "nacex",
+      "catalog": "nacex",
+      "slug": "nacex-pracenje-posiljke",
+      "title": "Praćenje NACEX: broj, statusi i kontakt",
+      "name": "NACEX",
+      "color": "#fe5000"
     },
     {
       "id": "yunexpress",

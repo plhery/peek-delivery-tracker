@@ -54,7 +54,7 @@ O portal de seguimento da YWE apresenta cada leitura com data e hora, diferença
 
 ## Quem entrega as encomendas da YWE
 
-**Estados Unidos.** Nos Estados Unidos, a YWE assegura a última milha através daquilo a que o seu site chama «Delivery Service Partner networks nationwide»: equipas locais de distribuição parceiras em todo o território norte-americano que se juntam à rede para entregar ou recolher encomendas. No código do Peek, o histórico de uma encomenda YWE vai do centro norte-americano da YWE até à porta do destinatário sem indicar qualquer outra transportadora.
+**Estados Unidos.** Nos Estados Unidos, a YWE assegura a última milha através daquilo a que o seu site chama «Delivery Service Partner networks nationwide»: equipas locais de distribuição parceiras em todo o território norte-americano que se juntam à rede para entregar ou recolher encomendas. No código do Peek, o histórico de uma encomenda YWE vai do centro norte-americano da YWE, ou da recolha junto do remetente, até à porta do destinatário sem indicar qualquer outra transportadora.
 
 Na página institucional, a YWE refere ter começado em Los Angeles em 2024 e planear cobrir a maior parte dos Estados Unidos até ao final de 2026.
 
@@ -68,7 +68,7 @@ Na página institucional, a YWE refere ter começado em Los Angeles em 2024 e pl
 
 **`NOT_FOUND`.** O portal da YWE mostra este aviso quando não encontra leituras para o código pesquisado e aponta causas possíveis: a encomenda ainda não foi aceite ou lida, o número está incorreto ou o envio já tem tanto tempo que o histórico deixou de estar disponível. O Peek mostra «À espera de YWE» e continua a tentar. Confere o código na mensagem do vendedor: YWE e 14 dígitos. Se nada surgir ao fim de alguns dias, pergunta à loja se a encomenda chegou a seguir viagem.
 
-**Parada em `Shipping Order Created.`** A YWE recebeu os dados eletrónicos do pedido, mas ainda não tem o volume consigo. Como a primeira leitura física da YWE acontece no seu centro nos Estados Unidos, pergunta ao vendedor onde se encontra a encomenda e quando foi expedida. Se saiu da China rumo aos Estados Unidos, consulta [seguir uma encomenda vinda da China](guide:tracking-from-china).
+**Parada em `Shipping Order Created.`** A YWE recebeu os dados eletrónicos do pedido, mas ainda não tem o volume consigo. Como a primeira leitura física da YWE acontece na recolha junto do remetente ou no seu centro nos Estados Unidos, pergunta ao vendedor onde se encontra a encomenda e quando foi expedida. Se saiu da China rumo aos Estados Unidos, consulta [seguir uma encomenda vinda da China](guide:tracking-from-china).
 
 **Parada em `Container picked up by YWE,LAX01 Awaiting Item.`** A YWE já recolheu o contentor aéreo nos Estados Unidos, mas ainda não leu individualmente a tua encomenda à saída do contentor.
 
@@ -94,9 +94,9 @@ Sobre a tua compra ou reembolso, fala com o vendedor; sobre a entrega nos Estado
 
 O [Peek](/) reconhece de imediato um número YWE pelo formato — YWE e 14 dígitos —, exclusivo no seu catálogo, e interroga diretamente o rastreador da YWE. Também funciona colar uma ligação `yanwenexpress.com/tracking.html?label=` com um número YWE. Não precisas de conta, código postal nem número de telefone.
 
-O Peek mostra o estado atual, cada leitura com localidade, estado e país e a hora exata da entrega. As leituras repetidas são eliminadas, tal como o nome de quem recebeu o volume quando uma leitura de entrega o inclui.
+O Peek mostra o estado atual, cada leitura com localidade, estado e país e a hora exata da entrega. As leituras repetidas são eliminadas. Quando uma leitura de entrega indica quem recebeu o volume, o nome fica nela para ti; uma ligação partilhada mostra a entrega sem o nome.
 
-No seu próprio portal, a YWE pode ainda apresentar uma janela de entrega de duas horas durante o transporte nos Estados Unidos, um mapa com a posição do motorista e as fotografias de entrega acessíveis por código ZIP. O Peek deixa esses elementos de fora, bem como as linhas de rua de cada leitura, e não apresenta data prevista de entrega.
+No seu próprio portal, a YWE pode ainda apresentar uma data de entrega estimada durante o transporte nos Estados Unidos, um mapa com a posição do motorista e as fotografias de entrega acessíveis por código ZIP. O Peek deixa esses elementos de fora, bem como as linhas de rua de cada leitura, e não apresenta data prevista de entrega.
 
 Como o portal da YWE não menciona outra transportadora, numa encomenda adicionada diretamente pelo número YWE o Peek não exibe linha «Entrega:» e mantém a consulta na YWE até à entrega. Se o servidor da YWE estiver temporariamente indisponível, o Peek recorre entretanto a serviços de seguimento.
 

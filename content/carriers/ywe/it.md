@@ -54,7 +54,7 @@ Il tracciamento di YWE elenca ogni scansione con data e ora, scostamento da GMT 
 
 ## Chi consegna i pacchi YWE
 
-**Stati Uniti.** Negli Stati Uniti YWE gestisce direttamente l’ultimo miglio attraverso quelle che sul proprio sito definisce «Delivery Service Partner networks nationwide»: squadre di recapito locali partner diffuse sul territorio statunitense che si uniscono alla sua rete per consegnare o ritirare i pacchi. Nel codice di Peek la cronologia di YWE va dall’hub statunitense di YWE fino alla porta di casa e non nomina nessun altro corriere.
+**Stati Uniti.** Negli Stati Uniti YWE gestisce direttamente l’ultimo miglio attraverso quelle che sul proprio sito definisce «Delivery Service Partner networks nationwide»: squadre di recapito locali partner diffuse sul territorio statunitense che si uniscono alla sua rete per consegnare o ritirare i pacchi. Nel codice di Peek la cronologia di YWE va dall’hub statunitense di YWE, o dal ritiro presso il mittente, fino alla porta di casa e non nomina nessun altro corriere.
 
 Nella pagina istituzionale YWE dichiara di essere partita a Los Angeles nel 2024 con l’obiettivo di coprire la maggior parte degli Stati Uniti entro la fine del 2026.
 
@@ -68,7 +68,7 @@ Nella pagina istituzionale YWE dichiara di essere partita a Los Angeles nel 2024
 
 **`NOT_FOUND`.** Il portale di YWE mostra questo codice quando non ha scansioni associate al numero cercato ed elenca le possibili ragioni: il pacco non è ancora stato accettato o scansionato, il codice è errato oppure la spedizione risale a così tanto tempo fa che i dati non sono più disponibili. Peek mostra «In attesa di YWE» e continua a verificare. Ricontrolla il codice nel messaggio del venditore: YWE seguito da 14 cifre. Se dopo alcuni giorni non compare nulla, chiedi al negozio se l’ordine è stato effettivamente spedito.
 
-**Fermo su `Shipping Order Created.`** YWE ha ricevuto i dati elettronici dell’ordine ma non ha ancora il pacco. Poiché YWE registra la prima scansione nel proprio hub negli Stati Uniti, chiedi al venditore dove si trovi adesso la merce e quando sia partita. Se proviene dalla Cina verso gli Stati Uniti, leggi [tracciare un pacco dalla Cina](guide:tracking-from-china).
+**Fermo su `Shipping Order Created.`** YWE ha ricevuto i dati elettronici dell’ordine ma non ha ancora il pacco. Poiché YWE registra la prima scansione al ritiro presso il mittente o nel proprio hub negli Stati Uniti, chiedi al venditore dove si trovi adesso la merce e quando sia partita. Se proviene dalla Cina verso gli Stati Uniti, leggi [tracciare un pacco dalla Cina](guide:tracking-from-china).
 
 **Fermo su `Container picked up by YWE,LAX01 Awaiting Item.`** YWE ha preso in carico il container aereo negli Stati Uniti, ma non ha ancora scansionato singolarmente il tuo pacco all’apertura del carico.
 
@@ -94,9 +94,9 @@ Per informazioni sull’ordine o sui rimborsi contatta il venditore; per la cons
 
 [Peek](/) riconosce subito un codice YWE dalla sua struttura — YWE e 14 cifre — che nessun altro corriere del catalogo utilizza, e interroga direttamente il sistema di YWE. Funziona anche incollando un link `yanwenexpress.com/tracking.html?label=` con un numero YWE. Non servono account, CAP o numero di telefono.
 
-Peek mostra lo stato aggiornato, ogni scansione con città, stato e paese e l’orario di consegna. Le scansioni duplicate vengono scartate, così come l’eventuale nome del firmatario riportato nella riga di consegna.
+Peek mostra lo stato aggiornato, ogni scansione con città, stato e paese e l’orario di consegna. Le scansioni duplicate vengono scartate. Se la riga di consegna riporta il nome di chi ha ricevuto il pacco, il nome vi resta per te; un link condiviso mostra la consegna senza quel nome.
 
-Sul proprio sito YWE può mostrare anche una fascia oraria di consegna di due ore durante il transito negli Stati Uniti, la mappa con la posizione dell’autista e le foto di recapito consultabili tramite ZIP code. Peek tralascia questi elementi e gli indirizzi stradali delle singole scansioni, e non mostra una data di consegna stimata.
+Sul proprio sito YWE può mostrare anche una data di consegna stimata durante il transito negli Stati Uniti, la mappa con la posizione dell’autista e le foto di recapito consultabili tramite ZIP code. Peek tralascia questi elementi e gli indirizzi stradali delle singole scansioni, e non mostra una data di consegna stimata.
 
 Dato che il tracciamento di YWE non cita altri corrieri, su un pacco aggiunto direttamente col numero YWE Peek non mostra la riga «Consegna con» e resta collegato al portale di YWE fino al recapito. Se il sito di YWE non è raggiungibile, nel frattempo Peek interroga servizi di tracciamento.
 

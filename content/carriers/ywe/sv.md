@@ -54,7 +54,7 @@ YWE:s spårning visar varje skanning med datum och klockslag, förskjutning frå
 
 ## Vem som levererar YWE-paket
 
-**USA.** YWE sköter sista milen själv genom vad webbplatsen kallar "Delivery Service Partner networks nationwide": lokala leveransteam som ansluter sig till dess nätverk i hela USA för att leverera eller hämta paket åt företaget. I Peeks kod löper en YWE-historik från YWE:s hubb till din dörr och nämner ingen annan transportör.
+**USA.** YWE sköter sista milen själv genom vad webbplatsen kallar "Delivery Service Partner networks nationwide": lokala leveransteam som ansluter sig till dess nätverk i hela USA för att leverera eller hämta paket åt företaget. I Peeks kod löper en YWE-historik från YWE:s hubb, eller från upphämtningen hos avsändaren, till din dörr och nämner ingen annan transportör.
 
 YWE säger att företaget startade i Los Angeles 2024 och planerar att täcka större delen av USA i slutet av 2026.
 
@@ -68,7 +68,7 @@ YWE säger att företaget startade i Los Angeles 2024 och planerar att täcka st
 
 **`NOT_FOUND`.** YWE:s spårning visar detta för ett nummer som den saknar skanningar för, och listar möjliga orsaker: paketet har inte tagits emot eller skannats ännu, numret är fel, eller så skickades det för så länge sedan att spårningen är borta. Peek visar "Waiting for YWE" och fortsätter kontrollera. Kontrollera numret mot säljarens meddelande: YWE och 14 siffror. Om inget dyker upp efter några dagar, fråga säljaren om paketet har skickats.
 
-**Fast på `Shipping Order Created.`** YWE har leveransuppgifterna, inte paketet. YWE skannar ett paket första gången på sin hubb i USA, så fråga säljaren var paketet är nu och när det skickades. Om det skickades från Kina, se [spåra ett paket från Kina](guide:tracking-from-china).
+**Fast på `Shipping Order Created.`** YWE har leveransuppgifterna, inte paketet. YWE skannar ett paket första gången när YWE hämtar det hos avsändaren eller tar emot det på sin hubb i USA, så fråga säljaren var paketet är nu och när det skickades. Om det skickades från Kina, se [spåra ett paket från Kina](guide:tracking-from-china).
 
 **Fast på `Container picked up by YWE,LAX01 Awaiting Item.`** YWE har containern, men har inte skannat ut ditt paket ur den ännu.
 
@@ -94,9 +94,9 @@ För din beställning frågar du säljaren. För själva leveransen mejlar du YW
 
 [Peek](/) känner igen ett YWE-nummer på dess form, YWE och 14 siffror, som ingen annan transportör i katalogen använder, och frågar YWE:s spårning med det. En länk till YWE:s spårning fungerar också. Inget konto, postnummer eller telefonnummer behövs.
 
-Peek visar statusen, varje skanning med ort, delstat och land samt tidpunkten för leveransen. Upprepade skanningar tas bort, liksom namnet på den som tog emot paketet när en leveransskanning anger ett.
+Peek visar statusen, varje skanning med ort, delstat och land samt tidpunkten för leveransen. Upprepade skanningar tas bort. När en leveransskanning anger vem som tog emot paketet stannar namnet kvar i den för dig; en delad länk visar leveransen utan namnet.
 
-YWE:s spårning kan även visa ett tvåtimmars leveransfönster medan paketet är under transport, en karta med förarens position och leveransbilderna. Peek utelämnar dem, liksom gatraderna för en skannings plats. Det visar inget beräknat leveransdatum.
+YWE:s spårning kan även visa ett beräknat leveransdatum medan paketet är under transport, en karta med förarens position och leveransbilderna. Peek utelämnar dem, liksom gatraderna för en skannings plats. Det visar inget beräknat leveransdatum.
 
 YWE:s spårning nämner ingen annan transportör, så på ett paket som lagts till med sitt YWE-nummer visar Peek ingen "Delivery with"-rad och stannar hos YWE:s spårning ända fram till leveransen. Om YWE:s spårning inte går att nå frågar Peek spårningstjänster under tiden.
 

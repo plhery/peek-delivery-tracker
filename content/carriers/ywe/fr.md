@@ -54,7 +54,7 @@ Le suivi de YWE affiche chaque scan avec sa date et son heure, le décalage par 
 
 ## Qui livre les colis YWE
 
-**États-Unis.** Aux États-Unis, YWE assure lui-même le dernier kilomètre en s’appuyant sur ce que son site appelle des « Delivery Service Partner networks nationwide » : des équipes locales de livraison partenaires qui rejoignent son réseau à travers les États-Unis pour livrer ou collecter des colis pour son compte. Dans le code de Peek, un historique YWE va de la plateforme américaine de YWE jusqu’à la porte du destinataire et ne nomme aucun autre transporteur.
+**États-Unis.** Aux États-Unis, YWE assure lui-même le dernier kilomètre en s’appuyant sur ce que son site appelle des « Delivery Service Partner networks nationwide » : des équipes locales de livraison partenaires qui rejoignent son réseau à travers les États-Unis pour livrer ou collecter des colis pour son compte. Dans le code de Peek, un historique YWE va de la plateforme américaine de YWE, ou de l’enlèvement chez l’expéditeur, jusqu’à la porte du destinataire et ne nomme aucun autre transporteur.
 
 Sur sa page de présentation, YWE indique avoir démarré à Los Angeles en 2024 et prévoir de couvrir la majeure partie des États-Unis d’ici fin 2026.
 
@@ -68,7 +68,7 @@ Sur sa page de présentation, YWE indique avoir démarré à Los Angeles en 2024
 
 **`NOT_FOUND`.** Le suivi de YWE affiche ce code lorsqu’il n’a aucun scan pour le numéro saisi, et énumère les causes possibles : le colis n’a pas encore été pris en charge ou scanné, le numéro comporte une erreur, ou l’envoi est si ancien que son historique n’est plus disponible. Peek affiche « En attente de YWE » et continue de vérifier. Compare le numéro avec le message du vendeur : YWE suivi de 14 chiffres. Si rien n’apparaît après quelques jours, demande au vendeur si le colis a bien été expédié.
 
-**Bloqué sur `Shipping Order Created.`** YWE a reçu les données électroniques de l’envoi, mais pas encore le colis. Comme YWE effectue son premier scan dans sa plateforme aux États-Unis, demande au vendeur où se trouve actuellement le colis et quand il est parti. S’il a été expédié depuis la Chine vers les États-Unis, consulte [suivre un colis venu de Chine](guide:tracking-from-china).
+**Bloqué sur `Shipping Order Created.`** YWE a reçu les données électroniques de l’envoi, mais pas encore le colis. Comme YWE effectue son premier scan à l’enlèvement chez l’expéditeur ou dans sa plateforme aux États-Unis, demande au vendeur où se trouve actuellement le colis et quand il est parti. S’il a été expédié depuis la Chine vers les États-Unis, consulte [suivre un colis venu de Chine](guide:tracking-from-china).
 
 **Bloqué sur `Container picked up by YWE,LAX01 Awaiting Item.`** YWE a pris en charge le conteneur aérien aux États-Unis, mais n’a pas encore scanné ton colis individuellement à l’ouverture du conteneur.
 
@@ -94,9 +94,9 @@ Pour toute question sur ta commande ou un remboursement, contacte le vendeur. Po
 
 [Peek](/) reconnaît immédiatement un numéro YWE à sa forme — YWE suivi de 14 chiffres — qu’aucun autre transporteur de son catalogue n’utilise, et interroge directement le suivi de YWE. Coller un lien `yanwenexpress.com/tracking.html?label=` contenant un numéro YWE fonctionne aussi. Aucun compte, code postal ni numéro de téléphone n’est requis dans Peek.
 
-Peek affiche le statut actuel, chaque scan avec sa ville, son État et son pays, ainsi que l’heure de livraison. Les scans en doublon sont écartés, tout comme le nom de la personne ayant réceptionné le colis lorsqu’un scan de livraison en mentionne un.
+Peek affiche le statut actuel, chaque scan avec sa ville, son État et son pays, ainsi que l’heure de livraison. Les scans en doublon sont écartés. Lorsqu’un scan de livraison nomme la personne ayant réceptionné le colis, le nom y reste pour toi ; un lien partagé affiche la livraison sans ce nom.
 
-Sur son propre site, le suivi de YWE peut aussi montrer un créneau de livraison de deux heures pendant le transit aux États-Unis, une carte avec la position du chauffeur et les photos de preuve de livraison accessibles par code ZIP. Peek ne reprend ni ces éléments ni les lignes de rue d’un scan, et n’affiche pas de date de livraison estimée.
+Sur son propre site, le suivi de YWE peut aussi montrer une date de livraison estimée pendant le transit aux États-Unis, une carte avec la position du chauffeur et les photos de preuve de livraison accessibles par code ZIP. Peek ne reprend ni ces éléments ni les lignes de rue d’un scan, et n’affiche pas de date de livraison estimée.
 
 Comme le suivi de YWE ne nomme aucun autre transporteur, un colis ajouté directement par son numéro YWE n’affiche pas de ligne « Livraison par » dans Peek, qui reste sur le suivi de YWE jusqu’à la livraison. Si le suivi de YWE est temporairement injoignable, Peek interroge des services de suivi en attendant.
 

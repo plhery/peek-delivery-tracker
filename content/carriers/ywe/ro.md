@@ -54,11 +54,11 @@ Sistemul de urmărire YWE listează fiecare scanare cu data și ora, decalajul f
 
 ## Cine livrează coletele YWE
 
-**Statele Unite.** YWE asigură chiar ea ultimul kilometru, prin ceea ce site-ul său numește „Delivery Service Partner networks nationwide”: echipe locale de livrare care se alătură rețelei sale oriunde în SUA pentru a livra sau ridica colete pentru ea. În codul Peek, un istoric YWE merge de la hubul YWE la ușa ta și nu menționează niciun alt curier.
+**Statele Unite.** YWE asigură chiar ea ultimul kilometru, prin ceea ce site-ul său numește „Delivery Service Partner networks nationwide”: echipe locale de livrare care se alătură rețelei sale oriunde în SUA pentru a livra sau ridica colete pentru ea. În codul Peek, un istoric YWE merge de la hubul YWE, sau de la ridicarea de la expeditor, la ușa ta și nu menționează niciun alt curier.
 
 YWE spune că a început în Los Angeles în 2024 și plănuiește să acopere cea mai mare parte a Statelor Unite până la sfârșitul anului 2026.
 
-**Încercări de livrare și ridicare.** YWE nu publică reguli privind numărul de încercări, avizele sau punctele de ridicare. După o încercare eșuată, scanarea sa spune că coletul se întoarce la depozitul YWE. Pentru a cere o nouă livrare, trimite un e-mail la YWE (mai jos) cu numărul de urmărire, adresa ta completă și eventuale instrucțiuni de livrare. Vezi [livrare ratată](guide:missed-delivery).
+**Încercări de livrare și ridicare.** YWE nu publică reguli privind numărul de încercări, avizele sau punctele de ridicare. După o încercare eșuată, scanarea sa spune că coletul se întoarce la depozitul YWE. Pentru a întreba despre o nouă livrare, trimite un e-mail la YWE (mai jos) cu numărul de urmărire, adresa ta completă și eventuale instrucțiuni de livrare. Vezi [livrare ratată](guide:missed-delivery).
 
 **Regatul Unit, Irlanda, Canada și Australia.** YWE nu menționează niciun serviciu în afara Statelor Unite. Dacă ai primit un număr YWE pentru un colet către o altă țară, întreabă vânzătorul ce curier îl livrează acolo.
 
@@ -68,7 +68,7 @@ YWE spune că a început în Los Angeles în 2024 și plănuiește să acopere c
 
 **`NOT_FOUND`.** Urmărirea YWE afișează acest mesaj pentru un număr fără scanări și enumeră cauze posibile: coletul nu a fost încă acceptat sau scanat, numărul este greșit sau a fost expediat cu atât de mult timp în urmă încât urmărirea a dispărut. Peek afișează „Waiting for YWE” și continuă să verifice. Verifică numărul comparându-l cu mesajul vânzătorului: YWE și 14 cifre. Dacă nu apare nimic după câteva zile, întreabă vânzătorul dacă a fost trimis coletul.
 
-**Blocat la `Shipping Order Created.`** YWE are detaliile livrării, nu coletul. YWE scanează prima dată un colet la hubul său din SUA, așa că întreabă vânzătorul unde este coletul acum și când a fost trimis. Dacă a fost expediat din China, vezi [urmărirea unui colet din China](guide:tracking-from-china).
+**Blocat la `Shipping Order Created.`** YWE are detaliile livrării, nu coletul. YWE scanează prima dată un colet când îl ridică de la expeditor sau îl primește la hubul său din SUA, așa că întreabă vânzătorul unde este coletul acum și când a fost trimis. Dacă a fost expediat din China, vezi [urmărirea unui colet din China](guide:tracking-from-china).
 
 **Blocat la `Container picked up by YWE,LAX01 Awaiting Item.`** YWE are containerul, dar nu a scanat încă coletul tău din el.
 
@@ -94,9 +94,9 @@ Pentru comanda ta, întreabă vânzătorul. Pentru livrarea în sine, scrie pe e
 
 [Peek](/) recunoaște un număr YWE după forma sa, YWE și 14 cifre, pe care nu o folosește niciun alt curier din catalogul său, și interoghează urmărirea YWE cu el. Funcționează și un link către urmărirea YWE. Nu este nevoie de cont, cod poștal sau număr de telefon.
 
-Peek afișează statusul, fiecare scanare cu orașul, statul și țara ei, și ora livrării. Scanările repetate sunt eliminate, la fel și numele celui care a preluat coletul, atunci când o scanare de livrare indică unul.
+Peek afișează statusul, fiecare scanare cu orașul, statul și țara ei, și ora livrării. Scanările repetate sunt eliminate. Când o scanare de livrare numește persoana care a preluat coletul, numele rămâne în ea pentru tine; un link partajat arată livrarea fără nume.
 
-Urmărirea YWE poate arăta și o fereastră de livrare de două ore cât timp coletul este în tranzit, o hartă cu poziția șoferului și fotografiile livrării. Peek le omite, precum și rândurile de stradă ale locului unei scanări. Nu afișează nicio dată estimată de livrare.
+Urmărirea YWE poate arăta și o dată estimată de livrare cât timp coletul este în tranzit, o hartă cu poziția șoferului și fotografiile livrării. Peek le omite, precum și rândurile de stradă ale locului unei scanări. Nu afișează nicio dată estimată de livrare.
 
 Urmărirea YWE nu menționează niciun alt curier, astfel că la un colet adăugat cu numărul său YWE, Peek nu afișează niciun rând „Delivery with” și rămâne la urmărirea YWE până la livrare. Dacă urmărirea YWE nu poate fi contactată, Peek întreabă între timp servicii de urmărire.
 

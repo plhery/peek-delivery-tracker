@@ -54,7 +54,7 @@ YWEs Sendungsverfolgung führt jeden Scan mit Datum und Uhrzeit, dem Versatz zu 
 
 ## Wer YWE-Pakete zustellt
 
-**Vereinigte Staaten.** In den USA übernimmt YWE die letzte Meile selbst über das, was die Website „Delivery Service Partner networks nationwide“ nennt: lokale Zustellteams in den Vereinigten Staaten, die sich dem Netzwerk von YWE anschließen, um Pakete zuzustellen oder abzuholen. In Peeks Code reicht ein YWE-Verlauf vom US-Hub bis zur Haustür und nennt keinen weiteren Paketdienst.
+**Vereinigte Staaten.** In den USA übernimmt YWE die letzte Meile selbst über das, was die Website „Delivery Service Partner networks nationwide“ nennt: lokale Zustellteams in den Vereinigten Staaten, die sich dem Netzwerk von YWE anschließen, um Pakete zuzustellen oder abzuholen. In Peeks Code reicht ein YWE-Verlauf vom US-Hub oder von der Abholung beim Versender bis zur Haustür und nennt keinen weiteren Paketdienst.
 
 Laut der Über-uns-Seite startete YWE 2024 in Los Angeles und plant, bis Ende 2026 den Großteil der Vereinigten Staaten abzudecken.
 
@@ -68,7 +68,7 @@ Laut der Über-uns-Seite startete YWE 2024 in Los Angeles und plant, bis Ende 20
 
 **`NOT_FOUND`.** Diesen Hinweis zeigt YWEs Tracker, wenn zu einer Nummer noch keine Scans vorliegen, und nennt mögliche Ursachen: Das Paket wurde noch nicht übernommen oder gescannt, die Nummer ist falsch geschrieben, oder der Versand liegt so lange zurück, dass die Daten nicht mehr abrufbar sind. Peek zeigt „Warten auf YWE“ und prüft weiter. Vergleiche die Nummer mit der Nachricht des Händlers: YWE und 14 Ziffern. Tut sich nach einigen Tagen nichts, frag beim Verkäufer nach, ob das Paket bereits verschickt wurde.
 
-**Steht auf `Shipping Order Created.`** YWE kennt bisher nur die Auftragsdaten, hat das Paket aber noch nicht. Da YWE Sendungen erstmals in seinem US-Hub scannt, frag den Verkäufer, wo sich das Paket gerade befindet und wann es abgeschickt wurde. Kommt die Bestellung aus China in die USA, hilft [Paket aus China verfolgen](guide:tracking-from-china).
+**Steht auf `Shipping Order Created.`** YWE kennt bisher nur die Auftragsdaten, hat das Paket aber noch nicht. Da YWE Sendungen erstmals bei der Abholung beim Versender oder in seinem US-Hub scannt, frag den Verkäufer, wo sich das Paket gerade befindet und wann es abgeschickt wurde. Kommt die Bestellung aus China in die USA, hilft [Paket aus China verfolgen](guide:tracking-from-china).
 
 **Steht auf `Container picked up by YWE,LAX01 Awaiting Item.`** YWE hat den Sammelcontainer in den USA übernommen, dein einzelnes Paket daraus aber noch nicht ausgescannt.
 
@@ -94,9 +94,9 @@ Bei Fragen zur Bestellung oder Erstattung ist der Verkäufer zuständig; für di
 
 [Peek](/) erkennt eine YWE-Sendungsnummer eindeutig an ihrem Aufbau aus YWE und 14 Ziffern, den kein anderer Dienst im Katalog nutzt, und fragt damit direkt YWEs Tracker ab. Auch ein Link `yanwenexpress.com/tracking.html?label=` mit einer YWE-Nummer funktioniert. Ein Konto, eine Postleitzahl oder eine Telefonnummer sind bei Peek nicht nötig.
 
-Peek zeigt den aktuellen Status, jeden Scan mit Stadt, Bundesstaat und Land sowie den Zustellzeitpunkt. Doppelte Scans werden herausgefiltert, ebenso der Name der Person, die das Paket entgegengenommen hat, falls ein Zustellscan einen nennt.
+Peek zeigt den aktuellen Status, jeden Scan mit Stadt, Bundesstaat und Land sowie den Zustellzeitpunkt. Doppelte Scans werden herausgefiltert. Nennt ein Zustellscan, wer das Paket entgegengenommen hat, bleibt der Name für dich darin stehen; ein geteilter Link zeigt die Zustellung ohne ihn.
 
-Auf seiner eigenen Seite kann YWE während des Transports in den USA außerdem ein zweistündiges Zustellfenster, eine Karte mit der Fahrerposition und über den ZIP-Code abrufbare Zustellfotos einblenden. Diese Angaben sowie Straßenzeilen eines Scan-Orts lässt Peek weg; ein voraussichtliches Lieferdatum zeigt Peek nicht.
+Auf seiner eigenen Seite kann YWE während des Transports in den USA außerdem ein voraussichtliches Lieferdatum, eine Karte mit der Fahrerposition und über den ZIP-Code abrufbare Zustellfotos einblenden. Diese Angaben sowie Straßenzeilen eines Scan-Orts lässt Peek weg; ein voraussichtliches Lieferdatum zeigt Peek nicht.
 
 Weil YWEs Tracker keinen weiteren Paketdienst nennt, erscheint bei einem direkt mit seiner YWE-Nummer hinzugefügten Paket keine Zeile „Zustellung durch“, und Peek bleibt bis zur Zustellung bei YWEs Tracker. Ist YWEs Tracker vorübergehend nicht erreichbar, fragt Peek zwischenzeitlich Tracking-Dienste ab.
 

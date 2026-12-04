@@ -54,7 +54,7 @@ YWE:n seuranta listaa kunkin skannauksen päivämäärän ja kellonajan, eron GM
 
 ## Kuka toimittaa YWE-paketit
 
-**Yhdysvallat.** YWE hoitaa viimeisen kilometrin itse sen kautta, mitä sen sivusto kutsuu "Delivery Service Partner networks nationwide" -verkostoksi: paikalliset jakelutiimit eri puolilla Yhdysvaltoja liittyvät sen verkostoon toimittamaan tai noutamaan paketteja sen puolesta. Peekin koodissa YWE-historia kulkee YWE:n keskuksesta kotiovellesi eikä nimeä muuta kuljetusyhtiötä.
+**Yhdysvallat.** YWE hoitaa viimeisen kilometrin itse sen kautta, mitä sen sivusto kutsuu "Delivery Service Partner networks nationwide" -verkostoksi: paikalliset jakelutiimit eri puolilla Yhdysvaltoja liittyvät sen verkostoon toimittamaan tai noutamaan paketteja sen puolesta. Peekin koodissa YWE-historia kulkee YWE:n keskuksesta tai noudosta lähettäjältä kotiovellesi eikä nimeä muuta kuljetusyhtiötä.
 
 YWE kertoo aloittaneensa Los Angelesissa vuonna 2024 ja suunnittelevansa kattavansa suurimman osan Yhdysvalloista vuoden 2026 loppuun mennessä.
 
@@ -68,7 +68,7 @@ YWE kertoo aloittaneensa Los Angelesissa vuonna 2024 ja suunnittelevansa kattava
 
 **`NOT_FOUND`.** YWE:n seuranta näyttää tämän numerolle, jolle sillä ei ole skannauksia, ja luettelee mahdolliset syyt: pakettia ei ole vielä vastaanotettu tai skannattu, numero on väärä, tai se on lähetetty niin kauan sitten, että seuranta on poistunut. Peek näyttää "Waiting for YWE" ja jatkaa tarkistamista. Tarkista numero myyjän viestistä: YWE ja 14 numeroa. Jos mitään ei näy muutaman päivän kuluttua, kysy myyjältä, onko paketti lähetetty.
 
-**Jumissa tilassa `Shipping Order Created.`** YWE:llä on toimitustiedot, ei pakettia. YWE skannaa paketin ensimmäisen kerran Yhdysvaltojen keskuksessaan, joten kysy myyjältä, missä paketti nyt on ja milloin se lähetettiin. Jos se lähetettiin Kiinasta, katso [paketin seuranta Kiinasta (englanniksi)](guide:tracking-from-china).
+**Jumissa tilassa `Shipping Order Created.`** YWE:llä on toimitustiedot, ei pakettia. YWE skannaa paketin ensimmäisen kerran, kun se noutaa sen lähettäjältä tai vastaanottaa sen Yhdysvaltojen keskuksessaan, joten kysy myyjältä, missä paketti nyt on ja milloin se lähetettiin. Jos se lähetettiin Kiinasta, katso [paketin seuranta Kiinasta (englanniksi)](guide:tracking-from-china).
 
 **Jumissa tilassa `Container picked up by YWE,LAX01 Awaiting Item.`** YWE:llä on kontti, mutta se ei ole vielä skannannut pakettiasi ulos siitä.
 
@@ -94,9 +94,9 @@ Tilaustasi koskevissa asioissa kysy myyjältä. Itse toimituksesta lähetä säh
 
 [Peek](/) tunnistaa YWE-numeron sen muodosta, YWE ja 14 numeroa, jota mikään muu sen luettelon kuljetusyhtiö ei käytä, ja kysyy sen avulla YWE:n seurannasta. Myös linkki YWE:n seurantaan toimii. Tiliä, postinumeroa tai puhelinnumeroa ei tarvita.
 
-Peek näyttää tilan, jokaisen skannauksen kaupungin, osavaltion ja maan sekä toimitusajan. Toistuvat skannaukset jätetään pois, samoin paketin vastaanottaneen henkilön nimi, kun toimitusskannaus sellaisen mainitsee.
+Peek näyttää tilan, jokaisen skannauksen kaupungin, osavaltion ja maan sekä toimitusajan. Toistuvat skannaukset jätetään pois. Kun toimitusskannaus mainitsee paketin vastaanottaneen henkilön nimen, nimi jää siihen sinulle näkyviin; jaettu linkki näyttää toimituksen ilman nimeä.
 
-YWE:n seuranta voi näyttää myös kahden tunnin toimitusikkunan paketin ollessa matkalla, kartan kuljettajan sijainnista sekä toimituskuvat. Peek jättää nämä pois samoin kuin skannauspaikan katuosoiterivit. Se ei näytä arvioitua toimituspäivää.
+YWE:n seuranta voi näyttää myös arvioidun toimituspäivän paketin ollessa matkalla, kartan kuljettajan sijainnista sekä toimituskuvat. Peek jättää nämä pois samoin kuin skannauspaikan katuosoiterivit. Se ei näytä arvioitua toimituspäivää.
 
 YWE:n seuranta ei nimeä muuta kuljetusyhtiötä, joten YWE-numerolla lisätyssä paketissa Peek ei näytä "Delivery with" -riviä ja pysyy YWE:n seurannassa toimitukseen asti. Jos YWE:n seurantaa ei tavoiteta, Peek kysyy sillä välin seurantapalveluilta.
 

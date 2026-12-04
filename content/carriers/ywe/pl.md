@@ -54,7 +54,7 @@ Wyszukiwarka YWE wyświetla każdy skan z datą i godziną, przesunięciem wzgl�
 
 ## Kto doręcza przesyłki YWE
 
-**Stany Zjednoczone.** W USA YWE samodzielnie obsługuje ostatnią milę poprzez sieć opisaną na stronie jako „Delivery Service Partner networks nationwide”: lokalne zespoły kurierskie w Stanach Zjednoczonych współpracujące z YWE przy doręczeniach i odbiorach. W kodzie Peek historia przesyłki YWE biegnie od amerykańskiego hubu YWE pod drzwi odbiorcy i nie wskazuje żadnego innego przewoźnika.
+**Stany Zjednoczone.** W USA YWE samodzielnie obsługuje ostatnią milę poprzez sieć opisaną na stronie jako „Delivery Service Partner networks nationwide”: lokalne zespoły kurierskie w Stanach Zjednoczonych współpracujące z YWE przy doręczeniach i odbiorach. W kodzie Peek historia przesyłki YWE biegnie od amerykańskiego hubu YWE lub od odbioru u nadawcy pod drzwi odbiorcy i nie wskazuje żadnego innego przewoźnika.
 
 Na podstronie o firmie YWE podaje, że wystartowało w Los Angeles w 2024 roku i planuje objąć zasięgiem większość obszaru Stanów Zjednoczonych do końca 2026 roku.
 
@@ -68,7 +68,7 @@ Na podstronie o firmie YWE podaje, że wystartowało w Los Angeles w 2024 roku i
 
 **`NOT_FOUND`.** Wyszukiwarka YWE pokazuje ten komunikat, gdy nie ma żadnych skanów dla wpisanego numeru, i wylicza możliwe powody: przesyłka nie została jeszcze przyjęta lub zeskanowana, numer zawiera błąd albo nadanie odbyło się tak dawno, że dane wygasły. Peek wyświetla „Oczekiwanie na przewoźnika YWE” i sprawdza dalej. Porównaj numer z wiadomością od sprzedawcy: YWE i 14 cyfr. Jeśli po kilku dniach nic się nie pojawi, zapytaj sklep, czy paczka w ogóle wyjechała.
 
-**Zatrzymana na `Shipping Order Created.`** YWE ma wyłącznie dane elektroniczne zlecenia, a nie samą paczkę. Ponieważ pierwszy fizyczny skan YWE wykonuje dopiero w swoim hubie w USA, dopytaj sprzedawcę, gdzie przesyłka znajduje się obecnie i kiedy została wysłana. Jeśli jedzie z Chin do Stanów Zjednoczonych, sprawdź poradnik [śledzenie paczki z Chin](guide:tracking-from-china).
+**Zatrzymana na `Shipping Order Created.`** YWE ma wyłącznie dane elektroniczne zlecenia, a nie samą paczkę. Ponieważ pierwszy fizyczny skan YWE wykonuje dopiero przy odbiorze paczki od nadawcy albo w swoim hubie w USA, dopytaj sprzedawcę, gdzie przesyłka znajduje się obecnie i kiedy została wysłana. Jeśli jedzie z Chin do Stanów Zjednoczonych, sprawdź poradnik [śledzenie paczki z Chin](guide:tracking-from-china).
 
 **Zatrzymana na `Container picked up by YWE,LAX01 Awaiting Item.`** YWE odebrało już w USA zbiorczy kontener lotniczy, ale nie zeskanowało jeszcze twojej pojedynczej paczki podczas rozładunku.
 
@@ -94,9 +94,9 @@ W sprawach zamówienia i zwrotu pieniędzy pisz do sprzedawcy; w sprawie samego 
 
 [Peek](/) od razu rozpoznaje numer YWE po układzie znaków — YWE i 14 cyfr — którego nie używa żaden inny przewoźnik w katalogu, i odpytuje bezpośrednio wyszukiwarkę YWE. Zadziała również wklejenie linku `yanwenexpress.com/tracking.html?label=` z numerem YWE. Nie trzeba zakładać konta ani podawać kodu pocztowego czy numeru telefonu.
 
-Peek wyświetla bieżący status, każdy skan z miastem, stanem i krajem oraz dokładny czas doręczenia. Powtarzające się wpisy są pomijane, podobnie jak imię lub nazwisko osoby kwitującej odbiór, jeśli pojawia się w skanie doręczenia.
+Peek wyświetla bieżący status, każdy skan z miastem, stanem i krajem oraz dokładny czas doręczenia. Powtarzające się wpisy są pomijane. Jeśli skan doręczenia podaje imię lub nazwisko osoby kwitującej odbiór, zostaje ono w nim dla ciebie; udostępniony link pokazuje doręczenie bez niego.
 
-Własna strona YWE potrafi też pokazywać dwugodzinne okno doręczenia w trakcie transportu w USA, mapę z pozycją kierowcy oraz zdjęcia z doręczenia chronione kodem ZIP. Peek pomija te elementy oraz dokładne linie ulicy przy skanach i nie wyświetla przewidywanej daty doręczenia.
+Własna strona YWE potrafi też pokazywać szacowaną datę doręczenia w trakcie transportu w USA, mapę z pozycją kierowcy oraz zdjęcia z doręczenia chronione kodem ZIP. Peek pomija te elementy oraz dokładne linie ulicy przy skanach i nie wyświetla przewidywanej daty doręczenia.
 
 Ponieważ wyszukiwarka YWE nie wymienia innego przewoźnika, przy przesyłce dodanej bezpośrednio numerem YWE Peek nie pokazuje wiersza „Doręcza:” i pozostaje przy systemie YWE aż do doręczenia. Jeśli serwer YWE chwilowo nie odpowiada, w międzyczasie Peek sprawdza usługi śledzenia.
 

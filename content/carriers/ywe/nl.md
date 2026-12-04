@@ -54,7 +54,7 @@ De tracker van YWE zet elke scan op een rij met datum en tijd, het verschil met 
 
 ## Wie YWE-pakketten bezorgt
 
-**Verenigde Staten.** YWE verzorgt de laatste mijl zelf, via wat de site "Delivery Service Partner networks nationwide" noemt: lokale bezorgteams die zich overal in de VS bij zijn netwerk aansluiten om pakketten voor hem te bezorgen of op te halen. In de code van Peek loopt een YWE-geschiedenis van de hub van YWE tot je deur en noemt die geen andere vervoerder.
+**Verenigde Staten.** YWE verzorgt de laatste mijl zelf, via wat de site "Delivery Service Partner networks nationwide" noemt: lokale bezorgteams die zich overal in de VS bij zijn netwerk aansluiten om pakketten voor hem te bezorgen of op te halen. In de code van Peek loopt een YWE-geschiedenis van de hub van YWE, of van het ophalen bij de afzender, tot je deur en noemt die geen andere vervoerder.
 
 YWE zegt dat het in 2024 in Los Angeles is gestart en van plan is eind 2026 het grootste deel van de Verenigde Staten te dekken.
 
@@ -68,7 +68,7 @@ YWE zegt dat het in 2024 in Los Angeles is gestart en van plan is eind 2026 het 
 
 **`NOT_FOUND`.** De tracker van YWE toont dit voor een nummer waarvoor hij geen scans heeft en noemt mogelijke oorzaken: het pakket is nog niet aangenomen of gescand, het nummer is fout, of het is zo lang geleden verzonden dat de tracking verdwenen is. Peek toont "Waiting for YWE" en blijft controleren. Controleer het nummer aan de hand van het bericht van de verkoper: YWE en 14 cijfers. Komt er na een paar dagen niets, vraag de verkoper dan of het pakket is verzonden.
 
-**Vast op `Shipping Order Created.`** YWE heeft de gegevens van de bezorging, niet het pakket. YWE scant een pakket voor het eerst bij zijn Amerikaanse hub, vraag de verkoper dus waar het pakket nu is en wanneer het is verzonden. Als het vanuit China is verzonden, zie [een pakket uit China volgen](guide:tracking-from-china).
+**Vast op `Shipping Order Created.`** YWE heeft de gegevens van de bezorging, niet het pakket. YWE scant een pakket voor het eerst wanneer hij het bij de afzender ophaalt of in zijn Amerikaanse hub ontvangt, vraag de verkoper dus waar het pakket nu is en wanneer het is verzonden. Als het vanuit China is verzonden, zie [een pakket uit China volgen](guide:tracking-from-china).
 
 **Vast op `Container picked up by YWE,LAX01 Awaiting Item.`** YWE heeft de container, maar heeft je pakket er nog niet uit gescand.
 
@@ -94,11 +94,11 @@ Voor je bestelling vraag je de verkoper. Voor de bezorging zelf mail je YWE.
 
 [Peek](/) herkent een YWE-nummer aan zijn vorm, YWE en 14 cijfers, die geen enkele andere vervoerder in zijn catalogus gebruikt, en vraagt daarmee de tracker van YWE op. Een link naar de tracker van YWE werkt ook. Er is geen account, postcode of telefoonnummer nodig.
 
-Peek toont de status, elke scan met plaats, staat en land, en het tijdstip van de bezorging. Dubbele scans worden weggelaten, net als de naam van degene die het pakket aannam wanneer een bezorgscan die vermeldt.
+Peek toont de status, elke scan met plaats, staat en land, en het tijdstip van de bezorging. Dubbele scans worden weggelaten. Als een bezorgscan noemt wie het pakket aannam, blijft die naam voor jou in die scan staan; een gedeelde link toont de bezorging zonder de naam.
 
-De tracker van YWE kan tijdens transport ook een bezorgvenster van twee uur, een kaart met de positie van de chauffeur en de bezorgfoto's tonen. Peek laat die weg, evenals de straatregels van een scanlocatie. Het toont geen verwachte bezorgdatum.
+De tracker van YWE kan tijdens transport ook een verwachte bezorgdatum, een kaart met de positie van de chauffeur en de bezorgfoto's tonen. Peek laat die weg, evenals de straatregels van een scanlocatie. Het toont geen verwachte bezorgdatum.
 
-De tracker van YWE noemt geen andere vervoerder, dus bij een pakket dat met zijn YWE-nummer is toegevoegd toont Peek geen "Delivery with"-regel en blijft tot de bezorging bij de tracker van YWE. Als de tracker van YWE niet bereikbaar is, vraagt Peek ondertussen andere trackingdiensten.
+De tracker van YWE noemt geen andere vervoerder, dus bij een pakket dat met zijn YWE-nummer is toegevoegd toont Peek geen "Delivery with"-regel en blijft tot de bezorging bij de tracker van YWE. Als de tracker van YWE niet bereikbaar is, vraagt Peek ondertussen trackingdiensten.
 
 Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten, en tot elke 2 minuten vanaf 6:00 uur lokale tijd op de dag dat het pakket uit voor bezorging gaat, zolang de eigen tracker van YWE antwoordt (alleen via trackingdiensten elk uur, elke 3 uur na een rustige dag en tot elke 15 minuten op die dag); anders elk uur. Na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont) controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Het kan je melden bij elke scan, alleen belangrijke stappen (bezorging, afhaling, douane, gemiste pogingen en retouren) of "Delivery only". Het kan niet namens jou contact opnemen met YWE of de verkoper.
 

@@ -54,7 +54,7 @@ YWE sin sporing viser hver skanning med dato og klokkeslett, tidsforskjell fra G
 
 ## Hvem som leverer YWE-pakker
 
-**USA.** YWE driver siste mil selv, gjennom det nettstedet kaller «Delivery Service Partner networks nationwide»: lokale leveringsteam som slutter seg til nettverket over hele USA for å levere eller hente pakker for det. I Peeks kode går en YWE-historikk fra YWE sin hub til døren din og nevner ingen annen transportør.
+**USA.** YWE driver siste mil selv, gjennom det nettstedet kaller «Delivery Service Partner networks nationwide»: lokale leveringsteam som slutter seg til nettverket over hele USA for å levere eller hente pakker for det. I Peeks kode går en YWE-historikk fra YWE sin hub, eller fra hentingen hos avsenderen, til døren din og nevner ingen annen transportør.
 
 YWE sier det startet i Los Angeles i 2024 og planlegger å dekke det meste av USA innen utgangen av 2026.
 
@@ -68,7 +68,7 @@ YWE sier det startet i Los Angeles i 2024 og planlegger å dekke det meste av US
 
 **`NOT_FOUND`.** YWE sin sporing viser dette for et nummer den ikke har skanninger for, og lister opp mulige årsaker: pakken er ikke mottatt eller skannet ennå, nummeret er feil, eller den ble sendt så lenge siden at sporingen er borte. Peek viser «Waiting for YWE» og fortsetter å sjekke. Sjekk nummeret mot selgerens melding: YWE og 14 sifre. Hvis ingenting kommer etter noen dager, spør selgeren om pakken ble sendt.
 
-**Står fast på `Shipping Order Created.`** YWE har leveringsopplysningene, ikke pakken. YWE skanner en pakke først på sin hub i USA, så spør selgeren hvor pakken er nå og når den ble sendt. Hvis den ble sendt fra Kina, se [sporing av en pakke fra Kina](guide:tracking-from-china).
+**Står fast på `Shipping Order Created.`** YWE har leveringsopplysningene, ikke pakken. YWE skanner en pakke først når YWE henter den hos avsenderen eller tar imot den på sin hub i USA, så spør selgeren hvor pakken er nå og når den ble sendt. Hvis den ble sendt fra Kina, se [sporing av en pakke fra Kina](guide:tracking-from-china).
 
 **Står fast på `Container picked up by YWE,LAX01 Awaiting Item.`** YWE har containeren, men har ikke skannet pakken din ut av den ennå.
 
@@ -94,9 +94,9 @@ For bestillingen din spør du selgeren. For selve leveringen sender du e-post ti
 
 [Peek](/) gjenkjenner et YWE-nummer på formen, YWE og 14 sifre, som ingen annen transportør i katalogen bruker, og spør YWE sin sporing med det. En lenke til YWE sin sporing virker også. Ingen konto, postnummer eller telefonnummer trengs.
 
-Peek viser statusen, hver skanning med by, delstat og land, samt tidspunktet for leveringen. Gjentatte skanninger droppes, og det samme gjør navnet på den som tok imot pakken når en leveringsskanning oppgir et.
+Peek viser statusen, hver skanning med by, delstat og land, samt tidspunktet for leveringen. Gjentatte skanninger droppes. Når en leveringsskanning oppgir hvem som tok imot pakken, blir navnet stående i den for deg; en delt lenke viser leveringen uten navnet.
 
-YWE sin sporing kan også vise et to-timers leveringsvindu mens pakken er underveis, et kart med sjåførens posisjon og leveringsbildene. Peek utelater dem, samt gatelinjene for en skannings sted. Den viser ingen forventet leveringsdato.
+YWE sin sporing kan også vise en forventet leveringsdato mens pakken er underveis, et kart med sjåførens posisjon og leveringsbildene. Peek utelater dem, samt gatelinjene for en skannings sted. Den viser ingen forventet leveringsdato.
 
 YWE sin sporing nevner ingen annen transportør, så på en pakke lagt til med sitt YWE-nummer viser Peek ingen «Delivery with»-linje og blir hos YWE sin sporing fram til leveringen. Hvis YWE sin sporing ikke kan nås, spør Peek sporingstjenester i mellomtiden.
 
@@ -122,7 +122,7 @@ YWE har hentet containeren pakken din fløy i. Koden etter kommaet, som LAX01, a
 
 ### Hvem kontakter jeg om en savnet YWE-pakke?
 
-Selgeren først: den bestilte leveringen hos YWE. YWE tar spørsmål på e-post, på adressen i bunnteksten på nettstedet sitt, med sporingsnummeret. Den viser ikke noe telefonnummer.
+Selgeren først: den bestilte leveringen hos YWE. YWE tar spørsmål på e-post, på adressen i bunnteksten på nettstedet sitt, med sporingsnummeret. Det viser ikke noe telefonnummer.
 
 :::sources
 - [YanwenExpress: home page](https://www.yanwenexpress.com/) – siste-mil-levering i USA gjennom Delivery Service Partner-nettverk, 30 numre samtidig, e-post i bunnteksten og hva som skal sendes

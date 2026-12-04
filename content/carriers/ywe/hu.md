@@ -54,11 +54,11 @@ A YWE nyomkövetője minden beolvasást dátummal és időponttal, GMT-eltérés
 
 ## Ki kézbesíti a YWE csomagokat
 
-**Egyesült Államok.** A YWE maga végzi az utolsó mérföldet azon keresztül, amit az oldala „Delivery Service Partner networks nationwide” néven említ: helyi kézbesítő csapatok, amelyek az USA egész területén csatlakoznak a hálózatához, hogy csomagokat kézbesítsenek vagy vegyenek fel számára. A Peek kódjában egy YWE előzmény a YWE csomópontjától az ajtódig fut, és nem nevez meg másik futárszolgálatot.
+**Egyesült Államok.** A YWE maga végzi az utolsó mérföldet azon keresztül, amit az oldala „Delivery Service Partner networks nationwide” néven említ: helyi kézbesítő csapatok, amelyek az USA egész területén csatlakoznak a hálózatához, hogy csomagokat kézbesítsenek vagy vegyenek fel számára. A Peek kódjában egy YWE előzmény a YWE csomópontjától, vagy a feladónál történő felvételtől, az ajtódig fut, és nem nevez meg másik futárszolgálatot.
 
 A YWE azt mondja, 2024-ben Los Angelesben indult, és 2026 végére az Egyesült Államok nagy részét le akarja fedni.
 
-**Kézbesítési kísérletek és átvétel.** A YWE nem tesz közzé szabályokat a kísérletek számáról, értesítőkről vagy átvételi pontokról. Sikertelen kísérlet után a beolvasása szerint a csomag visszamegy a YWE raktárába. Új kézbesítéshez írj e-mailt a YWE-nek (alább) a nyomkövetési számmal, a teljes címeddel és az esetleges kézbesítési utasításokkal. Lásd: [meghiúsult kézbesítés](guide:missed-delivery).
+**Kézbesítési kísérletek és átvétel.** A YWE nem tesz közzé szabályokat a kísérletek számáról, értesítőkről vagy átvételi pontokról. Sikertelen kísérlet után a beolvasása szerint a csomag visszamegy a YWE raktárába. Ha új kézbesítésről kérdeznél, írj e-mailt a YWE-nek (alább) a nyomkövetési számmal, a teljes címeddel és az esetleges kézbesítési utasításokkal. Lásd: [meghiúsult kézbesítés](guide:missed-delivery).
 
 **Egyesült Királyság, Írország, Kanada és Ausztrália.** A YWE nem említ az Egyesült Államokon kívüli szolgáltatást. Ha másik országba szóló csomaghoz kaptál YWE számot, kérdezd meg az eladót, melyik futárszolgálat kézbesíti ott.
 
@@ -68,7 +68,7 @@ A YWE azt mondja, 2024-ben Los Angelesben indult, és 2026 végére az Egyesült
 
 **`NOT_FOUND`.** A YWE nyomkövetője ezt mutatja olyan számnál, amelyhez nincs beolvasása, és felsorolja a lehetséges okokat: a csomagot még nem vették át vagy olvasták be, a szám hibás, vagy olyan régen adták fel, hogy a nyomkövetés már eltűnt. A Peek „Waiting for YWE” üzenetet mutat, és tovább ellenőrzi. Ellenőrizd a számot az eladó üzenete alapján: YWE és 14 számjegy. Ha néhány nap után sem érkezik semmi, kérdezd meg az eladót, feladta-e a csomagot.
 
-**Elakadt a `Shipping Order Created.` állapotnál.** A YWE-nél a kézbesítés adatai vannak meg, nem a csomag. A YWE először amerikai csomópontjában olvassa be a csomagot, ezért kérdezd meg az eladót, hol van most és mikor adták fel. Ha Kínából küldték, lásd: [csomag követése Kínából](guide:tracking-from-china).
+**Elakadt a `Shipping Order Created.` állapotnál.** A YWE-nél a kézbesítés adatai vannak meg, nem a csomag. A YWE először akkor olvassa be a csomagot, amikor felveszi a feladótól, vagy amikor átveszi amerikai csomópontjában, ezért kérdezd meg az eladót, hol van most és mikor adták fel. Ha Kínából küldték, lásd: [csomag követése Kínából](guide:tracking-from-china).
 
 **Elakadt a `Container picked up by YWE,LAX01 Awaiting Item.` állapotnál.** A konténer már a YWE-nél van, de a csomagodat még nem olvasták ki belőle.
 
@@ -94,9 +94,9 @@ A rendelésedről az eladót kérdezd. Magáról a kézbesítésről írj e-mail
 
 A [Peek](/) a formája alapján ismeri fel a YWE számot — YWE és 14 számjegy, amelyet a katalógusában egyetlen más futárszolgálat sem használ —, és ez alapján kérdezi le a YWE nyomkövetőjét. A YWE nyomkövetőjére mutató link is működik. Nincs szükség fiókra, irányítószámra vagy telefonszámra.
 
-A Peek megjeleníti a státuszt, minden beolvasást várossal, állammal és országgal, valamint a kézbesítés időpontját. Az ismétlődő beolvasások kimaradnak, ahogy a csomagot átvevő személy neve is, ha egy kézbesítési beolvasás megadja azt.
+A Peek megjeleníti a státuszt, minden beolvasást várossal, állammal és országgal, valamint a kézbesítés időpontját. Az ismétlődő beolvasások kimaradnak. Ha egy kézbesítési beolvasás megnevezi, ki vette át a csomagot, a név számodra benne marad; a megosztott link a kézbesítést a név nélkül mutatja.
 
-A YWE nyomkövetője szállítás közben kétórás kézbesítési ablakot, a sofőr pozícióját mutató térképet és kézbesítési fotókat is mutathat. A Peek ezeket kihagyja, valamint a beolvasási hely utcasorait is. Nem mutat várható kézbesítési dátumot.
+A YWE nyomkövetője szállítás közben várható kézbesítési dátumot, a sofőr pozícióját mutató térképet és kézbesítési fotókat is mutathat. A Peek ezeket kihagyja, valamint a beolvasási hely utcasorait is. Nem mutat várható kézbesítési dátumot.
 
 A YWE nyomkövetője nem nevez meg más futárszolgálatot, így YWE számával hozzáadott csomagnál a Peek nem mutat „Delivery with” sort, és a kézbesítésig a YWE nyomkövetőjénél marad. Ha a YWE nyomkövetője nem érhető el, a Peek közben nyomkövető szolgáltatásokat kérdez.
 

@@ -54,7 +54,7 @@ O rastreador da YWE lista cada movimentação com data, hora, deslocamento em re
 
 ## Quem entrega pacotes da YWE
 
-**Estados Unidos.** A própria YWE opera a última milha, por meio do que seu site chama de "Delivery Service Partner networks nationwide": equipes locais de entrega em qualquer ponto dos Estados Unidos que integram sua rede para entregar ou coletar pacotes. No código do Peek, o histórico da YWE vai do centro da YWE até sua porta e não menciona nenhuma outra transportadora.
+**Estados Unidos.** A própria YWE opera a última milha, por meio do que seu site chama de "Delivery Service Partner networks nationwide": equipes locais de entrega em qualquer ponto dos Estados Unidos que integram sua rede para entregar ou coletar pacotes. No código do Peek, o histórico da YWE vai do centro da YWE, ou da coleta no remetente, até sua porta e não menciona nenhuma outra transportadora.
 
 A YWE afirma ter começado em Los Angeles em 2024 e planeja cobrir a maior parte dos Estados Unidos até o fim de 2026.
 
@@ -68,7 +68,7 @@ A YWE afirma ter começado em Los Angeles em 2024 e planeja cobrir a maior parte
 
 **`NOT_FOUND`.** O rastreador da YWE mostra esse aviso quando não há registros para o número, citando causas possíveis: o pacote ainda não foi aceito ou bipado, o código está errado ou foi postado há tanto tempo que o histórico expirou. O Peek exibe "Aguardando YWE" e segue tentando. Confira o código na mensagem do vendedor: `YWE` e 14 dígitos. Se nada surgir após alguns dias, confirme com o vendedor se o pacote foi enviado.
 
-**Parado em `Shipping Order Created.`.** A YWE recebeu os dados da entrega, mas não o pacote. A primeira leitura da YWE acontece no centro dos Estados Unidos, então pergunte ao vendedor onde o envio está e quando foi despachado. Se veio da China, veja [como rastrear encomendas da China](guide:tracking-from-china).
+**Parado em `Shipping Order Created.`.** A YWE recebeu os dados da entrega, mas não o pacote. A primeira leitura da YWE acontece na coleta no remetente ou no centro dos Estados Unidos, então pergunte ao vendedor onde o envio está e quando foi despachado. Se veio da China, veja [como rastrear encomendas da China](guide:tracking-from-china).
 
 **Parado em `Container picked up by YWE,LAX01 Awaiting Item.`.** A YWE já retirou o contêiner, mas ainda não bipou seu pacote individualmente.
 
@@ -94,9 +94,9 @@ Para questões do pedido, procure o vendedor. Para a entrega em si, mande e-mail
 
 O [Peek](/) identifica códigos da YWE pelo formato — `YWE` e 14 dígitos, exclusivo dela no catálogo — e consulta diretamente o rastreador da YWE. Links do rastreador da YWE também funcionam. Não exige conta, CEP nem telefone.
 
-O Peek mostra o status, cada registro com cidade, estado e país e o horário da entrega. Registros repetidos são eliminados, assim como o nome de quem recebeu quando um evento de entrega traz esse dado.
+O Peek mostra o status, cada registro com cidade, estado e país e o horário da entrega. Registros repetidos são eliminados. Quando um evento de entrega traz o nome de quem recebeu, o nome fica nele para você; um link compartilhado mostra a entrega sem o nome.
 
-O rastreador da YWE também pode mostrar uma janela de entrega de duas horas durante o trajeto, um mapa com a posição do motorista e as fotos de entrega. O Peek omite esses itens e o endereço de rua das movimentações, e não mostra data prevista de entrega.
+O rastreador da YWE também pode mostrar uma data estimada de entrega durante o trajeto, um mapa com a posição do motorista e as fotos de entrega. O Peek omite esses itens e o endereço de rua das movimentações, e não mostra data prevista de entrega.
 
 Como o rastreador da YWE não cita outra transportadora, ao adicionar um código YWE o Peek não exibe a linha "Entrega por" e acompanha na YWE até a entrega. Se o rastreador da YWE ficar indisponível, o Peek consulta serviços de rastreamento nesse intervalo.
 

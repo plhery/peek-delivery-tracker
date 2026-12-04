@@ -54,7 +54,7 @@ Sledovanie YWE uvádza každý sken s dátumom a časom, posunom od GMT a mestom
 
 ## Kto doručuje zásielky YWE
 
-**Spojené štáty.** Poslednú míľu rieši YWE sama prostredníctvom toho, čo jej web nazýva „Delivery Service Partner networks nationwide“: miestnych doručovacích tímov, ktoré sa pripájajú k jej sieti po celých USA a doručujú alebo vyzdvihujú pre ňu zásielky. V kóde Peeku vedie história YWE z hubu YWE k vašim dverám a neuvádza žiadneho iného dopravcu.
+**Spojené štáty.** Poslednú míľu rieši YWE sama prostredníctvom toho, čo jej web nazýva „Delivery Service Partner networks nationwide“: miestnych doručovacích tímov, ktoré sa pripájajú k jej sieti po celých USA a doručujú alebo vyzdvihujú pre ňu zásielky. V kóde Peeku vedie história YWE z hubu YWE, alebo od vyzdvihnutia u odosielateľa, k vašim dverám a neuvádza žiadneho iného dopravcu.
 
 YWE uvádza, že začala v Los Angeles v roku 2024 a do konca roka 2026 plánuje pokryť väčšinu Spojených štátov.
 
@@ -68,7 +68,7 @@ YWE uvádza, že začala v Los Angeles v roku 2024 a do konca roka 2026 plánuje
 
 **`NOT_FOUND`.** Sledovanie YWE toto zobrazuje pre číslo, ku ktorému nemá skeny, a uvádza možné príčiny: zásielka ešte nebola prijatá alebo naskenovaná, číslo je nesprávne alebo bola odoslaná tak dávno, že sledovanie zmizlo. Peek zobrazuje „Waiting for YWE“ a naďalej kontroluje. Skontrolujte číslo podľa správy predajcu: YWE a 14 číslic. Ak po niekoľkých dňoch nič nepríde, opýtajte sa predajcu, či bola zásielka odoslaná.
 
-**Zaseknuté na `Shipping Order Created.`** YWE má údaje o doručení, nie zásielku. YWE prvýkrát skenuje zásielku až vo svojom americkom hube, opýtajte sa preto predajcu, kde zásielka teraz je a kedy bola odoslaná. Ak bola odoslaná z Číny, pozri [sledovanie zásielky z Číny](guide:tracking-from-china).
+**Zaseknuté na `Shipping Order Created.`** YWE má údaje o doručení, nie zásielku. YWE prvýkrát skenuje zásielku, keď ju vyzdvihne u odosielateľa alebo prevezme vo svojom americkom hube, opýtajte sa preto predajcu, kde zásielka teraz je a kedy bola odoslaná. Ak bola odoslaná z Číny, pozri [sledovanie zásielky z Číny](guide:tracking-from-china).
 
 **Zaseknuté na `Container picked up by YWE,LAX01 Awaiting Item.`** YWE má kontajner, ale vašu zásielku z neho ešte nevyskenovala.
 
@@ -94,9 +94,9 @@ Pre svoju objednávku sa pýtajte predajcu. Pre samotné doručenie napíšte YW
 
 [Peek](/) rozpozná číslo YWE podľa jeho tvaru, YWE a 14 číslic, ktorý žiadny iný dopravca v jeho katalógu nepoužíva, a podľa neho sa pýta sledovania YWE. Funguje aj odkaz na sledovanie YWE. Netreba účet, PSČ ani telefónne číslo.
 
-Peek zobrazuje stav, každý sken s mestom, štátom a krajinou a čas doručenia. Opakované skeny sa vynechávajú, rovnako ako meno osoby, ktorá zásielku prevzala, keď ho doručovací sken uvádza.
+Peek zobrazuje stav, každý sken s mestom, štátom a krajinou a čas doručenia. Opakované skeny sa vynechávajú. Keď doručovací sken uvádza, kto zásielku prevzal, meno v ňom pre vás zostáva; zdieľaný odkaz ukáže doručenie bez neho.
 
-Sledovanie YWE môže počas prepravy zobrazovať aj dvojhodinové doručovacie okno, mapu s polohou vodiča a fotografie doručenia. Peek ich vynecháva, rovnako ako uličné riadky miesta skenu. Nezobrazuje žiadny odhadovaný dátum doručenia.
+Sledovanie YWE môže počas prepravy zobrazovať aj odhadovaný dátum doručenia, mapu s polohou vodiča a fotografie doručenia. Peek ich vynecháva, rovnako ako uličné riadky miesta skenu. Nezobrazuje žiadny odhadovaný dátum doručenia.
 
 Sledovanie YWE neuvádza žiadneho iného dopravcu, takže pri zásielke pridanej pod jej číslom YWE Peek nezobrazuje riadok „Delivery with“ a zostáva pri sledovaní YWE až do doručenia. Ak sledovanie YWE nie je dostupné, Peek sa medzitým pýta sledovacích služieb.
 

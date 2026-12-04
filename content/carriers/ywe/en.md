@@ -54,7 +54,7 @@ YWE's tracker lists each scan with its date and time, its offset from GMT, and t
 
 ## Who delivers YWE parcels
 
-**United States.** YWE runs the last mile itself, through what its site calls "Delivery Service Partner networks nationwide": local delivery teams that join its network, anywhere in the US, to deliver or collect parcels for it. In Peek's code, a YWE history runs from YWE's hub to your door and names no other carrier.
+**United States.** YWE runs the last mile itself, through what its site calls "Delivery Service Partner networks nationwide": local delivery teams that join its network, anywhere in the US, to deliver or collect parcels for it. In Peek's code, a YWE history runs from YWE's hub, or from its pickup at the sender, to your door and names no other carrier.
 
 YWE says it started in Los Angeles in 2024 and plans to cover most of the United States by the end of 2026.
 
@@ -68,7 +68,7 @@ YWE says it started in Los Angeles in 2024 and plans to cover most of the United
 
 **`NOT_FOUND`.** YWE's tracker shows this for a number it has no scans for, and lists possible causes: the parcel hasn't been accepted or scanned yet, the number is wrong, or it was posted so long ago that its tracking is gone. Peek shows "Waiting for YWE" and keeps checking. Check the number against the seller's message: YWE and 14 digits. If nothing comes after a few days, ask the seller whether the parcel was sent.
 
-**Stuck on `Shipping Order Created.`** YWE has the delivery's details, not the parcel. YWE first scans a parcel at its US hub, so ask the seller where the parcel is now and when it was sent. If it was shipped from China, see [tracking a parcel from China](guide:tracking-from-china).
+**Stuck on `Shipping Order Created.`** YWE has the delivery's details, not the parcel. YWE first scans a parcel when it picks it up from the sender or receives it at its US hub, so ask the seller where the parcel is now and when it was sent. If it was shipped from China, see [tracking a parcel from China](guide:tracking-from-china).
 
 **Stuck on `Container picked up by YWE,LAX01 Awaiting Item.`** YWE has the container, but hasn't scanned your parcel out of it yet.
 
@@ -94,9 +94,9 @@ For your order, ask the seller. For the delivery itself, email YWE.
 
 [Peek](/) recognises a YWE number by its shape, YWE and 14 digits, which no other carrier in its catalog uses, and asks YWE's tracker by it. A link to YWE's tracker works too. No account, postcode or phone number is needed.
 
-Peek shows the status, each scan with its town, state and country, and the time of the delivery. Repeated scans are dropped, and so is the name of whoever took the parcel, when a delivery scan gives one.
+Peek shows the status, each scan with its town, state and country, and the time of the delivery. Repeated scans are dropped. When a delivery scan names whoever took the parcel, the name stays in that scan for you; a shared link shows the delivery without it.
 
-YWE's tracker can also show a two-hour delivery window while the parcel is in transit, a map with the driver's position and the delivery photos. Peek leaves those out, and the street lines of a scan's place. It shows no expected delivery date.
+YWE's tracker can also show an estimated delivery date while the parcel is in transit, a map with the driver's position and the delivery photos. Peek leaves those out, and the street lines of a scan's place. It shows no expected delivery date.
 
 YWE's tracker names no other carrier, so on a parcel added with its YWE number Peek shows no "Delivery with" line and stays with YWE's tracker up to the delivery. If YWE's tracker can't be reached, Peek asks tracking services in the meantime.
 

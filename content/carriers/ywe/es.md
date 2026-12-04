@@ -54,7 +54,7 @@ El localizador de YWE muestra cada escaneo con su fecha y hora, su diferencia re
 
 ## Quién entrega los paquetes de YWE
 
-**Estados Unidos.** En Estados Unidos, YWE gestiona por su cuenta la última milla mediante lo que su web denomina «Delivery Service Partner networks nationwide»: equipos locales de reparto asociados por todo el país que entregan o recogen paquetes dentro de su red. En el código de Peek, el historial de YWE va desde el centro estadounidense de YWE hasta la puerta del destinatario y no menciona a ningún otro transportista.
+**Estados Unidos.** En Estados Unidos, YWE gestiona por su cuenta la última milla mediante lo que su web denomina «Delivery Service Partner networks nationwide»: equipos locales de reparto asociados por todo el país que entregan o recogen paquetes dentro de su red. En el código de Peek, el historial de YWE va desde el centro estadounidense de YWE, o desde que YWE recoge el paquete del remitente, hasta la puerta del destinatario y no menciona a ningún otro transportista.
 
 En su página corporativa, YWE señala que comenzó en Los Ángeles en 2024 y que prevé cubrir la mayor parte de Estados Unidos para finales de 2026.
 
@@ -68,7 +68,7 @@ En su página corporativa, YWE señala que comenzó en Los Ángeles en 2024 y qu
 
 **`NOT_FOUND`.** El localizador de YWE enseña este aviso cuando no tiene registros para el número consultado y detalla las causas posibles: el paquete aún no ha sido admitido ni escaneado, el número está mal escrito o el envío es tan antiguo que el seguimiento ya no se conserva. Peek muestra «Esperando a YWE» y sigue consultando. Revisa el código frente al mensaje del vendedor: YWE y 14 dígitos. Si pasan varios días sin novedades, pregunta a la tienda si llegó a enviarlo.
 
-**Detenido en `Shipping Order Created.`** YWE tiene los datos electrónicos de la orden, pero no el paquete físico. Como YWE hace su primer escaneo al recibir la mercancía en su centro de Estados Unidos, pregunta al vendedor dónde está ahora el envío y cuándo salió. Si partió desde China hacia Estados Unidos, revisa [seguimiento de un paquete desde China](guide:tracking-from-china).
+**Detenido en `Shipping Order Created.`** YWE tiene los datos electrónicos de la orden, pero no el paquete físico. Como YWE hace su primer escaneo al recoger el paquete del remitente o al recibir la mercancía en su centro de Estados Unidos, pregunta al vendedor dónde está ahora el envío y cuándo salió. Si partió desde China hacia Estados Unidos, revisa [seguimiento de un paquete desde China](guide:tracking-from-china).
 
 **Detenido en `Container picked up by YWE,LAX01 Awaiting Item.`** YWE ya recogió en Estados Unidos el contenedor aéreo, pero todavía no ha escaneado tu paquete individual al descargarlo.
 
@@ -94,9 +94,9 @@ Para gestiones sobre tu pedido o devolución del dinero, acude al vendedor. Para
 
 [Peek](/) reconoce al instante un número de YWE por su estructura — YWE y 14 dígitos —, exclusiva dentro de su catálogo, y consulta directamente el localizador de YWE. También puedes pegar un enlace `yanwenexpress.com/tracking.html?label=` que lleve un número YWE. Peek no pide cuenta, código postal ni teléfono.
 
-Peek muestra el estado actual, cada escaneo con su localidad, estado y país y la hora exacta de entrega. Descarta los escaneos repetidos y omite del resumen el nombre de quien firmó o recogió el envío cuando el evento de entrega incluye uno.
+Peek muestra el estado actual, cada escaneo con su localidad, estado y país y la hora exacta de entrega. Descarta los escaneos repetidos. Cuando el evento de entrega nombra a quien firmó o recogió el envío, el nombre se queda en él para ti; un enlace compartido muestra la entrega sin el nombre.
 
-En su propia página, YWE también puede enseñar una franja estimada de dos horas mientras el paquete viaja por Estados Unidos, un mapa con la ubicación del repartidor y las fotos de entrega protegidas con el código ZIP. Peek prescinde de esos elementos y de las líneas de calle de cada escaneo, y no muestra fecha prevista de entrega.
+En su propia página, YWE también puede enseñar una fecha estimada de entrega mientras el paquete viaja por Estados Unidos, un mapa con la ubicación del repartidor y las fotos de entrega protegidas con el código ZIP. Peek prescinde de esos elementos y de las líneas de calle de cada escaneo, y no muestra fecha prevista de entrega.
 
 Como el localizador de YWE no nombra a ningún otro transportista, en un envío añadido por su número YWE Peek no muestra línea de «Entrega con» y mantiene la consulta en YWE hasta la entrega. Si el servidor de YWE no responde temporalmente, Peek recurre mientras tanto a servicios de seguimiento.
 

@@ -64,7 +64,7 @@ Pristatymas šeštadieniais nuo 09:00 iki 13:00 yra papildomai mokama paslauga m
 
 ## NACEX siunta neatvyko, vėluoja arba pažeista
 
-NACEX pretenzijas teikia jos klientas — paprastai parduotuvė, sudariusi siuntimo sutartį; bet koks grąžinimas vyksta per to kliento franšizės biurą.
+NACEX pretenzijas teikia jos klientas — paprastai parduotuvė, sudariusi siuntimo sutartį; bet koks pinigų grąžinimas vyksta per to kliento franšizės biurą.
 
 - **Neatvyko arba nejuda:** NACEX DUK nurodo rašyti el. paštu atencion.cliente@nacex.com arba skambinti 900 100 000, nenurodant, kiek laiko laukti prieš tai. Žr. [sekimas nesikeičia](guide:tracking-not-updating).
 - **Vėluoja:** NACEX klientas gali pateikti pretenziją per 31 dieną, jei pristatymas neatitiko įsigytos paslaugos.

@@ -44,7 +44,7 @@ NACEX ei avalda oma staatuste nimekirja. Need on hispaaniakeelsed sõnastused, m
 | `Solución de entrega en punto` | Suunatud NACEX-i väljastuspunkti. |
 | `Cambio de dirección` | „Aadressi muutus“: suunatud uuele aadressile. |
 | `Disponible en punto NACEX` | „Saadaval NACEX-i punktis“: valmis järeletulemiseks. |
-| `Contacta con agencia` | „Võta esindusega ühendust“: kohaletoimetav esindus palub sinuga ühendust võtta. |
+| `Contacta con agencia` | „Võta esindusega ühendust“: kohaletoimetav esindus palub sul endaga ühendust võtta. |
 | `Solucionado sin OK` | „Lahendatud ilma OK-ta“: suletud ilma kohaletoimetamiseta, näiteks tagastusega. |
 | `Entregado` | Kohale toimetatud. |
 

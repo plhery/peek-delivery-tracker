@@ -34,7 +34,7 @@ NACEX ne objavljuje popis svojih statusa. Ovo su španjolske formulacije koje Pe
 
 | NACEX status | Što znači za vas |
 | --- | --- |
-| `Notificado` | „Najavljeno“: bilješka oko prikupljanja, ne samo skeniranje. |
+| `Notificado` | „Najavljeno“: bilješka oko prikupljanja, a ne skeniranje. |
 | `Aceptada` | „Prihvaćeno“: NACEX ima paket. |
 | `En tránsito` | „U tranzitu“: kreće se između ureda i čvorišta NACEX-a. |
 | `En reparto` | „Na dostavi“: paket je kod dostavljača. |
@@ -44,7 +44,7 @@ NACEX ne objavljuje popis svojih statusa. Ovo su španjolske formulacije koje Pe
 | `Solución de entrega en punto` | Preusmjereno na NACEX točku preuzimanja. |
 | `Cambio de dirección` | „Promjena adrese“: preusmjereno na novu adresu. |
 | `Disponible en punto NACEX` | „Dostupno na NACEX točki“: spremno za preuzimanje. |
-| `Contacta con agencia` | „Kontaktirajte ured“: dostavni ured traži da im se javite. |
+| `Contacta con agencia` | „Kontaktirajte ured“: dostavni ured traži da mu se javite. |
 | `Solucionado sin OK` | „Riješeno bez OK“: zatvoreno bez dostave, primjerice povratom. |
 | `Entregado` | Dostavljeno. |
 

@@ -64,7 +64,7 @@ Sobotna dostava, od 09:00 do 13:00, je plačljiva dodatna storitev za kraje s fr
 
 ## Paket NACEX ni prispel, zamuja ali je poškodovan
 
-Reklamacije pri NACEX so namenjene njegovi stranki, običajno trgovini, ki je naročila prevoz; vsako vračilo poteka prek franšizne poslovalnice te stranke.
+Reklamacije pri NACEX so namenjene njegovi stranki, običajno trgovini, ki je naročila prevoz; vsako vračilo denarja poteka prek franšizne poslovalnice te stranke.
 
 - **Ni prispel ali se ne premika:** pogosta vprašanja NACEX svetujejo, da pišete na atencion.cliente@nacex.com ali pokličete 900 100 000, ne da bi navedla, koliko časa najprej počakati. Glejte [sledenje, ki se ne posodablja](guide:tracking-not-updating).
 - **Zamuja:** stranka NACEX lahko vloži reklamacijo v 31 dneh, če je bila dostava izven kupljene storitve.
@@ -112,7 +112,7 @@ Do 15 dni v franšizni poslovalnici NACEX, preden se vrne pošiljatelju; obvesti
 
 ### Ali lahko spremenim naslov dostave paketa NACEX?
 
-Da, s soglasjem plačljivega pošiljatelja (običajno trgovine): brezplačno znotraj istega franšiznega območja ali z doplačilom drugje. Če je pošiljatelj omogočil Pre-Alert, njegova povezava odpre My Preferred Delivery za izbiro drugega datuma, časovnega okna ali točke NACEX.shop.
+Da, s soglasjem pošiljatelja plačnika (običajno trgovine): brezplačno znotraj istega franšiznega območja ali z doplačilom drugje. Če je pošiljatelj omogočil Pre-Alert, njegova povezava odpre My Preferred Delivery za izbiro drugega datuma, časovnega okna ali točke NACEX.shop.
 
 :::sources
 - [NACEX: Tracking and Tracing](https://www.nacex.es/irSeguimiento.do) – deli številke, druge reference

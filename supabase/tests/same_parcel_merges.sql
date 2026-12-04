@@ -286,6 +286,49 @@ begin
 end;
 $$;
 
+-- The other parcel's "delivered" email joins a kept parcel told only that it was ready to collect, so it is not sent
+-- again. Its Live Activity's phone signed out since the merge: Undo still brings the parcel back, without the
+-- Live Activity.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, carrier_data) values
+  ('5a000000-0000-4000-8000-000000000131', '5a000000-0000-4000-8000-000000000001', '1000000000000000000131', 'planzer', '',
+    now() - interval '2 days', '{"shipment_number":"7300000131","piece_numbers":["1000000000000000000131"]}'),
+  ('5a000000-0000-4000-8000-000000000132', '5a000000-0000-4000-8000-000000000001', '427307300000131', 'planzer', '',
+    now() - interval '1 day', '{"shipment_number":"7300000131","piece_numbers":["1000000000000000000131"]}');
+insert into public.delivery_emails (user_id, package_id, stage, status, sent_at) values
+  ('5a000000-0000-4000-8000-000000000001', '5a000000-0000-4000-8000-000000000131', 'ready_for_pickup', 'sent', now()),
+  ('5a000000-0000-4000-8000-000000000001', '5a000000-0000-4000-8000-000000000132', 'ready_for_pickup', 'sent', now()),
+  ('5a000000-0000-4000-8000-000000000001', '5a000000-0000-4000-8000-000000000132', 'delivered', 'sent', now());
+insert into auth.sessions (id, user_id) values ('5a000000-0000-4000-8000-0000000000c2', '5a000000-0000-4000-8000-000000000001');
+insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
+  ('5a000000-0000-4000-8000-0000000000d2', '5a000000-0000-4000-8000-0000000000c2', '5a000000-0000-4000-8000-000000000001',
+    '5a000000-0000-4000-8000-0000000000e2', repeat('ef', 32), 'development');
+insert into public.live_activity_update_tokens (id, device_id, package_id, activity_id, token, environment) values
+  ('5a000000-0000-4000-8000-0000000000b2', '5a000000-0000-4000-8000-0000000000d2', '5a000000-0000-4000-8000-000000000132',
+    'signed-out', repeat('12', 32), 'development');
+do $$
+begin
+  if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 1 then
+    raise exception 'The box and its shipment did not merge';
+  end if;
+  if exists (select 1 from public.packages where id = '5a000000-0000-4000-8000-000000000132') then
+    raise exception 'The shipment is still there';
+  end if;
+  if (select array_agg(stage order by stage) from public.delivery_emails
+      where package_id = '5a000000-0000-4000-8000-000000000131') <> array['delivered', 'ready_for_pickup'] then
+    raise exception 'The other parcel''s delivered email did not join the kept one';
+  end if;
+  delete from public.live_activity_devices where id = '5a000000-0000-4000-8000-0000000000d2';
+  if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000131') is distinct from '5a000000-0000-4000-8000-000000000132' then
+    raise exception 'Undo failed once the Live Activity''s phone signed out';
+  end if;
+  if exists (select 1 from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b2')
+      or (select count(*) from public.delivery_emails where package_id = '5a000000-0000-4000-8000-000000000132') <> 2
+      or (select count(*) from public.delivery_emails where package_id = '5a000000-0000-4000-8000-000000000131') <> 1 then
+    raise exception 'Undo did not give each parcel its own emails, or brought back a signed-out Live Activity';
+  end if;
+end;
+$$;
+
 -- Scans alone: two parcels with the same three scans are suggested to each other; one whose four scans overlap
 -- another's by three only is not; one whose three scans are all among another's five is.
 insert into public.packages (id, user_id, tracking_number, carrier, created_at) values

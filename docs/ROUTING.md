@@ -547,13 +547,13 @@ per account, each account's longest due, every 2 minutes. It lists every open pa
 as the database's API ends each answer at its row limit, and checks the parcels it takes the longest due
 first, accounts' and lookups' alike, an account's parcel as if it had come due 30 minutes earlier: when the worker
 falls behind by less than that, accounts' parcels wait for no lookup, and behind by more, every kind waits about as
-long past its cadence, accounts' parcels 30 minutes less. It checks two
+long past its cadence, accounts' parcels 30 minutes less. It checks three
 parcels at once, never two of one account, one number, one carrier (carriers on one adapter count as one; a parcel
 handed over, or whose earlier leg answered last, holds that carrier too) or one universal provider tracking them (for a parcel whose carrier has no adapter of its own and no provider named yet, the
 provider its plan asks first), so each keeps the pace of one check at a time: the run starts the first parcel in
 its order that shares none of these with the checks under way, the readers' lane's included (below). At most two checks
 whose lookups are expected to open a browser (the parcel's last lookup did, or its carrier has nothing else) run at once
-across both. A merge with a parcel's other leg and its news go out one check at a time, as the checks end; news waits
+across the run and the readers' lane. A merge with a parcel's other leg and its news go out one check at a time, as the checks end; news waits
 while another check, the run's or a reader's, has stored its parcel and not merged it yet. A carrier the catalog spaces out (`tracking.refresh`) gives its places in the run first to
 its parcels out for delivery today or expected today, as its own pacing may refuse the run's later
 lookups (Poste Italiane's searches an hour); every other parcel keeps its place. Lookups nobody follows are listed without their stored scans, which their cadence doesn't

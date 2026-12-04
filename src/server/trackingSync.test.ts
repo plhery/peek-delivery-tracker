@@ -3664,7 +3664,7 @@ describe('TrackingSyncService', () => {
     expect(notifier.dispatch.mock.invocationCallOrder[0]).toBeGreaterThan(client.autoLinkPackages.mock.invocationCallOrder[1]!);
   });
 
-  describe('two checks at once', () => {
+  describe('three checks at once', () => {
     // A carrier whose answers the test gives, by carrier and number, and the lookups asked so far.
     const answers = () => {
       const pending = new Map<string, (result: CarrierResult) => void>();
@@ -3687,19 +3687,44 @@ describe('TrackingSyncService', () => {
     const at = () => new Date('2026-09-04T10:00:00Z');
     const pause = () => new Promise((resolve) => setTimeout(resolve, 10));
     const three = () => [parcel('a', 'a', 'ctt', 'TEST0001'), parcel('b', 'b', 'la-poste', 'TEST0002'), parcel('c', 'c', 'gls-de', 'TEST0003')];
+    const four = () => [...three(), parcel('e', 'e', 'swiss-post', 'TEST0005')];
+    const fourLookups = ['ctt TEST0001', 'la-poste TEST0002', 'gls-de TEST0003', 'swiss-post TEST0005'];
 
-    it('checks two parcels at once, and starts the next when one ends', async () => {
+    it('checks three parcels at once, and starts the next when one ends', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient(three());
+      const client = fakeClient(four());
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
-      await vi.waitFor(() => expect(asked).toHaveLength(2));
-      expect([...asked].sort()).toEqual(['ctt TEST0001', 'la-poste TEST0002']);
-      await answer('la-poste TEST0002');
       await vi.waitFor(() => expect(asked).toHaveLength(3));
-      expect(asked[2]).toBe('gls-de TEST0003');
-      await answer('gls-de TEST0003');
+      const fourth = fourLookups.filter((lookup) => !asked.includes(lookup));
+      expect(fourth).toHaveLength(1);
+      await pause();
+      expect(asked).toHaveLength(3);
+      await answer(asked[1]);
+      await vi.waitFor(() => expect(asked).toHaveLength(4));
+      expect(asked[3]).toBe(fourth[0]);
+      for (const lookup of [asked[0], asked[2], asked[3]]) await answer(lookup);
+      await expect(running).resolves.toMatchObject({ checked: 4, updated: 4 });
+    });
+
+    it('checks no more than two parcels at once whose lookups open a browser', async () => {
+      const { adapter, asked, answer } = answers();
+      const browsing = (id: string, carrier: string, number: string): JsonObject => ({ ...parcel(id, id, carrier, number),
+        carrier_data: { routing: { version: 1, configured_carrier: carrier, browser_check: true } } });
+      const client = fakeClient([browsing('a', 'ctt', 'TEST0001'), browsing('b', 'la-poste', 'TEST0002'),
+        browsing('c', 'gls-de', 'TEST0003'), parcel('e', 'e', 'swiss-post', 'TEST0005')]);
+      const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
+      // The third lane takes the next parcel whose lookups open none.
+      await vi.waitFor(() => expect(asked).toHaveLength(3));
+      expect([...asked].sort()).toEqual(['ctt TEST0001', 'la-poste TEST0002', 'swiss-post TEST0005']);
+      await answer('swiss-post TEST0005');
+      await pause();
+      expect(asked).toHaveLength(3);
       await answer('ctt TEST0001');
-      await expect(running).resolves.toMatchObject({ checked: 3, updated: 3 });
+      await vi.waitFor(() => expect(asked).toHaveLength(4));
+      expect(asked[3]).toBe('gls-de TEST0003');
+      await answer('la-poste TEST0002');
+      await answer('gls-de TEST0003');
+      await expect(running).resolves.toMatchObject({ checked: 4 });
     });
 
     it.each([
@@ -3783,61 +3808,71 @@ describe('TrackingSyncService', () => {
 
     it('checks an out-for-delivery parcel in its place when no check waits ahead', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient([...three(), delivering('d')]);
+      const client = fakeClient([...four(), delivering('d')]);
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at).sync();
-      await vi.waitFor(() => expect(asked).toHaveLength(2));
-      expect([...asked].sort()).toEqual(['ctt TEST0001', 'la-poste TEST0002']);
-      await answer('la-poste TEST0002');
       await vi.waitFor(() => expect(asked).toHaveLength(3));
-      expect(asked[2]).toBe('gls-de TEST0003');
+      expect(asked).toContain('ctt TEST0001');
+      const fourth = fourLookups.filter((lookup) => !asked.includes(lookup));
+      // While the parcel sharing its carrier is checked, the last parcel takes the lane that frees.
+      const other = asked.find((lookup) => lookup !== 'ctt TEST0001')!;
+      await answer(other);
+      await vi.waitFor(() => expect(asked).toHaveLength(4));
+      expect(asked[3]).toBe(fourth[0]);
       await answer('ctt TEST0001');
-      await answer('ctt TEST0004');
-      await answer('gls-de TEST0003');
+      await vi.waitFor(() => expect(asked).toHaveLength(5));
+      expect(asked[4]).toBe('ctt TEST0004');
+      for (const lookup of asked.filter((lookup) => lookup !== other && lookup !== 'ctt TEST0001')) await answer(lookup);
       const summary = await running;
-      expect(summary).toMatchObject({ checked: 4 });
+      expect(summary).toMatchObject({ checked: 5 });
       expect(summary).not.toHaveProperty('last_mile_first');
     });
 
     it('at shutdown, starts no other check, sends the news of those under way and fails once they end', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient(three());
+      const client = fakeClient(four());
       const notifier = { dispatch: vi.fn().mockResolvedValue({ sent: 0, failed: 0, expired: 0 }) };
       const stopping = new AbortController();
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, notifier as never, at)
         .sync({ trigger: 'scheduled', stopping: stopping.signal });
       running.catch(() => undefined);
-      await vi.waitFor(() => expect(asked).toHaveLength(2));
+      await vi.waitFor(() => expect(asked).toHaveLength(3));
       stopping.abort(new WorkerShutdown());
       let settled = false;
       void running.catch(() => undefined).finally(() => { settled = true; });
-      await answer('ctt TEST0001');
+      const started = [...asked];
+      await answer(started[0]);
       await pause();
       expect(settled).toBe(false);
-      await answer('la-poste TEST0002');
+      await answer(started[1]);
+      await pause();
+      expect(settled).toBe(false);
+      await answer(started[2]);
       await expect(running).rejects.toBeInstanceOf(WorkerShutdown);
-      expect(asked).toHaveLength(2);
-      expect(client.completeSyncAttempt).toHaveBeenCalledTimes(2);
-      expect(notifier.dispatch).toHaveBeenCalledTimes(2);
+      expect(asked).toHaveLength(3);
+      expect(client.completeSyncAttempt).toHaveBeenCalledTimes(3);
+      expect(notifier.dispatch).toHaveBeenCalledTimes(3);
     });
 
-    it('fails the run once the other check under way ends, when one fails', async () => {
+    it('fails the run once the other checks under way end, when one fails', async () => {
       const { adapter, asked, answer } = answers();
-      const client = fakeClient(three());
+      const client = fakeClient(four());
       const lease = new AbortController();
       const running = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, at)
         .sync({ trigger: 'scheduled', signal: lease.signal });
       let settled = false;
       void running.catch(() => undefined).finally(() => { settled = true; });
-      await vi.waitFor(() => expect(asked).toHaveLength(2));
+      await vi.waitFor(() => expect(asked).toHaveLength(3));
       const lost = new Error('lease lost');
       lease.abort(lost);
-      await answer('ctt TEST0001');
+      const started = [...asked];
+      await answer(started[0]);
       await pause();
-      expect(asked).toHaveLength(2);
+      expect(asked).toHaveLength(3);
       expect(settled).toBe(false);
-      await answer('la-poste TEST0002');
+      await answer(started[1]);
+      await answer(started[2]);
       await expect(running).rejects.toBe(lost);
-      expect(asked).toHaveLength(2);
+      expect(asked).toHaveLength(3);
     });
   });
 

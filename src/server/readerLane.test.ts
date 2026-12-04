@@ -140,7 +140,7 @@ describe('the limits the lanes share', () => {
     expect(gated.peak()).toBe(1);
   });
 
-  it('runs no more browser checks at once than the run\'s lanes, and a reader\'s other checks at once', async () => {
+  it('runs no more than two browser checks at once, and a reader\'s other checks beside them', async () => {
     const gated = gatedAdapter();
     const { sync } = service([parcel('a', 'one', 'la-poste', 'TEST0001', inBrowser), parcel('c', 'three', 'ups', '1Z0000000000000003', inBrowser)],
       gated.adapter);

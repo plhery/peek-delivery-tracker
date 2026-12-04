@@ -106,13 +106,16 @@ const MAX_PACKAGES_PER_OWNER_PER_SYNC = 5;
  * and checks queued meanwhile, such as a link opened, go between runs.
  */
 const SCHEDULED_RUN_BUDGET_MS = 4 * 60_000;
-/** A scheduled run checks this many parcels at once, no two sharing what checkKeys names. */
-const SCHEDULED_RUN_LANES = 2;
+/**
+ * A scheduled run checks this many parcels at once, no two sharing what checkKeys names. Each carrier and provider
+ * still answers one check at a time; a third lane keeps a run well inside the 2 minutes between runs.
+ */
+const SCHEDULED_RUN_LANES = 3;
 /**
  * Checks whose lookups are expected to open a browser that run at once, across the run's lanes and the readers'
- * (background.ts): as many as the run's lanes, all that ran at once before the readers had a lane.
+ * (background.ts): two, all that ran at once before the readers had a lane.
  */
-const BROWSER_CHECKS = SCHEDULED_RUN_LANES;
+const BROWSER_CHECKS = 2;
 /**
  * One-off parcels have no owner: a scheduled run checks this many of them, all together, the
  * longest due first. A run that checks them all and leaves more due is queued again at once.

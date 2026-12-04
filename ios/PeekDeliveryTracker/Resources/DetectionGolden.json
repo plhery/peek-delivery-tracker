@@ -66244,6 +66244,38 @@
     ]
   },
   {
+    "input": "660009952749",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-ch",
+      "mondial-relay",
+      "gls-fr",
+      "colis-prive",
+      "gls-de",
+      "mrw",
+      "brt",
+      "purolator",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "gls-at",
+      "gls-nl",
+      "gls-pl",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "purolator",
+      "brt"
+    ]
+  },
+  {
     "input": "660032157360",
     "carrier": "unknown",
     "confidence": "low",
@@ -72036,6 +72068,28 @@
       "mondial-relay",
       "colisweb",
       "heppner"
+    ]
+  },
+  {
+    "input": "770012513158",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -97591,6 +97645,7 @@
       "intl-post"
     ],
     "asked": [
+      "macau-post",
       "chronopost"
     ]
   },
@@ -99857,6 +99912,12 @@
   },
   {
     "input": "FWN6EB",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
+    "input": "FX0000224946636",
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
@@ -105884,6 +105945,12 @@
     ]
   },
   {
+    "input": "KH-HBA-08997921",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "KI0646202929",
     "carrier": "unknown",
     "confidence": "low",
@@ -108108,6 +108175,14 @@
     "confidence": "high",
     "candidates": [
       "swiss-post"
+    ]
+  },
+  {
+    "input": "LT141292867SG",
+    "carrier": "singapore-post",
+    "confidence": "high",
+    "candidates": [
+      "singapore-post"
     ]
   },
   {
@@ -127968,6 +128043,17 @@
     ]
   },
   {
+    "input": "ZH09288013322",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
+    ]
+  },
+  {
     "input": "ZH132121855MX",
     "carrier": "intl-post",
     "confidence": "high",
@@ -128675,6 +128761,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "ZZ08117809762",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste"
+    ],
+    "asked": [
+      "la-poste"
+    ]
   },
   {
     "input": "ZZ99999980-7",

@@ -2226,6 +2226,15 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "domains": [
+          "gls-group.eu",
+          "gls-group.com"
+        ],
+        "pathPattern": "^/track/",
+        "path": "^/track/([A-Za-z0-9]+)/?$",
+        "detectFromNumber": true
+      },
+      {
+        "domains": [
           "gls-pakete.de"
         ],
         "params": [
@@ -23028,7 +23037,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Lagos",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "courier-plus-ng"
     },
     "linkRules": [
       {
@@ -27328,12 +27337,13 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Riyadh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kwick-box"
     },
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.kwick-box.com/",
-    "helpUrl": "https://www.kwick-box.com/en/contactUs/"
+    "helpUrl": "https://www.kwick-box.com/en/contactUs/",
+    "trackingUrlTemplate": "https://www.kwick-box.com/{trackingNumber}/"
   },
   "labaih": {
     "displayName": "LaBaih",
@@ -41016,9 +41026,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "shipx-asia"
     },
-    "trackingUrlTemplate": "https://shipx.asia/toolkit/shipment-tracker?trackingNumber={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -41166,7 +41175,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jerusalem",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tapuz-delivery"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -42241,7 +42250,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cititrans"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -42690,7 +42699,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ecohai"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -42756,7 +42765,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "pago"
     },
     "trackingUrlTemplate": "https://www.szpago.com/?number={trackingNumber}",
     "linkRules": [
@@ -43835,7 +43844,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "auexpress"
     },
     "trackingUrlTemplate": "https://www.auexpress.com/tracking?OrderId={trackingNumber}",
     "linkRules": [
@@ -44921,7 +44930,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "bee-fast"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -45555,11 +45564,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Macau",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "macau-post",
+      "recognitionRank": 663
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.ctt.gov.mo/macaupost/contents/MailTrack.aspx?lang=en",
+    "detectionRules": [
+      {
+        "pattern": "^[A-Z]{2}\\d{9}MO$",
+        "confidence": "low",
+        "checksum": "s10",
+        "preferred": true
+      }
+    ],
+    "trackingSearchUrl": "https://www.ctt.gov.mo/MacauPost/Contents/MailTrack.aspx?lang=en-us",
     "helpUrl": "https://www.ctt.gov.mo/MacauPost/Contents/Comments.aspx?lang=en-us"
   },
   "mikropakket": {
@@ -45786,12 +45803,13 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "swftbox"
     },
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://t.swftbox.com/",
-    "helpUrl": "https://www.swftbox.com/contactus"
+    "helpUrl": "https://www.swftbox.com/contactus",
+    "trackingUrlTemplate": "https://t.swftbox.com/{trackingNumber}"
   },
   "tolos": {
     "displayName": "Tolos",
@@ -46297,7 +46315,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ljx-express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -49572,7 +49590,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Moscow",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "express-ru"
     },
     "linkRules": [],
     "detectionRules": [
@@ -50612,7 +50630,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "topnic"
     },
     "trackingUrlTemplate": "https://topnic.com.hk/order-tracking/{trackingNumber}",
     "linkRules": [
@@ -53389,7 +53407,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kuala_Lumpur",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "teleport"
     },
     "trackingUrlTemplate": "https://www.teleport.asia/track?tracking_number={trackingNumber}",
     "linkRules": [
@@ -57265,7 +57283,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Mexico_City",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "buho-logistics"
     },
     "trackingUrlTemplate": "https://tracking.buhologistics.com/?id={trackingNumber}",
     "linkRules": [
@@ -57554,7 +57572,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Copenhagen",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "freja"
     },
     "trackingUrlTemplate": "https://en.freja.com/online-services/track-and-trace-road/?{trackingNumber}",
     "linkRules": [],
@@ -58673,7 +58691,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kurly-nextmile"
     },
     "trackingUrlTemplate": "https://www.kurlynextmile.com/information/invoice?invoice_no={trackingNumber}",
     "linkRules": [
@@ -59809,7 +59827,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Copenhagen",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "scan-global-logistics"
     },
     "trackingUrlTemplate": "https://tracking.scangl.com/{trackingNumber}",
     "linkRules": [
@@ -62720,7 +62738,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Cairo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "khazenly"
     },
     "trackingUrlTemplate": "https://track.khazenly.com/?referenceNumber={trackingNumber}",
     "linkRules": [
@@ -64187,7 +64205,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "asl-asia"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -64635,7 +64653,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Perth",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "line-1-logistics"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -73821,7 +73839,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "futa-express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -80145,9 +80163,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hx-express"
     },
-    "trackingUrlTemplate": "https://www.hx-ep.com/",
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.hx-ep.com/"
@@ -80649,10 +80666,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "solitair"
     },
-    "trackingUrlTemplate": "https://flighttracker.solitairholding.com/v2/{trackingNumber}",
+    "trackingUrlTemplate": "https://flighttracker.solitairholding.com/#{trackingNumber}",
     "linkRules": [
+      {
+        "domains": [
+          "flighttracker.solitairholding.com"
+        ],
+        "pathPattern": "^/?$",
+        "fragment": "^(\\d{3}-?\\d{8})$"
+      },
       {
         "domains": [
           "flighttracker.solitairholding.com"

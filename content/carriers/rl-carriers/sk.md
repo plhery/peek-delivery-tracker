@@ -31,17 +31,17 @@ Vyhľadávač R+L sumarizuje zásielku nad jej históriou a potom uvádza každ�
 
 | R+L uvádza | Čo to znamená pre vás | Peek zobrazuje |
 | --- | --- | --- |
-| `Picked Up in …` | R+L vyzdvihlo náklad od odosielateľa, v meste odosielateľa. Peek zobrazí celé znenie, ale mesto nepreberá ako miesto riadku. | "Received by carrier" |
-| `Arrived at origin terminal` | Dorazilo na terminál R+L na strane odosielateľa. | "In transit" |
-| `Departed … in route to …` | Odišlo z jedného terminálu do ďalšieho alebo do cieľového terminálu. | "In transit" |
-| `Arrived at …` | Dorazilo na terminál po ceste, pomenovaný podľa svojho mesta. | "In transit" |
-| `Arrived at destination terminal` | Je na termináli na vašej strane, poslednej zastávke pred doručením. | "In transit" |
-| `Shipment Delayed` | Niečo ho zdržalo. Súhrn R+L potom zásielku označí ako oneskorenú a zachová očakávaný deň doručenia. | "In transit" |
-| `Delivered` | Doručené. | "Delivered" |
+| `Picked Up in …` | R+L vyzdvihlo náklad od odosielateľa, v meste odosielateľa. Peek zobrazí celé znenie, ale mesto nepreberá ako miesto riadku. | „Received by carrier“ |
+| `Arrived at origin terminal` | Dorazilo na terminál R+L na strane odosielateľa. | „In transit“ |
+| `Departed … in route to …` | Odišlo z jedného terminálu do ďalšieho alebo do cieľového terminálu. | „In transit“ |
+| `Arrived at …` | Dorazilo na terminál po ceste, pomenovaný podľa svojho mesta. | „In transit“ |
+| `Arrived at destination terminal` | Je na termináli na vašej strane, poslednej zastávke pred doručením. | „In transit“ |
+| `Shipment Delayed` | Niečo ho zdržalo. Súhrn R+L potom zásielku označí ako oneskorenú a zachová očakávaný deň doručenia. | „In transit“ |
+| `Delivered` | Doručené. | „Delivered“ |
 
-**Súhrn.** Nad riadkami vyhľadávač R+L označuje zásielku ako na ceste, oneskorenú alebo doručenú. Keď je tento súhrn ďalej než riadky, Peek sa riadi súhrnom: zásielka zhrnutá ako doručená zobrazí "Delivered", aj keď najnovší riadok to nehovorí. Keď má vyhľadávač súhrn, ale zatiaľ žiadne riadky, Peek zobrazí iba stav.
+**Súhrn.** Nad riadkami vyhľadávač R+L označuje zásielku ako na ceste, oneskorenú alebo doručenú. Keď je tento súhrn ďalej než riadky, Peek sa riadi súhrnom: zásielka zhrnutá ako doručená zobrazí „Delivered“, aj keď najnovší riadok to nehovorí. Keď má vyhľadávač súhrn, ale zatiaľ žiadne riadky, Peek zobrazí iba stav.
 
-Kód Peeku nepozná žiadne znenie R+L pre rozvoz, neúspešné doručenie, problém alebo vrátenie. Ostatné riadky sa riadia pravidlami, ktoré Peek používa pre každého prepravcu. Riadok, ktorý žiadne z nich neprečíta, sa stále zobrazuje tak, ako je napísaný, a ráta sa ako správa, že sa náklad hýbe ("In transit"); po doručení nič nemení. Viac vo [vysvetlení stavov sledovania](guide:tracking-statuses).
+Kód Peeku nepozná žiadne znenie R+L pre rozvoz, neúspešné doručenie, problém alebo vrátenie. Ostatné riadky sa riadia pravidlami, ktoré Peek používa pre každého prepravcu. Riadok, ktorý žiadne z nich neprečíta, sa stále zobrazuje tak, ako je napísaný, a ráta sa ako správa, že sa náklad hýbe („In transit“); po doručení nič nemení. Viac vo [vysvetlení stavov sledovania](guide:tracking-statuses).
 
 ## Ako R+L Carriers doručuje
 
@@ -51,11 +51,11 @@ Táto stránka neposkytuje doručovacie časy, dohadovanie doručenia, pokusy an
 
 ## Zásielka R+L Carriers nenájdená, meškajúca, poškodená alebo stratená
 
-**Nenájdené.** Pre PRO, ktoré nepozná, odpovedá vyhľadávač R+L `No records found for Number:` a za ním PRO s `I` vpredu. Peek potom pre PRO vedené pod R+L Carriers zobrazí "Waiting for R+L Carriers" a opýta sa znova neskôr. Skontrolujte každú číslicu podľa e-mailu z obchodu. Ak je číslo správne, opýtajte sa odosielateľa, či R+L náklad vyzdvihlo.
+**Nenájdené.** Pre PRO, ktoré nepozná, odpovedá vyhľadávač R+L `No records found for Number:` a za ním PRO s `I` vpredu. Peek potom pre PRO vedené pod R+L Carriers zobrazí „Waiting for R+L Carriers“ a opýta sa znova neskôr. Skontrolujte každú číslicu podľa e-mailu z obchodu. Ak je číslo správne, opýtajte sa odosielateľa, či R+L náklad vyzdvihlo.
 
-**Jedna číslica je zle.** Pre PRO, pri ktorom nesedí kontrolná číslica, odpovedá vyhľadávač R+L číslom PRO a za ním `Pro number failed check digit validation.` Peek potom zobrazí "Check the tracking number". Porovnajte číslo číslicu po číslici s e-mailom obchodu alebo prepravnými dokladmi.
+**Jedna číslica je zle.** Pre PRO, pri ktorom nesedí kontrolná číslica, odpovedá vyhľadávač R+L číslom PRO a za ním `Pro number failed check digit validation.` Peek potom zobrazí „Check the tracking number“. Porovnajte číslo číslicu po číslici s e-mailom obchodu alebo prepravnými dokladmi.
 
-**Meškajúca alebo sa neaktualizuje.** Po `Shipment Delayed` drží Peek zásielku v stave "In transit" s očakávaným dňom od R+L. Po štyroch dňoch bez nového riadku dostane zásielka zobrazujúca "Received by carrier" alebo "In transit" označenie s dňom svojho posledného riadku ("No tracking update since Mon 12 Oct"). Opýtajte sa obchodu alebo odosielateľa. Pozrite si [sledovanie, ktoré sa neaktualizuje](guide:tracking-not-updating).
+**Meškajúca alebo sa neaktualizuje.** Po `Shipment Delayed` drží Peek zásielku v stave „In transit“ s očakávaným dňom od R+L. Po štyroch dňoch bez nového riadku dostane zásielka zobrazujúca „Received by carrier“ alebo „In transit“ označenie s dňom svojho posledného riadku („No tracking update since Mon 12 Oct“). Opýtajte sa obchodu alebo odosielateľa. Pozrite si [sledovanie, ktoré sa neaktualizuje](guide:tracking-not-updating).
 
 **Poškodené, neúplné alebo stratené.** Povedzte to najprv obchodu alebo odosielateľovi: oni prepravu objednali. Pre náklad prepravovaný autodopravcom medzi štátmi USA stanovuje federálny zákon tieto pravidlá:
 
@@ -79,17 +79,17 @@ R+L prepravuje náklad pre toho, kto ho objednal, preto sa opýtajte najskôr ic
 
 ## Sledujte zásielku R+L Carriers s Peekom
 
-Tvar deväťmiestneho PRO Peeku nepovie, že patrí R+L: deväť číslic sedí aj iným prepravcom. Napriek tomu ho vložte: Peek sleduje viac než 4 500 prepravcov. Pre dve písmená a sedem číslic sa Peek opýta R+L hneď a zobrazí "R+L Carriers has this parcel.", keď R+L PRO pozná. Pre deväť číslic zadaných s pomlčkou pred kontrolnou číslicou zaradí Peek R+L medzi vhodných prepravcov a opýta sa ho spolu s TNT, TForce Freight a XPO. Peek pri pridaní čísla pomlčku odstráni a pre deväť číslic bez pomlčky sa pýta TNT, TForce Freight a XPO, keď číslo prejde ich kontrolou, ale nie R+L: stlačte "Change" a vyhľadajte R+L Carriers podľa názvu. Pri zásielke, ktorú ste už pridali, použite "Change carrier". Ak potom sledovacia služba ukáže pohyb nákladu a uvedie R+L Carriers, zaradí Peek zásielku pod R+L a pri neskorších kontrolách sa pýta vyhľadávača R+L.
+Tvar deväťmiestneho PRO Peeku nepovie, že patrí R+L: deväť číslic sedí aj iným prepravcom. Napriek tomu ho vložte: Peek sleduje viac než 4 500 prepravcov. Pre dve písmená a sedem číslic sa Peek opýta R+L hneď a zobrazí „R+L Carriers has this parcel.“, keď R+L PRO pozná. Pre deväť číslic zadaných s pomlčkou pred kontrolnou číslicou zaradí Peek R+L medzi vhodných prepravcov a opýta sa ho spolu s TNT, TForce Freight a XPO. Peek pri pridaní čísla pomlčku odstráni a pre deväť číslic bez pomlčky sa pýta TNT, TForce Freight a XPO, keď číslo prejde ich kontrolou, ale nie R+L: stlačte „Change“ a vyhľadajte R+L Carriers podľa názvu. Pri zásielke, ktorú ste už pridali, použite „Change carrier“. Ak potom sledovacia služba ukáže pohyb nákladu a uvedie R+L Carriers, zaradí Peek zásielku pod R+L a pri neskorších kontrolách sa pýta vyhľadávača R+L.
 
-S `I` vpredu číslo sedí k R+L Carriers a Australia Post: Peek sa opýta oboch a zaradí zásielku pod toho, kto ho pozná. Funguje aj odkaz na stránku sledovania zásielok R+L s PRO v ňom (`pro=`): Peek okamžite určí R+L ("Detected carrier").
+S `I` vpredu číslo sedí k R+L Carriers a Australia Post: Peek sa opýta R+L, nie Australia Post, a zaradí zásielku pod R+L, keď R+L PRO pozná. Funguje aj odkaz na stránku sledovania zásielok R+L s PRO v ňom (`pro=`): Peek okamžite určí R+L („Detected carrier“).
 
-Peek sa pýta vyhľadávača R+L len podľa PRO: bez účtu alebo PSČ. Zobrazuje stav, každý riadok (s mestom a štátom terminálu, keď ich riadok uvádza), očakávaný deň doručenia a hmotnosť vo vašich jednotkách (R+L udáva libry). Ukazuje vám meno príjemcu (zdieľaný odkaz ho vynecháva). Vynecháva počet kusov, referencie, odosielateľa, adresu príjemcu, číslo nákladného listu a dokumenty. Vyhľadávač R+L nedáva Peeku žiadny doklad o doručení. "Open the R+L Carriers website" na stránke zásielky otvorí PRO vo vyhľadávači R+L.
+Peek sa pýta vyhľadávača R+L len podľa PRO: bez účtu alebo PSČ. Zobrazuje stav, každý riadok (s mestom a štátom terminálu, keď ich riadok uvádza), očakávaný deň doručenia a hmotnosť vo vašich jednotkách (R+L udáva libry). Ukazuje vám meno príjemcu a, kým je zásielka na ceste, mesto príjemcu na mape (zdieľaný odkaz vynecháva oboje). Vynecháva počet kusov, referencie, odosielateľa, zvyšok adresy príjemcu, číslo nákladného listu a dokumenty. Vyhľadávač R+L nedáva Peeku žiadny doklad o doručení. „Open the R+L Carriers website“ na stránke zásielky otvorí PRO vo vyhľadávači R+L.
 
 Keď vyhľadávač R+L nie je dostupný alebo nemôže zásielku prečítať, Peek sa pýta [sledovacích služieb](guide:universal-tracker) a zobrazuje ich históriu ich vlastnými slovami.
 
 Riadky R+L majú dátum a čas, ale žiadne časové pásmo. Peek číta každý podľa hodín mesta terminálu, inak štátu terminálu (hlavného, keď má štát viac než jedno), inak riadku pred ním alebo po ňom, inak podľa východného času (Eastern time), a zobrazuje každý čas v časovom pásme vášho zariadenia.
 
-Peek kontroluje až každých 10 minút, kým máte zásielku otvorenú alebo v deň jej doručenia so zapnutými oznámeniami, kým odpovedá vlastné sledovanie R+L (iba cez sledovacie služby každú hodinu, každé 3 hodiny po pokojnom dni a až každých 15 minút v deň doručenia); inak, a hneď ako zásielka dva dni nemala žiaden nový riadok (12 hodín, kým stále zobrazuje "Label created" alebo "Received by carrier"), kontroluje každú hodinu, a každých 6 hodín po siedmich dňoch bez správ pri "Label created". Keď má zásielka vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz zásielky, Peek ju kontroluje každých 6 hodín, aj keď je zásielka v rozvoze. Môže vás upozorňovať na "Every scan", "Important steps" alebo "Delivery only". Peek nemôže za vás kontaktovať R+L, obchod ani odosielateľa, objednať doručenie ani podať reklamáciu.
+Peek kontroluje až každých 10 minút, kým máte zásielku otvorenú alebo v deň jej doručenia so zapnutými oznámeniami, kým odpovedá vlastné sledovanie R+L (iba cez sledovacie služby každú hodinu, každé 3 hodiny po pokojnom dni a až každých 15 minút v deň doručenia); inak, a hneď ako zásielka dva dni nemala žiaden nový riadok (12 hodín, kým stále zobrazuje „Label created“ alebo „Received by carrier“), kontroluje každú hodinu, a každých 6 hodín po siedmich dňoch bez správ pri „Label created“. Keď má zásielka vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz zásielky, Peek ju kontroluje každých 6 hodín, aj keď je zásielka v rozvoze. Môže vás upozorňovať na „Every scan“, „Important steps“ alebo „Delivery only“. Peek nemôže za vás kontaktovať R+L, obchod ani odosielateľa, objednať doručenie ani podať reklamáciu.
 
 ## Otázky k sledovaniu R+L Carriers
 
@@ -97,13 +97,13 @@ Peek kontroluje až každých 10 minút, kým máte zásielku otvorenú alebo v 
 
 PRO číslo je sledovacie číslo nákladu R+L Carriers: deväť číslic alebo dve písmená a sedem číslic, kde posledná číslica je kontrolná číslica (niekedy zobrazená za pomlčkou alebo s úvodným `I` vo vyhľadávači R+L). Získate ho z e-mailu obchodu o odoslaní alebo od firmy, ktorá prepravu objednala.
 
-### Prečo R+L Carriers hlási "No records found for Number" alebo chybu kontrolnej číslice?
+### Prečo R+L Carriers hlási „No records found for Number“ alebo chybu kontrolnej číslice?
 
 `Pro number failed check digit validation.` znamená, že aspoň jedna číslica bola prepísaná zle: porovnajte každú číslicu s e-mailom o odoslaní. `No records found for Number:` znamená, že vyhľadávač R+L zatiaľ nemá žiadny záznam — overte, že e-mail uvádza R+L Carriers, a opýtajte sa odosielateľa, či R+L náklad vyzdvihlo.
 
-### Čo znamená "Shipment Delayed" pri sledovaní R+L Carriers?
+### Čo znamená „Shipment Delayed“ pri sledovaní R+L Carriers?
 
-Niečo náklad cestou zdržalo a riadok neuvádza dôvod. Súhrn R+L označuje zásielku ako oneskorenú pri zachovaní očakávaného dňa doručenia a Peek ju drží v stave "In transit" — požiadajte obchod alebo odosielateľa o aktualizáciu.
+Niečo náklad cestou zdržalo a riadok neuvádza dôvod. Súhrn R+L označuje zásielku ako oneskorenú pri zachovaní očakávaného dňa doručenia a Peek ju drží v stave „In transit“ — požiadajte obchod alebo odosielateľa o aktualizáciu.
 
 ### Aké je telefónne číslo zákazníckej podpory R+L Carriers?
 

@@ -31,17 +31,17 @@ R+Ls sporing oppsummerer forsendelsen over historikken, og lister deretter opp h
 
 | R+L sier | Hva det betyr for deg | Peek viser |
 | --- | --- | --- |
-| `Picked Up in …` | R+L har hentet godset hos avsenderen, i avsenderens by. Peek viser hele ordlyden, men bruker ikke byen som linjens sted. | "Received by carrier" |
-| `Arrived at origin terminal` | Det har nådd R+L-terminalen på avsenderens side. | "In transit" |
-| `Departed … in route to …` | Det har forlatt én terminal på vei til den neste, eller til destinasjonsterminalen. | "In transit" |
-| `Arrived at …` | Det har nådd en terminal underveis, nevnt med byen sin. | "In transit" |
-| `Arrived at destination terminal` | Det er på terminalen på din side, siste stopp før levering. | "In transit" |
-| `Shipment Delayed` | Noe har holdt det tilbake. R+Ls oppsummering kaller da forsendelsen forsinket og beholder en forventet leveringsdag. | "In transit" |
-| `Delivered` | Levert. | "Delivered" |
+| `Picked Up in …` | R+L har hentet godset hos avsenderen, i avsenderens by. Peek viser hele ordlyden, men bruker ikke byen som linjens sted. | «Received by carrier» |
+| `Arrived at origin terminal` | Det har nådd R+L-terminalen på avsenderens side. | «In transit» |
+| `Departed … in route to …` | Det har forlatt én terminal på vei til den neste, eller til destinasjonsterminalen. | «In transit» |
+| `Arrived at …` | Det har nådd en terminal underveis, nevnt med byen sin. | «In transit» |
+| `Arrived at destination terminal` | Det er på terminalen på din side, siste stopp før levering. | «In transit» |
+| `Shipment Delayed` | Noe har holdt det tilbake. R+Ls oppsummering kaller da forsendelsen forsinket og beholder en forventet leveringsdag. | «In transit» |
+| `Delivered` | Levert. | «Delivered» |
 
-**Oppsummeringen.** Over linjene kaller R+Ls sporing forsendelsen underveis, forsinket eller levert. Når den oppsummeringen ligger lenger fremme enn linjene, går Peek etter oppsummeringen: en forsendelse oppsummert som levert viser "Delivered" selv om nyeste linje ikke sier det. Når sporingen har en oppsummering, men ingen linjer ennå, viser Peek statusen alene.
+**Oppsummeringen.** Over linjene kaller R+Ls sporing forsendelsen underveis, forsinket eller levert. Når den oppsummeringen ligger lenger fremme enn linjene, går Peek etter oppsummeringen: en forsendelse oppsummert som levert viser «Delivered» selv om nyeste linje ikke sier det. Når sporingen har en oppsummering, men ingen linjer ennå, viser Peek statusen alene.
 
-Peeks kode kjenner ingen R+L-ordlyd for ute til levering, mislykket levering, problem eller retur. Andre linjer følger reglene Peek bruker for hver transportør. En linje som ingen av dem leser vises likevel som skrevet og teller som nyhet om at godset beveger seg ("In transit"); etter en levering endrer den ingenting. Mer i [sporingsstatuser forklart](guide:tracking-statuses).
+Peeks kode kjenner ingen R+L-ordlyd for ute til levering, mislykket levering, problem eller retur. Andre linjer følger reglene Peek bruker for hver transportør. En linje som ingen av dem leser vises likevel som skrevet og teller som nyhet om at godset beveger seg («In transit»); etter en levering endrer den ingenting. Mer i [sporingsstatuser forklart](guide:tracking-statuses).
 
 ## Slik leverer R+L Carriers
 
@@ -51,11 +51,11 @@ Denne siden gir ingen leveringstider, leveringsavtaler, forsøk eller regler for
 
 ## R+L Carriers-forsendelse ikke funnet, forsinket, skadet eller tapt
 
-**Ikke funnet.** For et PRO-nummer den ikke kjenner, svarer R+Ls sporing `No records found for Number:` etterfulgt av PRO-nummeret med en `I` foran. Peek viser da "Waiting for R+L Carriers" for et PRO-nummer under R+L Carriers og spør igjen senere. Sjekk hvert siffer mot butikkens e-post. Hvis nummeret er riktig, spør avsenderen om R+L har hentet godset.
+**Ikke funnet.** For et PRO-nummer den ikke kjenner, svarer R+Ls sporing `No records found for Number:` etterfulgt av PRO-nummeret med en `I` foran. Peek viser da «Waiting for R+L Carriers» for et PRO-nummer under R+L Carriers og spør igjen senere. Sjekk hvert siffer mot butikkens e-post. Hvis nummeret er riktig, spør avsenderen om R+L har hentet godset.
 
-**Et siffer er feil.** For et PRO-nummer der kontrollsifferet ikke stemmer, svarer R+Ls sporing med PRO-nummeret etterfulgt av `Pro number failed check digit validation.` Peek viser da "Check the tracking number". Sammenlign nummeret, siffer for siffer, med butikkens e-post eller fraktpapirene.
+**Et siffer er feil.** For et PRO-nummer der kontrollsifferet ikke stemmer, svarer R+Ls sporing med PRO-nummeret etterfulgt av `Pro number failed check digit validation.` Peek viser da «Check the tracking number». Sammenlign nummeret, siffer for siffer, med butikkens e-post eller fraktpapirene.
 
-**Forsinket eller oppdateres ikke.** Etter `Shipment Delayed` holder Peek forsendelsen på "In transit" med R+Ls forventede dag. Etter fire dager uten ny linje får en forsendelse som viser "Received by carrier" eller "In transit" en merking med dagen for nyeste linje ("No tracking update since Mon 12 Oct"). Spør butikken eller avsenderen. Se [sporing som ikke oppdateres](guide:tracking-not-updating).
+**Forsinket eller oppdateres ikke.** Etter `Shipment Delayed` holder Peek forsendelsen på «In transit» med R+Ls forventede dag. Etter fire dager uten ny linje får en forsendelse som viser «Received by carrier» eller «In transit» en merking med dagen for nyeste linje («No tracking update since Mon 12 Oct»). Spør butikken eller avsenderen. Se [sporing som ikke oppdateres](guide:tracking-not-updating).
 
 **Skadet, mangelfull eller tapt.** Gi beskjed til butikken eller avsenderen først: de bestilte frakten. For gods som et transportselskap frakter mellom amerikanske delstater, fastsetter føderal lov disse reglene:
 
@@ -79,17 +79,17 @@ R+L frakter godset for den som bestilte det, så spør dem først: butikken ved 
 
 ## Spor en R+L Carriers-forsendelse med Peek
 
-Formen på et nisifret PRO-nummer forteller ikke Peek at det er R+Ls: ni sifre passer til andre transportører også. Lim det inn likevel: Peek følger mer enn 4 500 transportører. For to bokstaver og sju sifre spør Peek R+L med en gang og viser "R+L Carriers has this parcel." når R+L kjenner PRO-nummeret. For ni sifre skrevet med bindestrek før kontrollsifferet lister Peek R+L blant transportørene som passer og spør det sammen med TNT, TForce Freight og XPO. Peek fjerner bindestreken når du legger til nummeret, og for ni sifre uten bindestrek spør det TNT, TForce Freight og XPO når nummeret består deres kontroll, men ikke R+L: trykk på "Change" og søk etter R+L Carriers på navn. På en forsendelse du allerede har lagt til, bruk "Change carrier". Hvis en sporingstjeneste deretter viser at godset beveger seg og nevner R+L Carriers, plasserer Peek forsendelsen under R+L og spør R+Ls sporing ved senere sjekker.
+Formen på et nisifret PRO-nummer forteller ikke Peek at det er R+Ls: ni sifre passer til andre transportører også. Lim det inn likevel: Peek følger mer enn 4 500 transportører. For to bokstaver og sju sifre spør Peek R+L med en gang og viser «R+L Carriers has this parcel.» når R+L kjenner PRO-nummeret. For ni sifre skrevet med bindestrek før kontrollsifferet lister Peek R+L blant transportørene som passer og spør det sammen med TNT, TForce Freight og XPO. Peek fjerner bindestreken når du legger til nummeret, og for ni sifre uten bindestrek spør det TNT, TForce Freight og XPO når nummeret består deres kontroll, men ikke R+L: trykk på «Change» og søk etter R+L Carriers på navn. På en forsendelse du allerede har lagt til, bruk «Change carrier». Hvis en sporingstjeneste deretter viser at godset beveger seg og nevner R+L Carriers, plasserer Peek forsendelsen under R+L og spør R+Ls sporing ved senere sjekker.
 
-Med `I` foran passer nummeret til R+L Carriers og Australia Post: Peek spør begge og plasserer forsendelsen under den som kjenner det. En lenke til R+Ls side for shipment tracing med PRO-nummeret i (`pro=`) fungerer også: Peek angir R+L med en gang ("Detected carrier").
+Med `I` foran passer nummeret til R+L Carriers og Australia Post: Peek spør R+L, ikke Australia Post, og plasserer forsendelsen under R+L når R+L kjenner PRO-nummeret. En lenke til R+Ls side for shipment tracing med PRO-nummeret i (`pro=`) fungerer også: Peek angir R+L med en gang («Detected carrier»).
 
-Peek spør R+Ls sporing kun med PRO-nummeret: ingen konto eller postnummer. Det viser statusen, hver linje (med terminalens by og delstat når linjen nevner dem), forventet leveringsdag og vekten i dine egne enheter (R+L oppgir pund). Det viser deg mottakerens navn (en delt lenke utelater det). Det utelater antall kolli, referanser, avsenderen, mottakerens adresse, fraktbrevnummeret og dokumenter. R+Ls sporing gir Peek ikke noe leveringsbevis. "Open the R+L Carriers website", på forsendelsens side, åpner PRO-nummeret i R+Ls sporing.
+Peek spør R+Ls sporing kun med PRO-nummeret: ingen konto eller postnummer. Det viser statusen, hver linje (med terminalens by og delstat når linjen nevner dem), forventet leveringsdag og vekten i dine egne enheter (R+L oppgir pund). Det viser deg mottakerens navn og, mens forsendelsen er underveis, mottakerens by på kartet (en delt lenke utelater begge). Det utelater antall kolli, referanser, avsenderen, resten av mottakerens adresse, fraktbrevnummeret og dokumenter. R+Ls sporing gir Peek ikke noe leveringsbevis. «Open the R+L Carriers website», på forsendelsens side, åpner PRO-nummeret i R+Ls sporing.
 
 Når R+Ls sporing ikke kan nås eller ikke kan lese forsendelsen, spør Peek [sporingstjenester](guide:universal-tracker) og viser deres historikk, med deres egne ord.
 
 R+Ls linjer har en dato og et klokkeslett, men ingen tidssone. Peek leser hver enkelt etter klokken i terminalens by, ellers i terminalens delstat (den viktigste der en delstat har mer enn én), ellers etter linjen før eller etter, ellers i Eastern Time, og viser hvert tidspunkt i enhetens tidssone.
 
-Peek sjekker opptil hvert 10. minutt mens du har forsendelsen åpen, eller på leveringsdagen med varsler på, mens R+Ls egen sporing svarer (kun gjennom sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt på leveringsdagen); ellers, og når en forsendelse ikke har hatt noen ny linje på to dager (12 timer mens den fortsatt viser "Label created" eller "Received by carrier"), sjekker det hver time, og hver 6. time etter sju dager uten nytt ved "Label created". Når varslene for forsendelsen er av og ingen har åpnet Peek eller forsendelsens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det kan varsle deg ved "Every scan", "Important steps" eller "Delivery only". Peek kan ikke kontakte R+L, butikken eller avsenderen for deg, bestille en levering eller sende inn et krav.
+Peek sjekker opptil hvert 10. minutt mens du har forsendelsen åpen, eller på leveringsdagen med varsler på, mens R+Ls egen sporing svarer (kun gjennom sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt på leveringsdagen); ellers, og når en forsendelse ikke har hatt noen ny linje på to dager (12 timer mens den fortsatt viser «Label created» eller «Received by carrier»), sjekker det hver time, og hver 6. time etter sju dager uten nytt ved «Label created». Når varslene for forsendelsen er av og ingen har åpnet Peek eller forsendelsens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det kan varsle deg ved «Every scan», «Important steps» eller «Delivery only». Peek kan ikke kontakte R+L, butikken eller avsenderen for deg, bestille en levering eller sende inn et krav.
 
 ## Spørsmål om R+L Carriers-sporing
 
@@ -97,13 +97,13 @@ Peek sjekker opptil hvert 10. minutt mens du har forsendelsen åpen, eller på l
 
 Et PRO-nummer er R+L Carriers' fraktsporingsnummer: ni sifre, eller to bokstaver og sju sifre, der det siste sifferet er et kontrollsiffer (av og til vist etter en bindestrek, eller med en innledende `I` i R+Ls sporing). Du får det fra butikkens forsendelses-e-post eller bedriften som bestilte frakten.
 
-### Hvorfor sier R+L Carriers "No records found for Number" eller at kontrollsifferet feilet?
+### Hvorfor sier R+L Carriers «No records found for Number» eller at kontrollsifferet feilet?
 
 `Pro number failed check digit validation.` betyr at minst ett siffer ble skrevet feil: sammenlign hvert siffer med forsendelses-e-posten. `No records found for Number:` betyr at R+Ls sporing ikke har noen registrering ennå — bekreft at e-posten nevner R+L Carriers, og spør avsenderen om R+L har hentet godset.
 
-### Hva betyr "Shipment Delayed" i R+L Carriers-sporing?
+### Hva betyr «Shipment Delayed» i R+L Carriers-sporing?
 
-Noe har holdt godset tilbake underveis, og linjen oppgir ingen grunn. R+Ls oppsummering merker forsendelsen som forsinket mens den beholder en forventet leveringsdag, og Peek holder den på "In transit" — spør butikken eller avsenderen om en oppdatering.
+Noe har holdt godset tilbake underveis, og linjen oppgir ingen grunn. R+Ls oppsummering merker forsendelsen som forsinket mens den beholder en forventet leveringsdag, og Peek holder den på «In transit» — spør butikken eller avsenderen om en oppdatering.
 
 ### Hva er telefonnummeret til R+L Carriers kundeservice?
 

@@ -50,7 +50,7 @@ Sledenje YWE navaja vsak sken z datumom in uro, odmikom od GMT ter mestom in zve
 
 **Drugačna besedila.** Sken, ki ga ni v tabeli, se v Peeku prikaže tako, kot ga je zapisal YWE, Peek pa njegovo stopnjo prebere iz besed, kjer je mogoče.
 
-**Ure.** Vsak sken ima priložen odmik svojega vozlišča od GMT. Peek ure bere na ta način in jih vse prikaže v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z »Times are in your time zone:« in njenim imenom.
+**Ure.** Vsak sken ima priložen odmik svojega vozlišča od GMT. Peek ure bere na ta način in jih vse prikaže v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z »Times are in your time zone:« in njegovim imenom.
 
 ## Kdo dostavlja pakete YWE
 

@@ -31,17 +31,17 @@ Praćenje R+L-a daje rezime pošiljke iznad njene istorije, a zatim navodi svaki
 
 | R+L kaže | Šta to znači za vas | Peek prikazuje |
 | --- | --- | --- |
-| `Picked Up in …` | R+L je preuzeo teret od pošiljaoca, u gradu pošiljaoca. Peek prikazuje celu formulaciju, ali ne uzima grad kao mesto reda. | "Received by carrier" |
-| `Arrived at origin terminal` | Stigao je na terminal R+L-a na strani pošiljaoca. | "In transit" |
-| `Departed … in route to …` | Napustio je jedan terminal na putu do sledećeg ili do odredišnog terminala. | "In transit" |
-| `Arrived at …` | Stigao je na usputni terminal, imenovan po svom gradu. | "In transit" |
-| `Arrived at destination terminal` | Nalazi se na terminalu na vašoj strani, poslednjoj stanici pre dostave. | "In transit" |
-| `Shipment Delayed` | Nešto ga je zadržalo. Rezime R+L-a tada naziva pošiljku zakasnelom i zadržava očekivani dan dostave. | "In transit" |
-| `Delivered` | Dostavljeno. | "Delivered" |
+| `Picked Up in …` | R+L je preuzeo teret od pošiljaoca, u gradu pošiljaoca. Peek prikazuje celu formulaciju, ali ne uzima grad kao mesto reda. | „Received by carrier” |
+| `Arrived at origin terminal` | Stigao je na terminal R+L-a na strani pošiljaoca. | „In transit” |
+| `Departed … in route to …` | Napustio je jedan terminal na putu do sledećeg ili do odredišnog terminala. | „In transit” |
+| `Arrived at …` | Stigao je na usputni terminal, imenovan po svom gradu. | „In transit” |
+| `Arrived at destination terminal` | Nalazi se na terminalu na vašoj strani, poslednjoj stanici pre dostave. | „In transit” |
+| `Shipment Delayed` | Nešto ga je zadržalo. Rezime R+L-a tada naziva pošiljku zakasnelom i zadržava očekivani dan dostave. | „In transit” |
+| `Delivered` | Dostavljeno. | „Delivered” |
 
-**Rezime.** Iznad redova praćenje R+L-a naziva pošiljku u tranzitu, zakasnelom ili dostavljenom. Kada je taj rezime ispred redova, Peek se vodi rezimeom: pošiljka sažeta kao dostavljena prikazuje "Delivered" čak i ako najnoviji red to ne kaže. Kada praćenje ima rezime, ali još nema redova, Peek prikazuje samo status.
+**Rezime.** Iznad redova praćenje R+L-a naziva pošiljku u tranzitu, zakasnelom ili dostavljenom. Kada je taj rezime ispred redova, Peek se vodi rezimeom: pošiljka sažeta kao dostavljena prikazuje „Delivered” čak i ako najnoviji red to ne kaže. Kada praćenje ima rezime, ali još nema redova, Peek prikazuje samo status.
 
-Peekov kod ne poznaje nijednu formulaciju R+L-a za na dostavi, propuštenu dostavu, problem ili povraćaj. Ostali redovi slede pravila koja Peek koristi za svakog prevoznika. Red koji nijedno od njih ne pročita ipak se prikazuje kako je napisan i računa se kao vest da se teret kreće ("In transit"); posle dostave ne menja ništa. Više u [objašnjenju statusa praćenja](guide:tracking-statuses).
+Peekov kod ne poznaje nijednu formulaciju R+L-a za na dostavi, propuštenu dostavu, problem ili povraćaj. Ostali redovi slede pravila koja Peek koristi za svakog prevoznika. Red koji nijedno od njih ne pročita ipak se prikazuje kako je napisan i računa se kao vest da se teret kreće („In transit”); posle dostave ne menja ništa. Više u [objašnjenju statusa praćenja](guide:tracking-statuses).
 
 ## Kako R+L Carriers dostavlja
 
@@ -51,11 +51,11 @@ Ova stranica ne daje vremena dostave, dogovore za dostavu, pokušaje niti pravil
 
 ## Pošiljka R+L Carriers nije pronađena, kasni, oštećena je ili izgubljena
 
-**Nije pronađeno.** Za PRO koji ne poznaje, praćenje R+L-a odgovara `No records found for Number:` iza kojeg sledi PRO sa `I` ispred. Peek tada prikazuje "Waiting for R+L Carriers" za PRO svrstan pod R+L Carriers i pita ponovo kasnije. Proverite svaku cifru prema imejlu prodavnice. Ako je broj tačan, pitajte pošiljaoca da li je R+L preuzeo teret.
+**Nije pronađeno.** Za PRO koji ne poznaje, praćenje R+L-a odgovara `No records found for Number:` iza kojeg sledi PRO sa `I` ispred. Peek tada prikazuje „Waiting for R+L Carriers” za PRO svrstan pod R+L Carriers i pita ponovo kasnije. Proverite svaku cifru prema imejlu prodavnice. Ako je broj tačan, pitajte pošiljaoca da li je R+L preuzeo teret.
 
-**Jedna cifra je pogrešna.** Za PRO čija se kontrolna cifra ne slaže, praćenje R+L-a odgovara PRO brojem iza kojeg sledi `Pro number failed check digit validation.` Peek tada prikazuje "Check the tracking number". Uporedite broj, cifru po cifru, sa imejlom prodavnice ili otpremnim dokumentima.
+**Jedna cifra je pogrešna.** Za PRO čija se kontrolna cifra ne slaže, praćenje R+L-a odgovara PRO brojem iza kojeg sledi `Pro number failed check digit validation.` Peek tada prikazuje „Check the tracking number”. Uporedite broj, cifru po cifru, sa imejlom prodavnice ili otpremnim dokumentima.
 
-**Kasni ili se ne ažurira.** Posle `Shipment Delayed`, Peek drži pošiljku na "In transit" sa očekivanim danom R+L-a. Posle četiri dana bez novog reda, pošiljka koja prikazuje "Received by carrier" ili "In transit" dobija oznaku sa danom svog najnovijeg reda ("No tracking update since Mon 12 Oct"). Pitajte prodavnicu ili pošiljaoca. Pogledajte [praćenje koje se ne ažurira](guide:tracking-not-updating).
+**Kasni ili se ne ažurira.** Posle `Shipment Delayed`, Peek drži pošiljku na „In transit” sa očekivanim danom R+L-a. Posle četiri dana bez novog reda, pošiljka koja prikazuje „Received by carrier” ili „In transit” dobija oznaku sa danom svog najnovijeg reda („No tracking update since Mon 12 Oct”). Pitajte prodavnicu ili pošiljaoca. Pogledajte [praćenje koje se ne ažurira](guide:tracking-not-updating).
 
 **Oštećeno, nepotpuno ili izgubljeno.** Prvo obavestite prodavnicu ili pošiljaoca: oni su rezervisali prevoz. Za teret koji prevoznička firma prevozi između saveznih država SAD, savezni zakon postavlja ova pravila:
 
@@ -79,17 +79,17 @@ R+L prevozi teret za onoga ko ga je rezervisao, pa pitajte najpre njih: prodavni
 
 ## Pratite pošiljku R+L Carriers pomoću Peeka
 
-Oblik devetocifrenog PRO broja ne govori Peeku da je R+L-ov: devet cifara odgovara i drugim prevoznicima. Svejedno ga nalepite: Peek prati više od 4.500 prevoznika. Za dva slova i sedam cifara Peek odmah pita R+L i prikazuje "R+L Carriers has this parcel." kada R+L poznaje PRO. Za devet cifara upisanih sa crticom ispred kontrolne cifre Peek svrstava R+L među odgovarajuće prevoznike i pita ga zajedno sa TNT-om, TForce Freightom i XPO-om. Peek uklanja crticu čim dodate broj, a za devet cifara bez crtice pita TNT, TForce Freight i XPO kada broj prođe njihovu proveru, ali ne i R+L: pritisnite "Change" i potražite R+L Carriers po imenu. Na pošiljci koju ste već dodali upotrebite "Change carrier". Ako servis za praćenje zatim pokaže da se teret kreće i imenuje R+L Carriers, Peek svrstava pošiljku pod R+L i pri kasnijim proverama pita praćenje R+L-a.
+Oblik devetocifrenog PRO broja ne govori Peeku da je R+L-ov: devet cifara odgovara i drugim prevoznicima. Svejedno ga nalepite: Peek prati više od 4.500 prevoznika. Za dva slova i sedam cifara Peek odmah pita R+L i prikazuje „R+L Carriers has this parcel.” kada R+L poznaje PRO. Za devet cifara upisanih sa crticom ispred kontrolne cifre Peek svrstava R+L među odgovarajuće prevoznike i pita ga zajedno sa TNT-om, TForce Freightom i XPO-om. Peek uklanja crticu čim dodate broj, a za devet cifara bez crtice pita TNT, TForce Freight i XPO kada broj prođe njihovu proveru, ali ne i R+L: pritisnite „Change” i potražite R+L Carriers po imenu. Na pošiljci koju ste već dodali upotrebite „Change carrier”. Ako servis za praćenje zatim pokaže da se teret kreće i imenuje R+L Carriers, Peek svrstava pošiljku pod R+L i pri kasnijim proverama pita praćenje R+L-a.
 
-Sa `I` ispred, broj odgovara R+L Carriersu i Australia Postu: Peek pita oboje i svrstava pošiljku pod onog koji ga poznaje. Radi i link ka stranici za praćenje pošiljki R+L-a sa PRO brojem u njemu (`pro=`): Peek odmah imenuje R+L ("Detected carrier").
+Sa `I` ispred, broj odgovara R+L Carriersu i Australia Postu: Peek pita R+L, a ne Australia Post, i svrstava pošiljku pod R+L kada R+L poznaje PRO. Radi i link ka stranici za praćenje pošiljki R+L-a sa PRO brojem u njemu (`pro=`): Peek odmah imenuje R+L („Detected carrier”).
 
-Peek pita praćenje R+L-a samo prema PRO broju: bez naloga ili poštanskog broja. Prikazuje status, svaki red (sa gradom i saveznom državom terminala kad ih red navodi), očekivani dan dostave i težinu u vašim jedinicama (R+L daje funte). Prikazuje vam ime primaoca (podeljeni link ga izostavlja). Izostavlja broj komada, reference, pošiljaoca, adresu primaoca, broj tovarnog lista i dokumente. Praćenje R+L-a ne daje Peeku dokaz o dostavi. "Open the R+L Carriers website", na stranici pošiljke, otvara PRO u praćenju R+L-a.
+Peek pita praćenje R+L-a samo prema PRO broju: bez naloga ili poštanskog broja. Prikazuje status, svaki red (sa gradom i saveznom državom terminala kad ih red navodi), očekivani dan dostave i težinu u vašim jedinicama (R+L daje funte). Prikazuje vam ime primaoca i, dok je pošiljka na putu, grad primaoca na mapi (podeljeni link izostavlja oboje). Izostavlja broj komada, reference, pošiljaoca, ostatak adrese primaoca, broj tovarnog lista i dokumente. Praćenje R+L-a ne daje Peeku dokaz o dostavi. „Open the R+L Carriers website”, na stranici pošiljke, otvara PRO u praćenju R+L-a.
 
 Kada praćenje R+L-a nije dostupno ili ne može da pročita pošiljku, Peek pita [servise za praćenje](guide:universal-tracker) i prikazuje njihovu istoriju njihovim rečima.
 
 Redovi R+L-a imaju datum i vreme, ali ne i vremensku zonu. Peek čita svaki prema satu grada njegovog terminala, inače savezne države terminala (glavne ako ih država ima više), inače reda pre ili posle njega, inače po istočnom vremenu (Eastern time), i prikazuje svako vreme u vremenskoj zoni vašeg uređaja.
 
-Peek proverava do svakih 10 minuta dok vam je pošiljka otvorena, ili na dan njene dostave sa uključenim obaveštenjima, dok odgovara sopstveno praćenje R+L-a (samo preko servisa za praćenje svakog sata, na svaka 3 sata posle mirnog dana i do svakih 15 minuta na dan dostave); inače, i čim pošiljka dva dana nema novi red (12 sati dok još prikazuje "Label created" ili "Received by carrier"), proverava svakog sata, i na svakih 6 sati posle sedam dana bez novosti na "Label created". Kada su obaveštenja za pošiljku isključena i niko u poslednjih sat vremena nije otvorio Peek ni link pošiljke, Peek je proverava na svakih 6 sati, čak i kada je pošiljka na dostavi. Može da vas obaveštava o "Every scan", "Important steps" ili "Delivery only". Peek ne može da kontaktira R+L, prodavnicu ili pošiljaoca umesto vas, da zakaže dostavu niti da podnese zahtev.
+Peek proverava do svakih 10 minuta dok vam je pošiljka otvorena, ili na dan njene dostave sa uključenim obaveštenjima, dok odgovara sopstveno praćenje R+L-a (samo preko servisa za praćenje svakog sata, na svaka 3 sata posle mirnog dana i do svakih 15 minuta na dan dostave); inače, i čim pošiljka dva dana nema novi red (12 sati dok još prikazuje „Label created” ili „Received by carrier”), proverava svakog sata, i na svakih 6 sati posle sedam dana bez novosti na „Label created”. Kada su obaveštenja za pošiljku isključena i niko u poslednjih sat vremena nije otvorio Peek ni link pošiljke, Peek je proverava na svakih 6 sati, čak i kada je pošiljka na dostavi. Može da vas obaveštava o „Every scan”, „Important steps” ili „Delivery only”. Peek ne može da kontaktira R+L, prodavnicu ili pošiljaoca umesto vas, da zakaže dostavu niti da podnese zahtev.
 
 ## Pitanja o praćenju R+L Carriers
 
@@ -97,13 +97,13 @@ Peek proverava do svakih 10 minuta dok vam je pošiljka otvorena, ili na dan nje
 
 PRO broj je broj za praćenje tereta R+L Carriersa: devet cifara, ili dva slova i sedam cifara, gde je poslednja cifra kontrolna cifra (ponekad prikazana iza crtice ili sa početnim `I` na praćenju R+L-a). Dobijate ga iz imejla prodavnice o slanju ili od firme koja je rezervisala prevoz.
 
-### Zašto R+L Carriers prikazuje "No records found for Number" ili neuspelu kontrolnu cifru?
+### Zašto R+L Carriers prikazuje „No records found for Number” ili neuspelu kontrolnu cifru?
 
 `Pro number failed check digit validation.` znači da je bar jedna cifra pogrešno ukucana: uporedite svaku cifru sa imejlom o slanju. `No records found for Number:` znači da praćenje R+L-a još nema zapis — proverite da li imejl navodi R+L Carriers i pitajte pošiljaoca da li je R+L preuzeo teret.
 
-### Šta znači "Shipment Delayed" u praćenju R+L Carriersa?
+### Šta znači „Shipment Delayed” u praćenju R+L Carriersa?
 
-Nešto je usput zadržalo teret, a red ne daje razlog. Rezime R+L-a označava pošiljku kao zakasnelu zadržavajući očekivani dan dostave, a Peek je drži na "In transit" — pitajte prodavnicu ili pošiljaoca za novosti.
+Nešto je usput zadržalo teret, a red ne daje razlog. Rezime R+L-a označava pošiljku kao zakasnelu zadržavajući očekivani dan dostave, a Peek je drži na „In transit” — pitajte prodavnicu ili pošiljaoca za novosti.
 
 ### Koji je telefonski broj korisničke podrške R+L Carriersa?
 

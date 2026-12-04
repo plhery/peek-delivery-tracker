@@ -1,6 +1,6 @@
 ---
 title: GOFO Canada sporing: GFCA-numre, statusser og forsinkelser
-description: Spor en GOFO-pakke i Canada: hvordan et GFCA-nummer ser ud, hvad GOFO's scanninger betyder i Peek, og hvad du gør ved forsinkelse.
+description: Spor en GOFO-pakke i Canada: hvordan et GFCA-nummer ser ud, hvad GOFO's scanninger betyder i Peek, og hvad du gør ved forsinkelse, mislykket levering eller tab.
 slug: gofo-canada-sporing
 published: 2026-12-04
 updated: 2026-12-04
@@ -35,7 +35,7 @@ GOFO Canada bruger GOFO US's scanningskoder, og Peek læser dem med samme kortl�
 
 Da koderne deles, vises en linje, der ses på GOFO's amerikanske pakker, på samme måde, hvis den dukker op på en canadisk. `Delivery Exception, Business Closed` er et mislykket forsøg, vist som "Delivery attempted"; årsagen efter kommaet varierer. `Label Cancelled` betyder, at etiketten blev annulleret efter oprettelsen, og at der ikke kommer nogen pakke under det nummer; Peek viser det som "Needs attention".
 
-GOFO tilføjer sit supporttelefonnummer og sin e-mail til nogle scanningslinjer; Peek fjerner den linje, ligesom GOFO's egen sporingsside gør. En leveret-scanning vises blot som `Delivered`: Peek udelader alt, hvad GOFO tilføjer efter kommaet.
+GOFO tilføjer sit supporttelefonnummer og sin e-mail til nogle scanningslinjer; Peek fjerner den linje, ligesom GOFO's egen sporingsside gør. En leveret-scanning vises, som GOFO skriver den: `Delivered` med alt, hvad GOFO tilføjer efter kommaet.
 
 ## GOFO Canada-pakke forsinket, misset eller væk
 
@@ -43,7 +43,7 @@ GOFO tilføjer sit supporttelefonnummer og sin e-mail til nogle scanningslinjer;
 
 **Misset levering.** Et mislykket forsøg vises som "Delivery attempted", med GOFO's årsag i scanningslinjen. GOFO siger, at en pakke, der var ude til levering, typisk får et nyt forsøg inden for 24 timer; ved et adresseproblem, som et manglende lejlighedsnummer, kan den vende tilbage til det lokale lager, mens adressen kontrolleres. Hvad der sker derefter, afhænger af GOFO og butikken: se [missede leveringer](guide:missed-delivery) for, hvad du bør tjekke. Hvis en sms beder dig betale for at få en GOFO-pakke genleveret, så læs [fup-sms'er om levering](guide:delivery-scam-texts), før du klikker på noget.
 
-**Leveret men ikke modtaget.** Peek viser, hvornår GOFO scannede pakken som leveret, men ikke GOFO's leveringsfoto eller de detaljer, GOFO tilføjer til sin leveringslinje. GOFO's egen sporingsside på gofo.com/ca/track viser leveringsbeviset, i de fleste tilfælde et foto af, hvor pakken blev efterladt; den beder om det modtagernavn, der blev brugt til ordren. Kig omkring din bolig først: ved din postkasse eller et fælles postkasseområde, og tjek med en nabo, en du bor sammen med, eller bygningens portner eller sikkerhedspersonale. Mangler den stadig, så anmeld det til GOFO (se kontakterne nedenfor), gerne med et foto af ydersiden af dit hjem eller din bygning, og kontakt butikken med dit ordrenummer og `GFCA`-nummeret. Se [leveret men ikke modtaget](guide:delivered-not-received).
+**Leveret men ikke modtaget.** Peek viser, hvornår GOFO scannede pakken som leveret, med de detaljer, GOFO tilføjer til sin leveringslinje, men ikke GOFO's leveringsfoto. GOFO's egen sporingsside på gofo.com/ca/track viser leveringsbeviset, i de fleste tilfælde et foto af, hvor pakken blev efterladt; den beder om det modtagernavn, der blev brugt til ordren. Kig omkring din bolig først: ved din postkasse eller et fælles postkasseområde, og tjek med en nabo, en du bor sammen med, eller bygningens portner eller sikkerhedspersonale. Mangler den stadig, så anmeld det til GOFO (se kontakterne nedenfor), gerne med et foto af ydersiden af dit hjem eller din bygning, og kontakt butikken med dit ordrenummer og `GFCA`-nummeret. Se [leveret men ikke modtaget](guide:delivered-not-received).
 
 **Forsinket eller mistet.** Spørg butikken, der sendte den: den har din ordre og dens forsendelsesoplysninger, og GOFO siger, at afsenderen kan indsende en forespørgsel til GOFO for dig. Se [mistede pakker](guide:lost-parcel) for, hvad du skal spørge om. Hvis pakken er på vej tilbage til butikken, så se [returneret til afsender](guide:returned-to-sender): GOFO siger, at en returneret pakke ikke kan opsnappes, så bed butikken om en erstatning eller en ny forsendelse.
 
@@ -66,7 +66,7 @@ Ved et leveringsproblem eller et sporingsspørgsmål angiver GOFO disse kanaler 
 
 Peek læser GOFO Canadas egen sporing: statussen, hver scanning med tidspunkt og den by og provins, GOFO angiver for den, disse steder på et kort, leveringstidspunktet og destinationslandet. Scanninger vises, som GOFO skriver dem, uden supportlinjen. Peek viser GOFO's forventede leveringsdato, indtil pakken er ude til levering, leveret, returneret eller på et afhentningssted, og udelader leveringsfotos, koordinater og vægt.
 
-Mens du har pakken åben i Peek, eller på leveringsdagen med notifikationer slået til, tjekker Peek op til hvert 10. minut; den dag GOFO scanner den som ude til levering, fra kl. 6.00 lokal tid på den nyeste scannings sted, hvert 2. minut, mens GOFO's egen sporing svarer (kun via sporingstjenester hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag). Ellers tjekker det hver time. Efter 12 timer med kun "Label created" eller "Received by carrier", eller to dage uden nyt, tjekker det hver time, og hver 6. time efter syv dage ved "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering.
+Mens du har pakken åben i Peek, eller på leveringsdagen med notifikationer slået til, tjekker Peek op til hvert 30. minut, også når den er ude til levering (kun via sporingstjenester hver time, og hver 3. time efter en stille dag, indtil den er ude til levering). Ellers tjekker det hver time. Det venter en time efter et mislykket tjek, og en manuel opdatering venter lige så længe. Efter 12 timer med kun "Label created" eller "Received by carrier", eller to dage uden nyt, tjekker det hver time, og hver 6. time efter syv dage ved "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering.
 
 Når den nyeste scanning er fire dage gammel, og pakken stadig står på "Label created", "Received by carrier" eller "In transit", markerer Peek den med den scannings dag, såsom "No tracking update since Mon 12 Oct". Pakkens side siger derefter "Parcels often go quiet on long flights, at customs or over a weekend.", med et link "Get help from GOFO Canada" til GOFO's canadiske kundeserviceside. Efter tre uger uden ny scanning står der "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." En pakke, der kun viser `Shipping Label Created`, får ingen af delene: Peek siger "The sender hasn’t handed it to GOFO Canada yet."
 
@@ -74,7 +74,7 @@ Peek kan give dig besked ved "Every scan", "Important steps" eller "Delivery onl
 
 ## Spørgsmål om GOFO Canada-sporing
 
-### Er GOFO Canada lovlig?
+### Er GOFO Canada legitimt?
 
 Corporations Canada opfører GOFO EXPRESS CANADA INC. som et aktivt føderalt selskab, nummer 1807362-7, med registreret kontor i Mississauga, Ontario. Det kom ind under Canada Business Corporations Act i juli 2026, videreført fra Ontario. GOFO har også netværk i USA, Frankrig, Italien, Holland og Spanien, som Peek sporer hver for sig.
 

@@ -31,17 +31,17 @@ R+L-i jälgimissüsteem võtab saadetise selle ajaloo kohal kokku ja loetleb see
 
 | Mida R+L ütleb | Mida see teile tähendab | Mida Peek näitab |
 | --- | --- | --- |
-| `Picked Up in …` | R+L on kauba saatjalt peale võtnud, saatja linnas. Peek näitab kogu sõnastust, kuid ei võta linna rea kohaks. | "Received by carrier" |
-| `Arrived at origin terminal` | See on jõudnud saatja pool asuvasse R+L-i terminali. | "In transit" |
-| `Departed … in route to …` | See on ühest terminalist lahkunud järgmisse või sihtterminali. | "In transit" |
-| `Arrived at …` | See on jõudnud teel olevasse terminali, mis on nimetatud oma linna järgi. | "In transit" |
-| `Arrived at destination terminal` | See on teie poolel asuvas terminalis, viimases peatuses enne kohaletoimetamist. | "In transit" |
-| `Shipment Delayed` | Miski on seda kinni pidanud. R+L-i kokkuvõte nimetab saadetise siis hilinenuks ja jätab alles eeldatava kohaletoimetamise päeva. | "In transit" |
-| `Delivered` | Kohale toimetatud. | "Delivered" |
+| `Picked Up in …` | R+L on kauba saatjalt peale võtnud, saatja linnas. Peek näitab kogu sõnastust, kuid ei võta linna rea kohaks. | „Received by carrier“ |
+| `Arrived at origin terminal` | See on jõudnud saatja pool asuvasse R+L-i terminali. | „In transit“ |
+| `Departed … in route to …` | See on ühest terminalist lahkunud järgmisse või sihtterminali. | „In transit“ |
+| `Arrived at …` | See on jõudnud teel olevasse terminali, mis on nimetatud oma linna järgi. | „In transit“ |
+| `Arrived at destination terminal` | See on teie poolel asuvas terminalis, viimases peatuses enne kohaletoimetamist. | „In transit“ |
+| `Shipment Delayed` | Miski on seda kinni pidanud. R+L-i kokkuvõte nimetab saadetise siis hilinenuks ja jätab alles eeldatava kohaletoimetamise päeva. | „In transit“ |
+| `Delivered` | Kohale toimetatud. | „Delivered“ |
 
-**Kokkuvõte.** Ridade kohal nimetab R+L-i jälgimissüsteem saadetise teel olevaks, hilinenuks või kohale toimetatuks. Kui see kokkuvõte on ridadest eespool, lähtub Peek kokkuvõttest: kohale toimetatuna kokku võetud saadetis näitab "Delivered" isegi siis, kui uusim rida seda ei ütle. Kui jälgimissüsteemil on kokkuvõte, kuid veel pole ridu, näitab Peek ainult staatust.
+**Kokkuvõte.** Ridade kohal nimetab R+L-i jälgimissüsteem saadetise teel olevaks, hilinenuks või kohale toimetatuks. Kui see kokkuvõte on ridadest eespool, lähtub Peek kokkuvõttest: kohale toimetatuna kokku võetud saadetis näitab „Delivered“ isegi siis, kui uusim rida seda ei ütle. Kui jälgimissüsteemil on kokkuvõte, kuid veel pole ridu, näitab Peek ainult staatust.
 
-Peeki kood ei tunne ühtegi R+L-i sõnastust kulleri käes olemise, ebaõnnestunud kohaletoimetamise, probleemi ega tagastamise kohta. Muud read järgivad reegleid, mida Peek kasutab iga vedaja puhul. Rida, mida ükski neist ei mõista, kuvatakse siiski nii, nagu see on kirjutatud, ja loetakse märgiks, et kaup liigub ("In transit"); pärast kohaletoimetamist ei muuda see midagi. Lisateave: [jälgimisstaatuste selgitus](guide:tracking-statuses).
+Peeki kood ei tunne ühtegi R+L-i sõnastust kulleri käes olemise, ebaõnnestunud kohaletoimetamise, probleemi ega tagastamise kohta. Muud read järgivad reegleid, mida Peek kasutab iga vedaja puhul. Rida, mida ükski neist ei mõista, kuvatakse siiski nii, nagu see on kirjutatud, ja loetakse märgiks, et kaup liigub („In transit“); pärast kohaletoimetamist ei muuda see midagi. Lisateave: [jälgimisstaatuste selgitus](guide:tracking-statuses).
 
 ## Kuidas R+L Carriers kohale toimetab
 
@@ -51,11 +51,11 @@ See leht ei anna kohaletoimetamisaegu, tarneaja kokkuleppeid, katseid ega reegle
 
 ## R+L Carriersi saadetist ei leita, see hilineb, on kahjustatud või kadunud
 
-**Ei leitud.** Tundmatu PRO puhul vastab R+L-i jälgimissüsteem `No records found for Number:`, millele järgneb PRO tähega `I` ees. Peek näitab siis R+L Carriersi alla liigitatud PRO puhul "Waiting for R+L Carriers" ja küsib hiljem uuesti. Kontrollige iga numbrit poe e-kirja järgi. Kui number on õige, küsige saatjalt, kas R+L on kauba peale võtnud.
+**Ei leitud.** Tundmatu PRO puhul vastab R+L-i jälgimissüsteem `No records found for Number:`, millele järgneb PRO tähega `I` ees. Peek näitab siis R+L Carriersi alla liigitatud PRO puhul „Waiting for R+L Carriers“ ja küsib hiljem uuesti. Kontrollige iga numbrit poe e-kirja järgi. Kui number on õige, küsige saatjalt, kas R+L on kauba peale võtnud.
 
-**Üks number on vale.** PRO puhul, mille kontrollnumber ei klapi, vastab R+L-i jälgimissüsteem PRO-ga, millele järgneb `Pro number failed check digit validation.` Peek näitab siis "Check the tracking number". Võrrelge numbrit numbrimärgi haaval poe e-kirja või saatedokumentidega.
+**Üks number on vale.** PRO puhul, mille kontrollnumber ei klapi, vastab R+L-i jälgimissüsteem PRO-ga, millele järgneb `Pro number failed check digit validation.` Peek näitab siis „Check the tracking number“. Võrrelge numbrit numbrimärgi haaval poe e-kirja või saatedokumentidega.
 
-**Hilineb või ei uuene.** Pärast olekut `Shipment Delayed` hoiab Peek saadetist olekus "In transit" koos R+L-i eeldatava päevaga. Pärast nelja päeva ilma uue reata saab saadetis, mis näitab "Received by carrier" või "In transit", märgise oma viimase rea päevaga ("No tracking update since Mon 12 Oct"). Küsige poelt või saatjalt. Vaadake [jälgimine ei uuene](guide:tracking-not-updating).
+**Hilineb või ei uuene.** Pärast olekut `Shipment Delayed` hoiab Peek saadetist olekus „In transit“ koos R+L-i eeldatava päevaga. Pärast nelja päeva ilma uue reata saab saadetis, mis näitab „Received by carrier“ või „In transit“, märgise oma viimase rea päevaga („No tracking update since Mon 12 Oct“). Küsige poelt või saatjalt. Vaadake [jälgimine ei uuene](guide:tracking-not-updating).
 
 **Kahjustatud, puudulik või kadunud.** Teatage kõigepealt poele või saatjale: nemad tellisid veo. Kaubale, mida veoettevõte veab USA osariikide vahel, sätestab föderaalseadus järgmised reeglid:
 
@@ -79,17 +79,17 @@ R+L veab kaupa selle jaoks, kes veo tellis, seega küsige kõigepealt temalt: po
 
 ## Jälgi R+L Carriersi saadetist Peekiga
 
-Üheksakohalise PRO kuju ei ütle Peekile, et see kuulub R+L-ile: üheksa numbrit sobivad ka teistele vedajatele. Kleepige see siiski: Peek jälgib enam kui 4 500 vedajat. Kahe tähe ja seitsme numbri puhul küsib Peek kohe R+L-ilt ja näitab "R+L Carriers has this parcel.", kui R+L PRO-d tunneb. Üheksa numbri puhul, mis on sisestatud sidekriipsuga enne kontrollnumbrit, loetleb Peek R+L-i sobivate vedajate seas ja küsib sellelt koos TNT, TForce Freighti ja XPO-ga. Peek eemaldab numbri lisamisel sidekriipsu ning üheksa sidekriipsuta numbri puhul küsib TNT-lt, TForce Freightilt ja XPO-lt, kui number läbib nende kontrolli, kuid mitte R+L-ilt: vajutage "Change" ja otsige R+L Carriersi nime järgi. Juba lisatud saadetise puhul kasutage valikut "Change carrier". Kui jälgimisteenus näitab seejärel kauba liikumist ja nimetab R+L Carriersi, liigitab Peek saadetise R+L-i alla ja küsib hilisematel kontrollidel R+L-i jälgimissüsteemist.
+Üheksakohalise PRO kuju ei ütle Peekile, et see kuulub R+L-ile: üheksa numbrit sobivad ka teistele vedajatele. Kleepige see siiski: Peek jälgib enam kui 4 500 vedajat. Kahe tähe ja seitsme numbri puhul küsib Peek kohe R+L-ilt ja näitab „R+L Carriers has this parcel.“, kui R+L PRO-d tunneb. Üheksa numbri puhul, mis on sisestatud sidekriipsuga enne kontrollnumbrit, loetleb Peek R+L-i sobivate vedajate seas ja küsib sellelt koos TNT, TForce Freighti ja XPO-ga. Peek eemaldab numbri lisamisel sidekriipsu ning üheksa sidekriipsuta numbri puhul küsib TNT-lt, TForce Freightilt ja XPO-lt, kui number läbib nende kontrolli, kuid mitte R+L-ilt: vajutage „Change“ ja otsige R+L Carriersi nime järgi. Juba lisatud saadetise puhul kasutage valikut „Change carrier“. Kui jälgimisteenus näitab seejärel kauba liikumist ja nimetab R+L Carriersi, liigitab Peek saadetise R+L-i alla ja küsib hilisematel kontrollidel R+L-i jälgimissüsteemist.
 
-Algustähega `I` sobib number R+L Carriersile ja Australia Postile: Peek küsib mõlemalt ja liigitab saadetise selle alla, kes seda tunneb. Töötab ka link R+L-i saadetiste jälgimislehele koos PRO-ga (`pro=`): Peek määrab kohe R+L-i ("Detected carrier").
+Algustähega `I` sobib number R+L Carriersile ja Australia Postile: Peek küsib R+L-ilt, mitte Australia Postilt, ja liigitab saadetise R+L-i alla, kui R+L PRO-d tunneb. Töötab ka link R+L-i saadetiste jälgimislehele koos PRO-ga (`pro=`): Peek määrab kohe R+L-i („Detected carrier“).
 
-Peek küsib R+L-i jälgimissüsteemilt ainult PRO alusel: kontot ega postiindeksit pole vaja. See näitab staatust, iga rida (terminali linna ja osariigiga, kui rida neid nimetab), eeldatavat kohaletoimetamise päeva ja kaalu teie enda ühikutes (R+L annab naelad). See näitab teile saaja nime (jagatud link jätab selle välja). See jätab välja tükiarvu, viited, saatja, saaja aadressi, veokirja numbri ja dokumendid. R+L-i jälgimissüsteem ei anna Peekile kohaletoimetamise tõendit. "Open the R+L Carriers website" saadetise lehel avab PRO R+L-i jälgimissüsteemis.
+Peek küsib R+L-i jälgimissüsteemilt ainult PRO alusel: kontot ega postiindeksit pole vaja. See näitab staatust, iga rida (terminali linna ja osariigiga, kui rida neid nimetab), eeldatavat kohaletoimetamise päeva ja kaalu teie enda ühikutes (R+L annab naelad). See näitab teile saaja nime ja, kuni saadetis on teel, saaja linna kaardil (jagatud link jätab mõlemad välja). See jätab välja tükiarvu, viited, saatja, saaja aadressi ülejäänud osa, veokirja numbri ja dokumendid. R+L-i jälgimissüsteem ei anna Peekile kohaletoimetamise tõendit. „Open the R+L Carriers website“ saadetise lehel avab PRO R+L-i jälgimissüsteemis.
 
 Kui R+L-i jälgimissüsteem pole kättesaadav või ei suuda saadetist lugeda, küsib Peek [jälgimisteenustelt](guide:universal-tracker) ja näitab nende ajalugu nende endi sõnadega.
 
 R+L-i ridadel on kuupäev ja kellaaeg, kuid mitte ajavöönd. Peek loeb igaüht selle terminali linna kella järgi, muul juhul terminali osariigi (põhiline, kui osariigil on mitu), muul juhul eelneva või järgneva rea järgi, muul juhul idaranniku aja (Eastern time) järgi, ning näitab iga kellaaja teie seadme ajavööndis.
 
-Peek kontrollib kuni iga 10 minuti järel, kuni teil on saadetis avatud või selle kohaletoimetamise päeval sisselülitatud teavitustega, kuni R+L-i enda jälgimisleht vastab (ainult jälgimisteenuste kaudu kord tunnis, iga 3 tunni järel pärast vaikset päeva ja kohaletoimetamise päeval kuni iga 15 minuti järel); muul ajal, ja niipea kui saadetisel pole kahe päeva jooksul olnud ühtegi uut rida (12 tundi, kui see näitab endiselt "Label created" või "Received by carrier"), kontrollib see kord tunnis ning iga 6 tunni järel pärast seitset päeva ilma uudisteta olekus "Label created". Kui saadetise teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega saadetise linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui saadetis on juba kulleri käes. See võib teid teavitada valikutega "Every scan", "Important steps" või "Delivery only". Peek ei saa teie eest ühendust võtta R+L-i, poe ega saatjaga, tellida kohaletoimetamist ega esitada nõuet.
+Peek kontrollib kuni iga 10 minuti järel, kuni teil on saadetis avatud või selle kohaletoimetamise päeval sisselülitatud teavitustega, kuni R+L-i enda jälgimisleht vastab (ainult jälgimisteenuste kaudu kord tunnis, iga 3 tunni järel pärast vaikset päeva ja kohaletoimetamise päeval kuni iga 15 minuti järel); muul ajal, ja niipea kui saadetisel pole kahe päeva jooksul olnud ühtegi uut rida (12 tundi, kui see näitab endiselt „Label created“ või „Received by carrier“), kontrollib see kord tunnis ning iga 6 tunni järel pärast seitset päeva ilma uudisteta olekus „Label created“. Kui saadetise teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega saadetise linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui saadetis on juba kulleri käes. See võib teid teavitada valikutega „Every scan“, „Important steps“ või „Delivery only“. Peek ei saa teie eest ühendust võtta R+L-i, poe ega saatjaga, tellida kohaletoimetamist ega esitada nõuet.
 
 ## Küsimused R+L Carriersi jälgimise kohta
 
@@ -97,13 +97,13 @@ Peek kontrollib kuni iga 10 minuti järel, kuni teil on saadetis avatud või sel
 
 PRO number on R+L Carriersi kaubaveo jälgimisnumber: üheksa numbrit või kaks tähte ja seitse numbrit, kus viimane number on kontrollnumber (mõnikord näidatud sidekriipsu järel või algustähega `I` R+L-i jälgimissüsteemis). Saate selle poe saatmiskirjast või veo tellinud ettevõttelt.
 
-### Miks R+L Carriers ütleb "No records found for Number" või et kontrollnumber ebaõnnestus?
+### Miks R+L Carriers ütleb „No records found for Number“ või et kontrollnumber ebaõnnestus?
 
 `Pro number failed check digit validation.` tähendab, et vähemalt üks number on valesti trükitud: võrrelge iga numbrit saatmiskirjaga. `No records found for Number:` tähendab, et R+L-i jälgimissüsteemis pole veel kirjet — veenduge, et e-kiri nimetab R+L Carriersi, ja küsige saatjalt, kas R+L on kauba peale võtnud.
 
-### Mida tähendab "Shipment Delayed" R+L Carriersi jälgimises?
+### Mida tähendab „Shipment Delayed“ R+L Carriersi jälgimises?
 
-Miski on kaupa teel kinni pidanud ja rida ei anna põhjust. R+L-i kokkuvõte märgib saadetise hilinenuks, säilitades eeldatava kohaletoimetamise päeva, ja Peek hoiab seda olekus "In transit" — küsige poelt või saatjalt värskendust.
+Miski on kaupa teel kinni pidanud ja rida ei anna põhjust. R+L-i kokkuvõte märgib saadetise hilinenuks, säilitades eeldatava kohaletoimetamise päeva, ja Peek hoiab seda olekus „In transit“ — küsige poelt või saatjalt värskendust.
 
 ### Mis on R+L Carriersi klienditeeninduse telefoninumber?
 

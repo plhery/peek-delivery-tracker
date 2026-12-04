@@ -1,6 +1,6 @@
 ---
 title: GOFO Canada sledování: čísla GFCA, stavy a zpoždění
-description: Sledujte balík GOFO v Kanadě: jak vypadá číslo GFCA, co znamenají stavy GOFO v Peeku a co dělat při zpoždění či ztrátě balíku.
+description: Sledujte balík GOFO v Kanadě: jak vypadá číslo GFCA, co znamenají stavy GOFO v Peeku a co dělat při zpoždění, zmeškaném doručení či ztrátě balíku.
 slug: gofo-canada-sledovani-zasilek
 published: 2026-12-04
 updated: 2026-12-04
@@ -33,17 +33,17 @@ GOFO Canada používá kódy skenů GOFO US a Peek je čte podle stejného mapov
 | `Out for Delivery` | Out for delivery | U řidiče. |
 | `Delivered` | Delivered | Doručeno. |
 
-Protože jsou kódy společné, řádek známý z amerických balíků GOFO se zobrazí stejně, pokud se objeví u kanadského. `Delivery Exception, Business Closed` je neúspěšný pokus zobrazený jako "Delivery attempted"; důvod za čárkou se liší. `Label Cancelled` znamená, že štítek byl po vytvoření zrušen a pod tímto číslem žádný balík nedorazí; Peek to zobrazí jako "Needs attention".
+Protože jsou kódy společné, řádek známý z amerických balíků GOFO se zobrazí stejně, pokud se objeví u kanadského. `Delivery Exception, Business Closed` je neúspěšný pokus zobrazený jako „Delivery attempted“; důvod za čárkou se liší. `Label Cancelled` znamená, že štítek byl po vytvoření zrušen a pod tímto číslem žádný balík nedorazí; Peek to zobrazí jako „Needs attention“.
 
-GOFO k některým řádkům skenů přidává telefon a e-mail své podpory; Peek tento řádek vynechává, stejně jako vlastní sledovací stránka GOFO. Sken doručení se zobrazuje jen jako `Delivered`: Peek vynechává vše, co GOFO přidává za čárkou.
+GOFO k některým řádkům skenů přidává telefon a e-mail své podpory; Peek tento řádek vynechává, stejně jako vlastní sledovací stránka GOFO. Sken doručení se zobrazuje tak, jak ho GOFO píše: `Delivered` včetně všeho, co GOFO přidává za čárkou.
 
 ## Balík GOFO Canada má zpoždění, nezastihl vás nebo se ztratil
 
-**Nehýbe se.** Pokud se zobrazuje jen `Shipping Label Created`, GOFO balík ještě nemá: obchod jej teprve musí předat a od následujícího dne Peek píše "The sender hasn’t handed it to GOFO Canada yet." Peek se GOFO dál dotazuje a pokud uplynou čtyři dny bez nového skenu poté, co GOFO balík má, ještě před rozvozem, stránka balíku v Peeku na to upozorní. Více o tom, [když se sledování neaktualizuje](guide:tracking-not-updating).
+**Nehýbe se.** Pokud se zobrazuje jen `Shipping Label Created`, GOFO balík ještě nemá: obchod jej teprve musí předat a od následujícího dne Peek píše „The sender hasn’t handed it to GOFO Canada yet.“ Peek se GOFO dál dotazuje a pokud uplynou čtyři dny bez nového skenu poté, co GOFO balík má, ještě před rozvozem, stránka balíku v Peeku na to upozorní. Více o tom, [když se sledování neaktualizuje](guide:tracking-not-updating).
 
-**Nezastižené doručení.** Neúspěšný pokus se zobrazuje jako "Delivery attempted" s důvodem GOFO v řádku skenu. GOFO uvádí, že balík, který byl v rozvozu, obvykle dostane nový pokus do 24 hodin; při potížích s adresou, jako je chybějící číslo bytu, se může vrátit do místního skladu, než se adresa ověří. Co se stane dál, záleží na GOFO a obchodě: co zkontrolovat najdete v [nezastiženém doručení](guide:missed-delivery). Pokud vás SMS žádá o platbu za opakované doručení balíku GOFO, přečtěte si před jakýmkoli kliknutím [podvodné SMS o doručení](guide:delivery-scam-texts).
+**Nezastižené doručení.** Neúspěšný pokus se zobrazuje jako „Delivery attempted“ s důvodem GOFO v řádku skenu. GOFO uvádí, že balík, který byl v rozvozu, obvykle dostane nový pokus do 24 hodin; při potížích s adresou, jako je chybějící číslo bytu, se může vrátit do místního skladu, než se adresa ověří. Co se stane dál, záleží na GOFO a obchodě: co zkontrolovat najdete v [nezastiženém doručení](guide:missed-delivery). Pokud vás SMS žádá o platbu za opakované doručení balíku GOFO, přečtěte si před jakýmkoli kliknutím [podvodné SMS o doručení](guide:delivery-scam-texts).
 
-**Doručeno, ale nedorazilo.** Peek ukazuje, kdy GOFO naskenovalo balík jako doručený, ale ne fotku doručení od GOFO ani podrobnosti, které GOFO přidává k řádku doručení. Vlastní sledovací stránka GOFO na gofo.com/ca/track zobrazuje doklad o doručení, ve většině případů fotku místa, kde byl balík zanechán; vyžaduje jméno příjemce uvedené v objednávce. Nejprve se rozhlédněte kolem domova: u schránky nebo u společných schránek a zeptejte se souseda, spolubydlících nebo recepce či ostrahy budovy. Pokud stále chybí, nahlaste to GOFO (viz kontakty níže), pokud možno s fotkou vnější strany vašeho domu nebo budovy, a kontaktujte obchod s číslem objednávky a číslem `GFCA`. Viz [doručeno, ale nedorazilo](guide:delivered-not-received).
+**Doručeno, ale nedorazilo.** Peek ukazuje, kdy GOFO naskenovalo balík jako doručený, i s podrobnostmi, které GOFO přidává k řádku doručení, ale ne fotku doručení od GOFO. Vlastní sledovací stránka GOFO na gofo.com/ca/track zobrazuje doklad o doručení, ve většině případů fotku místa, kde byl balík zanechán; vyžaduje jméno příjemce uvedené v objednávce. Nejprve se rozhlédněte kolem domova: u schránky nebo u společných schránek a zeptejte se souseda, spolubydlících nebo recepce či ostrahy budovy. Pokud stále chybí, nahlaste to GOFO (viz kontakty níže), pokud možno s fotkou vnější strany vašeho domu nebo budovy, a kontaktujte obchod s číslem objednávky a číslem `GFCA`. Viz [doručeno, ale nedorazilo](guide:delivered-not-received).
 
 **Zpožděno nebo ztraceno.** Zeptejte se obchodu, který balík odeslal: má vaši objednávku i přepravní údaje a GOFO uvádí, že odesílatel může za vás podat dotaz u GOFO. Na co se ptát najdete v [ztracených balících](guide:lost-parcel). Pokud se balík vrací do obchodu, viz [vráceno odesílateli](guide:returned-to-sender): GOFO uvádí, že vrácený balík nelze zadržet, takže požádejte obchod o náhradu nebo nové odeslání.
 
@@ -66,11 +66,11 @@ Pro potíže s doručením nebo dotazy ke sledování uvádí GOFO na své [kana
 
 Peek čte vlastní sledování GOFO Canada: stav, každý sken s časem a městem i provincií, které GOFO uvádí, tato místa na mapě, čas doručení a cílovou zemi. Skeny se zobrazují tak, jak je GOFO píše, bez řádku podpory. Peek zobrazuje očekávané datum doručení od GOFO, dokud balík není v rozvozu, doručený, vrácený nebo na výdejním místě, a vynechává fotky doručení, souřadnice a hmotnost.
 
-Když máte balík v Peeku otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 10 minut; v den, kdy jej GOFO naskenuje do rozvozu, od 6:00 místního času v místě posledního skenu každé 2 minuty, dokud odpovídá vlastní sledování GOFO (jen přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a v ten den až každých 15 minut). Jinak kontroluje každou hodinu. Po 12 hodinách pouze se stavem "Label created" nebo "Received by carrier", nebo po dvou dnech bez zpráv, kontroluje každou hodinu, a každých 6 hodin po sedmi dnech u "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
+Když máte balík v Peeku otevřený nebo v den jeho doručení se zapnutými oznámeními, Peek kontroluje až každých 30 minut, i když je balík v rozvozu (jen přes sledovací služby každou hodinu a každé 3 hodiny po klidném dni, dokud balík nejde do rozvozu). Jinak kontroluje každou hodinu. Po neúspěšné kontrole čeká hodinu a ruční obnovení čeká stejně dlouho. Po 12 hodinách pouze se stavem „Label created“ nebo „Received by carrier“, nebo po dvou dnech bez zpráv, kontroluje každou hodinu, a každých 6 hodin po sedmi dnech u „Label created“. Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
 
-Když je nejnovější sken čtyři dny starý a balík je stále ve stavu "Label created", "Received by carrier" nebo "In transit", Peek jej označí dnem tohoto skenu, například "No tracking update since Mon 12 Oct". Stránka balíku pak uvádí "Parcels often go quiet on long flights, at customs or over a weekend." s odkazem "Get help from GOFO Canada" na kanadskou stránku zákaznické podpory GOFO. Po třech týdnech bez nového skenu píše "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Balík ukazující pouze `Shipping Label Created` nedostane ani jednu z těchto poznámek: Peek uvádí "The sender hasn’t handed it to GOFO Canada yet."
+Když je nejnovější sken čtyři dny starý a balík je stále ve stavu „Label created“, „Received by carrier“ nebo „In transit“, Peek jej označí dnem tohoto skenu, například „No tracking update since Mon 12 Oct“. Stránka balíku pak uvádí „Parcels often go quiet on long flights, at customs or over a weekend.“ s odkazem „Get help from GOFO Canada“ na kanadskou stránku zákaznické podpory GOFO. Po třech týdnech bez nového skenu píše „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“ Balík ukazující pouze `Shipping Label Created` nedostane ani jednu z těchto poznámek: Peek uvádí „The sender hasn’t handed it to GOFO Canada yet.“
 
-Peek vás může upozorňovat na "Every scan", "Important steps" nebo "Delivery only". Nemůže za vás objednat nové doručení ani kontaktovat GOFO či obchod.
+Peek vás může upozorňovat na „Every scan“, „Important steps“ nebo „Delivery only“. Nemůže za vás objednat nové doručení ani kontaktovat GOFO či obchod.
 
 ## Otázky ke sledování GOFO Canada
 
@@ -78,7 +78,7 @@ Peek vás může upozorňovat na "Every scan", "Important steps" nebo "Delivery 
 
 Corporations Canada uvádí GOFO EXPRESS CANADA INC. jako aktivní federální společnost číslo 1807362-7 se sídlem v Mississauze v Ontariu. Pod Canada Business Corporations Act přešla v červenci 2026 pokračováním z Ontaria. GOFO má také sítě v USA, Francii, Itálii, Nizozemsku a Španělsku, které Peek sleduje samostatně.
 
-### Co znamená "Loaded on Vehicle"?
+### Co znamená „Loaded on Vehicle“?
 
 GOFO naložilo balík na přepravu mezi dvěma svými středisky, než dorazí na doručovací stanici, která vám jej přiveze. Další sken bývá obvykle `Arrived at GOFO Delivery Station` a poté `Out for Delivery`.
 

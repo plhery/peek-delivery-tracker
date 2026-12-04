@@ -28353,7 +28353,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "gofo-ca",
       "catalog": "gofo-ca",
       "slug": "gofo-canada-csomagkovetes",
-      "title": "GOFO Canada csomagkövetés: GFCA-számok, státuszok",
+      "title": "GOFO Canada csomagkövetés: GFCA-számok, státuszok, késések",
       "name": "GOFO Canada",
       "color": "#fc4c02"
     },

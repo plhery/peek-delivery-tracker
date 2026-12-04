@@ -29,7 +29,7 @@ Australia Post publiceert geen nummerformaat. Dit zijn de vormen die Peek kent, 
 | `ABC4829105` | Zendingnummer (consignment number), 10 tekens. |
 | `ABCZ48291057` | StarTrack-zendingnummer: 3 letters of cijfers, `Z`, 8 cijfers. |
 | `0012345678901234567890` | Vooruitbetaalde barcode: 22 cijfers beginnend met `00` tot `03`. |
-| `EE482910576AU` | EMS-, pakket- of aangetekende-briefnummer: `C`, `E` of `L`, een letter, 9 cijfers, `AU`. |
+| `EE482910576AU` | EMS-, pakket- of gevolgde-briefnummer: `C`, `E` of `L`, een letter, 9 cijfers, `AU`. |
 | `RR482910576AU` | Ander internationaal postnummer eindigend op `AU`, zoals aangetekende post. |
 
 Nummers die erop lijken: 2 letters en 10 cijfers (`AB4829105736`) horen bij [Aramex Australia](carrier:aramex-au) of [Aramex New Zealand](carrier:aramex-nz); een 22-cijferig nummer beginnend met `9400` is van USPS. Nummer niet gevonden? Het kan fout zijn of nog niet gescand: Australia Post raadt aan het over 24 uur nog eens te proberen. Meer in [formaten van trackingnummers](guide:tracking-number-formats).
@@ -91,7 +91,7 @@ StarTrack, de koeriers- en vrachttak van Australia Post, heeft een eigen telefoo
 
 ## Australia Post-pakketten volgen met Peek
 
-[Peek](/) noemt Australia Post direct voor article ID's van 21 en 23 tekens. Zendingnummers, inclusief die van StarTrack, en 22-cijferige vooruitbetaalde barcodes bepalen de vervoerder niet op zichzelf, dus Peek vraagt de waarschijnlijke vervoerders tegelijk en noemt degene die het nummer kent; als het geen keuze kan maken, kies dan Australia Post met "Change". Het noemt ook direct Australia Post voor een EMS-, pakket- of aangetekende-briefnummer eindigend op `AU` met een geldig controlecijfer; elk ander postnummer eindigend op `AU` wordt getoond als poststuk terwijl Peek Australia Post vraagt. Links van auspost.com.au met `id=` (inclusief `#/search?id=`) of `/mypost/track/details/` werken en noemen Australia Post ongeacht het nummer; andere oudere `#/`-links werken alleen voor article ID's en nummers eindigend op `AU`, dus plak elk ander nummer.
+[Peek](/) noemt Australia Post direct voor article ID's van 21 en 23 tekens. Zendingnummers, inclusief die van StarTrack, en 22-cijferige vooruitbetaalde barcodes bepalen de vervoerder niet op zichzelf, dus Peek vraagt de waarschijnlijke vervoerders tegelijk en noemt degene die het nummer kent (een zendingnummer van 10 tekens gaat alleen naar trackingdiensten, niet naar Australia Post); als het geen keuze kan maken, kies dan Australia Post met "Change". Het noemt ook direct Australia Post voor een EMS-, pakket- of gevolgde-briefnummer eindigend op `AU` met een geldig controlecijfer; elk ander postnummer eindigend op `AU` wordt getoond als poststuk terwijl Peek Australia Post vraagt. Links van auspost.com.au met `id=` (inclusief `#/search?id=`) of `/mypost/track/details/` werken en noemen Australia Post ongeacht het nummer; andere oudere `#/`-links werken alleen voor article ID's en nummers eindigend op `AU`, dus plak elk ander nummer.
 
 Als Australia Post het gewone verzoek van Peek weigert, opent een browser op de server van Peek in plaats daarvan auspost.com.au. Trackingdiensten bewaren weinig van de geschiedenis van Australia Post, dus als de browser ook wordt geweigerd, kan de geschiedenis beperkt zijn.
 

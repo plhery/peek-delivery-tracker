@@ -31,17 +31,17 @@ Az R+L követője az előzmények fölött összefoglalja a szállítmányt, maj
 
 | Az R+L ezt írja | Mit jelent ez neked | A Peek ezt mutatja |
 | --- | --- | --- |
-| `Picked Up in …` | Az R+L felvette a rakományt a feladónál, a feladó városában. A Peek a teljes szöveget mutatja, de a várost nem veszi a sor helyeként. | "Received by carrier" |
-| `Arrived at origin terminal` | Megérkezett a feladó oldali R+L terminálba. | "In transit" |
-| `Departed … in route to …` | Elindult az egyik terminálból a következőbe vagy a célterminálba. | "In transit" |
-| `Arrived at …` | Megérkezett egy útba eső, városával megnevezett terminálba. | "In transit" |
-| `Arrived at destination terminal` | A te oldaladon lévő terminálban van, az utolsó állomáson kézbesítés előtt. | "In transit" |
-| `Shipment Delayed` | Valami feltartóztatta. Az R+L összefoglalója ekkor későnek nevezi a szállítmányt, és megtart egy várható kézbesítési napot. | "In transit" |
-| `Delivered` | Kézbesítve. | "Delivered" |
+| `Picked Up in …` | Az R+L felvette a rakományt a feladónál, a feladó városában. A Peek a teljes szöveget mutatja, de a várost nem veszi a sor helyeként. | „Received by carrier” |
+| `Arrived at origin terminal` | Megérkezett a feladó oldali R+L terminálba. | „In transit” |
+| `Departed … in route to …` | Elindult az egyik terminálból a következőbe vagy a célterminálba. | „In transit” |
+| `Arrived at …` | Megérkezett egy útba eső, városával megnevezett terminálba. | „In transit” |
+| `Arrived at destination terminal` | A te oldaladon lévő terminálban van, az utolsó állomáson kézbesítés előtt. | „In transit” |
+| `Shipment Delayed` | Valami feltartóztatta. Az R+L összefoglalója ekkor későnek nevezi a szállítmányt, és megtart egy várható kézbesítési napot. | „In transit” |
+| `Delivered` | Kézbesítve. | „Delivered” |
 
-**Az összefoglaló.** A sorok fölött az R+L követője úton lévőnek, későnek vagy kézbesítettnek nevezi a szállítmányt. Ha ez az összefoglaló előrébb jár a soroknál, a Peek az összefoglalóhoz igazodik: egy kézbesítettként összefoglalt szállítmány "Delivered" státuszt mutat akkor is, ha a legutóbbi sor nem ezt mondja. Ha a követőnek van összefoglalója, de még nincsenek sorai, a Peek csak a státuszt mutatja.
+**Az összefoglaló.** A sorok fölött az R+L követője úton lévőnek, későnek vagy kézbesítettnek nevezi a szállítmányt. Ha ez az összefoglaló előrébb jár a soroknál, a Peek az összefoglalóhoz igazodik: egy kézbesítettként összefoglalt szállítmány „Delivered” státuszt mutat akkor is, ha a legutóbbi sor nem ezt mondja. Ha a követőnek van összefoglalója, de még nincsenek sorai, a Peek csak a státuszt mutatja.
 
-A Peek kódja nem ismer olyan R+L megfogalmazást, amely kiszállításra, sikertelen kézbesítésre, problémára vagy visszaküldésre utalna. A többi sor a Peek minden szállítóra használt szabályait követi. Egy olyan sor, amelyet egyik sem értelmez, változatlanul megjelenik, és a rakomány mozgásáról szóló hírnek számít ("In transit"); kézbesítés után nem változtat semmin. Továbbiak: [követési státuszok magyarázata](guide:tracking-statuses).
+A Peek kódja nem ismer olyan R+L megfogalmazást, amely kiszállításra, sikertelen kézbesítésre, problémára vagy visszaküldésre utalna. A többi sor a Peek minden szállítóra használt szabályait követi. Egy olyan sor, amelyet egyik sem értelmez, változatlanul megjelenik, és a rakomány mozgásáról szóló hírnek számít („In transit”); kézbesítés után nem változtat semmin. Továbbiak: [követési státuszok magyarázata](guide:tracking-statuses).
 
 ## Hogyan kézbesít az R+L Carriers
 
@@ -51,18 +51,18 @@ Ez az oldal nem ad kézbesítési időpontokat, időpont-egyeztetési szabályok
 
 ## Nem található, késő, sérült vagy elveszett R+L Carriers szállítmány
 
-**Nem található.** Egy számára ismeretlen PRO-ra az R+L követője a `No records found for Number:` szöveggel és utána az elöl `I` betűvel ellátott PRO-val válaszol. A Peek ekkor az R+L Carriers alá sorolt PRO-nál a "Waiting for R+L Carriers" feliratot mutatja, és később újra rákérdez. Ellenőrizz minden számjegyet a bolt e-mailje alapján. Ha a szám helyes, kérdezd meg a feladót, felvette-e az R+L a rakományt.
+**Nem található.** Egy számára ismeretlen PRO-ra az R+L követője a `No records found for Number:` szöveggel és utána az elöl `I` betűvel ellátott PRO-val válaszol. A Peek ekkor az R+L Carriers alá sorolt PRO-nál a „Waiting for R+L Carriers” feliratot mutatja, és később újra rákérdez. Ellenőrizz minden számjegyet a bolt e-mailje alapján. Ha a szám helyes, kérdezd meg a feladót, felvette-e az R+L a rakományt.
 
-**Egy számjegy hibás.** Egy olyan PRO-ra, amelynek az ellenőrző számjegye nem stimmel, az R+L követője a PRO-val és utána a `Pro number failed check digit validation.` üzenettel válaszol. A Peek ekkor a "Check the tracking number" feliratot mutatja. Vesd össze a számot számjegyről számjegyre a bolt e-mailjével vagy a fuvarokmányokkal.
+**Egy számjegy hibás.** Egy olyan PRO-ra, amelynek az ellenőrző számjegye nem stimmel, az R+L követője a PRO-val és utána a `Pro number failed check digit validation.` üzenettel válaszol. A Peek ekkor a „Check the tracking number” feliratot mutatja. Vesd össze a számot számjegyről számjegyre a bolt e-mailjével vagy a fuvarokmányokkal.
 
-**Késik vagy nem frissül.** A `Shipment Delayed` után a Peek "In transit" állapotban tartja a szállítmányt az R+L várható napjával. Négy új sor nélküli nap után a "Received by carrier" vagy "In transit" állapotú szállítmány megjelölést kap a legutóbbi sorának napjával ("No tracking update since Mon 12 Oct"). Kérdezd a boltot vagy a feladót. Lásd: [nem frissülő csomagkövetés](guide:tracking-not-updating).
+**Késik vagy nem frissül.** A `Shipment Delayed` után a Peek „In transit” állapotban tartja a szállítmányt az R+L várható napjával. Négy új sor nélküli nap után a „Received by carrier” vagy „In transit” állapotú szállítmány megjelölést kap a legutóbbi sorának napjával („No tracking update since Mon 12 Oct”). Kérdezd a boltot vagy a feladót. Lásd: [nem frissülő csomagkövetés](guide:tracking-not-updating).
 
 **Sérült, hiányos vagy elveszett.** Először a boltnak vagy a feladónak szólj: ők rendelték meg a fuvart. Az amerikai államok között teherfuvarozó cég által szállított rakományokra a szövetségi törvény ezeket a szabályokat szabja meg:
 
 - A fuvarozó felel a rakomány tényleges elveszéséért vagy sérüléséért azzal szemben, akit az átvételi elismervény vagy a fuvarlevél (bill of lading) kártérítésre jogosít. Felelőssége korlátozható a feladó által megadott vagy a fuvarozóval írásban egyeztetett értékre.
 - A fuvarozó nem adhat 9 hónapnál kevesebbet a kárigény benyújtására, sem 2 évnél kevesebbet perindításra attól a naptól számítva, amikor írásban elutasítja az igény bármely részét. A tényleges határidőt a fuvarlevél vagy a szerződés rögzíti.
 - A kárigény ezen határidőkön belül a fuvarozóhoz benyújtott írásos kérelem, amely azonosítja a szállítmányt, felelőssé teszi a fuvarozót, és meghatározott vagy meghatározható pénzösszeget kér. A kézbesítési elismervényre írt sérülési vagy hiánymegjegyzés önmagában nem számít kárigénynek.
-- Ha a fuvarozó kéri, az igényhez mellékelni kell a fuvarlevelet, a fuvardíj igazolását és a számlát. Egy teljes darab vagy soha meg nem érkezett szállítmány esetén, ha a fuvarozó másként nem tudja megerősíteni az elveszést, hitelesített írásos nyilatkozatot kap a címzettől (consignee) arról, hogy a rakomány más forrásból sem érkezett meg.
+- Ha a fuvarozó kéri, az igényhez mellékelni kell a fuvarlevelet, a fuvardíj igazolását és a számlát. Egy soha meg nem érkezett teljes darab vagy szállítmány esetén, ha a fuvarozó másként nem tudja megerősíteni az elveszést, hitelesített írásos nyilatkozatot kap a címzettől (consignee) arról, hogy a rakomány más forrásból sem érkezett meg.
 - A fuvarozó 30 napon belül írásban visszaigazolja a kárigényt. 120 napon belül fizet, elutasítja vagy határozott írásos ajánlatot tesz; ha erre nem képes, akkor és utána 60 naponta írásban tájékoztat az igény állásáról.
 
 Ha a követés `Delivered` státuszt mutat és semmi sem érkezett, lásd: [kézbesítve, de nem érkezett meg](guide:delivered-not-received). Továbbiak: [sérült csomagok](guide:damaged-parcel) és [elveszett csomagok](guide:lost-parcel).
@@ -79,17 +79,17 @@ Az R+L annak szállítja a rakományt, aki megrendelte, ezért először hozzáj
 
 ## Kövess R+L Carriers szállítmányt a Peekkel
 
-Egy kilencjegyű PRO alakja nem árulja el a Peeknek, hogy az R+L-é: kilenc számjegy más szállítókhoz is illik. Illeszd be ettől még: a Peek több mint 4 500 szállítót követ. Két betű és hét számjegy esetén a Peek azonnal megkérdezi az R+L-t, és az "R+L Carriers has this parcel." szöveget mutatja, ha az R+L ismeri a PRO-t. Az ellenőrző számjegy előtt kötőjellel beírt kilenc számjegyhez a Peek felveszi az R+L-t a megfelelő szállítók közé, és a TNT, a TForce Freight és az XPO mellett megkérdezi. A Peek a szám hozzáadásakor elhagyja a kötőjelet, kötőjel nélküli kilenc számjegynél pedig a TNT-t, a TForce Freightet és az XPO-t kérdezi meg, ha a szám átmegy az ellenőrzésükön, de az R+L-t nem: nyomd meg a "Change" gombot, és keress rá név szerint az R+L Carriersre. Már hozzáadott szállítmánynál használd a "Change carrier" opciót. Ha ezután egy követőszolgáltatás mozgást mutat és megnevezi az R+L Carrierst, a Peek az R+L alá sorolja a szállítmányt, és a későbbi ellenőrzésekkor az R+L követőjét kérdezi.
+Egy kilencjegyű PRO alakja nem árulja el a Peeknek, hogy az R+L-é: kilenc számjegy más szállítókhoz is illik. Illeszd be ettől még: a Peek több mint 4 500 szállítót követ. Két betű és hét számjegy esetén a Peek azonnal megkérdezi az R+L-t, és az „R+L Carriers has this parcel.” szöveget mutatja, ha az R+L ismeri a PRO-t. Az ellenőrző számjegy előtt kötőjellel beírt kilenc számjegyhez a Peek felveszi az R+L-t a megfelelő szállítók közé, és a TNT, a TForce Freight és az XPO mellett megkérdezi. A Peek a szám hozzáadásakor elhagyja a kötőjelet, kötőjel nélküli kilenc számjegynél pedig a TNT-t, a TForce Freightet és az XPO-t kérdezi meg, ha a szám átmegy az ellenőrzésükön, de az R+L-t nem: nyomd meg a „Change” gombot, és keress rá név szerint az R+L Carriersre. Már hozzáadott szállítmánynál használd a „Change carrier” opciót. Ha ezután egy követőszolgáltatás mozgást mutat és megnevezi az R+L Carrierst, a Peek az R+L alá sorolja a szállítmányt, és a későbbi ellenőrzésekkor az R+L követőjét kérdezi.
 
-Az elöl álló `I` betűvel a szám az R+L Carriershez és az Australia Posthoz illik: a Peek mindkettőt megkérdezi, és ahhoz sorolja a szállítmányt, amelyik ismeri. Az R+L szállítmánykövető oldalára mutató, a PRO-t tartalmazó link (`pro=`) is működik: a Peek azonnal megnevezi az R+L-t ("Detected carrier").
+Az elöl álló `I` betűvel a szám az R+L Carriershez és az Australia Posthoz illik: a Peek az R+L-t kérdezi meg, az Australia Postot nem, és az R+L alá sorolja a szállítmányt, ha az R+L ismeri a PRO-t. Az R+L szállítmánykövető oldalára mutató, a PRO-t tartalmazó link (`pro=`) is működik: a Peek azonnal megnevezi az R+L-t („Detected carrier”).
 
-A Peek kizárólag a PRO alapján kérdezi az R+L követőjét: nincs szükség fiókra vagy irányítószámra. Megmutatja a státuszt, minden sort (a terminál városával és államával, amikor a sor megnevezi őket), a várható kézbesítési napot és a súlyt a saját mértékegységedben (az R+L fontban adja meg). Megmutatja neked a címzett nevét (a megosztott link kihagyja). Kihagyja a darabszámot, a hivatkozásokat, a feladót, a címzett címét, a fuvarlevélszámot és a dokumentumokat. Az R+L követője nem ad kézbesítési igazolást a Peeknek. Az "Open the R+L Carriers website" a szállítmány oldalán megnyitja a PRO-t az R+L követőjében.
+A Peek kizárólag a PRO alapján kérdezi az R+L követőjét: nincs szükség fiókra vagy irányítószámra. Megmutatja a státuszt, minden sort (a terminál városával és államával, amikor a sor megnevezi őket), a várható kézbesítési napot és a súlyt a saját mértékegységedben (az R+L fontban adja meg). Megmutatja neked a címzett nevét és, amíg a szállítmány úton van, a címzett városát a térképen (a megosztott link mindkettőt kihagyja). Kihagyja a darabszámot, a hivatkozásokat, a feladót, a címzett címének többi részét, a fuvarlevélszámot és a dokumentumokat. Az R+L követője nem ad kézbesítési igazolást a Peeknek. Az „Open the R+L Carriers website” a szállítmány oldalán megnyitja a PRO-t az R+L követőjében.
 
 Ha az R+L követője nem érhető el vagy nem tudja kiolvasni a szállítmányt, a Peek [követőszolgáltatásokat](guide:universal-tracker) kérdez, és azok előzményeit jeleníti meg a saját szavaikkal.
 
 Az R+L sorai dátumot és időpontot tartalmaznak, időzónát nem. A Peek mindegyiket a terminál városának órája szerint olvassa, egyébként a terminál államáé (a fő időzóna, ha egy államban több is van), egyébként az előtte vagy utána lévő soré, egyébként a keleti idő (Eastern time) szerint, és minden időpontot a készüléked időzónájában mutat.
 
-A Peek legfeljebb 10 percenként ellenőriz, amíg nyitva tartod a szállítmányt, vagy a kézbesítés napján bekapcsolt értesítésekkel, amíg az R+L saját követése válaszol (kizárólag követőszolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként és a kézbesítés napján legfeljebb 15 percenként); egyébként, illetve ha egy szállítmánynak két napja nincs új sora (12 óra elteltével, amíg még "Label created" vagy "Received by carrier" státuszt mutat), óránként ellenőriz, és 6 óránként hét hír nélküli nap után a "Label created" állapotnál. Ha a szállítmány értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a szállítmány linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a szállítmány már kézbesítés alatt van. Tud értesíteni az "Every scan", az "Important steps" vagy a "Delivery only" beállítás szerint. A Peek nem tud kapcsolatba lépni helyetted az R+L-lel, a bolttal vagy a feladóval, nem tud kézbesítést rendelni, és nem tud kárigényt benyújtani.
+A Peek legfeljebb 10 percenként ellenőriz, amíg nyitva tartod a szállítmányt, vagy a kézbesítés napján bekapcsolt értesítésekkel, amíg az R+L saját követése válaszol (kizárólag követőszolgáltatásokon keresztül óránként, egy csendes nap után 3 óránként és a kézbesítés napján legfeljebb 15 percenként); egyébként, illetve ha egy szállítmánynak két napja nincs új sora (12 óra elteltével, amíg még „Label created” vagy „Received by carrier” státuszt mutat), óránként ellenőriz, és 6 óránként hét hír nélküli nap után a „Label created” állapotnál. Ha a szállítmány értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a szállítmány linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a szállítmány már kézbesítés alatt van. Tud értesíteni az „Every scan”, az „Important steps” vagy a „Delivery only” beállítás szerint. A Peek nem tud kapcsolatba lépni helyetted az R+L-lel, a bolttal vagy a feladóval, nem tud kézbesítést rendelni, és nem tud kárigényt benyújtani.
 
 ## Kérdések az R+L Carriers csomagkövetésről
 
@@ -97,13 +97,13 @@ A Peek legfeljebb 10 percenként ellenőriz, amíg nyitva tartod a szállítmán
 
 A PRO-szám az R+L Carriers teherfuvar-követési száma: kilenc számjegy, vagy két betű és hét számjegy, ahol az utolsó számjegy ellenőrző számjegy (néha kötőjel után vagy az R+L követőjében kezdő `I` betűvel mutatva). A bolt szállítási e-mailjéből vagy a fuvart megrendelő cégtől kapod meg.
 
-### Miért írja az R+L Carriers, hogy "No records found for Number" vagy hogy hibás az ellenőrző számjegy?
+### Miért írja az R+L Carriers, hogy „No records found for Number” vagy hogy hibás az ellenőrző számjegy?
 
 A `Pro number failed check digit validation.` azt jelenti, hogy legalább egy számjegyet elgépeltél: hasonlíts össze minden számjegyet a szállítási e-maillel. A `No records found for Number:` azt jelenti, hogy az R+L követőjében még nincs bejegyzés — ellenőrizd, hogy az e-mail az R+L Carrierst nevezi-e meg, és kérdezd meg a feladótól, felvette-e az R+L a rakományt.
 
-### Mit jelent a "Shipment Delayed" az R+L Carriers követésében?
+### Mit jelent a „Shipment Delayed” az R+L Carriers követésében?
 
-Valami feltartóztatta a rakományt útközben, és a sor nem ad okot. Az R+L összefoglalója későnek jelöli a szállítmányt egy várható kézbesítési nap megtartása mellett, a Peek pedig "In transit" állapotban tartja — kérj frissítést a bolttól vagy a feladótól.
+Valami feltartóztatta a rakományt útközben, és a sor nem ad okot. Az R+L összefoglalója későnek jelöli a szállítmányt egy várható kézbesítési nap megtartása mellett, a Peek pedig „In transit” állapotban tartja — kérj frissítést a bolttól vagy a feladótól.
 
 ### Mi az R+L Carriers ügyfélszolgálatának telefonszáma?
 

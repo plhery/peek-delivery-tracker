@@ -31,17 +31,17 @@ R+L sekimo sistema virš istorijos pateikia siuntos santrauką, o tada išvardij
 
 | Ką rašo R+L | Ką tai reiškia jums | Ką rodo Peek |
 | --- | --- | --- |
-| `Picked Up in …` | R+L paėmė krovinį iš siuntėjo, siuntėjo mieste. Peek rodo visą formuluotę, bet miesto nelaiko eilutės vieta. | "Received by carrier" |
-| `Arrived at origin terminal` | Krovinys pasiekė R+L terminalą siuntėjo pusėje. | "In transit" |
-| `Departed … in route to …` | Jis išvyko iš vieno terminalo į kitą arba į paskirties terminalą. | "In transit" |
-| `Arrived at …` | Jis pasiekė tarpinį terminalą, nurodytą pagal miestą. | "In transit" |
-| `Arrived at destination terminal` | Jis yra jūsų pusės terminale – paskutinėje stotelėje prieš pristatymą. | "In transit" |
-| `Shipment Delayed` | Kažkas jį sulaikė. R+L santrauka tada pažymi siuntą kaip vėluojančią ir išlaiko numatomą pristatymo dieną. | "In transit" |
-| `Delivered` | Pristatyta. | "Delivered" |
+| `Picked Up in …` | R+L paėmė krovinį iš siuntėjo, siuntėjo mieste. Peek rodo visą formuluotę, bet miesto nelaiko eilutės vieta. | „Received by carrier“ |
+| `Arrived at origin terminal` | Krovinys pasiekė R+L terminalą siuntėjo pusėje. | „In transit“ |
+| `Departed … in route to …` | Jis išvyko iš vieno terminalo į kitą arba į paskirties terminalą. | „In transit“ |
+| `Arrived at …` | Jis pasiekė tarpinį terminalą, nurodytą pagal miestą. | „In transit“ |
+| `Arrived at destination terminal` | Jis yra jūsų pusės terminale – paskutinėje stotelėje prieš pristatymą. | „In transit“ |
+| `Shipment Delayed` | Kažkas jį sulaikė. R+L santrauka tada pažymi siuntą kaip vėluojančią ir išlaiko numatomą pristatymo dieną. | „In transit“ |
+| `Delivered` | Pristatyta. | „Delivered“ |
 
-**Santrauka.** Virš eilučių R+L sekimo sistema nurodo, kad siunta yra kelyje, vėluoja arba pristatyta. Kai santrauka yra toliau nei eilutės, Peek vadovaujasi santrauka: kaip pristatyta apibendrinta siunta rodo "Delivered", net jei naujausia eilutė to nesako. Kai sistema turi santrauką, bet dar neturi eilučių, Peek rodo vien būseną.
+**Santrauka.** Virš eilučių R+L sekimo sistema nurodo, kad siunta yra kelyje, vėluoja arba pristatyta. Kai santrauka yra toliau nei eilutės, Peek vadovaujasi santrauka: kaip pristatyta apibendrinta siunta rodo „Delivered“, net jei naujausia eilutė to nesako. Kai sistema turi santrauką, bet dar neturi eilučių, Peek rodo vien būseną.
 
-Peek kodas nežino jokios R+L formuluotės, reiškiančios išvežimą pristatyti, praleistą pristatymą, problemą ar grąžinimą. Kitos eilutės taiko taisykles, kurias Peek naudoja kiekvienam vežėjui. Eilutė, kurios nė viena iš jų neatpažįsta, vis tiek rodoma taip, kaip parašyta, ir laikoma žinia, kad krovinys juda ("In transit"); po pristatymo ji nieko nekeičia. Daugiau – [sekimo būsenų paaiškinimas](guide:tracking-statuses).
+Peek kodas nežino jokios R+L formuluotės, reiškiančios išvežimą pristatyti, praleistą pristatymą, problemą ar grąžinimą. Kitos eilutės taiko taisykles, kurias Peek naudoja kiekvienam vežėjui. Eilutė, kurios nė viena iš jų neatpažįsta, vis tiek rodoma taip, kaip parašyta, ir laikoma žinia, kad krovinys juda („In transit“); po pristatymo ji nieko nekeičia. Daugiau – [sekimo būsenų paaiškinimas](guide:tracking-statuses).
 
 ## Kaip pristato R+L Carriers
 
@@ -51,11 +51,11 @@ Kol krovinys juda, R+L sekimo sistema pateikia numatomą pristatymo dieną, o Pe
 
 ## R+L Carriers siunta nerasta, vėluoja, apgadinta arba dingo
 
-**Nerasta.** PRO numeriui, kurio nežino, R+L sekimo sistema atsako `No records found for Number:` ir po to pateikia PRO su `I` priekyje. Tada Peek rodo "Waiting for R+L Carriers" PRO numeriui, priskirtam R+L Carriers, ir vėliau klausia dar kartą. Patikrinkite kiekvieną skaitmenį pagal parduotuvės el. laišką. Jei numeris teisingas, paklauskite siuntėjo, ar R+L paėmė krovinį.
+**Nerasta.** PRO numeriui, kurio nežino, R+L sekimo sistema atsako `No records found for Number:` ir po to pateikia PRO su `I` priekyje. Tada Peek rodo „Waiting for R+L Carriers“ PRO numeriui, priskirtam R+L Carriers, ir vėliau klausia dar kartą. Patikrinkite kiekvieną skaitmenį pagal parduotuvės el. laišką. Jei numeris teisingas, paklauskite siuntėjo, ar R+L paėmė krovinį.
 
-**Vienas skaitmuo neteisingas.** PRO numeriui, kurio kontrolinis skaitmuo nesutampa, R+L sekimo sistema atsako PRO numeriu ir po jo einančiu `Pro number failed check digit validation.` Tada Peek rodo "Check the tracking number". Palyginkite numerį skaitmuo po skaitmens su parduotuvės el. laišku arba siuntimo dokumentais.
+**Vienas skaitmuo neteisingas.** PRO numeriui, kurio kontrolinis skaitmuo nesutampa, R+L sekimo sistema atsako PRO numeriu ir po jo einančiu `Pro number failed check digit validation.` Tada Peek rodo „Check the tracking number“. Palyginkite numerį skaitmuo po skaitmens su parduotuvės el. laišku arba siuntimo dokumentais.
 
-**Vėluoja arba neatsinaujina.** Po `Shipment Delayed` Peek palieka siuntą būsenoje "In transit" su R+L numatoma diena. Po keturių dienų be naujos eilutės siunta, rodanti "Received by carrier" arba "In transit", gauna žymą su paskutinės savo eilutės diena ("No tracking update since Mon 12 Oct"). Paklauskite parduotuvės arba siuntėjo. Žr. [sekimas neatsinaujina](guide:tracking-not-updating).
+**Vėluoja arba neatsinaujina.** Po `Shipment Delayed` Peek palieka siuntą būsenoje „In transit“ su R+L numatoma diena. Po keturių dienų be naujos eilutės siunta, rodanti „Received by carrier“ arba „In transit“, gauna žymą su paskutinės savo eilutės diena („No tracking update since Mon 12 Oct“). Paklauskite parduotuvės arba siuntėjo. Žr. [sekimas neatsinaujina](guide:tracking-not-updating).
 
 **Apgadinta, nepilna arba dingusi.** Pirmiausia praneškite parduotuvei arba siuntėjui: jie užsakė pervežimą. Kroviniams, kuriuos krovinių vežimo bendrovė gabena tarp JAV valstijų, federaliniai įstatymai nustato šias taisykles:
 
@@ -79,17 +79,17 @@ R+L veža krovinį tam, kas užsakė pervežimą, todėl pirmiausia klauskite j�
 
 ## Sekite R+L Carriers siuntą su Peek
 
-Devynių skaitmenų PRO forma nepasako Peek, kad jis priklauso R+L: devyni skaitmenys tinka ir kitiems vežėjams. Vis tiek jį įklijuokite: Peek seka daugiau nei 4 500 vežėjų. Dviem raidėms ir septyniems skaitmenims Peek iš karto užklausia R+L ir rodo "R+L Carriers has this parcel.", kai R+L žino PRO. Devyniems skaitmenims, įvestiems su brūkšneliu prieš kontrolinį skaitmenį, Peek įtraukia R+L tarp tinkamų vežėjų ir klausia jo kartu su TNT, TForce Freight ir XPO. Pridėjus numerį Peek pašalina brūkšnelį, o devyniems skaitmenims be brūkšnelio klausia TNT, TForce Freight ir XPO, kai numeris praeina jų patikrą, bet ne R+L: paspauskite "Change" ir ieškokite R+L Carriers pagal pavadinimą. Jau pridėtai siuntai naudokite "Change carrier". Jei sekimo tarnyba vėliau parodo, kad krovinys juda, ir nurodo R+L Carriers, Peek priskiria siuntą R+L ir vėlesniuose patikrinimuose klausia R+L sekimo sistemos.
+Devynių skaitmenų PRO forma nepasako Peek, kad jis priklauso R+L: devyni skaitmenys tinka ir kitiems vežėjams. Vis tiek jį įklijuokite: Peek seka daugiau nei 4 500 vežėjų. Dviem raidėms ir septyniems skaitmenims Peek iš karto užklausia R+L ir rodo „R+L Carriers has this parcel.“, kai R+L žino PRO. Devyniems skaitmenims, įvestiems su brūkšneliu prieš kontrolinį skaitmenį, Peek įtraukia R+L tarp tinkamų vežėjų ir klausia jo kartu su TNT, TForce Freight ir XPO. Pridėjus numerį Peek pašalina brūkšnelį, o devyniems skaitmenims be brūkšnelio klausia TNT, TForce Freight ir XPO, kai numeris praeina jų patikrą, bet ne R+L: paspauskite „Change“ ir ieškokite R+L Carriers pagal pavadinimą. Jau pridėtai siuntai naudokite „Change carrier“. Jei sekimo tarnyba vėliau parodo, kad krovinys juda, ir nurodo R+L Carriers, Peek priskiria siuntą R+L ir vėlesniuose patikrinimuose klausia R+L sekimo sistemos.
 
-Su `I` priekyje numeris tinka R+L Carriers ir Australia Post: Peek klausia abiejų ir priskiria siuntą tam, kuris jį žino. Veikia ir nuoroda į R+L siuntų sekimo puslapį su PRO (`pro=`): Peek iš karto įvardija R+L ("Detected carrier").
+Su `I` priekyje numeris tinka R+L Carriers ir Australia Post: Peek klausia R+L, o ne Australia Post, ir priskiria siuntą R+L, kai R+L žino PRO. Veikia ir nuoroda į R+L siuntų sekimo puslapį su PRO (`pro=`): Peek iš karto įvardija R+L („Detected carrier“).
 
-Peek klausia R+L sekimo sistemos vien pagal PRO: nereikia paskyros ar pašto kodo. Jis rodo būseną, kiekvieną eilutę (su terminalo miestu ir valstija, kai eilutė juos nurodo), numatomą pristatymo dieną ir svorį jūsų matavimo vienetais (R+L pateikia svarais). Jis rodo jums gavėjo vardą (bendrinamoje nuorodoje jis praleidžiamas). Jis praleidžia vienetų skaičių, nuorodas, siuntėją, gavėjo adresą, važtaraščio numerį ir dokumentus. R+L sekimo sistema Peek nesuteikia pristatymo įrodymo. "Open the R+L Carriers website", esantis siuntos puslapyje, atidaro PRO R+L sekimo sistemoje.
+Peek klausia R+L sekimo sistemos vien pagal PRO: nereikia paskyros ar pašto kodo. Jis rodo būseną, kiekvieną eilutę (su terminalo miestu ir valstija, kai eilutė juos nurodo), numatomą pristatymo dieną ir svorį jūsų matavimo vienetais (R+L pateikia svarais). Jis rodo jums gavėjo vardą ir, kol siunta pakeliui, gavėjo miestą žemėlapyje (bendrinamoje nuorodoje abu praleidžiami). Jis praleidžia vienetų skaičių, nuorodas, siuntėją, likusią gavėjo adreso dalį, važtaraščio numerį ir dokumentus. R+L sekimo sistema Peek nesuteikia pristatymo įrodymo. „Open the R+L Carriers website“, esantis siuntos puslapyje, atidaro PRO R+L sekimo sistemoje.
 
 Kai R+L sekimo sistema nepasiekiama arba negali nuskaityti siuntos, Peek klausia [sekimo tarnybų](guide:universal-tracker) ir rodo jų istoriją jų pačių žodžiais.
 
 R+L eilutės turi datą ir laiką, bet ne laiko juostą. Peek kiekvieną perskaito pagal jos terminalo miesto laiką, kitu atveju – terminalo valstijos (pagrindinį, jei valstija turi daugiau nei vieną), kitu atveju – prieš tai ar po to einančios eilutės, kitu atveju – pagal Rytų laiką (Eastern time), ir kiekvieną laiką rodo jūsų įrenginio laiko juosta.
 
-Peek tikrina iki kas 10 minučių, kol siuntą laikote atidarytą arba jos pristatymo dieną su įjungtais pranešimais, kol atsako pati R+L sekimo sistema (tik per sekimo tarnybas – kas valandą, po ramios dienos kas 3 valandas ir pristatymo dieną iki kas 15 minučių); kitu metu, o taip pat kai siunta dvi dienas neturėjo naujos eilutės (12 valandų, kol vis dar rodo "Label created" arba "Received by carrier"), jis tikrina kas valandą, ir kas 6 valandas po septynių dienų be naujienų ties "Label created". Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti apie "Every scan", "Important steps" arba "Delivery only". Peek negali už jus susisiekti su R+L, parduotuve ar siuntėju, užsakyti pristatymo ar pateikti pretenzijos.
+Peek tikrina iki kas 10 minučių, kol siuntą laikote atidarytą arba jos pristatymo dieną su įjungtais pranešimais, kol atsako pati R+L sekimo sistema (tik per sekimo tarnybas – kas valandą, po ramios dienos kas 3 valandas ir pristatymo dieną iki kas 15 minučių); kitu metu, o taip pat kai siunta dvi dienas neturėjo naujos eilutės (12 valandų, kol vis dar rodo „Label created“ arba „Received by carrier“), jis tikrina kas valandą, ir kas 6 valandas po septynių dienų be naujienų ties „Label created“. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti apie „Every scan“, „Important steps“ arba „Delivery only“. Peek negali už jus susisiekti su R+L, parduotuve ar siuntėju, užsakyti pristatymo ar pateikti pretenzijos.
 
 ## Klausimai apie R+L Carriers sekimą
 
@@ -97,13 +97,13 @@ Peek tikrina iki kas 10 minučių, kol siuntą laikote atidarytą arba jos prist
 
 PRO numeris yra R+L Carriers krovinio sekimo numeris: devyni skaitmenys arba dvi raidės ir septyni skaitmenys, kurių paskutinis skaitmuo yra kontrolinis (kartais rodomas po brūkšnelio arba su priekyje esančia `I` R+L sekimo sistemoje). Jį gaunate iš parduotuvės išsiuntimo el. laiško arba pervežimą užsakiusios įmonės.
 
-### Kodėl R+L Carriers rašo "No records found for Number" arba kad nepavyko patikrinti kontrolinio skaitmens?
+### Kodėl R+L Carriers rašo „No records found for Number“ arba kad nepavyko patikrinti kontrolinio skaitmens?
 
 `Pro number failed check digit validation.` reiškia, kad bent vienas skaitmuo buvo įvestas klaidingai: palyginkite kiekvieną skaitmenį su išsiuntimo el. laišku. `No records found for Number:` reiškia, kad R+L sekimo sistemoje dar nėra įrašo – patikrinkite, ar el. laiške nurodyta R+L Carriers, ir paklauskite siuntėjo, ar R+L paėmė krovinį.
 
-### Ką reiškia "Shipment Delayed" R+L Carriers sekime?
+### Ką reiškia „Shipment Delayed“ R+L Carriers sekime?
 
-Kažkas pakeliui sulaikė krovinį, o eilutė nenurodo priežasties. R+L santrauka pažymi siuntą kaip vėluojančią išlaikydama numatomą pristatymo dieną, o Peek palieka ją būsenoje "In transit" – paprašykite parduotuvės arba siuntėjo naujienų.
+Kažkas pakeliui sulaikė krovinį, o eilutė nenurodo priežasties. R+L santrauka pažymi siuntą kaip vėluojančią išlaikydama numatomą pristatymo dieną, o Peek palieka ją būsenoje „In transit“ – paprašykite parduotuvės arba siuntėjo naujienų.
 
 ### Koks yra R+L Carriers klientų aptarnavimo telefono numeris?
 

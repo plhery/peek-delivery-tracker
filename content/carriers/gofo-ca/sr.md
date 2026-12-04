@@ -1,6 +1,6 @@
 ---
 title: GOFO Canada praćenje: GFCA brojevi, statusi i kašnjenja
-description: Pratite GOFO paket u Kanadi: kako izgleda GFCA broj, šta znače GOFO skeniranja u Peeku i šta raditi ako paket kasni ili nestane.
+description: Pratite GOFO paket u Kanadi: kako izgleda GFCA broj, šta znače GOFO skeniranja u Peeku i šta raditi ako paket kasni, nije uručen ili nestane.
 slug: gofo-canada-pracenje-posiljke
 published: 2026-12-04
 updated: 2026-12-04
@@ -33,17 +33,17 @@ GOFO Canada koristi kodove skeniranja GOFO US, a Peek ih čita po istom mapiranj
 | `Out for Delivery` | Out for delivery | Kod vozača. |
 | `Delivered` | Delivered | Dostavljeno. |
 
-Pošto se kodovi dele, red koji se viđa na američkim paketima GOFO prikazuje se na isti način ako se pojavi na kanadskom. `Delivery Exception, Business Closed` je neuspeo pokušaj, prikazan kao "Delivery attempted"; razlog posle zareza se menja. `Label Cancelled` znači da je nalepnica poništena nakon kreiranja i da nijedan paket ne stiže pod tim brojem; Peek to prikazuje kao "Needs attention".
+Pošto se kodovi dele, red koji se viđa na američkim paketima GOFO prikazuje se na isti način ako se pojavi na kanadskom. `Delivery Exception, Business Closed` je neuspeo pokušaj, prikazan kao „Delivery attempted”; razlog posle zareza se menja. `Label Cancelled` znači da je nalepnica poništena nakon kreiranja i da nijedan paket ne stiže pod tim brojem; Peek to prikazuje kao „Needs attention”.
 
-GOFO dodaje svoj telefon i imejl podrške u neke redove skeniranja; Peek izostavlja taj red, kao što čini i sama GOFO stranica za praćenje. Skeniranje dostave prikazuje se jednostavno kao `Delivered`: Peek izostavlja sve što GOFO dodaje posle zareza.
+GOFO dodaje svoj telefon i imejl podrške u neke redove skeniranja; Peek izostavlja taj red, kao što čini i sama GOFO stranica za praćenje. Skeniranje dostave prikazuje se onako kako ga GOFO piše: `Delivered` zajedno sa svime što GOFO dodaje posle zareza.
 
 ## Paket GOFO Canada kasni, propušten je ili nedostaje
 
-**Ne pomera se.** Ako se prikazuje samo `Shipping Label Created`, GOFO još nema paket: prodavnica tek treba da ga preda, a od sledećeg dana Peek prikazuje "The sender hasn’t handed it to GOFO Canada yet." Peek nastavlja da proverava kod GOFO i ako prođu četiri dana bez novog skeniranja nakon što GOFO dobije paket, pre nego što krene na dostavu, stranica paketa u Peeku to navodi. Više o [praćenju koje se ne ažurira](guide:tracking-not-updating).
+**Ne pomera se.** Ako se prikazuje samo `Shipping Label Created`, GOFO još nema paket: prodavnica tek treba da ga preda, a od sledećeg dana Peek prikazuje „The sender hasn’t handed it to GOFO Canada yet.” Peek nastavlja da proverava kod GOFO i ako prođu četiri dana bez novog skeniranja nakon što GOFO dobije paket, pre nego što krene na dostavu, stranica paketa u Peeku to navodi. Više o [praćenju koje se ne ažurira](guide:tracking-not-updating).
 
-**Propuštena dostava.** Neuspeo pokušaj prikazuje se kao "Delivery attempted" sa razlogom GOFO u redu skeniranja. GOFO navodi da paket koji je bio na dostavi obično dobija novi pokušaj u roku od 24 sata; kod problema sa adresom, poput broja stana koji nedostaje, može da se vrati u lokalno skladište dok se adresa proverava. Šta se dešava dalje zavisi od GOFO i prodavnice: pogledajte [propuštene dostave](guide:missed-delivery) da biste znali šta da proverite. Ako vam SMS traži da platite za ponovnu dostavu GOFO paketa, pročitajte [lažne SMS poruke o dostavi](guide:delivery-scam-texts) pre nego što na bilo šta kliknete.
+**Propuštena dostava.** Neuspeo pokušaj prikazuje se kao „Delivery attempted” sa razlogom GOFO u redu skeniranja. GOFO navodi da paket koji je bio na dostavi obično dobija novi pokušaj u roku od 24 sata; kod problema sa adresom, poput broja stana koji nedostaje, može da se vrati u lokalno skladište dok se adresa proverava. Šta se dešava dalje zavisi od GOFO i prodavnice: pogledajte [propuštene dostave](guide:missed-delivery) da biste znali šta da proverite. Ako vam SMS traži da platite za ponovnu dostavu GOFO paketa, pročitajte [lažne SMS poruke o dostavi](guide:delivery-scam-texts) pre nego što na bilo šta kliknete.
 
-**Dostavljeno, ali nije primljeno.** Peek pokazuje kada je GOFO skenirao paket kao dostavljen, ali ne i GOFO fotografiju dostave niti detalje koje GOFO dodaje u red dostave. Sama GOFO stranica za praćenje na gofo.com/ca/track prikazuje dokaz o dostavi, u većini slučajeva fotografiju mesta gde je paket ostavljen; traži ime primaoca korišćeno za porudžbinu. Najpre pogledajte oko svog doma: oko poštanskog sandučeta ili zajedničkog dela sa sandučićima, i proverite sa komšijom, ukućanima ili portirom odnosno obezbeđenjem zgrade. Ako ga i dalje nema, prijavite to GOFO (pogledajte kontakte ispod), po mogućnosti uz fotografiju spoljašnjosti kuće ili zgrade, i kontaktirajte prodavnicu sa brojem porudžbine i brojem `GFCA`. Pogledajte [dostavljeno, ali nije primljeno](guide:delivered-not-received).
+**Dostavljeno, ali nije primljeno.** Peek pokazuje kada je GOFO skenirao paket kao dostavljen, zajedno sa detaljima koje GOFO dodaje u red dostave, ali ne i GOFO fotografiju dostave. Sama GOFO stranica za praćenje na gofo.com/ca/track prikazuje dokaz o dostavi, u većini slučajeva fotografiju mesta gde je paket ostavljen; traži ime primaoca korišćeno za porudžbinu. Najpre pogledajte oko svog doma: oko poštanskog sandučeta ili zajedničkog dela sa sandučićima, i proverite sa komšijom, ukućanima ili portirom odnosno obezbeđenjem zgrade. Ako ga i dalje nema, prijavite to GOFO (pogledajte kontakte ispod), po mogućnosti uz fotografiju spoljašnjosti kuće ili zgrade, i kontaktirajte prodavnicu sa brojem porudžbine i brojem `GFCA`. Pogledajte [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 
 **Kasni ili je izgubljeno.** Pitajte prodavnicu koja ga je poslala: ona ima vašu porudžbinu i podatke o slanju, a GOFO navodi da pošiljalac može da podnese upit GOFO umesto vas. Šta da pitate pogledajte u [izgubljeni paketi](guide:lost-parcel). Ako se paket vraća prodavnici, pogledajte [vraćeno pošiljaocu](guide:returned-to-sender): GOFO navodi da vraćeni paket ne može da se presretne, pa zatražite od prodavnice zamenu ili novu pošiljku.
 
@@ -66,11 +66,11 @@ Za problem sa dostavom ili pitanje o praćenju GOFO navodi ove kanale na svojoj 
 
 Peek čita sopstveno praćenje GOFO Canada: status, svako skeniranje sa vremenom i gradom i provincijom koje GOFO daje za njega, ta mesta na mapi, vreme dostave i zemlju odredišta. Skeniranja se prikazuju onako kako ih GOFO piše, bez reda podrške. Peek prikazuje očekivani datum dostave GOFO dok paket ne krene na dostavu, ne bude dostavljen, vraćen ili na mestu za preuzimanje, i izostavlja fotografije dostave, koordinate i težinu.
 
-Dok vam je paket otvoren u Peeku ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta; na dan kada ga GOFO skenira kao na dostavi, od 6:00 po lokalnom vremenu na mestu najnovijeg skeniranja, na svaka 2 minuta dok odgovara sopstveno praćenje GOFO (samo preko servisa za praćenje svakog sata, na svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana). Inače proverava svakog sata. Posle 12 sati sa samo "Label created" ili "Received by carrier", ili dva dana bez novosti, proverava svakog sata, a na svakih 6 sati posle sedam dana na "Label created". Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi.
+Dok vam je paket otvoren u Peeku ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 30 minuta, i kad je paket na dostavi (samo preko servisa za praćenje svakog sata i na svaka 3 sata posle mirnog dana, dok paket ne krene na dostavu). Inače proverava svakog sata. Posle neuspele provere čeka sat vremena, a ručno osvežavanje čeka isto toliko. Posle 12 sati sa samo „Label created” ili „Received by carrier”, ili dva dana bez novosti, proverava svakog sata, a na svakih 6 sati posle sedam dana na „Label created”. Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi.
 
-Kada je najnovije skeniranje staro četiri dana, a paket je još uvek na "Label created", "Received by carrier" ili "In transit", Peek ga označava danom tog skeniranja, kao što je "No tracking update since Mon 12 Oct". Stranica paketa tada prikazuje "Parcels often go quiet on long flights, at customs or over a weekend." sa linkom "Get help from GOFO Canada" ka kanadskoj stranici korisničke podrške GOFO. Posle tri nedelje bez novog skeniranja prikazuje "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Paket koji prikazuje samo `Shipping Label Created` ne dobija nijednu od ovih napomena: Peek prikazuje "The sender hasn’t handed it to GOFO Canada yet."
+Kada je najnovije skeniranje staro četiri dana, a paket je još uvek na „Label created”, „Received by carrier” ili „In transit”, Peek ga označava danom tog skeniranja, kao što je „No tracking update since Mon 12 Oct”. Stranica paketa tada prikazuje „Parcels often go quiet on long flights, at customs or over a weekend.” sa linkom „Get help from GOFO Canada” ka kanadskoj stranici korisničke podrške GOFO. Posle tri nedelje bez novog skeniranja prikazuje „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.” Paket koji prikazuje samo `Shipping Label Created` ne dobija nijednu od ovih napomena: Peek prikazuje „The sender hasn’t handed it to GOFO Canada yet.”
 
-Peek može da vas obaveštava o "Every scan", "Important steps" ili "Delivery only". Ne može da zakaže ponovnu dostavu niti da kontaktira GOFO ili prodavnicu umesto vas.
+Peek može da vas obaveštava o „Every scan”, „Important steps” ili „Delivery only”. Ne može da zakaže ponovnu dostavu niti da kontaktira GOFO ili prodavnicu umesto vas.
 
 ## Pitanja o praćenju GOFO Canada
 
@@ -78,7 +78,7 @@ Peek može da vas obaveštava o "Every scan", "Important steps" ili "Delivery on
 
 Corporations Canada navodi GOFO EXPRESS CANADA INC. kao aktivnu saveznu korporaciju, broj 1807362-7, sa registrovanim sedištem u Misisagi u Ontariju. Pod Canada Business Corporations Act prešla je u julu 2026. godine, nastavljena iz Ontarija. GOFO ima mreže i u SAD, Francuskoj, Italiji, Holandiji i Španiji, koje Peek prati odvojeno.
 
-### Šta znači "Loaded on Vehicle"?
+### Šta znači „Loaded on Vehicle”?
 
 GOFO je utovario paket za put između dva svoja objekta, pre nego što stigne u dostavnu stanicu koja vam ga donosi. Sledeće skeniranje je obično `Arrived at GOFO Delivery Station`, zatim `Out for Delivery`.
 

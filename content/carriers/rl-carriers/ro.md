@@ -31,17 +31,17 @@ Sistemul de urmărire R+L rezumă expedierea deasupra istoricului său, apoi lis
 
 | R+L spune | Ce înseamnă pentru tine | Peek afișează |
 | --- | --- | --- |
-| `Picked Up in …` | R+L a ridicat marfa de la expeditor, în orașul expeditorului. Peek afișează întreaga formulare, dar nu ia orașul ca loc al liniei. | "Received by carrier" |
-| `Arrived at origin terminal` | A ajuns la terminalul R+L de partea expeditorului. | "In transit" |
-| `Departed … in route to …` | A plecat dintr-un terminal spre următorul, sau spre terminalul de destinație. | "In transit" |
-| `Arrived at …` | A ajuns la un terminal de pe drum, numit după orașul său. | "In transit" |
-| `Arrived at destination terminal` | Este la terminalul de partea ta, ultima oprire înainte de livrare. | "In transit" |
-| `Shipment Delayed` | Ceva a reținut-o. Rezumatul R+L numește atunci expedierea întârziată și păstrează o zi estimată de livrare. | "In transit" |
-| `Delivered` | Livrată. | "Delivered" |
+| `Picked Up in …` | R+L a ridicat marfa de la expeditor, în orașul expeditorului. Peek afișează întreaga formulare, dar nu ia orașul ca loc al liniei. | „Received by carrier” |
+| `Arrived at origin terminal` | A ajuns la terminalul R+L de partea expeditorului. | „In transit” |
+| `Departed … in route to …` | A plecat dintr-un terminal spre următorul, sau spre terminalul de destinație. | „In transit” |
+| `Arrived at …` | A ajuns la un terminal de pe drum, numit după orașul său. | „In transit” |
+| `Arrived at destination terminal` | Este la terminalul de partea ta, ultima oprire înainte de livrare. | „In transit” |
+| `Shipment Delayed` | Ceva a reținut-o. Rezumatul R+L numește atunci expedierea întârziată și păstrează o zi estimată de livrare. | „In transit” |
+| `Delivered` | Livrată. | „Delivered” |
 
-**Rezumatul.** Deasupra liniilor, sistemul R+L numește expedierea în tranzit, întârziată sau livrată. Când acel rezumat este mai avansat decât liniile, Peek merge după rezumat: o expediere rezumată ca livrată afișează "Delivered" chiar dacă cea mai nouă linie nu spune asta. Când sistemul are un rezumat dar încă nicio linie, Peek afișează doar statusul.
+**Rezumatul.** Deasupra liniilor, sistemul R+L numește expedierea în tranzit, întârziată sau livrată. Când acel rezumat este mai avansat decât liniile, Peek merge după rezumat: o expediere rezumată ca livrată afișează „Delivered” chiar dacă cea mai nouă linie nu spune asta. Când sistemul are un rezumat dar încă nicio linie, Peek afișează doar statusul.
 
-Codul Peek nu cunoaște nicio formulare R+L pentru ieșită la livrare, livrare ratată, problemă sau retur. Celelalte linii urmează regulile pe care Peek le folosește pentru orice curier. O linie pe care niciuna nu o citește apare totuși așa cum a fost scrisă și contează ca veste că marfa se mișcă ("In transit"); după o livrare, nu schimbă nimic. Mai multe în [statusuri de urmărire explicate](guide:tracking-statuses).
+Codul Peek nu cunoaște nicio formulare R+L pentru ieșită la livrare, livrare ratată, problemă sau retur. Celelalte linii urmează regulile pe care Peek le folosește pentru orice curier. O linie pe care niciuna nu o citește apare totuși așa cum a fost scrisă și contează ca veste că marfa se mișcă („In transit”); după o livrare, nu schimbă nimic. Mai multe în [statusuri de urmărire explicate](guide:tracking-statuses).
 
 ## Cum livrează R+L Carriers
 
@@ -51,11 +51,11 @@ Această pagină nu oferă ore de livrare, programări de livrare, încercări s
 
 ## Expediere R+L Carriers negăsită, întârziată, deteriorată sau pierdută
 
-**Negăsită.** Pentru un PRO pe care nu îl cunoaște, sistemul R+L răspunde `No records found for Number:` urmat de PRO cu un `I` în față. Peek afișează atunci "Waiting for R+L Carriers" pentru un PRO încadrat la R+L Carriers și întreabă din nou mai târziu. Verifică fiecare cifră cu e-mailul magazinului. Dacă numărul este corect, întreabă expeditorul dacă R+L a ridicat marfa.
+**Negăsită.** Pentru un PRO pe care nu îl cunoaște, sistemul R+L răspunde `No records found for Number:` urmat de PRO cu un `I` în față. Peek afișează atunci „Waiting for R+L Carriers” pentru un PRO încadrat la R+L Carriers și întreabă din nou mai târziu. Verifică fiecare cifră cu e-mailul magazinului. Dacă numărul este corect, întreabă expeditorul dacă R+L a ridicat marfa.
 
-**O cifră este greșită.** Pentru un PRO a cărui cifră de control nu se potrivește, sistemul R+L răspunde cu PRO urmat de `Pro number failed check digit validation.` Peek afișează atunci "Check the tracking number". Compară numărul, cifră cu cifră, cu e-mailul magazinului sau cu documentele de transport.
+**O cifră este greșită.** Pentru un PRO a cărui cifră de control nu se potrivește, sistemul R+L răspunde cu PRO urmat de `Pro number failed check digit validation.` Peek afișează atunci „Check the tracking number”. Compară numărul, cifră cu cifră, cu e-mailul magazinului sau cu documentele de transport.
 
-**Întârziată sau nu se actualizează.** După `Shipment Delayed`, Peek păstrează expedierea pe "In transit" cu ziua estimată de R+L. După patru zile fără o linie nouă, o expediere care afișează "Received by carrier" sau "In transit" primește un marcaj cu ziua ultimei sale linii ("No tracking update since Mon 12 Oct"). Întreabă magazinul sau expeditorul. Vezi [urmărirea care nu se actualizează](guide:tracking-not-updating).
+**Întârziată sau nu se actualizează.** După `Shipment Delayed`, Peek păstrează expedierea pe „In transit” cu ziua estimată de R+L. După patru zile fără o linie nouă, o expediere care afișează „Received by carrier” sau „In transit” primește un marcaj cu ziua ultimei sale linii („No tracking update since Mon 12 Oct”). Întreabă magazinul sau expeditorul. Vezi [urmărirea care nu se actualizează](guide:tracking-not-updating).
 
 **Deteriorată, incompletă sau pierdută.** Anunță mai întâi magazinul sau expeditorul: ei au rezervat transportul. Pentru marfa pe care o companie de transport rutier o duce între statele SUA, legea federală stabilește aceste reguli:
 
@@ -79,17 +79,17 @@ R+L transportă marfa pentru cel care a rezervat transportul, așa că întreab�
 
 ## Urmărește o expediere R+L Carriers cu Peek
 
-Forma unui PRO de nouă cifre nu îi spune lui Peek că este al R+L: nouă cifre se potrivesc și altor transportatori. Lipește-l oricum: Peek urmărește peste 4.500 de transportatori. Pentru două litere și șapte cifre, Peek întreabă R+L pe loc și afișează "R+L Carriers has this parcel." când R+L cunoaște PRO-ul. Pentru nouă cifre tastate cu cratimă înaintea cifrei de control, Peek include R+L printre transportatorii potriviți și îl întreabă alături de TNT, TForce Freight și XPO. Peek elimină cratima când adaugi numărul, iar pentru nouă cifre fără cratimă întreabă TNT, TForce Freight și XPO când numărul trece verificarea lor, dar nu R+L: apasă "Change" și caută R+L Carriers după nume. La o expediere pe care ai adăugat-o deja, folosește "Change carrier". Dacă un serviciu de urmărire arată apoi marfa în mișcare și numește R+L Carriers, Peek încadrează expedierea la R+L și întreabă sistemul R+L la verificările ulterioare.
+Forma unui PRO de nouă cifre nu îi spune lui Peek că este al R+L: nouă cifre se potrivesc și altor transportatori. Lipește-l oricum: Peek urmărește peste 4.500 de transportatori. Pentru două litere și șapte cifre, Peek întreabă R+L pe loc și afișează „R+L Carriers has this parcel.” când R+L cunoaște PRO-ul. Pentru nouă cifre tastate cu cratimă înaintea cifrei de control, Peek include R+L printre transportatorii potriviți și îl întreabă alături de TNT, TForce Freight și XPO. Peek elimină cratima când adaugi numărul, iar pentru nouă cifre fără cratimă întreabă TNT, TForce Freight și XPO când numărul trece verificarea lor, dar nu R+L: apasă „Change” și caută R+L Carriers după nume. La o expediere pe care ai adăugat-o deja, folosește „Change carrier”. Dacă un serviciu de urmărire arată apoi marfa în mișcare și numește R+L Carriers, Peek încadrează expedierea la R+L și întreabă sistemul R+L la verificările ulterioare.
 
-Cu `I` în față, numărul se potrivește cu R+L Carriers și Australia Post: Peek îi întreabă pe amândoi și încadrează expedierea la cel care îl cunoaște. Funcționează și un link către pagina de shipment tracing a R+L care conține PRO (`pro=`): Peek numește R+L pe loc ("Detected carrier").
+Cu `I` în față, numărul se potrivește cu R+L Carriers și Australia Post: Peek întreabă R+L, nu Australia Post, și încadrează expedierea la R+L când R+L cunoaște PRO-ul. Funcționează și un link către pagina de shipment tracing a R+L care conține PRO (`pro=`): Peek numește R+L pe loc („Detected carrier”).
 
-Peek întreabă sistemul R+L doar după PRO: fără cont sau cod poștal. Afișează statusul, fiecare linie (cu orașul și statul terminalului când linia le menționează), ziua estimată de livrare și greutatea în unitățile tale (R+L oferă livre). Îți arată numele destinatarului (un link distribuit îl omite). Omite numărul de piese, referințele, expeditorul, adresa destinatarului, numărul conosamentului și documentele. Sistemul R+L nu oferă lui Peek dovada livrării. "Open the R+L Carriers website", pe pagina expedierii, deschide PRO-ul în sistemul R+L.
+Peek întreabă sistemul R+L doar după PRO: fără cont sau cod poștal. Afișează statusul, fiecare linie (cu orașul și statul terminalului când linia le menționează), ziua estimată de livrare și greutatea în unitățile tale (R+L oferă livre). Îți arată numele destinatarului și, cât timp expedierea este pe drum, orașul destinatarului pe hartă (un link distribuit le omite pe amândouă). Omite numărul de piese, referințele, expeditorul, restul adresei destinatarului, numărul conosamentului și documentele. Sistemul R+L nu oferă lui Peek dovada livrării. „Open the R+L Carriers website”, pe pagina expedierii, deschide PRO-ul în sistemul R+L.
 
 Când sistemul R+L nu poate fi contactat sau nu poate citi expedierea, Peek întreabă [servicii de urmărire](guide:universal-tracker) și afișează istoricul lor, în cuvintele lor.
 
 Liniile R+L au o dată și o oră, dar niciun fus orar. Peek citește fiecare linie după ceasul orașului terminalului, altfel al statului terminalului (cel principal unde un stat are mai multe), altfel al liniei dinainte sau de după ea, altfel după Eastern time, și afișează fiecare oră în fusul orar al dispozitivului tău.
 
-Peek verifică până la fiecare 10 minute cât timp ai expedierea deschisă, sau în ziua livrării ei cu notificările pornite, cât timp răspunde propriul sistem de urmărire R+L (doar prin servicii de urmărire la fiecare oră, la fiecare 3 ore după o zi liniștită și până la fiecare 15 minute în ziua livrării); altfel, și odată ce o expediere nu a avut o linie nouă timp de două zile (12 ore cât timp încă afișează "Label created" sau "Received by carrier"), verifică la fiecare oră, și la fiecare 6 ore după șapte zile fără noutăți la "Label created". Când notificările expedierii sunt oprite și nimeni nu a deschis Peek sau linkul expedierii în ultima oră, Peek o verifică la fiecare 6 ore, chiar și când expedierea este ieșită la livrare. Te poate notifica la "Every scan", "Important steps" sau "Delivery only". Peek nu poate contacta R+L, magazinul sau expeditorul în locul tău, nu poate programa o livrare și nu poate depune o reclamație.
+Peek verifică până la fiecare 10 minute cât timp ai expedierea deschisă, sau în ziua livrării ei cu notificările pornite, cât timp răspunde propriul sistem de urmărire R+L (doar prin servicii de urmărire la fiecare oră, la fiecare 3 ore după o zi liniștită și până la fiecare 15 minute în ziua livrării); altfel, și odată ce o expediere nu a avut o linie nouă timp de două zile (12 ore cât timp încă afișează „Label created” sau „Received by carrier”), verifică la fiecare oră, și la fiecare 6 ore după șapte zile fără noutăți la „Label created”. Când notificările expedierii sunt oprite și nimeni nu a deschis Peek sau linkul expedierii în ultima oră, Peek o verifică la fiecare 6 ore, chiar și când expedierea este ieșită la livrare. Te poate notifica la „Every scan”, „Important steps” sau „Delivery only”. Peek nu poate contacta R+L, magazinul sau expeditorul în locul tău, nu poate programa o livrare și nu poate depune o reclamație.
 
 ## Întrebări despre urmărirea R+L Carriers
 
@@ -97,13 +97,13 @@ Peek verifică până la fiecare 10 minute cât timp ai expedierea deschisă, sa
 
 Un număr PRO este numărul de urmărire de marfă al R+L Carriers: nouă cifre, sau două litere și șapte cifre, unde ultima cifră este o cifră de control (uneori arătată după o cratimă, sau cu un `I` la început în sistemul R+L). Îl primești din e-mailul de expediere al magazinului sau de la firma care a rezervat transportul.
 
-### De ce spune R+L Carriers "No records found for Number" sau că cifra de control a eșuat?
+### De ce spune R+L Carriers „No records found for Number” sau că cifra de control a eșuat?
 
 `Pro number failed check digit validation.` înseamnă că cel puțin o cifră a fost tastată greșit: compară fiecare cifră cu e-mailul de expediere. `No records found for Number:` înseamnă că sistemul R+L nu are încă nicio înregistrare — verifică dacă e-mailul menționează R+L Carriers și întreabă expeditorul dacă R+L a ridicat marfa.
 
-### Ce înseamnă "Shipment Delayed" la urmărirea R+L Carriers?
+### Ce înseamnă „Shipment Delayed” la urmărirea R+L Carriers?
 
-Ceva a reținut marfa pe drum, iar linia nu dă niciun motiv. Rezumatul R+L etichetează expedierea ca întârziată păstrând o zi estimată de livrare, iar Peek o păstrează pe "In transit" — cere magazinului sau expeditorului o actualizare.
+Ceva a reținut marfa pe drum, iar linia nu dă niciun motiv. Rezumatul R+L etichetează expedierea ca întârziată păstrând o zi estimată de livrare, iar Peek o păstrează pe „In transit” — cere magazinului sau expeditorului o actualizare.
 
 ### Care este numărul de telefon al serviciului clienți R+L Carriers?
 

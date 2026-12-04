@@ -27,21 +27,21 @@ R+L izsekošana pārbauda pēdējo ciparu, tāpēc nepareizi ievadītu ciparu va
 
 ## Ko nozīmē R+L Carriers izsekošanas statusi
 
-R+L izsekošana virs vēstures apkopo sūtījumu un pēc tam uzskaita katru rindu ar datumu un laiku. Termināļus tā nosauc pēc pilsētas un štata. Tās rindām nav koda: Peek nolasa to formulējumu. Secībā, kādā sūtījums tos saņem, kur punkti apzīmē pilsētu un štatu vai termināli:
+R+L izsekošana virs vēstures apkopo sūtījumu un pēc tam uzskaita katru rindu ar datumu un laiku. Termināļus tā nosauc pēc pilsētas un štata. Tās rindām nav koda: Peek nolasa to formulējumu. Secībā, kādā sūtījums tās saņem, kur punkti apzīmē pilsētu un štatu vai termināli:
 
 | Ko saka R+L | Ko tas nozīmē jums | Ko rāda Peek |
 | --- | --- | --- |
-| `Picked Up in …` | R+L ir savācis kravu no nosūtītāja, nosūtītāja pilsētā. Peek rāda visu formulējumu, bet pilsētu neņem kā rindas vietu. | "Received by carrier" |
-| `Arrived at origin terminal` | Tā ir sasniegusi R+L termināli nosūtītāja pusē. | "In transit" |
-| `Departed … in route to …` | Tā ir izbraukusi no viena termināļa uz nākamo vai uz galamērķa termināli. | "In transit" |
-| `Arrived at …` | Tā ir sasniegusi starpposma termināli, kas nosaukts pēc savas pilsētas. | "In transit" |
-| `Arrived at destination terminal` | Tā atrodas terminālī jūsu pusē — pēdējā pieturā pirms piegādes. | "In transit" |
-| `Shipment Delayed` | Kaut kas to aizkavēja. R+L kopsavilkums tad nosauc sūtījumu par aizkavētu un saglabā paredzamo piegādes dienu. | "In transit" |
-| `Delivered` | Piegādāts. | "Delivered" |
+| `Picked Up in …` | R+L ir savācis kravu no nosūtītāja, nosūtītāja pilsētā. Peek rāda visu formulējumu, bet pilsētu neņem kā rindas vietu. | „Received by carrier“ |
+| `Arrived at origin terminal` | Tā ir sasniegusi R+L termināli nosūtītāja pusē. | „In transit“ |
+| `Departed … in route to …` | Tā ir izbraukusi no viena termināļa uz nākamo vai uz galamērķa termināli. | „In transit“ |
+| `Arrived at …` | Tā ir sasniegusi starpposma termināli, kas nosaukts pēc savas pilsētas. | „In transit“ |
+| `Arrived at destination terminal` | Tā atrodas terminālī jūsu pusē — pēdējā pieturā pirms piegādes. | „In transit“ |
+| `Shipment Delayed` | Kaut kas to aizkavēja. R+L kopsavilkums tad nosauc sūtījumu par aizkavētu un saglabā paredzamo piegādes dienu. | „In transit“ |
+| `Delivered` | Piegādāts. | „Delivered“ |
 
-**Kopsavilkums.** Virs rindām R+L izsekošana nosauc sūtījumu par ceļā esošu, aizkavētu vai piegādātu. Kad šis kopsavilkums ir tālāk par rindām, Peek vadās pēc kopsavilkuma: sūtījums, kas apkopots kā piegādāts, rāda "Delivered", pat ja jaunākā rinda to nesaka. Kad izsekošanai ir kopsavilkums, bet vēl nav rindu, Peek rāda tikai statusu.
+**Kopsavilkums.** Virs rindām R+L izsekošana nosauc sūtījumu par ceļā esošu, aizkavētu vai piegādātu. Kad šis kopsavilkums ir tālāk par rindām, Peek vadās pēc kopsavilkuma: sūtījums, kas apkopots kā piegādāts, rāda „Delivered“, pat ja jaunākā rinda to nesaka. Kad izsekošanai ir kopsavilkums, bet vēl nav rindu, Peek rāda tikai statusu.
 
-Peek kods nepazīst nevienu R+L formulējumu nodošanai piegādei, nokavētai piegādei, problēmai vai atgriešanai. Pārējās rindas seko noteikumiem, ko Peek izmanto katram pārvadātājam. Rinda, ko neviens no tiem neizlasa, tik un tā rādās, kā uzrakstīta, un skaitās kā ziņa, ka krava kustas ("In transit"); pēc piegādes tā neko nemaina. Vairāk sadaļā [izsekošanas statusu skaidrojums](guide:tracking-statuses).
+Peek kods nepazīst nevienu R+L formulējumu nodošanai piegādei, nokavētai piegādei, problēmai vai atgriešanai. Pārējās rindas seko noteikumiem, ko Peek izmanto katram pārvadātājam. Rinda, ko neviens no tiem neizlasa, tik un tā rādās, kā uzrakstīta, un skaitās kā ziņa, ka krava kustas („In transit“); pēc piegādes tā neko nemaina. Vairāk sadaļā [izsekošanas statusu skaidrojums](guide:tracking-statuses).
 
 ## Kā R+L Carriers piegādā
 
@@ -51,11 +51,11 @@ Kamēr krava kustas, R+L izsekošana norāda paredzamo piegādes dienu, un Peek 
 
 ## R+L Carriers sūtījums nav atrasts, kavējas, bojāts vai pazudis
 
-**Nav atrasts.** Par PRO, ko tā nepazīst, R+L izsekošana atbild `No records found for Number:`, kam seko PRO ar `I` priekšā. Peek tad rāda "Waiting for R+L Carriers" PRO numuram zem R+L Carriers un vaicā vēlreiz vēlāk. Pārbaudiet katru ciparu pēc veikala e-pasta. Ja numurs ir pareizs, jautājiet nosūtītājam, vai R+L ir savācis kravu.
+**Nav atrasts.** Par PRO, ko tā nepazīst, R+L izsekošana atbild `No records found for Number:`, kam seko PRO ar `I` priekšā. Peek tad rāda „Waiting for R+L Carriers“ PRO numuram zem R+L Carriers un vaicā vēlreiz vēlāk. Pārbaudiet katru ciparu pēc veikala e-pasta. Ja numurs ir pareizs, jautājiet nosūtītājam, vai R+L ir savācis kravu.
 
-**Viens cipars ir nepareizs.** Par PRO, kura kontrolcipars nesakrīt, R+L izsekošana atbild ar PRO, kam seko `Pro number failed check digit validation.` Peek tad rāda "Check the tracking number". Salīdziniet numuru, ciparu pa ciparam, ar veikala e-pastu vai pārvadājuma dokumentiem.
+**Viens cipars ir nepareizs.** Par PRO, kura kontrolcipars nesakrīt, R+L izsekošana atbild ar PRO, kam seko `Pro number failed check digit validation.` Peek tad rāda „Check the tracking number“. Salīdziniet numuru, ciparu pa ciparam, ar veikala e-pastu vai pārvadājuma dokumentiem.
 
-**Kavējas vai neatjauninās.** Pēc `Shipment Delayed` Peek patur sūtījumu statusā "In transit" ar R+L paredzamo dienu. Pēc četrām dienām bez jaunas rindas sūtījums, kas rāda "Received by carrier" vai "In transit", saņem atzīmi ar pēdējās rindas dienu ("No tracking update since Mon 12 Oct"). Jautājiet veikalam vai nosūtītājam. Skatiet [izsekošana, kas neatjauninās](guide:tracking-not-updating).
+**Kavējas vai neatjauninās.** Pēc `Shipment Delayed` Peek patur sūtījumu statusā „In transit“ ar R+L paredzamo dienu. Pēc četrām dienām bez jaunas rindas sūtījums, kas rāda „Received by carrier“ vai „In transit“, saņem atzīmi ar pēdējās rindas dienu („No tracking update since Mon 12 Oct“). Jautājiet veikalam vai nosūtītājam. Skatiet [izsekošana, kas neatjauninās](guide:tracking-not-updating).
 
 **Bojāts, nepilns vai pazudis.** Vispirms paziņojiet veikalam vai nosūtītājam: viņi pieteica pārvadājumu. Kravām, ko autopārvadājumu uzņēmums ved starp ASV štatiem, federālais likums nosaka šādus noteikumus:
 
@@ -79,17 +79,17 @@ R+L pārvadā kravu tam, kurš to pieteica, tāpēc jautājiet vispirms viņiem:
 
 ## Sekojiet R+L Carriers sūtījumam ar Peek
 
-Deviņciparu PRO forma nepasaka Peek, ka tas pieder R+L: deviņi cipari der arī citiem pārvadātājiem. Ielīmējiet to tik un tā: Peek seko vairāk nekā 4 500 pārvadātājiem. Diviem burtiem un septiņiem cipariem Peek uzreiz vaicā R+L un rāda "R+L Carriers has this parcel.", kad R+L pazīst PRO. Deviņiem cipariem, kas ievadīti ar domuzīmi pirms kontrolcipara, Peek iekļauj R+L starp atbilstošajiem pārvadātājiem un vaicā tam kopā ar TNT, TForce Freight un XPO. Pievienojot numuru, Peek izlaiž domuzīmi, bet deviņiem cipariem bez domuzīmes vaicā TNT, TForce Freight un XPO, kad numurs iztur to pārbaudi, taču ne R+L: nospiediet "Change" un meklējiet R+L Carriers pēc nosaukuma. Jau pievienotam sūtījumam izmantojiet "Change carrier". Ja izsekošanas serviss pēc tam parāda kravas kustību un nosauc R+L Carriers, Peek pieskaita sūtījumu R+L un turpmākajās pārbaudēs vaicā R+L izsekošanai.
+Deviņciparu PRO forma nepasaka Peek, ka tas pieder R+L: deviņi cipari der arī citiem pārvadātājiem. Ielīmējiet to tik un tā: Peek seko vairāk nekā 4 500 pārvadātājiem. Diviem burtiem un septiņiem cipariem Peek uzreiz vaicā R+L un rāda „R+L Carriers has this parcel.“, kad R+L pazīst PRO. Deviņiem cipariem, kas ievadīti ar domuzīmi pirms kontrolcipara, Peek iekļauj R+L starp atbilstošajiem pārvadātājiem un vaicā tam kopā ar TNT, TForce Freight un XPO. Pievienojot numuru, Peek izlaiž domuzīmi, bet deviņiem cipariem bez domuzīmes vaicā TNT, TForce Freight un XPO, kad numurs iztur to pārbaudi, taču ne R+L: nospiediet „Change“ un meklējiet R+L Carriers pēc nosaukuma. Jau pievienotam sūtījumam izmantojiet „Change carrier“. Ja izsekošanas serviss pēc tam parāda kravas kustību un nosauc R+L Carriers, Peek pieskaita sūtījumu R+L un turpmākajās pārbaudēs vaicā R+L izsekošanai.
 
-Ar `I` priekšā numurs atbilst R+L Carriers un Australia Post: Peek vaicā abiem un pieskaita sūtījumu tam, kurš to pazīst. Darbojas arī saite uz R+L sūtījumu izsekošanas lapu ar PRO tajā (`pro=`): Peek uzreiz nosauc R+L ("Detected carrier").
+Ar `I` priekšā numurs atbilst R+L Carriers un Australia Post: Peek vaicā R+L, nevis Australia Post, un pieskaita sūtījumu R+L, kad R+L pazīst PRO. Darbojas arī saite uz R+L sūtījumu izsekošanas lapu ar PRO tajā (`pro=`): Peek uzreiz nosauc R+L („Detected carrier“).
 
-Peek vaicā R+L izsekošanai tikai pēc PRO: bez konta vai pasta indeksa. Tas rāda statusu, katru rindu (ar termināļa pilsētu un štatu, kad rinda tos nosauc), paredzamo piegādes dienu un svaru jūsu mērvienībās (R+L norāda mārciņas). Tas rāda jums saņēmēja vārdu (kopīgota saite to izlaiž). Tas izlaiž vienību skaitu, atsauces, nosūtītāju, saņēmēja adresi, konosamenta numuru un dokumentus. R+L izsekošana nedod Peek piegādes apstiprinājumu. "Open the R+L Carriers website", sūtījuma lapā, atver PRO R+L izsekošanā.
+Peek vaicā R+L izsekošanai tikai pēc PRO: bez konta vai pasta indeksa. Tas rāda statusu, katru rindu (ar termināļa pilsētu un štatu, kad rinda tos nosauc), paredzamo piegādes dienu un svaru jūsu mērvienībās (R+L norāda mārciņas). Tas rāda jums saņēmēja vārdu un, kamēr sūtījums ir ceļā, saņēmēja pilsētu kartē (kopīgota saite izlaiž abus). Tas izlaiž vienību skaitu, atsauces, nosūtītāju, pārējo saņēmēja adresi, konosamenta numuru un dokumentus. R+L izsekošana nedod Peek piegādes apstiprinājumu. „Open the R+L Carriers website“, sūtījuma lapā, atver PRO R+L izsekošanā.
 
 Kad R+L izsekošana nav sasniedzama vai nevar nolasīt sūtījumu, Peek vaicā [izsekošanas servisiem](guide:universal-tracker) un rāda to vēsturi viņu pašu vārdiem.
 
 R+L rindām ir datums un laiks, bet nav laika joslas. Peek nolasa katru pēc tā termināļa pilsētas pulksteņa, citādi pēc termināļa štata (galvenās, ja štatam ir vairāk nekā viena), citādi pēc iepriekšējās vai nākamās rindas, citādi pēc Austrumu laika (Eastern time), un rāda katru laiku jūsu ierīces laika joslā.
 
-Peek pārbauda līdz ik pēc 10 minūtēm, kamēr sūtījums jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, kamēr atbild pašas R+L izsekošana (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz ik pēc 15 minūtēm piegādes dienā); citādi, un tiklīdz sūtījumam divas dienas nav bijusi jauna rinda (12 stundas, kamēr tas joprojām rāda "Label created" vai "Received by carrier"), tas pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie "Label created". Kad sūtījuma paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai sūtījuma saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad sūtījums jau ir nodots piegādei. Tas var paziņot par "Every scan", "Important steps" vai "Delivery only". Peek nevar jūsu vietā sazināties ar R+L, veikalu vai nosūtītāju, pieteikt piegādi vai iesniegt prasību.
+Peek pārbauda līdz ik pēc 10 minūtēm, kamēr sūtījums jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, kamēr atbild pašas R+L izsekošana (tikai caur izsekošanas servisiem — reizi stundā, ik pēc 3 stundām pēc klusas dienas un līdz ik pēc 15 minūtēm piegādes dienā); citādi, un tiklīdz sūtījumam divas dienas nav bijusi jauna rinda (12 stundas, kamēr tas joprojām rāda „Label created“ vai „Received by carrier“), tas pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad sūtījuma paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai sūtījuma saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad sūtījums jau ir nodots piegādei. Tas var paziņot par „Every scan“, „Important steps“ vai „Delivery only“. Peek nevar jūsu vietā sazināties ar R+L, veikalu vai nosūtītāju, pieteikt piegādi vai iesniegt prasību.
 
 ## Jautājumi par R+L Carriers izsekošanu
 
@@ -97,13 +97,13 @@ Peek pārbauda līdz ik pēc 10 minūtēm, kamēr sūtījums jums ir atvērts va
 
 PRO numurs ir R+L Carriers kravas izsekošanas numurs: deviņi cipari vai divi burti un septiņi cipari, kur pēdējais cipars ir kontrolcipars (dažkārt rādīts aiz domuzīmes vai ar sākuma `I` R+L izsekošanā). To saņemat veikala nosūtīšanas e-pastā vai no uzņēmuma, kas pieteica pārvadājumu.
 
-### Kāpēc R+L Carriers saka "No records found for Number" vai ka kontrolcipars neizdevās?
+### Kāpēc R+L Carriers saka „No records found for Number“ vai ka kontrolcipars neizdevās?
 
 `Pro number failed check digit validation.` nozīmē, ka vismaz viens cipars tika ievadīts nepareizi: salīdziniet katru ciparu ar nosūtīšanas e-pastu. `No records found for Number:` nozīmē, ka R+L izsekošanā vēl nav ieraksta — pārliecinieties, ka e-pastā minēts R+L Carriers, un jautājiet nosūtītājam, vai R+L ir savācis kravu.
 
-### Ko nozīmē "Shipment Delayed" R+L Carriers izsekošanā?
+### Ko nozīmē „Shipment Delayed“ R+L Carriers izsekošanā?
 
-Kaut kas ceļā aizkavēja kravu, un rinda nenorāda iemeslu. R+L kopsavilkums atzīmē sūtījumu kā aizkavētu, saglabājot paredzamo piegādes dienu, un Peek patur to statusā "In transit" — lūdziet jaunumus veikalam vai nosūtītājam.
+Kaut kas ceļā aizkavēja kravu, un rinda nenorāda iemeslu. R+L kopsavilkums atzīmē sūtījumu kā aizkavētu, saglabājot paredzamo piegādes dienu, un Peek patur to statusā „In transit“ — lūdziet jaunumus veikalam vai nosūtītājam.
 
 ### Kāds ir R+L Carriers klientu atbalsta tālruņa numurs?
 

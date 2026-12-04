@@ -31,7 +31,7 @@ Australia Post non pubblica uno schema ufficiale dei propri codici; ecco i forma
 | `0048291057364918273643` | Codice a barre prepagato da 22 cifre che inizia da `00` a `03` (con cifra di controllo GS1). |
 | `R482910573649182736491827` | `R` seguita da 24 cifre (25 caratteri). |
 | `EE482910576AU` | Spedizione internazionale EMS, pacco o lettera tracciata: `C`, `E` o `L`, una lettera, 9 cifre e `AU`. |
-| `RR482910576AU` | Altro codice postale internazionale che termina in `AU` (ad esempio raccomandata). |
+| `RR482910576AU` | Altro numero postale internazionale che termina in `AU` (ad esempio raccomandata). |
 
 Codici simili da distinguere: 2 lettere e 10 cifre (`AB4829105736`) appartengono ad Aramex Australia o Aramex New Zealand, mentre 22 cifre che iniziano con `9400` (`9400482910573649182736`) sono di [USPS](carrier:usps). Se il codice non viene riconosciuto, potrebbe contenere un errore o non essere ancora stato scansionato: Australia Post suggerisce di riprovare dopo 24 ore. Vedi anche [formati dei numeri di tracciamento](guide:tracking-number-formats) e [come trovare il numero di tracciamento](guide:find-tracking-number).
 
@@ -93,7 +93,7 @@ StarTrack, il ramo corrieri e merci di Australia Post, ha un numero dedicato (`1
 
 ## Tracciare i pacchi Australia Post con Peek
 
-[Peek](/) riconosce subito Australia Post per gli identificativi articolo da 21 e 23 caratteri e per i numeri internazionali EMS, pacco o posta tracciata che finiscono in `AU` (`C…AU`, `E…AU`, `L…AU`) con cifra di controllo valida, mostrando «Corriere rilevato» con «Cambia». I numeri di spedizione (inclusi quelli StarTrack), i codici prepagati da 22 cifre e i codici `R` da 25 caratteri non bastano da soli: durante l'aggiunta Peek interroga i corrieri compatibili («Verifica dei servizi di tracciamento…») e mostra «Australia Post ha questo pacco.» appena il sistema risponde, altrimenti ti lascia scegliere Australia Post con «Cambia» sotto «Compatibili con questo numero». Gli altri numeri postali che terminano in `AU` vengono aperti come invio postale mentre Peek interroga Australia Post. I link `auspost.com.au` con `id=` (incluso `#/search?id=`) o `/mypost/track/details/` assegnano subito Australia Post qualunque sia il numero.
+[Peek](/) riconosce subito Australia Post per gli identificativi articolo da 21 e 23 caratteri e per i numeri internazionali EMS, pacco o posta tracciata che finiscono in `AU` (`C…AU`, `E…AU`, `L…AU`) con cifra di controllo valida, mostrando «Corriere rilevato» con «Cambia». I numeri di spedizione (inclusi quelli StarTrack), i codici prepagati da 22 cifre e i codici `R` da 25 caratteri non bastano da soli: durante l'aggiunta Peek interroga i corrieri compatibili («Verifica dei servizi di tracciamento…») e mostra «Australia Post ha questo pacco.» appena il sistema risponde, altrimenti ti lascia scegliere Australia Post con «Cambia» sotto «Compatibili con questo numero». Per un numero di spedizione da 10 caratteri Peek interroga solo i servizi di tracciamento, non Australia Post. Gli altri numeri postali che terminano in `AU` vengono aperti come invio postale mentre Peek interroga Australia Post. I link `auspost.com.au` con `id=` (incluso `#/search?id=`) o `/mypost/track/details/` assegnano subito Australia Post qualunque sia il numero.
 
 Se il gateway di Australia Post rifiuta la richiesta diretta di Peek, un browser sul server di Peek apre `auspost.com.au`; poiché i servizi di tracciamento esterni conservano pochissimi eventi di Australia Post, la cronologia può restare scarna se anche il browser viene respinto.
 

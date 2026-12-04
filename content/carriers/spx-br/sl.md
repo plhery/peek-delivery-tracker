@@ -23,7 +23,7 @@ To so oblike, ki jih Peek pozna (števke so izmišljene):
 
 ID naročila (»ID do pedido«) ni številka za sledenje, vendar ga Shopee lahko zahteva, ko stopite v stik s podporo strankam.
 
-Vsako naročilo Shopee ne gre prek SPX. Shopee navaja Entrega Padrão (Shopee Xpress), Entrega Correios, katere koda deluje tudi na spletni strani Correios, in Entrega do Vendedor, kjer prodajalec dostavlja in posodablja status sam. Za naročila iz tujine Shopee navaja Correios, z lokalno številko za sledenje v aplikaciji, ali svojega partnerja Anjun Courier. Kljub temu ima lastno sledenje SPX vrstice tudi za nekatere pakete iz tujine (spodaj).
+Ne gre vsako naročilo Shopee prek SPX. Shopee navaja Entrega Padrão (Shopee Xpress), Entrega Correios, katere koda deluje tudi na spletni strani Correios, in Entrega do Vendedor, kjer prodajalec dostavlja in posodablja status sam. Za naročila iz tujine Shopee navaja Correios, z lokalno številko za sledenje v aplikaciji, ali svojega partnerja Anjun Courier. Kljub temu ima lastno sledenje SPX vrstice tudi za nekatere pakete iz tujine (spodaj).
 
 ## Kaj pomenijo statusi sledenja SPX
 
@@ -43,7 +43,7 @@ SPX piše sledenje v portugalščini; nekatere vrstice se končajo s krajem za d
 | `Pedido entregue` | Dostavljeno. | »Delivered« |
 | `Pedido será devolvido ao vendedor`, `Pedido será devolvido ao vendedor. Por favor, aguarde.` | Vrača se prodajalcu; daljša vrstica le doda »prosimo počakajte«. | »Returned to sender« |
 | `Pedido devolvido` | Vrnjeno prodajalcu. | »Returned to sender« |
-| `Pedido descartado` | Po neuspeli dostavi je bil paket uničen: ni bil niti dostavljen niti vrnjen prodajalcu. Povprašajte Shopee o tem. | »Needs attention« |
+| `Pedido descartado` | Po neuspeli dostavi je bil paket zavržen: ni bil niti dostavljen niti vrnjen prodajalcu. Povprašajte Shopee o tem. | »Needs attention« |
 
 Nekateri paketi namesto tega dobijo vrstice lastne dostavne flote SPX, ki se začnejo z `Seu pacote`, med njimi `Seu pacote foi recebido pelo centro de triagem` (v sortirnem centru), `Seu pacote foi recebido pelo centro de distribuição` (v centru, ki dostavlja k vam), `Seu pacote está sendo entregue pelo entregador` (na dostavi, najprej z njegovim vozliščem; samostojno, poslano na dan ustvarjenja naročila, se bere kot na poti) in `Seu pacote foi entregue` (dostavljeno). Peek za njih prikaže enake stopnje, na primer »Out for delivery«.
 
@@ -99,7 +99,7 @@ Shopee pravi, da se zaradi sledenja ali dostave ne morete obrniti neposredno na 
 
 [Peek](/) takoj prepozna SPX Express Brazil po številki `BR` z 12 števkami in končno števko ali črko. Povezava za sledenje s spx.com.br (`/track?` ali `/detail/` s številko) prav tako prepozna SPX, tudi če jo sporočilo SMS izpiše brez `https://`. Peekovo iskanje SPX sprejema samo številke `BR`, ne pa ID-jev naročil Shopee.
 
-Peek bere isto sledenje kot spx.com.br in prikazuje status, lastne vrstice SPX (v portugalščini, nekaj v angleščini), kraj, ki ga SPX navede za skene v svojih centrih, vozliščih in pristaniščih, ter čas dostave. Prikazuje tudi nekatere vrstice, ki jih stran SPX skrije, kot sta `Seu pedido chegou ao último centro logístico` (prispelo v zadnji logistični center) ali neuspel prevzem pri prodajalcu (»Label created«). Ko neuspel prevzem sledi po `Pedido postado …`, se je zgodil na oddajni točki: paket ostane tam in Peek prikaže »Received by carrier«. Ni ocenjenega datuma dostave, teže, prevzemne točke ali dostavnega partnerja. Na deljeni povezavi vrstica dostave pokaže samo »Delivered«, brez imena osebe, ki je prevzela paket. Naročilo, njegova ključna beseda, Agência PIN in vračila kupnine ostanejo v aplikaciji Shopee.
+Peek bere isto sledenje kot spx.com.br in prikazuje status, lastne vrstice SPX (v portugalščini, nekaj v angleščini), kraj, ki ga SPX navede za skene v svojih centrih, vozliščih in pristaniščih, ter čas dostave. Prikazuje tudi nekatere vrstice, ki jih stran SPX skrije, kot sta `Seu pedido chegou ao último centro logístico` (prispelo v zadnji logistični center) ali neuspel prevzem pri prodajalcu (»Label created«). Ko neuspel prevzem sledi po `Pedido postado …`, se je zgodil na oddajni točki: paket ostane tam in Peek prikaže »Received by carrier«, razen če SPX navede, da prodajalec naročila ni pripravil (»Label created«). Ni ocenjenega datuma dostave, teže, prevzemne točke ali dostavnega partnerja. Na deljeni povezavi vrstica dostave pokaže samo »Delivered«, brez imena osebe, ki je prevzela paket. Naročilo, njegova ključna beseda, Agência PIN in vračila kupnine ostanejo v aplikaciji Shopee.
 
 Dokler SPX številke še ne pozna, Peek prikazuje »Waiting for SPX Express Brazil« in še naprej preverja. Če je SPX ne pozna niti dva dni pozneje in zanjo ni odgovorilo nič drugega, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« in od takrat preverja dnevno, ter tedensko, ko mine teden dni, odkar ste ga dodali. Če je paket še na poti in minejo 4 dnevi brez novega skena, Peek prikaže »Get help from SPX Express Brazil«, kar odpre stran z delovnim časom podpore strankam Shopee.
 

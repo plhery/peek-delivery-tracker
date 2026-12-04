@@ -6,7 +6,7 @@ published: 2026-12-04
 updated: 2026-12-04
 ---
 
-SPX Express (Shopee Xpress) este propria rețea logistică a Shopee în Brazilia, care livrează comenzile Entrega Padrão la ușa ta (până la 3 încercări) sau la un punct de ridicare Agência Shopee (păstrat 7 zile lucrătoare). Urmărește numărul tău de urmărire `BR` în aplicația Shopee („Eu” > „Minhas Compras” > „Status de Envio”), pe spx.com.br sau lipindu-l în caseta de mai sus.
+SPX Express (Shopee Xpress) este propria rețea logistică a Shopee în Brazilia, care livrează comenzile Entrega Padrão la ușa ta (până la 3 încercări) sau la un punct de ridicare Agência Shopee (unde comanda este păstrată 7 zile lucrătoare). Urmărește numărul tău de urmărire `BR` în aplicația Shopee („Eu” > „Minhas Compras” > „Status de Envio”), pe spx.com.br sau lipindu-l în caseta de mai sus.
 
 ## Numărul de urmărire SPX Express: unde îl găsești
 
@@ -97,9 +97,9 @@ Shopee spune că nu poți contacta direct curierul despre urmărire sau livrare:
 
 ## Urmărește un colet SPX Express cu Peek
 
-[Peek](/) recunoaște imediat SPX Express Brazil după un număr `BR` cu 12 cifre și o cifră sau literă finală. Un link de urmărire de pe spx.com.br (`/track?` sau `/detail/` cu numărul) recunoaște și el SPX, chiar și când un mesaj text îl afișează fără `https://`. Căutarea SPX din Peek acceptă doar numere `BR`, nu ID-uri de comandă Shopee.
+[Peek](/) recunoaște imediat SPX Express Brazil după un număr `BR` cu 12 cifre și o cifră sau literă finală. Peek recunoaște SPX și după un link de urmărire de pe spx.com.br (`/track?` sau `/detail/` cu numărul), chiar și când un mesaj text îl afișează fără `https://`. Căutarea SPX din Peek acceptă doar numere `BR`, nu ID-uri de comandă Shopee.
 
-Peek citește aceeași urmărire ca spx.com.br și afișează statusul, rândurile proprii ale SPX (în portugheză, câteva în engleză), locul indicat de SPX pentru scanările din centrele, huburile și porturile sale și ora livrării. Afișează și unele rânduri pe care pagina SPX le ascunde, precum `Seu pedido chegou ao último centro logístico` (a ajuns la ultimul centru logistic) sau o ridicare eșuată de la vânzător („Label created”). Când ridicarea eșuată vine după `Pedido postado …`, s-a întâmplat la punctul de predare: coletul rămâne acolo și Peek afișează „Received by carrier”. Nu există dată estimată de livrare, greutate, punct de ridicare sau partener de livrare. Pe un link partajat, rândul de livrare arată doar „Delivered”, fără numele celui care a preluat coletul. Comanda, cuvântul-cheie, PIN-ul Agência și rambursările rămân în aplicația Shopee.
+Peek citește aceeași urmărire ca spx.com.br și afișează statusul, rândurile proprii ale SPX (în portugheză, câteva în engleză), locul indicat de SPX pentru scanările din centrele, huburile și porturile sale și ora livrării. Afișează și unele rânduri pe care pagina SPX le ascunde, precum `Seu pedido chegou ao último centro logístico` (a ajuns la ultimul centru logistic) sau o ridicare eșuată de la vânzător („Label created”). Când ridicarea eșuată vine după `Pedido postado …`, s-a întâmplat la punctul de predare: coletul rămâne acolo și Peek afișează „Received by carrier”, cu excepția cazului în care SPX spune că vânzătorul nu pregătise comanda („Label created”). Nu există dată estimată de livrare, greutate, punct de ridicare sau partener de livrare. Pe un link partajat, rândul de livrare arată doar „Delivered”, fără numele celui care a preluat coletul. Comanda, cuvântul-cheie, PIN-ul Agência și rambursările rămân în aplicația Shopee.
 
 Cât timp SPX încă nu cunoaște numărul, Peek afișează „Waiting for SPX Express Brazil” și continuă să verifice. Dacă SPX încă nu îl cunoaște două zile mai târziu și nimic altceva nu a răspuns pentru el, Peek afișează „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” și de atunci îl verifică zilnic, și săptămânal după ce trece o săptămână de când l-ai adăugat. Dacă coletul este încă pe drum și trec 4 zile fără o scanare nouă, Peek afișează „Get help from SPX Express Brazil”, care deschide pagina cu programul serviciului clienți Shopee.
 

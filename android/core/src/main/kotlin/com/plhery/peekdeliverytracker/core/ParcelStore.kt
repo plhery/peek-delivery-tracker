@@ -1372,6 +1372,13 @@ class ParcelStore(
         val generation = session.generation
         val updated = api.answerSameParcel(parcel.id, answer)
         session.checkGeneration(generation)
+        // A page open under the merged parcel's id shows the kept one until Undo brings it back: the list is read first,
+        // so that page never goes without a parcel. Read without it, the kept parcel is changed in place as below.
+        val returning = parcel.carrierData?.mergedPackageId.takeIf { answer == SameParcelRequestAnswer.Undo }
+        if (returning != null) {
+            load()
+            if (parcels.any { it.id == returning }) return
+        }
         val merged = updated.carrierData?.mergedPackageId
         parcels = parcels.filter { it.id == updated.id || (it.id != parcel.id && it.id != merged) }
         upsert(updated)

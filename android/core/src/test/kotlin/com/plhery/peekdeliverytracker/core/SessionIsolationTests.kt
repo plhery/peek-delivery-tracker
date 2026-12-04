@@ -1120,7 +1120,12 @@ class SessionIsolationTests {
         )
         var list = listOf(kept, other)
         var answer = merged
+        // What a page open under the merged parcel's id finds while Undo reads the list again.
+        var otherPageWhileReading: Boolean? = null
         transport.handler = { request ->
+            if (request.method == "GET" && answer == kept) {
+                otherPageWhileReading = store.parcels.any { it.id == other.id || it.carrierData?.mergedPackageId == other.id }
+            }
             if (request.method == "POST") jsonResponse(200, json(Parcel.serializer(), answer)) else jsonResponse(200, packageList(*list.toTypedArray()))
         }
         store.load()
@@ -1145,6 +1150,7 @@ class SessionIsolationTests {
         assertEquals(JsonObject(mapOf("answer" to JsonPrimitive("undo"))), body(log.first()))
         assertEquals(setOf(kept.id, other.id), store.parcels.map { it.id }.toSet())
         assertNull(store.parcels.first { it.id == kept.id }.carrierData?.mergedPackageId)
+        assertEquals(true, otherPageWhileReading)
 
         before = transport.requests.size
         answer = merged.copy(carrierData = merged.carrierData?.copy(mergedDismissedAt = "2026-12-02T13:00:00Z"))

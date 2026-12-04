@@ -3813,6 +3813,13 @@ value class CarrierId(val rawValue: String) {
         val WallisAndFutunaPost: CarrierId get() = CarrierId("wallis-and-futuna-post")
         val YemenPost: CarrierId get() = CarrierId("yemen-post")
         val HorcheGlobal: CarrierId get() = CarrierId("horche-global")
+        val Aiwenqi: CarrierId get() = CarrierId("aiwenqi")
+        val Kdlepx: CarrierId get() = CarrierId("kdlepx")
+        val KymExpress: CarrierId get() = CarrierId("kym-express")
+        val Potatoship: CarrierId get() = CarrierId("potatoship")
+        val QianxiangBox: CarrierId get() = CarrierId("qianxiang-box")
+        val RenxinLogistics: CarrierId get() = CarrierId("renxin-logistics")
+        val Yuntor: CarrierId get() = CarrierId("yuntor")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7585,6 +7592,13 @@ private object CarrierIdEntries3 {
         "wallis-and-futuna-post",
         "yemen-post",
         "horche-global",
+        "aiwenqi",
+        "kdlepx",
+        "kym-express",
+        "potatoship",
+        "qianxiang-box",
+        "renxin-logistics",
+        "yuntor",
     )
 }
 

@@ -38771,9 +38771,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "tonda-global"
     },
-    "trackingUrlTemplate": "https://www.tarrive.com/track?q={trackingNumber}",
+    "trackingUrlTemplate": "https://www.tarrive.com/track/?q={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -41900,7 +41900,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yha"
     },
     "trackingUrlTemplate": "https://www.yha56.com/page/indexDetail/indexDetail2.html?manifestId={trackingNumber}",
     "linkRules": [
@@ -43144,7 +43144,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "parceljet"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -43292,7 +43292,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "espoirer"
     },
     "trackingUrlTemplate": "https://www.console.espoirer.com/express-tracking",
     "linkRules": [],
@@ -44159,7 +44159,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "sumxpress"
     },
     "trackingUrlTemplate": "https://oms.sumxpress.com/#/query?trackingNo={trackingNumber}",
     "linkRules": [
@@ -44612,7 +44612,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hzt"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -44636,7 +44636,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Macau",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jet-global"
     },
     "trackingUrlTemplate": "https://www.jetft.com/tracking.html?order={trackingNumber}",
     "linkRules": [
@@ -44671,7 +44671,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "jikuaida"
     },
     "trackingUrlTemplate": "https://www.jikuaida.com/track.html?nums={trackingNumber}",
     "linkRules": [
@@ -44708,7 +44708,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "shenghang"
     },
     "trackingUrlTemplate": "https://www.shenghanggj.com/checkexpress?act=cx&order_tracking_search={trackingNumber}",
     "linkRules": [
@@ -44984,7 +44984,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "carry-flap"
     },
     "trackingUrlTemplate": "https://tracking.carry-flap.com/#/home?invoiceNo={trackingNumber}",
     "linkRules": [
@@ -46047,7 +46047,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "branding-worldwide"
     },
     "trackingUrlTemplate": "https://brandingworldwide.com.au/track.html?key={trackingNumber}",
     "linkRules": [
@@ -46080,7 +46080,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "czl-express"
     },
     "trackingUrlTemplate": "https://exp.czl.net/track?query={trackingNumber}",
     "linkRules": [
@@ -47032,7 +47032,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "online-worldwide-logistics"
     },
     "trackingUrlTemplate": "https://www.online56.com.cn/cargo-tracking/?sn={trackingNumber}",
     "linkRules": [
@@ -47067,7 +47067,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ontask-express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -50268,7 +50268,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Bishkek",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "red-express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -52061,7 +52061,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yuexi-logistics"
     },
     "trackingUrlTemplate": "https://www.yxlg.com/track.html?no={trackingNumber}",
     "linkRules": [
@@ -56900,7 +56900,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Accra",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ghapex"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -61369,23 +61369,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cn-express-za"
     },
-    "trackingUrlTemplate": "https://www.cnexpressintl.com/service_support/track?order_no={trackingNumber}",
+    "trackingUrlTemplate": "https://www.cnexpressintl.com/service-support/track?order_no={trackingNumber}",
     "linkRules": [
       {
         "domains": [
           "www.cnexpressintl.com",
           "cnexpressintl.com"
         ],
-        "pathPattern": "^/service_support/track/?$",
+        "pathPattern": "^/service[-_]support/track/?$",
         "params": [
           "order_no"
         ]
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.cnexpressintl.com/service_support/track"
+    "trackingSearchUrl": "https://www.cnexpressintl.com/service-support/track"
   },
   "correios-cabo-verde": {
     "displayName": "Correios de Cabo Verde",
@@ -64809,7 +64809,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "qiantong-hk"
     },
     "trackingUrlTemplate": "https://chintongex.com/#/track?number={trackingNumber}",
     "linkRules": [
@@ -119082,6 +119082,223 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.horche-global.com/cms/c/orders",
     "helpUrl": "https://www.horche-global.com/cms/c/contactus"
+  },
+  "aiwenqi": {
+    "displayName": "Aiwenqi Logistics",
+    "aliases": [
+      "爱文琪",
+      "爱文琪物流",
+      "上海爱文琪货运代理有限公司",
+      "Shanghai Aiwenqi Freight Agency"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#ae4745",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "aiwenqi"
+    },
+    "trackingUrlTemplate": "https://track.51kdlm.com/",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://track.51kdlm.com/"
+  },
+  "kdlepx": {
+    "displayName": "KDLEPX",
+    "aliases": [
+      "KDLEPX Japan Line",
+      "kdlepx.com"
+    ],
+    "countries": [
+      "CN",
+      "JP"
+    ],
+    "color": "#1a73e8",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "kdlepx"
+    },
+    "trackingUrlTemplate": "https://track.kdlepx.com/?no={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "track.kdlepx.com"
+        ],
+        "pathPattern": "^/$",
+        "params": [
+          "no"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://track.kdlepx.com/"
+  },
+  "kym-express": {
+    "displayName": "KYM Express",
+    "aliases": [
+      "跨运马",
+      "KYM"
+    ],
+    "countries": [
+      "CN",
+      "US"
+    ],
+    "color": "#0084f4",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "kym-express"
+    },
+    "trackingUrlTemplate": "https://track.kymexpress.com/?track={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "track.kymexpress.com"
+        ],
+        "pathPattern": "^/(?:index\\.html)?$",
+        "params": [
+          "track"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://track.kymexpress.com/"
+  },
+  "potatoship": {
+    "displayName": "PotatoShip",
+    "aliases": [
+      "小薯物流",
+      "PotatoShip 小薯物流",
+      "Potato Group Company Limited",
+      "小薯集團有限公司",
+      "Potatoship"
+    ],
+    "countries": [
+      "HK",
+      "CN",
+      "JP",
+      "GB",
+      "AU",
+      "CA",
+      "US"
+    ],
+    "color": "#f2a33a",
+    "selectable": true,
+    "timezone": "Asia/Hong_Kong",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "potatoship"
+    },
+    "trackingUrlTemplate": "https://trackorder.potatoship.com/?order={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "trackorder.potatoship.com"
+        ],
+        "pathPattern": "^/$",
+        "params": [
+          "order"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://trackorder.potatoship.com/"
+  },
+  "qianxiang-box": {
+    "displayName": "Qianxiang Box",
+    "aliases": [
+      "QIANXIANG Warehousing",
+      "千象盒子",
+      "千象海外仓",
+      "千象盒子科技仓储（深圳）有限公司"
+    ],
+    "countries": [
+      "CN",
+      "ES",
+      "FR",
+      "PL",
+      "US",
+      "MX",
+      "BR",
+      "CL",
+      "AU"
+    ],
+    "color": "#1677ff",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "qianxiang-box"
+    },
+    "trackingUrlTemplate": "https://track.qxbox.com/",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://track.qxbox.com/",
+    "helpUrl": "https://www.qxbox.com/contact.html"
+  },
+  "renxin-logistics": {
+    "displayName": "Renxin Logistics",
+    "aliases": [
+      "上海任鑫物流有限公司",
+      "任鑫物流",
+      "任鑫国际",
+      "Shanghai Renxin Logistics"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1e5aa8",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "renxin-logistics"
+    },
+    "trackingUrlTemplate": "http://shrx56.ytdns.net/member/ViewTracking.aspx?no={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "shrx56.ytdns.net"
+        ],
+        "pathPattern": "^/member/[Vv]iew[Tt]racking\\.aspx$",
+        "params": [
+          "no"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://shrx56.ytdns.net/member/ViewTracking.aspx"
+  },
+  "yuntor": {
+    "displayName": "Yuntor Logistics",
+    "aliases": [
+      "芸拓国际物流",
+      "芸拓",
+      "Yuntor",
+      "Yuntuo"
+    ],
+    "countries": [
+      "CN",
+      "ZA"
+    ],
+    "color": "#0b1a4a",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "yuntor"
+    },
+    "trackingUrlTemplate": "https://track.yuntuoex.cn/",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://track.yuntuoex.cn/",
+    "helpUrl": "https://www.yuntuoex.cn/"
   }
 } as const;
 
@@ -122886,7 +123103,14 @@ export const CARRIER_IDS = [
   "timor-leste-post",
   "wallis-and-futuna-post",
   "yemen-post",
-  "horche-global"
+  "horche-global",
+  "aiwenqi",
+  "kdlepx",
+  "kym-express",
+  "potatoship",
+  "qianxiang-box",
+  "renxin-logistics",
+  "yuntor"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

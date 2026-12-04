@@ -29136,6 +29136,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-urmarire-colet",
+      "title": "Urmărire Speedaf Express: numere, statusuri și contacte",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-urmarire-colet",
@@ -29680,6 +29688,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun (MTSCN) проследяване: AMTS номер и статуси",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-prosledyavane-na-pratka",
+      "title": "Проследяване на Speedaf Express: номера, статуси, контакти",
+      "name": "Speedaf",
+      "color": "#ff8300"
     },
     {
       "id": "huaya-express",
@@ -30276,6 +30292,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-entopismos-dematos",
+      "title": "Εντοπισμός Speedaf Express: αριθμοί, στάδια & επικοινωνία",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-entopismos-dematos",
@@ -30814,6 +30838,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-pracenje-posiljke",
+      "title": "Praćenje Speedaf Express: brojevi, statusi i kontakti",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-pracenje-posiljke",
@@ -31344,6 +31376,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-sledenje-posiljki",
+      "title": "Sledenje Speedaf Express: številke, statusi in kontakti",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-sledenje-posiljki",
@@ -31872,6 +31912,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun sekimas: AMTS numeriai, skenai ir pagalba",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-siuntos-sekimas",
+      "title": "Speedaf Express sekimas: numeriai, būsenos ir kontaktai",
+      "name": "Speedaf",
+      "color": "#ff8300"
     },
     {
       "id": "huaya-express",
@@ -32428,6 +32476,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#f89f3b"
     },
     {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-sutijuma-sekosana",
+      "title": "Speedaf Express izsekošana: numuri, statusi un kontakti",
+      "name": "Speedaf",
+      "color": "#ff8300"
+    },
+    {
       "id": "huaya-express",
       "catalog": "huaya-express",
       "slug": "huaya-express-sutijuma-sekosana",
@@ -32956,6 +33012,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Meiteshun jälgimine: AMTS numbrid, skännid ja kontakt",
       "name": "Meiteshun Logistics",
       "color": "#f89f3b"
+    },
+    {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-paki-jalgimine",
+      "title": "Speedaf Expressi jälgimine: numbrid, staatused, kontaktid",
+      "name": "Speedaf",
+      "color": "#ff8300"
     },
     {
       "id": "huaya-express",
@@ -33510,6 +33574,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "CTTYEX praćenje: CTTY brojevi, skenovi i pekinško vreme",
       "name": "CTTYEX",
       "color": "#0068AC"
+    },
+    {
+      "id": "speedaf",
+      "catalog": "speedaf",
+      "slug": "speedaf-pracenje-posiljke",
+      "title": "Praćenje Speedaf Express: brojevi, statusi i kontakti",
+      "name": "Speedaf",
+      "color": "#ff8300"
     },
     {
       "id": "huaya-express",

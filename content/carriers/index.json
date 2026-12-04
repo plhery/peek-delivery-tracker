@@ -156,7 +156,7 @@
   { "id": "linhan", "catalog": "linhan", "name": "LinHan International", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "mtscn", "catalog": "mtscn", "name": "Meiteshun Logistics", "languages": ["en", "pt", "es", "de", "fr", "it", "pl", "zh", "pt-br", "nb", "ru", "bg", "el", "hu", "ro", "uk", "sv", "nl", "da", "fi", "cs", "sk", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "cttyex", "catalog": "cttyex", "name": "CTTYEX", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "sr"] },
-  { "id": "speedaf", "catalog": "speedaf", "name": "Speedaf", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
+  { "id": "speedaf", "catalog": "speedaf", "name": "Speedaf", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "yilong-logistics", "catalog": "yilong-logistics", "name": "Yilong Logistics", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "quick-rabbit", "catalog": "quick-rabbit", "name": "Quick Rabbit", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "huaya-express", "catalog": "huaya-express", "name": "Huaya Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "hr", "lv", "el", "nb", "uk", "nl", "sv", "da", "fi", "cs", "sk", "hu", "ro", "bg", "sl", "lt", "et", "sr"] },

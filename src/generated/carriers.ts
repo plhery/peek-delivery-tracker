@@ -23846,6 +23846,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4d148c"
     },
     {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-vidstezhennia",
+      "title": "Відстеження SPX Express Brazil: замовлення Shopee і статуси",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-vidstezhennia",
@@ -24986,6 +24994,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4d148c"
     },
     {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-spara-paket",
+      "title": "SPX Express Brasilien spårning: Shopee-ordrar och statusar",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-spara-paket",
@@ -25508,6 +25524,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4d148c"
     },
     {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-sporing",
+      "title": "SPX Express Brasilien sporing: Shopee-ordrer og statusser",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-spor-pakke",
@@ -25998,6 +26022,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4d148c"
     },
     {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-sporing",
+      "title": "SPX Express Brasil sporing: Shopee-ordrer og statuser",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-sporing",
@@ -26486,6 +26518,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express -paketin seuranta: YT-numerot, tilat ja tuki",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-paketin-seuranta",
+      "title": "SPX Express Brasilia seuranta: Shopee-tilaukset ja tilat",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
     },
     {
       "id": "pengyou",
@@ -26986,6 +27026,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4d148c"
     },
     {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-sledovani-zasilek",
+      "title": "Sledování SPX Express Brazílie: objednávky Shopee a stavy",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-sledovani-zasilek",
@@ -27452,6 +27500,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#4d148c"
     },
     {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-sledovanie-zasielok",
+      "title": "Sledovanie SPX Express Brazília: objednávky Shopee a stavy",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
+    },
+    {
       "id": "pengyou",
       "catalog": "pengyou",
       "slug": "pengyou-sledovanie-zasielok",
@@ -27916,6 +27972,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "YTO Express csomagkövetés: YT számok, állapotok, kapcsolat",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-csomagkovetes",
+      "title": "SPX Express Brazília követés: Shopee-rendelések és státuszok",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
     },
     {
       "id": "pengyou",
@@ -28438,6 +28502,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Urmărire YTO Express: numere YT, statusuri și contact",
       "name": "YTO Express",
       "color": "#4d148c"
+    },
+    {
+      "id": "spx-br",
+      "catalog": "spx-br",
+      "slug": "spx-express-brazil-urmarire-colet",
+      "title": "Urmărire SPX Express Brazilia: comenzi Shopee și statusuri",
+      "name": "SPX Express Brazil",
+      "color": "#ee4d2d"
     },
     {
       "id": "pengyou",

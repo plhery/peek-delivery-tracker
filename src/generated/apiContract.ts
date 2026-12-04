@@ -25640,7 +25640,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Sarajevo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hp-mostar"
     },
     "trackingUrlTemplate": "https://www.post.ba/servisi/pracenje-posiljke?tntnumber={trackingNumber}",
     "linkRules": [
@@ -38172,7 +38172,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "efs-asia"
     },
     "trackingUrlTemplate": "https://web.efs.asia/script/users/tracking.php?search_no={trackingNumber}&mode=search&lang=",
     "linkRules": [
@@ -38212,7 +38212,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "faster-ae"
     },
     "trackingUrlTemplate": "https://faster.ae/track?no={trackingNumber}",
     "linkRules": [
@@ -42287,7 +42287,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "shunbang-express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -43090,11 +43090,12 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "hongsuda"
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.hsd-express.cn/en"
+    "trackingSearchUrl": "https://www.hsd-express.cn/en",
+    "helpUrl": "https://www.hsd-express.cn/en/contact"
   },
   "jaskipin": {
     "displayName": "Jaskipin Express",
@@ -48477,10 +48478,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Casablanca",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "cathedis"
     },
-    "trackingUrlTemplate": "https://cathedis.ma/shipment/?track_number={trackingNumber}",
+    "trackingUrlTemplate": "https://www.cathedis.ma/fr/suivi/?code={trackingNumber}",
     "linkRules": [
+      {
+        "domains": [
+          "cathedis.ma"
+        ],
+        "pathPattern": "^/(?:fr|ar|en)/suivi/?$",
+        "params": [
+          "code"
+        ]
+      },
       {
         "domains": [
           "cathedis.ma"
@@ -48492,8 +48502,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://cathedis.ma/shipment/",
-    "helpUrl": "https://cathedis.ma/contacts/"
+    "trackingSearchUrl": "https://www.cathedis.ma/fr/suivi/",
+    "helpUrl": "https://www.cathedis.ma/fr/contact/"
   },
   "cps-lastmile": {
     "displayName": "CPS Last Mile",
@@ -49465,7 +49475,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jerusalem",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "alil-post"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -51779,9 +51789,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Almaty",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "rika-express"
     },
-    "trackingUrlTemplate": "https://home.courierexe.ru/350/tracking?orderno={trackingNumber}&submit=1&lang=2",
+    "trackingUrlTemplate": "https://home.courierexe.ru/350/tracking?orderno={trackingNumber}&submit=1&singlebutton=submit",
     "linkRules": [
       {
         "domains": [
@@ -52721,9 +52731,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "doora-logistics"
     },
-    "trackingUrlTemplate": "https://www.doora.co.kr/?p=43bf98f0-5801-4251-89ff-f22199d58dff&bl={trackingNumber}",
+    "trackingUrlTemplate": "https://lms.doora.co.kr/script/users/tracking.php?mode=search&search_no={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -53343,7 +53353,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Bangkok",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "makesend"
     },
     "trackingUrlTemplate": "https://app.makesend.asia/tracking?t={trackingNumber}",
     "linkRules": [
@@ -54701,12 +54711,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Athens",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kanga-services"
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "web.kanga.gr"
+        ],
+        "pathPattern": "^/pegasus/courier04/search00\\.php$",
+        "params": [
+          "r18p01"
+        ]
+      }
+    ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://kanga.gr/epikoinonia/anazitisi-apostolis/",
-    "helpUrl": "https://kanga.gr/epikoinonia/"
+    "trackingSearchUrl": "https://web.kanga.gr/pegasus/courier04/search00.php?pcode=SEARCHVOUCHER",
+    "helpUrl": "https://kanga.gr/epikoinonia/",
+    "trackingUrlTemplate": "https://web.kanga.gr/pegasus/courier04/search00.php?pcode=SEARCHVOUCHER&r18p01={trackingNumber}"
   },
   "mvp-courier": {
     "displayName": "MVP Courier",
@@ -56933,7 +56954,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ruiqi"
     },
     "linkRules": [],
     "detectionRules": [
@@ -58799,7 +58820,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yongma-logis"
     },
     "trackingUrlTemplate": "https://ylis.yongmalogis.co.kr/cmm/modalDeliveryCargoTrace.do?ordno={trackingNumber}",
     "linkRules": [
@@ -64496,7 +64517,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "gk-global-kr"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -76133,7 +76154,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Los_Angeles",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "senpex"
     },
     "trackingUrlTemplate": "https://web.senpex.com/t2/{trackingNumber}",
     "linkRules": [
@@ -80293,9 +80314,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "myline"
     },
-    "trackingUrlTemplate": "https://www.myline56.com/",
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://www.myline56.com/"

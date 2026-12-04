@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ParcelDetail } from './ParcelDetail';
+import * as analytics from '../lib/analytics';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
 import type { ParcelWithEvents } from '../types';
 
@@ -575,6 +576,17 @@ describe('shipment details', () => {
     const short = show({ carrier: 'unknown', trackingNumber: '10293' });
     expect(screen.getByText(/^This is shorter than most tracking numbers\./)).toBeInTheDocument();
     short.unmount();
+    // A Shein package number: where the carrier's tracking number is, counted once as it shows, and only then.
+    const tracked = vi.spyOn(analytics, 'trackAction');
+    const shein = show({ carrier: 'unknown', trackingNumber: 'C25120374019286' });
+    expect(screen.getByText(/^This looks like a Shein package number,/)).toBeInTheDocument();
+    shein.rerender(<ParcelDetail parcel={{ ...parcel, carrier: 'unknown', trackingNumber: 'C25120374019286' }} onBack={vi.fn()}
+      onRename={vi.fn()} onChangeCarrier={vi.fn()} onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()}
+      onDelete={vi.fn()} />);
+    expect(tracked.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
+    shein.unmount();
+    show({ carrier: 'unknown', trackingNumber: '30245719832294617' }).unmount();
+    expect(tracked.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
     // A tracking number's length, or a carrier filed: nothing to tell.
     show({ carrier: 'unknown', trackingNumber: '12345678' });
     expect(screen.queryByRole('button', { name: 'Choose the carrier' })).not.toBeInTheDocument();

@@ -436,6 +436,14 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText('This is shorter than most tracking numbers. If it’s an order number, check the shipping email or the order page.')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Choose the carrier' })).toBeVisible();
 
+    // A synthetic Shein package number: where the carrier's tracking number is, counted once as it shows.
+    cleanup();
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    await shown(unknown('C25120374019286'));
+    expect(within(card()).getByText(/^This looks like a Shein package number,/)).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-shein-package-hint')).toHaveLength(1);
+    counted.mockRestore();
+
     // A synthetic J&T Germany number with a 0 typed twice, whose check digit adds up without it: the note names that
     // number, and the front door looks it up, asking J&T Germany first.
     cleanup();

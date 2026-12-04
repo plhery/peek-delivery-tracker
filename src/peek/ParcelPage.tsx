@@ -338,6 +338,11 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     const timer = setTimeout(dismissNews, NEWS_MS);
     return () => clearTimeout(timer);
   }, [news, dismissNews]);
+  // A Shein package number's note is counted once as it shows for the parcel, never with the number.
+  const sheinNote = shape?.kind === 'sheinPackage';
+  useEffect(() => {
+    if (sheinNote) trackAction('parcel-shein-package-hint');
+  }, [sheinNote, linkId]);
 
   const address = parcelLinkURL(linkId);
   // Forgetting and changing what the link shows are the owner's alone: they need the key this device holds.

@@ -208,7 +208,7 @@
   { "id": "dsv", "catalog": "dsv", "name": "DSV", "languages": ["en", "da", "fr", "de", "es", "it", "pt", "pl", "sv", "zh", "pt-br"] },
   { "id": "pin-ag", "catalog": "pin-ag", "name": "PIN AG", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru"] },
   { "id": "pitney-bowes", "catalog": "pitney-bowes", "name": "Pitney Bowes", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "rl-carriers", "catalog": "rl-carriers", "name": "R+L Carriers", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
+  { "id": "rl-carriers", "catalog": "rl-carriers", "name": "R+L Carriers", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
   { "id": "nox", "catalog": "nox", "name": "nox", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "pt-br", "zh"] },
   { "id": "far-international", "catalog": "far-international", "name": "FAR International", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "jifan", "catalog": "jifan", "name": "Jifan", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },

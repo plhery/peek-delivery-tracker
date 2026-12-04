@@ -20810,6 +20810,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#003366"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-otslezhivanie",
+      "title": "Отслеживание R+L Carriers: номера PRO, статусы и претензии",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "ozon-logistics",
       "catalog": "ozon-logistics",
       "slug": "ozon-otslezhivanie",
@@ -24022,6 +24030,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#00b33c"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-vidstezhennia",
+      "title": "Відстеження R+L Carriers: номери PRO, статуси й претензії",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "sto",
       "catalog": "sto",
       "slug": "sto-vidstezhennia",
@@ -24696,6 +24712,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-pakket-volgen",
+      "title": "R+L Carriers volgen: PRO-nummers, statussen en claims",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "dpd-nl",
       "catalog": "dpd-nl",
       "slug": "dpd-nederland-volgen",
@@ -25248,6 +25272,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "DSV-spårning: sändningsnummer, status och DB Schenker",
       "name": "DSV",
       "color": "#002664"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-spara-paket",
+      "title": "R+L Carriers spårning: PRO-nummer, statusar och reklamation",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "citymail",
@@ -25804,6 +25836,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#002664"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-sporing",
+      "title": "R+L Carriers sporing: PRO-numre, statusser og krav",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-spor-pakke",
@@ -26334,6 +26374,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-sporing",
+      "title": "R+L Carriers sporing: PRO-numre, statuser og krav",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-sporing",
@@ -26846,6 +26894,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express seuranta: Saudi-Arabia, Arabiemiraatit ja Kuwait",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-paketin-seuranta",
+      "title": "R+L Carriers -seuranta: PRO-numerot, tilat ja vaatimukset",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "dpd-nl",
@@ -27378,6 +27434,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-sledovani-zasilek",
+      "title": "R+L Carriers sledování: PRO čísla, stavy a reklamace",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-sledovani-zasilek",
@@ -27884,6 +27948,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-sledovanie-zasielok",
+      "title": "R+L Carriers sledovanie: PRO čísla, stavy a reklamácie",
+      "name": "R+L Carriers",
+      "color": "#006647"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-sledovanie-zasielok",
@@ -28388,6 +28460,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express követés: Szaúd-Arábia, EAE és Kuvait",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "rl-carriers",
+      "catalog": "rl-carriers",
+      "slug": "rl-carriers-csomagkovetes",
+      "title": "R+L Carriers csomagkövetés: PRO-számok, státuszok, igények",
+      "name": "R+L Carriers",
+      "color": "#006647"
     },
     {
       "id": "ozon-logistics",

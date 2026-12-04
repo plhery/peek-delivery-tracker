@@ -28704,6 +28704,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-urmarire-colet",
+      "title": "Urmărire J&T Express: Arabia Saudită, EAU și Kuweit",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
+    },
+    {
       "id": "dpd-ro",
       "catalog": "dpd-ro",
       "slug": "urmarire-colet-dpd-romania",
@@ -29192,6 +29200,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ePost Global проследяване: EPG номера и кой доставя",
       "name": "ePost Global",
       "color": "#27967a"
+    },
+    {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-prosledyavane-na-pratka",
+      "title": "J&T Express проследяване: Саудитска Арабия, ОАЕ и Кувейт",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
     },
     {
       "id": "j-and-t-cn",
@@ -29732,6 +29748,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-entopismos-dematos",
+      "title": "J&T Express εντοπισμός: Σαουδική Αραβία, ΗΑΕ και Κουβέιτ",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
+    },
+    {
       "id": "quantium-solutions",
       "catalog": "quantium-solutions",
       "slug": "quantium-solutions-entopismos-dematos",
@@ -30222,6 +30246,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-pracenje-posiljke",
+      "title": "J&T Express praćenje: Saudijska Arabija, UAE i Kuvajt",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-pracenje-posiljke",
@@ -30678,6 +30710,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics sledenje: številke HHW…YQ in kdo dostavlja",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-sledenje-posiljki",
+      "title": "Sledenje J&T Express: Savdska Arabija, ZAE in Kuvajt",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
     },
     {
       "id": "j-and-t-cn",
@@ -31152,6 +31192,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics sekimas: HHW…YQ numeriai ir kas pristato",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-siuntos-sekimas",
+      "title": "J&T Express sekimas: Saudo Arabija, JAE ir Kuveitas",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
     },
     {
       "id": "j-and-t-cn",
@@ -31652,6 +31700,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-sutijuma-sekosana",
+      "title": "J&T Express izsekošana: Saūda Arābija, AAE un Kuveita",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
+    },
+    {
       "id": "ozon-logistics",
       "catalog": "ozon-logistics",
       "slug": "ozon-logistics-sutijuma-sekosana",
@@ -32124,6 +32180,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics paki jälgimine: HHW…YQ numbrid ja tarne",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-paki-jalgimine",
+      "title": "J&T Express jälgimine: Saudi Araabia, AÜE ja Kuveit",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
     },
     {
       "id": "ozon-logistics",
@@ -32622,6 +32686,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics praćenje: HHW…YQ brojevi i ko isporučuje",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "j-and-t-middle-east",
+      "catalog": "j-and-t-middle-east",
+      "slug": "jt-express-middle-east-pracenje-posiljke",
+      "title": "J&T Express praćenje: Saudijska Arabija, UAE i Kuvajt",
+      "name": "J&T Express Middle East",
+      "color": "#e60000"
     },
     {
       "id": "correos-chile",

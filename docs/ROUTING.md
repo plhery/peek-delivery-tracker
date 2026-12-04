@@ -560,7 +560,11 @@ lookups (Poste Italiane's searches an hour); every other parcel keeps its place.
 read: the run reads those of the ones it takes. A run starts no check after 4 minutes and ends once those under way
 end; the next run takes the parcels it left, which are still due.
 A run that checked every parcel it took and left more lookups due than its twenty (below) is queued again at once rather
-than in the next window, and does its upkeep at most once in 2 minutes.
+than in the next window, and does its upkeep at most once in 2 minutes. A fix written by hand on production waits for a
+gap between runs: `private.hold_scheduled_runs('<the fix's name>')`, called every few seconds on its own, keeps the next
+scheduled run from being claimed until 60 seconds after its last call, 5 minutes after its first at most, and answers true
+once no run is under way; `private.release_scheduled_runs('<the fix's name>')` lets the runs go on at once. Other jobs
+are claimed meanwhile.
 Readers' checks, a new parcel's or lookup's first check, a link opened and a refresh, have a lane of their own beside
 the run, which takes them as they are queued, two at once (`claim_reader_sync_job`); `SYNC_READER_LANE=off` switches it
 off ([DEPLOYMENT.md](DEPLOYMENT.md)). Such a check holds what the run's checks hold and waits for any check under way that

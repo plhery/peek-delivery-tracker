@@ -29296,6 +29296,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-urmarire-colet",
+      "title": "Urmărire colet SpeedX: statusuri, livrări ratate, contact",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
+    },
+    {
       "id": "australia-post",
       "catalog": "australia-post",
       "slug": "australia-post-urmarire-colet",
@@ -29864,6 +29872,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express проследяване: статуси, снимки и поддръжка",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-prosledyavane-na-pratka",
+      "title": "SpeedX проследяване: статуси, пропуснати доставки, контакт",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
     },
     {
       "id": "australia-post",
@@ -30492,6 +30508,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-entopismos-dematos",
+      "title": "Εντοπισμός SpeedX: καταστάσεις, αποτυχημένες παραδόσεις",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
+    },
+    {
       "id": "australia-post",
       "catalog": "australia-post",
       "slug": "australia-post-entopismos-dematos",
@@ -31062,6 +31086,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-pracenje-posiljke",
+      "title": "SpeedX praćenje: statusi, propuštene dostave i kontakt",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
+    },
+    {
       "id": "australia-post",
       "catalog": "australia-post",
       "slug": "australia-post-pracenje-posiljke",
@@ -31624,6 +31656,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-sledenje-posiljki",
+      "title": "SpeedX sledenje: statusi, neuspešne dostave in stik",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
+    },
+    {
       "id": "australia-post",
       "catalog": "australia-post",
       "slug": "australia-post-sledenje-posiljki",
@@ -32184,6 +32224,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express sekimas: būsenos, nuotraukos ir pagalba",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-siuntos-sekimas",
+      "title": "SpeedX siuntos sekimas: būsenos, bandymai ir kontaktai",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
     },
     {
       "id": "australia-post",
@@ -32772,6 +32820,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-sutijuma-sekosana",
+      "title": "SpeedX izsekošana: statusi, piegādes mēģinājumi, kontakti",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
+    },
+    {
       "id": "australia-post",
       "catalog": "australia-post",
       "slug": "australia-post-sutijuma-sekosana",
@@ -33332,6 +33388,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express jälgimine: staatused, fotod ja tugi",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-paki-jalgimine",
+      "title": "SpeedX paki jälgimine: staatused, tarnekatsed ja kontakt",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
     },
     {
       "id": "australia-post",
@@ -33910,6 +33974,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express praćenje: statusi, fotografije i podrška",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "speedx",
+      "catalog": "speedx",
+      "slug": "speedx-pracenje-posiljke",
+      "title": "SpeedX praćenje: statusi, propuštene dostave i kontakt",
+      "name": "SpeedX",
+      "color": "#1aa3ff"
     },
     {
       "id": "australia-post",

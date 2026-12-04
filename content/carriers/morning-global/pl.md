@@ -88,7 +88,7 @@ Sam kształt `BR…MG` lub `BS…MG` nie wystarcza, by [Peek](/) od razu wskaza�
 
 Peek odczytuje wyszukiwarkę Morning Global bez kodu pocztowego: pokazuje status, każdy krok z miejscem, kraj docelowy i czas doręczenia, odczytuje godzinę według przesunięcia UTC przy kodzie kraju (a bez niego według zegara miejsca, sąsiedniego wpisu lub Hongkongu) i przelicza wszystko na strefę twojego urządzenia („Godziny w twojej strefie czasowej: …”). Pomija miejsce nadania, `Estimated Delivery`, wagę, liczbę sztuk, `Reference` oraz `Signed By` (nie wyświetla prognozowanej daty dostawy) i śledzi przesyłkę w Morning Global do końca bez odpytywania poczty w twoim kraju.
 
-Peek sprawdza zmiany najwyżej raz na godzinę (również w dniu „W doręczeniu”), a po nieudanym sprawdzeniu odczekuje 2 godziny (tak samo przy ręcznym odświeżeniu). Po siedmiu dniach bez nowości na etapie „Zarejestrowana” sprawdza co 6 godzin. Możesz włączyć „Każdy skan”, „Ważne etapy” (`Customs Clearance Begins`, `Out for Delivery` i `Delivered`) lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie z Morning Global ani ze sklepem.
+Peek sprawdza zmiany najwyżej raz na godzinę (również w dniu „W doręczeniu”), a po nieudanym sprawdzeniu odczekuje 2 godziny (tak samo przy ręcznym odświeżeniu). Po siedmiu dniach bez nowości na etapie „Zarejestrowana” sprawdza co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Możesz włączyć „Każdy skan”, „Ważne etapy” (`Customs Clearance Begins`, `Out for Delivery` i `Delivered`) lub „Tylko doręczenie”. Peek nie skontaktuje się za ciebie z Morning Global ani ze sklepem.
 
 ## Najczęstsze pytania o śledzenie Morning Global
 

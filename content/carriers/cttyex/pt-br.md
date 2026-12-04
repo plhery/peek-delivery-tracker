@@ -96,7 +96,7 @@ O status do Peek acompanha a movimentação mais recente que ele compreende, usa
 
 O rastreador da CTTYEX não informa previsão de entrega, peso nem nome do serviço, e não revela a transportadora final nem um segundo código, de modo que o Peek também não tem esses dados. Ele continua consultando o rastreador da CTTYEX com o código CTTY e nunca transfere a encomenda para outra transportadora.
 
-Enquanto você mantém a encomenda aberta, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos; nos demais momentos, a cada hora. Ele pode enviar alertas de cada movimentação, apenas das etapas importantes ou "Só a entrega". Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), passa a consultar a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Ele não pode contatar a CTTYEX nem o vendedor por você.
+Enquanto você mantém a encomenda aberta, ou no dia da entrega com notificações ligadas, o Peek verifica até a cada 10 minutos; nos demais momentos, a cada hora. Ele pode enviar alertas de cada movimentação, apenas das etapas importantes ou "Só a entrega". Após dois dias sem novidades (12 horas enquanto ainda mostrar "Etiqueta criada" ou "Recebida pela transportadora"), passa a consultar a cada hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Ele não pode contatar a CTTYEX nem o vendedor por você.
 
 ## Perguntas frequentes sobre o rastreamento CTTYEX
 

@@ -102,7 +102,7 @@ O Peek lê o próprio rastreador da Morning Global somente com o código, sem pr
 
 Como a Morning Global não informa o nome do parceiro entregador, o Peek acompanha o envio pelo rastreador da Morning Global até o final, mesmo quando o código também passa no dígito verificador dos números postais — ele não transfere a consulta para os correios do seu país.
 
-O Peek consulta no máximo uma vez por hora, inclusive no dia da entrega, aguardando 2 horas após uma falha na consulta; atualizar manualmente respeita o mesmo intervalo. Após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Você pode escolher notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega": "Etapas importantes" cobre `Customs Clearance Begins`, `Out for Delivery` e `Delivered`. O Peek não entra em contato com a Morning Global nem com a loja por você.
+O Peek consulta no máximo uma vez por hora, inclusive no dia da entrega, aguardando 2 horas após uma falha na consulta; atualizar manualmente respeita o mesmo intervalo. Após sete dias sem novidades em "Etiqueta criada", verifica a cada 6 horas. Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode escolher notificações para "Cada movimentação", "Etapas importantes" ou "Só a entrega": "Etapas importantes" cobre `Customs Clearance Begins`, `Out for Delivery` e `Delivered`. O Peek não entra em contato com a Morning Global nem com a loja por você.
 
 ## Perguntas sobre o rastreamento da Morning Global
 

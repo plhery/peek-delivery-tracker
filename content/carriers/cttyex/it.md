@@ -90,7 +90,7 @@ La [pagina 联系我们 (contatti) di CTTYEX](https://www.cttyvip888.com/assets/
 
 Peek legge stato, scansioni e Paese di destinazione dal tracker di CTTYEX: quando all'estero una riga si apre con la città (o città e Stato), ne fa il luogo della tappa rimuovendo il CAP, esclude duplicati e numeri di telefono e converte ogni orario dall'ora di Pechino (`UTC+8`) al fuso del tuo dispositivo («Orari nel tuo fuso orario: …»), allineando le date alla tua giornata. Lo stato segue la scansione riconosciuta più recente (e il riepilogo solo se nessuna ha una fase); non essendoci stima di consegna, peso né secondo corriere, Peek continua a seguire il collo su CTTYEX fino alla consegna.
 
-Peek controlla fino a ogni 10 minuti a pacco aperto o nel giorno di consegna con notifiche attive; altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni senza novità, ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare CTTYEX o il venditore per te.
+Peek controlla fino a ogni 10 minuti a pacco aperto o nel giorno di consegna con notifiche attive; altrimenti, e dopo 12 ore su «Etichetta creata» / «Preso in carico» o due giorni senza novità, ogni ora, e ogni 6 ore dopo sette giorni senza novità su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Per le notifiche scegli «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Peek non può contattare CTTYEX o il venditore per te.
 
 ## Domande frequenti sul tracciamento CTTYEX
 

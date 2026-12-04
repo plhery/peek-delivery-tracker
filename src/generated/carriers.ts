@@ -29488,6 +29488,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-urmarire-colet",
+      "title": "Urmărire colet ePost Global: numere EPG și cine livrează",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-urmarire-colet",
@@ -30676,6 +30684,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-entopismos-dematos",
+      "title": "Εντοπισμός ePost Global: αριθμοί EPG και ποιος παραδίδει",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-entopismos-dematos",
@@ -31246,6 +31262,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-pracenje-posiljke",
+      "title": "ePost Global praćenje: EPG brojevi i tko dostavlja",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-pracenje-posiljke",
@@ -31782,6 +31806,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics sledenje: številke HHW…YQ in kdo dostavlja",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-sledenje-posiljki",
+      "title": "ePost Global sledenje: številke EPG in kdo dostavlja",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "india-post",
@@ -32336,6 +32368,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics sekimas: HHW…YQ numeriai ir kas pristato",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-siuntos-sekimas",
+      "title": "ePost Global sekimas: EPG numeriai ir kas pristato",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "india-post",
@@ -32916,6 +32956,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0069e8"
     },
     {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-sutijuma-sekosana",
+      "title": "ePost Global izsekošana: EPG numuri un kas piegādā",
+      "name": "ePost Global",
+      "color": "#27967a"
+    },
+    {
       "id": "india-post",
       "catalog": "india-post",
       "slug": "india-post-sutijuma-sekosana",
@@ -33468,6 +33516,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics paki jälgimine: HHW…YQ numbrid ja tarne",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-paki-jalgimine",
+      "title": "ePost Global paki jälgimine: EPG numbrid ja kes tarnib",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "india-post",
@@ -34046,6 +34102,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "HuaHan Logistics praćenje: HHW…YQ brojevi i ko isporučuje",
       "name": "HuaHan Logistics",
       "color": "#0069e8"
+    },
+    {
+      "id": "epost-global",
+      "catalog": "epost-global",
+      "slug": "epost-global-pracenje-posiljke",
+      "title": "ePost Global praćenje: EPG brojevi i ko dostavlja",
+      "name": "ePost Global",
+      "color": "#27967a"
     },
     {
       "id": "india-post",

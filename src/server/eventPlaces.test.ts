@@ -1162,6 +1162,24 @@ describe('withEventPlaces', () => {
     ]);
   });
 
+  it('serves a BRT departure stored before BRT re-dated it a day on under the re-dated one', () => {
+    // Synthetic rows: BRT re-dates a parcel's departure from its first depot a day on and lists only the new time.
+    const scan = (id: string, occurredAt: string, description: string) => ({
+      ...event(id, null, occurredAt), stage: 'in_transit', description, location: 'EXAMPLE DEPOT', provider_event_id: `brt:${id}`,
+    });
+    const tracking_events = [
+      scan('before', '2026-12-01T20:00:00Z', 'PARTITA'),
+      scan('redated', '2026-12-02T20:00:00Z', 'PARTITA'),
+      // Its arrival told again a day on is a step of its own.
+      scan('arrived', '2026-12-03T08:00:00Z', 'ARRIVATA'),
+      scan('again', '2026-12-04T08:00:00Z', 'ARRIVATA'),
+    ];
+    const served = (withEventPlaces({ id: 'parcel', carrier: 'brt', tracking_events }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(served.map(({ id, relay_of }) => [id, relay_of])).toEqual([
+      ['before', 'redated'], ['redated', undefined], ['arrived', undefined], ['again', undefined],
+    ]);
+  });
+
   it('runs a carrier\'s repeats on past its other rows of their instant', () => {
     const scan = (id: string, occurredAt: string, description: string, extra: Record<string, unknown> = {}) => ({
       ...event(id, null, occurredAt), stage: 'out_for_delivery', description, provider_event_id: `fan-courier:${id}`, ...extra,

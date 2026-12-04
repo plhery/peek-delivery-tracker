@@ -1041,6 +1041,37 @@ describe('a scan its carrier moves a little', () => {
     expect(retimedScans(of('dhl-express', label, arrived, redated('2026-10-23T12:25:00-07:00', 'usps:redated')), of('dhl-express', ...rows), 'dhl-express').size).toBe(0);
   });
 
+  it('takes a BRT departure re-dated a day on to the minute over its row, past the DPD milestones between', () => {
+    // BRT listed a parcel's departure from its first depot at 21:00, and the next day only one at 21:00 that day, with
+    // the DPD network's hand-over of the parcel BRT sent abroad between the two (synthetic depot and times).
+    const brt = (time: string, id: string, description: string, extra: JsonObject = {}) =>
+      ({ ...at(time, `brt:${id}`, description), location: 'EXAMPLE DEPOT', ...extra });
+    const booked = brt('2026-12-01T12:00:00+01:00', 'booked', 'BOOKED', { stage: 'accepted' });
+    const departed = brt('2026-12-01T21:00:00+01:00', 'departed', 'DEPARTED', { created_at: '2026-12-02T10:44:00Z' });
+    const handed = brt('2026-12-02T18:15:49+01:00', 'handed', 'The parcel was handed over', {
+      location: null, raw_data: { time: '2026-12-02T18:15:49+01:00', provider_code: 'PARCEL_HANDED' },
+    });
+    const stored = [booked, departed, handed];
+    const redated = (time: string, id: string, description = 'DEPARTED') => brt(time, id, description);
+    expect(pairs(retimedScans([booked, handed, redated('2026-12-02T21:00:00+01:00', 'redated')], stored, 'brt')))
+      .toEqual([['brt:redated', 'brt:departed']]);
+    // In Italian too.
+    const partita = { ...departed, description: 'PARTITA' };
+    expect(pairs(retimedScans([booked, handed, redated('2026-12-02T21:00:00+01:00', 'redated', 'PARTITA')], [booked, partita, handed], 'brt')))
+      .toEqual([['brt:redated', 'brt:departed']]);
+    // Not a minute off a day, nor hours on, nor past a scan at BRT's depots between the two.
+    for (const time of ['2026-12-02T21:01:00+01:00', '2026-12-02T20:59:00+01:00', '2026-12-02T07:00:00+01:00']) {
+      expect(retimedScans([booked, handed, redated(time, 'other')], stored, 'brt').size).toBe(0);
+    }
+    const arrived = brt('2026-12-02T09:00:00+01:00', 'arrived', 'ARRIVED');
+    expect(retimedScans([booked, arrived, handed, redated('2026-12-02T21:00:00+01:00', 'redated')], [...stored, arrived], 'brt').size).toBe(0);
+    // Another of BRT's scans, or another carrier's departure, keeps the three hours and the first storing.
+    const sorted = { ...departed, description: 'SORTED' };
+    expect(retimedScans([booked, handed, redated('2026-12-02T21:00:00+01:00', 'sorted', 'SORTED')], [booked, sorted, handed], 'brt').size).toBe(0);
+    const dpd = (rows: JsonObject[]) => rows.map((row) => ({ ...row, provider_event_id: String(row.provider_event_id).replace(/^brt:/, 'dpd:') }));
+    expect(retimedScans(dpd([booked, handed, redated('2026-12-02T21:00:00+01:00', 'redated')]), dpd(stored), 'dpd').size).toBe(0);
+  });
+
   it('keeps the time the row was first stored with while the row shows another', () => {
     const moved = retimedScans([label, arrived, later], stored, 'usps');
     const [row] = withIdentities([later], moved, stored, moved);

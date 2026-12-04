@@ -205,7 +205,7 @@ function atScanPlace(copy: JsonObject, scan: JsonObject): boolean {
 }
 
 /**
- * Whether `copy` tells `scan` in its words at its place, up to three hours before it, or a day before a USPS
+ * Whether `copy` tells `scan` in its words at its place, up to three hours before it, or a day before a USPS or BRT
  * departure (`redatedDeparture`): the carrier moved the scan on.
  */
 function movedOn(copy: JsonObject, scan: JsonObject): boolean {

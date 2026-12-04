@@ -6,8 +6,8 @@
  * three minutes. Every row is stored. A scan right after another in the
  * parcel's timeline, from the same source (a provider's row the carrier's
  * answer took over counts as the carrier's) and in the same stage, words and
- * place, within an hour of the first of them (a day for a USPS departure,
- * which USPS re-dates), tells the reader nothing new.
+ * place, within an hour of the first of them (a day for a USPS or BRT
+ * departure, which its carrier re-dates), tells the reader nothing new.
  * Rows of one instant come between none of them: the carrier's other code for
  * a scan at its second (FAN Courier tells a delivery round under two codes)
  * splits no run, nor does a scan of another stage at a notice's instant.
@@ -50,8 +50,8 @@ const sameSource = (a: RepeatScan, b: RepeatScan) => a.source === b.source
   || (Boolean(a.held) !== Boolean(b.held) && carrierRow(a.held ? b : a));
 
 /**
- * How long after its first scan a run takes scans: an hour, or a day for a USPS departure, which USPS re-dates up to a
- * day on (`redatedDeparture`): a row stored before the re-date, which the sync could not move, is the same departure.
+ * How long after its first scan a run takes scans: an hour, or a day for a USPS or BRT departure, which its carrier
+ * re-dates up to a day on (`redatedDeparture`): a row stored before the re-date, which the sync could not move, is the same departure.
  */
 const runWithin = (first: RepeatScan, scan: RepeatScan) =>
   redatedDeparture((carrierRow(first) ? first : scan).source, { description: first.description }) ? REDATED_DEPARTURE_WITHIN_MS : RUN_MS;

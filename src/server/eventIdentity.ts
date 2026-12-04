@@ -1075,15 +1075,20 @@ function copies(scan: JsonObject, row: JsonObject): boolean {
 const RETIMED_WITHIN_MS = 3 * HOUR_MS;
 /** How much earlier a carrier's answer may move a scan: USPS moved a facility arrival a minute earlier. */
 const RETIMED_EARLIER_WITHIN_MS = HOUR_MS;
-/** How much later USPS may re-date a departure: it moved one ten and a half hours on, past when Peek stored it. */
+/**
+ * How much later a carrier may re-date a departure: USPS moved one ten and a half hours on, past when Peek stored it,
+ * and BRT moves a parcel's departure from its first depot a day on, to the minute.
+ */
 export const REDATED_DEPARTURE_WITHIN_MS = 24 * HOUR_MS;
 
 /**
- * A USPS departure ("Departed USPS Facility"), which USPS re-dates hours on, after Peek stored it,
- * and then lists only at its new time. USPS's scraper adapter gives these scans no code of their own.
+ * A departure its carrier re-dates after Peek stored it, and then lists only at its new time: USPS's ("Departed USPS
+ * Facility") hours on, and BRT's ("DEPARTED", or "PARTITA" in Italian) a day on. USPS's scraper adapter gives these
+ * scans no code of their own.
  */
 export function redatedDeparture(source: string, scan: JsonObject): boolean {
-  return source === 'usps' && /^departed\b/.test(wordingOf(scan));
+  return (source === 'usps' && /^departed\b/.test(wordingOf(scan)))
+    || (source === 'brt' && /^(?:departed|partita)$/.test(wordingOf(scan)));
 }
 
 /**
@@ -1099,9 +1104,12 @@ export function redatedDeparture(source: string, scan: JsonObject): boolean {
  * latest of a run of the same scan (TNT's daily scan of a parcel held at its depot) moves it to
  * the next day: those are scans of their own, and stay. So is a scan later than the row was first
  * stored (`pastFirstStored`): DHL Express lists only a facility's latest "Processed at", and
- * replaced one Peek stored at 21:02 by one at 21:19. A USPS departure is the exception
+ * replaced one Peek stored at 21:02 by one at 21:19. A re-dated departure is the exception
  * (`redatedDeparture`): USPS re-dates one up to a day on, after Peek stored it, and withdraws the
- * old time, so it takes over the row up to 24 hours later, whenever the row was stored.
+ * old time, so it takes over the row up to 24 hours later, whenever the row was stored. BRT re-dates
+ * a parcel's departure from its first depot a day on to the minute, so its departure takes over the
+ * row exactly 24 hours later, past the DPD network's milestones of a parcel BRT sent abroad, which
+ * BRT's answer carries with codes of their own: they are no scans at BRT's depots.
  */
 export function retimedScans(
   events: readonly JsonObject[],
@@ -1123,7 +1131,8 @@ export function retimedScans(
   const alike = (scan: JsonObject, row: JsonObject) => {
     const [from, to] = [instantOf(row), instantOf(scan)];
     const departure = redatedDeparture(source, scan);
-    return to !== from && to - from <= (departure ? REDATED_DEPARTURE_WITHIN_MS : RETIMED_WITHIN_MS)
+    return to !== from && (departure && source === 'brt' ? to - from === REDATED_DEPARTURE_WITHIN_MS
+      : to - from <= (departure ? REDATED_DEPARTURE_WITHIN_MS : RETIMED_WITHIN_MS))
       && from - to <= RETIMED_EARLIER_WITHIN_MS
       && earliest < Math.min(from, to)
       && wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row) && placeOf(scan) === placeOf(row)
@@ -1136,7 +1145,8 @@ export function retimedScans(
     const row = matching[0]!;
     if (scans.filter((other) => alike(other, row)).length !== 1) continue;
     const [first, last] = [Math.min(instantOf(row), instantOf(scan)), Math.max(instantOf(row), instantOf(scan))];
-    if (held.some((other) => instantOf(other) > first && instantOf(other) < last)) continue;
+    const partnerLeg = (other: JsonObject) => source === 'brt' && redatedDeparture(source, scan) && providerCode(other) !== '';
+    if (held.some((other) => instantOf(other) > first && instantOf(other) < last && !partnerLeg(other))) continue;
     retimed.set(identity(scan), identity(row));
   }
   return retimed;

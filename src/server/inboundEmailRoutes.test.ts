@@ -343,15 +343,20 @@ describe('emails in the shapes readers forward', () => {
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
     db = account({ known: [DPD] });
     const wake = vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
+    const logged = vi.spyOn(monitoring, 'logOperationalEvent');
+    const inbound = () => logged.mock.calls.filter(([event]) => event === 'inbound_email').at(-1)?.[1];
     await posted(mail('"DPD Schweiz" <noreply@dpd.ch>', 'Ihr Paket von Beispiel Versand wurde zugestellt', `Paketnummer ${DPD} wurde zugestellt.`));
     expect(db.create).not.toHaveBeenCalled();
     expect(db.record).toHaveBeenCalledWith(userId, 'known', 0, null, 'Beispiel Versand');
     expect(db.queue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: `known-${DPD}`, reason: 'refresh' });
     expect(wake).toHaveBeenCalledOnce();
+    // The email's log counts the checks it queued.
+    expect(inbound()).toMatchObject({ outcome: 'known', checked: 1 });
     // Its notice of the parcel on its way leaves the check to the schedule.
     db.queue.mockClear();
     await posted(mail('"DPD Schweiz" <noreply@dpd.ch>', 'Ihr Paket von Beispiel Versand kommt heute', `Paketnummer ${DPD} wird heute zugestellt.`));
     expect(db.queue).not.toHaveBeenCalled();
+    expect(inbound()).not.toHaveProperty('checked');
   });
 
   it('adds a GLS number with the postcode its forwarder signs with, and asks the reader for it when the email gives none', async () => {

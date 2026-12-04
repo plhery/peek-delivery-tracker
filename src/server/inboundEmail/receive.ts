@@ -95,17 +95,19 @@ async function announce(service: SupabaseServiceClient, userId: string, addition
 /**
  * A carrier's email saying the parcels it names were delivered: each the account follows is checked at once, as a refresh
  * is, so its page shows the delivery without waiting for the schedule. The carrier's own interval between checks still
- * holds. A failure leaves the parcels to the schedule, and is reported.
+ * holds. Returns how many it queued. A failure leaves the parcels to the schedule, and is reported.
  */
-async function checkDelivered(service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[]): Promise<void> {
+async function checkDelivered(service: SupabaseServiceClient, userId: string, additions: readonly ParcelAddition[]): Promise<number> {
   const parcels = new Set(additions.flatMap((addition) => (addition.outcome === 'known' && addition.packageId ? [addition.packageId] : [])));
-  if (!parcels.size) return;
+  if (!parcels.size) return 0;
   try {
     for (const packageId of parcels) await service.enqueueSyncJob({ userId, packageId, reason: 'refresh' });
     wakeSyncWorker();
+    return parcels.size;
   } catch (error) {
     logOperationalEvent('inbound_email_check_failed', { error_type: errorType(error) }, 'error');
     captureOperationalError(error, { component: 'inbound-email', operation: 'check_delivered' });
+    return 0;
   }
 }
 
@@ -228,6 +230,8 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   additions: ParcelAddition[];
   named: number;
   noted: boolean;
+  /** The followed parcels a carrier's delivered notice queued a check of (`checkDelivered`). */
+  checked: number;
   result: InboundMailResult | 'unavailable';
 }> {
   const { carriers, delivered, linksOnly, label } = reading;
@@ -244,8 +248,8 @@ export async function addFromMail(service: SupabaseServiceClient, userId: string
   // A shop's email, read whole: a carrier's counts parcels, not items.
   const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
   await announce(service, userId, additions);
-  if (delivered && carriers.length) await checkDelivered(service, userId, additions);
-  return { additions, named, noted, result: mailResult(additions, { named, delivered, waiting }) };
+  const checked = delivered && carriers.length ? await checkDelivered(service, userId, additions) : 0;
+  return { additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }) };
 }
 
 /**
@@ -307,16 +311,18 @@ export async function receiveInboundMail(
     await service.recordInboundMail(userId, 'limited', 0);
     return finish('limited', claim.scope ?? 'account');
   }
-  const { additions, named, noted, result } = await addFromMail(service, userId, mail, reading);
+  const { additions, named, noted, checked, result } = await addFromMail(service, userId, mail, reading);
   if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
   const added = additions.filter(({ outcome }) => outcome === 'added').length;
   if (linksOnly && result === 'none') return ignored('links');
   await service.recordInboundMail(userId, result, added, null, label || mail.sender);
   if (linksOnly ? added > 0 : result !== 'limited' && result !== 'full') await keep(service, userId, raw);
-  return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named, noted);
+  return finish(result, carriers.length ? 'carrier' : linksOnly ? 'links' : undefined, additions.length, added, named, noted, checked);
 }
 
-function finish(outcome: InboundOutcome, reason?: string, numbers = 0, added = 0, named = 0, noted = false): InboundOutcome {
-  logOperationalEvent('inbound_email', { outcome, ...(reason ? { reason } : {}), numbers, added, named, ...(noted ? { noted } : {}) });
+function finish(outcome: InboundOutcome, reason?: string, numbers = 0, added = 0, named = 0, noted = false, checked = 0): InboundOutcome {
+  logOperationalEvent('inbound_email', {
+    outcome, ...(reason ? { reason } : {}), numbers, added, named, ...(noted ? { noted } : {}), ...(checked ? { checked } : {}),
+  });
   return outcome;
 }

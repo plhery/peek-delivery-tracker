@@ -182,7 +182,7 @@
   { "id": "raben", "catalog": "raben", "name": "Raben", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "jd-logistics", "catalog": "jd-logistics", "name": "JD Logistics", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nb", "nl", "ru", "uk", "sv", "da", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "singapore-post", "catalog": "singapore-post", "name": "Singapore Post", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "zto", "catalog": "zto", "name": "ZTO Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "ru", "uk", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro"] },
+  { "id": "zto", "catalog": "zto", "name": "ZTO Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nl", "ru", "uk", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "cne", "catalog": "cne", "name": "CNE Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "da", "hr", "ro"] },
   { "id": "japan-post", "catalog": "japan-post", "name": "Japan Post", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "russian-post", "catalog": "russian-post", "name": "Russian Post", "languages": ["en", "ru", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "hr"] },

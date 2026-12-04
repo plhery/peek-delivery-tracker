@@ -29874,6 +29874,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-prosledyavane-na-pratka",
+      "title": "ZTO Express проследяване: 中通快递 номера, статуси и контакт",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-prosledyavane-na-pratka",
@@ -30484,6 +30492,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-entopismos-dematos",
+      "title": "ZTO Express εντοπισμός: 中通快递 αριθμοί, καταστάσεις",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-parakolouthisi",
@@ -31020,6 +31036,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JD Logistics praćenje: JD brojevi, statusi i kontakt",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-pracenje-posiljke",
+      "title": "ZTO Express praćenje: 中通快递 brojevi, statusi i kontakt",
+      "name": "ZTO Express",
+      "color": "#0279ff"
     },
     {
       "id": "cne",
@@ -31560,6 +31584,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-sledenje-posiljki",
+      "title": "ZTO Express sledenje: 中通快递 številke, statusi, stik",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sledenje-posiljki",
@@ -32096,6 +32128,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JD Logistics sekimas: JD numeriai, būsenos ir kontaktai",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-siuntos-sekimas",
+      "title": "ZTO Express sekimas: 中通快递 numeriai, būsenos, kontaktai",
+      "name": "ZTO Express",
+      "color": "#0279ff"
     },
     {
       "id": "huahan",
@@ -32660,6 +32700,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e1251b"
     },
     {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-sutijuma-sekosana",
+      "title": "ZTO Express izsekošana: 中通快递 numuri, statusi, kontakti",
+      "name": "ZTO Express",
+      "color": "#0279ff"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sutijuma-izsekosana",
@@ -33196,6 +33244,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JD Logistics jälgimine: JD-numbrid, olekud ja kontakt",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-paki-jalgimine",
+      "title": "ZTO Express paki jälgimine: 中通快递 numbrid, staatused",
+      "name": "ZTO Express",
+      "color": "#0279ff"
     },
     {
       "id": "huahan",
@@ -33758,6 +33814,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "JD Logistics praćenje: JD brojevi, statusi i kontakt",
       "name": "JD Logistics",
       "color": "#e1251b"
+    },
+    {
+      "id": "zto",
+      "catalog": "zto",
+      "slug": "zto-express-pracenje-posiljke",
+      "title": "ZTO Express praćenje: 中通快递 brojevi, statusi i kontakt",
+      "name": "ZTO Express",
+      "color": "#0279ff"
     },
     {
       "id": "huahan",

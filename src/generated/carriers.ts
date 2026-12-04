@@ -28944,6 +28944,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-urmarire-colet",
+      "title": "Urmărire colet Paack: număr comandă, cod poștal, intervale",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-tracking",
@@ -29546,6 +29554,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-prosledyavane-na-pratka",
+      "title": "Paack проследяване: номер на поръчка, код и часове",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-prosledyavane-na-pratka",
@@ -30114,6 +30130,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Παρακολούθηση InPost: αριθμοί, καταστάσεις και θυρίδες",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-entopismos-dematos",
+      "title": "Εντοπισμός Paack: αριθμός παραγγελίας, ΤΚ και ώρες",
+      "name": "Paack",
+      "color": "#5b2dee"
     },
     {
       "id": "evri",
@@ -30710,6 +30734,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-pracenje-posiljke",
+      "title": "Paack praćenje: broj narudžbe, poštanski broj i termini",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-pracenje-posiljke",
@@ -31272,6 +31304,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-sledenje-posiljki",
+      "title": "Paack sledenje: številka naročila, poštna številka, termini",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sledenje-posiljki",
@@ -31784,6 +31824,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost sekimas: numeriai, statusai ir paštomatai",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-siuntos-sekimas",
+      "title": "Paack siuntos sekimas: užsakymo numeris, pašto kodas, laikai",
+      "name": "Paack",
+      "color": "#5b2dee"
     },
     {
       "id": "evri",
@@ -32356,6 +32404,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#ffcc05"
     },
     {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-sutijuma-sekosana",
+      "title": "Paack izsekošana: pasūtījuma numurs, pasta indekss, laiki",
+      "name": "Paack",
+      "color": "#5b2dee"
+    },
+    {
       "id": "evri",
       "catalog": "evri-uk",
       "slug": "evri-sutijuma-sekosana",
@@ -32908,6 +32964,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost paki jälgimine: numbrid, staatused ja pakiautomaat",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-paki-jalgimine",
+      "title": "Paack paki jälgimine: tellimuse number, postiindeks, ajad",
+      "name": "Paack",
+      "color": "#5b2dee"
     },
     {
       "id": "evri",
@@ -33478,6 +33542,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "InPost praćenje: brojevi, statusi i preuzimanje u paketomatu",
       "name": "InPost",
       "color": "#ffcc05"
+    },
+    {
+      "id": "paack",
+      "catalog": "paack",
+      "slug": "paack-pracenje-posiljke",
+      "title": "Paack praćenje: broj porudžbine, poštanski broj i termini",
+      "name": "Paack",
+      "color": "#5b2dee"
     },
     {
       "id": "evri",

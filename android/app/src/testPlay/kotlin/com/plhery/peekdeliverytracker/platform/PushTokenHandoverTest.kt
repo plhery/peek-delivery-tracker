@@ -58,9 +58,20 @@ class PushTokenHandoverTest {
     @Test
     fun theHandoverIsTriedAgainUntilTheServiceTakesTheToken() = runBlocking {
         val handed = mutableListOf<String>()
-        assertEquals(ListenableWorker.Result.retry(), PushTokenHandover.hand("token-b") { handed += it; false })
-        assertEquals(ListenableWorker.Result.success(), PushTokenHandover.hand("token-b") { handed += it; true })
-        assertEquals(ListenableWorker.Result.success(), PushTokenHandover.hand(null) { handed += it; true })
+        assertEquals(ListenableWorker.Result.retry(), PushTokenHandover.hand("token-b", "", "") { handed += it; false })
+        assertEquals(ListenableWorker.Result.success(), PushTokenHandover.hand("token-b", "", "") { handed += it; true })
+        assertEquals(ListenableWorker.Result.success(), PushTokenHandover.hand(null, "", "") { handed += it; true })
         assertEquals(listOf("token-b", "token-b"), handed)
+    }
+
+    /** A token kept for a server the app has since left goes nowhere; one kept before servers were named was Peek's. */
+    @Test
+    fun aTokenKeptForAServerTheAppLeftIsDropped() = runBlocking {
+        val handed = mutableListOf<String>()
+        assertEquals(ListenableWorker.Result.success(), PushTokenHandover.hand("token-c", "", "-parcels.example") { handed += it; true })
+        assertEquals(ListenableWorker.Result.success(), PushTokenHandover.hand("token-c", "-parcels.example", "") { handed += it; true })
+        assertEquals(emptyList<String>(), handed)
+        assertEquals(ListenableWorker.Result.success(), PushTokenHandover.hand("token-c", null, "") { handed += it; true })
+        assertEquals(listOf("token-c"), handed)
     }
 }

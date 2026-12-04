@@ -170,10 +170,12 @@ class PeekMessagingService : FirebaseMessagingService() {
 /**
  * A token Firebase made while no window had made the stores, as it does in a process it starts for that alone: kept
  * in the work, it goes to the account's devices and to the parcels this phone follows without one once the stores are
- * made for it, and again on the network's return until the service has taken both. One more token replaces it.
+ * made for it, and again on the network's return until the service has taken both. One more token replaces it. It is
+ * kept for the server the app works with when it comes: once the app has left that server, it is dropped, as the next
+ * server's stores give it the address they send to themselves.
  */
 class PushTokenHandover(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
-    override suspend fun doWork(): Result = hand(inputData.getString(TOKEN)) { token ->
+    override suspend fun doWork(): Result = hand(inputData.getString(TOKEN), inputData.getString(SERVER), BuildSettings.configuration.storageSuffix) { token ->
         val app = applicationContext as PeekApplication
         withContext(Dispatchers.Main) {
             app.makeContainer()
@@ -189,17 +191,23 @@ class PushTokenHandover(context: Context, parameters: WorkerParameters) : Corout
     companion object {
         internal const val NAME = "push-token"
         private const val TOKEN = "token"
+        private const val SERVER = "server"
 
-        /** Done once [register] has handed the token on; tried again later while the service hasn't taken it. */
-        internal suspend fun hand(token: String?, register: suspend (String) -> Boolean): Result = when {
+        /**
+         * Done once [register] has handed the token on, or at once when it was kept for another server than the app's
+         * ([queuedFor] and [server], storage suffixes; none was kept before 1.1.34, on Peek's); tried again later while
+         * the service hasn't taken it.
+         */
+        internal suspend fun hand(token: String?, queuedFor: String?, server: String, register: suspend (String) -> Boolean): Result = when {
             token.isNullOrEmpty() -> Result.success()
+            (queuedFor ?: "") != server -> Result.success()
             register(token) -> Result.success()
             else -> Result.retry()
         }
 
         fun enqueue(context: Context, token: String) {
             val request = OneTimeWorkRequestBuilder<PushTokenHandover>()
-                .setInputData(workDataOf(TOKEN to token))
+                .setInputData(workDataOf(TOKEN to token, SERVER to BuildSettings.configuration.storageSuffix))
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .build()
             WorkManager.getInstance(context).enqueueUniqueWork(NAME, ExistingWorkPolicy.REPLACE, request)

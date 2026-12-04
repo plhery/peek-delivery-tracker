@@ -473,4 +473,56 @@ begin
 end;
 $$;
 
+
+-- After a leg link, Undo of the delivery leg's merge gives the other parcel its email note back and keeps the earlier
+-- leg's on the linked parcel. A Live Activity that went on with the merge and ended since stays ended.
+insert into public.packages (id, user_id, tracking_number, carrier, label, created_at) values
+  ('5a000000-0000-4000-8000-000000000141', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL141', 'planzer', '', now() - interval '2 days'),
+  ('5a000000-0000-4000-8000-000000000142', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL142', 'planzer', '', now() - interval '1 day'),
+  ('5a000000-0000-4000-8000-000000000143', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL143', 'dhl', '', now() - interval '3 days');
+insert into public.package_email_notes (package_id, user_id, note) values
+  ('5a000000-0000-4000-8000-000000000142', '5a000000-0000-4000-8000-000000000001', '{"item":"Lamp"}'),
+  ('5a000000-0000-4000-8000-000000000143', '5a000000-0000-4000-8000-000000000001', '{"item":"Desk"}');
+insert into auth.sessions (id, user_id) values ('5a000000-0000-4000-8000-0000000000c3', '5a000000-0000-4000-8000-000000000001');
+insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
+  ('5a000000-0000-4000-8000-0000000000d3', '5a000000-0000-4000-8000-0000000000c3', '5a000000-0000-4000-8000-000000000001',
+    '5a000000-0000-4000-8000-0000000000e3', repeat('ab', 32), 'development');
+insert into public.live_activity_update_tokens (id, device_id, package_id, activity_id, token, environment) values
+  ('5a000000-0000-4000-8000-0000000000b3', '5a000000-0000-4000-8000-0000000000d3', '5a000000-0000-4000-8000-000000000142',
+    'ended', repeat('34', 32), 'development');
+do $$
+begin
+  if not private.merge_same_parcel('5a000000-0000-4000-8000-000000000141', '5a000000-0000-4000-8000-000000000142', 'carrier') then
+    raise exception 'The two did not merge';
+  end if;
+  if (select note ->> 'item' from public.package_email_notes where package_id = '5a000000-0000-4000-8000-000000000141')
+        is distinct from 'Lamp'
+      or (select package_id from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b3')
+        is distinct from '5a000000-0000-4000-8000-000000000141' then
+    raise exception 'The merge did not take the other parcel''s email note and Live Activity';
+  end if;
+end;
+$$;
+set local role service_role;
+do $$ begin perform public.link_package_tracking('5a000000-0000-4000-8000-000000000143', '5a000000-0000-4000-8000-000000000141'); end $$;
+reset role;
+do $$
+begin
+  -- The Live Activity ended: the server deleted its token.
+  delete from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b3';
+  if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000141') is distinct from '5a000000-0000-4000-8000-000000000142' then
+    raise exception 'The merge could not be undone after the link';
+  end if;
+  if (select note ->> 'item' from public.package_email_notes where package_id = '5a000000-0000-4000-8000-000000000142')
+        is distinct from 'Lamp'
+      or (select note ->> 'item' from public.package_email_notes where package_id = '5a000000-0000-4000-8000-000000000141')
+        is distinct from 'Desk' then
+    raise exception 'Undo after the link did not give each parcel its email note';
+  end if;
+  if exists (select 1 from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b3') then
+    raise exception 'Undo brought back a Live Activity that ended';
+  end if;
+end;
+$$;
+
 rollback;

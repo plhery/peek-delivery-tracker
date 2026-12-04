@@ -1326,8 +1326,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
   families). The same check merges them into the parcel added first, or the one already
   merged with another leg (`merge_same_parcels`). A shipment of several boxes never merges. Emails
   naming the merged number find the kept parcel. The kept parcel's page says "Merged with …" with Undo for a week, until closed;
-  Undo brings the other parcel back with its history, note and alerts (a Live Activity
-  whose phone signed out since stays gone), and keeps the two apart. When every scan of one open parcel is also another's (same wording, same minute,
+  Undo brings the other parcel back with its history, notes and alerts (a Live Activity
+  that ended or whose phone signed out since stays gone), and keeps the two apart; a leg linked
+  since keeps its own email note. When every scan of one open parcel is also another's (same wording, same minute,
   at least three), both pages ask whether to merge or keep both; merging keeps the parcel
   with more scans. The merged number is listed as the other number, and its parcel's id
   and adding its number again find the kept one.

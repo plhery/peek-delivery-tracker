@@ -133,5 +133,5 @@ Peek 会显示 BRT 的大部分英文状态原文，常见的几条则显示为�
 - [BRT: Alert phishing](https://www.brt.it/en/news/2026/04/16/alert-phishing-sms-email/) – 2026 年 4 月 16 日防钓鱼提醒
 - [DPD: Home](https://www.dpd.com/en/) – Geopost 集团旗下品牌说明
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容、DPD 与 Chronopost 的派送时段
-- [Peek: Routing](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ROUTING.md) – Peek 的检查频率：包裹打开或在派送当天开启通知时最高每 10 分钟一次，派送中每 2 或 5 分钟一次，派送时段开始前半小时，通过物流查询服务时每小时一次（派送中最高每 15 分钟一次），其余时间每小时一次
+- [Peek: Routing](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ROUTING.md) – Peek 的检查频率：打开包裹页面或在派送当天开启通知时最高每 10 分钟一次，派送中每 2 或 5 分钟一次，派送时段开始前半小时，通过物流查询服务时每小时一次（派送中最高每 15 分钟一次），其余时间每小时一次
 :::

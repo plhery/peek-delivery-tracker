@@ -3823,6 +3823,60 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let qianxiangBox = CarrierID(rawValue: "qianxiang-box")
     static let renxinLogistics = CarrierID(rawValue: "renxin-logistics")
     static let yuntor = CarrierID(rawValue: "yuntor")
+    static let aaf = CarrierID(rawValue: "aaf")
+    static let aaiex = CarrierID(rawValue: "aaiex")
+    static let aknien = CarrierID(rawValue: "aknien")
+    static let azTraders = CarrierID(rawValue: "az-traders")
+    static let beitaiInternational = CarrierID(rawValue: "beitai-international")
+    static let bicLogiService = CarrierID(rawValue: "bic-logi-service")
+    static let blueLeopard = CarrierID(rawValue: "blue-leopard")
+    static let blueSkyCourier = CarrierID(rawValue: "blue-sky-courier")
+    static let byondGlobalShip = CarrierID(rawValue: "byond-global-ship")
+    static let chenhangInternational = CarrierID(rawValue: "chenhang-international")
+    static let chessyoung = CarrierID(rawValue: "chessyoung")
+    static let chijieCrossBorder = CarrierID(rawValue: "chijie-cross-border")
+    static let cnyt = CarrierID(rawValue: "cnyt")
+    static let cosmartCargo = CarrierID(rawValue: "cosmart-cargo")
+    static let cxcExpress = CarrierID(rawValue: "cxc-express")
+    static let dezhengtong = CarrierID(rawValue: "dezhengtong")
+    static let djouldeGroup = CarrierID(rawValue: "djoulde-group")
+    static let dpsLogistics = CarrierID(rawValue: "dps-logistics")
+    static let eSuda = CarrierID(rawValue: "e-suda")
+    static let ecomCare = CarrierID(rawValue: "ecom-care")
+    static let ekingExpress = CarrierID(rawValue: "eking-express")
+    static let equatorIntl = CarrierID(rawValue: "equator-intl")
+    static let equatorialSupplyChain = CarrierID(rawValue: "equatorial-supply-chain")
+    static let femtoo = CarrierID(rawValue: "femtoo")
+    static let fpsAustralia = CarrierID(rawValue: "fps-australia")
+    static let habaTrans = CarrierID(rawValue: "haba-trans")
+    static let hkaExpress = CarrierID(rawValue: "hka-express")
+    static let huaanLogistics = CarrierID(rawValue: "huaan-logistics")
+    static let huanqiutong = CarrierID(rawValue: "huanqiutong")
+    static let huanyueInternational = CarrierID(rawValue: "huanyue-international")
+    static let jinyueFreight = CarrierID(rawValue: "jinyue-freight")
+    static let lensenInternational = CarrierID(rawValue: "lensen-international")
+    static let lineDriveTrucking = CarrierID(rawValue: "line-drive-trucking")
+    static let linlongLogistics = CarrierID(rawValue: "linlong-logistics")
+    static let maidatong = CarrierID(rawValue: "maidatong")
+    static let mingyuLogistics = CarrierID(rawValue: "mingyu-logistics")
+    static let minxiangInternational = CarrierID(rawValue: "minxiang-international")
+    static let miton = CarrierID(rawValue: "miton")
+    static let newpackets = CarrierID(rawValue: "newpackets")
+    static let ouxiangOversize = CarrierID(rawValue: "ouxiang-oversize")
+    static let scsExpress = CarrierID(rawValue: "scs-express")
+    static let shanghaiWanxiang = CarrierID(rawValue: "shanghai-wanxiang")
+    static let shouzhengSupplyChain = CarrierID(rawValue: "shouzheng-supply-chain")
+    static let shuncangExpress = CarrierID(rawValue: "shuncang-express")
+    static let spectran = CarrierID(rawValue: "spectran")
+    static let srhExpress = CarrierID(rawValue: "srh-express")
+    static let taiyuLogistics = CarrierID(rawValue: "taiyu-logistics")
+    static let tengxin = CarrierID(rawValue: "tengxin")
+    static let wrea = CarrierID(rawValue: "wrea")
+    static let ydkj = CarrierID(rawValue: "ydkj")
+    static let yifengJiyun = CarrierID(rawValue: "yifeng-jiyun")
+    static let yunwujie = CarrierID(rawValue: "yunwujie")
+    static let zengyuanLogistics = CarrierID(rawValue: "zengyuan-logistics")
+    static let zhengbaoInternational = CarrierID(rawValue: "zhengbao-international")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7579,6 +7633,60 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .qianxiangBox,
         .renxinLogistics,
         .yuntor,
+        .aaf,
+        .aaiex,
+        .aknien,
+        .azTraders,
+        .beitaiInternational,
+        .bicLogiService,
+        .blueLeopard,
+        .blueSkyCourier,
+        .byondGlobalShip,
+        .chenhangInternational,
+        .chessyoung,
+        .chijieCrossBorder,
+        .cnyt,
+        .cosmartCargo,
+        .cxcExpress,
+        .dezhengtong,
+        .djouldeGroup,
+        .dpsLogistics,
+        .eSuda,
+        .ecomCare,
+        .ekingExpress,
+        .equatorIntl,
+        .equatorialSupplyChain,
+        .femtoo,
+        .fpsAustralia,
+        .habaTrans,
+        .hkaExpress,
+        .huaanLogistics,
+        .huanqiutong,
+        .huanyueInternational,
+        .jinyueFreight,
+        .lensenInternational,
+        .lineDriveTrucking,
+        .linlongLogistics,
+        .maidatong,
+        .mingyuLogistics,
+        .minxiangInternational,
+        .miton,
+        .newpackets,
+        .ouxiangOversize,
+        .scsExpress,
+        .shanghaiWanxiang,
+        .shouzhengSupplyChain,
+        .shuncangExpress,
+        .spectran,
+        .srhExpress,
+        .taiyuLogistics,
+        .tengxin,
+        .wrea,
+        .ydkj,
+        .yifengJiyun,
+        .yunwujie,
+        .zengyuanLogistics,
+        .zhengbaoInternational,
     ]
 
     init(from decoder: Decoder) throws {

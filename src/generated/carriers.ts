@@ -23814,6 +23814,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0171bb"
     },
     {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-vidstezhennia",
+      "title": "Відстеження J&T Express Australia: номери JTAU і статуси",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-vidstezhennia",
@@ -24488,6 +24496,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0171bb"
     },
     {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-pakket-volgen",
+      "title": "J&T Express Australia volgen: JTAU-nummers en statussen",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-tracking",
@@ -25040,6 +25056,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Lingdong International spårning: SZLD-nummer och statusar",
       "name": "Lingdong International",
       "color": "#0171bb"
+    },
+    {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-spara-paket",
+      "title": "J&T Express Australia spårning: JTAU-nummer och statusar",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
     },
     {
       "id": "china-post",
@@ -25612,6 +25636,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0171bb"
     },
     {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-sporing",
+      "title": "J&T Express Australia sporing: JTAU-numre og statusser",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-tracking",
@@ -26148,6 +26180,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Lingdong International sporing: SZLD-numre og statuser",
       "name": "Lingdong International",
       "color": "#0171bb"
+    },
+    {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-sporing",
+      "title": "J&T Express Australia sporing: JTAU-numre og statuser",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
     },
     {
       "id": "china-post",
@@ -26688,6 +26728,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0171bb"
     },
     {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-paketin-seuranta",
+      "title": "J&T Express Australia -seuranta: JTAU-numerot ja tilat",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-paketin-seuranta",
@@ -27226,6 +27274,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0171bb"
     },
     {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-sledovani-zasilky",
+      "title": "Sledování J&T Express Australia: čísla JTAU a stavy",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sledovani-zasilek",
@@ -27740,6 +27796,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0171bb"
     },
     {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-sledovanie-zasielky",
+      "title": "Sledovanie J&T Express Australia: čísla JTAU a stavy",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
+    },
+    {
       "id": "china-post",
       "catalog": "china-post",
       "slug": "china-post-sledovanie-zasielok",
@@ -28252,6 +28316,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Lingdong International csomagkövetés: SZLD számok, állapotok",
       "name": "Lingdong International",
       "color": "#0171bb"
+    },
+    {
+      "id": "j-and-t-au",
+      "catalog": "j-and-t-au",
+      "slug": "jt-express-australia-csomagkovetes",
+      "title": "J&T Express Australia nyomkövetés: JTAU számok és állapotok",
+      "name": "J&T Express Australia",
+      "color": "#e60000"
     },
     {
       "id": "china-post",

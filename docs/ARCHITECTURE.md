@@ -559,6 +559,11 @@ Key server modules:
     the pair merge ([ROUTING.md](ROUTING.md)). An email with more numbers, or two of the
     marketplace's, pairs none, and so does a text an assistant sends. The account's export
     lists the pairs; deleting the parcel deletes its pairs.
+  - A carrier's own email that names a parcel by two values on one line joined by " / "
+    (Chronopost's number, then the DPD number it came under with a check letter) names one
+    parcel: when the account follows either value, under any carrier, or a parcel whose
+    number the other holds, the email's number is that parcel, nothing is added, and the
+    pair is kept for it (`slashPairs` in `parcelsFromText.ts`).
   - A value that holds the number of a parcel the account follows with the same carrier, ten
     characters or more, finds that parcel too, and adds none: a my.dpd.de link holds DPD's
     14-digit number between letters and a date (`followedNumbers` in `parcelsFromText.ts`).

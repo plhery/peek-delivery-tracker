@@ -121,10 +121,67 @@ export function twinNumbers(numbers: readonly NumberInText[]): TwinNumbers | nul
   return marketplace(first) ? { earlier: first, later: second } : { earlier: second, later: first };
 }
 
+/**
+ * Two values on one line of a carrier's own email joined by " / ", as Chronopost names a parcel by its own number and
+ * the DPD number it came under: one parcel's. Each is 8 to 40 letters and digits with a digit, apart from a link's path.
+ */
+const SLASH_PAIR = /(?<![\p{L}\p{N}/._-])((?=[A-Za-z]*\d)[A-Za-z0-9]{8,40})[ \t]+\/[ \t]+((?=[A-Za-z]*\d)[A-Za-z0-9]{8,40})(?![\p{L}\p{N}/_-])/gu;
+
+/** Two values a carrier's own email names one parcel by (slashPairs). */
+export type NumberPair = readonly [string, string];
+
+/** The pairs of a text's values joined by " / " (SLASH_PAIR) of which one at least is among its numbers, in capitals. */
+export function slashPairs(text: string, numbers: readonly NumberInText[]): NumberPair[] {
+  const read = new Set(numbers.map(({ normalized }) => normalized));
+  return [...text.slice(0, MOST_TEXT_LENGTH).matchAll(SLASH_PAIR)]
+    .map(([, first = '', second = '']) => [first.toUpperCase(), second.toUpperCase()] as const)
+    .filter(([first, second]) => first !== second && (read.has(first) || read.has(second)));
+}
+
+/** A text's number that the account follows under the other value of its pair: the parcel, and the number it holds. */
+interface PairedNumber {
+  number: string;
+  packageId: string;
+  held: string;
+}
+
+/**
+ * The numbers of a text that its pairs (slashPairs) tie to a parcel the account follows: the pair's other value is a
+ * number the account follows, under any carrier, or holds the number of such a parcel. A pair whose values both are, or
+ * neither is, ties none.
+ */
+async function pairedNumbers(
+  service: SupabaseServiceClient,
+  userId: string,
+  numbers: readonly NumberInText[],
+  pairs: readonly NumberPair[],
+  known: ReadonlyMap<string, string>,
+): Promise<PairedNumber[]> {
+  const read = new Set(numbers.map(({ normalized }) => normalized));
+  const values = [...new Set(pairs.flat())].filter((value) => !known.has(value));
+  const asked = values.length ? await service.accountTrackingNumbers(userId, values) : new Map<string, string>();
+  const longer = values.filter((value) => !asked.has(value) && value.length > SHORTEST_HELD_NUMBER);
+  const parcels = longer.length ? await service.accountParcelNumbers(userId) : [];
+  const holder = (value: string): Omit<PairedNumber, 'number'> | null => {
+    const id = known.get(value) ?? asked.get(value);
+    if (id) return { packageId: id, held: value };
+    if (!longer.includes(value)) return null;
+    const parcel = parcels.find(({ trackingNumber }) =>
+      trackingNumber.length >= SHORTEST_HELD_NUMBER && trackingNumber.length < value.length && value.includes(trackingNumber));
+    return parcel ? { packageId: parcel.id, held: parcel.trackingNumber } : null;
+  };
+  return pairs.flatMap(([first, second]) => {
+    const [one, other] = [holder(first), holder(second)];
+    if (one && !other && read.has(second)) return [{ number: second, ...one }];
+    if (other && !one && read.has(first)) return [{ number: first, ...other }];
+    return [];
+  });
+}
+
 /** Keeps a pair for the parcel that follows its package. A failure is reported, and the email's parcels stay. */
-async function keepTwins(service: SupabaseServiceClient, userId: string, packageId: string, { earlier, later }: TwinNumbers): Promise<void> {
+async function keepTwins(service: SupabaseServiceClient, userId: string, packageId: string, earlier: string, later: string): Promise<void> {
   try {
-    await service.recordTwinNumbers(userId, packageId, earlier.normalized, later.normalized);
+    await service.recordTwinNumbers(userId, packageId, earlier, later);
   } catch (error) {
     if (!(error instanceof SupabaseError)) throw error;
     captureOperationalError(error, { component: 'packages', operation: 'record_twin_numbers' });
@@ -173,6 +230,12 @@ export interface AddingOptions {
    */
   twins?: boolean;
   /**
+   * For an email: the values a carrier's own email names one parcel by (slashPairs). A number whose pair's other value
+   * the account follows, under any carrier, or that holds the number of a parcel it follows, is that parcel, and the
+   * pair is kept for it as an email's twins are.
+   */
+  pairs?: readonly NumberPair[];
+  /**
    * Called with the waits kept for the text's shop links that name no parcel yet (shopWaits.ts), which the account
    * then waits for. A text's links wait only when `addNew` holds.
    */
@@ -220,29 +283,35 @@ async function askPostcode(service: SupabaseServiceClient, parcel: JsonObject, c
   }
 }
 
-/** The shortest number of a parcel's that a longer number of a text's is taken to hold (followedNumbers). */
+/** The shortest number of a parcel's that a longer value of a text's is taken to hold (followedNumbers, pairedNumbers). */
 const SHORTEST_HELD_NUMBER = 10;
 
 /**
  * Which of a text's numbers the account already follows, with its parcel's id: those it follows under them
  * (`accountTrackingNumbers`), and a longer value that holds the number of a parcel it follows with the same carrier,
  * as a my.dpd.de link holds DPD's 14-digit number between letters and a date. An open parcel is preferred, then the
- * newest.
+ * newest. With a carrier's email's pairs (slashPairs), a number is also the parcel its pair's other value names
+ * (pairedNumbers).
  */
 export async function followedNumbers(
   service: SupabaseServiceClient,
   userId: string,
   numbers: readonly NumberInText[],
+  pairs: readonly NumberPair[] = [],
 ): Promise<Map<string, string>> {
   const known = await service.accountTrackingNumbers(userId, numbers.map(({ normalized }) => normalized));
   const rest = numbers.filter(({ normalized, match }) =>
     !known.has(normalized) && match.carrier !== 'unknown' && normalized.length > SHORTEST_HELD_NUMBER);
-  if (!rest.length) return known;
-  const parcels = await service.accountParcelNumbers(userId);
-  for (const { normalized, match } of rest) {
-    const held = parcels.find(({ carrier, trackingNumber }) => carrier === match.carrier
-      && trackingNumber.length >= SHORTEST_HELD_NUMBER && trackingNumber.length < normalized.length && normalized.includes(trackingNumber));
-    if (held) known.set(normalized, held.id);
+  if (rest.length) {
+    const parcels = await service.accountParcelNumbers(userId);
+    for (const { normalized, match } of rest) {
+      const held = parcels.find(({ carrier, trackingNumber }) => carrier === match.carrier
+        && trackingNumber.length >= SHORTEST_HELD_NUMBER && trackingNumber.length < normalized.length && normalized.includes(trackingNumber));
+      if (held) known.set(normalized, held.id);
+    }
+  }
+  if (pairs.length) {
+    for (const { number, packageId } of await pairedNumbers(service, userId, numbers, pairs, known)) known.set(number, packageId);
   }
   return known;
 }
@@ -259,10 +328,14 @@ export async function addNumbersToAccount(
   userId: string,
   numbers: readonly NumberInText[],
   label: string,
-  { addNew = true, retryEligibility = false, twins = false, postcode, emailPostcode }: AddingOptions = {},
+  { addNew = true, retryEligibility = false, twins = false, pairs = [], postcode, emailPostcode }: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
   const known = await followedNumbers(service, userId, numbers);
-  const pair = twins && !numbers.some(({ normalized }) => reviewDemoCarrier(userId, normalized)) ? twinNumbers(numbers) : null;
+  const demos = numbers.some(({ normalized }) => reviewDemoCarrier(userId, normalized));
+  const pair = twins && !demos ? twinNumbers(numbers) : null;
+  // A carrier's email's number whose pair's other value the account follows: that parcel, which keeps the pair.
+  const paired = twins && !demos && pairs.length ? await pairedNumbers(service, userId, numbers, pairs, known) : [];
+  for (const { number, packageId } of paired) known.set(number, packageId);
   // The parcel that follows the pair's package: the account's under either number, else the one the marketplace's
   // number adds, tried first.
   let twin = pair ? known.get(pair.earlier.normalized) ?? known.get(pair.later.normalized) ?? null : null;
@@ -377,7 +450,8 @@ export async function addNumbersToAccount(
     additions.push({ trackingNumber, carrier: values.carrier, outcome: 'added', packageId, jobId,
       ...values.dpdPostcode ? { postcode: true as const } : {}, ...asks ? { asks } : {} });
   }
-  if (pair && twin) await keepTwins(service, userId, twin, pair);
+  if (pair && twin) await keepTwins(service, userId, twin, pair.earlier.normalized, pair.later.normalized);
+  for (const { number, packageId, held } of paired) await keepTwins(service, userId, packageId, held, number);
   return additions;
 }
 
@@ -391,14 +465,17 @@ export async function parcelNumbersInText(
   text: string,
   carriers: readonly CarrierId[] = [],
   { trust, redirectLinks = [] }: Pick<AddingOptions, 'trust' | 'redirectLinks'> = {},
-): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved'] }> {
+): Promise<{ numbers: NumberInText[]; unresolved: ShopLinkReading['unresolved']; pairs: NumberPair[] }> {
   const demos = reviewDemoNumbersInText(userId, text.slice(0, MOST_TEXT_LENGTH));
   const named = new Set(demos.map(({ normalized }) => normalized));
   const read = trackingNumbersInText(text, carriers, trust).filter(({ normalized }) => !named.has(normalized));
   const redirects = read.some(({ match }) => match.confidence === 'high') ? [] : redirectLinks;
   const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects);
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
-  return { numbers: [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT), unresolved: links.unresolved };
+  const numbers = [...demos, ...withShopLinkNumbers(read, linked)].slice(0, MOST_NUMBERS_PER_TEXT);
+  // A carrier's own email's values joined by " / " name one parcel.
+  const pairs = carriers.length ? slashPairs(text, numbers) : [];
+  return { numbers, unresolved: links.unresolved, pairs };
 }
 
 /**
@@ -416,7 +493,7 @@ export async function addParcelsFromText(
   carriers: readonly CarrierId[] = [],
   options: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
-  const { numbers, unresolved } = await parcelNumbersInText(userId, text, carriers, options);
+  const { numbers, unresolved, pairs } = await parcelNumbersInText(userId, text, carriers, options);
   // A link that names no parcel yet waits, unless the text names the parcel itself.
   const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];
   if (waiting.length) {
@@ -426,5 +503,5 @@ export async function addParcelsFromText(
       captureOperationalError(error, { component: 'shop_links', operation: 'keep_wait' });
     }
   }
-  return numbers.length ? addNumbersToAccount(service, userId, numbers, label, options) : [];
+  return numbers.length ? addNumbersToAccount(service, userId, numbers, label, { ...options, pairs }) : [];
 }

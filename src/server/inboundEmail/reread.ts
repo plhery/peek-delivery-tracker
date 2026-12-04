@@ -91,8 +91,8 @@ export async function rereadKeptMail(
   }
 
   // What adding would do, without adding, claiming or following anything a reader would.
-  const { numbers } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers);
-  const followed = await followedNumbers(service, kept.userId, numbers);
+  const { numbers, pairs } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers);
+  const followed = await followedNumbers(service, kept.userId, numbers, pairs);
   const postcode = emailPostcode(mail, reading) ? 'email' : 'asked';
   return report({
     read,

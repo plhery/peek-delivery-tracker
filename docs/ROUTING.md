@@ -154,6 +154,16 @@ through the same proxy host with another login, as the datacenter pool's, is not
      found nothing for the number in the same check, unless it already tracks the parcel. One
      of the two the check can't ask while its service pauses (a cooldown or rate limit, its
      hourly lookups or its budget of answers without history spent) doesn't hold it back.
+   - A number filed under no carrier, which no provider has named, is asked of ParcelsApp
+     and 17TRACK alone for a day after the parcel was added: the two whose answers name
+     such numbers' carriers most often. The other providers are asked from then on, when
+     those two have found nothing (one that has history answers first). The provider the
+     number's shape puts first (Ship24 for ten digits), one that tracks the parcel and an
+     answer the Add preflight already got are not held back. Nor are the others in a check
+     where one of the two can't be asked while its service pauses or while it waits for a
+     postcode the parcel lacks: they stand in for it. When the setting leaves out either of
+     the two, every provider is asked as before. The Add preflight still asks ParcelsApp and
+     Ship24.
    - Track123 is asked through a courier's own page, so only about the carrier a lookup is
      filed under, when the scraper lists a page that answered that carrier's public numbers
      (FedEx, UPS and DHL among them). It then takes its place in the carrier's order like any

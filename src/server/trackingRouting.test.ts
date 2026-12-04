@@ -2559,6 +2559,57 @@ describe('persistent tracking routing', () => {
     await router.fetch(parcel({ carrier_data: { routing: state({ preferred_provider: 'Postal Ninja' }) } }), false).catch(() => undefined);
     expect(asked()).toContain('Postal Ninja');
   });
+  it('asks ParcelsApp and 17TRACK alone about a number filed under no carrier for its first day, the others after', async () => {
+    const { direct, universal, health } = setup();
+    const asked = () => universal.mock.calls.map(([source]) => source).sort();
+    const router = (options: Partial<ConstructorParameters<typeof TrackingRouter>[0]> = {}) =>
+      new TrackingRouter({ direct, universal, health, now: () => time, enablePostalNinja: true, ...options });
+    const hoursAgo = (hours: number) => new Date(time.getTime() - hours * 3_600_000).toISOString();
+    const fetch = async (input: JsonObject, options: Partial<ConstructorParameters<typeof TrackingRouter>[0]> = {}) => {
+      universal.mockClear();
+      return router(options).fetch(input, true).catch((error: unknown) => error);
+    };
+    universal.mockImplementation(async (source: string) => { throw new NoHistoryError(source, 'No history'); });
+    // Added two hours ago: only the first round is asked, and the next check comes with its own next turn.
+    const young = parcel({ created_at: hoursAgo(2) });
+    const deferred = await fetch(young);
+    expect(deferred).toBeInstanceOf(RoutingDeferred);
+    expect(asked()).toEqual(['17TRACK', 'ParcelsApp']);
+    expect((deferred as RoutingDeferred).routing.failures).not.toHaveProperty('Ship24');
+    // A day after it was added, every provider is asked as before.
+    await fetch(parcel({ created_at: hoursAgo(25) }));
+    expect(asked()).toEqual(['17TRACK', 'ParcelsApp', 'Postal Ninja', 'Ship24']);
+    // While both wait their turns, the others' turn is the end of the first day, not sooner.
+    const waiting = (retryAt: string) => parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ failures: Object.fromEntries(
+      ['ParcelsApp', '17TRACK'].map((source) => [source, { kind: 'no_history', count: 2, retry_at: retryAt }])) }) } });
+    for (const [retryAt, quiet] of [[hoursAgo(-5), hoursAgo(-5)], [hoursAgo(-30), hoursAgo(-22)]] as const) {
+      const outcome = await fetch(waiting(retryAt));
+      expect(asked()).toEqual([]);
+      expect((outcome as RoutingDeferred).routing).toMatchObject({ quiet_until: new Date(quiet).toISOString() });
+    }
+    // The provider the number's shape puts first is asked from the start: Ship24 for ten digits.
+    await fetch(parcel({ created_at: hoursAgo(2), tracking_number: '1234567891' }));
+    expect(asked()).toContain('Ship24');
+    // So is one that tracks the parcel.
+    await fetch(parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ preferred_provider: 'Ship24' }) } }));
+    expect(asked()).toContain('Ship24');
+    // One of the two paused for every parcel, or waiting for a postcode the parcel lacks: the others stand in for it.
+    health.acquireTrackingProvider.mockImplementation(async (source: string) =>
+      source === '17TRACK' ? { token: null, retry_at: '2026-09-10T18:00:00Z' } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
+    await fetch(young);
+    expect(asked()).toEqual(['ParcelsApp', 'Postal Ninja', 'Ship24']);
+    health.acquireTrackingProvider.mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
+    await fetch(parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ failures: {
+      ParcelsApp: { kind: 'input_required', count: 1, retry_at: hoursAgo(1) } } }) } }));
+    expect(asked()).toContain('Ship24');
+    // A setting that leaves out one of the two asks the others as before.
+    await fetch(young, { providers: 'ParcelsApp,Ship24' });
+    expect(asked()).toEqual(['ParcelsApp', 'Ship24']);
+    // A number a provider named keeps that carrier's order, its own lookup aside.
+    direct.mockRejectedValue(new NotFoundError('FedEx'));
+    await fetch(parcel({ created_at: hoursAgo(2), carrier_data: { routing: state({ discovered_carrier: 'fedex' }) } }));
+    expect(asked()).toContain('Ship24');
+  });
   it('asks only the providers the setting allows, and none once it stops them', async () => {
     const { direct, universal, health } = setup();
     universal.mockRejectedValue(new Error('down'));

@@ -12102,8 +12102,8 @@ describe('rechecks of an account\'s parcel whose number nobody has answered', ()
     vi.stubEnv('TRACKING_ENABLE_SPARSE_LOOKUP_RECHECKS', 'true');
     await expect(asked(release(lookup), [])).resolves.toEqual(['ParcelsApp']);
     await expect(asked((service) => service.syncPackage(lookup, { trigger: 'refresh' }), [])).resolves.toEqual(every);
-    // Five hours after it was added, the lookup is still on its hourly schedule.
-    await expect(asked(release({ ...lookup, last_synced_at: null }), [], '2026-09-01T14:00:00Z')).resolves.toEqual(every);
+    // Five hours after it was added, the lookup is still on its hourly schedule: it asks its first day's two providers.
+    await expect(asked(release({ ...lookup, last_synced_at: null }), [], '2026-09-01T14:00:00Z')).resolves.toEqual(['ParcelsApp', '17TRACK']);
   });
 });
 

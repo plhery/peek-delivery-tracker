@@ -399,7 +399,14 @@ const UNIVERSAL_SPACING_MS = 15 * 60_000;
  * carrier too: as long as the providers' own spacing.
  */
 const OWN_TURN_GRACE_MS = UNIVERSAL_SPACING_MS;
-const millis = (value: unknown): number => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
+/**
+ * The providers a number filed under no carrier is asked first: the two whose answers named the carrier that then
+ * tracked such numbers most often, and that between them held most of the numbers any provider named. The others are
+ * asked once the parcel is a day old (FIRST_ROUND_MS).
+ */
+const FIRST_ROUND: readonly UniversalSource[] = ['ParcelsApp', '17TRACK'];
+const FIRST_ROUND_MS = DAY;
+const millis =(value: unknown): number => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
 const iso = (value: number): string => new Date(value).toISOString();
 /**
  * A filed carrier still answering with the parcel's label alone this long after it first listed
@@ -2061,9 +2068,22 @@ export class TrackingRouter {
     // the parcel is asked as usual.
     const ninjaAfter = declared === 'unknown' && preferred !== 'Postal Ninja'
       ? (['ParcelsApp', '17TRACK'] as const).filter((other) => sources.includes(other)) : [];
+    // A number filed under no carrier, which no provider has named, is asked of the first round's two providers
+    // (FIRST_ROUND) for a day after the parcel was added; the others from then on, when those two have found nothing
+    // (one that has history answers first). The provider the scraper puts first for the number's shape, one that
+    // tracks the parcel, and an answer the Add preflight already got are not held back. Nor are the others in a check
+    // where one of the two can't be asked while its service pauses or while it waits for a postcode the parcel lacks:
+    // they stand in for it. A setting that leaves out either of the two asks every provider as before.
+    const roundEnds = millis(parcel.created_at) + FIRST_ROUND_MS;
+    const firstRound = declared === 'unknown' && !plan.carrier && universalNumber === number && now().getTime() < roundEnds
+      && FIRST_ROUND.every((source) => sources.includes(source));
+    const laterRound = (source: UniversalSource) => firstRound && !FIRST_ROUND.includes(source) && source !== priority
+      && source !== preferred;
     const offset = state.discovery_cursor % Math.max(1, rotation.length);
     const turned = [...rotation.slice(offset), ...rotation.slice(0, offset)].sort((a, b) => plan.rank(a) - plan.rank(b));
-    const everyProvider = [...new Set<UniversalSource>([...(priority ? [priority] : []), ...fuller, ...(preferred ? [preferred] : []), ...turned, ...sources])];
+    const listed = [...new Set<UniversalSource>([...(priority ? [priority] : []), ...fuller, ...(preferred ? [preferred] : []), ...turned, ...sources])];
+    // The first round's providers come before those held back, so a check knows whether they could be asked.
+    const everyProvider = [...listed.filter((source) => !laterRound(source)), ...listed.filter(laterRound)];
     const ordered = sparse ? recheckSources(universalNumber, everyProvider, this.options.enablePostalNinja) : everyProvider;
     // When a scheduled check starting from the state this check leaves could first ask anyone, as
     // epoch milliseconds: the carrier asked first, and those detection and discovery point to,
@@ -2079,7 +2099,7 @@ export class TrackingRouter {
         && (carrier === declared || (state.confirmed_carrier === carrier && state.confirmed_number === number)
           || !requiredRequirements(carrier, number).length);
       const turns = everyProvider.filter((source) => !awaitsInput(source) && !(source === 'Postal Ninja' && ninjaAfter.length))
-        .map((source) => millis(state.failures[source]?.retry_at));
+        .map((source) => Math.max(millis(state.failures[source]?.retry_at), laterRound(source) ? roundEnds : 0));
       const own = asks(filed) ? Math.max(millis(state.failures[filed]?.retry_at), state.preferred_provider && !servedBy ? millis(state.direct_retry_at) : 0,
         askableAt(filed)) : null;
       if (own !== null) turns.push(own);
@@ -2166,6 +2186,7 @@ export class TrackingRouter {
       if ((visit !== 'again' && attemptedUniversal.has(source)) || remaining <= 5_000 || millis(state.failures[source]?.retry_at) > now().getTime()
         || (scheduled && awaitsInput(source)) || (sparse && attempts > 0)) return null;
       if (source === 'Postal Ninja' && ninjaAfter.some((other) => !answeredEmpty.includes(other) && !pausing(other))) return null;
+      if (laterRound(source) && !prefetchedUniversal.has(source) && !FIRST_ROUND.some((first) => pausing(first) || awaitsInput(first))) return null;
       attemptedUniversal.add(source);
       // Asked now: what is recorded for it is what this ask finds.
       if (visit === 'again') heldUntil.delete(source);

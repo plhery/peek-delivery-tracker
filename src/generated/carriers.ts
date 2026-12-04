@@ -28704,6 +28704,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-urmarire-colet",
+      "title": "Urmărire Australia Post: numere, statusuri și lockere",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germania-urmarire-colet",
@@ -29208,6 +29216,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express проследяване: статуси, снимки и поддръжка",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-prosledyavane-na-pratka",
+      "title": "Проследяване на Australia Post: номера, статуси и шкафчета",
+      "name": "Australia Post",
+      "color": "#dc1928"
     },
     {
       "id": "j-and-t-de",
@@ -29780,6 +29796,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-entopismos-dematos",
+      "title": "Παρακολούθηση Australia Post: αριθμοί, καταστάσεις, lockers",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-entopismos",
@@ -30286,6 +30310,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-pracenje-posiljke",
+      "title": "Australia Post praćenje: brojevi, statusi i ormarići",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-njemacka-pracenje-posiljke",
@@ -30784,6 +30816,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-sledenje-posiljki",
+      "title": "Australia Post sledenje: številke, statusi in paketomati",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "jt-express-germany-sledenje-posiljki",
@@ -31280,6 +31320,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express sekimas: būsenos, nuotraukos ir pagalba",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-siuntos-sekimas",
+      "title": "Australia Post sekimas: numeriai, būsenos ir paštomatai",
+      "name": "Australia Post",
+      "color": "#dc1928"
     },
     {
       "id": "j-and-t-de",
@@ -31804,6 +31852,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#fc4c02"
     },
     {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-sutijuma-sekosana",
+      "title": "Australia Post sekošana: numuri, statusi un pakomāti",
+      "name": "Australia Post",
+      "color": "#dc1928"
+    },
+    {
       "id": "j-and-t-de",
       "catalog": "j-and-t-de",
       "slug": "j-and-t-de-sutijuma-sekosana",
@@ -32300,6 +32356,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express jälgimine: staatused, fotod ja tugi",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-paki-jalgimine",
+      "title": "Australia Post jälgimine: numbrid, staatused ja kapid",
+      "name": "Australia Post",
+      "color": "#dc1928"
     },
     {
       "id": "j-and-t-de",
@@ -32814,6 +32878,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "GOFO Express praćenje: statusi, fotografije i podrška",
       "name": "GOFO Express",
       "color": "#fc4c02"
+    },
+    {
+      "id": "australia-post",
+      "catalog": "australia-post",
+      "slug": "australia-post-pracenje-posiljke",
+      "title": "Australia Post praćenje: brojevi, statusi i paketomati",
+      "name": "Australia Post",
+      "color": "#dc1928"
     },
     {
       "id": "j-and-t-de",

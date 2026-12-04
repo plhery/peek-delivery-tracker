@@ -20634,6 +20634,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-otslezhivanie",
+      "title": "Отслеживание GOFO Canada: номера GFCA, статусы и задержки",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-otslezhivanie-posylki",
@@ -23878,6 +23886,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-vidstezhennia",
+      "title": "Відстеження GOFO Canada: номери GFCA, статуси та затримки",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-vidstezhennia",
@@ -24536,6 +24552,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-pakket-volgen",
+      "title": "GOFO Canada volgen: GFCA-nummers, statussen en vertragingen",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-pakket-volgen",
@@ -25056,6 +25080,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Huaya Express spårning: HYYT-nummer och var de slutar",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-spara-paket",
+      "title": "GOFO Canada spårning: GFCA-nummer, statusar och förseningar",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
     },
     {
       "id": "topyou",
@@ -25604,6 +25636,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-sporing",
+      "title": "GOFO Canada sporing: GFCA-numre, statusser og forsinkelser",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-spor-pakke",
@@ -26116,6 +26156,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Huaya Express sporing: HYYT-numre og hvor de stopper",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-sporing",
+      "title": "GOFO Canada sporing: GFCA-numre, statuser og forsinkelser",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
     },
     {
       "id": "topyou",
@@ -26632,6 +26680,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-paketin-seuranta",
+      "title": "GOFO Canada -seuranta: GFCA-numerot, tilat ja viivästykset",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-paketin-seuranta",
@@ -27146,6 +27202,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-sledovani-zasilek",
+      "title": "GOFO Canada sledování: čísla GFCA, stavy a zpoždění",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-sledovani-zasilek",
@@ -27636,6 +27700,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60013"
     },
     {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-sledovanie-zasielok",
+      "title": "GOFO Canada sledovanie: čísla GFCA, stavy a meškania",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
+    },
+    {
       "id": "topyou",
       "catalog": "topyou",
       "slug": "topyou-sledovanie-zasielok",
@@ -28124,6 +28196,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Huaya Express csomagkövetés: HYYT-számok és hol állnak meg",
       "name": "Huaya Express",
       "color": "#e60013"
+    },
+    {
+      "id": "gofo-ca",
+      "catalog": "gofo-ca",
+      "slug": "gofo-canada-csomagkovetes",
+      "title": "GOFO Canada csomagkövetés: GFCA-számok, státuszok",
+      "name": "GOFO Canada",
+      "color": "#fc4c02"
     },
     {
       "id": "topyou",

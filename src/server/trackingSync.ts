@@ -1857,6 +1857,24 @@ export function stageShown(stage: string, rows: readonly JsonObject[], now: Date
 }
 
 /**
+ * The words the summary takes once the parcel keeps a stage other than its answer's, held or shown by its rows: those of
+ * the scan the apps read as current (`currentScan`), in that stage, while the summary names only rows before it (Magyar
+ * Posta's copy of Poczta Polska's posting scan, beside Poczta Polska's own later transit scan). A summary naming a row
+ * at that scan's instant or after it (a notice after the parcel moved), or no row at all, keeps its words.
+ */
+export function shownScanText(summary: unknown, stage: string, rows: readonly JsonObject[], now: Date,
+  stored: readonly JsonObject[]): string | null {
+  const text = String(summary ?? '').trim();
+  const ahead = aheadOfCheck(stored, now);
+  const current = currentScan(rows.filter((row) => row.stage !== 'pending' && !ahead(row)).sort(newestScanFirst));
+  if (!text || current?.stage !== stage) return null;
+  const at = Date.parse(String(current.occurred_at ?? ''));
+  const named = rows.filter((row) => String(row.description ?? '').trim() === text);
+  if (named.length === 0 || named.some((row) => !(Date.parse(String(row.occurred_at ?? '')) < at))) return null;
+  return String(current.description ?? '').trim() || null;
+}
+
+/**
  * Whether a held stage is the earlier leg's while the delivery partner, now answering for a
  * handed-over parcel, starts its own: it announces or accepts the parcel the earlier carrier
  * already moved (Poczta Polska's posting scan in the minute 4PX hands the parcel over). So does
@@ -3555,6 +3573,9 @@ export class TrackingSyncService {
             || (stageRank(previousStage) >= 0 && stageRank(String(event.stage)) >= stageRank(previousStage)));
           const kept = swappedBehind ? selectedStage : stageToSave(heldStage(parcel, previousStage, rows), selectedStage);
           values.current_stage = swappedBehind ? kept : stageShown(kept, rows, now, stored);
+          const shownText = values.current_stage !== selectedStage
+            ? shownScanText(values.last_status_text, String(values.current_stage), rows, now, stored) : null;
+          if (shownText) values.last_status_text = shownText;
           // Only the check that brings such a scan, dated after the stored progress, flags it: not the
           // later checks that repeat it, nor an answer that only lacks the later scans.
           const cameAfter = persistedEvents.some((event) => !storedIds.has(String(event.provider_event_id))
@@ -3637,6 +3658,8 @@ export class TrackingSyncService {
         const shown = stageShown(kept, rows, now, stored);
         if (shown !== previousStage && (stageRank(shown) < stageRank(previousStage) || MOVING_STAGES.has(shown))) {
           values.current_stage = shown;
+          const shownText = shownScanText(values.last_status_text ?? parcel.last_status_text, shown, rows, now, stored);
+          if (shownText) values.last_status_text = shownText;
         }
       }
       if (preserveSummary && postalHistory) {

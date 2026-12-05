@@ -35,6 +35,7 @@ import {
   scopedCarrier,
   resultStage,
   stageShown,
+  shownScanText,
   stageToSave,
   TrackingSyncService,
   type TrackingAdapter,
@@ -3386,6 +3387,39 @@ describe('TrackingSyncService', () => {
     expect(stageShown('registered', [...rows(['registered', '2026-11-10T08:00:00Z']), ...stored], now, stored)).toBe('registered');
   });
 
+  it('words the summary as the current scan of the stage the parcel keeps while the answer\'s summary names only scans before it', () => {
+    const now = new Date('2026-11-13T08:00:00Z');
+    const rows = (...scans: [string, string, string][]) => scans.map(([stage, occurred_at, description]) => ({ stage, occurred_at, description }));
+    const handedOver = rows(['accepted', '2026-11-10T08:00:00Z', 'Partner copy of the posting'],
+      ['accepted', '2026-11-10T08:00:00Z', 'Posted'], ['in_transit', '2026-11-11T02:00:00Z', 'In transport']);
+    expect(shownScanText('Partner copy of the posting', 'in_transit', handedOver, now, [])).toBe('In transport');
+    // A summary naming a notice after the scan that moved the parcel keeps its words, as does one naming no row.
+    const notice = rows(['in_transit', '2026-11-10T08:00:00Z', 'Departed'], ['accepted', '2026-11-11T08:00:00Z', 'Information received']);
+    expect(shownScanText('Information received', 'in_transit', notice, now, [])).toBeNull();
+    expect(shownScanText('On its way', 'in_transit', handedOver, now, [])).toBeNull();
+    // So does one whose current scan is not in the stage kept, and one naming a row at that scan's instant too.
+    expect(shownScanText('Partner copy of the posting', 'customs', handedOver, now, [])).toBeNull();
+    expect(shownScanText('Posted', 'in_transit', [...handedOver, ...rows(['in_transit', '2026-11-11T02:00:00Z', 'Posted'])], now, []))
+      .toBeNull();
+  });
+
+  it('saves the current scan\'s words with the stage its rows hold over an answer that reads an earlier one', async () => {
+    // A delivery partner's copy of the posting scan, beside the earlier carrier's own later transit scan already stored.
+    const client = fakeClient();
+    const adapter: TrackingAdapter = { fetch: vi.fn().mockResolvedValue({ status: 'accepted', current_stage: 'accepted',
+      last_status_text: 'Synthetic posting copy', last_update: '2026-11-10T08:00:00Z', events: [
+        { time: '2026-11-10T08:00:00Z', description: 'Synthetic posting copy', stage: 'accepted' },
+      ] }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-11-11T12:00:00Z'));
+    await service.syncPackage({ id: 'partner-behind', carrier: 'dpd', tracking_number: '06080000000003', current_stage: 'in_transit',
+      last_status_text: 'Synthetic posting copy', [STORED_EVENT_IDENTITIES]: [
+        { provider_event_id: 'gls:synthetic-transit', occurred_at: '2026-11-11T02:00:00.000Z', stage: 'in_transit',
+          description: 'Synthetic transit scan', time: '2026-11-11T02:00:00Z' },
+      ] }, { trigger: 'scheduled' });
+    expect(client.updatePackage.mock.calls.at(-1)![1]).toMatchObject({ last_status_text: 'Synthetic transit scan' });
+    expect(client.updatePackage.mock.calls.at(-1)![1].current_stage ?? 'in_transit').toBe('in_transit');
+  });
+
   it('saves the moving stage of an answer whose newest scan is a notice after the parcel moved', async () => {
     const client = fakeClient();
     const adapter: TrackingAdapter = { fetch: vi.fn().mockResolvedValue({ status: 'accepted', current_stage: 'accepted',
@@ -3396,7 +3430,8 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-11-11T12:00:00Z'));
     await service.syncPackage({ id: 'notice-after-move', carrier: 'dpd', tracking_number: '06080000000003', current_stage: 'registered',
       [STORED_EVENT_IDENTITIES]: [] }, { trigger: 'scheduled' });
-    expect(client.updatePackage).toHaveBeenLastCalledWith('notice-after-move', expect.objectContaining({ current_stage: 'in_transit' }));
+    expect(client.updatePackage).toHaveBeenLastCalledWith('notice-after-move', expect.objectContaining({ current_stage: 'in_transit',
+      last_status_text: 'Shipment information received' }));
   });
 
   it('keeps the moving stage its rows showed when the same answer at the label comes again', async () => {

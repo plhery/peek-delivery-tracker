@@ -29,7 +29,7 @@ updated: 2026-11-29
 | --- | --- | --- |
 | `processing, order has been inbounded` | 已揽收 | 前方注明的速达非中国仓库已收件入库。 |
 | `processing assembling operation`、`processing, order has been outbounded` | 运输中 | 集包并从仓库发出。 |
-| `clearance in progress` | 清关中 | 中国出口报关中。 |
+| `clearance in progress` | 运输中 | 中国出口报关中。 |
 | `Delivery to the airport`、`Cargo flight departured`、`Cargo flight arrived` | 运输中 | 发往机场、航班起飞并落地目的地国家。 |
 | `Clearance handover`、`Customs clearance in progress` | 清关中 | 从机场转交目的地国海关清关。 |
 | `pending Tax` | 清关中 | 需先缴纳关税海关才放行（见下文）。 |
@@ -105,9 +105,9 @@ updated: 2026-11-29
 
 ## 使用 Peek 跟踪速达非包裹
 
-当单号以 NG、GH、KE、UG、RW、ZM、ZA、EG、MA、SA、AE、PK、KZ、MU、RE、MV 或 TR 开头、后接 9 位数字加 R 或 E 时，[Peek](/) 会按格式识别为 Speedaf。若这些代码、CV 或 IE 后接的是 12 位数字，光靠格式不足以定夺，Peek 会向 Speedaf 查询：界面显示“正在查询物流服务…”，如果 Speedaf 有这个单号的记录，随后显示“Speedaf 有这个包裹的记录。”Peek 未收录瑞士、阿尔巴尼亚、黑山或塞尔维亚的专属格式：遇到这些国家或其他不匹配的号码，点击“更换”选择“Speedaf”即可。粘贴带 `tradeNo=` 参数的 speedaf.com 链接，无论其中是什么单号，都会按 Speedaf 读取。Peek 会把单号转为大写发送，因此输入小写也没问题。
+当单号以 NG、GH、KE、UG、RW、ZM、ZA、EG、MA、SA、AE、PK、KZ、MU、RE、MV 或 TR 开头、后接 9 位数字加 R 或 E，或这些代码、CV 或 IE 后接 12 位数字加 T 时，[Peek](/) 会按格式识别为 Speedaf。若这些代码、CV 或 IE 后接的是 12 位数字而不带 T，光靠格式不足以定夺，Peek 会向 Speedaf 查询：界面显示“正在查询物流服务…”，如果 Speedaf 有这个单号的记录，随后显示“Speedaf 有这个包裹的记录。”Peek 未收录瑞士、阿尔巴尼亚、黑山或塞尔维亚的专属格式：遇到这些国家或其他不匹配的号码，点击“更换”选择“Speedaf”即可。粘贴带 `tradeNo=` 参数的 speedaf.com 链接，无论其中是什么单号，都会按 Speedaf 读取。Peek 会把单号转为大写发送，因此输入小写也没问题。
 
-Peek 读取速达非网站数据，显示状态、轨迹、目的地国家和签收时间。每条扫描按所在网点时间读取（中国仓库按中国时间，抵达后按目的地国时间），再换算为你设备的时区；在 peektracker.com 以及 iPhone 和 Android App 中，轨迹末尾会注明“时间按你所在的时区显示：”及对应时区名称。速达非仅在文本中提及站点，因此没有地图，也不提供预计送达日期。如果速达非识别该单但尚无扫描（如部分较旧包裹），Peek 会显示“等待 Speedaf 更新”（对尚未归入 Speedaf 的 12 位单号则显示“等待 Speedaf 的首次扫描”）并继续查询。若归入 Speedaf 的单号两天后仍无任何记录且无其他来源响应，Peek 会提示“两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。”并改为每天检查一次，自你添加起满一周后改为每周检查一次。
+Peek 读取速达非网站数据，显示状态、轨迹、目的地国家和签收时间。每条扫描按所在网点时间读取（中国仓库按中国时间，抵达后按目的地国时间），再换算为你设备的时区；在 peektracker.com 以及 iPhone 和 Android App 中，轨迹末尾会注明“时间按你所在的时区显示：”及对应时区名称。速达非仅在文本中提及站点，因此没有地图，也不提供预计送达日期。如果速达非识别该单但尚无扫描（如部分较旧包裹），Peek 会显示“等待 Speedaf 更新”并继续查询；尚未归入 Speedaf 的 12 位单号，在速达非查到该单号之前显示“等待 Speedaf 的首次扫描”。若归入 Speedaf 的单号两天后速达非仍查无此单且无其他来源响应，Peek 会提示“两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。”并改为每天检查一次，自你添加起满一周后改为每周检查一次。
 
 速达非扫描保留英文或中文原文，但会去除快递员/操作员姓名及快递员电话。签收人姓名仅对你本人可见，分享链接会隐去姓名，并将这条扫描显示为“已签收”。Peek 也会省略签收凭证、缴税链接和箱数，且只跟踪你添加的这一单，不关联同运单下的其他箱件。由于速达非自行完成尾程派送，不会转交第二家快递。
 

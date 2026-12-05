@@ -29,7 +29,7 @@ Speedaf piše skene v angleščini, sicer v kitajščini in včasih v jeziku tvo
 | --- | --- | --- |
 | `processing, order has been inbounded` | Received by carrier | Skladišče Speedaf na Kitajskem, navedeno spredaj, ima paket. |
 | `processing assembling operation`, `processing, order has been outbounded` | In transit | Združeno v pošiljko in nato odposlano iz skladišča. |
-| `clearance in progress` | At customs | Izvozna deklaracija na Kitajskem. |
+| `clearance in progress` | In transit | Izvozna deklaracija na Kitajskem. |
 | `Delivery to the airport`, `Cargo flight departured`, `Cargo flight arrived` | In transit | Do letališča, na let in pristalo v tvoji državi. |
 | `Clearance handover`, `Customs clearance in progress` | At customs | Prepeljano z letališča na carino v tvoji državi. |
 | `pending Tax` | At customs | Preden ga carina sprosti, je treba plačati carino (glej spodaj). |
@@ -56,7 +56,7 @@ Speedaf uporablja lastne kurirje zadnjega kilometra z dostavo od vrat do vrat in
 Pravila dostave izhajajo iz pogojev vsake države, napisanih za pošiljatelja, in se razlikujejo. Pogoji Nigerije in ZAE veljajo za domače dostave Speedaf tam:
 
 - **Združeni arabski emirati:** "Every shipment will have 3 free delivery attempts"; paket, ki ga ni mogoče dostaviti, gre nazaj k pošiljatelju.
-- **Kenija, Uganda in Pakistan:** paket gre nazaj k pošiljatelju, če "cannot be delivered successfully upon a third attempt", ali če ga zavrneš ali zavrneš plačilo dajatev. Vse tri dodajajo, da Speedaf dostavlja na naslov, "but not necessarily to the named receiver in person".
+- **Kenija, Uganda in Pakistan:** paket gre nazaj k pošiljatelju, če "cannot be delivered successfully upon a third attempt", ali če ga zavrneš ali zavrneš plačilo stroškov pošiljke. Vse tri dodajajo, da Speedaf dostavlja na naslov, "but not necessarily to the named receiver in person".
 - **Nigerija in ZAE:** paket šteje za nedostavljivega, če zavrneš njega ali znesek COD, če je naslov napačen ali zunaj območja Speedaf ali če želeni dan dostave "exceeds Speedaf holding time". Nobena ne navaja tega roka hrambe.
 
 Speedaf ne objavlja roka za prevzem v svojih enotah. Si zgrešil kurirja? Glej [zgrešene dostave](guide:missed-delivery).
@@ -105,9 +105,9 @@ Center za pomoč Speedaf dodaja telefonsko linijo za preostale države s seznama
 
 ## Sledi paketu Speedaf s Peekom
 
-[Peek](/) prepozna številko Speedaf po obliki, ko se začne z NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV ali TR, sledi pa 9 števk in R ali E. Z 12 števkami namesto tega, po eni od teh kod, CV ali IE, oblika sama ne zadošča: Peek vpraša Speedaf in vidiš "Checking tracking services…", nato "Speedaf has this parcel.", če Speedaf pozna številko. Peek ne pozna oblike številke za Švico, Albanijo, Črno goro ali Srbijo: zanje in za vsako številko, ki ne ustreza nobeni obliki, izberi "Speedaf" prek "Change". Sledilna povezava speedaf.com s `tradeNo=` se bere kot Speedaf ne glede na številko v njej. Peek pošlje številko z velikimi črkami, zato so male črke v redu.
+[Peek](/) prepozna številko Speedaf po obliki, ko se začne z NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV ali TR, sledi pa 9 števk in R ali E, ali ko po eni od teh kod, CV ali IE sledi 12 števk in T. Z 12 števkami brez T oblika sama ne zadošča: Peek vpraša Speedaf in vidiš "Checking tracking services…", nato "Speedaf has this parcel.", če Speedaf pozna številko. Peek ne pozna oblike številke za Švico, Albanijo, Črno goro ali Srbijo: zanje in za vsako številko, ki ne ustreza nobeni obliki, izberi "Speedaf" prek "Change". Sledilna povezava speedaf.com s `tradeNo=` se bere kot Speedaf ne glede na številko v njej. Peek pošlje številko z velikimi črkami, zato so male črke v redu.
 
-Peek bere lastno sledenje Speedaf: status, zgodovino, ciljno državo in čas dostave. Vsak sken nosi uro svoje enote, kitajsko v skladiščih, nato tvoje države, in Peek ga prikaže v časovnem pasu tvoje naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in imenom pasu. Speedaf navaja enote le znotraj vrstic, zato ni zemljevida in ne podaja pričakovanega datuma dostave. Če Speedaf pozna številko, a ne prikazuje skenov, kot pri nekaterih starejših paketih, Peek prikaže "Waiting for Speedaf", ali "Waiting for Speedaf’s first scan" za 12-mestno številko, ki ni zavedena pod Speedaf, in preverja naprej. Če paket pod Speedaf niti čez dva dni nima skena Speedaf in zanj ni odgovorilo nič drugega, Peek prikaže "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." in ga od takrat preverja dnevno, ko pa mine teden od dodajanja, tedensko.
+Peek bere lastno sledenje Speedaf: status, zgodovino, ciljno državo in čas dostave. Vsak sken nosi uro svoje enote, kitajsko v skladiščih, nato tvoje države, in Peek ga prikaže v časovnem pasu tvoje naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in imenom pasu. Speedaf navaja enote le znotraj vrstic, zato ni zemljevida in ne podaja pričakovanega datuma dostave. Če Speedaf pozna številko, a ne prikazuje skenov, kot pri nekaterih starejših paketih, Peek prikaže "Waiting for Speedaf" in preverja naprej; za 12-mestno številko, ki ni zavedena pod Speedaf, prikaže "Waiting for Speedaf’s first scan", dokler je Speedaf še ne pozna. Če Speedaf niti čez dva dni ne pozna številke paketa pod Speedaf in zanj ni odgovorilo nič drugega, Peek prikaže "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." in ga od takrat preverja dnevno, ko pa mine teden od dodajanja, tedensko.
 
 Vrstice Speedaf se prikažejo kot zapisane, v angleščini ali kitajščini, brez imen kurirja in uslužbenca ter telefona kurirja. Ime tistega, ki je podpisal za paket, ostane zate v skenu dostave; deljena povezava ga skrije in ta sken prikaže kot `Delivered`. Peek izpusti tudi dokazilo o dostavi, povezavo za plačilo carine in število škatel ter spremlja samo dodano številko, ne drugih škatel tovornega lista. Speedaf dostavlja sam, zato drugega prevoznika ni.
 
@@ -129,7 +129,7 @@ Preden carina v tvoji državi sprosti paket, je treba plačati carino ali davek 
 
 ### Koliko poskusov dostave opravi Speedaf?
 
-V ZAE pogoji Speedaf določajo 3 brezplačne poskuse dostave, v Keniji, Ugandi in Pakistanu pa se paket vrne pošiljatelju, če tretji poskus ne uspe ali če zavrneš dostavo ali dajatve.
+V ZAE pogoji Speedaf določajo 3 brezplačne poskuse dostave, v Keniji, Ugandi in Pakistanu pa se paket vrne pošiljatelju, če tretji poskus ne uspe ali če zavrneš dostavo ali plačilo stroškov.
 
 ### Kako stopim v stik s podporo Speedaf v Nigeriji, Keniji, Gani, Pakistanu ali ZAE?
 

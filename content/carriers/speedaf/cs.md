@@ -6,7 +6,7 @@ published: 2026-12-04
 updated: 2026-12-04
 ---
 
-Speedaf Express (速达非, založená v roce 2019 s ZTO mezi původními akcionáři) přepravuje letecky e-commerce balíky z Číny do Afriky, na Blízký východ, do Pákistánu a částí Evropy a doručuje je vlastními kurýry (orientační doba u eParcel 5–10 pracovních dnů). Sledujte svůj nákladní list s kódem země (`NG…`, `KE…`, `PK…`, `AE…`) velkými písmeny na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikaci Speedaf nebo v poli výše.
+Speedaf Express (速达非, založená v roce 2019 se ZTO mezi původními akcionáři) přepravuje letecky e-commerce balíky z Číny do Afriky, na Blízký východ, do Pákistánu a částí Evropy a doručuje je vlastními kurýry (orientační doba u eParcel 5–10 pracovních dnů). Sledujte svůj nákladní list s kódem země (`NG…`, `KE…`, `PK…`, `AE…`) velkými písmeny na [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), v aplikaci Speedaf nebo v poli výše.
 
 ## Sledovací číslo Speedaf: jak vypadá
 
@@ -29,7 +29,7 @@ Speedaf píše skeny anglicky, jinak čínsky a někdy v jazyce vaší země. Po
 | --- | --- | --- |
 | `processing, order has been inbounded` | Received by carrier | Sklad Speedaf v Číně, uvedený před textem, převzal balík. |
 | `processing assembling operation`, `processing, order has been outbounded` | In transit | Zařazeno do dávky a poté odesláno ze skladu. |
-| `clearance in progress` | At customs | Vývozní celní prohlášení v Číně. |
+| `clearance in progress` | In transit | Vývozní celní prohlášení v Číně. |
 | `Delivery to the airport`, `Cargo flight departured`, `Cargo flight arrived` | In transit | Na letiště, na nákladní let a poté přistálo ve vaší zemi. |
 | `Clearance handover`, `Customs clearance in progress` | At customs | Předáno z letiště na celnici ve vaší zemi. |
 | `pending Tax` | At customs | Před propuštěním z celnice je třeba uhradit clo (viz níže). |
@@ -105,9 +105,9 @@ Centrum nápovědy Speedaf přidává horkou linku pro ostatní země na seznamu
 
 ## Sledování balíku Speedaf v Peeku
 
-[Peek](/) rozpozná číslo Speedaf podle tvaru, když začíná NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV nebo TR a následuje 9 číslic a R nebo E. Pokud je místo toho za jedním z těchto kódů, CV nebo IE 12 číslic, samotný tvar nestačí: Peek se zeptá Speedaf a zobrazí se "Checking tracking services…", poté "Speedaf has this parcel.", pokud Speedaf číslo zná. Pro Švýcarsko, Albánii, Černou Horu ani Srbsko Peek tvar čísla nezná: u nich a u čísel neodpovídajících žádnému tvaru vyberte "Speedaf" přes "Change". Sledovací odkaz speedaf.com s `tradeNo=` se načte jako Speedaf bez ohledu na číslo v něm. Peek odesílá číslo velkými písmeny, takže malá písmena nevadí.
+[Peek](/) rozpozná číslo Speedaf podle tvaru, když začíná NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV nebo TR a následuje 9 číslic a R nebo E, nebo když za jedním z těchto kódů, CV nebo IE následuje 12 číslic a T. Pokud je za kódem 12 číslic bez T, samotný tvar nestačí: Peek se zeptá Speedaf a zobrazí se "Checking tracking services…", poté "Speedaf has this parcel.", pokud Speedaf číslo zná. Pro Švýcarsko, Albánii, Černou Horu ani Srbsko Peek tvar čísla nezná: u nich a u čísel neodpovídajících žádnému tvaru vyberte "Speedaf" přes "Change". Sledovací odkaz speedaf.com s `tradeNo=` se načte jako Speedaf bez ohledu na číslo v něm. Peek odesílá číslo velkými písmeny, takže malá písmena nevadí.
 
-Peek čte vlastní sledování Speedaf: stav, historii, cílovou zemi a čas doručení. Každý sken nese čas své pobočky – čínský ve skladech, pak čas vaší země – a Peek ho ukáže v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android končí historie textem "Times are in your time zone:" a jejím názvem. Speedaf uvádí pobočky jen uvnitř řádků, takže mapa chybí a neudává ani očekávané datum doručení. Pokud Speedaf číslo zná, ale neukazuje skeny, jako u některých starších balíků, Peek zobrazí "Waiting for Speedaf", nebo "Waiting for Speedaf’s first scan" u 12místného čísla nezařazeného pod Speedaf, a pokračuje v kontrolách. Pokud balík vedený pod Speedaf ani o dva dny později nemá sken od Speedaf a nic jiného na něj neodpovědělo, Peek ukáže "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." a od té chvíle ho kontroluje denně a po týdnu od přidání týdně.
+Peek čte vlastní sledování Speedaf: stav, historii, cílovou zemi a čas doručení. Každý sken nese čas své pobočky – čínský ve skladech, pak čas vaší země – a Peek ho ukáže v časovém pásmu vašeho zařízení; na peektracker.com a v aplikacích pro iPhone a Android končí historie textem "Times are in your time zone:" a jejím názvem. Speedaf uvádí pobočky jen uvnitř řádků, takže mapa chybí a neudává ani očekávané datum doručení. Pokud Speedaf číslo zná, ale neukazuje skeny, jako u některých starších balíků, Peek zobrazí "Waiting for Speedaf" a pokračuje v kontrolách; u 12místného čísla nezařazeného pod Speedaf ukazuje "Waiting for Speedaf’s first scan", dokud ho Speedaf nezná. Pokud Speedaf ani o dva dny později nezná číslo balíku vedeného pod Speedaf a nic jiného na něj neodpovědělo, Peek ukáže "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." a od té chvíle ho kontroluje denně a po týdnu od přidání týdně.
 
 Řádky Speedaf se zobrazují tak, jak jsou zapsány, v angličtině nebo čínštině, bez jmen kurýra a pracovníka a bez telefonu kurýra. Jméno toho, kdo balík podepsal, zůstává pro vás ve skenu doručení; sdílený odkaz ho skryje a ukáže tento sken jako `Delivered`. Peek rovněž vynechává potvrzení o doručení, odkaz k platbě cla a počet krabic a sleduje jen přidané číslo, nikoli další krabice nákladního listu. Speedaf doručuje sám, takže druhý dopravce není.
 
@@ -117,7 +117,7 @@ Když máte balík otevřený nebo v den doručení se zapnutými oznámeními, 
 
 ### Je Speedaf Express důvěryhodný?
 
-Ano. Speedaf je logistická společnost založená v roce 2019 s ZTO mezi původními akcionáři, která provozuje vlastní sledování na speedaf.com a kurýry na poslední míli v Africe, na Blízkém východě, v Pákistánu a na vybraných evropských trzích.
+Ano. Speedaf je logistická společnost založená v roce 2019 se ZTO mezi původními akcionáři, která provozuje vlastní sledování na speedaf.com a kurýry na poslední míli v Africe, na Blízkém východě, v Pákistánu a na vybraných evropských trzích.
 
 ### Do kterých zemí Speedaf doručuje a jak dlouho to trvá?
 

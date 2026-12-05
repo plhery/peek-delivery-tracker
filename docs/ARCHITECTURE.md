@@ -539,9 +539,10 @@ Key server modules:
     (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). Their requests stay on the
     public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a
     connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
-    A shipping email with no link to a carrier's site or a shop's platform, whose text names no
-    parcel with a sure carrier, has its mailing tool's click redirects followed instead when the
-    link's words read like tracking ("Sendung verfolgen", its text or an image's, or the words
+    A shipping email with no direct carrier or shop tracking link, whose text names no parcel
+    with a sure carrier, can follow a mailing tool's click redirects. A redirect that names a
+    parcel locally leaves separate click redirects eligible. A click redirect is followed when its
+    words read like tracking ("Sendung verfolgen", its text or an image's, or the words
     written before it in the text part): one at a time, at most three, within the same eight
     seconds, to the carrier's or the platform's link, which is never loaded. One that names a
     parcel does not stop the next, as an email with two parcels links each. A redirect stops

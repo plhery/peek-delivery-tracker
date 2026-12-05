@@ -29414,6 +29414,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0279ff"
     },
     {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-csomagkovetes",
+      "title": "CNE Express csomagkövetés: 3A5V számok, státuszok, kontakt",
+      "name": "CNE Express",
+      "color": "#e83828"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-csomagkovetes",
@@ -30722,6 +30730,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0279ff"
     },
     {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-prosledyavane-na-pratka",
+      "title": "CNE Express проследяване: номера 3A5V, статуси и контакт",
+      "name": "CNE Express",
+      "color": "#e83828"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-prosledyavane-na-pratka",
@@ -31402,6 +31418,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ZTO Express εντοπισμός: 中通快递 αριθμοί, καταστάσεις",
       "name": "ZTO Express",
       "color": "#0279ff"
+    },
+    {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-entopismos-dematos",
+      "title": "CNE Express εντοπισμός: κωδικοί 3A5V, καταστάσεις, επαφή",
+      "name": "CNE Express",
+      "color": "#e83828"
     },
     {
       "id": "huahan",
@@ -32640,6 +32664,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0279ff"
     },
     {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-sledenje-posiljki",
+      "title": "Sledenje CNE Express: številke 3A5V, statusi in stik",
+      "name": "CNE Express",
+      "color": "#e83828"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sledenje-posiljki",
@@ -33248,6 +33280,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ZTO Express sekimas: 中通快递 numeriai, būsenos, kontaktai",
       "name": "ZTO Express",
       "color": "#0279ff"
+    },
+    {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-siuntos-sekimas",
+      "title": "CNE Express sekimas: 3A5V numeriai, būsenos ir kontaktai",
+      "name": "CNE Express",
+      "color": "#e83828"
     },
     {
       "id": "huahan",
@@ -33892,6 +33932,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#0279ff"
     },
     {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-sutijuma-sekosana",
+      "title": "CNE Express izsekošana: 3A5V numuri, statusi un kontakti",
+      "name": "CNE Express",
+      "color": "#e83828"
+    },
+    {
       "id": "huahan",
       "catalog": "huahan",
       "slug": "huahan-sutijuma-izsekosana",
@@ -34508,6 +34556,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ZTO Express paki jälgimine: 中通快递 numbrid, staatused",
       "name": "ZTO Express",
       "color": "#0279ff"
+    },
+    {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-paki-jalgimine",
+      "title": "CNE Express jälgimine: 3A5V numbrid, staatused ja kontakt",
+      "name": "CNE Express",
+      "color": "#e83828"
     },
     {
       "id": "huahan",
@@ -35150,6 +35206,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ZTO Express praćenje: 中通快递 brojevi, statusi i kontakt",
       "name": "ZTO Express",
       "color": "#0279ff"
+    },
+    {
+      "id": "cne",
+      "catalog": "cne",
+      "slug": "cne-express-pracenje-posiljke",
+      "title": "CNE Express praćenje: 3A5V brojevi, statusi i kontakt",
+      "name": "CNE Express",
+      "color": "#e83828"
     },
     {
       "id": "huahan",

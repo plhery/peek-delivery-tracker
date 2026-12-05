@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -157,8 +158,8 @@ internal class PassBell(
  * `onMap` opens the map, TalkBack going back to the given element once it closes, `onEditCarrier` the carrier
  * editor, on the carrier a prompt names, TalkBack going back to the mark or the button that opened it, `onRename`
  * the rename alert, TalkBack going back to the name, `onShare` the share sheet, or the reader link's own share,
- * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests, and
- * `sameParcel` the answers about one parcel under two numbers.
+ * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests,
+ * `sameParcel` the answers about one parcel under two numbers, and `onPromptShown` counts a note counted as it shows.
  */
 @Composable
 internal fun LivePassCard(
@@ -178,6 +179,7 @@ internal fun LivePassCard(
     modifier: Modifier = Modifier,
     onTrackSuggested: ((number: String) -> Unit)? = null,
     sameParcel: SameParcelAnswers? = null,
+    onPromptShown: ((action: String) -> Unit)? = null,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -341,6 +343,9 @@ internal fun LivePassCard(
             }
             if (editable) {
                 carrierPrompt(parcel, now, localizer, identities, language)?.let { prompt ->
+                    // Counted once for each parcel it shows on, as ParcelDetailView's onAppear.
+                    val shown = prompt.shown
+                    if (shown != null && onPromptShown != null) LaunchedEffect(parcel.id, shown) { onPromptShown(shown) }
                     CarrierPrompt(prompt, ink, onTrackSuggested) { onEditCarrier(prompt.carrier, it) }
                 }
             }
@@ -595,6 +600,8 @@ internal class CarrierPromptCopy(
     val carrier: CarrierId? = null,
     /** The number a mistyped one's note suggests, and the button that adds it. */
     val suggestion: Pair<String, String>? = null,
+    /** The action counted as the note shows, never with the number: the Shein package number's. */
+    val shown: String? = null,
 )
 
 /**
@@ -643,6 +650,7 @@ internal fun carrierPrompt(
     return CarrierPromptCopy(
         text, localizer.text("link.chooseCarrier"),
         suggestion = suggestion?.let { it to localizer.text("link.notTracking.trackSuggested", mapOf("number" to it)) },
+        shown = "parcel-shein-package-hint".takeIf { shape == NonTrackingShape.SheinPackage },
     )
 }
 

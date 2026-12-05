@@ -159,6 +159,7 @@ class LivePassTest {
         readerLink: Boolean = false,
         onMap: () -> Unit = {},
         onTrackSuggested: (String) -> Unit = {},
+        onPromptShown: (String) -> Unit = {},
     ) {
         compose.waitsForMaps()
         compose.setContent {
@@ -166,6 +167,7 @@ class LivePassTest {
                 LivePassCard(
                     parcel(), atlas(), sample = false, readerLink = readerLink, bell = null, working = false, onMap = { onMap() },
                     onEditCarrier = { _, _ -> }, onRename = {}, onShare = {}, onTrackSuggested = onTrackSuggested,
+                    onPromptShown = onPromptShown,
                 )
             }
         }
@@ -540,6 +542,24 @@ class LivePassTest {
         parcel = parcel.copy(trackingNumber = "AB123")
         compose.waitForIdle()
         assertTrue(textExists("shorter than most tracking numbers"))
+    }
+
+    /** A Shein package number's note is counted once for each parcel it shows on, never with the number (d50041bed). */
+    @Test
+    fun aSheinPackageNumbersNoteIsCountedOnceAsItShows() {
+        // Synthetic numbers: a Shein package number's shape, then a number that isn't one.
+        var parcel by mutableStateOf(DemoCards.probable().copy(trackingNumber = "C25120374019286", carrierData = null))
+        val counted = mutableListOf<String>()
+        card({ parcel }, onPromptShown = { counted += it })
+        assertTrue(textExists("Shein package number"))
+        parcel = parcel.copy(label = "Renamed")
+        compose.waitForIdle()
+        assertEquals(listOf("parcel-shein-package-hint"), counted)
+
+        parcel = parcel.copy(trackingNumber = "AB123")
+        compose.waitForIdle()
+        assertTrue(textExists("shorter than most tracking numbers"))
+        assertEquals(listOf("parcel-shein-package-hint"), counted)
     }
 
     @Test

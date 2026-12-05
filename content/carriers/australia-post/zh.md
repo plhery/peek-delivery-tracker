@@ -57,7 +57,7 @@ updated: 2026-11-17
 
 `Contact sender` 表示包裹已经退回寄件人：可能是寄件人填的信息有误或不完整，也可能是取件通知发出后 10 个工作日都没人取。请联系寄件人重新安排派送。
 
-从海外寄来的包裹，`It's on its way` 表示包裹已经到了澳大利亚、正在往收件地址转运，装上派送车之前状态都不会变。澳洲邮政的记录里还可能看到这几条：`Received item from Sender (Outbound)`（寄出国的邮政收下了寄往澳大利亚的包裹）；`Flight landed`（航班落地）；`Item received into Customs for clearance`（交给海关清关）；`Cleared by Customs`（进口清关完成）；`Received by Australia Post for transportation to processing facility`（澳洲邮政收下包裹，准备送往处理中心）。
+从海外寄来的包裹，单看 `It's on its way` 分不出包裹还在国外还是已经到了澳大利亚，要看扫描记录；装上派送车之前状态都不会变。澳洲邮政的记录里还可能看到这几条：`Received item from Sender (Outbound)`（寄出国的邮政收下了寄往澳大利亚的包裹）；`Flight landed`（航班落地）；`Item received into Customs for clearance`（交给海关清关）；`Cleared by Customs`（进口清关完成）；`Received by Australia Post for transportation to processing facility`（澳洲邮政收下包裹，准备送往处理中心）。
 
 ## 错过派送：去邮局或快递柜自提
 

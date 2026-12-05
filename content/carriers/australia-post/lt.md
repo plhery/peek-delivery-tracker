@@ -53,7 +53,7 @@ Sekimo puslapis virš nuskaitymų rodo trumpą etapą.
 | `Delivered - Left in a safe place` | Palikta saugioje vietoje prie adreso. |
 | `Returning to sender` | Neatsiimta, gavėjas nežinomas adresu, atsisakyta arba apgadinta: grįžta atgal. |
 
-Jei `Pending` arba `Ready for processing` trunka ilgiau nei savaitę, paklauskite siuntėjo, ar siunta tikrai buvo išsiųsta. Tarpvalstijinės siuntos eina per didžiuosius centrus Redbank QLD, Chullora NSW arba Sunshine West VIC, todėl nuskaitymas toli nuo abiejų jūsų yra įprastas. Siuntai iš užsienio `It's on its way` reiškia, kad ji atvyko į Australiją, o būsena išlieka tol, kol siunta atsiduria pristatymo automobilyje.
+Jei `Pending` arba `Ready for processing` trunka ilgiau nei savaitę, paklauskite siuntėjo, ar siunta tikrai buvo išsiųsta. Tarpvalstijinės siuntos eina per didžiuosius centrus Redbank QLD, Chullora NSW arba Sunshine West VIC, todėl nuskaitymas toli nuo abiejų jūsų yra įprastas. Siuntai iš užsienio `It's on its way` pats savaime nepasako, ar siunta dar užsienyje, ar jau Australijoje; nuskaitymas `Cleared by Customs` reiškia, kad ji praėjo Australijos muitinę. Būsena išlieka tol, kol siunta atsiduria pristatymo automobilyje.
 
 Paštininkai paprastai pristato nuo 7:00 iki 17:00 nuo pirmadienio iki penktadienio; siunta, neatvykusi iki 17:00, tikėtina, gaus prioritetą kitą dieną. Esant `It's coming today`, kai kuriose vietovėse taip pat ateina SMS su 2 valandų pristatymo langu.
 

@@ -53,7 +53,7 @@ Izsekošanas lapa virs skenēšanām rāda īsu posmu.
 | `Delivered - Left in a safe place` | Atstāta drošā vietā pie adreses. |
 | `Returning to sender` | Nav izņemta, adresāts nav zināms, atteikta vai bojāta: dodas atpakaļ. |
 
-Ja `Pending` vai `Ready for processing` ilgst vairāk nekā nedēļu, jautājiet sūtītājam, vai paka tiešām tika nosūtīta. Starpštatu pakas iet caur lielajiem centriem Redbank QLD, Chullora NSW vai Sunshine West VIC, tāpēc skenēšana tālu no abiem jums ir normāla. Pakai no ārvalstīm `It's on its way` nozīmē, ka tā ir ieradusies Austrālijā, un statuss paliek, līdz paka nonāk piegādes transportlīdzeklī.
+Ja `Pending` vai `Ready for processing` ilgst vairāk nekā nedēļu, jautājiet sūtītājam, vai paka tiešām tika nosūtīta. Starpštatu pakas iet caur lielajiem centriem Redbank QLD, Chullora NSW vai Sunshine West VIC, tāpēc skenēšana tālu no abiem jums ir normāla. Pakai no ārvalstīm `It's on its way` pats par sevi nepasaka, vai paka vēl ir ārvalstīs vai jau Austrālijā; skenējums `Cleared by Customs` nozīmē, ka tā ir izgājusi Austrālijas muitu. Statuss paliek, līdz paka nonāk piegādes transportlīdzeklī.
 
 Pastnieki parasti piegādā no 7:00 līdz 17:00 no pirmdienas līdz piektdienai; pakai, kas nepienāk līdz 17:00, nākamajā dienā, visticamāk, tiks dota prioritāte. Ar `It's coming today` dažos rajonos pienāk arī īsziņa ar 2 stundu piegādes logu.
 

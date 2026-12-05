@@ -53,7 +53,7 @@ Seurantasivu näyttää lyhyen virstanpylvään skannausten yläpuolella.
 | `Delivered - Left in a safe place` | Jätetty turvalliseen paikkaan osoitteessa. |
 | `Returning to sender` | Noutamatta, tuntematon osoitteessa, kieltäydytty tai vahingoittunut: palaa takaisin. |
 
-Jos `Pending` tai `Ready for processing` kestää yli viikon, kysy lähettäjältä, lähetettiinkö paketti todella. Osavaltioiden väliset paketit kulkevat suurten keskusten kautta (Redbank QLD, Chullora NSW tai Sunshine West VIC), joten skannaus kaukana teistä kummastakin on normaalia. Ulkomailta tulevassa paketissa `It's on its way` tarkoittaa, että se on saapunut Australiaan, ja tila pysyy samana kunnes paketti on jakeluautossa.
+Jos `Pending` tai `Ready for processing` kestää yli viikon, kysy lähettäjältä, lähetettiinkö paketti todella. Osavaltioiden väliset paketit kulkevat suurten keskusten kautta (Redbank QLD, Chullora NSW tai Sunshine West VIC), joten skannaus kaukana teistä kummastakin on normaalia. Ulkomailta tulevassa paketissa `It's on its way` ei yksinään kerro, onko paketti vielä ulkomailla vai jo Australiassa; `Cleared by Customs` -skannaus tarkoittaa, että paketti on selvitetty Australian tullissa. Tila pysyy samana, kunnes paketti on jakeluautossa.
 
 Postinjakajat toimittavat yleensä klo 7–17 maanantaista perjantaihin; paketti, joka ei saavu klo 17 mennessä, asetetaan todennäköisesti etusijalle seuraavana päivänä. Tilan `It's coming today` yhteydessä joillakin alueilla tulee myös tekstiviesti, jossa on 2 tunnin toimitusikkuna.
 

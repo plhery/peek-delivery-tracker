@@ -53,7 +53,7 @@ Jälgimisleht näitab skannimiste kohal lühikest etappi.
 | `Delivered - Left in a safe place` | Jäetud aadressil turvalisse kohta. |
 | `Returning to sender` | Järele tulemata, aadressil tundmatu, tagasi lükatud või kahjustatud: läheb tagasi. |
 
-Kui `Pending` või `Ready for processing` kestab üle nädala, küsige saatjalt, kas pakk ikka pandi teele. Osariikidevahelised pakid läbivad suured keskused Redbank QLD-s, Chullora NSW-s või Sunshine West VIC-is, nii et skannimine teist mõlemast kaugel on tavapärane. Välismaalt tuleva paki puhul tähendab `It's on its way`, et see on jõudnud Austraaliasse, ja staatus püsib kuni pakk jõuab kullerautosse.
+Kui `Pending` või `Ready for processing` kestab üle nädala, küsige saatjalt, kas pakk ikka pandi teele. Osariikidevahelised pakid läbivad suured keskused Redbank QLD-s, Chullora NSW-s või Sunshine West VIC-is, nii et skannimine teist mõlemast kaugel on tavapärane. Välismaalt tuleva paki puhul ei ütle `It's on its way` üksi, kas pakk on veel välismaal või juba Austraalias; skaneering `Cleared by Customs` tähendab, et pakk on läbinud Austraalia tolli. Staatus püsib, kuni pakk jõuab kullerautosse.
 
 Postiljonid toimetavad tavaliselt kohale vahemikus 7.00 kuni 17.00, esmaspäevast reedeni; pakk, mis ei saabu kella 17-ks, seatakse tõenäoliselt järgmisel päeval esikohale. Staatusega `It's coming today` saavad mõned piirkonnad ka SMS-i 2-tunnise tarneaknaga.
 

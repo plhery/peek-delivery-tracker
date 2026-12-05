@@ -53,7 +53,7 @@ Nad listą szczegółowych skanów Australia Post wyświetla skrócony etap po a
 | `Delivered` / `Delivered - Left in a safe place` | Doręczona pod adres lub pozostawiona w bezpiecznym miejscu (*Safe Drop*). | „Dostarczona” |
 | `Returning to sender` | Nieodebrana w terminie, adresat nieznany, odmowa przyjęcia lub uszkodzenie: wraca do nadawcy. | Zależnie od kodu skanu |
 
-Jeśli `Pending` albo `Ready for processing` utrzymuje się dłużej niż tydzień, zapytaj nadawcę, czy paczka faktycznie została wysłana. W Australii przesyłki międzystanowe przechodzą przez główne sortownie w Redbank (QLD), Chullora (NSW) lub Sunshine West (VIC), więc skan daleko od nadawcy i odbiorcy jest normalny. Dla przesyłki z zagranicy do Australii `It's on its way` oznacza dotarcie do Australii i widnieje aż do wydania paczki kurierowi.
+Jeśli `Pending` albo `Ready for processing` utrzymuje się dłużej niż tydzień, zapytaj nadawcę, czy paczka faktycznie została wysłana. W Australii przesyłki międzystanowe przechodzą przez główne sortownie w Redbank (QLD), Chullora (NSW) lub Sunshine West (VIC), więc skan daleko od nadawcy i odbiorcy jest normalny. Dla przesyłki z zagranicy do Australii samo `It's on its way` nie mówi, czy paczka jest jeszcze za granicą, czy już w Australii; skan `Cleared by Customs` oznacza, że przeszła australijską odprawę celną. Status widnieje aż do wydania paczki kurierowi.
 
 W Australii listonosze i kurierzy doręczają zazwyczaj od poniedziałku do piątku w godz. 7:00–17:00; paczka niedoręczona do 17:00 otrzymuje zwykle priorytet następnego dnia roboczego. Przy statusie `It's coming today` w części rejonów przychodzi SMS z 2-godzinnym oknem doręczenia.
 

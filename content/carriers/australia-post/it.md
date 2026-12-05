@@ -53,7 +53,7 @@ Sopra l'elenco delle scansioni, Australia Post mostra una fase sintetica in ingl
 | `Delivered` / `Delivered - Left in a safe place` | Consegnato all'indirizzo o lasciato in un punto sicuro (*Safe Drop*). | «Consegnato» |
 | `Returning to sender` | Non ritirato entro i termini, destinatario sconosciuto, rifiutato o danneggiato: torna al mittente. | In base al codice della scansione |
 
-Se `Pending` o `Ready for processing` resta fermo per più di una settimana, chiedi al mittente se ha effettivamente spedito il pacco. In Australia le spedizioni tra Stati passano per grandi hub come Redbank (QLD), Chullora (NSW) o Sunshine West (VIC), quindi una scansione lontana da partenza e arrivo è normale. Su un pacco proveniente dall'estero verso l'Australia, `It's on its way` segnala che è atterrato in Australia e rimane attivo finché non sale sul furgone di consegna.
+Se `Pending` o `Ready for processing` resta fermo per più di una settimana, chiedi al mittente se ha effettivamente spedito il pacco. In Australia le spedizioni tra Stati passano per grandi hub come Redbank (QLD), Chullora (NSW) o Sunshine West (VIC), quindi una scansione lontana da partenza e arrivo è normale. Su un pacco proveniente dall'estero verso l'Australia, `It's on its way` da solo non dice se il pacco è ancora all'estero o già in Australia; una scansione `Cleared by Customs` indica che ha superato la dogana australiana. Lo stato rimane attivo finché il pacco non sale sul furgone di consegna.
 
 In Australia i portalettere consegnano di solito dalle 7:00 alle 17:00 dal lunedì al venerdì; un pacco non consegnato entro le 17:00 viene in genere messo in priorità il giorno lavorativo successivo. Con `It's coming today`, in alcune zone arriva anche un SMS con una fascia di 2 ore.
 

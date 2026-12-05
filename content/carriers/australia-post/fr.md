@@ -53,7 +53,7 @@ Au-dessus des scans détaillés, Australia Post affiche un jalon récapitulatif 
 | `Delivered` / `Delivered - Left in a safe place` | Livré à l'adresse ou déposé dans un endroit sûr (*Safe Drop*). | « Livré » |
 | `Returning to sender` | Non retiré à temps, destinataire inconnu, refusé ou endommagé : retour vers l'expéditeur. | Selon le code du scan |
 
-Si `Pending` ou `Ready for processing` persiste plus d'une semaine, demande à l'expéditeur si le colis a bien été confié. En Australie, les colis inter-États transitent par de grands centres de tri comme Redbank (QLD), Chullora (NSW) ou Sunshine West (VIC) : un scan éloigné du départ comme de l'arrivée est normal. Pour un colis venu de l'étranger vers l'Australie, `It's on its way` signifie qu'il est arrivé en Australie et demeure affiché jusqu'au chargement pour la tournée finale.
+Si `Pending` ou `Ready for processing` persiste plus d'une semaine, demande à l'expéditeur si le colis a bien été confié. En Australie, les colis inter-États transitent par de grands centres de tri comme Redbank (QLD), Chullora (NSW) ou Sunshine West (VIC) : un scan éloigné du départ comme de l'arrivée est normal. Pour un colis venu de l'étranger vers l'Australie, `It's on its way` ne dit pas à lui seul si le colis est encore à l'étranger ou déjà en Australie ; un scan `Cleared by Customs` signifie qu'il a passé la douane australienne. Le statut demeure affiché jusqu'au chargement pour la tournée finale.
 
 En Australie, les facteurs livrent habituellement entre 7 h et 17 h du lundi au vendredi ; un colis non remis à 17 h est en principe prioritaire le jour ouvré suivant. Avec `It's coming today`, certaines zones reçoivent un SMS indiquant un créneau de 2 heures.
 

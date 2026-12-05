@@ -53,7 +53,7 @@ Sporingssiden viser en kort milepæl over skanningene.
 | `Delivered - Left in a safe place` | Lagt på et trygt sted ved adressen. |
 | `Returning to sender` | Ikke hentet, ukjent på adressen, avslått eller skadet: på vei tilbake. |
 
-Hvis `Pending` eller `Ready for processing` varer i mer enn en uke, spør avsenderen om pakken faktisk ble sendt. Pakker mellom delstater går gjennom de store sentrene i Redbank QLD, Chullora NSW eller Sunshine West VIC, så en skanning langt fra dere begge er normalt. På en pakke fra utlandet betyr `It's on its way` at den har ankommet Australia, og statusen blir stående til pakken er på leveringsbilen.
+Hvis `Pending` eller `Ready for processing` varer i mer enn en uke, spør avsenderen om pakken faktisk ble sendt. Pakker mellom delstater går gjennom de store sentrene i Redbank QLD, Chullora NSW eller Sunshine West VIC, så en skanning langt fra dere begge er normalt. På en pakke fra utlandet sier `It's on its way` ikke alene om pakken fortsatt er i utlandet eller allerede i Australia; en `Cleared by Customs`-skanning betyr at den har gått gjennom australsk toll. Statusen blir stående til pakken er på leveringsbilen.
 
 Postbud leverer vanligvis mellom kl. 7.00 og 17.00, mandag til fredag; en pakke som ikke har kommet innen kl. 17.00, blir sannsynligvis prioritert neste dag. Med `It's coming today` får enkelte områder også en SMS med et 2-timers leveringsvindu.
 

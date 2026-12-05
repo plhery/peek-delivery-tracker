@@ -53,7 +53,7 @@ Pagina de urmărire afișează un reper scurt deasupra scanărilor.
 | `Delivered - Left in a safe place` | Lăsat într-un loc sigur la adresă. |
 | `Returning to sender` | Neridicat, necunoscut la adresă, refuzat sau deteriorat: se întoarce. |
 
-Dacă `Pending` sau `Ready for processing` durează mai mult de o săptămână, întreabă expeditorul dacă coletul a fost trimis cu adevărat. Coletele între state trec prin centrele mari din Redbank QLD, Chullora NSW sau Sunshine West VIC, așa că o scanare departe de amândoi este normală. La un colet din străinătate, `It's on its way` înseamnă că a ajuns în Australia, iar statusul rămâne până când coletul este în vehiculul de livrare.
+Dacă `Pending` sau `Ready for processing` durează mai mult de o săptămână, întreabă expeditorul dacă coletul a fost trimis cu adevărat. Coletele între state trec prin centrele mari din Redbank QLD, Chullora NSW sau Sunshine West VIC, așa că o scanare departe de amândoi este normală. La un colet din străinătate, `It's on its way` nu spune singur dacă coletul e încă în străinătate sau deja în Australia; o scanare `Cleared by Customs` înseamnă că a trecut de vama australiană. Statusul rămâne până când coletul este în vehiculul de livrare.
 
 Poștașii livrează de obicei între 7:00 și 17:00, de luni până vineri; un colet care nu a sosit până la 17:00 va primi probabil prioritate a doua zi. Cu `It's coming today`, unele zone primesc și un SMS cu o fereastră de livrare de 2 ore.
 

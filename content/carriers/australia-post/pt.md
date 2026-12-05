@@ -53,7 +53,7 @@ Acima das leituras detalhadas, a Australia Post apresenta um marco resumido em i
 | `Delivered` / `Delivered - Left in a safe place` | Entregue na morada ou deixada num local seguro (*Safe Drop*). | «Entregue» |
 | `Returning to sender` | Não levantada a tempo, destinatário desconhecido, recusada ou danificada: em devolução ao remetente. | Consoante o código da leitura |
 
-Se `Pending` ou `Ready for processing` se mantiver por mais de uma semana, confirma com o remetente se o envio foi efetivamente expedido. Na Austrália, as encomendas entre estados passam pelos grandes centros de triagem de Redbank (QLD), Chullora (NSW) ou Sunshine West (VIC), pelo que uma leitura longe da origem e do destino é normal. Numa encomenda vinda do estrangeiro para a Austrália, `It's on its way` significa que já chegou à Austrália e mantém-se até entrar no veículo de distribuição.
+Se `Pending` ou `Ready for processing` se mantiver por mais de uma semana, confirma com o remetente se o envio foi efetivamente expedido. Na Austrália, as encomendas entre estados passam pelos grandes centros de triagem de Redbank (QLD), Chullora (NSW) ou Sunshine West (VIC), pelo que uma leitura longe da origem e do destino é normal. Numa encomenda vinda do estrangeiro para a Austrália, `It's on its way` por si só não diz se a encomenda ainda está no estrangeiro ou já na Austrália; um registo `Cleared by Customs` significa que passou a alfândega australiana. O estado mantém-se até a encomenda entrar no veículo de distribuição.
 
 Na Austrália, os carteiros entregam habitualmente das 7h00 às 17h00, de segunda a sexta-feira; um volume que não chegue até às 17h00 tende a ter prioridade no dia útil seguinte. Com `It's coming today`, algumas zonas recebem um SMS com uma janela horária de 2 horas.
 

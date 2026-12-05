@@ -53,7 +53,7 @@ A página de rastreamento exibe uma etapa resumida acima dos registros detalhado
 | `Delivered - Left in a safe place` | Deixado em local seguro no endereço. |
 | `Returning to sender` | Não retirado, destinatário desconhecido no endereço, recusado ou avariado: voltando ao remetente. |
 
-Se `Pending` ou `Ready for processing` durar mais de uma semana, pergunte ao remetente se o pacote foi mesmo postado. Envios interestaduais passam pelos grandes centros de Redbank QLD, Chullora NSW ou Sunshine West VIC, portanto um registro distante de você e do remetente é normal. Em um pacote vindo do exterior, `It's on its way` significa que já chegou à Austrália, e o status permanece até entrar no veículo de entrega.
+Se `Pending` ou `Ready for processing` durar mais de uma semana, pergunte ao remetente se o pacote foi mesmo postado. Envios interestaduais passam pelos grandes centros de Redbank QLD, Chullora NSW ou Sunshine West VIC, portanto um registro distante de você e do remetente é normal. Em um pacote vindo do exterior, `It's on its way` sozinho não diz se o pacote ainda está no exterior ou já na Austrália; um escaneamento `Cleared by Customs` significa que ele passou pela alfândega australiana. O status permanece até o pacote entrar no veículo de entrega.
 
 Os carteiros costumam entregar das 7h às 17h, de segunda a sexta-feira; um pacote que não chegar até as 17h tende a ganhar prioridade no dia seguinte. Com `It's coming today`, algumas regiões também recebem um SMS com janela de entrega de 2 horas.
 

@@ -53,7 +53,7 @@ Spårningssidan visar en kort milstolpe ovanför skanningarna.
 | `Delivered - Left in a safe place` | Lämnat på en säker plats vid adressen. |
 | `Returning to sender` | Inte uthämtat, okänd på adressen, nekat eller skadat: på väg tillbaka. |
 
-Om `Pending` eller `Ready for processing` varar mer än en vecka, fråga avsändaren om paketet verkligen skickades. Paket mellan delstater går via de stora centren i Redbank QLD, Chullora NSW eller Sunshine West VIC, så en skanning långt från er båda är normalt. På ett paket från utlandet betyder `It's on its way` att det har anlänt till Australien, och statusen står kvar tills paketet ligger på leveransfordonet.
+Om `Pending` eller `Ready for processing` varar mer än en vecka, fråga avsändaren om paketet verkligen skickades. Paket mellan delstater går via de stora centren i Redbank QLD, Chullora NSW eller Sunshine West VIC, så en skanning långt från er båda är normalt. På ett paket från utlandet säger `It's on its way` inte ensamt om paketet fortfarande är utomlands eller redan i Australien; en `Cleared by Customs`-skanning betyder att det har passerat den australiska tullen. Statusen står kvar tills paketet ligger på leveransfordonet.
 
 Brevbärare levererar vanligtvis mellan kl. 07.00 och 17.00, måndag till fredag; ett paket som inte kommit före kl. 17.00 prioriteras sannolikt nästa dag. Vid `It's coming today` får vissa områden också ett sms med ett 2-timmars leveransfönster.
 

@@ -53,7 +53,7 @@ Stranica za praćenje prikazuje kratku prekretnicu iznad skenova.
 | `Delivered - Left in a safe place` | Ostavljeno na sigurnom mjestu na adresi. |
 | `Returning to sender` | Nepreuzeto, nepoznat na adresi, odbijeno ili oštećeno: vraća se natrag. |
 
-Ako `Pending` ili `Ready for processing` traje dulje od tjedan dana, pitajte pošiljatelja je li paket doista poslan. Međudržavni paketi prolaze kroz velike centre u Redbank QLD, Chullora NSW ili Sunshine West VIC, pa je sken daleko od vas oboje normalan. Na paketu iz inozemstva `It's on its way` znači da je stigao u Australiju, a status ostaje dok paket nije u dostavnom vozilu.
+Ako `Pending` ili `Ready for processing` traje dulje od tjedan dana, pitajte pošiljatelja je li paket doista poslan. Međudržavni paketi prolaze kroz velike centre u Redbank QLD, Chullora NSW ili Sunshine West VIC, pa je sken daleko od vas oboje normalan. Na paketu iz inozemstva `It's on its way` sam po sebi ne govori je li paket još u inozemstvu ili već u Australiji; skeniranje `Cleared by Customs` znači da je prošao australsku carinu. Status ostaje dok paket nije u dostavnom vozilu.
 
 Poštari obično dostavljaju između 7:00 i 17:00, od ponedjeljka do petka; paket koji ne stigne do 17:00 vjerojatno će imati prednost sljedeći dan. Uz `It's coming today`, neka područja dobivaju i SMS s dvosatnim prozorom dostave.
 

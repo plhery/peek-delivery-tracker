@@ -53,7 +53,7 @@ A követési oldal a beolvasások fölött egy rövid mérföldkövet mutat.
 | `Delivered - Left in a safe place` | Biztonságos helyen hagyva a címen. |
 | `Returning to sender` | Nem vették át, ismeretlen a címen, megtagadták vagy megsérült: visszafelé tart. |
 
-Ha a `Pending` vagy a `Ready for processing` egy hétnél tovább tart, kérdezd meg a feladótól, hogy valóban feladta-e a csomagot. Az államközi csomagok a nagy központokon haladnak át Redbank QLD, Chullora NSW vagy Sunshine West VIC területén, ezért a tőletek távoli beolvasás normális. Külföldről érkező csomagnál az `It's on its way` azt jelenti, hogy megérkezett Ausztráliába, és a státusz addig marad, amíg a csomag a kézbesítő járműre nem kerül.
+Ha a `Pending` vagy a `Ready for processing` egy hétnél tovább tart, kérdezd meg a feladótól, hogy valóban feladta-e a csomagot. Az államközi csomagok a nagy központokon haladnak át Redbank QLD, Chullora NSW vagy Sunshine West VIC területén, ezért a tőletek távoli beolvasás normális. Külföldről érkező csomagnál az `It's on its way` önmagában nem mondja meg, hogy a csomag még külföldön van-e, vagy már Ausztráliában; a `Cleared by Customs` szkennelés azt jelenti, hogy átment az ausztrál vámon. A státusz addig marad, amíg a csomag a kézbesítő járműre nem kerül.
 
 A kézbesítők rendszerint 7:00 és 17:00 között szállítanak hétfőtől péntekig; egy 17:00-ig meg nem érkező csomag valószínűleg másnap elsőbbséget kap. Az `It's coming today` állapottal egyes területeken 2 órás kézbesítési ablakot jelző SMS is érkezik.
 

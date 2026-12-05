@@ -53,7 +53,7 @@ Sledovacia stránka zobrazuje nad skenmi krátky míľnik.
 | `Delivered - Left in a safe place` | Zanechané na bezpečnom mieste na adrese. |
 | `Returning to sender` | Nevyzdvihnuté, neznámy na adrese, odmietnuté alebo poškodené: vracia sa späť. |
 
-Ak `Pending` alebo `Ready for processing` trvá dlhšie než týždeň, opýtajte sa odosielateľa, či bol balík skutočne poslaný. Medzištátne balíky prechádzajú veľkými centrami v Redbank QLD, Chullora NSW alebo Sunshine West VIC, takže sken ďaleko od vás oboch je normálny. Pri balíku zo zahraničia znamená `It's on its way`, že dorazil do Austrálie, a stav zostáva, kým balík nie je v doručovacom vozidle.
+Ak `Pending` alebo `Ready for processing` trvá dlhšie než týždeň, opýtajte sa odosielateľa, či bol balík skutočne poslaný. Medzištátne balíky prechádzajú veľkými centrami v Redbank QLD, Chullora NSW alebo Sunshine West VIC, takže sken ďaleko od vás oboch je normálny. Pri balíku zo zahraničia samotné `It's on its way` nehovorí, či je balík ešte v zahraničí, alebo už v Austrálii; sken `Cleared by Customs` znamená, že prešiel austrálskou colnicou. Stav zostáva, kým balík nie je v doručovacom vozidle.
 
 Poštári zvyčajne doručujú medzi 7:00 a 17:00 od pondelka do piatka; balík, ktorý nepríde do 17:00, dostane pravdepodobne prednosť na druhý deň. Pri `It's coming today` dostávajú niektoré oblasti aj SMS s 2-hodinovým oknom doručenia.
 

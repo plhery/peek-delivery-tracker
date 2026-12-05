@@ -53,7 +53,7 @@ The tracking page shows a short milestone above the scans.
 | `Delivered - Left in a safe place` | Left in a safe place at the address. |
 | `Returning to sender` | Not collected, not known at the address, declined or damaged: going back. |
 
-If `Pending` or `Ready for processing` lasts more than a week, ask the sender whether the parcel was really sent. Interstate parcels go through the big centres at Redbank QLD, Chullora NSW or Sunshine West VIC, so a scan far from both of you is normal. On a parcel from abroad, `It's on its way` means it has arrived in Australia, and the status holds until the parcel is on the delivery vehicle.
+If `Pending` or `Ready for processing` lasts more than a week, ask the sender whether the parcel was really sent. Interstate parcels go through the big centres at Redbank QLD, Chullora NSW or Sunshine West VIC, so a scan far from both of you is normal. On a parcel from abroad, `It's on its way` doesn't say on its own whether the parcel is still abroad or already in Australia; a `Cleared by Customs` scan means it has cleared Australian customs. The status holds until the parcel is on the delivery vehicle.
 
 Posties usually deliver between 7 a.m. and 5 p.m., Monday to Friday; a parcel that hasn't come by 5 p.m. is likely to be prioritised the next day. With `It's coming today`, some areas also get an SMS with a 2-hour delivery window.
 

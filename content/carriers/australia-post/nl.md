@@ -53,7 +53,7 @@ De trackingpagina toont een korte mijlpaal boven de scans.
 | `Delivered - Left in a safe place` | Achtergelaten op een veilige plek bij het adres. |
 | `Returning to sender` | Niet opgehaald, onbekend op het adres, geweigerd of beschadigd: gaat terug. |
 
-Als `Pending` of `Ready for processing` langer dan een week aanhoudt, vraag de afzender dan of het pakket echt is verzonden. Pakketten tussen staten gaan via de grote centra in Redbank QLD, Chullora NSW of Sunshine West VIC, dus een scan ver weg van jullie beiden is normaal. Bij een pakket uit het buitenland betekent `It's on its way` dat het in Australië is aangekomen, en de status blijft staan tot het pakket in de bestelwagen zit.
+Als `Pending` of `Ready for processing` langer dan een week aanhoudt, vraag de afzender dan of het pakket echt is verzonden. Pakketten tussen staten gaan via de grote centra in Redbank QLD, Chullora NSW of Sunshine West VIC, dus een scan ver weg van jullie beiden is normaal. Bij een pakket uit het buitenland zegt `It's on its way` op zich niet of het pakket nog in het buitenland is of al in Australië; een scan `Cleared by Customs` betekent dat het door de Australische douane is. De status blijft staan tot het pakket in de bestelwagen zit.
 
 Bezorgers leveren doorgaans tussen 7.00 en 17.00 uur, van maandag tot en met vrijdag; een pakket dat om 17.00 uur nog niet is gekomen, krijgt waarschijnlijk de volgende dag voorrang. Bij `It's coming today` krijgen sommige regio's ook een sms met een bezorgvenster van 2 uur.
 

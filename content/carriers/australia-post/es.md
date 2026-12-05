@@ -53,7 +53,7 @@ Encima del historial de escaneos, Australia Post muestra un hito resumido en ing
 | `Delivered` / `Delivered - Left in a safe place` | Entregado en el domicilio o dejado en un lugar seguro (*Safe Drop*). | «Entregado» |
 | `Returning to sender` | No recogido a tiempo, destinatario desconocido, rechazado o dañado: regresa al remitente. | Según el código del escaneo |
 
-Si `Pending` o `Ready for processing` dura más de una semana, confirma con el remitente si realmente depositó el envío. En Australia, los paquetes entre estados pasan por grandes centros como Redbank (QLD), Chullora (NSW) o Sunshine West (VIC), de modo que ver un escaneo lejano es normal. En envíos llegados del extranjero a Australia, `It's on its way` indica que el bulto ya entró en Australia y se mantiene hasta que sube al vehículo de reparto.
+Si `Pending` o `Ready for processing` dura más de una semana, confirma con el remitente si realmente depositó el envío. En Australia, los paquetes entre estados pasan por grandes centros como Redbank (QLD), Chullora (NSW) o Sunshine West (VIC), de modo que ver un escaneo lejano es normal. En envíos del extranjero a Australia, `It's on its way` no dice por sí solo si el bulto sigue fuera o ya está en Australia; un escaneo `Cleared by Customs` indica que ha pasado la aduana australiana. El estado se mantiene hasta que el bulto sube al vehículo de reparto.
 
 En Australia, los carteros reparten habitualmente de 7:00 a 17:00 de lunes a viernes; si un paquete no llega antes de las 17:00, suele tener prioridad al siguiente día hábil. Con `It's coming today`, algunas zonas reciben además un SMS con una franja de entrega de 2 horas.
 

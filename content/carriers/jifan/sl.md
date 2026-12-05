@@ -46,13 +46,13 @@ Po letu vrstice prihajajo od zastopnika Jifana v Združenih državah in od podje
 
 Peek vrstico o uvoznem carinjenju bere kot "At customs". Prva vrstica dostavnega podjetja v vaši regiji ostane "In transit", ne nov začetek: Jifan ima paket že od Kitajske. Vrstica, ki sporoča, da je bil paket dostavljen, se prikaže kot "Delivered".
 
-**Vsak čas je pekinški čas.** Sledilnik Jifan izpisuje čase brez časovnega pasu. Vsak je pekinški čas (UTC+8), celo pri vrsticah iz Združenih držav. Datum v Pekingu se zamenja ob 16:00 UTC. Zato skeniranje, opravljeno v New Yorku po 11:00 pozimi (opoldne poleti) ali v Los Angelesu po 08:00 pozimi (09:00 poleti), prikazuje datum naslednjega dne.
+**Vsak čas je pekinški čas.** Sledilnik Jifan izpisuje čase brez časovnega pasu. Vsak je pekinški čas (UTC+8), celo pri vrsticah iz Združenih držav. Datum v Pekingu se zamenja ob 16:00 UTC. Zato skeniranje, opravljeno v New Yorku po 11:00 pozimi (12:00 poleti) ali v Los Angelesu po 08:00 pozimi (09:00 poleti), prikazuje datum naslednjega dne.
 
 ## Kdo dostavlja pakete Jifan
 
 Spletno mesto Jifan navaja štiri linije, vse v Združene države:
 
-- **US economy small parcel** (美国经济小包-轻小件) za lahke, ploske predmete: pod 360 g in pod 1,8 cm debeline, na neposrednih tovornih letih, dostavlja UPS povsod v ZDA vključno s čezmorskimi otoki in vojaškimi naslovi. Jifan navaja, da ga je mogoče slediti vso pot. Približno 10 do 12 koledarskih dni.
+- **US economy small parcel** (美国经济小包-轻小件) za lahke, ploske predmete: pod 360 g in pod 1,8 cm debeline, na neposrednih tovornih letih, dostavlja UPS povsod v ZDA vključno s čezmorskimi otoki in vojaškimi naslovi. Jifan navaja, da mu je mogoče slediti vso pot. Približno 10 do 12 koledarskih dni.
 - **US air small parcel** (美国空运小包标快): 0 do 4,5 kg, na neposrednih tovornih letih, dostavlja UPS (»UPS MI«, piše Jifan) povsod v ZDA vključno s čezmorskimi otoki in vojaškimi naslovi. Približno 8 do 10 koledarskih dni, navaja podjetje.
 - **Matson sea parcels** (美森正班（限时达）海运大/小包): majhni paketi do 4,5 kg se dostavljajo enako kot na letalski liniji. Veliki, od 4,5 do 68 kg, gredo z UPS Ground, samo v celinski del ZDA. Približno 20 do 25 koledarskih dni.
 - **Oversize by sea** (美国海运超大件专线): 100 do 2.000 kg na kos, z ladjami Matson in COSCO, nato s tovornjakom do vrat, samo celinski del ZDA. Približno 25 do 40 koledarskih dni.
@@ -95,7 +95,7 @@ Stran je samo v kitajščini, brez kontaktnega obrazca, klepeta ali pomoči za p
 
 Vsako drugo številko, ki vam jo je dal prodajalec, vseeno prilepite: Peek spremlja več kot 4.500 prevoznikov. Če oblika številke ne kaže na enega, Peek vpraša sledilne storitve, ko jo dodajate ali takoj zatem. Če prevoznika ne imenujejo, tapnite "Change" in izberite tistega, ki ga navede prodajalec, ali uporabite "Change carrier" pri paketu, ki ste ga že dodali. Peek bere sledilnik Jifan samo za številke JFGJ: če izberete Jifan za drugo številko, vrstica prevoznika pove, da Jifan "doesn’t issue numbers like this one".
 
-Peek bere paket iz sledilnika Jifan: njegov status, vsako vrstico v angleščini sledilnika in ciljno državo. Kadar se vrstica v ZDA začne z mestom in zvezno državo, ju Peek določi za kraj skeniranja in izpusti kodo ZIP. Vsak čas se bere kot pekinški čas in se prikaže v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in njenim imenom.
+Peek bere paket iz sledilnika Jifan: njegov status, vsako vrstico v angleščini sledilnika in ciljno državo. Kadar se vrstica v ZDA začne z mestom in zvezno državo, ju Peek določi za kraj skeniranja in izpusti kodo ZIP. Vsak čas se bere kot pekinški čas in se prikaže v časovnem pasu vaše naprave; na peektracker.com ter v aplikacijah za iPhone in Android se zgodovina konča z "Times are in your time zone:" in njegovim imenom.
 
 Peekov status sledi najnovejši vrstici, ki jo razume, povzetemu statusu (`运输途中`) pa le takrat, ko ne razume nobene. Vrstico, ki je Peek ne pozna, prebere po njenih besedah.
 
@@ -126,7 +126,7 @@ Niso napačni: sledilnik Jifan vsako skeniranje izpisuje v pekinškem času (UTC
 V kitajščini pomeni »ni mogoče najti«: noben paket v sledilniku Jifan se ne ujema s tem, kar ste vnesli. Preverite tipkarsko napako, vnesite številko z velikimi črkami in vprašajte prodajalca, če še vedno ne uspe. Paketi, starejši od dveh mesecev, niso več v sledilniku.
 
 :::sources
-- [Jifan: 深圳市吉凡国际物流有限公司 (začetna stran)](https://www.szjf56.cn/) – ime podjetja, ustanovljeno 2017, samo linije v ZDA, teže in mere, dostava UPS in UPS Ground, Matson in COSCO, pokrita območja, koledarski dni, en tovorni list, obljuba odškodnine strankam, dežurna linija, e-pošta, okrožje pisarne
+- [Jifan: 深圳市吉凡国际物流有限公司 (začetna stran)](https://www.szjf56.cn/) – ime podjetja, ustanovljeno 2017, samo linije v ZDA, teže in mere, dostava UPS in UPS Ground, Matson in COSCO, pokrita območja, koledarski dnevi, en tovorni list, obljuba odškodnine strankam, dežurna linija, e-pošta, okrožje pisarne
 - [Jifan: 快件跟踪 (sledenje)](https://www.szjf56.cn/index/tracknumber/track) – kitajski sledilnik, ki ga poganja 吉凡物流, gumb Track, stolpci rezultatov, paketi iz zadnjih dveh mesecev, 20 številk hkrati
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – oblika številke JFGJ in začetnice, povezava do sledilnika, sistem CTTYEX, povzeti statusi in angleške vrstice, koraki Jifana na Kitajskem, njegov zastopnik in dostavno podjetje v tujini, pekinški čas, mesta, zvezne države in kode ZIP, kaj Peek prikaže in kaj izpusti
 :::

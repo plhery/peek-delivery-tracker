@@ -38,10 +38,12 @@ Dette er skanningene Peek kjenner, på Chunghwa Posts kinesisk, omtrent i den re
 | `海關查驗` | I tollen for kontroll. |
 | `離開寄達國互換局` | Den forlot utvekslingskontoret i mottakerlandet. |
 | `到達寄達國投遞局` | Den nådde utleveringskontoret i mottakerlandet. |
+| `到達寄達地投遞局` | En forsendelse fra utlandet nådde utleveringskontoret sitt i Taiwan. |
 | `安排投遞中` | På utleveringskontoret, venter på å gå ut på rute. |
 | `郵件投遞中` | Ute til levering. |
 | `投遞不成功` | Leveringen mislyktes. Årsaken, og en eventuell retur til avsenderen, står i en merknad Peek utelater: se Chunghwa Posts sporing. |
 | `投遞成功` | Levert. |
+| `出口國際郵件交寄註銷` | Eksporten ble kansellert, og forsendelsen går tilbake til avsenderen. En levering etter den viser Peek som "Returned to sender". |
 
 `安排投遞中` og `郵件投遞中` er Chunghwa Posts egne leveringssteg, for pakker som kommer inn til Taiwan. For en pakke fra Taiwan kommer de siste stegene fra din egen post.
 

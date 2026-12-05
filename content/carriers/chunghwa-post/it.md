@@ -38,10 +38,12 @@ Queste sono le scansioni che Peek conosce, nel cinese di Chunghwa Post, più o m
 | `海關查驗` | È in dogana per un controllo. |
 | `離開寄達國互換局` | Ha lasciato l'ufficio di scambio del Paese di destinazione. |
 | `到達寄達國投遞局` | È arrivato all'ufficio di recapito del Paese di destinazione. |
+| `到達寄達地投遞局` | Un invio dall'estero è arrivato al suo ufficio di recapito a Taiwan. |
 | `安排投遞中` | È all'ufficio di recapito e aspetta di uscire per il giro di consegna. |
 | `郵件投遞中` | È in consegna: il portalettere è uscito con il pacco. |
 | `投遞不成功` | La consegna non è riuscita. Il motivo, ed eventualmente il ritorno al mittente, sono in una nota che Peek non mostra: guardala sul tracker di Chunghwa Post. |
 | `投遞成功` | Consegnato. |
+| `出口國際郵件交寄註銷` | L'esportazione è stata annullata e l'invio torna al mittente. Peek mostra una consegna successiva come «Restituito al mittente». |
 
 `安排投遞中` e `郵件投遞中` sono passaggi di consegna di Chunghwa Post, per i pacchi che arrivano a Taiwan. Per un pacco da Taiwan, gli ultimi passaggi li trovi sul tracking di Poste Italiane.
 

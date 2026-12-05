@@ -38,10 +38,12 @@ Tai nuskaitymai, kuriuos Peek žino Chunghwa Post kinų kalba, apytiksliai tokia
 | `海關查驗` | Muitinėje, tikrinimui. |
 | `離開寄達國互換局` | Išvyko iš mainų punkto paskirties šalyje. |
 | `到達寄達國投遞局` | Pasiekė pristatymo skyrių paskirties šalyje. |
+| `到達寄達地投遞局` | Siunta iš užsienio pasiekė savo pristatymo skyrių Taivane. |
 | `安排投遞中` | Pristatymo skyriuje, laukia išvežimo maršrutu. |
 | `郵件投遞中` | Išvežta pristatyti. |
 | `投遞不成功` | Pristatymas nepavyko. Priežastis ir galimas grąžinimas siuntėjui nurodyti pastaboje, kurią Peek praleidžia: žiūrėkite Chunghwa Post sekimo sistemą. |
 | `投遞成功` | Pristatyta. |
+| `出口國際郵件交寄註銷` | Eksportas atšauktas, siunta grąžinama siuntėjui. Po to įvykusį pristatymą Peek rodo kaip "Returned to sender". |
 
 `安排投遞中` ir `郵件投遞中` yra pačios Chunghwa Post pristatymo žingsniai siuntoms, atkeliaujančioms į Taivaną. Siuntai iš Taivano paskutinius žingsnius pateikia jūsų paštas.
 
@@ -64,7 +66,7 @@ Ieškokite toje svetainėje tuo pačiu `TW` numeriu, kai tik Chunghwa Post parod
 
 **Registruoti laiškai.** Chunghwa Post nurodo, kad JAV, Kanada, Australija, Danija, Pietų Afrika, Nyderlandai, Italija, Jungtinė Karalystė, Bahreinas, Jemenas, Rumunija, Brazilija ir Prancūzija nebeteikia tarptautinių registruotų laiškų sekimo. Todėl registruoto laiško iš Taivano į vieną iš šių šalių internetu sekti negalima; norėdamas jo ieškoti, siuntėjas pateikia rašytinę užklausą bet kuriame pašto skyriuje Taivane.
 
-**Muitinė.** Taivanas yra už ES ribų, todėl iš ten atkeliaujanti siunta praeina muitinę jūsų šalyje. Nuo 2026 m. liepos 1 d. internetu už ES ribų pirktoms prekėms užsakymuose iki €150 taikomas €3 ES muitas už prekės rūšį, be PVM. Nuo 2026 m. lapkričio 1 d. taip pat taikomas €2 ES tvarkymo mokestis už prekės rūšį, nepriklausomai nuo užsakymo vertės. Daugiau žr. [muitinėje sulaikytos siuntos](guide:customs).
+**Muitinė.** Taivanas yra už ES ribų, todėl iš ten atkeliaujanti siunta praeina muitinę jūsų šalyje. Nuo 2026 m. liepos 1 d. internetu už ES ribų pirktoms prekėms užsakymuose iki €150 taikomas €3 ES muitas už prekės rūšį, papildomai prie PVM. Nuo 2026 m. lapkričio 1 d. taip pat taikomas €2 ES tvarkymo mokestis už prekės rūšį, nepriklausomai nuo užsakymo vertės. Daugiau žr. [muitinėje sulaikytos siuntos](guide:customs).
 
 ## Siuntos siuntimas į Taivaną: pristatymas ir muitinė
 
@@ -121,7 +123,7 @@ Po `已出口－資料詳如右方` (eksportuota) sekite tą patį `TW` numerį 
 
 ### Ką reiškia 海關查驗 ir kokie muitinės mokesčiai taikomi?
 
-`海關查驗` reiškia, kad siunta tikrinama muitinėje. Prekėms, pirktoms internetu už ES ribų, įskaitant Taivaną, nuo 2026 m. liepos 1 d. taikomas €3 ES muitas už prekės rūšį užsakymuose iki €150 be PVM ir €2 ES tvarkymo mokestis už prekės rūšį nuo 2026 m. lapkričio 1 d. nepriklausomai nuo užsakymo vertės; į Taivaną įvežamai siuntai joks muitas ar mokestis netaikomas iki NT$2 000, įskaitant prekes, draudimą ir pervežimą.
+`海關查驗` reiškia, kad siunta tikrinama muitinėje. Prekėms, pirktoms internetu už ES ribų, įskaitant Taivaną, nuo 2026 m. liepos 1 d. taikomas €3 ES muitas už prekės rūšį užsakymuose iki €150, papildomai prie PVM, ir €2 ES tvarkymo mokestis už prekės rūšį nuo 2026 m. lapkričio 1 d. nepriklausomai nuo užsakymo vertės; į Taivaną įvežamai siuntai joks muitas ar mokestis netaikomas iki NT$2 000, įskaitant prekes, draudimą ir pervežimą.
 
 ### Koks yra dingusios Chunghwa Post siuntos paieškos terminas?
 

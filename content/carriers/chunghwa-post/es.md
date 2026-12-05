@@ -38,14 +38,16 @@ Estos son los escaneos en chino tradicional de Chunghwa Post que Peek reconoce y
 | `海關查驗` | En revisión aduanera («En aduanas»). |
 | `離開寄達國互換局` | Ha salido de la oficina de cambio del país de destino. |
 | `到達寄達國投遞局` | Ha llegado a la unidad de reparto del país de destino. |
+| `到達寄達地投遞局` | Un envío procedente del extranjero ha llegado a su unidad de reparto en Taiwán. |
 | `安排投遞中` | En la oficina de reparto, pendiente de salir en ruta. |
 | `郵件投遞中` | En reparto con el cartero («En reparto»). |
 | `投遞不成功` | Entrega fallida («Intento de entrega»). El motivo concreto o una eventual devolución aparecen en una columna de observaciones que Peek omite: consúltala en el portal de Chunghwa Post. |
 | `投遞成功` | Entregado («Entregado»). |
+| `出口國際郵件交寄註銷` | Exportación anulada: el envío vuelve a su remitente. Peek muestra una entrega posterior como «Devuelto al remitente». |
 
 `安排投遞中` y `郵件投遞中` corresponden al reparto propio de Chunghwa Post en envíos que entran en Taiwán. En los paquetes enviados desde Taiwán hacia España o Latinoamérica, los últimos pasos provienen del correo de destino.
 
-Si el buscador devuelve `查無此號碼資料！！` (sin datos para ese número), comprueba los 13 caracteres y que no hayan pasado más de seis meses desde el envío.
+Si el buscador no tiene nada para ese número, comprueba los 13 caracteres y que no hayan pasado más de seis meses desde el envío.
 
 ## Envíos de Chunghwa Post a España y Latinoamérica: quién entrega y aduanas
 

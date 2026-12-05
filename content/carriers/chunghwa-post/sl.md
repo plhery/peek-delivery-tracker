@@ -38,10 +38,12 @@ To so skeniranja, ki jih Peek pozna, v kitajščini Chunghwa Post, približno v 
 | `海關查驗` | Na carini, v pregledu. |
 | `離開寄達國互換局` | Zapustil je izmenjalno pošto v ciljni državi. |
 | `到達寄達國投遞局` | Prispel je na dostavno pošto v ciljni državi. |
+| `到達寄達地投遞局` | Pošiljka iz tujine je prispela na svojo dostavno pošto na Tajvanu. |
 | `安排投遞中` | Na dostavni pošti, čaka na izhod na dostavno pot. |
 | `郵件投遞中` | Na dostavi. |
 | `投遞不成功` | Dostava ni uspela. Razlog in morebitno vračilo pošiljatelju sta v opombi, ki jo Peek izpusti: glejte sledilnik Chunghwa Post. |
 | `投遞成功` | Dostavljeno. |
+| `出口國際郵件交寄註銷` | Izvoz je bil preklican in pošiljka se vrača pošiljatelju. Dostavo po tem Peek prikaže kot "Returned to sender". |
 
 `安排投遞中` in `郵件投遞中` sta lastna dostavna koraka Chunghwa Post za pakete, ki prihajajo v Tajvan. Za paket iz Tajvana zadnji koraki pridejo od vaše lastne pošte.
 

@@ -38,10 +38,12 @@ Dit zijn de scans die Peek kent, in het Chinees van Chunghwa Post, ongeveer in d
 | `海關查驗` | Bij de douane, voor inspectie. |
 | `離開寄達國互換局` | Het heeft het uitwisselingskantoor in het land van bestemming verlaten. |
 | `到達寄達國投遞局` | Het heeft het bezorgkantoor in het land van bestemming bereikt. |
+| `到達寄達地投遞局` | Een zending uit het buitenland heeft haar bezorgkantoor in Taiwan bereikt. |
 | `安排投遞中` | Op het bezorgkantoor, wachtend om mee te gaan op een bezorgronde. |
 | `郵件投遞中` | Uit voor bezorging. |
 | `投遞不成功` | De bezorging is mislukt. De reden, en een eventuele retour naar de afzender, staan in een opmerking die Peek weglaat: zie de tracker van Chunghwa Post. |
 | `投遞成功` | Bezorgd. |
+| `出口國際郵件交寄註銷` | De export is geannuleerd en de zending gaat terug naar de afzender. Een bezorging daarna toont Peek als "Returned to sender". |
 
 `安排投遞中` en `郵件投遞中` zijn de eigen bezorgstappen van Chunghwa Post, voor pakketten die Taiwan binnenkomen. Voor een pakket uit Taiwan komen de laatste stappen van je eigen postdienst.
 

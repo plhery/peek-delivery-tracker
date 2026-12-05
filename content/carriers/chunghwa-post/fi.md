@@ -38,10 +38,12 @@ Nämä ovat skannaukset, jotka Peek tunnistaa Chunghwa Postin kiinaksi, suunnill
 | `海關查驗` | Tullissa tarkastettavana. |
 | `離開寄達國互換局` | Lähti kohdemaan ulkomaan vaihto-osastolta. |
 | `到達寄達國投遞局` | Saapui kohdemaan jakelutoimipaikkaan. |
+| `到達寄達地投遞局` | Ulkomailta tullut lähetys saapui jakelutoimipaikkaansa Taiwanissa. |
 | `安排投遞中` | Jakelutoimipaikassa odottamassa jakelukierrokselle lähtöä. |
 | `郵件投遞中` | Jakelussa. |
 | `投遞不成功` | Toimitus epäonnistui. Syy ja mahdollinen palautus lähettäjälle näkyvät huomautuksessa, jonka Peek jättää pois: katso Chunghwa Postin seuranta. |
 | `投遞成功` | Toimitettu. |
+| `出口國際郵件交寄註銷` | Vienti peruttiin, ja lähetys palaa lähettäjälle. Sen jälkeisen toimituksen Peek näyttää tilana "Returned to sender". |
 
 `安排投遞中` ja `郵件投遞中` ovat Chunghwa Postin omia jakeluvaiheita Taiwaniin saapuville paketeille. Taiwanista lähtevän paketin viimeiset vaiheet tulevat omalta postiltasi.
 

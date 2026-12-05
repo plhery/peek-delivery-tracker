@@ -46,7 +46,7 @@ Nakon leta reci dolaze od agenta Jifana u Sjedinjenim Državama i od tvrtke koja
 
 Peek čita redak o uvoznom carinjenju kao "At customs". Prvi redak dostavne tvrtke u vašoj regiji ostaje "In transit", a ne novi početak: Jifan ima paket još iz Kine. Redak koji kaže da je paket dostavljen prikazuje se kao "Delivered".
 
-**Svako vrijeme je pekinško vrijeme.** Alat za praćenje Jifana ispisuje vremena bez vremenske zone. Svako je pekinško vrijeme (UTC+8), čak i za retke iz Sjedinjenih Država. Datum u Pekingu mijenja se u 16:00 UTC. Stoga skeniranje obavljeno u New Yorku nakon 11:00 zimi (u podne ljeti), ili u Los Angelesu nakon 08:00 zimi (09:00 ljeti), pokazuje datum sljedećeg dana.
+**Svako vrijeme je pekinško vrijeme.** Alat za praćenje Jifana ispisuje vremena bez vremenske zone. Svako je pekinško vrijeme (UTC+8), čak i za retke iz Sjedinjenih Država. Datum u Pekingu mijenja se u 16:00 UTC. Stoga skeniranje obavljeno u New Yorku nakon 11:00 zimi (12:00 ljeti), ili u Los Angelesu nakon 08:00 zimi (09:00 ljeti), pokazuje datum sljedećeg dana.
 
 ## Tko dostavlja pakete Jifana
 
@@ -59,7 +59,7 @@ Stranica Jifana navodi četiri linije, sve u Sjedinjene Države:
 
 Za svoje ekonomične pakete i male pakete do 4,5 kg zrakom ili morem Jifan navodi da jedan tovarni list pokriva cijelo putovanje (一单到底). Njegov alat za praćenje ne navodi dostavnu tvrtku i ne daje drugi broj. Ako vam je prodavatelj dao i broj UPS-a, možete ga pratiti putem [UPS-a](carrier:ups).
 
-Jifan ne objavljuje pravila za primatelje o pokušajima dostave, obavijestima ili preuzimanju: ona pripadaju dostavnoj tvrtki. Pogledajte [propuštene dostave](guide:missed-delivery).
+Jifan ne objavljuje pravila za primatelje o pokušajima dostave, obavijestima ili mjestima za preuzimanje: ona pripadaju dostavnoj tvrtki. Pogledajte [propuštene dostave](guide:missed-delivery).
 
 **Carina.** Stranica Jifana primateljima ne govori ništa o carinama ili porezima. Što eventualno dugujete ovisi o vašoj zemlji: pogledajte [paketi zadržani na carini](guide:customs).
 

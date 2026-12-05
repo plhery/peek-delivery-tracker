@@ -38,14 +38,16 @@ Diese Scans im traditionellen Chinesisch von Chunghwa Post ordnet Peek den jewei
 | `海關查驗` | Zur Zollprüfung vorgelegt („Beim Zoll“). |
 | `離開寄達國互換局` | Hat das Auswechslungsamt des Ziellandes verlassen. |
 | `到達寄達國投遞局` | Im Zustellpostamt des Ziellandes eingetroffen. |
+| `到達寄達地投遞局` | Eine Sendung aus dem Ausland ist in ihrem Zustellpostamt in Taiwan eingetroffen. |
 | `安排投遞中` | Im Zustellamt eingetroffen und für die Zustelltour eingeplant. |
 | `郵件投遞中` | Mit der Zustellung unterwegs („In Zustellung“). |
 | `投遞不成功` | Zustellung fehlgeschlagen („Zustellversuch“). Grund oder eventuelle Rücksendung stehen in einer Bemerkungsspalte, die Peek ausblendet – prüfe dafür das Portal von Chunghwa Post. |
 | `投遞成功` | Zugestellt („Zugestellt“). |
+| `出口國際郵件交寄註銷` | Export storniert: Die Sendung geht an den Absender zurück. Eine Zustellung danach zeigt Peek als „Zurück an Absender“. |
 
 `安排投遞中` und `郵件投遞中` sind Zustellschritte von Chunghwa Post für Sendungen nach Taiwan. Bei Paketen aus Taiwan nach Europa stammen die letzten Schritte von der Post deines Ziellandes.
 
-Meldet das Portal `查無此號碼資料！！` (keine Daten zu dieser Nummer), prüfe alle 13 Zeichen und ob die Einlieferung höchstens sechs Monate zurückliegt.
+Findet das Portal nichts zu der Nummer, prüfe alle 13 Zeichen und ob die Einlieferung höchstens sechs Monate zurückliegt.
 
 ## Chunghwa-Post-Sendungen nach Deutschland, Österreich und in die Schweiz
 

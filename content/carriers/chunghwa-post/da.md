@@ -38,10 +38,12 @@ Dette er de scanninger, Peek kender, på Chunghwa Posts kinesisk, omtrent i den 
 | `海關查驗` | I tolden til kontrol. |
 | `離開寄達國互換局` | Den forlod udvekslingskontoret i modtagerlandet. |
 | `到達寄達國投遞局` | Den nåede omdelingskontoret i modtagerlandet. |
+| `到達寄達地投遞局` | En forsendelse fra udlandet nåede sit omdelingskontor i Taiwan. |
 | `安排投遞中` | På omdelingskontoret, afventer at komme med på en rute. |
 | `郵件投遞中` | Ude til levering. |
 | `投遞不成功` | Leveringen mislykkedes. Årsagen, og en eventuel returnering til afsenderen, står i en bemærkning, som Peek udelader: se Chunghwa Posts sporing. |
 | `投遞成功` | Leveret. |
+| `出口國際郵件交寄註銷` | Eksporten blev annulleret, og forsendelsen går tilbage til afsenderen. En levering efter den viser Peek som "Returned to sender". |
 
 `安排投遞中` og `郵件投遞中` er Chunghwa Posts egne leveringstrin, for pakker der ankommer til Taiwan. For en pakke fra Taiwan kommer de sidste trin fra dit eget postvæsen.
 
@@ -84,7 +86,7 @@ Taipei Customs advarer også om, at visse varer er begrænsede eller forbudt at 
 
 **EMS til Tyskland.** For øjeblikket viser Chunghwa Post ingen detaljer for EMS sendt til Tyskland og sender dig til Deutsche Post/DHL's side med samme nummer. Dets kinesiske noter tilføjer, at Deutsche Posts side skriver "Delivered" både når forsendelsen leveres, og når den videregives til tolden til kontrol.
 
-**Bortkommet eller forsinket.** Afsenderen beder om en efterlysning: en skriftlig henvendelse på det postkontor, hvor forsendelsen blev indleveret, med den originale kvittering. For EMS er fristen 4 måneder fra dagen efter indlevering; for pakker og rekommanderet post 6 måneder. Derefter kan Chunghwa Post afvise henvendelsen og udbetale nul erstatning. Bed derfor afsenderen eller butikken indgive den i tide ved en pakke fra Taiwan, og se [bortkomne pakker](guide:lost-parcel). Ved en pakke, du selv sendte til Taiwan, skal du spørge det postvæsen, du sendte den med.
+**Bortkommet eller forsinket.** Afsenderen beder om en efterlysning: en skriftlig henvendelse på det postkontor, hvor forsendelsen blev indleveret, med den originale kvittering. For EMS er fristen 4 måneder fra dagen efter indlevering; for pakker og rekommanderet post 6 måneder. Derefter kan Chunghwa Post afvise henvendelsen og undlade at udbetale erstatning. Bed derfor afsenderen eller butikken indgive den i tide ved en pakke fra Taiwan, og se [bortkomne pakker](guide:lost-parcel). Ved en pakke, du selv sendte til Taiwan, skal du spørge det postvæsen, du sendte den med.
 
 **Leveret, men ikke der.** I Europa stod dit eget postvæsen for leveringen, så start med dets sporing og leveringsbevis. Se [leveret men ikke modtaget](guide:delivered-not-received).
 

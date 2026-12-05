@@ -38,14 +38,16 @@ Estes são os registos em chinês tradicional da Chunghwa Post que o Peek reconh
 | `海關查驗` | Apresentado para controlo aduaneiro («Na alfândega»). |
 | `離開寄達國互換局` | Saiu da estação de permuta do país de destino. |
 | `到達寄達國投遞局` | Chegou ao centro de distribuição do país de destino. |
+| `到達寄達地投遞局` | Um objeto vindo do estrangeiro chegou ao seu centro de distribuição em Taiwan. |
 | `安排投遞中` | Na estação distribuidora, a aguardar saída para giro. |
 | `郵件投遞中` | Saiu para entrega («Em distribuição»). |
 | `投遞不成功` | Entrega não conseguida («Tentativa de entrega»). O motivo ou eventual devolução vêm numa coluna de observações que o Peek não importa: consulta o portal da Chunghwa Post. |
 | `投遞成功` | Entregue («Entregue»). |
+| `出口國際郵件交寄註銷` | A exportação foi anulada e o objeto volta ao remetente. Uma entrega posterior aparece no Peek como «Devolvida ao remetente». |
 
 `安排投遞中` e `郵件投遞中` são etapas de entrega da própria Chunghwa Post para envios que entram em Taiwan. Numa encomenda vinda de Taiwan para Portugal ou para o Brasil, os últimos passos vêm do operador postal de destino.
 
-Se o portal responder `查無此號碼資料！！` (sem dados para esse número), confirma os 13 caracteres e verifica se o envio foi feito há menos de seis meses.
+Se o portal não tiver nada para esse número, confirma os 13 caracteres e verifica se o envio foi feito há menos de seis meses.
 
 ## Encomendas Chunghwa Post para Portugal e Brasil: entrega e alfândega
 

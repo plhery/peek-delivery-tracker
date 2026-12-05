@@ -38,10 +38,12 @@ Toto jsou skeny, které Peek zná, v čínštině Chunghwa Post, přibližně v 
 | `海關查驗` | Na celnici ke kontrole. |
 | `離開寄達國互換局` | Opustilo vyměňovací poštu v cílové zemi. |
 | `到達寄達國投遞局` | Dorazilo na doručovací poštu v cílové zemi. |
+| `到達寄達地投遞局` | Zásilka ze zahraničí dorazila na svou doručovací poštu na Tchaj-wanu. |
 | `安排投遞中` | Na doručovací poště, čeká na výjezd na doručovací trasu. |
 | `郵件投遞中` | V rozvozu k doručení. |
 | `投遞不成功` | Doručení se nezdařilo. Důvod a případné vrácení odesílateli jsou v poznámce, kterou Peek vynechává: podívejte se na sledování Chunghwa Post. |
 | `投遞成功` | Doručeno. |
+| `出口國際郵件交寄註銷` | Vývoz byl zrušen a zásilka se vrací odesílateli. Doručení po něm Peek zobrazí jako "Returned to sender". |
 
 `安排投遞中` a `郵件投遞中` jsou vlastní doručovací kroky Chunghwa Post pro balíky přicházející na Tchaj-wan. U balíku z Tchaj-wanu přicházejí poslední kroky od vaší vlastní pošty.
 
@@ -80,7 +82,7 @@ Celnice v Tchaj-peji také varuje, že některé zboží má omezený nebo zaká
 
 ## Sledování Chunghwa Post se neaktualizuje, ztráta nebo zpoždění
 
-**Ticho po odletu z Tchaj-wanu.** Po `已出口－資料詳如右方` je balík na cestě k cílové poště nebo už u ní: zkontrolujte sledování té pošty se stejným číslem. Více v článku [proč se sledování přestane aktualizovat](guide:tracking-not-updating).
+**Ticho po opuštění Tchaj-wanu.** Po `已出口－資料詳如右方` je balík na cestě k cílové poště nebo už u ní: zkontrolujte sledování té pošty se stejným číslem. Více v článku [proč se sledování přestane aktualizovat](guide:tracking-not-updating).
 
 **EMS do Německa.** Prozatím Chunghwa Post nezobrazuje podrobnosti pro EMS odeslané do Německa a odkazuje vás se stejným číslem na web Deutsche Post/DHL. Její čínské poznámky dodávají, že web Deutsche Post píše "Delivered" jak při doručení zásilky, tak při jejím předání celnici ke kontrole.
 

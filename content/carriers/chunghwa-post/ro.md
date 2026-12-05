@@ -38,10 +38,12 @@ Acestea sunt scanările pe care Peek le cunoaște, în chineza Chunghwa Post, ap
 | `海關查驗` | La vamă, pentru inspecție. |
 | `離開寄達國互換局` | A părăsit biroul de schimb din țara de destinație. |
 | `到達寄達國投遞局` | A ajuns la oficiul de livrare din țara de destinație. |
+| `到達寄達地投遞局` | O trimitere din străinătate a ajuns la oficiul său de livrare din Taiwan. |
 | `安排投遞中` | La oficiul de livrare, așteaptă să plece pe traseu. |
 | `郵件投遞中` | Ieșit la livrare. |
 | `投遞不成功` | Livrarea a eșuat. Motivul, și un eventual retur la expeditor, apar într-o observație pe care Peek o omite: verifică sistemul de urmărire Chunghwa Post. |
 | `投遞成功` | Livrat. |
+| `出口國際郵件交寄註銷` | Exportul a fost anulat, iar trimiterea se întoarce la expeditor. O livrare de după acest pas apare în Peek ca "Returned to sender". |
 
 `安排投遞中` și `郵件投遞中` sunt pașii proprii de livrare ai Chunghwa Post, pentru coletele care intră în Taiwan. Pentru un colet din Taiwan, ultimii pași vin de la poșta ta.
 
@@ -62,7 +64,7 @@ Chunghwa Post transportă trimiterea în afara Taiwanului, apoi poșta țării d
 
 Caută pe acel site cu același număr `TW` odată ce Chunghwa Post afișează `已出口－資料詳如右方`. Încercările de livrare, avizele și durata de păstrare la oficiul poștal urmează regulile poștei tale: vezi pagina ei și [livrare ratată](guide:missed-delivery).
 
-**Scrisori recomandate.** Chunghwa Post spune că SUA, Canada, Australia, Danemarca, Africa de Sud, Țările de Jos, Italia, Regatul Unit, Bahrain, Yemen, România, Brazilia și Franța nu mai oferă urmărire pentru corespondența recomandată internațională. Astfel, o scrisoare recomandată din Taiwan către una dintre aceste țări nu poate fi urmărită online; pentru a o căuta, expeditorul depune o reclamație scrisă la orice ghișeu poștal din Taiwan.
+**Scrisori recomandate.** Chunghwa Post spune că SUA, Canada, Australia, Danemarca, Africa de Sud, Țările de Jos, Italia, Regatul Unit, Bahrain, Yemen, România, Brazilia și Franța nu mai oferă urmărire pentru corespondența recomandată internațională. Astfel, o scrisoare recomandată din Taiwan către una dintre aceste țări nu poate fi urmărită online; pentru a o căuta, expeditorul depune o cerere scrisă la orice ghișeu poștal din Taiwan.
 
 **Vamă.** Taiwanul este în afara UE, deci un colet de acolo trece prin vama țării tale. Din 1 iulie 2026, bunurile cumpărate online din afara UE în comenzi de până la €150 poartă o taxă vamală UE de €3 per tip de produs, pe lângă TVA. Din 1 noiembrie 2026, se aplică și o taxă de manipulare UE de €2 per tip de produs, indiferent de valoarea comenzii. Mai multe în [colete reținute la vamă](guide:customs).
 
@@ -73,7 +75,7 @@ Poșta ta transportă coletul în Taiwan, iar Chunghwa Post îl livrează acolo.
 Fiecare colet importat trece prin vama taiwaneză, iar vama decide dacă se datorează taxe, spune Chunghwa Post. Vama Taipei oferă aceste praguri pentru colete:
 
 - **Până la NT$2.000**, incluzând bunurile, asigurarea și transportul: fără taxe vamale sau impozite.
-- **NT$2.000 până la US$5.000**: vama pune de obicei oficiul poștal să încaseze taxa la livrarea coletului, cu un "Duty Memo for Foreign Imports by Parcel Post".
+- **NT$2.000 până la US$5.000**: vama pune de obicei oficiul poștal să încaseze taxa vamală la livrarea coletului, cu un "Duty Memo for Foreign Imports by Parcel Post".
 - **Peste US$5.000**: destinatarul trece prin vămuire și plătește la biroul vamal.
 
 Vama Taipei avertizează, de asemenea, că unele bunuri sunt restricționate sau interzise la import, printre care dispozitive medicale, semințe de plante, produse din carne și țigări electronice: verifică înainte de a trimite.
@@ -144,7 +146,7 @@ Sună la linia de servicii clienți 24 de ore `0800-700-365` și apasă `3` pent
 - [Taipei Customs: International Parcel](https://web.customs.gov.tw/etaipei/singlehtml/1342) – praguri NT$2.000 și US$5.000, notă de taxe
 - [Taipei Customs: Review import requirements for cross-border online purchases](https://web.customs.gov.tw/etaipei/singlehtml/1373?cntId=1a74ff69fdd0483085a6a8c9eda54b07) – bunuri restricționate sau interzise
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – taxă vamală €3 per tip de produs pentru comenzi până la €150
-- [European Commission: Temporary flat fee on low-value imports](https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en) – taxă €3 din 1 iulie 2026
+- [European Commission: Temporary flat fee on low-value imports](https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en) – taxă vamală €3 din 1 iulie 2026
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – taxă de manipulare €2 per tip de produs din 1 noiembrie 2026
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formulările scanărilor Chunghwa Post, ce citește Peek și ce poștă întreabă mai departe
 :::

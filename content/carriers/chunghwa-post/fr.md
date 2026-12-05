@@ -38,14 +38,16 @@ Voici les scans que Peek reconnaît dans le chinois traditionnel de Chunghwa Pos
 | `海關查驗` | Présentation au contrôle douanier (`« À la douane »`). |
 | `離開寄達國互換局` | Sortie du bureau d'échange du pays de destination. |
 | `到達寄達國投遞局` | Arrivée au bureau distributeur du pays de destination. |
+| `到達寄達地投遞局` | Arrivée d'un envoi venu de l'étranger à son bureau distributeur à Taïwan. |
 | `安排投遞中` | Au bureau distributeur, en cours de préparation pour la tournée. |
 | `郵件投遞中` | En cours de distribution par le facteur (`« En livraison »`). |
 | `投遞不成功` | Échec de remise (`« Tentative de livraison »`). Le motif précis ou un éventuel retour figurent dans une remarque que Peek n'importe pas : vérifiez le portail Chunghwa Post. |
 | `投遞成功` | Distribué (`« Livré »`). |
+| `出口國際郵件交寄註銷` | Exportation annulée : l'envoi retourne à son expéditeur. Peek affiche une distribution qui suit comme `« Retourné à l’expéditeur »`. |
 
 `安排投遞中` et `郵件投遞中` sont les étapes de distribution propres à Chunghwa Post pour le courrier entrant à Taïwan. Pour un colis parti de Taïwan vers l'Europe ou le Canada, les dernières étapes proviennent de l'opérateur postal de votre pays.
 
-Si le portail répond `查無此號碼資料！！` (« aucune donnée pour ce numéro »), vérifiez les 13 caractères et assurez-vous que le dépôt remonte à moins de six mois.
+Si le portail n'a rien pour ce numéro, vérifiez les 13 caractères et assurez-vous que le dépôt remonte à moins de six mois.
 
 ## Colis Chunghwa Post vers la France, la Belgique, la Suisse, le Luxembourg et le Canada
 

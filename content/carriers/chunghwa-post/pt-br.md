@@ -38,10 +38,12 @@ Estas são as movimentações que o Peek reconhece, no chinês da Chunghwa Post,
 | `海關查驗` | Na alfândega, para inspeção. |
 | `離開寄達國互換局` | Saiu da unidade de permuta do país de destino. |
 | `到達寄達國投遞局` | Chegou à unidade de distribuição do país de destino. |
+| `到達寄達地投遞局` | Um objeto vindo do exterior chegou à sua unidade de distribuição em Taiwan. |
 | `安排投遞中` | Na unidade de entrega, aguardando sair em rota. |
 | `郵件投遞中` | Saiu para entrega. |
 | `投遞不成功` | A entrega não foi realizada. O motivo, e uma eventual devolução ao remetente, constam numa observação que o Peek omite: consulte o rastreador da Chunghwa Post. |
 | `投遞成功` | Entregue. |
+| `出口國際郵件交寄註銷` | A exportação foi cancelada e o objeto volta ao remetente. Uma entrega depois disso aparece no Peek como "Devolvida ao remetente". |
 
 `安排投遞中` e `郵件投遞中` são etapas de entrega da própria Chunghwa Post, usadas em encomendas que chegam a Taiwan. Em uma encomenda vinda de Taiwan, as últimas etapas vêm do correio do seu país.
 

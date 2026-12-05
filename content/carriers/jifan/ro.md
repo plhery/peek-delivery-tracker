@@ -67,7 +67,7 @@ Jifan nu publică reguli pentru destinatari privind încercările de livrare, av
 
 Clienții Jifan sunt companiile care trimit colete prin el, nu tu. Pentru un colet întârziat, pierdut, deteriorat sau returnat, contactează mai întâi vânzătorul sau platforma de vânzare.
 
-**`查询不到` (nu poate fi găsit).** Verifică numărul de greșeli de tastare, scrie-l cu majuscule și întreabă vânzătorul dacă tot nu funcționează. Coletul afișează "Waiting for Jifan", iar Peek continuă să verifice. Dacă Jifan tot nu cunoaște numărul după două zile și niciun alt serviciu nu a răspuns pentru el, Peek afișează: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (nu poate fi găsit).** Verifică dacă numărul are greșeli de tastare, scrie-l cu majuscule și întreabă vânzătorul dacă tot nu funcționează. Coletul afișează "Waiting for Jifan", iar Peek continuă să verifice. Dacă Jifan tot nu cunoaște numărul după două zile și niciun alt serviciu nu a răspuns pentru el, Peek afișează: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
 
 **Doar `Order information received`.** Jifan are datele comenzii, nu coletul. Dacă nu apare nimic nou timp de câteva zile, întreabă vânzătorul dacă a predat coletul.
 

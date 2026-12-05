@@ -46,7 +46,7 @@ Posle leta redovi dolaze od agenta Jifana u Sjedinjenim Državama i od kompanije
 
 Peek čita red o uvoznom carinjenju kao "At customs". Prvi red dostavne kompanije u vašem regionu ostaje "In transit", a ne novi početak: Jifan ima paket još iz Kine. Red koji kaže da je paket isporučen prikazuje se kao "Delivered".
 
-**Svako vreme je pekinško vreme.** Alat za praćenje Jifana ispisuje vremena bez vremenske zone. Svako je pekinško vreme (UTC+8), čak i za redove iz Sjedinjenih Država. Datum u Pekingu se menja u 16:00 UTC. Zato skeniranje obavljeno u Njujorku posle 11:00 zimi (u podne leti), ili u Los Anđelesu posle 08:00 zimi (09:00 leti), pokazuje datum sledećeg dana.
+**Svako vreme je pekinško vreme.** Alat za praćenje Jifana ispisuje vremena bez vremenske zone. Svako je pekinško vreme (UTC+8), čak i za redove iz Sjedinjenih Država. Datum u Pekingu se menja u 16:00 UTC. Zato skeniranje obavljeno u Njujorku posle 11:00 zimi (12:00 leti), ili u Los Anđelesu posle 08:00 zimi (09:00 leti), pokazuje datum sledećeg dana.
 
 ## Ko isporučuje pakete Jifana
 

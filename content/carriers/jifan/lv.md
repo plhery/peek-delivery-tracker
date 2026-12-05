@@ -115,7 +115,7 @@ Ielīmējiet to augstāk esošajā lodziņā vai ievadiet ar lielajiem burtiem b
 
 ### Kas piegādā Jifan pakas ASV un cik ilgi tas aizņem?
 
-Jifan vietne norāda, ka UPS piegādā tā ASV gaisa, ekonomiskās un Matson jūras mazās pakas (UPS Ground jūras pakām no 4,5 līdz 68 kg; kravas auto līdz durvīm negabarīta kravām no 100 līdz 2 000 kg). Norādītie termiņi ir aptuveni 8 līdz 10 kalendārās dienas ASV gaisa pārvadājumiem, 10 līdz 12 ekonomiskajām mazajām pakām, 20 līdz 25 Matson jūras pakām un 25 līdz 40 negabarīta kravām — vadoties pēc pārdevēja prognozes jūsu pasūtījumam.
+Jifan vietne norāda, ka UPS piegādā tā ASV gaisa, ekonomiskās un Matson jūras mazās pakas (UPS Ground jūras pakām no 4,5 līdz 68 kg; kravas auto līdz durvīm negabarīta kravām no 100 līdz 2 000 kg). Norādītie termiņi ir aptuveni 8 līdz 10 kalendārās dienas ASV gaisa pārvadājumiem, 10 līdz 12 ekonomiskajām mazajām pakām, 20 līdz 25 Matson jūras pakām un 25 līdz 40 negabarīta kravām — vadieties pēc pārdevēja prognozes jūsu pasūtījumam.
 
 ### Kāpēc Jifan izsekošanas laiki izskatās dienu uz priekšu?
 

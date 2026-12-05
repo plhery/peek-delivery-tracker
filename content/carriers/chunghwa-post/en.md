@@ -38,10 +38,12 @@ These are the scans Peek knows, in Chunghwa Post's Chinese, roughly in the order
 | `海關查驗` | At customs, for inspection. |
 | `離開寄達國互換局` | It left the office of exchange in the destination country. |
 | `到達寄達國投遞局` | It reached the delivery office in the destination country. |
+| `到達寄達地投遞局` | An item from abroad reached its delivery office in Taiwan. |
 | `安排投遞中` | At the delivery office, waiting to go out on a round. |
 | `郵件投遞中` | Out for delivery. |
 | `投遞不成功` | The delivery failed. The reason, and a return to the sender if there is one, are in a remark Peek leaves out: see Chunghwa Post's tracker. |
 | `投遞成功` | Delivered. |
+| `出口國際郵件交寄註銷` | The export was cancelled, and the item goes back to its sender. Peek shows a delivery after it as "Returned to sender". |
 
 `安排投遞中` and `郵件投遞中` are Chunghwa Post's own delivery steps, for parcels coming into Taiwan. For a parcel from Taiwan, the last steps come from your own post.
 

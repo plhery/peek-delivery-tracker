@@ -38,10 +38,12 @@ Need on skannid, mida Peek tunneb Chunghwa Posti hiina keeles, ligikaudu järjek
 | `海關查驗` | Tollis kontrollimisel. |
 | `離開寄達國互換局` | Lahkus sihtriigi vahetuskontorist. |
 | `到達寄達國投遞局` | Jõudis sihtriigi kättetoimetamiskontorisse. |
+| `到達寄達地投遞局` | Välismaalt saabunud saadetis jõudis oma kättetoimetamiskontorisse Taiwanis. |
 | `安排投遞中` | Kättetoimetamiskontoris, ootab tarneringile minekut. |
 | `郵件投遞中` | Kulleri käes kohaletoimetamisel. |
 | `投遞不成功` | Kohaletoimetamine ebaõnnestus. Põhjus ja võimalik saatjale tagastamine on märkuses, mille Peek välja jätab: vaata Chunghwa Posti jälgijat. |
 | `投遞成功` | Kohale toimetatud. |
+| `出口國際郵件交寄註銷` | Eksport tühistati ja saadetis läheb saatjale tagasi. Sellele järgnevat kohaletoimetamist näitab Peek kui "Returned to sender". |
 
 `安排投遞中` ja `郵件投遞中` on Chunghwa Posti enda kättetoimetamissammud Taiwani saabuvatele pakkidele. Taiwanist saabuva paki viimased sammud tulevad sinu enda postilt.
 

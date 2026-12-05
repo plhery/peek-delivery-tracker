@@ -24,7 +24,7 @@ Chunghwa Post informuje, że zwykłe małe pakiety zagraniczne z numerem zaczyna
 
 ## Statusy Chunghwa Post po chińsku – co oznaczają
 
-Poniższe zdarzenia w tradycyjnym języku chińskim Chunghwa Post rozpoznaje i przypisuje do etapów w Peek:
+Peek rozpoznaje poniższe zdarzenia w tradycyjnym języku chińskim Chunghwa Post i przypisuje je do etapów:
 
 | Chunghwa Post wyświetla | Co to oznacza dla przesyłki |
 | --- | --- |
@@ -38,14 +38,16 @@ Poniższe zdarzenia w tradycyjnym języku chińskim Chunghwa Post rozpoznaje i p
 | `海關查驗` | Przekazana do kontroli celnej („W urzędzie celnym”). |
 | `離開寄達國互換局` | Opuściła urząd wymiany w kraju przeznaczenia. |
 | `到達寄達國投遞局` | Dotarła do urzędu doręczeń w kraju przeznaczenia. |
+| `到達寄達地投遞局` | Przesyłka z zagranicy dotarła do swojego urzędu doręczeń na Tajwanie. |
 | `安排投遞中` | W urzędzie doręczeń, przygotowywana do wydania listonoszowi lub kurierowi. |
 | `郵件投遞中` | Wydana do doręczenia („W doręczeniu”). |
 | `投遞不成功` | Nieudana próba doręczenia („Próba doręczenia”). Powód oraz ewentualny zwrot do nadawcy znajdują się w kolumnie uwag, której Peek nie pobiera – sprawdź ją w serwisie Chunghwa Post. |
 | `投遞成功` | Doręczona („Dostarczona”). |
+| `出口國際郵件交寄註銷` | Eksport anulowano, a przesyłka wraca do nadawcy. Doręczenie po tym zdarzeniu Peek pokazuje jako „Zwrócona nadawcy”. |
 
 `安排投遞中` oraz `郵件投遞中` to własne etapy doręczenia Chunghwa Post dla przesyłek przychodzących na Tajwan. W przypadku paczek z Tajwanu do Polski końcowe statusy pochodzą z [Poczty Polskiej](carrier:poczta-polska).
 
-Jeżeli wyszukiwarka zwraca komunikat `查無此號碼資料！！` (brak danych dla tego numeru), sprawdź wszystkie 13 znaków oraz czy od nadania nie minęło więcej niż sześć miesięcy.
+Jeżeli wyszukiwarka nic nie znajduje dla tego numeru, sprawdź wszystkie 13 znaków oraz czy od nadania nie minęło więcej niż sześć miesięcy.
 
 ## Paczki Chunghwa Post do Polski: kto doręcza i jakie opłaty celne obowiązują
 

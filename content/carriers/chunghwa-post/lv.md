@@ -38,10 +38,12 @@ Chunghwa Post norāda, ka parastās sīkpakas ar numuru, kas sākas ar U, nevar 
 | `海關查驗` | Muitā, pārbaudei. |
 | `離開寄達國互換局` | Izbraucis no apmaiņas nodaļas galamērķa valstī. |
 | `到達寄達國投遞局` | Sasniedzis piegādes nodaļu galamērķa valstī. |
+| `到達寄達地投遞局` | Sūtījums no ārzemēm sasniedzis savu piegādes nodaļu Taivānā. |
 | `安排投遞中` | Piegādes nodaļā, gaida nodošanu piegādes maršrutam. |
 | `郵件投遞中` | Nodots piegādei. |
 | `投遞不成功` | Piegāde neizdevās. Iemesls un iespējamā atgriešana sūtītājam ir piezīmē, ko Peek izlaiž: skatiet Chunghwa Post izsekotāju. |
 | `投遞成功` | Piegādāts. |
+| `出口國際郵件交寄註銷` | Eksports atcelts, un sūtījums atgriežas pie sūtītāja. Piegādi pēc tam Peek rāda kā "Returned to sender". |
 
 `安排投遞中` un `郵件投遞中` ir paša Chunghwa Post piegādes soļi pakām, kas ienāk Taivānā. Pakai no Taivānas pēdējos soļus sniedz jūsu pasts.
 
@@ -73,7 +75,7 @@ Jūsu pasts nogādā paku uz Taivānu, un Chunghwa Post to tur piegādā.
 Katra importētā paka iziet Taivānas muitu, un muita izlemj, vai jāmaksā nodoklis, norāda Chunghwa Post. Taipejas muita pakām nosaka šādus sliekšņus:
 
 - **Līdz NT$2 000**, ieskaitot preces, apdrošināšanu un kravu: bez muitas nodokļa un nodokļiem.
-- **No NT$2 000 līdz US$5 000**: muita parasti liek pastam iekasēt nodokli pakas piegādes brīdī ar dokumentu "Duty Memo for Foreign Imports by Parcel Post".
+- **No NT$2 000 līdz US$5 000**: muita parasti liek pastam iekasēt muitas nodokli pakas piegādes brīdī ar dokumentu "Duty Memo for Foreign Imports by Parcel Post".
 - **Virs US$5 000**: saņēmējs veic muitošanu un maksā muitas iestādē.
 
 Taipejas muita arī brīdina, ka atsevišķu preču imports ir ierobežots vai aizliegts, tostarp medicīnas ierīces, augu sēklas, gaļas produkti un elektroniskās cigaretes: pārbaudiet pirms sūtīšanas.
@@ -144,7 +146,7 @@ Zvaniet uz diennakts klientu apkalpošanas līniju `0800-700-365` un spiediet `3
 - [Taipei Customs: International Parcel](https://web.customs.gov.tw/etaipei/singlehtml/1342) – NT$2 000 un US$5 000 sliekšņi, muitas paziņojums
 - [Taipei Customs: Review import requirements for cross-border online purchases](https://web.customs.gov.tw/etaipei/singlehtml/1373?cntId=1a74ff69fdd0483085a6a8c9eda54b07) – ierobežotas vai aizliegtas preces
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – €3 muitas nodoklis par preces veidu pasūtījumos līdz €150
-- [European Commission: Temporary flat fee on low-value imports](https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en) – €3 nodoklis no 2026. gada 1. jūlija
+- [European Commission: Temporary flat fee on low-value imports](https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en) – €3 muitas nodoklis no 2026. gada 1. jūlija
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €2 apstrādes maksa par preces veidu kopš 2026. gada 1. novembra
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Chunghwa Post skenējumu formulējumi, ko lasa Peek un kuram pastam tas jautā tālāk
 :::

@@ -38,10 +38,12 @@ Ezek azok a beolvasások, amelyeket a Peek ismer, a Chunghwa Post kínai szöveg
 | `海關查驗` | A vámnál, ellenőrzésen. |
 | `離開寄達國互換局` | Elhagyta a célország kicserélő hivatalát. |
 | `到達寄達國投遞局` | Megérkezett a célország kézbesítő hivatalába. |
+| `到達寄達地投遞局` | Egy külföldről érkező küldemény megérkezett a tajvani kézbesítő hivatalába. |
 | `安排投遞中` | A kézbesítő hivatalban, kézbesítési körre vár. |
 | `郵件投遞中` | Kézbesítés alatt. |
 | `投遞不成功` | A kézbesítés sikertelen volt. Az ok és az esetleges feladóhoz történő visszaküldés olyan megjegyzésben szerepel, amelyet a Peek kihagy: nézze meg a Chunghwa Post nyomkövetőjét. |
 | `投遞成功` | Kézbesítve. |
+| `出口國際郵件交寄註銷` | Az exportot törölték, és a küldemény visszamegy a feladóhoz. Az ezt követő kézbesítést a Peek "Returned to sender" állapotként mutatja. |
 
 Az `安排投遞中` és a `郵件投遞中` a Chunghwa Post saját kézbesítési lépései a Tajvanra érkező csomagoknál. A Tajvanról érkező csomagnál az utolsó lépések az Ön saját postájától jönnek.
 

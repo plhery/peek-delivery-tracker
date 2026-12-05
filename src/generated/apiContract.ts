@@ -1242,7 +1242,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "dpd-fr",
       "recognitionRank": 693,
-      "recognitionPattern": "^(?:0\\d|1[1-9])\\d{12}$",
+      "recognitionPattern": "^[01]\\d{13}$",
       "browserRecognitionRank": 700,
       "browserRecognitionPattern": "^(?:10\\d{12}|250\\d{13})$"
     },
@@ -26222,6 +26222,17 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^06(?:2\\d|3[02-5]|4[3-59])\\d{10}$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^\\d{14}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^\\d{14}[0-9A-Z]$",
+        "confidence": "low",
+        "checksum": "dpd",
+        "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.mydpd.at/",
@@ -122317,6 +122328,166 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://zexpress.com.co/track.html"
+  },
+  "baichuan-tianxia": {
+    "displayName": "BCTX",
+    "aliases": [
+      "Baichuan Tianxia",
+      "百川天下",
+      "广州百川天下国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1d4f91",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "baichuan-tianxia"
+    },
+    "trackingUrlTemplate": "https://www.bctxtr.com/index/tracking.html",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.bctxtr.com/index/tracking.html"
+  },
+  "baizhou-international": {
+    "displayName": "Baizhou International",
+    "aliases": [
+      "BAIZHOU",
+      "佰州国际",
+      "佰州国际物流",
+      "上海佰州国际货运代理有限公司",
+      "Shanghai Baizhou"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1f5fae",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "baizhou-international"
+    },
+    "trackingUrlTemplate": "http://baizhouguoji.com:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "baizhouguoji.com"
+        ],
+        "pathPattern": "^/trackIndex\\.htm$",
+        "params": [
+          "documentCode"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://baizhouguoji.com:8082/trackIndex.htm"
+  },
+  "bangguotianxia": {
+    "displayName": "Bangguo Tianxia",
+    "aliases": [
+      "BANGGUOTIANXIA",
+      "邦国天下",
+      "邦国天下货运",
+      "深圳邦国天下货运代理有限公司",
+      "BGTX"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#c8161d",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "bangguotianxia"
+    },
+    "trackingUrlTemplate": "https://bgtx56.kingtrans.cn/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "bgtx56.kingtrans.cn"
+        ],
+        "pathPattern": "^/WebTrack$",
+        "params": [
+          "bills"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://bgtx56.kingtrans.cn/WebTrack"
+  },
+  "chiao-international": {
+    "displayName": "CHIAO",
+    "aliases": [
+      "驰澳国际供应链",
+      "驰澳国际",
+      "CHIAO International Supply Chain"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#11408b",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "chiao-international"
+    },
+    "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10487&nos={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10487"
+  },
+  "citiparcel": {
+    "displayName": "Citiparcel",
+    "aliases": [
+      "诚邮达",
+      "誠郵達",
+      "i-eparcel",
+      "爱派仓配",
+      "愛派倉配",
+      "爱派仓配科技"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#235591",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "citiparcel"
+    },
+    "trackingUrlTemplate": "http://i-eparcel.com/",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://i-eparcel.com/"
+  },
+  "dingfeng-shiji": {
+    "displayName": "DFSJ",
+    "aliases": [
+      "鼎峰世纪",
+      "鼎峰国际物流",
+      "深圳鼎峰国际物流",
+      "Dingfeng Shiji"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#c0392b",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "dingfeng-shiji"
+    },
+    "trackingUrlTemplate": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10185&nos={trackingNumber}",
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://mms.intelink.net.cn/oms/#/logisticsTracking?companyId=10185"
   }
 } as const;
 
@@ -126242,7 +126413,13 @@ export const CARRIER_IDS = [
   "wayne-cargo-usa",
   "xoom-cargo",
   "yegati",
-  "zexpress"
+  "zexpress",
+  "baichuan-tianxia",
+  "baizhou-international",
+  "bangguotianxia",
+  "chiao-international",
+  "citiparcel",
+  "dingfeng-shiji"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -52,7 +52,7 @@ Fra ZTOs FAQ:
 
 - **Ingen hentekode til en pakkeboks?** Finn kontoret som betjener adressen din med ZTOs [kontorsøk](https://www.zto.com/service/station) (`服务网点查询`) og ring det, eller gi fraktbrevnummeret til 95311, som kan gi deg budets eller kontorets nummer.
 - **Bedt om å betale for en pakke som lå for lenge i en boks?** ZTO sier at du skal trykke hopp over (`跳过`) når du henter den, så betaler du ingenting.
-- **Krevd for leveringsgebyr?** Det leverende kontoret har ikke lov til å kreve leveringsgebyr av deg.
+- **Bedt om å betale leveringsgebyr?** Det leverende kontoret har ikke lov til å kreve leveringsgebyr av deg.
 - **Fått beskjed om at du er utenfor leveringsområdet?** Hent pakken på kontoret, eller be avsenderen sende den videre med et annet budfirma.
 - **Feil adresse?** Den kan ikke endres når pakken er ute til levering eller levert. Før det kan avsenderen spørre ZTO-kontoret som sendte den; om den fortsatt kan endres, avhenger av hvor pakken er.
 
@@ -66,7 +66,7 @@ Fra ZTOs FAQ:
 
 **Returnert.** På Fastlands-Kina kan ZTO sende en pakke tilbake når adressen er uklar, du nekter den eller to leveringsforsøk mislykkes uten ZTOs skyld. Se [returnert til avsender](guide:returned-to-sender).
 
-**Levert men ikke der.** `已代收` betyr at et hentested holder den for deg, og `已签收` at noen kvitterte, ikke alltid deg. Sjekk pakkestasjoner og pakkebokser nær deg, bygningens resepsjon og speditøren hvis den gikk dit. For å klage på Fastlands-Kina, gi fraktbrevnummeret til ZTOs kundeservice på 95311 eller bruk klageskjemaet (`投诉反馈`), som krever innlogging. Hvis ZTOs svar ikke tilfredsstiller deg eller uteblir i tide, lar Kinas regler deg klage til postmyndighetene. Se [levert men ikke mottatt](guide:delivered-not-received).
+**Levert men ikke der.** `已代收` betyr at et hentested holder den for deg, og `已签收` at noen kvitterte, ikke alltid deg. Sjekk pakkestasjoner og pakkebokser nær deg, bygningens resepsjon og speditøren hvis den gikk dit. For å klage på Fastlands-Kina, gi fraktbrevnummeret til ZTOs kundeservice på 95311 eller bruk klageskjemaet (`投诉反馈`), som krever innlogging. Hvis ZTOs svar ikke tilfredsstiller deg eller ikke kommer i tide, lar Kinas regler deg klage til postmyndighetene. Se [levert men ikke mottatt](guide:delivered-not-received).
 
 ## ZTO Express kontaktnummer og kundeservice
 
@@ -84,7 +84,7 @@ Lim inn nummeret i [Peek](/): det følger mer enn 4 500 transportører. Et ZTO-n
 
 Peek leser ZTOs egen sporing og åpner en nettleser når ZTO ber om en kontroll. For hver skanning viser det trinnet (tabellen over), byen for ZTO-stedet som gjorde den (stedets kinesiske navn der Peek ikke kan plassere det) og det nøyaktige tidspunktet i enhetens tidssone (på peektracker.com og i iPhone- og Android-appene oppgir en linje under historikken den sonen). Det utelater ZTOs fulle linje for hver skanning og dermed budenes kontakter, telefonnumre samt mottakerens navn og adresse, og viser ingen forventet leveringsdato. ZTOs offentlige sporing kan utelate en pakkes tidligste skanninger, og det kan Peek også. Peek følger bare ZTO-nummeret: en speditørs nummer legges til som en egen pakke.
 
-Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker det opptil hvert 10. minutt og opptil hvert 2. minutt (hvert 5. når ZTO-oppslaget åpnet en nettleser) fra kl. 06:00 lokal tid dagen ZTO skanner pakken ute til levering, mens ZTOs egen sporing svarer (gjennom sporingstjenester alene hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. Etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det kan varsle deg om "Every scan", "Important steps" eller "Delivery only". Det kan ikke kontakte ZTO, speditøren eller selgeren for deg.
+Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker det opptil hvert 10. minutt og opptil hvert 5. minutt (hvert ZTO-oppslag åpner en nettleser) fra kl. 06:00 lokal tid dagen ZTO skanner pakken ute til levering, mens ZTOs egen sporing svarer (gjennom sporingstjenester alene hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt den dagen); ellers hver time. Etter to dager uten nytt (12 timer mens pakken fortsatt viser "Label created" eller "Received by carrier") sjekker Peek hver time, og hver 6. time etter sju dager uten nytt på "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering. Det kan varsle deg om "Every scan", "Important steps" eller "Delivery only". Det kan ikke kontakte ZTO, speditøren eller selgeren for deg.
 
 ## Spørsmål om ZTO Express sporing
 

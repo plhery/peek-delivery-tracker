@@ -26,14 +26,14 @@ Espaços não interferem no Peek. O rastreador oficial da ZTO aceita até 10 có
 
 ## Status de rastreamento da ZTO Express explicados
 
-Cada movimentação traz uma etapa curta em chinês. O Peek mostra essa etapa em inglês:
+Cada movimentação traz uma etapa curta em chinês. O Peek mostra essa etapa em inglês, exceto duas, que mostra em português:
 
-| A ZTO mostra | O Peek exibe (em inglês) | Etapa no Peek | O que significa |
+| A ZTO mostra | O Peek exibe | Etapa no Peek | O que significa |
 | --- | --- | --- | --- |
 | `已取件` | "Collected" | Recebida pela transportadora | Um entregador da ZTO coletou o pacote com o remetente. |
 | `已收件` | "Received" | Recebida pela transportadora | Uma unidade da ZTO deu entrada na encomenda. |
-| `运输中` | "In transit" | Em trânsito | Em deslocamento entre hubs e filiais da ZTO. |
-| `派件中` | "Out for delivery" | Saiu para entrega | O entregador está com o pacote em rota. |
+| `运输中` | "Em trânsito" | Em trânsito | Em deslocamento entre hubs e filiais da ZTO. |
+| `派件中` | "Saiu para entrega" | Saiu para entrega | O entregador está com o pacote em rota. |
 | `已代收` | "Held at a collection point for the recipient" | Pronta para retirada | Um ponto de coleta, como uma estação de encomendas, guardou o pacote para você retirar. |
 | `已签收` | "Signed for" | Entregue | Alguém assinou o recebimento (`签收`): você, um representante ou o galpão de destino. |
 | `异常通知` | "Exception notice" | Precisa de atenção | A ZTO registrou uma ocorrência. O Peek exibe só a etapa; o próprio rastreador da ZTO traz o texto completo. |
@@ -84,7 +84,7 @@ Cole o código no [Peek](/): ele acompanha mais de 4.500 transportadoras. Um có
 
 O Peek lê o próprio rastreador da ZTO e abre um navegador quando a ZTO pede uma verificação. Para cada movimentação, mostra a etapa (tabela acima), a cidade da unidade ZTO responsável (ou o nome chinês da unidade quando não há correspondência no mapa) e o horário exato no fuso do seu dispositivo (em peektracker.com e nos apps de iPhone e Android, uma linha ao final do histórico informa o fuso). O Peek descarta a frase completa de cada leitura da ZTO — omitindo contatos e telefones dos entregadores, bem como nome e endereço do destinatário — e não exibe previsão de entrega. O rastreador público da ZTO pode omitir as primeiras leituras de um pacote, e o Peek também. O Peek acompanha apenas o código da ZTO: o número de um redirecionador deve ser adicionado como outra encomenda.
 
-Enquanto o pacote está aberto no Peek, ou no dia da entrega com alertas ligados, a checagem ocorre até a cada 10 minutos, e até a cada 2 minutos (ou a cada 5 quando a consulta à ZTO exigiu abrir o navegador) a partir das 6h no horário local no dia em que a ZTO marca saída para entrega, enquanto o próprio rastreador da ZTO responde (só pelos serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); fora disso, de hora em hora. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode ativar alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode falar com a ZTO, o redirecionador ou o vendedor por você.
+Enquanto o pacote está aberto no Peek, ou no dia da entrega com alertas ligados, a checagem ocorre até a cada 10 minutos, e até a cada 5 minutos (cada consulta à ZTO abre o navegador) a partir das 6h no horário local no dia em que a ZTO marca saída para entrega, enquanto o próprio rastreador da ZTO responde (só pelos serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos nesse dia); fora disso, de hora em hora. Após dois dias sem novidades (ou 12 horas ainda em "Etiqueta criada" ou "Recebida pela transportadora"), verifica de hora em hora, e a cada 6 horas após sete dias sem novidades em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. Você pode ativar alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega". O Peek não pode falar com a ZTO, o redirecionador ou o vendedor por você.
 
 ## Perguntas frequentes sobre rastreamento ZTO Express
 

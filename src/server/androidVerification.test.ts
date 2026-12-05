@@ -188,7 +188,7 @@ describe('Android attestation', () => {
     expect(headers.get('X-Native-Assertion')).toBe('mode');
     const proven = signed(request(), privateKey);
     proven.headers.set('X-Lookup-Proof', await browserProof());
-    const turnstile = 'lookup_proof_total{kind="lookup",proof="turnstile"}';
+    const turnstile = 'lookup_proof_total{kind="lookup",proof="turnstile",client="other"}';
     const passed = await series(turnstile);
     await verifyLookupRequest(proven, service, signedBody);
     expect(await series(turnstile)).toBe(passed + 1);
@@ -200,7 +200,7 @@ describe('Android attestation', () => {
     vi.stubEnv('ANDROID_ATTESTATION_MODE', 'enforce');
     const { body, privateKey } = await registration();
     expect((await post(body)).status).toBe(204);
-    const verifiedLookups = 'lookup_proof_total{kind="lookup",proof="key_attestation"}';
+    const verifiedLookups = 'lookup_proof_total{kind="lookup",proof="key_attestation",client="other"}';
     const before = await series(verifiedLookups);
     await verifyLookupRequest(signed(request(), privateKey), service, signedBody);
     await verifyLookupRequest(signed(request(), privateKey), service, signedBody);
@@ -333,7 +333,7 @@ describe('Play Integrity in the Play build\'s registration', () => {
     expect((await post(body)).status).toBe(204);
     expect(stored?.app_id).toBe(`${androidAppID}:play-strong`);
     expect(await series(both)).toBe(before + 1);
-    const lookups = 'lookup_proof_total{kind="lookup",proof="play_integrity"}';
+    const lookups = 'lookup_proof_total{kind="lookup",proof="play_integrity",client="other"}';
     const passed = await series(lookups);
     await verifyLookupRequest(signed(request(), privateKey), service, signedBody);
     expect(await series(lookups)).toBe(passed + 1);

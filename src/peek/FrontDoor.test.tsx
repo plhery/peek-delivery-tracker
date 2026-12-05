@@ -730,6 +730,22 @@ describe('FrontDoor', () => {
     counted.mockRestore();
   });
 
+  it('shows assistants their own way in under a failed browser check, where they can connect', async () => {
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600'));
+    const { user, field, view } = door({ ...PLAIN_SITE, assistants: true });
+    await user.type(field, `${UPS}{Enter}`);
+    const alert = await screen.findByRole('alert');
+    // What readers read stays as it was, the line for assistants after it.
+    expect(alert).toHaveTextContent('Verification couldn’t finish. Complete the check if it appears, then try again. Your number is still here.');
+    expect(alert).toHaveTextContent('AI assistants have their own way into Peek, with no browser check:');
+    expect(within(alert).getByRole('link', { name: 'Connect Peek to Claude, ChatGPT or Gemini' })).toHaveAttribute('href', '/assistants');
+    view.unmount();
+    mocks.lookup.mockRejectedValueOnce(new LookupVerificationError('widget-600'));
+    const plain = door(PLAIN_SITE);
+    await plain.user.type(plain.field, `${UPS}{Enter}`);
+    expect(await screen.findByRole('alert')).not.toHaveTextContent('AI assistants');
+  });
+
   it('asks once while a lookup is on its way, and drops it when the door closes', async () => {
     let answer: (value: ParcelLookup) => void = () => undefined;
     mocks.lookup.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));

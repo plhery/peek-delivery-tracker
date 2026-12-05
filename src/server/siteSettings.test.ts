@@ -101,6 +101,12 @@ describe('each setting', () => {
     expect(privacyAddress(env({ PRIVACY_URL: 'mailto:privacy@example.com' }))).toBeNull();
   });
 
+  it('says assistants can connect only where their accounts are set, on a canonical origin', () => {
+    expect(siteSettings(env({ ASSISTANT_ACCOUNTS: '*', CANONICAL_ORIGIN: 'https://colis.example' })).assistants).toBe(true);
+    expect(siteSettings(env({ ASSISTANT_ACCOUNTS: '*' }))).not.toHaveProperty('assistants');
+    expect(siteSettings(env({ CANONICAL_ORIGIN: 'https://colis.example' }))).not.toHaveProperty('assistants');
+  });
+
   it('names the server to other services by the site and its canonical origin', () => {
     expect(siteUserAgent(env({ SITE_NAME: 'Colis', CANONICAL_ORIGIN: 'https://colis.example' }))).toBe('Colis (https://colis.example)');
     expect(siteUserAgent(env({ SITE_NAME: 'Colis' }))).toBe('Colis');

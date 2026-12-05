@@ -1282,6 +1282,7 @@
   "door.verification.body": "Die Prüfung konnte nicht abgeschlossen werden. Schließe sie ab, falls sie angezeigt wird, und versuche es erneut. Deine Nummer bleibt erhalten.",
   "door.verification.app.title": "In der Peek-App verfolgen",
   "door.verification.app.body": "Die App braucht meist keine Browserprüfung.",
+  "door.verification.agents": "KI-Assistenten haben einen eigenen Zugang zu Peek, ohne Browserprüfung:",
   "native.verification.title": "Eine kurze Überprüfung",
   "add.checkingServices": "Tracking-Dienste werden geprüft…",
   "add.historyFound": "Sendungsverlauf gefunden. Peek bestätigt den Paketdienst nach dem Speichern.",

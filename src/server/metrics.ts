@@ -87,7 +87,7 @@ interface PrometheusRuntime {
   scheduledRunGaveWayTotal: Counter<'to'>;
   nativeVerificationTotal: Counter<'kind' | 'outcome' | 'reason' | 'platform'>;
   androidAttestationTotal: Counter<'key' | 'play' | 'mode'>;
-  lookupProofTotal: Counter<'kind' | 'proof'>;
+  lookupProofTotal: Counter<'kind' | 'proof' | 'client'>;
   publicLookupClients: Gauge;
   publicLookupsPerClient: Gauge<'stat'>;
   publicDetectionClients: Gauge;
@@ -353,8 +353,8 @@ function createRuntime(): PrometheusRuntime {
     }),
     lookupProofTotal: new Counter({
       name: 'lookup_proof_total',
-      help: 'Lookups and detections without an account by the proof that let them through (app_attest, key_attestation, play_integrity, turnstile, none) or refused.',
-      labelNames: ['kind', 'proof'] as const,
+      help: 'Lookups and detections without an account by the proof that let them through (app_attest, key_attestation, play_integrity, turnstile, none) or refused, and the client (agent, linux_chrome, other).',
+      labelNames: ['kind', 'proof', 'client'] as const,
       registers: [registry],
     }),
     publicLookupClients: new Gauge({
@@ -603,9 +603,12 @@ export function recordAndroidAttestation(key: string, play: string, mode: 'log' 
 
 export type LookupProof = 'app_attest' | 'key_attestation' | 'play_integrity' | 'turnstile' | 'none' | 'refused';
 
-/** What let a lookup or detection without an account through, or that it was refused. */
-export function recordLookupProof(kind: 'lookup' | 'detection', proof: LookupProof): void {
-  count(runtime.lookupProofTotal, 'lookup_proof_total', { kind, proof });
+/** Who a lookup without an account came from, as far as counts go (`lookupClient`). */
+export type LookupClient = 'agent' | 'linux_chrome' | 'other';
+
+/** What let a lookup or detection without an account through, or that it was refused, and who it came from. */
+export function recordLookupProof(kind: 'lookup' | 'detection', proof: LookupProof, client: LookupClient = 'other'): void {
+  count(runtime.lookupProofTotal, 'lookup_proof_total', { kind, proof, client });
 }
 
 export function recordPublicParcelRead(outcome: 'ok' | 'not_found' | 'stopped'): void {

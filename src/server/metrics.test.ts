@@ -374,17 +374,19 @@ describe('prometheus carrier metrics', () => {
     expect(text).not.toContain('parcel_forgotten_total{kind="package",reason="expired"}');
   });
 
-  it('counts App Attest checks by kind, outcome and reason, and lookups by the proof they came with', async () => {
+  it('counts App Attest checks by kind, outcome and reason, and lookups by the proof they came with and who sent them', async () => {
     metrics.recordNativeVerification('attestation', 'rejected', 'environment', 'apple');
     metrics.recordNativeVerification('account_lookup', 'missing', 'legacy', 'apple');
     metrics.recordNativeVerification('account_lookup', 'missing', 'legacy', 'apple');
     metrics.recordLookupProof('lookup', 'app_attest');
     metrics.recordLookupProof('detection', 'turnstile');
+    metrics.recordLookupProof('lookup', 'refused', 'linux_chrome');
     const text = await scraped();
     expect(text).toContain('native_verification_total{kind="attestation",outcome="rejected",reason="environment",platform="apple"} 1');
     expect(text).toContain('native_verification_total{kind="account_lookup",outcome="missing",reason="legacy",platform="apple"} 2');
-    expect(text).toContain('lookup_proof_total{kind="lookup",proof="app_attest"} 1');
-    expect(text).toContain('lookup_proof_total{kind="detection",proof="turnstile"} 1');
+    expect(text).toContain('lookup_proof_total{kind="lookup",proof="app_attest",client="other"} 1');
+    expect(text).toContain('lookup_proof_total{kind="detection",proof="turnstile",client="other"} 1');
+    expect(text).toContain('lookup_proof_total{kind="lookup",proof="refused",client="linux_chrome"} 1');
   });
 
   it('counts delivery emails by how they ended and why, and nothing else', async () => {

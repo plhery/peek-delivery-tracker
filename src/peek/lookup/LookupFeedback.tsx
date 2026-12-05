@@ -6,6 +6,7 @@ import { Icon } from '../../components/Icon';
 import { useI18n, type MessageKey } from '../../i18n';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/paths';
+import { assistantsPath } from '../../assistants/paths';
 import { amazonOrdersUrl } from '../../lib/amazon';
 import { trackAction } from '../../lib/analytics';
 import { onIPad } from '../../lib/appStore';
@@ -15,7 +16,7 @@ import { useNumberRefusal } from '../../lib/numberRefusal';
 import { forgetPostcode } from '../../lib/postcodeMemory';
 import { PHONE_APP_CHECK_SOURCE, phoneAppLink } from '../../lib/phoneApp';
 import { lettersPostcode, postcodeExample } from '../../lib/postcodeExample';
-import { useAppStore } from '../../SiteContext';
+import { useAppStore, useSite } from '../../SiteContext';
 import type { CarrierId } from '../../types';
 import { usePeekSession } from '../session';
 import { DoorNote } from './DoorNote';
@@ -249,12 +250,23 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
     {trouble === 'verification' && <DoorNote icon="refresh" tone="warm" title={t('door.verification.title')} urgent>
       <p>{t('door.verification.body')}</p>
       <CheckFreeApp />
+      <AssistantsWayIn />
     </DoorNote>}
     {state.paste && <DoorNote icon="clipboard" title={t('door.paste.blocked.title')} urgent>
       <p>{t(state.paste === 'empty' ? 'door.paste.empty' : state.paste === 'share-failed' ? 'add.shareFailed'
         : state.paste === 'share-too-large' ? 'add.shareTooLarge' : pointer === 'touch' ? 'door.paste.blocked.touch' : 'door.paste.blocked.keys')}</p>
     </DoorNote>}
   </div>;
+}
+
+/**
+ * Under a failed browser check, the way in for an assistant, which needs none: the automated browsers whose check fails
+ * read it. Only where assistants can connect.
+ */
+function AssistantsWayIn() {
+  const { t, locale } = useI18n();
+  if (!useSite().assistants) return null;
+  return <p className="door-note__agents">{t('door.verification.agents')} <a href={assistantsPath(locale)}>{t('assistants.page.title')}</a></p>;
 }
 
 /** A phone or tablet, by what its browser says: one the site's apps run on. */

@@ -1282,6 +1282,7 @@
   "door.verification.body": "Não foi possível concluir a verificação. Faz a verificação se aparecer e tenta novamente. O teu número continua aqui.",
   "door.verification.app.title": "Acompanha-a na app Peek",
   "door.verification.app.body": "Normalmente, a app não precisa desta verificação.",
+  "door.verification.agents": "Os assistentes de IA têm um acesso próprio ao Peek, sem esta verificação:",
   "native.verification.title": "Uma verificação rápida",
   "add.checkingServices": "A verificar serviços de seguimento…",
   "add.historyFound": "Histórico encontrado. O Peek confirma a transportadora depois de guardares.",

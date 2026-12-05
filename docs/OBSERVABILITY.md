@@ -46,7 +46,7 @@ that was not signed, `unsigned` when the app says it verifies but could not sign
 and `legacy` from builds that never sign. Browsers sign nothing and are not
 counted. `native_verification_total` counts the same. Neither has a key identifier, challenge, assertion, address or
 parcel input. `lookup_proof_total` counts what let each anonymous lookup or
-detection through. Verification, anonymous lookup and detection endpoints omit the incoming request
+detection through, and who sent it, from its headers only. Verification, anonymous lookup and detection endpoints omit the incoming request
 from error reports because their headers can carry verification credentials.
 
 Each carrier refresh leaves a trace in three places:
@@ -1294,7 +1294,7 @@ dashboard's failure panels leave out.
 | `public_detection_total` (outcome) | Detections without an account that needed a carrier's answer: `asked`, or refused first as `limited_burst`, `limited_daily` or `limited_global` |
 | `native_verification_total` (kind, outcome, reason, platform) | App Attest and Android attestation checks, as the `native_verification` log line names them; `reason` is `none` when there is nothing to explain, and an Android key's verdict when it is verified, limited or ignored |
 | `android_attestation_total` (key, play, mode) | Android key registrations by what the key attestation gave (`strong`, `basic` or its failure) and the Play Integrity token (`strong`, `basic`, its failure, `absent` or `unconfigured`), in `log` or `enforce` mode |
-| `lookup_proof_total` (kind, proof) | What let a `lookup` or `detection` without an account through: `app_attest`, `key_attestation` or `play_integrity` (Android), `turnstile` (a browser proof) or `none` (no verification configured), or that it was `refused` |
+| `lookup_proof_total` (kind, proof, client) | What let a `lookup` or `detection` without an account through: `app_attest`, `key_attestation` or `play_integrity` (Android), `turnstile` (a browser proof) or `none` (no verification configured), or that it was `refused`; and who sent it: `agent` (headers that say a browser is automated: Cloudflare Browser Run's, a Web Bot Auth signature), `linux_chrome` (Chrome on desktop Linux, which the automated visitors on Cloudflare's network and cloud hosts use) or `other`. Grafana's refusals by automated browsers are the first two, the others hold the readers |
 | `public_parcel_read_total` (outcome) | Reads of a parcel link: `ok`, `not_found` or `stopped` (its sharing was stopped) |
 | `peek_ai_served_total` (says) | Parcels served with a Peek AI estimate, by what it says (`not_today`, `by_time`, `by_day`…), each counted once a day for each call however often a list left open asks for it: zero while the routes have no model |
 | `place_country_implausible_total` (carrier) | Scans served whose words name a country the parcel could not have reached and left in the time between the scans around it (a region's code after a comma read as a country, as "EXAMPLE TOWN, BO" between scans in Italy), which the passport then doesn't count (`writtenPlaces` in [`eventPlaces.ts`](../src/server/eventPlaces.ts)): each scan once per server process, by the carrier whose words they are (the parcel's for a universal provider's copy). No alert |

@@ -215,7 +215,7 @@ describe('native verification', () => {
     const events = () => lines.map((line) => JSON.parse(line) as Record<string, unknown>).filter((line) => line.event === 'native_verification');
     const rejectedSignature = 'native_verification_total{kind="detection",outcome="rejected",reason="signature",platform="apple"}';
     const verifiedLookup = 'native_verification_total{kind="lookup",outcome="verified",reason="none",platform="apple"}';
-    const attested = 'lookup_proof_total{kind="lookup",proof="app_attest"}';
+    const attested = 'lookup_proof_total{kind="lookup",proof="app_attest",client="other"}';
     const before = [await series(rejectedSignature), await series(verifiedLookup), await series(attested)];
     const req = await signedRequest();
     await expect(verifyNativeRequest(new Request('https://peek.example/api/public/detect', req), service, signedBody)).rejects.toMatchObject({ status: 403 });

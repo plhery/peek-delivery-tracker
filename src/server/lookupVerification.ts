@@ -3,7 +3,7 @@ import 'server-only';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { clientIp, clientNetwork, HttpError } from './api';
-import { recordLookupProof, type LookupProof } from './metrics';
+import { recordLookupProof, type LookupClient, type LookupProof } from './metrics';
 import { logOperationalEvent } from './observability';
 import { requestHostname } from './siteHosts';
 import { appPlatform, hasNativeAssertion, proofKind, verifyNativeRequest, type NativePlatform } from './nativeVerification';
@@ -20,6 +20,24 @@ const MOVED_PROOFS = 10_000;
 const PROOF = /^(\d{10})\.([A-Za-z0-9_-]{22})\.([046][A-Za-z0-9_-]{11})\.([A-Za-z0-9_-]{43})$/;
 
 type Refusal = 'missing' | 'malformed' | 'bad_signature' | 'expired' | 'too_many_networks';
+
+/**
+ * Headers that say a request comes from an automated browser: those Cloudflare's Browser Run adds to every request its
+ * browsers make, which their users cannot remove, and the agent of a Web Bot Auth signature.
+ */
+const AGENT_HEADERS = ['cf-brapi-request-id', 'cf-brapi-devtools', 'cf-biso-devtools', 'cf-biso-request-id', 'signature-agent'];
+
+/**
+ * Who a lookup without an account comes from, for `lookup_proof_total` only, never to let it through or stop it:
+ * `agent` when it says it is automated (`AGENT_HEADERS`), `linux_chrome` for Chrome on desktop Linux, the browser the
+ * automated visitors whose check fails on Cloudflare's network and cloud hosts present (a few readers too), and
+ * `other` for the rest, readers and the apps.
+ */
+export function lookupClient(request: Pick<Request, 'headers'>): LookupClient {
+  if (AGENT_HEADERS.some((name) => request.headers.has(name))) return 'agent';
+  const agent = request.headers.get('user-agent') ?? '';
+  return /\bLinux\b/.test(agent) && /\bChrome\/\d/.test(agent) && !/Android|CrOS/.test(agent) ? 'linux_chrome' : 'other';
+}
 
 export function turnstileSettings(env: Record<string, string | undefined> = process.env) {
   const siteKey = env.TURNSTILE_SITE_KEY?.trim();
@@ -145,12 +163,12 @@ export interface LookupVerification {
  * `limited` with `Retry-After`, or `refused`): the key never stops what the
  * browser check lets through. `body` is the request body as read: the request's
  * own body is already used. `lookup_proof_total` counts what let each request
- * through, or its refusal.
+ * through, or its refusal, and who it came from (`lookupClient`).
  */
 export async function verifyLookupRequest(request: Request, service: SupabaseServiceClient, body: Uint8Array): Promise<LookupVerification> {
   const kind = proofKind(request);
   const passed = (proof: LookupVerification['proof']): LookupVerification => {
-    recordLookupProof(kind, proof);
+    recordLookupProof(kind, proof, lookupClient(request));
     return { proof, app: appPlatform(request) };
   };
   if (!turnstileSettings()) return passed('none');
@@ -164,7 +182,7 @@ export async function verifyLookupRequest(request: Request, service: SupabaseSer
     }
     return passed(requireLookupProof(request));
   } catch (error) {
-    if (error instanceof HttpError && (error.status === 403 || error.status === 429)) recordLookupProof(kind, 'refused');
+    if (error instanceof HttpError && (error.status === 403 || error.status === 429)) recordLookupProof(kind, 'refused', lookupClient(request));
     throw error;
   }
 }

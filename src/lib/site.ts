@@ -22,6 +22,8 @@ export interface Site {
   appStoreHeldBack?: boolean;
   /** The Android app, or null. */
   android: AndroidApp | null;
+  /** Whether assistants can connect (`ASSISTANT_ACCOUNTS`): the page on connecting one is served. Absent, they can't. */
+  assistants?: boolean;
   /** Where the code lives. */
   source: string;
   /** Whether the landing names its author and the other sites they make (`AUTHOR_LINKS`). */

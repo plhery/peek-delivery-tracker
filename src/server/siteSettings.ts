@@ -3,6 +3,7 @@ import type { AndroidApp } from '../lib/androidTest';
 import type { AppStoreApp } from '../lib/appStore';
 import { PLAIN_SITE, type Site } from '../lib/site';
 import { UPSTREAM_SOURCE } from '../lib/source';
+import { assistantsConfigured } from './assistants/settings';
 import { guidePagesOn } from './guideSettings';
 import { canonicalOrigin } from './siteHosts';
 
@@ -129,5 +130,6 @@ export function siteSettings(env: NodeJS.ProcessEnv = process.env): Site {
     author: authorLinksOn(env),
     legalPages: legalPagesOn(env),
     privacy: privacyAddress(env),
+    ...(assistantsConfigured(env) ? { assistants: true } : {}),
   };
 }

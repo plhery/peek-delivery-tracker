@@ -166,6 +166,9 @@ html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .doo
 .door-note__action + .door-note__action { margin-top: 0; }
 /* The app, offered under a failed browser check on a phone or a tablet, across the note. */
 .door-note__app { justify-self: stretch; margin-top: 8px; }
+/* The way in for assistants, under a failed browser check: a quiet line after what readers need. */
+.door-note__text .door-note__agents { margin-top: 4px; font-size: 11.5px; }
+.door-note__agents a { color: inherit; font-weight: 600; }
 .door-shapes { margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
 .door-shapes h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
 .door-shapes ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }

@@ -1282,6 +1282,7 @@
   "door.verification.body": "Verification couldn’t finish. Complete the check if it appears, then try again. Your number is still here.",
   "door.verification.app.title": "Track it in the Peek app",
   "door.verification.app.body": "The app usually needs no browser check.",
+  "door.verification.agents": "AI assistants have their own way into Peek, with no browser check:",
   "native.verification.title": "A quick check",
   "add.checkingServices": "Checking tracking services…",
   "add.historyFound": "Tracking history found. Peek will confirm the carrier after saving.",

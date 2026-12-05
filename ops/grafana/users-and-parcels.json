@@ -1094,7 +1094,7 @@
       "type": "timeseries",
       "id": 30,
       "title": "Lookups by proof, daily",
-      "description": "Lookups without an account each day, from Prometheus, by what let them through: app_attest is the iPhone app, key_attestation and play_integrity the Android app, turnstile the web; refused were stopped. The counters restart with each deploy.",
+      "description": "Lookups without an account each day, from Prometheus, by what let them through: app_attest is the iPhone app, key_attestation and play_integrity the Android app, turnstile the web; refused were stopped. Refused by automated browsers: Chrome on desktop Linux, which the automated visitors on Cloudflare's network and cloud hosts use, and browsers that say they are automated (Cloudflare Browser Run, Web Bot Auth); refused, others holds the readers. The counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -1112,8 +1112,28 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (proof) (increase(lookup_proof_total{kind=\"lookup\"}[1d]))",
+          "expr": "sum by (proof) (increase(lookup_proof_total{kind=\"lookup\",proof!=\"refused\"}[1d]))",
           "legendFormat": "{{proof}}",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "B",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client!~\"agent|linux_chrome\"}[1d]))",
+          "legendFormat": "refused, others",
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "C",
+          "expr": "sum(increase(lookup_proof_total{kind=\"lookup\",proof=\"refused\",client=~\"agent|linux_chrome\"}[1d]))",
+          "legendFormat": "refused by automated browsers",
           "range": true
         }
       ],
@@ -1219,7 +1239,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "refused"
+              "options": "refused, others"
             },
             "properties": [
               {
@@ -1227,6 +1247,21 @@
                 "value": {
                   "mode": "fixed",
                   "fixedColor": "#9085e9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "refused by automated browsers"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#c9c6f4"
                 }
               }
             ]

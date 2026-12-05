@@ -5,7 +5,7 @@ import { POST as lookup } from '../../app/api/public/parcels/route';
 import { POST as detect } from '../../app/api/public/detect/route';
 import { SupabaseServiceClient } from './supabase';
 import * as amazon from './amazonShippingEligibility';
-import { requireLookupProof, turnstileSettings, verifyLookupBrowser, verifyLookupRequest } from './lookupVerification';
+import { lookupClient, requireLookupProof, turnstileSettings, verifyLookupBrowser, verifyLookupRequest } from './lookupVerification';
 import { metricsText } from './metrics';
 
 const request = (proof?: string, ip = '192.0.2.8', hostname = 'peek.example') => new NextRequest(`https://${hostname}/api/public/parcels`, {
@@ -191,8 +191,8 @@ describe('lookup verification', () => {
   it('counts which proof let each lookup or detection through, or its refusal', async () => {
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const service = new SupabaseServiceClient('https://database.example', 'test-service-key');
-    const names = [...['turnstile', 'refused', 'none'].map((proof) => `lookup_proof_total{kind="lookup",proof="${proof}"}`),
-      'lookup_proof_total{kind="detection",proof="refused"}'];
+    const names = [...['turnstile', 'refused', 'none'].map((proof) => `lookup_proof_total{kind="lookup",proof="${proof}",client="other"}`),
+      'lookup_proof_total{kind="detection",proof="refused",client="other"}'];
     const before: number[] = [];
     for (const name of names) before.push(await series(name));
     const { proof } = await verifyLookupBrowser(request(), 'one-use-token');
@@ -210,6 +210,29 @@ describe('lookup verification', () => {
     const after: number[] = [];
     for (const name of names) after.push(await series(name));
     expect(after.map((value, index) => value - before[index]!)).toEqual([1, 1, 1, 1]);
+  });
+
+  it('counts a refusal by who it came from: an automated browser that says so, Chrome on desktop Linux, or anyone else', async () => {
+    const linux = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
+    const client = (headers: Record<string, string>) => lookupClient(new NextRequest('https://peek.example/api/public/parcels', { headers }));
+    expect(client({ 'User-Agent': linux })).toBe('linux_chrome');
+    expect(client({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/158.0.0.0 Safari/537.36', 'cf-brapi-devtools': 'session' })).toBe('agent');
+    expect(client({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/158.0.0.0', 'Signature-Agent': '"https://agent.example"' })).toBe('agent');
+    for (const agent of ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36',
+      'Mozilla/5.0 (X11; CrOS x86_64 16000.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',
+      'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0', 'PeekDeliveryTracker/1 okhttp/5.1.0 Android/16']) {
+      expect(client({ 'User-Agent': agent })).toBe('other');
+    }
+    expect(client({})).toBe('other');
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const refused = 'lookup_proof_total{kind="lookup",proof="refused",client="linux_chrome"}';
+    const before = await series(refused);
+    const browser = request();
+    browser.headers.set('User-Agent', linux);
+    await expect(verifyLookupRequest(browser, new SupabaseServiceClient('https://database.example', 'test-service-key'), new Uint8Array()))
+      .rejects.toMatchObject({ status: 403 });
+    expect(await series(refused)).toBe(before + 1);
   });
 
   it('asks the app for a proof before it spends a lookup or detection allowance', async () => {

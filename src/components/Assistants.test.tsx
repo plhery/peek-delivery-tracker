@@ -133,19 +133,20 @@ describe('assistants in Settings', () => {
       + 'allowed Peek, select Connect again to save it.',
     );
     expect(screen.getByRole('link', { name: 'Developer Mode' })).toHaveAttribute('href', 'https://gemini.google.com/devmode');
-    // OpenClaw saves Peek from a terminal while its Gateway is stopped, with the address in the command to type.
+    // OpenClaw saves Peek from a terminal beside its running Gateway, with the address in the command to type.
     await user.click(screen.getByText('OpenClaw'));
     const openClaw = named('OpenClaw');
     expect(Array.from(openClaw?.querySelectorAll('li') ?? []).map((step) => step.textContent)).toEqual([
-      'Stop OpenClaw’s Gateway with openclaw gateway stop, then add Peek with openclaw mcp set peek '
+      'Add Peek to OpenClaw with openclaw mcp set peek '
       + '\'{"url":"https://peek.example/mcp","transport":"streamable-http","auth":"oauth"}\'.',
       'Run openclaw mcp login peek and open the link it prints.',
       'Sign in to Peek when it asks, then select Allow.',
-      'Start the Gateway again with openclaw gateway start, then ask your agent about your parcels.',
+      'Then ask your agent about your parcels.',
     ]);
     expect(openClaw?.querySelector('.assistants__fallback')).toHaveTextContent(
-      'If your browser is on another device, the page it opens after you sign in won’t load: finish with the code in that '
-      + 'page’s address, as OpenClaw explains in the terminal.',
+      'If your browser is on another device, the page it opens after you sign in won’t load: copy that page’s full address '
+      + 'and run openclaw mcp login peek --callback-url followed by it, in quotes. Before OpenClaw v2026.12.1, stop the Gateway '
+      + 'with openclaw gateway stop first and start it again with openclaw gateway start once you’re signed in.',
     );
     const login = screen.getByText('openclaw mcp login peek');
     expect(login.tagName).toBe('CODE');

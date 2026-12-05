@@ -683,7 +683,6 @@ final class AssistantsTests: XCTestCase {
         let text = openClaw.steps[0].text(localizer, address: address)
         let code = text.runs.filter { $0.inlinePresentationIntent == .code }.map { String(text[$0.range].characters) }
         XCTAssertEqual(code, [
-            "openclaw gateway stop",
             "openclaw mcp set peek '{\"url\":\"\(address)\",\"transport\":\"streamable-http\",\"auth\":\"oauth\"}'",
         ])
         let claude = try XCTUnwrap(AssistantSetup.bundled.first { $0.name == "Claude" })

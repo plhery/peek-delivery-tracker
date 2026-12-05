@@ -4,7 +4,7 @@ description: Liga o Peek ao ChatGPT, Claude ou Gemini e pergunta onde estão as 
 slug: seguir-encomendas-chatgpt-claude-gemini
 picture: O Pip, a encomenda com cara, a espreitar de uma janela de conversa num portátil, onde uma pergunta sobre as encomendas desta semana recebe uma lista curta como resposta.
 published: 2026-11-19
-updated: 2026-12-02
+updated: 2026-12-05
 ---
 
 Podes seguir as tuas encomendas no Claude, no ChatGPT ou no Gemini se os ligares ao [Peek](/), um serviço gratuito de seguimento de encomendas: o assistente pode então dizer-te onde estão as tuas encomendas e adicionar os números de seguimento que lhe deres. Precisas de uma conta Peek, e cada assistente decide quem pode: o Claude em qualquer plano, o ChatGPT num plano Plus, Pro, Business, Enterprise ou Edu, o Gemini em inglês (nos EUA para adultos com uma conta Google pessoal, noutros países através do seu «Developer Mode»), e o OpenClaw para quem o executa. O Peek marca a funcionalidade como «Beta», por isso ainda pode mudar.
@@ -72,16 +72,17 @@ Fora dos EUA, as «Settings» do Gemini não têm «Connected Apps». Aí, adici
 
 ### OpenClaw
 
-O OpenClaw é um assistente que tu próprio executas, no teu computador ou servidor. Adicionas o Peek a partir de um terminal nessa máquina, e os agentes dele passam a usar a tua conta do Peek em todas as conversas, seja com quem for. Os comandos `openclaw mcp set` e `openclaw mcp login` não funcionam enquanto o Gateway dele estiver ligado, por isso paras primeiro o Gateway:
+O OpenClaw é um assistente que tu próprio executas, no teu computador ou servidor. Adicionas o Peek a partir de um terminal nessa máquina, e os agentes dele passam a usar a tua conta do Peek em todas as conversas, seja com quem for.
 
 :::steps
-- Para o Gateway | Executa `openclaw gateway stop`.
 - Adiciona o Peek | Executa `openclaw mcp set peek '{"url":"https://peektracker.com/mcp","transport":"streamable-http","auth":"oauth"}'`.
 - Inicia sessão no Peek | Executa `openclaw mcp login peek` e abre a ligação que o comando mostra. O Peek chama-lhe «OpenClaw MCP»: escolhe o que pode fazer e seleciona «Permitir».
-- Volta a iniciar o Gateway | Executa `openclaw gateway start` e depois pergunta ao teu agente pelas tuas encomendas.
+- Pergunta ao teu agente | Envia-lhe uma mensagem sobre as tuas encomendas. Não é preciso reiniciar o Gateway.
 :::
 
-Se o teu navegador estiver noutro dispositivo, a página que ele abre depois de iniciares sessão não carrega: termina com o código que está no endereço dela, como o OpenClaw explica no terminal.
+Se o teu navegador estiver noutro dispositivo, a página que ele abre depois de iniciares sessão não carrega: copia o endereço completo dela e executa `openclaw mcp login peek --callback-url '<endereço>'`.
+
+Antes do OpenClaw v2026.12.1, `openclaw mcp set` e `openclaw mcp login` não funcionam enquanto o Gateway estiver ligado: para primeiro o Gateway com `openclaw gateway stop` e volta a iniciá-lo com `openclaw gateway start` depois de iniciares sessão.
 
 ## O que lhe posso pedir?
 
@@ -156,7 +157,8 @@ Há mais casos em «Se algo correr mal», na [página dos assistentes do Peek](h
 - [OpenAI Help Center: Connecting custom MCP servers in ChatGPT (em inglês)](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) – Business, Enterprise e Edu, e quem pode adicionar um num espaço de trabalho
 - [Gemini Apps Help: Connect & manage custom apps for Gemini Apps (em inglês)](https://support.google.com/gemini/answer/17209137?hl=en&co=GENIE.Platform%3DDesktop) – quem pode ligar uma app personalizada, histórico ativado, inglês, ligação na web
 - [Google for Developers: Test, debug, and evaluate in Gemini Apps Developer Mode (em inglês)](https://developers.google.com/connected-apps/mcp/dev-mode/usage) – abrir o Developer Mode, adicionar um servidor como app personalizada, as suas janelas e botões
-- [OpenClaw: Transports and OAuth (em inglês)](https://docs.openclaw.ai/cli/mcp/transports) – guardar um servidor com OAuth, `openclaw mcp login`, terminar com o código, um início de sessão partilhado
-- [OpenClaw: Connect MCP servers (em inglês)](https://docs.openclaw.ai/tools/mcp) – os agentes usam as ferramentas de um servidor guardado
-- [OpenClaw no GitHub: os comandos MCP e o Gateway (em inglês)](https://github.com/openclaw/openclaw/blob/v2026.11.5/src/cli/mcp-cli-state-owner.ts) – `mcp set` e `mcp login` recusados enquanto o Gateway está ligado
+- [OpenClaw: Transports and OAuth (em inglês)](https://docs.openclaw.ai/cli/mcp/transports) – guardar um servidor com OAuth, `openclaw mcp login` com o Gateway ligado, `--callback-url`, um início de sessão partilhado
+- [OpenClaw: Connect MCP servers (em inglês)](https://docs.openclaw.ai/tools/mcp) – os agentes usam as ferramentas de um servidor guardado a partir da mensagem seguinte
+- [OpenClaw no GitHub: os comandos MCP e o Gateway (em inglês)](https://github.com/openclaw/openclaw/blob/v2026.12.1/src/cli/mcp-cli-state-owner.ts) – `mcp set` guardado através do Gateway ligado
+- [OpenClaw no GitHub: o início de sessão em servidores MCP (em inglês)](https://github.com/openclaw/openclaw/blob/v2026.12.1/src/cli/mcp-cli-oauth.ts) – `mcp login` com o Gateway ligado, e `--callback-url`
 :::

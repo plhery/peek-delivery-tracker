@@ -21,15 +21,16 @@ export interface AssistantSetup { name: string; lead: SetupLine; who: SetupLine;
  * How to add Peek to each assistant, from shared/assistant-setups.json, which the apps read too. Its steps come from
  * each assistant's own help pages: Peek Parcel Tracker's page in Claude's connector directory and Anthropic's "Use
  * connectors to extend Claude's capabilities", with "Get started with custom connectors using remote MCP" for the
- * custom connector Claude falls back on; OpenAI's "Add custom MCP server", "Connect and test your plugin" and "Plugins in
- * ChatGPT", with its plans from ChatGPT's pricing page, where a custom MCP server comes under "Developer mode"; Google's
- * "Connect & manage custom apps for Gemini Apps", with "Test, debug, and evaluate in Gemini Apps Developer Mode" for the
- * Developer Mode that adds Peek outside the US; and OpenClaw's "Transports and OAuth" and "Manage saved MCP servers"
- * (docs.openclaw.ai/cli/mcp), whose commands its released CLI runs only while the Gateway is stopped. Home Assistant
- * connects through Peek's integration (github.com/plhery/peek-ha), whose README gives its steps, named as Home
- * Assistant 2026.11 does. Their menus, buttons and commands are named in English, as those pages give them; `lead` says
- * the one thing to do, `who` which plans and places can, and `fallback` what to do where the steps don't apply.
- * Settings shows them, and so does the page on connecting an assistant.
+ * custom connector Claude falls back on; OpenAI's "Add custom MCP server", "Connect and test your plugin" and "Plugins
+ * in ChatGPT", with its plans from ChatGPT's pricing page, where a custom MCP server comes under "Developer mode";
+ * Google's "Connect & manage custom apps for Gemini Apps", with "Test, debug, and evaluate in Gemini Apps Developer
+ * Mode" for the Developer Mode that adds Peek outside the US; and OpenClaw's "Transports and OAuth" and "Manage saved
+ * MCP servers" (docs.openclaw.ai/cli/mcp), whose commands run beside its Gateway since v2026.12.1 (before, only while
+ * it is stopped, which the fallback still says). Home Assistant connects through Peek's integration
+ * (github.com/plhery/peek-ha), whose README gives its steps, named as Home Assistant 2026.11 does. Their menus, buttons
+ * and commands are named in English, as those pages give them; `lead` says the one thing to do, `who` which plans and
+ * places can, and `fallback` what to do where the steps don't apply. Settings shows them, and so does the page on
+ * connecting an assistant.
  */
 export const ASSISTANT_SETUPS = setups.setups as unknown as readonly AssistantSetup[];
 

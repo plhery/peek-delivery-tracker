@@ -88,7 +88,6 @@ class AssistantsTests {
         val code = setup("OpenClaw").steps[0].pieces(localizer, address).filterIsInstance<SetupPiece.Command>().map { it.text }
         assertEquals(
             listOf(
-                "openclaw gateway stop",
                 "openclaw mcp set peek '{\"url\":\"$address\",\"transport\":\"streamable-http\",\"auth\":\"oauth\"}'",
             ),
             code,

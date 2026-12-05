@@ -56,13 +56,16 @@
       "who": ["assistants.setup.openclaw.who"],
       "steps": [
         ["assistants.setup.openclaw.open", {
-          "stop": { "command": "openclaw gateway stop" },
           "set": { "command": "openclaw mcp set peek '{\"url\":\"{{address}}\",\"transport\":\"streamable-http\",\"auth\":\"oauth\"}'" }
         }],
         ["assistants.setup.openclaw.add", { "login": { "command": "openclaw mcp login peek" } }],
-        ["assistants.setup.openclaw.use", { "start": { "command": "openclaw gateway start" } }]
+        ["assistants.setup.openclaw.use"]
       ],
-      "fallback": ["assistants.setup.openclaw.remote"]
+      "fallback": ["assistants.setup.openclaw.remote", {
+        "callback": { "command": "openclaw mcp login peek --callback-url" },
+        "stop": { "command": "openclaw gateway stop" },
+        "start": { "command": "openclaw gateway start" }
+      }]
     },
     {
       "name": "Home Assistant",

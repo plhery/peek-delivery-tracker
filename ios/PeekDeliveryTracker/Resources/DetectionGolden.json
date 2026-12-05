@@ -38360,6 +38360,14 @@
     ]
   },
   {
+    "input": "2612019999CHRPAB12NO",
+    "carrier": "boxtal",
+    "confidence": "high",
+    "candidates": [
+      "boxtal"
+    ]
+  },
+  {
     "input": "26120307",
     "carrier": "unknown",
     "confidence": "low",
@@ -47406,8 +47414,13 @@
   {
     "input": "363C38-8B1AA496",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "e24metro-ca"
+    ],
+    "asked": [
+      "e24metro-ca"
+    ]
   },
   {
     "input": "36406704",
@@ -49619,10 +49632,12 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "e24metro-ca",
       "kuayuan-express"
     ],
     "asked": [
-      "kuayuan-express"
+      "kuayuan-express",
+      "e24metro-ca"
     ]
   },
   {
@@ -83026,8 +83041,13 @@
   {
     "input": "9336E1-D96ECADC",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "e24metro-ca"
+    ],
+    "asked": [
+      "e24metro-ca"
+    ]
   },
   {
     "input": "935911449-0",
@@ -91266,6 +91286,17 @@
     ]
   },
   {
+    "input": "BTP_99998SNR9A9",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "better-trucks"
+    ],
+    "asked": [
+      "better-trucks"
+    ]
+  },
+  {
     "input": "BTS_0018P2LD557",
     "carrier": "unknown",
     "confidence": "none",
@@ -92957,6 +92988,17 @@
     "confidence": "high",
     "candidates": [
       "spring-gds"
+    ]
+  },
+  {
+    "input": "CH129999999974",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "speedaf"
+    ],
+    "asked": [
+      "speedaf"
     ]
   },
   {
@@ -100345,7 +100387,11 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "e24metro-ca",
       "fastship-th"
+    ],
+    "asked": [
+      "e24metro-ca"
     ]
   },
   {
@@ -103352,6 +103398,17 @@
     ]
   },
   {
+    "input": "H3SPKZ48271KR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "shipter"
+    ],
+    "asked": [
+      "shipter"
+    ]
+  },
+  {
     "input": "H5002649686",
     "carrier": "unknown",
     "confidence": "low",
@@ -104035,9 +104092,11 @@
   },
   {
     "input": "HUA005816254YQ",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "hua-express",
+    "confidence": "high",
+    "candidates": [
+      "hua-express"
+    ]
   },
   {
     "input": "HV520454959JF",
@@ -111644,6 +111703,32 @@
     ]
   },
   {
+    "input": "N25T4D9999999974",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "uniuni",
+      "neighbour-express"
+    ],
+    "asked": [
+      "uniuni",
+      "neighbour-express"
+    ]
+  },
+  {
+    "input": "N26T2D9999999981",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "uniuni",
+      "neighbour-express"
+    ],
+    "asked": [
+      "uniuni",
+      "neighbour-express"
+    ]
+  },
+  {
     "input": "N4Q5C3N7D6",
     "carrier": "unknown",
     "confidence": "low",
@@ -116179,6 +116264,17 @@
     "candidates": []
   },
   {
+    "input": "QWRTZP9LK999XVBNM",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "joom-logistics"
+    ],
+    "asked": [
+      "joom-logistics"
+    ]
+  },
+  {
     "input": "QYEAA1999999980YQ",
     "carrier": "unknown",
     "confidence": "low",
@@ -116469,8 +116565,8 @@
   },
   {
     "input": "R999999999999999999999980",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "australia-post",
+    "confidence": "high",
     "candidates": [
       "australia-post"
     ]

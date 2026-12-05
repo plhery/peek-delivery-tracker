@@ -3853,6 +3853,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^JY\\d{2}CA\\d{2}A\\d{9}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^N\\d{2}T\\dD\\d{10}$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "https://www.uniuni.com/tracking/?no={trackingNumber}",
@@ -4961,7 +4965,7 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^R\\d{24}$",
-        "confidence": "low"
+        "confidence": "high"
       },
       {
         "pattern": "^[CEL][A-Z]\\d{9}AU$",
@@ -6271,7 +6275,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^E[ESX][A-Z0-9]{26}$",
+        "pattern": "^E[ESX]\\d{13}[A-Z0-9]{13}$",
         "confidence": "high"
       }
     ],
@@ -11243,7 +11247,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^BTPA[0-9A-Z]{11}$",
+        "pattern": "^BTP[A_][0-9A-Z]{11}$",
         "confidence": "low"
       }
     ],
@@ -17101,11 +17105,11 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?:AE|CV|EG|GH|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}$",
+        "pattern": "^(?:AE|CH|CV|EG|GH|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}$",
         "confidence": "low"
       },
       {
-        "pattern": "^(?:AE|CV|EG|GH|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}T$",
+        "pattern": "^(?:AE|CH|CV|EG|GH|IE|KE|KZ|MA|MU|MV|NG|PK|RE|RW|SA|TR|UG|ZA|ZM)\\d{12}T$",
         "confidence": "high"
       },
       {
@@ -26486,7 +26490,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Toronto",
     "tracking": {
       "mode": "automatic",
-      "adapter": "neighbour-express"
+      "adapter": "neighbour-express",
+      "recognitionRank": 661
     },
     "trackingUrlTemplate": "https://neighbourexpress.com/track?no={trackingNumber}",
     "linkRules": [
@@ -26502,7 +26507,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^N\\d{2}T\\dD\\d{10}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://neighbourexpress.com/track",
     "helpUrl": "https://neighbourexpress.com/support"
   },
@@ -34418,7 +34428,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{4}[A-Z]{4}[A-Z0-9]{4}FR$",
+        "pattern": "^\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{4}[A-Z]{4}[A-Z0-9]{4}[A-Z]{2}$",
         "confidence": "high"
       }
     ],
@@ -35099,7 +35109,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "joom-logistics"
+      "adapter": "joom-logistics",
+      "recognitionRank": 579
     },
     "trackingUrlTemplate": "https://joomlogistics.com/en/track?id={trackingNumber}",
     "linkRules": [
@@ -35114,7 +35125,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[A-Z]{6}\\d[A-Z]{2}\\d{3}[A-Z]{5}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://joomlogistics.com/en/track"
   },
   "parcel-one": {
@@ -38812,7 +38828,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^H3[A-Z]{2}\\d{5,6}KR$",
+        "pattern": "^H3(?:[A-Z]{2}){1,2}\\d{5,6}KR$",
         "confidence": "low"
       }
     ],
@@ -42998,10 +43014,17 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Toronto",
     "tracking": {
       "mode": "automatic",
-      "adapter": "e24metro-ca"
+      "adapter": "e24metro-ca",
+      "recognitionRank": 89
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?=(?:\\d*[A-F]){2})[0-9A-F]{14}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      }
+    ],
     "trackingUrlTemplate": "https://tracking-ca.fareye.co/universal-search?encodedString=Qg8NNI2PxmSa3TWy2asu6u3MzTI0ThS54ELjfozEWy2Wvg%3D%3D&lang=en&param1={trackingNumber}",
     "trackingSearchUrl": "https://tracking-ca.fareye.co/universal-search?encodedString=Qg8NNI2PxmSa3TWy2asu6u3MzTI0ThS54ELjfozEWy2Wvg%3D%3D&lang=en",
     "helpUrl": "https://www.metroscg.com/contact-us/"
@@ -66604,7 +66627,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^HUA\\d{9}YQ$",
+        "confidence": "high"
+      }
+    ],
     "trackingUrlTemplate": "http://159.75.210.47:8082/trackIndex.htm?documentCode={trackingNumber}",
     "trackingSearchUrl": "http://159.75.210.47:8082/trackIndex.htm"
   },

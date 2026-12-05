@@ -6,7 +6,7 @@ published: 2026-12-04
 updated: 2026-12-04
 ---
 
-Sledite paketu ZTO Express (中通快递, Zhongtong) na celinski Kitajskem tako, da prilepite njegovo 12-mestno ali 14-mestno (začne se s `7`) številko tovornega lista (`运单号`) v zgornje polje ali v [kitajski sledilnik ZTO](https://www.zto.com/check). ZTO, ustanovljen v Šanghaju 8. maja 2002 (38,52 milijarde paketov leta 2025), prenaša pakete znotraj Kitajske, na primer spletna naročila na naslov na Kitajskem ali v skladišče posrednika, kjer `已签收` („Signed for“) pomeni, da ga je prejel posrednik. Mednarodne pošiljke potekajo prek [ZTO International](carrier:zto-international) s številkami `771` na ztoglobal.com, številka podpore ZTO na celinski Kitajskem pa je `95311`.
+Sledite paketu ZTO Express (中通快递, Zhongtong) na celinskem Kitajskem tako, da prilepite njegovo 12-mestno ali 14-mestno (začne se s `7`) številko tovornega lista (`运单号`) v zgornje polje ali v [kitajski sledilnik ZTO](https://www.zto.com/check). ZTO, ustanovljen v Šanghaju 8. maja 2002 (38,52 milijarde paketov leta 2025), prenaša pakete znotraj Kitajske, na primer spletna naročila na naslov na Kitajskem ali v skladišče posrednika, kjer `已签收` („Signed for“) pomeni, da ga je prejel posrednik. Mednarodne pošiljke potekajo prek [ZTO International](carrier:zto-international) s številkami `771` na ztoglobal.com, številka podpore ZTO na celinskem Kitajskem pa je `95311`.
 
 ## Številka za sledenje ZTO Express: kako je videti
 
@@ -40,11 +40,11 @@ Vsako skeniranje ima kratko ime koraka v kitajščini. Peek ga prikaže v angle�
 
 Drugi koraki, kot sta vračilo ali preusmeritev, v Peeku ohranijo kitajske besede ZTO.
 
-**Poslano posredniku?** Tedaj `已签收` pomeni, da je skladišče posrednika podpisalo prevzem in je del ZTO zaključen: naprej prevzame lastna številka posrednika. ZTO upravlja tudi mednarodno storitev konsolidacije (`中通国际集运`), ki pakete združi v skladišču in jih pošlje naprej kot enega; zanjo pokličite 95311 na celinski Kitajskem in zahtevajte mednarodni oddelek.
+**Poslano posredniku?** Tedaj `已签收` pomeni, da je skladišče posrednika podpisalo prevzem in je del ZTO zaključen: naprej prevzame lastna številka posrednika. ZTO upravlja tudi mednarodno storitev konsolidacije (`中通国际集运`), ki pakete združi v skladišču in jih pošlje naprej kot enega; zanjo pokličite 95311 na celinskem Kitajskem in zahtevajte mednarodni oddelek.
 
 ## Dostava ZTO Express na Kitajskem: kurirji, postaje in paketomati
 
-Na celinski Kitajskem paket prinese kurir ZTO ali pa čaka na paketni postaji (`驿站`), prevzemnem mestu oziroma v pametnem paketomatu (`智能快件箱`) v bližini naslova: pogodba o storitvah ZTO s pošiljatelji dovoljuje vse našteto. Kitajski Ukrepi za upravljanje trga hitrih dostav, veljavni od 1. marca 2024, določajo, da je za paketomat ali postajo potrebno vaše soglasje ter da lahko paket ob dostavi preverite glede na tovorni list, pogledate v notranjost ali ga zavrnete, če je embalaža vidno poškodovana ali je vsebina krhka.
+Na celinskem Kitajskem paket prinese kurir ZTO ali pa čaka na paketni postaji (`驿站`), prevzemnem mestu oziroma v pametnem paketomatu (`智能快件箱`) v bližini naslova: pogodba o storitvah ZTO s pošiljatelji dovoljuje vse našteto. Kitajski Ukrepi za upravljanje trga hitrih dostav, veljavni od 1. marca 2024, določajo, da je za paketomat ali postajo potrebno vaše soglasje ter da lahko paket ob dostavi preverite glede na tovorni list, pogledate v notranjost ali ga zavrnete, če je embalaža vidno poškodovana ali je vsebina krhka.
 
 Pogodba ZTO vas tudi prosi, da kot dokaz posnamete, kako prevzamete in odprete paket, puščen pred vrati, v paketomatu ali na postaji. Dostava, opravljena po dogovoru, velja za potrjeno, če nihče pisno ne ugovarja v treh dneh.
 
@@ -62,17 +62,17 @@ Iz pogostih vprašanj ZTO:
 
 **Brez posodobitve.** Ko paket, ki je še na poti, 4 dni nima novega skeniranja, Peek zapiše, da paketi pogosto za nekaj časa utihnejo, in doda povezavo "Get help from ZTO Express" na kontaktno stran ZTO. Glejte [zakaj sledenje preneha s posodobitvami](guide:tracking-not-updating) in [sledenje paketom iz Kitajske](guide:tracking-from-china).
 
-**Izgubljen ali poškodovan (na celinski Kitajskem).** Vprašajte prodajalca: po pogodbi ZTO pošiljatelj vloži pisni zahtevek v 30 dneh po tem, ko izve za izgubo ali poškodbo. Brez zavarovanja (`保价`) ZTO plača največ 500 juanov; za zavarovan paket pa do prijavljene vrednosti. Manjkajoča ali poškodovana vsebina v nepoškodovani embalaži je izključena, zato paket preverite ob prevzemu. Glejte [izgubljeni paketi](guide:lost-parcel).
+**Izgubljen ali poškodovan (na celinskem Kitajskem).** Vprašajte prodajalca: po pogodbi ZTO pošiljatelj vloži pisni zahtevek v 30 dneh po tem, ko izve za izgubo ali poškodbo. Brez zavarovanja (`保价`) ZTO plača največ 500 juanov; za zavarovan paket pa do prijavljene vrednosti. Manjkajoča ali poškodovana vsebina v nepoškodovani embalaži je izključena, zato paket preverite ob prevzemu. Glejte [izgubljeni paketi](guide:lost-parcel).
 
-**Vrnjen.** Na celinski Kitajskem lahko ZTO pošlje paket nazaj, če je naslov nejasen, ga zavrnete ali dva poskusa dostave ne uspeta brez krivde ZTO. Glejte [vrnjeno pošiljatelju](guide:returned-to-sender).
+**Vrnjen.** Na celinskem Kitajskem lahko ZTO pošlje paket nazaj, če je naslov nejasen, ga zavrnete ali dva poskusa dostave ne uspeta brez krivde ZTO. Glejte [vrnjeno pošiljatelju](guide:returned-to-sender).
 
-**Dostavljen, a ga ni.** `已代收` pomeni, da ga zanj hrani prevzemno mesto, `已签收` pa, da je nekdo podpisal, ne vedno vi. Preverite paketne postaje in paketomate v bližini, recepcijo stavbe in posrednika, če je bil poslan tja. Za pritožbo na celinski Kitajskem sporočite številko tovornega lista podpori ZTO na 95311 ali uporabite obrazec za pritožbe (`投诉反馈`), ki zahteva prijavo. Če vas odgovor ZTO ne zadovolji ali ne pride pravočasno, kitajska pravila dovoljujejo pritožbo na poštne organe. Glejte [dostavljeno, a ni prejeto](guide:delivered-not-received).
+**Dostavljen, a ga ni.** `已代收` pomeni, da ga za vas hrani prevzemno mesto, `已签收` pa, da je nekdo podpisal, ne vedno vi. Preverite paketne postaje in paketomate v bližini, recepcijo stavbe in posrednika, če je bil poslan tja. Za pritožbo na celinskem Kitajskem sporočite številko tovornega lista podpori ZTO na 95311 ali uporabite obrazec za pritožbe (`投诉反馈`), ki zahteva prijavo. Če vas odgovor ZTO ne zadovolji ali ne pride pravočasno, kitajska pravila dovoljujejo pritožbo na poštne organe. Glejte [dostavljeno, a ni prejeto](guide:delivered-not-received).
 
 ## Kontaktna številka in podpora strankam ZTO Express
 
 ZTO navaja:
 
-- **95311**: nacionalna telefonska linija za podporo strankam na celinski Kitajskem (`全国统一客服热线`), od 08:30 do 17:30, navajajo pogosta vprašanja. Angleška stran ZTO jo imenuje "Customer Service Hotline".
+- **95311**: nacionalna telefonska linija za podporo strankam na celinskem Kitajskem (`全国统一客服热线`), od 08:30 do 17:30, navajajo pogosta vprašanja. Angleška stran ZTO jo imenuje "Customer Service Hotline".
 - **95720**: številka, s katere vas kličejo kurirji ZTO (`中通业务员专属外呼号码`).
 - **Spletna podpora strankam** (`在线客服`) na zto.com ter mini program ZTO v WeChatu in aplikacija.
 
@@ -84,7 +84,7 @@ Prilepite številko v [Peek](/): spremlja več kot 4500 prevoznikov. Sama števi
 
 Peek bere lastni sledilnik ZTO in odpre brskalnik, kadar ZTO zahteva preverjanje. Za vsako skeniranje prikaže korak (zgornja tabela), kraj lokacije ZTO, ki ga je opravila (kitajsko ime lokacije, kadar je Peek ne more umestiti), in točen čas v časovnem pasu vaše naprave (na peektracker.com ter v aplikacijah za iPhone in Android vrstica pod zgodovino poimenuje ta pas). Izpusti celotno vrstico ZTO vsakega skeniranja ter s tem stike kurirjev, telefonske številke ter ime in naslov prejemnika, in ne prikaže predvidenega datuma dostave. Javni sledilnik ZTO lahko izpusti najzgodnejša skeniranja paketa, zato jih lahko tudi Peek. Peek spremlja samo številko ZTO: številka posrednika je drug paket, ki ga dodate ločeno.
 
-Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, preverja do vsakih 10 minut, in do vsaki 2 minuti (vsakih 5, kadar je preverjanje ZTO odprlo brskalnik) od 6.00 po lokalnem času na dan, ko ZTO paket skenira kot na dostavi, dokler odgovarja lastni sledilnik ZTO (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Po dveh dneh brez novic (12 ur, dokler paket še prikazuje "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novic na "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za "Every scan", "Important steps" ali "Delivery only". Namesto vas ne more stopiti v stik z ZTO, posrednikom ali prodajalcem.
+Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, preverja do vsakih 10 minut, in do vsakih 5 minut (vsako preverjanje ZTO odpre brskalnik) od 6.00 po lokalnem času na dan, ko ZTO paket skenira kot na dostavi, dokler odgovarja lastni sledilnik ZTO (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Po dveh dneh brez novic (12 ur, dokler paket še prikazuje "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novic na "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za "Every scan", "Important steps" ali "Delivery only". Namesto vas ne more stopiti v stik z ZTO, posrednikom ali prodajalcem.
 
 ## Vprašanja o sledenju ZTO Express
 
@@ -106,7 +106,7 @@ Kot orientacijo pogosta vprašanja ZTO navajajo naslednji dan znotraj province t
 
 ### Kakšna je telefonska številka podpore strankam ZTO Express?
 
-Na celinski Kitajskem pokličite `95311` (od 08:30 do 17:30 po kitajskem času) ali uporabite spletno podporo strankam (`在线客服`) na zto.com in mini program ZTO v WeChatu. Klici s številke `95720` prihajajo od kurirjev ZTO; za vračilo denarja ali manjkajoča naročila se najprej obrnite na prodajalca.
+Na celinskem Kitajskem pokličite `95311` (od 08:30 do 17:30 po kitajskem času) ali uporabite spletno podporo strankam (`在线客服`) na zto.com in mini program ZTO v WeChatu. Klici s številke `95720` prihajajo od kurirjev ZTO; za vračilo denarja ali manjkajoča naročila se najprej obrnite na prodajalca.
 
 :::sources
 - [ZTO Express: 运单查询 (waybill search)](https://www.zto.com/check) – kitajski sledilnik, do 10 številk, obvestila v WeChatu

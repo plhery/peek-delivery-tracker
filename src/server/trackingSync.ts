@@ -1861,7 +1861,8 @@ export function stageShown(stage: string, rows: readonly JsonObject[], now: Date
  * handed-over parcel, starts its own: it announces or accepts the parcel the earlier carrier
  * already moved (Poczta Polska's posting scan in the minute 4PX hands the parcel over). So does
  * the parcel's own carrier after another carrier's scans held the stage (Swiss Post's posting
- * scan once AliExpress's leg left the transit country). That is no step back. One the
+ * scan once AliExpress's leg left the transit country), a universal provider's rows of no named
+ * carrier among them (Evri's acceptance after the earlier leg ParcelsApp told). That is no step back. One the
  * partner's own rows had passed before its newest announcement or acceptance is, as is one on a
  * parcel loaded without its rows. The partner's scans after it are its leg going on, as when its
  * first answer brings its acceptance and the next receipt (Royal Mail after JS Express).
@@ -1873,7 +1874,7 @@ function partnerStartsLeg(parcel: JsonObject, carrierData: JsonObject, sourceCar
   const time = (row: JsonObject) => Date.parse(String(row.occurred_at ?? ''));
   const handedOver = typeof carrierData.handed_over_at === 'string' && carrierData.active_tracking_carrier === sourceCarrierId;
   const afterAnother = parcel.carrier === sourceCarrierId
-    && rows.some((row) => past(row) && !['', 'app', 'unknown', sourceCarrierId].includes(source(row)));
+    && rows.some((row) => past(row) && !['', 'app', sourceCarrierId].includes(source(row)));
   const own = rows.filter((row) => source(row) === sourceCarrierId);
   const starts = own.filter((row) => ['registered', 'accepted'].includes(String(row.stage))).map(time).filter(Number.isFinite);
   const startedAt = starts.length ? Math.max(...starts) : Infinity;
@@ -3025,11 +3026,13 @@ export class TrackingSyncService {
           const gaveUpCopy = !unknown ? parcel.sync_error : answer?.withheld ? TRACKING_WITHHELD : NUMBER_UNKNOWN;
           // A parcel that showed its label first answering without it is a review signal, as when
           // its carrier lists fewer of its scans (`scans_withdrawn`, below): once a source that showed
-          // the label answered without it this round. One the round did not ask has withdrawn nothing.
-          const withdrawn = previousStage === 'registered' && withdrawals(parcel)[carrierId] == null
-            && labelSources(parcel).some((source) => audit.answeredWithoutHistory(source));
+          // the label answered without it this round. One the round did not ask has withdrawn nothing. It is
+          // signalled under that source (a provider's flicker is not the carrier's), once per source.
+          const gone = previousStage === 'registered' ? labelSources(parcel)
+            .filter((source) => withdrawals(parcel)[source] == null && audit.answeredWithoutHistory(source)) : [];
+          const withdrawn = gone.length > 0;
           audit.record('fetch', 'succeeded', performance.now() - fetchStartedAt, {
-            disposition: 'unannounced', ...sharedAnswers(checks),
+            disposition: 'unannounced', ...sharedAnswers(checks), ...(withdrawn ? { scans_withdrawn_by: gone.join(',') } : {}),
           });
           audit.skip('normalize', 'unannounced');
           audit.skip('persist_events', 'unannounced');
@@ -3041,7 +3044,7 @@ export class TrackingSyncService {
             ...(error instanceof RoutingDeferred || withdrawn ? { carrier_data: {
               ...(isRecord(parcel.carrier_data) ? parcel.carrier_data : {}),
               ...(error instanceof RoutingDeferred ? { routing: error.routing } : {}),
-              ...(withdrawn ? { scans_withdrawn: { ...withdrawals(parcel), [carrierId]: now.toISOString() } } : {}),
+              ...(withdrawn ? { scans_withdrawn: { ...withdrawals(parcel), ...Object.fromEntries(gone.map((source) => [source, now.toISOString()])) } } : {}),
             } } : {}),
           });
           await audit.step('persist_package', async () => {

@@ -6561,7 +6561,11 @@ describe('TrackingSyncService', () => {
       .toEqual([['2026-01-12T11:00:00Z', undefined]]);
   });
 
-  it('keeps the stage another carrier\'s leg reached when the parcel\'s own carrier posts it later, and records no step back', async () => {
+  it.each([
+    ['the seller\'s carrier', 'aliexpress'],
+    // A universal provider told the earlier leg before the parcel was filed: its rows name no carrier.
+    ['a universal provider of no named carrier', 'unknown'],
+  ])('keeps the stage %s reached when the parcel\'s own carrier posts it later, and records no step back', async (_leg, earlier) => {
     // The seller's carrier moved the parcel abroad; the destination post's posting scan comes after (synthetic wording and times).
     const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
     const left = { time: '2026-01-12T12:43:30Z', description: 'Leaving transit country/region', stage: 'in_transit' };
@@ -6574,9 +6578,10 @@ describe('TrackingSyncService', () => {
     let now = new Date('2026-01-12T17:19:00Z');
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
     const row = (carrier: string, scan: typeof posted) => ({ stage: scan.stage, description: scan.description,
-      occurred_at: scan.time, provider_event_id: providerEventId(carrier, scan.time, '', scan.description) });
+      occurred_at: scan.time, provider_event_id: providerEventId(carrier, scan.time, '', scan.description),
+      ...(carrier === 'unknown' ? { universal_provider: 'ParcelsApp' } : {}) });
     let parcel: JsonObject = { id: 'own-leg', carrier: 'la-poste', tracking_number: 'CW123456785FR', current_stage: 'in_transit',
-      carrier_data: { active_tracking_carrier: 'la-poste' }, [STORED_EVENT_IDENTITIES]: [row('aliexpress', left)] };
+      carrier_data: { active_tracking_carrier: 'la-poste' }, [STORED_EVENT_IDENTITIES]: [row(earlier, left)] };
     const sync = async () => {
       await service.syncPackage(parcel);
       parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
@@ -6588,7 +6593,7 @@ describe('TrackingSyncService', () => {
     // Once the carrier's own scans moved it, its posting scan again is a step back.
     adapter.fetch.mockResolvedValue(answer({ ...posted, time: '2026-01-12T16:00:00Z', description: 'Item posted again' }, sorted, posted));
     now = new Date('2026-01-12T18:19:00Z');
-    parcel = { ...parcel, [STORED_EVENT_IDENTITIES]: [row('aliexpress', left), row('la-poste', posted), row('la-poste', sorted)] };
+    parcel = { ...parcel, [STORED_EVENT_IDENTITIES]: [row(earlier, left), row('la-poste', posted), row('la-poste', sorted)] };
     expect(await sync()).toEqual({ stage: 'in_transit', anomalies: ['early_stage_regression'] });
   });
 
@@ -9064,7 +9069,7 @@ describe('TrackingSyncService', () => {
     throw source === 'Ship24' ? new NotFoundError(source) : new IndeterminateError(source, `${source} has no usable shipment history`);
   });
 
-  it('signals the first check of a labelled parcel whose every source answers without history, once', async () => {
+  it('signals the first check of a labelled parcel whose every source answers without history, once, under the source that showed the label', async () => {
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-09-10T12:01:30Z' }),
       finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
@@ -9080,11 +9085,17 @@ describe('TrackingSyncService', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
     expect(client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'waiting', anomaly_codes: ['scans_withdrawn'] });
-    expect(parcel).toMatchObject({ sync_status: 'waiting', carrier_data: { scans_withdrawn: { unknown: '2026-09-10T12:00:00.000Z' } } });
+    // ParcelsApp's row showed the label, so the signal is ParcelsApp's, not the carrier's the check was filed under.
+    expect(parcel).toMatchObject({ sync_status: 'waiting', carrier_data: { scans_withdrawn: { ParcelsApp: '2026-09-10T12:00:00.000Z' } } });
+    expect((parcel.carrier_data as JsonObject).scans_withdrawn).not.toHaveProperty('unknown');
+    const fetched = (client.completeSyncAttempt.mock.lastCall![2] as JsonObject[]).find((step) => step.step === 'fetch');
+    expect(fetched?.details).toMatchObject({ scans_withdrawn_by: 'ParcelsApp' });
     now = new Date('2026-09-10T18:00:00Z');
     await expect(service.syncPackage(parcel, { trigger: 'scheduled' })).resolves.toMatchObject({ waiting: 1, errors: 0 });
     expect(client.completeSyncAttempt.mock.lastCall![1]).toMatchObject({ outcome: 'waiting', anomaly_codes: [] });
-    expect(parcel).toMatchObject({ carrier_data: { scans_withdrawn: { unknown: '2026-09-10T12:00:00.000Z' } } });
+    expect(parcel).toMatchObject({ carrier_data: { scans_withdrawn: { ParcelsApp: '2026-09-10T12:00:00.000Z' } } });
+    expect((client.completeSyncAttempt.mock.lastCall![2] as JsonObject[]).find((step) => step.step === 'fetch')?.details)
+      .not.toHaveProperty('scans_withdrawn_by');
   });
 
   it('does not signal a labelled parcel whose label came from a source the round did not ask', async () => {

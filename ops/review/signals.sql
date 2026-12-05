@@ -44,9 +44,12 @@ order by new desc, numbers desc, signal, carrier, subject;
 -- to a new place, come at one interval, to within 2 s, three times or more, the latest in the last
 -- 3 days. No network moves a parcel on at the same interval to the second: the track is generated.
 -- Intervals in whole minutes are left out, as a carrier that rounds its clock gives them.
+-- A label withdrawn while the parcel waits names the sources whose rows showed it, not the carrier asked.
 with checks as (
-  select package_id, configured_carrier as carrier, coalesce(source_carrier, '-') as served_by, anomaly_codes
-  from public.tracking_sync_attempts
+  select package_id, configured_carrier as carrier, coalesce(case when 'scans_withdrawn' = any(a.anomaly_codes) then (
+           select max(s.details ->> 'scans_withdrawn_by') from public.tracking_sync_steps as s
+           where s.attempt_id = a.id and s.step = 'fetch') end, source_carrier, '-') as served_by, anomaly_codes
+  from public.tracking_sync_attempts as a
   where started_at >= :since and started_at < :upto
 ),
 scans as (

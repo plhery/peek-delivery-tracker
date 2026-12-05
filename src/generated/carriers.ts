@@ -20810,6 +20810,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-otslezhivanie",
+      "title": "Отслеживание GlobalPost: номера GP и кто доставляет",
+      "name": "GlobalPost",
+      "color": "#11003a"
+    },
+    {
       "id": "cdek",
       "catalog": "cdek",
       "slug": "cdek-otslezhivanie",
@@ -24102,6 +24110,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-vidstezhennia",
+      "title": "Відстеження GlobalPost: номери GP і хто доставляє",
+      "name": "GlobalPost",
+      "color": "#11003a"
+    },
+    {
       "id": "cdek",
       "catalog": "cdek",
       "slug": "cdek-vidstezhennia",
@@ -24848,6 +24864,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-pakket-volgen",
+      "title": "GlobalPost pakket volgen: GP-nummers en wie bezorgt",
+      "name": "GlobalPost",
+      "color": "#11003a"
+    },
+    {
       "id": "rl-carriers",
       "catalog": "rl-carriers",
       "slug": "rl-carriers-pakket-volgen",
@@ -25456,6 +25480,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express spårning i Saudiarabien, FAE och Kuwait",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-spara-paket",
+      "title": "GlobalPost spårning: GP-nummer och vem som levererar",
+      "name": "GlobalPost",
+      "color": "#11003a"
     },
     {
       "id": "posta-shqiptare",
@@ -26092,6 +26124,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-sporing",
+      "title": "GlobalPost-sporing: GP-numre og hvem der leverer",
+      "name": "GlobalPost",
+      "color": "#11003a"
+    },
+    {
       "id": "dsv",
       "catalog": "dsv",
       "slug": "dsv-sporing",
@@ -26694,6 +26734,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-sporing",
+      "title": "GlobalPost-sporing: GP-numre og hvem som leverer",
+      "name": "GlobalPost",
+      "color": "#11003a"
+    },
+    {
       "id": "rl-carriers",
       "catalog": "rl-carriers",
       "slug": "rl-carriers-sporing",
@@ -27278,6 +27326,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express seuranta: Saudi-Arabia, Arabiemiraatit ja Kuwait",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-paketin-seuranta",
+      "title": "GlobalPost paketin seuranta: GP-numerot ja jakelu",
+      "name": "GlobalPost",
+      "color": "#11003a"
     },
     {
       "id": "rl-carriers",
@@ -27882,6 +27938,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-sledovani-zasilky",
+      "title": "Sledování GlobalPost: čísla GP a kdo doručuje",
+      "name": "GlobalPost",
+      "color": "#11003a"
+    },
+    {
       "id": "rl-carriers",
       "catalog": "rl-carriers",
       "slug": "rl-carriers-sledovani-zasilek",
@@ -28460,6 +28524,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e60000"
     },
     {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-sledovanie-zasielky",
+      "title": "Sledovanie GlobalPost: čísla GP a kto doručuje",
+      "name": "GlobalPost",
+      "color": "#11003a"
+    },
+    {
       "id": "rl-carriers",
       "catalog": "rl-carriers",
       "slug": "rl-carriers-sledovanie-zasielok",
@@ -29036,6 +29108,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express követés: Szaúd-Arábia, EAE és Kuvait",
       "name": "J&T Express Middle East",
       "color": "#e60000"
+    },
+    {
+      "id": "globalpost",
+      "catalog": "globalpost",
+      "slug": "globalpost-csomagkovetes",
+      "title": "GlobalPost csomagkövetés: GP számok és ki kézbesít",
+      "name": "GlobalPost",
+      "color": "#11003a"
     },
     {
       "id": "rl-carriers",

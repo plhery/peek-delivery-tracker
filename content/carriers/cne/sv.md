@@ -49,7 +49,7 @@ CNE:s spårningssida visar en status ovanför varje pakets rader. På engelska, 
 | `Arrived Export Airport`, `Released From Export Customs` | På flygplatsen i Kina och sedan genom Fastlandskinas exporttull. Inte tullen i ditt land. | "In transit" |
 | `Shipment Departed From Original Country` | Flyget har lämnat Kina. | "In transit" |
 | `Arrived At Transit Airport`, `Shipment Depart From Transit Airport` | Ett stopp på vägen. | "In transit" |
-| `Arrived at Import Airport`, `Arrived at destination` | Det har landat i ditt land. Sortering och tull återstår: det är inte på ditt lokala utlämningskontor. | "In transit" |
+| `Arrived at Import Airport`, `Arrived at destination` | Det har landat i ditt land. Sortering och tull återstår: det är inte på ditt lokala utdelningskontor. | "In transit" |
 | `The shipment is picked up by customs broker` | Ett tullombud har hämtat paketet för importklarering. | "At customs" |
 | `Released From Import Customs`, `Pickup from airport` | Genom importtullen och därefter upphämtat från flygplatsen. | "In transit" |
 | `Handled by local carrier` | CNE lämnade över det till transportören som levererar i ditt land. Den transportörens egen mottagningsscanning kommer härnäst. | "In transit" |
@@ -80,7 +80,7 @@ CNE:s kunder är säljarna som bokar frakten: kontakta säljaren eller marknadsp
 
 **Inget ännu.** Hittar CNE:s spårningssida ingenting har CNE ingen registrering av numret än: Peek visar "Waiting for CNE Express" och fortsätter kontrollera. Känner CNE fortfarande inte igen numret efter två dagar och ingen spårningstjänst hittar det heller säger Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." `Not delivered` betyder att paketet inte har skickats än (未发送 på CNE:s kinesiska sida); Peek visar då den nyaste radens status, som "Label created" för `Parcel Infomation Received`. Om inget händer efter några dagar, kontrollera numret med säljaren.
 
-**Ingen uppdatering på flera dagar.** När ett paket som fortfarande är på väg inte har fått någon ny rad på fyra dagar markerar Peek det med dagen för senaste raden ("No tracking update since Mon 12 Oct") och påminner om att paket ofta blir tysta under långa flygningar, i tullen eller över helger; efter tre veckor utan något nytt råder Peek dig att fråga säljaren i stället. Så länge Peek följer paketet på CNE:s spårningssida innehåller notisen länken "Get help from CNE Express" till CNE:s kontaktsida. Se [varför spårning slutar uppdateras](guide:tracking-not-updating) och [spåra paket från Kina](guide:tracking-from-china).
+**Ingen uppdatering på flera dagar.** När ett paket som fortfarande är på väg inte har fått någon ny rad på fyra dagar markerar Peek det med dagen för senaste raden ("No tracking update since Mon 12 Oct") och påminner om att paket ofta blir tysta under långa flygningar, i tullen eller över helger; efter tre veckor utan något nytt råder Peek dig att fråga säljaren i stället. Så länge Peek följer paketet på CNE:s spårningssida innehåller notisen länken "Get help from CNE Express" till CNE:s kontaktsida. Ett paket som fortfarande står på "Label created" får varken notisen eller länken: Peek säger "The sender hasn’t handed it to CNE Express yet." Se [varför spårning slutar uppdateras](guide:tracking-not-updating) och [spåra paket från Kina](guide:tracking-from-china).
 
 **I tullen.** `Customs inspection` (扣关, kvarhållet av tullen) eller `The shipment is picked up by customs broker` betyder att tullen har paketet. CNE klarerar det på uppgifterna som säljaren deklarerar, så fråga säljaren först om det stannar där.
 
@@ -107,7 +107,7 @@ Peek läser CNE:s egen spårning: status, varje rad med plats, destinationsland 
 
 När CNE namnger den levererande transportören och ger dess nummer frågar Peek även den transportören: någon av de tre ovan, ditt lands post för ett postförsändelsenummer (två bokstäver, nio siffror, två bokstäver) eller den enda transportör som det numrets form pekar på. När den transportören visar en skanning som är minst lika ny som CNE:s senaste följer Peek paketet där och behåller CNE:s historik.
 
-Medan du har paketet öppet, eller på leveransdagen med aviseringar på, kontrollerar Peek upp till var 10:e minut och upp till varannan minut från kl. 06.00 lokal tid den dag CNE skannar paketet som ute för leverans, så länge CNE:s egen spårning svarar (via enbart spårningstjänster varje timme, var tredje timme efter en tyst dag och upp till var 15:e minut den dagen); annars varje timme. När en annan transportör tar över leveransen följer Peek den transportörens takt. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var sjätte timme efter sju dagar utan nyheter vid "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Det kan avisera dig om "Every scan", "Important steps" eller "Delivery only". Det kan inte kontakta CNE eller säljaren åt dig.
+Medan du har paketet öppet, eller på leveransdagen med aviseringar på, kontrollerar Peek upp till var 10:e minut och upp till varannan minut från kl. 06.00 enligt den senaste skanningens klocka (UTC när skanningen inte anger någon tidszon) den dag CNE skannar paketet som ute för leverans, så länge CNE:s egen spårning svarar (via enbart spårningstjänster varje timme, var tredje timme efter en tyst dag och upp till var 15:e minut den dagen); annars varje timme. När en annan transportör tar över leveransen följer Peek den transportörens takt. Efter två dagar utan nyheter (12 timmar medan paketet fortfarande visar "Label created" eller "Received by carrier") kontrollerar Peek varje timme, och var sjätte timme efter sju dagar utan nyheter vid "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans. Det kan avisera dig om "Every scan", "Important steps" eller "Delivery only". Det kan inte kontakta CNE eller säljaren åt dig.
 
 ## Frågor om spårning hos CNE Express
 
@@ -121,7 +121,7 @@ CNE lämnar slutleveransen till en lokal post- eller kurirpartner — partnersid
 
 ### Vad betyder "Arrived at destination" i CNE Express spårning?
 
-Ditt paket har landat i ditt land, inte på ditt lokala utlämningsställe — sortering och importtull återstår före överlämning till den lokala transportören. CNE loggar denna skanning i Pekingtid medan den lokala transportören kan använda lokal tid, så tidsstämplar kan se ut att vara i fel ordning.
+Ditt paket har landat i ditt land, inte på ditt lokala utdelningskontor — sortering och importtull återstår före överlämning till den lokala transportören. CNE loggar denna skanning i Pekingtid medan den lokala transportören kan använda lokal tid, så tidsstämplar kan se ut att vara i fel ordning.
 
 ### Hur lång tid tar leverans med CNE Express?
 

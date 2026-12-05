@@ -6,7 +6,7 @@ published: 2026-12-05
 updated: 2026-12-05
 ---
 
-Sledujte zásielku CNE Express (递一物流, CNE EXPRESS CO LTD, založenú v Šanghaji v roku 2003) z Číny vložením jej čísla v tvare `3A5V` + 9 číslic do poľa vyššie alebo do [anglického sledovania CNE](https://www.cne.com/en/track). CNE posiela cezhraničné objednávky pre predajcov na eBay, Walmart, TikTok, Temu a SHEIN a záverečné doručenie odovzdáva miestnym partnerom, ako sú USPS, Royal Mail, DHL, La Poste, Evri, GLS alebo DPD — pozrite si `Last mile number` v časti `Shipment Information` na webe CNE alebo nechajte Peek rozpoznané odovzdania sledovať automaticky.
+Sledujte zásielku CNE Express (递一物流, CNE EXPRESS CO LTD, spoločnosť založená v Šanghaji v roku 2003) z Číny vložením jej čísla v tvare `3A5V` + 9 číslic do poľa vyššie alebo do [anglického sledovania CNE](https://www.cne.com/en/track). CNE posiela cezhraničné objednávky pre predajcov na eBay, Walmart, TikTok, Temu a SHEIN a záverečné doručenie odovzdáva miestnym partnerom, ako sú USPS, Royal Mail, DHL, La Poste, Evri, GLS alebo DPD — pozrite si `Last mile number` v časti `Shipment Information` na webe CNE alebo nechajte Peek rozpoznané odovzdania sledovať automaticky.
 
 ## Sledovacie číslo CNE Express: ako vyzerá
 
@@ -80,7 +80,7 @@ Zákazníkmi CNE sú predajcovia, ktorí prepravu objednali: pri meškajúcej, s
 
 **Zatiaľ nič.** Ak sledovanie CNE nič nenájde, CNE ešte nemá o čísle záznam: Peek zobrazí "Waiting for CNE Express" a ďalej kontroluje. Ak CNE číslo nepozná ani po dvoch dňoch a nenájde ho žiadna sledovacia služba, Peek napíše: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." `Not delivered` znamená, že zásielka ešte nebola odoslaná (未发送 na čínskej stránke CNE); Peek potom zobrazí stav najnovšieho riadku, napríklad "Label created" pre `Parcel Infomation Received`. Ak sa po pár dňoch nič nezmení, overte číslo u predajcu.
 
-**Dni bez aktualizácie.** Keď zásielka stále na ceste nemá štyri dni nový riadok, Peek ju označí dňom posledného riadku ("No tracking update since Mon 12 Oct") a pripomenie, že zásielky bývajú tiché pri dlhých letoch, na colnici alebo cez víkend; po troch týždňoch bez noviniek odporučí opýtať sa predajcu. Kým Peek sleduje zásielku na webe CNE, poznámka pridá odkaz "Get help from CNE Express" na kontaktnú stránku CNE. Pozrite [prečo sa sledovanie prestalo aktualizovať](guide:tracking-not-updating) a [sledovanie zásielok z Číny](guide:tracking-from-china).
+**Dni bez aktualizácie.** Keď zásielka stále na ceste nemá štyri dni nový riadok, Peek ju označí dňom posledného riadku ("No tracking update since Mon 12 Oct") a pripomenie, že zásielky bývajú tiché pri dlhých letoch, na colnici alebo cez víkend; po troch týždňoch bez noviniek odporučí opýtať sa predajcu. Kým Peek sleduje zásielku na webe CNE, poznámka pridá odkaz "Get help from CNE Express" na kontaktnú stránku CNE. Zásielka, ktorá stále ukazuje "Label created", nedostane poznámku ani odkaz: Peek povie "The sender hasn’t handed it to CNE Express yet." Pozrite [prečo sa sledovanie prestalo aktualizovať](guide:tracking-not-updating) a [sledovanie zásielok z Číny](guide:tracking-from-china).
 
 **Na colnici.** `Customs inspection` (扣关, zadržané colnicou) alebo `The shipment is picked up by customs broker` znamená, že zásielku má colnica. CNE ju preclieva podľa údajov deklarovaných predajcom, takže pri zdržaní sa najprv opýtajte predajcu.
 
@@ -107,13 +107,13 @@ Peek číta vlastné sledovanie CNE: stav, každý riadok s miestom, cieľovú k
 
 Keď CNE vymenuje doručujúceho dopravcu a poskytne jeho číslo, Peek sa opýta aj toho dopravcu: jedného z troch vyššie, pošty vašej krajiny pri poštovom čísle zásielky (dve písmená, deväť číslic, dve písmená), alebo jediného dopravcu, na ktorého tvar čísla ukazuje. Len čo tento dopravca zobrazí sken aspoň taký čerstvý ako najnovší od CNE, Peek sleduje zásielku tam a históriu CNE zachová.
 
-Kým máte zásielku otvorenú alebo v deň doručenia so zapnutými upozorneniami, kontroluje ju Peek až každých 10 minút a od 6:00 miestneho času v deň, keď CNE naskenuje zásielku ako na doručení, až každé 2 minúty, kým vlastné sledovanie CNE odpovedá (len cez sledovacie služby každú hodinu, každé 3 hodiny po dni bez noviniek a v ten deň až každých 15 minút); inak každú hodinu. Keď doručenie prevezme iný dopravca, Peek sa riadi jeho tempom. Po dvoch dňoch bez správ (12 hodinách, kým zásielka stále zobrazuje "Label created" alebo "Received by carrier") kontroluje Peek každú hodinu a každých 6 hodín po siedmich dňoch bez správ v stave "Label created". Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze. Môže vás upozorňovať na "Every scan", "Important steps" alebo "Delivery only". Nemôže za vás kontaktovať CNE ani predajcu.
+Kým máte zásielku otvorenú alebo v deň doručenia so zapnutými upozorneniami, kontroluje ju Peek až každých 10 minút a od 6:00 podľa hodín najnovšieho skenu (UTC, ak sken neuvádza časové pásmo) v deň, keď CNE naskenuje zásielku ako odovzdanú na doručenie, až každé 2 minúty, kým vlastné sledovanie CNE odpovedá (len cez sledovacie služby každú hodinu, každé 3 hodiny po dni bez noviniek a v ten deň až každých 15 minút); inak každú hodinu. Keď doručenie prevezme iný dopravca, Peek sa riadi jeho tempom. Po dvoch dňoch bez správ (12 hodinách, kým zásielka stále zobrazuje "Label created" alebo "Received by carrier") kontroluje Peek každú hodinu a každých 6 hodín po siedmich dňoch bez správ v stave "Label created". Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze. Môže vás upozorňovať na "Every scan", "Important steps" alebo "Delivery only". Nemôže za vás kontaktovať CNE ani predajcu.
 
 ## Otázky k sledovaniu CNE Express
 
 ### Je CNE Express (递一物流) spoľahlivá?
 
-Áno. CNE EXPRESS CO LTD (递一国际物流有限公司), založená v roku 2003 so sídlom v Šanghaji, prevádzkuje triediace centrá v Ťia-singu a Tung-kuane, ktoré podľa jej údajov od roku 2020 dokážu spracovať viac ako 2 milióny zásielok denne, a doručuje pre predajcov na Amazon, eBay, Walmart, TikTok, Temu a SHEIN.
+Áno. CNE EXPRESS CO LTD (递一国际物流有限公司), založená v roku 2003 so sídlom v Šanghaji, prevádzkuje triediace centrá v Ťia-singu a Tung-kuane, ktoré podľa jej údajov od roku 2020 dokážu spracovať viac ako 2 milióny zásielok denne, a posiela zásielky pre predajcov na Amazon, eBay, Walmart, TikTok, Temu a SHEIN.
 
 ### Kto doručuje zásielky CNE Express a kde nájdem číslo poslednej míle?
 

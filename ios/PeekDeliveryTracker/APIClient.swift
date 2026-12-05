@@ -780,6 +780,32 @@ final class DeliveryAPIClient {
         _ = try await rawRequest("/api/shop-waits/\(id.uuidString.lowercased())", method: "DELETE", accepting: 404)
     }
 
+    /// The account's orders without a tracking number yet, oldest first (`ParcelOrders.swift`).
+    func orders() async throws -> [ParcelOrder] {
+        let response: ParcelOrdersResponse = try await request("/api/orders")
+        return response.orders
+    }
+
+    /// Keeps an order named `label`, with no number yet.
+    func keepOrder(label: String, note: String? = nil) async throws -> ParcelOrder {
+        try await request("/api/orders", method: "POST", body: CreateParcelOrderRequest(label: label, note: note))
+    }
+
+    /// Renames an order and sets its note; no note deletes the one it had.
+    func changeOrder(id: UUID, label: String, note: String?) async throws -> ParcelOrder {
+        try await request("/api/orders/\(id.uuidString.lowercased())", method: "PATCH", body: ParcelOrderChange(label: label, note: note))
+    }
+
+    /// Removes an order. One already gone counts as removed.
+    func removeOrder(id: UUID) async throws {
+        _ = try await rawRequest("/api/orders/\(id.uuidString.lowercased())", method: "DELETE", accepting: 404)
+    }
+
+    /// Adds the order's number as Add adds a parcel: the parcel takes the order's place, its name and its note.
+    func addNumber(toOrder id: UUID, _ input: CreatePackageRequest) async throws -> CreatePackageResponse {
+        try await request("/api/orders/\(id.uuidString.lowercased())/number", method: "POST", body: input)
+    }
+
     func deleteAccount(confirmation: String, appleAuthorizationCode: String? = nil) async throws {
         let _: OKResponse = try await request(
             "/api/account",
@@ -910,6 +936,8 @@ final class DeliveryAPIClient {
         let parts = path.split(separator: "/")
         return ["/api/packages", "/api/carriers/detect", "/api/sync"].contains(path)
             || (parts.count == 4 && parts[0] == "api" && parts[1] == "packages" && UUID(uuidString: String(parts[2])) != nil && parts[3] == "sync")
+            // An order's number is added as Add adds one.
+            || (parts.count == 4 && parts[0] == "api" && parts[1] == "orders" && UUID(uuidString: String(parts[2])) != nil && parts[3] == "number")
     }
 
     private func rawRequest(

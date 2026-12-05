@@ -54,6 +54,8 @@ final class ParcelStore: ObservableObject {
     }
     /// The account's waits for shops to ship, under the parcels on their way (`ShopWaits.swift`).
     @Published private(set) var shopWaits = ShopWaitList()
+    /// The account's orders without a tracking number yet, after the waits for shops (`ParcelOrders.swift`).
+    @Published private(set) var orders: [ParcelOrder] = []
     @Published private(set) var loading = false
     @Published private(set) var refreshing = false
     @Published private(set) var refreshOutcome: RefreshOutcome?
@@ -338,6 +340,7 @@ final class ParcelStore: ObservableObject {
         // Open on content: the saved list, or the demo box, instead of an empty frame.
         parcels = saved ?? (session.isDemo ? demo.list() : session.isGuest ? device.list() : [])
         shopWaits = .opening(demo: session.isDemo)
+        orders = []
         listReadAt = saved != nil ? session.user.flatMap { cache.readAt(userID: $0.id) } : session.isGuest ? device.lastCheckedAt : nil
         undoParcel = nil
         leftOnDevice = nil
@@ -638,7 +641,7 @@ final class ParcelStore: ObservableObject {
         }
         if !isDemo { await claimDeviceParcels() }
         guard (try? session.checkGeneration(generation)) != nil else { return }
-        if !isDemo { Task { await loadShopWaits() } }
+        if !isDemo { Task { await loadShopWaits() }; Task { await loadOrders() } }
         await load(showSpinner: true)
         guard (try? session.checkGeneration(generation)) != nil else { return }
         await refreshNotificationState()
@@ -664,8 +667,10 @@ final class ParcelStore: ObservableObject {
             }
             // The launch loads the preferences itself. A return reads them again: the email
             // can be switched off outside the app, from a link in an email.
-            // It reads the waits for shops to ship again too.
-            if returning && !isDemo { Task { await refreshNotificationPreferences() }; Task { await loadShopWaits() } }
+            // It reads the waits for shops to ship and the orders again too.
+            if returning && !isDemo {
+                Task { await refreshNotificationPreferences() }; Task { await loadShopWaits() }; Task { await loadOrders() }
+            }
         } else if active && isGuest {
             Task {
                 // Notifications allowed in iOS Settings meanwhile sign the parcels up as the token comes back.
@@ -707,6 +712,51 @@ final class ParcelStore: ObservableObject {
             guard generation == session.generation else { return }
             shopWaits.restore(id)
             await loadShopWaits()
+        }
+    }
+
+    // MARK: - Orders without a tracking number
+
+    /// Whether Add keeps an order with only a name, its number to come: an account's alone, not the demo's or a guest's.
+    var keepsOrders: Bool { session.user != nil && !isDemo }
+
+    /// Reads the account's orders; a failed read keeps those shown, for the next read to try again.
+    func loadOrders() async {
+        guard keepsOrders else { return }
+        let generation = session.generation
+        guard let read = try? await api.orders(), generation == session.generation else { return }
+        if orders != read { orders = read }
+    }
+
+    /// Keeps an order named as Add's name field holds it: it shows on the list at once, after the others.
+    func keepOrder(label: String) async throws {
+        guard keepsOrders else { throw DeliveryAPIError.authenticationExpired }
+        let generation = session.generation
+        let kept = try await api.keepOrder(label: label.trimmingCharacters(in: .whitespacesAndNewlines))
+        try session.checkGeneration(generation)
+        orders.removeAll { $0.id == kept.id }
+        orders.append(kept)
+    }
+
+    /// Renames an order and sets its note; a refusal is thrown for its card to say.
+    func changeOrder(_ id: UUID, label: String, note: String?) async throws {
+        guard keepsOrders else { throw DeliveryAPIError.authenticationExpired }
+        let generation = session.generation
+        let changed = try await api.changeOrder(id: id, label: label, note: note)
+        try session.checkGeneration(generation)
+        if let index = orders.firstIndex(where: { $0.id == id }) { orders[index] = changed }
+    }
+
+    /// Takes the order off the list at once, then tells the service. When it can't be told, the orders are read again.
+    func removeOrder(_ id: UUID) async {
+        guard keepsOrders, orders.contains(where: { $0.id == id }) else { return }
+        let generation = session.generation
+        orders.removeAll { $0.id == id }
+        do {
+            try await api.removeOrder(id: id)
+        } catch {
+            guard generation == session.generation else { return }
+            await loadOrders()
         }
     }
 
@@ -832,7 +882,8 @@ final class ParcelStore: ObservableObject {
         dpdPostcode: String?,
         dpdPostcodeCountry: String? = nil,
         phoneDigits: String? = nil,
-        lookupCountry: String? = nil
+        lookupCountry: String? = nil,
+        orderID: UUID? = nil
     ) async throws -> Parcel {
         let generation = session.generation
         let request = CreatePackageRequest(
@@ -858,10 +909,15 @@ final class ParcelStore: ObservableObject {
             let language = localizer.language
             Task { await askForDeviceAlerts(language: language) }
         } else {
-            let response = try await api.add(request)
+            // An order's number turns the order into this parcel, which takes its name and note.
+            let response = if let orderID { try await api.addNumber(toOrder: orderID, request) } else { try await api.add(request) }
             parcel = response.package
             try session.checkGeneration(generation)
             monitorJobs(response.jobIDs)
+            if let orderID {
+                orders.removeAll { $0.id == orderID }
+                Task { await loadOrders() }
+            }
         }
         try session.checkGeneration(generation)
         upsert(parcel)
@@ -1545,6 +1601,7 @@ final class ParcelStore: ObservableObject {
         await endAllDeliveryLiveActivities()
         parcels = demo.list()
         shopWaits = .opening(demo: true)
+        orders = []
     }
 
     /// The parcels this device follows without an account: the list for a guest; signed in, those the account could

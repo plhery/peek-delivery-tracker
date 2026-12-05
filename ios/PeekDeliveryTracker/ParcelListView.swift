@@ -322,6 +322,8 @@ private struct DeliveryListView: View {
     @State private var sitePage: SitePage?
     @State private var archivedExpanded = false
     @State private var sharedDraft: SharedParcelDraft?
+    /// The order Add gives its number to, when it was opened from the order's card.
+    @State private var numberFor: ParcelOrder?
     @State private var scanning = false
     @State private var toast: ListToast?
     @State private var actionError: String?
@@ -858,9 +860,10 @@ private struct DeliveryListView: View {
     }
 
     private var addParcel: some View {
-        AddParcelView(draft: sharedDraft, scanning: scanning, onOpenParcel: show, onAdded: { id in
+        AddParcelView(draft: sharedDraft, order: numberFor, scanning: scanning, onOpenParcel: show, onAdded: { id in
             if showingAdd && scenePhase == .active { addedParcelID = id }
         })
+            .id(numberFor?.id)
             .environmentObject(store)
             .environmentObject(session)
             .environmentObject(localizer)
@@ -868,6 +871,7 @@ private struct DeliveryListView: View {
 
     private func addClosed() {
         scanning = false
+        numberFor = nil
         if let id = addedParcelID, scenePhase == .active {
             if !visibleParcels.contains(where: { $0.id == id }) { clearFilters() }
             revealParcelID = id
@@ -905,6 +909,11 @@ private struct DeliveryListView: View {
                         ForEach(layout.attention) { parcel in card(parcel, flagged: true, leaving: leaving) }
                         ForEach(layout.remaining) { parcel in card(parcel, flagged: false, leaving: leaving) }
                         ShopWaitCards()
+                        OrderCards { order in
+                            sharedDraft = nil
+                            numberFor = order
+                            showingAdd = true
+                        }
                     }
                     // Someone following parcels without an account is offered one, quietly, and may hide it after a while.
                     if session.isGuest, !store.parcels.isEmpty, !hasCustomView, accountInvitation.stands {
@@ -1203,8 +1212,9 @@ private struct DeliveryListView: View {
                 .frame(maxWidth: .infinity).padding(.vertical, 32)
                 .accessibilityIdentifier("deliveries.maintenance")
             } else if store.parcels.isEmpty {
-                // A parcel a shop is still to ship is on its way: its card stands where the empty list's words would.
-                if store.shopWaits.waits.isEmpty {
+                // A parcel a shop is still to ship, or an order waiting for its number, is on its way: its card stands
+                // where the empty list's words would.
+                if store.shopWaits.waits.isEmpty, store.orders.isEmpty {
                     DeliveriesEmptyState(transition: parcelTransition, onAdd: add) {
                         sample = FirstOpenJourney.delivered(localizer: localizer)
                         open(FirstOpenJourney.parcelID)
@@ -1220,7 +1230,8 @@ private struct DeliveryListView: View {
             // them; once they hid it, they are, as with an account. A card held where it was on its way, delivered,
             // is still on its way to the list: the words wait for it to leave.
             } else if !(session.isGuest && accountInvitation.stands), !hasCustomView, store.errorMessage == nil,
-                      delivered.arranged(store.parcels).allSatisfy(\.isDelivered), store.shopWaits.waits.isEmpty {
+                      delivered.arranged(store.parcels).allSatisfy(\.isDelivered), store.shopWaits.waits.isEmpty,
+                      store.orders.isEmpty {
                 VStack(spacing: 12) {
                     Image(systemName: "checkmark").font(.system(size: 36, weight: .ultraLight))
                         .foregroundStyle(Brand.secondaryText).padding(.bottom, 6).accessibilityHidden(true)
@@ -1295,6 +1306,7 @@ private struct DeliveryListView: View {
         let previousOutcome = store.refreshOutcome?.id
         // The waits for shops to ship are read beside the check, whose own read of the list brings any they became.
         Task { await store.loadShopWaits(readingParcels: false) }
+        Task { await store.loadOrders() }
         do {
             if case .completed(let result) = try await store.refreshAll() { return result }
             // The store finishes a queued check in the background; wait for its outcome.

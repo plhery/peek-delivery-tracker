@@ -249,6 +249,25 @@ class ParcelDetailViewTests {
         assertEquals(emptyList<String>(), localizer.relayedWordings(JournalEntry(scan, emptyList())))
     }
 
+    /** Under a carrier's run of the very same update, since when: its first scan's time on the row's day, else its day. */
+    @Test
+    fun aRunOfTheSameUpdateSaysSinceWhenTheParcelSat() {
+        val localizer = Localizer(AppLanguage.En)
+        val newest = scan(at(LocalDate.of(2026, 10, 27), 18))
+        val first = scan(at(LocalDate.of(2026, 10, 27), 9, 5))
+        val run = { start: TrackingEvent, copies: List<TrackingEvent> -> JournalEntry(newest.copy(firstOfRun = start.id), copies) }
+        assertEquals("Same update since 09:05", localizer.sameSince(run(first, listOf(first)), now))
+        val earlier = first.copy(id = UUID.randomUUID(), occurredAt = at(LocalDate.of(2026, 10, 24), 9, 5))
+        assertEquals("Same update since Sat 24 Oct", localizer.sameSince(run(earlier, listOf(earlier, first)), now))
+        // A first scan dated by its day alone, even the row's own day, gives its day.
+        val dayAlone = first.copy(id = UUID.randomUUID(), day = "2026-10-27")
+        assertEquals("Same update since Tue 27 Oct", localizer.sameSince(run(dayAlone, listOf(dayAlone)), now))
+        // No line without a run, or when its first scan isn't among the row's copies.
+        assertNull(localizer.sameSince(JournalEntry(newest, listOf(first)), now))
+        assertNull(localizer.sameSince(run(earlier, listOf(first)), now))
+        assertEquals("Gleiches Update seit Sa 24. Okt", Localizer(AppLanguage.De).sameSince(run(earlier, listOf(earlier)), now))
+    }
+
     @Test
     fun aScansLocationIsTrimmedAndNoneWhenBlank() {
         val scan = scan(at(LocalDate.of(2026, 10, 20), 9))

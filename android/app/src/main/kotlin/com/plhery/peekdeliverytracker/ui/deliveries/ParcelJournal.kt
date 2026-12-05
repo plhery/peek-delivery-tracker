@@ -80,6 +80,7 @@ import com.plhery.peekdeliverytracker.core.plannedWording
 import com.plhery.peekdeliverytracker.core.predictedDate
 import com.plhery.peekdeliverytracker.core.predictedStepLabel
 import com.plhery.peekdeliverytracker.core.relayedWordings
+import com.plhery.peekdeliverytracker.core.sameSince
 import com.plhery.peekdeliverytracker.core.showsTime
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
@@ -482,8 +483,8 @@ private fun JournalDayRows(day: JournalDay, tint: Color, currentId: UUID?, synci
  * `JournalEventRow` (B-S15): the scan's time in caption2 with figures of one width, in `tint` for the `current` row and
  * the opaque secondary grey otherwise, 2 lower than the words and in a column 38 wide at the Large text size, 64 on a
  * 12-hour clock, that grows with caption2; then, 12 on, the words in footnote, which say the carrier is being asked for
- * the current pending scan while the parcel syncs, and under them, 4 apart, where the scan was ([EventLocation]) and its
- * copies' words in caption2 secondary. At the accessibility sizes the time goes 2 over the words, as wide as it is. A
+ * the current pending scan while the parcel syncs, and under them, 4 apart, where the scan was ([EventLocation]), its
+ * copies' words in caption2 secondary and, under a carrier's run of the very same update, since when ([sameSince]). At the accessibility sizes the time goes 2 over the words, as wide as it is. A
  * scan dated by its day alone has no time, which takes no room, as SwiftUI's empty text takes none. TalkBack reads the
  * row as one.
  */
@@ -516,6 +517,8 @@ private fun JournalEventRow(entry: JournalEntry, tint: Color, current: Boolean, 
             for (line in localizer.relayedWordings(entry)) {
                 Text(line, color = colors.secondaryText, style = type.caption2.sfLines())
             }
+            // A carrier's run of the very same update says since when the parcel sat.
+            localizer.sameSince(entry)?.let { Text(it, color = colors.secondaryText, style = type.caption2.sfLines()) }
         }
     }
     val row = Modifier

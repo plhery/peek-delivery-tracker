@@ -804,6 +804,9 @@ private object LatestEventCache {
 /** A row of the journal: a scan, and the earlier carrier's copies of it. */
 data class JournalEntry(val event: TrackingEvent, val relays: List<TrackingEvent>) {
     val id: UUID get() = event.id
+
+    /** The first scan of the carrier's run of this very update, shown under it (`firstOfRun`): the parcel sat since then. */
+    val runStart: TrackingEvent? get() = event.firstOfRun?.let { first -> relays.firstOrNull { it.id == first } }
 }
 
 data class ParcelDisplayStatus(val key: String, val tone: ParcelTone, val syncing: Boolean)

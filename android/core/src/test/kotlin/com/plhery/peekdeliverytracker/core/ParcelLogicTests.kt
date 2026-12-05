@@ -925,6 +925,34 @@ class ParcelLogicTests {
         assertTrue(parcel.journalEntries.dropLast(1).all { it.relays.isEmpty() })
     }
 
+    /** A carrier's run of the very same update is one row, its newest scan, which names the run's first (`first_of_run`). */
+    @Test
+    fun journalNamesTheFirstScanOfACarriersRunOfTheSameUpdate() {
+        val packageId = UUID.randomUUID()
+        val (first, again, newest) = List(3) { UUID.randomUUID() }
+        fun event(id: UUID, at: String, extra: String): String = """
+            {"id": "${id.uuidString}", "package_id": "${packageId.uuidString}", "stage": "in_transit",
+             "description": "In transit", "location": "SAMPLE HUB", "occurred_at": "$at"$extra}
+        """.trimIndent()
+        val json = """
+            {"packages": [{
+              "id": "${packageId.uuidString}", "tracking_number": "RUNTEST0001", "label": "Sitting", "carrier": "dhl",
+              "created_at": "2026-12-01T08:00:00Z", "expected_delivery": null, "last_status_text": null, "last_synced_at": null,
+              "sync_status": "ok", "sync_error": null, "tracking_url": null, "dpd_postcode": null, "archived_at": null,
+              "notifications_muted": false,
+              "tracking_events": [
+                ${event(first, "2026-12-01T09:00:00Z", ", \"relay_of\": \"${newest.uuidString}\"")},
+                ${event(again, "2026-12-02T09:00:00Z", ", \"relay_of\": \"${newest.uuidString}\"")},
+                ${event(newest, "2026-12-03T09:00:00Z", ", \"first_of_run\": \"${first.uuidString}\"")}
+              ]
+            }]}
+        """.trimIndent()
+        val parcel = ApiJson.decodeFromString(PackageListResponse.serializer(), json).packages.first()
+        assertEquals(listOf(newest), parcel.journalEntries.map { it.id })
+        assertEquals(first, parcel.journalEntries.first().runStart?.id)
+        assertNull(parcel.journalEntries.first().copy(relays = emptyList()).runStart)
+    }
+
     @Test
     fun currentEventIsTheScanTheJournalShowsNotTheLineUnderIt() {
         val packageId = UUID.randomUUID()

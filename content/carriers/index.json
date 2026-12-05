@@ -196,7 +196,7 @@
   { "id": "aras-kargo", "catalog": "aras-kargo", "name": "Aras Kargo", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru"] },
   { "id": "emirates-post", "catalog": "emirates-post", "name": "Emirates Post", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "blue-dart", "catalog": "blue-dart", "name": "Blue Dart", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "ekart", "catalog": "ekart", "name": "Ekart", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
+  { "id": "ekart", "catalog": "ekart", "name": "Ekart", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "j-and-t-middle-east", "catalog": "j-and-t-middle-east", "name": "J&T Express Middle East", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "dpd-ro", "catalog": "dpd-ro", "name": "DPD Romania", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "ro", "zh", "pt-br"] },
   { "id": "globalpost", "catalog": "globalpost", "name": "GlobalPost", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },

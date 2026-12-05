@@ -29968,6 +29968,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#b82025"
     },
     {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-urmarire-colet",
+      "title": "Urmărire Ekart: coduri, statusuri și RTO explicate",
+      "name": "Ekart",
+      "color": "#0074D9"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-urmarire-colet",
@@ -30568,6 +30576,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на India Post: Speed Post номера и статуси",
       "name": "India Post",
       "color": "#b82025"
+    },
+    {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-prosledyavane-na-pratka",
+      "title": "Ekart проследяване: ID номера, статуси и RTO",
+      "name": "Ekart",
+      "color": "#0074D9"
     },
     {
       "id": "j-and-t-middle-east",
@@ -31228,6 +31244,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#b82025"
     },
     {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-entopismos-dematos",
+      "title": "Ekart εντοπισμός: κωδικοί, καταστάσεις και RTO",
+      "name": "Ekart",
+      "color": "#0074D9"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-entopismos-dematos",
@@ -31838,6 +31862,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#b82025"
     },
     {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-pracenje-posiljke",
+      "title": "Ekart praćenje pošiljke: ID brojevi, statusi i RTO",
+      "name": "Ekart",
+      "color": "#0074D9"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-pracenje-posiljke",
@@ -32414,6 +32446,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Sledenje India Post: številke Speed Post in statusi",
       "name": "India Post",
       "color": "#b82025"
+    },
+    {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-sledenje-posiljki",
+      "title": "Sledenje Ekart: ID-ji za sledenje, statusi in RTO",
+      "name": "Ekart",
+      "color": "#0074D9"
     },
     {
       "id": "j-and-t-middle-east",
@@ -33000,6 +33040,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "India Post sekimas: Speed Post numeriai ir būsenos",
       "name": "India Post",
       "color": "#b82025"
+    },
+    {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-siuntos-sekimas",
+      "title": "Ekart sekimas: ID formatai, būsenos ir RTO paaiškinimas",
+      "name": "Ekart",
+      "color": "#0074D9"
     },
     {
       "id": "j-and-t-middle-east",
@@ -33620,6 +33668,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#b82025"
     },
     {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-sutijuma-sekosana",
+      "title": "Ekart izsekošana: ID formāti, statusi un RTO skaidrojums",
+      "name": "Ekart",
+      "color": "#0074D9"
+    },
+    {
       "id": "j-and-t-middle-east",
       "catalog": "j-and-t-middle-east",
       "slug": "jt-express-middle-east-sutijuma-sekosana",
@@ -34212,6 +34268,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "India Posti jälgimine: Speed Posti numbrid ja staatused",
       "name": "India Post",
       "color": "#b82025"
+    },
+    {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-paki-jalgimine",
+      "title": "Ekart jälgimine: koodid, staatused ja RTO selgitus",
+      "name": "Ekart",
+      "color": "#0074D9"
     },
     {
       "id": "j-and-t-middle-east",
@@ -34830,6 +34894,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Praćenje India Post: Speed Post brojevi i statusi",
       "name": "India Post",
       "color": "#b82025"
+    },
+    {
+      "id": "ekart",
+      "catalog": "ekart",
+      "slug": "ekart-pracenje-posiljke",
+      "title": "Ekart praćenje pošiljke: ID brojevi, statusi i RTO",
+      "name": "Ekart",
+      "color": "#0074D9"
     },
     {
       "id": "j-and-t-middle-east",

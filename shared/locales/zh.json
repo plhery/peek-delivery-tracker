@@ -882,6 +882,8 @@
   "timeline.predicted.note": "其他网站可能显示更多步骤，但那些只是预测。",
   "timeline.predicted.show": "查看",
   "timeline.predicted.when": "预计：{{when}}",
+  "timeline.sameSince.day": "自{{day}}起动态未变",
+  "timeline.sameSince.time": "自{{time}}起动态未变",
   "timeline.syncing": "正在查询新动态…",
   "timeline.timeZone": "时间按你所在的时区显示：{{zone}}。",
   "timeline.writtenAhead.note": "{{carrier}} 的网站会提前列出整条路线，包括签收。这些步骤并非真实扫描。",

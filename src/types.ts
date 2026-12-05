@@ -208,6 +208,8 @@ export interface TrackingEvent {
   observed?: boolean;
   /** The scan of the new carrier this scan of the earlier one repeats; the timeline shows it under that scan. */
   relayOf?: string;
+  /** The first scan of the carrier's run of this very update, shown under it: the parcel sat since then. */
+  firstOfRun?: string;
   /** What the carrier asks the recipient to do in this scan; the parcel needs action while it is the newest. */
   recipientAction?: RecipientAction;
   /** The scan's place among those its source dated alike, from the oldest, in the order the source listed them. */

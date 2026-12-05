@@ -1127,6 +1127,34 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(parcel.journalEntries.dropLast().allSatisfy(\.relays.isEmpty))
     }
 
+    func testJournalNamesTheFirstScanOfACarriersRunOfTheSameUpdate() throws {
+        let packageID = UUID()
+        let (first, again, newest) = (UUID(), UUID(), UUID())
+        let event = { (id: UUID, at: String, extra: String) in
+            """
+            {"id": "\(id.uuidString)", "package_id": "\(packageID.uuidString)", "stage": "in_transit",
+             "description": "In transit", "location": "SAMPLE HUB", "occurred_at": "\(at)"\(extra)}
+            """
+        }
+        let json = """
+        {"packages": [{
+          "id": "\(packageID.uuidString)", "tracking_number": "RUNTEST0001", "label": "Sitting", "carrier": "dhl",
+          "created_at": "2026-12-01T08:00:00Z", "expected_delivery": null, "last_status_text": null, "last_synced_at": null,
+          "sync_status": "ok", "sync_error": null, "tracking_url": null, "dpd_postcode": null, "archived_at": null,
+          "notifications_muted": false,
+          "tracking_events": [
+            \(event(first, "2026-12-01T09:00:00Z", ", \"relay_of\": \"\(newest.uuidString)\"")),
+            \(event(again, "2026-12-02T09:00:00Z", ", \"relay_of\": \"\(newest.uuidString)\"")),
+            \(event(newest, "2026-12-03T09:00:00Z", ", \"first_of_run\": \"\(first.uuidString)\""))
+          ]
+        }]}
+        """
+        let parcel = try XCTUnwrap(JSONDecoder.deliveryTracker.decode(PackageListResponse.self, from: Data(json.utf8)).packages.first)
+        // The run is one row, the newest, which names its first scan for its "Same update since" line.
+        XCTAssertEqual(parcel.journalEntries.map(\.id), [newest])
+        XCTAssertEqual(parcel.journalEntries.first?.runStart?.id, first)
+    }
+
     func testCurrentEventIsTheScanTheJournalShowsNotTheLineUnderIt() throws {
         let packageID = UUID()
         let scan = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!

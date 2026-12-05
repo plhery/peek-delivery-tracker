@@ -11,7 +11,7 @@ import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP 
 import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans } from './providerCopies';
 import { copyTellsProblem, currentCarrier, providerTwins, relayCopies } from './relayCopies';
 import { otherLanguages } from './scanLanguage';
-import { repeatLeads, scanSource, wordingTwins } from './scanRepeats';
+import { repeatFolds, scanSource, wordingTwins } from './scanRepeats';
 import { noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage } from './carrierOutages';
 import { passedEstimateDay } from './passedEstimate';
@@ -29,7 +29,8 @@ let reported = false;
  * The stored point only feeds the place, the source, provider and stage source only tell
  * Peek's own rows, relay copies, provider copies and notices apart, and the status code and the time the carrier's
  * system wrote the scan only feed Peek AI (peekAi.ts): the API returns none of them. A row of a relay pair names the other row instead (`relayLeads`),
- * a carrier's repeat of a scan the newest of its run (scanRepeats.ts), and a
+ * a carrier's repeat of a scan the newest of its run (scanRepeats.ts), which names the run's first scan when the parcel
+ * sat with it (`first_of_run`), and a
  * carrier's notice in the stage of its scan before it that scan (stageNotices.ts). A
  * scan dated by its day alone names that day. A scan or stage change its source
  * gave no words for is served without Peek's stand-in, so the apps name its
@@ -37,10 +38,10 @@ let reported = false;
  * the recipient to act names what (`recipient_action`, see `scanAction`), and a common scan the template that words
  * it in every language (`template`, see `servedTemplate`).
  */
-function served(event: JsonObject, relayOf?: string): JsonObject {
+function served(event: JsonObject, relayOf?: string, firstOfRun?: string): JsonObject {
   const action = scanAction(event);
   const template = servedTemplate(event);
-  const rest: JsonObject = { ...dated(event), ...(relayOf ? { relay_of: relayOf } : {}),
+  const rest: JsonObject = { ...dated(event), ...(relayOf ? { relay_of: relayOf } : {}), ...(firstOfRun ? { first_of_run: firstOfRun } : {}),
     ...(event.description === UNWORDED_STEP ? { description: '' } : {}), ...(template ? { template } : {}) };
   delete rest.point;
   delete rest.provider_event_id;
@@ -776,7 +777,7 @@ function placedEvents(row: JsonObject): JsonObject {
   const current = currentCarrier(row);
   const relays = relayLeads(events, pairs, current);
   const apart = new Set([...relays.keys(), ...relays.values()]);
-  const repeats = repeatLeads(events, apart, heldRows(stored));
+  const { leads: repeats, starts } = repeatFolds(events, apart, heldRows(stored));
   const notices = noticeLeads(events, relays, repeats);
   const byId = new Map(events.map((event) => [String(event.id), event]));
   // The apps show a relay row's words under the other row unless they are that row's: in the same words spelt
@@ -798,7 +799,7 @@ function placedEvents(row: JsonObject): JsonObject {
   const shown = (event: JsonObject) => {
     const relayOf = relays.get(String(event.id));
     return served(spelt(event, relayOf ? byId.get(relayOf) : undefined),
-      relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)));
+      relayOf ?? notices.get(String(event.id)) ?? repeats.get(String(event.id)), starts.get(String(event.id)));
   };
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
   try {

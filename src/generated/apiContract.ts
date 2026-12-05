@@ -126609,6 +126609,7 @@ export interface ApiTrackingEventRow {
   "observed"?: boolean;
   "place"?: ApiEventPlace | null;
   "relay_of"?: string;
+  "first_of_run"?: string;
   "recipient_action"?: ApiRecipientAction;
   "tie_order"?: number;
   "template"?: ApiScanTemplate;

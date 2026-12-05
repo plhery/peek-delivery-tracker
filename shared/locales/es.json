@@ -882,6 +882,8 @@
   "timeline.predicted.note": "Otras webs pueden mostrar más pasos, pero solo son previsiones.",
   "timeline.predicted.show": "Verlos",
   "timeline.predicted.when": "Previsto para {{when}}",
+  "timeline.sameSince.day": "Misma actualización desde el {{day}}",
+  "timeline.sameSince.time": "Misma actualización desde las {{time}}",
   "timeline.syncing": "Buscando novedades…",
   "timeline.timeZone": "Horas en tu zona horaria: {{zone}}.",
   "timeline.writtenAhead.note": "La web de {{carrier}} muestra todo el recorrido por adelantado, entrega incluida. Esos pasos no son escaneos reales.",

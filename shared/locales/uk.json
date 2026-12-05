@@ -882,6 +882,8 @@
   "timeline.predicted.note": "Інші сайти можуть показувати більше кроків, але це лише прогнози.",
   "timeline.predicted.show": "Показати їх",
   "timeline.predicted.when": "Прогноз на {{when}}",
+  "timeline.sameSince.day": "Те саме оновлення з {{day}}",
+  "timeline.sameSince.time": "Те саме оновлення з {{time}}",
   "timeline.syncing": "Перевіряємо оновлення…",
   "timeline.timeZone": "Час указано у вашому часовому поясі: {{zone}}.",
   "timeline.writtenAhead.note": "Сайт {{carrier}} наперед показує весь маршрут, включно з доставкою. Ці кроки — не справжні відмітки.",

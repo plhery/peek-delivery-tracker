@@ -137,6 +137,7 @@ export function toEvent(row: ApiTrackingEventRow): TrackingEvent {
     day: row.day ?? undefined,
     ...(row.observed ? { observed: true } : {}),
     relayOf: row.relay_of ?? undefined,
+    ...(row.first_of_run ? { firstOfRun: row.first_of_run } : {}),
     recipientAction: row.recipient_action ?? undefined,
     tieOrder: row.tie_order ?? undefined,
     ...(row.template ? { template: row.template } : {}),

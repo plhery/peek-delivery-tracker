@@ -50,6 +50,17 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
     : sameDay(date, now) ? t('time.today') : sameDay(date, yesterday) ? t('time.yesterday')
       : localizedCalendarDate(date, languageTag, now.getTime());
   const updates = (count: number) => t(count === 1 ? 'detail.updateCount.one' : 'detail.updateCount.many', { count });
+  // A carrier's run of the very same update shows as its newest scan, saying since when the parcel sat: the first
+  // scan's time when that was on the newest's day, its day otherwise.
+  const sameSince = (event: TrackingEvent) => {
+    const first = event.firstOfRun ? relays.get(event.id)?.find((row) => row.id === event.firstOfRun) : undefined;
+    const start = first && scanDate(first);
+    if (!start) return null;
+    const end = scanDate(event);
+    return start.timed && end && sameDay(start.date, end.date)
+      ? t('timeline.sameSince.time', { time: localizedClockTime(start.date, languageTag, use24HourTime) })
+      : t('timeline.sameSince.day', { day: localizedCalendarDate(start.date, languageTag, now.getTime()) });
+  };
   const zone = useReaderTimeZone(languageTag);
   // The times are the reader's, wherever the carrier scanned: one quiet line says so under the history.
   const timed = events.some((event) => scanDate(event)?.timed) || predicted.some((step) => scanDate(step)?.timed);
@@ -72,6 +83,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
         seen.add(words);
         return true;
       });
+      const since = sameSince(event);
       return <li key={event.id} className={isCurrent ? 'tracking-journal__current' : undefined} aria-current={isCurrent ? 'step' : undefined}>
         {/* A scan dated by its day alone has no time to show. */}
         {when && !when.timed ? <time dateTime={event.day} />
@@ -79,6 +91,7 @@ export function TrackingJournal({ events: allEvents, planned = [], written = [],
         <div><p>{syncing && isCurrent && event.stage === 'pending' ? t('timeline.syncing') : wording(event)}</p>
           {event.location?.trim() && <EventPlace location={event.location} placed={event.place} written={event.writtenPlace} />}
           {relayed.map(line => <p key={line} className="tracking-journal__relay">{line}</p>)}
+          {since && <p className="tracking-journal__relay">{since}</p>}
         </div>
       </li>;
     })}

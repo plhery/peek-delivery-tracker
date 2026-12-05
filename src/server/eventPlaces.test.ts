@@ -314,15 +314,16 @@ describe('withEventPlaces', () => {
       ...event(id, null, occurredAt), provider_event_id: source, stored_at: storedAt,
     });
     const news = (events: object[]) => (withEventPlaces({ id: 'parcel', carrier: 'swiss-post', tracking_events: events }) as { news_at?: string }).news_at;
-    const first = stored('1', '2026-11-10T08:00:00+00:00', '2026-11-10T09:00:00+00:00');
+    // Each scan in its own words: the same update told again later joins the run of the first (repeatFolds).
+    const first = { ...stored('1', '2026-11-10T08:00:00+00:00', '2026-11-10T09:00:00+00:00'), description: 'Posted' };
     const latest = stored('2', '2026-11-12T08:00:00+00:00', '2026-11-12T08:30:00+00:00');
     expect(news([first, latest])).toBe('2026-11-12T08:30:00+00:00');
     // History filled in later is no news: the latest scan is the one the carrier dates last.
-    expect(news([first, latest, stored('3', '2026-11-11T08:00:00+00:00', '2026-11-13T10:00:00+00:00')])).toBe('2026-11-12T08:30:00+00:00');
+    expect(news([first, latest, { ...stored('3', '2026-11-11T08:00:00+00:00', '2026-11-13T10:00:00+00:00'), description: 'Sorted' }])).toBe('2026-11-12T08:30:00+00:00');
     // Nor is a second row telling the latest scan's moment: the first one stored counts.
     expect(news([first, latest, stored('4', '2026-11-12T08:00:00+00:00', '2026-11-13T10:00:00+00:00')])).toBe('2026-11-12T08:30:00+00:00');
     // A later scan is.
-    expect(news([first, latest, stored('5', '2026-11-13T07:00:00+00:00', '2026-11-13T07:10:00+00:00')])).toBe('2026-11-13T07:10:00+00:00');
+    expect(news([first, latest, { ...stored('5', '2026-11-13T07:00:00+00:00', '2026-11-13T07:10:00+00:00'), description: 'Out for delivery' }])).toBe('2026-11-13T07:10:00+00:00');
     // Peek's own rows are no scans, and a parcel without one has no news.
     const own = stored('6', '2026-11-14T08:00:00+00:00', '2026-11-14T08:00:00+00:00', 'app:created');
     expect(news([first, own])).toBe('2026-11-10T09:00:00+00:00');
@@ -338,7 +339,7 @@ describe('withEventPlaces', () => {
     const scan = (id: string, source: string, occurredAt: string, storedAt: string, extra: Record<string, unknown> = {}) => ({
       ...event(id, null, occurredAt), provider_event_id: `${source}:${id}`, stored_at: storedAt, ...extra,
     });
-    const posted = scan('posted', 'correos-chile', '2026-09-11T13:43:00+00:00', '2026-09-11T14:00:00+00:00');
+    const posted = scan('posted', 'correos-chile', '2026-09-11T13:43:00+00:00', '2026-09-11T14:00:00+00:00', { description: 'Posted' });
     // 17TRACK told the arrival while the carrier could not be asked; the carrier told it the next morning.
     const copy = scan('arrived-copy', 'unknown', '2026-09-29T11:05:14+00:00', '2026-09-29T12:00:00+00:00', { universal_provider: '17TRACK' });
     const arrived = scan('arrived', 'correos-chile', '2026-09-29T11:05:00+00:00', '2026-09-30T08:00:00+00:00');
@@ -1105,7 +1106,7 @@ describe('withEventPlaces', () => {
       id: 'parcel', carrier: 'j-and-t-au', tracking_events: [
         // Told three times in three minutes: one step.
         scan('first', '2026-10-26T12:29:09Z'), scan('again', '2026-10-26T12:29:33Z'), scan('last', '2026-10-26T12:32:44Z'),
-        // Told again more than an hour after the first: the parcel is still there.
+        // A failed delivery told again more than an hour after the first: another attempt.
         scan('later', '2026-10-26T13:35:00Z'),
         // Elsewhere, in another stage, from a provider, or after another scan: steps of their own.
         scan('elsewhere', '2026-10-26T13:36:00Z', { location: 'Other Town' }),
@@ -1119,6 +1120,35 @@ describe('withEventPlaces', () => {
       ['first', 'last'], ['again', 'last'], ['last', undefined], ['later', undefined],
       ['elsewhere', undefined], ['held', undefined], ['copy', undefined], ['back', undefined],
     ]);
+    // A run within its hour says nothing of how long the parcel sat.
+    expect(served.filter((item) => item.first_of_run)).toEqual([]);
+  });
+
+  it('serves a carrier\'s very same update told again while the parcel sits under the newest, which names the first', () => {
+    // Synthetic rows: a carrier tells one in-transit update over days, in the same words and place, then moves the
+    // parcel between places it names in the same words, and goes out for delivery on two days.
+    const scan = (id: string, occurredAt: string, extra: Record<string, unknown> = {}) => ({
+      ...event(id, null, occurredAt), stage: 'in_transit', description: 'In transit', location: 'SAMPLE HUB',
+      provider_event_id: `correos:${id}`, ...extra,
+    });
+    const row = {
+      id: 'parcel', carrier: 'correos', tracking_events: [
+        scan('sits', '2026-12-01T09:00:00Z'), scan('sits-2', '2026-12-02T09:00:00Z'), scan('sits-3', '2026-12-03T09:10:00Z'),
+        // The same words at another named place: it moved.
+        scan('moved', '2026-12-04T09:00:00Z', { location: 'OTHER HUB' }),
+        // Another update comes between: the same words told after it are news.
+        scan('sorted', '2026-12-04T15:00:00Z', { description: 'Sorted', location: 'OTHER HUB' }),
+        scan('again', '2026-12-05T09:00:00Z', { location: 'OTHER HUB' }),
+        // Out for delivery on two days in the same words: two rounds.
+        scan('round', '2026-12-06T07:00:00Z', { stage: 'out_for_delivery', description: 'Out for delivery' }),
+        scan('round-2', '2026-12-07T07:00:00Z', { stage: 'out_for_delivery', description: 'Out for delivery' }),
+      ],
+    };
+    const served = (withEventPlaces(row) as { tracking_events: Record<string, unknown>[] }).tracking_events;
+    expect(Object.fromEntries(served.map(({ id, relay_of, first_of_run }) => [id, [relay_of ?? null, first_of_run ?? null]]))).toEqual({
+      sits: ['sits-3', null], 'sits-2': ['sits-3', null], 'sits-3': [null, 'sits'], moved: [null, null], sorted: [null, null],
+      again: [null, null], round: [null, null], 'round-2': [null, null],
+    });
   });
 
   it('serves a carrier\'s repeat under its scan that took a provider\'s row over', () => {
@@ -1150,15 +1180,16 @@ describe('withEventPlaces', () => {
     const tracking_events = [
       scan('before', '2026-11-20T13:23:00Z', 'usps', 'Departed USPS Regional Facility'),
       scan('redated', '2026-11-20T17:25:00Z', 'usps', 'Departed USPS Regional Facility'),
-      // An arrival told again hours on, or another carrier's departure, is a step of its own.
+      // An arrival told again hours on with nothing between, or another carrier's departure: the parcel sat.
       scan('arrived', '2026-11-21T08:00:00Z', 'usps', 'Arrived at USPS Regional Facility'),
       scan('again', '2026-11-21T12:00:00Z', 'usps', 'Arrived at USPS Regional Facility'),
       scan('left', '2026-11-22T08:00:00Z', 'ups', 'Departed from Facility'),
       scan('left-again', '2026-11-22T12:00:00Z', 'ups', 'Departed from Facility'),
     ];
     const served = (withEventPlaces({ id: 'parcel', carrier: 'usps', tracking_events }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
-    expect(served.map(({ id, relay_of }) => [id, relay_of])).toEqual([
-      ['before', 'redated'], ['redated', undefined], ['arrived', undefined], ['again', undefined], ['left', undefined], ['left-again', undefined],
+    expect(served.map(({ id, relay_of, first_of_run }) => [id, relay_of, first_of_run])).toEqual([
+      ['before', 'redated', undefined], ['redated', undefined, undefined], ['arrived', 'again', undefined], ['again', undefined, 'arrived'],
+      ['left', 'left-again', undefined], ['left-again', undefined, 'left'],
     ]);
   });
 
@@ -1170,13 +1201,13 @@ describe('withEventPlaces', () => {
     const tracking_events = [
       scan('before', '2026-12-01T20:00:00Z', 'PARTITA'),
       scan('redated', '2026-12-02T20:00:00Z', 'PARTITA'),
-      // Its arrival told again a day on is a step of its own.
+      // Its arrival told again a day on with nothing between: the parcel sat.
       scan('arrived', '2026-12-03T08:00:00Z', 'ARRIVATA'),
       scan('again', '2026-12-04T08:00:00Z', 'ARRIVATA'),
     ];
     const served = (withEventPlaces({ id: 'parcel', carrier: 'brt', tracking_events }) as { tracking_events: Record<string, unknown>[] }).tracking_events;
-    expect(served.map(({ id, relay_of }) => [id, relay_of])).toEqual([
-      ['before', 'redated'], ['redated', undefined], ['arrived', undefined], ['again', undefined],
+    expect(served.map(({ id, relay_of, first_of_run }) => [id, relay_of, first_of_run])).toEqual([
+      ['before', 'redated', undefined], ['redated', undefined, undefined], ['arrived', 'again', undefined], ['again', undefined, 'arrived'],
     ]);
   });
 

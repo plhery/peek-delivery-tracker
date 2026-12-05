@@ -7,7 +7,10 @@
  * parcel's timeline, from the same source (a provider's row the carrier's
  * answer took over counts as the carrier's) and in the same stage, words and
  * place, within an hour of the first of them (a day for a USPS or BRT
- * departure, which its carrier re-dates), tells the reader nothing new.
+ * departure, which its carrier re-dates), tells the reader nothing new. Nor
+ * does one later in the very stage, words and place of the run's first while
+ * nothing comes between: the parcel sits still, and the apps say since when
+ * (`repeatFolds`). A delivery round or attempt told again later is a new one.
  * Rows of one instant come between none of them: the carrier's other code for
  * a scan at its second (FAN Courier tells a delivery round under two codes)
  * splits no run, nor does a scan of another stage at a notice's instant.
@@ -21,8 +24,11 @@ import { isRecord, type JsonObject } from './types';
 
 export type RepeatScan = { id: string; source: string; stage: string; description: string; location: string; at: number; held?: boolean };
 
-/** A run ends an hour after its first scan: the same step told later is news that the parcel is still there. */
+/** A run takes a scan in other words or another place than its first's up to an hour after the first. */
 const RUN_MS = 60 * 60 * 1_000;
+
+/** Stages whose scan told again later is news: the parcel went out again, the courier tried again. */
+const ROUNDS: ReadonlySet<string> = new Set(['out_for_delivery', 'failed_attempt']);
 
 /** The source of a stored row: its carrier, or the universal provider that told it. Empty for none. */
 export function scanSource(providerEventId: unknown, universalProvider: unknown): string {
@@ -56,6 +62,13 @@ const sameSource = (a: RepeatScan, b: RepeatScan) => a.source === b.source
 const runWithin = (first: RepeatScan, scan: RepeatScan) =>
   redatedDeparture((carrierRow(first) ? first : scan).source, { description: first.description }) ? REDATED_DEPARTURE_WITHIN_MS : RUN_MS;
 
+/**
+ * A scan in the very stage, words and place of the run's first, any time later: the parcel sits still. A place in
+ * other words is another, so a parcel the carrier moves between places it names never looks stuck.
+ */
+const still = (first: RepeatScan, scan: RepeatScan) => !ROUNDS.has(first.stage)
+  && scan.stage === first.stage && scan.description === first.description && scan.location === first.location;
+
 /** Two rows of one instant in La Poste's two wordings, or read in two stages. */
 const twins = (first: RepeatScan, scan: RepeatScan) => scan.at === first.at
   && (readWords(scan.description) !== readWords(first.description) || scan.stage !== first.stage);
@@ -69,7 +82,7 @@ const repeats = (first: RepeatScan, scan: RepeatScan) => first.source !== '' && 
   && ((scan.stage === first.stage && scan.description === first.description)
     || (scan.at === first.at && productWords(scan.description) === productWords(first.description)))
   && (scan.location === first.location || (twins(first, scan) && (!scan.location || !first.location)))
-  && scan.at - first.at <= runWithin(first, scan);
+  && (scan.at - first.at <= runWithin(first, scan) || still(first, scan));
 
 /**
  * The runs of repeated scans, each in time order, two scans or more. Each instant's rows go on the runs they repeat
@@ -103,15 +116,25 @@ export function repeatRuns(scans: readonly RepeatScan[], apart: ReadonlySet<stri
 }
 
 /**
- * Each scan of a run but the newest, with the newest's id: the row the apps show the run as. Rows of
- * a relay pair (`apart`) are already shown under another or have one under them, and join no run. Rows whose identity
- * is in `held` are their carrier's scans (`heldRows`).
+ * Each scan of a run but the newest, with the newest's id: the row the apps show the run as (`leads`), and the newest
+ * of each run that sat longer than a run of one step's copies lasts, with its first scan's id (`starts`): the apps
+ * say "Same update since" that scan's time. Rows of a relay pair (`apart`) are already shown under another or have
+ * one under them, and join no run. Rows whose identity is in `held` are their carrier's scans (`heldRows`).
  */
-export function repeatLeads(
+export function repeatFolds(
   events: readonly JsonObject[], apart: ReadonlySet<string> = new Set(), held: ReadonlySet<string> = new Set(),
-): Map<string, string> {
-  return new Map(repeatRuns(events.filter(isRecord).map((event) => repeatScan(event, held)), apart)
-    .flatMap((run) => run.slice(0, -1).map((id): [string, string] => [id, run.at(-1)!])));
+): { leads: Map<string, string>; starts: Map<string, string> } {
+  const scans = events.filter(isRecord).map((event) => repeatScan(event, held));
+  const byId = new Map(scans.map((scan) => [scan.id, scan]));
+  const runs = repeatRuns(scans, apart);
+  return {
+    leads: new Map(runs.flatMap((run) => run.slice(0, -1).map((id): [string, string] => [id, run.at(-1)!]))),
+    starts: new Map(runs.flatMap((run) => {
+      const first = byId.get(run[0]!)!;
+      const newest = byId.get(run.at(-1)!)!;
+      return newest.at - first.at > runWithin(first, newest) ? [[newest.id, first.id] as const] : [];
+    })),
+  };
 }
 
 /**

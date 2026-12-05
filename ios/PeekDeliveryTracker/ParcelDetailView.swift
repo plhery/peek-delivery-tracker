@@ -2009,7 +2009,7 @@ struct ParcelJournal: View {
                         .accessibilityAddTraits(.isHeader)
                     VStack(alignment: .leading, spacing: 18) {
                         ForEach(group.entries) { entry in
-                            JournalEventRow(event: entry.event, relays: entry.relays, tint: tint,
+                            JournalEventRow(event: entry.event, relays: entry.relays, runStart: entry.runStart, tint: tint,
                                 isCurrent: entry.id == currentEventID,
                                 syncing: syncing)
                         }
@@ -2107,6 +2107,7 @@ private struct JournalDay: Identifiable {
 private struct JournalEventRow: View {
     let event: TrackingEvent
     var relays: [TrackingEvent] = []
+    var runStart: TrackingEvent?
     let tint: Color
     let isCurrent: Bool
     let syncing: Bool
@@ -2143,6 +2144,11 @@ private struct JournalEventRow: View {
                         .font(.caption2).foregroundStyle(Brand.secondaryText)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                if let sameSince {
+                    Text(sameSince)
+                        .font(.caption2).foregroundStyle(Brand.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -2158,6 +2164,16 @@ private struct JournalEventRow: View {
 
     private func wording(_ event: TrackingEvent) -> String {
         localizer.eventDescription(event.description.nonEmpty ?? localizer.text(event.stage.localizationKey), template: event.template)
+    }
+
+    /// Under a carrier's run of the very same update, since when the parcel sat: the run's first scan's time when that
+    /// was on this scan's day, its day otherwise.
+    private var sameSince: String? {
+        guard let start = runStart?.displayDate else { return nil }
+        if runStart?.showsTime == true, let end = event.displayDate, Calendar.current.isDate(start, inSameDayAs: end) {
+            return localizer.text("timeline.sameSince.time", ["time": localizer.clockTime(start)])
+        }
+        return localizer.text("timeline.sameSince.day", ["day": localizer.shortDate(start)])
     }
 
     /// The copies' words, once each, when they differ from the scan's.

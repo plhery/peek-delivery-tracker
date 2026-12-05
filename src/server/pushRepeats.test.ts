@@ -98,3 +98,34 @@ it('the carrier\'s own row of a scan its answer took over from a provider tells 
   // A provider's row the carrier's answer holds nothing of is another source's.
   expect(await afterHeldRow(false)).toEqual(['own']);
 });
+
+// A carrier's very same update told again later, nothing between, says the parcel still sits: no news. The same words
+// at another place, or a delivery round on another day, are.
+async function toldAgain(later: { stage?: 'in_transit' | 'out_for_delivery'; location?: string }): Promise<string[]> {
+  const client = new SupabaseServiceClient('https://example.test', 'test');
+  const service = new WebPushNotificationService(client, '', '', '', () => Date.parse('2026-12-03T09:35:00Z'));
+  const sent: string[] = [];
+  vi.spyOn(service, 'send').mockImplementation(async (row) => { sent.push(String(row.event_id)); });
+  vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
+  vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+  vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
+  const stage = later.stage ?? 'in_transit';
+  const update = { stage, description: 'Fixture update', location: 'SAMPLE HUB', stageSource: 'carrier_map', source: 'correos' };
+  vi.mocked(client.recentScans).mockResolvedValue(new Map([['pkg', [
+    { id: 'again', occurredAt: '2026-12-03T09:00:00Z', ...update, location: later.location ?? update.location },
+    { id: 'first', occurredAt: '2026-12-01T09:00:00Z', ...update },
+  ]]]));
+  vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', '2026-12-03T09:00:00Z']]));
+  vi.spyOn(client, 'listPendingPushNotifications').mockResolvedValueOnce([{
+    subscription_id: 'sub1', package_id: 'pkg', event_id: 'again', stage,
+    occurred_at: '2026-12-03T09:00:00Z', event_created_at: '2026-12-03T09:30:00Z',
+  }]);
+  await service.dispatch();
+  return sent;
+}
+
+it('the very same update told again days later, nothing between, tells nothing new', async () => {
+  expect(await toldAgain({})).toEqual([]);
+  expect(await toldAgain({ location: 'OTHER HUB' })).toEqual(['again']);
+  expect(await toldAgain({ stage: 'out_for_delivery' })).toEqual(['again']);
+});

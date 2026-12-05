@@ -882,6 +882,8 @@
   "timeline.predicted.note": "Altri siti possono mostrare più passaggi, ma sono solo previsioni.",
   "timeline.predicted.show": "Mostrali",
   "timeline.predicted.when": "Previsto per {{when}}",
+  "timeline.sameSince.day": "Stesso aggiornamento da {{day}}",
+  "timeline.sameSince.time": "Stesso aggiornamento dalle {{time}}",
   "timeline.syncing": "Ricerca degli aggiornamenti…",
   "timeline.timeZone": "Orari nel tuo fuso orario: {{zone}}.",
   "timeline.writtenAhead.note": "Il sito di {{carrier}} mostra in anticipo tutto il percorso, consegna compresa. Quei passaggi non sono scansioni reali.",

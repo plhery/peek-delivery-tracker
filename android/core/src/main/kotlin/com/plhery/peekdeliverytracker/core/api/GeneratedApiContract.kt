@@ -7947,6 +7947,7 @@ data class TrackingEvent(
     val observed: Boolean? = null,
     val place: EventPlace? = null,
     @SerialName("relay_of") val relayOf: UUID? = null,
+    @SerialName("first_of_run") val firstOfRun: UUID? = null,
     @SerialName("recipient_action") val recipientAction: RecipientAction? = null,
     @SerialName("tie_order") val tieOrder: Int? = null,
     val template: ScanTemplate? = null,

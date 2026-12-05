@@ -246,6 +246,21 @@ describe('TrackingJournal', () => {
     expect(rows[0]).toHaveAttribute('aria-current', 'step');
   });
 
+  it('shows a carrier\'s run of the very same update as its newest scan, saying since when', () => {
+    const sits = (id: string, occurredAt: string, extra: Partial<TrackingEvent> = {}) => ({ ...event(id, occurredAt, 'In transit', 'SAMPLE HUB'), ...extra });
+    const { container } = render(<TrackingJournal events={[
+      sits('first', '2024-09-03T09:00:00', { relayOf: 'newest' }),
+      sits('again', '2024-09-04T09:00:00', { relayOf: 'newest' }),
+      sits('newest', '2024-09-05T09:00:00', { firstOfRun: 'first' }),
+      // A run within one day says the time it started.
+      { ...event('sorted', '2024-09-06T08:15:00', 'Sorted'), relayOf: 'sorted-again' },
+      { ...event('sorted-again', '2024-09-06T13:00:00', 'Sorted'), firstOfRun: 'sorted' },
+    ]} />);
+    expect(screen.getByText('2 updates')).toBeInTheDocument();
+    expect([...container.querySelectorAll('.tracking-journal__relay')].map(line => line.textContent))
+      .toEqual(['Same update since 08:15', 'Same update since Tue 3 Sep 2024']);
+  });
+
   it('lists a scan dated by its day alone under that day, with no time', () => {
     const { container } = render(<TrackingJournal events={[
       event('sorted', '2024-09-07T22:30:00', 'Sorted'),

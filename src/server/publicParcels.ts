@@ -580,6 +580,7 @@ export function publicParcelResponse(
     occurred_at: String(event.occurred_at),
     place: (isRecord(event.place) ? event.place : null) as ApiTrackingEventRow['place'],
     ...(typeof event.relay_of === 'string' ? { relay_of: event.relay_of } : {}),
+    ...(typeof event.first_of_run === 'string' ? { first_of_run: event.first_of_run } : {}),
     ...(typeof event.recipient_action === 'string' ? { recipient_action: event.recipient_action as ApiTrackingEventRow['recipient_action'] } : {}),
     ...(tieOrder(event.tie_order) >= 0 ? { tie_order: tieOrder(event.tie_order) } : {}),
     ...(isRecord(event.template) && typeof event.template.id === 'string' && typeof event.template.language === 'string'

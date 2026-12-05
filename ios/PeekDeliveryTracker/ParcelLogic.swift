@@ -694,6 +694,9 @@ struct JournalEntry: Identifiable, Equatable, Sendable {
     let event: TrackingEvent
     let relays: [TrackingEvent]
     var id: UUID { event.id }
+
+    /// The first scan of the carrier's run of this very update, shown under it (`firstOfRun`): the parcel sat since then.
+    var runStart: TrackingEvent? { event.firstOfRun.flatMap { first in relays.first { $0.id == first } } }
 }
 
 struct ParcelDisplayStatus: Sendable {

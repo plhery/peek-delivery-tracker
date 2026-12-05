@@ -882,6 +882,8 @@
   "timeline.predicted.note": "На других сайтах может быть больше этапов, но это лишь прогнозы.",
   "timeline.predicted.show": "Показать",
   "timeline.predicted.when": "Прогноз: {{when}}",
+  "timeline.sameSince.day": "То же обновление с {{day}}",
+  "timeline.sameSince.time": "То же обновление с {{time}}",
   "timeline.syncing": "Проверяем обновления…",
   "timeline.timeZone": "Время указано в вашем часовом поясе: {{zone}}.",
   "timeline.writtenAhead.note": "{{carrier}} заранее выкладывает на сайте весь маршрут, включая вручение. Эти этапы — не настоящие отметки.",

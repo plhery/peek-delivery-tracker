@@ -882,6 +882,8 @@
   "timeline.predicted.note": "Inne strony mogą pokazywać więcej etapów, ale to tylko prognozy.",
   "timeline.predicted.show": "Pokaż",
   "timeline.predicted.when": "Prognoza: {{when}}",
+  "timeline.sameSince.day": "Ta sama aktualizacja od {{day}}",
+  "timeline.sameSince.time": "Ta sama aktualizacja od {{time}}",
   "timeline.syncing": "Sprawdzanie aktualizacji…",
   "timeline.timeZone": "Godziny w twojej strefie czasowej: {{zone}}.",
   "timeline.writtenAhead.note": "Strona przewoźnika {{carrier}} pokazuje z góry całą trasę, łącznie z doręczeniem. Te etapy to nie prawdziwe skany.",

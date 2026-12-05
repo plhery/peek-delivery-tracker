@@ -882,6 +882,8 @@
   "timeline.predicted.note": "Outros sites podem mostrar mais etapas, mas são apenas previsões.",
   "timeline.predicted.show": "Ver",
   "timeline.predicted.when": "Previsto para {{when}}",
+  "timeline.sameSince.day": "Mesma atualização desde {{day}}",
+  "timeline.sameSince.time": "Mesma atualização desde as {{time}}",
   "timeline.syncing": "Buscando atualizações…",
   "timeline.timeZone": "Horários no seu fuso horário: {{zone}}.",
   "timeline.writtenAhead.note": "O site de {{carrier}} mostra todo o trajeto com antecedência, entrega incluída. Essas etapas não são movimentações reais.",

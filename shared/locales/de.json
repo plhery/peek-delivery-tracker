@@ -882,6 +882,8 @@
   "timeline.predicted.note": "Andere Seiten zeigen vielleicht mehr Schritte, aber das sind nur Vorhersagen.",
   "timeline.predicted.show": "Anzeigen",
   "timeline.predicted.when": "Vorhergesagt für {{when}}",
+  "timeline.sameSince.day": "Gleiches Update seit {{day}}",
+  "timeline.sameSince.time": "Gleiches Update seit {{time}}",
   "timeline.syncing": "Aktualisierungen werden geprüft…",
   "timeline.timeZone": "Uhrzeiten in deiner Zeitzone: {{zone}}.",
   "timeline.writtenAhead.note": "Die Seite von {{carrier}} listet die ganze Route im Voraus auf, samt Zustellung. Diese Schritte sind keine echten Scans.",

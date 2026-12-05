@@ -131235,7 +131235,12 @@
           "relay_of": {
             "type": "string",
             "format": "uuid",
-            "description": "Set on a scan shown under another, with that scan's id. One scan of a relay pair, a scan of the carrier the parcel was handed over from that repeats a scan of another source (at the same stage within a minute, or in any stage at the same second, or to the minute when one of the two keeps no seconds): set on the copy, or on the scan it repeats when only the copy has a location or only the copy tells a problem. Or a carrier's repeat of its own scan, in the same stage, words and place right after it and within an hour of the first: set on each but the newest. Apps show the scan with relay_of under the other rather than as a step of its own, and keep its words visible when they differ, since it may be a scan of its own."
+            "description": "Set on a scan shown under another, with that scan's id. One scan of a relay pair, a scan of the carrier the parcel was handed over from that repeats a scan of another source (at the same stage within a minute, or in any stage at the same second, or to the minute when one of the two keeps no seconds): set on the copy, or on the scan it repeats when only the copy has a location or only the copy tells a problem. Or a carrier's repeat of its own scan, in the same stage, words and place right after it, within an hour of the first or, nothing coming between, any time later in the very stage, words and place of the first (not for out_for_delivery or failed_attempt, where each is a new round): set on each but the newest. Apps show the scan with relay_of under the other rather than as a step of its own, and keep its words visible when they differ, since it may be a scan of its own."
+          },
+          "first_of_run": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Set on the newest scan of a carrier's run of the very same update (see relay_of) that lasted longer than an hour (a day for a USPS or BRT departure, which its carrier re-dates), with the id of the run's first scan, served under this one: the parcel sat since then. Apps show a muted line under the scan, \"Same update since\" that scan's time when it was on the same day as this one, or its day otherwise (timeline.sameSince)."
           },
           "recipient_action": {
             "$ref": "#/components/schemas/RecipientAction",

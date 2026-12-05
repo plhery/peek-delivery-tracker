@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Wrong status",
   "feedback.reason.steps": "Missing steps",
   "feedback.reason.timePlace": "Wrong time or place",
+  "feedback.reason.estimate": "Wrong estimate",
   "feedback.reason.carrier": "Wrong carrier",
   "feedback.reason.other": "Something else",
   "feedback.reason.notReceived": "I haven’t received it",

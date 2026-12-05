@@ -1298,7 +1298,7 @@ class ParcelFeedbackTests {
                 parcel, subject = ParcelFeedbackSubject.Parcel(parcel.id), showsHistory = true, madeUp = false, carrier = "DHL",
                 language = AppLanguage.En,
             )?.reasons
-        assertEquals(ParcelFeedbackReason.entries, reasons(parcel()))
+        assertEquals(offeredFeedbackReasons, reasons(parcel()))
         // The only row is the app's own "Tracking added".
         assertEquals(
             listOf(
@@ -1323,7 +1323,7 @@ class ParcelFeedbackTests {
     /** The words the question's views say (ParcelFeedbackViews.swift), in every language the app speaks. */
     @Test
     fun theViewsWordsAreInEveryLanguage() {
-        val keys = ParcelFeedbackReason.entries.map { it.labelKey } + ParcelFeedbackModel.Moment.entries.mapNotNull { it.thanksKey } +
+        val keys = offeredFeedbackReasons.map { it.labelKey } + ParcelFeedbackModel.Moment.entries.mapNotNull { it.thanksKey } +
             "feedback.report" + "feedback.reason.notReceived"
         assertEquals(6 + 6 + 2, keys.size)
         for (language in AppLanguage.entries) {

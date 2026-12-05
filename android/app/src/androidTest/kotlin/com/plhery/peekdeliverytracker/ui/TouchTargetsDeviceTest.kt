@@ -35,6 +35,7 @@ import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel.Moment
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
+import com.plhery.peekdeliverytracker.core.offeredFeedbackReasons
 import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.LONG_MILLIS
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_BUTTON
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_PARCEL
@@ -199,7 +200,7 @@ class TouchTargetsDeviceTest {
 
     private fun requests(): List<Pair<UUID, ParcelFeedbackRequest>> = walk.onUi { walk.source.feedbackRequests.toList() }
 
-    private fun reasons(): List<ParcelFeedbackReason> = walk.onUi { work().page?.reasons } ?: ParcelFeedbackReason.entries
+    private fun reasons(): List<ParcelFeedbackReason> = walk.onUi { work().page?.reasons } ?: offeredFeedbackReasons
 
     private fun chosen(): Set<ParcelFeedbackReason> = walk.onUi { work().reasons }
 

@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Неправильний статус",
   "feedback.reason.steps": "Бракує кроків",
   "feedback.reason.timePlace": "Неправильний час або місце",
+  "feedback.reason.estimate": "Неправильна оцінка",
   "feedback.reason.carrier": "Неправильна служба доставки",
   "feedback.reason.other": "Щось інше",
   "feedback.reason.notReceived": "Посилки в мене немає",

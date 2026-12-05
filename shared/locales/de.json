@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Falscher Status",
   "feedback.reason.steps": "Schritte fehlen",
   "feedback.reason.timePlace": "Zeit oder Ort falsch",
+  "feedback.reason.estimate": "Falsche Schätzung",
   "feedback.reason.carrier": "Falscher Paketdienst",
   "feedback.reason.other": "Etwas anderes",
   "feedback.reason.notReceived": "Ich habe es nicht erhalten",

@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Stato sbagliato",
   "feedback.reason.steps": "Mancano dei passaggi",
   "feedback.reason.timePlace": "Ora o luogo sbagliati",
+  "feedback.reason.estimate": "Stima sbagliata",
   "feedback.reason.carrier": "Corriere sbagliato",
   "feedback.reason.other": "Altro",
   "feedback.reason.notReceived": "Non l’ho ricevuto",

@@ -10,7 +10,7 @@ import { scanDay } from './eventIdentity';
 import { captureOperationalError, logOperationalEvent } from './observability';
 import {
   ARRIVAL_STAGES, codePoints, orderedScans, PHYSICAL_STAGES, predictArrival, scanMilestones, snapshotFeatures,
-  statusKey, withTargetEncoding, type AiParcel, type AiScan, type ModelContext, type PeekAiModelDoc,
+  statusKey, withTargetEncoding, type AiFeatures, type AiParcel, type AiScan, type ModelContext, type PeekAiModelDoc,
 } from './peekAiModel';
 import { isRecord, type JsonObject } from './types';
 
@@ -29,6 +29,10 @@ import { isRecord, type JsonObject } from './types';
  * The model and its tables are trained in private on production data and stored in the database (`peek_ai_models`);
  * the server loads the newest at start and every hour (`keepPeekAiModel`). With none loaded, Peek AI says nothing.
  * Each call carries about how many parcels it was measured on (`parcels_about`), which its "Why" names in words.
+ *
+ * Every estimate served is stored once a day for each parcel and call (`peek_ai_estimates`), with what it stood on and
+ * the carrier's own date then, so how often each kind turns out right can be counted (`metrics.peek_ai_estimate_weeks`).
+ * The rows wait in memory and go to the database once a minute, off the request; the parcel's arrival is added hourly.
  */
 
 /** What Peek AI says of a parcel, as the API serves it (`peek_ai`, contracts/openapi.json). */
@@ -80,7 +84,7 @@ const CACHE_SIZE = 5000;
 // module instances, so a module variable set at start would stay empty where the routes read it.
 const stateKey = Symbol.for('peek.peekAiModel');
 const processState = globalThis as typeof globalThis & { [stateKey]?: PeekAiState };
-const state: PeekAiState = processState[stateKey] ??= { blob: null, placed: new Map(), records: {}, noted: new Set() };
+const state: PeekAiState = processState[stateKey] ??= { blob: null, placed: new Map(), records: {}, noted: new Set(), estimates: [] };
 
 /** How a call the server proves on its own cases turned out: the cases known, and those it was right on. */
 export interface PeekAiCallRecord { cases: number; right: number }
@@ -94,7 +98,49 @@ interface PeekAiState {
   /** The cases this process noted, each once; `note` stores one. */
   noted: Set<string>;
   note?: (found: PeekAiCase) => Promise<void>;
+  /** The estimates served and not stored yet; `store` stores a batch of them. */
+  estimates: PeekAiEstimate[];
+  store?: (estimates: PeekAiEstimate[]) => Promise<number>;
 }
+
+/**
+ * An estimate as it is stored (`peek_ai_estimates`): the parcel, its day and the offset of its clock when it was served,
+ * what Peek AI said and how sure, the carrier the model read it as and the carrier's own date then (`carrier_expected`,
+ * from `carrier_expected_from` for a window), the model's version, and what the call stood on (`basis`): the chances
+ * by day or hour it showed, how far the parcel had come and, for the model's calls, the features it read.
+ */
+export interface PeekAiEstimate {
+  package_id: string;
+  shown_on: string;
+  first_shown_at: string;
+  says: string;
+  why: string;
+  day: string | null;
+  hour: string | null;
+  carrier_day: string | null;
+  ends_at: string;
+  utc_offset: number;
+  sure: number;
+  carrier: string;
+  carrier_expected: string | null;
+  carrier_expected_from: string | null;
+  model_version: string;
+  basis: JsonObject;
+}
+
+/** What Peek AI said of a parcel, with what it was said from: the parcel's clock then, the carrier the model read it as, its features. */
+export interface PeekAiCall {
+  ai: PeekAi;
+  local: DateTime;
+  carrier: string;
+  features: AiFeatures | null;
+  version: string;
+}
+
+/** Estimates waiting to be stored, at most: more are dropped until the database takes them again. */
+const ESTIMATES_WAITING = 5_000;
+const ESTIMATES_BATCH = 500;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** The model Peek AI reads, or null while none is loaded. */
 export function peekAiBlob(): PeekAiBlob | null {
@@ -136,16 +182,50 @@ export interface PeekAiModelSource {
   peekAiCallRecord?(why: PeekAiCase['why'], cases: number, days: number): Promise<PeekAiCallRecord>;
   /** Stores a case of a call the server proves, keeping the first noted for the parcel and day (`peek_ai_call_cases`). */
   notePeekAiCase?(found: PeekAiCase): Promise<void>;
+  /** Stores estimates served, each once (`note_peek_ai_estimates`): how many were new. */
+  notePeekAiEstimates?(estimates: PeekAiEstimate[]): Promise<number>;
+  /** Adds the arrival and the latest check to the estimates still waiting for them (`settle_peek_ai_estimates`). */
+  settlePeekAiEstimates?(): Promise<number>;
 }
+
+/** Stores the estimates waiting, a batch at a time; a batch that fails waits for the next minute. */
+async function storeEstimates(store: NonNullable<PeekAiState['store']>): Promise<void> {
+  while (state.estimates.length && state.store === store) {
+    const batch = state.estimates.splice(0, ESTIMATES_BATCH);
+    try {
+      await store(batch);
+      estimatesReported = false;
+    } catch (error) {
+      state.estimates.unshift(...batch.slice(0, ESTIMATES_WAITING - state.estimates.length));
+      if (!estimatesReported) captureOperationalError(error, { component: 'api', operation: 'note_peek_ai_estimates' });
+      estimatesReported = true;
+      return;
+    }
+  }
+}
+let estimatesReported = false;
 
 /**
  * Loads the newest stored model now and every hour after, with how the calls the server proves on its own cases turned
- * out; a model or record that fails to load leaves the one in place.
+ * out; a model or record that fails to load leaves the one in place. Stores the estimates served each minute
+ * (`storeEvery`), and adds their parcels' arrivals each hour.
  */
-export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000): () => void {
+export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000, storeEvery = 60_000): () => void {
   const note = source.notePeekAiCase ? (found: PeekAiCase) => source.notePeekAiCase!(found) : undefined;
   if (note) state.note = note;
+  const store = source.notePeekAiEstimates ? (estimates: PeekAiEstimate[]) => source.notePeekAiEstimates!(estimates) : undefined;
+  if (store) state.store = store;
+  const storing = store ? setInterval(() => void storeEstimates(store), storeEvery) : null;
+  storing?.unref?.();
   const load = async () => {
+    if (source.settlePeekAiEstimates) {
+      try {
+        const settled = await source.settlePeekAiEstimates();
+        if (settled > 0) logOperationalEvent('peek_ai_estimates_settled', { estimates: settled });
+      } catch (error) {
+        captureOperationalError(error, { component: 'api', operation: 'settle_peek_ai_estimates' });
+      }
+    }
     if (source.peekAiCallRecord) {
       try {
         const record = await source.peekAiCallRecord('missed_date', PROVEN, PROVEN_DAYS);
@@ -172,7 +252,46 @@ export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000): (
   timer.unref?.();
   return () => {
     clearInterval(timer);
+    if (storing) clearInterval(storing);
     if (note && state.note === note) delete state.note;
+    if (store && state.store === store) {
+      delete state.store;
+      state.estimates.length = 0;
+    }
+  };
+}
+
+/**
+ * Keeps an estimate served to be stored with the next batch (`PeekAiEstimate`), when the server stores them: the caller
+ * notes each parcel's call once a day, and the database keeps the first of each for the parcel's day. For a parcel
+ * stored under an id, with a time the call stops holding.
+ */
+export function noteShownEstimate(row: JsonObject, made: PeekAiCall, now = new Date()): void {
+  if (!state.store || state.estimates.length >= ESTIMATES_WAITING) return;
+  const estimate = shownEstimate(row, made, now);
+  if (estimate) state.estimates.push(estimate);
+}
+
+/** The estimate as it is stored, or null for a parcel with no stored id or a call with no end. */
+export function shownEstimate(row: JsonObject, made: PeekAiCall, now = new Date()): PeekAiEstimate | null {
+  const { ai, local, carrier, features, version } = made;
+  if (typeof row.id !== 'string' || !UUID.test(row.id) || !ai.ends_at) return null;
+  const data = isRecord(row.carrier_data) ? row.carrier_data : {};
+  const shown = DateTime.fromJSDate(now, { zone: local.zone });
+  const basis: JsonObject = {
+    ...ai.parcels_about ? { parcels_about: ai.parcels_about } : {},
+    ...ai.out_since ? { out_since: ai.out_since } : {},
+    ...ai.start_before ? { start_before: ai.start_before } : {},
+    ...ai.last ? { last: ai.last as unknown as JsonObject } : {},
+    ...ai.days ? { days: ai.days as unknown as JsonObject[] } : {},
+    ...ai.hours ? { hours: ai.hours as unknown as JsonObject[] } : {},
+    ...features ? { features: features as JsonObject } : {},
+  };
+  return {
+    package_id: row.id, shown_on: shown.toISODate()!, first_shown_at: now.toISOString(), says: ai.says, why: ai.why,
+    day: ai.day ?? null, hour: ai.time ?? null, carrier_day: ai.carrier_day ?? null, ends_at: ai.ends_at, utc_offset: shown.offset,
+    sure: ai.sure, carrier, carrier_expected: text(row.expected_delivery), carrier_expected_from: text(data.expected_delivery_from),
+    model_version: version, basis,
   };
 }
 
@@ -391,8 +510,8 @@ interface PlacedScan extends AiScan {
 
 interface Placed {
   scans: PlacedScan[];
-  /** The model's chances by model version, snapshot moment and what the carrier says of the parcel itself. */
-  F: Map<string, number[] | null>;
+  /** The model's chances, and the features it read, by model version, snapshot moment and what the carrier says of the parcel itself. */
+  F: Map<string, { F: number[] | null; features: AiFeatures | null }>;
 }
 
 const placedCache = state.placed;
@@ -486,7 +605,7 @@ function placedScans(row: JsonObject, c: string): Placed {
   } catch (error) {
     captureOperationalError(error, { component: 'api', operation: 'locate_peek_ai_scans' });
   }
-  const placed = { scans: ordered, F: new Map<string, number[] | null>() };
+  const placed: Placed = { scans: ordered, F: new Map() };
   placedCache.set(key, placed);
   if (placedCache.size > CACHE_SIZE) placedCache.delete(placedCache.keys().next().value!);
   return placed;
@@ -523,7 +642,7 @@ function snapshot(local: DateTime): DateTime {
   return hour !== undefined ? at(local, hour) : at(local.minus({ days: 1 }), 14);
 }
 
-function arrivalChances(row: JsonObject, placed: Placed, snap: DateTime, blob: PeekAiBlob, c: string): number[] | null {
+function arrivalChances(row: JsonObject, placed: Placed, snap: DateTime, blob: PeekAiBlob, c: string): { F: number[] | null; features: AiFeatures | null } {
   const t = snap.toSeconds();
   const data = isRecord(row.carrier_data) ? row.carrier_data : {};
   const parcel: AiParcel = {
@@ -541,8 +660,9 @@ function arrivalChances(row: JsonObject, placed: Placed, snap: DateTime, blob: P
     const newest = placed.scans.filter((scan) => scan.ts <= t).at(-1)!;
     F = predictArrival(blob.model, withTargetEncoding(features, statusKey(newest.providerCode, newest.description), blob.model));
   }
-  placed.F.set(key, F);
-  return F;
+  const chances = { F, features };
+  placed.F.set(key, chances);
+  return chances;
 }
 
 /** The chance of each day from today, as the model spreads it over the carrier's delivery days. */
@@ -590,6 +710,11 @@ function namesHour(value: unknown): boolean {
  * whenever no hint is strong enough.
  */
 export function peekAiFor(row: JsonObject, served: JsonObject, now = new Date(), blob = state.blob): PeekAi | null {
+  return peekAiCall(row, served, now, blob)?.ai ?? null;
+}
+
+/** What Peek AI says of a stored parcel at `now` (`peekAiFor`), with what it was said from (`PeekAiCall`), or null. */
+export function peekAiCall(row: JsonObject, served: JsonObject, now = new Date(), blob = state.blob): PeekAiCall | null {
   if (!blob || row.archived_at || NOT_DUE.has(String(row.current_stage))) return null;
   const shown = toParcel(served as unknown as ApiPackageRow);
   const stage = currentEvent(shown.events, shown.returnHeld)?.stage;
@@ -598,10 +723,11 @@ export function peekAiFor(row: JsonObject, served: JsonObject, now = new Date(),
   const placed = placedScans(row, c);
   const zone = parcelClock(row, placed.scans, blob);
   const local = DateTime.fromJSDate(now, { zone });
-  const ai = call(row, c, placed, local, blob);
+  const read: { features?: AiFeatures | null } = {};
+  const ai = call(row, c, placed, local, blob, read);
   if (!ai || !(ai.sure >= MIN_SURE)) return null;
   const ends = endsAt(ai, local);
-  return ends ? { ...ai, ends_at: ends } : ai;
+  return { ai: ends ? { ...ai, ends_at: ends } : ai, local, carrier: c, features: read.features ?? null, version: blob.version };
 }
 
 /** When a call stops holding, with the parcel's offset: so the apps drop it then, whatever their own clock. */
@@ -624,8 +750,11 @@ function slotEnd(value: unknown, zone: Zone): DateTime | null {
   return end.isValid ? end : null;
 }
 
-/** What the hints say at `local`, the moment on the parcel's clock, before how often they were right is checked. */
-function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob: PeekAiBlob): PeekAi | null {
+/**
+ * What the hints say at `local`, the moment on the parcel's clock, before how often they were right is checked; a call
+ * of the model leaves the features it read in `read`.
+ */
+function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob: PeekAiBlob, read: { features?: AiFeatures | null } = {}): PeekAi | null {
   const nowS = local.toSeconds();
   const past = placed.scans.filter((scan) => scan.ts <= nowS);
   const newest = past.at(-1);
@@ -697,7 +826,8 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
 
   // The model, at the latest morning or afternoon it was trained at, before the parcel is out for delivery.
   const snap = snapshot(local);
-  const F = arrivalChances(row, placed, snap, blob, c);
+  const { F, features } = arrivalChances(row, placed, snap, blob, c);
+  read.features = features;
   if (!F || placed.scans.filter((scan) => scan.ts <= snap.toSeconds()).at(-1)?.stage === 'out_for_delivery') return null;
   const snapDay = ordinal(snap);
   const H = F.length - 1;

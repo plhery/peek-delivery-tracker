@@ -367,7 +367,7 @@ class ParcelFeedbackModel(
     ) {
         /** What a reader may say is off. */
         val reasons: List<ParcelFeedbackReason>
-            get() = ParcelFeedbackReason.entries.filter { scanned || it != ParcelFeedbackReason.TimePlace }
+            get() = offeredFeedbackReasons.filter { scanned || it != ParcelFeedbackReason.TimePlace }
 
         override fun equals(other: Any?): Boolean =
             other is Page && subject == other.subject && question == other.question && scan.equalsCanonically(other.scan) &&

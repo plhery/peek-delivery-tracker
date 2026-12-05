@@ -387,6 +387,13 @@ the page (right, wrong or found elsewhere), those with one that was not good (wr
 elsewhere), those of these with an outcome and those whose outcome is `ours`; the carrier
 dashboard draws the shares weekly. Answers closed before outcomes were kept have none.
 
+Each Peek AI estimate served is kept once a day for each parcel and call (`peek_ai_estimates`),
+with what it stood on, how sure it was, the carrier's date then and, later, the parcel's
+arrival. `metrics.peek_ai_estimate_weeks` counts each week and kind those shown, known and
+right, as [the migration that adds it](../supabase/migrations/20261206000000_peek_ai_estimates.sql)
+defines them; the carrier dashboard draws the share right. On the web, a reader may answer
+that the estimate was wrong (`estimate`): the answer keeps Peek AI's call in `shown.peek_ai`.
+
 ## DPD app sessions
 
 DPD Germany and DPD Switzerland read through a session of DPD's app service, which takes
@@ -928,6 +935,8 @@ Key JSON events:
   at most 30, those it was `right` on, and whether it is `made` (30 cases, right at least 8
   times in 10)
   ([ARCHITECTURE.md](ARCHITECTURE.md));
+- `peek_ai_estimates_settled`: hourly, how many stored Peek AI estimates gained their
+  parcel's arrival or a later check;
 - `app_store_lookup_failed` (warning): the App Store did not say which version of the
   iPhone app is out; the server asks again ten minutes later and offers the app until then
   as it last knew.

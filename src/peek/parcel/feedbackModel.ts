@@ -24,11 +24,14 @@ import type { ParcelWithEvents, Stage } from '../../types';
 export type ParcelFeedback = Omit<ApiParcelFeedbackRequest, 'app' | 'locale'>;
 export type SendParcelFeedback = (feedback: ApiParcelFeedbackRequest) => Promise<void>;
 
-export const FEEDBACK_REASONS: readonly ApiParcelFeedbackReason[] = ['arrived', 'status', 'steps', 'time_place', 'carrier', 'other'];
+export const FEEDBACK_REASONS: readonly ApiParcelFeedbackReason[] = ['arrived', 'status', 'steps', 'time_place', 'estimate', 'carrier', 'other'];
 
-/** The reasons offered: before the carrier's first scan, the page's only row is the app's own, with no time or place of the carrier's to be wrong. */
-export function feedbackReasons(scanned: boolean): readonly ApiParcelFeedbackReason[] {
-  return scanned ? FEEDBACK_REASONS : FEEDBACK_REASONS.filter((reason) => reason !== 'time_place');
+/**
+ * The reasons offered: before the carrier's first scan, the page's only row is the app's own, with no time or place of
+ * the carrier's to be wrong; a wrong estimate only for a parcel given one, the carrier's date or Peek AI's.
+ */
+export function feedbackReasons(scanned: boolean, estimated = false): readonly ApiParcelFeedbackReason[] {
+  return FEEDBACK_REASONS.filter((reason) => (scanned || reason !== 'time_place') && (estimated || reason !== 'estimate'));
 }
 
 /** What the page said of a parcel its reader hasn't received. */

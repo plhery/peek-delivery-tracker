@@ -177,6 +177,20 @@ describe('Pip’s question about a parcel a carrier answers for', () => {
     expect(within(sheet).queryByRole('button', { name: 'Wrong time or place' })).toBeNull();
   });
 
+  it('offers a wrong estimate only on a page that gives one, the carrier’s date or Peek AI’s', async () => {
+    const user = userEvent.setup();
+    const { send, unmount } = open({ estimated: true });
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    expect(within(bubble()).getAllByRole('button').map((button) => button.textContent))
+      .toEqual(['It has arrived', 'Wrong status', 'Missing steps', 'Wrong time or place', 'Wrong estimate', 'Wrong carrier', 'Something else']);
+    await user.click(within(bubble()).getByRole('button', { name: 'Wrong estimate' }));
+    await waitFor(() => expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ answer: 'wrong', reasons: ['estimate'] })));
+    unmount();
+    open();
+    await user.click(within(bubble()).getByRole('button', { name: 'Not quite' }));
+    expect(within(bubble()).queryByRole('button', { name: 'Wrong estimate' })).toBeNull();
+  });
+
   it('puts the question back and says so when an answer given in place could not be sent', async () => {
     const user = userEvent.setup();
     const { send, notes } = open({ send: vi.fn(async () => { throw new Error('offline'); }) });

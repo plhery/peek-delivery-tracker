@@ -107,7 +107,7 @@ struct ParcelFeedbackQuestionView: View {
                             FeedbackPill(title: localizer.text("feedback.reason.notReceived")) { Task { await model.notReceived() } }
                                 .modifier(ComesIn(order: 0))
                         }
-                        ForEach(Array((model.page?.reasons ?? ParcelFeedbackReason.allCases).enumerated()), id: \.element) { order, reason in
+                        ForEach(Array((model.page?.reasons ?? ParcelFeedbackReason.offered).enumerated()), id: \.element) { order, reason in
                             FeedbackPill(title: localizer.text(reason.labelKey)) { Task { await model.pick(reason) } }
                                 .modifier(ComesIn(order: order + missing))
                         }
@@ -356,6 +356,9 @@ private struct DrawnTick: View {
 }
 
 extension ParcelFeedbackReason {
+    /// The reasons the app offers: not a wrong estimate yet, which only the web offers.
+    static var offered: [ParcelFeedbackReason] { allCases.filter { $0 != .estimate } }
+
     var labelKey: String {
         switch self {
         case .arrived: "feedback.reason.arrived"
@@ -364,6 +367,7 @@ extension ParcelFeedbackReason {
         case .timePlace: "feedback.reason.timePlace"
         case .carrier: "feedback.reason.carrier"
         case .other: "feedback.reason.other"
+        case .estimate: "feedback.reason.estimate"
         }
     }
 }
@@ -578,7 +582,7 @@ private struct ParcelFeedbackWordsSheet: View {
         FeedbackSheet(title: localizer.text(missing ? "feedback.addNote" : "feedback.whatsOff"), busy: model.sending, writing: writing) {
             if !missing {
                 PillFlow(spacing: 6) {
-                    ForEach(model.page?.reasons ?? ParcelFeedbackReason.allCases) { reason in chip(reason) }
+                    ForEach(model.page?.reasons ?? ParcelFeedbackReason.offered) { reason in chip(reason) }
                 }
             }
             FeedbackField(label: localizer.text(noteLabel), focused: writing) { writing = true } input: {

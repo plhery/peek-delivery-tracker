@@ -127908,7 +127908,7 @@ export type ApiParcelFeedbackAnswer = "right" | "wrong" | "found_elsewhere" | "n
 
 export type ApiParcelFeedbackPageSaid = "delivered" | "written_ahead" | "in_transit";
 
-export type ApiParcelFeedbackReason = "arrived" | "status" | "steps" | "time_place" | "carrier" | "other";
+export type ApiParcelFeedbackReason = "arrived" | "status" | "steps" | "time_place" | "carrier" | "other" | "estimate";
 
 export interface ApiParcelFeedbackRequest {
   "id": string;

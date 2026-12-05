@@ -37,6 +37,8 @@ export interface FeedbackSubject {
   carrier: string;
   /** The carrier has scanned the parcel; until then the reasons leave out a wrong time or place. */
   scanned?: boolean;
+  /** The page gives a delivery estimate, the carrier's or Peek AI's: a reader may say it was wrong. */
+  estimated?: boolean;
   /** For a reader who hasn't received the parcel: what the page says and who to ask. Without it, that isn't offered. */
   missing?: MissingStep;
   /** Something else is said or asked over the page: the question on the way back waits for another visit. */
@@ -70,6 +72,7 @@ const REASON_KEYS: Record<ApiParcelFeedbackReason, MessageKey> = {
   status: 'feedback.reason.status',
   steps: 'feedback.reason.steps',
   time_place: 'feedback.reason.timePlace',
+  estimate: 'feedback.reason.estimate',
   carrier: 'feedback.reason.carrier',
   other: 'feedback.reason.other',
 };
@@ -112,7 +115,7 @@ export interface ParcelFeedbackState {
   close(): void;
 }
 
-export function useParcelFeedback({ kind, scan, carrier, scanned = true, missing, busy = false, notes, send }: FeedbackSubject): ParcelFeedbackState {
+export function useParcelFeedback({ kind, scan, carrier, scanned = true, estimated = false, missing, busy = false, notes, send }: FeedbackSubject): ParcelFeedbackState {
   const { locale } = useI18n();
   // Said right about the scan the page ends on: the question keeps quiet until the next one.
   const quiet = useMemo(() => kind === 'found' && notes.read().right === scan, [kind, notes, scan]);
@@ -175,7 +178,7 @@ export function useParcelFeedback({ kind, scan, carrier, scanned = true, missing
   return {
     kind,
     carrier,
-    reasons: feedbackReasons(scanned),
+    reasons: feedbackReasons(scanned, estimated),
     missing,
     moment,
     open,

@@ -9,9 +9,11 @@ vi.mock('./metrics', async (original) => ({
 
 import { withEventPlaces } from './eventPlaces';
 import { recordPeekAiServed } from './metrics';
+import { shownParcel } from './parcelFeedback';
 import { captureOperationalError } from './observability';
 import {
-  closedDays, keepPeekAiModel, peekAiBlob, peekAiBlobFrom, peekAiFor, setPeekAiBlob, setPeekAiCallRecord, shortestRange, type PeekAiBlob,
+  closedDays, keepPeekAiModel, peekAiBlob, peekAiBlobFrom, peekAiCall, peekAiFor, setPeekAiBlob, setPeekAiCallRecord, shortestRange, shownEstimate,
+  type PeekAiBlob,
 } from './peekAi';
 import type { PeekAiTree } from './peekAiModel';
 import type { JsonObject } from './types';
@@ -415,6 +417,16 @@ describe('served', () => {
     expect(withEventPlaces(row())).not.toHaveProperty('peek_ai');
   });
 
+  it("is kept with a reader's answer as the page gave it, for an answer that says the estimate was wrong", () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-20T14:30:00Z'));
+    setPeekAiBlob(blob());
+    expect(shownParcel(row({ id: 'answered-1', expected_delivery: '2026-11-20' })).peek_ai)
+      .toEqual({ says: 'not_today', why: 'no_out_for_delivery', day: null, time: null, carrier_day: '2026-11-20' });
+    setPeekAiBlob(null);
+    expect(shownParcel(row({ id: 'answered-1' }))).not.toHaveProperty('peek_ai');
+  });
+
   it('says nothing once the carrier has planned the delivery among its steps', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-11-20T14:30:00Z'));
@@ -441,6 +453,56 @@ describe('served', () => {
     expect(counted('counted-2', '2026-11-20T14:31:00Z')).toBe(2);
     // The next day it is counted again.
     expect(counted('counted-1', '2026-11-21T08:00:00Z')).toBe(3);
+  });
+});
+
+describe('estimates stored', () => {
+  it('keeps each estimate served once a day for its parcel, with what it stood on, and stores them each minute', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-11-20T14:30:00Z'));
+    const stored = blob();
+    setPeekAiBlob(stored);
+    const notePeekAiEstimates = vi.fn().mockRejectedValueOnce(new Error('down')).mockResolvedValue(1);
+    const settlePeekAiEstimates = vi.fn().mockRejectedValueOnce(new Error('down')).mockResolvedValue(2);
+    const stop = keepPeekAiModel({
+      latestPeekAiModelVersion: vi.fn().mockResolvedValue(stored.version), peekAiModel: vi.fn(), notePeekAiEstimates, settlePeekAiEstimates,
+    }, 10_000, 1000);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(captureOperationalError).toHaveBeenCalledWith(expect.any(Error), { component: 'api', operation: 'settle_peek_ai_estimates' });
+    const id = '00000000-0000-4000-8000-000000000201';
+    withEventPlaces(row({ id, expected_delivery: '2026-11-20' }));
+    withEventPlaces(row({ id, expected_delivery: '2026-11-20' }));
+    // A lookup, with no parcel stored, is served and not kept.
+    withEventPlaces(row({ id: 'lookup-201' }));
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(captureOperationalError).toHaveBeenCalledWith(expect.any(Error), { component: 'api', operation: 'note_peek_ai_estimates' });
+    // A batch that failed is stored the next minute.
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(notePeekAiEstimates).toHaveBeenCalledTimes(2);
+    expect(notePeekAiEstimates.mock.calls[1]![0]).toEqual([{
+      package_id: id, shown_on: '2026-11-20', first_shown_at: '2026-11-20T14:30:00.000Z', says: 'not_today', why: 'no_out_for_delivery',
+      day: null, hour: null, carrier_day: '2026-11-20', ends_at: '2026-11-21T00:00:00+01:00', utc_offset: 60, sure: 0.875, carrier: 'swiss-post',
+      carrier_expected: '2026-11-20', carrier_expected_from: null, model_version: stored.version, basis: { parcels_about: 'dozens' },
+    }]);
+    expect(notePeekAiEstimates.mock.calls[1]![0]).toEqual(notePeekAiEstimates.mock.calls[0]![0]);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(settlePeekAiEstimates).toHaveBeenCalledTimes(2);
+    // Once the server stops storing them, none are kept.
+    stop();
+    withEventPlaces(row({ id: '00000000-0000-4000-8000-000000000202' }));
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(notePeekAiEstimates).toHaveBeenCalledTimes(2);
+  });
+
+  it("dates an estimate on the clock of the parcel's destination, with the call's own words", () => {
+    const parcel = row({ id: '00000000-0000-4000-8000-000000000203' });
+    const now = new Date('2026-11-20T14:30:00Z');
+    const made = peekAiCall(parcel, parcel, now, blob())!;
+    expect(shownEstimate(parcel, made, new Date('2026-11-20T23:30:00Z'))).toMatchObject({
+      shown_on: '2026-11-21', utc_offset: 60, says: 'today_or_tomorrow', why: 'no_date', day: made.ai.day, ends_at: made.ai.ends_at,
+      basis: { features: made.features },
+    });
+    expect(shownEstimate({ ...parcel, id: 'lookup' }, made, now)).toBeNull();
   });
 });
 

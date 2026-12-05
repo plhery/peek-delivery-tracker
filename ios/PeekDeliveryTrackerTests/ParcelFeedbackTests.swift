@@ -992,7 +992,7 @@ final class ParcelFeedbackTests: XCTestCase {
             try XCTUnwrap(ParcelFeedbackModel.Page(parcel: parcel, subject: .parcel(parcel.id), showsHistory: true, madeUp: false,
                                                    carrier: "DHL", language: .en)).reasons
         }
-        XCTAssertEqual(try reasons(parcel()), ParcelFeedbackReason.allCases)
+        XCTAssertEqual(try reasons(parcel()), ParcelFeedbackReason.offered)
         // The only row is the app's own "Tracking added".
         XCTAssertEqual(try reasons(parcel(stage: .pending)), [.arrived, .status, .steps, .carrier, .other])
     }

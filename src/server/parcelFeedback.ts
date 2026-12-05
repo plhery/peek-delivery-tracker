@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { laterAtOneInstant } from '../lib/stages';
-import { rowsShownUnder, shownEvents, shownStage, withoutPlaceholderAnswers } from './eventPlaces';
+import { rowsShownUnder, shownEvents, shownStage, withEventPlaces, withoutPlaceholderAnswers } from './eventPlaces';
 import { recordParcelFeedback } from './metrics';
 import { logOperationalEvent } from './observability';
 import { servedWrittenAhead, servedWrittenSteps } from './plannedSteps';
@@ -31,7 +31,8 @@ function cut(value: unknown, limit: number): string | null {
  * once carrier scans reach back to it, each marked `under` when the timeline shows it as a line
  * under another row (another carrier's copy of that scan, a repeat or a notice), the carrier the page says writes the
  * timeline in advance (`written_ahead_by`) and the newest steps it wrote that the page
- * shows greyed (`written_ahead_events`). A placeholder number's parcel is held as
+ * shows greyed (`written_ahead_events`), and Peek AI's estimate as the page gives it (`peek_ai`), for an answer that
+ * says the estimate was wrong. A placeholder number's parcel is held as
  * it is shown, without what was stored from it (`withoutPlaceholderAnswers`). A private
  * tracking link, a postcode and a name the reader gave the parcel are left out.
  */
@@ -41,6 +42,7 @@ export function shownParcel(row: JsonObject): JsonObject {
       || laterAtOneInstant({ stage: a.stage, tie: a.tie_order }, { stage: b.stage, tie: b.tie_order })
       || String(b.id).localeCompare(String(a.id)));
   const under = rowsShownUnder(row);
+  const ai = withEventPlaces(row).peek_ai;
   row = withoutPlaceholderAnswers(row);
   const carrierData = isRecord(row.carrier_data) ? row.carrier_data : {};
   const writtenAheadBy = servedWrittenAhead(row);
@@ -66,6 +68,9 @@ export function shownParcel(row: JsonObject): JsonObject {
     events: events.slice(0, SHOWN_EVENTS).map(shown),
     ...writtenAheadBy ? { written_ahead_by: writtenAheadBy } : {},
     ...written.length ? { written_ahead_events: written.slice(0, SHOWN_EVENTS).map(shown) } : {},
+    ...isRecord(ai) ? {
+      peek_ai: { says: cut(ai.says, 40), why: cut(ai.why, 40), day: cut(ai.day, 20), time: cut(ai.time, 10), carrier_day: cut(ai.carrier_day, 20) },
+    } : {},
   };
 }
 

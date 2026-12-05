@@ -60,6 +60,7 @@ import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.currentEvent
+import com.plhery.peekdeliverytracker.core.offeredFeedbackReasons
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -352,7 +353,7 @@ class ParcelFeedbackTest {
         settle()
         assertTrue(shows(FEEDBACK_BUBBLE, "What’s off?"))
         val reasons = listOf("It has arrived", "Wrong status", "Missing steps", "Wrong time or place", "Wrong carrier", "Something else")
-        ParcelFeedbackReason.entries.zip(reasons).forEach { (reason, words) -> assertTrue(words, shows(FEEDBACK_REASON + reason.name, words)) }
+        offeredFeedbackReasons.zip(reasons).forEach { (reason, words) -> assertTrue(words, shows(FEEDBACK_REASON + reason.name, words)) }
         assertTrue(source.feedbackRequests.isEmpty())
         tap(FEEDBACK_REASON + ParcelFeedbackReason.Steps.name)
         settle()
@@ -676,7 +677,7 @@ class ParcelFeedbackTest {
         settle()
         assertNull(work().word)
         assertTrue(exists(FEEDBACK_WORDS_SHEET))
-        ParcelFeedbackReason.entries.forEach {
+        offeredFeedbackReasons.forEach {
             assertNull(node(FEEDBACK_CHIP + it.name).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Selected))
         }
         node(FEEDBACK_SEND).assertIsNotEnabled()
@@ -955,7 +956,7 @@ class ParcelFeedbackTest {
         node(FEEDBACK_NOT_QUITE).performClick()
         compose.mainClock.advanceTimeBy(192)
         // "I haven't received it" first, then the reasons.
-        val tags = listOf(FEEDBACK_NOT_RECEIVED) + ParcelFeedbackReason.entries.map { FEEDBACK_REASON + it.name }
+        val tags = listOf(FEEDBACK_NOT_RECEIVED) + offeredFeedbackReasons.map { FEEDBACK_REASON + it.name }
         val coming = tags.map { drawn(it).top }
         compose.mainClock.advanceTimeBy(1_500)
         // How far under its place each still is, with what the moment's own turn leaves: the first well on its way,
@@ -1392,7 +1393,7 @@ class ParcelFeedbackTest {
         tap(FEEDBACK_NOT_QUITE)
         settle()
         val bubble = node(FEEDBACK_BUBBLE).getUnclippedBoundsInRoot()
-        val pills = ParcelFeedbackReason.entries.map { node(FEEDBACK_REASON + it.name).getUnclippedBoundsInRoot() }
+        val pills = offeredFeedbackReasons.map { node(FEEDBACK_REASON + it.name).getUnclippedBoundsInRoot() }
         assertTrue("Pills on several lines: $pills", pills.map { it.top.value.toInt() }.distinct().size >= 3)
         pills.forEach {
             assertTrue("$it within the bubble $bubble", it.left >= bubble.left && it.right <= bubble.right)

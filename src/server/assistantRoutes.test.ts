@@ -32,10 +32,15 @@ vi.mock('./parcelsFromText', async (importOriginal) => ({
 }));
 // What Peek AI says of every parcel, null for nothing: its own rules are tested in peekAi.test.ts.
 const peekAiSays = vi.hoisted(() => ({ value: null as Record<string, unknown> | null }));
-vi.mock('./peekAi', async (importOriginal) => ({
-  ...await importOriginal<typeof import('./peekAi')>(),
-  peekAiFor: () => peekAiSays.value,
-}));
+vi.mock('./peekAi', async (importOriginal) => {
+  const original = await importOriginal<typeof import('./peekAi')>();
+  const { DateTime } = await import('luxon');
+  return {
+    ...original,
+    peekAiCall: () => peekAiSays.value
+      && { ai: peekAiSays.value as unknown as import('./peekAi').PeekAi, local: DateTime.now(), carrier: 'ups', features: null, version: 'test' },
+  };
+});
 
 // Synthetic identifiers, addresses and numbers only: UPS's published sample number and made-up ids.
 const userId = '5b000000-0000-4000-a000-0000000000a1';

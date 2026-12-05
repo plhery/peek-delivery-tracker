@@ -15,7 +15,11 @@ val ParcelFeedbackReason.labelKey: String
         ParcelFeedbackReason.TimePlace -> "feedback.reason.timePlace"
         ParcelFeedbackReason.Carrier -> "feedback.reason.carrier"
         ParcelFeedbackReason.Other -> "feedback.reason.other"
+        ParcelFeedbackReason.Estimate -> "feedback.reason.estimate"
     }
+
+/** The reasons the app offers: not a wrong estimate yet, which only the web offers. */
+val offeredFeedbackReasons: List<ParcelFeedbackReason> = ParcelFeedbackReason.entries - ParcelFeedbackReason.Estimate
 
 /** What the page says in place once an answer is given, as a localization key; nil while nothing is answered. */
 val ParcelFeedbackModel.Moment.thanksKey: String?

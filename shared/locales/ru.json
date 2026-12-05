@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Неверный статус",
   "feedback.reason.steps": "Не хватает этапов",
   "feedback.reason.timePlace": "Неверное время или место",
+  "feedback.reason.estimate": "Неверная оценка",
   "feedback.reason.carrier": "Не та служба доставки",
   "feedback.reason.other": "Другое",
   "feedback.reason.notReceived": "Посылка до меня не дошла",

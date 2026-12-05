@@ -29,6 +29,7 @@ import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackAnswer
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestAsked
+import com.plhery.peekdeliverytracker.core.offeredFeedbackReasons
 import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.LONG_MILLIS
 import com.plhery.peekdeliverytracker.ui.deliveries.ANNOUNCEMENT
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
@@ -177,7 +178,7 @@ class ParcelFeedbackDeviceShots {
         walk.tap(FEEDBACK_NOT_QUITE)
         walk.settle()
         assertTrue(walk.shows(FEEDBACK_BUBBLE, "What’s off?"))
-        ParcelFeedbackReason.entries.zip(REASONS).forEach { (reason, words) -> assertTrue(words, walk.shows(FEEDBACK_REASON + reason.name, words)) }
+        offeredFeedbackReasons.zip(REASONS).forEach { (reason, words) -> assertTrue(words, walk.shows(FEEDBACK_REASON + reason.name, words)) }
         assertTrue(requests().isEmpty())
         walk.shot("B-ST33-reasons")
 
@@ -429,7 +430,7 @@ class ParcelFeedbackDeviceShots {
         walk.settle()
         assertTrue(walk.exists(FEEDBACK_WORDS_SHEET))
         assertNull(word())
-        ParcelFeedbackReason.entries.forEach { assertNull(selected(it)) }
+        offeredFeedbackReasons.forEach { assertNull(selected(it)) }
         walk.node(FEEDBACK_SEND).assertIsNotEnabled()
         walk.shot("B-ST34-back-no")
 
@@ -487,7 +488,7 @@ class ParcelFeedbackDeviceShots {
         walk.tap(FEEDBACK_NOT_QUITE)
         walk.settle()
         val bubble = walk.node(FEEDBACK_BUBBLE).getUnclippedBoundsInRoot()
-        val pills = ParcelFeedbackReason.entries.map { walk.node(FEEDBACK_REASON + it.name).getUnclippedBoundsInRoot() }
+        val pills = offeredFeedbackReasons.map { walk.node(FEEDBACK_REASON + it.name).getUnclippedBoundsInRoot() }
         assertTrue("Pills on several lines: $pills", pills.map { it.top.value.toInt() }.distinct().size >= 2)
         pills.forEach {
             assertTrue("$it within the bubble $bubble", it.left >= bubble.left && it.right <= bubble.right)

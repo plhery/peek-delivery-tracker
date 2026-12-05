@@ -129,6 +129,7 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestAsked
 import com.plhery.peekdeliverytracker.core.labelKey
+import com.plhery.peekdeliverytracker.core.offeredFeedbackReasons
 import com.plhery.peekdeliverytracker.core.text
 import com.plhery.peekdeliverytracker.core.thanksKey
 import com.plhery.peekdeliverytracker.ui.KeptTyping
@@ -560,7 +561,7 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
                         if (missing == 1) {
                             FeedbackPill(localizer.text("feedback.reason.notReceived"), FEEDBACK_NOT_RECEIVED, Modifier.comesIn(0)) { work.notReceived() }
                         }
-                        (work.page?.reasons ?: ParcelFeedbackReason.entries).forEachIndexed { order, reason ->
+                        (work.page?.reasons ?: offeredFeedbackReasons).forEachIndexed { order, reason ->
                             FeedbackPill(localizer.text(reason.labelKey), FEEDBACK_REASON + reason.name, Modifier.comesIn(order + missing)) { work.pick(reason) }
                         }
                     }
@@ -1254,7 +1255,7 @@ private fun WordsSheet(work: ParcelFeedbackWork, writing: () -> Unit) {
     FeedbackSheet(localizer.text(if (missing) "feedback.addNote" else "feedback.whatsOff"), FEEDBACK_WORDS_SHEET, work.sending, work::dismissWords) {
         if (!missing) {
             FeedbackFlow {
-                for (reason in work.page?.reasons ?: ParcelFeedbackReason.entries) {
+                for (reason in work.page?.reasons ?: offeredFeedbackReasons) {
                     ReasonChip(localizer.text(reason.labelKey), FEEDBACK_CHIP + reason.name, on = reason in work.reasons, enabled = !work.sending) {
                         work.toggle(reason)
                         haptics.selection()

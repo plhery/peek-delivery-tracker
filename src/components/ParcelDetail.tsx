@@ -40,6 +40,7 @@ import { dayAndTime, localizedCalendarDate, localizedClockTime } from '../lib/fo
 import { estimateDays, numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useDateTitle } from '../lib/dateTitle';
 import { formatDimensions, formatWeight } from '../lib/units';
+import { useShowPeekAi } from '../lib/peekAi';
 import {
   awaitedCarrier,
   localizedParcelCompletionDate,
@@ -321,11 +322,13 @@ export function ParcelDetail({
   const feedbackNotes = useMemo(() => parcelFeedbackNotes(parcel.id), [parcel.id]);
   const sendFeedback = useMemo(() => apiAuth ? createAccountFeedback(apiAuth) : null, [apiAuth]);
   const moving = parcelHasCarrierUpdate(parcel);
+  const showPeekAi = useShowPeekAi();
   const feedback = useParcelFeedback({
     kind: !sendFeedback || parcel.archivedAt || !parcel.lastSyncedAt ? null
       : parcel.carrier === 'unknown' && !moving ? 'unknown' : automaticTracking || moving ? 'found' : null,
     scan: scanIdentity(parcel),
     scanned: moving,
+    estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
     missing: missingStep(parcel, current?.stage, displayedCarrier, locale),
     carrier: displayedCarrier.name,
     busy: sharing || alertsOpen || editingCarrier || confirmingDelete || mapOpen || noteBusy,

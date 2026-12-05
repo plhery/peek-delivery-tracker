@@ -21,6 +21,7 @@ import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, deliveryLine
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
 import { LANDING_PATH } from '../lib/experience';
 import { numberToCheck } from '../lib/messages';
+import { useShowPeekAi } from '../lib/peekAi';
 import { localizedCalendarDate } from '../lib/format';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
@@ -548,11 +549,13 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // The reader is asked whether the page is right, or who carries a parcel no carrier was found for. Not the one a
   // gift is for, who is shown little of it; not about the sample; and not before a first answer is on the page.
   const feedbackNotes = useMemo(() => linkFeedbackNotes(linkId), [linkId]);
+  const showPeekAi = useShowPeekAi();
   const feedback = useParcelFeedback({
     kind: sample || present || checking || offline || afterwards || placeholder || frozen ? null
       : !carrierKnown ? 'unknown' : automatic || moving ? 'found' : null,
     scan: scanIdentity(parcel),
     scanned: moving,
+    estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
     missing: missingStep(parcel, stage, displayed, locale),
     carrier: displayed.name,
     busy: !!word || sharing || alerting || !!keepSheet || !!forgetting || mapOpen || addingPostcode,

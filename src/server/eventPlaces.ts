@@ -16,7 +16,7 @@ import { noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage } from './carrierOutages';
 import { passedEstimateDay } from './passedEstimate';
 import { deliveryRound } from './deliveryRound';
-import { peekAiFor } from './peekAi';
+import { noteShownEstimate, peekAiCall, type PeekAiCall } from './peekAi';
 import { datedAfterCheck } from './futureScans';
 import { destinationPlace } from './destinationPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps } from './plannedSteps';
@@ -595,10 +595,11 @@ const DELIVERY_STEPS: ReadonlySet<string> = new Set(['out_for_delivery', 'delive
 const countedCalls = new Map<string, string>();
 const COUNTED_PARCELS = 50_000;
 
-/** Counts a parcel's estimate once a day for each call, however often it is served. */
-function countPeekAi(id: unknown, ai: NonNullable<ReturnType<typeof peekAiFor>>): void {
-  const call = `${new Date().toISOString().slice(0, 10)}|${ai.says}|${ai.ends_at ?? ''}`;
-  const parcel = typeof id === 'string' ? id : '';
+/** Counts a parcel's estimate, and keeps it to be stored, once a day for each call, however often it is served. */
+function countPeekAi(row: JsonObject, made: PeekAiCall): void {
+  const { ai } = made;
+  const call = `${new Date().toISOString().slice(0, 10)}|${ai.says}|${ai.why}|${ai.ends_at ?? ''}`;
+  const parcel = typeof row.id === 'string' ? row.id : '';
   if (parcel && countedCalls.get(parcel) === call) return;
   if (parcel) {
     countedCalls.delete(parcel);
@@ -606,14 +607,15 @@ function countPeekAi(id: unknown, ai: NonNullable<ReturnType<typeof peekAiFor>>)
     if (countedCalls.size > COUNTED_PARCELS) countedCalls.delete(countedCalls.keys().next().value!);
   }
   recordPeekAiServed(ai.says);
+  noteShownEstimate(row, made);
 }
 
 /** Peek AI's estimate for the served row, or null; a failure leaves the parcel served without it, reported once. */
-function peekAi(row: JsonObject, served: JsonObject): ReturnType<typeof peekAiFor> {
+function peekAi(row: JsonObject, served: JsonObject): PeekAiCall['ai'] | null {
   try {
-    const ai = peekAiFor(row, served);
-    if (ai) countPeekAi(row.id, ai);
-    return ai;
+    const made = peekAiCall(row, served);
+    if (made) countPeekAi(row, made);
+    return made?.ai ?? null;
   } catch (error) {
     if (!peekAiReported) captureOperationalError(error, { component: 'api', operation: 'peek_ai' });
     peekAiReported = true;

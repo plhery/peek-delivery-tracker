@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Zły status",
   "feedback.reason.steps": "Brakuje etapów",
   "feedback.reason.timePlace": "Zły czas lub miejsce",
+  "feedback.reason.estimate": "Zła prognoza",
   "feedback.reason.carrier": "Zły przewoźnik",
   "feedback.reason.other": "Coś innego",
   "feedback.reason.notReceived": "Przesyłka do mnie nie dotarła",

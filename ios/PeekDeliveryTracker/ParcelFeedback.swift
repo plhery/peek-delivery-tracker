@@ -273,7 +273,7 @@ final class ParcelFeedbackModel: ObservableObject {
 
         /// What a reader may say is off.
         var reasons: [ParcelFeedbackReason] {
-            ParcelFeedbackReason.allCases.filter { scanned || $0 != .timePlace }
+            ParcelFeedbackReason.offered.filter { scanned || $0 != .timePlace }
         }
     }
 

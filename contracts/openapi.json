@@ -135520,9 +135520,10 @@
           "steps",
           "time_place",
           "carrier",
-          "other"
+          "other",
+          "estimate"
         ],
-        "description": "What is off: the parcel has arrived, the status is wrong, steps are missing, a time or place is wrong, the carrier is wrong, or something else."
+        "description": "What is off: the parcel has arrived, the status is wrong, steps are missing, a time or place is wrong, the carrier is wrong, something else, or the delivery estimate shown (the carrier's date or Peek AI's) was wrong."
       },
       "ParcelFeedbackRequest": {
         "type": "object",

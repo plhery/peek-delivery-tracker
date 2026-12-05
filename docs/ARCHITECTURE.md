@@ -1032,7 +1032,10 @@ number, which no carrier tracks.
   and about how many in words, never the number: `parcels_about`, "thousands of parcels") and how sure. Each estimate ends at
   `ends_at`, a moment on the parcel's clock, and the apps drop it then, even on a screen left
   open and whatever the device's zone. Settings can switch it off: the device keeps the
-  choice, and an account's follows it to its other devices (`show_peek_ai`).
+  choice, and an account's follows it to its other devices (`show_peek_ai`). Every estimate
+  served, whether or not an account hides it, is kept once a day for each parcel and call to be
+  scored (`peek_ai_estimates`): the server stores them in batches each minute, off the request
+  path, and adds each parcel's arrival every hour ([OBSERVABILITY.md](OBSERVABILITY.md)).
 - **A customs request**: a scan in which the carrier asks the recipient to give a tax number,
   pay import duties or taxes, or send documents is served with `recipient_action`, as the
   scraper flagged it when the scan was stored, or, for a row stored before the flag, as its

@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Estado incorrecto",
   "feedback.reason.steps": "Faltan pasos",
   "feedback.reason.timePlace": "Hora o lugar incorrectos",
+  "feedback.reason.estimate": "Estimación incorrecta",
   "feedback.reason.carrier": "Transportista incorrecto",
   "feedback.reason.other": "Otra cosa",
   "feedback.reason.notReceived": "No lo he recibido",

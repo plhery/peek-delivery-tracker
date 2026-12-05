@@ -22,6 +22,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackReason
+import com.plhery.peekdeliverytracker.core.offeredFeedbackReasons
 import com.plhery.peekdeliverytracker.ui.ParcelWalk.Companion.LONG_MILLIS
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_BACK_YES
@@ -314,7 +315,7 @@ class ParcelFeedbackMotionDeviceTest {
         walk.node(FEEDBACK_NOT_QUITE).performClick()
         val whatsOff = walk.text("feedback.whatsOff")
         return asked to frames(SETTLED) {
-            Offering(place(FEEDBACK_BUBBLE), text(whatsOff), ParcelFeedbackReason.entries.map { place(FEEDBACK_REASON + it.name) })
+            Offering(place(FEEDBACK_BUBBLE), text(whatsOff), offeredFeedbackReasons.map { place(FEEDBACK_REASON + it.name) })
         }
     }
 
@@ -446,7 +447,7 @@ class ParcelFeedbackMotionDeviceTest {
         /** How long each step is followed for, a frame at a time: what moves has settled by then. */
         const val SETTLED = 1_200L
 
-        val REASONS = ParcelFeedbackReason.entries.size
+        val REASONS = offeredFeedbackReasons.size
 
         /** What was seen at the frame nearest `millis`. */
         fun <T> List<Pair<Long, T>>.near(millis: Long): T = minBy { abs(it.first - millis) }.second

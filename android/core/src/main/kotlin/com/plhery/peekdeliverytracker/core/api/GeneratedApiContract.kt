@@ -8931,6 +8931,7 @@ enum class ParcelFeedbackReason(val rawValue: String) {
     @SerialName("time_place") TimePlace("time_place"),
     @SerialName("carrier") Carrier("carrier"),
     @SerialName("other") Other("other"),
+    @SerialName("estimate") Estimate("estimate"),
     ;
 
     companion object {

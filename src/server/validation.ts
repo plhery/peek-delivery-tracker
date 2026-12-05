@@ -742,7 +742,7 @@ export function notificationPreferencesResponse(row: JsonObject, emailAvailable:
 
 /** What to change about one parcel's notifications and delivery email: one of them, or both. */
 const FEEDBACK_ANSWERS: readonly ApiParcelFeedbackAnswer[] = ['right', 'wrong', 'found_elsewhere', 'not_received'];
-const FEEDBACK_REASONS: readonly ApiParcelFeedbackReason[] = ['arrived', 'status', 'steps', 'time_place', 'carrier', 'other'];
+const FEEDBACK_REASONS: readonly ApiParcelFeedbackReason[] = ['arrived', 'status', 'steps', 'time_place', 'estimate', 'carrier', 'other'];
 const FEEDBACK_PAGES: readonly ApiParcelFeedbackPageSaid[] = ['delivered', 'written_ahead', 'in_transit'];
 
 export interface ParcelFeedbackValues {

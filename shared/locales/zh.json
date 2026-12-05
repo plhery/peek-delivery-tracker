@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "状态不对",
   "feedback.reason.steps": "缺少环节",
   "feedback.reason.timePlace": "时间或地点不对",
+  "feedback.reason.estimate": "预计时间不对",
   "feedback.reason.carrier": "快递公司不对",
   "feedback.reason.other": "其他问题",
   "feedback.reason.notReceived": "我没有收到",

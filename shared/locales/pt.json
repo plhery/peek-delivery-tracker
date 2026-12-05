@@ -1362,6 +1362,7 @@
   "feedback.reason.status": "Estado errado",
   "feedback.reason.steps": "Faltam passos",
   "feedback.reason.timePlace": "Hora ou local errados",
+  "feedback.reason.estimate": "Estimativa errada",
   "feedback.reason.carrier": "Transportadora errada",
   "feedback.reason.other": "Outra coisa",
   "feedback.reason.notReceived": "Não recebi a encomenda",

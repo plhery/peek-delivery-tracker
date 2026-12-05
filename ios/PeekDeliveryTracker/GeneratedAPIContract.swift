@@ -9054,6 +9054,7 @@ enum ParcelFeedbackReason: String, Codable, CaseIterable, Hashable, Sendable, Id
     case timePlace = "time_place"
     case carrier
     case other
+    case estimate
 
     var id: String { rawValue }
 }

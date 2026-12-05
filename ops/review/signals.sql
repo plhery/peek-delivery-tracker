@@ -549,8 +549,9 @@ order by parcels desc, carrier;
 
 \echo '== Reader feedback: answers other than right not reviewed yet (new: given or completed with a note in the window)'
 \echo '   carriers: no carrier found, or the wrong one; adapters: the carrier''s status, steps, times or places, or a parcel'
-\echo '   not received that the page said a carrier''s scan delivered; delivery-tracker: no reason given. A parcel not'
-\echo '   received that the page said is on its way, or delivered by steps written in advance, is only counted.'
+\echo '   not received that the page said a carrier''s scan delivered; delivery-tracker: a wrong estimate (the carrier''s'
+\echo '   date or Peek AI''s, in shown.peek_ai), or no reason given. A parcel not received that the page said is on its'
+\echo '   way, or delivered by steps written in advance, is only counted.'
 \echo '   Close each one once it is routed or handled:'
 \echo '   ops/review/close-feedback.sql with its id and a review note (docs/OBSERVABILITY.md)'
 select format('%s right, %s wrong, %s found elsewhere, %s not received', count(*) filter (where answer = 'right'),

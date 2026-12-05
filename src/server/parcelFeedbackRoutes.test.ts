@@ -350,6 +350,13 @@ describe('an answer from an account', () => {
     expect(record.mock.calls.map((call: unknown[]) => ((call[0] as JsonObject).shown as JsonObject).stage)).toEqual(['accepted', null]);
   });
 
+  it('takes a wrong estimate as a reason', async () => {
+    vi.spyOn(SupabaseUserClient.prototype, 'getPackage').mockResolvedValue(storedPackage());
+    const response = await viaAccount(answer({ reasons: ['estimate'] }));
+    expect(response.status).toBe(204);
+    expect(record.mock.calls[0][0]).toMatchObject({ answer: 'wrong', reasons: ['estimate'] });
+  });
+
   it('is kept from the Android app under its own name', async () => {
     vi.spyOn(SupabaseUserClient.prototype, 'getPackage').mockResolvedValue(storedPackage());
     const counted = vi.spyOn(metrics, 'recordParcelFeedback');

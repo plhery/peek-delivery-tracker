@@ -12,7 +12,7 @@ import type { SyncQueue } from './metrics';
 import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
 import { scanSource } from './scanRepeats';
-import type { PeekAiCallRecord, PeekAiCase } from './peekAi';
+import type { PeekAiCallRecord, PeekAiCase, PeekAiEstimate } from './peekAi';
 import { DIRECT_HISTORY, heldRows } from './providerCopies';
 import { providerLimit } from './providerPolicy';
 import { withReviewDemo } from './reviewDemo';
@@ -3526,6 +3526,18 @@ export class SupabaseServiceClient extends SupabaseClient {
     const right = isRecord(result) ? result.right : null;
     if (!Number.isInteger(cases) || !Number.isInteger(right)) throw new Error('Peek AI call record is malformed');
     return { cases: cases as number, right: right as number };
+  }
+
+  /** Stores Peek AI estimates served, keeping the first of each for the parcel's day; a parcel gone since is skipped. */
+  async notePeekAiEstimates(estimates: PeekAiEstimate[]): Promise<number> {
+    const noted = await this.request('/rest/v1/rpc/note_peek_ai_estimates', { method: 'POST', body: { p_estimates: estimates } });
+    return typeof noted === 'number' ? noted : 0;
+  }
+
+  /** Adds the parcels' arrivals and latest checks to the Peek AI estimates still waiting for them: how many changed. */
+  async settlePeekAiEstimates(): Promise<number> {
+    const settled = await this.request('/rest/v1/rpc/settle_peek_ai_estimates', { method: 'POST', body: {} });
+    return typeof settled === 'number' ? settled : 0;
   }
 
   /**

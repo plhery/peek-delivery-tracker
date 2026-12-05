@@ -31,7 +31,7 @@
   { "id": "gls-fr", "catalog": "gls-fr", "name": "GLS France", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "gls-it", "catalog": "gls-it", "name": "GLS Italy", "languages": ["en", "it", "fr", "de", "es", "pt", "pl", "zh", "pt-br"] },
   { "id": "poczta-polska", "catalog": "poczta-polska", "name": "Poczta Polska", "languages": ["en", "pl", "fr", "de", "es", "it", "pt", "zh", "pt-br"] },
-  {"id": "orlen-paczka", "catalog": "orlen-paczka", "name": "ORLEN Paczka", "languages": ["en", "pl", "fr", "de", "es", "it", "pt", "zh", "pt-br", "da", "hu", "sv", "lt", "fi"]},
+  {"id": "orlen-paczka", "catalog": "orlen-paczka", "name": "ORLEN Paczka", "languages": ["en", "pl", "fr", "de", "es", "it", "pt", "zh", "pt-br", "da", "hu", "sv", "lt", "fi", "ru", "uk", "nl", "nb", "cs", "sk", "ro"]},
   { "id": "austrian-post", "catalog": "austrian-post", "name": "Austrian Post", "languages": ["en", "de", "fr", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "tipsa", "catalog": "tipsa", "name": "TIPSA", "languages": ["en", "es", "pt", "fr", "de", "it", "pl", "zh", "pt-br"] },
   { "id": "yanwen", "catalog": "yanwen", "name": "Yanwen", "languages": ["en", "de", "fr", "it", "es", "pt", "pl", "zh", "pt-br", "nl", "cs", "uk", "sv", "da", "nb", "fi", "sk", "sl", "lt", "lv", "et", "sr", "hu", "ro", "bg", "el", "hr", "ru"] },

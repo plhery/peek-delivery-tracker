@@ -29,7 +29,7 @@ export interface InboundMail {
   trackingLinks: string[];
   /**
    * Its mailing tool's click redirects whose words read like tracking ("Track your parcel"), when it has no link
-   * to a carrier's site or a shop's tracking platform of its own: Peek follows them to that link (`shopTrackingLink`).
+   * directly to a carrier's site or a shop's tracking platform: Peek follows them to that link (`shopTrackingLink`).
    */
   redirectLinks: ShopTrackingLink[];
   /** Gmail asking to confirm that it may forward to the address, with its code and link when they are there. */
@@ -372,10 +372,23 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   let room = LINKS_SHARE;
   // A link to a carrier's site names the parcel's number, as a link to the shop's tracking page names its parcels
   // (shopTrackingLink): those are read first, before the shop's other links.
-  const carriers = new Set(links.filter((link) => carrierLink(link) || shopTrackingLink(link)));
-  // A mailing tool's redirect, followed only for want of a link of the shop's or the carrier's own: following one counts
-  // as the reader's click.
-  const redirects = carriers.size ? [] : links
+  const carriers = new Set<string>();
+  let hasDirectTrackingLink = false;
+  for (const link of links) {
+    if (carrierLink(link)) {
+      carriers.add(link);
+      hasDirectTrackingLink = true;
+    } else {
+      const shop = shopTrackingLink(link);
+      if (!shop) continue;
+      carriers.add(link);
+      // A redirect recognized without link text is read locally and may name a separate parcel.
+      if (shop.platform !== 'redirect') hasDirectTrackingLink = true;
+    }
+  }
+  // Follow a mailing tool's click redirect only for want of a direct link. It counts as the reader's click.
+  const redirects = hasDirectTrackingLink ? [] : links
+    .filter((link) => !carriers.has(link))
     .map((link) => shopTrackingLink(link, words.get(link) ?? ''))
     .filter((link): link is ShopTrackingLink => link?.platform === 'redirect')
     .slice(0, MOST_SHOP_LINKS);

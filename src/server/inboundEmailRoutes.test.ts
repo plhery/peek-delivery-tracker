@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server';
+import * as scraper from 'universal-parcel-scraper';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET as exportAccount } from '../../app/api/account/export/route';
 import { DELETE as closeInbox, GET as readInbox, PATCH as notifyInbox, POST as openInbox } from '../../app/api/account/inbox/route';
@@ -18,6 +19,8 @@ import * as parcelOrders from './parcelOrders';
 import * as shopWaits from './shopWaits';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from './parcelsFromText';
 import { SupabaseError, SupabaseServiceClient, SupabaseUserClient, type InboundMailbox } from './supabase';
+
+vi.mock(import('universal-parcel-scraper'), async (importOriginal) => ({ ...await importOriginal() }));
 
 // Synthetic identifiers, addresses and numbers only: UPS's published sample and made-up numbers in valid shapes.
 const userId = '5b000000-0000-4000-a000-000000000001';
@@ -602,6 +605,28 @@ describe('an email to a forwarding address', () => {
     expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'inbound-email', operation: 'announce' });
     expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'Example Shop');
     expect(db.keep).toHaveBeenCalledOnce();
+  });
+
+  it('imports a wrapped UPS parcel alongside a locally decoded Airmee link', async () => {
+    const db = account();
+    const airmeeId = 'QZ7X2K';
+    const tracker = `https://tracking.airmee.com/#/shipment-track/${airmeeId}`;
+    const local = { platform: 'redirect' as const, url: `https://mailer.awstrack.me/L0/${encodeURIComponent(tracker)}/1/synthetic` };
+    const wrapped = 'https://mailer.example.test/ls/click?upn=synthetic';
+    // Simulate the scraper recognizing the embedded link without anchor text. The locked scraper resolves both links.
+    const { shopTrackingLink, shopTrackingLinks } = scraper;
+    vi.spyOn(scraper, 'shopTrackingLink').mockImplementation((link, words) => link === local.url ? local : shopTrackingLink(link, words));
+    vi.spyOn(scraper, 'shopTrackingLinks').mockImplementation((text) => {
+      const links = shopTrackingLinks(text);
+      return text.includes(local.url) ? [local, ...links] : links;
+    });
+    const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, {
+      status: 302, headers: { Location: `https://www.ups.com/track?tracknum=${UPS}` },
+    }));
+    const body = `Airmee parcel: ${local.url}\nTrack your other parcel: ${wrapped}`;
+    expect((await posted(mail('Shop <orders@example.test>', 'Your parcel is on its way', body))).status).toBe(202);
+    expect(db.create.mock.calls.map(([, number, , carrier]) => [number, carrier])).toEqual([[airmeeId, 'airmee'], [UPS, 'ups']]);
+    expect(fetcher).toHaveBeenCalledExactlyOnceWith(wrapped, expect.objectContaining({ redirect: 'manual', credentials: 'omit' }));
   });
 
   it('names a carrier\'s parcel after the shop its email carries for, and gives the number its carrier', async () => {

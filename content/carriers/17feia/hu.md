@@ -6,7 +6,7 @@ published: 2026-12-05
 updated: 2026-12-05
 ---
 
-Kövesd a 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) Kínából érkező csomagját a 17 karakteres `FEI…YQ` szám (`FEI`, két betű, például `SZ`, tíz számjegy és `YQ`) beillesztésével a fenti mezőbe vagy a www.17feia.com oldalon. A 17FEIA sencseni vagy sanghaji raktáraiból indítja a csomagokat, elvégzi az importvámkezelést, majd átadja a kézbesítést egy helyi partnernek — amikor a nyilvántartása DPD Germany, DHL vagy FedEx partnert és partnerszámot nevez meg, a Peek automatikusan követi az átadást.
+Kövesd a 17FEIA (一起飞, Shanghai Hongshan International Logistics / 上海宏杉国际物流) Kínából érkező csomagodat a 17 karakteres `FEI…YQ` szám (`FEI`, két betű, például `SZ`, tíz számjegy és `YQ`) beillesztésével a fenti mezőbe vagy a www.17feia.com oldalon. A 17FEIA sencseni vagy sanghaji raktáraiból indítja a csomagokat, elvégzi az importvámkezelést, majd átadja a kézbesítést egy helyi partnernek — amikor a nyilvántartása DPD Germany, DHL vagy FedEx partnert és partnerszámot nevez meg, a Peek automatikusan követi az átadást.
 
 ## 17FEIA követési szám: hogyan néz ki
 
@@ -97,7 +97,7 @@ Amíg nyitva tartod a csomagot, vagy a kézbesítés napján bekapcsolt értesí
 
 ### Mi a 17FEIA (一起飞)?
 
-A 17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) egy kínai határokon átnyúló logisztikai cég, amely sencseni vagy sanghaji raktáraiban fogadja a csomagokat, külföldre repíti őket, majd az importvámkezelés után átadja egy helyi fuvarozónak. Fuvarlevelei 17 karakteresek: `FEI`, két betű, tíz számjegy és `YQ`.
+A 17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) egy kínai határokon átnyúló logisztikai cég, amely sencseni vagy sanghaji raktáraiban fogadja a csomagokat, repülővel vagy kamionnal külföldre küldi őket, majd az importvámkezelés után átadja egy helyi fuvarozónak. Fuvarlevelei 17 karakteresek: `FEI`, két betű, tíz számjegy és `YQ`.
 
 ### Hol tudok követni egy FEI…YQ számot?
 

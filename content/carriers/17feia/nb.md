@@ -97,7 +97,7 @@ Mens du har pakken åpen, eller på leveringsdagen med varsler på, sjekker Peek
 
 ### Hva er 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) er et kinesisk grenseoverskridende logistikkselskap som mottar pakker på lagrene sine i Shenzhen eller Shanghai, flyr dem til utlandet og overleverer dem til en lokal transportør etter importtollen. Fraktbrevene har 17 tegn: `FEI`, to bokstaver, ti sifre og `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) er et kinesisk grenseoverskridende logistikkselskap som mottar pakker på lagrene sine i Shenzhen eller Shanghai, sender dem til utlandet med fly eller lastebil og overleverer dem til en lokal transportør etter importtollen. Fraktbrevene har 17 tegn: `FEI`, to bokstaver, ti sifre og `YQ`.
 
 ### Hvor kan jeg spore et FEI…YQ-nummer?
 

@@ -59,7 +59,7 @@ Tuontitullauksen jälkeen 17FEIA luovuttaa paketin kuljetusyhtiölle, joka vie s
 
 **Mitä Peekin koodi näyttää.** Peek tuntee kolme nimeä, joita 17FEIA käyttää kumppaneistaan: DPD-DE on [DPD Germany](carrier:dpd-de), DE-DHL on [DHL](carrier:dhl) Saksassa ja FEDEX-GROUND on [FedEx](carrier:fedex). Se lukee 17FEIA:n tiedoista viisi kohdemaata: Saksa, Ranska, Alankomaat, Puola ja Yhdysvallat. Yksi Peekin koodin historioista näyttää DHL:n Saksassa ottavan vastaan Ranskaan matkalla olevan paketin luovuttaakseen sen siellä jakelua hoitavalle yhtiölle.
 
-**Epäonnistunut toimitus.** Yritykset ja nouto noudattavat jakelusta vastaavan kuljetusyhtiön sääntöjä: kysy siltä sen omalla numerolla. Katso [epäonnistunut toimitus](guide:missed-delivery).
+**Epäonnistunut toimitus.** Toimitusyritykset ja nouto noudattavat jakelusta vastaavan kuljetusyhtiön sääntöjä: kysy siltä sen omalla numerolla. Katso [epäonnistunut toimitus](guide:missed-delivery).
 
 **Tulli EU:ssa.** EU:n ulkopuolelta verkossa ostetuista tavaroista peritään 1. heinäkuuta 2026 alkaen €3 tulli tavaraerää kohden enintään €150 arvoisista paketeista sekä 1. marraskuuta 2026 alkaen €2 unionin käsittelymaksu tavaraerää kohden arvosta riippumatta. Tavaraerä tarkoittaa tavaroita, joilla on sama tullinimike, kuvaus ja tarvittaessa alkuperä. Peek ei päässyt tarkistamaan, miten nämä peritään 17FEIA-paketilta: kysy myyjältä tai huolintapalvelultasi, sisältyivätkö ne hintaasi. Muualla maksettava summa riippuu maastasi. Kun tuontitulli tarkastaa lähetystä eikä ole vielä vapauttanut sitä, 17FEIA:n tiedoissa lukee `Customs inspection in Progress, Release Pending.` Katso [tullissa olevat paketit](guide:customs), ja ennen kuin maksat tekstiviestin tai sähköpostin perusteella, [toimitushuijausviestit](guide:delivery-scam-texts).
 
@@ -97,7 +97,7 @@ Kun pidät paketin auki tai sen toimituspäivänä ilmoitusten ollessa päällä
 
 ### Mikä on 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) on kiinalainen kansainvälinen logistiikkayhtiö, joka vastaanottaa paketit Shenzhenin tai Shanghain varastoillaan, lennättää ne ulkomaille ja luovuttaa ne paikalliselle kuljetusyhtiölle tuontitullauksen jälkeen. Sen rahtikirjanumerot ovat 17 merkkiä pitkiä: `FEI`, kaksi kirjainta, kymmenen numeroa ja `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) on kiinalainen kansainvälinen logistiikkayhtiö, joka vastaanottaa paketit Shenzhenin tai Shanghain varastoillaan, lähettää ne ulkomaille lentoteitse tai rekalla ja luovuttaa ne paikalliselle kuljetusyhtiölle tuontitullauksen jälkeen. Sen rahtikirjanumerot ovat 17 merkkiä pitkiä: `FEI`, kaksi kirjainta, kymmenen numeroa ja `YQ`.
 
 ### Missä voin seurata FEI…YQ-numeroa?
 

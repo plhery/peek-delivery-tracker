@@ -97,7 +97,7 @@ Cât timp ai coletul deschis sau în ziua livrării cu notificările pornite, Pe
 
 ### Ce este 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) este o companie chineză de logistică transfrontalieră care primește colete în depozitele sale din Shenzhen sau Shanghai, le trimite cu avionul în străinătate și le predă unui curier local după vama de import. AWB-urile sale au 17 caractere: `FEI`, două litere, zece cifre și `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) este o companie chineză de logistică transfrontalieră care primește colete în depozitele sale din Shenzhen sau Shanghai, le trimite în străinătate cu avionul sau cu camionul și le predă unui curier local după vama de import. AWB-urile sale au 17 caractere: `FEI`, două litere, zece cifre și `YQ`.
 
 ### Unde pot urmări un număr FEI…YQ?
 

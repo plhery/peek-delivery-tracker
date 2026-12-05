@@ -39,7 +39,7 @@ I Peek spelar små bokstäver, mellanslag och bindestreck ingen roll.
 | `Flight has departed.` (`航班已起飞`) | Flyget har lämnat Kina. | "In transit" |
 | `Flight Arrived at Transit Hub.`, `Flight Departed from Transit Hub.` | Ett stopp på vägen, sedan nästa flyg. | "In transit" |
 | `Flight Arrived at Clearance Port.` (`航班抵达清关港`) | Landat där paketet klareras i importtullen. | "In transit" |
-| `Broker picked up Shipment and delivered to warehouse.` (`清关行提货到仓`) | En tullombudsman tog sändningen till sitt lager för tullklarering. Inte en leverans till dig. | "At customs" |
+| `Broker picked up Shipment and delivered to warehouse.` (`清关行提货到仓`) | Ett tullombud tog sändningen till sitt lager för tullklarering. Inte en leverans till dig. | "At customs" |
 | `Customs Clearance is in progress.` (`清关中`) | Importtullen kontrollerar paketet. | "At customs" |
 | `Customs inspection in Progress, Release Pending.` (`海关查验，暂未放行`) | Efter att flyget landat i klareringshamnen inspekterar importtullen sändningen och har ännu inte släppt den. | "At customs" |
 | `Customs Clearance Completed.` (`清关完成`) | Importtullen har släppt igenom paketet. | "In transit" |
@@ -97,7 +97,7 @@ Medan du har paketet öppet, eller på dess leveransdag med aviseringar på, kon
 
 ### Vad är 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) är ett kinesiskt gränsöverskridande logistikföretag som tar emot paket på sina lager i Shenzhen eller Shanghai, flyger dem utomlands och lämnar över dem till ett lokalt fraktbolag efter importtullen. Dess fraktsedlar har 17 tecken: `FEI`, två bokstäver, tio siffror och `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) är ett kinesiskt gränsöverskridande logistikföretag som tar emot paket på sina lager i Shenzhen eller Shanghai, skickar dem utomlands med flyg eller lastbil och lämnar över dem till ett lokalt fraktbolag efter importtullen. Dess fraktsedlar har 17 tecken: `FEI`, två bokstäver, tio siffror och `YQ`.
 
 ### Var kan jag spåra ett FEI…YQ-nummer?
 

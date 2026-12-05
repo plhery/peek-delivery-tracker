@@ -97,7 +97,7 @@ Kamēr paka ir atvērta vai tās piegādes dienā ar ieslēgtiem paziņojumiem, 
 
 ### Kas ir 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) ir Ķīnas pārrobežu loģistikas uzņēmums, kas pieņem pakas savās noliktavās Šeņdžeņā vai Šanhajā, nosūta tās ar lidmašīnu uz ārzemēm un pēc importa muitas nodod vietējam pārvadātājam. Tā pavadzīmes ir 17 rakstzīmes garas: `FEI`, divi burti, desmit cipari un `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) ir Ķīnas pārrobežu loģistikas uzņēmums, kas pieņem pakas savās noliktavās Šeņdžeņā vai Šanhajā, nosūta tās uz ārzemēm ar lidmašīnu vai kravas automašīnu un pēc importa muitas nodod vietējam pārvadātājam. Tā pavadzīmes ir 17 rakstzīmes garas: `FEI`, divi burti, desmit cipari un `YQ`.
 
 ### Kur varu izsekot FEI…YQ numuru?
 

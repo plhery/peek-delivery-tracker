@@ -97,7 +97,7 @@ Dok držite paket otvoren, ili na dan njegove dostave sa uključenim obaveštenj
 
 ### Šta je 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) kineska je prekogranična logistička kompanija koja prima pakete u svojim skladištima u Šendženu ili Šangaju, avionom ih šalje u inostranstvo i predaje lokalnom prevozniku posle uvozne carine. Njene tovarne liste imaju 17 znakova: `FEI`, dva slova, deset cifara i `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) kineska je prekogranična logistička kompanija koja prima pakete u svojim skladištima u Šendženu ili Šangaju, avionom ili kamionom ih šalje u inostranstvo i predaje lokalnom prevozniku posle uvozne carine. Njene tovarne liste imaju 17 znakova: `FEI`, dva slova, deset cifara i `YQ`.
 
 ### Gde mogu da pratim broj FEI…YQ?
 

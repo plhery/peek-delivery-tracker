@@ -21,7 +21,7 @@ Peek atpažįsta 17FEIA numerius kaip FEI, dvi raides, dešimt skaitmenų ir YQ:
 
 Peek programoje mažosios raidės, tarpai ir brūkšneliai neturi reikšmės.
 
-**Kur jį rasti.** Išsiuntimo el. laiške, užsakymo puslapyje arba tarpininko paskyroje, jei ja naudojotės. Kitu atveju žr. [kaip rasti savo sekimo numerį](guide:find-tracking-number). Vėliau 17FEIA įrašas taip pat gali pateikti Peek pristatančio vežėjo nuosavą numerį.
+**Kur jį rasti.** Išsiuntimo el. laiške, užsakymo puslapyje arba tarpininko paskyroje, jei juo naudojotės. Kitu atveju žr. [kaip rasti savo sekimo numerį](guide:find-tracking-number). Vėliau 17FEIA įrašas taip pat gali pateikti Peek pristatančio vežėjo nuosavą numerį.
 
 ## 17FEIA sekimo būsenų paaiškinimas
 
@@ -85,7 +85,7 @@ Po importo muitinės 17FEIA perduoda siuntą vežėjui, kuris ją pristato jums.
 
 [Peek](/) iškart įvardija 17FEIA pagal FEI…YQ numerį ("Detected carrier"): joks kitas Peek sekamas vežėjas tokios formos nenaudoja. Taip pat veikia nuoroda į 17FEIA sekimo puslapį su numeriu po `orderNumber=`. Pašto kodo ar paskyros nereikia.
 
-Bet kurį kitą numerį, pavyzdžiui, pristatančio vežėjo, vis tiek įklijuokite: Peek seka daugiau nei 4 500 vežėjų. Kai forma tinka keliems vežėjams, bet nė vienam užtikrintai, Peek rodo "Checking tracking services…", kol pasiteirauja aplink; kai netinka nė vienam, Peek suranda jį, kai pridedate siuntą. Norėdami patys pasirinkti vežėją, palieskite "Change" ir ieškokite 17FEIA, Feia arba 一起飞, arba naudokite "Change carrier" jau pridėtai siuntai. Peek klausia 17FEIA tik apie numerius, sudarytus iš FEI, dviejų raidžių, dešimties skaitmenų ir dviejų raidžių: kitam numeriui eilutė nurodo, kad 17FEIA "doesn’t issue numbers like this one".
+Bet kurį kitą numerį, pavyzdžiui, pristatančio vežėjo, vis tiek įklijuokite: Peek seka daugiau nei 4 500 vežėjų. Kai forma tinka keliems vežėjams, bet nė vienam užtikrintai, Peek rodo "Checking tracking services…", kol pasiteirauja aplink; kai netinka nė vienam, Peek jo ieško, kai pridedate siuntą. Norėdami patys pasirinkti vežėją, palieskite "Change" ir ieškokite 17FEIA, Feia arba 一起飞, arba naudokite "Change carrier" jau pridėtai siuntai. Peek klausia 17FEIA tik apie numerius, sudarytus iš FEI, dviejų raidžių, dešimties skaitmenų ir dviejų raidžių: kitam numeriui eilutė nurodo, kad 17FEIA "doesn’t issue numbers like this one".
 
 Peek rodo būseną, kiekvieną eilutę 17FEIA anglų kalba su jos vieta, kai ji nurodyta, ir paskirties šalį. Sandėlio etapus jis skaito Pekino laiku, o pristatančio vežėjo nuskaitymus — jų vietos laiku, ir rodo laikus jūsų įrenginio laiko juostoje. Skrydžio ir muitinės eilutės vietos nenurodo, todėl Peek ima aplinkinių eilučių laikrodį: Pekino laiką tol, kol eilutė pasako, kad skrydis atvyko, tada pristatančio vežėjo laikrodį, jei 17FEIA persiunčia jo nuskaitymus, kitu atveju jūsų šalies. Šie laikai gali skirtis keliomis valandomis. Peek praleidžia eigos juostą, kilmės šalį, pašto kodus ir svorį. 17FEIA nepateikia numatomos pristatymo datos, paslaugos pavadinimo, siuntėjo ar gavėjo duomenų nei pristatymo įrodymo.
 
@@ -97,7 +97,7 @@ Kol laikote siuntą atidarytą arba jos pristatymo dieną su įjungtais praneši
 
 ### Kas yra 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) yra Kinijos tarptautinės logistikos įmonė, priimanti siuntas savo sandėliuose Šendžene arba Šanchajuje, skraidinanti jas į užsienį ir po importo muitinės perduodanti vietiniam vežėjui. Jos važtaraščiai yra 17 simbolių: `FEI`, dvi raidės, dešimt skaitmenų ir `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) yra Kinijos tarptautinės logistikos įmonė, priimanti siuntas savo sandėliuose Šendžene arba Šanchajuje, siunčianti jas į užsienį lėktuvu arba sunkvežimiu ir po importo muitinės perduodanti vietiniam vežėjui. Jos važtaraščiai yra 17 simbolių: `FEI`, dvi raidės, dešimt skaitmenų ir `YQ`.
 
 ### Kur galiu sekti FEI…YQ numerį?
 

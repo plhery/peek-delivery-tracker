@@ -97,7 +97,7 @@ Terwijl je het pakket open hebt, of op de bezorgdag met meldingen aan, controlee
 
 ### Wat is 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) is een Chinees grensoverschrijdend logistiek bedrijf dat pakketten ontvangt in zijn magazijnen in Shenzhen of Shanghai, ze naar het buitenland vliegt en na de invoerdouane overdraagt aan een lokale vervoerder. De vrachtbrieven tellen 17 tekens: `FEI`, twee letters, tien cijfers en `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) is een Chinees grensoverschrijdend logistiek bedrijf dat pakketten ontvangt in zijn magazijnen in Shenzhen of Shanghai, ze per vliegtuig of vrachtwagen naar het buitenland stuurt en na de invoerdouane overdraagt aan een lokale vervoerder. De vrachtbrieven tellen 17 tekens: `FEI`, twee letters, tien cijfers en `YQ`.
 
 ### Waar kan ik een FEI…YQ-nummer volgen?
 

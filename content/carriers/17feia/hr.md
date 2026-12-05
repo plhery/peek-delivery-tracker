@@ -45,7 +45,7 @@ Zapis 17FEIA većini redaka daje kratku oznaku na kineskom i redak teksta, najno
 | `Customs Clearance Completed.` (`清关完成`) | Uvozna carina ga je propustila. | "In transit" |
 | `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Predan u depo prijevoznika koji dostavlja. Slijedi prvo skeniranje tog prijevoznika ("carrie" je pravopis samog alata za praćenje). | "In transit" |
 
-**Dva retka koja ništa ne mijenjaju.** `Estimated departure date:` s datumom plan je upisan prije leta, ne skeniranje: Peek ga izostavlja. `Flight delayed.` (`航班延误`) znači da let kasni: Peek zadržava status prethodnog retka.
+**Dva retka koja ništa ne mijenjaju.** `Estimated departure date:` s datumom je plan upisan prije leta, ne skeniranje: Peek ga izostavlja. `Flight delayed.` (`航班延误`) znači da let kasni: Peek zadržava status prethodnog retka.
 
 **Traka napretka.** Stranica za praćenje 17FEIA prikazuje i traku od 仓库收货 (primitak u skladište) preko 飞机起飞 (zrakoplov uzletio) i 飞机落地 (zrakoplov sletio) do 成功签收 (potpisano). Peek ne kopira traku, ali redak s oznakom 成功签收 prikazuje kao "Delivered".
 
@@ -97,7 +97,7 @@ Dok držite paket otvoren, ili na dan njegove dostave s uključenim obavijestima
 
 ### Što je 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) kineska je prekogranična logistička tvrtka koja prima pakete u svojim skladištima u Shenzhenu ili Šangaju, zrakoplovom ih šalje u inozemstvo i predaje lokalnom prijevozniku nakon uvozne carine. Njezine tovarne liste imaju 17 znakova: `FEI`, dva slova, deset znamenki i `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) kineska je prekogranična logistička tvrtka koja prima pakete u svojim skladištima u Shenzhenu ili Šangaju, zrakoplovom ili kamionom ih šalje u inozemstvo i predaje lokalnom prijevozniku nakon uvozne carine. Njezine tovarne liste imaju 17 znakova: `FEI`, dva slova, deset znamenki i `YQ`.
 
 ### Gdje mogu pratiti broj FEI…YQ?
 

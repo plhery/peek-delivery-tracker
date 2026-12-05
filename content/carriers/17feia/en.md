@@ -97,7 +97,7 @@ While you have the parcel open, or on its delivery day with notifications on, Pe
 
 ### What is 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) is a Chinese cross-border logistics company that receives parcels at its Shenzhen or Shanghai warehouses, flies them abroad and hands them to a local carrier after import customs. Its waybills are 17 characters: `FEI`, two letters, ten digits and `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) is a Chinese cross-border logistics company that receives parcels at its Shenzhen or Shanghai warehouses, sends them abroad by air or by truck and hands them to a local carrier after import customs. Its waybills are 17 characters: `FEI`, two letters, ten digits and `YQ`.
 
 ### Where can I track an FEI…YQ number?
 

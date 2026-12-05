@@ -47,7 +47,7 @@ Zapis 17FEIA večini vrstic poda kratko oznako v kitajščini in vrstico besedil
 
 **Dve vrstici, ki ne premakneta ničesar.** `Estimated departure date:` z datumom je načrt, zapisan pred letom, ne skeniranje: Peek jo izpusti. `Flight delayed.` (`航班延误`) pomeni zamudo leta: Peek ohrani status prejšnje vrstice.
 
-**Vrstica napredka.** Sledilna stran 17FEIA prikazuje tudi vrstico od 仓库收货 (prevzem v skladišču) prek 飞机起飞 (letalo vzletelo) in 飞机落地 (letalo pristalo) do 成功签收 (podpisano). Peek vrstice ne kopira, vendar vrstico z oznako 成功签收 prikaže kot "Delivered".
+**Vrstica napredka.** Sledilna stran 17FEIA prikazuje tudi vrstico od 仓库收货 (prevzem v skladišču) prek 飞机起飞 (letalo vzletelo) in 飞机落地 (letalo pristalo) do 成功签收 (podpisano). Peek vrstice napredka ne kopira, vendar vrstico z oznako 成功签收 prikaže kot "Delivered".
 
 **Vrstice dostavnega prevoznika.** Po predaji lahko sledilnik 17FEIA posreduje skeniranja dostavnega prevoznika z oznako 运输途中 (na poti), z njegovimi besedami in krajem, na primer DHL-ovo `The international shipment has been processed in the export parcel center`. Peek jih bere po besedilu: prevzem ostane "In transit", medtem ko izhod na dostavo ali dostava premakneta status naprej.
 
@@ -89,7 +89,7 @@ Vsako drugo številko, na primer od dostavnega prevoznika, vseeno prilepite: Pee
 
 Peek prikaže status, vsako vrstico v angleščini 17FEIA z njenim krajem, kadar je naveden, in ciljno državo. Skladiščne korake bere po pekinškem času, skeniranja dostavnega prevoznika pa po lokalnem času njihovega kraja, čase pa prikaže v časovnem pasu vaše naprave. Vrstice leta in carine ne navajajo kraja, zato Peek vzame uro okoliških vrstic: pekinški čas, dokler vrstica ne pove, da je let prispel, nato uro dostavnega prevoznika, če 17FEIA posreduje njegova skeniranja, sicer uro vaše države. Ti časi lahko odstopajo za nekaj ur. Peek izpusti vrstico napredka, poreklo, poštne številke in težo. 17FEIA ne poda predvidenega datuma dostave, imena storitve, podatkov pošiljatelja ali prejemnika niti dokazila o dostavi.
 
-Kadar 17FEIA navede DPD Germany, DHL ali FedEx s številko oblike tega prevoznika, kartica paketa to sporoči (na primer "Delivery with DPD Germany") in navede to številko za številko 17FEIA. Dokler ima ta prevoznik samo najavo paketa brez lastnega skeniranja, kartica namesto tega prikaže "Announced to …, not received yet". Ko ta prevoznik prikaže skeniranje vsaj tako sveže kot najnovejše od 17FEIA, mu Peek sledi tam in ohrani zgodovino 17FEIA. Kadar sledilnik 17FEIA ni dosegljiv, Peek namesto tega vpraša sledilne storitve in prikaže njihovo zgodovino z njihovimi besedami.
+Kadar 17FEIA navede DPD Germany, DHL ali FedEx s številko oblike tega prevoznika, kartica paketa to sporoči (na primer "Delivery with DPD Germany") in navede to številko za številko 17FEIA. Dokler ima ta prevoznik samo najavo paketa brez lastnega skeniranja, kartica namesto tega prikaže "Announced to …, not received yet". Ko ta prevoznik prikaže skeniranje vsaj tako sveže kot najnovejše od 17FEIA, Peek tam sledi paketu in ohrani zgodovino 17FEIA. Kadar sledilnik 17FEIA ni dosegljiv, Peek namesto tega vpraša sledilne storitve in prikaže njihovo zgodovino z njihovimi besedami.
 
 Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, Peek preverja do vsakih 10 minut in do vsaki 2 minuti od 6.00 po lokalnem času na dan, ko gre paket na dostavo, dokler odgovarja lastni sledilnik 17FEIA (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut tisti dan); sicer vsako uro. Po dveh dneh brez novic (12 ur, dokler paket še prikazuje "Label created" ali "Received by carrier") Peek preverja vsako uro, po sedmih dneh brez novic na "Label created" pa vsakih 6 ur. Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi. Obvešča vas lahko za "Every scan", "Important steps" ali "Delivery only"; "Important steps" vključuje carino v carinskem pristanišču, ne pa izvozne deklaracije na Kitajskem. Peek namesto vas ne more stopiti v stik s 17FEIA, prodajalcem ali vašim posrednikom.
 
@@ -97,7 +97,7 @@ Dokler imate paket odprt ali na dan njegove dostave z vklopljenimi obvestili, Pe
 
 ### Kaj je 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) je kitajsko čezmejno logistično podjetje, ki sprejema pakete v svojih skladiščih v Šenženu ali Šanghaju, jih z letalom pošlje v tujino in po uvoznem carinjenju preda lokalnemu prevozniku. Njegovi tovorni listi imajo 17 znakov: `FEI`, dve črki, deset števk in `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) je kitajsko čezmejno logistično podjetje, ki sprejema pakete v svojih skladiščih v Šenženu ali Šanghaju, jih z letalom ali tovornjakom pošlje v tujino in po uvoznem carinjenju preda lokalnemu prevozniku. Njegovi tovorni listi imajo 17 znakov: `FEI`, dve črki, deset števk in `YQ`.
 
 ### Kje lahko sledim številki FEI…YQ?
 

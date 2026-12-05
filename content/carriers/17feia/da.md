@@ -43,7 +43,7 @@ I Peek betyder små bogstaver, mellemrum og bindestreger ikke noget.
 | `Customs Clearance is in progress.` (`清关中`) | Importtolden kontrollerer den. | "At customs" |
 | `Customs inspection in Progress, Release Pending.` (`海关查验，暂未放行`) | Efter flyet landede i fortoldningshavnen, inspicerer importtolden forsendelsen og har endnu ikke frigivet den. | "At customs" |
 | `Customs Clearance Completed.` (`清关完成`) | Importtolden har ladet den passere. | "In transit" |
-| `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Afleveret på det leverende fragtfirmas depot. Det firmas første scanning kommer næste gang ("carrie" er sporingens stavning). | "In transit" |
+| `Arrived at delivery hub，Awaiting carrie scan.` (`已交仓，等待上网`) | Afleveret på det leverende fragtfirmas depot. Derefter følger det firmas første scanning ("carrie" er sporingens stavning). | "In transit" |
 
 **To linjer, der ikke rykker noget.** `Estimated departure date:` efterfulgt af en dato er en plan skrevet før flyet, ikke en scanning: Peek udelader den. `Flight delayed.` (`航班延误`) betyder, at flyet er forsinket: Peek beholder statussen fra linjen før.
 
@@ -97,7 +97,7 @@ Mens du har pakken åben, eller på dens leveringsdag med notifikationer slået 
 
 ### Hvad er 17FEIA (一起飞)?
 
-17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) er et kinesisk grænseoverskridende logistikfirma, der modtager pakker på sine lagre i Shenzhen eller Shanghai, flyver dem til udlandet og overdrager dem til et lokalt fragtfirma efter importtolden. Dets fragtbreve har 17 tegn: `FEI`, to bogstaver, ti cifre og `YQ`.
+17FEIA (Shanghai Hongshan International Logistics / 上海宏杉国际物流) er et kinesisk grænseoverskridende logistikfirma, der modtager pakker på sine lagre i Shenzhen eller Shanghai, sender dem til udlandet med fly eller lastbil og overdrager dem til et lokalt fragtfirma efter importtolden. Dets fragtbreve har 17 tegn: `FEI`, to bogstaver, ti cifre og `YQ`.
 
 ### Hvor kan jeg spore et FEI…YQ-nummer?
 

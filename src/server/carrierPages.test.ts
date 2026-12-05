@@ -216,7 +216,7 @@ describe('what a carrier’s page tells a search engine', () => {
       ...await Promise.all(carrierLinks('fr').map(async ({ slug }) => renderToStaticMarkup(await CarrierRoute({ locale: 'fr', slug })))),
     ];
     for (const html of pages) {
-      const words = html.replace(/<script[\s\S]*?<\/script>|<code>[\s\S]*?<\/code>|<[^>]+>/g, '');
+      const words = html.replace(/<script[\s\S]*?<\/script>|<code[ >][\s\S]*?<\/code>|<[^>]+>/g, '');
       expect(words).not.toMatch(/ [?!;:»]|« /);
     }
     expect(pages[0]).toContain(frenchSpacing(fr['carriers.lead']));

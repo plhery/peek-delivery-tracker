@@ -131,7 +131,7 @@ describe('what a guides page tells a search engine', () => {
     vi.stubEnv('NODE_ENV', 'production');
     for (const { slug } of guideLinks('fr')) {
       const html = renderToStaticMarkup(await GuideRoute({ locale: 'fr', slug }));
-      const words = html.replace(/<script[\s\S]*?<\/script>|<code>[\s\S]*?<\/code>|<[^>]+>/g, '');
+      const words = html.replace(/<script[\s\S]*?<\/script>|<code[ >][\s\S]*?<\/code>|<[^>]+>/g, '');
       expect(words, slug).not.toMatch(/ [?!;:»]|« /);
       expect(words).toContain(frenchSpacing(fr['guides.cta.title']));
     }

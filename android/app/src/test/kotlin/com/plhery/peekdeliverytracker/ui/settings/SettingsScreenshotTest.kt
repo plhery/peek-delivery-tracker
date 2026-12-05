@@ -27,6 +27,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.NotificationPreset
+import com.plhery.peekdeliverytracker.core.ServerAnswer
+import com.plhery.peekdeliverytracker.core.ServerChoice
+import com.plhery.peekdeliverytracker.core.ServerSetting
+import com.plhery.peekdeliverytracker.core.api.InstanceResponse
+import com.plhery.peekdeliverytracker.core.api.InstanceResponsePush
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
@@ -42,6 +47,8 @@ import com.plhery.peekdeliverytracker.ui.screenshot
 import androidx.test.core.app.ApplicationProvider
 import com.plhery.peekdeliverytracker.ui.theme.AppAppearance
 import com.plhery.peekdeliverytracker.ui.theme.AppearanceStore
+import android.os.Looper
+import java.time.Duration
 import java.util.UUID
 import org.junit.After
 import org.junit.Rule
@@ -50,6 +57,7 @@ import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.Shadows.shadowOf
 
 /**
  * Settings on the iPhone the captures were taken on (440 × 956 points at three pixels to the point), with its safe area
@@ -57,7 +65,8 @@ import org.robolectric.annotation.GraphicsMode
  * and the demo's, also on a tablet, and Delivery updates an account's and the demo's; an account's at the largest text
  * and the demo's scrolled to its foot there; the iPad's form on a tablet both ways and the page sheet on an unfolded
  * foldable; the delete alert with the address typed and the demo's reset alert; Add parcels by email's row, its page
- * in light and dark, and Gmail's steps open on its confirmation.
+ * in light and dark, and Gmail's steps open on its confirmation; Server's sheet on Peek's server, with a server found,
+ * one that couldn't be reached, and on another server, in light and dark.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -81,6 +90,7 @@ class SettingsScreenshotTest {
         dark: Boolean = false,
         fontScale: Float = 1f,
         bars: Bars = Bars(),
+        chooser: ServerChooser? = null,
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
         // The picker shows the setting the window's theme comes from.
@@ -90,7 +100,11 @@ class SettingsScreenshotTest {
         compose.setContent {
             view = LocalView.current
             val density = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale), LocalDeliveriesState provides { deliveries = it }) {
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale),
+                LocalDeliveriesState provides { deliveries = it },
+                LocalServerChooser provides chooser,
+            ) {
                 Box(Modifier.fillMaxSize().testTag(SHOT)) {
                     RootHost(state = session, dark = dark, source = source, identities = guideIdentities)
                 }
@@ -350,6 +364,109 @@ class SettingsScreenshotTest {
         compose.onNodeWithTag(ADD_BY_EMAIL_FILTER).performScrollTo()
         settle()
         compose.screenshot("settings_inbox_gmail_light")
+    }
+
+    /** Server's sheet, half the height, on Peek's server: its card, and the address's field with the intro under it. */
+    @Test
+    fun serverOnPeeks() {
+        show(chooser = ShotChooser())
+        openServer()
+        compose.screenshot("settings_server_peek_light")
+    }
+
+    @Test
+    fun serverOnPeeksInDark() {
+        show(dark = true, chooser = ShotChooser())
+        openServer()
+        compose.screenshot("settings_server_peek_dark")
+    }
+
+    /** An address that answered as a server that can't notify the app: its row, how the notifications come, Switch. */
+    @Test
+    fun serverFound() {
+        show(chooser = ShotChooser(ServerAnswer.Offers(ShotChooser.parcels)))
+        openServer()
+        typeAddress()
+        compose.screenshot("settings_server_found_light")
+    }
+
+    @Test
+    fun serverFoundInDark() {
+        show(dark = true, chooser = ShotChooser(ServerAnswer.Offers(ShotChooser.parcels)))
+        openServer()
+        typeAddress()
+        compose.screenshot("settings_server_found_dark")
+    }
+
+    /** An address that couldn't be reached: the field outlined, why, and Try again. */
+    @Test
+    fun serverUnreachable() {
+        show(chooser = ShotChooser())
+        openServer()
+        typeAddress()
+        compose.screenshot("settings_server_unreachable_light")
+    }
+
+    /** On another server: Connected, Peek's relay, crash reports, Use another server and Use Peek's server. */
+    @Test
+    fun serverAnother() {
+        show(chooser = ShotChooser(origin = "https://parcels.example", chosenName = "Parcels"))
+        openServer()
+        compose.screenshot("settings_server_another_light")
+    }
+
+    @Test
+    fun serverAnotherInDark() {
+        show(dark = true, chooser = ShotChooser(origin = "https://parcels.example", chosenName = "Parcels"))
+        openServer()
+        compose.screenshot("settings_server_another_dark")
+    }
+
+    /** Server's sheet at the largest text, at its full height: the card's pill under the name. */
+    @Test
+    fun serverAtTheLargestText() {
+        show(fontScale = 2f, chooser = ShotChooser(origin = "https://parcels.example", chosenName = "Parcels"))
+        openServer()
+        compose.screenshot("settings_server_largest")
+    }
+
+    private fun openServer() {
+        tap(SETTINGS_ACCOUNT_DATA)
+        tap(SETTINGS_SERVER)
+    }
+
+    private fun typeAddress() {
+        compose.onNodeWithTag(SERVER_ADDRESS).performTextInput("parcels.example")
+        settle()
+        // The check waits for the pause on the main looper's clock, which the frames' doesn't move.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(700))
+        settle()
+    }
+
+    /** Server's app for the shots: on Peek's server unless told otherwise, each address answering [answer]. */
+    private class ShotChooser(
+        private val answer: ServerAnswer = ServerAnswer.Refused(ServerSetting.Failure.Unreachable),
+        override val origin: String = "https://api.peektracker.com",
+        override val chosenName: String? = null,
+    ) : ServerChooser {
+        override val onPeek = chosenName == null
+        override val switching = false
+        override val crashReports: Boolean? = if (onPeek) null else true
+        override val relay: Boolean? = if (onPeek) null else false
+
+        override suspend fun ask(origin: String) = answer
+
+        override suspend fun switchTo(choice: ServerChoice?) = Unit
+
+        override fun isPeek(origin: String) = origin == "https://api.peektracker.com"
+
+        override fun notifies(instance: InstanceResponse) = false
+
+        override fun reportCrashes(on: Boolean) = Unit
+
+        companion object {
+            val parcels = InstanceResponse(apiVersion = 1, name = "Parcels", push = InstanceResponsePush())
+        }
     }
 
     private fun inboxOffer() = AddByEmailFixtures.offer(AddByEmailFixtures.mailbox(recent = AddByEmailFixtures.recent, usedToday = 31))

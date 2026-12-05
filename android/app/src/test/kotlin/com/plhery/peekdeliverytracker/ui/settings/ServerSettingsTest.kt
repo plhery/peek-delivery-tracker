@@ -14,12 +14,12 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -44,6 +44,8 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
 import java.io.IOException
+import android.os.Looper
+import java.time.Duration
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
@@ -54,11 +56,13 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.Shadows.shadowOf
 
 /**
- * Settings › Account & data › Advanced › Server (`ServerSettingsView`) and the sign-in's server: the row and its value,
- * Connect and what the server answered, Switch and Use Peek's server through their question, the spinner and the error
- * of a switch, crash reports on another server, and where the row isn't offered.
+ * Settings › Account & data › Advanced › Server (`ServerSettingsView`, a sheet over Settings) and the sign-in's server:
+ * the row and its value, the server in use, the address checked once typing pauses or on Go and what the server
+ * answered, Try again, Switch and Use Peek's server through their question, the spinner and the error of a switch,
+ * crash reports and Use another server on another server, and where the row isn't offered.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -165,6 +169,13 @@ class ServerSettingsTest {
         settle()
     }
 
+    /** Typing, without the pause that checks it. */
+    private fun typeQuickly(address: String) {
+        node(SERVER_ADDRESS).performTextReplacement(address)
+        compose.mainClock.advanceTimeBy(100)
+        compose.waitForIdle()
+    }
+
     private fun back() {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         settle()
@@ -178,8 +189,11 @@ class ServerSettingsTest {
         tap(SETTINGS_SERVER)
     }
 
+    /** Typing, then the pause that checks it: the check waits on the main looper's clock, which the frames' doesn't move. */
     private fun type(address: String) {
         node(SERVER_ADDRESS).performTextReplacement(address)
+        settle()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(700))
         settle()
     }
 
@@ -195,17 +209,14 @@ class ServerSettingsTest {
         tap(SETTINGS_SERVER)
 
         assertTrue(shows(text("server.intro")))
-        node(SERVER_IN_USE).assert(hasText(text("server.peek"))).assert(badge("server.inUse")).assert(hasText("peek.example.test"))
+        node(SERVER_IN_USE).assert(hasText(text("server.peek"))).assert(hasText(text("server.inUse"))).assert(hasText("peek.example.test"))
         assertFalse("Already on Peek's", exists(SERVER_USE_PEEK))
         assertFalse("No crash reports to ask about on Peek's", exists(SERVER_CRASH_REPORTS))
-        node(SERVER_CONNECT).assertIsNotEnabled()
         type("http://parcels.example")
-        node(SERVER_CONNECT).assertIsNotEnabled()
+        assertTrue("An address that names no server isn't asked", chooser.asked.isEmpty())
 
         type(" Parcels.example/app ")
-        node(SERVER_CONNECT).assertIsEnabled()
-        tap(SERVER_CONNECT)
-        assertEquals(listOf("https://parcels.example"), chooser.asked)
+        assertEquals("Asked once typing pauses", listOf("https://parcels.example"), chooser.asked)
         node(SERVER_FOUND).assert(hasText("Parcels")).assert(hasText("parcels.example"))
         assertTrue("A server that can't notify the app says how the notifications come", exists(SERVER_NO_ALERTS))
         assertTrue(shows(text("server.noAlerts.android")))
@@ -224,10 +235,10 @@ class ServerSettingsTest {
         show(chooser)
         openServer()
         type("example.org")
-        tap(SERVER_CONNECT)
         node(SERVER_FAILURE).assert(hasText(text("server.notPeek")))
+        assertFalse("Only a server that couldn't be reached is tried again", exists(SERVER_RETRY))
         assertFalse(exists(SERVER_FOUND))
-        type("example.net")
+        typeQuickly("example.net")
         assertFalse(exists(SERVER_FAILURE))
     }
 
@@ -237,10 +248,40 @@ class ServerSettingsTest {
         show(chooser)
         openServer()
         type("peek.example.test")
-        tap(SERVER_CONNECT)
         node(SERVER_FOUND).assert(badge("server.inUse"))
         assertFalse(exists(SERVER_SWITCH))
         assertFalse(exists(SERVER_NO_ALERTS))
+    }
+
+    @Test
+    fun goAsksAtOnceAndTryAgainAsksAgain() {
+        val chooser = Chooser()
+        show(chooser)
+        openServer()
+        typeQuickly("parcels.example")
+        assertTrue("Not before typing pauses", chooser.asked.isEmpty())
+        node(SERVER_ADDRESS).performImeAction()
+        settle()
+        assertEquals(listOf("https://parcels.example"), chooser.asked)
+        node(SERVER_FAILURE).assert(hasText(text("server.unreachable")))
+
+        chooser.answer = ServerAnswer.Offers(parcels)
+        tap(SERVER_RETRY)
+        assertEquals(listOf("https://parcels.example", "https://parcels.example"), chooser.asked)
+        assertTrue(exists(SERVER_FOUND))
+        assertFalse(exists(SERVER_FAILURE))
+    }
+
+    @Test
+    fun anOlderServerIsMarkedAndOffersNoSwitch() {
+        val chooser = Chooser().apply { answer = ServerAnswer.Refused(ServerSetting.Failure.TooOld) }
+        show(chooser)
+        openServer()
+        type("old.example")
+        node(SERVER_FAILURE).assert(hasText(text("server.tooOld")))
+        assertTrue(compose.onAllNodes(badge("server.olderBadge")).fetchSemanticsNodes().isNotEmpty())
+        assertFalse(exists(SERVER_SWITCH))
+        assertFalse(exists(SERVER_RETRY))
     }
 
     @Test
@@ -252,7 +293,8 @@ class ServerSettingsTest {
         tap(SETTINGS_ACCOUNT_DATA)
         node(SETTINGS_SERVER).assert(hasText("Parcels"))
         tap(SETTINGS_SERVER)
-        node(SERVER_IN_USE).assert(hasText("Parcels")).assert(hasText("parcels.example"))
+        node(SERVER_IN_USE).assert(hasText("Parcels")).assert(hasText("parcels.example")).assert(hasText(text("server.connected")))
+        assertFalse("The address waits for Use another server", exists(SERVER_ADDRESS))
 
         flip(SERVER_CRASH_REPORTS)
         assertEquals(listOf(true), chooser.reported)
@@ -261,6 +303,10 @@ class ServerSettingsTest {
         assertTrue(shows(text("server.switchTitle", mapOf("name" to text("server.peek")))))
         tap(SERVER_SWITCH_ACTION)
         assertEquals(listOf<ServerChoice?>(null), chooser.switched)
+
+        tap(SERVER_USE_ANOTHER)
+        assertTrue(exists(SERVER_ADDRESS))
+        assertTrue(shows(text("server.intro")))
     }
 
     @Test
@@ -273,6 +319,7 @@ class ServerSettingsTest {
         assertEquals(listOf(true), chooser.relayed)
         back()
         back()
+        assertFalse(exists(SERVER_IN_USE))
 
         tap(SETTINGS_DELIVERY_UPDATES)
         chooser.refusal = "The server can’t be reached."
@@ -301,25 +348,29 @@ class ServerSettingsTest {
         tap(SERVER_USE_PEEK)
         tap(SERVER_SWITCH_ACTION)
         assertTrue(exists(SERVER_WORKING))
-        node(SETTINGS_BACK).assertIsNotEnabled()
+        node(SERVER_CLOSE).assertIsNotEnabled()
         back()
-        assertTrue("The back waits for the switch", exists(SERVER_ADDRESS))
+        assertTrue("The back waits for the switch", exists(SERVER_IN_USE))
 
         compose.runOnUiThread { leaving.completeExceptionally(IOException("offline")) }
         settle()
         assertFalse(exists(SERVER_WORKING))
         assertTrue(exists(SERVER_ERROR))
-        node(SETTINGS_BACK).assertIsEnabled()
+        node(SERVER_CLOSE).assertIsEnabled()
     }
 
     @Test
-    fun theBackGoesToTheDataPageThenToSettings() {
+    fun theBackClosesTheSheetToTheDataPageThenGoesToSettings() {
         show(Chooser())
         openServer()
-        node(SETTINGS_BACK).assert(hasContentDescription(text("settings.accountData")))
+        assertTrue(exists(SERVER_CLOSE))
         back()
         assertFalse(exists(SERVER_ADDRESS))
         assertTrue(exists(SETTINGS_EXPORT))
+        tap(SETTINGS_SERVER)
+        node(SERVER_CLOSE).performClick()
+        settle()
+        assertFalse(exists(SERVER_ADDRESS))
         back()
         assertTrue(exists(SETTINGS_ACCOUNT_DATA))
         assertFalse(exists(SETTINGS_EXPORT))
@@ -360,12 +411,14 @@ class ServerSettingsTest {
         val label = node(AUTH_SERVER).fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single()
         assertEquals("${text("server.title")}, parcels.example", label)
         tap(AUTH_SERVER)
+        node(SERVER_IN_USE).assert(hasText("Parcels"))
+        tap(SERVER_USE_ANOTHER)
         assertTrue(shows(text("server.intro")))
         assertTrue(exists(SERVER_CLOSE))
         assertFalse(exists(SETTINGS_BACK))
         node(SERVER_CLOSE).performClick()
         settle()
-        assertFalse(exists(SERVER_ADDRESS))
+        assertFalse(exists(SERVER_IN_USE))
         assertTrue(exists(AUTH_SERVER))
     }
 

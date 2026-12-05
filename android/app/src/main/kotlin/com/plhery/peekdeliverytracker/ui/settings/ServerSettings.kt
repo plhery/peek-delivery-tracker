@@ -1,22 +1,30 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,18 +35,30 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.AppContainer
 import com.plhery.peekdeliverytracker.PeekApplication
+import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ServerAnswer
+import com.plhery.peekdeliverytracker.core.ServerCheck
 import com.plhery.peekdeliverytracker.core.ServerChoice
 import com.plhery.peekdeliverytracker.core.ServerSetting
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
@@ -46,22 +66,30 @@ import com.plhery.peekdeliverytracker.platform.BuildSettings
 import com.plhery.peekdeliverytracker.platform.PushRelay
 import com.plhery.peekdeliverytracker.platform.PushRoute
 import com.plhery.peekdeliverytracker.platform.Store
+import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.NoSuggestions
 import com.plhery.peekdeliverytracker.ui.arrival.SignInPrimaryButton
+import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
 import com.plhery.peekdeliverytracker.ui.deliveries.REGULAR_SPINNER
 import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
+import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
+import com.plhery.peekdeliverytracker.ui.draw.PeekMark
+import com.plhery.peekdeliverytracker.ui.draw.stroke
 import com.plhery.peekdeliverytracker.ui.sheet.BAR_ROW
 import com.plhery.peekdeliverytracker.ui.sheet.LocalSheetMenus
 import com.plhery.peekdeliverytracker.ui.sheet.Sheet
 import com.plhery.peekdeliverytracker.ui.sheet.SheetDetent
+import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.GlassSurface
+import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
+import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
+import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import kotlin.coroutines.cancellation.CancellationException
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /**
@@ -205,109 +233,76 @@ internal fun ServerChooser.name(): String = if (onPeek) localized("server.peek")
 internal fun ServerChooser.signInName(): String = if (onPeek) name() else hostOf(origin) ?: name()
 
 /**
- * `ServerSettingsView` (Settings › Account & data › Advanced › Server): `server.intro`; the server in use, marked
- * `server.inUse`, read as one, with Use Peek's server under it on another; the address's field, what is wrong with it, and Connect,
- * which asks the server what it offers; its name and host once it answers, with Switch, and on a server that can't
- * notify the app, how the notifications come there instead; on another server, whether crashes reach Peek, in a build
- * that reports them. Switch asks first (`server.switchTitle`, `server.switchBody`); while the switch runs nothing on
- * the page takes a tap, a spinner stands at the bar's trailing end, and why it failed shows under it all. In Settings'
- * stack ([onBack], back to [backLabel]), or in a sheet of its own from the sign-in, which Close closes ([closes]).
+ * `ServerSettingsView`, Server's sheet: the server in use on a card of its own, Peek's on its soft yellow with Peek's
+ * mark and In use, another on the raised ground with Connected. On Peek's server, or once Use another server is
+ * tapped, "Another server" and the address's field follow; what the address answers ([ServerCheck], once typing
+ * pauses or on Go) shows under it: the intro, Checking…, why not (with Try again where it couldn't be reached, and the
+ * server marked Needs an update where it runs an older Peek), or the server found with Switch to it. On another server,
+ * Peek's relay, crash reports and Use another server stand under the card instead, and Use Peek's server under them
+ * all. Switch asks first (`server.switchTitle`, `server.switchBody`); while the switch runs nothing in the sheet takes a
+ * tap, a spinner stands at the bar's trailing end, and why it failed shows under it all. TalkBack hears each answer as
+ * it comes (a polite live region).
  */
 @Composable
-internal fun ServerSettingsPage(
-    chooser: ServerChooser,
-    scroll: ScrollState,
-    onBack: () -> Unit,
-    backLabel: String? = null,
-    closes: Boolean = false,
-) {
+internal fun ServerSettingsPage(chooser: ServerChooser, scroll: ScrollState, onClose: () -> Unit) {
     val colors = PeekTheme.colors
-    val type = PeekTheme.type
     val localizer = LocalLocalizer.current
     val scope = rememberCoroutineScope()
+    val check = remember(chooser) { ServerCheck(scope) { chooser.ask(it) } }
+    val phase by check.phase.collectAsState()
     val address = rememberTextFieldState()
-    var asking by remember { mutableStateOf(false) }
-    var found by remember { mutableStateOf<ServerChoice?>(null) }
-    var failure by remember { mutableStateOf<ServerSetting.Failure?>(null) }
+    var choosingAnother by rememberSaveable { mutableStateOf(false) }
     var confirming by remember { mutableStateOf<ServerTarget?>(null) }
     var switchError by remember { mutableStateOf<String?>(null) }
     val switching = chooser.switching
-    // `.onChange(of: address)`: another address forgets the last answer.
-    LaunchedEffect(address) {
-        snapshotFlow { address.text.toString() }.drop(1).collect {
-            found = null
-            failure = null
-        }
-    }
-    val origin = ServerSetting.origin(address.text.toString())
-    val connect: () -> Unit = connect@{
-        val asked = origin
-        if (asking || asked == null) return@connect
-        asking = true
-        failure = null
-        found = null
-        scope.launch {
-            when (val answer = chooser.ask(asked)) {
-                is ServerAnswer.Offers -> found = ServerChoice(asked, answer.instance)
-                is ServerAnswer.Refused -> failure = answer.failure
-            }
-            asking = false
-        }
+    val reduceMotion = PeekTheme.reduceMotion
+    // `.onChange(of: address)`: another address forgets the last answer and is checked once typing pauses.
+    LaunchedEffect(address, check) {
+        snapshotFlow { address.text.toString() }.collect { check.edit(it) }
     }
     PushedPage(
-        localized("server.title"), scroll, backEnabled = !switching, onBack = onBack,
+        localized("server.title"), scroll, backEnabled = !switching, onBack = onClose,
         trailing = if (!switching) null else {
             { GlassSurface(CapsuleShape, Modifier.size(BAR_ROW), backdrop = null, behind = colors.sheet) {
                 ActivityIndicator(Modifier.align(Alignment.Center).testTag(SERVER_WORKING), size = REGULAR_SPINNER)
             } }
         },
         enabled = !switching,
-        backLabel = backLabel,
-        closes = closes,
+        closes = true,
     ) {
-        Text(localized("server.intro"), color = colors.secondaryText, style = type.subheadline.sfLines())
-        SettingsGroup {
-            SettingsRow(chooser.name(), Modifier.testTag(SERVER_IN_USE).semantics(mergeDescendants = true) {}, badge = localized("server.inUse"), detail = hostOf(chooser.origin))
-            if (!chooser.onPeek) {
-                SettingsDivider()
-                SettingsButtonRow(localized("server.usePeek"), SERVER_USE_PEEK, { confirming = ServerTarget(null) }, chevron = true)
-            }
-        }
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            AddressField(address, connect)
-            failure?.let {
-                Text(localized(it.messageKey), Modifier.testTag(SERVER_FAILURE), color = colors.warning, style = type.footnote.sfLines())
-            }
-            SignInPrimaryButton(localized("server.connect"), asking, enabled = !asking && origin != null, tag = SERVER_CONNECT, onClick = connect)
-        }
-        found?.let { choice ->
-            val inUse = ServerSetting.storageSuffix(choice.origin) == ServerSetting.storageSuffix(chooser.origin)
-            SettingsGroup {
-                SettingsRow(
-                    choice.instance.name, Modifier.testTag(SERVER_FOUND).semantics(mergeDescendants = true) {}, badge = if (inUse) localized("server.inUse") else null,
-                    detail = hostOf(choice.origin),
-                )
-                if (!inUse) {
-                    SettingsDivider()
-                    SettingsButtonRow(localized("server.switch"), SERVER_SWITCH, { confirming = ServerTarget(choice) }, chevron = true)
+        Column(
+            Modifier.fillMaxWidth().then(if (reduceMotion) Modifier else Modifier.animateContentSize(Motion.snappy(0.25))),
+        ) {
+            CurrentServerCard(chooser)
+            if (chooser.onPeek || choosingAnother) {
+                AnotherServer(chooser, check, phase, address, Modifier.padding(top = 22.dp)) { confirming = ServerTarget(it) }
+            } else {
+                Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    // A server that can't notify the app may have Peek's relay pass its notices on.
+                    PushRelayToggle(chooser)
+                    chooser.crashReports?.let { on ->
+                        SettingsGroup {
+                            SettingsToggleRow(
+                                on, chooser::reportCrashes, localized("server.crashReports"), SERVER_CRASH_REPORTS,
+                                detail = localized("server.crashReportsHint"),
+                            )
+                        }
+                    }
+                    SettingsGroup {
+                        SettingsButtonRow(localized("server.useAnother"), SERVER_USE_ANOTHER, { choosingAnother = true }, chevron = true)
+                    }
                 }
             }
-            // Android's words: the notifications come through a UnifiedPush app there, or the inbox.
-            if (!inUse && !chooser.isPeek(choice.origin) && !chooser.notifies(choice.instance)) {
-                Text(localized("server.noAlerts"), Modifier.testTag(SERVER_NO_ALERTS), color = colors.secondaryText, style = type.footnote.sfLines())
+            if (!chooser.onPeek) {
+                PlainWideButton(localized("server.usePeek"), SERVER_USE_PEEK, Modifier.padding(top = 12.dp)) { confirming = ServerTarget(null) }
             }
-        }
-        // A server that can't notify the app may have Peek's relay pass its notices on.
-        PushRelayToggle(chooser)
-        chooser.crashReports?.let { on ->
-            SettingsGroup {
-                SettingsToggleRow(
-                    on, chooser::reportCrashes, localized("server.crashReports"), SERVER_CRASH_REPORTS,
-                    detail = localized("server.crashReportsHint"),
+            switchError?.let {
+                Text(
+                    it, Modifier.padding(top = 12.dp).testTag(SERVER_ERROR).semantics { liveRegion = LiveRegionMode.Polite },
+                    color = colors.warning, style = PeekTheme.type.subheadline.sfLines(),
                 )
             }
         }
-        switchError?.let { Text(it, Modifier.testTag(SERVER_ERROR), color = colors.red, style = type.subheadline.sfLines()) }
     }
     val menus = LocalSheetMenus.current
     val target = confirming
@@ -328,7 +323,7 @@ internal fun ServerSettingsPage(
                         switchError = null
                         scope.launch {
                             try {
-                                // The screens are made again with the new stores, this page with them.
+                                // The screens are made again with the new stores, this sheet with them.
                                 chooser.switchTo(choice)
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
@@ -345,54 +340,295 @@ internal fun ServerSettingsPage(
 }
 
 /**
- * The sign-in's `serverButton` sheet: Server alone, with Close (`.cancellationAction`), at the large detent, a page
- * sheet where the window is wide. Neither Close nor a drag closes it while a switch runs; each opening scrolls from the
- * top.
+ * The server in use: Peek's mark, or the rack's tile, 42 wide; its name in headline and its host in footnote under it
+ * (ochre on Peek's yellow); its pill at the trailing end, or under the names at the accessibility sizes. One element
+ * for TalkBack.
  */
 @Composable
-internal fun ServerSheet(chooser: ServerChooser, visible: Boolean, onClose: () -> Unit) {
-    var openings by rememberSaveable { mutableIntStateOf(0) }
-    val scroll = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
-    Sheet(
-        visible = visible, onDismiss = onClose, paneTitle = localized("server.title"), id = SERVER_PAGE,
-        detents = listOf(SheetDetent.Large), onClosed = { openings++ }, dismissible = !chooser.switching, page = true, lit = true,
+private fun CurrentServerCard(chooser: ServerChooser) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val stacked = PeekTheme.dynamicTypeSize.isAccessibilitySize
+    val onPeek = chooser.onPeek
+    val ochre = colors.resolve(ExperimentalPalette.ochre)
+    val green = colors.resolve(settingsGreen)
+    val shape = ContinuousRoundedShape(20.dp)
+    val names: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(chooser.name(), color = colors.ink, style = type.headline.sfLines())
+            Text(
+                hostOf(chooser.origin).orEmpty(), color = if (onPeek) ochre else colors.secondaryText, style = type.footnote.sfLines(),
+                maxLines = if (stacked) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    val pill: @Composable () -> Unit = {
+        if (onPeek) {
+            ServerPill(localized("server.inUse"), ochre, colors.paper.copy(alpha = 0.6f))
+        } else {
+            ServerPill(localized("server.connected"), green, green.copy(alpha = 0.16f), dot = true)
+        }
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .testTag(SERVER_IN_USE)
+            .background(if (onPeek) colors.yellowSoft else colors.raised, shape)
+            .then(if (onPeek) Modifier else Modifier.stroke(0.5.dp, colors.sheetLine(0.25f), shape))
+            .padding(14.dp)
+            .semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = if (stacked) Alignment.Top else Alignment.CenterVertically,
     ) {
-        ServerSettingsPage(chooser, scroll, onBack = onClose, closes = true)
+        if (onPeek) PeekMark(42.dp) else ServerTile(42.dp)
+        if (stacked) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { names(); pill() }
+        } else {
+            Box(Modifier.weight(1f)) { names() }
+            pill()
+        }
+    }
+}
+
+/** "Another server": its heading, the address's field, and what the address answered under it. */
+@Composable
+private fun AnotherServer(
+    chooser: ServerChooser,
+    check: ServerCheck,
+    phase: ServerCheck.Phase,
+    address: TextFieldState,
+    modifier: Modifier,
+    onSwitch: (ServerChoice) -> Unit,
+) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val locale = LocalLanguage.current.locale
+    Column(modifier.fillMaxWidth()) {
+        Text(
+            localized("server.another").uppercase(locale),
+            Modifier.padding(start = 2.dp, bottom = 9.dp).semantics { heading() },
+            color = colors.secondaryText,
+            style = type.tracking(type.style(IosTextStyle.Caption2, FontWeight.Medium), 1f).sfLines(),
+        )
+        AddressField(address, phase, check::submit)
+        when (phase) {
+            ServerCheck.Phase.Idle -> Note(localized("server.intro"))
+            is ServerCheck.Phase.Checking -> Note(LocalLocalizer.current.text("server.checking", mapOf("host" to hostOf(phase.origin).orEmpty())), live = true)
+            is ServerCheck.Phase.Refused -> Refused(phase, check)
+            is ServerCheck.Phase.Found -> Found(chooser, phase.choice, onSwitch)
+        }
+    }
+}
+
+/** Why the address can't be used: Needs an update on the server's row where it runs an older Peek, the reason, and Try again where it couldn't be reached. */
+@Composable
+private fun Refused(phase: ServerCheck.Phase.Refused, check: ServerCheck) {
+    val colors = PeekTheme.colors
+    val tooOld = phase.failure == ServerSetting.Failure.TooOld
+    if (tooOld) {
+        ServerFoundRow(hostOf(phase.origin).orEmpty(), detail = null, badge = localized("server.olderBadge"), Modifier.padding(top = 10.dp))
+    }
+    Row(
+        Modifier
+            .padding(top = 10.dp, start = 3.dp, end = 3.dp)
+            .testTag(SERVER_FAILURE)
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        val style = PeekTheme.type.footnote.sfLines()
+        PeekSymbol(if (tooOld) "info.circle" else "exclamationmark.triangle", font = style, tint = colors.warning)
+        Text(localized(phase.failure.messageKey), color = colors.warning, style = style)
+    }
+    if (phase.failure == ServerSetting.Failure.Unreachable) {
+        PlainWideButton(localized("common.retry"), SERVER_RETRY, Modifier.padding(top = 14.dp), filled = true, onClick = check::retry)
+    }
+}
+
+/** The server the address answered as, and Switch to it unless it is the one in use. */
+@Composable
+private fun Found(chooser: ServerChooser, choice: ServerChoice, onSwitch: (ServerChoice) -> Unit) {
+    val colors = PeekTheme.colors
+    val inUse = ServerSetting.storageSuffix(choice.origin) == ServerSetting.storageSuffix(chooser.origin)
+    val peek = chooser.isPeek(choice.origin)
+    val found = LocalLocalizer.current.text("server.found", mapOf("name" to choice.instance.name))
+    ServerFoundRow(
+        choice.instance.name, detail = hostOf(choice.origin), badge = if (inUse) localized("server.inUse") else null,
+        Modifier.padding(top = 10.dp).testTag(SERVER_FOUND).semantics { liveRegion = LiveRegionMode.Polite; stateDescription = found },
+    )
+    if (inUse) return
+    // Android's words: the notifications come through a UnifiedPush app there, or the inbox.
+    if (!peek && !chooser.notifies(choice.instance)) Note(localized("server.noAlerts"), Modifier.testTag(SERVER_NO_ALERTS))
+    val signsOut = localized("server.signsOut")
+    Box(Modifier.padding(top = 16.dp)) {
+        SignInPrimaryButton(
+            LocalLocalizer.current.text("server.switchTo", mapOf("name" to if (peek) localized("server.peek") else choice.instance.name)),
+            chooser.switching, enabled = !chooser.switching, tag = SERVER_SWITCH,
+        ) { onSwitch(choice) }
+    }
+    Text(
+        signsOut, Modifier.fillMaxWidth().padding(top = 10.dp), color = colors.secondaryText,
+        style = PeekTheme.type.footnote.sfLines(), textAlign = TextAlign.Center,
+    )
+}
+
+/** A line under the field in footnote secondary, 9 under it and 3 in; [live] where TalkBack should hear it as it comes. */
+@Composable
+private fun Note(text: String, modifier: Modifier = Modifier, live: Boolean = false) {
+    Text(
+        text,
+        modifier
+            .padding(top = 9.dp, start = 3.dp, end = 3.dp)
+            .then(if (live) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
+        color = PeekTheme.colors.secondaryText, style = PeekTheme.type.footnote.sfLines(),
+    )
+}
+
+/** A button as wide as the sheet, 44 tall at least: its words in body medium in the ink, on the control's ground where [filled]. */
+@Composable
+private fun PlainWideButton(title: String, tag: String, modifier: Modifier = Modifier, filled: Boolean = false, onClick: () -> Unit) {
+    val colors = PeekTheme.colors
+    val shape = ContinuousRoundedShape(14.dp)
+    Box(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 44.dp)
+            .testTag(tag)
+            .then(if (filled) Modifier.background(colors.sheetControl, shape) else Modifier)
+            .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(title, color = colors.ink, style = PeekTheme.type.style(IosTextStyle.Body, FontWeight.Medium).sfLines(), textAlign = TextAlign.Center)
+    }
+}
+
+/** A server's tile beside its name: the rack on the control's ground. */
+@Composable
+private fun ServerTile(size: Dp) {
+    val colors = PeekTheme.colors
+    Box(
+        Modifier.size(size).background(colors.sheetControl, ContinuousRoundedShape(size * 0.3f)).clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        PeekSymbol("server.rack", font = PeekTheme.type.fixed(size.value * 0.4f), tint = colors.ink)
+    }
+}
+
+/** A word in a capsule beside the server's name: In use, Connected. */
+@Composable
+private fun ServerPill(text: String, foreground: Color, background: Color, dot: Boolean = false) {
+    Row(
+        Modifier.background(background, CapsuleShape).padding(horizontal = 9.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (dot) Box(Modifier.size(7.dp).background(foreground, CircleShape))
+        Text(text, color = foreground, style = PeekTheme.type.style(IosTextStyle.Caption, FontWeight.SemiBold).sfLines(), maxLines = 1)
+    }
+}
+
+/** The server an address answered as: its tile, its name, a line under it, and a badge when it is in use or too old. */
+@Composable
+private fun ServerFoundRow(name: String, detail: String?, badge: String?, modifier: Modifier = Modifier) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val shape = ContinuousRoundedShape(16.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(colors.raised, shape)
+            .stroke(0.5.dp, colors.sheetLine(0.25f), shape)
+            .padding(12.dp)
+            .semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ServerTile(36.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(name, color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines())
+            if (detail != null) Text(detail, color = colors.secondaryText, style = type.caption.sfLines())
+        }
+        if (badge != null) SettingsBadge(badge)
     }
 }
 
 /**
- * The address's field as iOS draws a plain one: `https://` in the secondary grey while it is empty, the cursor in the
- * accent, read by TalkBack as `server.address`; no capitals, corrections or suggestions, and Go connects.
+ * Server's sheet, from Settings › Account & data and from the sign-in, with its own Close (`.cancellationAction`):
+ * half the height on Peek's server at ordinary text sizes, the whole height otherwise, a page sheet where the window is
+ * wide. Neither Close nor a drag closes it while a switch runs; each opening scrolls from the top and starts afresh.
  */
 @Composable
-private fun AddressField(state: androidx.compose.foundation.text.input.TextFieldState, connect: () -> Unit) {
+internal fun ServerSheet(chooser: ServerChooser, visible: Boolean, onClose: () -> Unit, onClosed: () -> Unit = {}) {
+    var openings by rememberSaveable { mutableIntStateOf(0) }
+    val scroll = rememberSaveable(openings, saver = ScrollState.Saver) { ScrollState(0) }
+    val half = chooser.onPeek && !PeekTheme.dynamicTypeSize.isAccessibilitySize
+    Sheet(
+        visible = visible, onDismiss = onClose, paneTitle = localized("server.title"), id = SERVER_PAGE,
+        detents = if (half) listOf(SheetDetent.Medium, SheetDetent.Large) else listOf(SheetDetent.Large),
+        onClosed = {
+            openings++
+            onClosed()
+        },
+        dismissible = !chooser.switching, page = true, lit = true,
+    ) {
+        key(openings) { ServerSettingsPage(chooser, scroll, onClose) }
+    }
+}
+
+/**
+ * The address's field (`drawnField`): `https://` in the secondary grey before what is typed, `your-server.com` while it
+ * is empty, a spinner while it is checked and a green tick once it answers as a server; on the raised ground, 50 tall
+ * at least, outlined in the warning colour while the address can't be used. Read by TalkBack as `server.address`; no
+ * capitals, corrections or suggestions, and Go checks it now.
+ */
+@Composable
+private fun AddressField(state: TextFieldState, phase: ServerCheck.Phase, submit: () -> Unit) {
     val colors = PeekTheme.colors
     val style = PeekTheme.type.body.sfLines()
     val label = localized("server.address")
-    NoSuggestions {
-        BasicTextField(
-            state,
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 44.dp)
-                .testTag(SERVER_ADDRESS)
-                .semantics { contentDescription = label },
-            textStyle = style.copy(color = colors.label),
-            lineLimits = TextFieldLineLimits.SingleLine,
-            cursorBrush = SolidColor(colors.accent),
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false,
-                keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go,
-            ),
-            onKeyboardAction = { connect() },
-            decorator = { text ->
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-                    if (state.text.isEmpty()) Text("https://", Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = style, maxLines = 1)
-                    text()
-                }
-            },
-        )
+    val refused = phase is ServerCheck.Phase.Refused && phase.failure != ServerSetting.Failure.TooOld
+    val shape = ContinuousRoundedShape(14.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 50.dp)
+            .background(colors.raised, shape)
+            .stroke(if (refused) 1.5.dp else 0.5.dp, if (refused) colors.warning else colors.sheetLine(0.25f), shape)
+            .padding(horizontal = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("https://", Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = style, maxLines = 1)
+        NoSuggestions {
+            BasicTextField(
+                state,
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = 44.dp)
+                    .testTag(SERVER_ADDRESS)
+                    .semantics { contentDescription = label },
+                textStyle = style.copy(color = colors.label),
+                lineLimits = TextFieldLineLimits.SingleLine,
+                cursorBrush = SolidColor(colors.accent),
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false,
+                    keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go,
+                ),
+                onKeyboardAction = { submit() },
+                decorator = { text ->
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+                        if (state.text.isEmpty()) {
+                            Text("your-server.com", Modifier.clearAndSetSemantics {}, color = colors.secondaryText, style = style, maxLines = 1)
+                        }
+                        text()
+                    }
+                },
+            )
+        }
+        when (phase) {
+            is ServerCheck.Phase.Checking -> ActivityIndicator(Modifier.clearAndSetSemantics {}, size = REGULAR_SPINNER)
+            is ServerCheck.Phase.Found -> PeekSymbol("checkmark.circle", font = style, tint = colors.resolve(settingsGreen))
+            else -> Unit
+        }
     }
 }
 
@@ -404,7 +640,8 @@ internal const val SERVER_PAGE = "server"
 internal const val SERVER_IN_USE = "$SERVER_PAGE.inUse"
 internal const val SERVER_USE_PEEK = "$SERVER_PAGE.usePeek"
 internal const val SERVER_ADDRESS = "$SERVER_PAGE.address"
-internal const val SERVER_CONNECT = "$SERVER_PAGE.connect"
+internal const val SERVER_RETRY = "$SERVER_PAGE.retry"
+internal const val SERVER_USE_ANOTHER = "$SERVER_PAGE.useAnother"
 internal const val SERVER_FAILURE = "$SERVER_PAGE.failure"
 internal const val SERVER_FOUND = "$SERVER_PAGE.found"
 internal const val SERVER_SWITCH = "$SERVER_PAGE.switch"

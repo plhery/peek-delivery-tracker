@@ -174,7 +174,7 @@ internal fun ArrivalView(state: AuthenticationState, session: SessionStore, tran
             ArrivalParcel(screen, frames, { if (it == ArrivalScreen.Welcome) welcome else frames.anchor(it) }, tilt = tilt)
         }
         CompositionLocalProvider(LocalMaterialBackdrop provides backdrop) { menus.content?.invoke() }
-        if (chooser != null) ServerSheet(chooser, choosingServer && screen == ArrivalScreen.SignIn) { choosingServer = false }
+        if (chooser != null) ServerSheet(chooser, choosingServer && screen == ArrivalScreen.SignIn, onClose = { choosingServer = false })
     }
 }
 

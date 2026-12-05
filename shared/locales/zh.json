@@ -1756,7 +1756,6 @@
   "server.peek": "Peek 的服务器",
   "server.intro": "Peek 可以使用运行其代码的其他服务器，例如你自己托管的服务器。每个服务器都有各自的账号和包裹。",
   "server.address": "服务器地址",
-  "server.connect": "连接",
   "server.unreachable": "无法连接到这个服务器。请检查地址后重试。",
   "server.notPeek": "这个地址的回应不像 Peek 服务器。",
   "server.tooOld": "这个服务器运行的是旧版 Peek。请联系服务器的管理者进行更新。",

@@ -1756,7 +1756,6 @@
   "server.peek": "Server von Peek",
   "server.intro": "Peek kann einen anderen Server mit seinem Code nutzen, etwa einen, den du selbst betreibst. Jeder Server hat sein eigenes Konto und seine eigenen Pakete.",
   "server.address": "Serveradresse",
-  "server.connect": "Verbinden",
   "server.unreachable": "Der Server ist nicht erreichbar. Prüfe die Adresse und versuche es noch einmal.",
   "server.notPeek": "Unter dieser Adresse antwortet kein Peek-Server.",
   "server.tooOld": "Auf diesem Server läuft eine ältere Version von Peek. Bitte die Person, die ihn betreibt, ihn zu aktualisieren.",

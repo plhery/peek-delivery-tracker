@@ -1756,7 +1756,6 @@
   "server.peek": "Servidor de Peek",
   "server.intro": "Peek puede usar otro servidor que ejecute su código, como uno que alojes tú. Cada servidor guarda su propia cuenta y sus propios paquetes.",
   "server.address": "Dirección del servidor",
-  "server.connect": "Conectar",
   "server.unreachable": "No se ha podido contactar con este servidor. Comprueba la dirección e inténtalo de nuevo.",
   "server.notPeek": "Esta dirección no responde como un servidor de Peek.",
   "server.tooOld": "Este servidor usa una versión anterior de Peek. Pide a quien lo gestiona que lo actualice.",

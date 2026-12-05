@@ -29994,6 +29994,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005add"
     },
     {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-prosledyavane-na-pratka",
+      "title": "Проследяване на ORLEN Paczka: номера, статуси и получаване",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-prosledyavane",
@@ -30594,6 +30602,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Εντοπισμός 4PX: αριθμοί, στάδια και επικοινωνία",
       "name": "4PX",
       "color": "#005add"
+    },
+    {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-entopismos-dematos",
+      "title": "Εντοπισμός ORLEN Paczka: αριθμοί, καταστάσεις και παραλαβή",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
     },
     {
       "id": "yanwen",
@@ -31230,6 +31246,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005add"
     },
     {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-pracenje-posiljke",
+      "title": "ORLEN Paczka praćenje: brojevi, statusi i preuzimanje",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-pracenje-posiljke",
@@ -31830,6 +31854,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "4PX sledenje: številke, statusi in kontakt",
       "name": "4PX",
       "color": "#005add"
+    },
+    {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-sledenje-posiljki",
+      "title": "ORLEN Paczka sledenje: številke, statusi in prevzem",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
     },
     {
       "id": "yanwen",
@@ -33004,6 +33036,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#005add"
     },
     {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-sutijuma-sekosana",
+      "title": "ORLEN Paczka izsekošana: numuri, statusi un saņemšana",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
+    },
+    {
       "id": "yanwen",
       "catalog": "yanwen",
       "slug": "yanwen-sutijuma-izsekosana",
@@ -33588,6 +33628,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "4PX jälgimine: numbrid, staatused ja kontakt",
       "name": "4PX",
       "color": "#005add"
+    },
+    {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-paki-jalgimine",
+      "title": "ORLEN Paczka jälgimine: numbrid, olekud ja kättesaamine",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
     },
     {
       "id": "yanwen",
@@ -34198,6 +34246,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "4PX praćenje: brojevi, statusi i kontakt",
       "name": "4PX",
       "color": "#005add"
+    },
+    {
+      "id": "orlen-paczka",
+      "catalog": "orlen-paczka",
+      "slug": "orlen-paczka-pracenje-posiljke",
+      "title": "ORLEN Paczka praćenje: brojevi, statusi i preuzimanje",
+      "name": "ORLEN Paczka",
+      "color": "#db3830"
     },
     {
       "id": "yanwen",

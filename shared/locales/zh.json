@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "包裹通知已开启",
   "detail.notificationFailed": "无法保存通知设置，请重试。",
   "detail.carrierWebsite": "打开 {{carrier}} 官网",
+  "detail.carrierStatuses": "{{carrier}} 的物流状态是什么意思",
   "detail.open": "打开包裹",
   "detail.parcelActions": "包裹操作",
   "detail.renameFailed": "无法保存名称，请重试。",

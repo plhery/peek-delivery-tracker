@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   anchorOf, figureShape, frenchSpacing, linkedCarriers, linkedGuides, parseBlocks, parseCarrierText, parseGuide, parseInline, plainBlocks, plainText,
-  questions, typeset, wordCount,
+  questions, statusHeading, typeset, wordCount,
 } from './markdown';
 
 const head = ['---', 'title: Where is my parcel?', 'description: What a parcel does between two scans.', 'slug: where-is-my-parcel',
@@ -192,6 +192,18 @@ describe('a carrier page’s Markdown', () => {
     expect(() => parseCarrierText('No head.')).toThrow(/a carrier page starts with its title, description, slug and dates/);
     expect(() => parseCarrierText(`${carrierHead}\n## A heading first\n`)).toThrow(/a carrier page opens with a paragraph/);
     expect(() => parseCarrierText(carrierHead.replace('2026-02-01', '2025-12-01') + '\nText.')).toThrow(/a carrier page cannot be updated before it is published/);
+  });
+
+  it('finds the status section of an English page, and the one in the same place of a translation', () => {
+    const english = parseCarrierText(`${carrierHead}\n${page}`);
+    expect(statusHeading(english, english)).toBe('statuses');
+    const german = parseCarrierText(`${carrierHead}\n${page.replace('## Statuses', '## Sendungsstatus').replace('## Questions about tracking', '## Fragen')}`);
+    expect(statusHeading(german, english)).toBe('sendungsstatus');
+    // A translation with a section more or less has none a parcel can lead to; nor has a page that never names statuses.
+    const longer = parseCarrierText(`${carrierHead}\n${page.replace('## Questions about tracking', '## Contact\n\nCall.\n\n## Questions about tracking')}`);
+    expect(statusHeading(longer, english)).toBeUndefined();
+    const unnamed = parseCarrierText(`${carrierHead}\n${page.replace('## Statuses', '## Tracking messages')}`);
+    expect(statusHeading(unnamed, unnamed)).toBeUndefined();
   });
 
   it('reads a link to a carrier’s page by its id, and refuses one that names no carrier', () => {

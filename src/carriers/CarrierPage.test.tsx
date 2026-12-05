@@ -63,6 +63,14 @@ describe('a carrier’s page', () => {
     expect(screen.queryByRole('navigation', { name: 'Other carriers' })).toBeNull();
   });
 
+  it('gives its status section the address a parcel’s link leads to, beside the heading’s own', () => {
+    const { container } = render(<CarrierPage text={text} carrier={carrier} locale="en" t={t('en', en)} guides={guides} others={[]} statuses="numbers" />);
+    expect(container.querySelector('h2#numbers > span#statuses')).not.toBeNull();
+    // A heading that already has the address keeps it alone.
+    const statuses = render(<CarrierPage text={text} carrier={carrier} locale="en" t={t('en', en)} guides={guides} others={[]} statuses="statuses" />);
+    expect(statuses.container.querySelectorAll('#statuses')).toHaveLength(1);
+  });
+
   it('leads to the other carriers of its language, each by a dot of its colour that only decorates', () => {
     render(<CarrierPage text={text} carrier={carrier} locale="de" t={t('de', de)} guides={guides} others={others} />);
     expect(screen.getByRole('link', { name: 'Paketdienste' })).toHaveAttribute('href', '/de/carriers');

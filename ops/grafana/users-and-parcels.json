@@ -2512,6 +2512,113 @@
         "textMode": "value",
         "wideLayout": true
       }
+    },
+    {
+      "type": "row",
+      "id": 36,
+      "title": "Carrier pages",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 69,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "barchart",
+      "id": 37,
+      "title": "Carrier pages: parts read",
+      "description": "Of the carrier pages opened (with their script) in the time range, the share in which each part held the reading band for three seconds: the lead and tracker, then each ## section in the page's order (on most pages 1 number, 2 statuses, 3 delivery, 4 problems, 5 contact, 6 Peek, 7 questions). Counts only.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 70,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with opened as (select sum(reads) as n from metrics.carrier_page_reads where $__timeFilter(day) and section = 0)\nselect case section when 0 then '0 opened' when 1 then '1 lead and tracker' else section::text || ' section ' || (section - 1)::text end as part,\n  round(100.0 * sum(reads) / nullif((select n from opened), 0), 1) as \"Share of openings\"\nfrom metrics.carrier_page_reads\nwhere $__timeFilter(day)\ngroup by section\norder by section"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "min": 0,
+          "max": 100,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#3987e5"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": "part",
+        "showValue": "auto",
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "id": 38,
+      "title": "Carrier pages: most opened",
+      "description": "The most opened carrier pages in the time range, with the share of openings that reached the second ## section (on most pages the status table) and the later sections' readings per opening.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 70,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select page as \"Page\", language as \"Language\",\n  sum(reads) filter (where section = 0) as \"Opened\",\n  round(100.0 * sum(reads) filter (where section = 3) / nullif(sum(reads) filter (where section = 0), 0), 1) as \"Reached section 2 %\",\n  round(100.0 * sum(reads) filter (where section >= 4) / nullif(sum(reads) filter (where section = 0), 0), 1) as \"Later sections per opening %\"\nfrom metrics.carrier_page_reads\nwhere $__timeFilter(day)\ngroup by page, language\norder by 3 desc nulls last\nlimit 40"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      }
     }
   ]
 }

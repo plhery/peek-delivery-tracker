@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Parcel notifications on",
   "detail.notificationFailed": "Couldn’t save your notification settings. Try again.",
   "detail.carrierWebsite": "Open the {{carrier}} website",
+  "detail.carrierStatuses": "What {{carrier}}’s statuses mean",
   "detail.open": "Open parcel",
   "detail.parcelActions": "Parcel actions",
   "detail.renameFailed": "Couldn’t save the name. Try again.",

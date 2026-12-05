@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Mitteilungen für dieses Paket an",
   "detail.notificationFailed": "Die Mitteilungseinstellungen konnten nicht gespeichert werden. Versuche es erneut.",
   "detail.carrierWebsite": "Website von {{carrier}} öffnen",
+  "detail.carrierStatuses": "Was die Status von {{carrier}} bedeuten",
   "detail.open": "Paket öffnen",
   "detail.parcelActions": "Paketaktionen",
   "detail.renameFailed": "Der Name konnte nicht gespeichert werden. Versuche es erneut.",

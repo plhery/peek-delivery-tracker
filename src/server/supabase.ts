@@ -3368,6 +3368,14 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /** Counts an install as seen today, by the keyed hash of its counting id. */
+  /** Counts the parts of a carrier's page read once each, today (`metrics.carrier_page_reads`). */
+  async recordCarrierPageReads(page: string, language: string, sections: readonly number[]): Promise<void> {
+    await this.request('/rest/v1/rpc/record_carrier_page_reads', {
+      method: 'POST',
+      body: { p_page: page, p_language: language, p_sections: sections },
+    });
+  }
+
   async recordInstallSeen(install: string, platform: string, signedIn: boolean, parcels: number): Promise<void> {
     await this.request('/rest/v1/rpc/record_install_seen', {
       method: 'POST',

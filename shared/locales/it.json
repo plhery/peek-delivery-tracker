@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Notifiche del pacco riattivate",
   "detail.notificationFailed": "Impossibile salvare le impostazioni delle notifiche. Riprova.",
   "detail.carrierWebsite": "Apri il sito {{carrier}}",
+  "detail.carrierStatuses": "Cosa vogliono dire gli stati di {{carrier}}",
   "detail.open": "Apri pacco",
   "detail.parcelActions": "Azioni del pacco",
   "detail.renameFailed": "Impossibile salvare il nome. Riprova.",

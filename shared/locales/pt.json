@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Notificações da encomenda ativadas",
   "detail.notificationFailed": "Não foi possível guardar as definições de notificações. Tenta novamente.",
   "detail.carrierWebsite": "Abrir o site de {{carrier}}",
+  "detail.carrierStatuses": "O que significam os estados de {{carrier}}",
   "detail.open": "Abrir encomenda",
   "detail.parcelActions": "Ações da encomenda",
   "detail.renameFailed": "Não foi possível guardar o nome. Tenta novamente.",

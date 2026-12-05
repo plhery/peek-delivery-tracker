@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Notifications de ce colis réactivées",
   "detail.notificationFailed": "Impossible d’enregistrer tes réglages de notifications. Réessaie.",
   "detail.carrierWebsite": "Ouvrir le site {{carrier}}",
+  "detail.carrierStatuses": "Ce que veulent dire les statuts {{carrier}}",
   "detail.open": "Ouvrir le colis",
   "detail.parcelActions": "Actions du colis",
   "detail.renameFailed": "Impossible d’enregistrer le nom. Réessaie.",

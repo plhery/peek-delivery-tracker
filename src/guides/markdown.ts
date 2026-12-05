@@ -346,6 +346,19 @@ function frontMatter(source: string, names: readonly Field[], where: string, kin
   return { value, body: match[2] };
 }
 
+/**
+ * The heading of a carrier's page that opens its status section, by its address on the page: in English, the one
+ * `## ` heading that names statuses; in another language, the heading in the same place, when the page has as many
+ * `## ` headings as the English one. A page without one has no status section a parcel can lead to.
+ */
+export function statusHeading(page: CarrierText, english: CarrierText): string | undefined {
+  const sections = (text: CarrierText) => text.blocks.flatMap((block) => (block.type === 'heading' && block.level === 2 ? [block] : []));
+  const own = sections(english);
+  const named = own.flatMap((block, index) => (/status/i.test(block.plain) ? [index] : []));
+  const theirs = sections(page);
+  return named.length === 1 && theirs.length === own.length ? theirs[named[0]].id : undefined;
+}
+
 /** The checks a guide and a carrier's page share: an address, two days in order, and a lead to open with. */
 function checked<Text extends CarrierText>(text: Text, where: string, kind: string): Text {
   if (!GUIDE_SLUG.test(text.slug)) throw new Error(`${where}: the slug is lowercase letters, digits and hyphens: "${text.slug}"`);

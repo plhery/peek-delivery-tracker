@@ -106,7 +106,7 @@ export function browserDeclinesTracking(): boolean {
  * (a headless crawler, a test run): it is no visitor. This decides only what is counted; the
  * page reads and draws the same for everyone.
  */
-function optedOut() {
+export function optedOut() {
   try {
     return !analyticsEnabled() || browserDeclinesTracking()
       || navigator.webdriver === true

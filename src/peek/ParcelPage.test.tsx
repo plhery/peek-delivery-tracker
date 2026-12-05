@@ -84,6 +84,8 @@ describe('ParcelPage', () => {
     expect(within(freshness()).getByRole('button', { name: 'Check now' })).toBeEnabled();
     expect(screen.getByText('Tracking number').parentElement).toHaveTextContent('1234567899');
     expect(screen.getByRole('link', { name: 'Open the DHL website' })).toHaveAttribute('href', expect.stringContaining('1234567899'));
+    // Beside it, what its statuses mean: the status section of the carrier's page.
+    expect(await screen.findByRole('link', { name: 'What DHL’s statuses mean' })).toHaveAttribute('href', '/carriers/dhl#statuses');
     expect(screen.getByText('Scan 2')).toBeVisible();
     // Pip wears the carrier's label, is hidden from assistive tech, and keeps the name the browser moves it by.
     expect(document.querySelector('.peekp-pip .parcel-illustration__label-name')).toHaveTextContent('DHL');

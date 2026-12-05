@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Icon } from '../../components/Icon';
 import { trackingFailureMessage, useI18n, type MessageKey } from '../../i18n';
 import { AMAZON_HISTORY_EXPIRED } from '../../lib/amazon';
+import { useCarrierStatusesPath } from '../../carriers/useCarrierStatusesPath';
 import { useGuidePages } from '../../guides/GuidePagesContext';
 import { guideHref } from '../../guides/paths';
 import type { Locale } from '../../lib/locale';
@@ -57,6 +58,9 @@ export function NumberSection({ view, links, onVisit }: {
 }) {
   const { t, locale } = useI18n();
   const { parcel, numberHint } = view;
+  const statusCarrier = carrierInfo(activeTrackingCarrierId(parcel), locale);
+  // What the carrier's statuses mean, on its page in the reader's language, where it has one.
+  const statuses = useCarrierStatusesPath(statusCarrier.id, locale, useGuidePages());
   const [copied, setCopied] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const { numbers, loose } = trackingLinksByNumber(parcel.trackingNumber ? parcelTrackingNumbers(parcel) : [], links);
@@ -108,6 +112,9 @@ export function NumberSection({ view, links, onVisit }: {
       <div><span>{t('detail.trackingNumber')}</span><strong>{maskedNumber(numberHint)}</strong></div>
     </div>}
     {pages(loose, false)}
+    {statuses && <a className="peekp-number__link" href={statuses} target="_blank" rel="noopener" onClick={() => trackAction('parcel-carrier-statuses')}>
+      <span>{t('detail.carrierStatuses', { carrier: statusCarrier.name })}</span><Icon name="arrow" />
+    </a>}
     {failed && <p className="peekp-number__error" role="alert">{t('detail.copyUnavailable')}</p>}
   </section>;
 }

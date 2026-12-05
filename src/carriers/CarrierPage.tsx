@@ -7,15 +7,18 @@ import type { Translate } from '../lib/messages';
 import { CarrierCard } from './CarrierIndex';
 import { CarrierTracker } from './CarrierTracker';
 import { carrierPath } from './paths';
+import { SectionReads } from './SectionReads';
+import { STATUS_ANCHOR } from './statuses';
 
 /**
  * One carrier's page: its title, the tracker for its parcels right below, its
  * text, the way to the tracker again, and the language's other carriers. It
  * has no picture: the tracker stands where a guide's picture does. A page in
  * a language with pages alone has its title and text in that language, and
- * everything around them in `locale`.
+ * everything around them in `locale`. Its status section has a second address that a tracked parcel links,
+ * the same in every language (`STATUS_ANCHOR`), and the parts of the page that are read are counted (`SectionReads`).
  */
-export function CarrierPage({ text, carrier, locale, language = locale, t, guides, others }: {
+export function CarrierPage({ text, carrier, locale, language = locale, t, guides, others, statuses }: {
   text: CarrierText;
   carrier: CarrierLink;
   locale: Locale;
@@ -26,6 +29,8 @@ export function CarrierPage({ text, carrier, locale, language = locale, t, guide
   guides: readonly GuideLink[];
   /** The other carriers with a page in this language, with what each answers, and its language when it is not `locale`. */
   others: readonly { link: CarrierLink; description: string; language?: PageLanguage }[];
+  /** The address of the heading that opens the page's status section (`statusHeading`), where it has one. */
+  statuses?: string;
 }) {
   return <>
     <article className="guide">
@@ -36,8 +41,10 @@ export function CarrierPage({ text, carrier, locale, language = locale, t, guide
       </header>
       <CarrierTracker locale={locale} carrier={carrier.id} color={carrier.color} label={t('carriers.track.label', { carrier: carrier.name })}
         placeholder={t('add.trackingPlaceholder')} action={t('sample.yours.action')} note={t('carriers.independent', { carrier: carrier.name })} />
-      <GuideText blocks={text.blocks} locale={locale} language={language} t={t} links={guides} />
+      <GuideText blocks={text.blocks} locale={locale} language={language} t={t} links={guides}
+        anchors={statuses ? { [statuses]: STATUS_ANCHOR } : undefined} />
       <GuideCta locale={locale} t={t} />
+      <SectionReads page={carrier.id} language={language} />
     </article>
     {others.length > 0 && <nav className="guide-more" aria-labelledby="guide-more">
       <h2 id="guide-more">{t('carriers.more')}</h2>

@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Уведомления о посылке включены",
   "detail.notificationFailed": "Не удалось сохранить настройки уведомлений. Попробуйте ещё раз.",
   "detail.carrierWebsite": "Открыть сайт {{carrier}}",
+  "detail.carrierStatuses": "Что означают статусы {{carrier}}",
   "detail.open": "Открыть посылку",
   "detail.parcelActions": "Действия с посылкой",
   "detail.renameFailed": "Не удалось сохранить название. Попробуйте ещё раз.",

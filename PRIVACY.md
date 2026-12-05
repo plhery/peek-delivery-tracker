@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 3 December 2026
+Effective: 5 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -342,6 +342,11 @@ analytics remain until operational cleanup and cannot be selected by account
 when you export or delete it because we do not send an account identifier.
 Local demo builds, simulators, emulators, and unconfigured self-hosted
 deployments do not collect.
+
+A carrier's page on the website also counts which of its parts you read for a
+few seconds. It sends the page, its language and those parts to the service,
+which only adds them to counts per day; nothing in it names you, and it is not
+sent when the website sends nothing to Umami.
 
 ## Following a parcel without an account
 

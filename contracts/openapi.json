@@ -124358,6 +124358,66 @@
         }
       }
     },
+    "/api/public/page-reads": {
+      "post": {
+        "operationId": "countCarrierPageReading",
+        "summary": "Count the parts of a carrier's page read",
+        "description": "A carrier's page on the website sends its id, its language and the parts read, as the reader hides or leaves it: 0 for the page opened, 1 for its lead and tracker, then 2 for its first section and so on, each once a reading has held it in view for three seconds. The service only adds them to counts per day. The page sends nothing when the browser sends Do Not Track or Global Privacy Control, or when the website sends nothing to its analytics. Never sent with an account, a link or a tracking number.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "page",
+                  "language",
+                  "sections"
+                ],
+                "properties": {
+                  "page": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                    "description": "The carrier page's id, one the language has."
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "The page's language, one Peek writes carrier pages in."
+                  },
+                  "sections": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 31,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 30
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Counted"
+          },
+          "400": {
+            "description": "No carrier page written in that language, or no valid parts"
+          },
+          "403": {
+            "description": "Sent by a page on another site"
+          },
+          "429": {
+            "description": "Too many from this network this minute. Retry-After says when to try again."
+          }
+        }
+      }
+    },
     "/api/public/parcels": {
       "post": {
         "operationId": "lookUpParcel",

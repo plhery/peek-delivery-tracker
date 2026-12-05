@@ -1,4 +1,5 @@
 import { AMAZON_HISTORY_EXPIRED } from '../lib/amazon';
+import { useCarrierStatusesPath } from '../carriers/useCarrierStatusesPath';
 import { useGuidePages } from '../guides/GuidePagesContext';
 import { guideHref } from '../guides/paths';
 import { AutoCarrierNotice } from './AutoCarrierNotice';
@@ -176,6 +177,8 @@ export function ParcelDetail({
   const automaticTracking = tracksAutomatically(carrier.id) && !amazonHistoryExpired;
   // A parcel only the buyer's Amazon account tracks links the guide to finding the number its carrier tracks instead.
   const amazonGuide = useGuidePages() ? guideHref(locale, 'amazon-orders') : null;
+  // What the carrier's statuses mean, on its page in the reader's language, where it has one.
+  const statuses = useCarrierStatusesPath(carrier.id, locale, useGuidePages());
   // The carrier's site is down: the parcel waits for it, whatever its own last check said.
   const outage = parcel.carrierOutage && !['delivered', 'returned'].includes(current?.stage ?? '') ? parcel.carrierOutage : undefined;
   // While the parcel waits, its pickup point gets a card; afterwards it is a plain fact.
@@ -819,6 +822,12 @@ export function ParcelDetail({
             {carrierLinks(links, true)}
           </Fragment>; })}
           {carrierLinks(looseLinks, false)}
+          {statuses && <div className="detail__carrier-links">
+            <a className="detail__carrier-link" href={statuses} target="_blank" rel="noopener" onClick={() => trackAction('parcel-carrier-statuses')}>
+              <span>{t('detail.carrierStatuses', { carrier: carrier.name })}</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg>
+            </a>
+          </div>}
         </div>
         {copyStatus === 'error' && (
           <p className="detail__copy-error" role="alert">

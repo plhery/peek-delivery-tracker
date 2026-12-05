@@ -57,7 +57,7 @@ function JourneyGlyph({ name }: { name: JourneyIcon }) {
  * pages alone leads to a carrier's page in its language where there is one,
  * and everywhere else to `locale`, the language around it.
  */
-export function GuideBody({ blocks, locale, language = locale, links, sources, checker }: {
+export function GuideBody({ blocks, locale, language = locale, links, sources, checker, anchors }: {
   blocks: readonly Block[];
   locale: Locale;
   /** The language the blocks are written in, when it is not `locale`. */
@@ -67,6 +67,8 @@ export function GuideBody({ blocks, locale, language = locale, links, sources, c
   sources: string;
   /** What a number checker says, in the reader's language. */
   checker: CheckerWords;
+  /** A second address for a heading, by its own: one that stays the same in every language (`STATUS_ANCHOR`). */
+  anchors?: Readonly<Record<string, string>>;
 }) {
   function carrierAddress(id: string): string {
     const own = CARRIER_LINKS[language].find((link) => link.id === id);
@@ -95,7 +97,7 @@ export function GuideBody({ blocks, locale, language = locale, links, sources, c
   return blocks.map((block, index) => {
     switch (block.type) {
       case 'heading': return block.level === 2
-        ? <h2 key={index} id={block.id}>{inline(block.text)}</h2>
+        ? <h2 key={index} id={block.id}>{anchors?.[block.id] && anchors[block.id] !== block.id && <span id={anchors[block.id]} className="guide-anchor" />}{inline(block.text)}</h2>
         : <h3 key={index} id={block.id}>{inline(block.text)}</h3>;
       case 'paragraph': return <p key={index}>{inline(block.text)}</p>;
       case 'list': {

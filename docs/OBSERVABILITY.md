@@ -1432,6 +1432,8 @@ the Supabase stack's network to reach the database.
 - `metrics.installs_daily`, `metrics.active_installs` and `metrics.guest_cohorts`: apps and
   browsers counted by their counting id ([ANALYTICS.md](ANALYTICS.md)), each day by kind, over
   the last 1, 7 and 30 days by platform, and guests by the week they were first seen.
+- `metrics.carrier_page_reads`: readings of carriers' pages each day by page, language and
+  part read ([ANALYTICS.md](ANALYTICS.md)), shown as the share of openings that reach each part.
 
 Days from before the schema existed were rebuilt from the rows stored then, so they miss
 the accounts and parcels deleted earlier, and their activity counts sign-ins and session

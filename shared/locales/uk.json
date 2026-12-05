@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Сповіщення про посилку ввімкнено",
   "detail.notificationFailed": "Не вдалося зберегти налаштування сповіщень. Спробуйте ще раз.",
   "detail.carrierWebsite": "Відкрити сайт {{carrier}}",
+  "detail.carrierStatuses": "Що означають статуси {{carrier}}",
   "detail.open": "Відкрити посилку",
   "detail.parcelActions": "Дії з посилкою",
   "detail.renameFailed": "Не вдалося зберегти назву. Спробуйте ще раз.",

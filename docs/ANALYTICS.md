@@ -51,7 +51,8 @@ are virtual names, never real URLs.
   landing's foot is an action. A carrier's page counts the same way
   (`carriers/fr`, `carriers/fr/<id>`), under the language it is written in, including one
   with pages alone (`carriers/nl/<id>`), and so does the page on connecting an assistant
-  (`assistants/fr`).
+  (`assistants/fr`). A tracked parcel's link to its carrier's status section counts
+  `parcel-carrier-statuses`.
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit.
 - **Parcels**: add, rename, change carrier, archive, restore, delete, mute, refresh, copy,
   open carrier link, paste, scan, share-in, and a Shein package number's note, once as it shows
@@ -218,6 +219,23 @@ and `metrics.guest_cohorts`. A row goes 90 days after it was last seen, and ever
 after its first day, so the web stays within CNIL's conditions for audience measurement
 without consent. A reinstall or cleared storage counts as a new install (a restored backup
 keeps the id), and the same person on two devices counts twice.
+
+## Carrier page reads
+
+A carrier's page counts which of its parts are read
+([`src/carriers/SectionReads.tsx`](../src/carriers/SectionReads.tsx)): 0 the page opened, 1 its
+lead and tracker, then 2 for its first `## ` section, 3 for the next and so on. A part counts once
+it has held the top 40% of the window for three seconds while the page shows. The page sends its
+id, its language and the parts read to `POST /api/public/page-reads` as the reader hides or leaves
+it, under the same opt-outs as Umami and never from a browser a program drives. The request names
+no reader, and the server keeps only `metrics.carrier_page_reads`: readings each UTC day by page,
+language and part, which Grafana reads.
+
+A parcel's status link leads to `/carriers/<id>#statuses` (`/de/carriers/<id>#statuses` and so on
+outside English): `statuses` is a second
+address of the heading that opens the page's status section (`statusHeading` in
+[`src/guides/markdown.ts`](../src/guides/markdown.ts)), which the parcel views link only where the
+carrier's page in the reader's language has one (`src/generated/carrierStatuses.ts`).
 
 To check a deployment, open the app, change a harmless setting, and confirm the page view
 and event in Umami. iPhone changes need a new app build.

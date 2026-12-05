@@ -199,6 +199,7 @@
   "detail.unmutedAnnouncement": "Notificaciones del paquete activadas",
   "detail.notificationFailed": "No se han podido guardar los ajustes de notificaciones. Inténtalo de nuevo.",
   "detail.carrierWebsite": "Abrir la web de {{carrier}}",
+  "detail.carrierStatuses": "Qué significan los estados de {{carrier}}",
   "detail.open": "Abrir paquete",
   "detail.parcelActions": "Acciones del paquete",
   "detail.renameFailed": "No se ha podido guardar el nombre. Inténtalo de nuevo.",

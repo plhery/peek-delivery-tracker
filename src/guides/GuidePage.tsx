@@ -30,7 +30,11 @@ export function GuideMeta({ updated, blocks, locale, t }: { updated: string; blo
  * A page's text: its first paragraph, the answer, then the list of its sections and the rest. A text in a
  * language with pages alone (`language`) says so, inside the words of `locale` around it.
  */
-export function GuideText({ blocks, locale, language = locale, t, links }: { blocks: readonly Block[]; locale: Locale; language?: PageLanguage; t: Translate; links: readonly GuideLink[] }) {
+export function GuideText({ blocks, locale, language = locale, t, links, anchors }: {
+  blocks: readonly Block[]; locale: Locale; language?: PageLanguage; t: Translate; links: readonly GuideLink[];
+  /** Second addresses for headings, by their own (`GuideBody`). */
+  anchors?: Readonly<Record<string, string>>;
+}) {
   const lang = language === locale ? undefined : documentLanguage(language);
   const contents = blocks.filter((block) => block.type === 'heading' && block.level === 2);
   const [lead, rest] = [blocks.slice(0, 1), blocks.slice(1)];
@@ -56,7 +60,7 @@ export function GuideText({ blocks, locale, language = locale, t, links }: { blo
         <ol lang={lang}>{contents.map((block) => block.type === 'heading' && <li key={block.id}><a href={`#${block.id}`}>{block.plain}</a></li>)}</ol>
       </nav>}
       <div className="guide-body" lang={lang}>
-        <GuideBody blocks={rest} locale={locale} language={language} links={links} sources={sources} checker={checker} />
+        <GuideBody blocks={rest} locale={locale} language={language} links={links} sources={sources} checker={checker} anchors={anchors} />
       </div>
     </div>
   </>;

@@ -6,7 +6,7 @@ import { CarrierIndex } from '../carriers/CarrierIndex';
 import { CarrierPage } from '../carriers/CarrierPage';
 import { carrierPath, hasCarrierPages } from '../carriers/paths';
 import { GuideFrame } from '../guides/GuideFrame';
-import { plainBlocks, questions } from '../guides/markdown';
+import { plainBlocks, questions, statusHeading } from '../guides/markdown';
 import { guideLanguage, hrefLanguage, interfaceLanguage, type Locale, type PageLanguage } from '../lib/locale';
 import { carrierAddresses, carrierAlternates, carrierLinkBySlug, carrierLinks, carrierText } from './carrierTexts';
 import { guideWords, languageNames, pageMetadata } from './guidePages';
@@ -100,6 +100,6 @@ export async function CarrierRoute({ locale, slug }: { locale: PageLanguage; slu
     {/* Data, not a script: the browser runs nothing of it, so the page's script policy does not apply. */}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonForScript(data) }} />
     <CarrierPage text={text} carrier={link} locale={ui} language={locale} t={t} guides={guideLinks(guideLanguage(ui))}
-      others={others.filter((other) => other.link.id !== link.id)} />
+      others={others.filter((other) => other.link.id !== link.id)} statuses={statusHeading(text, locale === 'en' ? text : carrierText('en', link.id))} />
   </GuideFrame>;
 }

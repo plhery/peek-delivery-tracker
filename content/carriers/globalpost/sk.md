@@ -35,7 +35,7 @@ Sledovanie GlobalPost uvádza skeny od najnovšieho, každý s časom, textom a 
 | `Label Created` | Predajca vytvoril štítok. Zatiaľ sa nič nepohlo. | "Label created" |
 | `Data Received` | GlobalPost má údaje balíka od predajcu, ešte nie samotný balík. | "Label created" |
 | `Arrived at Partner Facility`, `Departed Partner Facility` | Partner ho naskenoval: USPS cestou do GlobalPost alebo pošta vo vašej krajine. | "In transit" |
-| `Arrived at GlobalPost Facility` | Odosielacie centrum GlobalPost má balík. Skeny USPS cestou tam môžu prísť skôr. | "Received by carrier" |
+| `Arrived at GlobalPost Facility` | Odosielacie centrum GlobalPost má balík. Skeny USPS cestou tam môžu prísť skôr. | "Received by carrier" alebo "In transit" po skoršom skene na ceste |
 | `Departed GlobalPost Facility` | Opustil toto centrum. | "In transit" |
 | `Departed from Origin Country` | Opustil Spojené štáty alebo Spojené kráľovstvo. | "In transit" |
 | `In Transit`, `In-Transit` | Na ceste. | "In transit" |
@@ -75,7 +75,7 @@ Zo Spojených štátov dosahuje Plus do viac ako 30 krajín, okrem iných do Spo
 
 **Zatiaľ nič.** Kým sledovanie GlobalPost nemá pre číslo riadok, Peek zobrazuje "Waiting for GlobalPost" a pokračuje v kontrole. Ak GlobalPost číslo stále nepozná po dvoch dňoch a nenájde ho ani žiadna sledovacia služba, Peek povie: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Pri samotnom `Label Created` balík možno ešte nedorazil do GlobalPost. Ak po niekoľkých dňoch nič nepríde, spýtajte sa predajcu, či bol odoslaný.
 
-**Žiadna aktualizácia celé dni.** GlobalPost uvádza, že aktualizácie môžu pri medzinárodných zásielkach trvať a že počasie, sviatky, štrajky a colnica ich môžu zdržať. Pri Economy sledovanie končí po colnici vo vašej krajine. Keď balík stále na ceste nemá štyri dni žiadny nový sken, Peek ho označí dňom posledného skenu ("No tracking update since Mon 12 Oct") a poznámkou, že balíky bývajú často ticho na dlhých letoch, na colnici alebo cez víkend; po troch týždňoch bez noviniek poznámka radí spýtať sa namiesto toho predajcu. Poznámka neodkazuje na žiadnu stránku pomoci GlobalPost; len čo Peek sleduje balík u doručujúcej spoločnosti, odkáže na jej pomoc, ak ju Peek pozná. Pozrite si [prečo sa sledovanie prestáva aktualizovať](guide:tracking-not-updating).
+**Žiadna aktualizácia celé dni.** GlobalPost uvádza, že aktualizácie môžu pri medzinárodných zásielkach trvať a že počasie, sviatky, štrajky a colnica ich môžu zdržať. Pri Economy sledovanie končí po colnici vo vašej krajine. Keď balík stále na ceste nemá štyri dni žiadny nový sken, Peek ho označí dňom posledného skenu ("No tracking update since Mon 12 Oct") a poznámkou, že balíky bývajú často ticho na dlhých letoch, na colnici alebo cez víkend; po troch týždňoch bez noviniek poznámka radí spýtať sa namiesto toho predajcu. Poznámka odkazuje na stránku podpory GlobalPost ("Get help from GlobalPost") alebo na stránku pomoci doručujúcej spoločnosti, len čo Peek sleduje balík u nej a túto stránku pozná. Balík, ktorý stále ukazuje "Label created", nedostane poznámku ani odkaz: Peek povie "The sender hasn’t handed it to GlobalPost yet." Pozrite si [prečo sa sledovanie prestáva aktualizovať](guide:tracking-not-updating).
 
 **Neprišiel po 30 dňoch.** GlobalPost vás žiada kontaktovať predajcu, ak balík nedorazil do 30 dní od dátumu odoslania: predajca to môže preveriť a podať reklamáciu v GlobalPost do 90 dní od odoslania. Reklamácia trvá až tri týždne. Pozrite si [stratené balíky](guide:lost-parcel).
 

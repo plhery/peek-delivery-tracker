@@ -18,7 +18,7 @@ Peek tunnistaa GlobalPostin nykyiset numerot niiden muodosta: GP, neljä palvelu
 | `GPSTND4829105736GB` | Sama, mutta päättyy kirjaimiin GB: lähetetty Isosta-Britanniasta. |
 | `SDC482910573649182` | SDC ja 15 numeroa: vanhempi GlobalPost-osoitekortti. Peek ei nimeä kuljetusyhtiötä pelkästä numerosta: valitse GlobalPost painikkeella "Change". |
 | `GPECON482910573US` | Vain yhdeksän numeroa: Peek ei tunnista mitään kuljetusyhtiötä. Tarkista puuttuva numero. |
-| `LZ482910576US` | Yhdysvaltalainen postilähetysnumero, ei GlobalPostin muoto: Peek nimeää [USPS](carrier:usps):n. Jos valitset sille GlobalPostin, Peek sanoo sen olevan "doesn’t issue numbers like this one". |
+| `LZ482910576US` | Yhdysvaltalainen postilähetysnumero, ei GlobalPostin muoto: Peek nimeää [USPS](carrier:usps):n. Jos valitset sille GlobalPostin, Peek sanoo, että se "doesn’t issue numbers like this one". |
 
 Peek jättää huomiotta välilyönnit, yhdysmerkit ja pienet kirjaimet.
 
@@ -35,7 +35,7 @@ GlobalPostin seuranta listaa skannaukset uusin ensin, jokaisen kellonajalla, tek
 | `Label Created` | Myyjä on luonut osoitekortin. Mikään ei ole vielä liikkunut. | "Label created" |
 | `Data Received` | GlobalPost on saanut paketin tiedot myyjältä, ei vielä itse pakettia. | "Label created" |
 | `Arrived at Partner Facility`, `Departed Partner Facility` | Kumppani on skannannut sen: USPS matkalla GlobalPostille tai oman maasi posti. | "In transit" |
-| `Arrived at GlobalPost Facility` | GlobalPostin lähetyskeskuksella on paketti. USPS:n skannaukset matkalta sinne voivat tulla ensin. | "Received by carrier" |
+| `Arrived at GlobalPost Facility` | GlobalPostin lähetyskeskuksella on paketti. USPS:n skannaukset matkalta sinne voivat tulla ensin. | "Received by carrier" tai "In transit", jos matkalla on jo skannattu aiemmin |
 | `Departed GlobalPost Facility` | Se on lähtenyt tuosta keskuksesta. | "In transit" |
 | `Departed from Origin Country` | Se on lähtenyt Yhdysvalloista tai Isosta-Britanniasta. | "In transit" |
 | `In Transit`, `In-Transit` | Matkalla. | "In transit" |
@@ -65,7 +65,7 @@ GlobalPost luovuttaa Economy- ja Standard-paketit postikuljetusyhtiölle, kuten 
 | Plus, Plus – Duties & Taxes Included | ovellesi asti | myyjä maksaa | 5–8 arkipäivää |
 | Flat Rate (aiemmin Go) | ovellesi asti | myyjän hinnassa | 6–10 arkipäivää |
 
-Yhdysvalloista Plus tavoittaa yli 30 maata, muun muassa Ison-Britannian, Irlannin, Kanadan ja Australian; Flat Rate kattaa Kanadan, Australian, Uuden-Seelannin, Hongkongin ja Meksikon. Etkö ole varma, kumpi on kyseessä? Kysy myyjältä.
+Yhdysvalloista Plus tavoittaa yli 30 maata, muun muassa Ison-Britannian, Irlannin, Kanadan ja Australian; Flat Rate kattaa Kanadan, Australian, Uuden-Seelannin, Hongkongin ja Meksikon. Etkö ole varma, mikä palvelu on kyseessä? Kysy myyjältä.
 
 **Epäonnistunut toimitus ja nouto.** Maassasi jakelun hoitava yhtiö tekee toimitusyritykset ja säilyttää toimittamatta jääneen paketin: kysy siltä sen numerolla. Katso [epäonnistunut toimitus](guide:missed-delivery), [noutamatta jääneet paketit](guide:uncollected-parcel) ja postien sivut: [Royal Mail](carrier:royal-mail), [An Post](carrier:an-post), [Canada Post](carrier:canada-post), [Australia Post](carrier:australia-post), [USPS](carrier:usps).
 
@@ -75,7 +75,7 @@ Yhdysvalloista Plus tavoittaa yli 30 maata, muun muassa Ison-Britannian, Irlanni
 
 **Ei vielä mitään.** Kunnes GlobalPostin seurannassa on rivi numerolle, Peek näyttää "Waiting for GlobalPost" ja jatkaa tarkistamista. Jos GlobalPost ei vieläkään tunne numeroa kahden päivän jälkeen eikä mikään seurantapalvelukaan löydä sitä, Peek sanoo: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Pelkällä `Label Created` -tilalla paketti ei ehkä vielä ole saapunut GlobalPostille. Jos muutaman päivän jälkeen ei kuulu mitään, kysy myyjältä, lähetettiinkö se.
 
-**Ei päivitystä päiväkausiin.** GlobalPostin mukaan päivitykset voivat kestää kansainvälisissä lähetyksissä, ja sää, pyhäpäivät, lakot ja tulli voivat viivästyttää niitä. Economy-palvelussa seuranta päättyy oman maasi tullin jälkeen. Kun matkalla olevalla paketilla ei ole ollut uutta skannausta neljään päivään, Peek merkitsee sen viimeisimmän skannauksen päivällä ("No tracking update since Mon 12 Oct") ja huomautuksella, että paketit ovat usein hiljaa pitkillä lennoilla, tullissa tai viikonloppuna; kolmen viikon jälkeen ilman uutta huomautus kehottaa sen sijaan kysymään myyjältä. Huomautus ei linkitä GlobalPostin ohjesivulle; heti kun Peek seuraa pakettia jakeluyhtiöllä, se linkittää kyseisen yhtiön ohjesivulle, jos Peek tuntee sellaisen. Katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
+**Ei päivitystä päiväkausiin.** GlobalPostin mukaan päivitykset voivat kestää kansainvälisissä lähetyksissä, ja sää, pyhäpäivät, lakot ja tulli voivat viivästyttää niitä. Economy-palvelussa seuranta päättyy oman maasi tullin jälkeen. Kun matkalla olevalla paketilla ei ole ollut uutta skannausta neljään päivään, Peek merkitsee sen viimeisimmän skannauksen päivällä ("No tracking update since Mon 12 Oct") ja huomautuksella, että paketit ovat usein hiljaa pitkillä lennoilla, tullissa tai viikonloppuna; kolmen viikon jälkeen ilman uutta huomautus kehottaa sen sijaan kysymään myyjältä. Huomautus linkittää GlobalPostin tukisivulle ("Get help from GlobalPost") tai jakeluyhtiön ohjesivulle, kun Peek seuraa pakettia siellä ja tuntee sivun. Paketti, joka näyttää yhä "Label created", ei saa huomautusta eikä linkkiä: Peek sanoo "The sender hasn’t handed it to GlobalPost yet." Katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
 
 **Ei perillä 30 päivän jälkeen.** GlobalPost pyytää sinua ottamaan yhteyttä myyjään, jos paketti ei ole saapunut 30 päivän kuluessa lähetyspäivästä: myyjä voi selvittää asian ja tehdä korvausvaatimuksen GlobalPostille 90 päivän kuluessa lähettämisestä. Korvausvaatimuksen käsittely kestää enintään kolme viikkoa. Katso [kadonneet paketit](guide:lost-parcel).
 

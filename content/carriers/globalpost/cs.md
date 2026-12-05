@@ -35,7 +35,7 @@ Sledování GlobalPost uvádí skeny od nejnovějšího, každý s časem, texte
 | `Label Created` | Prodejce vytvořil štítek. Zatím se nic nepohnulo. | "Label created" |
 | `Data Received` | GlobalPost má údaje balíku od prodejce, ne samotný balík. | "Label created" |
 | `Arrived at Partner Facility`, `Departed Partner Facility` | Partner ho naskenoval: USPS cestou do GlobalPost, nebo pošta ve vaší zemi. | "In transit" |
-| `Arrived at GlobalPost Facility` | Balík má odesílací centrum GlobalPost. Skeny USPS cestou tam mohou přijít dříve. | "Received by carrier" |
+| `Arrived at GlobalPost Facility` | Balík má odesílací centrum GlobalPost. Skeny USPS cestou tam mohou přijít dříve. | "Received by carrier", nebo "In transit" po dřívějším skenu na cestě |
 | `Departed GlobalPost Facility` | Opustil toto centrum. | "In transit" |
 | `Departed from Origin Country` | Opustil Spojené státy nebo Spojené království. | "In transit" |
 | `In Transit`, `In-Transit` | Na cestě. | "In transit" |
@@ -50,7 +50,7 @@ Sledování GlobalPost uvádí skeny od nejnovějšího, každý s časem, texte
 
 Řádek může končit poznámkou GlobalPost, že aktualizace sledování mohou nějakou dobu trvat: text před ní je stav. Jakýkoli jiný řádek čte Peek podle jeho textu s pravidly, která používá pro každého dopravce; řádek, který nezná, se zobrazí tak, jak je napsán.
 
-**Vrácení.** Sledování GlobalPost ukazuje vrácení jako doručení: balík poslaný zpět rovněž končí stavem `Delivered` v městě odesílatele. Když je toto město v jiné zemi než vaše, Peek zobrazí "Returned to sender".
+**Vrácení.** Sledování GlobalPost ukazuje vrácení jako doručení: balík poslaný zpět rovněž končí stavem `Delivered` ve městě odesílatele. Když je toto město v jiné zemi než vaše, Peek zobrazí "Returned to sender".
 
 ## Kdo doručuje balíky GlobalPost ve vaší zemi
 
@@ -75,7 +75,7 @@ Ze Spojených států dosahuje Plus do více než 30 zemí, mimo jiné do Spojen
 
 **Zatím nic.** Dokud sledování GlobalPost nemá pro číslo žádný řádek, Peek zobrazuje "Waiting for GlobalPost" a pokračuje v kontrole. Pokud GlobalPost číslo stále nezná po dvou dnech a nenajde ho ani žádná sledovací služba, Peek řekne: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Při samotném `Label Created` balík možná ještě nedorazil do GlobalPost. Pokud po několika dnech nic nepřijde, zeptejte se prodejce, zda byl odeslán.
 
-**Žádná aktualizace celé dny.** GlobalPost uvádí, že aktualizace mohou u mezinárodních zásilek trvat, a že počasí, svátky, stávky a celnice je mohou zdržet. U Economy sledování končí po celnici ve vaší zemi. Když balík stále na cestě nemá čtyři dny žádný nový sken, Peek ho označí dnem posledního skenu ("No tracking update since Mon 12 Oct") a poznámkou, že balíky bývají často v klidu na dlouhých letech, na celnici nebo přes víkend; po třech týdnech bez novinek poznámka radí zeptat se místo toho prodejce. Poznámka neodkazuje na žádnou stránku podpory GlobalPost; jakmile Peek sleduje balík u doručující společnosti, odkáže na její podporu, pokud ji Peek zná. Viz [proč se sledování přestává aktualizovat](guide:tracking-not-updating).
+**Žádná aktualizace celé dny.** GlobalPost uvádí, že aktualizace mohou u mezinárodních zásilek trvat, a že počasí, svátky, stávky a celnice je mohou zdržet. U Economy sledování končí po celnici ve vaší zemi. Když balík stále na cestě nemá čtyři dny žádný nový sken, Peek ho označí dnem posledního skenu ("No tracking update since Mon 12 Oct") a poznámkou, že balíky bývají často v klidu na dlouhých letech, na celnici nebo přes víkend; po třech týdnech bez novinek poznámka radí zeptat se místo toho prodejce. Poznámka odkazuje na stránku podpory GlobalPost ("Get help from GlobalPost"), nebo na stránku nápovědy doručující společnosti, jakmile Peek sleduje balík u ní a tu stránku zná. Balík, který stále ukazuje "Label created", nedostane poznámku ani odkaz: Peek uvede "The sender hasn’t handed it to GlobalPost yet." Viz [proč se sledování přestává aktualizovat](guide:tracking-not-updating).
 
 **Nedoručen po 30 dnech.** GlobalPost vás žádá, abyste kontaktovali prodejce, pokud balík nedorazil do 30 dnů od data odeslání: prodejce to může prověřit a podat reklamaci u GlobalPost do 90 dnů od odeslání. Reklamace trvá až tři týdny. Viz [ztracené balíky](guide:lost-parcel).
 

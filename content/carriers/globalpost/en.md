@@ -35,7 +35,7 @@ GlobalPost's tracker lists the scans newest first, each with a time, a wording a
 | `Label Created` | The seller has created the label. Nothing has moved yet. | "Label created" |
 | `Data Received` | GlobalPost has the parcel's details from the seller, not the parcel. | "Label created" |
 | `Arrived at Partner Facility`, `Departed Partner Facility` | A partner has scanned it: USPS on the way to GlobalPost, or the post in your country. | "In transit" |
-| `Arrived at GlobalPost Facility` | A GlobalPost shipping centre has the parcel. USPS scans on the way there can come first. | "Received by carrier" |
+| `Arrived at GlobalPost Facility` | A GlobalPost shipping centre has the parcel. USPS scans on the way there can come first. | "Received by carrier", or "In transit" after an earlier scan in transit |
 | `Departed GlobalPost Facility` | It has left that centre. | "In transit" |
 | `Departed from Origin Country` | It has left the United States or the United Kingdom. | "In transit" |
 | `In Transit`, `In-Transit` | On its way. | "In transit" |
@@ -75,7 +75,7 @@ From the United States, Plus reaches more than 30 countries, among them the UK, 
 
 **Nothing yet.** Until GlobalPost's tracker has a line for the number, Peek shows "Waiting for GlobalPost" and keeps checking. If GlobalPost still doesn't know the number after two days and no tracking service finds it either, Peek says: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." With `Label Created` alone, the parcel may not have reached GlobalPost. If nothing comes after a few days, ask the seller whether it was sent.
 
-**No update for days.** GlobalPost says updates may take time on international shipments, and that weather, holidays, strikes and customs can delay them. On Economy, tracking ends after customs in your country. When a parcel still on its way has had no new scan for four days, Peek flags it with the day of its latest scan ("No tracking update since Mon 12 Oct") and a note that parcels often go quiet on long flights, at customs or over a weekend; after three weeks with nothing new, the note says to ask the seller instead. The note links no GlobalPost help page; once Peek follows the parcel at the delivery company, it links that company's, if Peek knows one. See [why tracking stops updating](guide:tracking-not-updating).
+**No update for days.** GlobalPost says updates may take time on international shipments, and that weather, holidays, strikes and customs can delay them. On Economy, tracking ends after customs in your country. When a parcel still on its way has had no new scan for four days, Peek flags it with the day of its latest scan ("No tracking update since Mon 12 Oct") and a note that parcels often go quiet on long flights, at customs or over a weekend; after three weeks with nothing new, the note says to ask the seller instead. The note links GlobalPost's support page ("Get help from GlobalPost"), or the delivery company's help page once Peek follows the parcel there and knows one. A parcel still on "Label created" gets neither the note nor the link: Peek says "The sender hasn’t handed it to GlobalPost yet." See [why tracking stops updating](guide:tracking-not-updating).
 
 **Not there after 30 days.** GlobalPost asks you to contact the seller if the parcel hasn't arrived within 30 days of the shipping date: the seller can look into it and claim from GlobalPost, within 90 days of shipping. A claim takes up to three weeks. See [lost parcels](guide:lost-parcel).
 

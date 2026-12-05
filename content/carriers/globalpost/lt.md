@@ -35,7 +35,7 @@ GlobalPost sekimo sistema pateikia nuskaitymus nuo naujausio, kiekvieną su laik
 | `Label Created` | Pardavėjas sukūrė etiketę. Kol kas niekas nepajudėjo. | "Label created" |
 | `Data Received` | GlobalPost gavo siuntos duomenis iš pardavėjo, bet pačios siuntos dar neturi. | "Label created" |
 | `Arrived at Partner Facility`, `Departed Partner Facility` | Partneris ją nuskaitė: USPS pakeliui į GlobalPost arba jūsų šalies paštas. | "In transit" |
-| `Arrived at GlobalPost Facility` | Siuntą gavo GlobalPost siuntimo centras. USPS nuskaitymai pakeliui ten gali pasirodyti anksčiau. | "Received by carrier" |
+| `Arrived at GlobalPost Facility` | Siuntą gavo GlobalPost siuntimo centras. USPS nuskaitymai pakeliui ten gali pasirodyti anksčiau. | "Received by carrier" arba "In transit" po ankstesnio nuskaitymo kelyje |
 | `Departed GlobalPost Facility` | Ji išvyko iš to centro. | "In transit" |
 | `Departed from Origin Country` | Ji išvyko iš Jungtinių Valstijų arba Jungtinės Karalystės. | "In transit" |
 | `In Transit`, `In-Transit` | Kelyje. | "In transit" |
@@ -54,7 +54,7 @@ Eilutė gali baigtis GlobalPost pastaba, kad sekimo atnaujinimai gali užtrukti:
 
 ## Kas pristato GlobalPost siuntas jūsų šalyje
 
-Economy ir Standard siuntas GlobalPost perduoda pašto vežėjui, pavyzdžiui, USPS, kelionei į užsienį. Jos puslapiuose nenurodomas pristatymo partneris pagal šalį, tačiau sekimo sistema gali jį parodyti kartu su partnerio numeriu.
+Economy ir Standard siuntas GlobalPost perduoda pašto vežėjui, pavyzdžiui, USPS, kelionei į užsienį. GlobalPost puslapiuose nenurodomas pristatymo partneris pagal šalį, tačiau sekimo sistema gali jį parodyti kartu su partnerio numeriu.
 
 **Ką rodo sekimas, priklauso nuo paslaugos**, kurią pasirinko pardavėjas:
 
@@ -75,7 +75,7 @@ Iš Jungtinių Valstijų Plus pasiekia daugiau nei 30 šalių, tarp jų Jungtin�
 
 **Kol kas nieko.** Kol GlobalPost sekimo sistema neturi eilutės šiam numeriui, Peek rodo "Waiting for GlobalPost" ir toliau tikrina. Jei po dviejų dienų GlobalPost vis dar nežino numerio ir jo neranda nė viena sekimo paslauga, Peek sako: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Esant tik `Label Created`, siunta galbūt dar nepasiekė GlobalPost. Jei po kelių dienų nieko neatsiranda, paklauskite pardavėjo, ar ji buvo išsiųsta.
 
-**Dienų dienas nėra atnaujinimo.** GlobalPost nurodo, kad tarptautinių siuntų atnaujinimai gali užtrukti, o orai, šventės, streikai ir muitinė gali juos sulėtinti. Naudojant Economy, sekimas baigiasi po muitinės jūsų šalyje. Kai vis dar kelyje esanti siunta keturias dienas neturi naujo nuskaitymo, Peek pažymi ją paskutinio nuskaitymo diena ("No tracking update since Mon 12 Oct") ir pastaba, kad siuntos dažnai nutyla ilgų skrydžių metu, muitinėje ar savaitgalį; po trijų savaičių be naujienų pastaba pataria vietoj to paklausti pardavėjo. Pastaboje nėra nuorodos į GlobalPost pagalbos puslapį; kai tik Peek seka siuntą pas pristatančią įmonę, pateikia nuorodą į jos puslapį, jei Peek jį žino. Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
+**Dienų dienas nėra atnaujinimo.** GlobalPost nurodo, kad tarptautinių siuntų atnaujinimai gali užtrukti, o orai, šventės, streikai ir muitinė gali juos sulėtinti. Naudojant Economy, sekimas baigiasi po muitinės jūsų šalyje. Kai vis dar kelyje esanti siunta keturias dienas neturi naujo nuskaitymo, Peek pažymi ją paskutinio nuskaitymo diena ("No tracking update since Mon 12 Oct") ir pastaba, kad siuntos dažnai nutyla ilgų skrydžių metu, muitinėje ar savaitgalį; po trijų savaičių be naujienų pastaba pataria vietoj to paklausti pardavėjo. Pastaboje pateikiama nuoroda į GlobalPost pagalbos puslapį ("Get help from GlobalPost") arba į pristatančios įmonės pagalbos puslapį, kai tik Peek seka siuntą ten ir tą puslapį žino. Siunta, kuri vis dar rodo "Label created", negauna nei pastabos, nei nuorodos: Peek rašo "The sender hasn’t handed it to GlobalPost yet." Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
 
 **Nepristatyta po 30 dienų.** GlobalPost prašo susisiekti su pardavėju, jei siunta neatvyko per 30 dienų nuo išsiuntimo datos: pardavėjas gali tai patikrinti ir pateikti pretenziją GlobalPost per 90 dienų nuo išsiuntimo. Pretenzijos nagrinėjimas trunka iki trijų savaičių. Žr. [dingusios siuntos](guide:lost-parcel).
 

@@ -35,7 +35,7 @@ GlobalPost 查询页按最新扫描置顶排列，每条包含时间、说明及
 | `Label Created` | 卖家已生成面单，包裹尚未移动。 | “已生成面单” |
 | `Data Received` | GlobalPost 已收到卖家提交的数据，尚未收到实物。 | “已生成面单” |
 | `Arrived at Partner Facility`、`Departed Partner Facility` | 合作伙伴已完成扫描：如发往 GlobalPost 途中的 USPS，或你所在国家的本地邮政。 | “运输中” |
-| `Arrived at GlobalPost Facility` | 包裹已抵达 GlobalPost 发货中心（此前可能已有 USPS 扫描）。 | “已揽收” |
+| `Arrived at GlobalPost Facility` | 包裹已抵达 GlobalPost 发货中心（此前可能已有 USPS 扫描）。 | “已揽收”；若此前已有运输中的扫描，则为“运输中” |
 | `Departed GlobalPost Facility` | 已离开该发货中心。 | “运输中” |
 | `Departed from Origin Country` | 已离开美国或英国。 | “运输中” |
 | `In Transit`、`In-Transit` | 运输途中。 | “运输中” |
@@ -67,7 +67,7 @@ GlobalPost 查询页按最新扫描置顶排列，每条包含时间、说明及
 
 从美国寄出的 Plus 服务覆盖超过 30 个国家（含英国、爱尔兰、加拿大和澳大利亚）；Flat Rate 覆盖加拿大、澳大利亚、新西兰、香港和墨西哥。如果不确定卖家用了哪种服务，请向卖家咨询。
 
-**派送未成功与自提。** 由你所在国家的末端承运商负责派送和暂存：请凭对方运单号直接联系该承运商。另见[派送未成功怎么办](guide:missed-delivery)（英文）、[未领取包裹](guide:uncollected-parcel)（英文），以及各国邮政指南：[英国皇家邮政（Royal Mail）](carrier:royal-mail)、An Post、[加拿大邮政（Canada Post）](carrier:canada-post)、[澳大利亚邮政（Australia Post）](carrier:australia-post)和 [USPS](carrier:usps)。
+**派送未成功与自提。** 由你所在国家的末端承运商负责派送和暂存：请凭对方运单号直接联系该承运商。另见[派送未成功怎么办](guide:missed-delivery)（英文）、[未领取包裹](guide:uncollected-parcel)（英文），以及各国邮政指南：[英国皇家邮政（Royal Mail）](carrier:royal-mail)、[爱尔兰邮政（An Post）](carrier:an-post)、[加拿大邮政（Canada Post）](carrier:canada-post)、[澳大利亚邮政（Australia Post）](carrier:australia-post)和 [USPS](carrier:usps)。
 
 **海关清关。** 选用 Economy 与 Standard 服务时，关税与税费由收件人承担（Delivered Duties Unpaid）。在爱尔兰及其他欧盟国家，从欧盟境外网购入境的商品自 2026 年 7 月 1 日起对货值不超过 €150 的包裹按商品种类每项征收 €3 关税，并自 2026 年 11 月 1 日起无论货值高低按商品种类每项加收 €2 欧盟处理费；在欧盟增值税区内，如结账时未通过 IOSS 代收，还需缴纳进口增值税。欧盟委员会明确北爱尔兰在货物关税和增值税方面视同欧盟关境。GlobalPost 服务页面未说明 €2 处理费的收取方式，请向卖家核实售价是否已包含。其他地区请参阅[海关滞留包裹指南](guide:customs)（英文）。
 
@@ -75,7 +75,7 @@ GlobalPost 查询页按最新扫描置顶排列，每条包含时间、说明及
 
 **尚无记录。** 在 GlobalPost 返回首条扫描前，Peek 会显示“等待 GlobalPost 更新”并继续查询。若两天后 GlobalPost 仍查不到且所有物流查询服务均无结果，Peek 会提示“两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。”若仅停留在 `Label Created`，包裹可能尚未送达 GlobalPost；若几天后仍无进展，请向卖家确认是否已发出。
 
-**连续数日无更新。** GlobalPost 指出国际货运更新需要时间，天气、节假日、罢工和清关都可能导致延误；此外 Economy 服务的追踪在目的国清关后即告结束。若在途包裹连续 4 天无新扫描，Peek 会以最后一条扫描的日期做出提示（“自10月12日周一起没有物流更新”），并说明长途航班、清关或周末期间常暂时无动静；超过三周无更新时会建议联系卖家。该提示不附 GlobalPost 帮助页面链接；Peek 改由末端派送公司跟踪包裹后，如果 Peek 知道该公司的帮助页面，会附上它的链接。详见[物流停止更新的原因](guide:tracking-not-updating)（英文）。
+**连续数日无更新。** GlobalPost 指出国际货运更新需要时间，天气、节假日、罢工和清关都可能导致延误；此外 Economy 服务的追踪在目的国清关后即告结束。若在途包裹连续 4 天无新扫描，Peek 会以最后一条扫描的日期做出提示（“自10月12日周一起没有物流更新”），并说明长途航班、清关或周末期间常暂时无动静；超过三周无更新时会建议联系卖家。该提示附有 GlobalPost 支持页面的链接（“向 GlobalPost 寻求帮助”）；Peek 改由末端派送公司跟踪包裹后，如果 Peek 知道该公司的帮助页面，则改附该页面的链接。仍显示“已生成面单”的包裹既没有该提示，也没有链接：Peek 会显示“寄件人还没有把包裹交给 GlobalPost。”详见[物流停止更新的原因](guide:tracking-not-updating)（英文）。
 
 **满 30 天未收到。** GlobalPost 要求在发货满 **30 天**未到货时联系卖家：卖家可在发货后 **90 天**内向 GlobalPost 查件并索赔，理赔处理最长需三周。详见[包裹遗失处理](guide:lost-parcel)（英文）。
 

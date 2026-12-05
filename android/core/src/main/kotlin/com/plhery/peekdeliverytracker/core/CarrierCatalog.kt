@@ -245,12 +245,13 @@ class CarrierCatalog private constructor(
         // Coordinadora's eleven digits are GLS's abroad; Paquetexpress's guías, letters and digits, are its own.
         val bareRun = number.isNotEmpty() && number.all { it in '0'..'9' }
         // A carrier only rules too weak to ask it beside the others offer the number is asked once they have all missed
-        // it: TNT France's sixteen digits from 17 or 18 sit among Vinted Go's.
-        fun lastResort(definition: CarrierDefinition): Boolean {
+        // it: TNT France's sixteen digits from 17 or 18 sit among Vinted Go's. One only rules kept to lookups from its
+        // countries offer is not asked without a country: myDPD knows other depots' parcels sent to Austria.
+        fun offeredOnlyBy(definition: CarrierDefinition, flag: (CarrierDefinition.DetectionRule) -> Boolean?): Boolean {
             val fitting = definition.detectionRules.filter { rule ->
                 matches(number, rule.pattern) && (rule.rawPattern?.let { matches(printed, it) } ?: true)
             }
-            return fitting.isNotEmpty() && fitting.all { it.lastResort == true }
+            return fitting.isNotEmpty() && fitting.all { flag(it) == true }
         }
         val eligible = candidates.filter { carrier ->
             val definition = definitions[carrier] ?: return@filter false
@@ -260,7 +261,8 @@ class CarrierCatalog private constructor(
             val pattern = definition.tracking.recognitionPattern
             if (!browser && pattern != null && !matches(number, pattern)) return@filter false
             if (!browser && bareRun && definition.tracking.recognitionServedCountriesOnly == true) return@filter false
-            if (lastResort(definition)) return@filter false
+            if (offeredOnlyBy(definition) { it.lastResort }) return@filter false
+            if (offeredOnlyBy(definition) { it.servedCountryLookupsOnly }) return@filter false
             if (browser && requirements(carrier, raw).any { it.optional != true }) return@filter false
             carrier in leading || networkBrand(carrier)?.let { it !in shadowed } ?: true
         }

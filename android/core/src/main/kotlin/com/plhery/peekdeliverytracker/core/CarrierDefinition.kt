@@ -208,6 +208,8 @@ data class CarrierDefinition(
         val standalone: Boolean? = null,
         /** A low-confidence shape too weak to ask its carrier beside the others: it is asked once they have all missed it. */
         val lastResort: Boolean? = null,
+        /** A shape whose carrier is asked only for a lookup from its countries, or when a provider names it. */
+        val servedCountryLookupsOnly: Boolean? = null,
     )
 }
 

@@ -74,7 +74,7 @@ Ova stranica ne navodi rokove dostave, pravila pokušaja niti načine preusmjera
 
 Ekartova web-stranica ne navodi telefonski broj ni e-poštu za primatelje; njezina stranica s čestim pitanjima upućuje prodavatelje na zahtjev na portalu na koji se odgovara u roku od 24 sata. Za narudžbu se najprije obratite trgovini ili platformi na kojoj ste kupili: oni su angažirali Ekart, a povrat novca ili novi paket dolaze od njih.
 
-Prije nego što platite bilo što što traži SMS o paketu, pročitajte [lažne SMS poruke o dostavi](guide:delivery-scam-texts).
+Prije nego što platite išta što traži SMS o paketu, pročitajte [lažne SMS poruke o dostavi](guide:delivery-scam-texts).
 
 ## Pratite Ekart paket pomoću Peeka
 

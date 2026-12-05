@@ -29712,6 +29712,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62019"
     },
     {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-urmarire-colet",
+      "title": "Urmărire 17FEIA: numere FEI…YQ, statusuri și livrare",
+      "name": "17FEIA",
+      "color": "#00a9e4"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-urmarire-colet",
@@ -30272,6 +30280,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express China проследяване: 极兔速递 номера и статуси",
       "name": "J&T Express China",
       "color": "#e62019"
+    },
+    {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-prosledyavane-na-pratka",
+      "title": "Проследяване на 17FEIA: номера FEI…YQ, статуси и доставка",
+      "name": "17FEIA",
+      "color": "#00a9e4"
     },
     {
       "id": "xinghe-freight",
@@ -30916,6 +30932,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62019"
     },
     {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-entopismos-dematos",
+      "title": "Εντοπισμός 17FEIA: αριθμοί FEI…YQ, καταστάσεις και παράδοση",
+      "name": "17FEIA",
+      "color": "#00a9e4"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-entopismos-dematos",
@@ -31494,6 +31518,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62019"
     },
     {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-pracenje-posiljke",
+      "title": "17FEIA praćenje: FEI…YQ brojevi, statusi i dostava",
+      "name": "17FEIA",
+      "color": "#00a9e4"
+    },
+    {
       "id": "m-one",
       "catalog": "m-one",
       "slug": "m-one-tracking",
@@ -32046,6 +32078,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express China sledenje: 极兔速递 številke, statusi, stik",
       "name": "J&T Express China",
       "color": "#e62019"
+    },
+    {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-sledenje-posiljki",
+      "title": "17FEIA sledenje: številke FEI…YQ, statusi in dostava",
+      "name": "17FEIA",
+      "color": "#00a9e4"
     },
     {
       "id": "xinghe-freight",
@@ -32616,6 +32656,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express China sekimas: 极兔速递 numeriai, būsenos, kontaktai",
       "name": "J&T Express China",
       "color": "#e62019"
+    },
+    {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-siuntos-sekimas",
+      "title": "17FEIA sekimas: FEI…YQ numeriai, būsenos ir pristatymas",
+      "name": "17FEIA",
+      "color": "#00a9e4"
     },
     {
       "id": "xinghe-freight",
@@ -33220,6 +33268,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#e62019"
     },
     {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-sutijuma-sekosana",
+      "title": "17FEIA izsekošana: FEI…YQ numuri, statusi un piegāde",
+      "name": "17FEIA",
+      "color": "#00a9e4"
+    },
+    {
       "id": "xinghe-freight",
       "catalog": "xinghe-freight",
       "slug": "xinghe-freight-sutijuma-sekosana",
@@ -33788,6 +33844,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express China jälgimine: 极兔速递 numbrid ja staatused",
       "name": "J&T Express China",
       "color": "#e62019"
+    },
+    {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-paki-jalgimine",
+      "title": "17FEIA paki jälgimine: FEI…YQ numbrid, staatused ja tarne",
+      "name": "17FEIA",
+      "color": "#00a9e4"
     },
     {
       "id": "xinghe-freight",
@@ -34382,6 +34446,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "J&T Express China praćenje: 极兔速递 brojevi, statusi, kontakt",
       "name": "J&T Express China",
       "color": "#e62019"
+    },
+    {
+      "id": "17feia",
+      "catalog": "17feia",
+      "slug": "17feia-pracenje-posiljke",
+      "title": "17FEIA praćenje: FEI…YQ brojevi, statusi i dostava",
+      "name": "17FEIA",
+      "color": "#00a9e4"
     },
     {
       "id": "m-one",

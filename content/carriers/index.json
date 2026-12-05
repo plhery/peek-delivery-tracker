@@ -229,7 +229,7 @@
   { "id": "dai-post", "catalog": "dai-post", "name": "DAI Post", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "eurodis", "catalog": "eurodis", "name": "EURODIS", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "chronodiali", "catalog": "chronodiali", "name": "Chronodiali", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
-  { "id": "17feia", "catalog": "17feia", "name": "17FEIA", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
+  { "id": "17feia", "catalog": "17feia", "name": "17FEIA", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "tsjy", "catalog": "tsjy", "name": "TSJY", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "fi"] },
   { "id": "stone3pl", "catalog": "stone3pl", "name": "Stone3PL", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "j-and-t-uk", "catalog": "j-and-t-uk", "name": "J&T Express UK", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },

@@ -372,12 +372,20 @@ given or completed with a note in the window, and counts the window's answers by
 scan delivered the parcel (`page_said = 'delivered'`), which could be Peek's misreading;
 one on a parcel on its way or delivered by steps written in advance is only counted. An
 open answer comes back every hour until it is closed, so close each one as soon as it is
-routed or handled, with the outcome as its review note. A reader's note can hold personal
-details, so a review note says what was off in other words:
+routed or handled, with what became of it as its review note. A reader's note can hold
+personal details, so a review note says what was off in other words. Once known, an answer
+also takes an outcome: `ours` (Peek showed it wrong: fixed or to fix), `carrier` (the
+carrier's own tracking said so), `late` (the parcel was simply late), `reader` (the reader's
+mistake) or `unclear`. The same command sets it on an answer closed before, appending the note:
 
 ```sh
-psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' -f ops/review/close-feedback.sql
+psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' [-v outcome=ours] -f ops/review/close-feedback.sql
 ```
+
+`metrics.reader_answer_weeks` counts, each UTC week and by parcel, those whose answers judged
+the page (right, wrong or found elsewhere), those with one that was not good (wrong or found
+elsewhere), those of these with an outcome and those whose outcome is `ours`; the carrier
+dashboard draws the shares weekly. Answers closed before outcomes were kept have none.
 
 ## DPD app sessions
 
@@ -648,6 +656,8 @@ minutes and yesterday's once more as of its end.
   release's, which nobody asked for; the others are not checked.
   A parcel without a scan waits for its carrier and is never stale.
 - **Readers who say it's right**: right answers among the last 7 days' answers, with their count. Answers that the parcel hasn't come are counted apart ("Not received") and left out of the share.
+- **Answers not good, and Peek's to fix**: weekly, the share of parcels whose answer was
+  wrong or found elsewhere, and of those closed as `ours` (see reader answers above).
 - **Quality**: scans no map read or a wording rule read, new unmapped wording, checks with an
   anomaly, and parcels showing a provider's copy of a carrier's scan (counted live only).
 

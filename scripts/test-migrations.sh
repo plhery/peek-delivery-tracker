@@ -658,9 +658,24 @@ feedback_id=$(psql "$database_url" -X -Atq -v ON_ERROR_STOP=1 -c "
   returning id")
 closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Routed to the adapters lane" \
   -f "$repo_root/ops/review/close-feedback.sql")
-[[ "$closed" == "$feedback_id|Routed to the adapters lane" ]] || { echo "close-feedback.sql did not close the answer: $closed" >&2; exit 1; }
+[[ "$closed" == "$feedback_id|Routed to the adapters lane|" ]] || { echo "close-feedback.sql did not close the answer: $closed" >&2; exit 1; }
 closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Again" -f "$repo_root/ops/review/close-feedback.sql")
 [[ -z "$closed" ]] || { echo "close-feedback.sql closed an answer twice: $closed" >&2; exit 1; }
+# Its outcome, once the lane knows it, goes on the closed answer with the note after the first; given again, nothing.
+closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Outcome: the status map was fixed" -v outcome=ours \
+  -f "$repo_root/ops/review/close-feedback.sql")
+[[ "$closed" == "$feedback_id|Routed to the adapters lane Outcome: the status map was fixed|ours" ]] \
+  || { echo "close-feedback.sql did not record the outcome: $closed" >&2; exit 1; }
+closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Again" -v outcome=ours -f "$repo_root/ops/review/close-feedback.sql")
+[[ -z "$closed" ]] || { echo "close-feedback.sql recorded the same outcome twice: $closed" >&2; exit 1; }
+if psql "$database_url" -X -At -v id="$feedback_id" -v note="Typo" -v outcome=ourz -f "$repo_root/ops/review/close-feedback.sql" >/dev/null 2>&1; then
+  echo "close-feedback.sql took an outcome that is none of the five" >&2; exit 1
+fi
+# Grafana's weekly counts: one parcel judged and not good, its outcome ours.
+week=$(psql "$database_url" -X -At -c "
+  select judged || '|' || not_good || '|' || labelled || '|' || ours from metrics.reader_answer_weeks
+  where week = (select date_trunc('week', created_at at time zone 'UTC')::date from public.parcel_feedback where id = '$feedback_id')")
+[[ "$week" == "1|1|1|1" ]] || { echo "metrics.reader_answer_weeks counted '$week' (1|1|1|1)" >&2; exit 1; }
 psql "$database_url" -X -q -c "delete from public.parcel_feedback where id = '$feedback_id'"
 
 # A parcel not received goes to a lane only when the page said a carrier's scan delivered it; the others are counted.

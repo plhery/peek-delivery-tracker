@@ -285,6 +285,29 @@ describe('emails in the shapes readers forward', () => {
     expect(db.claimMail).not.toHaveBeenCalled();
   });
 
+  it('ignores Uber\'s receipts unread, forwarded by hand too, and reads a shop that delivers through Uber Direct', async () => {
+    const db = account();
+    const read = vi.spyOn(parcels, 'addParcelsFromText');
+    // A made-up receipt: an order subject, a number, and a click link whose token holds a SpeedPAK-shaped run.
+    const receipt = [
+      'Thanks for ordering, Alex.', `Reference: ${UPS}`,
+      'View your receipt: https://click.uber.com/f/a/Qx7_Lm2-ESQ8TN2WB5RK9LM3XV7HC4JD6FG1-Zr9~~/AAQ~/RgRk',
+    ].join('\n');
+    await posted(mail('"Uber Receipts" <noreply@uber.com>', 'Your Thursday order with Uber Eats', receipt));
+    await posted(mail('"Uber" <uber@em.uber.com>', 'Your ride receipt', receipt));
+    await posted(mail('"Alex Sample" <alex@example.test>', 'Fwd: Your order with Uber Eats', [
+      '---------- Forwarded message ---------', 'From: Uber Receipts <noreply@uber.com>', 'Subject: Your order', '', receipt,
+    ].join('\n')));
+    expect(read).not.toHaveBeenCalled();
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.keep).not.toHaveBeenCalled();
+    expect(db.record.mock.calls.map(([, result]) => result)).toEqual(['ignored', 'ignored', 'ignored']);
+    expect(db.claimMail).not.toHaveBeenCalled();
+    // A bakery whose courier is Uber Direct sends from its own domain: read as any shop's shipping email.
+    await posted(mail('"Example Bakery" <orders@example-bakery.test>', 'Your order is on its way with Uber', `Tracking: ${UPS}`));
+    expect(db.create.mock.calls.map(([, number]) => number)).toEqual([UPS]);
+  });
+
   it('reads only the links to a carrier\'s site of an email whose subject names no shipping word, kept once they add a parcel', async () => {
     const db = account();
     const read = vi.spyOn(parcels, 'addParcelsFromText');

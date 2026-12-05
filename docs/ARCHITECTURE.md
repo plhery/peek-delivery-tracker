@@ -482,9 +482,12 @@ Key server modules:
     a shop's tracking platform alone (parcelLab's delivery-status.com, as H&M's "Follow
     package"), never its text: a reader may forward all their mail, and a newsletter's codes
     and encoded links read as tracking numbers. With no such link, or links that name no
-    parcel, it is ignored and unkept (`ignored`). A run of ignored emails is one entry of the
-    log, the newest. They still count against the allowance of emails received, which is
-    claimed before an email is parsed.
+    parcel, it is ignored and unkept (`ignored`). An email written at a domain whose emails are
+    never about a parcel (`inboundEmail/noParcelSender.ts`: Uber's ride, Uber Eats and Uber One
+    receipts, whose links' tokens read as tracking numbers) is ignored unread, whatever its
+    subject, forwarded by hand too; a shop delivering through Uber Direct writes from its own
+    domain and is read. A run of ignored emails is one entry of the log, the newest. They still
+    count against the allowance of emails received, which is claimed before an email is parsed.
   - The server reads the subject, the text part (else the HTML's text) and the links of
     both, a carrier's site first, never an attachment. The text part's addresses are read as
     links, not as text: a hand-forwarded email inlines every one, and they would fill the

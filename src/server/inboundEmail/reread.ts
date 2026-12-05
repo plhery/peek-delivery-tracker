@@ -5,6 +5,7 @@ import { logOperationalEvent } from '../observability';
 import { followedNumbers, needsPostcodeOnly, parcelNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
+import { fromNoParcelSender } from './noParcelSender';
 import { addFromMail, emailPostcode, mailReading, openTo, readText } from './receive';
 import { tokenFromRecipient, type InboundEmailSettings } from './settings';
 
@@ -76,6 +77,7 @@ export async function rereadKeptMail(
   } catch {
     return report({ read: 'unreadable' });
   }
+  if (fromNoParcelSender(mail)) return report({ read: 'ignored' });
   const reading = mailReading(mail);
   const read = reading.carriers.length ? 'carrier' : reading.delivered ? 'delivered' : reading.linksOnly ? 'links' : 'shipping';
   if (reading.linksOnly && !mail.trackingLinks.length) return report({ read: 'ignored' });

@@ -745,7 +745,7 @@ class LivePassTest {
         }
         show(parcels = parcels)
         open("Cat tree")
-        assertTrue(textExists("GZYL’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller."))
+        assertTrue(textExists("GZYL’s site shows a delivery it added on its own schedule, not a courier’s scan. If nothing came, ask the seller."))
     }
 
     @Test

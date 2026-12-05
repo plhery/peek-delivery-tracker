@@ -120,7 +120,7 @@ describe('shipment details', () => {
     expect(screen.queryByText(/^Delivered (on|today|yesterday)/)).not.toBeInTheDocument();
     expect(screen.getByText('0 updates')).toBeInTheDocument();
     // Under the status: the carrier's site shows a delivery it wrote in advance, and the seller is who to ask.
-    expect(screen.getByText(`${name}’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller.`))
+    expect(screen.getByText(`${name}’s site shows a delivery it added on its own schedule, not a courier’s scan. If nothing came, ask the seller.`))
       .toHaveClass('detail__handover');
   });
 

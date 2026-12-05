@@ -2211,7 +2211,7 @@ final class ParcelLogicTests: XCTestCase {
         defer { localizer.language = originalLanguage }
         localizer.language = .en
         XCTAssertEqual(localizer.text("parcel.writtenAheadDelivered", ["carrier": "Xinghe Freight"]),
-                       "Xinghe Freight’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller.")
+                       "Xinghe Freight’s site shows a delivery it added on its own schedule, not a courier’s scan. If nothing came, ask the seller.")
         // Steps written in advance short of the delivery, or a carrier that writes nothing ahead: nothing to say.
         var short = label
         short.writtenAheadEvents = [step(.inTransit)]

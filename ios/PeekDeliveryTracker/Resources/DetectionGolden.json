@@ -88109,8 +88109,13 @@
   {
     "input": "ABSINE1031240022",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "saudi-post"
+    ],
+    "asked": [
+      "saudi-post"
+    ]
   },
   {
     "input": "AC662NO661672",
@@ -97388,8 +97393,13 @@
   {
     "input": "EBUMSP0265440426",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "saudi-post"
+    ],
+    "asked": [
+      "saudi-post"
+    ]
   },
   {
     "input": "EC004004665CY",
@@ -98992,8 +99002,13 @@
   {
     "input": "EMSPRI0268635021",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "saudi-post"
+    ],
+    "asked": [
+      "saudi-post"
+    ]
   },
   {
     "input": "EN025543201BO",
@@ -125172,6 +125187,17 @@
   },
   {
     "input": "UP9999999999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "jrt"
+    ],
+    "asked": [
+      "jrt"
+    ]
+  },
+  {
+    "input": "UP9999999999999981P1",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [

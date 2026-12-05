@@ -14610,6 +14610,11 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
+        "pattern": "^[A-Z]{6}\\d{10}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
         "pattern": "^[A-Z]{2}\\d{9}SA$",
         "confidence": "low",
         "checksum": "s10",
@@ -16189,7 +16194,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^UP\\d{16}$",
+        "pattern": "^UP\\d{16}(?:P\\d)?$",
         "confidence": "low"
       }
     ],

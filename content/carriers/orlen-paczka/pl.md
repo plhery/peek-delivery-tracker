@@ -59,7 +59,7 @@ ORLEN Paczka dowozi paczkę do automatu paczkowego (wiele z nich stoi na stacjac
 
 ## Ile trwa dostawa ORLEN Paczka i co, gdy paczka nie dotarła
 
-Według ORLEN Paczki paczka ze sklepu internetowego dociera do punktu w 1 dzień roboczy (98% paczek), a paczka od osoby prywatnej i z Vinted w 1–3 dni robocze. Gdy śledzenie stoi w miejscu, zapytaj sklep, bo to on ma umowę z przewoźnikiem, i zajrzyj do poradnika [status przesyłki się nie zmienia](guide:tracking-not-updating). Jeśli status mówi, że paczka zaginęła, ORLEN Paczka prosi o kontakt z Centrum Obsługi Klienta przez formularz kontaktowy; zobacz też [zaginiona paczka](guide:lost-parcel).
+Według ORLEN Paczki paczka ze sklepu internetowego dociera do punktu w 1–3 dni robocze, a paczka od osoby prywatnej i z Vinted w 1–4 dni robocze. Gdy śledzenie stoi w miejscu, zapytaj sklep, bo to on ma umowę z przewoźnikiem, i zajrzyj do poradnika [status przesyłki się nie zmienia](guide:tracking-not-updating). Jeśli status mówi, że paczka zaginęła, ORLEN Paczka prosi o kontakt z Centrum Obsługi Klienta przez formularz kontaktowy; zobacz też [zaginiona paczka](guide:lost-parcel).
 
 **Spóźniona paczka.** Jeśli paczka dotarła do ciebie po terminie, czyli później niż cztery dni robocze po dniu nadania, jako odbiorca możesz według ORLEN Paczki ubiegać się o zwrot kwoty za niewywiązanie się z usługi.
 
@@ -85,7 +85,7 @@ Statusy widzisz po polsku, tak jak pisze je ORLEN Paczka, z miastem sortowni na 
 
 Gdy masz paczkę otwartą w Peek, Peek sprawdza ją nawet co 10 minut, dopóki odpowiada własne śledzenie ORLEN Paczka (przez same usługi śledzenia co godzinę, co 3 godziny po dniu bez nowości i do co 15 minut w dniu doręczenia). ORLEN Paczka nie podaje dnia dostawy i nie skanuje paczek jako wydanych do doręczenia, więc Peek nigdy nie przechodzi na tempo dnia dostawy ani na sprawdzanie co 2 minuty. Poza tym sprawdza co godzinę. Po 12 godzinach na etapie „Zarejestrowana” albo „Przyjęta przez przewoźnika” albo po dwóch dniach bez nowości sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu.
 
-Gdy najnowszy skan ma cztery dni, a paczka jest wciąż na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” albo „W transporcie”, Peek oznacza ją dniem tego skanu, na przykład „Brak aktualizacji od pon 12 paź”. Strona paczki pisze wtedy: „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”, z linkiem „Poproś przewoźnika ORLEN Paczka o pomoc” do strony kontaktowej ORLEN Paczki. Po trzech tygodniach bez nowego skanu: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
+Gdy najnowszy skan ma cztery dni, a paczka jest wciąż na etapie „Zarejestrowana”, „Przyjęta przez przewoźnika” albo „W transporcie”, Peek oznacza ją dniem tego skanu, na przykład „Brak aktualizacji od pon 12 paź”. Strona paczki pisze wtedy: „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.”, z linkiem „Poproś przewoźnika ORLEN Paczka o pomoc” do strony kontaktowej ORLEN Paczki. Po trzech tygodniach bez nowego skanu: „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.” Przesyłka, która nadal widnieje jako „Zarejestrowana”, nie dostaje żadnego z tych dwóch komunikatów: Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi ORLEN Paczka.”
 
 W powiadomieniach możesz wybrać „Każdy skan”, „Ważne etapy” albo „Tylko doręczenie”.
 
@@ -101,7 +101,7 @@ Masz 3 dni robocze od pierwszego SMS-a lub e-maila z kodem odbioru (dotyczy to t
 
 ### Czy ORLEN Paczka dostarcza do domu i ile trwa dostawa?
 
-ORLEN opisuje ORLEN Paczkę jako dostawę do automatów i punktów odbioru: o dostawie pod drzwi jej strony nie wspominają, a płatności za pobraniem nie ma. Przesyłki ze sklepów docierają według ORLEN Paczki w 1 dzień roboczy (98% paczek), a przesyłki prywatne i z Vinted w 1–3 dni robocze.
+ORLEN opisuje ORLEN Paczkę jako dostawę do automatów i punktów odbioru: o dostawie pod drzwi jej strony nie wspominają, a płatności za pobraniem nie ma. Przesyłki ze sklepów docierają według ORLEN Paczki w 1–3 dni robocze, a przesyłki prywatne i z Vinted w 1–4 dni robocze.
 
 ### Jak śledzić paczkę ORLEN Paczka z Allegro Delivery lub wysłaną za granicę z Vinted?
 
@@ -112,7 +112,7 @@ Przesyłki z Allegro Delivery mają numer zaczynający się od `AD` i śledzisz 
 Infolinia działa pod numerem `22 33 33 999` (pon.–pt. 7:00–22:00, sob. 9:00–19:00, ndz. 10:00–16:00). Przy opóźnieniu powyżej 4 dni roboczych od nadania, uszkodzeniu lub zaginięciu użyj [formularza reklamacyjnego](https://www.orlenpaczka.pl/reklamacje/) (operator ma 30 dni na odpowiedź; dla Allegro Delivery obsługę prowadzi Allegro).
 
 :::sources
-- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – kod odbioru (5 lub 6 cyfr, SMS, e-mail, QR, aplikacja), odbiór przez inną osobę, brak kodu, błędny numer telefonu, 3 dni robocze od pierwszego SMS-a lub e-maila i zwrot do nadawcy albo punktu nadania, odbiór w niedzielę, bez pobrania, czas dostawy (1 dzień roboczy dla 98% paczek ze sklepów, 1–3 dni od osób prywatnych i z Vinted), zwrot kwoty po 4 dniach roboczych, zaginięcie, odpowiedzialność do 500 zł (klienci indywidualni) i 5000 zł (biznesowi), tylko dostawy w Polsce, infolinia i godziny, brak linków w SMS-ach i dopłat przez link
+- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – kod odbioru (5 lub 6 cyfr, SMS, e-mail, QR, aplikacja), odbiór przez inną osobę, brak kodu, błędny numer telefonu, 3 dni robocze od pierwszego SMS-a lub e-maila i zwrot do nadawcy albo punktu nadania, odbiór w niedzielę, bez pobrania, czas dostawy (1–3 dni robocze dla paczek ze sklepów, 1–4 dni od osób prywatnych i z Vinted), zwrot kwoty po 4 dniach roboczych, zaginięcie, odpowiedzialność do 500 zł (klienci indywidualni) i 5000 zł (biznesowi), tylko dostawy w Polsce, infolinia i godziny, brak linków w SMS-ach i dopłat przez link
 - [ORLEN Paczka: Kontakt](https://www.orlenpaczka.pl/kontakt/) – infolinia 22 33 33 999 i godziny (sobota do 19:00), link do formularza kontaktowego
 - [ORLEN Paczka: Reklamacje](https://www.orlenpaczka.pl/reklamacje/) – formularz dla nadawcy, odbiorcy i płatnika; zagubienie, uszkodzenie, opóźnienie
 - [ORLEN: Automaty ORLEN Paczki zasilane energią słoneczną (17 kwietnia 2026)](https://www.orlen.pl/pl/o-firmie/media/komunikaty-prasowe/biezace/2026/kwieciec-2026/automaty-orlen-paczki-zasilane-energia-sloneczna-) – dostawa do automatów i punktów odbioru w Polsce

@@ -1,6 +1,6 @@
 ---
 title: ORLEN Paczka sledenje: številke, statusi in prevzem
-description: Sledite ORLEN Paczka na Poljskem v slovenščini: 13-mestne številke 210, prevodi poljskih statusov, 3 delovni dnevi v paketomatu, Allegro/Vinted in stik.
+description: Sledite ORLEN Paczka na Poljskem v slovenščini: 13-mestne številke 210, prevodi poljskih statusov, 3 delovni dnevi v paketomatu, Allegro/Vinted in 22 33 33 999.
 slug: orlen-paczka-sledenje-posiljki
 published: 2026-12-05
 updated: 2026-12-05
@@ -57,7 +57,7 @@ ORLEN Paczka dostavlja v paketomat (automat paczkowy), od katerih jih je veliko 
 
 ## Čas dostave, zamude, poškodbe in reklamacije ORLEN Paczka
 
-ORLEN navaja dostavo naslednji dan med prednostmi storitve, FAQ ORLEN Paczka pa doda številke: paket iz spletne trgovine prispe na prevzemno mesto v 1 delovnem dnevu (98 % paketov), paket od zasebnega pošiljatelja ali z Vinteda pa v 1 do 3 delovnih dneh. Če se sledenje ustavi, vprašajte trgovino, ki ima pogodbo z ORLEN Paczka, in glejte [sledenje se ne posodablja](guide:tracking-not-updating). Če status pove, da je paket izgubljen, vas ORLEN Paczka prosi, da se obrnete na njen center za podporo strankam prek kontaktnega obrazca; glejte tudi [izgubljeni paket](guide:lost-parcel).
+ORLEN navaja dostavo naslednji dan med prednostmi storitve, FAQ ORLEN Paczka pa doda številke: paket iz spletne trgovine prispe na prevzemno mesto v 1 do 3 delovnih dneh, paket od zasebnega pošiljatelja ali z Vinteda pa v 1 do 4 delovnih dneh. Če se sledenje ustavi, vprašajte trgovino, ki ima pogodbo z ORLEN Paczka, in glejte [sledenje se ne posodablja](guide:tracking-not-updating). Če status pove, da je paket izgubljen, vas ORLEN Paczka prosi, da se obrnete na njen center za podporo strankam prek kontaktnega obrazca; glejte tudi [izgubljeni paket](guide:lost-parcel).
 
 **Zamuda.** Če je paket do vas prispel po roku dostave, torej pozneje kot štiri delovne dni po dnevu oddaje, ORLEN Paczka navaja, da lahko kot prejemnik zahtevate povračilo zneska za neizvedeno storitev.
 
@@ -83,7 +83,7 @@ Prikaže poljska besedila, kot so zapisana, kraj sortirnega centra na zemljevidu
 
 Dokler imate paket odprt v Peeku, Peek preverja do vsakih 10 minut, dokler odgovarja lastni sledilnik ORLEN Paczka (samo prek sledilnih storitev vsako uro, vsake 3 ure po mirnem dnevu in do vsakih 15 minut na dan dostave). ORLEN Paczka ne poda dneva dostave in paketov ne skenira kot na dostavi, zato Peek nikoli ne preklopi na tempo dneva dostave ali na preverjanja na 2 minuti. Sicer preverja vsako uro. Po 12 urah samo z "Label created" ali "Received by carrier", ali po dveh dneh brez novic, preverja vsako uro, in vsakih 6 ur po sedmih dneh na "Label created". Ko so obvestila za paket izklopljena in v zadnji uri nihče ni odprl Peeka ali povezave do paketa, ga Peek preverja vsakih 6 ur, tudi ko je paket že na dostavi.
 
-Kadar je najnovejše skeniranje staro štiri dni in je paket še vedno na "Label created", "Received by carrier" ali "In transit", ga Peek označi z dnem tega skeniranja, na primer "No tracking update since Mon 12 Oct". Stran paketa takrat pove "Parcels often go quiet on long flights, at customs or over a weekend.", s povezavo "Get help from ORLEN Paczka" na kontaktno stran ORLEN Paczka. Po treh tednih brez novega skeniranja prikaže "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+Kadar je najnovejše skeniranje staro štiri dni in je paket še vedno na "Label created", "Received by carrier" ali "In transit", ga Peek označi z dnem tega skeniranja, na primer "No tracking update since Mon 12 Oct". Stran paketa takrat pove "Parcels often go quiet on long flights, at customs or over a weekend.", s povezavo "Get help from ORLEN Paczka" na kontaktno stran ORLEN Paczka. Po treh tednih brez novega skeniranja prikaže "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Paket, ki je še vedno na "Label created", ne dobi nobenega od teh dveh obvestil: Peek napiše "The sender hasn’t handed it to ORLEN Paczka yet."
 
 Peek vas lahko obvešča za "Every scan", "Important steps" ali "Delivery only".
 
@@ -103,14 +103,14 @@ Imate **3 delovne dni** od prvega SMS-a ali e-pošte s 5- ali 6-mestno kodo za p
 
 ### Ali ORLEN Paczka dostavlja v tujino (npr. mednarodna naročila Vinted)?
 
-Sama ORLEN Paczka dostavlja samo znotraj Poljske (1 delovni dan za 98 % paketov iz trgovin; 1–3 delovni dnevi za zasebne/Vinted pakete). Čezmejni paketi Vinted prikazujejo `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) in se nadaljujejo v aplikaciji Vinted.
+Sama ORLEN Paczka dostavlja samo znotraj Poljske (1–3 delovni dnevi za pakete iz trgovin; 1–4 delovni dnevi za zasebne/Vinted pakete). Čezmejni paketi Vinted prikazujejo `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) in se nadaljujejo v aplikaciji Vinted.
 
 ### Kako stopim v stik z ORLEN Paczka ali vložim reklamacijo?
 
 Pokličite poljsko telefonsko pomoč 22 33 33 999 (pon–pet 7:00–22:00, sob 9:00–19:00, ned 10:00–16:00 varšavskega časa) ali uporabite [kontaktni obrazec](https://www.orlenpaczka.pl/formularz-kontaktowy/) / [reklamacijski obrazec](https://www.orlenpaczka.pl/reklamacje/) (reklamacija v 12 mesecih od oddaje, 7 dni za skrito poškodbo). Za pakete Allegro Delivery se obrnite na Allegro.
 
 :::sources
-- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – koda za prevzem (5 ali 6 števk, SMS, e-pošta, QR, aplikacija), prevzem druge osebe, brez kode, napačna telefonska številka, 3 delovni dnevi od prvega SMS-a ali e-pošte in vračilo pošiljatelju ali na mesto oddaje, nedeljski prevzem, brez plačila po povzetju, časi dostave (1 delovni dan za 98 % paketov iz trgovin, 1–3 dni od zasebnih pošiljateljev in Vinted), vračilo zneska po 4 delovnih dneh, izgubljeni paketi, odgovornost do 500 zł (zasebniki) in 5.000 zł (podjetja), dostave samo na Poljskem, pomoč in delovni čas, brez povezav v SMS-ih ali zahtevkov za plačilo prek povezave
+- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – koda za prevzem (5 ali 6 števk, SMS, e-pošta, QR, aplikacija), prevzem druge osebe, brez kode, napačna telefonska številka, 3 delovni dnevi od prvega SMS-a ali e-pošte in vračilo pošiljatelju ali na mesto oddaje, nedeljski prevzem, brez plačila po povzetju, časi dostave (1–3 delovni dnevi za pakete iz trgovin, 1–4 dni od zasebnih pošiljateljev in Vinted), vračilo zneska po 4 delovnih dneh, izgubljeni paketi, odgovornost do 500 zł (zasebniki) in 5.000 zł (podjetja), dostave samo na Poljskem, pomoč in delovni čas, brez povezav v SMS-ih ali zahtevkov za plačilo prek povezave
 - [ORLEN Paczka: Kontakt](https://www.orlenpaczka.pl/kontakt/) – telefonska pomoč 22 33 33 999 in delovni čas (sobota do 19:00), povezava do kontaktnega obrazca
 - [ORLEN Paczka: Reklamacje](https://www.orlenpaczka.pl/reklamacje/) – reklamacijski obrazec za pošiljatelje, prejemnike in plačnike; izguba, poškodba, zamuda
 - [ORLEN: Automaty ORLEN Paczki zasilane energią słoneczną (17 April 2026)](https://www.orlen.pl/pl/o-firmie/media/komunikaty-prasowe/biezace/2026/kwieciec-2026/automaty-orlen-paczki-zasilane-energia-sloneczna-) – dostava v paketomate in na prevzemna mesta na Poljskem, dostava naslednji dan, do 3 delovni dnevi za prevzem

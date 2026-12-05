@@ -57,7 +57,7 @@ ORLEN Paczka levererar till paketskåp (automat paczkowy) — många står vid b
 
 ## ORLEN Paczka leveranstid, försening, skada och reklamation
 
-ORLEN framhåller leverans nästa dag som en av tjänstens styrkor, och ORLEN Paczkas FAQ ger siffror: ett paket från en webbutik når utlämningsstället på 1 arbetsdag (98 % av paketen), medan ett paket från privat avsändare eller Vinted tar 1 till 3 arbetsdagar. Stannar spårningen av, fråga butiken som har avtalet med ORLEN Paczka, och läs [spårning som inte uppdateras](guide:tracking-not-updating) (på engelska). Visar statusen att paketet gått förlorat ber ORLEN Paczka dig kontakta kundtjänst via kontaktformuläret; se även [borttappat paket](guide:lost-parcel) (på engelska).
+ORLEN framhåller leverans nästa dag som en av tjänstens styrkor, och ORLEN Paczkas FAQ ger siffror: ett paket från en webbutik når utlämningsstället på 1 till 3 arbetsdagar, medan ett paket från privat avsändare eller Vinted tar 1 till 4 arbetsdagar. Stannar spårningen av, fråga butiken som har avtalet med ORLEN Paczka, och läs [spårning som inte uppdateras](guide:tracking-not-updating) (på engelska). Visar statusen att paketet gått förlorat ber ORLEN Paczka dig kontakta kundtjänst via kontaktformuläret; se även [borttappat paket](guide:lost-parcel) (på engelska).
 
 **Försenat.** Om paketet når dig efter leveransfristen — alltså senare än fyra arbetsdagar efter inlämningsdagen — uppger ORLEN Paczka att du som mottagare kan begära tillbaka avgiften för den ej utförda tjänsten.
 
@@ -83,7 +83,7 @@ Peek visar de polska texterna ordagrant, sorteringsterminalens ort på kartan d�
 
 Medan du har paketet öppet i Peek kontrollerar Peek upp till var 10:e minut så länge ORLEN Paczkas egen spårning svarar (enbart via spårningstjänster varje timme, var 3:e timme efter en tyst dag och upp till var 15:e minut på leveransdagen). ORLEN Paczka anger ingen leveransdag och skannar inte paket som ute för leverans, så Peek går aldrig över till leveransdagstempo eller 2-minuterskontroller. I övrigt kontrollerar den varje timme. Efter 12 timmar med enbart "Label created" eller "Received by carrier", eller två dagar utan nytt, kontrollerar den varje timme, och var 6:e timme efter sju dagar på "Label created". När paketets aviseringar är avstängda och ingen har öppnat Peek eller paketets länk den senaste timmen, kontrollerar Peek det var 6:e timme, även när det är ute för leverans.
 
-När den senaste skanningen är fyra dagar gammal och paketet fortfarande står på "Label created", "Received by carrier" eller "In transit" markerar Peek det med den dagens datum ("No tracking update since Mon 12 Oct") och visar "Parcels often go quiet on long flights, at customs or over a weekend." samt länken "Get help from ORLEN Paczka" till kontaktsidan. Efter tre veckor utan ny skanning står det "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+När den senaste skanningen är fyra dagar gammal och paketet fortfarande står på "Label created", "Received by carrier" eller "In transit" markerar Peek det med den dagens datum ("No tracking update since Mon 12 Oct") och visar "Parcels often go quiet on long flights, at customs or over a weekend." samt länken "Get help from ORLEN Paczka" till kontaktsidan. Efter tre veckor utan ny skanning står det "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Ett paket som fortfarande står på "Label created" får ingen av dessa notiser: Peek säger "The sender hasn’t handed it to ORLEN Paczka yet."
 
 Peek kan skicka notiser för "Every scan", "Important steps" eller "Delivery only".
 
@@ -103,14 +103,14 @@ Du har **3 arbetsdagar** från det första SMS:et eller mejlet med den 5- eller 
 
 ### Levererar ORLEN Paczka utomlands, till exempel för Vinted-paket?
 
-ORLEN Paczka levererar själv bara inom Polen (1 arbetsdag för 98 % av butikspaketen; 1–3 arbetsdagar för privata paket och Vinted). Gränsöverskridande Vinted-paket visar `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) och fortsätter i Vinted-appen.
+ORLEN Paczka levererar själv bara inom Polen (1–3 arbetsdagar för butikspaket; 1–4 arbetsdagar för privata paket och Vinted). Gränsöverskridande Vinted-paket visar `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) och fortsätter i Vinted-appen.
 
 ### Hur kontaktar jag ORLEN Paczka eller gör en reklamation?
 
 Ring den polska telefonlinjen 22 33 33 999 (mån–fre 7:00–22:00, lör 9:00–19:00, sön 10:00–16:00 Warszawa-tid) eller använd [kontaktformuläret](https://www.orlenpaczka.pl/formularz-kontaktowy/) / [reklamationsformuläret](https://www.orlenpaczka.pl/reklamacje/) (en reklamation inom 12 månader från inlämningen, 7 dagar för dolda skador). För Allegro Delivery-paket kontaktar du Allegro.
 
 :::sources
-- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – pickup code (5 or 6 digits, SMS, email, QR, app), collection by someone else, no code, wrong phone number, 3 working days from the first SMS or email and return to the sender or the drop-off point, Sunday pickup, no cash on delivery, delivery times (1 working day for 98% of shop parcels, 1–3 days from private senders and Vinted), refund after 4 working days, lost parcels, liability up to 500 zł (private customers) and 5,000 zł (businesses), deliveries in Poland only, helpline and hours, no links in SMS or payment requests by link
+- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – pickup code (5 or 6 digits, SMS, email, QR, app), collection by someone else, no code, wrong phone number, 3 working days from the first SMS or email and return to the sender or the drop-off point, Sunday pickup, no cash on delivery, delivery times (1–3 working days for shop parcels, 1–4 from private senders and Vinted), refund after 4 working days, lost parcels, liability up to 500 zł (private customers) and 5,000 zł (businesses), deliveries in Poland only, helpline and hours, no links in SMS or payment requests by link
 - [ORLEN Paczka: Kontakt](https://www.orlenpaczka.pl/kontakt/) – helpline 22 33 33 999 and hours (Saturday until 19:00), link to the contact form
 - [ORLEN Paczka: Reklamacje](https://www.orlenpaczka.pl/reklamacje/) – complaint form for senders, recipients and payers; loss, damage, delay
 - [ORLEN: Automaty ORLEN Paczki zasilane energią słoneczną (17 April 2026)](https://www.orlen.pl/pl/o-firmie/media/komunikaty-prasowe/biezace/2026/kwieciec-2026/automaty-orlen-paczki-zasilane-energia-sloneczna-) – delivery to lockers and pickup points in Poland, next-day delivery, up to 3 working days to collect

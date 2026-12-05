@@ -57,7 +57,7 @@ ORLEN Paczka pristato į paštomatus (automat paczkowy), kurių daug stovi degal
 
 ## ORLEN Paczka pristatymo laikas, vėlavimas, pažeidimai ir pretenzijos
 
-ORLEN pristatymą kitą dieną įvardija kaip vieną pagrindinių privalumų, o ORLEN Paczka DUK nurodo skaičius: el. parduotuvės siunta pasiekia punktą per 1 darbo dieną (98 % siuntų), privataus siuntėjo ar Vinted siunta — per 1–3 darbo dienas. Jei sekimas sustojo, kreipkis į parduotuvę, kuri sudarė sutartį su ORLEN Paczka, ir žr. [kodėl sekimas neatnaujinamas](guide:tracking-not-updating) (anglų kalba). Jei būsena rodo, kad siunta dingo, ORLEN Paczka prašo rašyti klientų aptarnavimo centrui per kontaktų formą; žr. ir [dingusi siunta](guide:lost-parcel) (anglų kalba).
+ORLEN pristatymą kitą dieną įvardija kaip vieną pagrindinių privalumų, o ORLEN Paczka DUK nurodo skaičius: el. parduotuvės siunta pasiekia punktą per 1–3 darbo dienas, privataus siuntėjo ar Vinted siunta — per 1–4 darbo dienas. Jei sekimas sustojo, kreipkis į parduotuvę, kuri sudarė sutartį su ORLEN Paczka, ir žr. [kodėl sekimas neatnaujinamas](guide:tracking-not-updating) (anglų kalba). Jei būsena rodo, kad siunta dingo, ORLEN Paczka prašo rašyti klientų aptarnavimo centrui per kontaktų formą; žr. ir [dingusi siunta](guide:lost-parcel) (anglų kalba).
 
 **Vėlavimas.** Jei siunta tave pasiekė po pristatymo termino — t. y. vėliau nei po keturių darbo dienų nuo išsiuntimo dienos — ORLEN Paczka nurodo, kad kaip gavėjas gali reikalauti grąžinti mokestį už neatliktą paslaugą.
 
@@ -83,7 +83,7 @@ Peek rodo lenkiškus tekstus pažodžiui, skirstymo centro miestą žemėlapyje 
 
 Kol siunta atidaryta Peek, tikrinama iki kas 10 minučių, kol atsako pati ORLEN Paczka sekimo sistema (tik per sekimo tarnybas – kas valandą, kas 3 valandas po ramios dienos ir iki kas 15 minučių pristatymo dieną). Kadangi ORLEN Paczka nepateikia pristatymo dienos ir neturi išvykimo kurjeriu skenavimo, Peek niekada neperjungia 2 minučių ritmo. Kitu metu tikrinama kas valandą. Po 12 valandų su vienu „Label created“ ar „Received by carrier“ arba po dviejų dienų be naujienų tikrinama kas valandą, o po septynių dienų esant „Label created“ — kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti.
 
-Kai naujausias skenavimas yra keturių dienų senumo, o siunta tebėra „Label created“, „Received by carrier“ ar „In transit“, Peek pažymi jo datą („No tracking update since Mon 12 Oct“) ir parodo „Parcels often go quiet on long flights, at customs or over a weekend.“ su nuoroda „Get help from ORLEN Paczka“. Po trijų savaičių be naujo skenavimo rašoma „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“
+Kai naujausias skenavimas yra keturių dienų senumo, o siunta tebėra „Label created“, „Received by carrier“ ar „In transit“, Peek pažymi jo datą („No tracking update since Mon 12 Oct“) ir parodo „Parcels often go quiet on long flights, at customs or over a weekend.“ su nuoroda „Get help from ORLEN Paczka“. Po trijų savaičių be naujo skenavimo rašoma „Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.“ Siunta, kuri vis dar yra būsenoje „Label created“, negauna nė vienos iš šių pastabų: Peek rašo „The sender hasn’t handed it to ORLEN Paczka yet.“
 
 Peek gali pranešti apie „Every scan“, „Important steps“ arba „Delivery only“.
 
@@ -103,14 +103,14 @@ Turi **3 darbo dienas** nuo pirmojo SMS ar el. laiško su 5 ar 6 skaitmenų atsi
 
 ### Ar ORLEN Paczka pristato į užsienį (pvz., tarptautinius Vinted užsakymus)?
 
-Pati ORLEN Paczka pristato tik Lenkijoje (1 darbo diena 98 % parduotuvių siuntų; 1–3 darbo dienos privačioms ir Vinted siuntoms). Tarptautinės Vinted siuntos rodo `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) ir toliau sekamos Vinted programėlėje.
+Pati ORLEN Paczka pristato tik Lenkijoje (1–3 darbo dienos parduotuvių siuntoms; 1–4 darbo dienos privačioms ir Vinted siuntoms). Tarptautinės Vinted siuntos rodo `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) ir toliau sekamos Vinted programėlėje.
 
 ### Kaip susisiekti su ORLEN Paczka arba pateikti pretenziją?
 
 Skambink lenkiška linija 22 33 33 999 (I–V 7:00–22:00, VI 9:00–19:00, VII 10:00–16:00 Varšuvos laiku) arba naudok [kontaktų formą](https://www.orlenpaczka.pl/formularz-kontaktowy/) / [pretenzijų formą](https://www.orlenpaczka.pl/reklamacje/) (pretenzija per 12 mėnesių nuo išsiuntimo, 7 dienos nematomai žalai). Dėl Allegro Delivery siuntų kreipkis į Allegro.
 
 :::sources
-- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – pickup code (5 or 6 digits, SMS, email, QR, app), collection by someone else, no code, wrong phone number, 3 working days from the first SMS or email and return to the sender or the drop-off point, Sunday pickup, no cash on delivery, delivery times (1 working day for 98% of shop parcels, 1–3 days from private senders and Vinted), refund after 4 working days, lost parcels, liability up to 500 zł (private customers) and 5,000 zł (businesses), deliveries in Poland only, helpline and hours, no links in SMS or payment requests by link
+- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – pickup code (5 or 6 digits, SMS, email, QR, app), collection by someone else, no code, wrong phone number, 3 working days from the first SMS or email and return to the sender or the drop-off point, Sunday pickup, no cash on delivery, delivery times (1–3 working days for shop parcels, 1–4 from private senders and Vinted), refund after 4 working days, lost parcels, liability up to 500 zł (private customers) and 5,000 zł (businesses), deliveries in Poland only, helpline and hours, no links in SMS or payment requests by link
 - [ORLEN Paczka: Kontakt](https://www.orlenpaczka.pl/kontakt/) – helpline 22 33 33 999 and hours (Saturday until 19:00), link to the contact form
 - [ORLEN Paczka: Reklamacje](https://www.orlenpaczka.pl/reklamacje/) – complaint form for senders, recipients and payers; loss, damage, delay
 - [ORLEN: Automaty ORLEN Paczki zasilane energią słoneczną (17 April 2026)](https://www.orlen.pl/pl/o-firmie/media/komunikaty-prasowe/biezace/2026/kwieciec-2026/automaty-orlen-paczki-zasilane-energia-sloneczna-) – delivery to lockers and pickup points in Poland, next-day delivery, up to 3 working days to collect

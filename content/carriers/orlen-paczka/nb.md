@@ -34,7 +34,7 @@ ORLEN Paczkas sporing gir hvert trinn en dato, et klokkeslett og en polsk ordlyd
 | --- | --- |
 | `Twoja paczka jest w trakcie przygotowania przez nadawcę` | Avsenderen har opprettet pakken. ORLEN Paczka har den ikke ennå. |
 | `Paczka nadana w punkcie` | Avsenderen leverte den inn på et punkt. |
-| `Twoja paczka została odebrana przez kuriera i ruszyła w drogę` | En budbil hentet den hos avsenderen. |
+| `Twoja paczka została odebrana przez kuriera i ruszyła w drogę` | En kurer hentet den hos avsenderen. |
 | `Twoja paczka została przyjęta w sortowni` | På en regional sorteringsterminal, som navngis etter ordlyden. |
 | `W sortowni centralnej` | På den sentrale sorteringsterminalen. |
 | `Twoja paczka znajduje się w sortowni` | På mottakerområdets sorteringsterminal. |
@@ -49,7 +49,7 @@ Noen pakker viser eldre ordlyder for de samme trinnene: `Paczka przygotowywana p
 
 ORLEN Paczka leverer til en pakkeboks (automat paczkowy), mange av dem på bensinstasjoner, eller til et hentested som en Ruch-kiosk eller partnerbutikk. Når pakken ankommer, får du hentekoden via SMS, e-post eller varsel i appen. På søndager kan du hente fra pakkeboksene og fra utvalgte ORLEN-stasjoner. ORLEN Paczka leverer ikke pakker med postoppkrav.
 
-**Henting.** Ved en pakkeboks taster du inn den fem- eller sekssifrede hentekoden, skanner QR-koden fra meldingen eller appen, eller åpner luken eksternt i ORLEN Paczkas mobilapp, uten å ta på pakkeboksen. En annen person kan hente pakken hvis du gir dem koden; uten koden eller appen kan pakken ikke hentes. Hvis SMS-en ikke har kommet, sjekk søppelpost og blokkerte meldinger, og let etter koden i e-posten også; hvis du fortsatt ikke har noen kode, skriv til kundeservice via kontaktskjemaet. Hvis telefonnummeret ditt ble oppgitt feil, kontakt avsenderen. Hvis en pakkeboks ikke fungerer, ring hjelpetelefonen (nedenfor).
+**Henting.** Ved en pakkeboks taster du inn den fem- eller sekssifrede hentekoden, skanner QR-koden fra meldingen eller appen, eller åpner luken på avstand i ORLEN Paczkas mobilapp, uten å ta på pakkeboksen. En annen person kan hente pakken hvis du gir dem koden; uten koden eller appen kan pakken ikke hentes. Hvis SMS-en ikke har kommet, sjekk søppelpost og blokkerte meldinger, og let etter koden i e-posten også; hvis du fortsatt ikke har noen kode, skriv til kundeservice via kontaktskjemaet. Hvis telefonnummeret ditt ble oppgitt feil, kontakt avsenderen. Hvis en pakkeboks ikke fungerer, ring hjelpetelefonen (nedenfor).
 
 **Hvor lenge den venter.** Du har 3 virkedager, regnet fra den første SMS-en eller e-posten med hentekoden. Etter det går en pakke fra en nettbutikk tilbake til avsenderen, og en fra en privatperson, som en Vinted-pakke, tilbake til stedet der den ble levert inn. Allegro gir de samme 3 virkedagene for Allegro Delivery-pakker ved ORLEN Paczka-punkter og -pakkebokser; en pakke ingen henter går tilbake til selgeren.
 
@@ -57,7 +57,7 @@ ORLEN Paczka leverer til en pakkeboks (automat paczkowy), mange av dem på bensi
 
 ## Leveringstid, forsinkelser, skade og klager hos ORLEN Paczka
 
-ORLEN trekker frem levering neste dag som en av tjenestens styrker, og ORLEN Paczkas FAQ setter tall på det: en pakke fra en nettbutikk når hentestedet på 1 virkedag (98 % av pakkene), og en fra en privat avsender eller fra Vinted på 1 til 3 virkedager. Hvis sporingen slutter å bevege seg, spør butikken som har avtalen med ORLEN Paczka, og se [sporingen oppdateres ikke](guide:tracking-not-updating). Hvis statusen sier at pakken er tapt, ber ORLEN Paczka deg kontakte kundesenteret via kontaktskjemaet; se også [tapt pakke](guide:lost-parcel).
+ORLEN trekker frem levering neste dag som en av tjenestens styrker, og ORLEN Paczkas FAQ setter tall på det: en pakke fra en nettbutikk når hentestedet på 1 til 3 virkedager, og en fra en privat avsender eller fra Vinted på 1 til 4 virkedager. Hvis sporingen slutter å bevege seg, spør butikken som har avtalen med ORLEN Paczka, og se [sporingen oppdateres ikke](guide:tracking-not-updating). Hvis statusen sier at pakken er tapt, ber ORLEN Paczka deg kontakte kundesenteret via kontaktskjemaet; se også [tapt pakke](guide:lost-parcel).
 
 **Forsinket.** Hvis pakken nådde deg etter leveringsfristen, det vil si senere enn fire virkedager etter dagen den ble innlevert, sier ORLEN Paczka at du som mottaker kan kreve tilbake beløpet for tjenesten som ikke ble utført.
 
@@ -77,13 +77,13 @@ ORLEN Paczka sender ikke lenker på SMS og ber ikke om ekstra betaling for en pa
 
 ## Spor ORLEN Paczka-pakker med Peek
 
-[Peek](/) gjenkjenner 13-sifrede numre som begynner med 210 og har et gyldig kontrollsiffer. Andre transportører deler den formen, så den spør ORLEN Paczka, Ukrposhta og [FAN Courier](carrier:fan-courier) samtidig, og Delhivery, Econt og Paquetexpress, utenfor sine egne land, bare hvis ingen av de tre kjenner nummeret. Den sier "ORLEN Paczka has this parcel." når bare ORLEN Paczka kjenner det. For andre 13-sifrede numre som begynner med 2 eller 3, velg ORLEN Paczka med "Change" ("Change carrier" på en pakke du allerede har lagt til) eller lim inn orlenpaczka.pl-sporingslenken som inneholder det 13-sifrede nummeret. De 7- og 10-sifrede innleveringskodene kan ikke spores i Peek, og `AD`-numre tilhører ikke ORLEN Paczka.
+[Peek](/) gjenkjenner 13-sifrede numre som begynner med 210 og har et gyldig kontrollsiffer. Andre transportører deler den formen, så den spør ORLEN Paczka, Ukrposhta og [FAN Courier](carrier:fan-courier) samtidig, og Delhivery, Econt og Paquetexpress, utenfor deres egne land, bare hvis ingen av de tre kjenner nummeret. Den sier "ORLEN Paczka has this parcel." når bare ORLEN Paczka kjenner det. For andre 13-sifrede numre som begynner med 2 eller 3, velg ORLEN Paczka med "Change" ("Change carrier" på en pakke du allerede har lagt til) eller lim inn orlenpaczka.pl-sporingslenken som inneholder det 13-sifrede nummeret. De 7- og 10-sifrede innleveringskodene kan ikke spores i Peek, og `AD`-numre tilhører ikke ORLEN Paczka.
 
 Den viser de polske ordlydene slik de er skrevet, sorteringsterminalens by på et kart der den er oppgitt, og leveringstidspunktet, med klokkeslett lest etter Warszawa-tid og vist i enhetens tidssone; på peektracker.com og i iPhone- og Android-appene avsluttes historikken med "Times are in your time zone:" og navnet på den. Det er intet hentested, forventet levering, vekt eller avsender, og returpakkens nummer utelates. En Vinted-pakke overlevert til et annet lands transportør følges ikke og forblir underveis. Pakker som allerede er hentet forsvinner fra ORLEN Paczkas sporing etter noen måneder.
 
 Mens du har pakken åpen i Peek, sjekker Peek opptil hvert 10. minutt så lenge ORLEN Paczkas egen sporing svarer (bare via sporingstjenester hver time, hver 3. time etter en stille dag og opptil hvert 15. minutt på leveringsdagen). ORLEN Paczka gir ingen leveringsdag og skanner ikke pakker som ute til levering, så Peek bytter aldri til sin leveringsdagstakt eller sine 2-minutters sjekker. Ellers sjekker den hver time. Etter 12 timer med bare "Label created" eller "Received by carrier", eller to dager uten nytt, sjekker den hver time, og hver 6. time etter sju dager på "Label created". Når varslene for pakken er av og ingen har åpnet Peek eller pakkens lenke den siste timen, sjekker Peek den hver 6. time, også når den er ute til levering.
 
-Når den nyeste skanningen er fire dager gammel og pakken fortsatt står på "Label created", "Received by carrier" eller "In transit", merker Peek den med dagen for den skanningen, for eksempel "No tracking update since Mon 12 Oct". Pakkesiden sier da "Parcels often go quiet on long flights, at customs or over a weekend.", med en "Get help from ORLEN Paczka"-lenke til ORLEN Paczkas kontaktside. Etter tre uker uten ny skanning sier den "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+Når den nyeste skanningen er fire dager gammel og pakken fortsatt står på "Label created", "Received by carrier" eller "In transit", merker Peek den med dagen for den skanningen, for eksempel "No tracking update since Mon 12 Oct". Pakkesiden sier da "Parcels often go quiet on long flights, at customs or over a weekend.", med en "Get help from ORLEN Paczka"-lenke til ORLEN Paczkas kontaktside. Etter tre uker uten ny skanning sier den "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." En sending som fortsatt står på "Label created", får ingen av disse meldingene: Peek sier da "The sender hasn’t handed it to ORLEN Paczka yet."
 
 Peek kan varsle deg ved "Every scan", "Important steps" eller "Delivery only".
 
@@ -103,14 +103,14 @@ Du har **3 virkedager** fra den første SMS-en eller e-posten med den 5- eller 6
 
 ### Leverer ORLEN Paczka til utlandet (f.eks. internasjonale Vinted-bestillinger)?
 
-ORLEN Paczka selv leverer bare innen Polen (1 virkedag for 98 % av nettbutikkpakker; 1–3 virkedager for private/Vinted-pakker). Grenseoverskridende Vinted-pakker viser `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) og fortsetter i Vinted-appen.
+ORLEN Paczka selv leverer bare innen Polen (1–3 virkedager for nettbutikkpakker; 1–4 virkedager for private/Vinted-pakker). Grenseoverskridende Vinted-pakker viser `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) og fortsetter i Vinted-appen.
 
 ### Hvordan kontakter jeg ORLEN Paczka eller sender inn en klage?
 
 Ring den polske hjelpetelefonen 22 33 33 999 (man–fre 7:00–22:00, lør 9:00–19:00, søn 10:00–16:00 Warszawa-tid) eller bruk [kontaktskjemaet](https://www.orlenpaczka.pl/formularz-kontaktowy/) / [klageskjemaet](https://www.orlenpaczka.pl/reklamacje/) (klage innen 12 måneder fra innlevering, 7 dager for skjult skade). For Allegro Delivery-pakker, kontakt Allegro.
 
 :::sources
-- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – hentekode (5 eller 6 sifre, SMS, e-post, QR, app), henting av noen andre, ingen kode, feil telefonnummer, 3 virkedager fra første SMS eller e-post og retur til avsender eller innleveringssted, søndagshenting, intet postoppkrav, leveringstider (1 virkedag for 98 % av nettbutikkpakker, 1–3 dager fra private avsendere og Vinted), refusjon etter 4 virkedager, tapte pakker, ansvar opptil 500 zł (privatkunder) og 5 000 zł (bedrifter), leveringer kun i Polen, hjelpetelefon og åpningstider, ingen lenker i SMS eller betalingsforespørsler via lenke
+- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – hentekode (5 eller 6 sifre, SMS, e-post, QR, app), henting av noen andre, ingen kode, feil telefonnummer, 3 virkedager fra første SMS eller e-post og retur til avsender eller innleveringssted, søndagshenting, intet postoppkrav, leveringstider (1–3 virkedager for nettbutikkpakker, 1–4 dager fra private avsendere og Vinted), refusjon etter 4 virkedager, tapte pakker, ansvar opptil 500 zł (privatkunder) og 5 000 zł (bedrifter), leveringer kun i Polen, hjelpetelefon og åpningstider, ingen lenker i SMS eller betalingsforespørsler via lenke
 - [ORLEN Paczka: Kontakt](https://www.orlenpaczka.pl/kontakt/) – hjelpetelefon 22 33 33 999 og åpningstider (lørdag til 19:00), lenke til kontaktskjemaet
 - [ORLEN Paczka: Reklamacje](https://www.orlenpaczka.pl/reklamacje/) – klageskjema for avsendere, mottakere og betalere; tap, skade, forsinkelse
 - [ORLEN: Automaty ORLEN Paczki zasilane energią słoneczną (17 April 2026)](https://www.orlen.pl/pl/o-firmie/media/komunikaty-prasowe/biezace/2026/kwieciec-2026/automaty-orlen-paczki-zasilane-energia-sloneczna-) – levering til pakkebokser og hentesteder i Polen, levering neste dag, opptil 3 virkedager på henting

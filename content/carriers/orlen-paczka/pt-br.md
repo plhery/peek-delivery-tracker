@@ -57,7 +57,7 @@ A ORLEN Paczka entrega em lockers (*automat paczkowy*), muitos instalados em pos
 
 ## Prazos, atrasos, danos e reclamações na ORLEN Paczka
 
-A ORLEN destaca a entrega no dia seguinte como diferencial, e seu FAQ detalha: 1 dia útil para 98% dos envios de lojas online, e de 1 a 3 dias úteis para remetentes pessoa física ou Vinted. Se o rastreamento estacionar, contate a loja (titular do contrato) e veja [rastreamento que não atualiza](guide:tracking-not-updating). Se o status indicar extravio, a ORLEN Paczka orienta abrir chamado pelo formulário de contato; veja também [encomenda extraviada](guide:lost-parcel).
+A ORLEN destaca a entrega no dia seguinte como diferencial, e seu FAQ detalha: de 1 a 3 dias úteis para envios de lojas online, e de 1 a 4 dias úteis para remetentes pessoa física ou Vinted. Se o rastreamento estacionar, contate a loja (titular do contrato) e veja [rastreamento que não atualiza](guide:tracking-not-updating). Se o status indicar extravio, a ORLEN Paczka orienta abrir chamado pelo formulário de contato; veja também [encomenda extraviada](guide:lost-parcel).
 
 **Atraso.** Se a encomenda chegar depois do prazo-limite (mais de quatro dias úteis após o dia da postagem), a ORLEN Paczka informa que o destinatário pode pedir reembolso pelo serviço não cumprido.
 
@@ -83,7 +83,7 @@ O Peek exibe os textos originais em polonês, a cidade do centro de triagem no m
 
 Enquanto o pacote está aberto no Peek, a verificação acontece até a cada 10 minutos enquanto o próprio rastreador da ORLEN Paczka responder (só por serviços de rastreamento, de hora em hora, a cada 3 horas após um dia sem novidades e até a cada 15 minutos no dia da entrega). Como a ORLEN Paczka não fornece dia previsto nem registra saída para entrega, o Peek nunca ativa o ritmo de dia de entrega nem checagens a cada 2 minutos; fora isso, verifica de hora em hora. Após 12 horas apenas em "Etiqueta criada" ou "Recebida pela transportadora", ou dois dias sem novidades, verifica de hora em hora, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega.
 
-Quando a leitura mais recente completa quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia da leitura, como "Sem atualizações desde seg 12 out", com o aviso "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a ORLEN Paczka" para a página de contato. Após três semanas sem nova leitura, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor."
+Quando a leitura mais recente completa quatro dias e a encomenda continua em "Etiqueta criada", "Recebida pela transportadora" ou "Em trânsito", o Peek destaca o dia da leitura, como "Sem atualizações desde seg 12 out", com o aviso "É comum uma encomenda ficar sem atualizações em voos longos, na alfândega ou no fim de semana." e o link "Pedir ajuda a ORLEN Paczka" para a página de contato. Após três semanas sem nova leitura, mostra "Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, fale com o vendedor." Uma encomenda que ainda está em "Etiqueta criada" não recebe nenhuma das duas notas: o Peek diz "O remetente ainda não entregou a encomenda a ORLEN Paczka."
 
 Você pode configurar alertas para "Cada movimentação", "Etapas importantes" ou "Só a entrega".
 

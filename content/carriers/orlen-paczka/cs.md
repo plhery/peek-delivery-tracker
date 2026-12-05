@@ -57,13 +57,13 @@ ORLEN Paczka doručuje do výdejního boxu (automat paczkowy), z nichž mnoho st
 
 ## Dodací lhůta, zpoždění, poškození a reklamace ORLEN Paczka
 
-ORLEN uvádí doručení následující den mezi silnými stránkami služby a FAQ ORLEN Paczka k tomu přidává čísla: balík z e-shopu dorazí na výdejní místo za 1 pracovní den (98 % balíků), balík od soukromého odesílatele nebo z Vinted za 1 až 3 pracovní dny. Pokud se sledování zastaví, zeptejte se obchodu, který má smlouvu s ORLEN Paczka, a viz [sledování se neaktualizuje](guide:tracking-not-updating). Pokud stav uvádí, že se balík ztratil, ORLEN Paczka vás žádá, abyste kontaktovali zákaznické centrum přes kontaktní formulář; viz také [ztracený balík](guide:lost-parcel).
+ORLEN uvádí doručení následující den mezi silnými stránkami služby a FAQ ORLEN Paczka k tomu přidává čísla: balík z e-shopu dorazí na výdejní místo za 1 až 3 pracovní dny, balík od soukromého odesílatele nebo z Vinted za 1 až 4 pracovní dny. Pokud se sledování zastaví, zeptejte se obchodu, který má smlouvu s ORLEN Paczka, a viz [sledování se neaktualizuje](guide:tracking-not-updating). Pokud stav uvádí, že se balík ztratil, ORLEN Paczka vás žádá, abyste kontaktovali zákaznické centrum přes kontaktní formulář; viz také [ztracený balík](guide:lost-parcel).
 
 **Zpoždění.** Pokud k vám balík dorazil po termínu doručení, tedy později než čtyři pracovní dny po dni podání, ORLEN Paczka uvádí, že jako příjemce můžete požadovat vrácení částky za neprovedenou službu.
 
 **Poškození.** ORLEN Paczka je zapsána v registru poštovních provozovatelů vedeném polským poštovním regulátorem UKE, který popisuje obecná pravidla pro poštovní provozovatele: poškození viditelné při předání se zapisuje do protokolu sepsaného s pracovníkem provozovatele a poškození neviditelné zvenčí se hlásí nejpozději do 7 dnů po převzetí balíku.
 
-**Kdo reklamuje.** Podle stejných pravidel odesílatel, nebo vy jakmile vám byl balík doručen (případně pokud na vás odesílatel nárok převede). Reklamaci lze podat písemně, elektronicky — například přes [reklamační formulář ORLEN Paczka](https://www.orlenpaczka.pl/reklamacje/) — nebo ústně, do 12 měsíců od podání. Provozovatel odpoví do 30 dnů; žádná odpověď v termínu znamená, že reklamace je uznána. Náhrada škody se řídí poštovním zákonem a vlastními podmínkami služby; ORLEN Paczka uvádí odpovědnost za balík do 500 zł, pokud ho poslal soukromý zákazník, a do 5 000 zł, pokud ho poslala firma.
+**Kdo reklamuje.** Podle stejných pravidel odesílatel, nebo vy, jakmile vám byl balík doručen (případně pokud na vás odesílatel nárok převede). Reklamaci lze podat písemně, elektronicky — například přes [reklamační formulář ORLEN Paczka](https://www.orlenpaczka.pl/reklamacje/) — nebo ústně, do 12 měsíců od podání. Provozovatel odpoví do 30 dnů; žádná odpověď v termínu znamená, že reklamace je uznána. Náhrada škody se řídí poštovním zákonem a vlastními podmínkami služby; ORLEN Paczka uvádí odpovědnost za balík do 500 zł, pokud ho poslal soukromý zákazník, a do 5 000 zł, pokud ho poslala firma.
 
 ## Zákaznická podpora a kontakt ORLEN Paczka
 
@@ -83,7 +83,7 @@ Zobrazuje polské texty tak, jak jsou napsány, město třídicího centra na ma
 
 Dokud máte balík otevřený v Peeku, Peek kontroluje až každých 10 minut, dokud odpovídá vlastní sledování ORLEN Paczka (pouze přes sledovací služby každou hodinu, každé 3 hodiny po klidném dni a až každých 15 minut v den doručení). ORLEN Paczka neuvádí den doručení a neskenuje balíky jako v rozvozu, takže Peek nikdy nepřepne na tempo dne doručení ani na 2minutové kontroly. Jinak kontroluje každou hodinu. Po 12 hodinách pouze s "Label created" nebo "Received by carrier", nebo po dvou dnech bez novinek, kontroluje každou hodinu, a každých 6 hodin po sedmi dnech u "Label created". Když má balík vypnutá oznámení a nikdo za poslední hodinu neotevřel Peek ani odkaz balíku, Peek ho kontroluje každých 6 hodin, i když je balík v rozvozu.
 
-Když je nejnovější sken čtyři dny starý a balík stále ukazuje "Label created", "Received by carrier" nebo "In transit", Peek ho označí dnem tohoto skenu, například "No tracking update since Mon 12 Oct". Stránka balíku pak uvádí "Parcels often go quiet on long flights, at customs or over a weekend." s odkazem "Get help from ORLEN Paczka" na kontaktní stránku ORLEN Paczka. Po třech týdnech bez nového skenu zobrazí "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+Když je nejnovější sken čtyři dny starý a balík stále ukazuje "Label created", "Received by carrier" nebo "In transit", Peek ho označí dnem tohoto skenu, například "No tracking update since Mon 12 Oct". Stránka balíku pak uvádí "Parcels often go quiet on long flights, at customs or over a weekend." s odkazem "Get help from ORLEN Paczka" na kontaktní stránku ORLEN Paczka. Po třech týdnech bez nového skenu zobrazí "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Zásilka, která je stále ve stavu "Label created", nedostane ani jednu z těchto poznámek: Peek napíše "The sender hasn’t handed it to ORLEN Paczka yet."
 
 Peek vás může upozorňovat pro "Every scan", "Important steps" nebo "Delivery only".
 
@@ -103,14 +103,14 @@ Máte **3 pracovní dny** od první SMS nebo e-mailu s 5- či 6místným kódem 
 
 ### Doručuje ORLEN Paczka do zahraničí (např. mezinárodní objednávky Vinted)?
 
-Samotná ORLEN Paczka doručuje pouze v rámci Polska (1 pracovní den pro 98 % balíků z e-shopů; 1–3 pracovní dny pro soukromé/Vinted balíky). Přeshraniční balíky Vinted zobrazují `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) a pokračují v aplikaci Vinted.
+Samotná ORLEN Paczka doručuje pouze v rámci Polska (1–3 pracovní dny pro balíky z e-shopů; 1–4 pracovní dny pro soukromé/Vinted balíky). Přeshraniční balíky Vinted zobrazují `Paczka przekazana do przewoźnika w innym kraju. Dalszą drogę możesz śledzić w aplikacji Vinted` (`Paczka w innym kraju`) a pokračují v aplikaci Vinted.
 
 ### Jak kontaktuji ORLEN Paczka nebo podám reklamaci?
 
 Zavolejte na polskou zákaznickou linku 22 33 33 999 (po–pá 7:00–22:00, so 9:00–19:00, ne 10:00–16:00 varšavského času) nebo použijte [kontaktní formulář](https://www.orlenpaczka.pl/formularz-kontaktowy/) / [reklamační formulář](https://www.orlenpaczka.pl/reklamacje/) (reklamace do 12 měsíců od podání, 7 dnů u skrytého poškození). U balíků Allegro Delivery kontaktujte Allegro.
 
 :::sources
-- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – kód pro vyzvednutí (5 nebo 6 číslic, SMS, e-mail, QR, aplikace), vyzvednutí jinou osobou, žádný kód, chybné telefonní číslo, 3 pracovní dny od první SMS či e-mailu a vrácení odesílateli nebo na podací místo, nedělní vyzvednutí, žádná dobírka, dodací lhůty (1 pracovní den pro 98 % balíků z e-shopů, 1–3 dny od soukromých odesílatelů a Vinted), vrácení peněz po 4 pracovních dnech, ztracené balíky, odpovědnost do 500 zł (soukromí zákazníci) a 5 000 zł (firmy), doručování pouze v Polsku, linka a provozní doba, žádné odkazy v SMS ani žádosti o platbu přes odkaz
+- [ORLEN Paczka: Najczęściej zadawane pytania](https://www.orlenpaczka.pl/faq/) – kód pro vyzvednutí (5 nebo 6 číslic, SMS, e-mail, QR, aplikace), vyzvednutí jinou osobou, žádný kód, chybné telefonní číslo, 3 pracovní dny od první SMS či e-mailu a vrácení odesílateli nebo na podací místo, nedělní vyzvednutí, žádná dobírka, dodací lhůty (1–3 pracovní dny pro balíky z e-shopů, 1–4 dny od soukromých odesílatelů a Vinted), vrácení peněz po 4 pracovních dnech, ztracené balíky, odpovědnost do 500 zł (soukromí zákazníci) a 5 000 zł (firmy), doručování pouze v Polsku, linka a provozní doba, žádné odkazy v SMS ani žádosti o platbu přes odkaz
 - [ORLEN Paczka: Kontakt](https://www.orlenpaczka.pl/kontakt/) – linka 22 33 33 999 a provozní doba (sobota do 19:00), odkaz na kontaktní formulář
 - [ORLEN Paczka: Reklamacje](https://www.orlenpaczka.pl/reklamacje/) – reklamační formulář pro odesílatele, příjemce a plátce; ztráta, poškození, zpoždění
 - [ORLEN: Automaty ORLEN Paczki zasilane energią słoneczną (17 April 2026)](https://www.orlen.pl/pl/o-firmie/media/komunikaty-prasowe/biezace/2026/kwieciec-2026/automaty-orlen-paczki-zasilane-energia-sloneczna-) – doručování do boxů a na výdejní místa v Polsku, doručení následující den, až 3 pracovní dny na vyzvednutí

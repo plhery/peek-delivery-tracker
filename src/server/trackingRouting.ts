@@ -406,6 +406,15 @@ const OWN_TURN_GRACE_MS = UNIVERSAL_SPACING_MS;
  */
 const FIRST_ROUND: readonly UniversalSource[] = ['ParcelsApp', '17TRACK'];
 const FIRST_ROUND_MS = DAY;
+/**
+ * Beside the filed carrier's label alone, a round asks two providers rather than all of them, these two first: the ones
+ * whose history most often brought news there, mostly the legs before the carrier's own. In the six weeks to
+ * 5 December 2026, 53 of the 4,162 checks that asked providers beside a label brought news: ParcelsApp's history in 27
+ * (of the 3,223 checks that asked it), 17TRACK's in 13 (of 3,565), Ship24's in 8 (of 2,713), Postal Ninja's in 5 (of
+ * 1,439), Track123's, Ordertracker's and UPU's in none (of 526, 283 and 241). Asking all of them cost about 3,700
+ * lookups a week, 15% of all, for under 1% that brought news.
+ */
+const LABEL_ROUND: readonly UniversalSource[] = ['ParcelsApp', '17TRACK'];
 const millis =(value: unknown): number => typeof value === 'string' && Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
 const iso = (value: number): string => new Date(value).toISOString();
 /**
@@ -2104,11 +2113,20 @@ export class TrackingRouter {
       && FIRST_ROUND.every((source) => sources.includes(source));
     const laterRound = (source: UniversalSource) => firstRound && !FIRST_ROUND.includes(source) && source !== priority
       && source !== preferred;
+    // Beside the filed carrier's label alone, a round makes two lookups (LABEL_ROUND): the provider the scraper puts
+    // first for the number's shape and the one that tracks the parcel come first, then ParcelsApp and 17TRACK. Another
+    // provider stands in only for one of these the check could not ask: its wait for the number, its service's pause, a
+    // postcode it waits for, or a setting or the carrier's plan that leaves it out.
+    const besideLabel = Boolean(partialDirect?.label);
+    const labelHeld = (source: UniversalSource) => besideLabel && !LABEL_ROUND.includes(source) && source !== priority
+      && source !== preferred;
+    const asksLater = (source: UniversalSource) => laterRound(source) || labelHeld(source);
     const offset = state.discovery_cursor % Math.max(1, rotation.length);
     const turned = [...rotation.slice(offset), ...rotation.slice(0, offset)].sort((a, b) => plan.rank(a) - plan.rank(b));
     const listed = [...new Set<UniversalSource>([...(priority ? [priority] : []), ...fuller, ...(preferred ? [preferred] : []), ...turned, ...sources])];
-    // The first round's providers come before those held back, so a check knows whether they could be asked.
-    const everyProvider = [...listed.filter((source) => !laterRound(source)), ...listed.filter(laterRound)];
+    // The first round's providers, and those a round beside a label asks first, come before those held back, so a check
+    // knows whether they could be asked.
+    const everyProvider = [...listed.filter((source) => !asksLater(source)), ...listed.filter(asksLater)];
     const ordered = sparse ? recheckSources(universalNumber, everyProvider, this.options.enablePostalNinja) : everyProvider;
     // When a scheduled check starting from the state this check leaves could first ask anyone, as
     // epoch milliseconds: the carrier asked first, and those detection and discovery point to,
@@ -2212,6 +2230,7 @@ export class TrackingRouter {
         || (scheduled && awaitsInput(source)) || (sparse && attempts > 0)) return null;
       if (source === 'Postal Ninja' && ninjaAfter.some((other) => !answeredEmpty.includes(other) && !pausing(other))) return null;
       if (laterRound(source) && !prefetchedUniversal.has(source) && !FIRST_ROUND.some((first) => pausing(first) || awaitsInput(first))) return null;
+      if (besideLabel && attempts >= LABEL_ROUND.length) return null;
       attemptedUniversal.add(source);
       // Asked now: what is recorded for it is what this ask finds.
       if (visit === 'again') heldUntil.delete(source);

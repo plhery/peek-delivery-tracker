@@ -3098,6 +3098,28 @@ describe('persistent tracking routing', () => {
       }
     });
 
+    it('asks two providers a round, ParcelsApp and 17TRACK first, another standing in for one the check can\'t ask', async () => {
+      fixedPlan('Ship24', 'Track123', 'ParcelsApp', '17TRACK');
+      const asked = async (routing: JsonObject = {}, cooling?: string) => {
+        const { router, direct, universal, health } = setup();
+        direct.mockResolvedValue(label());
+        universal.mockResolvedValue(label().result);
+        if (cooling) health.acquireTrackingProvider.mockImplementation(async (source: string) => source === cooling
+          ? { token: null, retry_at: '2026-09-10T18:00:00Z' } : { token: 'lease', retry_at: '2026-09-10T12:01:30Z' });
+        const result = await router.fetch(ups({ carrier_data: { routing: state({ configured_carrier: 'ups', ...routing }) } }), false);
+        expect(result).toMatchObject({ sourceCarrierId: 'ups', result: { current_stage: 'registered' } });
+        return universal.mock.calls.map(([source]) => source);
+      };
+      // The two, wherever the carrier's order puts them.
+      expect(await asked()).toEqual(['ParcelsApp', '17TRACK']);
+      // One in a cooldown, or waiting out its "not found" for the number: the next provider stands in for it.
+      expect(await asked({}, '17TRACK')).toEqual(['ParcelsApp', 'Ship24']);
+      expect(await asked({ failures: { ParcelsApp: { kind: 'not_found', count: 1, retry_at: '2026-09-11T12:00:00Z' } } }))
+        .toEqual(['17TRACK', 'Ship24']);
+      // The provider that tracks the parcel comes first, and one of the two after it.
+      expect(await asked({ preferred_provider: 'Ship24', preferred_number: '1Z999AA10123456784' })).toEqual(['Ship24', 'ParcelsApp']);
+    });
+
     it('asks no provider beside the label of a carrier that writes its timeline ahead', async () => {
       fixedPlan('ParcelsApp');
       const { router, direct, universal } = setup();

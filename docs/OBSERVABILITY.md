@@ -665,8 +665,8 @@ A provider may refuse a client that asks it too much, so the providers are a fal
 to shrink, and the dashboard's "Universal providers" row follows what is sent to them, not only
 what they answer. `metrics.provider_requests_daily` counts each provider's lookups per UTC day
 from the checks' audit rows (`tracking_sync_attempts.lookups`), with how they ended (history,
-none, a failure) and how many returned history in a check that changed the parcel, by why the
-check asked. A provider lookup our own pacing refused (`paced`) sent nothing and is not counted.
+none, a failure) and how many brought news, by why the check asked. A lookup brought news when a
+check that changed the parcel stored its history, so one at most per check. A provider lookup our own pacing refused (`paced`) sent nothing and is not counted.
 
 - `unseen`: the parcel had shown no scan, the kind a wrong number or an order number stays;
 - `no_adapter`: it is filed under no carrier, or under one whose own adapter answered no

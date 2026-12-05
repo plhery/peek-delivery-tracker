@@ -450,6 +450,11 @@ providers follow the legs before. Only a provider's progress replaces that answe
 has any, the providers are asked again 6 h after a round in which the carrier or a provider
 added a scan, 12 h after a round that added none and a day after a second such round
 (`routing.label_rounds`), each within its own backoff (a day for a number it does not know).
+A round makes two lookups, not one to each provider: the provider the number's shape puts first
+and the one serving the parcel come first, then ParcelsApp and 17TRACK, whose history most often
+brought news beside a label. Another stands in only for one of these the check can't ask (its
+wait for the number, its service's pause, a postcode it waits for, a setting or the carrier's
+plan that leaves it out), and a provider's progress ends the round at once.
 A round the provider serving the parcel sat out, in a cooldown or failing on the way, is not
 counted: the providers are asked again once it is free. The carrier is still asked on every check. A carrier that writes its timeline ahead (below) leaves the providers only its script to relay, so they are not asked beside its label. A younger label stands alone, and progress the
 parcel has shown stays (Older or regressing result, under Scenarios).

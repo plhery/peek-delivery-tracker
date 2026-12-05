@@ -54,7 +54,7 @@ Kad je najnoviji događaj problem (`Parcel Void`, `Parcel Disposal`, nepronađen
 
 ## SpeedX dostava, pokušaj dostave i preuzimanje
 
-**Paketi iz inostranstva.** SpeedX dostavlja i porudžbine poslate van SAD. Njegova prekogranična usluga može da ih preuzme na velikim američkim aerodromskim čvorištima i ocarini na američkoj carini sopstvenim posredovanjem pre sortiranja u dostavnu mrežu. Za carine i ko ih plaća pogledajte [paketi zadržani na carini](guide:customs).
+**Paketi iz inostranstva.** SpeedX dostavlja i porudžbine poslate iz inostranstva. Njegova prekogranična usluga može da ih preuzme na velikim američkim aerodromskim čvorištima i ocarini na američkoj carini sopstvenim posredovanjem pre sortiranja u dostavnu mrežu. Za carine i ko ih plaća pogledajte [paketi zadržani na carini](guide:customs).
 
 **Vikendi.** SpeedX dostavlja svuda gde posluje subotom od 8 do 20 časova po lokalnom vremenu, a nedeljom u nekim oblastima u isto vreme. Ne nudi vremenske termine dostave niti poruku kad je vozač u blizini.
 
@@ -88,9 +88,9 @@ Kanali SpeedX-a za primaoce u SAD, kako su navedeni na njegovoj [stranici za pod
 
 [Peek](/) odmah prepoznaje SpeedX iz SPX broja bilo kog oblika, ili iz linka tracking.speedx.io sa brojem u njemu.
 
-Čita sopstvenu stranicu za praćenje SpeedX-a i prikazuje status i svako skeniranje sa njegovim gradom na mapi u vreme koje je SpeedX zabeležio, plus vreme dostave i, kad ga stranica SpeedX-a navede, procenjeni dan dostave. Izostavlja vašu adresu i fotografiju dostave, pa za fotografiju pogledajte stranicu SpeedX-a. Kada SpeedX doda napomenu gde je paket ostavljen, red dostave je zadržava kako je napisana; na deljenom linku prikazuje samo "Delivered". Ostali redovi prikazuju se kako ih piše SpeedX, uključujući `Out for Delivery`. Nema predaje drugom prevozniku za praćenje.
+Čita sopstvenu stranicu za praćenje SpeedX-a i prikazuje status i svako skeniranje sa njegovim gradom na mapi u vreme koje je SpeedX zabeležio, plus vreme dostave i, kad ga stranica SpeedX-a navede, procenjeni dan dostave. Izostavlja fotografiju dostave, pa za nju pogledajte stranicu SpeedX-a. Dok je paket na putu, ruta na vašoj sopstvenoj mapi može da se završi u vašem gradu; deljeni linkovi ga ne prikazuju. Kada SpeedX doda napomenu gde je paket ostavljen, red dostave je zadržava kako je napisana; na deljenom linku prikazuje samo "Delivered". Ostali redovi prikazuju se kako ih piše SpeedX, uključujući `Out for Delivery`. Nema predaje drugom prevozniku za praćenje.
 
-Dok držite paket otvoren, ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, ili do svaka 2 minuta od 6:00 po lokalnom vremenu na dan kada SpeedX skenira paket za dostavu, dok god odgovara sopstveni alat SpeedX-a (samo preko servisa za praćenje, svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana); inače svakog sata. Može da vas obavesti kada se status promeni. Posle dva dana bez novosti (12 sati dok paket još prikazuje "Label created" ili "Received by carrier"), Peek proverava svakog sata, i na svakih 6 sati posle sedam dana bez novosti na "Label created". Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Posle četiri dana bez novog skeniranja dok paket prikazuje "Label created", "Received by carrier" ili "In transit", Peek kaže da je utihnuo i daje link ka stranici za podršku SpeedX-a ("Get help from SpeedX"). Ako stranica SpeedX-a ne odgovara, drugi izvori praćenja retko drže SpeedX pakete, pa možda neće biti ništa novo dok ne odgovori.
+Dok držite paket otvoren, ili na dan njegove dostave sa uključenim obaveštenjima, Peek proverava do svakih 10 minuta, ili do svaka 2 minuta od 6:00 po lokalnom vremenu na dan kada SpeedX skenira paket za dostavu, dok god odgovara sopstveni alat SpeedX-a (samo preko servisa za praćenje, svakog sata, svaka 3 sata posle mirnog dana i do svakih 15 minuta tog dana); inače svakog sata. Može da vas obavesti kada se status promeni. Posle dva dana bez novosti (12 sati dok paket još prikazuje "Label created" ili "Received by carrier"), Peek proverava svakog sata, i na svakih 6 sati posle sedam dana bez novosti na "Label created". Kada su obaveštenja za paket isključena i niko u poslednjih sat vremena nije otvorio Peek ni link paketa, Peek ga proverava na svakih 6 sati, čak i kada je paket na dostavi. Posle četiri dana bez novog skeniranja dok paket prikazuje "Label created", "Received by carrier" ili "In transit", Peek kaže da je utihnuo i daje link ka stranici za podršku SpeedX-a ("Get help from SpeedX"). Paket koji i dalje prikazuje "Label created" ne dobija takvu napomenu: Peek piše "The sender hasn’t handed it to SpeedX yet." Ako stranica SpeedX-a ne odgovara, drugi izvori praćenja retko drže SpeedX pakete, pa možda neće biti ništa novo dok ne odgovori.
 
 ## Pitanja o praćenju SpeedX-a
 
@@ -104,7 +104,7 @@ Ne od SpeedX-a: ne dozvoljava preuzimanje iz svojih centara, pa mora da dostavi 
 
 ### Koliko dugo SpeedX dostavlja?
 
-SpeedX ne objavljuje rok dostave za primaoce. Pošiljaocima prodaje dostavu sledećeg i drugog dana, a svaki procenjeni datum dolazi iz prodavnice, za koji SpeedX kaže da možda neće biti stvarni datum.
+SpeedX ne objavljuje rok dostave za primaoce. Pošiljaocima prodaje dostavu sledećeg dana i u roku od dva dana, a svaki procenjeni datum dolazi iz prodavnice, za koji SpeedX kaže da možda neće biti stvarni datum.
 
 ### Zašto moj broj za praćenje SpeedX ne radi?
 
@@ -113,7 +113,7 @@ Stranica za praćenje SpeedX-a kaže da pošiljalac možda još nije poslao poda
 :::sources
 - [SpeedX: Customer Service and Support](https://speedx.io/customer-service-and-support/) – prefiks SPX, pojmovnik, SMS, vikendi, potpis, fotografije, uputstva, promene adrese, bez preuzimanja, kašnjenja, paketi označeni dostavljenima prerano, reklamacije, povrati, telefon, imejl, radno vreme četbota
 - [SpeedX: Tracking](https://tracking.speedx.io/) – tekstovi statusa, napomene, kategorije, poruka za nepoznati broj, samo engleski
-- [SpeedX: Tech-Enabled Last Mile Delivery](https://speedx.io/) – pružalac poslednje milje, nalepnice koje pravi SpeedX, pokrivenost američkih ZIP kodova, usluge sledećeg i drugog dana, fotografije dokaza dostave
+- [SpeedX: Tech-Enabled Last Mile Delivery](https://speedx.io/) – pružalac poslednje milje, nalepnice koje pravi SpeedX, pokrivenost američkih ZIP kodova, usluge sledećeg dana i u roku od dva dana, fotografije dokaza dostave
 - [SpeedX: Cross-Border Shipping](https://speedx.io/cross-border-shipping/) – paketi iz inostranstva na američkim aerodromskim čvorištima, carinsko posredovanje, sortiranje u mrežu SpeedX-a
 - [SpeedX: About Us](https://speedx.io/about-us/) – osnovano 2022. u Njujorku, američki gradovi
 - [SpeedX: Privacy Policy](https://speedx.io/privacy-policy/) – Speed Xpress Inc., adresa New Hyde Park

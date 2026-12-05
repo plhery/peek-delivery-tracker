@@ -39,16 +39,16 @@ SpeedX:n seurantasivu on vain englanniksi. Nämä ovat rivit, jotka paketti ylee
 | `Processing at Designated Facility` | Lajiteltu siellä kuljettajan reitille. | "In transit" |
 | `Out for Delivery` | Kuljettajalla, ja matkalla luoksesi tänään. | "Out for delivery" |
 | `Attempted Delivery: No access` | Kuljettaja ei päässyt ovellesi: portti, kerrostalo, rakennustyömaa tai huono sää. | "Delivery attempted" |
-| `Delivered` | Toimitettu. Sivu kertoo, minne se jätettiin, esimerkiksi postihuoneeseen, sekä kuvan. | "Delivered" |
-| `Waiting for collection from Parcelshop` | Kierroksen jälkeen paketti jätettiin pakettikauppaan (parcelshop), jossa se odottaa noutoasi. | "Ready for pickup" |
-| `Self picked up from Parcelshop` | Paketti on noudettu pakettikaupasta. | "Delivered" |
+| `Delivered` | Toimitettu. Sivu kertoo, minne se jätettiin, esimerkiksi postihuoneeseen, ja näyttää kuvan. | "Delivered" |
+| `Waiting for collection from Parcelshop` | Kierroksen jälkeen paketti jätettiin noutopisteeseen (parcelshop), jossa se odottaa noutoasi. | "Ready for pickup" |
+| `Self picked up from Parcelshop` | Paketti on noudettu noutopisteestä. | "Delivered" |
 | `Parcel Void` | SpeedX merkitsi ongelman paketin kanssa. Kysy kaupalta. | "Needs attention" |
 | `Exception- Parcel not found at the sort facility` | Pakettia ei löytynyt lajittelukeskuksesta. Kysy kaupalta. | "Needs attention" |
 | `Parcel Disposal` | SpeedX ilmoitti ongelmasta eikä selitä sitä. Kysy kaupalta, mitä tapahtuu seuraavaksi. | "Needs attention" |
 
 Niin kauan kuin seuranta näyttää vain `Shipping Label Created`, SpeedX ei ole vastaanottanut pakettia: se on yhä kaupalla tai sen varastossa.
 
-Yrityksellä voi olla myös muita syitä, kuten `Attempted Delivery:Building Closed/Weekend/Holiday` suljetulle yritykselle; Peek näyttää senkin tilana "Delivery attempted". Yrityksen alle SpeedX lisää huomautuksen siitä, mitä tapahtuu seuraavaksi: `The package is undeliverable and schedule to redelivery` tarkoittaa, että se lähtee uudelleen jakeluun, `The package is undeliverable and return to facility` että se palaa toimipisteeseen. Peek näyttää huomautuksen sanamuodon perässä.
+Toimitusyrityksellä voi olla myös muita syitä, kuten `Attempted Delivery:Building Closed/Weekend/Holiday` suljetulle yritykselle; Peek näyttää senkin tilana "Delivery attempted". Toimitusyrityksen alle SpeedX lisää huomautuksen siitä, mitä tapahtuu seuraavaksi: `The package is undeliverable and schedule to redelivery` tarkoittaa, että se lähtee uudelleen jakeluun, `The package is undeliverable and return to facility` että se palaa toimipisteeseen. Peek näyttää huomautuksen sanamuodon perässä.
 
 Kun viimeisin tapahtuma on ongelma (`Parcel Void`, `Parcel Disposal`, kateissa oleva paketti), SpeedX luokittelee sen kategoriaan kuten `Last Mile Intercept` tai `Last Mile Undelivered`. SpeedX ei selitä näitä julkisesti: kysy kaupalta.
 
@@ -64,7 +64,7 @@ Kun viimeisin tapahtuma on ongelma (`Parcel Void`, `Parcel Disposal`, kateissa o
 
 **Epäonnistunut toimitus.** Jos toimitusyritys kirjattiin ja mielestäsi näin ei olisi pitänyt käydä, tarkista osoite kaupan verkkosivustolta ja lähetä sitten korjaukset tai ohjeet chatin kautta. SpeedX:n mukaan paketti tulisi silloin toimittaa uudelleen 1–2 arkipäivän kuluessa. SpeedX ei julkaise, kuinka monta yritystä se tekee tai kuinka kauan se säilyttää pakettia.
 
-**Nouto.** SpeedX sanoo, ettet voi noutaa pakettia sen toimipisteistä: sen täytyy toimittaa se. Jotkin paketit päätyvät silti kierroksen jälkeen pakettikauppaan (parcelshop): silloin historiassa näkyy `Waiting for collection from Parcelshop`, ja noudat paketin sieltä.
+**Nouto.** SpeedX sanoo, ettet voi noutaa pakettia sen toimipisteistä: sen täytyy toimittaa se. Jotkin paketit päätyvät silti kierroksen jälkeen noutopisteeseen (parcelshop): silloin historiassa näkyy `Waiting for collection from Parcelshop`, ja noudat paketin sieltä.
 
 ## SpeedX-paketti ei liiku, jäänyt toimittamatta tai kadonnut
 
@@ -88,9 +88,9 @@ SpeedX:n kanavat vastaanottajille Yhdysvalloissa sen [tukisivun](https://speedx.
 
 [Peek](/) tunnistaa SpeedX:n heti kummankin muotoisesta SPX-numerosta tai tracking.speedx.io-linkistä, jossa numero on.
 
-Se lukee SpeedX:n oman seurantasivun ja näyttää tilan sekä jokaisen skannauksen kaupunkeineen kartalla SpeedX:n kirjaamana aikana, lisäksi toimitusajan ja — kun SpeedX:n sivu sellaisen antaa — arvioidun toimituspäivän. Se jättää pois osoitteesi ja toimituskuvan, joten katso kuvaa SpeedX:n sivulta. Kun SpeedX lisää huomautuksen paikasta, johon paketti jätettiin, toimitusrivi säilyttää sen sellaisenaan; jaetulla linkillä näkyy vain "Delivered". Muut rivit näkyvät SpeedX:n kirjoittamassa muodossa, `Out for Delivery` mukaan lukien. Luovutusta toiselle kuljetusyhtiölle seurattavaksi ei ole.
+Se lukee SpeedX:n oman seurantasivun ja näyttää tilan sekä jokaisen skannauksen kaupunkeineen kartalla SpeedX:n kirjaamana aikana, lisäksi toimitusajan ja — kun SpeedX:n sivu sellaisen antaa — arvioidun toimituspäivän. Se jättää pois toimituskuvan, joten katso kuvaa SpeedX:n sivulta. Paketin ollessa matkalla oman karttasi reitti voi päättyä paikkakunnallesi; jaetut linkit eivät näytä sitä. Kun SpeedX lisää huomautuksen paikasta, johon paketti jätettiin, toimitusrivi säilyttää sen sellaisenaan; jaetulla linkillä näkyy vain "Delivered". Muut rivit näkyvät SpeedX:n kirjoittamassa muodossa, `Out for Delivery` mukaan lukien. Luovutusta toiselle kuljetusyhtiölle seurattavaksi ei ole.
 
-Kun pidät paketin auki tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa enintään 10 minuutin välein tai enintään 2 minuutin välein klo 6:00 paikallista aikaa alkaen päivänä, jona SpeedX skannaa paketin jakeluun, kunhan SpeedX:n oma seuranta vastaa (pelkkien seurantapalvelujen kautta kerran tunnissa, 3 tunnin välein hiljaisen päivän jälkeen ja enintään 15 minuutin välein samana päivänä); muulloin kerran tunnissa. Se voi ilmoittaa sinulle tilan muuttuessa. Kahden uutisettoman päivän jälkeen (12 tuntia, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa kerran tunnissa, ja 6 tunnin välein seitsemän uutisettoman päivän jälkeen tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Neljän päivän jälkeen ilman uutta skannausta paketin näyttäessä "Label created", "Received by carrier" tai "In transit" Peek kertoo sen hiljentyneen ja linkittää SpeedX:n tukisivulle ("Get help from SpeedX"). Jos SpeedX:n sivu ei vastaa, muilla seurantalähteillä on harvoin SpeedX-paketteja, joten mitään uutta ei ehkä ilmesty ennen kuin se taas vastaa.
+Kun pidät paketin auki tai sen toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa enintään 10 minuutin välein tai enintään 2 minuutin välein klo 6:00 paikallista aikaa alkaen päivänä, jona SpeedX skannaa paketin jakeluun, kunhan SpeedX:n oma seuranta vastaa (pelkkien seurantapalvelujen kautta kerran tunnissa, 3 tunnin välein hiljaisen päivän jälkeen ja enintään 15 minuutin välein samana päivänä); muulloin kerran tunnissa. Se voi ilmoittaa sinulle tilan muuttuessa. Kahden uutisettoman päivän jälkeen (12 tuntia, kun paketti näyttää yhä "Label created" tai "Received by carrier") Peek tarkistaa kerran tunnissa, ja 6 tunnin välein seitsemän uutisettoman päivän jälkeen tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Neljän päivän jälkeen ilman uutta skannausta paketin näyttäessä "Label created", "Received by carrier" tai "In transit" Peek kertoo sen hiljentyneen ja linkittää SpeedX:n tukisivulle ("Get help from SpeedX"). Paketti, joka on yhä tilassa "Label created", ei saa tätä ilmoitusta: Peek sanoo "The sender hasn’t handed it to SpeedX yet." Jos SpeedX:n sivu ei vastaa, muilla seurantalähteillä on harvoin SpeedX-paketteja, joten mitään uutta ei ehkä ilmesty ennen kuin se taas vastaa.
 
 ## Kysymyksiä SpeedX-seurannasta
 
@@ -100,7 +100,7 @@ Kyllä. SpeedX on New Yorkissa vuonna 2022 perustetun viimeisen mailin jakeluyht
 
 ### Voinko noutaa SpeedX-pakettini itse?
 
-Et SpeedX:ltä: se ei salli noutoa toimipisteistään, joten sen täytyy toimittaa paketti. Jos seuranta kuitenkin näyttää `Waiting for collection from Parcelshop`, paketti jätettiin kierroksen jälkeen pakettikauppaan ja noudat sen sieltä.
+Et SpeedX:ltä: se ei salli noutoa toimipisteistään, joten sen täytyy toimittaa paketti. Jos seuranta kuitenkin näyttää `Waiting for collection from Parcelshop`, paketti jätettiin kierroksen jälkeen noutopisteeseen ja noudat sen sieltä.
 
 ### Kauanko SpeedX:n toimitus kestää?
 

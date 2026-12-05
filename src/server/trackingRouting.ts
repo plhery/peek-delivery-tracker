@@ -1864,7 +1864,15 @@ export class TrackingRouter {
       const brand = carrierBrand(filed) ?? carrierBrand(declared);
       return (candidate: string) => candidate === filed || candidate === declared || Boolean(brand && carrierBrand(candidate) === brand);
     };
-    const recognitionOrder = (skip: (candidate: string) => boolean) => ({ hint: state.discovered_carrier, countryHint,
+    // The Add preflight's answer, which the first check shows without asking anyone: for an all-digit number whose
+    // shape several carriers share, their own lookups are asked first all the same, the carrier the answer names
+    // first. One that knows the number serves the parcel only when it agrees with that answer (probeAgrees).
+    const preflightAnswer = prefetchedUniversal.values().next().value as CarrierResult | undefined;
+    const probesFirst = Boolean(preflightAnswer) && /^\d+$/.test(number) && detected.confidence === 'low'
+      && detected.candidates.length > 1;
+    const preflightNamed = probesFirst && typeof preflightAnswer?.discovered_carrier === 'string'
+      ? preflightAnswer.discovered_carrier : undefined;
+    const recognitionOrder = (skip: (candidate: string) => boolean) => ({ hint: state.discovered_carrier ?? preflightNamed, countryHint,
       priorities: getRecognitionPriorities(number), skip });
     // Another of the `candidates` knew the number without the progress that files the parcel under it, or asks the owner
     // for an input: the last resorts are not asked.
@@ -1878,7 +1886,7 @@ export class TrackingRouter {
       const probe = state.candidate_probes?.[carrier];
       return probe && (!probe.asked_as || probe.asked_as === askedAs) ? millis(probe.retry_at) : 0;
     };
-    if (!prefetchedUniversal.size && recognizes(primary)) {
+    if ((!prefetchedUniversal.size || probesFirst) && recognizes(primary)) {
       const excluded = ownBrand(primary);
       const skip = (candidate: string) => excluded(candidate) || attemptedDirect.has(candidate)
           || probeTurn(candidate) > now().getTime()
@@ -1958,18 +1966,35 @@ export class TrackingRouter {
       // alone at the end of a check nothing else answered with more (labelAnswer).
       // Those whose lookup found the scans withheld (WITHHELD_REASON) are probed as their failure would be asked.
       const withheldScans = new Set<string>();
+      // Beside the Add preflight's answer, a carrier's own lookup serves the parcel only when that answer names no other
+      // carrier and, where both say where the parcel goes, the same country: another carrier's parcel with the same
+      // digits never shows. Otherwise the answer serves it, and the carrier is asked again at its turn.
+      const elsewhere = (value: RoutedResult) => {
+        const theirs = preflightAnswer?.destination_country, ours = value.result.destination_country;
+        return probesFirst && typeof theirs === 'string' && typeof ours === 'string' && theirs.trim().toUpperCase() !== ours.trim().toUpperCase();
+      };
       for (const outcome of outcomes) {
         if (outcome.needsInput || settleRecognition([outcome], now()).carrier !== outcome.carrier) continue;
+        if (preflightNamed && preflightNamed !== outcome.carrier) continue;
         const failure = state.failures[outcome.carrier];
         const retry = state.direct_retry_at;
+        const confirmation = (({ confirmed_carrier, confirmed_number, confirmed_tracking_url, confirmed_postcode, cleared_confirmation }) =>
+          ({ confirmed_carrier, confirmed_number, confirmed_tracking_url, confirmed_postcode, cleared_confirmation }))(state);
         const value = await tryDirect(outcome.carrier, true, undefined, true).catch((error: unknown) => {
           if (!(error instanceof RoutingDeferred)) throw error;
           return null;
         });
         if (attemptedDirect.has(outcome.carrier) && !pacedDirect.has(outcome.carrier)) probeContacts++;
-        if (value) {
+        if (value && !elsewhere(value)) {
           if (state.candidate_probes) delete state.candidate_probes[outcome.carrier];
           return persistResult(value, outcome.carrier);
+        }
+        // Set aside, it confirms nothing.
+        if (value) {
+          for (const [key, kept] of Object.entries(confirmation)) {
+            if (kept === undefined) delete state[key]; else state[key] = kept;
+          }
+          markLookup(outcome.carrier, 'set_aside_elsewhere');
         }
         if (state.failures[outcome.carrier] !== failure && state.failures[outcome.carrier]?.withheld) withheldScans.add(outcome.carrier);
         // Not adopted: the parcel's own schedule, not the carrier's failure.

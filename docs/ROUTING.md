@@ -47,7 +47,11 @@ available while the check runs, and the saved parcel continues the full lookup c
 Concurrent anonymous checks share work until their last caller cancels. A process-wide
 cache lets the first sync consume a fresh, number-bound history before acquiring another
 provider lease. This first result can be saved without waiting for speculative carrier
-confirmation; later checks retain the usual confirmation policy. Credentialed lookups bypass it. Browser confirmation keeps the same reuse
+confirmation; later checks retain the usual confirmation policy. An all-digit number whose shape
+several carriers share is the exception: the first check asks those carriers first, as carrier
+recognition does without the preflight's history, the carrier that history names first. One that
+knows the number serves the parcel only when the history names no other carrier and, where both say
+where the parcel goes, the same country (`set_aside_elsewhere` otherwise); else the history does. Credentialed lookups bypass it. Browser confirmation keeps the same reuse
 policy. These caches are transient; persisted routing remains the source of retry times.
 
 An explicit universal postcode requirement is retained separately from carrier inputs.
@@ -844,7 +848,7 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   of unqueried HTTP candidates when the first found none. Detection gives it three seconds of its own; the first check's batches share
   its HTTP budget, and later refreshes ask one batch. A carrier that answered the detect route over HTTP in the five
   minutes before is not asked again: the check takes that answer once
-  ([`preflightRecognition.ts`](../src/server/preflightRecognition.ts)). One that failed or ran out of time there is asked. Reused universal history still takes precedence over speculative confirmation.
+  ([`preflightRecognition.ts`](../src/server/preflightRecognition.ts)). One that failed or ran out of time there is asked. Reused universal history still takes precedence over speculative confirmation, except for an all-digit number several carriers' shapes fit (under Add preflight).
   A pasted number continues into that lookup when recognition
   finds no carrier or cannot answer, so the universals can retrieve its history. A typed
   number waits for Track. Multiple carrier matches and missing inputs still require a choice.

@@ -4589,6 +4589,58 @@ describe('universal preflight and recipient input', () => {
     expect(next.sourceCarrierId).toBe('dhl-express');
     expect(next.result.routing).not.toHaveProperty('carrier_named_at');
   });
+  it('asks the carriers an all-digit number fits before taking the Add preflight\'s history, and only one that agrees serves it', async () => {
+    const fedexNumber = '000000000011';
+    // ParcelsApp and Ship24 both answered the Add sheet.
+    const prefetched = (extra: Partial<CarrierResult> = {}) => vi.fn((source: string) => ['ParcelsApp', 'Ship24'].includes(source)
+      ? { ...history(), tracking_provider: source, ...extra } : undefined);
+    // The history names FedEx: FedEx's own lookup is asked first, and its parcel serves the check.
+    const named = setup();
+    named.router.options.takePrefetchedUniversal = prefetched({ discovered_carrier: 'fedex', destination_country: 'US' });
+    named.recognizeBrowser.mockResolvedValue({ known: true, lastActivityAt: time.toISOString() });
+    named.direct.mockImplementation(async (_parcel, carrier) => ({ ...directValue(carrier),
+      result: { ...history(), destination_country: 'US' } }));
+    const result = await named.router.fetch(parcel({ tracking_number: fedexNumber, created_at: time.toISOString() }), false);
+    expect(result.sourceCarrierId).toBe('fedex');
+    expect(result.result.routing).toMatchObject({ confirmed_carrier: 'fedex' });
+    expect(named.recognizeBrowser.mock.calls[0]?.[0]).toBe('fedex');
+    expect(named.universal).not.toHaveBeenCalled();
+    // The history names another carrier: none is asked for its parcel, and the history serves the check.
+    const other = setup();
+    other.router.options.takePrefetchedUniversal = prefetched({ discovered_carrier: 'brt' });
+    other.recognizeBrowser.mockResolvedValue({ known: true, lastActivityAt: time.toISOString() });
+    other.direct.mockImplementation(async (_parcel, carrier) => {
+      if (carrier === 'fedex') return directValue(carrier);
+      throw new NotFoundError(carrier);
+    });
+    const kept = await other.router.fetch(parcel({ tracking_number: fedexNumber, created_at: time.toISOString() }), false);
+    expect(other.direct).not.toHaveBeenCalledWith(expect.anything(), 'fedex');
+    expect(other.universal).not.toHaveBeenCalled();
+    expect(kept.sourceCarrierId).toBe('unknown');
+    expect(kept.result.routing).not.toHaveProperty('confirmed_carrier', 'fedex');
+    // The history names no carrier and sends the parcel elsewhere: FedEx's parcel is set aside and confirms nothing.
+    const abroad = setup();
+    abroad.router.options.takePrefetchedUniversal = prefetched({ destination_country: 'FR' });
+    abroad.recognizeBrowser.mockResolvedValue({ known: true, lastActivityAt: time.toISOString() });
+    abroad.direct.mockImplementation(async (_parcel, carrier) => ({ ...directValue(carrier),
+      result: { ...history(), destination_country: 'US' } }));
+    const set = await abroad.router.fetch(parcel({ tracking_number: fedexNumber, created_at: time.toISOString() }), false);
+    expect(abroad.direct).toHaveBeenCalledWith(expect.anything(), 'fedex');
+    expect(abroad.universal).not.toHaveBeenCalled();
+    expect(set.sourceCarrierId).toBe('unknown');
+    expect(set.result.routing).not.toHaveProperty('confirmed_carrier');
+    // The carrier the history names is asked first among those the digits fit.
+    const ranked = setup();
+    ranked.router.options.takePrefetchedUniversal = prefetched({ discovered_carrier: 'chronopost' });
+    await ranked.router.fetch(parcel({ tracking_number: '09412375068213', created_at: time.toISOString() }), false);
+    expect(ranked.recognize.mock.calls[0]?.[0]).toBe('chronopost');
+    // A number with letters keeps the preflight's history without asking anyone.
+    const letters = setup();
+    letters.router.options.takePrefetchedUniversal = prefetched({ discovered_carrier: 'fedex' });
+    await letters.router.fetch(parcel({ tracking_number: 'TEST1234', created_at: time.toISOString() }), false);
+    expect(letters.recognize).not.toHaveBeenCalled();
+    expect(letters.recognizeBrowser).not.toHaveBeenCalled();
+  });
   it('asks at the next run the carrier a prefetched label names, though the label files nothing', async () => {
     const value = setup();
     value.universal.mockRejectedValue(new RateLimitedError('ParcelsApp', 30 * 60_000));
@@ -4751,8 +4803,8 @@ describe('universal preflight and recipient input', () => {
     expect(result.result.tracking_provider).toBe('Ship24');
     expect(value.health.acquireTrackingProvider).not.toHaveBeenCalled();
     expect(value.universal).not.toHaveBeenCalled();
-    expect(value.recognize).not.toHaveBeenCalled();
-    expect(value.recognizeBrowser).not.toHaveBeenCalled();
+    // The carriers its digits fit were asked first, DHL Express, which the history names, among them; none knew it.
+    expect(value.recognize).toHaveBeenCalledWith('dhl-express', '1234567891', expect.anything());
     expect(value.direct).not.toHaveBeenCalled();
   });
   it.each(['ParcelsApp', '17TRACK'])('retains %s postcode requirements and keeps them out of global failure cooldowns', async provider => {

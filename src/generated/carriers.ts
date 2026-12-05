@@ -30000,6 +30000,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#12823d"
     },
     {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-urmarire-colet",
+      "title": "Urmărire Chunghwa Post (Taiwan Post): numere și statusuri",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-urmarire-colet",
@@ -30624,6 +30632,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ECMS Express проследяване: номера, статуси и доставка",
       "name": "ECMS Express",
       "color": "#12823d"
+    },
+    {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-prosledyavane-na-pratka",
+      "title": "Проследяване Chunghwa Post (Taiwan Post): номера и статуси",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
     },
     {
       "id": "jd-logistics",
@@ -31300,6 +31316,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#12823d"
     },
     {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-entopismos-dematos",
+      "title": "Εντοπισμός Chunghwa Post (Taiwan Post): αριθμοί, καταστάσεις",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-parakolouthisi",
@@ -31908,6 +31932,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ECMS Express praćenje: brojevi, skeniranja i tko dostavlja",
       "name": "ECMS Express",
       "color": "#12823d"
+    },
+    {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-pracenje-posiljke",
+      "title": "Chunghwa Post (Taiwan Post) praćenje: brojevi i statusi",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
     },
     {
       "id": "jd-logistics",
@@ -32520,6 +32552,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#12823d"
     },
     {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-sledenje-posiljki",
+      "title": "Sledenje Chunghwa Post (Taiwan Post): številke in statusi",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-sledenje-posiljki",
@@ -33120,6 +33160,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ECMS Express sekimas: numeriai, skenavimai ir pristatymas",
       "name": "ECMS Express",
       "color": "#12823d"
+    },
+    {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-siuntos-sekimas",
+      "title": "Chunghwa Post (Taiwan Post) sekimas: numeriai ir būsenos",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
     },
     {
       "id": "jd-logistics",
@@ -33756,6 +33804,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#12823d"
     },
     {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-sutijuma-sekosana",
+      "title": "Chunghwa Post (Taiwan Post) izsekošana: numuri un statusi",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
+    },
+    {
       "id": "jd-logistics",
       "catalog": "jd-logistics",
       "slug": "jd-logistics-sutijuma-izsekosana",
@@ -34364,6 +34420,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ECMS Express jälgimine: numbrid, skaneeringud ja tarne",
       "name": "ECMS Express",
       "color": "#12823d"
+    },
+    {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-paki-jalgimine",
+      "title": "Chunghwa Post (Taiwan Post) jälgimine: numbrid ja olekud",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
     },
     {
       "id": "jd-logistics",
@@ -34998,6 +35062,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "ECMS Express praćenje: brojevi, skeniranja i ko dostavlja",
       "name": "ECMS Express",
       "color": "#12823d"
+    },
+    {
+      "id": "chunghwa-post",
+      "catalog": "chunghwa-post",
+      "slug": "chunghwa-post-pracenje-posiljke",
+      "title": "Chunghwa Post (Taiwan Post) praćenje: brojevi i statusi",
+      "name": "Chunghwa Post",
+      "color": "#e8171f"
     },
     {
       "id": "jd-logistics",

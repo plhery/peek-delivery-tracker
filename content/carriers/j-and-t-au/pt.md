@@ -80,7 +80,7 @@ Um SMS da J&T com ligação para a foto de entrega pode ser verdadeiro; se poré
 
 ## Seguir encomendas da J&T Express Australia com o Peek
 
-O [Peek](/) identifica logo a J&T Express Australia a partir de um número `JTAU` («Transportadora detetada») ou de uma ligação `www.jtexpress.au/tracking` com `?q=` e um código `JTAU` (com outro número em `?q=`, lê esse número como se o tivesses colado isoladamente; se selecionares manualmente a J&T Australia para outro formato, indica que «não emite números como este»). Num código `JT` de 13 algarismos, o Peek consulta a J&T Express e serviços de seguimento.
+O [Peek](/) identifica logo a J&T Express Australia a partir de um número `JTAU` («Transportadora detetada») ou de uma ligação `www.jtexpress.au/tracking` com `?q=` e um código `JTAU` (com outro número em `?q=`, lê esse número como se o tivesses colado isoladamente; se selecionares manualmente a J&T Australia para outro formato, indica que «não emite números como este»). Num código `JT` de 13 algarismos, o Peek consulta a J&T Express China e serviços de seguimento.
 
 O Peek interroga o localizador oficial em `UTC` (`GMT+0000`) e converte o momento exato de cada leitura para o fuso do teu dispositivo («Horas no teu fuso horário: …»), guardando até às 100 mais recentes, sem mapa, data prevista, peso, contactos de agência nem foto de entrega (acessível pela ligação no SMS). Se o localizador da J&T falhar ou ainda não conhecer o número, o Peek recorre a serviços de seguimento.
 

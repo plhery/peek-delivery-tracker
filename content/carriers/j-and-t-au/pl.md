@@ -80,7 +80,7 @@ SMS od J&T z linkiem do zdjęcia doręczenia bywa prawdziwy; jeśli jednak wiado
 
 ## Śledzenie paczek J&T Express Australia w Peek
 
-[Peek](/) rozpoznaje J&T Express Australia natychmiast po numerze `JTAU` („Wykryty przewoźnik”) albo linku `www.jtexpress.au/tracking` z parametrem `?q=` i numerem `JTAU` (inny numer w `?q=` sprawdza tak, jakby wklejono go osobno; przy ręcznym wyborze dla innego układu informuje, że przewoźnik „nie wydaje takich numerów”). Dla 13-cyfrowych numerów `JT` Peek odpytuje J&T Express i serwisy śledzące.
+[Peek](/) rozpoznaje J&T Express Australia natychmiast po numerze `JTAU` („Wykryty przewoźnik”) albo linku `www.jtexpress.au/tracking` z parametrem `?q=` i numerem `JTAU` (inny numer w `?q=` sprawdza tak, jakby wklejono go osobno; przy ręcznym wyborze dla innego układu informuje, że przewoźnik „nie wydaje takich numerów”). Dla 13-cyfrowych numerów `JT` Peek odpytuje J&T Express Chiny i serwisy śledzące.
 
 Peek pobiera dane z oficjalnej wyszukiwarki w strefie `UTC` (`GMT+0000`) i przelicza dokładny moment każdego skanu na strefę Twojego urządzenia („Godziny w twojej strefie czasowej: …”), zachowując do 100 najnowszych wpisów, bez mapy, prognozy dostawy, wagi, danych oddziałów ani zdjęcia doręczenia (dostępnego pod linkiem z SMS-a). Gdy wyszukiwarka J&T nie odpowiada lub nie zna jeszcze numeru, Peek odpytuje serwisy śledzące.
 

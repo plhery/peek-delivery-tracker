@@ -80,7 +80,7 @@ Eine SMS mit Zustellfoto-Link von J&T kann echt sein; fordert eine Nachricht jed
 
 ## J&T Express Australia mit Peek verfolgen
 
-[Peek](/) erkennt J&T Express Australia sofort anhand einer `JTAU`-Nummer („Erkannter Paketdienst“) oder eines Links `www.jtexpress.au/tracking` mit `?q=` und einer `JTAU`-Nummer (enthält `?q=` eine andere Nummer, prüft Peek diese wie direkt eingefügt; bei manueller Wahl für andere Muster meldet Peek, dass J&T „vergibt keine Nummern wie diese“). Bei 13-stelligen `JT`-Nummern fragt Peek J&T Express und Ausweichdienste ab.
+[Peek](/) erkennt J&T Express Australia sofort anhand einer `JTAU`-Nummer („Erkannter Paketdienst“) oder eines Links `www.jtexpress.au/tracking` mit `?q=` und einer `JTAU`-Nummer (enthält `?q=` eine andere Nummer, prüft Peek diese wie direkt eingefügt; bei manueller Wahl für andere Muster meldet Peek, dass J&T „vergibt keine Nummern wie diese“). Bei 13-stelligen `JT`-Nummern fragt Peek J&T Express China und Ausweichdienste ab.
 
 Peek fragt J&Ts Tracker in `UTC` (`GMT+0000`) ab und stellt jeden Scanzeitpunkt in deiner Gerätezeitzone dar („Uhrzeiten in deiner Zeitzone: …“), begrenzt auf die neuesten 100 Scans, ohne Karte, Lieferprognose, Gewicht, Stationskontakte oder Zustellfoto (das über den SMS-Link abrufbar ist). Ist J&Ts Tracker nicht erreichbar oder kennt die Nummer noch nicht, zieht Peek Tracking-Dienste heran.
 

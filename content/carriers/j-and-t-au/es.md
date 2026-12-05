@@ -80,7 +80,7 @@ Un SMS de J&T con enlace a la foto de entrega puede ser legítimo, pero si te pi
 
 ## Seguir paquetes de J&T Express Australia con Peek
 
-[Peek](/) reconoce a J&T Express Australia de inmediato por el código `JTAU` («Transportista detectado») o por un enlace `www.jtexpress.au/tracking` con `?q=` y un número `JTAU` (con otro tipo de código en `?q=`, Peek lo lee como si lo hubieras pegado solo; si eliges J&T Australia a mano para otro formato, avisa de que «no emite números como este»). Con un código `JT` de 13 dígitos, Peek consulta a J&T Express y a servicios de seguimiento.
+[Peek](/) reconoce a J&T Express Australia de inmediato por el código `JTAU` («Transportista detectado») o por un enlace `www.jtexpress.au/tracking` con `?q=` y un número `JTAU` (con otro tipo de código en `?q=`, Peek lo lee como si lo hubieras pegado solo; si eliges J&T Australia a mano para otro formato, avisa de que «no emite números como este»). Con un código `JT` de 13 dígitos, Peek consulta a J&T Express China y a servicios de seguimiento.
 
 Peek consulta el rastreador oficial en `UTC` (`GMT+0000`) y muestra cada escaneo en la zona horaria de tu dispositivo («Horas en tu zona horaria: …»), conservando hasta los 100 más recientes, sin mapa, fecha prevista, peso, datos de oficina ni foto de entrega (visible desde el enlace del SMS). Cuando el rastreador de J&T falla o aún no conoce el código, Peek recurre a servicios de seguimiento.
 

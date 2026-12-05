@@ -4,8 +4,12 @@ import { clipNote } from '../lib/parcelNote';
 import { currentEvent, isFinal } from '../lib/stages';
 import type { CarrierId, Stage, SyncStatus } from '../types';
 import { forgetAllLinkNotes, forgetLinkNote } from './deviceNotes';
+import { deviceOrderCount } from './deviceOrders';
 import { deviceNoteFiles, deviceNoteFilesOf, forgetAllDeviceNoteFiles, forgetDeviceNoteFiles, moveDeviceNoteFiles } from './noteFiles';
 import { isParcelLinkId, type ParcelLinkView } from './linkModel';
+import { cleanParcelName } from './parcelName';
+
+export { cleanParcelName, MAX_NAME_LENGTH } from './parcelName';
 
 /**
  * "On this device": the parcels this browser looked up or opened through a
@@ -13,13 +17,11 @@ import { isParcelLinkId, type ParcelLinkView } from './linkModel';
  */
 export const RECENTS_STORAGE_KEY = 'sdt.peek.parcels.v1'; // gitleaks:allow -- public localStorage name
 /**
- * The list keeps a hundred parcels. A lookup's copy the service has forgotten makes way first, then
- * links opened from someone else: the owner key of a lookup of this device's own is the only way
- * to forget the parcel or keep it in an account.
+ * The list keeps a hundred parcels, less the orders the device keeps ([deviceOrders.ts](./deviceOrders.ts)). A
+ * lookup's copy the service has forgotten makes way first, then links opened from someone else: the owner key of a
+ * lookup of this device's own is the only way to forget the parcel or keep it in an account.
  */
 export const MAX_RECENTS = 100;
-/** The longest name a parcel can carry into an account. */
-export const MAX_NAME_LENGTH = 80;
 const eventName = 'peek-recents-change';
 /** What a parcel opened before its first scan keeps as seen: any scan is news after it. */
 export const SEEN_BEFORE_ANY_NEWS = '1970-01-01T00:00:00Z';
@@ -137,9 +139,11 @@ function read(): RecentParcel[] {
 
 function write(list: RecentParcel[], stranded: readonly Stored[] = load().stranded) {
   const ordered = [...list].sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt));
-  const owned = ordered.filter((recent) => recent.key).slice(0, MAX_RECENTS);
-  const viewed = ordered.filter((recent) => !recent.key && !recent.frozen).slice(0, Math.max(0, MAX_RECENTS - owned.length));
-  const frozen = ordered.filter((recent) => recent.frozen).slice(0, Math.max(0, MAX_RECENTS - owned.length - viewed.length));
+  // The orders take their room; an order is kept only while there is some, so a lookup's own copy always fits.
+  const most = Math.max(1, MAX_RECENTS - deviceOrderCount());
+  const owned = ordered.filter((recent) => recent.key).slice(0, most);
+  const viewed = ordered.filter((recent) => !recent.key && !recent.frozen).slice(0, Math.max(0, most - owned.length));
+  const frozen = ordered.filter((recent) => recent.frozen).slice(0, Math.max(0, most - owned.length - viewed.length));
   const kept = new Set([...owned, ...viewed, ...frozen]);
   const listed = new Set([...kept].map((recent) => recent.id));
   const saved: object[] = [
@@ -172,13 +176,6 @@ function subscribe(notify: () => void) {
   };
 }
 
-/** A name as a parcel can keep it: trimmed, without control characters, at most 80 characters. */
-export function cleanParcelName(value: string | null | undefined): string | null {
-  const name = [...(value ?? '').replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/g, ' ').trim()]
-    .slice(0, MAX_NAME_LENGTH).join('').trim();
-  return name || null;
-}
-
 /** The parcels of this device, newest first. */
 export function useRecents(): RecentParcel[] {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
@@ -188,9 +185,9 @@ export function recentFor(id: string): RecentParcel | null {
   return read().find((recent) => recent.id === id) ?? null;
 }
 
-/** How many more parcels the device can list before a new one pushes out an old one. */
+/** How many more parcels or orders the device can keep before a new parcel pushes out an old one. */
 export function recentsRoom(): number {
-  return Math.max(0, MAX_RECENTS - read().length);
+  return Math.max(0, MAX_RECENTS - read().length - deviceOrderCount());
 }
 
 /** The parcels this device holds the owner key of but cannot list. */

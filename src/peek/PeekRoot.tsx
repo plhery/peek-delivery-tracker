@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { trackAction } from '../lib/analytics';
 import { whenIdle } from '../lib/idle';
 import { AlertEveryParcel } from './alertsForAll';
+import { deviceOrderFor, forgetDeviceOrder } from './deviceOrders';
 import { FrontDoor, type TrackedParcel } from './FrontDoor';
 import { forgetParcelLink, type ParcelLinkView } from './links';
 import { parcelCode } from './parcelCode';
 import { NoticeToast } from './parcel/Toast';
-import { forgetRecent, halfTypedLookups, rememberParcel } from './recents';
+import { forgetRecent, halfTypedLookups, noteParcel, recentFor, rememberParcel } from './recents';
 import { openParcelLink, parcelLinkPath, useParcelLinkRoute } from './route';
 import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
@@ -63,12 +65,19 @@ export function PeekRoot({ session, serverLinkId = null }: {
     else void parcelCode.load().then(open, () => window.location.assign(parcelLinkPath(id)));
   }, []);
 
-  const onTracked = useCallback(({ id, key, response }: TrackedParcel) => {
+  const onTracked = useCallback(({ id, key, response, order }: TrackedParcel) => {
     // The start of this number, looked up here minutes ago and with no scan yet, was the number half typed: this
     // lookup takes its place, here and on the service.
     const halfTyped = halfTypedLookups(response.parcel.trackingNumber).filter((recent) => recent.id !== id);
+    // An order's number: the parcel takes the order's name and its note, and the order makes room for it.
+    const ordered = order ? deviceOrderFor(order) : null;
+    if (ordered) forgetDeviceOrder(ordered.id);
     // The owner key is given once: it is on the device before anything else happens.
-    rememberParcel({ id, key, view: response });
+    rememberParcel({ id, key, view: response, ...(ordered ? { name: ordered.name } : {}) });
+    if (ordered) {
+      if (ordered.note && !recentFor(id)?.note) noteParcel(id, ordered.note);
+      trackAction('order-number', 'success');
+    }
     for (const recent of halfTyped) {
       void forgetParcelLink(recent.id, recent.key).catch(() => undefined);
       forgetRecent(recent.id);

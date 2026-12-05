@@ -10,9 +10,10 @@ import { carrierInfo, displayedCarrierId, formatTrackingNumber } from '../../lib
 import { useSheetDialog } from '../../lib/modal';
 import { useParcels } from '../../store/ParcelsContext';
 import type { ParcelRepo } from '../../types';
+import { deviceOrderFor, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
 import { usePendingKeep } from '../pending';
 import { recentFor, useRecents, type RecentParcel } from '../recents';
-import { bringable, bringAlong, bringAlongInDemo, markOffered, type BroughtAlong } from './deviceParcels';
+import { bringable, bringableOrders, bringAlong, bringAlongInDemo, bringOrdersAlong, markOffered, type BroughtAlong } from './deviceParcels';
 import { parcelDetail, parcelHeadline } from './summary';
 import './BringAlong.css';
 
@@ -36,9 +37,30 @@ function Row({ recent, checked, onChange }: { recent: RecentParcel; checked: boo
   </label>;
 }
 
-function Sheet({ parcels, onBring, onClose }: {
+/** An order waiting for its number: its name, and that it waits. */
+function OrderRow({ order, checked, onChange }: { order: DeviceOrder; checked: boolean; onChange: (checked: boolean) => void }) {
+  const { t } = useI18n();
+  return <label className="peekp-bring__row peekp-bring__row--order">
+    <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+    <Icon name="hourglass" />
+    <span>
+      <strong>{order.name}</strong>
+      <small>{t('order.status')}</small>
+    </span>
+  </label>;
+}
+
+/** What the question offers: the device's parcels, then its orders. */
+interface Offer {
   parcels: RecentParcel[];
-  onBring: (chosen: RecentParcel[]) => Promise<void>;
+  orders: DeviceOrder[];
+}
+const NO_OFFER: Offer = { parcels: [], orders: [] };
+const offered = (offer: Offer) => offer.parcels.length + offer.orders.length;
+
+function Sheet({ offer, onBring, onClose }: {
+  offer: Offer;
+  onBring: (chosen: Offer) => Promise<void>;
   onClose: () => void;
 }) {
   const { t } = useI18n();
@@ -47,10 +69,15 @@ function Sheet({ parcels, onBring, onClose }: {
   const [working, setWorking] = useState(false);
   const [failed, setFailed] = useState(false);
   const [dialog, dismiss] = useSheetDialog<HTMLDivElement>(true, onClose, close, working);
-  const chosen = parcels.filter((recent) => !left.has(recent.id));
+  const chosen: Offer = { parcels: offer.parcels.filter((recent) => !left.has(recent.id)), orders: offer.orders.filter((order) => !left.has(order.id)) };
+  const choose = (id: string) => (checked: boolean) => setLeft((previous) => {
+    const next = new Set(previous);
+    if (checked) next.delete(id); else next.add(id);
+    return next;
+  });
 
   async function bring() {
-    if (working || !chosen.length) return;
+    if (working || !offered(chosen)) return;
     setWorking(true);
     setFailed(false);
     try {
@@ -70,16 +97,13 @@ function Sheet({ parcels, onBring, onClose }: {
       </div>
       <p className="sheet__intro" id="peekp-bring-body">{t('link.bring.body')}</p>
       <div className="peekp-bring__list">
-        {parcels.map((recent) => <Row key={recent.id} recent={recent} checked={!left.has(recent.id)} onChange={(checked) => setLeft((previous) => {
-          const next = new Set(previous);
-          if (checked) next.delete(recent.id); else next.add(recent.id);
-          return next;
-        })} />)}
+        {offer.parcels.map((recent) => <Row key={recent.id} recent={recent} checked={!left.has(recent.id)} onChange={choose(recent.id)} />)}
+        {offer.orders.map((order) => <OrderRow key={order.id} order={order} checked={!left.has(order.id)} onChange={choose(order.id)} />)}
       </div>
       {failed && <p className="sheet__error" role="alert">{t('link.bring.failed')}</p>}
       <div className="peekp-bring__actions">
-        <button type="button" className="button button--primary" disabled={working || !chosen.length} aria-busy={working} onClick={() => void bring()}>
-          {t('link.bring.add.many', { count: chosen.length })}
+        <button type="button" className="button button--primary" disabled={working || !offered(chosen)} aria-busy={working} onClick={() => void bring()}>
+          {t('link.bring.add.many', { count: offered(chosen) })}
         </button>
         <button type="button" className="text-button" disabled={working} onClick={dismiss}>{t('onboarding.notifications.notNow')}</button>
       </div>
@@ -96,16 +120,21 @@ const FULL_SAID_MS = 8_000;
 
 /**
  * Stands beside the deliveries of someone who just signed in, and asks once
- * about the other parcels this device followed. It waits for a parcel that
- * is being kept on its own, so that one is not asked about twice. A parcel the
- * account had no room for is asked about again another time.
+ * about the other parcels this device followed, and with `ordersToo` about the
+ * orders it kept. It waits for a parcel that is being kept on its own, so that
+ * one is not asked about twice. A parcel or an order the account had no room
+ * for is asked about again another time.
  */
-function BringAlong({ bring }: { bring: (parcels: RecentParcel[]) => Promise<BroughtAlong> }) {
+function BringAlong({ bring, ordersToo = false }: {
+  bring: (parcels: RecentParcel[], orders: DeviceOrder[]) => Promise<BroughtAlong>;
+  ordersToo?: boolean;
+}) {
   const { t } = useI18n();
   const { retryLoad } = useParcels();
   const recents = useRecents();
+  const orders = useDeviceOrders();
   const pendingId = usePendingKeep();
-  const [asked, setAsked] = useState<RecentParcel[] | null>(null);
+  const [asked, setAsked] = useState<Offer | null>(null);
   // What the account took, and how many parcels it had no room for.
   const [said, setSaid] = useState<{ brought: number; full: number } | null>(null);
   // Whether a parcel was being kept when the deliveries opened, and whether its word has had its moment.
@@ -116,9 +145,9 @@ function BringAlong({ bring }: { bring: (parcels: RecentParcel[]) => Promise<Bro
     const timer = setTimeout(() => setSettled(true), ASK_AFTER_KEEPING_MS);
     return () => clearTimeout(timer);
   }, [settled, pendingId]);
-  const candidates = asked ? [] : bringable(recents, pendingId);
+  const candidates: Offer = asked ? NO_OFFER : { parcels: bringable(recents, pendingId), orders: ordersToo ? bringableOrders(orders) : [] };
   // The list is fixed once the question is on screen: parcels do not come and go under it.
-  const parcels = asked ?? (pendingId || !settled || !candidates.length ? null : candidates);
+  const offer = asked ?? (pendingId || !settled || !offered(candidates) ? null : candidates);
 
   useEffect(() => {
     if (!said) return;
@@ -126,21 +155,21 @@ function BringAlong({ bring }: { bring: (parcels: RecentParcel[]) => Promise<Bro
     return () => clearTimeout(timer);
   }, [said]);
 
-  function close(shown: RecentParcel[], again: ReadonlySet<string> = new Set()) {
-    markOffered(shown.map((recent) => recent.id).filter((id) => !again.has(id)));
-    setAsked([]);
+  function close(shown: Offer, again: ReadonlySet<string> = new Set()) {
+    markOffered([...shown.parcels.map((recent) => recent.id), ...shown.orders.map((order) => order.id)].filter((id) => !again.has(id)));
+    setAsked(NO_OFFER);
   }
 
   return <>
-    {parcels && parcels.length > 0 && <Sheet parcels={parcels} onClose={() => close(parcels)} onBring={async (chosen) => {
-      setAsked(parcels);
+    {offer && offered(offer) > 0 && <Sheet offer={offer} onClose={() => close(offer)} onBring={async (chosen) => {
+      setAsked(offer);
       let outcome: BroughtAlong;
       try {
-        outcome = await bring(chosen);
+        outcome = await bring(chosen.parcels, chosen.orders);
       } catch (error) {
         // A request that failed after another answered: what that one kept is in the account, and no longer here to offer.
-        const still = parcels.filter((recent) => recentFor(recent.id));
-        if (still.length < parcels.length) {
+        const still: Offer = { parcels: offer.parcels.filter((recent) => recentFor(recent.id)), orders: offer.orders.filter((order) => deviceOrderFor(order.id)) };
+        if (offered(still) < offered(offer)) {
           setAsked(still);
           void retryLoad();
         }
@@ -148,7 +177,7 @@ function BringAlong({ bring }: { bring: (parcels: RecentParcel[]) => Promise<Bro
       }
       const { brought, refused } = outcome;
       const full = new Set(refused.filter(({ reason }) => reason === 'quota').map(({ id }) => id));
-      close(parcels, full);
+      close(offer, full);
       if (brought || full.size) setSaid({ brought, full: full.size });
       if (brought) void retryLoad();
     }} />}
@@ -162,12 +191,16 @@ function BringAlong({ bring }: { bring: (parcels: RecentParcel[]) => Promise<Bro
   </>;
 }
 
-/** After signing in: the account takes the chosen parcels with one request. */
+/** After signing in: the account takes the chosen parcels with one request, then the chosen orders one by one. */
 export function BringAlongParcels({ auth }: { auth: ApiAuth }) {
-  return <BringAlong bring={(parcels) => bringAlong(parcels, auth)} />;
+  return <BringAlong ordersToo bring={async (parcels, orders) => {
+    const brought = await bringAlong(parcels, auth);
+    const kept = await bringOrdersAlong(orders, auth);
+    return { brought: brought.brought + kept.brought, refused: [...brought.refused, ...kept.refused] };
+  }} />;
 }
 
-/** The demo's counterpart: the chosen parcels move into the demo deliveries. */
+/** The demo's counterpart: the chosen parcels move into the demo deliveries, which keep no orders. */
 export function BringAlongInDemo({ repo }: { repo: ParcelRepo }) {
   return <BringAlong bring={(parcels) => bringAlongInDemo(parcels, repo)} />;
 }

@@ -58,7 +58,7 @@ are virtual names, never real URLs.
   open carrier link, paste, scan, share-in, and a Shein package number's note, once as it shows
   for a parcel, on the web and on iPhone, iPad and Mac.
 - **Orders**: an order kept without a tracking number, renamed or removed, and its number added
-  (`order-add`, `order-edit`, `order-remove`, `order-number`).
+  (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device.
 - **Notes**: a parcel's private note saved or deleted, and a photo or PDF added or removed, in
   an account or on a guest's device. A file that did not join the note says why in one word
   (`reason`): too big (`too-big`), not a photo or PDF (`type`), the parcel's five files

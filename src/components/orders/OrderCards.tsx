@@ -21,7 +21,8 @@ export function OrderCards({ orders, onAddNumber, onChange, onRemove }: {
   </div>;
 }
 
-function OrderCard({ order, onAddNumber, onChange, onRemove }: {
+/** One order's card; a visitor's list on the front door draws its own orders with it. */
+export function OrderCard({ order, onAddNumber, onChange, onRemove }: {
   order: ApiParcelOrder;
   onAddNumber: (order: ApiParcelOrder) => void;
   onChange: (id: string, changes: { label: string; note: string | null }) => Promise<void>;

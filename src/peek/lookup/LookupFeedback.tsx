@@ -41,7 +41,7 @@ function around(sentence: (value: string) => string): [string, string] {
  * The carrier's line keeps its place and height from the moment a number is
  * read, whatever the carriers answer.
  */
-export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSuggestion }: {
+export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSuggestion, onKeepOrder }: {
   lookup: Lookup;
   /** How this visitor points, which decides how pasting by hand is explained. */
   pointer: 'touch' | 'keys';
@@ -50,6 +50,8 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
   onPickCarrier: () => void;
   /** Takes the suggested number instead of the typed one. */
   onSuggestion: (number: string) => void;
+  /** Keeps what was typed as the name of an order waiting for its number, when it can be one. */
+  onKeepOrder?: () => void;
 }) {
   const { t, locale } = useI18n();
   const { account, openDeliveries } = usePeekSession();
@@ -230,6 +232,12 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
 
     {found.placeholder && <DoorNote icon="receipt" tone="warm" urgent={state.raised}>
       <p>{t('tracking.failure.placeholderNumber')}</p>
+    </DoorNote>}
+
+    {/* Words without a number can name an order, whose number comes when the shop sends it. */}
+    {found.nothing && onKeepOrder && <DoorNote icon="hourglass">
+      <p>{t('order.hint')}</p>
+      <button type="button" className="door-note__action" onClick={onKeepOrder}>{t('order.keep')}</button>
     </DoorNote>}
 
     {found.nothing && <section className="door-shapes" aria-labelledby="door-shapes-title">

@@ -267,6 +267,14 @@ Key server modules:
     kept its parcel: another account signed in on the device leaves it alone. The apps do
     the same.
     Forgetting the parcel deletes both; a frozen copy keeps them. Neither ever reaches a link.
+  - A guest's orders without a tracking number stay in `localStorage` too
+    (`src/peek/deviceOrders.ts`): a name and a note, never sent to the public routes. They take
+    the device's places with its parcels, a hundred in all. The front door offers to keep words
+    it finds no number in as one; its card's "Add tracking number" runs the door's lookup, whose
+    parcel takes the order's name and its note (a note the parcel already has stays), and the
+    order goes. Signing in offers the orders with the device's parcels and keeps each with
+    `POST /api/orders`, then drops the device's copy; one the account has no room for stays, to
+    be offered again. The demo keeps none.
   - A lookup whose number starts with the number of one the browser, or the iPhone or Android
     app, looked up at most 10 minutes earlier replaces that one when it has no scan yet and
     no name or archive date from the device: it was the number half typed, and its link is

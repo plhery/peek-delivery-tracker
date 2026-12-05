@@ -21,5 +21,18 @@ describe('deviceExport', () => {
     expect(file.packages[0].link).toMatch(/^https:\/\/peek\.example\/p\//);
     expect(file.packages[1]).not.toHaveProperty('archivedAt');
     expect(JSON.stringify(file)).not.toContain('f'.repeat(64));
+    expect(file).not.toHaveProperty('orders');
+  });
+
+  it('lists the orders waiting for a tracking number after the parcels, as an account’s file does', () => {
+    const file = deviceExport([recent()], new Date('2026-11-19T08:00:00.000Z'), 'https://peek.example', [], [
+      { id: 'o1', name: 'Running shoes', note: 'Size 42', createdAt: '2026-11-18T09:00:00.000Z' },
+      { id: 'o2', name: 'Desk lamp', createdAt: '2026-11-18T10:00:00.000Z' },
+    ]);
+    expect(file.orders).toEqual([
+      { label: 'Running shoes', note: 'Size 42', created_at: '2026-11-18T09:00:00.000Z' },
+      { label: 'Desk lamp', note: null, created_at: '2026-11-18T10:00:00.000Z' },
+    ]);
+    expect(Object.keys(file)).toEqual(['exportedAt', 'mode', 'packages', 'orders']);
   });
 });

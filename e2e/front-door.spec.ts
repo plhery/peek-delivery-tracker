@@ -106,6 +106,25 @@ test('says what is wrong with the input: no number, an order number, a check dig
   await expect(page.getByText('LX999999987DE', { exact: true }).first()).toBeVisible();
 });
 
+test('keeps an order without a tracking number on the device and adds its number when the shop sends it', async ({ page }) => {
+  await openDoor(page);
+  await field(page).fill('Running shoes');
+  await field(page).press('Enter');
+  await page.getByRole('button', { name: 'Add without a number' }).click();
+  await expect(field(page)).toHaveValue('');
+  const order = device(page).getByRole('article', { name: 'Running shoes' });
+  await expect(order).toContainText('Waiting for a tracking number');
+
+  await order.getByRole('button', { name: 'Add tracking number' }).click();
+  await expect(page.locator('#door-for-order')).toContainText('Running shoes');
+  await field(page).fill('1ZDEMO202600000001');
+  await field(page).press('Enter');
+  await expect(page).toHaveURL(parcelAddress);
+  await page.goBack();
+  await expect(device(page).getByRole('link')).toContainText('Running shoes');
+  await expect(device(page).getByRole('article')).toHaveCount(0);
+});
+
 test('asks for the postcode a chosen carrier needs before opening the parcel', async ({ page }) => {
   await openDoor(page);
   await field(page).fill('DEMO447120');

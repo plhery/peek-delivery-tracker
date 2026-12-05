@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseE
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
 import { MaintenanceStrip } from '../../components/MaintenanceStrip';
+import { OrderCard } from '../../components/orders/OrderCards';
 import { NameWithMark } from '../../components/note/NoteMark';
 import { ListSearch, NoteMatch, SearchMarked, useListSearch, useNoteMatch } from '../../components/SearchMark';
 import { searchRanges } from '../../lib/searchMatch';
@@ -26,6 +27,7 @@ import type { Translate } from '../../lib/messages';
 import { pickupPoint } from '../../lib/pickupPoint';
 import { isFinal } from '../../lib/stages';
 import { maskedNumber } from '../links';
+import { changeDeviceOrder, forgetAllDeviceOrders, forgetDeviceOrder, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles, type DeviceNoteFile } from '../noteFiles';
 import { useMedia, useNow } from '../parcel/hooks';
 import { parcelDetail, parcelFreshness, parcelHeadline, parcelStage } from '../parcel/summary';
@@ -193,6 +195,37 @@ function found(recent: RecentParcel, files: readonly DeviceNoteFile[], query: st
   return parcelMatchesSearch({ ...parcel, label: recent.name ?? '', lastStatusText: parcelStatusLabel(parcel, t, locale), note }, query);
 }
 
+/** Whether an order answers a search: its name or its note. */
+function orderFound(order: DeviceOrder, query: string): boolean {
+  return searchRanges(order.name, query).length > 0 || searchRanges(order.note ?? '', query).length > 0;
+}
+
+/**
+ * The orders kept on this device, on the cards an account's orders have: Edit changes them here, and Add tracking
+ * number takes the door's field for the order's lookup.
+ */
+function DeviceOrders({ orders, onAddNumber, className = '' }: {
+  orders: readonly DeviceOrder[];
+  onAddNumber: (order: DeviceOrder) => void;
+  className?: string;
+}) {
+  if (!orders.length) return null;
+  return <ul className={`door-device__list door-orders ${className}`.trim()}>
+    {orders.map((order) => <li key={order.id}>
+      <OrderCard order={{ id: order.id, label: order.name, note: order.note ?? null, created_at: order.createdAt }}
+        onAddNumber={() => onAddNumber(order)}
+        onChange={async (id, { label, note }) => {
+          changeDeviceOrder(id, { name: label, note });
+          trackAction('order-edit', 'success');
+        }}
+        onRemove={(id) => {
+          forgetDeviceOrder(id);
+          trackAction('order-remove', 'success');
+        }} />
+    </li>)}
+  </ul>;
+}
+
 /** The parcels archived on this device, folded away at the end of the list. */
 function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
   const { t } = useI18n();
@@ -211,13 +244,16 @@ function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
 /**
  * "On this device": the parcels this browser looked up or opened, each in its
  * carrier's colours with its route. The one that matters now leads the list
- * on a card of its own, and the archived ones wait folded at its end. A longer
- * list can be searched, archived parcels included, and any downloads as a
- * file. They live in the browser only; forgetting them all also forgets, on
- * the server, the lookups this device made.
+ * on a card of its own, the orders still waiting for a tracking number follow
+ * the parcels, and the archived ones wait folded at its end. A longer list can
+ * be searched, archived parcels included, and any downloads as a file. They
+ * live in the browser only; forgetting them all also forgets, on the server,
+ * the lookups this device made.
  */
-export function DeviceParcels({ onSignIn, onForgotten, covered = false }: {
+export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = false }: {
   onSignIn: () => void;
+  /** An order's number is to be added: the door's field looks it up for the order. */
+  onAddNumber: (order: DeviceOrder) => void;
   /** The list is gone: the door takes the focus back. */
   onForgotten: () => void;
   /** A parcel's page lies over the list, and reads its parcel itself. */
@@ -226,6 +262,7 @@ export function DeviceParcels({ onSignIn, onForgotten, covered = false }: {
   const { t, locale } = useI18n();
   const { account } = usePeekSession();
   const recents = useRecents();
+  const orders = useDeviceOrders();
   const noteFiles = useAllDeviceNoteFiles();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
@@ -243,10 +280,14 @@ export function DeviceParcels({ onSignIn, onForgotten, covered = false }: {
   const list = useRef(recents);
   useEffect(() => { list.current = recents; });
   const listed = recents.length > 0;
+  // Orders alone keep the list on the door too.
+  const kept = listed || orders.length > 0;
   const active = useMemo(() => recents.filter((recent) => !recent.archivedAt), [recents]);
   const archived = recents.filter((recent) => recent.archivedAt);
-  const searchable = recents.length >= SEARCH_FROM;
-  const matches = searching && searchable && query.trim() ? recents.filter((recent) => found(recent, noteFiles, query, t, locale)) : null;
+  const searchable = recents.length + orders.length >= SEARCH_FROM;
+  const searched = searching && searchable && query.trim();
+  const matches = searched ? recents.filter((recent) => found(recent, noteFiles, query, t, locale)) : null;
+  const orderMatches = searched ? orders.filter((order) => orderFound(order, query)) : null;
   const watching = listed && !covered;
   useEffect(() => watching ? watchDeviceParcels(() => list.current) : undefined, [watching]);
   useEffect(() => { if (asking) question.current?.focus(); }, [asking]);
@@ -262,14 +303,16 @@ export function DeviceParcels({ onSignIn, onForgotten, covered = false }: {
   async function forget() {
     setForgetting({ done: 0, count: 0 });
     setFailed(false);
-    const kept = await forgetDeviceParcels(list.current, (done, count) => setForgetting({ done, count }));
+    // The orders are this browser's alone: nothing waits for the server.
+    forgetAllDeviceOrders();
+    const left = await forgetDeviceParcels(list.current, (done, count) => setForgetting({ done, count }));
     setForgetting(null);
     setAsking(false);
-    setFailed(kept > 0);
-    if (!kept) onForgotten();
+    setFailed(left > 0);
+    if (!left) onForgotten();
   }
 
-  if (!listed && !stranded) return null;
+  if (!kept && !stranded) return null;
   const shown = new Map(delivered.arranged.map((parcel) => [parcel.id, parcel]));
   const led = leadParcel(active.map((recent) => ({ ...recent, snapshot: { ...recent.snapshot, parcel: shown.get(recent.id) ?? recent.snapshot.parcel } })));
   const lead = active.find((recent) => recent.id === led?.id) ?? null;
@@ -282,7 +325,7 @@ export function DeviceParcels({ onSignIn, onForgotten, covered = false }: {
           aria-label={t(searching ? 'view.hideSearch' : 'view.search')} onClick={() => searching ? closeSearch() : setSearching(true)}>
           <Icon name="search" />
         </button>}
-        {listed && <button type="button" className="door-device__icon" aria-label={t('account.export')} onClick={() => void downloadDeviceExport(recents)}>
+        {kept && <button type="button" className="door-device__icon" aria-label={t('account.export')} onClick={() => void downloadDeviceExport(recents, orders)}>
           <Icon name="download" />
         </button>}
         <button type="button" className="door-device__forget" onClick={() => { setFailed(false); setAsking(true); }}>{t('door.recents.forgetAll')}</button>
@@ -295,12 +338,12 @@ export function DeviceParcels({ onSignIn, onForgotten, covered = false }: {
         <input type="search" autoFocus value={query} placeholder={t('view.searchPlaceholder')} enterKeyHint="search" autoComplete="off"
           onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === 'Escape') closeSearch(); }} />
       </label>
-      <p className="sr-only" aria-live="polite">{matches && t('view.shown', { count: matches.length })}</p>
+      <p className="sr-only" aria-live="polite">{matches && t('view.shown', { count: matches.length + (orderMatches?.length ?? 0) })}</p>
     </div>}
     {asking && <div ref={question} className="door-device__question" role="group" aria-labelledby="door-device-question" tabIndex={-1}>
       <p id="door-device-question" aria-live="polite">{forgetting && forgetting.count > 1
         ? t('door.recents.forgetting', forgetting)
-        : t('door.recents.forget.many', { count: recents.length + stranded })}</p>
+        : t('door.recents.forget.many', { count: recents.length + stranded + orders.length })}</p>
       <div>
         <button type="button" className="door-device__cancel" disabled={!!forgetting} onClick={() => setAsking(false)}>{t('common.cancel')}</button>
         <button type="button" className="door-device__confirm" disabled={!!forgetting} onClick={() => void forget()}>{t('door.recents.forget.yes')}</button>
@@ -309,19 +352,21 @@ export function DeviceParcels({ onSignIn, onForgotten, covered = false }: {
     {failed && <p className="door-message" role="alert">{t('door.recents.forget.failed')}</p>}
     {down && listed && <MaintenanceStrip notice={down} at={deviceListReadAt(recents)} />}
     {/* A search lists what it found in the list's order, archived parcels said so, and no card leads. */}
-    {matches && (matches.length
-      ? <ListSearch.Provider value={query}><ul className="door-device__list door-device__found">
+    {matches && (matches.length || orderMatches?.length
+      ? <ListSearch.Provider value={query}><ul className="door-device__list door-device__found" hidden={!matches.length}>
         {matches.map((recent) => <li key={recent.id}><DeviceParcel recent={recent} archived={!!recent.archivedAt} /></li>)}
       </ul></ListSearch.Provider>
       : <p className="door-message">{t('view.noResultsTitle')}</p>)}
+    {orderMatches && <DeviceOrders orders={orderMatches} onAddNumber={onAddNumber} className="door-device__found" />}
     <ul ref={cards} className="door-device__list" hidden={!active.length || !!matches}>
       {lead && <li key={lead.id} className="door-device__lead"><LeadParcel recent={lead} arrived={arrived(lead)} /></li>}
       {active.filter((recent) => recent !== lead).map((recent) => <li key={recent.id}><DeviceParcel recent={recent} arrived={arrived(recent)} /></li>)}
     </ul>
+    {!matches && <DeviceOrders orders={orders} onAddNumber={onAddNumber} />}
     {archived.length > 0 && !matches && <ArchivedParcels archived={archived} />}
     <p className="door-aside">
       {t('door.recents.kept')}
-      {account !== 'signed-in' && listed && <>{' '}<button type="button" className="door-link" onClick={onSignIn}>{t('door.recents.signIn')}</button></>}
+      {account !== 'signed-in' && kept && <>{' '}<button type="button" className="door-link" onClick={onSignIn}>{t('door.recents.signIn')}</button></>}
       {movable && <>{account !== 'signed-in' ? <span aria-hidden="true"> · </span> : ' '}<button type="button" className="door-link" onClick={() => { trackAction('parcels-move', 'started'); setMoving(true); }}>{t('door.recents.move')}</button></>}
     </p>
     {moving && <MoveSheet recents={recents} onClose={() => setMoving(false)} />}

@@ -16,6 +16,7 @@ import { forgetDeviceChecks } from './lookup/deviceList';
 import { LookupVerificationError } from './lookup/verification';
 import { takePendingAdd } from './pendingAdd';
 import { addDeviceNoteFile, resetDeviceNoteFilesForTests } from './noteFiles';
+import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOrders';
 import { archiveRecent, forgetAllRecents, markRecentSeen, noteParcel, recentFor, RECENTS_STORAGE_KEY, rememberParcel, renameParcel } from './recents';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
@@ -91,6 +92,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
   forgetAllRecents();
+  forgetAllDeviceOrders();
   forgetDeviceChecks();
   localStorage.removeItem(POSTCODES_STORAGE_KEY);
   history.replaceState(null, '', '/');
@@ -1709,5 +1711,112 @@ describe('FrontDoor: for someone signed in', () => {
     expect(note).toHaveTextContent('Add this one from your deliveries.');
     await user.click(within(note).getByRole('button', { name: 'My deliveries' }));
     expect(openDeliveries).toHaveBeenCalledOnce();
+  });
+});
+
+describe('FrontDoor: orders without a tracking number', () => {
+  const card = (name: string) => within(screen.getByRole('region', { name: 'On this device' })).getByRole('article', { name });
+
+  it('keeps words without a number as an order on this device, listed on a card that waits for its number', async () => {
+    const { user, field } = door();
+    await user.type(field, 'Running shoes{Enter}');
+    expect(screen.getByRole('alert')).toHaveTextContent(notFound);
+    const offer = screen.getByRole('note');
+    expect(offer).toHaveTextContent('No tracking number yet? Give it a name and add the number when the shop sends it.');
+    await user.click(within(offer).getByRole('button', { name: 'Add without a number' }));
+    expect(deviceOrders()).toMatchObject([{ name: 'Running shoes' }]);
+    expect(field).toHaveValue('');
+    expect(field).toHaveFocus();
+    expect(screen.queryByText(notFound)).not.toBeInTheDocument();
+    const kept = card('Running shoes');
+    expect(kept).toHaveTextContent('Waiting for a tracking number');
+    expect(within(kept).getByRole('button', { name: 'Add tracking number' })).toBeVisible();
+    // The list stands for the device's orders as for its parcels: Pip makes way, and signing in keeps them.
+    expect(document.querySelector('.door-pip')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Sign in to keep them on all your devices' })).toBeVisible();
+    expect(mocks.lookup).not.toHaveBeenCalled();
+  });
+
+  it('offers no order for a pasted message, a link or a name too long', async () => {
+    const { user, field } = door();
+    await user.click(field);
+    await user.paste('Your order has shipped.\nThanks for shopping with us.');
+    await screen.findByText(notFound);
+    expect(screen.queryByRole('button', { name: 'Add without a number' })).toBeNull();
+    await user.clear(field);
+    await user.paste('https://shop.example/account/orders');
+    await waitFor(() => expect(screen.queryByText(notFound)).toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: 'Add without a number' })).toBeNull();
+    await user.clear(field);
+    await user.paste('word '.repeat(20));
+    await waitFor(() => expect(screen.queryByText(notFound)).toBeInTheDocument());
+    expect(screen.queryByRole('button', { name: 'Add without a number' })).toBeNull();
+  });
+
+  it('adds an order’s number through the field: a lookup like any other, handed over with the order', async () => {
+    const order = keepDeviceOrder('Running shoes', 'Size 42')!;
+    const { user, field } = door();
+    await user.click(within(card('Running shoes')).getByRole('button', { name: 'Add tracking number' }));
+    const strip = document.getElementById('door-for-order')!;
+    expect(strip).toHaveTextContent('Running shoes · Add tracking number');
+    expect(field).toHaveFocus();
+    expect(field).toHaveAccessibleDescription('Running shoes · Add tracking number');
+    await user.type(field, UPS);
+    const submit = document.querySelector<HTMLButtonElement>('.door-action button[type=submit]')!;
+    expect(submit).toHaveTextContent('Add tracking number');
+    await user.click(submit);
+    await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+    expect(onTracked).toHaveBeenCalledWith(expect.objectContaining({ id: LINK_ID, key: OWNER_KEY, order: order.id }));
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups' }, expect.any(AbortSignal));
+  });
+
+  it('goes back to an ordinary lookup when the order is let go, or removed', async () => {
+    keepDeviceOrder('Running shoes');
+    const { user, field } = door();
+    await user.click(within(card('Running shoes')).getByRole('button', { name: 'Add tracking number' }));
+    expect(document.querySelector('.door-action button[type=submit]')).toHaveTextContent('Add tracking number');
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(document.getElementById('door-for-order')).toBeNull();
+    expect(document.querySelector('.door-action button[type=submit]')).toHaveTextContent('Track');
+    await user.click(within(card('Running shoes')).getByRole('button', { name: 'Add tracking number' }));
+    await user.click(within(card('Running shoes')).getByRole('button', { name: 'Edit' }));
+    await user.click(screen.getByRole('button', { name: 'Remove' }));
+    expect(deviceOrders()).toEqual([]);
+    expect(document.getElementById('door-for-order')).toBeNull();
+    await user.type(field, `${UPS}{Enter}`);
+    await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+    expect(onTracked.mock.calls[0][0]).not.toHaveProperty('order');
+  });
+
+  it('renames an order and changes its note in place', async () => {
+    keepDeviceOrder('Running shoes');
+    const { user } = door();
+    await user.click(within(card('Running shoes')).getByRole('button', { name: 'Edit' }));
+    const name = screen.getByRole('textbox', { name: 'Name' });
+    await user.clear(name);
+    await user.type(name, 'Trail shoes');
+    await user.type(screen.getByRole('textbox', { name: /Note/ }), 'Size 42');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    expect(deviceOrders()).toMatchObject([{ name: 'Trail shoes', note: 'Size 42' }]);
+    expect(card('Trail shoes')).toHaveTextContent('Size 42');
+  });
+
+  it('finds orders by their name or note, and forgets them with the parcels', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    keepDeviceOrder('Running shoes', 'From the outlet');
+    keepDeviceOrder('Desk lamp');
+    keepDeviceOrder('Books');
+    keepDeviceOrder('Plant pots');
+    const { user } = door();
+    const list = screen.getByRole('region', { name: 'On this device' });
+    await user.click(within(list).getByRole('button', { name: 'Search parcels' }));
+    await user.type(within(list).getByRole('searchbox'), 'outlet');
+    expect(within(list).getAllByRole('article').map((found) => found.getAttribute('aria-label'))).toEqual(['Running shoes']);
+    expect(within(list).queryAllByRole('link')).toHaveLength(0);
+    await user.click(within(list).getByRole('button', { name: 'Hide search' }));
+    await user.click(within(list).getByRole('button', { name: 'Forget all' }));
+    await user.click(within(screen.getByRole('group', { name: 'Forget these 5 parcels?' })).getByRole('button', { name: 'Forget' }));
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'On this device' })).not.toBeInTheDocument());
+    expect(deviceOrders()).toEqual([]);
   });
 });

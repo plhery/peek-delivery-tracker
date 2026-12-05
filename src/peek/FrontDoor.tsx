@@ -35,8 +35,9 @@ import { DOOR_STOPS, doorStops } from './lookup/stops';
 import { useLookup, type Relinking } from './lookup/useLookup';
 import { LookupVerification } from './lookup/LookupVerification';
 import { parcelCode } from './parcelCode';
+import { keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
-import { useRecents } from './recents';
+import { cleanParcelName, MAX_NAME_LENGTH, recentsRoom, useRecents } from './recents';
 import { usePeekSession } from './session';
 import { UnlockSheet, type UnlockReason } from './Unlock';
 import './FrontDoor.css';
@@ -50,6 +51,15 @@ export interface TrackedParcel {
   key: string;
   carrier: CarrierId;
   response: ParcelLinkView;
+  /** The device's order this lookup adds the number of: the parcel takes its name and note. */
+  order?: string;
+}
+
+/** Words that can name an order: one line, short enough for a name, and not a link. */
+function orderName(text: string): string | null {
+  const typed = text.trim();
+  if (!typed || /[\r\n]/.test(typed) || [...typed].length > MAX_NAME_LENGTH || /:\/\/|^www\./i.test(typed)) return null;
+  return cleanParcelName(typed);
 }
 
 /**
@@ -75,16 +85,22 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const mine = account === 'signed-in' && openDeliveries;
   const initial = email?.trim().charAt(0).toUpperCase();
   const recents = useRecents();
-  // With parcels on this device the first screen is theirs: the field, then the list.
-  const firstVisit = recents.length === 0;
+  const orders = useDeviceOrders();
+  // With parcels or orders on this device the first screen is theirs: the field, then the list.
+  const firstVisit = recents.length === 0 && orders.length === 0;
   // Their list, with its routes, is code a first visit comes without.
   const screens = parcelCode.useCode(!firstVisit);
   // The buttons wait for the page to be live; what was typed into the field before that stays.
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   // A parcel's page that hands its number back for its carrier to be chosen names its link, which the choice moves.
   const relinking = useRef<Relinking | null>(null);
+  // The order whose number the field is for, from its card's Add tracking number, until the lookup answers.
+  const [orderId, setOrderId] = useState<string | null>(null);
+  const filling = orderId ? orders.find((order) => order.id === orderId) ?? null : null;
+  const filled = useRef<string | null>(null);
+  useEffect(() => { filled.current = filling?.id ?? null; });
   const lookup = useLookup(useCallback(({ id, key, view }: ParcelLookup) =>
-    onTracked({ id, key, carrier: view.parcel.carrier, response: view }), [onTracked]), relinking);
+    onTracked({ id, key, carrier: view.parcel.carrier, response: view, ...(filled.current ? { order: filled.current } : {}) }), [onTracked]), relinking);
   const { state, found: surveyed, retryIn, send } = lookup;
   // What signing in unlocks is asked here, over the door, and what was typed waits for the deliveries' add sheet.
   const [unlock, setUnlock] = useState<UnlockReason | null>(null);
@@ -125,6 +141,25 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     else onSignIn();
   };
   const written = Boolean(state.text.trim());
+  // Words without a number can be kept as an order, while the device has room for one.
+  const keepable = found.nothing && !filling ? orderName(state.text) : null;
+  const keepOrder = keepable && recentsRoom() > 0 ? () => {
+    const kept = keepDeviceOrder(keepable);
+    trackAction('order-add', kept ? 'success' : 'error');
+    if (!kept) return;
+    if (field.current) field.current.value = '';
+    send({ type: 'edit', text: '', via: 'typing' });
+    field.current?.focus();
+  } : undefined;
+  /** An order's Add tracking number: the field takes its number, and its lookup gives the parcel the order's name. */
+  const addNumber = useCallback((order: DeviceOrder) => {
+    setOrderId(order.id);
+    if (field.current) field.current.value = '';
+    touch();
+    send({ type: 'edit', text: '', via: 'typing' });
+    form.current?.scrollIntoView?.({ block: 'center', behavior: still ? 'instant' : 'smooth' });
+    field.current?.focus({ preventScroll: true });
+  }, [send, still, touch]);
   const beat = useSampleLoop(SAMPLE_COUNT, ready && firstVisit && !touched && !written && !unboxing && !still && live && !covered);
 
   // While a saved sign-in is still being looked for, or a parcel's page lies over the door, nobody is looking at it.
@@ -292,7 +327,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     : found.several.length ? t('door.several.track')
       : found.onDevice ? t('link.open')
         : choosingCarrier && state.carrier !== 'auto' ? t('door.ambiguous.track', { carrier: carrier.name })
-          : state.trouble?.kind === 'server' || state.trouble?.kind === 'offline' ? t('app.tryAgain') : t('peek.track');
+          : state.trouble?.kind === 'server' || state.trouble?.kind === 'offline' ? t('app.tryAgain') : t(filling ? 'order.addNumber' : 'peek.track');
   // On a phone the button stands at the foot of the screen once there is something to track.
   const idle = !written || busy || found.need === 'number' || found.need === 'order' || found.need === 'code' || found.need === 'account';
   const invalid = found.nothing || Boolean(found.typo) || (state.trouble?.kind === 'validation' && !found.fields.length);
@@ -333,13 +368,18 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
           <h1 id="door-title">{t('peek.title')}</h1>
           {firstVisit && <p className="door-lead">{t('landing.lead')}</p>}
           <form ref={form} className="door-form" noValidate onSubmit={track}>
+            {filling && <p id="door-for-order" className="door-for-order">
+              <Icon name="hourglass" />
+              <span className="door-for-order__text"><strong>{filling.name}</strong> · {t('order.addNumber')}</span>
+              <button type="button" className="door-for-order__cancel" aria-label={t('common.cancel')} onClick={() => setOrderId(null)}><Icon name="close" /></button>
+            </p>}
             <div className="door-entry">
               <div className="door-field" data-invalid={invalid || undefined}>
                 <label htmlFor="door-tracking" className="sr-only">{t('add.tracking')}</label>
                 <span className="door-field__input" hidden={opening}><textarea ref={field} id="door-tracking" rows={1} placeholder={t('add.trackingPlaceholder')}
                   data-number={looksLikeNumber(state.text) || undefined} readOnly={busy}
                   autoComplete="off" autoCapitalize="characters" autoCorrect="off" spellCheck={false} enterKeyHint="go"
-                  aria-describedby={invalid ? 'door-message' : undefined} aria-invalid={invalid ? true : undefined}
+                  aria-describedby={[filling && 'door-for-order', invalid && 'door-message'].filter(Boolean).join(' ') || undefined} aria-invalid={invalid ? true : undefined}
                   onFocus={touch}
                   onPaste={() => {
                     pasting.current = true;
@@ -373,7 +413,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             {/* The carrier's line has its place from the start, so neither a sample nor an answer moves what is below. */}
             <div className="door-says">
               {firstVisit && !written && <SampleLine beat={beat} />}
-              <LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} pointer={pointer} onUnlock={unlockFor} onPickCarrier={() => setPicking(true)} onSuggestion={put} />
+              <LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} pointer={pointer} onUnlock={unlockFor} onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} />
               {shopLink.applies && <DoorShopLink reading={shopLink.reading} signedIn={Boolean(mine)} onWait={waitForShop} />}
               <LookupVerification active={touched} />
             </div>
@@ -383,7 +423,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}
           {opening && <div className="door-skeleton" aria-hidden="true"><span /><span /><span /></div>}
-          {screens && <screens.DeviceParcels onSignIn={onSignIn} onForgotten={() => field.current?.focus()} covered={covered} />}
+          {screens && <screens.DeviceParcels onSignIn={onSignIn} onForgotten={() => field.current?.focus()} onAddNumber={addNumber} covered={covered} />}
         </div>
         <CarrierRibbon />
       </section>

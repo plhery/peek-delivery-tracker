@@ -1,20 +1,23 @@
 import type { ApiAuth } from '../../lib/apiClient';
+import { keepOrder, OrderRequestError } from '../../lib/parcelOrdersApi';
 import { ParcelAlreadyExistsError, type ParcelRepo } from '../../types';
 import { linkNote } from '../deviceNotes';
+import { deviceOrderFor, forgetDeviceOrder, type DeviceOrder } from '../deviceOrders';
 import { claimParcelLinks, forgetParcelLink, readParcelLink } from '../links';
 import { handOverNoteFiles, moveNoteIntoDemo } from '../keptNotes';
 import { forgetRecent, freezeRecent, recentFor, type RecentParcel } from '../recents';
 
 /**
  * "Bring these parcels too?": the other parcels this device followed before
- * someone signed in, looked up here or shared with it. Each is offered once;
- * what was declined stays on the device, and is not asked about again.
+ * someone signed in, looked up here or shared with it, and the orders it kept
+ * waiting for their numbers. Each is offered once; what was declined stays on
+ * the device, and is not asked about again.
  */
 export const BRING_ALONG_STORAGE_KEY = 'sdt.peek.bringAlong.v1'; // gitleaks:allow -- public localStorage name
 // Without usable storage the answer lasts as long as the page.
 let memory: string[] | null = null;
 
-/** The link ids this device was already asked about. */
+/** The link and order ids this device was already asked about. */
 export function offeredParcels(): ReadonlySet<string> {
   if (memory) return new Set(memory);
   try {
@@ -25,10 +28,10 @@ export function offeredParcels(): ReadonlySet<string> {
 }
 
 export function markOffered(ids: readonly string[]): void {
-  // Only a parcel the device could still offer can be asked about again, which bounds the list.
+  // Only a parcel or an order the device could still offer can be asked about again, which bounds the list.
   const offered = [...new Set([...offeredParcels(), ...ids])].filter((id) => {
     const recent = recentFor(id);
-    return recent !== null && keepable(recent);
+    return recent ? keepable(recent) : deviceOrderFor(id) !== null;
   });
   try {
     window.localStorage.setItem(BRING_ALONG_STORAGE_KEY, JSON.stringify(offered));
@@ -51,6 +54,12 @@ function keepable(recent: RecentParcel): boolean {
 export function bringable(recents: readonly RecentParcel[], pendingId: string | null): RecentParcel[] {
   const offered = offeredParcels();
   return recents.filter((recent) => keepable(recent) && recent.id !== pendingId && !offered.has(recent.id));
+}
+
+/** The device's orders someone signed in can take along. */
+export function bringableOrders(orders: readonly DeviceOrder[]): DeviceOrder[] {
+  const offered = offeredParcels();
+  return orders.filter((order) => !offered.has(order.id));
 }
 
 /** How many parcels one request keeps at most. */
@@ -94,6 +103,26 @@ export async function bringAlong(parcels: readonly RecentParcel[], auth: ApiAuth
       forgetRecent(result.id);
       outcome.brought += 1;
     }
+  }
+  return outcome;
+}
+
+/**
+ * Keeps the device's orders in the account, one request each, oldest first, as the account's Add keeps one. An order
+ * the account now has leaves the device; one it has no room for (`quota`) stays, to be offered again.
+ */
+export async function bringOrdersAlong(orders: readonly DeviceOrder[], auth: ApiAuth): Promise<BroughtAlong> {
+  const outcome: BroughtAlong = { brought: 0, refused: [] };
+  for (const order of orders) {
+    try {
+      await keepOrder(order.name, auth, order.note);
+    } catch (error) {
+      if (!(error instanceof OrderRequestError && error.status === 409)) throw error;
+      outcome.refused.push({ id: order.id, reason: 'quota' });
+      continue;
+    }
+    forgetDeviceOrder(order.id);
+    outcome.brought += 1;
   }
   return outcome;
 }

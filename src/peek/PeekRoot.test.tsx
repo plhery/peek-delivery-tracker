@@ -5,7 +5,8 @@ import '../test/parcelCode';
 import { shutOff } from '../test/modalBackground';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
 import { PeekRoot } from './PeekRoot';
-import { forgetAllRecents, recentFor, rememberParcel, RECENTS_STORAGE_KEY } from './recents';
+import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOrders';
+import { forgetAllRecents, noteParcel, recentFor, rememberParcel, RECENTS_STORAGE_KEY } from './recents';
 import { usePeekSession, type PeekSession } from './session';
 
 const mocks = vi.hoisted(() => ({ lookup: vi.fn(), read: vi.fn(), forget: vi.fn() }));
@@ -34,6 +35,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   forgetAllRecents();
+  forgetAllDeviceOrders();
   vi.unstubAllGlobals();
   delete (document as { startViewTransition?: unknown }).startViewTransition;
   delete (document as { visibilityState?: unknown }).visibilityState;
@@ -65,6 +67,32 @@ describe('PeekRoot', () => {
     expect(within(door).getByLabelText('Tracking number or link')).toHaveValue('');
     expect(door.querySelector(`[data-parcel-link="${LINK_ID}"]`)).toHaveAttribute('href', `/p/${LINK_ID}`);
     expect(screen.getByRole('dialog', { name: 'Parcel details' })).toContainElement(document.querySelector('.peekp-main'));
+  });
+
+  it('gives the parcel of an order’s number the order’s name and note, and lets the order go', async () => {
+    keepDeviceOrder('Running shoes', 'Size 42');
+    const user = userEvent.setup();
+    render(<PeekRoot session={visitor} />);
+    await user.click(await screen.findByRole('button', { name: 'Add tracking number' }));
+    await user.type(screen.getByRole('textbox', { name: 'Tracking number or link' }), '1234577899{Enter}');
+    await waitFor(() => expect(location.pathname).toBe(`/p/${LINK_ID}`));
+    expect(recentFor(LINK_ID)).toMatchObject({ key: OWNER_KEY, name: 'Running shoes', note: 'Size 42' });
+    expect(deviceOrders()).toEqual([]);
+  });
+
+  it('keeps the note a parcel already has when an order’s number turns out to be one of the device’s', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: pendingView() });
+    noteParcel(LINK_ID, 'Gift for Sam');
+    const order = keepDeviceOrder('Running shoes', 'Size 42')!;
+    mocks.lookup.mockResolvedValue({ id: LINK_ID, key: OWNER_KEY, view: pendingView() });
+    const user = userEvent.setup();
+    render(<PeekRoot session={visitor} />);
+    const card = await screen.findByRole('article', { name: 'Running shoes' });
+    await user.click(within(card).getByRole('button', { name: 'Add tracking number' }));
+    await user.type(screen.getByRole('textbox', { name: 'Tracking number or link' }), '1234577800{Enter}');
+    await waitFor(() => expect(deviceOrders()).toEqual([]));
+    expect(recentFor(LINK_ID)).toMatchObject({ name: 'Running shoes', note: 'Gift for Sam' });
+    expect(order.note).toBe('Size 42');
   });
 
   it('lets a lookup take the place of its number’s start, looked up here a minute before', async () => {

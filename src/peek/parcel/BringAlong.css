@@ -11,5 +11,8 @@
 .peekp-bring__row > span:last-child { display: grid; gap: 1px; min-width: 0; }
 .peekp-bring__row strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
 .peekp-bring__row small { color: var(--tone); font-size: 12px; }
+/* An order waits for its number: an hourglass where a parcel's carrier stands. */
+.peekp-bring__row--order > svg { width: 27px; height: 18px; flex: 0 0 auto; color: var(--ink-soft); }
+.peekp-bring__row--order small { color: var(--ink-soft); }
 .peekp-bring__actions { display: grid; gap: 6px; margin-top: 16px; }
 .peekp-bring__actions .text-button { color: var(--ink-soft); font-size: 13px; }

@@ -40,6 +40,15 @@ html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .doo
 .door[data-view=first] .door-lead { animation-delay: .12s; }
 .door[data-view=first] .door-form { animation-delay: .18s; }
 
+/* The order whose number the field is for, above it, with the way back to an ordinary lookup. */
+.door-for-order { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 6px 6px 6px 12px; border: 1.5px dashed var(--line); border-radius: 14px; font-size: 13px; color: var(--ink-soft); }
+.door-for-order > svg { width: 16px; height: 16px; flex: none; }
+.door-for-order__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.door-for-order__text strong { color: var(--ink); font-weight: 650; }
+.door-for-order__cancel { display: grid; place-items: center; width: 32px; height: 32px; flex: none; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--ink-soft); cursor: pointer; }
+.door-for-order__cancel:hover { background: var(--control); }
+.door-for-order__cancel svg { width: 16px; height: 16px; }
+
 /* One field for a number, a link or a whole message; Track stands beside it. */
 .door-entry { display: flex; align-items: flex-start; gap: 10px; }
 .door-field { flex: 1; display: flex; align-items: flex-start; gap: 8px; min-width: 0; min-height: 60px; padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); transition: border-color .2s, box-shadow .2s; }
@@ -316,6 +325,11 @@ html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .doo
 .door-move__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 .door-move__actions .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .door-move__actions svg { width: 17px; height: 17px; }
+/* The orders waiting for a number follow the parcels, on the account's dashed cards. */
+.door-orders { margin-top: 8px; }
+.door-orders:first-of-type, .door-device__list[hidden] + .door-orders { margin-top: 0; }
+.door-orders .order-card { height: 100%; padding: 14px 16px; }
+.door-orders .order-card .parcel-card__label { font-size: 16px; }
 .door-archived { margin-top: 10px; }
 .door-archived > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 9px 4px; border-radius: 15px; color: var(--ink-soft); font-size: 14px; cursor: pointer; }
 .door-archived > summary::-webkit-details-marker { display: none; }

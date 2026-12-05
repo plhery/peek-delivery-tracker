@@ -5,6 +5,7 @@ import type { ApiAuth } from '../../lib/apiClient';
 import { createDemoRepo } from '../../store/demoRepo';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../../test/parcelLinks';
 import { noteLink } from '../deviceNotes';
+import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from '../deviceOrders';
 import { ParcelLinkError } from '../links';
 import { clearPendingKeep, rememberPendingKeep } from '../pending';
 import * as keptNotes from '../keptNotes';
@@ -50,7 +51,14 @@ beforeEach(() => {
   // A link someone else shared has no key on this device: it is not this device's to bring.
   rememberParcel({ id: THIRD_LINK_ID, view: testView({ id: THIRD_LINK_ID, owner: false }), now: 1 });
 });
-afterEach(() => { forgetAllRecents(); clearPendingKeep(); });
+afterEach(() => { forgetAllRecents(); forgetAllDeviceOrders(); clearPendingKeep(); });
+/** The account's answer to keeping an order, or its refusal when it is full. */
+const keptOrder = (status = 201) => async (_path: string, _auth: ApiAuth, init: RequestInit) => {
+  const { label, note } = JSON.parse(init.body as string) as { label: string; note?: string };
+  return status === 201
+    ? new Response(JSON.stringify({ id: `order-${label}`, label, note: note ?? null, created_at: '2026-12-05T10:00:00.000Z' }), { status })
+    : new Response(JSON.stringify({ error: 'Parcel limit reached' }), { status });
+};
 
 const sheet = () => screen.getByRole('dialog', { name: 'Bring these parcels too?' });
 
@@ -189,6 +197,55 @@ describe('BringAlong', () => {
     vi.useRealTimers();
   });
 
+  it('offers the orders this device kept after its parcels, and keeps each in the account, with its note', async () => {
+    mocks.claim.mockImplementation(keptAll);
+    mocks.fetch.mockImplementation(keptOrder());
+    keepDeviceOrder('Running shoes', 'Size 42');
+    keepDeviceOrder('Desk lamp');
+    const user = userEvent.setup();
+    render(<BringAlongParcels auth={auth} />);
+    const rows = within(sheet()).getAllByRole('checkbox');
+    expect(rows).toHaveLength(4);
+    expect(rows[2]).toHaveAccessibleName(/^Running shoes.*Waiting for a tracking number$/);
+    expect(rows[3]).toHaveAccessibleName(/^Desk lamp.*Waiting for a tracking number$/);
+    await user.click(within(sheet()).getByRole('button', { name: 'Add 4 parcels' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.fetch.mock.calls.map(([path, , init]) => [path, (init as RequestInit).method, JSON.parse((init as RequestInit).body as string)])).toEqual([
+      ['/api/orders', 'POST', { label: 'Running shoes', note: 'Size 42' }],
+      ['/api/orders', 'POST', { label: 'Desk lamp' }],
+    ]);
+    // What the account keeps leaves the device.
+    expect(deviceOrders()).toEqual([]);
+    expect(screen.getByRole('status')).toHaveTextContent('4 parcels added to your deliveries');
+  });
+
+  it('leaves an order the account has no room for on the device, and offers it again', async () => {
+    mocks.fetch.mockImplementation(keptOrder(409));
+    const order = keepDeviceOrder('Running shoes')!;
+    forgetAllRecents();
+    const user = userEvent.setup();
+    render(<BringAlongParcels auth={auth} />);
+    await user.click(within(sheet()).getByRole('button', { name: 'Add 1 parcel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(screen.getByRole('status')).toHaveTextContent('Your deliveries are full, so 1 parcel stayed on this device.');
+    expect(deviceOrders()).toMatchObject([{ id: order.id, name: 'Running shoes' }]);
+    expect(offeredParcels().has(order.id)).toBe(false);
+    expect(mocks.claim).not.toHaveBeenCalled();
+  });
+
+  it('remembers the orders declined, as it does the parcels', async () => {
+    const order = keepDeviceOrder('Running shoes')!;
+    const user = userEvent.setup();
+    const { unmount } = render(<BringAlongParcels auth={auth} />);
+    await user.click(within(sheet()).getByRole('button', { name: 'Not now' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(offeredParcels().has(order.id)).toBe(true);
+    expect(deviceOrders()).toHaveLength(1);
+    unmount();
+    render(<BringAlongParcels auth={auth} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('moves the chosen parcels into the demo deliveries with their history and name, and forgets their links', async () => {
     const repo = createDemoRepo(window.localStorage);
     const before = (await repo.list()).length;
@@ -204,6 +261,13 @@ describe('BringAlong', () => {
     expect(mocks.forget).toHaveBeenCalledWith(OTHER_LINK_ID, OWNER_KEY);
     expect(recentFor(LINK_ID)).toBeNull();
     expect(screen.getByRole('status')).toHaveTextContent('2 parcels added to your deliveries');
+  });
+
+  it('offers the demo no orders: its deliveries keep none', () => {
+    keepDeviceOrder('Running shoes');
+    render(<BringAlongInDemo repo={createDemoRepo(window.localStorage)} />);
+    expect(within(sheet()).getAllByRole('checkbox')).toHaveLength(2);
+    expect(sheet()).not.toHaveTextContent('Running shoes');
   });
 });
 

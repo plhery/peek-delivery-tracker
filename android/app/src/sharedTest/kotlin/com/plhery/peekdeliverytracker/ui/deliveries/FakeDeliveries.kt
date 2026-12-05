@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.FriendInvitationStore
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.FriendsActivityStore
 import com.plhery.peekdeliverytracker.core.FriendsStore
@@ -532,11 +533,13 @@ class FakeDeliveries(
         dpdPostcodeCountry: String?,
         phoneDigits: String?,
         lookupCountry: String?,
+        order: UUID?,
     ): Parcel {
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
         failure?.let { throw it }
-        additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry)
+        additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order)
+        if (order != null) parcelOrdersClient.orders = parcelOrdersClient.orders.filterNot { it.id == order }
         val parcel = Parcel(
             id = addedId ?: UUID.randomUUID(), trackingNumber = CarrierCatalog.normalize(trackingNumber), label = label.trim(),
             carrier = carrier, createdAt = DateParser.isoString(now), syncStatus = SyncStatus.Pending, notificationsMuted = false,
@@ -762,6 +765,10 @@ class FakeDeliveries(
     var demoShopWait: (() -> ShopWait)? = null
     override val shopWaits by lazy { ShopWaitsStore(shopWaitsClient, demo = { demoShopWait?.invoke() }) }
 
+    /** The account's orders, none until a test sets [FakeParcelOrdersClient.orders]. */
+    val parcelOrdersClient = FakeParcelOrdersClient()
+    override val parcelOrders by lazy { ParcelOrdersStore(parcelOrdersClient) }
+
     /** No notice until a test hears one ([AppNotices.heard]); the ones hidden are kept in memory. */
     val appNoticeDefaults: UserDefaults = MemoryDefaults()
     override val appNotices by lazy { AppNotices(appNoticeDefaults, header = "android 1.1.30 24") }
@@ -909,6 +916,7 @@ class FakeDeliveries(
         val dpdPostcodeCountry: String?,
         val phoneDigits: String? = null,
         val lookupCountry: String? = null,
+        val order: UUID? = null,
     )
 
     private companion object {

@@ -886,7 +886,10 @@ class ParcelStore(
         }
     }
 
-    /** `lookupCountry`: the country picked on the Add sheet for the number, which its lookups keep; else the device's. */
+    /**
+     * `lookupCountry`: the country picked on the Add sheet for the number, which its lookups keep; else the device's.
+     * `order`: the account's order the number is for, which the parcel takes the place of ([ParcelOrdersStore]).
+     */
     suspend fun add(
         trackingNumber: String,
         label: String,
@@ -896,6 +899,7 @@ class ParcelStore(
         dpdPostcodeCountry: String? = null,
         phoneDigits: String? = null,
         lookupCountry: String? = null,
+        order: UUID? = null,
     ): Parcel {
         val generation = session.generation
         val request = CreatePackageRequest(
@@ -921,7 +925,7 @@ class ParcelStore(
             val language = localizer.language
             scope.launch { askForDeviceAlerts(language) }
         } else {
-            val response = api.add(request)
+            val response = if (order != null) api.addOrderNumber(order, request) else api.add(request)
             parcel = response.parcel
             session.checkGeneration(generation)
             monitorJobs(response.jobIds)

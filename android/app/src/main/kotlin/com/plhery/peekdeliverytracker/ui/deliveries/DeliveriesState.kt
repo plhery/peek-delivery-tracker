@@ -55,9 +55,11 @@ import com.plhery.peekdeliverytracker.core.ParcelTrackingNumber
 import com.plhery.peekdeliverytracker.core.PullToRefreshModel
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
+import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.isArchived
@@ -1050,10 +1052,34 @@ internal class DeliveriesState(
     fun saveAddition(request: AddRequest, form: ParcelAddition, label: String) {
         if (!form.canSave || addition?.id != request.id) return
         source.pageWork.add(request.id, source.scope, source::errorMessage) {
-            source.add(
+            val parcel = source.add(
                 form.parsed.trackingNumber, label, form.sentCarrier, form.sentTrackingUrl, form.sentPostcode, form.sentPostcodeCountry,
-                form.sentPhoneDigits, form.pickedLookupCountry,
-            ).id
+                form.sentPhoneDigits, form.pickedLookupCountry, request.order,
+            )
+            // The order became this parcel: its card goes, and the orders are read again.
+            request.order?.let { order -> source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order) } }
+            parcel.id
+        }
+    }
+
+    /**
+     * An order's "Add tracking number": Add opens titled so, its name filled in, and gives the order its number, which
+     * turns it into a parcel. TalkBack goes back to [focus] once Add has gone.
+     */
+    fun addNumber(order: ParcelOrder, focus: AccessibilityFocus? = null) {
+        if (addition != null) return
+        open(AddRequest(UUID.randomUUID(), draft = null, label = order.label, order = order.id), focus)
+    }
+
+    /**
+     * Add's "Add without a number" (the web's `onKeepOrder`): the account keeps an order named by the trimmed `label`,
+     * while Add waits as it does for a save; once kept, its card is on the list and Add closes. Once failed, why.
+     */
+    fun keepOrder(request: AddRequest, label: String) {
+        if (addition?.id != request.id) return
+        source.pageWork.run(request.id, source.scope, { error -> localizer?.errorMessage(error, "order.failed") ?: source.errorMessage(error) }) {
+            source.keepOrder(label.trim())
+            if (addition?.id == request.id) closeAdd()
         }
     }
 
@@ -2407,35 +2433,45 @@ internal data class AddRequest(
     val scanning: Boolean = false,
     val label: String = "",
     val fill: UUID? = null,
+    /** The account's order Add gives its number to, opened from the order's card: the parcel takes its place. */
+    val order: UUID? = null,
 ) {
     /**
-     * As a window keeps it: the id, a `+` where it scans, `#` and the fill's id where one waits, `:` and the name's
-     * length where there is one, then, after a space where there is a draft, the name and the draft.
+     * As a window keeps it: the id, a `+` where it scans, `#` and the fill's id where one waits, `@` and the order's id
+     * where it gives one its number, `:` and the name's length where there is one, `~` where a name comes without a
+     * draft, then, after a space where there is either, the name and the draft.
      */
     val saved: String
         get() = buildString {
             append(id)
             if (scanning) append(SCANNING)
             fill?.let { append(FILL).append(it) }
-            if (draft == null) return@buildString
+            order?.let { append(ORDER).append(it) }
+            if (draft == null && label.isEmpty()) return@buildString
             if (label.isNotEmpty()) append(LABEL).append(label.length)
-            append(' ').append(label).append(draft)
+            if (draft == null) append(NO_DRAFT)
+            append(' ').append(label).append(draft.orEmpty())
         }
 
     companion object {
         private const val SCANNING = "+"
         private const val FILL = "#"
+        private const val ORDER = "@"
         private const val LABEL = ":"
+        private const val NO_DRAFT = "~"
 
         fun from(saved: String): AddRequest {
             val head = saved.substringBefore(' ')
             val rest = if (' ' in saved) saved.substringAfter(' ') else null
-            val ids = head.substringBefore(LABEL)
-            val labelLength = head.substringAfter(LABEL, "").toIntOrNull() ?: 0
+            val withOrder = head.substringBefore(LABEL)
+            val ids = withOrder.substringBefore(ORDER)
+            val labelLength = head.substringAfter(LABEL, "").removeSuffix(NO_DRAFT).toIntOrNull() ?: 0
             val opening = ids.substringBefore(FILL)
+            val draft = if (head.endsWith(NO_DRAFT)) null else rest?.drop(labelLength)
             return AddRequest(
-                UUID.fromString(opening.removeSuffix(SCANNING)), rest?.drop(labelLength), scanning = opening.endsWith(SCANNING),
+                UUID.fromString(opening.removeSuffix(SCANNING)), draft, scanning = opening.endsWith(SCANNING),
                 label = rest?.take(labelLength).orEmpty(), fill = ids.substringAfter(FILL, "").ifEmpty { null }?.let(UUID::fromString),
+                order = withOrder.substringAfter(ORDER, "").ifEmpty { null }?.let(UUID::fromString),
             )
         }
     }

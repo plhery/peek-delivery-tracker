@@ -135,7 +135,7 @@ internal fun ShopWaitCard(wait: ShopWait, modifier: Modifier = Modifier, onRemov
     Column(
         modifier
             .fillMaxWidth()
-            .dashedEdge(colors.separator, ContinuousRoundedShape(Radii.card - EDGE_WIDTH / 2))
+            .dashedEdge(colors.separator, ContinuousRoundedShape(Radii.card - DASHED_EDGE_WIDTH / 2))
             .padding(horizontal = 15.dp, vertical = 13.dp),
         verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
@@ -158,7 +158,7 @@ internal fun ShopWaitCard(wait: ShopWait, modifier: Modifier = Modifier, onRemov
         Box(
             Modifier
                 .align(Alignment.End)
-                .overhang(end = BUTTON_PADDING, vertical = BUTTON_OVERHANG)
+                .cardButtonOverhang(end = BUTTON_PADDING, vertical = BUTTON_OVERHANG)
                 .heightIn(min = BUTTON_HEIGHT)
                 .testTag(SHOP_WAIT_BUTTON)
                 .button(interactionSource = null, indication = PressStyle.Tactile, role = Role.Button, onClick = onRemove)
@@ -175,8 +175,8 @@ internal fun ShopWaitCard(wait: ShopWait, modifier: Modifier = Modifier, onRemov
     }
 }
 
-/** The dashed edge's width, drawn inside the card. */
-private val EDGE_WIDTH = 1.5.dp
+/** The dashed edge's width, drawn inside the card: a shop's wait's and an order's. */
+internal val DASHED_EDGE_WIDTH = 1.5.dp
 
 /** Room on each side of the button's words, which reaches past the card's padding at its end. */
 private val BUTTON_PADDING = 10.dp
@@ -188,19 +188,23 @@ private val BUTTON_HEIGHT = 48.dp
 private val BUTTON_OVERHANG = 10.dp
 
 /** `strokeBorder(_, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))`: a dashed line along [shape], inside the bounds. */
-private fun Modifier.dashedEdge(color: Color, shape: Shape): Modifier = drawWithCache {
-    val width = EDGE_WIDTH.toPx()
+internal fun Modifier.dashedEdge(color: Color, shape: Shape): Modifier = drawWithCache {
+    val width = DASHED_EDGE_WIDTH.toPx()
     val outline = shape.createOutline(Size(size.width - width, size.height - width), layoutDirection, this)
     val stroke = Stroke(width, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())))
     onDrawBehind { translate(width / 2, width / 2) { drawOutline(outline, color, style = stroke) } }
 }
 
-/** Negative padding (`.padding(.trailing, -10)`, `.padding(.vertical, -10)`): drawn and touched this far past its place. */
-private fun Modifier.overhang(end: Dp, vertical: Dp): Modifier = layout { measurable, constraints ->
-    val x = end.roundToPx()
+/**
+ * Negative padding (`.padding(.leading, -10)`, `.padding(.trailing, -10)`, `.padding(.vertical, -10)`): drawn and
+ * touched this far past its place.
+ */
+internal fun Modifier.cardButtonOverhang(start: Dp = 0.dp, end: Dp = 0.dp, vertical: Dp): Modifier = layout { measurable, constraints ->
+    val left = start.roundToPx()
+    val x = left + end.roundToPx()
     val y = vertical.roundToPx()
     val placeable = measurable.measure(constraints.offset(horizontal = x, vertical = 2 * y))
     val width = (placeable.width - x).coerceAtLeast(0)
     val height = (placeable.height - 2 * y).coerceAtLeast(0)
-    layout(width, height) { placeable.placeRelative(0, -y) }
+    layout(width, height) { placeable.placeRelative(-left, -y) }
 }

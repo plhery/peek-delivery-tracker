@@ -10,6 +10,7 @@ import com.plhery.peekdeliverytracker.core.api.ChangePackageCarrierRequest
 import com.plhery.peekdeliverytracker.core.api.ChangePackageCarrierResponse
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
+import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteAccountRequest
@@ -41,6 +42,8 @@ import com.plhery.peekdeliverytracker.core.api.PackageSeenRequest
 import com.plhery.peekdeliverytracker.core.api.PackageSeenResponse
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ParcelOrdersResponse
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
 import com.plhery.peekdeliverytracker.core.api.ParcelShareResponse
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
@@ -57,6 +60,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.api.ShopWaitRequest
 import com.plhery.peekdeliverytracker.core.api.SyncJobListResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
+import com.plhery.peekdeliverytracker.core.api.UpdateParcelOrderRequest
 import com.plhery.peekdeliverytracker.core.api.UuidSerializer
 import java.io.IOException
 import java.time.Instant
@@ -457,6 +461,32 @@ class DeliveryApiClient(
 
     suspend fun add(input: CreatePackageRequest): CreatePackageResponse =
         request("/api/packages", CreatePackageResponse.serializer(), "POST", encode(CreatePackageRequest.serializer(), input))
+
+    /**
+     * Gives the order [order] its number: the order becomes the parcel, added as [add] adds one, with the order's name
+     * unless [input] names it, and its note. A refused number keeps the order; the answer is [add]'s.
+     */
+    suspend fun addOrderNumber(order: UUID, input: CreatePackageRequest): CreatePackageResponse = request(
+        "$ORDERS/${order.toString().lowercase()}/number", CreatePackageResponse.serializer(), "POST", encode(CreatePackageRequest.serializer(), input),
+    )
+
+    /** The account's orders without a tracking number yet, oldest first ([ParcelOrdersStore]). */
+    suspend fun orders(): List<ParcelOrder> = request(ORDERS, ParcelOrdersResponse.serializer()).orders
+
+    /** Keeps an order named [label], with no number yet. */
+    suspend fun keepOrder(label: String): ParcelOrder =
+        request(ORDERS, ParcelOrder.serializer(), "POST", encode(CreateParcelOrderRequest.serializer(), CreateParcelOrderRequest(label = label)))
+
+    /** Renames an order and sets its note: an empty one, which the server takes as none, where [note] is null. */
+    suspend fun changeOrder(id: UUID, label: String, note: String?): ParcelOrder = request(
+        "$ORDERS/${id.toString().lowercase()}", ParcelOrder.serializer(), "PATCH",
+        encode(UpdateParcelOrderRequest.serializer(), UpdateParcelOrderRequest(label = label, note = note ?: "")),
+    )
+
+    /** Removes an order. One already gone (404) counts as done. */
+    suspend fun removeOrder(id: UUID) {
+        rawRequest("$ORDERS/${id.toString().lowercase()}", "DELETE", missing = 404)
+    }
 
     suspend fun rename(id: UUID, label: String): Parcel = request(
         "/api/packages/${id.uuidString}", Parcel.serializer(), "PATCH",
@@ -1037,7 +1067,9 @@ class DeliveryApiClient(
             if (method != "POST") return false
             val parts = path.split('/').filter { it.isNotEmpty() }
             return path in listOf("/api/packages", "/api/carriers/detect", "/api/sync") ||
-                (parts.size == 4 && parts[0] == "api" && parts[1] == "packages" && uuid(parts[2]) != null && parts[3] == "sync")
+                (parts.size == 4 && parts[0] == "api" && parts[1] == "packages" && uuid(parts[2]) != null && parts[3] == "sync") ||
+                // An order's number is added as Add adds a parcel.
+                (parts.size == 4 && parts[0] == "api" && parts[1] == "orders" && uuid(parts[2]) != null && parts[3] == "number")
         }
 
         // ASCII digits, as `TimeInterval(_:)` reads them: Android's regular expressions are ICU's, whose `\d` is any digit.

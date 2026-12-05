@@ -17,6 +17,7 @@ import com.plhery.peekdeliverytracker.core.NoteFileUpload
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
+import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
@@ -239,6 +240,7 @@ interface DeliveriesSource {
     /**
      * `store.add(trackingNumber:label:carrier:trackingURL:dpdPostcode:dpdPostcodeCountry:phoneDigits:)`: the parcel
      * added, once [parcels] holds it. `lookupCountry`: the country picked on Add for the number; none for the phone's.
+     * `order`: the account's order the number is for, which the parcel takes the place of.
      */
     suspend fun add(
         trackingNumber: String,
@@ -249,6 +251,7 @@ interface DeliveriesSource {
         dpdPostcodeCountry: String?,
         phoneDigits: String? = null,
         lookupCountry: String? = null,
+        order: UUID? = null,
     ): Parcel
 
     /**
@@ -505,6 +508,9 @@ interface DeliveriesSource {
     /** The list's waits for shops that haven't shipped yet (the web's `useShopWaits`), kept for the process. */
     val shopWaits: ShopWaitsStore
 
+    /** The list's orders without a tracking number yet (the web's `useParcelOrders`), kept for the process. */
+    val parcelOrders: ParcelOrdersStore
+
     /** The notice the server sets at the top of the list, and the ones its reader hid. */
     val appNotices: AppNotices
 }
@@ -657,7 +663,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         dpdPostcodeCountry: String?,
         phoneDigits: String?,
         lookupCountry: String?,
-    ): Parcel = container.parcels.add(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry)
+        order: UUID?,
+    ): Parcel = container.parcels.add(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order)
 
     override suspend fun detectCarrier(trackingNumber: String, typed: String?, country: String?): CarrierDetectionResponse =
         container.parcels.detectCarrier(trackingNumber, typed, country)
@@ -778,6 +785,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val assistants: AssistantsStore get() = container.assistants
 
     override val shopWaits: ShopWaitsStore get() = container.shopWaits
+
+    override val parcelOrders: ParcelOrdersStore get() = container.parcelOrders
 
     override val appNotices: AppNotices get() = container.appNotices
 

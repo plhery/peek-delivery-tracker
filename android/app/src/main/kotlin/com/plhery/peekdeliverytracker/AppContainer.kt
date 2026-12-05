@@ -22,7 +22,9 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.assistantsClient
+import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
+import com.plhery.peekdeliverytracker.core.parcelOrdersClient
 import com.plhery.peekdeliverytracker.core.shopWaitsClient
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierBrandAssets
@@ -401,6 +403,9 @@ class AppContainer(
 
     /** The list's waits for shops that haven't shipped yet: the demo's one, or the account's. */
     val shopWaits = ShopWaitsStore(api.shopWaitsClient())
+
+    /** The list's orders without a tracking number yet: the account's. */
+    val parcelOrders = ParcelOrdersStore(api.parcelOrdersClient())
 
     /**
      * What the shop links in a text name, as Add reads a shop's tracking-page link: the account's request signed in,

@@ -249,7 +249,9 @@ class TalkBackScreensTest {
                 "Name",
                 "Optional",
                 "Name, Coffee beans, new shoes… [edit box]",
-                "Add parcel [button, unavailable]",
+                // An account can keep an order by its name alone: the button is on before a number comes.
+                "No tracking number yet? Give it a name and add the number when the shop sends it.",
+                "Add parcel [button]",
             ),
         )
     }

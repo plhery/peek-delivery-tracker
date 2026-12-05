@@ -358,7 +358,8 @@ class AddParcelTest {
         // Above the form, which scrolls under it.
         compose.onNode(hasTestTag(ADD_TITLE) and hasAnyAncestor(hasScrollAction())).assertDoesNotExist()
         node(ADD_TRACKING).assertIsFocused()
-        node(ADD_SAVE).assertIsNotEnabled()
+        // An account's Add can keep an order by its name alone, so its button is on before a number comes.
+        node(ADD_SAVE).assertIsEnabled()
         assertEquals(text("app.addParcel"), description(ADD_SAVE))
         assertTrue(deliveries.modal)
         node(ADD_CLOSE).performClick()
@@ -2035,7 +2036,8 @@ class AddParcelTest {
 
     @Test
     fun theFeedbackRisesOnTheSnappySpringAndTheButtonEasesIn() {
-        show(reduceMotion = false)
+        // A guest's button waits for a number: an account's is on from the start, to keep an order by its name.
+        show(reduceMotion = false, session = AuthenticationState.Welcome)
         open()
         val before = node(ADD_NAME).getUnclippedBoundsInRoot().top
         val dim = buttonShade()
@@ -2712,6 +2714,9 @@ class AddParcelTest {
             AddRequest(id, "TESTLAMP0001 on its way", label = "Desk lamp: the big one"),
             AddRequest(id, "UPS 1Z999AA10123456784", scanning = true, label = "Running shoes", fill = UUID(0, 706)),
             AddRequest(id, "", label = "#7 :2"), AddRequest(id, null, fill = UUID(0, 707)),
+            // An order's number, its name in the field and none yet in the number's.
+            AddRequest(id, null, label = "Running shoes", order = UUID(0, 708)),
+            AddRequest(id, "1Z999AA10123456784", label = "~2 @ shoes~", order = UUID(0, 708)),
         )
         for (request in requests) assertEquals(request, AddRequest.from(request.saved))
     }

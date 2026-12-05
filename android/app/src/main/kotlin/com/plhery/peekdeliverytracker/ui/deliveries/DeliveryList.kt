@@ -227,6 +227,7 @@ internal fun DeliveryList(state: DeliveriesState) {
         }
     }
     val shopWaits = rememberShopWaits(source, session)
+    val orders = rememberParcelOrders(source, session)
     val language = LocalLanguage.current
     // Never in the store's screenshots of the demo.
     val serverNotice = appNotice?.takeUnless { source.storeScreenshots }?.let { shown ->
@@ -234,6 +235,7 @@ internal fun DeliveryList(state: DeliveriesState) {
     }
     val entries = listEntries(
         state, sideBySide, guest, loading, notice, serverNotice, maintenance, firstLoad, invitation = state.invitationShown && largeText, shopWaits,
+        orders,
     )
     state.itemKeys = entries.map { it.key }
     state.itemTops = entries.map { with(density) { it.top.toPx() } }
@@ -600,6 +602,10 @@ private sealed interface ListItem {
     /** A wait for a shop that hasn't shipped yet, after the cards on their way ([ShopWaitCard]). */
     @Immutable
     data class ShopWait(val wait: com.plhery.peekdeliverytracker.core.api.ShopWait) : ListItem
+
+    /** An order without a tracking number yet, after the shop waits ([OrderCard]). */
+    @Immutable
+    data class Order(val order: com.plhery.peekdeliverytracker.core.api.ParcelOrder) : ListItem
 }
 
 /**
@@ -618,6 +624,7 @@ private fun listEntries(
     firstLoad: Boolean,
     invitation: Boolean,
     shopWaits: List<com.plhery.peekdeliverytracker.core.api.ShopWait>,
+    orders: List<com.plhery.peekdeliverytracker.core.api.ParcelOrder>,
 ): List<ListEntry> {
     val layout = state.layout
     val parcels = state.parcels
@@ -642,11 +649,11 @@ private fun listEntries(
         if (parcels.isEmpty() && maintenance is ListItem.MaintenanceEmpty) {
             first("maintenanceEmpty", "maintenanceEmpty", maintenance)
         } else if (parcels.isEmpty()) {
-            if (shopWaits.isEmpty()) first("empty", "empty", ListItem.Empty)
+            if (shopWaits.isEmpty() && orders.isEmpty()) first("empty", "empty", ListItem.Empty)
         } else if (layout.visible.isEmpty()) {
             first("noResults", "noResults", ListItem.NoResults)
         } else if ((!guest || !state.source.accountInvitation.stands) && !custom && notice == null &&
-            state.hold.arranged(parcels).all { it.isDelivered } && shopWaits.isEmpty()
+            state.hold.arranged(parcels).all { it.isDelivered } && shopWaits.isEmpty() && orders.isEmpty()
         ) {
             // Someone without an account is not told to track another parcel while the row under the cards speaks to
             // them; once they closed it, they are. A card held where it was on its way, delivered, is still on its way
@@ -660,6 +667,7 @@ private fun listEntries(
     for (parcel in layout.attention) first(cardKey("attention", parcel.id), "card", ListItem.OnTheWay(parcel, attention = true))
     for (parcel in layout.remaining) first(cardKey("remaining", parcel.id), "card", ListItem.OnTheWay(parcel, attention = false))
     if (!firstLoad) for (wait in shopWaits) first("shopWait-${wait.id}", "shopWait", ListItem.ShopWait(wait))
+    if (!firstLoad) for (order in orders) first("order-${order.id}", "order", ListItem.Order(order))
     // Someone following parcels without an account is offered one under them, once and quietly, outside a custom view,
     // unless they closed it a while ago ([AccountInvitationVisit]): outside the first group too, 24 under it.
     if (guest && parcels.isNotEmpty() && !custom && state.source.accountInvitation.stands) {
@@ -716,6 +724,7 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
         is ListItem.SectionCard -> SectionCard(state, item)
         is ListItem.Foot -> DeliveriesFoot(item.homePageUrl, item.privacyUrl)
         is ListItem.ShopWait -> ShopWaitCard(item.wait) { state.source.stopWaiting(item.wait.id) }
+        is ListItem.Order -> OrderCard(state, item.order)
         ListItem.DeviceAccount -> DeviceAccountRow(
             state.source.accountInvitation, onSignIn = { state.source.askToSignIn(UnlockReason.Account) }, onClose = state::closeAccountInvitation,
         )

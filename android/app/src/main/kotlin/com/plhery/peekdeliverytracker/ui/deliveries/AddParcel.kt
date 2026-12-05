@@ -239,7 +239,7 @@ internal fun AddParcelHost(state: DeliveriesState) {
     val form = rememberSaveable(adding?.id, saver = AddForm.Saver) { AddForm.start(adding?.draft, catalog, adding?.label.orEmpty()) }
     val work = state.source.pageWork
     val saving = adding != null && work.saving(adding.id)
-    val title = localized("add.title")
+    val title = localized(if (adding?.order != null) "order.addNumber" else "add.title")
     val cover = !state.sheetsAsForms
     val content: @Composable () -> Unit = {
         if (adding != null) {
@@ -329,6 +329,9 @@ internal class AddForm(
     var showingScanner by mutableStateOf(showingScanner)
     var didFocus = didFocus
     var pasteFailed by mutableStateOf(pasteFailed)
+
+    /** Add pressed with neither a number nor a name, where an account can keep an order by its name alone. */
+    var needsName by mutableStateOf(false)
 
     /** What the shop links the field holds named, once read: kept for those links alone. */
     var shopLink by mutableStateOf(shopLink)
@@ -583,7 +586,11 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         state.taken(request)
     }
 
-    val error = if (form.pasteFailed) localizer.text("add.pasteFailed") else work.failure(request.id)
+    val error = when {
+        form.pasteFailed -> localizer.text("add.pasteFailed")
+        form.needsName -> localizer.text("order.needsName")
+        else -> work.failure(request.id)
+    }
     val duplicate = work.duplicate(request.id)
     val session by state.source.session.collectAsState()
     val guest = session == AuthenticationState.Welcome
@@ -596,6 +603,10 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     // pauses, at once where a paste, a scan, a share or a fill put it there; once per links, through a window made
     // again. A parcel fills the number in, with its carrier; else Add says why, and offers to wait signed in.
     val signedIn = session is AuthenticationState.SignedIn
+    // With no number at all, an account keeps the order by its name until the shop sends one (the web's `keepingOrder`);
+    // not where Add gives an order its number.
+    val keepingOrder = signedIn && !demo && request.order == null && form.trackingInput.isBlank()
+    actions.keepingOrder = keepingOrder
     val shopLinkQuery = addition.shopLinkQuery
     LaunchedEffect(shopLinkQuery) {
         val query = shopLinkQuery
@@ -640,14 +651,15 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
             .then(if (cover) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)) else Modifier)
             .onSizeChanged { viewHeight = it.height },
     ) {
-        if (!headingScrolls) AddHeading(saving, state::closeAdd, titleFocus, heading)
+        val title = localized(if (request.order != null) "order.addNumber" else "add.title")
+        if (!headingScrolls) AddHeading(title, saving, state::closeAdd, titleFocus, heading)
         KeyboardScrollColumn(
             Modifier.weight(1f).fillMaxWidth(),
             rememberScrollState(),
             dismissesKeyboard = true,
             contentModifier = Modifier.fillMaxWidth(),
         ) {
-            if (headingScrolls) AddHeading(saving, state::closeAdd, titleFocus, heading)
+            if (headingScrolls) AddHeading(title, saving, state::closeAdd, titleFocus, heading)
             // While it saves, the form's controls are off and dim as they do (`.disabled(saving)`); TalkBack still
             // reads them, as off.
             CompositionLocalProvider(LocalFormEnabled provides !saving) {
@@ -674,7 +686,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                     AddRows(details, motion.duration ?: STATE_MOTION, reduceMotion, Modifier.testTag(ADD_DETAILS)) {
                         RequiredDetails(state, shownDetails.value, form, focus, actions)
                     }
-                    NameField(form, focus, actions, addition)
+                    NameField(form, focus, actions, addition, hint = keepingOrder)
                     val shownError = remember { Kept(Triple(error, duplicate, spent && guest)) }
                     if (error != null) shownError.value = Triple(error, duplicate, spent && guest)
                     AddRows(error != null, STATE_MOTION, reduceMotion, fadeOnly = true) {
@@ -689,9 +701,17 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                 }
             }
         }
+        // A name typed with no number keeps the order by it ("Add without a number").
+        val keepWords = if (keepingOrder && form.label.isNotBlank()) localizer.text("order.keep") else null
         AddButton(
-            addition, saving, error, cover, if (waitWords != null) actions::waitForShop else actions::save,
-            Modifier.onSizeChanged { buttonHeight = it.height }, wait = waitWords,
+            addition, saving, error, cover,
+            when {
+                waitWords != null -> actions::waitForShop
+                keepingOrder -> actions::keepOrder
+                else -> actions::save
+            },
+            Modifier.onSizeChanged { buttonHeight = it.height }, wait = waitWords ?: keepWords, open = keepingOrder,
+            title = if (request.order != null) localizer.text("order.addNumber") else null,
         )
     }
     AddPicker(state, addition, form, actions, escape)
@@ -734,6 +754,9 @@ private class AddActions(
     /** The shop links Add waits for where it offers to ([waitForShop]); null where it adds a parcel. */
     var shopWait: String? = null
 
+    /** Whether Add keeps an order by its name, the number field empty, for an account ([keepOrder]). */
+    var keepingOrder = false
+
     /**
      * The field's text changed (`onChange(of: trackingInput)`): no duplicate, no error, no carrier picked by hand. As
      * much of it as the field holds ([ParcelAddition.tracking]), which the window can keep.
@@ -750,6 +773,7 @@ private class AddActions(
 
     private fun clearErrors() {
         form.pasteFailed = false
+        form.needsName = false
         state.source.pageWork.dismiss(request.id)
     }
 
@@ -852,6 +876,7 @@ private class AddActions(
     fun submitName() {
         when {
             shopWait != null -> waitForShop()
+            keepingOrder -> keepOrder()
             current().canSave -> save()
             else -> focus.request(ParcelAddition.Field.Tracking)
         }
@@ -904,6 +929,25 @@ private class AddActions(
         focusManager.clearFocus()
         clearErrors()
         state.waitForShop(request, links, form.label)
+    }
+
+    /**
+     * "Add without a number" (the web's `onKeepOrder`): the account keeps an order named as the name field says, while
+     * Add waits as for a save; once kept, Add closes, and the list shows its card. With no name either, Add asks for a
+     * number or a name, and goes back to the number.
+     */
+    fun keepOrder() {
+        if (saving) return
+        if (form.label.isBlank()) {
+            clearErrors()
+            form.needsName = true
+            focus.request(ParcelAddition.Field.Tracking)
+            return
+        }
+        saving = true
+        focusManager.clearFocus()
+        clearErrors()
+        state.keepOrder(request, form.label)
     }
 
     fun openPicker() {
@@ -972,7 +1016,7 @@ private fun AnimatedVisibilityScope.Going(content: @Composable () -> Unit) {
  * the sheet's control 36 across in a 44 square, read "Close", off while Add saves.
  */
 @Composable
-private fun AddHeading(saving: Boolean, close: () -> Unit, titleFocus: AccessibilityFocus, modifier: Modifier = Modifier) {
+private fun AddHeading(title: String, saving: Boolean, close: () -> Unit, titleFocus: AccessibilityFocus, modifier: Modifier = Modifier) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val closeLabel = localized("common.close")
@@ -986,7 +1030,7 @@ private fun AddHeading(saving: Boolean, close: () -> Unit, titleFocus: Accessibi
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                localized("add.title"),
+                title,
                 Modifier.weight(1f).testTag(ADD_TITLE).semantics { heading() }.accessibilityFocus(titleFocus),
                 color = colors.ink,
                 style = type.style(IosTextStyle.Title2, FontWeight.SemiBold).copy(letterSpacing = (-0.5).sp).sfLines(),
@@ -1803,7 +1847,7 @@ private fun RequirementField(title: String, help: String, optional: Boolean = fa
  * where it can, else goes back to the number.
  */
 @Composable
-private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addition: ParcelAddition) {
+private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addition: ParcelAddition, hint: Boolean) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1813,7 +1857,11 @@ private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addit
         }
         AddTextField(
             value = form.label,
-            onValueChange = { form.label = ParcelAddition.label(it) },
+            onValueChange = {
+                form.label = ParcelAddition.label(it)
+                // A name given answers "a number or a name".
+                form.needsName = false
+            },
             kept = LabelKept,
             placeholder = localized("add.contentsPlaceholder"),
             label = localized("design.parcelTitle"),
@@ -1825,6 +1873,7 @@ private fun NameField(form: AddForm, focus: AddFocus, actions: AddActions, addit
             onSubmit = actions::submitName,
             inked = true,
         )
+        if (hint) Text(localized("order.hint"), color = colors.secondaryText, style = type.caption.sfLines())
     }
 }
 
@@ -2033,14 +2082,16 @@ private fun AddButton(
     save: () -> Unit,
     modifier: Modifier = Modifier,
     wait: String? = null,
+    open: Boolean = false,
+    title: String? = null,
 ) {
     val colors = PeekTheme.colors
     val reduceMotion = PeekTheme.reduceMotion
     val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
-    // Offering to wait for a shop, it is off only while that saves.
-    val canSave = wait != null || addition.canSave
+    // Offering to wait for a shop, or to keep an order with no number ([open]), it is off only while that saves.
+    val canSave = wait != null || open || addition.canSave
     val opacity by animateFloatAsState(if (canSave || saving) 1f else DISABLED_OPACITY, if (reduceMotion) snap() else Motion.easeOut(BUTTON_MOTION), label = "add button")
-    val words = wait ?: localized(if (addition.several.isEmpty()) "app.addParcel" else "door.several.track")
+    val words = wait ?: if (addition.several.isEmpty()) title ?: localized("app.addParcel") else localized("door.several.track")
     val adding = wait ?: localized("add.adding")
     val density = LocalDensity.current
     // What the last frame showed, and the words crossing from it where the error changed with them.

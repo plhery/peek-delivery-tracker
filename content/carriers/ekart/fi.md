@@ -6,7 +6,7 @@ published: 2026-12-05
 updated: 2026-12-05
 ---
 
-Seuraa Ekart-pakettia (eKart Logistics) Intiassa liittämällä sen 14-merkkinen seurantatunnus (kolme kirjainta, `C`, `P` tai `R` sekä kymmenen numeroa — esimerkiksi `FMPP…`) yllä olevaan kenttään tai osoitteeseen ekartlogistics.in. Ota seurantatunnus (älä kaupan tilausnumeroa) myyjän lähetysviestistä. Jos seuranta näyttää `InscannedAtDH`, pakettisi on jakelukeskuksessa ennen jakeluun lähtöä; `ShipmentRtoConfirmed` tai `Marked RTO` tarkoittaa palautusta myyjälle — ota ensin yhteyttä kauppaan tai kauppapaikkaan, sillä Ekart ei ilmoita vastaanottajille puhelinnumeroa.
+Seuraa Ekart-pakettia (eKart Logistics) Intiassa liittämällä sen 14-merkkisen seurantatunnuksen (kolme kirjainta, `C`, `P` tai `R` sekä kymmenen numeroa — esimerkiksi `FMPP…`) yllä olevaan kenttään tai osoitteeseen ekartlogistics.in. Ota seurantatunnus (älä kaupan tilausnumeroa) myyjän lähetysviestistä. Jos seuranta näyttää `InscannedAtDH`, pakettisi on jakelukeskuksessa ennen jakeluun lähtöä; `ShipmentRtoConfirmed` tai `Marked RTO` tarkoittaa palautusta myyjälle — ota ensin yhteyttä kauppaan tai kauppapaikkaan, sillä Ekart ei ilmoita vastaanottajille puhelinnumeroa.
 
 ## Ekart-seurantatunnus: miltä se näyttää
 

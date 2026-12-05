@@ -6,7 +6,7 @@ published: 2026-12-05
 updated: 2026-12-05
 ---
 
-Kövesd nyomon az Ekart (eKart Logistics) csomagodat Indiában a 14 karakteres nyomkövetési azonosító (három betű, `C`, `P` vagy `R`, majd tíz számjegy — például `FMPP…`) fenti mezőbe illesztésével vagy az ekartlogistics.in oldalon. Használd az eladó feladási üzenetében lévő nyomkövetési azonosítót (nem az áruház rendelésszámát). Ha a követés `InscannedAtDH` státuszt mutat, a csomagod a kézbesítési központban van a kiszállítás előtt; a `ShipmentRtoConfirmed` vagy `Marked RTO` visszaküldést jelent az eladónak — először az áruházzal vagy piactérrel vedd fel a kapcsolatot, mivel az Ekart nem közöl telefonszámot címzetteknek.
+Kövesd nyomon az Ekart (eKart Logistics) csomagodat Indiában a 14 karakteres nyomkövetési azonosító (három betű, `C`, `P` vagy `R`, majd tíz számjegy — például `FMPP…`) a fenti mezőbe illesztésével vagy az ekartlogistics.in oldalon. Használd az eladó feladási üzenetében lévő nyomkövetési azonosítót (nem az áruház rendelésszámát). Ha a követés `InscannedAtDH` státuszt mutat, a csomagod a kézbesítési központban van a kiszállítás előtt; a `ShipmentRtoConfirmed` vagy `Marked RTO` visszaküldést jelent az eladónak — először az áruházzal vagy piactérrel vedd fel a kapcsolatot, mivel az Ekart nem közöl telefonszámot címzetteknek.
 
 ## Ekart nyomkövetési azonosító: hogyan néz ki
 
@@ -35,7 +35,7 @@ Az Ekart követője minden szkenneléshez dátumot, időpontot és várost sorol
 | `Expected` | A célközpont értesítést kapott arról, hogy a csomag úton van hozzá. | "In transit" |
 | `Received`, `Received at` és a központ | Megérkezett egy Ekart központba. | "In transit" |
 | `InscannedAtFacility` | Beolvasva egy Ekart létesítményben. | "In transit" |
-| `InscannedAtDH`, `PrimaryDHInscan` | A területet kiszolgáló kézbesítési központban (DH): ezután következik a kézbesítés. | "In transit" |
+| `InscannedAtDH`, `PrimaryDHInscan` | A területedet kiszolgáló kézbesítési központban (DH): ezután következik a kézbesítés. | "In transit" |
 | `Out For Delivery` | Ma kiszállítási körön van. | "Out for delivery" |
 | `Delivered` | Kézbesítve neked. RTO-sor után: visszakézbesítve az eladónak (alább). | "Delivered" |
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted` | Kézbesítési kísérlet történt, de sikertelenül. Ugyanabban a pillanatban a központ mellett megjelenhet `undelivered_update` is. | "Delivery attempted" |
@@ -43,7 +43,7 @@ Az Ekart követője minden szkenneléshez dátumot, időpontot és várost sorol
 | `Unsuccessful` és egy ok, például `Unsuccessful Unable to attempt delivery due to operational issues` vagy `Unsuccessful Undelivered. (Rescheduled to: …)` | A napi kiszállítási kör kézbesítés nélkül ért véget, szavakkal leírva. A `Rescheduled to:` utáni dátum a következő kísérlet napja. A felvételre vonatkozó `Unsuccessful` sort nem így értelmezi. | "Delivery attempted" |
 | `PickupCancel` | A felvételt még azelőtt törölték, hogy a csomag az Ekart hálózatába került volna. | "Needs attention" |
 | `ShipmentRtoConfirmed` | A visszaküldés az eladónak (RTO) megerősítve: a csomag megy vissza. | "Needs attention" |
-| `Marked RTO: ORDER_REJECT` | Szavakkal, sikertelen kiszállítási körök után: a csomag vissza van jelölve az eladónak, a kettőspont után az okkal. A későbbi sorok a visszautat mutatják. | "Needs attention" |
+| `Marked RTO: ORDER_REJECT` | Szavakkal, sikertelen kiszállítási körök után: a csomag visszaküldésre van jelölve az eladónak, a kettőspont után az okkal. A későbbi sorok a visszautat mutatják. | "Needs attention" |
 | `RtoExpected`, `RtoReceived`, `ReturnInscanned` | Úton vissza az eladóhoz. | "In transit" |
 
 **RTO.** A Peek a `ShipmentRtoConfirmed` sort, bármely `Marked RTO` sort, illetve minden `Rto` vagy `Return` kezdetű kódú sort az eladóhoz történő visszaküldés kezdeteként értelmez: az a sor és minden későbbi a visszautat jelzi. Az `InscannedAtDH` ilyenkor az eladó központját jelenti, nem a tiédet, egy későbbi `Delivered` pedig azt, hogy a csomag visszaért az eladóhoz: a Peek ilyenkor "Returned to sender" jelzést mutat, nem "Delivered"-et. Bővebben: [mit jelentenek a nyomkövetési státuszok](guide:tracking-statuses).
@@ -52,7 +52,7 @@ Az Ekart követője minden szkenneléshez dátumot, időpontot és várost sorol
 
 A Peek kódja az Ekartot csak Indiában ismeri. A fenti sorok mutatják az útvonalat: felvétel az eladótól, az Ekart központjai, a közeledben lévő kézbesítési központ, majd a kiszállítási kör. A Peek nem ad át Ekart csomagokat más futárszolgálatnak.
 
-Ez az oldal nem ad meg kézbesítési időket, kézbesítési kísérleti szabályokat vagy átütemezési lehetőségeket, és a Peek kódja nem mondja meg, hány további kísérletet tesz az Ekart `undelivered_attempted` után vagy mikor megy vissza a csomag az eladóhoz: kérdezd a boltot, amely az Ekartot megrendelte. Lásd: [elmulasztott kézbesítés](guide:missed-delivery).
+Ez az oldal nem ad meg kézbesítési időket, kézbesítési kísérletekre vonatkozó szabályokat vagy átütemezési lehetőségeket, és a Peek kódja nem mondja meg, hány további kísérletet tesz az Ekart `undelivered_attempted` után vagy mikor megy vissza a csomag az eladóhoz: kérdezd a boltot, amely az Ekartot megrendelte. Lásd: [elmulasztott kézbesítés](guide:missed-delivery).
 
 ## Az Ekart követés nem frissül, RTO vagy nem kézbesítve
 

@@ -17,7 +17,7 @@ Kód Peeku rozpozná sledovací ID Ekart jako tři písmena, poté `C`, `P` nebo
 | `FMPP4829105736` | Jedna ze skupin písmen, které Peek přiřazuje k Ekartu (uvedeny níže), poté `C`, `P` nebo `R` a deset číslic. Peek určí Ekart jen podle tvaru. |
 | `ABCP4829105736` | Jiná písmena na začátku, stejná struktura. Může patřit Ekartu, ale Peek to nepozná jen z tvaru, takže se zeptá Ekartu (viz níže). |
 
-Skupiny písmen, které Peek přiřazuje k Ekartu, jsou `AMI`, `BAL`, `BGS`, `BSI`, `DEL`, `FLO`, `FMP`, `GLA`, `LUA`, `MYE`, `MYN`, `MYS`, `SDL`, `SHO`, `SPO`, `SRT` a `TEL`. Mezery a malá písmena při vkládání ID do Peeku nevadí. Dvě výjimky: ID začínající na `PB` v tomto rozložení se čte jako britský kurýr [Parcelforce](carrier:parcelforce) a ID začínající na `HRBC` se jako Ekart nenabízí, protože odpovídá tvaru AliExpressu. Pokud balík přišel z indického obchodu, stiskněte "Change" a vyberte Ekart.
+Skupiny písmen, které Peek přiřazuje k Ekartu, jsou `AMI`, `BAL`, `BGS`, `BSI`, `DEL`, `FLO`, `FMP`, `GLA`, `LUA`, `MYE`, `MYN`, `MYS`, `SDL`, `SHO`, `SPO`, `SRT` a `TEL`. Mezery a malá písmena při vkládání ID do Peeku nevadí. Dvě výjimky: ID začínající na `PB` v tomto rozložení se čte jako ID britského kurýra [Parcelforce](carrier:parcelforce) a ID začínající na `HRBC` se jako Ekart nenabízí, protože odpovídá tvaru AliExpressu. Pokud balík přišel z indického obchodu, stiskněte "Change" a vyberte Ekart.
 
 Použijte sledovací ID, nikoli číslo objednávky obchodu. Nemůžete ho najít? Podívejte se po sledovacím odkazu Ekart ve zprávě obchodu nebo viz [jak najít sledovací číslo](guide:find-tracking-number).
 

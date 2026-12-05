@@ -35,7 +35,7 @@ Ekarts sporing angiver dato, klokkeslæt og by for hver scanning. Nogle linjer s
 | `Expected` | Den hub, pakken er på vej til, har fået besked om ankomsten. | "In transit" |
 | `Received`, `Received at` og hubben | Ankommet til en Ekart-hub. | "In transit" |
 | `InscannedAtFacility` | Indscannet på et Ekart-anlæg. | "In transit" |
-| `InscannedAtDH`, `PrimaryDHInscan` | På udleveringshubben (DH) for dit område: levering kommer næst. | "In transit" |
+| `InscannedAtDH`, `PrimaryDHInscan` | På udleveringshubben (DH) for dit område: derefter følger leveringen. | "In transit" |
 | `Out For Delivery` | Ude på leveringsruten i dag. | "Out for delivery" |
 | `Delivered` | Leveret til dig. Efter en RTO-linje: leveret tilbage til sælgeren (nedenfor). | "Delivered" |
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted` | Levering blev forsøgt uden held. `undelivered_update` kan komme samtidig ved siden af hubben. | "Delivery attempted" |
@@ -58,7 +58,7 @@ Denne side giver ingen leveringstider, regler for leveringsforsøg eller mulighe
 
 **Sidder fast på `Shipment Created` eller `Pickup Requested`.** Sælgeren har bestilt Ekart, men endnu ikke overdraget pakken. `NotPickedEvent` betyder, at en afhentning mislykkedes. Spørg sælgeren, hvornår den sendes.
 
-**Ingen ny scanning i dagevis.** Når en bestilt, afhentet eller undervejs pakke ikke har fået en ny scanning i fire dage, markerer Peek den med dagen for den scanning: "No tracking update since Mon 12 Oct". Spørg butikken, hvad der forsinker den. Se [hvorfor sporing stopper med at opdatere](guide:tracking-not-updating).
+**Ingen ny scanning i dagevis.** Når en pakke, der er bestilt, afhentet eller undervejs, ikke har fået en ny scanning i fire dage, markerer Peek den med dagen for den scanning: "No tracking update since Mon 12 Oct". Spørg butikken, hvad der forsinker den. Se [hvorfor sporing stopper med at opdatere](guide:tracking-not-updating).
 
 **`undelivered_attempted`, `undelivered_unattempted` eller `Unsuccessful`.** Leveringen skete ikke; `Rescheduled to:` angiver den dag, Ekart planlægger at forsøge igen. Sporingens næste linjer viser, om pakken kommer ud igen eller går retur. Tjek, at butikken har din rigtige adresse og telefonnummer.
 

@@ -40,7 +40,7 @@ De tracker van Ekart toont bij elke scan een datum, een tijd en een stad. Sommig
 | `Delivered` | Bij jou bezorgd. Na een RTO-regel: terugbezorgd bij de verkoper (hieronder). | "Delivered" |
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted` | Er is een bezorgpoging gedaan zonder succes. `undelivered_update` kan op hetzelfde moment naast de hub verschijnen. | "Delivery attempted" |
 | `undelivered_unattempted` | De bezorgrit eindigde zonder poging. | "Delivery attempted" |
-| `Unsuccessful` en een reden, zoals `Unsuccessful Unable to attempt delivery due to operational issues` of `Unsuccessful Undelivered. (Rescheduled to: …)` | De bezorgrit van die dag eindigde in woorden zonder levering. Een datum na `Rescheduled to:` is de dag van de volgende poging. Een `Unsuccessful`-regel over ophalen wordt niet zo gelezen. | "Delivery attempted" |
+| `Unsuccessful` en een reden, zoals `Unsuccessful Unable to attempt delivery due to operational issues` of `Unsuccessful Undelivered. (Rescheduled to: …)` | De bezorgrit van die dag eindigde zonder levering, in woorden. Een datum na `Rescheduled to:` is de dag van de volgende poging. Een `Unsuccessful`-regel over ophalen wordt niet zo gelezen. | "Delivery attempted" |
 | `PickupCancel` | De ophaling is geannuleerd voordat het pakket het netwerk van Ekart binnenkwam. | "Needs attention" |
 | `ShipmentRtoConfirmed` | De retour naar de verkoper (RTO) is bevestigd: het pakket gaat terug. | "Needs attention" |
 | `Marked RTO: ORDER_REJECT` | In woorden, na bezorgritten zonder levering: het pakket is gemarkeerd voor retour naar de verkoper, met de reden na de dubbele punt. Latere regels zijn de terugweg. | "Needs attention" |
@@ -74,7 +74,7 @@ Deze pagina geeft geen levertijden, regels voor bezorgpogingen of manieren om op
 
 De website van Ekart vermeldt geen telefoonnummer of e-mailadres voor ontvangers; de FAQ verwijst verkopers naar een ticket op het portaal, beantwoord binnen 24 uur. Vraag voor een bestelling eerst de winkel of marktplaats waar je kocht: die heeft Ekart geboekt en een terugbetaling of vervangend pakket komt van daar.
 
-Lees voordat je iets betaalt waarom een pakket-sms vraagt [nep-sms'jes over pakketten](guide:delivery-scam-texts).
+Lees, voordat je iets betaalt waar een pakket-sms om vraagt, [nep-sms'jes over pakketten](guide:delivery-scam-texts).
 
 ## Een Ekart-pakket volgen met Peek
 

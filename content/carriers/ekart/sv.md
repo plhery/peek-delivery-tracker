@@ -58,7 +58,7 @@ Denna sida ger inga leveranstider, regler för leveransförsök eller sätt att 
 
 **Fast på `Shipment Created` eller `Pickup Requested`.** Säljaren har bokat Ekart men inte lämnat över paketet än. `NotPickedEvent` betyder att en upphämtning misslyckades. Fråga säljaren när det skickas.
 
-**Ingen ny skanning på flera dagar.** När ett bokat, upphämtat eller pågående paket inte har fått någon ny skanning på fyra dagar markerar Peek det med dagen för den skanningen: "No tracking update since Mon 12 Oct". Fråga butiken vad som dröjer. Se [varför spårning slutar uppdateras](guide:tracking-not-updating).
+**Ingen ny skanning på flera dagar.** När ett paket som är bokat, upphämtat eller på väg inte har fått någon ny skanning på fyra dagar markerar Peek det med dagen för den skanningen: "No tracking update since Mon 12 Oct". Fråga butiken vad som dröjer. Se [varför spårning slutar uppdateras](guide:tracking-not-updating).
 
 **`undelivered_attempted`, `undelivered_unattempted` eller `Unsuccessful`.** Leveransen blev inte av; `Rescheduled to:` anger dagen Ekart planerar att försöka igen. Spårningens nästa rader visar om paketet går ut igen eller vänder tillbaka. Kontrollera att butiken har rätt adress och telefonnummer till dig.
 
@@ -66,7 +66,7 @@ Denna sida ger inga leveranstider, regler för leveransförsök eller sätt att 
 
 **`PickupCancel`.** Upphämtningen hos säljaren avbokades, så paketet kom aldrig in i Ekarts nätverk. Fråga säljaren om din beställning fortfarande är på väg.
 
-**Levererat, men inget kom fram.** Kolla med hushållet, grannar samt husets vaktmästare eller reception, och kontakta sedan butiken. Se [levererat men inte mottaget](guide:delivered-not-received).
+**Levererat, men inget kom fram.** Kolla med hushållet, grannar samt husets säkerhetspersonal eller reception, och kontakta sedan butiken. Se [levererat men inte mottaget](guide:delivered-not-received).
 
 **Försvunnet eller skadat.** Fråga säljaren eller marknadsplatsen du köpte från: den bokade Ekart. Se [försvunna paket](guide:lost-parcel) och [skadade paket](guide:damaged-parcel).
 

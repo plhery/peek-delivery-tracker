@@ -52,7 +52,7 @@ Ekartovo praćenje navodi svako skeniranje s datumom, vremenom i gradom. Neki su
 
 Peekov kod poznaje Ekart samo u Indiji. Redci iznad prate rutu: preuzimanje od prodavatelja, Ekartova čvorišta, dostavni centar u vašoj blizini i zatim rutu dostave. Peek ne predaje Ekartove pakete nijednom drugom dostavljaču.
 
-Ova stranica ne navodi rokove dostave, pravila pokušaja niti načine preusmjeravanja, a Peekov kod ne kaže koliko još pokušaja Ekart radi nakon `undelivered_attempted` ni kada se paket vraća prodavatelju: pitajte trgovinu koja je angažirala Ekart. Pogledajte [propuštena dostava](guide:missed-delivery).
+Ova stranica ne navodi rokove dostave, pravila pokušaja niti načine promjene termina, a Peekov kod ne kaže koliko još pokušaja Ekart radi nakon `undelivered_attempted` ni kada se paket vraća prodavatelju: pitajte trgovinu koja je angažirala Ekart. Pogledajte [propuštena dostava](guide:missed-delivery).
 
 ## Ekart praćenje se ne ažurira, RTO ili nedostavljeno
 

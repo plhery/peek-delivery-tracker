@@ -52,7 +52,7 @@ Ekarti jälgimine esitab iga skannimise juures kuupäeva, kellaaja ja linna. Mõ
 
 Peeki kood tunneb Ekartit ainult Indias. Ülaltoodud read näitavad teekonda: pealekorje müüjalt, Ekarti keskused, sinu lähedal asuv jaotuskeskus, seejärel tarnering. Peek ei anna Ekarti pakke üle ühelegi teisele vedajale.
 
-See leht ei anna tarneaegu, katsete reegleid ega ümberbroneerimise viise ning Peeki kood ei ütle, mitu katset Ekart pärast `undelivered_attempted` veel teeb või millal pakk müüjale tagasi läheb: küsi poelt, kes Ekarti tellis. Vaata [ebaõnnestunud tarne](guide:missed-delivery).
+See leht ei anna tarneaegu, katsete reegleid ega ümberplaneerimise viise ning Peeki kood ei ütle, mitu katset Ekart pärast `undelivered_attempted` veel teeb või millal pakk müüjale tagasi läheb: küsi poelt, kes Ekarti tellis. Vaata [ebaõnnestunud tarne](guide:missed-delivery).
 
 ## Ekarti jälgimine ei uuene, RTO või kätte saamata
 

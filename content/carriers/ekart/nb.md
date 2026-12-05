@@ -35,7 +35,7 @@ Ekarts sporing viser hver skanning med dato, klokkeslett og by. Noen linjer stå
 | `Expected` | Knutepunktet pakken er på vei til har fått melding om at den kommer. | "In transit" |
 | `Received`, `Received at` og knutepunktet | Ankommet et Ekart-knutepunkt. | "In transit" |
 | `InscannedAtFacility` | Skannet inn ved et Ekart-anlegg. | "In transit" |
-| `InscannedAtDH`, `PrimaryDHInscan` | På leveringsknutepunktet (DH) som dekker området ditt: levering kommer neste. | "In transit" |
+| `InscannedAtDH`, `PrimaryDHInscan` | På leveringsknutepunktet (DH) som dekker området ditt: deretter følger leveringen. | "In transit" |
 | `Out For Delivery` | Ute på leveringsrunden i dag. | "Out for delivery" |
 | `Delivered` | Levert til deg. Etter en RTO-linje: levert tilbake til selgeren (under). | "Delivered" |
 | `undelivered_attempted`, `ShipmentUndeliveredAttempted` | Levering ble forsøkt, men lyktes ikke. `undelivered_update` kan komme samtidig ved siden av knutepunktet. | "Delivery attempted" |
@@ -58,7 +58,7 @@ Denne siden oppgir ingen leveringstider, regler for leveringsforsøk eller måte
 
 **Står fast på `Shipment Created` eller `Pickup Requested`.** Selgeren har bestilt Ekart, men ikke levert fra seg pakken ennå. `NotPickedEvent` betyr at en henting mislyktes. Spør selgeren når den blir sendt.
 
-**Ingen ny skanning på flere dager.** Når en bestilt, hentet eller pakke underveis ikke har fått noen ny skanning på fire dager, markerer Peek den med dagen for den skanningen: "No tracking update since Mon 12 Oct". Spør butikken hva som holder den tilbake. Se [hvorfor sporing slutter å oppdateres](guide:tracking-not-updating).
+**Ingen ny skanning på flere dager.** Når en pakke som er bestilt, hentet eller underveis, ikke har fått noen ny skanning på fire dager, markerer Peek den med dagen for den skanningen: "No tracking update since Mon 12 Oct". Spør butikken hva som holder den tilbake. Se [hvorfor sporing slutter å oppdateres](guide:tracking-not-updating).
 
 **`undelivered_attempted`, `undelivered_unattempted` eller `Unsuccessful`.** Levering fant ikke sted; `Rescheduled to:` gir dagen Ekart planlegger å prøve igjen. Sporingens neste linjer viser om pakken går ut igjen eller snur tilbake. Sjekk at butikken har riktig adresse og telefonnummer til deg.
 

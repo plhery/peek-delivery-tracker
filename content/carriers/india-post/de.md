@@ -35,7 +35,7 @@ In den FAQ fasst India Post den Sendungsverlauf mit den Schritten *booked*, *rec
 | `Send item to domestic location (Inb)` | Das Auswechslungsamt im Zielland hat die Sendung in das dortige Inlandsnetz weitergeleitet. |
 | `Item Delivered` | Zugestellt. |
 
-Der Zusatz `(Otb)` kennzeichnet einen Scan der absendenden Post in Indien, `(Inb)` eine Meldung der Post im Zielland, die India Post weiterreicht. In den Daten, die Peek ausliest, liefert India Post inzwischen häufig Kurz-Codes wie `BAG_DISPATCH`; bekannte Codes schlüsselt Peek als Klartext wie `Bag Dispatched` oder `Item Presented To Customs` auf und wandelt übrige Codes in lesbare Wörter um. Allgemeines zu Versandphasen steht unter [Was Tracking-Status bedeuten](guide:tracking-statuses).
+Der Zusatz `(Otb)` kennzeichnet einen Scan der absendenden Post in Indien, `(Inb)` eine Meldung der Post im Zielland, die India Post weiterreicht. In den Daten, die Peek ausliest, liefert India Post inzwischen häufig Kurz-Codes wie `BAG_DISPATCH`; bekannte Codes schlüsselt Peek als Klartext wie `Bag Dispatched` oder `Item Presented to Customs` auf und wandelt übrige Codes in lesbare Wörter um. Allgemeines zu Versandphasen steht unter [Was Tracking-Status bedeuten](guide:tracking-statuses).
 
 ## Empfang einer India-Post-Sendung innerhalb Indiens
 
@@ -69,7 +69,7 @@ Ins Ausland verschickt India Post EMS (International Speed Post, bis 35 kg), das
 
 **Als zugestellt gemeldet, aber nicht da.** Reiche eine Beschwerde über die unten genannten Wege ein oder – innerhalb Indiens – im Beschwerdebuch, das jedes Postamt führt: siehe [Zugestellt, aber nicht erhalten](guide:delivered-not-received).
 
-**Rücksendung.** Bei einer Online-Buchung über India Post kann der Absender eine abweichende Rücksendeadresse hinterlegen. Peek zeigt Rückläufer unter „Zurück an Absender“: siehe [Zurück an den Absender](guide:returned-to-sender).
+**Rücksendung.** Bei einer Online-Buchung über India Post kann der Absender eine abweichende Rücksendeadresse hinterlegen. Meldet India Post `Item Returned to Sender`, zeigt Peek „Problem gemeldet“, solange die Sendung zurückreist, und „Zurück an Absender“, sobald der Absender sie wieder hat: siehe [Zurück an den Absender](guide:returned-to-sender).
 
 ## Kundendienst von India Post und Beschwerden
 

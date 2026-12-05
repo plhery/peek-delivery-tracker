@@ -35,7 +35,7 @@ India Posts FAQ opsummerer trinnene som indleveret, modtaget, lagt i sæk, afsen
 | `Send item to domestic location (Inb)` | Modtagerlandets udvekslingskontor har sendt den videre ind i det pågældende lands netværk. |
 | `Item Delivered` | Leveret. |
 
-`(Otb)` markerer en scanning fra afsenderposten, `(Inb)` en fra modtagerlandets post, som India Post videregiver. I den kopi, Peek læser, giver India Post nu ofte koder som `BAG_DISPATCH` i stedet; Peek skriver dem ud, som det kender, f.eks. "Bag Dispatched" eller "Item Presented To Customs", og viser øvrige koder som ord. Mere i [hvad sporingsstatusser betyder](guide:tracking-statuses).
+`(Otb)` markerer en scanning fra afsenderposten, `(Inb)` en fra modtagerlandets post, som India Post videregiver. I den kopi, Peek læser, giver India Post nu ofte koder som `BAG_DISPATCH` i stedet; Peek skriver dem ud, som det kender, f.eks. "Bag Dispatched" eller "Item Presented to Customs", og viser øvrige koder som ord. Mere i [hvad sporingsstatusser betyder](guide:tracking-statuses).
 
 ## Modtagelse af en India Post-forsendelse i Indien
 
@@ -65,7 +65,7 @@ India Post sender EMS (International Speed Post, op til 35 kg), International Tr
 
 **Leveret men ikke der.** Klag som nedenfor eller i den klagebog, hvert posthus har: se [leveret men ikke modtaget](guide:delivered-not-received).
 
-**Returneret.** Ved onlinebooking kan afsenderen oplyse en anden returadresse end sin egen. Peek viser en retur som "Returned to sender": se [returneret til afsender](guide:returned-to-sender).
+**Returneret.** Ved onlinebooking kan afsenderen oplyse en anden returadresse end sin egen. Når India Post viser `Item Returned to Sender`, viser Peek "Needs attention", mens forsendelsen er på vej tilbage, og "Returned to sender", når afsenderen har fået den tilbage: se [returneret til afsender](guide:returned-to-sender).
 
 ## India Post kundeservicenummer og klager
 
@@ -87,7 +87,7 @@ Peek viser hver linje med India Posts egen tekst, med kontoret og i Indien dets 
 
 Når India Post oplyser modtagerlandet, eller intet oplyser og du sporer uden for Indien, spørger Peek også en kendt transportør i det land med det samme `IN`-nummer, såsom USPS, Royal Mail, Canada Post, Australia Post, [DHL](carrier:dhl) i Tyskland eller [La Poste](carrier:la-poste) i Frankrig. Det skifter til den transportør, så snart den har friske scanninger, og bevarer India Posts historik. Peek kender en for det meste af Europa og nogle andre lande, herunder NZ Post i New Zealand og Qatar Post i Qatar, men ingen for UAE, Kuwait, Oman, Singapore, Malaysia eller Sri Lanka. Det spørger ikke India Post om et nummer, som et andet postvæsen har udstedt: vælger du India Post for et sådant, vises "doesn’t issue numbers like this one".
 
-Mens du har pakken åben, eller på leveringsdagen med notifikationer slået til, tjekker Peek op til hvert 10. minut og op til hvert 2. minut, når den er ude til levering; ellers hver time, og hver time efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier"), og hver 6. time efter syv dage uden nyt på "Label created". Tjekkene hvert 2. minut kører fra kl. 6:00 lokal tid på den dag, pakken kommer ud til levering, mens MySpeedPost eller dit eget postvæsens sporing svarer; efter en overdragelse følger Peek dit postvæsens rytme. Gennem andre sporingstjenester alene er det hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag, mens du har pakken åben eller notifikationer er slået til. Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Advarsler: "Every scan", "Important steps" eller "Delivery only". Går pakken i stå, mens India Post har den, åbner "Get help from India Post" India Posts Contact Us-side. Peek kan ikke kontakte India Post, dit postvæsen eller butikken for dig.
+Mens du har pakken åben, eller på leveringsdagen med notifikationer slået til, tjekker Peek op til hvert 10. minut og op til hvert 2. minut, når den er ude til levering; ellers hver time, og hver time efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier"), og hver 6. time efter syv dage uden nyt på "Label created". Tjekkene hvert 2. minut kører fra kl. 6:00 lokal tid på den dag, pakken kommer ud til levering, mens MySpeedPost eller dit eget postvæsens sporing svarer; efter en overdragelse følger Peek dit postvæsens rytme. Gennem andre sporingstjenester alene er det hver time, hver 3. time efter en stille dag og op til hvert 15. minut den dag, mens du har pakken åben eller notifikationer er slået til. Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Notifikationer: "Every scan", "Important steps" eller "Delivery only". Går pakken i stå, mens India Post har den, åbner "Get help from India Post" India Posts Contact Us-side. Peek kan ikke kontakte India Post, dit postvæsen eller butikken for dig.
 
 ## Spørgsmål om India Post sporing
 

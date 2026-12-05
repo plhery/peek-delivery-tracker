@@ -35,7 +35,7 @@ Las preguntas frecuentes de India Post resumen el recorrido en seis pasos: *book
 | `Send item to domestic location (Inb)` | La oficina de cambio de destino lo ha encaminado a la red postal interna de ese país. |
 | `Item Delivered` | Entregado. |
 
-La marca `(Otb)` identifica un escaneo del correo emisor en la India y `(Inb)` uno del operador postal del país de destino retransmitido por India Post. En la fuente que lee Peek, India Post envía ahora a menudo códigos como `BAG_DISPATCH`; Peek despliega los que conoce —por ejemplo, `Bag Dispatched` o `Item Presented To Customs`— y convierte el resto de códigos en palabras legibles. Más detalles en [qué significan los estados de seguimiento](guide:tracking-statuses).
+La marca `(Otb)` identifica un escaneo del correo emisor en la India y `(Inb)` uno del operador postal del país de destino retransmitido por India Post. En la fuente que lee Peek, India Post envía ahora a menudo códigos como `BAG_DISPATCH`; Peek despliega los que conoce —por ejemplo, `Bag Dispatched` o `Item Presented to Customs`— y convierte el resto de códigos en palabras legibles. Más detalles en [qué significan los estados de seguimiento](guide:tracking-statuses).
 
 ## Recibir un envío de India Post dentro de la India
 
@@ -67,7 +67,7 @@ Al exterior, India Post envía EMS (International Speed Post, hasta 35 kg), Inte
 
 **Figura como entregado pero no aparece.** Reclama por las vías de abajo o, en la India, en el libro de reclamaciones disponible en todas las oficinas postales: consulta [entregado pero no recibido](guide:delivered-not-received).
 
-**Devuelto al remitente.** Al registrar un envío en línea en India Post, el remitente puede fijar una dirección de devolución distinta de la suya. Peek muestra las devoluciones como «Devuelto al remitente»: consulta [devuelto al remitente](guide:returned-to-sender).
+**Devuelto al remitente.** Al registrar un envío en línea en India Post, el remitente puede fijar una dirección de devolución distinta de la suya. Cuando India Post muestra `Item Returned to Sender`, Peek muestra «Incidencia» mientras el envío vuelve y «Devuelto al remitente» cuando el remitente ya lo tiene: consulta [devuelto al remitente](guide:returned-to-sender).
 
 ## Teléfono de atención al cliente de India Post y reclamaciones
 

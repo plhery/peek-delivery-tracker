@@ -6,7 +6,7 @@ published: 2026-12-04
 updated: 2026-12-04
 ---
 
-India Post (Department of Posts so 164 999 poštami) zabezpečuje vnútroštátny Speed Post, doporučenú poštu a India Post Parcel, ako aj medzinárodný EMS, sledované balíčky a letecké balíky. Sledujte svoje 13-znakové čiarové číslo zásielky končiace sa na `IN` na [indiapost.gov.in](https://www.indiapost.gov.in/) alebo ho vložte do poľa vyššie; nižšie sú významy stavov, normy Speed Post, odovzdanie v zahraničí a bezplatná podpora (1800 266 6868).
+India Post (Department of Posts so 164 999 poštami) zabezpečuje vnútroštátny Speed Post, doporučenú poštu a India Post Parcel, ako aj medzinárodný EMS, sledované balíčky a letecké balíky. Sledujte svoje 13-znakové číslo čiarového kódu zásielky končiace sa na `IN` na [indiapost.gov.in](https://www.indiapost.gov.in/) alebo ho vložte do poľa vyššie; nižšie sú významy stavov, normy Speed Post, odovzdanie v zahraničí a bezplatná podpora (1800 266 6868).
 
 ## Sledovacie číslo India Post: ako vyzerá
 
@@ -35,7 +35,7 @@ FAQ India Post zhŕňa kroky ako podané, prijaté, vložené do vreca, odoslan�
 | `Send item to domestic location (Inb)` | Výmenná pošta cieľovej krajiny zásielku poslala ďalej do svojej vnútroštátnej siete. |
 | `Item Delivered` | Doručené. |
 
-`(Otb)` označuje sken odosielajúcej pošty, `(Inb)` sken cieľovej pošty, ktorý India Post odovzdáva ďalej. V kópii, ktorú číta Peek, dnes India Post často dáva kódy ako `BAG_DISPATCH`; známe kódy Peek rozpíše, napríklad "Bag Dispatched" alebo "Item Presented To Customs", a ostatné zobrazí ako slová. Viac v [čo znamenajú stavy sledovania](guide:tracking-statuses).
+`(Otb)` označuje sken odosielajúcej pošty, `(Inb)` sken cieľovej pošty, ktorý India Post odovzdáva ďalej. V kópii, ktorú číta Peek, dnes India Post často dáva kódy ako `BAG_DISPATCH`; známe kódy Peek rozpíše, napríklad "Bag Dispatched" alebo "Item Presented to Customs", a ostatné zobrazí ako slová. Viac v [čo znamenajú stavy sledovania](guide:tracking-statuses).
 
 ## Prevzatie zásielky India Post v Indii
 
@@ -65,7 +65,7 @@ India Post posiela EMS (International Speed Post, do 35 kg), International Track
 
 **Doručené, ale balík tu nie je.** Sťažujte sa spôsobmi nižšie alebo v knihe sťažností na každej pošte: pozrite [doručené, ale nedostané](guide:delivered-not-received).
 
-**Vrátené.** Pri online podaní môže odosielateľ uviesť inú spiatočnú adresu než vlastnú. Peek zobrazuje návrat ako "Returned to sender": pozrite [vrátené odosielateľovi](guide:returned-to-sender).
+**Vrátené.** Pri online podaní môže odosielateľ uviesť inú spiatočnú adresu než vlastnú. Keď India Post ukáže `Item Returned to Sender`, Peek zobrazuje "Needs attention", kým sa zásielka vracia, a "Returned to sender", len čo ju odosielateľ má späť: pozrite [vrátené odosielateľovi](guide:returned-to-sender).
 
 ## Zákaznícka linka India Post a sťažnosti
 
@@ -93,7 +93,7 @@ Kým máte balík otvorený alebo v deň doručenia so zapnutými oznámeniami, 
 
 ### Ako sledovať India Post Speed Post alebo EMS?
 
-Zadajte 13-znakové čiarové číslo zásielky končiace sa na `IN` na indiapost.gov.in alebo ho vložte do poľa vyššie, aby ste ho sledovali v Indii aj po odovzdaní v zahraničí.
+Zadajte 13-znakové číslo čiarového kódu zásielky končiace sa na `IN` na indiapost.gov.in alebo ho vložte do poľa vyššie, aby ste ho sledovali v Indii aj po odovzdaní v zahraničí.
 
 ### Prečo sa sledovanie India Post neaktualizuje?
 

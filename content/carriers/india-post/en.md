@@ -35,7 +35,7 @@ India Post's FAQ sums up the steps as booked, received, bagged, dispatched, out 
 | `Send item to domestic location (Inb)` | The destination's office of exchange has sent it on into that country's network. |
 | `Item Delivered` | Delivered. |
 
-`(Otb)` marks a scan by the sending post, `(Inb)` one by the destination's post, which India Post relays. In the copy Peek reads, India Post now often gives codes such as `BAG_DISPATCH` instead; Peek spells out those it knows, such as "Bag Dispatched" or "Item Presented To Customs", and shows other codes as words. More in [what tracking statuses mean](guide:tracking-statuses).
+`(Otb)` marks a scan by the sending post, `(Inb)` one by the destination's post, which India Post relays. In the copy Peek reads, India Post now often gives codes such as `BAG_DISPATCH` instead; Peek spells out those it knows, such as "Bag Dispatched" or "Item Presented to Customs", and shows other codes as words. More in [what tracking statuses mean](guide:tracking-statuses).
 
 ## Receiving an India Post item in India
 
@@ -65,7 +65,7 @@ India Post sends EMS (International Speed Post, up to 35 kg), the International 
 
 **Delivered but not there.** Complain as below, or in the complaints book every post office keeps: see [delivered but not received](guide:delivered-not-received).
 
-**Returned.** When booking online, the sender can give a return address other than their own. Peek shows a return as "Returned to sender": see [returned to sender](guide:returned-to-sender).
+**Returned.** When booking online, the sender can give a return address other than their own. Once India Post shows `Item Returned to Sender`, Peek shows "Needs attention" while the item travels back, and "Returned to sender" once the sender has it: see [returned to sender](guide:returned-to-sender).
 
 ## India Post customer care number and complaints
 

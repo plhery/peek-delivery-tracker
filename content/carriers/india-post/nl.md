@@ -35,7 +35,7 @@ De FAQ van India Post vat de stappen samen als geboekt, ontvangen, in zak geplaa
 | `Send item to domestic location (Inb)` | Het uitwisselingskantoor van het bestemmingsland heeft het doorgestuurd naar het binnenlandse netwerk. |
 | `Item Delivered` | Bezorgd. |
 
-`(Otb)` markeert een scan door de verzendende post, `(Inb)` een scan door de post van het bestemmingsland die India Post doorgeeft. In de kopie die Peek leest, geeft India Post nu vaak codes zoals `BAG_DISPATCH`; Peek schrijft bekende codes uit, zoals "Bag Dispatched" of "Item Presented To Customs", en toont andere codes als woorden. Meer in [wat trackingstatussen betekenen](guide:tracking-statuses).
+`(Otb)` markeert een scan door de verzendende post, `(Inb)` een scan door de post van het bestemmingsland die India Post doorgeeft. In de kopie die Peek leest, geeft India Post nu vaak codes zoals `BAG_DISPATCH`; Peek schrijft bekende codes uit, zoals "Bag Dispatched" of "Item Presented to Customs", en toont andere codes als woorden. Meer in [wat trackingstatussen betekenen](guide:tracking-statuses).
 
 ## Een India Post-zending ontvangen in India
 
@@ -65,7 +65,7 @@ India Post verstuurt EMS (International Speed Post, tot 35 kg), het Internationa
 
 **Bezorgd maar niet ontvangen.** Dien een klacht in zoals hieronder of in het klachtenboek dat elk postkantoor bijhoudt: zie [bezorgd maar niet ontvangen](guide:delivered-not-received).
 
-**Retour.** Bij online boeken kan de afzender een ander retouradres opgeven dan het eigen adres. Peek toont een retour als "Returned to sender": zie [retour naar afzender](guide:returned-to-sender).
+**Retour.** Bij online boeken kan de afzender een ander retouradres opgeven dan het eigen adres. Zodra India Post `Item Returned to Sender` meldt, toont Peek "Needs attention" zolang de zending terugreist, en "Returned to sender" zodra de afzender ze terug heeft: zie [retour naar afzender](guide:returned-to-sender).
 
 ## Klantenservicenummer en klachten bij India Post
 

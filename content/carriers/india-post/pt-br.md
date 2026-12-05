@@ -35,7 +35,7 @@ O FAQ da India Post resume as etapas como postado, recebido, ensacado, despachad
 | `Send item to domestic location (Inb)` | O centro internacional do destino encaminhou o objeto à rede interna local. |
 | `Item Delivered` | Entregue. |
 
-`(Otb)` marca leituras dos correios de origem; `(Inb)`, dos correios de destino repassadas pela India Post. Nos dados lidos pelo Peek, a India Post hoje muitas vezes envia códigos como `BAG_DISPATCH`; o Peek converte os conhecidos em frases claras (como "Bag Dispatched" ou "Item Presented To Customs") e exibe os demais em palavras legíveis. Veja mais em [o que significam os status de rastreamento](guide:tracking-statuses).
+`(Otb)` marca leituras dos correios de origem; `(Inb)`, dos correios de destino repassadas pela India Post. Nos dados lidos pelo Peek, a India Post hoje muitas vezes envia códigos como `BAG_DISPATCH`; o Peek converte os conhecidos em frases claras (como "Bag Dispatched" ou "Item Presented to Customs") e exibe os demais em palavras legíveis. Veja mais em [o que significam os status de rastreamento](guide:tracking-statuses).
 
 ## Recebendo um envio da India Post na Índia
 
@@ -65,7 +65,7 @@ A India Post oferece EMS (até 35 kg), International Tracked Packet para lojas o
 
 **Marcado como entregue mas não chegou.** Registre reclamação pelos canais abaixo ou no livro de reclamações presente em toda agência postal: veja [marcado como entregue mas não recebido](guide:delivered-not-received).
 
-**Devolvido.** Ao postar online, o remetente pode informar um endereço de devolução diferente do seu. O Peek mostra a devolução como "Devolvida ao remetente": veja [devolvidas ao remetente](guide:returned-to-sender).
+**Devolvido.** Ao postar online, o remetente pode informar um endereço de devolução diferente do seu. Quando a India Post mostra `Item Returned to Sender`, o Peek mostra "Precisa de atenção" enquanto o objeto volta e "Devolvida ao remetente" quando o remetente o recebe de volta: veja [devolvidas ao remetente](guide:returned-to-sender).
 
 ## Telefone de atendimento e reclamações da India Post
 

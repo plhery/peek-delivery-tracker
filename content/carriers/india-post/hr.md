@@ -1,6 +1,6 @@
 ---
 title: Praćenje India Post: Speed Post brojevi i statusi
-description: Prati pošiljku India Post ili Speed Post: 13-znamenkasti IN brojevi, značenja statusa, rokovi Speed Posta, inozemno praćenje i 1800 266 6868.
+description: Prati pošiljku India Post ili Speed Post: 13-znakovni IN brojevi, značenja statusa, rokovi Speed Posta, inozemno praćenje i 1800 266 6868.
 slug: india-post-pracenje-posiljke
 published: 2026-12-04
 updated: 2026-12-04
@@ -25,7 +25,7 @@ Praćenje India Posta obuhvaća Speed Post, preporučene i osigurane pošiljke, 
 
 | India Post navodi | Što znači za tebe |
 | --- | --- |
-| `Item Booked` | Pošiljatelj ju je predao ili rezervirao online i India Post ju je zaprimio. |
+| `Item Booked` | Pošiljatelj ju je predao ili naručio slanje online i India Post ju je zaprimio. |
 | `Bag Received for Forwarding` | Vreća s pošiljkom stigla je u ured radi prosljeđivanja. |
 | `Assigned to load plan` | Planirana je za sljedeći prijevoz. |
 | `Transport Leg Completed` | Jedna dionica putovanja je završena. |
@@ -35,7 +35,7 @@ Praćenje India Posta obuhvaća Speed Post, preporučene i osigurane pošiljke, 
 | `Send item to domestic location (Inb)` | Izmjenična pošta odredišta poslala ju je dalje u domaću mrežu te zemlje. |
 | `Item Delivered` | Dostavljeno. |
 
-`(Otb)` označava skeniranje polazne pošte, `(Inb)` skeniranje odredišne pošte koje India Post prenosi. U kopiji koju čita Peek India Post danas često daje kodove poput `BAG_DISPATCH`; one koje poznaje Peek ispisuje punim tekstom, poput "Bag Dispatched" ili "Item Presented To Customs", a ostale prikazuje kao riječi. Više u [što znače statusi praćenja](guide:tracking-statuses).
+`(Otb)` označava skeniranje polazne pošte, `(Inb)` skeniranje odredišne pošte koje India Post prenosi. U kopiji koju čita Peek India Post danas često daje kodove poput `BAG_DISPATCH`; one koje poznaje Peek ispisuje punim tekstom, poput „Bag Dispatched“ ili „Item Presented to Customs“, a ostale prikazuje kao riječi. Više u [što znače statusi praćenja](guide:tracking-statuses).
 
 ## Primanje pošiljke India Post u Indiji
 
@@ -65,7 +65,7 @@ India Post šalje EMS (International Speed Post, do 35 kg), International Tracke
 
 **Dostavljeno, ali paketa nema.** Podnesi pritužbu kako je opisano niže ili u knjigu pritužbi koju ima svaki poštanski ured: pogledaj [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 
-**Vraćeno.** Pri online rezervaciji pošiljatelj može navesti adresu za povrat različitu od vlastite. Peek povrat prikazuje kao "Returned to sender": pogledaj [vraćeno pošiljatelju](guide:returned-to-sender).
+**Vraćeno.** Pri online rezervaciji pošiljatelj može navesti adresu za povrat različitu od vlastite. Kad India Post prikaže `Item Returned to Sender`, Peek prikazuje „Needs attention“ dok se pošiljka vraća i „Returned to sender“ kad je pošiljatelj primi natrag: pogledaj [vraćeno pošiljatelju](guide:returned-to-sender).
 
 ## Broj korisničke službe India Posta i pritužbe
 
@@ -79,15 +79,15 @@ India Post upozorava na lažne poveznice koje se predstavljaju kao on: koristi s
 
 ## Prati paket India Posta uz Peek
 
-[Peek](/) prepoznaje dva slova, devet znamenki i `IN` kao India Post kad je kontrolna znamenka ispravna i prikazuje "Detected carrier"; putem "Change" biraš drugog. S pogrešnom kontrolnom znamenkom javlja "This number’s check digit doesn’t add up.": provjeri dobiveni broj ili odaberi "Track it as typed". Zaveden pod India Post, paket prikazuje "Waiting for India Post" do prvog skeniranja.
+[Peek](/) prepoznaje dva slova, devet znamenki i `IN` kao India Post kad je kontrolna znamenka ispravna i prikazuje „Detected carrier“; putem „Change“ biraš drugog. S pogrešnom kontrolnom znamenkom javlja „This number’s check digit doesn’t add up.“: provjeri dobiveni broj ili odaberi „Track it as typed“. Zaveden pod India Post, paket prikazuje „Waiting for India Post“ do prvog skeniranja.
 
 Peek ne čita vlastitu stranicu India Posta: čita skeniranja India Posta preko MySpeedPosta, stranice za praćenje izvan domene India Posta koja ih preuzima od India Posta (ili preko track91, praćenja operatera MySpeedPosta, kad MySpeedPost proslijedi upit tamo). Kad je ta kopija starija od 30 minuta, Peek traži od MySpeedPosta osvježavanje i zadržava stariju kopiju ako to ne uspije, pa skeniranje u Peek može stići sa zakašnjenjem.
 
-Peek prikazuje svaki redak tekstom India Posta, s uredom i u Indiji njegovim PIN kodom (track91 ga ne daje), te prikazuje ured na karti kad je lokacija potvrđena. Polijetanje se prikazuje kao "Aircraft Departure", ili s brojem leta i objema zračnim lukama kad India Post navede rutu. Retke svrstava u vlastite faze: neuspješan pokušaj prikazuje kao "Delivery attempted", a odbijenu, oštećenu ili izgubljenu pošiljku ili nedovoljnu adresu kao "Needs attention". Preko track91 retci su kraći: `Dispatched` (poslano u inozemstvo iz izmjenične pošte) i `Aircraft arrival in Transit country` (sletjelo u tranzitno čvorište na putu) prikazuju se kao "In transit", a `Delivered` kao "Delivered". Izostavlja ime, adresu i potpis primatelja te ne prikazuje očekivani datum dostave. Skeniranja India Posta čita po indijskom vremenu, a inozemna po satu odredišta od slijetanja tamo ili prvog skeniranja `(Inb)`, bilo preko MySpeedPosta ili track91, i prikazuje svako vrijeme u vremenskoj zoni tvog uređaja; na peektracker.com i u aplikacijama za iPhone i Android redak ispod povijesti navodi tu zonu.
+Peek prikazuje svaki redak tekstom India Posta, s uredom i u Indiji njegovim PIN kodom (track91 ga ne daje), te prikazuje ured na karti kad je lokacija potvrđena. Polijetanje se prikazuje kao „Aircraft Departure“, ili s brojem leta i objema zračnim lukama kad India Post navede rutu. Retke svrstava u vlastite faze: neuspješan pokušaj prikazuje kao „Delivery attempted“, a odbijenu, oštećenu ili izgubljenu pošiljku ili nedovoljnu adresu kao „Needs attention“. Preko track91 retci su kraći: `Dispatched` (poslano u inozemstvo iz izmjenične pošte) i `Aircraft arrival in Transit country` (sletjelo u tranzitno čvorište na putu) prikazuju se kao „In transit“, a `Delivered` kao „Delivered“. Izostavlja ime, adresu i potpis primatelja te ne prikazuje očekivani datum dostave. Skeniranja India Posta čita po indijskom vremenu, a inozemna po satu odredišta od slijetanja tamo ili prvog skeniranja `(Inb)`, bilo preko MySpeedPosta ili track91, i prikazuje svako vrijeme u vremenskoj zoni tvog uređaja; na peektracker.com i u aplikacijama za iPhone i Android redak ispod povijesti navodi tu zonu.
 
-Kad India Post navede zemlju odredišta, ili ne navede nijednu a pratiš izvan Indije, Peek s istim `IN` brojem pita i poznatog prijevoznika u toj zemlji, kao što su USPS, Royal Mail, Canada Post, Australia Post, [DHL](carrier:dhl) u Njemačkoj ili [La Poste](carrier:la-poste) u Francuskoj. Prebacuje se na tog prijevoznika čim ima svježa skeniranja, čuvajući povijest India Posta. Peek poznaje jednog za većinu Europe i nekoliko drugih zemalja, uključujući NZ Post na Novom Zelandu i Qatar Post u Kataru, ali nijednog za UAE, Kuvajt, Oman, Singapur, Maleziju ni Šri Lanku. Ne pita India Post za broj koji je izdala druga pošta: odabir India Posta za takav broj prikazuje "doesn’t issue numbers like this one".
+Kad India Post navede zemlju odredišta, ili ne navede nijednu a pratiš izvan Indije, Peek s istim `IN` brojem pita i poznatog prijevoznika u toj zemlji, kao što su USPS, Royal Mail, Canada Post, Australia Post, [DHL](carrier:dhl) u Njemačkoj ili [La Poste](carrier:la-poste) u Francuskoj. Prebacuje se na tog prijevoznika čim ima svježa skeniranja, čuvajući povijest India Posta. Peek poznaje jednog za većinu Europe i nekoliko drugih zemalja, uključujući NZ Post na Novom Zelandu i Qatar Post u Kataru, ali nijednog za UAE, Kuvajt, Oman, Singapur, Maleziju ni Šri Lanku. Ne pita India Post za broj koji je izdala druga pošta: odabir India Posta za takav broj prikazuje „doesn’t issue numbers like this one“.
 
-Dok imaš paket otvoren ili na dan dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta i do svake 2 minute kad je na dostavi; inače svaki sat, i svaki sat nakon dva dana bez vijesti (12 sati dok paket još prikazuje "Label created" ili "Received by carrier"), te svakih 6 sati nakon sedam dana bez vijesti na "Label created". Provjere svake 2 minute teku od 6:00 po lokalnom vremenu na dan kad paket ide na dostavu, dok odgovara MySpeedPost ili vlastito praćenje tvoje pošte; nakon predaje Peek prati ritam tvoje pošte. Samo preko drugih servisa za praćenje provjerava svaki sat, svaka 3 sata nakon mirnog dana i do svakih 15 minuta tog dana dok imaš paket otvoren ili su obavijesti uključene. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Obavijesti: "Every scan", "Important steps" ili "Delivery only". Ako paket stane dok ga ima India Post, "Get help from India Post" otvara stranicu Contact Us India Posta. Peek ne može kontaktirati India Post, tvoju poštu ni trgovinu umjesto tebe.
+Dok imaš paket otvoren ili na dan dostave s uključenim obavijestima, Peek provjerava do svakih 10 minuta i do svake 2 minute kad je na dostavi; inače svaki sat, i svaki sat nakon dva dana bez vijesti (12 sati dok paket još prikazuje „Label created“ ili „Received by carrier“), te svakih 6 sati nakon sedam dana bez vijesti na „Label created“. Provjere svake 2 minute teku od 6:00 po lokalnom vremenu na dan kad paket ide na dostavu, dok odgovara MySpeedPost ili vlastito praćenje tvoje pošte; nakon predaje Peek prati ritam tvoje pošte. Samo preko drugih servisa za praćenje provjerava svaki sat, svaka 3 sata nakon mirnog dana i do svakih 15 minuta tog dana dok imaš paket otvoren ili su obavijesti uključene. Kada su obavijesti za paket isključene i nitko u posljednjih sat vremena nije otvorio Peek ni poveznicu paketa, Peek ga provjerava svakih 6 sati, čak i kada je paket na dostavi. Obavijesti: „Every scan“, „Important steps“ ili „Delivery only“. Ako paket stane dok ga ima India Post, „Get help from India Post“ otvara stranicu Contact Us India Posta. Peek ne može kontaktirati India Post, tvoju poštu ni trgovinu umjesto tebe.
 
 ## Pitanja o praćenju India Posta
 

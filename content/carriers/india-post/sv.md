@@ -35,7 +35,7 @@ India Posts FAQ sammanfattar stegen som bokat, mottaget, packat i säck, avsänt
 | `Send item to domestic location (Inb)` | Mottagarlandets utväxlingskontor har skickat det vidare in i det landets nätverk. |
 | `Item Delivered` | Levererat. |
 
-`(Otb)` markerar en skanning av avsändarposten, `(Inb)` en av mottagarlandets post som India Post vidarebefordrar. I den kopia Peek läser ger India Post nu ofta koder som `BAG_DISPATCH` i stället; Peek skriver ut dem det känner till, som "Bag Dispatched" eller "Item Presented To Customs", och visar övriga koder som ord. Mer i [vad spårningsstatusar betyder](guide:tracking-statuses).
+`(Otb)` markerar en skanning av avsändarposten, `(Inb)` en av mottagarlandets post som India Post vidarebefordrar. I den kopia Peek läser ger India Post nu ofta koder som `BAG_DISPATCH` i stället; Peek skriver ut dem det känner till, som "Bag Dispatched" eller "Item Presented to Customs", och visar övriga koder som ord. Mer i [vad spårningsstatusar betyder](guide:tracking-statuses).
 
 ## Ta emot en India Post-försändelse i Indien
 
@@ -65,7 +65,7 @@ India Post skickar EMS (International Speed Post, upp till 35 kg), International
 
 **Levererat men borta.** Klaga enligt nedan eller i klagomålsboken som varje postkontor har: se [levererat men inte mottaget](guide:delivered-not-received).
 
-**Returnerat.** Vid onlinebokning kan avsändaren ange en annan returadress än sin egen. Peek visar en retur som "Returned to sender": se [returnerat till avsändaren](guide:returned-to-sender).
+**Returnerat.** Vid onlinebokning kan avsändaren ange en annan returadress än sin egen. När India Post visar `Item Returned to Sender` visar Peek "Needs attention" medan försändelsen är på väg tillbaka, och "Returned to sender" när avsändaren har fått tillbaka den: se [returnerat till avsändaren](guide:returned-to-sender).
 
 ## India Posts kundtjänstnummer och klagomål
 

@@ -35,7 +35,7 @@ Az India Post GYIK így foglalja össze a lépéseket: feladva, átvéve, zsákb
 | `Send item to domestic location (Inb)` | A célország kicserélő hivatala továbbította a belföldi hálózatba. |
 | `Item Delivered` | Kézbesítve. |
 
-Az `(Otb)` a feladó posta beolvasását, az `(Inb)` a célország postájának beolvasását jelöli, amelyet az India Post továbbít. A Peek által olvasott másolatban az India Post ma már gyakran olyan kódokat ad, mint a `BAG_DISPATCH`; az ismerteket a Peek kiírja, például "Bag Dispatched" vagy "Item Presented To Customs", a többi kódot pedig szavakként mutatja. Bővebben: [mit jelentenek a nyomkövetési állapotok](guide:tracking-statuses).
+Az `(Otb)` a feladó posta beolvasását, az `(Inb)` a célország postájának beolvasását jelöli, amelyet az India Post továbbít. A Peek által olvasott másolatban az India Post ma már gyakran olyan kódokat ad, mint a `BAG_DISPATCH`; az ismerteket a Peek kiírja, például "Bag Dispatched" vagy "Item Presented to Customs", a többi kódot pedig szavakként mutatja. Bővebben: [mit jelentenek a nyomkövetési állapotok](guide:tracking-statuses).
 
 ## India Post küldemény átvétele Indiában
 
@@ -65,7 +65,7 @@ Az India Post EMS-t (International Speed Post, 35 kg-ig), webshopoknak szóló I
 
 **Kézbesítve, de nincs ott.** Tégy panaszt az alábbi módokon, vagy a minden postahivatalban megtalálható panaszkönyvben: lásd a [kézbesített, de meg nem kapott csomag](guide:delivered-not-received) útmutatót.
 
-**Visszaküldve.** Online feladáskor a feladó a sajátjától eltérő visszaküldési címet is megadhat. A Peek a visszaküldést "Returned to sender" állapotként mutatja: lásd a [visszaküldve a feladónak](guide:returned-to-sender) útmutatót.
+**Visszaküldve.** Online feladáskor a feladó a sajátjától eltérő visszaküldési címet is megadhat. Amint az India Post kiírja az `Item Returned to Sender` sort, a Peek "Needs attention" állapotot mutat, amíg a küldemény visszafelé tart, majd "Returned to sender" állapotot, amikor a feladó visszakapta: lásd a [visszaküldve a feladónak](guide:returned-to-sender) útmutatót.
 
 ## India Post ügyfélszolgálati szám és panaszok
 

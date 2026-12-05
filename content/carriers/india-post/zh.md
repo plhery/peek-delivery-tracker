@@ -35,7 +35,7 @@ India Post 常见问题将流程概括为收寄、接收、装袋、发运、派
 | `Send item to domestic location (Inb)` | 目的国国际互换局已将邮件发往该国国内邮政网络。 |
 | `Item Delivered` | 已签收。 |
 
-`(Otb)` 标记发件国邮政的扫描，`(Inb)` 标记由 India Post 转发的目的国邮政扫描。在 Peek 读取的数据中，India Post 现常返回类似 `BAG_DISPATCH` 的代码；Peek 会将已知代码展开为易读词句（如“Bag Dispatched”或“Item Presented To Customs”），其余代码也会转成自然词组。更多解释见[物流状态含义](guide:tracking-statuses)（英文）。
+`(Otb)` 标记发件国邮政的扫描，`(Inb)` 标记由 India Post 转发的目的国邮政扫描。在 Peek 读取的数据中，India Post 现常返回类似 `BAG_DISPATCH` 的代码；Peek 会将已知代码展开为易读词句（如“Bag Dispatched”或“Item Presented to Customs”），其余代码也会转成自然词组。更多解释见[物流状态含义](guide:tracking-statuses)（英文）。
 
 ## 印度境内接收 India Post 邮件
 
@@ -65,7 +65,7 @@ India Post 的国际可追踪服务包括 EMS（国际特快专递，限重 35 �
 
 **显示已签收但未收到。** 请按下方渠道投诉，或在各邮局备置的意见簿登记投诉；另见[显示已签收但未收到](guide:delivered-not-received)（英文）。
 
-**退回寄件人。** 在线交寄时，寄件人可指定不同于自身地址的退件地址。Peek 将退件显示为“已退回寄件人”，详见[包裹退回寄件人指南](guide:returned-to-sender)（英文）。
+**退回寄件人。** 在线交寄时，寄件人可指定不同于自身地址的退件地址。当 India Post 显示 `Item Returned to Sender` 后，邮件退回途中 Peek 显示“需要留意”，寄件人收回后显示“已退回寄件人”，详见[包裹退回寄件人指南](guide:returned-to-sender)（英文）。
 
 ## India Post 客服热线与投诉渠道
 

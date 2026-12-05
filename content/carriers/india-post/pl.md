@@ -35,7 +35,7 @@ Sekcja FAQ India Post sprowadza drogę przesyłki do sześciu kroków: *booked*,
 | `Send item to domestic location (Inb)` | Urząd wymiany w kraju przeznaczenia skierował przesyłkę do swojej sieci krajowej. |
 | `Item Delivered` | Doręczono. |
 
-Dopisek `(Otb)` oznacza skan poczty nadawczej w Indiach, a `(Inb)` skan przekazany przez operatora pocztowego kraju docelowego. W źródle odczytywanym przez Peek India Post często zwraca dziś skrócone kody w rodzaju `BAG_DISPATCH`; znane sobie kody Peek rozwija do pełnych opisów, takich jak `Bag Dispatched` czy `Item Presented To Customs`, a pozostałe zamienia na czytelne słowa. Więcej o ogólnych etapach przeczytasz w poradniku [co oznaczają statusy śledzenia](guide:tracking-statuses).
+Dopisek `(Otb)` oznacza skan poczty nadawczej w Indiach, a `(Inb)` skan przekazany przez operatora pocztowego kraju docelowego. W źródle odczytywanym przez Peek India Post często zwraca dziś skrócone kody w rodzaju `BAG_DISPATCH`; znane sobie kody Peek rozwija do pełnych opisów, takich jak `Bag Dispatched` czy `Item Presented to Customs`, a pozostałe zamienia na czytelne słowa. Więcej o ogólnych etapach przeczytasz w poradniku [co oznaczają statusy śledzenia](guide:tracking-statuses).
 
 ## Odbiór przesyłki India Post na terenie Indii
 
@@ -67,7 +67,7 @@ Za granicę India Post wysyła przesyłki EMS (International Speed Post, do 35 k
 
 **Status doręczenia mimo braku paczki.** Złóż reklamację kanałami poniżej albo — w Indiach — w książce skarg dostępnej w każdym urzędzie pocztowym: zobacz [przesyłka dostarczona, ale nieodebrana](guide:delivered-not-received).
 
-**Zwrot do nadawcy.** Rejestrując przesyłkę online w India Post, nadawca może podać inny adres zwrotny niż własny. Peek oznacza zwroty etapem „Zwrócona nadawcy”: zobacz [zwrot do nadawcy](guide:returned-to-sender).
+**Zwrot do nadawcy.** Rejestrując przesyłkę online w India Post, nadawca może podać inny adres zwrotny niż własny. Gdy India Post pokaże `Item Returned to Sender`, Peek pokazuje etap „Zgłoszono problem”, dopóki przesyłka wraca, a „Zwrócona nadawcy”, gdy nadawca ją odzyska: zobacz [zwrot do nadawcy](guide:returned-to-sender).
 
 ## Infolinia India Post i składanie reklamacji
 

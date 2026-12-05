@@ -35,7 +35,7 @@ Le FAQ di India Post riassumono il percorso nelle fasi *booked*, *received*, *ba
 | `Send item to domestic location (Inb)` | Il centro scambi del Paese di arrivo lo ha inoltrato nella rete postale interna. |
 | `Item Delivered` | Consegnato. |
 
-La sigla `(Otb)` indica una scansione della posta mittente in India, mentre `(Inb)` segnala un evento comunicato dalla posta del Paese di destinazione e ritrasmesso da India Post. Nei dati letti da Peek, India Post invia ormai spesso codici sintetici come `BAG_DISPATCH`: Peek espande quelli noti — come `Bag Dispatched` o `Item Presented To Customs` — e trasforma gli altri codici in parole leggibili. Per approfondire le fasi generali, leggi [cosa significano gli stati di tracciamento](guide:tracking-statuses).
+La sigla `(Otb)` indica una scansione della posta mittente in India, mentre `(Inb)` segnala un evento comunicato dalla posta del Paese di destinazione e ritrasmesso da India Post. Nei dati letti da Peek, India Post invia ormai spesso codici sintetici come `BAG_DISPATCH`: Peek espande quelli noti — come `Bag Dispatched` o `Item Presented to Customs` — e trasforma gli altri codici in parole leggibili. Per approfondire le fasi generali, leggi [cosa significano gli stati di tracciamento](guide:tracking-statuses).
 
 ## Ricevere una spedizione India Post in India
 
@@ -69,7 +69,7 @@ Verso l'estero India Post spedisce EMS (International Speed Post, fino a 35 kg),
 
 **Segnato consegnato ma non ricevuto.** Presenta reclamo attraverso i canali qui sotto oppure, in India, sul registro dei reclami presente in ogni ufficio postale: vedi [consegnato ma non ricevuto](guide:delivered-not-received).
 
-**Reso al mittente.** Durante la prenotazione online su India Post, il mittente può indicare un indirizzo di reso diverso dal proprio. Peek mostra i resi sotto «Restituito al mittente»: consulta [restituito al mittente](guide:returned-to-sender).
+**Reso al mittente.** Durante la prenotazione online su India Post, il mittente può indicare un indirizzo di reso diverso dal proprio. Quando India Post mostra `Item Returned to Sender`, Peek mostra «Problema segnalato» finché la spedizione torna indietro e «Restituito al mittente» quando il mittente l'ha riavuta: consulta [restituito al mittente](guide:returned-to-sender).
 
 ## Assistenza clienti India Post e reclami
 

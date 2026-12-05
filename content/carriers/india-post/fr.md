@@ -35,7 +35,7 @@ La FAQ d'India Post résume le parcours d'un envoi par les étapes *booked*, *re
 | `Send item to domestic location (Inb)` | Le bureau d'échange du pays d'arrivée a transmis l'envoi à son réseau postal intérieur. |
 | `Item Delivered` | Livré. |
 
-La mention `(Otb)` signale un scan du bureau d'exportation indien et `(Inb)` un scan transmis par la poste du pays de destination. Dans les données lues par Peek, India Post renvoie désormais souvent des codes bruts tels que `BAG_DISPATCH` : Peek développe ceux qu'il connaît — par exemple `Bag Dispatched` ou `Item Presented To Customs` — et convertit les autres codes en mots lisibles. Pour le détail des étapes génériques, voyez [que signifient les statuts de suivi](guide:tracking-statuses).
+La mention `(Otb)` signale un scan du bureau d'exportation indien et `(Inb)` un scan transmis par la poste du pays de destination. Dans les données lues par Peek, India Post renvoie désormais souvent des codes bruts tels que `BAG_DISPATCH` : Peek développe ceux qu'il connaît — par exemple `Bag Dispatched` ou `Item Presented to Customs` — et convertit les autres codes en mots lisibles. Pour le détail des étapes génériques, voyez [que signifient les statuts de suivi](guide:tracking-statuses).
 
 ## Recevoir un envoi India Post en Inde
 
@@ -69,7 +69,7 @@ Vers l'international, India Post expédie l'EMS (International Speed Post, jusqu
 
 **Marqué livré mais absent.** En Inde, déposez une réclamation par les canaux ci-dessous ou sur le registre des réclamations tenu dans chaque bureau de poste : consultez aussi [colis indiqué livré mais non reçu](guide:delivered-not-received).
 
-**Retour à l'expéditeur.** Lors d'un affranchissement en ligne chez India Post, l'expéditeur peut indiquer une adresse de retour différente de la sienne. Peek affiche un retour sous l'étape « Retourné à l’expéditeur » : voyez [colis retourné à l'expéditeur](guide:returned-to-sender).
+**Retour à l'expéditeur.** Lors d'un affranchissement en ligne chez India Post, l'expéditeur peut indiquer une adresse de retour différente de la sienne. Quand India Post affiche `Item Returned to Sender`, Peek affiche « Problème signalé » pendant le trajet retour, puis « Retourné à l’expéditeur » une fois l'envoi revenu chez l'expéditeur : voyez [colis retourné à l'expéditeur](guide:returned-to-sender).
 
 ## Service client India Post et réclamations
 

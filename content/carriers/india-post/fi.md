@@ -35,7 +35,7 @@ India Postin UKK tiivistää vaiheet: kirjattu, vastaanotettu, säkitetty, lähe
 | `Send item to domestic location (Inb)` | Kohdemaan vaihtotoimipaikka on lähettänyt sen eteenpäin maan omaan verkostoon. |
 | `Item Delivered` | Toimitettu. |
 
-`(Otb)` merkitsee lähettävän postin skannausta, `(Inb)` kohdemaan postin skannausta, jonka India Post välittää. Peekin lukemassa kopiossa India Post antaa nykyään usein koodeja kuten `BAG_DISPATCH`; Peek kirjoittaa tuntemansa auki, kuten "Bag Dispatched" tai "Item Presented To Customs", ja näyttää muut koodit sanoina. Lisää oppaassa [mitä seurantatilat tarkoittavat](guide:tracking-statuses).
+`(Otb)` merkitsee lähettävän postin skannausta, `(Inb)` kohdemaan postin skannausta, jonka India Post välittää. Peekin lukemassa kopiossa India Post antaa nykyään usein koodeja kuten `BAG_DISPATCH`; Peek kirjoittaa tuntemansa auki, kuten "Bag Dispatched" tai "Item Presented to Customs", ja näyttää muut koodit sanoina. Lisää oppaassa [mitä seurantatilat tarkoittavat](guide:tracking-statuses).
 
 ## India Post -lähetyksen vastaanottaminen Intiassa
 
@@ -65,7 +65,7 @@ India Post lähettää EMS-lähetyksiä (International Speed Post, enintään 35
 
 **Merkitty toimitetuksi, mutta pakettia ei löydy.** Valita alla olevin tavoin tai jokaisessa postitoimipaikassa olevaan valituskirjaan: katso [merkitty toimitetuksi, mutta ei vastaanotettu](guide:delivered-not-received).
 
-**Palautettu.** Verkossa kirjatessaan lähettäjä voi antaa muun palautusosoitteen kuin omansa. Peek näyttää palautuksen tilana "Returned to sender": katso [palautettu lähettäjälle](guide:returned-to-sender).
+**Palautettu.** Verkossa kirjatessaan lähettäjä voi antaa muun palautusosoitteen kuin omansa. Kun India Post näyttää rivin `Item Returned to Sender`, Peek näyttää tilana "Needs attention" lähetyksen paluumatkan ajan ja "Returned to sender", kun lähettäjä on saanut sen takaisin: katso [palautettu lähettäjälle](guide:returned-to-sender).
 
 ## India Postin asiakaspalvelunumero ja valitukset
 

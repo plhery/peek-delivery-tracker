@@ -116,6 +116,20 @@ describe('a guide’s page', () => {
     expect(document.querySelector('.guide-lead')).toHaveTextContent('Write to help@post.example or fraud.desk+sms@mail.post-example.co.uk; not to post@ nor @post.example.');
   });
 
+  it('lets a carrier\'s wording and its long event codes wrap in a table, and keeps a number whole', () => {
+    const table = parseGuide('---\ntitle: Table\ndescription: Table.\nslug: table\npicture: Pip.\npublished: 2026-10-04\nupdated: 2026-10-04\n---\n\nA lead.\n\n'
+      + '| The post says | Peek shows |\n| --- | --- |\n| `The parcel was handed over to the post.` | In transit |\n'
+      + '| `PARCEL_HANDED_TO_COURIER`, `pickedUpFromClient` | Out for delivery |\n| `包裹已在【…】完成分拣` | Sorted |\n'
+      + '| `RR123456785CH`, `JJD 0001 2345` | A number |\n');
+    const markup = renderToStaticMarkup(<GuidePage guide={table} id="customs" locale="en" t={t('en', en)} links={links} others={[]} />);
+    expect(markup).toContain('<code class="guide-words">The parcel was handed over to the post.</code>');
+    expect(markup).toContain('<code class="guide-words">PARCEL_<wbr/>HANDED_<wbr/>TO_<wbr/>COURIER</code>');
+    expect(markup).toContain('<code class="guide-words">picked<wbr/>Up<wbr/>From<wbr/>Client</code>');
+    expect(markup).toContain('<code class="guide-words">包裹已在【…】完成分拣</code>');
+    expect(markup).toContain('<code>RR123456785CH</code>');
+    expect(markup).toContain('<code>JJD 0001 2345</code>');
+  });
+
   it('leaves the list of sections out of a short guide', () => {
     const short = parseGuide('---\ntitle: Short\ndescription: Short.\nslug: short\npicture: Pip.\npublished: 2026-10-04\nupdated: 2026-10-04\n---\n\nOnly a lead.\n\n## One section\n\nText.\n');
     render(<GuidePage guide={short} id="customs" locale="en" t={t('en', en)} links={links} others={[]} />);

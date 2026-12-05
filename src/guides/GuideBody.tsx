@@ -51,6 +51,20 @@ function JourneyGlyph({ name }: { name: JourneyIcon }) {
 }
 
 /**
+ * Words quoted as code, such as a carrier's own wording: a word of three letters or more beside another word, or six
+ * Chinese, Japanese or Korean characters. They wrap in a narrow table, where a number or a code stays on one line.
+ */
+const WORDS = /\p{L}{3,}.*\s.*\p{L}{2,}|\p{L}{2,}.*\s.*\p{L}{3,}|^(?:[^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]*[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]){6}/u;
+/** A carrier's long event code, such as `PARCEL_HANDED_TO_COURIER` or `pickedUpFromClient`: it breaks between its parts. */
+const EVENT_CODE = /^(?=.{16})[A-Za-z0-9']+(?:_[A-Za-z0-9']+)+$|^(?=.{16})[A-Za-z][a-z0-9]+(?:[A-Z][a-z0-9]+){2,}$/;
+
+/** What code holds, with a place to break after each part of a long event code. */
+function codeText(text: string): ReactNode {
+  if (!EVENT_CODE.test(text)) return withEmails(text);
+  return text.split(/(?<=_)|(?<=[a-z0-9])(?=[A-Z])/).flatMap((part, at) => at ? [<wbr key={at} />, part] : [part]);
+}
+
+/**
  * A guide's blocks as the page's elements. Links to other guides, to a
  * carrier's page and to the tracker (`/`) lead to the guide's own language;
  * every other link leaves the site in a new tab. A text in a language with
@@ -79,7 +93,9 @@ export function GuideBody({ blocks, locale, language = locale, links, sources, c
     return nodes.map((node, index) => {
       switch (node.type) {
         case 'text': return <Fragment key={index}>{withEmails(node.text)}</Fragment>;
-        case 'code': return <code key={index}>{withEmails(node.text)}</code>;
+        case 'code': return <code key={index} className={WORDS.test(node.text) || EVENT_CODE.test(node.text) ? 'guide-words' : undefined}>
+          {codeText(node.text)}
+        </code>;
         case 'strong': return <strong key={index}>{inline(node.children)}</strong>;
         case 'em': return <em key={index}>{inline(node.children)}</em>;
         case 'guide': return <a key={index} href={guidePath(guideLanguage(locale), links.find((link) => link.id === node.id)?.slug)}>{inline(node.children)}</a>;

@@ -305,6 +305,7 @@ internal fun rememberListViewStates(launch: UUID): ListViewStates = ListViewStat
  * open, a parcel's alerts open, its share sheet open and Add open ([DeleteRequest.saved], [RenameRequest.saved],
  * [CarrierEditorRequest.saved], [AlertsRequest.saved], [ShareRequest.saved], [AddRequest.saved]), its note sheet open
  * ([NoteRequest.saved]), and the name typed so far. Add open is [adding], which the first open over the tabs reads too ([FirstOpen.adding]).
+ * The note sheet whose person has gone to the camera or a chooser ([noteAway]) is kept past the process too.
  */
 internal class PromptStates(
     val deleting: MutableState<String?>,
@@ -315,6 +316,7 @@ internal class PromptStates(
     val sharing: MutableState<String?>,
     val adding: MutableState<String?>,
     val noting: MutableState<String?>,
+    val noteAway: MutableState<NoteAway?>,
 )
 
 @Composable
@@ -327,6 +329,7 @@ internal fun rememberPromptStates(launch: UUID, adding: MutableState<String?>): 
     sharing = rememberForLaunch<String?>(launch, null),
     adding = adding,
     noting = rememberForLaunch<String?>(launch, null),
+    noteAway = rememberSaveable(saver = NoteAway.saver) { mutableStateOf<NoteAway?>(null) },
 )
 
 /**
@@ -2142,11 +2145,35 @@ internal class DeliveriesState(
      */
     fun openNote(parcel: Parcel, pageId: UUID?) {
         noting?.let { source.notes.close(it.id) }
+        noteAway = null
         notingClosing = false
         val request = NoteRequest(UUID.randomUUID(), parcel.id, pageId)
         source.notes.open(request, parcel, keepParcel = pageId == null)
         source.notes.commitNow(source)
         noting = request
+    }
+
+    /** The note sheet whose person has gone to the camera or a chooser, and what came back ([NoteAway]). */
+    var noteAway: NoteAway?
+        get() = prompts.noteAway.value
+        set(value) {
+            prompts.noteAway.value = value
+        }
+
+    /**
+     * The note sheet [away] left open, made again where the system ended Peek while the camera or a chooser was in
+     * front: on its page where that page is shown again, else over the list on its parcel; its words as they were.
+     * Null until its parcel is back, and a page's until the page open when the system closed the app is back.
+     */
+    fun reopenNote(away: NoteAway): NoteSheetWork? {
+        if (away.request.pageId != null && navigator.restoring) return null
+        val onPage = away.request.pageId?.takeIf { it == navigator.navigation.shown }
+        val parcel = onPage?.let { pageParcel(it, parcels) } ?: parcels.firstOrNull { it.id == away.request.parcelId } ?: return null
+        val request = away.request.copy(pageId = onPage)
+        source.notes.open(request, parcel, keepParcel = onPage == null, away)
+        notingClosing = false
+        noting = request
+        return source.notes.sheet(request.id)
     }
 
     /** The pen of the note on the page with `pageId`: its sheet, TalkBack going back to `focus` once it has closed. */

@@ -44,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -52,6 +53,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -94,6 +97,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.DemoNote
@@ -158,6 +162,42 @@ internal data class NoteRequest(val id: UUID, val parcelId: UUID, val pageId: UU
             val (id, parcelId, pageId) = saved.split(" ")
             return NoteRequest(UUID.fromString(id), UUID.fromString(parcelId), pageId.takeIf { it != "-" }?.let(UUID::fromString))
         }
+    }
+}
+
+/**
+ * A note sheet whose person has gone to the camera, the photos or the files: its request, the words typed, whether it
+ * opened on a note, the file the camera writes to, and what came [back] (the camera's file, or the photos and files
+ * chosen), null until something did. The system may end Peek while another app is in front, so it is kept past the
+ * process ([saver]); back from that app, the sheet opens again on these words and what came back joins the note.
+ */
+@Immutable
+internal data class NoteAway(
+    val request: NoteRequest,
+    val text: String,
+    val openedWithNote: Boolean,
+    val camera: String? = null,
+    val back: List<String>? = null,
+) {
+    companion object {
+        val saver: Saver<MutableState<NoteAway?>, Any> = listSaver(
+            save = { state ->
+                val away = state.value ?: return@listSaver emptyList()
+                listOf(away.request.saved, away.text, away.openedWithNote, away.camera, away.back?.joinToString("\n"))
+            },
+            restore = { saved ->
+                mutableStateOf(
+                    if (saved.isEmpty()) {
+                        null
+                    } else {
+                        NoteAway(
+                            NoteRequest.from(saved[0] as String), saved[1] as String, saved[2] as Boolean, saved[3] as String?,
+                            (saved[4] as String?)?.split("\n")?.filter { it.isNotEmpty() },
+                        )
+                    },
+                )
+            },
+        )
     }
 }
 
@@ -316,10 +356,13 @@ class ParcelNoteWork(
     /** Room for more files, counting those on their way. */
     internal fun room(parcel: Parcel): Int = ParcelNotes.FILES_PER_PARCEL - (shown(parcel).files?.size ?: 0) - uploads(parcel.id).size
 
-    /** Opens the sheet asked for as `request` on the note `parcel` shows, its words as they are. */
-    internal fun open(request: NoteRequest, parcel: Parcel, keepParcel: Boolean) {
+    /**
+     * Opens the sheet asked for as `request` on the note `parcel` shows, its words as they are, or as they were when
+     * its person went to another app ([away]).
+     */
+    internal fun open(request: NoteRequest, parcel: Parcel, keepParcel: Boolean, away: NoteAway? = null) {
         val shown = shown(parcel)
-        sheets[request.id] = NoteSheetWork(request, shown.note.orEmpty(), shown.hasNote, parcel.takeIf { keepParcel })
+        sheets[request.id] = NoteSheetWork(request, away?.text ?: shown.note.orEmpty(), away?.openedWithNote ?: shown.hasNote, parcel.takeIf { keepParcel })
         lineList.removeAll { it.parcelId == parcel.id }
     }
 
@@ -921,6 +964,18 @@ private data class NotingShown(val request: NoteRequest, val work: NoteSheetWork
 internal fun ParcelNoteHost(state: DeliveriesState) {
     val request = state.noting
     val notes = state.source.notes
+    val context = LocalContext.current
+    val choosers = rememberNoteChoosers(state)
+    // Back from the camera or a chooser, what came back joins the note: on the sheet as it was, or on the sheet made
+    // again once its parcel is back, where the system ended Peek meanwhile.
+    val away = state.noteAway
+    LaunchedEffect(away, state.parcels, state.navigator.restoring) {
+        val trip = away ?: return@LaunchedEffect
+        val back = trip.back ?: return@LaunchedEffect
+        val sheet = notes.sheet(trip.request.id)?.takeIf { request?.id == trip.request.id } ?: state.reopenNote(trip) ?: return@LaunchedEffect
+        state.noteAway = null
+        addBack(state, context, sheet, trip.camera, back)
+    }
     val unshown = request?.pageId != null && request.pageId != state.navigator.navigation.shown
     val work = request?.let { notes.sheet(it.id) }
     val current = request != null && work != null && !unshown
@@ -950,12 +1005,11 @@ internal fun ParcelNoteHost(state: DeliveriesState) {
         dismissible = shown?.work?.saving != true,
         lit = true,
     ) {
-        if (shown != null && parcel != null) ParcelNoteSheet(state, shown.work, parcel)
+        if (shown != null && parcel != null) ParcelNoteSheet(state, shown.work, parcel, choosers)
     }
     NoteViewerHost(state)
     // Back online, what waited for a connection goes.
     val waitingOnline = notes.waitingOnline
-    val context = LocalContext.current
     DisposableEffect(waitingOnline) {
         if (!waitingOnline) return@DisposableEffect onDispose {}
         val connectivity = context.getSystemService(ConnectivityManager::class.java)
@@ -984,7 +1038,7 @@ internal fun ParcelNoteHost(state: DeliveriesState) {
  * with its Undo at the sheet's foot.
  */
 @Composable
-private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parcel) {
+private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parcel, choosers: NoteChoosers) {
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -1037,7 +1091,7 @@ private fun ParcelNoteSheet(state: DeliveriesState, sheet: NoteSheetWork, parcel
                     }
                 }
                 ProblemLines(state, parcel, uploads)
-                AddFiles(state, sheet, parcel)
+                AddFiles(state, sheet, parcel, choosers)
                 if (sheet.failed) {
                     Text(
                         localizer.text("note.failed"),
@@ -1294,89 +1348,132 @@ private fun ProblemLine(text: String, symbol: String, retry: (() -> Unit)? = nul
 }
 
 /**
- * "Add a photo or file" with its paperclip, an outlined button 44 tall at least; it opens to taking a photo, where
- * the phone has a camera, choosing photos ([ActivityResultContracts.PickMultipleVisualMedia]) and choosing a file
- * ([ActivityResultContracts.OpenMultipleDocuments], PDFs and photos). A note with no room says so instead.
+ * The ways to add a file to a note, each taking its person to another app: taking a photo, where the phone has a
+ * camera, choosing photos ([ActivityResultContracts.PickMultipleVisualMedia]) and choosing files
+ * ([ActivityResultContracts.OpenMultipleDocuments], PDFs and photos).
+ */
+@Stable
+private class NoteChoosers(val camera: (NoteSheetWork) -> Unit, val photos: (NoteSheetWork) -> Unit, val documents: (NoteSheetWork) -> Unit)
+
+/**
+ * The note sheet's [NoteChoosers], waiting where the tab shell draws the sheet: a window made again draws them in its
+ * first frame and they take what comes back, even where the system ended Peek while the other app was in front. The
+ * sheet goes with its person ([DeliveriesState.noteAway]) and comes back with what they took or chose.
  */
 @Composable
-private fun AddFiles(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parcel) {
+private fun rememberNoteChoosers(state: DeliveriesState): NoteChoosers {
+    val context = LocalContext.current
+    fun returned(back: List<String>) {
+        state.noteAway = state.noteAway?.copy(back = back)
+    }
+    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(ParcelNotes.FILES_PER_PARCEL)) { uris ->
+        returned(uris.map(Uri::toString))
+    }
+    val documents = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> returned(uris.map(Uri::toString)) }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
+        val path = state.noteAway?.camera ?: return@rememberLauncherForActivityResult
+        if (!taken) File(path).delete()
+        returned(if (taken) listOf(path) else emptyList())
+    }
+    // Where no app takes it (the camera app turned off, or a work profile's policy), nothing opens or stays.
+    fun go(sheet: NoteSheetWork, cameraFile: File? = null, launch: () -> Unit) {
+        state.noteAway = NoteAway(sheet.request, sheet.text, sheet.openedWithNote, cameraFile?.path)
+        try {
+            launch()
+        } catch (_: ActivityNotFoundException) {
+            state.noteAway = null
+            cameraFile?.delete()
+        }
+    }
+    fun takePhoto(sheet: NoteSheetWork) {
+        val (file, uri) = NoteFileHandOut.cameraTarget(context)
+        go(sheet, file) { camera.launch(uri) }
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val sheet = state.noting?.let { state.source.notes.sheet(it.id) }
+        if (granted && sheet != null) takePhoto(sheet)
+    }
+    return remember(state, context, photos, documents, camera, permission) {
+        NoteChoosers(
+            camera = { sheet ->
+                // A phone that has the camera permission in its manifest must be granted it to hand the camera a photo to take.
+                if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    takePhoto(sheet)
+                } else {
+                    permission.launch(Manifest.permission.CAMERA)
+                }
+            },
+            photos = { sheet -> go(sheet) { photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } },
+            documents = { sheet -> go(sheet) { documents.launch(ParcelNotes.pickerTypes.toTypedArray()) } },
+        )
+    }
+}
+
+/**
+ * What came back to `sheet` joins its note: the photo the camera wrote to `camera`, read and then deleted, or the
+ * photos and files chosen. A parcel gone meanwhile takes nothing, and the camera's photo goes.
+ */
+private fun addBack(state: DeliveriesState, context: Context, sheet: NoteSheetWork, camera: String?, back: List<String>) {
+    if (back.isEmpty()) return
+    val source = state.source
+    val parcel = state.notedParcel(sheet.request, sheet, source.parcels.value)
+    if (parcel == null) {
+        camera?.let { File(it).delete() }
+        return
+    }
+    val picks = if (camera != null) {
+        val file = File(camera)
+        val name = NoteFileHandOut.cameraName()
+        listOf(
+            NotePick(name, pdf = false) {
+                withContext(Dispatchers.IO) {
+                    val bytes = file.readBytes()
+                    file.delete()
+                    NoteFilePreparation.prepare(bytes, name, "image/jpeg")
+                }
+            },
+        )
+    } else {
+        back.map { address ->
+            val uri = address.toUri()
+            val pdf = context.contentResolver.getType(uri) == "application/pdf"
+            NotePick(uri.lastPathSegment?.substringAfterLast('/').orEmpty(), pdf) { NoteFilePreparation.prepare(context, uri) }
+        }
+    }
+    source.notes.add(source, parcel, picks)
+}
+
+/**
+ * "Add a photo or file" with its paperclip, an outlined button 44 tall at least; it opens to the [NoteChoosers]:
+ * taking a photo, where the phone has a camera, choosing photos and choosing a file. A note with no room says so
+ * instead.
+ */
+@Composable
+private fun AddFiles(state: DeliveriesState, sheet: NoteSheetWork, parcel: Parcel, choosers: NoteChoosers) {
     val localizer = LocalLocalizer.current
     val context = LocalContext.current
     val source = state.source
     val notes = source.notes
-    val parcelId = parcel.id
-    fun chosen(uris: List<Uri>) {
-        if (uris.isEmpty()) return
-        val now = source.parcels.value.firstOrNull { it.id == parcelId } ?: sheet.parcel ?: parcel
-        val picks = uris.map { uri ->
-            val pdf = context.contentResolver.getType(uri) == "application/pdf"
-            NotePick(uri.lastPathSegment?.substringAfterLast('/').orEmpty(), pdf) { NoteFilePreparation.prepare(context, uri) }
-        }
-        notes.add(source, now, picks)
-    }
-    val photos = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(ParcelNotes.FILES_PER_PARCEL)) { chosen(it) }
-    val documents = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { chosen(it) }
-    var cameraFile by rememberSaveable { mutableStateOf<String?>(null) }
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { taken ->
-        val path = cameraFile ?: return@rememberLauncherForActivityResult
-        cameraFile = null
-        val file = File(path)
-        if (!taken) {
-            file.delete()
-            return@rememberLauncherForActivityResult
-        }
-        val now = source.parcels.value.firstOrNull { it.id == parcelId } ?: parcel
-        val name = NoteFileHandOut.cameraName()
-        notes.add(
-            source, now,
-            listOf(
-                NotePick(name, pdf = false) {
-                    withContext(Dispatchers.IO) {
-                        val bytes = file.readBytes()
-                        file.delete()
-                        NoteFilePreparation.prepare(bytes, name, "image/jpeg")
-                    }
-                },
-            ),
-        )
-    }
-    fun takePhoto() {
-        val (file, uri) = NoteFileHandOut.cameraTarget(context)
-        cameraFile = file.path
-        try {
-            camera.launch(uri)
-        } catch (_: ActivityNotFoundException) {
-            // No app takes photos (the camera app turned off, or a work profile's policy): nothing opens or stays.
-            cameraFile = null
-            file.delete()
-        }
-    }
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) takePhoto() }
     val hasCamera = remember { NoteFileHandOut.hasCamera(context) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(localizer.text("note.files.add"), "paperclip", PARCEL_NOTE_ADD) {
-            if (notes.room(parcel) <= 0) notes.refuseFull(source, parcelId) else sheet.choosing = !sheet.choosing
+            if (notes.room(parcel) <= 0) notes.refuseFull(source, parcel.id) else sheet.choosing = !sheet.choosing
         }
         if (sheet.choosing) {
             Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (hasCamera) {
                     ChoiceRow(localizer.text("note.files.camera"), "camera", PARCEL_NOTE_CAMERA) {
                         sheet.choosing = false
-                        // A phone that has the camera permission in its manifest must be granted it to hand the camera a photo to take.
-                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                            takePhoto()
-                        } else {
-                            permission.launch(Manifest.permission.CAMERA)
-                        }
+                        choosers.camera(sheet)
                     }
                 }
                 ChoiceRow(localizer.text("note.files.photos"), "photo.on.rectangle", PARCEL_NOTE_PHOTOS) {
                     sheet.choosing = false
-                    photos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    choosers.photos(sheet)
                 }
                 ChoiceRow(localizer.text("note.files.documents"), "doc", PARCEL_NOTE_DOCUMENTS) {
                     sheet.choosing = false
-                    documents.launch(ParcelNotes.pickerTypes.toTypedArray())
+                    choosers.documents(sheet)
                 }
             }
         }

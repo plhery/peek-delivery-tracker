@@ -1,11 +1,24 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
 import android.Manifest
+import android.app.Activity
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Bundle
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
-import androidx.compose.ui.semantics.SemanticsActions
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -21,6 +34,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.core.app.ActivityOptionsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthUser
@@ -37,7 +51,9 @@ import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.api.PackageFileType
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.ui.PHONE
+import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.util.UUID
@@ -589,6 +605,81 @@ class ParcelNoteTest {
         assertEquals(0, count(PARCEL_NOTE_UPLOAD))
         assertEquals(emptyList<String>(), File(application.cacheDir, "notes/camera").list().orEmpty().toList())
     }
+
+    /** Answers for the camera as the system does, from the window's next activity: which request it was asked, and where to write. */
+    private class CameraRegistry : ActivityResultRegistry() {
+        var asked: Pair<Int, Uri>? = null
+
+        override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
+            if (contract is ActivityResultContracts.TakePicture) asked = requestCode to input as Uri
+        }
+    }
+
+    /**
+     * A photo taken while the window goes: in the background with the process living on ("Don't keep activities"), or
+     * with the process, as the system ends Peek while the camera is in front. Back from the camera, the sheet is there
+     * on the words typed, its page open again, and the photo joins the note.
+     */
+    private fun takeAPhotoAsTheWindowGoes(processDies: Boolean) {
+        val application = compose.activity.application
+        shadowOf(application.packageManager).setSystemFeature(PackageManager.FEATURE_CAMERA_ANY, true)
+        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
+        val parcels = DemoCards.parcels().map { if (it.id == gift) it.copy(note = "Door code 1234") else it }
+        source = FakeDeliveries(parcels, reader)
+        var process by mutableStateOf(source)
+        var camera by mutableStateOf(CameraRegistry())
+        val recreation = Recreation(compose)
+        compose.waitsForMaps()
+        recreation.setContent {
+            val owner = object : ActivityResultRegistryOwner {
+                override val activityResultRegistry: ActivityResultRegistry = camera
+            }
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner, LocalDeliveriesState provides { deliveries = it }) {
+                RootHost(state = reader, source = process, reduceMotion = false)
+            }
+        }
+        compose.waitForIdle()
+        openSheetOnPage()
+        type("Leave it with the neighbour")
+        tap(PARCEL_NOTE_ADD)
+        tap(PARCEL_NOTE_CAMERA)
+        val (asked, address) = checkNotNull(camera.asked) { "The camera wasn't asked" }
+        // The camera writes its photo to the file it was handed (the FileProvider's camera folder).
+        val folder = File(application.cacheDir, "notes/camera")
+        val photo = ByteArrayOutputStream().also { Bitmap.createBitmap(8, 6, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.JPEG, 85, it) }
+        File(folder, checkNotNull(address.lastPathSegment)).writeBytes(photo.toByteArray())
+
+        recreation.recreate(parceled = true, inTheBackground = !processDies) {
+            val saved = Bundle().also { camera.onSaveInstanceState(it) }
+            // The next activity's registry, made from what the last one saved, has the camera's answer waiting.
+            camera = CameraRegistry().apply {
+                onRestoreInstanceState(saved)
+                dispatchResult(asked, Activity.RESULT_OK, null)
+            }
+            if (processDies) {
+                source = source.newProcess()
+                process = source
+            }
+        }
+        compose.mainClock.autoAdvance = true
+        settle()
+        // The page's sheet, over its page.
+        assertEquals(gift, deliveries.navigator.navigation.shown)
+        assertEquals(gift, deliveries.noting?.pageId)
+        assertTrue(exists(PARCEL_NOTE_SHEET))
+        assertEquals("Leave it with the neighbour", editable(PARCEL_NOTE_FIELD))
+        compose.waitUntil(10_000) { source.filesAdded.isNotEmpty() && source.notes.uploads(gift).isEmpty() }
+        assertEquals(gift, source.filesAdded.single().first)
+        assertTrue(source.filesAdded.single().second, source.filesAdded.single().second.startsWith("IMG_"))
+        // The camera's photo goes once it has been read.
+        assertEquals(emptyList<String>(), folder.list().orEmpty().toList())
+    }
+
+    @Test
+    fun aPhotoTakenAsTheSystemEndsPeekJoinsTheNoteOnTheSheetMadeAgain() = takeAPhotoAsTheWindowGoes(processDies = true)
+
+    @Test
+    fun aPhotoTakenAsTheWindowEndsInTheBackgroundJoinsTheNote() = takeAPhotoAsTheWindowGoes(processDies = false)
 
     @Test
     fun aFileTooBigSaysWhyAndLeaves() {

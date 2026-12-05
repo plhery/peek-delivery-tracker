@@ -4202,6 +4202,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
+        "pattern": "^YT\\d{16}U\\d{3}$",
+        "confidence": "high"
+      },
+      {
         "pattern": "^ET\\d{16}$",
         "confidence": "high"
       }
@@ -26239,13 +26243,13 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^\\d{14}$",
         "confidence": "low",
-        "servedCountriesOnly": true
+        "servedCountryLookupsOnly": true
       },
       {
         "pattern": "^\\d{14}[0-9A-Z]$",
         "confidence": "low",
         "checksum": "dpd",
-        "servedCountriesOnly": true
+        "servedCountryLookupsOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.mydpd.at/",
@@ -122598,6 +122602,221 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://rsdexp.com/index/wuliu.html"
+  },
+  "anyu-yuntong": {
+    "displayName": "Anyu Yuntong International Logistics",
+    "aliases": [
+      "安宇运通",
+      "深圳市安宇运通国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#e61f19",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "anyu-yuntong"
+    },
+    "trackingUrlTemplate": "http://www.ayyt56.com/trank.html?track_number={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "ayyt56.com",
+          "www.ayyt56.com"
+        ],
+        "pathPattern": "^/trank\\.html$",
+        "params": [
+          "track_number"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.ayyt56.com/trank.html"
+  },
+  "hotcheer": {
+    "displayName": "Hotcheer International Freight",
+    "aliases": [
+      "昊琪运通",
+      "深圳市昊琪运通国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "hotcheer"
+    },
+    "trackingUrlTemplate": "https://hotcheer.qzlinks.com/web/tms/track?language=zh&numbers={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "hotcheer.qzlinks.com"
+        ],
+        "pathPattern": "^/web/tms/track$",
+        "params": [
+          "numbers"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://hotcheer.qzlinks.com/web/tms/track"
+  },
+  "jiameixing": {
+    "displayName": "Jiameixing E-commerce Supply Chain",
+    "aliases": [
+      "伽美星",
+      "伽美星（广州）电商供应链管理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "jiameixing"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=647ae7d773f042696068cdc7"
+  },
+  "meidong-international": {
+    "displayName": "Meidong International Freight",
+    "aliases": [
+      "美东国际货运代理",
+      "深圳市美东国际货运代理有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#1f5fa8",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "meidong-international"
+    },
+    "trackingUrlTemplate": "https://mgdchina.ai-ops.vip/#/public-tracking?orderNum={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "mgdchina.ai-ops.vip"
+        ],
+        "pathPattern": "^/(?:index\\.html)?$",
+        "fragment": "^/public-tracking\\?(?:[^#]*&)?orderNum=([^&,]+)"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://mgdchina.ai-ops.vip/#/public-tracking"
+  },
+  "pengbida": {
+    "displayName": "Pengbida International Logistics",
+    "aliases": [
+      "鹏必达国际物流",
+      "鹏必达"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "pengbida"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.nextsls.com/trace?app=62b913c669c1d623992457d8"
+  },
+  "shengsheng-logistics": {
+    "displayName": "Shengsheng Logistics",
+    "aliases": [
+      "生生物流",
+      "上海生生物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "shengsheng-logistics"
+    },
+    "linkRules": [],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://ashsh.cn/service/index.html#query"
+  },
+  "todd-international": {
+    "displayName": "TODD International Express",
+    "aliases": [
+      "托得国际速运",
+      "托得国际"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "todd-international"
+    },
+    "trackingUrlTemplate": "http://www.cntodd.top/track?waybillnumber={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.cntodd.top"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "waybillnumber"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.cntodd.top/track"
+  },
+  "yihang-international": {
+    "displayName": "Yihang International Logistics",
+    "aliases": [
+      "逸航国际物流",
+      "深圳市逸航国际物流有限公司"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "color": "#333333",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "yihang-international"
+    },
+    "trackingUrlTemplate": "http://sz-yihang.cn/res.aspx?q={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "sz-yihang.cn",
+          "www.sz-yihang.cn"
+        ],
+        "pathPattern": "^/res\\.aspx$",
+        "params": [
+          "q"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "http://sz-yihang.cn/"
   }
 } as const;
 
@@ -126533,7 +126752,15 @@ export const CARRIER_IDS = [
   "dingfeng-shiji",
   "bincheng-international",
   "mygo-international",
-  "rsd-express"
+  "rsd-express",
+  "anyu-yuntong",
+  "hotcheer",
+  "jiameixing",
+  "meidong-international",
+  "pengbida",
+  "shengsheng-logistics",
+  "todd-international",
+  "yihang-international"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

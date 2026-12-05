@@ -6158,8 +6158,8 @@
       "dpd-de",
       "dpd",
       "chronopost",
-      "dpd-at",
-      "dpd-uk"
+      "dpd-uk",
+      "dpd-pt"
     ]
   },
   {
@@ -6963,8 +6963,8 @@
       "dpd-de",
       "dpd",
       "chronopost",
-      "dpd-at",
-      "dpd-uk"
+      "dpd-uk",
+      "dpd-pt"
     ]
   },
   {
@@ -10752,8 +10752,8 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at",
-      "dpd-uk"
+      "dpd-uk",
+      "dpd-pt"
     ]
   },
   {
@@ -12759,8 +12759,8 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at",
-      "dpd-uk"
+      "dpd-uk",
+      "dpd-pt"
     ]
   },
   {
@@ -12830,7 +12830,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-uk"
     ]
   },
   {
@@ -12853,7 +12853,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-uk"
     ]
   },
   {
@@ -12876,7 +12876,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-uk"
     ]
   },
   {
@@ -12909,7 +12909,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-uk"
     ]
   },
   {
@@ -12932,7 +12932,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-uk"
     ]
   },
   {
@@ -12990,7 +12990,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-uk"
     ]
   },
   {
@@ -21619,7 +21619,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-uk"
     ]
   },
   {
@@ -23839,7 +23839,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-pt"
     ]
   },
   {
@@ -23868,7 +23868,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-pt"
     ]
   },
   {
@@ -23891,7 +23891,7 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at"
+      "dpd-pt"
     ]
   },
   {
@@ -51867,8 +51867,8 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at",
-      "dpd-uk"
+      "dpd-uk",
+      "dpd-pt"
     ]
   },
   {
@@ -87264,8 +87264,8 @@
       "dpd",
       "dpd-de",
       "chronopost",
-      "dpd-at",
-      "dpd-uk"
+      "dpd-uk",
+      "dpd-pt"
     ]
   },
   {
@@ -128493,6 +128493,14 @@
   },
   {
     "input": "YT2641021461137928",
+    "carrier": "yunexpress",
+    "confidence": "high",
+    "candidates": [
+      "yunexpress"
+    ]
+  },
+  {
+    "input": "YT2699900799999998U001",
     "carrier": "yunexpress",
     "confidence": "high",
     "candidates": [

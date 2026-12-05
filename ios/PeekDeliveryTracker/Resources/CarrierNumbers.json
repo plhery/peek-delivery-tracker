@@ -35,6 +35,7 @@
     "huanqiudi",
     "jiaduobao",
     "jialin56",
+    "jiameixing",
     "jiayun-hongtong",
     "jiede-scm",
     "jienuoda",
@@ -59,6 +60,7 @@
     "ouchi-scm",
     "ougu",
     "ouke-cross-border",
+    "pengbida",
     "ppex",
     "qianhai-gongxiang",
     "qifly-logistics",
@@ -599,6 +601,19 @@
       "XY2601-552": "XY2601-552",
       "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
     },
+    "jiameixing": {
+      "12-345-678901": "12-345-678901",
+      " 12 - 345-678901 ": "12-345-678901",
+      "1234567-89": "1234567-89",
+      "000-12": "000-12",
+      "ab12cd-1": "AB12CD-1",
+      "1234-ab12": "1234-AB12",
+      "--ab12--cd--": "--AB12--CD--",
+      "ab_12-3": "AB_12-3",
+      "a-1": "A-1",
+      "XY2601-552": "XY2601-552",
+      "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
+    },
     "jiayun-hongtong": {
       "12-345-678901": "12-345-678901",
       " 12 - 345-678901 ": "12-345-678901",
@@ -902,6 +917,19 @@
       "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
     },
     "ouke-cross-border": {
+      "12-345-678901": "12-345-678901",
+      " 12 - 345-678901 ": "12-345-678901",
+      "1234567-89": "1234567-89",
+      "000-12": "000-12",
+      "ab12cd-1": "AB12CD-1",
+      "1234-ab12": "1234-AB12",
+      "--ab12--cd--": "--AB12--CD--",
+      "ab_12-3": "AB_12-3",
+      "a-1": "A-1",
+      "XY2601-552": "XY2601-552",
+      "12345-ABCDEFGHIJKLMNOP": "12345-ABCDEFGHIJKLMNOP"
+    },
+    "pengbida": {
       "12-345-678901": "12-345-678901",
       " 12 - 345-678901 ": "12-345-678901",
       "1234567-89": "1234567-89",

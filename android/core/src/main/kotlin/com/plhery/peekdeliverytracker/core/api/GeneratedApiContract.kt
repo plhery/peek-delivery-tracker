@@ -3944,6 +3944,14 @@ value class CarrierId(val rawValue: String) {
         val BinchengInternational: CarrierId get() = CarrierId("bincheng-international")
         val MygoInternational: CarrierId get() = CarrierId("mygo-international")
         val RsdExpress: CarrierId get() = CarrierId("rsd-express")
+        val AnyuYuntong: CarrierId get() = CarrierId("anyu-yuntong")
+        val Hotcheer: CarrierId get() = CarrierId("hotcheer")
+        val Jiameixing: CarrierId get() = CarrierId("jiameixing")
+        val MeidongInternational: CarrierId get() = CarrierId("meidong-international")
+        val Pengbida: CarrierId get() = CarrierId("pengbida")
+        val ShengshengLogistics: CarrierId get() = CarrierId("shengsheng-logistics")
+        val ToddInternational: CarrierId get() = CarrierId("todd-international")
+        val YihangInternational: CarrierId get() = CarrierId("yihang-international")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7846,6 +7854,14 @@ private object CarrierIdEntries3 {
         "bincheng-international",
         "mygo-international",
         "rsd-express",
+        "anyu-yuntong",
+        "hotcheer",
+        "jiameixing",
+        "meidong-international",
+        "pengbida",
+        "shengsheng-logistics",
+        "todd-international",
+        "yihang-international",
     )
 }
 

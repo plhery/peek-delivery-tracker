@@ -3,6 +3,14 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 /** Another server that runs Peek's code, with what it said it offers at `/api/public/instance`. */
@@ -171,4 +179,79 @@ object ServerSetting {
      */
     fun sendsAppNotifications(instance: InstanceResponse, project: String?): Boolean =
         project != null && instance.push.fcmProjectId == project
+}
+
+/**
+ * What the address typed in Server's sheet answered (`ServerCheck` on iOS): nothing yet, a check under way, a server,
+ * or why not. A check starts once typing pauses ([pauseMillis]), or at once on Go; a newer address cancels an older
+ * check, whose answer is dropped.
+ */
+class ServerCheck(
+    private val scope: CoroutineScope,
+    private val pauseMillis: Long = 600,
+    private val ask: suspend (String) -> ServerAnswer,
+) {
+    sealed interface Phase {
+        data object Idle : Phase
+
+        data class Checking(val origin: String) : Phase
+
+        data class Found(val choice: ServerChoice) : Phase
+
+        data class Refused(val origin: String, val failure: ServerSetting.Failure) : Phase
+    }
+
+    private val state = MutableStateFlow<Phase>(Phase.Idle)
+    val phase: StateFlow<Phase> = state
+
+    /** The origin the address names, null while it names none. */
+    var origin: String? = null
+        private set
+
+    private var job: Job? = null
+
+    /** Another address: forgets the last answer and checks the new one once typing pauses. */
+    fun edit(text: String) {
+        val next = ServerSetting.origin(text)
+        if (next == origin && (state.value != Phase.Idle || job?.isActive == true)) return
+        origin = next
+        job?.cancel()
+        job = null
+        state.value = Phase.Idle
+        if (next == null) return
+        job = scope.launch {
+            delay(pauseMillis)
+            run(next)
+        }
+    }
+
+    /** Go: checks the address now, unless it is being checked or has answered. */
+    fun submit() {
+        val asked = origin ?: return
+        when (val now = state.value) {
+            is Phase.Checking -> if (now.origin == asked) return
+            is Phase.Found -> if (now.choice.origin == asked) return
+            else -> Unit
+        }
+        job?.cancel()
+        job = scope.launch { run(asked) }
+    }
+
+    /** Try again: the same address, now. */
+    fun retry() {
+        if (state.value is Phase.Refused) state.value = Phase.Idle
+        submit()
+    }
+
+    private suspend fun run(asked: String) {
+        if (asked != origin) return
+        state.value = Phase.Checking(asked)
+        val answer = ask(asked)
+        currentCoroutineContext().ensureActive()
+        if (asked != origin) return
+        state.value = when (answer) {
+            is ServerAnswer.Offers -> Phase.Found(ServerChoice(asked, answer.instance))
+            is ServerAnswer.Refused -> Phase.Refused(asked, answer.failure)
+        }
+    }
 }

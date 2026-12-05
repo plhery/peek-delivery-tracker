@@ -1,7 +1,12 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -145,5 +150,66 @@ class ServerSettingTests {
         assertFalse(ServerSetting.reportsCrashes(other, builtIn, defaults))
         defaults.set(true, forKey = ServerSetting.CRASH_REPORTS_KEY)
         assertTrue(ServerSetting.reportsCrashes(other, builtIn, defaults))
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun theSheetChecksAnAddressOnceTypingPausesAndOnlyTheLastOne() = runTest {
+        val asked = mutableListOf<String>()
+        val check = ServerCheck(backgroundScope, pauseMillis = 600) { asked += it; ServerAnswer.Offers(instance()) }
+        check.edit("p")
+        check.edit("parcels.exa")
+        check.edit("parcels.example")
+        check.edit(" parcels.example ")
+        advanceTimeBy(599)
+        runCurrent()
+        assertEquals("Nothing is asked while typing", ServerCheck.Phase.Idle, check.phase.value)
+        advanceTimeBy(2)
+        runCurrent()
+        assertEquals(ServerCheck.Phase.Found(ServerChoice("https://parcels.example", instance())), check.phase.value)
+        assertEquals("Only the address typing paused on is asked, once", listOf("https://parcels.example"), asked)
+        check.edit("")
+        assertEquals(ServerCheck.Phase.Idle, check.phase.value)
+        assertNull(check.origin)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun goChecksAtOnceAndANewerAddressDropsAnOlderAnswer() = runTest {
+        val asked = mutableListOf<String>()
+        val first = CompletableDeferred<ServerAnswer>()
+        val check = ServerCheck(backgroundScope, pauseMillis = 30_000) { origin ->
+            asked += origin
+            if (origin == "https://first.example") first.await() else ServerAnswer.Refused(ServerSetting.Failure.NotPeek)
+        }
+        check.edit("first.example")
+        check.submit()
+        runCurrent()
+        assertEquals(ServerCheck.Phase.Checking("https://first.example"), check.phase.value)
+        check.submit()
+        check.edit("second.example")
+        check.submit()
+        runCurrent()
+        first.complete(ServerAnswer.Offers(instance()))
+        runCurrent()
+        assertEquals("The first answer came late and is dropped", ServerCheck.Phase.Refused("https://second.example", ServerSetting.Failure.NotPeek), check.phase.value)
+        assertEquals("Go asks at once, and once", listOf("https://first.example", "https://second.example"), asked)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun eachAnswerOfTheServerShowsAsItsOwnPhaseAndRetryAsksAgain() = runTest {
+        for (failure in ServerSetting.Failure.entries) {
+            var asks = 0
+            val check = ServerCheck(backgroundScope, pauseMillis = 10) { asks++; ServerAnswer.Refused(failure) }
+            check.edit("parcels.example")
+            advanceTimeBy(11)
+            runCurrent()
+            assertEquals(ServerCheck.Phase.Refused("https://parcels.example", failure), check.phase.value)
+            check.retry()
+            runCurrent()
+            assertEquals(2, asks)
+            assertEquals(ServerCheck.Phase.Refused("https://parcels.example", failure), check.phase.value)
+        }
     }
 }

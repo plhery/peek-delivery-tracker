@@ -878,6 +878,10 @@ class CarrierCatalog private constructor(
         return null
     }
 
+    /** The carrier's own help page, in the reader's language. None when it has no page of its own. */
+    fun helpUrl(carrier: CarrierId, language: AppLanguage): String? =
+        info(carrier, language).helpUrl?.let { localizedUrl(it, carrier, language) }
+
     /** Whether the carrier that has the parcel leaves out its journey in the destination country. */
     fun hidesDestinationLeg(parcel: Parcel): Boolean {
         val pattern = info(parcel.activeTrackingCarrier).hidesDestinationLeg ?: return false

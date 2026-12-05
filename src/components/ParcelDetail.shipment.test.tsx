@@ -79,7 +79,7 @@ describe('shipment details', () => {
     show({ carrier: 'gzyl', trackingNumber: 'YL0000000000YQ', deliveryCarrier: 'dpd-de', deliveryAnnounced: true, events: [
       { id: 'scan', parcelId: 'parcel', stage: 'delivered', description: 'Delivered', occurredAt: '2026-11-10T10:00:00Z' },
     ] });
-    expect(screen.getByText('GZYL updates on a fixed schedule, with no signature. If nothing came, ask the seller.')).toBeInTheDocument();
+    expect(screen.getByText('GZYL shows estimates rather than real scans. If you have any questions, contact the seller.')).toBeInTheDocument();
     expect(screen.queryByText('Announced to DPD Germany, not received yet')).not.toBeInTheDocument();
   });
 
@@ -119,9 +119,19 @@ describe('shipment details', () => {
     expect(document.querySelector('.detail__state')).not.toHaveTextContent(/Delivered/);
     expect(screen.queryByText(/^Delivered (on|today|yesterday)/)).not.toBeInTheDocument();
     expect(screen.getByText('0 updates')).toBeInTheDocument();
-    // Under the status: the carrier's site shows a delivery it wrote in advance, and the seller is who to ask.
-    expect(screen.getByText(`${name}’s site shows a delivery it added on its own schedule, not a courier’s scan. If nothing came, ask the seller.`))
+    // Under the status: the carrier's site shows estimates, and the seller is who to ask, GZYL having no help page.
+    expect(screen.getByText(`${name} shows estimates rather than real scans. If you have any questions, contact the seller.`))
       .toHaveClass('detail__handover');
+  });
+
+  it('links the carrier that shows estimates to its help page, beside the seller', () => {
+    show({ carrier: 'jetspeed', writtenAheadBy: 'jetspeed', writtenAheadEvents: [
+      { stage: 'delivered', description: 'Delivered', occurredAt: '2026-09-14T07:00:00Z' },
+    ] });
+    const note = document.querySelector('.detail__handover')!;
+    expect(note).toHaveTextContent('JETSPEED shows estimates rather than real scans. If you have any questions, contact the seller or JETSPEED.');
+    expect(within(note as HTMLElement).getByRole('link', { name: 'JETSPEED' }))
+      .toHaveAttribute('href', 'https://www.jetspeed-express.com/cms/c/contactus');
   });
 
   it('says nothing of the seller while the steps the carrier wrote in advance stop short of its delivery', () => {

@@ -66,11 +66,21 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -344,6 +354,34 @@ fun JourneyRail(stage: TrackingStage?, tint: Color, modifier: Modifier = Modifie
 
 /** The step a [JourneyRail] was last drawn at. */
 private class RailStep(var current: Int)
+
+/**
+ * Under the status of a parcel whose carrier shows steps it never scanned (`scheduledDelivery`, `writtenDelivery`): they
+ * are estimates, and the seller or the carrier is who to ask, its name a link to its own help page when it has one.
+ */
+@Composable
+fun EstimatesNote(carrier: CarrierId, color: Color, style: TextStyle, textAlign: TextAlign? = null) {
+    val localizer = LocalLocalizer.current
+    val language = LocalLanguage.current
+    val identities = LocalCarrierIdentities.current ?: return
+    val name = identities.displayName(carrier, language)
+    val url = identities.catalog.helpUrl(carrier, language)
+    val text = if (url == null) {
+        AnnotatedString(localizer.text("parcel.estimates", mapOf("carrier" to name)))
+    } else {
+        buildAnnotatedString {
+            localizer.text("parcel.estimatesHelp", mapOf("carrier" to name)).split("{{help}}").forEachIndexed { index, part ->
+                if (index > 0) {
+                    withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(color = color, textDecoration = TextDecoration.Underline)))) {
+                        append(name)
+                    }
+                }
+                append(part)
+            }
+        }
+    }
+    Text(text, color = color, style = style, textAlign = textAlign)
+}
 
 /**
  * `ParcelQuietNote` (B-S75): what a parcel that stopped moving is told, on the secondary grey at 8 % in 16-point

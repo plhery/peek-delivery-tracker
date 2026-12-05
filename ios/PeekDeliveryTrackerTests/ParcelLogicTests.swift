@@ -2210,8 +2210,19 @@ final class ParcelLogicTests: XCTestCase {
         let originalLanguage = localizer.language
         defer { localizer.language = originalLanguage }
         localizer.language = .en
-        XCTAssertEqual(localizer.text("parcel.writtenAheadDelivered", ["carrier": "Xinghe Freight"]),
-                       "Xinghe Freight’s site shows a delivery it added on its own schedule, not a courier’s scan. If nothing came, ask the seller.")
+        // They are estimates, and the seller is who to ask: Xinghe Freight has no help page to link.
+        let catalog = CarrierCatalog(cacheURL: nil)
+        let unlinked = catalog.estimatesNote(.xingheFreight, localizer: localizer)
+        XCTAssertEqual(String(unlinked.characters),
+                       "Xinghe Freight shows estimates rather than real scans. If you have any questions, contact the seller.")
+        XCTAssertTrue(unlinked.runs.allSatisfy { $0.link == nil })
+        // A carrier with a help page is named a second time, as a link to it.
+        let linked = catalog.estimatesNote(.jetspeed, localizer: localizer)
+        XCTAssertEqual(String(linked.characters),
+                       "JETSPEED shows estimates rather than real scans. If you have any questions, contact the seller or JETSPEED.")
+        let links = linked.runs.compactMap { run in run.link.map { (String(linked[run.range].characters), $0.absoluteString) } }
+        XCTAssertEqual(links.map(\.0), ["JETSPEED"])
+        XCTAssertEqual(links.map(\.1), ["https://www.jetspeed-express.com/cms/c/contactus"])
         // Steps written in advance short of the delivery, or a carrier that writes nothing ahead: nothing to say.
         var short = label
         short.writtenAheadEvents = [step(.inTransit)]

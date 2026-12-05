@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { AutoCarrierNotice } from '../../components/AutoCarrierNotice';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon, PARCEL, ParcelIllustration } from '../../components/Icon';
@@ -105,7 +105,8 @@ export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, n
   detail: string | null;
   /** The detail is a day that passed ("Was expected Tue 17 Nov"), said quietly. */
   detailMuted?: boolean;
-  notes: readonly string[];
+  /** Each a line of text, or an element with its own key. */
+  notes: readonly (string | ReactElement)[];
   flag: ParcelAttention | null;
   /** The carrier's site down, said calmly in place of the flag. */
   outage?: string | null;
@@ -151,7 +152,7 @@ export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, n
         {name && <p className="peekp-card__name">{name}</p>}
         <h1>{headline}</h1>
         {detail && <p className={`peekp-card__detail${detailMuted ? ' peekp-card__detail--muted' : ''}`}>{detail}</p>}
-        {notes.map((note) => <p key={note} className="peekp-card__note">{note}</p>)}
+        {notes.map((note) => <p key={typeof note === 'string' ? note : note.key} className="peekp-card__note">{note}</p>)}
         <AutoCarrierNotice parcel={parcel} className="peekp-card__note" />
       </div>
       {figure === 'kraft' && <KraftPip carrier={carrier} number={number} open={delivered} hero={false} sparks={settled && !delivered} />}

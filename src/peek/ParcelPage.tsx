@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { EstimatesNote } from '../components/EstimatesNote';
 import { AndroidTestRow } from '../components/AndroidTest';
 import { Icon, ParcelIllustration } from '../components/Icon';
 import { GuestSettings } from '../components/GuestSettings';
@@ -311,15 +312,16 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     deliveryNote,
     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
     // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
-    // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: if nothing came, the
-    // seller is who to ask. A return the carrier still scans on its way back stays returned, and Peek keeps following it.
+    // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
+    // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
+    // keeps following it.
     checking ? null : !wrapped && writtenDelivery(parcel, stage)
-      ? t('parcel.writtenAheadDelivered', { carrier: carrierInfo(parcel.writtenAheadBy!, locale).name })
+      ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} />
       : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
       : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
-        : scheduledDelivery(parcel, stage) ? t('parcel.scheduledDelivery', { carrier: displayed.name })
+        : scheduledDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={displayed.id} />
           : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: displayed.name }) : null,
-  ].filter((note): note is string => !!note);
+  ].filter((note): note is string | ReactElement => !!note);
 
   // The reveal's last beat: the parcel's own link, offered once the card has settled.
   const [word, setWord] = useState<Word | null>(null);

@@ -1435,6 +1435,27 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         return nil
     }
 
+    /// Under the status of a parcel whose carrier shows steps it never scanned (`scheduledDelivery`, `writtenDelivery`):
+    /// they are estimates, and the seller or the carrier is who to ask, its name a link to its own help page when it has one.
+    @MainActor func estimatesNote(_ carrier: CarrierID, localizer: Localizer) -> AttributedString {
+        let definition = info(for: carrier, language: localizer.language)
+        let name = definition.displayName
+        guard let raw = definition.helpURL, let url = localizedURL(raw, carrier: carrier, language: localizer.language) else {
+            return AttributedString(localizer.text("parcel.estimates", ["carrier": name]))
+        }
+        var note = AttributedString()
+        for (index, part) in localizer.text("parcel.estimatesHelp", ["carrier": name]).components(separatedBy: "{{help}}").enumerated() {
+            if index > 0 {
+                var link = AttributedString(name)
+                link.link = url
+                link.underlineStyle = .single
+                note += link
+            }
+            note += AttributedString(part)
+        }
+        return note
+    }
+
     /// Whether the carrier that has the parcel leaves out its journey in the destination country.
     func hidesDestinationLeg(_ parcel: Parcel) -> Bool {
         guard let pattern = info(for: parcel.activeTrackingCarrier).hidesDestinationLeg else { return false }

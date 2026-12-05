@@ -581,20 +581,18 @@ struct ParcelDetailView: View {
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    // A delivery its carrier writes on a schedule: if nothing came, the seller is who to ask.
+                    // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are
+                    // estimates, and the seller or the carrier is who to ask.
                     if parcel.scheduledDelivery {
-                        Text(localizer.text("parcel.scheduledDelivery",
-                                            ["carrier": catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName]))
+                        Text(catalog.estimatesNote(parcel.displayedCarrier, localizer: localizer))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    // A delivery its carrier wrote in advance, which its site now shows: no real scan, and the seller is who to ask.
                     if !parcel.isArchived, !frozen, parcel.writtenDelivery, let writer = parcel.writtenAheadBy {
-                        Text(localizer.text("parcel.writtenAheadDelivered",
-                                            ["carrier": catalog.info(for: writer, language: localizer.language).displayName]))
+                        Text(catalog.estimatesNote(writer, localizer: localizer))
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityIdentifier("parcel.writtenAheadDelivered")
+                            .accessibilityIdentifier("parcel.estimates")
                     }
                     // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
                     if !parcel.isArchived, !frozen, parcel.heldReturn {

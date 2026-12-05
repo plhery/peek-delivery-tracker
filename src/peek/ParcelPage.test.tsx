@@ -375,9 +375,9 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(predicted).getByText('Show them')).toBeVisible();
     expect([...predicted.querySelectorAll('li p')].map(line => line.textContent)).toEqual(['Delivered']);
     expect(predicted.querySelector('time')).toHaveTextContent(/^Written in advance for /);
-    // The card says the carrier's site shows a delivery it wrote in advance, and the seller is who to ask.
+    // The card says the carrier shows estimates, and the seller is who to ask.
     expect(within(card()).getByText(
-      `${carrierInfo('gzyl', 'en').name}’s site shows a delivery it added on its own schedule, not a courier’s scan. If nothing came, ask the seller.`)).toBeVisible();
+      `${carrierInfo('gzyl', 'en').name} shows estimates rather than real scans. If you have any questions, contact the seller.`)).toBeVisible();
     expect(screen.queryByText(/Nothing confirms this delivery/)).toBeNull();
     expect(screen.getByText('1 update')).toBeVisible();
   });

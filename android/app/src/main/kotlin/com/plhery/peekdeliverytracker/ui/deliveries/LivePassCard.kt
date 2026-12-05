@@ -430,21 +430,13 @@ internal fun LivePassCard(
                     style = type.caption.sfLines(),
                 )
             }
-            // A delivery its carrier writes on a schedule: if nothing came, the seller is who to ask.
+            // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates,
+            // and the seller or the carrier is who to ask.
             if (parcel.scheduledDelivery) {
-                Text(
-                    localizer.text("parcel.scheduledDelivery", mapOf("carrier" to displayed)),
-                    color = secondary,
-                    style = type.caption.sfLines(),
-                )
+                EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines())
             }
-            // A delivery its carrier wrote in advance, which its site now shows: no real scan, and the seller is who to ask.
             parcel.writtenAheadBy?.takeIf { !parcel.isArchived && parcel.writtenDelivery }?.let { writer ->
-                Text(
-                    localizer.text("parcel.writtenAheadDelivered", mapOf("carrier" to identities.displayName(writer, language))),
-                    color = secondary,
-                    style = type.caption.sfLines(),
-                )
+                EstimatesNote(writer, color = secondary, style = type.caption.sfLines())
             }
             // A return the carrier still scans on its way back stays returned, and Peek keeps following it.
             if (!parcel.isArchived && parcel.heldReturn) {

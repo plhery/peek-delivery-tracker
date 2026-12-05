@@ -434,7 +434,7 @@ class PassNotesTest {
         val delivered = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-28T07:00:00Z")
         passParcel = lamp.copy(writtenAheadBy = CarrierId.Gzyl, writtenAheadEvents = listOf(sorted, delivered))
         compose.waitForIdle()
-        assertEquals(plain + "GZYL’s site shows a delivery it added on its own schedule, not a courier’s scan. If nothing came, ask the seller.", words())
+        assertEquals(plain + "GZYL shows estimates rather than real scans. If you have any questions, contact the seller.", words())
         assertFalse(textExists("predictions"))
     }
 

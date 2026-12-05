@@ -1,14 +1,7 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment } from 'react';
+import { Filled } from '../components/Filled';
 import type { MessageKey, Translate } from '../lib/messages';
 import { ASSISTANT_SETUPS, setupSteps, SetupText } from './setups';
-
-/** A text with each `{{…}}` it names replaced by its piece: a link, or the name of a menu or button in bold. */
-function Filled({ text, pieces }: { text: string; pieces: Readonly<Record<string, ReactNode>> }) {
-  return <>{text.split(/(\{\{\w+\}\})/).map((part, index) => {
-    const name = part.slice(2, -2);
-    return <Fragment key={index}>{part.startsWith('{{') && Object.hasOwn(pieces, name) ? pieces[name] : part}</Fragment>;
-  })}</>;
-}
 
 /** The page's sections in order, each at an address of its own that stays the same in every language. */
 const SECTIONS = {

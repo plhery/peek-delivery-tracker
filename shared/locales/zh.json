@@ -1770,6 +1770,14 @@
   "server.switch": "切换",
   "server.usePeek": "使用 Peek 的服务器",
   "server.inUse": "使用中",
+  "server.another": "其他服务器",
+  "server.checking": "正在检查 {{host}}…",
+  "server.switchTo": "切换到{{name}}",
+  "server.signsOut": "你将在此设备上退出登录。",
+  "server.connected": "已连接",
+  "server.useAnother": "使用其他服务器",
+  "server.found": "已找到{{name}}",
+  "server.olderBadge": "需要更新",
   "server.crashReports": "向 Peek 发送崩溃报告",
   "server.crashReportsHint": "报告会发送给 Peek 的开发者用于修复 App，而不是发送给这个服务器的管理者。"
 }

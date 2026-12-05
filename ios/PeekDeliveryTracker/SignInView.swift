@@ -548,19 +548,7 @@ struct SignInView: View {
         .accessibilityLabel(Text(verbatim: "\(localizer.text("server.title")), \(name)"))
         .accessibilityIdentifier("auth.server")
         .disabled(working)
-        .sheet(isPresented: $choosingServer) {
-            NavigationStack {
-                ServerSettingsView()
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(localizer.text("common.close")) { choosingServer = false }
-                        }
-                    }
-            }
-            #if os(macOS)
-            .frame(minWidth: 460, minHeight: 540)
-            #endif
-        }
+        .sheet(isPresented: $choosingServer) { ServerSheet() }
     }
 
     private var authenticationContent: some View {

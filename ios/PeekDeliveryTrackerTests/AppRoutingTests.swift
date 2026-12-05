@@ -694,6 +694,82 @@ final class ServerSettingTests: XCTestCase {
         let suite = "ServerSettingTests-\(UUID().uuidString)"
         return (try XCTUnwrap(UserDefaults(suiteName: suite)), suite)
     }
+
+    /// Asks recorded in order, each answered when the test says so.
+    @MainActor private final class Asker {
+        var asked: [URL] = []
+        var answers: [URL: Result<InstanceResponse, ServerSetting.Failure>] = [:]
+        var hold: CheckedContinuation<Void, Never>?
+        var holding = false
+
+        func ask(_ origin: URL) async -> Result<InstanceResponse, ServerSetting.Failure> {
+            asked.append(origin)
+            if holding { await withCheckedContinuation { hold = $0 } }
+            return answers[origin] ?? .failure(.unreachable)
+        }
+    }
+
+    @MainActor private func settle(_ check: ServerCheck, until done: @escaping () -> Bool) async throws {
+        for _ in 0..<200 where !done() { try await Task.sleep(for: .milliseconds(5)) }
+        XCTAssertTrue(done(), "\(check.phase)")
+    }
+
+    @MainActor
+    func testTheSheetChecksAnAddressOnceTypingPausesAndOnlyTheLastOne() async throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let asker = Asker()
+        let parcels = URL(string: "https://parcels.example")!
+        asker.answers[parcels] = .success(instance)
+        let check = ServerCheck(pause: .milliseconds(60)) { await asker.ask($0) }
+        check.edit("p")
+        check.edit("parcels.exa")
+        check.edit("parcels.example")
+        check.edit(" parcels.example ")
+        XCTAssertEqual(check.phase, .idle, "Nothing is asked while typing")
+        try await settle(check) { check.phase == .found(ServerChoice(origin: parcels, instance: instance)) }
+        XCTAssertEqual(asker.asked, [parcels], "Only the address typing paused on is asked, once")
+        check.edit("")
+        XCTAssertEqual(check.phase, .idle)
+        XCTAssertNil(check.origin)
+    }
+
+    @MainActor
+    func testGoChecksAtOnceAndANewerAddressDropsAnOlderAnswer() async throws {
+        let instance = try ServerSetting.instance(from: answer, status: 200).get()
+        let asker = Asker()
+        let first = URL(string: "https://first.example")!
+        let second = URL(string: "https://second.example")!
+        asker.answers[first] = .success(instance)
+        asker.answers[second] = .failure(.notPeek)
+        let check = ServerCheck(pause: .seconds(30)) { await asker.ask($0) }
+        asker.holding = true
+        check.edit("first.example")
+        check.submit()
+        try await settle(check) { check.phase == .checking(first) }
+        check.submit()
+        check.edit("second.example")
+        asker.holding = false
+        check.submit()
+        asker.hold?.resume()
+        try await settle(check) { check.phase == .refused(second, .notPeek) }
+        try await Task.sleep(for: .milliseconds(30))
+        XCTAssertEqual(check.phase, .refused(second, .notPeek), "The first answer came late and is dropped")
+        XCTAssertEqual(asker.asked, [first, second], "Go asks at once, and once")
+    }
+
+    @MainActor
+    func testEachAnswerOfTheServerShowsAsItsOwnPhaseAndRetryAsksAgain() async throws {
+        let parcels = URL(string: "https://parcels.example")!
+        for failure in [ServerSetting.Failure.unreachable, .notPeek, .tooOld] {
+            let asker = Asker()
+            asker.answers[parcels] = .failure(failure)
+            let check = ServerCheck(pause: .milliseconds(10)) { await asker.ask($0) }
+            check.edit("parcels.example")
+            try await settle(check) { check.phase == .refused(parcels, failure) }
+            check.submitAgain()
+            try await settle(check) { asker.asked.count == 2 && check.phase == .refused(parcels, failure) }
+        }
+    }
 }
 
 private final class ServerTestURLProtocol: URLProtocol {

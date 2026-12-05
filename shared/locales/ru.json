@@ -1770,6 +1770,14 @@
   "server.switch": "Перейти",
   "server.usePeek": "Использовать сервер Peek",
   "server.inUse": "Используется",
+  "server.another": "Другой сервер",
+  "server.checking": "Проверяем {{host}}…",
+  "server.switchTo": "Перейти на {{name}}",
+  "server.signsOut": "Здесь вы выйдете из аккаунта.",
+  "server.connected": "Подключено",
+  "server.useAnother": "Использовать другой сервер",
+  "server.found": "{{name}} найден",
+  "server.olderBadge": "Нужно обновление",
   "server.crashReports": "Отправлять отчёты о сбоях в Peek",
   "server.crashReportsHint": "Они уходят разработчику Peek, чтобы исправлять приложение, а не тому, кто ведёт этот сервер."
 }

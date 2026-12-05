@@ -1770,6 +1770,14 @@
   "server.switch": "Cambiar",
   "server.usePeek": "Usar el servidor de Peek",
   "server.inUse": "En uso",
+  "server.another": "Otro servidor",
+  "server.checking": "Comprobando {{host}}…",
+  "server.switchTo": "Cambiar a {{name}}",
+  "server.signsOut": "Se cerrará tu sesión aquí.",
+  "server.connected": "Conectado",
+  "server.useAnother": "Usar otro servidor",
+  "server.found": "{{name}} encontrado",
+  "server.olderBadge": "Necesita una actualización",
   "server.crashReports": "Enviar informes de fallos a Peek",
   "server.crashReportsHint": "Van al desarrollador de Peek para arreglar la app, no a quien gestiona este servidor."
 }

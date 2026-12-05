@@ -785,22 +785,8 @@ struct AccountView: View {
         SettingsGroup(title: localizer.text("server.advanced")) {
             let row = SettingsRow(title: localizer.text("server.title"),
                                   value: ServerSettingsView.name(of: session.configuration, localizer: localizer), chevron: true)
-            #if os(macOS)
             Button { showingServer = true } label: { row }
-                .sheet(isPresented: $showingServer) {
-                    NavigationStack {
-                        ServerSettingsView()
-                            .toolbar {
-                                ToolbarItem(placement: .cancellationAction) {
-                                    Button(localizer.text("common.close")) { showingServer = false }
-                                }
-                            }
-                    }
-                    .frame(minWidth: 460, minHeight: 540)
-                }
-            #else
-            NavigationLink { ServerSettingsView() } label: { row }
-            #endif
+                .sheet(isPresented: $showingServer) { ServerSheet() }
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.server")
@@ -1426,18 +1412,86 @@ private struct GeneralSettings: View {
 }
 #endif
 
-/// The server the app works with: Peek's, or another that runs its code (Settings › Account & data › Advanced ›
-/// Server). Connect asks the address what it offers; Switch leaves this server and makes the stores again for that one
-/// (`AppStores.switchServer`).
+/// What the address typed in Server's sheet answered: nothing yet, a check under way, a server, or why not. A check
+/// starts once typing pauses (`pause`), or at once on Go; a newer address cancels an older check, whose answer is dropped.
+@MainActor
+final class ServerCheck: ObservableObject {
+    enum Phase: Equatable {
+        case idle
+        case checking(URL)
+        case found(ServerChoice)
+        case refused(URL, ServerSetting.Failure)
+    }
+
+    @Published private(set) var phase: Phase = .idle
+    /// The origin the address names, nil while it names none.
+    private(set) var origin: URL?
+    private let pause: Duration
+    private let ask: (URL) async -> Result<InstanceResponse, ServerSetting.Failure>
+    private var task: Task<Void, Never>?
+
+    init(pause: Duration = .milliseconds(600),
+         ask: @escaping (URL) async -> Result<InstanceResponse, ServerSetting.Failure> = { await ServerSetting.ask($0) }) {
+        self.pause = pause
+        self.ask = ask
+    }
+
+    /// Another address: forgets the last answer and checks the new one once typing pauses.
+    func edit(_ text: String) {
+        let next = ServerSetting.origin(from: text)
+        if next == origin, phase != .idle || task != nil { return }
+        origin = next
+        task?.cancel()
+        task = nil
+        phase = .idle
+        guard let next else { return }
+        let pause = pause
+        task = Task { [weak self] in
+            do { try await Task.sleep(for: pause) } catch { return }
+            await self?.run(next)
+        }
+    }
+
+    /// Go: checks the address now, unless it is being checked or has answered.
+    func submit() {
+        guard let origin else { return }
+        switch phase {
+        case .checking(let asked) where asked == origin: return
+        case .found(let choice) where choice.origin == origin: return
+        default: break
+        }
+        task?.cancel()
+        task = Task { [weak self] in await self?.run(origin) }
+    }
+
+    private func run(_ asked: URL) async {
+        guard !Task.isCancelled, asked == origin else { return }
+        phase = .checking(asked)
+        let answer = await ask(asked)
+        guard !Task.isCancelled, asked == origin else { return }
+        switch answer {
+        case .success(let instance): phase = .found(ServerChoice(origin: asked, instance: instance))
+        case .failure(let failure): phase = .refused(asked, failure)
+        }
+        task = nil
+    }
+}
+
+/// The server the app works with, Peek's or another that runs its code, in a sheet of its own from Settings › Account &
+/// data › Advanced › Server and from the sign-in. A card names the server in use; on Peek's, one field checks another
+/// address as it is typed and offers to switch to it. On another server, its notifications and crash reports, another
+/// server, and the way back. Switch leaves this server and makes the stores again for that one (`AppStores.switchServer`).
 struct ServerSettingsView: View {
     @EnvironmentObject private var app: AppStores
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(ServerSetting.crashReportsKey) private var crashReports = false
+    @StateObject private var check = ServerCheck()
     @State private var address = ""
-    @State private var asking = false
-    @State private var found: ServerChoice?
-    @State private var failure: ServerSetting.Failure?
+    @State private var choosingAnother = false
     @State private var confirming: Target?
     @State private var switching = false
     @State private var switchError: String?
@@ -1456,48 +1510,78 @@ struct ServerSettingsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                Text(localizer.text("server.intro"))
-                    .font(.subheadline).foregroundStyle(Brand.secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-                SettingsGroup {
-                    SettingsRow(title: currentName, badge: localizer.text("server.inUse"), detail: session.configuration.apiBaseURL.host)
-                    if !onPeek {
-                        settingsDivider
-                        Button { confirming = Target(choice: nil) } label: {
-                            SettingsRow(title: localizer.text("server.usePeek"), chevron: true)
+            VStack(alignment: .leading, spacing: 0) {
+                currentCard
+                if onPeek || choosingAnother {
+                    anotherServer.padding(.top, 22)
+                } else {
+                    VStack(alignment: .leading, spacing: 16) {
+                        // A server that can't notify the app may have Peek's relay pass its notices on.
+                        if session.configuration.relayKey != nil { PushRelayToggle() }
+                        SettingsGroup {
+                            Toggle(isOn: $crashReports) {
+                                SettingsRow(title: localizer.text("server.crashReports"), detail: localizer.text("server.crashReportsHint"),
+                                            padded: false)
+                            }
+                            .rowToggle()
+                            .padding(15)
+                            .accessibilityIdentifier("server.crashReports")
                         }
-                        .accessibilityIdentifier("server.usePeek")
+                        .tint(settingsGreen)
+                        SettingsGroup {
+                            Button { choosingAnother = true } label: {
+                                SettingsRow(title: localizer.text("server.useAnother"), chevron: true)
+                            }
+                            .accessibilityIdentifier("server.useAnother")
+                        }
                     }
+                    .padding(.top, 16)
                 }
-                addressForm
-                if let found { foundServer(found) }
-                // A server that can't notify the app may have Peek's relay pass its notices on.
-                if session.configuration.relayKey != nil { PushRelayToggle() }
                 if !onPeek {
-                    SettingsGroup {
-                        Toggle(isOn: $crashReports) {
-                            SettingsRow(title: localizer.text("server.crashReports"), detail: localizer.text("server.crashReportsHint"),
-                                        padded: false)
-                        }
-                        .rowToggle()
-                        .padding(15)
+                    Button { confirming = Target(choice: nil) } label: {
+                        Text(localizer.text("server.usePeek")).font(.body.weight(.medium)).foregroundStyle(Brand.ink)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
-                    .tint(settingsGreen)
+                    .padding(.top, 12)
+                    .accessibilityIdentifier("server.usePeek")
                 }
-                if let switchError { Text(switchError).font(.subheadline).foregroundStyle(.red) }
+                if let switchError {
+                    Text(switchError).font(.subheadline).foregroundStyle(Brand.warning).padding(.top, 12)
+                        .accessibilityIdentifier("server.error")
+                }
             }
             .buttonStyle(.plain)
-            .padding(24)
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 24)
             .frame(maxWidth: 520)
             .frame(maxWidth: .infinity)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: check.phase)
+            .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: choosingAnother)
         }
+        .scrollBounceBehavior(.basedOnSize)
         .sheetGround()
         .disabled(switching)
+        .interactiveDismissDisabled(switching)
         .navigationTitle(localizer.text("server.title"))
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { if switching { ToolbarItem(placement: .primaryAction) { ProgressView() } } }
+        #endif
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button { dismiss() } label: {
+                    Label(localizer.text("common.close"), systemImage: "xmark")
+                }
+                .tint(Brand.ink)
+                .disabled(switching)
+                .accessibilityIdentifier("server.close")
+            }
+            if switching { ToolbarItem(placement: .primaryAction) { ProgressView().accessibilityIdentifier("server.working") } }
+        }
         .onChange(of: crashReports) { _, _ in CrashReports.follow() }
+        .onChange(of: address) { _, text in check.edit(text) }
+        .onChange(of: check.phase) { _, phase in announce(phase) }
         .alert(localizer.text("server.switchTitle", ["name": confirming.map(name) ?? ""]),
                isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }), presenting: confirming) { target in
             Button(localizer.text("common.cancel"), role: .cancel) {}
@@ -1507,67 +1591,163 @@ struct ServerSettingsView: View {
         }
     }
 
-    private var addressForm: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            TextField(localizer.text("server.address"), text: $address,
-                      prompt: Text(verbatim: "https://").foregroundStyle(Brand.secondaryText))
-                .drawnField()
-                .keyboardType(.URL)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.go)
-                .onSubmit(connect)
-                .onChange(of: address) { _, _ in found = nil; failure = nil }
-                .accessibilityIdentifier("server.address")
-            if let failure {
-                Text(localizer.text(failure.messageKey)).font(.footnote).foregroundStyle(Brand.warning)
-                    .fixedSize(horizontal: false, vertical: true)
+    /// The server in use: Peek's on its soft yellow with Peek's mark, another on the raised ground with Connected.
+    private var currentCard: some View {
+        let stacked = dynamicTypeSize.isAccessibilitySize
+        let host = session.configuration.apiBaseURL.host ?? ""
+        let names = VStack(alignment: .leading, spacing: 2) {
+            Text(currentName).font(.headline).foregroundStyle(Brand.ink)
+            Text(host).font(.footnote)
+                .foregroundStyle(onPeek ? ExperimentalPalette.ochre : Brand.secondaryText)
+                .lineLimit(stacked ? nil : 1)
+        }
+        let pill = onPeek
+            ? ServerPill(text: localizer.text("server.inUse"), foreground: ExperimentalPalette.ochre, background: Brand.paper.opacity(0.6))
+            : ServerPill(text: localizer.text("server.connected"), foreground: settingsGreen, background: settingsGreen.opacity(0.16), dot: true)
+        return HStack(alignment: stacked ? .top : .center, spacing: 12) {
+            Group {
+                if onPeek { PeekMark(size: 42) } else { ServerTile(size: 42) }
             }
-            Button(action: connect) {
-                SignInPrimaryLabel(title: localizer.text("server.connect"), working: asking)
+            if stacked {
+                VStack(alignment: .leading, spacing: 8) { names; pill }
+            } else {
+                names
+                Spacer(minLength: 8)
+                pill
             }
-            .buttonStyle(TactileButtonStyle())
-            .disabled(asking || ServerSetting.origin(from: address) == nil)
-            .accessibilityIdentifier("server.connect")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(onPeek ? Brand.yellowSoft : Brand.raised, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay {
+            if !onPeek { RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Brand.sheetLine(0.25), lineWidth: 0.5) }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("server.inUse")
+    }
+
+    /// Another server's address, what it answered, and Switch once it is a server the app can use.
+    private var anotherServer: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(localizer.text("server.another").uppercased()).font(.caption2.weight(.medium)).tracking(1)
+                .foregroundStyle(Brand.secondaryText)
+                .padding(.leading, 2)
+                .padding(.bottom, 9)
+                .accessibilityAddTraits(.isHeader)
+            addressField
+            switch check.phase {
+            case .idle:
+                note(localizer.text("server.intro"))
+            case .checking(let origin):
+                note(localizer.text("server.checking", ["host": origin.host ?? ""]))
+            case .refused(let origin, let failure):
+                if failure == .tooOld {
+                    ServerFoundRow(name: origin.host ?? "", detail: nil, badge: localizer.text("server.olderBadge"))
+                        .padding(.top, 10)
+                }
+                Label {
+                    Text(localizer.text(failure.messageKey))
+                } icon: {
+                    Image(systemName: failure == .tooOld ? "info.circle" : "exclamationmark.triangle")
+                }
+                .font(.footnote)
+                .foregroundStyle(Brand.warning)
+                .padding(.top, 10)
+                .padding(.horizontal, 3)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("server.failure")
+                if failure == .unreachable {
+                    Button { check.submitAgain() } label: {
+                        Text(localizer.text("common.retry")).font(.body.weight(.medium)).foregroundStyle(Brand.ink)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(Brand.sheetControl, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+                    .padding(.top, 14)
+                    .accessibilityIdentifier("server.retry")
+                }
+            case .found(let choice):
+                found(choice)
+            }
         }
     }
 
-    @ViewBuilder private func foundServer(_ found: ServerChoice) -> some View {
-        let inUse = found.origin.host == session.configuration.apiBaseURL.host && found.origin.port == session.configuration.apiBaseURL.port
-        SettingsGroup {
-            SettingsRow(title: found.instance.name, badge: inUse ? localizer.text("server.inUse") : nil, detail: found.origin.host)
-            if !inUse {
-                settingsDivider
-                Button { confirming = Target(choice: found) } label: {
-                    SettingsRow(title: localizer.text("server.switch"), chevron: true)
-                }
-                .accessibilityIdentifier("server.switch")
+    private var addressField: some View {
+        let refused: Bool = if case .refused(_, let failure) = check.phase { failure != .tooOld } else { false }
+        return HStack(spacing: 6) {
+            Text(verbatim: "https://").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
+            TextField(localizer.text("server.address"), text: $address, prompt: Text(verbatim: "your-server.com").foregroundStyle(Brand.secondaryText))
+                .drawnField()
+                #if os(iOS)
+                .keyboardType(.URL)
+                .textInputAutocapitalization(.never)
+                #endif
+                .autocorrectionDisabled()
+                .submitLabel(.go)
+                .onSubmit { check.submit() }
+                .accessibilityLabel(localizer.text("server.address"))
+                .accessibilityIdentifier("server.address")
+            switch check.phase {
+            case .checking: ProgressView().controlSize(.small).accessibilityHidden(true)
+            case .found: Image(systemName: "checkmark.circle").foregroundStyle(settingsGreen).accessibilityHidden(true)
+            default: EmptyView()
             }
         }
-        if !inUse, !ServerSetting.isBuiltIn(found.origin, .builtIn), !ServerSetting.sendsAppNotifications(found.instance) {
-            Text(localizer.text("server.noAlerts")).font(.footnote).foregroundStyle(Brand.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
+        .font(.body)
+        .padding(.horizontal, 14)
+        .frame(minHeight: 50)
+        .background(Brand.raised, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(refused ? Brand.warning : Brand.sheetLine(0.25), lineWidth: refused ? 1.5 : 0.5)
         }
+    }
+
+    @ViewBuilder private func found(_ found: ServerChoice) -> some View {
+        let inUse = found.origin.host == session.configuration.apiBaseURL.host && found.origin.port == session.configuration.apiBaseURL.port
+        let notifies = ServerSetting.isBuiltIn(found.origin, .builtIn) || ServerSetting.sendsAppNotifications(found.instance)
+        ServerFoundRow(name: found.instance.name, detail: inUse || notifies ? found.origin.host : localizer.text("server.noAlerts"),
+                       badge: inUse ? localizer.text("server.inUse") : nil)
+            .padding(.top, 10)
+            .accessibilityIdentifier("server.found")
+        if !inUse {
+            let target = ServerSetting.isBuiltIn(found.origin, .builtIn) ? localizer.text("server.peek") : found.instance.name
+            Button { confirming = Target(choice: found) } label: {
+                SignInPrimaryLabel(title: localizer.text("server.switchTo", ["name": target]), working: switching)
+            }
+            .buttonStyle(TactileButtonStyle())
+            .padding(.top, 16)
+            .accessibilityHint(localizer.text("server.signsOut"))
+            .accessibilityIdentifier("server.switch")
+            Text(localizer.text("server.signsOut")).font(.footnote).foregroundStyle(Brand.secondaryText)
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .padding(.top, 10)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private func note(_ text: String) -> some View {
+        Text(text).font(.footnote).foregroundStyle(Brand.secondaryText)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 9)
+            .padding(.horizontal, 3)
+    }
+
+    /// Says what the address answered, as the line under the field shows it.
+    private func announce(_ phase: ServerCheck.Phase) {
+        let text: String
+        switch phase {
+        case .idle: return
+        case .checking(let origin): text = localizer.text("server.checking", ["host": origin.host ?? ""])
+        case .found(let choice): text = localizer.text("server.found", ["name": choice.instance.name])
+        case .refused(_, let failure): text = localizer.text(failure.messageKey)
+        }
+        AccessibilityNotification.Announcement(text).post()
     }
 
     private func name(_ target: Target) -> String {
         guard let choice = target.choice, !ServerSetting.isBuiltIn(choice.origin, .builtIn) else { return localizer.text("server.peek") }
         return choice.instance.name
-    }
-
-    private func connect() {
-        guard !asking, let origin = ServerSetting.origin(from: address) else { return }
-        asking = true
-        failure = nil
-        found = nil
-        Task {
-            let answer = await ServerSetting.ask(origin)
-            asking = false
-            switch answer {
-            case .success(let instance): found = ServerChoice(origin: origin, instance: instance)
-            case .failure(let refused): failure = refused
-            }
-        }
     }
 
     private func switchServer(_ target: Target) {
@@ -1583,5 +1763,95 @@ struct ServerSettingsView: View {
                 switching = false
             }
         }
+    }
+}
+
+extension ServerCheck {
+    /// Try again: the same address, now.
+    func submitAgain() {
+        if case .refused = phase { phase = .idle }
+        submit()
+    }
+}
+
+/// A server's tile beside its name: the rack on the control's ground.
+private struct ServerTile: View {
+    let size: CGFloat
+
+    var body: some View {
+        Image(systemName: "server.rack")
+            .font(.system(size: size * 0.4, weight: .regular))
+            .foregroundStyle(Brand.ink)
+            .frame(width: size, height: size)
+            .background(Brand.sheetControl, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
+/// A word in a capsule beside the server's name: In use, Connected, Needs an update.
+private struct ServerPill: View {
+    let text: String
+    let foreground: Color
+    let background: Color
+    var dot = false
+
+    var body: some View {
+        HStack(spacing: 5) {
+            if dot { Circle().frame(width: 7, height: 7).accessibilityHidden(true) }
+            Text(text).font(.caption.weight(.semibold))
+        }
+        .foregroundStyle(foreground)
+        .padding(.horizontal, 9)
+        .padding(.vertical, 4)
+        .background(background, in: Capsule())
+        .fixedSize()
+    }
+}
+
+/// The server an address answered as: its name, a line under it, and a pill when it is in use or too old.
+private struct ServerFoundRow: View {
+    let name: String
+    let detail: String?
+    let badge: String?
+
+    var body: some View {
+        HStack(spacing: 11) {
+            ServerTile(size: 36)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ink)
+                if let detail {
+                    Text(detail).font(.caption).foregroundStyle(Brand.secondaryText).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 4)
+            if let badge { SettingsBadge(text: badge) }
+        }
+        .padding(12)
+        .background(Brand.raised, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Brand.sheetLine(0.25), lineWidth: 0.5))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Server's sheet, from Settings and from the sign-in, with its own Close.
+struct ServerSheet: View {
+    @EnvironmentObject private var session: SessionStore
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        NavigationStack { ServerSettingsView() }
+            .serverSheetDetents(onPeek: session.configuration.storageSuffix.isEmpty, accessibilitySize: dynamicTypeSize.isAccessibilitySize)
+    }
+}
+
+extension View {
+    /// Server's sheet: half the height on Peek's server at ordinary text sizes, the whole height otherwise; a Mac gives
+    /// it a window-sized sheet.
+    func serverSheetDetents(onPeek: Bool, accessibilitySize: Bool) -> some View {
+        #if os(macOS)
+        frame(minWidth: 460, minHeight: 460)
+        #else
+        presentationDetents(onPeek && !accessibilitySize ? [.medium, .large] : [.large])
+        #endif
     }
 }

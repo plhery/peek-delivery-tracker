@@ -17,6 +17,9 @@ import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
 
+// GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
+vi.mock('../lib/carriers', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl']));
+
 const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), addPostcode: vi.fn() }));
 vi.mock('./links', async (original) => ({
   ...await original<typeof import('./links')>(),

@@ -6,6 +6,9 @@ import * as analytics from '../lib/analytics';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
 import type { ParcelWithEvents } from '../types';
 
+// GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
+vi.mock('../lib/carriers', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl']));
+
 const parcel: ParcelWithEvents = { id: 'parcel', carrier: 'heppner', trackingNumber: '12345678', label: 'Books', createdAt: '2026-09-10T12:00:00Z', syncStatus: 'ok', events: [] };
 function show(values: Partial<ParcelWithEvents> = {}, onChangeCarrier = vi.fn()) {
   return render(<ParcelDetail parcel={{ ...parcel, ...values }} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={onChangeCarrier} onSetNotificationsMuted={vi.fn()} onRefresh={vi.fn()} onRestore={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} />);

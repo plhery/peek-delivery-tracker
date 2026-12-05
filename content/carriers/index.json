@@ -178,7 +178,7 @@
   { "id": "ywe", "catalog": "ywe", "name": "YWE", "languages": ["en", "de", "es", "fi", "fr", "it", "pl", "pt", "pt-br", "zh", "ru", "uk", "nl", "sv", "da", "nb", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "roadie", "catalog": "roadie", "name": "Roadie", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "ecms-express", "catalog": "ecms-express", "name": "ECMS Express", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "bg", "uk", "nl", "ru", "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
-  { "id": "chunghwa-post", "catalog": "chunghwa-post", "name": "Chunghwa Post", "languages": ["en", "it", "fr", "de", "es", "pt", "pl", "zh", "pt-br"] },
+  { "id": "chunghwa-post", "catalog": "chunghwa-post", "name": "Chunghwa Post", "languages": ["en", "it", "fr", "de", "es", "pt", "pl", "zh", "pt-br", "ru", "uk", "nl", "sv", "da", "nb", "fi", "cs", "sk", "hu"] },
   { "id": "raben", "catalog": "raben", "name": "Raben", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },
   { "id": "jd-logistics", "catalog": "jd-logistics", "name": "JD Logistics", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br", "nb", "nl", "ru", "uk", "sv", "da", "fi", "cs", "sk", "hu", "ro", "bg", "el", "hr", "sl", "lt", "lv", "et", "sr"] },
   { "id": "singapore-post", "catalog": "singapore-post", "name": "Singapore Post", "languages": ["en", "fr", "de", "es", "it", "pt", "pl", "zh", "pt-br"] },

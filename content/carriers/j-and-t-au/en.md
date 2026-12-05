@@ -52,7 +52,7 @@ On J&T's tracker, some sentences end with J&T's customer service number or an in
 
 J&T recruits delivery partners across Australia, companies that do its last-mile delivery and collection. On the live parcels behind Peek's code, J&T's courier takes the parcel out for delivery and then either delivers it or reports why the delivery failed. Peek's code shows no hand-over to another carrier: J&T's tracker follows the parcel to your door.
 
-**Parcels from overseas lines.** Lines that carry parcels from abroad can hand them to J&T in Australia. [Yanwen](carrier:yanwen), a Chinese logistics company, hands its parcels over in batches at the port of arrival, and Yanwen's own tracking then carries J&T's sentences, some with J&T's customer service number after them. If your order came with a Yanwen number, keep following that number: Peek shows J&T's scans in its history, without that number, and shows J&T's pickup as "In transit", since Yanwen had the parcel long before.
+**Parcels from overseas lines.** Lines that carry parcels from abroad can hand them to J&T in Australia. [Yanwen](carrier:yanwen), a Chinese logistics company, hands its parcels over in batches at the port of arrival, and Yanwen's own tracking then carries J&T's sentences, some with J&T's customer service number after them. If your order came with a Yanwen number, keep following that number: Peek shows J&T's scans in its history, without J&T's customer service number, and shows J&T's pickup as "In transit", since Yanwen had the parcel long before.
 
 **Out for delivery.** `Your parcel is out for delivery.` means your parcel is on a delivery round. J&T's tracker gives no delivery window or expected day, so Peek can't show one either.
 

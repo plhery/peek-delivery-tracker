@@ -58133,7 +58133,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Malta",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "miles-express"
     },
     "trackingUrlTemplate": "https://booking.milesxp.com/tracking?tracking_no={trackingNumber}",
     "linkRules": [
@@ -122817,6 +122817,135 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "http://sz-yihang.cn/"
+  },
+  "dpd-ar": {
+    "displayName": "DPD Argentina",
+    "countries": [
+      "AR"
+    ],
+    "color": "#dc0032",
+    "selectable": true,
+    "timezone": "America/Argentina/Buenos_Aires",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "dpd-ar"
+    },
+    "trackingUrlTemplate": "https://www.dpdgroup.com/ar/mydpd/my-parcels/track?lang=ES&parcelNumber={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "dpdgroup.com",
+          "dpd.com"
+        ],
+        "pathPattern": "^/ar(?:/|$)",
+        "params": [
+          "parcelNumber",
+          "parcelnumber"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.dpd.com/ar/es/",
+    "helpUrl": "https://www.dpd.com/ar/es/servicio-al-cliente/"
+  },
+  "goex": {
+    "displayName": "Shianda Express",
+    "aliases": [
+      "时安达速递",
+      "时安达物流",
+      "Go Express New Zealand",
+      "GOEX NZ"
+    ],
+    "countries": [
+      "NZ",
+      "CN"
+    ],
+    "color": "#d7261e",
+    "selectable": true,
+    "timezone": "Pacific/Auckland",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "goex"
+    },
+    "trackingUrlTemplate": "https://www.goex.co.nz/cgi-bin/GInfo.dll?MfcISAPICommand=EmmisTrack&cno={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.goex.co.nz",
+          "goex.co.nz"
+        ],
+        "pathPattern": "^/cgi-bin/GInfo\\.dll$",
+        "params": [
+          "cno"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.goex.co.nz/track/"
+  },
+  "jet-cargo-service": {
+    "displayName": "Jet Cargo Service",
+    "aliases": [
+      "Jet Cargo Service S.A.C.",
+      "JCS Perú"
+    ],
+    "countries": [
+      "PE"
+    ],
+    "color": "#0b3c7d",
+    "selectable": true,
+    "timezone": "America/Lima",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "jet-cargo-service"
+    },
+    "trackingUrlTemplate": "https://www.jetcargoservice.com/timeline/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.jetcargoservice.com",
+          "jetcargoservice.com"
+        ],
+        "path": "^/timeline/([^/?#]+)/?$"
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.jetcargoservice.com/tracking"
+  },
+  "yes-speed": {
+    "displayName": "Yes-speed",
+    "aliases": [
+      "元速航空",
+      "元速",
+      "Yes Speed",
+      "广东横琴元速跨境物流有限公司",
+      "Shenzhen Yes-speed Supply Chain"
+    ],
+    "countries": [
+      "CN",
+      "MX"
+    ],
+    "color": "#1f4e9c",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "yes-speed"
+    },
+    "trackingUrlTemplate": "https://www.yes-speed.com:84/track?trackNumber={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "www.yes-speed.com"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "trackNumber"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.yes-speed.com:84/track"
   }
 } as const;
 
@@ -126760,7 +126889,11 @@ export const CARRIER_IDS = [
   "pengbida",
   "shengsheng-logistics",
   "todd-international",
-  "yihang-international"
+  "yihang-international",
+  "dpd-ar",
+  "goex",
+  "jet-cargo-service",
+  "yes-speed"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

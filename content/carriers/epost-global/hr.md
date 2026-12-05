@@ -75,7 +75,7 @@ ePost Global navodi da njegove veze s poštama i dostavljačima zadnje milje obu
 
 **Ništa novo nakon primopredaje.** Partner ima paket i njegovo vlastito praćenje može biti ispred ePost Globala. Peek ondje prati paket kad može (pogledajte dolje). Inače pronađite naziv i broj partnera u retku primopredaje.
 
-**Danima nema ažuriranja.** Nakon četiri dana bez novog retka Peek označava paket danom zadnjeg retka ("No tracking update since Mon 12 Oct"), napominje da paketi često utihnu na dugim letovima, na carini ili preko vikenda (nakon tri tjedna bez novosti savjetuje da umjesto toga pitate prodavatelja) i dodaje poveznicu "Get help from ePost Global", ili partnerovu vlastitu čim Peek prati paket kod partnera čiju stranicu pomoći poznaje. Pogledajte [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
+**Danima nema ažuriranja.** Nakon četiri dana bez novog retka Peek označava paket danom zadnjeg retka ("No tracking update since Mon 12 Oct"), napominje da paketi često utihnu na dugim letovima, na carini ili preko vikenda (nakon tri tjedna bez novosti savjetuje da umjesto toga pitate prodavatelja) i dodaje poveznicu "Get help from ePost Global", ili partnerovu vlastitu čim Peek prati paket kod partnera čiju stranicu pomoći poznaje. Pošiljka koja je još na "Label created" ne dobiva ni napomenu ni poveznicu: Peek piše "The sender hasn’t handed it to ePost Global yet." Pogledajte [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
 
 **Dostavljeno, ali ništa nije stiglo.** Pitajte partnera, zatim trgovinu. Pogledajte [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 

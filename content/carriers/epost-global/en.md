@@ -75,7 +75,7 @@ ePost Global says its postal and final-mile carrier relationships span six conti
 
 **Nothing new after the handover.** The partner has the parcel, and its own tracking may be ahead of ePost Global's. Peek follows the parcel there when it can (see below). Otherwise, find the partner's name and number in the handover line.
 
-**No update for days.** After four days without a new line, Peek flags the parcel with the day of its latest line ("No tracking update since Mon 12 Oct"), notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks with nothing new, it says to ask the seller instead), and adds a "Get help from ePost Global" link, or the partner's own once Peek follows the parcel with a partner whose help page it knows. See [why tracking stops updating](guide:tracking-not-updating).
+**No update for days.** After four days without a new line, Peek flags the parcel with the day of its latest line ("No tracking update since Mon 12 Oct"), notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks with nothing new, it says to ask the seller instead), and adds a "Get help from ePost Global" link, or the partner's own once Peek follows the parcel with a partner whose help page it knows. A shipment still on "Label created" gets neither the note nor the link: Peek says "The sender hasn’t handed it to ePost Global yet." See [why tracking stops updating](guide:tracking-not-updating).
 
 **Delivered, but nothing came.** Ask the partner, then the shop. See [delivered but not received](guide:delivered-not-received).
 

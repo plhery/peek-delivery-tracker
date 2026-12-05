@@ -75,7 +75,7 @@ ePost Global norāda, ka tā pasta un pēdējās jūdzes pārvadātāju attiecī
 
 **Nekā jauna pēc nodošanas.** Paka ir pie partnera, un tā paša izsekošana var būt priekšā ePost Global. Peek seko pakai tur, kad var (skatiet zemāk). Citādi atrodiet partnera nosaukumu un numuru nodošanas rindā.
 
-**Nav atjauninājumu dienām ilgi.** Pēc četrām dienām bez jaunas rindas Peek atzīmē paku ar tās pēdējās rindas dienu ("No tracking update since Mon 12 Oct"), norāda, ka pakas bieži pieklust garos lidojumos, muitā vai nedēļas nogalē (pēc trim nedēļām bez jaunumiem tā vietā iesaka jautāt pārdevējam) un pievieno saiti "Get help from ePost Global" vai partnera paša saiti, tiklīdz Peek seko pakai pie partnera, kura palīdzības lapu pazīst. Skatiet [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating).
+**Nav atjauninājumu dienām ilgi.** Pēc četrām dienām bez jaunas rindas Peek atzīmē paku ar tās pēdējās rindas dienu ("No tracking update since Mon 12 Oct"), norāda, ka pakas bieži pieklust garos lidojumos, muitā vai nedēļas nogalē (pēc trim nedēļām bez jaunumiem tā vietā iesaka jautāt pārdevējam) un pievieno saiti "Get help from ePost Global" vai partnera paša saiti, tiklīdz Peek seko pakai pie partnera, kura palīdzības lapu pazīst. Sūtījums, kas joprojām ir statusā "Label created", nesaņem ne piezīmi, ne saiti: Peek raksta "The sender hasn’t handed it to ePost Global yet." Skatiet [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating).
 
 **Piegādāta, bet nekas neatnāca.** Jautājiet partnerim, tad veikalam. Skatiet [piegādāts, bet nav saņemts](guide:delivered-not-received).
 

@@ -75,7 +75,7 @@ Az ePost Global közlése szerint postai és utolsó mérföldes futárkapcsolat
 
 **Semmi új az átadás után.** A csomag már a partnernél van, és annak saját követése előrébb járhat az ePost Globalénál. A Peek ott követi a csomagot, amikor tudja (lásd alább). Egyébként keresd meg a partner nevét és számát az átadási sorban.
 
-**Napok óta nincs frissítés.** Négy új sor nélküli nap után a Peek a legutóbbi sor napjával jelöli a csomagot ("No tracking update since Mon 12 Oct"), megjegyzi, hogy hosszú repülőutak, vámkezelés vagy hétvége során a csomagok gyakran csendben maradnak (három új hír nélküli hét után inkább az eladó megkeresését javasolja), és hozzáad egy "Get help from ePost Global" linket — vagy a partner sajátját, amint olyan partnernél követi a csomagot, amelynek ismeri a súgóoldalát. Lásd [miért áll le a csomagkövetés frissítése](guide:tracking-not-updating).
+**Napok óta nincs frissítés.** Négy új sor nélküli nap után a Peek a legutóbbi sor napjával jelöli a csomagot ("No tracking update since Mon 12 Oct"), megjegyzi, hogy hosszú repülőutak, vámkezelés vagy hétvége során a csomagok gyakran csendben maradnak (három új hír nélküli hét után inkább az eladó megkeresését javasolja), és hozzáad egy "Get help from ePost Global" linket — vagy a partner sajátját, amint olyan partnernél követi a csomagot, amelynek ismeri a súgóoldalát. A még "Label created" státuszban álló küldeménynél sem a megjegyzés, sem a link nem jelenik meg; a Peek helyette ezt írja: "The sender hasn’t handed it to ePost Global yet." Lásd [miért áll le a csomagkövetés frissítése](guide:tracking-not-updating).
 
 **Kézbesítve, de nem érkezett meg.** Kérdezd a partnert, majd a webáruházat. Lásd [kézbesítve, de nem kaptad meg](guide:delivered-not-received).
 
@@ -83,13 +83,13 @@ Az ePost Global közlése szerint postai és utolsó mérföldes futárkapcsolat
 
 ## ePost Global ügyfélszolgálat és kapcsolat
 
-Az epostglobalshipping.com oldalon az ePost Global egy ingyenes (+1 866-784-8444) és egy helyi (+1 310-784-8485) telefonszámot ad meg nyitvatartás és támogatási e-mail-cím nélkül. Online asszisztense, az ePost Assist az epostassist.epgtrack.com címen érhető el, támogatási oldalán pedig kapcsolatfelvételi űrlap található. Megállt csomagnál a Peek az ePost Global támogatási oldalát kapcsolja be "Get help from ePost Global" linkként.
+Az epostglobalshipping.com oldalon az ePost Global egy ingyenes (+1 866-784-8444) és egy helyi (+1 310-784-8485) telefonszámot ad meg nyitvatartás és támogatási e-mail-cím nélkül. Online asszisztense, az ePost Assist az epostassist.epgtrack.com címen érhető el, támogatási oldalán pedig kapcsolatfelvételi űrlap található. Megállt csomagnál a Peek "Get help from ePost Global" linkként adja meg az ePost Global támogatási oldalát.
 
 Webáruházas rendelésnél először a webáruházat kérdezd: ő rendelte meg a kézbesítést. Amint egy partnernél van a csomag, magáról a kézbesítésről a partnert kérdezd.
 
 ## ePost Global csomag követése a Peekkel
 
-A [Peek](/) az EPG és 10–15 számjegy alapján azonnal azonosítja az ePost Globalt ("Detected carrier"), és kizárólag e szám alapján kérdezi le az ePost Global követőjét: nincs szükség irányítószámra vagy fiókra. Az ePost Global követőjéből vagy a PPX Trackről származó követési link is működik: a Peek kiemeli belőle a számot, több szám esetén az elsőt. Ha csak a partner száma van meg, illeszd be azt: a Peek több mint 4500 futárszolgálatot követ.
+A [Peek](/) az EPG és 10–15 számjegy alapján azonnal azonosítja az ePost Globalt ("Detected carrier"), és kizárólag e szám alapján kérdezi le az ePost Global követőjét: nincs szükség irányítószámra vagy fiókra. Az ePost Global követőjéből vagy a PPX Trackről származó követési link is működik: a Peek kiemeli belőle a számot, több szám esetén az elsőt. Ha csak a partner száma van meg, illeszd be akkor is: a Peek több mint 4500 futárszolgálatot követ.
 
 A Peek megjeleníti a státuszt, minden sort a helyszínnel együtt, a célországot, valamint a partnert és annak számát, ha az ePost Global megadja őket. Kihagyja a követő folyamatjelző sávját, az irányítószámokat és a légi fuvarlevélszámokat. Az ePost Global követője nem ad meg várható kézbesítési dátumot, súlyt vagy kézbesítési igazolást, ezért a Peek sem mutat ilyeneket. A csomag oldalán lévő "Open the ePost Global website" link megnyitja a számot az ePost Global követőjében.
 

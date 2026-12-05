@@ -75,7 +75,7 @@ ePost Global teigia, kad jos ryšiai su paštais ir paskutinės mylios vežėjai
 
 **Nieko naujo po perdavimo.** Siuntą turi partneris, o jo paties sekimas gali lenkti ePost Global. Peek seka siuntą ten, kai gali (žr. žemiau). Kitu atveju partnerio pavadinimą ir numerį rasite perdavimo eilutėje.
 
-**Dienomis jokių atnaujinimų.** Po keturių dienų be naujos eilutės Peek pažymi siuntą paskutinės eilutės diena ("No tracking update since Mon 12 Oct"), pastebi, kad siuntos dažnai nutyla ilgų skrydžių metu, muitinėje ar savaitgalį (po trijų savaičių be naujienų pataria kreiptis į pardavėją) ir prideda nuorodą "Get help from ePost Global" — arba paties partnerio, kai Peek seka siuntą pas partnerį, kurio pagalbos puslapį žino. Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
+**Dienomis jokių atnaujinimų.** Po keturių dienų be naujos eilutės Peek pažymi siuntą paskutinės eilutės diena ("No tracking update since Mon 12 Oct"), pastebi, kad siuntos dažnai nutyla ilgų skrydžių metu, muitinėje ar savaitgalį (po trijų savaičių be naujienų pataria kreiptis į pardavėją) ir prideda nuorodą "Get help from ePost Global" — arba paties partnerio, kai Peek seka siuntą pas partnerį, kurio pagalbos puslapį žino. Siunta, kurios būsena vis dar "Label created", negauna nei pastabos, nei nuorodos: Peek rašo "The sender hasn’t handed it to ePost Global yet." Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
 
 **Pristatyta, bet nieko negavote.** Klauskite partnerio, tada parduotuvės. Žr. [pristatyta, bet negauta](guide:delivered-not-received).
 

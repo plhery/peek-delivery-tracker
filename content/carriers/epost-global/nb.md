@@ -75,7 +75,7 @@ ePost Global opplyser at selskapets samarbeid med post- og sluttleveringstranspo
 
 **Ingenting nytt etter overleveringen.** Partneren har pakken, og dens egen sporing kan ligge foran ePost Globals. Peek følger pakken der når den kan (se nedenfor). Ellers finner du partnerens navn og nummer i overleveringslinjen.
 
-**Ingen oppdatering på flere dager.** Etter fire dager uten ny linje merker Peek pakken med dagen for den siste linjen («No tracking update since Mon 12 Oct»), opplyser at pakker ofte blir stille på lange flyvninger, i tollen eller i en helg (etter tre uker uten noe nytt ber den deg i stedet spørre selgeren), og legger til lenken «Get help from ePost Global», eller partnerens egen så snart Peek følger pakken hos en partner hvis hjelpeside den kjenner. Se [hvorfor sporingen slutter å oppdateres](guide:tracking-not-updating).
+**Ingen oppdatering på flere dager.** Etter fire dager uten ny linje merker Peek pakken med dagen for den siste linjen («No tracking update since Mon 12 Oct»), opplyser at pakker ofte blir stille på lange flyvninger, i tollen eller i en helg (etter tre uker uten noe nytt ber den deg i stedet spørre selgeren), og legger til lenken «Get help from ePost Global», eller partnerens egen så snart Peek følger pakken hos en partner hvis hjelpeside den kjenner. En sending som fortsatt står på «Label created», får verken merknaden eller lenken: Peek skriver «The sender hasn’t handed it to ePost Global yet.» Se [hvorfor sporingen slutter å oppdateres](guide:tracking-not-updating).
 
 **Levert, men ingenting kom.** Spør partneren, deretter butikken. Se [levert men ikke mottatt](guide:delivered-not-received).
 

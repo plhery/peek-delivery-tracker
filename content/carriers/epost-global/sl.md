@@ -43,7 +43,7 @@ Sledilnik ePost Global vsako vrstico prikaže s časom, besedilom in večinoma k
 | --- | --- | --- |
 | `Shipping label created - OSM awaiting item` | Partner OSM Worldwide ima podatke o paketu. | brez spremembe |
 | `Arrived at OSM facility`, `Departed OSM facility` | V objektu OSM Worldwide, nato na poti ven. | "In transit" |
-| `Package accepted at courier partner`, `Package processed by courier partner` | Paket ima lastni dostavni partner OSM Worldwide. | "In transit" |
+| `Package accepted at courier partner`, `Package processed by courier partner` | Paket ima lastni dostavni partner podjetja OSM Worldwide. | "In transit" |
 | `Parcel has arrived at export distribution warehouse` | Partner [ECMS Express](carrier:ecms-express) ima paket v svojem izvoznem skladišču. | "In transit" |
 | `Customer Information Manifested` | DAI Post, partner za Novo Zelandijo, ima podatke o paketu. | brez spremembe |
 | `Checked in at origin hub` | V vozlišču DAI Post v Združenih državah. | "In transit" |
@@ -75,7 +75,7 @@ ePost Global navaja, da njegovi odnosi s poštami in dostavljavci zadnjega kilom
 
 **Nič novega po predaji.** Paket ima partner in njegovo lastno sledenje je lahko pred ePost Globalom. Peek paketu sledi tam, kadar lahko (glejte spodaj). Sicer poiščite ime in številko partnerja v vrstici o predaji.
 
-**Dnevi brez posodobitve.** Po štirih dneh brez nove vrstice Peek označi paket z dnem zadnje vrstice ("No tracking update since Mon 12 Oct"), pripomni, da paketi na dolgih letih, na carini ali čez vikend pogosto utihnejo (po treh tednih brez novosti namesto tega svetuje, da vprašate prodajalca), in doda povezavo "Get help from ePost Global" — ali partnerjevo lastno, ko Peek paketu sledi pri partnerju, katerega stran za pomoč pozna. Glejte [zakaj sledenje preneha s posodobitvami](guide:tracking-not-updating).
+**Dnevi brez posodobitve.** Po štirih dneh brez nove vrstice Peek označi paket z dnem zadnje vrstice ("No tracking update since Mon 12 Oct"), pripomni, da paketi na dolgih letih, na carini ali čez vikend pogosto utihnejo (po treh tednih brez novosti namesto tega svetuje, da vprašate prodajalca), in doda povezavo "Get help from ePost Global" — ali partnerjevo lastno, ko Peek paketu sledi pri partnerju, katerega stran za pomoč pozna. Pošiljka, ki je še vedno na "Label created", ne dobi ne opombe ne povezave: Peek napiše "The sender hasn’t handed it to ePost Global yet." Glejte [zakaj sledenje preneha s posodobitvami](guide:tracking-not-updating).
 
 **Dostavljeno, a ni prišlo nič.** Vprašajte partnerja, nato trgovino. Glejte [dostavljeno, a ni prejeto](guide:delivered-not-received).
 

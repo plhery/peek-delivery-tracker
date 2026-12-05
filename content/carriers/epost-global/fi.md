@@ -1,6 +1,6 @@
 ---
 title: ePost Global paketin seuranta: EPG-numerot ja jakelu
-description: Seuraa ePost Global -pakettia (PPX Track / RRD): 10–15-numeroinen EPG-muoto, "Data Received"- ja "In transit to" -siirrot kumppaneille, EU-tulli ja jakelu.
+description: Seuraa ePost Global -pakettia (PPX Track / RRD): 10–15-numeroinen EPG-muoto, "Data Received", "In transit to" -siirrot kumppaneille, EU-tulli ja jakelu.
 slug: epost-global-paketin-seuranta
 published: 2026-12-04
 updated: 2026-12-04
@@ -16,7 +16,7 @@ Peek tuntee ePost Globalille yhden muodon: EPG ja 10–15 numeroa. Keksityillä 
 | --- | --- |
 | `EPG482910573649182` | EPG ja 15 numeroa: ePost Globalin numero. |
 | `EPG4829105736` | EPG ja 10 numeroa: myös ePost Globalin, lyhin jonka Peek hyväksyy. |
-| `EPG482910573` | Vain yhdeksän numeroa: ei ole ePost Globalin muoto. Kolme kirjainta ja yhdeksän numeroa sopivat [Purolator](carrier:purolator)ille ja muille kuljetusyhtiöille, muun muassa TNT Australialle, joten Peek kysyy Purolatorilta ja TNT Australialta, kumpi tuntee numeron. Jos valitset sille ePost Globalin, Peek sanoo sen olevan "doesn’t issue numbers like this one". Tarkista puuttuva numero. |
+| `EPG482910573` | Vain yhdeksän numeroa: ei ole ePost Globalin muoto. Kolme kirjainta ja yhdeksän numeroa sopivat [Purolator](carrier:purolator)ille ja muille kuljetusyhtiöille, muun muassa TNT Australialle, joten Peek kysyy Purolatorilta ja TNT Australialta, kumpi tuntee numeron. Jos valitset sille ePost Globalin, Peek sanoo, että se "doesn’t issue numbers like this one". Tarkista puuttuva numero. |
 | `EPG4829105736491827` | 16 numeroa, yksi liikaa: Peek ei tunnista mitään kuljetusyhtiötä. Tarkista ylimääräinen numero. |
 | `LZ482910576US` | Kaksi kirjainta, yhdeksän numeroa ja US: yhdysvaltalainen postilähetysnumero. Peek nimeää [USPS](carrier:usps):n useimmille C-, E-, L- tai R-alkuisille koodeille. Nähdäksesi myös ePost Globalin omat rivit lisää EPG-numero. |
 
@@ -75,7 +75,7 @@ ePost Global sanoo posti- ja jakelukumppanuuksiensa ulottuvan kuudelle mantereel
 
 **Ei uutta luovutuksen jälkeen.** Paketti on kumppanilla, ja sen oma seuranta voi olla edellä ePost Globalia. Peek seuraa pakettia siellä, kun pystyy (katso alta). Muutoin etsi kumppanin nimi ja numero luovutusriviltä.
 
-**Ei päivitystä päiväkausiin.** Neljän päivän jälkeen ilman uutta riviä Peek merkitsee paketin viimeisimmän rivin päivällä ("No tracking update since Mon 12 Oct"), huomauttaa pakettien olevan usein hiljaa pitkillä lennoilla, tullissa tai viikonloppuna (kolmen viikon jälkeen ilman uutta se kehottaa sen sijaan kysymään myyjältä) ja lisää linkin "Get help from ePost Global" tai kumppanin oman linkin heti, kun Peek seuraa pakettia kumppanilla, jonka ohjesivun se tuntee. Katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
+**Ei päivitystä päiväkausiin.** Neljän päivän jälkeen ilman uutta riviä Peek merkitsee paketin viimeisimmän rivin päivällä ("No tracking update since Mon 12 Oct"), huomauttaa pakettien olevan usein hiljaa pitkillä lennoilla, tullissa tai viikonloppuna (kolmen viikon jälkeen ilman uutta se kehottaa sen sijaan kysymään myyjältä) ja lisää linkin "Get help from ePost Global" tai kumppanin oman linkin heti, kun Peek seuraa pakettia kumppanilla, jonka ohjesivun se tuntee. Lähetys, joka on yhä tilassa "Label created", ei saa huomautusta eikä linkkiä: Peek sanoo "The sender hasn’t handed it to ePost Global yet." Katso [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating).
 
 **Toimitettu, mutta mitään ei tullut.** Kysy kumppanilta, sitten kaupalta. Katso [toimitettu mutta ei vastaanotettu](guide:delivered-not-received).
 

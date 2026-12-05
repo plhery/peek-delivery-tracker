@@ -75,7 +75,7 @@ ePost Global ütleb, et tema posti- ja viimase miili vedajate võrgustik hõlmab
 
 **Pärast üleandmist pole uudiseid.** Pakk on partneri käes ja tema enda jälgimine võib olla ePost Globalist ees. Peek jälgib pakki seal, kui saab (vaata allpool). Muul juhul leia partneri nimi ja number üleandmisrealt.
 
-**Päevi ilma uuenduseta.** Pärast nelja päeva ilma uue reata märgib Peek paki viimase rea päevaga ("No tracking update since Mon 12 Oct"), märgib, et pakid jäävad pikkadel lendudel, tollis või nädalavahetusel sageli vaikseks (pärast kolme nädalat ilma uudisteta soovitab see küsida müüjalt) ja lisab lingi "Get help from ePost Global", või partneri enda oma kohe, kui Peek jälgib pakki partneri juures, kelle abilehte ta tunneb. Vaata [miks jälgimine ei uuene](guide:tracking-not-updating).
+**Päevi ilma uuenduseta.** Pärast nelja päeva ilma uue reata märgib Peek paki viimase rea päevaga ("No tracking update since Mon 12 Oct"), märgib, et pakid jäävad pikkadel lendudel, tollis või nädalavahetusel sageli vaikseks (pärast kolme nädalat ilma uudisteta soovitab see küsida müüjalt) ja lisab lingi "Get help from ePost Global", või partneri enda oma kohe, kui Peek jälgib pakki partneri juures, kelle abilehte ta tunneb. Saadetis, mis on endiselt olekus "Label created", ei saa ei märkust ega linki: Peek kirjutab "The sender hasn’t handed it to ePost Global yet." Vaata [miks jälgimine ei uuene](guide:tracking-not-updating).
 
 **Kohale toimetatud, aga midagi ei tulnud.** Küsi partnerilt, seejärel poest. Vaata [kohale toimetatud, aga kätte saamata](guide:delivered-not-received).
 

@@ -1,6 +1,6 @@
 ---
 title: ePost Global sledování zásilky: čísla EPG a kdo doručuje
-description: Sledujte balík ePost Global (PPX Track / RRD): formát EPG 10–15 číslic, předání partnerům "Data Received" a "In transit to", clo v EU a kdo doručuje.
+description: Sledujte balík ePost Global (PPX Track / RRD): formát EPG 10–15 číslic, "Data Received" a předání partnerům "In transit to", clo v EU a kdo doručuje.
 slug: epost-global-sledovani-zasilky
 published: 2026-12-04
 updated: 2026-12-04
@@ -75,7 +75,7 @@ ePost Global uvádí, že jeho vztahy s poštami a dopravci poslední míle pokr
 
 **Nic nového po předání.** Balík má partner a jeho vlastní sledování může být před ePost Global napřed. Peek tam balík sleduje, kdykoli může (viz níže). Jinak najděte název a číslo partnera na řádku o předání.
 
-**Dny bez aktualizace.** Po čtyřech dnech bez nového řádku označí Peek balík dnem posledního záznamu ("No tracking update since Mon 12 Oct"), poznamená, že balíky bývají potichu při dlouhých letech, na celnici nebo o víkendu (po třech týdnech bez novinek raději doporučí obrátit se na prodejce) a přidá odkaz "Get help from ePost Global" — nebo odkaz partnera, jakmile Peek sleduje balík u partnera, jehož stránku podpory zná. Viz [proč se sledování přestane aktualizovat](guide:tracking-not-updating).
+**Dny bez aktualizace.** Po čtyřech dnech bez nového řádku označí Peek balík dnem posledního záznamu ("No tracking update since Mon 12 Oct"), poznamená, že balíky bývají potichu při dlouhých letech, na celnici nebo o víkendu (po třech týdnech bez novinek raději doporučí obrátit se na prodejce) a přidá odkaz "Get help from ePost Global" — nebo odkaz partnera, jakmile Peek sleduje balík u partnera, jehož stránku podpory zná. Zásilka, která je stále ve stavu "Label created", nedostane poznámku ani odkaz: Peek píše "The sender hasn’t handed it to ePost Global yet." Viz [proč se sledování přestane aktualizovat](guide:tracking-not-updating).
 
 **Doručeno, ale nic nepřišlo.** Zeptejte se partnera, pak obchodu. Viz [doručeno, ale neobdrženo](guide:delivered-not-received).
 

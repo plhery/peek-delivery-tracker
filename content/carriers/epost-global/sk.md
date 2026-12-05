@@ -1,6 +1,6 @@
 ---
 title: ePost Global sledovanie zásielky: čísla EPG a kto doručuje
-description: Sledujte balík ePost Global (PPX Track / RRD): formát EPG 10–15 číslic, odovzdanie partnerom "Data Received" a "In transit to", clo v EÚ a kto doručuje.
+description: Sledujte balík ePost Global (PPX Track / RRD): formát EPG 10–15 číslic, "Data Received" a odovzdanie partnerom "In transit to", clo v EÚ a kto doručuje.
 slug: epost-global-sledovanie-zasielky
 published: 2026-12-04
 updated: 2026-12-04
@@ -75,7 +75,7 @@ ePost Global uvádza, že jeho vzťahy s poštami a dopravcami poslednej míle p
 
 **Nič nové po odovzdaní.** Balík má partner a jeho vlastné sledovanie môže byť popredu pred ePost Global. Peek tam balík sleduje, keď môže (pozri nižšie). Inak nájdite názov a číslo partnera v riadku o odovzdaní.
 
-**Dni bez aktualizácie.** Po štyroch dňoch bez nového riadku označí Peek balík dňom posledného záznamu ("No tracking update since Mon 12 Oct"), poznamená, že balíky často stíchnu pri dlhých letoch, na colnici alebo cez víkend (po troch týždňoch bez noviniek radšej poradí obrátiť sa na predajcu) a pridá odkaz "Get help from ePost Global" — alebo odkaz partnera, len čo Peek sleduje balík u partnera, ktorého stránku pomoci pozná. Pozri [prečo sa sledovanie prestáva aktualizovať](guide:tracking-not-updating).
+**Dni bez aktualizácie.** Po štyroch dňoch bez nového riadku označí Peek balík dňom posledného záznamu ("No tracking update since Mon 12 Oct"), poznamená, že balíky často stíchnu pri dlhých letoch, na colnici alebo cez víkend (po troch týždňoch bez noviniek radšej poradí obrátiť sa na predajcu) a pridá odkaz "Get help from ePost Global" — alebo odkaz partnera, len čo Peek sleduje balík u partnera, ktorého stránku pomoci pozná. Zásielka, ktorá je stále v stave "Label created", nedostane poznámku ani odkaz: Peek píše "The sender hasn’t handed it to ePost Global yet." Pozri [prečo sa sledovanie prestáva aktualizovať](guide:tracking-not-updating).
 
 **Doručené, ale nič neprišlo.** Opýtajte sa partnera, potom obchodu. Pozri [doručené, ale nedostané](guide:delivered-not-received).
 

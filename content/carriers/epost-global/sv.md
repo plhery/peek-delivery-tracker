@@ -75,7 +75,7 @@ ePost Global uppger att dess samarbeten med post- och slutleveranstransportörer
 
 **Inget nytt efter överlämningen.** Partnern har paketet och dess egen spårning kan ligga före ePost Globals. Peek följer paketet där när det kan (se nedan). Annars hittar du partnerns namn och nummer på överlämningsraden.
 
-**Ingen uppdatering på flera dagar.** Efter fyra dagar utan ny rad markerar Peek paketet med dagen för den senaste raden ("No tracking update since Mon 12 Oct"), noterar att paket ofta är tysta under långa flygningar, i tullen eller över en helg (efter tre veckor utan nytt råder det att fråga säljaren i stället) och lägger till en "Get help from ePost Global"-länk, eller partnerns egen när Peek väl följer paketet hos en partner vars hjälpsida det känner till. Se [varför spårningen slutar uppdateras](guide:tracking-not-updating).
+**Ingen uppdatering på flera dagar.** Efter fyra dagar utan ny rad markerar Peek paketet med dagen för den senaste raden ("No tracking update since Mon 12 Oct"), noterar att paket ofta är tysta under långa flygningar, i tullen eller över en helg (efter tre veckor utan nytt råder det att fråga säljaren i stället) och lägger till en "Get help from ePost Global"-länk, eller partnerns egen när Peek väl följer paketet hos en partner vars hjälpsida det känner till. En försändelse som fortfarande står på "Label created" får varken anteckningen eller länken: Peek skriver "The sender hasn’t handed it to ePost Global yet." Se [varför spårningen slutar uppdateras](guide:tracking-not-updating).
 
 **Levererat, men inget kom.** Fråga partnern, sedan butiken. Se [levererat men inte mottaget](guide:delivered-not-received).
 

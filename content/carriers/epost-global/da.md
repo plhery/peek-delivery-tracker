@@ -48,7 +48,7 @@ ePost Globals sporing viser hver linje med et tidspunkt, en ordlyd og oftest et 
 | `Customer Information Manifested` | DAI Post, partneren for New Zealand, har pakkens oplysninger. | ingen ændring |
 | `Checked in at origin hub` | Ved DAI Posts knudepunkt i USA. | "In transit" |
 | `Airline Delay` | Flyet er forsinket: en forsinkelse, ikke et problem med pakken. | "In transit" |
-| `Collected from the airline for processing` | Taget af flyet i modtagerlandet. | "In transit" |
+| `Collected from the airline for processing` | Hentet fra flyet i modtagerlandet. | "In transit" |
 | `Consignment received at the PostNL Acceptance Centre`, `The item has been manifested and ready to transport` | PostNL har via Spring modtaget pakken og registreret den til transport. | "In transit" |
 | `The item is tied to a MAWB and ready for shipment` | PostNL har via Spring tilføjet den til en luftfragtssending. | "In transit" |
 | `Your item has been dropped off by the sender with our postal partner in the country of origin.`, `Your item is ready to be forwarded from its foreign territory. It will be given to the carrier for forwarding.` | La Postes beskeder for en pakke, som PostNL bringer til Frankrig: den er stadig på vej dertil. | "In transit" |
@@ -75,7 +75,7 @@ ePost Global oplyser, at dets samarbejder med postvæsener og slutleveringsfirma
 
 **Intet nyt efter overdragelsen.** Partneren har pakken, og dens egen sporing kan være foran ePost Globals. Peek følger pakken der, når den kan (se nedenfor). Ellers finder du partnerens navn og nummer i overdragelseslinjen.
 
-**Ingen opdatering i dagevis.** Efter fire dage uden en ny linje markerer Peek pakken med dagen for den seneste linje ("No tracking update since Mon 12 Oct"), bemærker at pakker ofte er stille på lange flyvninger, i tolden eller over en weekend (efter tre uger uden nyt råder den i stedet til at spørge sælgeren) og tilføjer et "Get help from ePost Global"-link, eller partnerens eget, når Peek følger pakken hos en partner, hvis hjælpeside den kender. Se [hvorfor sporing stopper med at opdatere](guide:tracking-not-updating).
+**Ingen opdatering i dagevis.** Efter fire dage uden en ny linje markerer Peek pakken med dagen for den seneste linje ("No tracking update since Mon 12 Oct"), bemærker at pakker ofte er stille på lange flyvninger, i tolden eller over en weekend (efter tre uger uden nyt råder den i stedet til at spørge sælgeren) og tilføjer et "Get help from ePost Global"-link, eller partnerens eget, når Peek følger pakken hos en partner, hvis hjælpeside den kender. En forsendelse, der stadig står på "Label created", får hverken bemærkningen eller linket: Peek skriver "The sender hasn’t handed it to ePost Global yet." Se [hvorfor sporing stopper med at opdatere](guide:tracking-not-updating).
 
 **Leveret, men intet kom.** Spørg partneren, derefter butikken. Se [leveret men ikke modtaget](guide:delivered-not-received).
 

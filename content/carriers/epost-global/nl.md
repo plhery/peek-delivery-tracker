@@ -1,6 +1,6 @@
 ---
 title: ePost Global pakket volgen: EPG-nummers en wie bezorgt
-description: Volg een ePost Global-pakket (PPX Track / RRD): EPG-formaat met 10–15 cijfers, overdrachten "Data Received" en "In transit to", EU-douane en bezorgpartners.
+description: Volg een ePost Global-pakket (PPX Track / RRD): EPG-formaat met 10–15 cijfers, "Data Received" en overdrachten "In transit to", EU-douane en bezorgpartners.
 slug: epost-global-pakket-volgen
 published: 2026-12-04
 updated: 2026-12-04
@@ -75,7 +75,7 @@ ePost Global zegt dat zijn relaties met postbedrijven en last-mile vervoerders z
 
 **Niets nieuws na de overdracht.** De partner heeft het pakket en zijn eigen tracking kan voorlopen op die van ePost Global. Peek volgt het pakket daar zodra het kan (zie hieronder). Zo niet, zoek dan de naam en het nummer van de partner in de overdrachtsregel.
 
-**Dagenlang geen update.** Na vier dagen zonder nieuwe regel markeert Peek het pakket met de dag van de laatste regel ("No tracking update since Mon 12 Oct"), merkt het op dat pakketten vaak stil zijn tijdens lange vluchten, bij de douane of in een weekend (na drie weken zonder nieuws raadt het in plaats daarvan aan de verkoper te vragen), en voegt het een link "Get help from ePost Global" toe, of die van de partner zodra Peek het pakket volgt bij een partner waarvan het de hulppagina kent. Zie [waarom tracking stopt met bijwerken](guide:tracking-not-updating).
+**Dagenlang geen update.** Na vier dagen zonder nieuwe regel markeert Peek het pakket met de dag van de laatste regel ("No tracking update since Mon 12 Oct"), merkt het op dat pakketten vaak stil zijn tijdens lange vluchten, bij de douane of in een weekend (na drie weken zonder nieuws raadt het in plaats daarvan aan de verkoper te vragen), en voegt het een link "Get help from ePost Global" toe, of die van de partner zodra Peek het pakket volgt bij een partner waarvan het de hulppagina kent. Een zending die nog op "Label created" staat, krijgt die melding en die link niet: Peek zegt dan "The sender hasn’t handed it to ePost Global yet." Zie [waarom tracking stopt met bijwerken](guide:tracking-not-updating).
 
 **Bezorgd, maar niets aangekomen.** Vraag het aan de partner, daarna aan de winkel. Zie [bezorgd maar niet ontvangen](guide:delivered-not-received).
 

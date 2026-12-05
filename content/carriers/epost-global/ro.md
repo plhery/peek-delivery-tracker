@@ -75,7 +75,7 @@ ePost Global spune că relațiile sale cu poștele și curierii de livrare final
 
 **Nimic nou după predare.** Partenerul are coletul, iar propria lui urmărire poate fi înaintea celei a ePost Global. Peek urmărește coletul acolo când poate (vezi mai jos). Altfel, caută numele și numărul partenerului în linia de predare.
 
-**Fără actualizare de zile întregi.** După patru zile fără o linie nouă, Peek marchează coletul cu ziua ultimei linii ("No tracking update since Mon 12 Oct"), notează că adesea coletele nu primesc scanări pe zboruri lungi, la vamă sau în weekend (după trei săptămâni fără noutăți, recomandă să întrebi vânzătorul) și adaugă un link "Get help from ePost Global", sau pe cel al partenerului odată ce Peek urmărește coletul la un partener a cărui pagină de ajutor o cunoaște. Vezi [de ce nu se mai actualizează urmărirea](guide:tracking-not-updating).
+**Fără actualizare de zile întregi.** După patru zile fără o linie nouă, Peek marchează coletul cu ziua ultimei linii ("No tracking update since Mon 12 Oct"), notează că adesea coletele nu primesc scanări pe zboruri lungi, la vamă sau în weekend (după trei săptămâni fără noutăți, recomandă să întrebi vânzătorul) și adaugă un link "Get help from ePost Global", sau pe cel al partenerului odată ce Peek urmărește coletul la un partener a cărui pagină de ajutor o cunoaște. Un colet aflat încă la "Label created" nu primește nici nota, nici linkul: Peek scrie "The sender hasn’t handed it to ePost Global yet." Vezi [de ce nu se mai actualizează urmărirea](guide:tracking-not-updating).
 
 **Livrat, dar nu a venit nimic.** Întreabă partenerul, apoi magazinul. Vezi [livrat, dar neprimit](guide:delivered-not-received).
 

@@ -30008,6 +30008,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-urmarire-colet",
+      "title": "Urmărire Jifan: numere JFGJ, scanări și ora Beijingului",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "posta-romana",
       "catalog": "posta-romana",
       "slug": "urmarire-colet-posta-romana",
@@ -30608,6 +30616,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "Проследяване на R+L Carriers: PRO номера, статуси и искове",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-prosledyavane-na-pratka",
+      "title": "Проследяване Jifan: номера JFGJ, статуси и пекинско време",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "j-and-t-cn",
@@ -31284,6 +31300,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-entopismos-dematos",
+      "title": "Εντοπισμός Jifan: αριθμοί JFGJ, σαρώσεις και ώρα Πεκίνου",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-entopismos-dematos",
@@ -31894,6 +31918,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-pracenje-posiljke",
+      "title": "Jifan praćenje: JFGJ brojevi, skeniranja i pekinško vrijeme",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "j-and-t-cn",
       "catalog": "j-and-t-cn",
       "slug": "jt-express-china-pracenje-posiljke",
@@ -32478,6 +32510,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers sledenje: številke PRO, statusi in zahtevki",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-sledenje-posiljki",
+      "title": "Sledenje Jifan: številke JFGJ, skeniranja in pekinški čas",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "j-and-t-cn",
@@ -33072,6 +33112,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers sekimas: PRO numeriai, būsenos ir pretenzijos",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-siuntos-sekimas",
+      "title": "Jifan sekimas: JFGJ numeriai, nuskaitymai, Pekino laikas",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "j-and-t-cn",
@@ -33700,6 +33748,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "color": "#006647"
     },
     {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-sutijuma-sekosana",
+      "title": "Jifan izsekošana: JFGJ numuri, atzīmes un Pekinas laiks",
+      "name": "Jifan",
+      "color": "#c81011"
+    },
+    {
       "id": "ozon-logistics",
       "catalog": "ozon-logistics",
       "slug": "ozon-logistics-sutijuma-sekosana",
@@ -34300,6 +34356,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers jälgimine: PRO numbrid, staatused ja nõuded",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-paki-jalgimine",
+      "title": "Jifan jälgimine: JFGJ numbrid, skannid ja Pekingi aeg",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "ozon-logistics",
@@ -34934,6 +34998,14 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "title": "R+L Carriers praćenje: PRO brojevi, statusi i zahtevi",
       "name": "R+L Carriers",
       "color": "#006647"
+    },
+    {
+      "id": "jifan",
+      "catalog": "jifan",
+      "slug": "jifan-pracenje-posiljke",
+      "title": "Jifan praćenje: JFGJ brojevi, skeniranja, pekinško vreme",
+      "name": "Jifan",
+      "color": "#c81011"
     },
     {
       "id": "j-and-t-cn",

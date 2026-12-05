@@ -54,6 +54,7 @@ data class AccountExportResponse(
     val assistants: List<AssistantConnection>? = null,
     val twinNumbers: List<TwinNumbers>? = null,
     val shopWaits: List<ShopWait>? = null,
+    val orders: List<ParcelOrder>? = null,
 )
 
 @Serializable
@@ -9247,6 +9248,31 @@ data class ShopWaitRequest(
 @Serializable
 data class ShopWaitsResponse(
     @SerialName("shop_waits") val shopWaits: List<ShopWait>,
+)
+
+@Serializable
+data class ParcelOrder(
+    val id: UUID,
+    val label: String,
+    val note: String? = null,
+    @SerialName("created_at") val createdAt: String,
+)
+
+@Serializable
+data class ParcelOrdersResponse(
+    val orders: List<ParcelOrder>,
+)
+
+@Serializable
+data class CreateParcelOrderRequest(
+    val label: String,
+    val note: String? = null,
+)
+
+@Serializable
+data class UpdateParcelOrderRequest(
+    val label: String? = null,
+    val note: String? = null,
 )
 
 @Serializable

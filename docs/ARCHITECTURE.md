@@ -48,6 +48,13 @@ Key server modules:
 - `publicParcels.ts` decides what a parcel link shows, to a gift's viewer too, hashes owner
   keys and keys the daily lookup counters. The routes under `/api/public` are the only ones
   without sign-in that write.
+- `parcelOrders.ts` keeps an account's orders without a tracking number yet
+  (`public.parcel_orders`, read by the server alone): a name and a note. An order is not a parcel,
+  so nothing that reads parcels sees it: it is never checked, counted, announced, shared or
+  exported with them, and the apps read it from `/api/orders` alone. It counts against the
+  account's parcel limit. Its number, added at `/api/orders/{id}/number`, goes through Add's
+  own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note, and
+  a refused number keeps the order.
 - `background.ts` runs the scheduler. `public.sync_jobs` is the durable, deduplicated
   queue, and workers claim jobs with leases, so deploys, crashes and replicas never lose
   or double-run work. This is the only code path with cross-account access. An idle

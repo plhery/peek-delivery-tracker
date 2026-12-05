@@ -1,0 +1,80 @@
+import 'server-only';
+import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
+import { claimAccountTracking } from './accountTrackingBudget';
+import { HttpError, json, readJsonBody, requireService, requireUser, requireUserClient, type ApiContext } from './api';
+import { replaceHalfTyped } from './halfTypedParcels';
+import { lookupCountry, rememberLookupCountry } from './lookupCountry';
+import { checkAccountRequest } from './nativeVerification';
+import { queueFirstCheck } from './parcelsFromText';
+import { reviewDemoCarrier } from './reviewDemo';
+import { settleTypedSupportCases } from './reviewQueues';
+import { clientInputs } from './suggestedInputs';
+import { SupabaseError } from './supabase';
+import { servedOwnParcel } from './usualPlace';
+import { newPackageValues } from './validation';
+
+/**
+ * Adds the parcel a request's body names to the signed-in account, as Add does: the browser check, the daily
+ * allowance, the account's checks, its duplicate rule and its limit, then the first check. With `orderId`, the parcel
+ * takes the place of that order without a number (parcel_orders), with its title unless the body names one, and its
+ * note; a refused number keeps the order.
+ */
+export async function addAccountParcel(context: ApiContext, orderId?: string): Promise<Response> {
+  const { raw, value: body } = await readJsonBody(context.request);
+  const country = lookupCountry(context.request, body.lookupCountryHint);
+  const values = newPackageValues(body, country);
+  await checkAccountRequest(context.request, requireService(context), raw, 'account_lookup');
+  const userId = requireUser(context).id;
+  // A review demo number is filed under its scenario's carrier, costs no allowance and is never checked (reviewDemo.ts).
+  const demo = reviewDemoCarrier(userId, values.trackingNumber);
+  if (!demo) {
+    await claimAccountTracking(requireService(context), userId, 'lookup');
+    await verifyAmazonShippingAddition(values.carrier, values.trackingNumber);
+  }
+  const client = requireUserClient(context);
+  const service = requireService(context);
+  const input = [
+    values.trackingNumber,
+    values.label,
+    demo ?? values.carrier,
+    demo ? null : values.trackingUrl,
+    demo ? null : values.dpdPostcode,
+    demo ? null : values.phoneDigits,
+  ] as const;
+  let packageId;
+  try {
+    packageId = orderId
+      ? await service.addAccountOrderNumber(userId, orderId, ...input)
+      : await service.createAccountPackage(userId, ...input);
+  } catch (error) {
+    if (error instanceof SupabaseError && error.code === 'P0001') {
+      throw new HttpError(409, 'Your delivery box has reached its parcel limit', undefined, {
+        cause: error,
+      });
+    }
+    if (orderId && error instanceof SupabaseError && error.code === 'P0002') {
+      throw new HttpError(404, 'Order not found', undefined, { cause: error });
+    }
+    if (error instanceof SupabaseError && error.status === 409) {
+      const existing = await client.getPackageByTrackingNumber(values.trackingNumber);
+      return json({
+        error: 'This tracking number is already in your delivery box',
+        ...(typeof existing?.id === 'string' ? { packageId: existing.id } : {}),
+      }, 409);
+    }
+    throw error;
+  }
+  const parcel = await client.getPackage(packageId);
+  if (!parcel) throw new SupabaseError('The new package could not be reloaded');
+
+  if (demo) return json({ package: await servedOwnParcel(client, parcel, clientInputs(context.request)), jobIds: [] }, 201);
+  // Before the answer, so the list the app reads next no longer holds the number half typed.
+  await replaceHalfTyped(service, userId, requireUser(context).sessionId, {
+    id: String(parcel.id), trackingNumber: values.trackingNumber,
+  });
+  await rememberLookupCountry(service, parcel, country, values.dpdPostcodeCountry);
+  await settleTypedSupportCases(service, values.trackingNumber);
+  const jobId = await queueFirstCheck(service, userId, String(parcel.id));
+  const jobIds = jobId ? [jobId] : [];
+  return json({ package: await servedOwnParcel(client, parcel, clientInputs(context.request)), jobIds }, 201);
+}

@@ -71,6 +71,10 @@ import type { CarrierId, ParcelWithEvents } from './types';
 import { usePassportNews } from './components/passport/news';
 import { ShopWaitCards } from './components/shopLink/ShopWaitCards';
 import { useShopWaits } from './components/shopLink/useShopWaits';
+import { OrderCards } from './components/orders/OrderCards';
+import { useParcelOrders } from './components/orders/useParcelOrders';
+import { keepOrder } from './lib/parcelOrdersApi';
+import type { ApiParcelOrder } from './generated/apiContract';
 import { NewStampLine } from './components/passport/NewStampLine';
 
 const DETAIL_HISTORY_KEY = 'parcelPostDetail';
@@ -148,6 +152,9 @@ export default function App({
     resetDemoData,
   } = useParcels();
   const shopWaits = useShopWaits(mode, apiAuth, () => void refresh());
+  const parcelOrders = useParcelOrders(mode, apiAuth);
+  // The order Add gives its number to, when it was opened from the order's card.
+  const [numberFor, setNumberFor] = useState<ApiParcelOrder | null>(null);
   // What the passport earned that this device has not shown: a line on the delivered card and a dot on the tab. An
   // account's passport counts once its list was read without an error, not while a first read that failed shows none.
   const passportLoaded = !loading && !error && (mode !== 'api' || readAt !== null);
@@ -523,7 +530,7 @@ export default function App({
   };
   const remainingDeliveries = [...prioritized.arrivingToday, ...prioritized.onTheWay];
   // A shop that hasn't shipped yet is still to come, as in the apps.
-  const allArrived = !hasCustomView && listed.length > 0 && shopWaits.waits.length === 0
+  const allArrived = !hasCustomView && listed.length > 0 && shopWaits.waits.length === 0 && parcelOrders.orders.length === 0
     && listed.every((parcel) => isDelivered(parcel.events));
   const onTheWayCards = remainingDeliveries.length > 0 ? (
     <div className="parcel-grid">
@@ -666,7 +673,7 @@ export default function App({
           </div>
         )}
 
-        {!loading && !error && !down && parcels.length === 0 && !shopWaits.waits.length && (
+        {!loading && !error && !down && parcels.length === 0 && !shopWaits.waits.length && !parcelOrders.orders.length && (
           <div className="empty-state">
             <ParcelIllustration className="empty-state__parcel" />
             <p className="empty-state__eyebrow">{t('app.emptyEyebrow')}</p>
@@ -706,6 +713,8 @@ export default function App({
         )}
         {!loading && onTheWayCards}
         {!loading && <ShopWaitCards waits={shopWaits.waits} onRemove={(id) => void shopWaits.remove(id)} />}
+        {!loading && <OrderCards orders={parcelOrders.orders} onChange={parcelOrders.change} onRemove={(id) => void parcelOrders.remove(id)}
+          onAddNumber={(order) => { setNumberFor(order); setAdding(true); }} />}
         {!loading && !error && allArrived && (
           <div className="delivery-arrived">
             <Icon name="check" />
@@ -802,6 +811,7 @@ export default function App({
           onClose={() => {
             setAdding(false);
             setShared(null);
+            setNumberFor(null);
           }}
           onAdded={(id) => {
             if (!visibleParcels.some((parcel) => parcel.id === id)) clearView();
@@ -815,6 +825,8 @@ export default function App({
           initialLabel={shared && 'input' in shared ? shared.input.label : undefined}
           initialTrackingInput={shared && 'input' in shared ? shared.input.trackingInput : undefined}
           shareError={shared && 'failure' in shared ? t(SHARE_FAILURE_MESSAGES[shared.failure]) : undefined}
+          order={numberFor ?? undefined}
+          onKeepOrder={mode === 'api' && apiAuth && !shared ? async (label) => { await keepOrder(label, apiAuth); } : undefined}
         />
       )}
 

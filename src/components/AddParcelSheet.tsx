@@ -45,7 +45,7 @@ import { FoundNumber } from '../peek/lookup/FoundNumber';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { useNumberRefusal } from '../lib/numberRefusal';
 import type { ApiAuth } from '../lib/apiClient';
-import type { ApiCarrierDetectionResponse } from '../generated/apiContract';
+import type { ApiCarrierDetectionResponse, ApiParcelOrder } from '../generated/apiContract';
 import { ShopLinkNotice } from './shopLink/ShopLinkNotice';
 import { useShopLinkReading } from './shopLink/useShopLinkReading';
 
@@ -75,6 +75,8 @@ export function AddParcelSheet({
   onAdded,
   apiAuth,
   usedCarriers = [],
+  order,
+  onKeepOrder,
 }: {
   onAdd: (input: NewParcelInput) => Promise<{ id: string } | void>;
   onClose: () => void;
@@ -89,9 +91,13 @@ export function AddParcelSheet({
   apiAuth?: ApiAuth;
   /** The carriers of the latest parcels, offered first in the picker. */
   usedCarriers?: readonly CarrierId[];
+  /** The order without a number this sheet adds the number of: the parcel takes its place, named as it is. */
+  order?: ApiParcelOrder;
+  /** Keeps an order with only a name, when no number is given: an account's alone (parcelOrdersApi.ts). */
+  onKeepOrder?: (label: string) => Promise<void>;
 }) {
   const { locale, languageTag, t } = useI18n();
-  const [label, setLabel] = useState(initialLabel);
+  const [label, setLabel] = useState(order?.label ?? initialLabel);
   const [trackingInputValue, setTrackingInputValue] = useState(initialTrackingInput);
   // The input as it stood when typing last paused, or right after a paste.
   const [settledTrackingInput, setSettledTrackingInput] = useState(initialTrackingInput);
@@ -190,6 +196,8 @@ export function AddParcelSheet({
     if (carrier) setSelectedCarrier(carrier);
   });
   const waitForShop = shopLink.canWait && !trackingNumber;
+  // With no number at all, an account keeps the order by its name until the shop sends one.
+  const keepingOrder = Boolean(onKeepOrder) && !order && !trackingInputValue.trim();
   const trackingNotFound = Boolean(trackingInputValue.trim() && !trackingNumber
     && settledTrackingInput.trim() && !settledTrackingNumber) && !shopLink.applies;
   const normalizedNumber = normalizeTrackingNumber(trackingNumber);
@@ -397,6 +405,25 @@ export function AddParcelSheet({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (keepingOrder && onKeepOrder) {
+      if (saving) return;
+      if (!label.trim()) {
+        setError(t('order.needsName'));
+        trackingInput.current?.focus();
+        return;
+      }
+      setSaving(true);
+      setError(null);
+      try {
+        await onKeepOrder(label.trim());
+        if (mounted.current) onClose();
+      } catch (err) {
+        if (mounted.current) setError(userErrorMessage(err, t, 'order.failed'));
+      } finally {
+        if (mounted.current) setSaving(false);
+      }
+      return;
+    }
     if (waitForShop) {
       if (saving) return;
       setSaving(true);
@@ -435,6 +462,7 @@ export function AddParcelSheet({
         dpdPostcodeCountry: postcode ? sentPostcodeCountry(savedCarrier, postcodeCountry) : undefined,
         phoneDigits,
         lookupCountry: picked,
+        ...(order ? { orderId: order.id } : {}),
       });
       if (!mounted.current) return;
       saved.current = parcel?.id ?? null;
@@ -465,7 +493,7 @@ export function AddParcelSheet({
       >
         <div className="sheet__heading">
           <div>
-            <h2 className="sheet__title" id="add-parcel-title">{t('add.title')}</h2>
+            <h2 className="sheet__title" id="add-parcel-title">{order ? t('order.addNumber') : t('add.title')}</h2>
           </div>
           <button
             type="button"
@@ -506,6 +534,8 @@ export function AddParcelSheet({
                   onChange={(e) => {
                     setTrackingInputValue(e.target.value);
                     setPasteError(null);
+                    // A number given answers "a number or a name".
+                    if (keepingOrder) setError(null);
                     if (pastingTrackingInput.current) {
                       setSettledTrackingInput(e.target.value);
                       setRecognitionNumber(normalizeTrackingNumber(parseTrackingInput(e.target.value).trackingNumber));
@@ -520,7 +550,7 @@ export function AddParcelSheet({
                   autoCorrect="off"
                   spellCheck={false}
                   rows={1}
-                  required
+                  required={!keepingOrder}
                 />
               </div>
               {pasteError && <p className="sheet__error" id="add-parcel-paste-error" role="status">{pasteError}</p>}
@@ -690,17 +720,23 @@ export function AddParcelSheet({
                   </label>
                 ))}
             </div>
-            <label className="field">
-              <span className="field__label">{t('design.parcelTitle')} <small>{t('add.optional')}</small></span>
+            <div className="field">
+              <label className="field__label" htmlFor="add-parcel-name">{t('design.parcelTitle')} <small>{t('add.optional')}</small></label>
               <input
+                id="add-parcel-name"
                 className="field__input"
                 type="text"
                 value={label}
                 placeholder={t('add.contentsPlaceholder')}
-                onChange={(e) => setLabel(e.target.value)}
+                aria-describedby={keepingOrder ? 'add-parcel-order-hint' : undefined}
+                onChange={(e) => {
+                  setLabel(e.target.value);
+                  if (keepingOrder) setError(null);
+                }}
                 maxLength={80}
               />
-            </label>
+              {keepingOrder && <small className="field__help" id="add-parcel-order-hint">{t('order.hint')}</small>}
+            </div>
             {error && (
               <p className="sheet__error" role="alert">
                 <span>{error}</span>
@@ -732,16 +768,17 @@ export function AddParcelSheet({
             <button
               type="submit"
               className="button button--primary"
-              disabled={waitForShop ? saving : (
+              disabled={keepingOrder || waitForShop ? saving : (
                 !trackingNumber
                 || accountRequired || pickupCode || placeholder || lookingUp || requiresCarrierConfirmation
                 || !requirementsSatisfied
                 || saving
               )}
             >
-              {waitForShop
-                ? (shopLink.shop ? t('shopLink.wait', { shop: shopLink.shop }) : t('shopLink.wait.unnamed'))
-                : saving ? t('add.adding') : t('app.addParcel')}
+              {keepingOrder && label.trim() ? t('order.keep')
+                : waitForShop
+                  ? (shopLink.shop ? t('shopLink.wait', { shop: shopLink.shop }) : t('shopLink.wait.unnamed'))
+                  : saving ? t('add.adding') : order ? t('order.addNumber') : t('app.addParcel')}
             </button>
           </div>
         </form>

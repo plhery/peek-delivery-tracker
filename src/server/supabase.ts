@@ -1520,6 +1520,41 @@ export class SupabaseServiceClient extends SupabaseClient {
     return result.id;
   }
 
+  /**
+   * Gives one of the account's orders without a number its number, as createAccountPackage adds a parcel: the order
+   * goes and the parcel takes its place, its title (unless `label` names one) and its note. A refused number keeps the
+   * order. Returns the new parcel's id; the account having no such order raises P0002.
+   */
+  async addAccountOrderNumber(
+    userId: string,
+    orderId: string,
+    trackingNumber: string,
+    label: string,
+    carrier: string,
+    trackingUrl?: string | null,
+    dpdPostcode?: string | null,
+    phoneDigits: string | null = null,
+  ): Promise<string> {
+    let result = await this.request('/rest/v1/rpc/add_account_order_number', {
+      method: 'POST',
+      body: {
+        p_user_id: userId,
+        p_order_id: orderId,
+        p_tracking_number: trackingNumber,
+        p_label: label,
+        p_carrier: carrier,
+        p_tracking_url: trackingUrl ?? null,
+        p_dpd_postcode: dpdPostcode ?? null,
+        p_phone_digits: phoneDigits,
+      },
+    });
+    if (Array.isArray(result) && result.length === 1) [result] = result;
+    if (!isRecord(result) || typeof result.id !== 'string') {
+      throw new SupabaseError('Supabase did not return the new package');
+    }
+    return result.id;
+  }
+
   /** Notes the sign-in an account's parcel was added from with Add. */
   async markAddedSession(userId: string, packageId: string, sessionId: string): Promise<void> {
     await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}` })}`, {

@@ -10,6 +10,7 @@ import { withoutEventSources } from '../../../../src/server/eventPlaces';
 import { friendsRPC, friendsSnapshot } from '../../../../src/server/friends';
 import { inboundEmailConfigured, inboxAddress } from '../../../../src/server/inboundEmail/settings';
 import { withExportedNote } from '../../../../src/server/parcelNotes';
+import { accountOrders } from '../../../../src/server/parcelOrders';
 import { accountShopWaits } from '../../../../src/server/shopWaits';
 
 export const dynamic = 'force-dynamic';
@@ -41,6 +42,8 @@ export const GET = apiRoute(async (context) => {
     twinNumbers: await requireService(context).twinNumbers(user.id),
     // The shops the account waits for to ship. Their links, which open the order's page, stay on the server.
     shopWaits: await accountShopWaits(requireService(context), user.id),
+    // The orders the account keeps without a tracking number yet, with their names and notes.
+    orders: await accountOrders(requireService(context), user.id),
     // Each parcel's private note, and its files' names, types, sizes and dates: their bytes are read in the app.
     packages: (await client.listPackages(true)).map((row) => withExportedNote(withoutEventSources(row))),
   }, 200, {

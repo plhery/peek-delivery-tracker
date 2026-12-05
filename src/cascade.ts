@@ -33,4 +33,5 @@ import './components/SearchMark.css';
 import './components/note/ParcelNote.css';
 import './components/passport/passport.css';
 import './components/shopLink/shopWaits.css';
+import './components/orders/orders.css';
 import './components/FriendPassports.css';

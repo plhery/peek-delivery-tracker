@@ -255,6 +255,8 @@ export interface NewParcelInput {
   phoneDigits?: string;
   /** The country the Add sheet looked the number up for, when the reader picked one for it (`lookupCountryHint`). */
   lookupCountry?: string;
+  /** The account's order without a number this number is for: the parcel takes its place, its title and its note. */
+  orderId?: string;
 }
 
 export interface ParcelCarrierInput {

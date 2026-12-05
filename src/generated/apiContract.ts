@@ -122648,6 +122648,7 @@ export interface ApiAccountExportResponse {
   "assistants"?: Array<ApiAssistantConnection>;
   "twinNumbers"?: Array<ApiTwinNumbers>;
   "shopWaits"?: Array<ApiShopWait>;
+  "orders"?: Array<ApiParcelOrder>;
 }
 
 export interface ApiDeleteAccountRequest {
@@ -127615,4 +127616,25 @@ export interface ApiShopWaitRequest {
 
 export interface ApiShopWaitsResponse {
   "shop_waits": Array<ApiShopWait>;
+}
+
+export interface ApiParcelOrder {
+  "id": string;
+  "label": string;
+  "note": string | null;
+  "created_at": string;
+}
+
+export interface ApiParcelOrdersResponse {
+  "orders": Array<ApiParcelOrder>;
+}
+
+export interface ApiCreateParcelOrderRequest {
+  "label": string;
+  "note"?: string;
+}
+
+export interface ApiUpdateParcelOrderRequest {
+  "label"?: string;
+  "note"?: string | null;
 }

@@ -55,6 +55,7 @@ struct AccountExportResponse: Codable, Equatable, Hashable, Sendable {
     var assistants: [AssistantConnection]? = nil
     var twinNumbers: [TwinNumbers]? = nil
     var shopWaits: [ShopWait]? = nil
+    var orders: [ParcelOrder]? = nil
 }
 
 struct DeleteAccountRequest: Codable, Equatable, Hashable, Sendable {
@@ -9333,6 +9334,27 @@ struct ShopWaitRequest: Codable, Equatable, Hashable, Sendable {
 
 struct ShopWaitsResponse: Codable, Equatable, Hashable, Sendable {
     var shopWaits: [ShopWait]
+}
+
+struct ParcelOrder: Codable, Equatable, Hashable, Sendable, Identifiable {
+    var id: UUID
+    var label: String
+    var note: String? = nil
+    var createdAt: String
+}
+
+struct ParcelOrdersResponse: Codable, Equatable, Hashable, Sendable {
+    var orders: [ParcelOrder]
+}
+
+struct CreateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
+    var label: String
+    var note: String? = nil
+}
+
+struct UpdateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
+    var label: String? = nil
+    var note: String? = nil
 }
 
 enum CarrierDetectionResponseAmazonShippingStatus: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

@@ -3,6 +3,7 @@ import { storedPostcodeCountry } from '../lib/postcodeCountry';
 import { timeZoneRegion } from '../lib/postcodeExample';
 import { ApiAuthenticationError, authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
+import { announceOrders } from '../lib/parcelOrdersApi';
 import { announcedMaintenance, deviceOnline, ServerDownError, serverDown, unanswered } from '../lib/maintenance';
 import type {
   ApiAddPackageFileResponse,
@@ -583,12 +584,15 @@ export function createApiRepo(
         phoneDigits: input.phoneDigits?.trim() || undefined,
         lookupCountryHint: input.lookupCountry ?? timeZoneRegion() ?? undefined,
       };
-      const payload = await request<ApiCreatePackageResponse>('/api/packages', auth, {
+      // An order's number turns the order into this parcel (parcelOrdersApi.ts).
+      const path = input.orderId ? `/api/orders/${encodeURIComponent(input.orderId)}/number` : '/api/packages';
+      const payload = await request<ApiCreatePackageResponse>(path, auth, {
         method: 'POST',
         body: JSON.stringify(body),
       });
       const parcel = rememberParcel(toParcel(payload.package));
       monitorJobs(payload.jobIds);
+      if (input.orderId) announceOrders();
       return parcel;
     },
 

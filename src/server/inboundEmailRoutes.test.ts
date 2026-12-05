@@ -14,6 +14,7 @@ import * as background from './background';
 import * as inboundMail from './inboundEmail/mail';
 import { mailResult } from './inboundEmail/receive';
 import * as monitoring from './observability';
+import * as parcelOrders from './parcelOrders';
 import * as shopWaits from './shopWaits';
 import { addParcelsFromText, trackingNumbersInText, type ParcelAddition } from './parcelsFromText';
 import { SupabaseError, SupabaseServiceClient, SupabaseUserClient, type InboundMailbox } from './supabase';
@@ -117,6 +118,7 @@ describe('the account\'s forwarding address', () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'assistantGrants').mockResolvedValue([]);
     vi.spyOn(SupabaseServiceClient.prototype, 'twinNumbers').mockResolvedValue([]);
     vi.spyOn(shopWaits, 'accountShopWaits').mockResolvedValue([]);
+    vi.spyOn(parcelOrders, 'accountOrders').mockResolvedValue([]);
     vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue(mailbox);
     vi.spyOn(SupabaseServiceClient.prototype, 'accountLastOpened').mockResolvedValue(null);
     vi.spyOn(SupabaseUserClient.prototype, 'request').mockResolvedValue({ profile: null, ownCard: null, friends: [] });
@@ -132,6 +134,7 @@ describe('the account\'s forwarding address', () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'assistantGrants').mockResolvedValue([]);
     const read = vi.spyOn(SupabaseServiceClient.prototype, 'twinNumbers').mockResolvedValue(twins);
     vi.spyOn(shopWaits, 'accountShopWaits').mockResolvedValue([]);
+    vi.spyOn(parcelOrders, 'accountOrders').mockResolvedValue([]);
     vi.spyOn(SupabaseServiceClient.prototype, 'inboundMailbox').mockResolvedValue(mailbox);
     vi.spyOn(SupabaseServiceClient.prototype, 'accountLastOpened').mockResolvedValue(null);
     vi.spyOn(SupabaseUserClient.prototype, 'request').mockResolvedValue({ profile: null, ownCard: null, friends: [] });

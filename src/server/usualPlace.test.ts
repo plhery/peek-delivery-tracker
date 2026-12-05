@@ -145,7 +145,7 @@ describe('serving it', () => {
   });
 });
 
-it('is served by the account\'s own parcel routes alone: no link, friend, email, assistant or push reads it', () => {
+it('is served by the account\'s own parcel routes alone (Add\'s among them): no link, friend, email, assistant or push reads it', () => {
   const root = path.resolve(import.meta.dirname, '../..');
   const files = (directory: string): string[] => readdirSync(path.join(root, directory), { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory() ? files(path.join(directory, entry.name)) : /\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name) ? [path.join(directory, entry.name)] : []);
@@ -153,6 +153,6 @@ it('is served by the account\'s own parcel routes alone: no link, friend, email,
   expect(importers.sort()).toEqual([
     'app/api/packages/[id]/carrier/route.ts', 'app/api/packages/[id]/files/route.ts', 'app/api/packages/[id]/notifications/route.ts',
     'app/api/packages/[id]/restore/route.ts', 'app/api/packages/[id]/route.ts', 'app/api/packages/[id]/same-parcel/route.ts',
-    'app/api/packages/route.ts',
+    'app/api/packages/route.ts', 'src/server/accountAdd.ts',
   ]);
 });

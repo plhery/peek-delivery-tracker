@@ -71,10 +71,8 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Du kannst Peek jetzt mit einem anderen Server nutzen, auf dem sein Code läuft, etwa einem, den du selbst betreibst: Einstellungen › Konto & Daten › Erweitert › Server. Kann dieser Server der App keine Mitteilungen schicken, schalte „Mitteilungen über Peek“ ein: Dann kommen sie verschlüsselt für dein Gerät bei dir an.
-• Dasselbe Paket unter zwei Nummern hinzugefügt? Sehen beide nach derselben Sendung aus, bietet Peek jetzt an, sie zusammenzuführen. Mit „Rückgängig“ nimmst du das wieder zurück.
-• Über 700 weitere Paketdienste sind jetzt in Peeks Liste.
-• Ein Paket auf dem Rückweg zum Absender behält jetzt seine Mitteilungen, solange Peek die Rücksendung noch verfolgt.
-• Wischst du eine Paketkarte zum Archivieren zur Seite, schließt sich Peek dabei nicht mehr.
-• Peek erkennt ein paar weitere vertippte Sendungsnummern, und bei einer Paketnummer von Shein erfährst du jetzt, wo du die Sendungsnummer findest.
+• Peek erkennt Sendungsnummern von DPD France jetzt zuverlässiger.
+• Über 120 weitere Paketdienste sind jetzt in Peeks Liste.
+• Ab OpenClaw v2026.12.1 kannst du Peek hinzufügen, während das Gateway läuft: Die Schritte unter Einstellungen › Assistenten sind kürzer.
+• Wenn du einen Server verlässt oder „Mitteilungen über Peek“ ausschaltest, sorgt Peek jetzt zuerst dafür, dass dieser Server diesem Gerät keine Mitteilungen mehr schickt.
 ```

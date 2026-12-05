@@ -71,10 +71,8 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Ora puoi usare Peek con un altro server che esegue il suo codice, per esempio uno che gestisci tu: Impostazioni › Account e dati › Avanzate › Server. Se quel server non può inviare notifiche all’app, attiva «Notifiche tramite Peek» e ti arriveranno cifrate per il tuo dispositivo.
-• Hai aggiunto lo stesso pacco con due numeri? Quando sembrano lo stesso pacco, Peek ora propone di unirli, e puoi tornare indietro con «Annulla».
-• Oltre 700 corrieri in più sono ora nell’elenco di Peek.
-• Un pacco che torna al mittente ora mantiene le notifiche finché Peek ne segue ancora il ritorno.
-• Scorrere la scheda di un pacco per archiviarlo non può più chiudere Peek.
-• Peek riconosce qualche altro numero di tracciamento digitato male, e con un numero di pacco Shein ora ti dice dove trovare il numero di tracciamento.
+• Peek ora riconosce in modo più affidabile i numeri di tracciamento di DPD France.
+• Oltre 120 corrieri in più sono ora nell’elenco di Peek.
+• Con OpenClaw v2026.12.1 o successivo puoi aggiungere Peek mentre il Gateway è in esecuzione: i passaggi in Impostazioni › Assistenti sono più brevi.
+• Quando lasci un server o disattivi «Notifiche tramite Peek», Peek ora si assicura prima che quel server smetta di inviare notifiche a questo dispositivo.
 ```

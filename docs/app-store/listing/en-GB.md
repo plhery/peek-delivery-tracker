@@ -73,10 +73,8 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• You can now use Peek with another server running Peek’s code, such as one you host: Settings › Account & data › Advanced › Server. If that server can’t send notifications to the app, turn on “Notifications through Peek” and they reach you encrypted for your device.
-• Added the same parcel under two numbers? When they look like the same parcel, Peek now offers to merge them, with Undo.
-• Over 700 more carriers are now on Peek’s list.
-• A parcel on its way back to its sender now keeps its alerts while Peek still follows the return.
-• Swiping a parcel card to archive it can no longer close Peek.
-• Peek reads a few more mistyped tracking numbers, and a Shein package number now tells you where to find the tracking number.
+• Peek now recognises DPD France tracking numbers more reliably.
+• Over 120 more carriers are now on Peek’s list.
+• With OpenClaw v2026.12.1 or later, you can add Peek while its Gateway runs: the steps in Settings › Assistants are shorter.
+• Leaving a server, or turning off “Notifications through Peek”, now first makes sure that server stops sending notifications to this device.
 ```

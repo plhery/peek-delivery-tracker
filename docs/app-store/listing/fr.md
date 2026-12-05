@@ -73,10 +73,8 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Tu peux désormais utiliser Peek avec un autre serveur qui fait tourner son code, comme un serveur que tu héberges : Réglages › Compte et données › Avancé › Serveur. Si ce serveur ne peut pas envoyer de notifications à l’app, active « Notifications via Peek » et elles t’arrivent chiffrées pour ton appareil.
-• Tu as ajouté le même colis sous deux numéros ? Quand les deux semblent être le même colis, Peek propose désormais de les fusionner, et tu peux revenir en arrière avec « Annuler ».
-• Plus de 700 nouveaux transporteurs figurent désormais dans la liste de Peek.
-• Un colis en retour vers son expéditeur garde désormais ses notifications tant que Peek suit encore le retour.
-• Balayer la carte d’un colis pour l’archiver ne peut plus fermer Peek.
-• Peek reconnaît quelques numéros de suivi mal saisis de plus, et pour un numéro de colis Shein, il t’indique désormais où trouver le numéro de suivi.
+• Peek reconnaît désormais de façon plus fiable les numéros de suivi DPD France.
+• Plus de 120 nouveaux transporteurs figurent désormais dans la liste de Peek.
+• Avec OpenClaw v2026.12.1 ou plus récent, tu peux ajouter Peek pendant que le Gateway tourne : les étapes dans Réglages › Assistants sont plus courtes.
+• Quand tu quittes un serveur ou désactives « Notifications via Peek », Peek s’assure désormais d’abord que ce serveur n’envoie plus de notifications à cet appareil.
 ```

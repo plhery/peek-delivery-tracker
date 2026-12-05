@@ -71,10 +71,8 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Agora podes usar o Peek com outro servidor que execute o seu código, como um que alojes tu: Definições › Conta e dados › Avançado › Servidor. Se esse servidor não conseguir enviar notificações para a app, ativa «Notificações através do Peek» e elas chegam-te cifradas para o teu dispositivo.
-• Adicionaste a mesma encomenda com dois números? Quando parecem ser a mesma encomenda, o Peek propõe agora juntá-las, e podes voltar atrás com «Anular».
-• Mais de 700 transportadoras novas estão agora na lista do Peek.
-• Uma encomenda em devolução ao remetente mantém agora as notificações enquanto o Peek ainda segue a devolução.
-• Deslizar o cartão de uma encomenda para a arquivar já não pode fechar o Peek.
-• O Peek reconhece mais alguns números de seguimento mal escritos, e um número de pacote da Shein diz-te agora onde encontrar o número de seguimento.
+• O Peek reconhece agora com mais fiabilidade os números de seguimento da DPD France.
+• Mais de 120 transportadoras novas estão agora na lista do Peek.
+• Com o OpenClaw v2026.12.1 ou mais recente, podes adicionar o Peek com o Gateway a correr: os passos em Definições › Assistentes são mais curtos.
+• Ao saíres de um servidor ou desativares «Notificações através do Peek», o Peek garante agora primeiro que esse servidor deixa de enviar notificações para este dispositivo.
 ```

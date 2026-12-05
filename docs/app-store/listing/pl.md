@@ -71,10 +71,8 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Możesz teraz używać Peeka z innym serwerem, na którym działa jego kod, na przykład z własnym: Ustawienia › Konto i dane › Zaawansowane › Serwer. Jeśli ten serwer nie może wysyłać powiadomień do aplikacji, włącz „Powiadomienia przez Peek”, a dotrą do ciebie zaszyfrowane dla twojego urządzenia.
-• Ta sama przesyłka dodana pod dwoma numerami? Gdy obie wyglądają na tę samą przesyłkę, Peek proponuje teraz ich połączenie, z przyciskiem „Cofnij”.
-• Na liście Peeka jest teraz ponad 700 nowych przewoźników.
-• Przesyłka w drodze do nadawcy zachowuje teraz powiadomienia, dopóki Peek śledzi jej zwrot.
-• Przesunięcie karty przesyłki, by ją zarchiwizować, nie może już zamknąć Peeka.
-• Peek rozpoznaje kilka kolejnych błędnie wpisanych numerów śledzenia, a przy numerze paczki Shein podpowiada teraz, gdzie znaleźć numer śledzenia.
+• Peek pewniej rozpoznaje teraz numery przesyłek DPD France.
+• Na liście Peeka jest teraz ponad 120 nowych przewoźników.
+• Od OpenClaw v2026.12.1 możesz dodać Peeka, gdy Gateway działa: kroki w sekcji Ustawienia › Asystenci są krótsze.
+• Gdy opuszczasz serwer albo wyłączasz „Powiadomienia przez Peek”, Peek najpierw upewnia się teraz, że ten serwer przestał wysyłać powiadomienia na to urządzenie.
 ```

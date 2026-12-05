@@ -18,6 +18,12 @@ const statusesOutputPath = path.join(root, 'src', 'generated', 'carrierStatuses.
 
 /** What a search result shows before it cuts the text, and how much a page holds to be worth finding. */
 const LIMITS = { title: 60, description: [110, 165], words: 600, translated: [.6, 1.6], questions: [3, 5] };
+/**
+ * Carriers whose English page was rewritten leaner, on trial against similar pages left as they were: their
+ * translations keep the longer text until the trial ends, so only a translation too short for its English page
+ * stops the build.
+ */
+const LEANER_ENGLISH = new Set(['china-post', 'gofo', 'xinghe-freight', 'ywe']);
 /** Chinese characters are about twice as wide as Latin letters: a search result shows about half as many. */
 const CHINESE_DESCRIPTION = [60, 85];
 
@@ -101,9 +107,9 @@ function checkPictures(text, where, id, directory = picturesRoot) {
 }
 
 /** A translation as long as its English page, give or take: shorter or longer, a part is missing or doubled. */
-function translated(text, english, where, kind) {
+function translated(text, english, where, kind, longer = false) {
   const ratio = wordCount(text.blocks) / wordCount(english.blocks);
-  if (ratio < LIMITS.translated[0] || ratio > LIMITS.translated[1]) {
+  if (ratio < LIMITS.translated[0] || (ratio > LIMITS.translated[1] && !longer)) {
     throw new Error(`${where} has ${wordCount(text.blocks)} words where the English ${kind} has ${wordCount(english.blocks)}: a part is missing or doubled`);
   }
 }
@@ -244,7 +250,7 @@ export function readCarriers(directory = carriersRoot, guides = JSON.parse(readF
     }));
     const words = wordCount(pages.en.blocks);
     if (words < LIMITS.words) throw new Error(`content/carriers/${carrier.id}/en.md has ${words} words; a page worth finding has at least ${LIMITS.words}`);
-    for (const locale of carrier.languages) translated(pages[locale], pages.en, `content/carriers/${carrier.id}/${locale}.md`, 'page');
+    for (const locale of carrier.languages) translated(pages[locale], pages.en, `content/carriers/${carrier.id}/${locale}.md`, 'page', LEANER_ENGLISH.has(carrier.id));
     const { color } = CARRIER_CATALOG[carrier.catalog];
     if (!/^#[0-9a-f]{6}$/i.test(color ?? '')) throw new Error(`content/carriers/index.json: ${carrier.catalog} has no brand colour in Universal Parcel Scraper's catalog`);
     return { ...carrier, color, pages };

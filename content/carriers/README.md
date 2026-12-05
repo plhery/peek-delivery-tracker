@@ -63,5 +63,6 @@ The answer, its first sentence answering the question.
   guide can link a carrier's page the same way. A page in a language with pages alone may
   link a carrier written in English only, and leads to its English page.
 - `title` at most 60 characters; the English text at least 600 words, each translation
-  between 0.6 and 1.6 times as many; it ends with its `:::sources`.
+  between 0.6 and 1.6 times as many (only the lower bound for the leaner English pages on trial,
+  `LEANER_ENGLISH` in [`scripts/generate-guides.mjs`](../../scripts/generate-guides.mjs)); it ends with its `:::sources`.
 - Every tracking number is made up. A real one is someone's parcel.

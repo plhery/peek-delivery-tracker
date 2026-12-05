@@ -6,7 +6,7 @@ published: 2026-10-22
 updated: 2026-11-28
 ---
 
-DHLink (驼飞侠) is the cross-border logistics platform of DHgate (敦煌网). Founded in 2014, it ships orders for DHgate sellers and other customers, from China or from its warehouses abroad, and hands them to a carrier in your country for the last leg. Track the number on DHLink's [tracking page](https://www.dhlink.com/trackQuery?lang=en) or in the box above. Take the number from your DHgate order, or ask the seller for it.
+DHLink (驼飞侠) is the cross-border logistics platform of DHgate (敦煌网). Founded in 2014, it ships orders for DHgate sellers and other customers, from China or from its warehouses abroad, and hands them to a carrier in your country for the last leg. Take the number from your DHgate order, or ask the seller for it, and track it in the box above or on DHLink's [tracking page](https://www.dhlink.com/trackQuery?lang=en). One thing to know: when another carrier delivers, DHLink's result gives that carrier's number as the "Last Leg No.", and its scans may be newer than DHLink's.
 
 ## DHLink tracking number: what it looks like
 
@@ -20,7 +20,7 @@ DHLink publishes no number format. Its tracker takes up to 40 numbers at once an
 | `QH000000000000FS` | QH, 12 digits, FS: another US line that GOFO delivers. |
 | `EYT0000000000HZ` | EYT, 10 digits, HZ: a US line that SwiftX delivers. |
 | `CYS00000000000` | CYS and 11 digits: a US line that [UniUni](carrier:uniuni) delivers. |
-| `JXCYI0000000000YQ` | JXC, YI, ZO, US or ZI, 10 digits, YQ: a shape of [Juxi Express](carrier:juxi-express)'s waybills that DHLink's tracker also answers for some parcels on a US line. Peek recognises every JXC number as Juxi Express and asks DHLink about it too. |
+| `JXCYI0000000000YQ` | JXC, YI, ZO, US or ZI, 10 digits, YQ: a shape of [Juxi Express](carrier:juxi-express)'s waybills that DHLink's tracker also answers for some parcels on a US line. |
 | `RR000000005CN` | Two letters, 9 digits and CN: a [China Post](carrier:china-post) number. Some DHLink parcels travel with China Post under such a number. |
 | `GFUS00000000000000` | Not DHLink's: a [GOFO Express](carrier:gofo) number, the last leg of some US lines. |
 
@@ -28,43 +28,52 @@ On a result, DHLink lists the "DHLink No." and the "Tracking No.", and, when ano
 
 ## DHLink tracking statuses explained
 
-A result shows the status (`In transit`, `Delivered`), the origin and destination country codes, the line's code, a progress bar with `Original Leaving`, `Destination Arrived`, `Pending delivery` and `Delivered`, and every scan with its time. A delivered parcel also shows "Signed for - Signed for time". The rows come from several feeds, so the same scan often appears more than once. DHLink's English lines, in the order a parcel meets them:
+A result shows the status (`In transit`, `Delivered`), the origin and destination country codes, the line's code, a progress bar with `Original Leaving`, `Destination Arrived`, `Pending delivery` and `Delivered`, and every scan with its time. A delivered parcel also shows "Signed for - Signed for time". DHLink gives no delivery time, weight or service name. The rows come from several feeds, so the same scan often appears more than once. DHLink's lines, with the rows it relays from China Post and from the carrier that delivers, in the order a parcel meets them:
 
 | DHLink says | What it means for you |
 | --- | --- |
-| `Data Received; Data transferred and received by carrier` | On a line to south-eastern Europe: Pactic, the platform in Hungary that line goes through, has the parcel's data. Before DHLink's warehouse scan, Peek shows "Label created"; when the row comes again after the flight, the parcel stays "In transit". |
+| `There is no track for this waybill number` | DHLink doesn't know the number: see "Not found" below. |
+| `Shipping Order Created.` | On one US line: the line's order, an hour before its warehouse has the parcel. |
+| `Data Received; Data transferred and received by carrier` | On a line to south-eastern Europe: Pactic, the platform in Hungary that line goes through, has the parcel's data. Peek shows "Label created" until DHLink's warehouse scan; the row can come again after the flight. |
+| `中国邮政 已收取邮件` | On China Post lines: China Post took the item. |
 | `Arrive at the collection warehouse` | DHLink's collection warehouse in China has the parcel. |
 | `The collection warehouse has completed sorting` | Sorted there. |
 | `Package received & scanned at warehouse` | Booked in at DHLink's warehouse. |
 | `Parcel handed over to carrier,waiting for transportation` | The collection point has it and it waits for transport. |
 | `Package departed from the warehouse`, `The package has sent from the warehouse` | It has left the warehouse. |
-| `Warehouse scanning bagging`, `Master airway bill number received`, `Leave the warehouse` | On some lines: the line's warehouse in China has bagged the parcel for the flight, the flight's master air waybill has come in, and the parcel has left the warehouse. Peek shows "In transit". |
+| `Warehouse scanning bagging`, `Master airway bill number received`, `Leave the warehouse` | On some lines: the line's warehouse in China has bagged the parcel for the flight, the flight's master air waybill has come in, and the parcel has left the warehouse. |
+| `Arrived at Origin Hub`, `Departed Destination Hub` | Hub scans that US lines add. |
+| `送交出口海关` | On China Post lines: presented to export customs. |
 | `Customs export clearance completed`, `Package handed over to airline` | Chinese export customs has released it, then an airline took it. |
 | `Flight departure`, `The flight has taken off` | Flown out of China. |
 | `Shipment Departed From Original Country at …` | Same: it has left China. |
-| `Departed from airport of origin` | The flight has left China ("In transit" in Peek). |
+| `Departed from airport of origin` | The flight has left China. |
 | `The flight has arrived and the board is being dismantled` | Landed; the pallets are being broken down. |
-| `Dismantling the board` | Same: the pallet is being broken down at the airport of arrival ("In transit" in Peek). |
+| `Dismantling the board` | Same: the pallet is being broken down at the airport of arrival. |
 | `Shipment has arriveved at destination Country at …` | In your country. The spelling is DHLink's. |
-| `Arrived to … hub`, `Linehaul transit; Parcel has entered the linehaul network.` | After the flight, a partner's hub in Europe, named by a code where the dots are, then its line haul onward. On the line to south-eastern Europe these are Pactic's rows, from its hub in Hungary (code HU). Peek shows "In transit". |
+| `Arrived to … hub`, `Linehaul transit; Parcel has entered the linehaul network.` | After the flight, a partner's hub in Europe, named by a code where the dots are, then its line haul onward. On the line to south-eastern Europe these are Pactic's rows, from its hub in Hungary (code HU). |
 | `Customs clearance completed`, `Customs import clearance completed, awaiting pickup by local carrier` | Import customs has released it; the carrier in your country collects it next. |
 | `UPS/USPS/Fedex` | A handover to the US carrier is coming. |
 | `货物已交UPS/USPS/Fedex,The goods have been delivered to UPS/USPS/Fedex` | Handed to the US carrier. Not delivered to you yet. |
 | `Package picked up by last-mile carrier` | The carrier in your country has taken it over. |
+| `Parcel received by ABC01.`, `Parcel departed from Facility.` | A last-mile carrier's facility, with a code of its own where ABC01 is, has picked the parcel up from DHLink's warehouse; it leaves minutes later. |
+| `Parcel received at UniUni sorting hub.`, `Parcel processed.`, `Parcel scanned and in transit.` | UniUni's rows, sometimes after the hub's town and state: at its sorting hub, processed there minutes before the delivery round, then on its way. |
+| `Arrived at GOFO Delivery Station` | One of GOFO's rows, after the handover. |
 | `Scheduled for Delivery` | Out for delivery. |
+| `Out for Delivery, Expected Delivery …` | USPS's delivery round, relayed, with the expected time: a window or a latest time. |
+| `No Access to Delivery Location` | USPS's row for a failed attempt. |
 | `Shipment has delivered at …` | Delivered. |
-
-US lines add hub scans such as `Arrived at Origin Hub` and `Departed Destination Hub`; on one, `Shipping Order Created.` is the line's order, an hour before its warehouse has the parcel ("Label created" in Peek). A last-mile carrier's facility can write `Parcel received by ABC01.`, with a code of its own where ABC01 is, after picking the parcel up from DHLink's warehouse, then `Parcel departed from Facility.` minutes later, both "In transit". After the handover come the delivering carrier's rows, such as GOFO's `Arrived at GOFO Delivery Station` or USPS's `No Access to Delivery Location` (a failed attempt). UniUni's are `Parcel received at UniUni sorting hub.`, `Parcel processed.` (at that hub, minutes before the delivery round) and `Parcel scanned and in transit.`, sometimes after the hub's town and state, all "In transit" in Peek. On China Post lines, China Post's rows appear too, some only in Chinese: `中国邮政 已收取邮件` (China Post took the item), `送交出口海关` (presented to export customs), `已妥投` after a country code (delivered). For a number it doesn't know, the page says `There is no track for this waybill number`.
+| `已妥投` | On China Post lines, after a country code: delivered. |
 
 ## Who delivers DHLink parcels
 
-DHLink's site is written for sellers and names no last-mile partner by country. Its tracker shows who delivers. On US lines, one scan says the parcel went to "UPS/USPS/Fedex" without saying which; the rows that follow are that carrier's, such as [USPS](carrier:usps)'s. Some US lines end with [GOFO Express](carrier:gofo) or SwiftX, whose number shows as the "Last Leg No." (GOFO's own tracker also finds the DHgate parcels it delivers by their DHLink number, FC and 13 digits); in Switzerland, that number can be [DPD Switzerland](carrier:dpd-ch)'s. Parcels carried by China Post keep their CN number to the end: see [China Post](carrier:china-post) for who delivers them in your country.
+DHLink's site is written for sellers and names no last-mile partner by country. Its tracker shows who delivers. On US lines, one scan says the parcel went to "UPS/USPS/Fedex" without saying which; the rows that follow are that carrier's, such as [USPS](carrier:usps)'s. Some US lines end with [GOFO Express](carrier:gofo) (GFUS and 14 digits) or SwiftX (SWX and 18 digits), whose number shows as the "Last Leg No." (GOFO's own tracker also finds the DHgate parcels it delivers by their DHLink number, FC and 13 digits); in Switzerland, that number can be [DPD Switzerland](carrier:dpd-ch)'s, 14 digits starting 060 or 061. Parcels carried by China Post keep their CN number to the end: see [China Post](carrier:china-post) for who delivers them in your country.
 
 Once you know the carrier and its number, its own tracking has the local detail, and its rules apply to delivery attempts, notice cards and pickup: see [missed a delivery](guide:missed-delivery). Since 1 November 2026, the EU charges a €2 handling fee per kind of product on online orders from outside it; the seller or the delivering carrier pays it and may pass it on to you, at checkout or before delivery. For duties and other fees on goods from China, see [parcels held at customs](guide:customs).
 
 ## DHLink parcel not updating, lost or delivered but missing
 
-**Not found.** Check the number on your DHgate order, and try the tracking number rather than the DHLink number. A last-mile number finds nothing on DHLink's page: check it with that carrier. If you've picked DHLink with "Change" for a number DHLink doesn't know, Peek shows "Waiting for DHLink" and keeps checking. If DHLink still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**Not found.** Check the number on your DHgate order, and try the tracking number rather than the DHLink number. A last-mile number finds nothing on DHLink's page: check it with that carrier. In Peek, a number DHLink doesn't know shows "Waiting for DHLink".
 
 **Stuck after the flight or customs.** Look for a "Last Leg No." and check it with that carrier, whose scans may be newer than DHLink's. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 
@@ -76,11 +85,7 @@ As read on 4 November 2026, DHLink's contact page lists one customer service add
 
 ## Track a DHLink parcel with Peek
 
-[Peek](/) recognises a `YLUS` number with 10 digits straight away as DHLink. Its FC, XZG, QH, EYT and CYS numbers are only weak matches by shape alone: paste them all the same — Peek follows more than 5,500 carriers. It shows "Checking tracking services…" and then "DHLink has this parcel." when DHLink knows the number; otherwise pick DHLink with "Change". Peek recognises a `JXC` number (JXC, two letters, 10 digits and `YQ`) straight away as [Juxi Express](carrier:juxi-express), and because DHLink's tracker answers for some `JXCYI`, `JXCZO`, `JXCUS` and `JXCZI` parcels, Peek also asks DHLink about every `JXC` number once it is added: when DHLink knows the number, Peek follows it under DHLink; otherwise it follows it as Juxi Express. A China Post number (two letters, 9 digits, CN) goes to China Post.
-
-Peek reads DHLink's tracker. It shows the status, the history with each scan's place and the destination country, and lists each scan once. Scans in China are read on Beijing time, USPS scans on the time of their US state and the rows of Pactic, on a line through Hungary, on Budapest time; others keep the time DHLink gives. DHLink gives no delivery time, weight or service name, and Peek drops postcodes and order references. Its only delivery estimate is a relayed USPS "Out for Delivery, Expected Delivery …" scan read on its US state's time: while that scan is the newest, Peek shows that day's window when the scan gives one; a scan with only a latest time adds no estimate, since "Out for delivery" already means today. When the "Last Leg No." is a GOFO number (GFUS and 14 digits), a SwiftX one (SWX and 18 digits) or a DPD Switzerland one (14 digits starting 060 or 061), Peek shows that carrier and its number, asks it and switches to it once it shows newer progress. Other last-leg numbers stay on DHLink's history.
-
-While DHLink's tracker answers, Peek checks up to every 10 minutes with the parcel on screen, or with alerts on if delivery is expected today. From 6 a.m. on the carrier's clock, on the day the parcel goes out for delivery, checks can run every 2 minutes with the parcel on screen or alerts on. If the carrier gives a delivery window, the faster checks start half an hour before it opens at the earliest. Otherwise, checks are hourly. When only a tracking service answers, Peek checks hourly, every 3 hours once the latest scan is a day old, and up to every 15 minutes on the day it goes out for delivery while you have the parcel open or notifications on. Once it follows the parcel with the carrier delivering it, Peek checks at that carrier's own pace. It can notify you at every scan, at important steps or on delivery day only. For checks with the carrier itself, after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't contact DHLink, DHgate or the seller for you.
+[Peek](/) names DHLink straight away for a `YLUS` number with 10 digits. FC, XZG, QH, EYT and CYS numbers only match by shape: paste them all the same, and Peek says "DHLink has this parcel." when DHLink knows the number; otherwise pick DHLink with "Change". A `JXC` number is named [Juxi Express](carrier:juxi-express), but Peek asks DHLink too and follows it under DHLink when DHLink knows it. A China Post number goes to China Post. Peek shows the status, the destination country and each scan once, with its place. When the "Last Leg No." is GOFO's, SwiftX's or DPD Switzerland's, Peek names that carrier and follows the parcel on to it. Its only delivery estimate is the window a relayed USPS `Out for Delivery, Expected Delivery …` scan gives. It can't contact DHLink, DHgate or the seller for you.
 
 ## Questions about DHLink tracking
 
@@ -95,6 +100,10 @@ A carrier in your country. On US lines, DHLink hands parcels to UPS, USPS or Fed
 ### What does "The goods have been delivered to UPS/USPS/Fedex" mean?
 
 DHLink has handed the parcel to the US carrier. It isn't delivered to you yet: that carrier's scans follow.
+
+### Why does DHLink show the same scan more than once?
+
+Its rows come from several feeds, so one scan often appears twice. Peek lists each scan once.
 
 :::sources
 - [DHLink: About us (关于我们)](https://www.dhlink.com/about/introduce) – founded 2014, DHgate's cross-border logistics platform, for DHgate and other customers

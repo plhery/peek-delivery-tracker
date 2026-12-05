@@ -6,13 +6,13 @@ published: 2026-10-21
 updated: 2026-11-27
 ---
 
-Juxi Express (上海驹隙国际物流有限公司, a Shanghai forwarder that says it began operating in 2016, listed as SHJX on 17TRACK) ships parcels from China on dedicated lines to the UK (Royal Mail on some orders), Germany (DHL Paket), Canada (Canada Post), the US and Europe. Because Juxi has no working tracking page of its own, paste your waybill in the box above or look it up on 17TRACK. Juxi publishes no number format; those seen so far are `JXC`, two letters, ten digits and `YQ`.
+Juxi Express (上海驹隙国际物流有限公司, a Shanghai forwarder that says it began operating in 2016, listed as SHJX on 17TRACK) ships parcels from China on dedicated lines to the UK (Royal Mail on some orders), Germany (DHL Paket), Canada (Canada Post), the US and Europe. The seller books the parcel and passes the waybill on: Juxi publishes no number format, but those seen so far are `JXC`, two letters, ten digits and `YQ`. One thing to know: Juxi has no working tracking page of its own, so paste your waybill in the box above or look it up on 17TRACK.
 
 ## Juxi Express tracking number: what it looks like
 
-Juxi publishes no number format. Its waybills seen so far are 17 characters: JXC, two letters, ten digits and YQ. With invented digits:
+Juxi publishes no number format. Its waybills seen so far are 17 characters: JXC, two letters, ten digits and YQ.
 
-| Number | What it is |
+| Number (invented) | What it is |
 | --- | --- |
 | `JXCAB4829105736YQ` | JXC, two letters, ten digits, YQ: a Juxi Express waybill. |
 | `JXCAB482910573YQ` | Only nine digits: not a Juxi shape. Check for a missing digit. |
@@ -20,7 +20,7 @@ Juxi publishes no number format. Its waybills seen so far are 17 characters: JXC
 
 **Where to find it.** No Juxi page says how the number reaches you. The seller books the parcel with Juxi and gives the number in its shipping email or on your order page. If you can't find it, see [how to find your tracking number](guide:find-tracking-number).
 
-**Numbers that look alike.** Other Chinese forwarders also end their waybills in YQ, with their own letters in front: the JXC at the start is what marks Juxi Express. Spaces, dashes and lower case don't matter when you paste the number into Peek.
+**Numbers that look alike.** Other Chinese forwarders also end their waybills in YQ, with their own letters in front: the JXC at the start is what marks Juxi Express.
 
 ## Juxi Express tracking statuses explained
 
@@ -35,9 +35,11 @@ Juxi publishes no list of scan wordings, and with no tracker of its own, the lin
 | With the local carrier | Your post or courier has it and does the delivery. |
 | Delivered or returned | The end of the trip. On some lines, a parcel that can't be delivered is destroyed instead. |
 
-The third stage matters when a parcel goes missing: before it, Juxi investigates itself; after it, it asks the next carrier. On postal products such as ePacket, Juxi offers no tracing once the post has the parcel, and its economy China Post small packet, sent as ordinary mail, can't be tracked at all.
+**The third stage matters when a parcel goes missing.** Before it, Juxi investigates itself; after it, it asks the next carrier.
 
-For the gaps and handovers typical of parcels from China, see [tracking a parcel from China](guide:tracking-from-china).
+**Some products can't be traced.** On postal products such as ePacket, Juxi offers no tracing once the post has the parcel, and its economy China Post small packet, sent as ordinary mail, can't be tracked at all.
+
+**Gaps and handovers** are typical of parcels from China: see [tracking a parcel from China](guide:tracking-from-china).
 
 ## Who delivers Juxi Express parcels
 
@@ -76,13 +78,7 @@ Juxi lists no contact, form or office for recipients outside China. For anything
 
 ## Tracking Juxi Express parcels with Peek
 
-[Peek](/) names Juxi Express straight away for a number of the JXC shape. Since [DHLink](carrier:dhlink)'s tracker knows some numbers with YI, ZO, US or ZI after JXC, Peek also asks DHLink about every JXC number once it is added: when DHLink knows it, Peek follows it there; otherwise it follows it as Juxi Express. There's no Juxi tracking link to paste, and no account, postcode or phone number is needed.
-
-Juxi has no tracking page left for Peek to read: the tracking button on its home page no longer opens a tracker. So Peek follows Juxi parcels through tracking services and shows the status and history those services hold, in their wording. That history can lag behind the local carrier's own, and for some parcels there's nothing yet.
-
-If a tracking service names the carrier that took the parcel over, with that carrier's own number, Peek shows "Delivery with" and that carrier's name, with its number. While that carrier has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. Where Peek can read that carrier's own tracking, it asks there too, and once a scan there is at least as new as the newest in the history, it follows the parcel there and keeps the earlier scans.
-
-While Peek follows the parcel through tracking services, it checks hourly, every 3 hours once a day passes without a new scan, and up to every 15 minutes on the day the parcel is out for delivery, while you have it open or notifications are on. After seven days without news at "Label created", it checks every 6 hours. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek can notify you of every scan, important steps only or "Delivery only". It can't contact Juxi Express or the seller for you.
+[Peek](/) names Juxi Express straight away for a number of the JXC shape. When the tracker of [DHLink](carrier:dhlink) knows the number, as it knows some with YI, ZO, US or ZI after JXC, Peek follows the parcel there instead. There's no Juxi tracking link to paste, and no account, postcode or phone number is needed. With no Juxi tracker left to read, Peek shows the status and history that tracking services hold, in their wording; that history can lag behind the local carrier's own, and for some parcels there's nothing yet. When a tracking service names the carrier that took the parcel over, Peek shows "Delivery with" and that carrier's name and number, and follows the parcel there where it can read that carrier's tracking, keeping the earlier scans. Peek can't contact Juxi Express or the seller for you.
 
 ## Questions about Juxi Express tracking
 
@@ -92,7 +88,7 @@ Shanghai Juxi International Freight Forwarding Co., Ltd., a Shanghai forwarder t
 
 ### Where can I track a Juxi Express JXC…YQ parcel?
 
-In the box above or on 17TRACK (as SHJX), since Juxi has no working tracker of its own. Once a `JXC` number is added, Peek also asks DHLink, whose tracker knows some `JXCYI`, `JXCZO`, `JXCUS` and `JXCZI` numbers, and follows the parcel there when DHLink knows it.
+In the box above, or on 17TRACK as SHJX: Juxi has no working tracker of its own. DHLink's tracker also knows some `JXCYI`, `JXCZO`, `JXCUS` and `JXCZI` numbers.
 
 ### Who delivers Juxi Express parcels in the UK, Germany, Canada and the US?
 
@@ -101,10 +97,6 @@ A local carrier: Juxi names [Royal Mail](carrier:royal-mail) on some UK orders, 
 ### How long does Juxi Express take to deliver?
 
 Juxi quotes 5 to 8 days on its UK line, 8 to 12 working days to Canada, 7 to 15 working days by ePacket, about 18 to 28 days by China–Europe rail and 10 to 30 working days on its global tracked small packet (estimates, not guarantees).
-
-### How do I contact Juxi Express or claim a lost parcel?
-
-Contact the seller or marketplace first: Juxi takes claims only from the shipper, in writing within 30 days of the parcel's receipt; on its dedicated lines it investigates a parcel reported within 30 days of shipping, only makes enquiries between 30 and 60 days, and takes nothing after 60. Juxi's Shanghai landline on juxiex.com is +86 21 6073 9366, with no recipient support abroad.
 
 :::sources
 - [Juxi Express: 上海驹隙国际物流有限公司 (home page)](https://www.juxiex.com/) – company and English name, start in 2016, lines, untracked economy small packet, tracking button with no working link, hotline, address

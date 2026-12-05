@@ -6,13 +6,13 @@ published: 2026-10-10
 updated: 2026-11-27
 ---
 
-YunExpress (also written Yun Express) is the Shenzhen logistics carrier behind tracking numbers starting with `YT` — including `YT2` and `YT22` — followed by 16 digits (18 characters total), used by sellers on Amazon, Temu, SHEIN and AliExpress. Track a `YT` shipment on [yuntrack.com](https://www.yuntrack.com/), YunExpress's own tracking platform, or paste the number in the box above. YunExpress doesn't mention texts or emails to recipients, so look in the shop's shipping email or your order page.
+YunExpress (also written Yun Express) is the Shenzhen logistics carrier behind tracking numbers starting with `YT` — including `YT2` and `YT22` — followed by 16 digits (18 characters total), used by sellers on Amazon, Temu, SHEIN and AliExpress. Track a `YT` shipment on [yuntrack.com](https://www.yuntrack.com/), YunExpress's own tracking platform, or paste the number in the box above. YunExpress doesn't mention texts or emails to recipients, so look in the shop's shipping email or your order page. One thing to know: `Delivered to local carrier` means YunExpress has handed the parcel to the company that delivers it in your country, not to you.
 
 ## YunExpress tracking number: YT and 16 digits
 
 Yuntrack asks for "your YunExpress tracking number (starting with YT)" and gives no length. Invented examples, with [other carriers' look-alikes](guide:tracking-number-formats):
 
-| Number | Peek reads it as |
+| Number | What it is |
 | --- | --- |
 | `YT1234567890123456` | YunExpress (YT and 16 digits). |
 | `YT1234567890123` | [YTO Express](carrier:yto), another carrier (YT and 13 digits). |
@@ -27,7 +27,7 @@ Yuntrack takes up to 100 numbers per search, separated by commas, spaces or line
 
 ## What YunExpress tracking statuses mean
 
-Yuntrack is in English only. It files each parcel under a tab (`Processing`, `Transit`, `Delivered`, `Not Found`, `Alert` or `Returned`) and lists its scans. The usual ones, in rough order:
+Yuntrack is in English only. It files each parcel under a tab (`Processing`, `Transit`, `Delivered`, `Not Found`, `Alert` or `Returned`) and lists its scans. The usual ones, with the lines it relays from local carriers, in rough order:
 
 | YunExpress says | What it means for you |
 | --- | --- |
@@ -40,15 +40,25 @@ Yuntrack is in English only. It files each parcel under a tab (`Processing`, `Tr
 | `Clearance processing completed - Import` | Cleared customs. |
 | `Delivered to local carrier` | Handed to the carrier that delivers it, not to you. |
 | `Item accepted` | Relayed from that carrier: it has taken the parcel in from YunExpress. A hand-over, not a delivery to you. |
+| `Sender goods issue` | Relayed from DPD: a data record filed while the parcel is still in China, not a problem with your goods. |
+| `The instruction data for this shipment have been provided by the sender to DHL electronically` | Relayed from DHL, when DHL in Germany takes over: DHL's data record. Peek shows it as "Label created". |
+| `Pick-up was successful.` | DHL's collection after the hand-over, not the first pickup. |
+| `The shipment has been processed in the parcel center of origin` | At DHL's parcel centre of origin. |
+| `Loaded to movement / tour vehicle` | Moving between parcel centres, not the delivery round. |
+| `The shipment has been processed in the destination parcel center` | At DHL's destination parcel centre, the one near you. |
+| `Movement / tour vehicle arrived` | At the depot that delivers, before the round is loaded. |
+| `Not delivered-Consignee could not be reached` | A DHL round that found no one. |
 | `Arrived at GOFO Regional Destination Facility` | Reached GOFO, the last-mile carrier named in the scan. |
 | `The driver is out for delivery` | Out with the driver. |
 | `Your parcel is out for delivery.` | Relayed from J&T Express Australia, for a parcel to Australia: out with the driver. It can end with J&T's customer service number. |
 | `Item is out for delivery` | Relayed from the carrier of `Item accepted`: out with the driver. |
 | `Delivered by Mailbox` | In your letterbox or mailbox. |
 
-`Transit` means on the way; the latest scan gives the step. YunExpress doesn't explain `Alert`, its tab for parcels with a problem: read the line under it and ask the shop if nothing changes.
+**`Transit` and `Alert`.** `Transit` means on the way; the latest scan gives the step. YunExpress doesn't explain `Alert`, its tab for parcels with a problem: read the line under it and ask the shop if nothing changes.
 
-After `Delivered to local carrier`, the local carrier's own lines follow, in English too ([what they mean](guide:tracking-statuses)). DPD's `Sender goods issue` is a data record filed while the parcel is still in China, not a problem with your goods. If DHL in Germany takes over, YunExpress relays its lines: `The instruction data for this shipment have been provided by the sender to DHL electronically` is DHL's data record, "Label created" in Peek; `Pick-up was successful.` is DHL's collection after the hand-over, not the first pickup. Then come `The shipment has been processed in the parcel center of origin`, `Loaded to movement / tour vehicle` (between parcel centres, not the delivery round) and `The shipment has been processed in the destination parcel center`, the one near you, and `Movement / tour vehicle arrived`, at the depot that delivers, before the round is loaded: all "In transit" in Peek. `Not delivered-Consignee could not be reached` is a round that found no one: "Delivery attempted". Yuntrack's page code also has a progress line (`Pickup`, `Departed from origin`, `Arrived at destination`, `Local carrier on the way`, `Delivered successfully`); its `Pickup` is the collection from the seller, not a pickup point. For some parcels, yuntrack also shows an `Estimated delivery time`.
+**Other local carriers' lines** follow `Delivered to local carrier`, in English too: see [what they mean](guide:tracking-statuses).
+
+**Progress line.** Yuntrack's page code also has one (`Pickup`, `Departed from origin`, `Arrived at destination`, `Local carrier on the way`, `Delivered successfully`); its `Pickup` is the collection from the seller, not a pickup point. For some parcels, yuntrack also shows an `Estimated delivery time`.
 
 ## Who delivers YunExpress parcels in the UK and US
 
@@ -82,19 +92,17 @@ Yuntrack's Feedback box is about the website. Start with the shop, which holds t
 
 ## Tracking a YunExpress parcel with Peek
 
-[Peek](/) recognises YT and 16 digits as YunExpress and takes yuntrack.com links. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes (every 5 minutes from 6 a.m. local time on the day the parcel is scanned out for delivery, while YunExpress's own tracker answers); otherwise hourly. Through tracking services, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day under the same condition. It puts each scan on a map and can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It shows the status, history, place of each scan and delivery time. It reads scans in China on China's clock; the flight's landing and the lines ending in `- Import`, when they name no town, on the clock of the arrival airport YunExpress gives; J&T Express Australia's scans of a parcel to Australia on Sydney time, whichever state the depot is in; and most others on the clock of their place or, when they name none, of the scans before or after them. It shows each time in your device's time zone.
-
-When YunExpress names the local carrier and its number, Peek can follow the parcel to that carrier, though not for every parcel. It shows no expected delivery date or pickup point for YunExpress parcels, leaves out order references and can't contact YunExpress or file a claim for you.
+[Peek](/) recognises YT and 16 digits as YunExpress, and takes yuntrack.com links too. It shows the status, the history with the place of each scan, and the delivery time, with every time in your device's time zone; it puts each scan on a map and can notify you when the status changes. When YunExpress names the local carrier and its number, Peek can follow the parcel on to that carrier, though not for every parcel. It shows no expected delivery date or pickup point for YunExpress parcels, and it can't contact YunExpress or file a claim for you.
 
 ## Questions about YunExpress tracking
 
 ### Which carrier uses YT and YT2 tracking numbers?
 
-YunExpress, when `YT` is followed by 16 digits (18 characters in all), including numbers that start with `YT2` or `YT22`. Both YunExpress's site and yuntrack ask for a number "starting with YT". `YT` and 13 digits is [YTO Express](carrier:yto), another Chinese carrier. Track a YunExpress number on yuntrack.com or paste it in the box above; once a local carrier takes over, the tracking can show that carrier's number too.
+YunExpress, when `YT` is followed by 16 digits (18 characters in all), including numbers that start with `YT2` or `YT22`; both YunExpress's site and yuntrack ask for a number "starting with YT". `YT` and 13 digits is [YTO Express](carrier:yto), another Chinese carrier.
 
 ### What is yuntrack.com and what industry is it in?
 
-`yuntrack.com` is YunExpress's own Track & Trace Platform. YunExpress is a cross-border parcel logistics and shipping carrier founded in Shenzhen in 2014. YunExpress links to it as "Tracking" from yunexpress.com, and the tracking box on yunexpress.com opens your results there. It's in English, takes up to 100 YT numbers per search, and needs no account.
+`yuntrack.com` is the Track & Trace Platform of YunExpress, a cross-border parcel logistics and shipping carrier founded in Shenzhen in 2014. YunExpress links to it as "Tracking" from yunexpress.com, and the tracking box on yunexpress.com opens your results there. It's in English, takes up to 100 YT numbers per search, and needs no account.
 
 ### Is YunExpress legit?
 
@@ -106,7 +114,7 @@ In Longgang District, Shenzhen, China. It lists no office for recipients in the 
 
 ### How long does YunExpress take to deliver?
 
-By YunExpress's own estimates for sellers, Standard Express takes 3 to 5 business days to the UK, 5 to 8 to the US, 8 to 10 to Canada and 4 to 7 to Australia. Priority Express, launched in 2024 and covering the UK and US, gives the same 3 to 5 days to the UK, remote postcodes aside, and 5 to 8 to the US. A Chinese-language product page for another line gives 5 to 8 working days to the UK, 6 to 10 to Ireland and 8 to 15 to the US. You usually can't tell which line the seller chose, and customs checks add time.
+By YunExpress's own estimates for sellers, Standard Express takes 3 to 5 business days to the UK, 5 to 8 to the US, 8 to 10 to Canada and 4 to 7 to Australia; Priority Express, launched in 2024 and covering the UK and US, gives the same 3 to 5 days to the UK, remote postcodes aside, and 5 to 8 to the US. A Chinese-language product page for another line gives 5 to 8 working days to the UK, 6 to 10 to Ireland and 8 to 15 to the US. You usually can't tell which line the seller chose, and customs checks add time.
 
 :::sources
 - [YunExpress: Track & Trace Platform, Yuntrack](https://www.yuntrack.com/) – YunExpress's tracking site, YT numbers, English only, Feedback

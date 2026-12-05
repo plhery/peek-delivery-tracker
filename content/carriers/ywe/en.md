@@ -6,7 +6,7 @@ published: 2026-10-31
 updated: 2026-11-20
 ---
 
-YWE (YanwenExpress, run by Yanwen Express LLC) is a last-mile delivery company in the United States: it brings parcels from its hubs to your door for online shops, retailers and marketplaces. Its numbers are YWE and 14 digits: paste yours in the box above, or in YWE's own tracker at [yanwenexpress.com](https://www.yanwenexpress.com/tracking.html).
+YWE (YanwenExpress, run by Yanwen Express LLC) is a last-mile delivery company in the United States: it brings parcels from its hubs to your door for online shops, retailers and marketplaces. Its numbers are YWE and 14 digits, and the shop gives you yours with your order: paste it in the box above, or in YWE's own tracker at [yanwenexpress.com](https://www.yanwenexpress.com/tracking.html). One thing to know: YWE's tracker files the delivery station's receipt under Alert, though it's a normal step.
 
 ## YWE tracking number: what it looks like
 
@@ -15,7 +15,7 @@ YWE's numbers are YWE and 14 digits, 17 characters in all. With invented digits:
 | Number | What it is |
 | --- | --- |
 | `YWE48291057364911` | YWE and 14 digits: a YWE number. |
-| `YWE4829105736491` | Only 13 digits: not YWE's layout. Check for a missing digit; if no carrier answers for it, its page on peektracker.com says "This starts like a YWE tracking number but is one character short, so it may be mistyped." |
+| `YWE4829105736491` | Only 13 digits: not YWE's layout. Check for a missing digit; Peek says it "may be mistyped". |
 | `YWLAX482910573649` | YW, three letters and 12 digits: a [Yanwen](carrier:yanwen) number, not a YWE one. |
 
 Spaces and lower case don't matter when you paste the number into Peek.
@@ -28,29 +28,25 @@ Spaces and lower case don't matter when you paste the number into Peek.
 
 YWE's tracker lists each scan with its date and time, its offset from GMT, and the town and state, newest first. The scans are in English. In the order a parcel gets them:
 
-| YWE says | What it means for you | Peek shows |
-| --- | --- | --- |
-| `Shipping Order Created.` | The sender has booked the delivery with YWE. YWE doesn't have the parcel yet. | "Label created" |
-| `Container picked up by YWE,LAX01 Awaiting Item.` | YWE has collected the container your parcel flew in. The parcel itself isn't scanned yet. | "In transit" |
-| `Container received` | The hub has taken the container in. | "In transit" |
-| `Parcel received by in LAX01.` | The parcel's own first scan at YWE's hub. `Parcel received by NJC01.`, without "in", is the same scan at another hub. | "In transit" |
-| `Parcel departed from Facility.` | It has left the hub. | "In transit" |
-| `Parcel received by transit facility.`, `In processing at transit facility.`, `Parcel departed from Transit Facility.`, `In transit to next facility.` | At a hub on the way, before the station that delivers your area. | "In transit" |
-| `Parcel received by local  Facility.` | At the delivery station, the depot that delivers your area. | "In transit" |
-| `Parcel is out for delivery.` | On the delivery run. | "Out for delivery" |
-| `Parcel has been delivered.(Front door)` | Delivered. The brackets say where the parcel was left. | "Delivered" |
-| `Parcel delivery abnormal [Restricted Address].Parcel will be returned to the warehouse.` | The delivery failed, for the reason in square brackets. The parcel goes back to YWE's warehouse, not to the sender. | "Delivery attempted" |
-| `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | The same, worded as failed: back to YWE's warehouse, from where the parcel can go out for delivery again. | "Delivery attempted" |
-| `Return to sender` | The parcel is being sent back. It hasn't reached the sender yet. | "Needs attention" |
-| `Returned to sender, shipment has been received in sender warehouse.` | Back with the sender. | "Returned to sender" |
+| YWE says | What it means for you |
+| --- | --- |
+| `Shipping Order Created.` | The sender has booked the delivery with YWE. YWE doesn't have the parcel yet. |
+| `Container picked up by YWE,LAX01 Awaiting Item.` | YWE has collected the container your parcel flew in. The parcel itself isn't scanned yet. |
+| `Container received` | The hub has taken the container in. |
+| `Parcel received by in LAX01.` | The parcel's own first scan at YWE's hub. `Parcel received by NJC01.`, without "in", is the same scan at another hub. |
+| `Parcel departed from Facility.` | It has left the hub. |
+| `Parcel received by transit facility.`, `In processing at transit facility.`, `Parcel departed from Transit Facility.`, `In transit to next facility.` | At a hub on the way, before the station that delivers your area. |
+| `Parcel received by local  Facility.` | At the delivery station, the depot that delivers your area. |
+| `Parcel is out for delivery.` | On the delivery run. |
+| `Parcel has been delivered.(Front door)` | Delivered. The brackets say where the parcel was left. |
+| `Parcel delivery abnormal [Restricted Address].Parcel will be returned to the warehouse.` | The delivery failed, for the reason in square brackets. The parcel goes back to YWE's warehouse, not to the sender. |
+| `Parcel delivery failed [Wrong Address]. Parcel will be returned to the warehouse.` | The same, worded as failed: back to YWE's warehouse, from where the parcel can go out for delivery again. |
+| `Return to sender` | The parcel is being sent back. It hasn't reached the sender yet. Peek shows "Needs attention". |
+| `Returned to sender, shipment has been received in sender warehouse.` | Back with the sender. |
 
-**Codes, reasons and places.** `LAX01` and `NJC01` are hubs' codes: scans at other hubs carry their own code in their place. In the same way, `[Restricted Address]` is one reason for a failed delivery and `(Front door)` one place a parcel is left: other scans give other reasons and places.
-
-**Alert doesn't always mean a problem.** YWE's tracker sorts parcels into Awaiting, Transit, Delivered, Alert and Returned by their latest scan. It files `Parcel received by local  Facility.`, the delivery station's receipt, under Alert, though it's a normal step. Peek shows it as "In transit".
-
-**Other wordings.** A scan that isn't in the table shows in Peek as YWE wrote it, and Peek reads its stage from its words where it can.
-
-**Times.** Each scan comes with its hub's offset from GMT. Peek reads the times that way and shows them all in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
+- **Codes, reasons and places.** `LAX01` and `NJC01` are hubs' codes, `[Restricted Address]` is one reason for a failed delivery and `(Front door)` one place a parcel is left: other scans carry their own.
+- **Alert doesn't always mean a problem.** YWE's tracker sorts parcels into Awaiting, Transit, Delivered, Alert and Returned by their latest scan, and files `Parcel received by local  Facility.` under Alert, though it's a normal step. Peek shows it as "In transit".
+- **Times.** Each scan comes with its hub's offset from GMT. Peek shows them all in your time zone.
 
 ## Who delivers YWE parcels
 
@@ -62,11 +58,11 @@ YWE says it started in Los Angeles in 2024 and plans to cover most of the United
 
 **UK, Ireland, Canada and Australia.** YWE names no service outside the United States. If you were given a YWE number for a parcel to another country, ask the seller which carrier delivers it there.
 
-**YWE and Yanwen.** [Yanwen](carrier:yanwen) is a separate carrier in Peek, with its own numbers and tracker, and YWE's site doesn't say whether the two are linked. When Yanwen's tracker names YanwenExpress as a parcel's distributor and gives a YWE number for it, Peek shows "Delivery with YWE" and asks YWE's tracker too. While YWE has only the announcement of the parcel, with no scan of its own, it shows "Announced to YWE, not received yet" instead. Once YWE shows a scan at least as recent as Yanwen's latest, Peek follows the parcel on YWE's tracker and keeps Yanwen's scans.
+**YWE and Yanwen.** [Yanwen](carrier:yanwen) is a separate carrier in Peek, with its own numbers and tracker, and YWE's site doesn't say whether the two are linked. Yanwen's tracker can name YanwenExpress as a parcel's distributor and give a YWE number for it; Peek then follows the parcel on to YWE.
 
 ## YWE parcel not arriving or tracking stuck
 
-**`NOT_FOUND`.** YWE's tracker shows this for a number it has no scans for, and lists possible causes: the parcel hasn't been accepted or scanned yet, the number is wrong, or it was posted so long ago that its tracking is gone. Peek shows "Waiting for YWE" and keeps checking. Check the number against the seller's message: YWE and 14 digits. If nothing comes after a few days, ask the seller whether the parcel was sent.
+**`NOT_FOUND`.** YWE's tracker shows this for a number it has no scans for, and lists possible causes: the parcel hasn't been accepted or scanned yet, the number is wrong, or it was posted so long ago that its tracking is gone. Peek shows "Waiting for YWE". Check the number against the seller's message: YWE and 14 digits. If nothing comes after a few days, ask the seller whether the parcel was sent.
 
 **Stuck on `Shipping Order Created.`** YWE has the delivery's details, not the parcel. YWE first scans a parcel when it picks it up from the sender or receives it at its US hub, so ask the seller where the parcel is now and when it was sent. If it was shipped from China, see [tracking a parcel from China](guide:tracking-from-china).
 
@@ -92,15 +88,7 @@ For your order, ask the seller. For the delivery itself, email YWE.
 
 ## Track a YWE parcel with Peek
 
-[Peek](/) recognises a YWE number by its shape, YWE and 14 digits, which no other carrier in its catalog uses, and asks YWE's tracker by it. A link to YWE's tracker works too. No account, postcode or phone number is needed.
-
-Peek shows the status, each scan with its town, state and country, and the time of the delivery. Repeated scans are dropped. When a delivery scan names whoever took the parcel, the name stays in that scan for you; a shared link shows the delivery without it.
-
-YWE's tracker can also show an estimated delivery date while the parcel is in transit, a map with the driver's position and the delivery photos. Peek leaves those out, and the street lines of a scan's place. It shows no expected delivery date.
-
-YWE's tracker names no other carrier, so on a parcel added with its YWE number Peek shows no "Delivery with" line and stays with YWE's tracker up to the delivery. If YWE's tracker can't be reached, Peek asks tracking services in the meantime.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery, while YWE's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps only (delivery, pickup, customs, missed attempts and returns) or "Delivery only". It can't contact YWE or the seller for you.
+[Peek](/) names YWE straight away for a YWE number, YWE and 14 digits, or a link to YWE's tracker. No account, postcode or phone number is needed. It shows the status and each scan with its town, state and country, in your time zone; the name of whoever took the parcel stays in the delivery scan for you, not on a shared link. It leaves out the estimated delivery date YWE's tracker can show in transit, its map of the driver's position and the delivery photos, and shows no expected delivery date. When Yanwen's tracker hands a parcel to YWE, Peek shows "Delivery with YWE", or "Announced to YWE, not received yet" until YWE scans it, then follows it on YWE's tracker and keeps Yanwen's scans. It can't contact YWE or the seller for you.
 
 ## Questions about YWE tracking
 
@@ -110,19 +98,15 @@ A last-mile delivery company in the United States, run by Yanwen Express LLC. It
 
 ### Is YWE the same as Yanwen?
 
-Peek treats them as two carriers: Yanwen has its own numbers and tracker, and YWE's site doesn't say whether the two are linked. When Yanwen's tracker names YanwenExpress as a parcel's distributor and gives a YWE number for it, Peek follows that number on YWE's tracker too.
-
-### Where can I track a YWE parcel?
-
-In the box above, or on YWE's tracker at yanwenexpress.com, which takes up to 30 numbers at once. Use the whole number: YWE and 14 digits.
+Peek treats them as two carriers: Yanwen has its own numbers and tracker, and YWE's site doesn't say whether the two are linked. Yanwen's tracker sometimes names YanwenExpress as a parcel's distributor and gives a YWE number for it.
 
 ### What does "Container picked up by YWE" mean?
 
-YWE has picked up the container your parcel flew in. The code after the comma, such as LAX01, names the hub. Your parcel's own scan, `Parcel received by in LAX01.`, comes later. Peek shows "In transit" for both.
+YWE has picked up the container your parcel flew in. The code after the comma, such as LAX01, names the hub. Your parcel's own scan, `Parcel received by in LAX01.`, comes later.
 
 ### Who do I contact about a missing YWE parcel?
 
-The seller first: it booked the delivery with YWE. YWE takes questions by email, at the address in its site's footer, with the tracking number. It shows no phone number.
+The seller first: it booked the delivery with YWE. YWE itself takes questions by email only; the contact section above says what to send.
 
 :::sources
 - [YanwenExpress: home page](https://www.yanwenexpress.com/) – last-mile delivery in the United States through Delivery Service Partner networks, 30 numbers at once, email in the footer and what to send

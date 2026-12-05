@@ -6,7 +6,7 @@ published: 2026-10-22
 updated: 2026-11-27
 ---
 
-Track a China Post or EMS parcel ending in `CN` (two letters, nine digits and `CN`, the UPU S10 postal format) on ems.com.cn or in the box above. Because the UPU allows one S10 number per item, your own national post — USPS in the US, Royal Mail or Parcelforce in the UK, An Post in Ireland, Canada Post in Canada or Australia Post in Australia — delivers under that same number once the parcel leaves China; for formal inquiries, China Post requires the sender to ask their local post office (China Post lines: 8610 11183 for EMS, 8610 11185 for Postal Business).
+China Post is China's national post, and EMS its express service. Their numbers have two letters, nine digits and `CN`, the UPU S10 postal format, and come from the shop that sent your parcel: track yours on ems.com.cn or in the box above. One thing to know: once the parcel leaves China, your own national post — USPS in the US, Royal Mail or Parcelforce in the UK, An Post in Ireland, Canada Post in Canada or Australia Post in Australia — delivers it under that same number.
 
 ## China Post tracking number: what it looks like
 
@@ -29,7 +29,7 @@ For some items, China Post's tracking asks for the last four digits of a contact
 
 ## China Post tracking statuses explained
 
-China Post writes its scans in Chinese. Place names go in brackets, here shown as `【…】`: a Chinese sorting office or, abroad, the country's name in Chinese, such as `【英国】` for the UK or `【美国】` for the US. In the order a parcel meets them:
+China Post writes its scans in Chinese and shows visitors only its three newest. Place names go in brackets, here shown as `【…】`: a Chinese sorting office or, abroad, the country's name in Chinese, such as `【英国】` for the UK or `【美国】` for the US. In the order a parcel meets them:
 
 | China Post says | What it means for you |
 | --- | --- |
@@ -55,7 +55,9 @@ China Post writes its scans in Chinese. Place names go in brackets, here shown a
 | `【…】已妥投`, `已签收` | Delivered. |
 | `已退回` | Returned to the sender. |
 
-The last scans come from your country's post, relayed by China Post, sometimes only after the delivery. Your post's own tracking, with the same number, has the last leg first-hand.
+**Relayed scans.** The last scans come from your country's post, relayed by China Post, sometimes only after the delivery. Your post's own tracking, with the same number, has the last leg first-hand.
+
+**Times.** China Post times its own scans on China's clock, even the arrival in your country; the later scans it copies from your national post usually keep that post's local time.
 
 ## Who delivers China Post parcels in your country
 
@@ -71,9 +73,9 @@ Delivery attempts, notice cards and how long a parcel waits at the post office f
 
 ## China Post tracking not updating, lost or returned
 
-**No scans yet.** China Post shows nothing until it has scanned the parcel; before that, the shop has only made a label. Ask the shop when it handed the parcel over. Peek shows "Waiting for China Post" meanwhile. If China Post still shows nothing for the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**No scans yet.** China Post shows nothing until it has scanned the parcel; before that, the shop has only made a label. Ask the shop when it handed the parcel over. Peek shows "Waiting for China Post" meanwhile.
 
-**Quiet after it left China.** Between the flight and your post's first scan, days can pass without news. Check your own post's tracking with the same number. A number starting with U may never get scans in your country. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
+**Quiet after it left China.** Between the flight and your post's first scan, days can pass without news. Check your own post's tracking with the same number. A number starting with `U`, such as `UA…CN`, may never get scans in your country. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 
 **Delivered but not there.** Your post made the delivery, so start with its tracking and proof of delivery, then the shop. See [delivered but not received](guide:delivered-not-received).
 
@@ -92,37 +94,21 @@ China Post doesn't say which languages they speak. A formal inquiry has to come 
 
 ## Track a China Post parcel with Peek
 
-[Peek](/) recognises two letters, nine digits and `CN` as China Post straight away when the check digit is right, unless it starts with YY: those are YYpost's numbers. With a wrong one, Peek doesn't take it for China Post, and if you pick China Post it says China Post "doesn’t issue numbers like this one": check the number in the shop's email. A ZS, ZC or ZA number with 11 digits is recognised as China Post straight away too. Paste any other number all the same: Peek follows more than 5,500 carriers. If it settles on the wrong carrier, pick China Post with "Change".
-
-Peek reads China Post's own tracking. When China Post asks for phone digits, Peek tries the public preview on ems.com.cn instead; Peek never asks you for them. If the preview refuses too and no tracking service has the parcel, Peek says more information is needed: look the number up on China Post's site with the four digits. China Post gives visitors only its three newest scans, so Peek adds the acceptance date when China Post gives one, and takes a fuller history from tracking services when one has it.
-
-It shows the status, the history with the office of each scan (an office written in Chinese named by its town, or as written where Peek can't place it), and the destination country. Scans appear in English where Peek knows China Post's wording, otherwise in Chinese. China Post times its own scans on China's clock, even the arrival in your country; the later scans it copies from your national post usually keep that post's local time. Peek shows each scan in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. China Post gives no expected delivery date, weight or pickup point, and Peek drops the service name, contacts, sender and recipient details, couriers' names and phone numbers, and map coordinates.
-
-For a number ending in `CN`, once China Post names your country, Peek also asks your national post with the same number (USPS, Royal Mail, An Post, Canada Post or Australia Post; Parcelforce for EMS numbers going to the UK) and switches to it once it shows fresh scans, keeping China Post's history. If China Post names no country, Peek goes by yours: in the iPhone and Android apps, the region set on your phone; on peektracker.com, the country you added the parcel from.
-
-Peek checks China Post hourly, out for delivery too, and a refresh by hand waits the same (through tracking services alone, hourly and every 3 hours after a quiet day); after seven days without news at "Label created", it checks every 6 hours. When your post takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact China Post, your post or the shop for you.
+[Peek](/) recognises two letters, nine digits and `CN` as China Post straight away when the check digit is right, and ZS, ZC or ZA with 11 digits too; a CN number starting with YY is YYpost's. With a wrong check digit, Peek doesn't take it for China Post, and if you pick China Post it says China Post "doesn’t issue numbers like this one": check the number in the shop's email. If Peek names another carrier, pick China Post with "Change". Peek never asks for the four phone digits; if it says more information is needed, look the number up on China Post's site with them. It shows the status, the destination country and each scan with its office, in English where Peek knows China Post's wording and in your device's time zone. Once China Post names your country, Peek follows the parcel on to your national post. China Post gives no expected delivery date, weight or pickup point, and Peek can't contact China Post, your post or the shop for you.
 
 ## Questions about China Post tracking
 
-### Where is my China Post parcel?
-
-Check the latest scan: a Chinese sorting office in brackets (`【…】`) means it is still in China; once `到达寄达地处理中心` appears, it has reached your country and you can follow the same `CN` number on your own national post's site.
-
-### Why is my China Post tracking not updating?
-
-Tracking typically pauses during the international flight or import customs between China Post's export scan and your national post's first scan. Note that numbers starting with `U` (`UA…CN`) are UPU small packets without customer-oriented tracking and may show no scans abroad.
-
 ### How long does China Post take to deliver?
 
-Delivery times depend on the service chosen (EMS express vs standard letter post or parcel) and the destination country, so follow the estimate shown on your shop or marketplace order.
+It depends on the service chosen (EMS express or standard letter post or parcel) and the destination country, and China Post gives no expected delivery date. Follow the estimate shown on your shop or marketplace order.
 
 ### What does 已妥投 mean on China Post tracking?
 
-It means delivered (for example `【英国】已妥投` = delivered in the UK). Because your local national post carried out the final delivery, check its tracking and proof of delivery first if nothing arrived: see [delivered but not received](guide:delivered-not-received).
+Delivered: `【英国】已妥投`, for example, means delivered in the UK. Your national post made the final delivery, so if nothing arrived, check its tracking and proof of delivery first: see [delivered but not received](guide:delivered-not-received).
 
 ### Who delivers China Post parcels in the US, UK, Ireland, Canada or Australia?
 
-Your national post under the exact same `CN` number: USPS in the US, Royal Mail in the UK (Parcelforce for `E…CN` EMS items), An Post in Ireland, Canada Post in Canada and Australia Post in Australia.
+Your national post, under the same `CN` number: USPS in the US, Royal Mail in the UK (Parcelforce for `E…CN` EMS items), An Post in Ireland, Canada Post in Canada and Australia Post in Australia.
 
 :::sources
 - [China Post: Introduction to China Post Group](https://english.chinapost.com.cn/en/folder/1408/3969-1.htm) – state-owned national post

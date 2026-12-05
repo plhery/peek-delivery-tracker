@@ -6,19 +6,17 @@ published: 2026-11-14
 updated: 2026-11-21
 ---
 
-SXW Express is the name Peek uses for Shenzhen Shengxingwang Supply Chain Management Co., Ltd. (深圳胜兴旺供应链管理有限公司), a logistics company in Shenzhen, China, that ships goods abroad for businesses and online sellers. If a Chinese shop sent your order with SXW, look for a number of SXW and twelve digits, the shape Peek knows as SXW's, and paste it in the box above. You can also check it yourself on SXW's own tracker, which opens from the "Express Tracking" box on sxwexpress.cn. Peek reads that same tracker for you.
+SXW Express is the name Peek uses for Shenzhen Shengxingwang Supply Chain Management Co., Ltd. (深圳胜兴旺供应链管理有限公司), a logistics company in Shenzhen, China, that ships goods abroad for businesses and online sellers. If a Chinese shop sent your order with SXW, look for a number of SXW and twelve digits and paste it in the box above, or check it on SXW's own tracker, which opens from the "Express Tracking" box on sxwexpress.cn. One thing to know: that tracker can list a parcel's whole route in advance, delivery included, so a step there isn't always a real scan.
 
 ## SXW Express tracking number: what it looks like
 
-SXW's site gives no number format. The shape Peek knows as SXW Express's is SXW and twelve digits, 15 characters in all. With invented digits:
+SXW's site gives no number format. The shape Peek knows as SXW Express's is SXW and twelve digits, 15 characters in all.
 
-| Number | What it is |
+| Number (invented) | What it is |
 | --- | --- |
-| `SXW000000000017` | SXW and twelve digits: SXW Express's layout. Peek names SXW Express straight away. |
+| `SXW000000000017` | SXW and twelve digits: SXW Express's layout. |
 | `SXW00000000017` | Only eleven digits: not SXW's layout. Check for a missing digit. |
 | `GFUS00000000000017` | GFUS and fourteen digits: a [GOFO Express](carrier:gofo) number. SXW's record can give one for a parcel to the US (see below). |
-
-Spaces, dashes and lower case don't matter when you paste the number into Peek.
 
 **Where to find it.** The seller books the parcel with SXW and passes the number on. If you can't find it, see [how to find your tracking number](guide:find-tracking-number).
 
@@ -26,33 +24,33 @@ Spaces, dashes and lower case don't matter when you paste the number into Peek.
 
 ## SXW Express tracking statuses explained
 
-Most of the steps on SXW's tracker are in English; three are in Chinese, and Peek shows those in English. Here are the main ones:
+Most of the steps on SXW's tracker are in English; three are in Chinese, and Peek shows those in English. Here are the main ones; the tracker can show other lines too:
 
-| SXW's tracker says | What it means for you | Peek shows |
-| --- | --- | --- |
-| `Parcel Data Received` | The seller has sent the parcel's details. Nobody has the parcel yet. | "Label created" |
-| `货物电子信息已经收到` → `The electronic cargo information has been received` | Means that the goods' electronic information has been received: the same thing, written by SXW's tracking system. | "Label created" |
-| `到达收货点` → `Arrived at the receiving point` | Means that the parcel has arrived at the receiving point: SXW has it. This is the first scan in its hands. | "Received by carrier" |
-| `Parcel picked up` | The parcel has been collected: the first scan on the shipping line that carries it. | "Received by carrier" |
-| `货物离开操作中心` → `Goods leave the operation center` | Means that the goods have left the operation centre: SXW's own centre. | "In transit" |
-| `Parcel received at Shenzhen Sorting Centre.` | A sorting centre in Shenzhen has the parcel. | "In transit" |
-| `Parcel processed at Shenzhen Sorting Centre.` | Sorted there. | "In transit" |
-| `Parcel departure in Shenzhen Sorting Centre.` | On its way out of that sorting centre. | "In transit" |
-| `Parcel departure in Transit Facility, Parcel Departure` | The parcel has left a transit facility and is on its way. | "In transit" |
-| `Customs declaration completed` | The export declaration in China is done, before the flight. This is customs in China, not in your country, and the parcel isn't held. | "In transit" |
-| `Parcel is leaving Airport, Parcel Leaving Port` | The flight is leaving the airport in China, after the export declaration. | "In transit" |
+| SXW's tracker says | What it means for you |
+| --- | --- |
+| `Parcel Data Received` | The seller has sent the parcel's details. Nobody has the parcel yet. |
+| `货物电子信息已经收到` → `The electronic cargo information has been received` | Means that the goods' electronic information has been received: the same thing, written by SXW's tracking system. |
+| `到达收货点` → `Arrived at the receiving point` | Means that the parcel has arrived at the receiving point: SXW has it. This is the first scan in its hands. |
+| `Parcel picked up` | The parcel has been collected: the first scan on the shipping line that carries it. |
+| `货物离开操作中心` → `Goods leave the operation center` | Means that the goods have left the operation centre: SXW's own centre. |
+| `Parcel received at Shenzhen Sorting Centre.` | A sorting centre in Shenzhen has the parcel. |
+| `Parcel processed at Shenzhen Sorting Centre.` | Sorted there. |
+| `Parcel departure in Shenzhen Sorting Centre.` | On its way out of that sorting centre. |
+| `Parcel departure in Transit Facility, Parcel Departure` | The parcel has left a transit facility and is on its way. |
+| `Customs declaration completed` | The export declaration in China is done, before the flight. This is customs in China, not in your country, and the parcel isn't held: Peek shows "In transit". |
+| `Parcel is leaving Airport, Parcel Leaving Port` | The flight is leaving the airport in China, after the export declaration. |
 
-**Chinese and English lines.** The Chinese lines come from SXW's own system, and most English ones from the shipping line that carries the parcel. So two lines can say nearly the same thing: `货物电子信息已经收到` and `Parcel Data Received` both mean the details are in, and `到达收货点` and `Parcel picked up` both mean someone has the parcel now.
+**Two lines for one step.** The Chinese lines come from SXW's own system, and most English ones from the shipping line that carries the parcel. So `货物电子信息已经收到` and `Parcel Data Received` both mean the details are in, and `到达收货点` and `Parcel picked up` both mean someone has the parcel now.
 
-**Other lines.** SXW's tracker can show lines that aren't in this table. Peek reads such a line by its words where it can, and shows it as SXW's tracker wrote it.
+**Steps written in advance.** SXW's tracker can list a parcel's whole route in advance, delivery included: such steps are plans, not scans. Peek keeps them apart from real scans.
 
-**Times.** Peek reads times in China as Beijing time and shows them in your device's time zone; from the first line whose place ends in another country's code, it keeps that country's local time. In winter, a step at 20:00 in Beijing is 13:00 in Paris or Berlin, 12:00 in London and 7:00 in New York. A step dated after the moment Peek checks, on Beijing time, waits until its time has come.
+**Times.** Steps in China are on Beijing time; from the first line whose place ends in another country's code, Peek reads that country's local time. It shows every step in your device's time zone: in winter, 20:00 in Beijing is 13:00 in Paris or Berlin, 12:00 in London and 7:00 in New York.
 
 ## Who delivers SXW Express parcels
 
 SXW's site says it offers "DDU/DDP door-to-door delivery" and "local last-mile delivery", and that its network covers Europe, America, Southeast Asia, the Middle East and Africa. Its product list names UPS lines from Hong Kong, an "ARAMEX Special Line", a "Middle East and Europe small package" and a "US Express Mail Small Packet". It doesn't say which company delivers the parcel in your country.
 
-**What Peek's code shows.** For a parcel to the US, SXW's record can give a [GOFO Express](carrier:gofo) number (GFUS and fourteen digits) beside SXW's own. When it does, Peek names GOFO Express as the company that delivers ("Delivery with GOFO Express") and shows its number and a link to GOFO's tracking. The one exception is a record whose shipping channel names another company, UPS for one: then Peek names no delivering company. While GOFO lists the parcel but hasn't scanned it, the line reads "Announced to GOFO Express, not received yet". Once GOFO's own tracking shows a scan as recent as SXW's latest, or newer, Peek follows the parcel there. When the record's shipping channel names [Swiss Post](carrier:swiss-post), with a valid Swiss Post number, for a parcel to Switzerland or Liechtenstein, Peek hands over to Swiss Post the same way.
+**GOFO Express and Swiss Post.** For a parcel to the US, SXW's record can give a [GOFO Express](carrier:gofo) number (GFUS and fourteen digits) beside SXW's own: Peek then shows "Delivery with GOFO Express", with that number, and follows the parcel on to GOFO, unless the record's shipping channel names another company, UPS for one. For a parcel to Switzerland or Liechtenstein, the shipping channel can name [Swiss Post](carrier:swiss-post), and Peek follows the parcel on to it the same way.
 
 **Delivery attempts and pickup.** These follow the delivering company's rules, and SXW's site gives none. Ask the seller which company delivers and for its tracking number, and see [missed delivery](guide:missed-delivery).
 
@@ -62,9 +60,9 @@ SXW's site says it offers "DDU/DDP door-to-door delivery" and "local last-mile d
 
 **Only `Parcel Data Received` or `货物电子信息已经收到`.** The seller has created the shipment, but nobody has scanned the parcel. If nothing follows after a few days, ask the seller whether it has really been sent.
 
-**"Waiting for SXW Express".** Peek has no step for your number yet: SXW's tracker doesn't know it, has no steps for it or holds only steps written ahead, and the tracking services Peek asks have nothing either. Peek keeps checking. When SXW lists the shipment without a scan yet, or holds only steps written ahead, Peek keeps showing "Waiting for SXW Express". When neither SXW's tracker nor the tracking services know the number, Peek shows "Waiting for SXW Express" first and, after two days, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Compare the number with the seller's message: SXW and twelve digits.
+**Peek says "Waiting for SXW Express", or later that the carrier still doesn't know the number.** SXW's tracker has no real scan for your number yet: it may not know the number, list the shipment without a scan, or hold only steps written in advance. Compare the number with the seller's message: SXW and twelve digits.
 
-**`Customs declaration completed`.** That's the export declaration in China, before the flight, not customs in your country. The parcel isn't held, so Peek shows "In transit". If you're later asked to pay import charges, see [parcels held at customs](guide:customs).
+**`Customs declaration completed`.** That's the export declaration in China, before the flight, not customs in your country, and the parcel isn't held. If you're later asked to pay import charges, see [parcels held at customs](guide:customs).
 
 **No new step for days.** If Peek shows a GOFO Express number, check GOFO's tracking. Otherwise go by the shop's delivery estimate, and ask the seller once it has passed. More in [why tracking stops updating](guide:tracking-not-updating) and [tracking a parcel from China](guide:tracking-from-china).
 
@@ -80,15 +78,7 @@ SXW's customer is the seller, so ask the seller about your order first, and the 
 
 ## Track an SXW Express parcel with Peek
 
-[Peek](/) names SXW Express straight away for a number of SXW and twelve digits, with "Detected carrier". No other carrier in Peek's catalog uses that shape. If the seller gave you a number of another shape, paste it all the same: Peek follows more than 5,500 carriers. To put a number under SXW by hand, press "Change" and search for SXW Express (typing Shengxingwang or 胜兴旺 finds it too), or use "Change carrier" on a parcel you've already added.
-
-Peek asks SXW's own tracker, the one the box on sxwexpress.cn opens, with no account, postcode or phone number. It shows the status, each step with its place when the tracker gives one, and the destination country. It leaves out the names, address, postcodes, weight, number of pieces, customer reference, payment details, signature and proof of delivery the record can hold. SXW's tracker gives no delivery date, so Peek shows none.
-
-Peek holds back any step dated after the moment it checks, and any step written more than 12 hours before the time it shows, or more than 6 hours before it in the same second as such a step: steps written ahead are plans, not scans. The history then opens with "SXW Express’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." until the parcel is delivered or returned, and "Show them" lists these steps, greyed, each with "Predicted for" and its day while that day is ahead, "Written in advance for" once it has passed. Such a step never counts as a scan: it changes no status and sends no alert. If one of them is a delivery whose time has come and no scan says the parcel was delivered or returned, Peek adds under the status: "SXW Express’s site shows a delivery it wrote in advance, not a real scan. If nothing came, ask the seller." When SXW's tracker doesn't know your number or can't be reached, Peek asks tracking services instead and shows their copy of the steps, in their own words.
-
-Apart from the GOFO Express and Swiss Post hand-overs above, Peek stays with SXW's tracker. If the seller gives you the delivering company's number, add it to Peek as a parcel of its own.
-
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day it's out for delivery while SXW Express's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps only or the delivery only. "Important steps" covers customs, problems, the delivery round, missed deliveries, pickup, the delivery and returns, so none of the steps in the table above sets one off, `Customs declaration completed` included. "Delivery only" covers the delivery round and the delivery. Peek can't contact SXW Express or the seller for you.
+[Peek](/) names SXW Express straight away for a number of SXW and twelve digits; no other carrier in Peek's catalog uses that shape. For a number of another shape, paste it all the same, or press "Change" and search for SXW Express (typing Shengxingwang or 胜兴旺 finds it too). Peek reads SXW's own tracker, with no account, postcode or phone number, and shows the status, each step with its place when the tracker gives one, and the destination country, in your time zone. Steps written in advance stay out of the status and send no alert: a line at the top of the history says so, and "Show them" lists them greyed. Peek shows no delivery date, because SXW's tracker gives none, and it can't contact SXW Express or the seller for you. GOFO Express and Swiss Post aside, if the seller gives you the delivering company's number, add it as a parcel of its own.
 
 ## Questions about SXW Express tracking
 
@@ -96,21 +86,13 @@ While you have the parcel open, or on its delivery day with notifications on, Pe
 
 The name Peek uses for Shenzhen Shengxingwang Supply Chain Management Co., Ltd. (深圳胜兴旺供应链管理有限公司), at sxwexpress.cn. Its site describes it as a one-stop cross-border logistics provider in Shenzhen: sea and air freight, rail to Europe, international express and door-to-door delivery for exporters and online sellers.
 
-### Where can I track an SXW Express parcel myself?
-
-In the "Express Tracking" box on the home page of sxwexpress.cn: type the number and press "Track". SXW's tracker opens in Chinese, with an English page too. The 17TRACK logo next to the box leads to a separate tracking service.
-
 ### What does "Customs declaration completed" mean on SXW tracking?
 
 That the export declaration in China is done, before the flight. Peek shows it as "In transit": this is customs in China, not in your country, and the parcel isn't held.
 
-### Who delivers SXW Express parcels in my country?
+### How long does an SXW Express parcel take?
 
-SXW's site doesn't say. For a parcel to the US, SXW's record can give a GOFO Express number: Peek then names GOFO and follows the parcel on to it once GOFO has scanned it. Otherwise, ask the seller which company delivers, and for its tracking number.
-
-### Who do I contact about a missing SXW Express parcel?
-
-The seller you ordered from: it booked the parcel with SXW. SXW's website lists no phone number or email. If the seller doesn't answer, open a dispute on the marketplace.
+SXW's tracker gives no delivery date. Go by the shop's delivery estimate, and ask the seller once it has passed.
 
 :::sources
 - [SXW Express: Shenzhen Shengxingwang Supply Chain Management Co., Ltd. (home page)](http://www.sxwexpress.cn/) – company name, "Express Tracking" box opening SXW's tracker in a new tab, 17TRACK logo link beside it, member sign-in, products, short company description with "DDU/DDP door-to-door delivery"

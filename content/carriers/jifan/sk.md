@@ -46,7 +46,7 @@ Po lete prichádzajú riadky od agenta Jifan v Spojených štátoch a od spoloč
 
 Riadok o dovoznom colnom konaní Peek číta ako "At customs". Prvý riadok doručujúcej spoločnosti vo vašom regióne zostáva "In transit", nie nový začiatok: Jifan má balík už z Číny. Riadok hovoriaci o doručení balíka sa zobrazí ako "Delivered".
 
-**Každý čas je pekinský čas.** Sledovanie Jifan vypisuje časy bez časového pásma. Každý z nich je pekinský čas (UTC+8), aj pre riadky zo Spojených štátov. Dátum v Pekingu sa mení o 16:00 UTC. Sken v New Yorku po 11:00 v zime (na poludnie v lete) alebo v Los Angeles po 08:00 v zime (09:00 v lete) preto ukazuje dátum nasledujúceho dňa.
+**Každý čas je pekinský čas.** Sledovanie Jifan vypisuje časy bez časového pásma. Každý z nich je pekinský čas (UTC+8), aj pre riadky zo Spojených štátov. Dátum v Pekingu sa mení o 16:00 UTC. Sken v New Yorku po 11:00 v zime (12:00 v lete) alebo v Los Angeles po 08:00 v zime (09:00 v lete) preto ukazuje dátum nasledujúceho dňa.
 
 ## Kto doručuje balíky Jifan
 
@@ -93,7 +93,7 @@ Stránka je len v čínštine, bez kontaktného formulára, chatu či pomoci pre
 
 [Peek](/) okamžite rozpozná Jifan podľa čísla JFGJ…CN ("Detected carrier"): žiadny iný dopravca, ktorého Peek sleduje, tento tvar nepoužíva. Funguje aj odkaz na sledovanie Jifan s číslom JFGJ za `nos=`; ak odkaz obsahuje viacero čísel, Peek vezme prvé.
 
-Akékoľvek iné číslo, ktoré vám dal predajca, vložte tak či tak: Peek sleduje viac než 4 500 dopravcov. Ak tvar čísla neurčí jedného, Peek sa spýta sledovacích služieb pri pridávaní alebo hneď po ňom. Ak dopravcu nemenuje, ťuknite na "Change" a vyberte toho, ktorého spomína predajca, alebo použite "Change carrier" pri už pridanom balíku. Peek číta sledovanie Jifan len pre čísla JFGJ: ak zvolíte Jifan pre iné číslo, riadok dopravcu ukáže, že Jifan "doesn’t issue numbers like this one".
+Akékoľvek iné číslo, ktoré vám dal predajca, vložte tak či tak: Peek sleduje viac než 4 500 dopravcov. Ak tvar čísla neurčí jedného, Peek sa spýta sledovacích služieb pri pridávaní alebo hneď po ňom. Ak dopravcu nemenujú, ťuknite na "Change" a vyberte toho, ktorého spomína predajca, alebo použite "Change carrier" pri už pridanom balíku. Peek číta sledovanie Jifan len pre čísla JFGJ: ak zvolíte Jifan pre iné číslo, riadok dopravcu ukáže, že Jifan "doesn’t issue numbers like this one".
 
 Peek číta balík zo sledovania Jifan: jeho stav, každý riadok v angličtine sledovania a cieľovú krajinu. Keď riadok v USA začína mestom a štátom, Peek ich nastaví ako miesto skenu a kód ZIP vynechá. Každý čas sa číta ako pekinský a zobrazuje v časovom pásme vášho zariadenia; na peektracker.com a v aplikáciách pre iPhone a Android história končí riadkom "Times are in your time zone:" a jeho názvom.
 

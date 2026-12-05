@@ -33,7 +33,7 @@ Jifans tracker is in het Chinees, maar de trackingregels (轨迹) zijn in het En
 | `运输途中` | Chinees voor "onderweg". Lees de regels eronder om te zien waar het pakket echt is. |
 | `查询不到` | Chinees voor "niet gevonden". De tracker heeft geen pakket onder dit nummer en toont geen regels. |
 
-Daarna volgen Jifans eigen stappen in China, van de bestelgegevens tot de vlucht naar het buitenland. Geen ervan geeft een plaatsnaam. In de volgorde waarin een pakket ze meestal doorloopt:
+Daarna volgen Jifans eigen stappen in China, van de bestelgegevens tot de vlucht naar het buitenland. Geen ervan geeft een plaats. In de volgorde waarin een pakket ze meestal doorloopt:
 
 | Jifan zegt | Wat dit voor jou betekent | Peek toont |
 | --- | --- | --- |

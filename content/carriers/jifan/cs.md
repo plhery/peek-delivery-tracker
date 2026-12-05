@@ -46,7 +46,7 @@ Po letu přicházejí řádky od agenta Jifan ve Spojených státech a od spole�
 
 Řádek o dovozním celním odbavení Peek čte jako "At customs". První řádek doručující společnosti ve vašem regionu zůstává "In transit", nikoli nový začátek: Jifan má balík už z Číny. Řádek oznamující doručení balíku se zobrazí jako "Delivered".
 
-**Všechny časy jsou v pekingském čase.** Sledování Jifan vypisuje časy bez časového pásma. Každý z nich je pekingský čas (UTC+8), dokonce i u řádků ze Spojených států. Datum v Pekingu se mění v 16:00 UTC. Sken provedený v New Yorku po 11:00 v zimě (v poledne v létě) nebo v Los Angeles po 08:00 v zimě (09:00 v létě) proto ukazuje datum následujícího dne.
+**Všechny časy jsou v pekingském čase.** Sledování Jifan vypisuje časy bez časového pásma. Každý z nich je pekingský čas (UTC+8), dokonce i u řádků ze Spojených států. Datum v Pekingu se mění v 16:00 UTC. Sken provedený v New Yorku po 11:00 v zimě (12:00 v létě) nebo v Los Angeles po 08:00 v zimě (09:00 v létě) proto ukazuje datum následujícího dne.
 
 ## Kdo doručuje balíky Jifan
 
@@ -115,7 +115,7 @@ Vložte ho do pole výše nebo ho zadejte velkými písmeny bez mezer do sledov�
 
 ### Kdo doručuje balíky Jifan v USA a jak dlouho to trvá?
 
-Web Jifan uvádí, že UPS doručuje jeho letecké, ekonomické a malé námořní balíky Matson v USA (UPS Ground pro námořní balíky 4,5 až 68 kg; kamion až ke dveřím pro nadrozměrný náklad 100 až 2 000 kg). Uváděné doby jsou přibližně 8 až 10 kalendářních dnů pro leteckou přepravu do USA, 10 až 12 pro malé ekonomické balíky, 20 až 25 pro námořní balíky Matson a 25 až 40 pro nadrozměrný náklad — řiďte se odhadem prodejce pro svou objednávku.
+Web Jifan uvádí, že UPS doručuje její letecké, ekonomické a malé námořní balíky Matson v USA (UPS Ground pro námořní balíky 4,5 až 68 kg; kamion až ke dveřím pro nadrozměrný náklad 100 až 2 000 kg). Uváděné doby jsou přibližně 8 až 10 kalendářních dnů pro leteckou přepravu do USA, 10 až 12 pro malé ekonomické balíky, 20 až 25 pro námořní balíky Matson a 25 až 40 pro nadrozměrný náklad — řiďte se odhadem prodejce pro svou objednávku.
 
 ### Proč časy sledování Jifan vypadají o den napřed?
 

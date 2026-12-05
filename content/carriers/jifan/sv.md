@@ -52,8 +52,8 @@ Peek tolkar en rad om importtullklarering som "At customs". Leveransföretagets 
 
 Jifans webbplats listar fyra linjer, alla till USA:
 
-- **US economy small parcel** (美国经济小包-轻小件) för lätta, platta föremål: under 360 g och under 1,8 cm tjocka, på direktfraktflyg, levererade av UPS, överallt i USA inklusive utomeuropeiska öar och militäradresser. Jifan säger att det går att spåra hela vägen. Cirka 10 till 12 kalenderdagar.
-- **US air small parcel** (美国空运小包标快): 0 till 4,5 kg, på direktfraktflyg, levererade av UPS ("UPS MI", skriver Jifan), överallt i USA inklusive utomeuropeiska öar och militäradresser. Cirka 8 till 10 kalenderdagar, uppger företaget.
+- **US economy small parcel** (美国经济小包-轻小件) för lätta, platta föremål: under 360 g och under 1,8 cm tjocka, på direktfraktflyg, levererade av UPS, överallt i USA inklusive öar utanför fastlandet och militäradresser. Jifan säger att det går att spåra hela vägen. Cirka 10 till 12 kalenderdagar.
+- **US air small parcel** (美国空运小包标快): 0 till 4,5 kg, på direktfraktflyg, levererade av UPS ("UPS MI", skriver Jifan), överallt i USA inklusive öar utanför fastlandet och militäradresser. Cirka 8 till 10 kalenderdagar, uppger företaget.
 - **Matson sea parcels** (美森正班（限时达）海运大/小包): små paket upp till 4,5 kg levereras på samma sätt som flyglinjen. Stora, från 4,5 till 68 kg, går med UPS Ground, endast till USA:s fastland. Cirka 20 till 25 kalenderdagar.
 - **Oversize by sea** (美国海运超大件专线): 100 till 2 000 kg per kolli, på fartyg från Matson och COSCO, sedan med lastbil till dörren, endast USA:s fastland. Cirka 25 till 40 kalenderdagar.
 

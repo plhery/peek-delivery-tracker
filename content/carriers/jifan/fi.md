@@ -33,7 +33,7 @@ Jifanin seuranta on kiinaksi, mutta seurantarivit (轨迹) ovat englanniksi uusi
 | `运输途中` | Kiinaksi "matkalla". Lue alla olevat rivit nähdäksesi, missä paketti oikeasti on. |
 | `查询不到` | Kiinaksi "ei löydy". Seurannassa ei ole tällä numerolla pakettia, eikä rivejä näy. |
 
-Sitten tulevat Jifanin omat vaiheet Kiinassa tilaustiedoista ulkomaanlentoon asti. Yksikään niistä ei kerro paikkakuntaa. Siinä järjestyksessä, jossa paketti ne yleensä kohtaa:
+Sitten tulevat Jifanin omat vaiheet Kiinassa tilaustiedoista ulkomaanlentoon asti. Yksikään niistä ei kerro paikkaa. Siinä järjestyksessä, jossa paketti ne yleensä kohtaa:
 
 | Jifan sanoo | Mitä se tarkoittaa sinulle | Peek näyttää |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Shenzhen Jifan International Logistics (深圳市吉凡国际物流有限公司)
 
 Liitä se yllä olevaan kenttään tai kirjoita se isoilla kirjaimilla ilman välilyöntejä Jifanin seurantaan, [快件跟踪 osoitteessa szjf56.cn](https://www.szjf56.cn/index/tracknumber/track) (joka ottaa vastaan enintään 20 numeroa kerrallaan ja löytää vain viimeisten kahden kuukauden paketit).
 
-### Kuka toimittaa Jifan-paketit Yhdysvalloissa ja kauan se kestää?
+### Kuka toimittaa Jifan-paketit Yhdysvalloissa ja kuinka kauan se kestää?
 
 Jifanin sivuston mukaan UPS toimittaa sen Yhdysvaltojen lento-, economy- ja Matson-meripikkupaketit (UPS Ground 4,5–68 kg:n meripaketeille; kuorma-auto ovelle 100–2 000 kg:n ylisuurille rahdeille). Ilmoitetut ajat ovat noin 8–10 kalenteripäivää Yhdysvaltojen lentorahdille, 10–12 economy-pikkupaketeille, 20–25 Matson-meripaketeille ja 25–40 ylisuurelle rahdille — luota myyjän arvioon oman tilauksesi osalta.
 

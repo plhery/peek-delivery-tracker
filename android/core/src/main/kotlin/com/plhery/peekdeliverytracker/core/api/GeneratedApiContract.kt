@@ -3874,6 +3874,66 @@ value class CarrierId(val rawValue: String) {
         val Yunwujie: CarrierId get() = CarrierId("yunwujie")
         val ZengyuanLogistics: CarrierId get() = CarrierId("zengyuan-logistics")
         val ZhengbaoInternational: CarrierId get() = CarrierId("zhengbao-international")
+        val AbecargoExpress: CarrierId get() = CarrierId("abecargo-express")
+        val AeroPuerta: CarrierId get() = CarrierId("aero-puerta")
+        val CamLogistics: CarrierId get() = CarrierId("cam-logistics")
+        val CargoKing: CarrierId get() = CarrierId("cargo-king")
+        val CargoLakeLogistic: CarrierId get() = CarrierId("cargo-lake-logistic")
+        val Cargo2lagos: CarrierId get() = CarrierId("cargo2lagos")
+        val ColbagExpress: CarrierId get() = CarrierId("colbag-express")
+        val CostaCourier: CarrierId get() = CarrierId("costa-courier")
+        val DragoExpreso: CarrierId get() = CarrierId("drago-expreso")
+        val EncarTrading: CarrierId get() = CarrierId("encar-trading")
+        val Encargo360: CarrierId get() = CarrierId("encargo-360")
+        val Encoenvios: CarrierId get() = CarrierId("encoenvios")
+        val Encolombia: CarrierId get() = CarrierId("encolombia")
+        val EnviosGg: CarrierId get() = CarrierId("envios-gg")
+        val EnviosHaciaGuatemala: CarrierId get() = CarrierId("envios-hacia-guatemala")
+        val EnviosHaciaPanama: CarrierId get() = CarrierId("envios-hacia-panama")
+        val EnviosParaNicaragua: CarrierId get() = CarrierId("envios-para-nicaragua")
+        val EnviosSinFronteras: CarrierId get() = CarrierId("envios-sin-fronteras")
+        val EstelarExpress: CarrierId get() = CarrierId("estelar-express")
+        val Extraequipaje: CarrierId get() = CarrierId("extraequipaje")
+        val Globalexs: CarrierId get() = CarrierId("globalexs")
+        val GoUpExpress: CarrierId get() = CarrierId("go-up-express")
+        val HalconGlobalCargo: CarrierId get() = CarrierId("halcon-global-cargo")
+        val HgGlobalCargo: CarrierId get() = CarrierId("hg-global-cargo")
+        val InboxLogistic: CarrierId get() = CarrierId("inbox-logistic")
+        val JanakLogistics: CarrierId get() = CarrierId("janak-logistics")
+        val JdgCargo: CarrierId get() = CarrierId("jdg-cargo")
+        val JirehZeAl: CarrierId get() = CarrierId("jireh-ze-al")
+        val LaFuenteCargo: CarrierId get() = CarrierId("la-fuente-cargo")
+        val LaMagaDeLosEnvios: CarrierId get() = CarrierId("la-maga-de-los-envios")
+        val LatinoPack: CarrierId get() = CarrierId("latino-pack")
+        val LosDoradosCargo: CarrierId get() = CarrierId("los-dorados-cargo")
+        val Mascargo: CarrierId get() = CarrierId("mascargo")
+        val MasterDelivery: CarrierId get() = CarrierId("master-delivery")
+        val MiaTuya: CarrierId get() = CarrierId("mia-tuya")
+        val MondoLogistics: CarrierId get() = CarrierId("mondo-logistics")
+        val MultiComprasUsa: CarrierId get() = CarrierId("multi-compras-usa")
+        val OpsCargo: CarrierId get() = CarrierId("ops-cargo")
+        val Pidobox: CarrierId get() = CarrierId("pidobox")
+        val QuizhpiExpress: CarrierId get() = CarrierId("quizhpi-express")
+        val Rapimex: CarrierId get() = CarrierId("rapimex")
+        val ServenLogistica: CarrierId get() = CarrierId("serven-logistica")
+        val ServicargoExpress: CarrierId get() = CarrierId("servicargo-express")
+        val SmartCargoExpress: CarrierId get() = CarrierId("smart-cargo-express")
+        val Sumicolcarga: CarrierId get() = CarrierId("sumicolcarga")
+        val Susencargos: CarrierId get() = CarrierId("susencargos")
+        val TaxBelalcazar: CarrierId get() = CarrierId("tax-belalcazar")
+        val TheCourierExpert: CarrierId get() = CarrierId("the-courier-expert")
+        val Traigotodo: CarrierId get() = CarrierId("traigotodo")
+        val TranscargaBerlinas: CarrierId get() = CarrierId("transcarga-berlinas")
+        val Trasladarc: CarrierId get() = CarrierId("trasladarc")
+        val TsbCargo: CarrierId get() = CarrierId("tsb-cargo")
+        val Unitedbox: CarrierId get() = CarrierId("unitedbox")
+        val VenesonExpress: CarrierId get() = CarrierId("veneson-express")
+        val Vikargo: CarrierId get() = CarrierId("vikargo")
+        val WayneCargoSpain: CarrierId get() = CarrierId("wayne-cargo-spain")
+        val WayneCargoUsa: CarrierId get() = CarrierId("wayne-cargo-usa")
+        val XoomCargo: CarrierId get() = CarrierId("xoom-cargo")
+        val Yegati: CarrierId get() = CarrierId("yegati")
+        val Zexpress: CarrierId get() = CarrierId("zexpress")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids)
@@ -7707,6 +7767,66 @@ private object CarrierIdEntries3 {
         "yunwujie",
         "zengyuan-logistics",
         "zhengbao-international",
+        "abecargo-express",
+        "aero-puerta",
+        "cam-logistics",
+        "cargo-king",
+        "cargo-lake-logistic",
+        "cargo2lagos",
+        "colbag-express",
+        "costa-courier",
+        "drago-expreso",
+        "encar-trading",
+        "encargo-360",
+        "encoenvios",
+        "encolombia",
+        "envios-gg",
+        "envios-hacia-guatemala",
+        "envios-hacia-panama",
+        "envios-para-nicaragua",
+        "envios-sin-fronteras",
+        "estelar-express",
+        "extraequipaje",
+        "globalexs",
+        "go-up-express",
+        "halcon-global-cargo",
+        "hg-global-cargo",
+        "inbox-logistic",
+        "janak-logistics",
+        "jdg-cargo",
+        "jireh-ze-al",
+        "la-fuente-cargo",
+        "la-maga-de-los-envios",
+        "latino-pack",
+        "los-dorados-cargo",
+        "mascargo",
+        "master-delivery",
+        "mia-tuya",
+        "mondo-logistics",
+        "multi-compras-usa",
+        "ops-cargo",
+        "pidobox",
+        "quizhpi-express",
+        "rapimex",
+        "serven-logistica",
+        "servicargo-express",
+        "smart-cargo-express",
+        "sumicolcarga",
+        "susencargos",
+        "tax-belalcazar",
+        "the-courier-expert",
+        "traigotodo",
+        "transcarga-berlinas",
+        "trasladarc",
+        "tsb-cargo",
+        "unitedbox",
+        "veneson-express",
+        "vikargo",
+        "wayne-cargo-spain",
+        "wayne-cargo-usa",
+        "xoom-cargo",
+        "yegati",
+        "zexpress",
     )
 }
 

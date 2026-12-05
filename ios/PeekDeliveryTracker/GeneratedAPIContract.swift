@@ -3877,6 +3877,66 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
     static let yunwujie = CarrierID(rawValue: "yunwujie")
     static let zengyuanLogistics = CarrierID(rawValue: "zengyuan-logistics")
     static let zhengbaoInternational = CarrierID(rawValue: "zhengbao-international")
+    static let abecargoExpress = CarrierID(rawValue: "abecargo-express")
+    static let aeroPuerta = CarrierID(rawValue: "aero-puerta")
+    static let camLogistics = CarrierID(rawValue: "cam-logistics")
+    static let cargoKing = CarrierID(rawValue: "cargo-king")
+    static let cargoLakeLogistic = CarrierID(rawValue: "cargo-lake-logistic")
+    static let cargo2lagos = CarrierID(rawValue: "cargo2lagos")
+    static let colbagExpress = CarrierID(rawValue: "colbag-express")
+    static let costaCourier = CarrierID(rawValue: "costa-courier")
+    static let dragoExpreso = CarrierID(rawValue: "drago-expreso")
+    static let encarTrading = CarrierID(rawValue: "encar-trading")
+    static let encargo360 = CarrierID(rawValue: "encargo-360")
+    static let encoenvios = CarrierID(rawValue: "encoenvios")
+    static let encolombia = CarrierID(rawValue: "encolombia")
+    static let enviosGg = CarrierID(rawValue: "envios-gg")
+    static let enviosHaciaGuatemala = CarrierID(rawValue: "envios-hacia-guatemala")
+    static let enviosHaciaPanama = CarrierID(rawValue: "envios-hacia-panama")
+    static let enviosParaNicaragua = CarrierID(rawValue: "envios-para-nicaragua")
+    static let enviosSinFronteras = CarrierID(rawValue: "envios-sin-fronteras")
+    static let estelarExpress = CarrierID(rawValue: "estelar-express")
+    static let extraequipaje = CarrierID(rawValue: "extraequipaje")
+    static let globalexs = CarrierID(rawValue: "globalexs")
+    static let goUpExpress = CarrierID(rawValue: "go-up-express")
+    static let halconGlobalCargo = CarrierID(rawValue: "halcon-global-cargo")
+    static let hgGlobalCargo = CarrierID(rawValue: "hg-global-cargo")
+    static let inboxLogistic = CarrierID(rawValue: "inbox-logistic")
+    static let janakLogistics = CarrierID(rawValue: "janak-logistics")
+    static let jdgCargo = CarrierID(rawValue: "jdg-cargo")
+    static let jirehZeAl = CarrierID(rawValue: "jireh-ze-al")
+    static let laFuenteCargo = CarrierID(rawValue: "la-fuente-cargo")
+    static let laMagaDeLosEnvios = CarrierID(rawValue: "la-maga-de-los-envios")
+    static let latinoPack = CarrierID(rawValue: "latino-pack")
+    static let losDoradosCargo = CarrierID(rawValue: "los-dorados-cargo")
+    static let mascargo = CarrierID(rawValue: "mascargo")
+    static let masterDelivery = CarrierID(rawValue: "master-delivery")
+    static let miaTuya = CarrierID(rawValue: "mia-tuya")
+    static let mondoLogistics = CarrierID(rawValue: "mondo-logistics")
+    static let multiComprasUsa = CarrierID(rawValue: "multi-compras-usa")
+    static let opsCargo = CarrierID(rawValue: "ops-cargo")
+    static let pidobox = CarrierID(rawValue: "pidobox")
+    static let quizhpiExpress = CarrierID(rawValue: "quizhpi-express")
+    static let rapimex = CarrierID(rawValue: "rapimex")
+    static let servenLogistica = CarrierID(rawValue: "serven-logistica")
+    static let servicargoExpress = CarrierID(rawValue: "servicargo-express")
+    static let smartCargoExpress = CarrierID(rawValue: "smart-cargo-express")
+    static let sumicolcarga = CarrierID(rawValue: "sumicolcarga")
+    static let susencargos = CarrierID(rawValue: "susencargos")
+    static let taxBelalcazar = CarrierID(rawValue: "tax-belalcazar")
+    static let theCourierExpert = CarrierID(rawValue: "the-courier-expert")
+    static let traigotodo = CarrierID(rawValue: "traigotodo")
+    static let transcargaBerlinas = CarrierID(rawValue: "transcarga-berlinas")
+    static let trasladarc = CarrierID(rawValue: "trasladarc")
+    static let tsbCargo = CarrierID(rawValue: "tsb-cargo")
+    static let unitedbox = CarrierID(rawValue: "unitedbox")
+    static let venesonExpress = CarrierID(rawValue: "veneson-express")
+    static let vikargo = CarrierID(rawValue: "vikargo")
+    static let wayneCargoSpain = CarrierID(rawValue: "wayne-cargo-spain")
+    static let wayneCargoUsa = CarrierID(rawValue: "wayne-cargo-usa")
+    static let xoomCargo = CarrierID(rawValue: "xoom-cargo")
+    static let yegati = CarrierID(rawValue: "yegati")
+    static let zexpress = CarrierID(rawValue: "zexpress")
 
     static let allCases: [CarrierID] = [
         .swissPost,
@@ -7687,6 +7747,66 @@ struct CarrierID: RawRepresentable, Codable, CaseIterable, Hashable, Sendable, I
         .yunwujie,
         .zengyuanLogistics,
         .zhengbaoInternational,
+        .abecargoExpress,
+        .aeroPuerta,
+        .camLogistics,
+        .cargoKing,
+        .cargoLakeLogistic,
+        .cargo2lagos,
+        .colbagExpress,
+        .costaCourier,
+        .dragoExpreso,
+        .encarTrading,
+        .encargo360,
+        .encoenvios,
+        .encolombia,
+        .enviosGg,
+        .enviosHaciaGuatemala,
+        .enviosHaciaPanama,
+        .enviosParaNicaragua,
+        .enviosSinFronteras,
+        .estelarExpress,
+        .extraequipaje,
+        .globalexs,
+        .goUpExpress,
+        .halconGlobalCargo,
+        .hgGlobalCargo,
+        .inboxLogistic,
+        .janakLogistics,
+        .jdgCargo,
+        .jirehZeAl,
+        .laFuenteCargo,
+        .laMagaDeLosEnvios,
+        .latinoPack,
+        .losDoradosCargo,
+        .mascargo,
+        .masterDelivery,
+        .miaTuya,
+        .mondoLogistics,
+        .multiComprasUsa,
+        .opsCargo,
+        .pidobox,
+        .quizhpiExpress,
+        .rapimex,
+        .servenLogistica,
+        .servicargoExpress,
+        .smartCargoExpress,
+        .sumicolcarga,
+        .susencargos,
+        .taxBelalcazar,
+        .theCourierExpert,
+        .traigotodo,
+        .transcargaBerlinas,
+        .trasladarc,
+        .tsbCargo,
+        .unitedbox,
+        .venesonExpress,
+        .vikargo,
+        .wayneCargoSpain,
+        .wayneCargoUsa,
+        .xoomCargo,
+        .yegati,
+        .zexpress,
     ]
 
     init(from decoder: Decoder) throws {

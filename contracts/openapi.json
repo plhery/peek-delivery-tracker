@@ -80080,7 +80080,7 @@
       "timezone": "Europe/Bucharest",
       "tracking": {
         "mode": "automatic",
-        "adapter": "universal"
+        "adapter": "tarom-cargo"
       },
       "linkRules": [],
       "detectionRules": [],
@@ -121060,6 +121060,1268 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "http://139.186.78.151:8082/trackIndex.htm"
+    },
+    "abecargo-express": {
+      "displayName": "Abecargo Express",
+      "aliases": [
+        "Abecargo",
+        "Abecargo Express Colombia"
+      ],
+      "countries": [
+        "US",
+        "CO"
+      ],
+      "color": "#e1382e",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "abecargo-express"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cbone.controlbox.net/AbeCargo/cbone/app/rastreo/"
+    },
+    "aero-puerta": {
+      "displayName": "Aero Puerta",
+      "countries": [
+        "GT",
+        "US"
+      ],
+      "color": "#dd9933",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "aero-puerta"
+      },
+      "trackingUrlTemplate": "https://aeropuerta.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://aeropuerta.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "cam-logistics": {
+      "displayName": "Cam Logistics",
+      "aliases": [
+        "Cam Logistics Inc"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#d83a3a",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cam-logistics"
+      },
+      "trackingUrlTemplate": "https://camlogistics.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://camlogistics.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "cargo-king": {
+      "displayName": "Cargo King",
+      "aliases": [
+        "Cargoking"
+      ],
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#ff8c00",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cargo-king"
+      },
+      "trackingUrlTemplate": "https://cargoking.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Cargo King TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cargoking.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "cargo-lake-logistic": {
+      "displayName": "Cargo Lake Logistic",
+      "countries": [
+        "US",
+        "VE",
+        "CO",
+        "EC",
+        "CL",
+        "MX"
+      ],
+      "color": "#000000",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cargo-lake-logistic"
+      },
+      "trackingUrlTemplate": "https://cargolakelogistic.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Cargo Lake Logistic TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cargolakelogistic.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "cargo2lagos": {
+      "displayName": "Cargo2Lagos",
+      "aliases": [
+        "Blue Line Shipping",
+        "BlueLine Shipping"
+      ],
+      "countries": [
+        "US",
+        "NG"
+      ],
+      "color": "#005194",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "cargo2lagos"
+      },
+      "trackingUrlTemplate": "https://cargo2lagos.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Cargo2Lagos TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cargo2lagos.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "colbag-express": {
+      "displayName": "Colbag Express",
+      "aliases": [
+        "Colombia Bag Express"
+      ],
+      "countries": [
+        "US",
+        "CO"
+      ],
+      "color": "#de3232",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "colbag-express"
+      },
+      "trackingUrlTemplate": "https://colombiabagexpress.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Colbag Express TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://colombiabagexpress.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "costa-courier": {
+      "displayName": "Costa Courier",
+      "countries": [
+        "US",
+        "CO"
+      ],
+      "color": "#e8181f",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "costa-courier"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cbone.controlbox.net/costacourier/cbone/app/rastreo/"
+    },
+    "drago-expreso": {
+      "displayName": "Drago Expreso",
+      "countries": [
+        "US",
+        "MX"
+      ],
+      "color": "#6e721d",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "drago-expreso"
+      },
+      "trackingUrlTemplate": "https://dragoexpreso.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Drago Expreso TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://dragoexpreso.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "encar-trading": {
+      "displayName": "Encar Trading",
+      "aliases": [
+        "Encar Trading Corp"
+      ],
+      "countries": [
+        "US",
+        "HN"
+      ],
+      "color": "#ec3915",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "encar-trading"
+      },
+      "trackingUrlTemplate": "https://encar.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Encar Trading TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://encar.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "encargo-360": {
+      "displayName": "Encargo 360",
+      "aliases": [
+        "Encargo 360 S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#102040",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "encargo-360"
+      },
+      "trackingUrlTemplate": "https://encargo360.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://encargo360.gelotra.com/rastrearguia"
+    },
+    "encoenvios": {
+      "displayName": "Enco Envíos",
+      "aliases": [
+        "Encoenvios",
+        "Encoenvios Logística y Transporte S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#c02030",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "encoenvios"
+      },
+      "trackingUrlTemplate": "https://encoenvios.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://encoenvios.gelotra.com/rastrearguia"
+    },
+    "encolombia": {
+      "displayName": "Encolombia",
+      "aliases": [
+        "Encolombia Group",
+        "Envios & Logistica de Colombia Group S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#9fc03f",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "encolombia"
+      },
+      "trackingUrlTemplate": "https://encolombia.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://encolombia.gelotra.com/rastrearguia"
+    },
+    "envios-gg": {
+      "displayName": "Envíos G&G",
+      "aliases": [
+        "Envios GG"
+      ],
+      "countries": [
+        "US",
+        "VE",
+        "CO"
+      ],
+      "color": "#f6ab36",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "envios-gg"
+      },
+      "trackingUrlTemplate": "https://enviosgg.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Envíos G&G TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://enviosgg.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "envios-hacia-guatemala": {
+      "displayName": "Envíos hacia Guatemala",
+      "aliases": [
+        "Envios hacia Guatemala"
+      ],
+      "countries": [
+        "US",
+        "GT"
+      ],
+      "color": "#d62252",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "envios-hacia-guatemala"
+      },
+      "trackingUrlTemplate": "https://ehg.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Envíos hacia Guatemala TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ehg.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "envios-hacia-panama": {
+      "displayName": "Envíos hacia Panamá",
+      "aliases": [
+        "Envios hacia Panama"
+      ],
+      "countries": [
+        "US",
+        "PA"
+      ],
+      "color": "#d71920",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "envios-hacia-panama"
+      },
+      "trackingUrlTemplate": "https://ehp.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Envíos hacia Panamá TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://ehp.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "envios-para-nicaragua": {
+      "displayName": "Envíos para Nicaragua",
+      "countries": [
+        "US",
+        "NI"
+      ],
+      "color": "#0072ff",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "envios-para-nicaragua"
+      },
+      "trackingUrlTemplate": "https://enviosparanicaragua.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Envíos para Nicaragua TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://enviosparanicaragua.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "envios-sin-fronteras": {
+      "displayName": "Envíos Sin Fronteras",
+      "countries": [
+        "US"
+      ],
+      "color": "#673de6",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "envios-sin-fronteras"
+      },
+      "trackingUrlTemplate": "https://enviossinfronteras.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://enviossinfronteras.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "estelar-express": {
+      "displayName": "Estelar Express",
+      "aliases": [
+        "Estelar Express S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#003090",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "estelar-express"
+      },
+      "trackingUrlTemplate": "https://estelarexpress.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://estelarexpress.gelotra.com/rastrearguia"
+    },
+    "extraequipaje": {
+      "displayName": "ExtraEquipaje",
+      "aliases": [
+        "Extra Equipaje"
+      ],
+      "countries": [
+        "CA",
+        "CO",
+        "EC",
+        "BR",
+        "VE"
+      ],
+      "color": "#043179",
+      "selectable": true,
+      "timezone": "America/Toronto",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "extraequipaje"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cbone.controlbox.net/Extraequipaje/cbone/app/rastreo/"
+    },
+    "globalexs": {
+      "displayName": "Globalexs",
+      "aliases": [
+        "Globalexs Paquetería"
+      ],
+      "countries": [
+        "ES",
+        "EC",
+        "CO",
+        "BO",
+        "HN",
+        "PY",
+        "NI",
+        "VE",
+        "PE",
+        "US"
+      ],
+      "color": "#124486",
+      "selectable": true,
+      "timezone": "Europe/Madrid",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "globalexs"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cbone.controlbox.net/GLOBALEXSPAQUETERIA/cbone/app/rastreo/"
+    },
+    "go-up-express": {
+      "displayName": "Go Up Express",
+      "countries": [
+        "EC",
+        "US"
+      ],
+      "color": "#42348c",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "go-up-express"
+      },
+      "trackingUrlTemplate": "https://goupexpress.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://goupexpress.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "halcon-global-cargo": {
+      "displayName": "Halcón Global Cargo",
+      "aliases": [
+        "Halcon Global Cargo"
+      ],
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#1976d2",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "halcon-global-cargo"
+      },
+      "trackingUrlTemplate": "https://halconglobalc.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Halcón Global Cargo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://halconglobalc.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "hg-global-cargo": {
+      "displayName": "HG Global Cargo",
+      "countries": [
+        "US",
+        "VE",
+        "CO",
+        "PA",
+        "MX"
+      ],
+      "color": "#011494",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "hg-global-cargo"
+      },
+      "trackingUrlTemplate": "https://hgglobalcargo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "HG Global Cargo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://hgglobalcargo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "inbox-logistic": {
+      "displayName": "Inbox Logistic",
+      "aliases": [
+        "Inboxlogistic"
+      ],
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#feac00",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "inbox-logistic"
+      },
+      "trackingUrlTemplate": "https://inbox.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Inbox Logistic TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://inbox.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "janak-logistics": {
+      "displayName": "Janak Logistics",
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#0077b5",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "janak-logistics"
+      },
+      "trackingUrlTemplate": "https://janaklogistics.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://janaklogistics.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "jdg-cargo": {
+      "displayName": "JDG Cargo",
+      "aliases": [
+        "JDG Cargo LLC"
+      ],
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#ffc000",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jdg-cargo"
+      },
+      "trackingUrlTemplate": "https://jdgcargo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "JDG Cargo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://jdgcargo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "jireh-ze-al": {
+      "displayName": "Jireh Ze-Al",
+      "aliases": [
+        "Jireh Ze-Al Inc",
+        "Jireh Zeal"
+      ],
+      "countries": [
+        "US",
+        "HN",
+        "GT",
+        "MX",
+        "NI",
+        "SV",
+        "DO"
+      ],
+      "color": "#0070b0",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "jireh-ze-al"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://cbone.controlbox.net/JIREHZEAL/cbone/app/rastreo/"
+    },
+    "la-fuente-cargo": {
+      "displayName": "La Fuente Cargo",
+      "countries": [
+        "US",
+        "MX",
+        "GT",
+        "HN",
+        "SV",
+        "NI",
+        "DO",
+        "VE"
+      ],
+      "color": "#d81830",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "la-fuente-cargo"
+      },
+      "trackingUrlTemplate": "https://lafuentecargo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "La Fuente Cargo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://lafuentecargo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "la-maga-de-los-envios": {
+      "displayName": "La Maga de los Envíos",
+      "aliases": [
+        "MV Solutions USA"
+      ],
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#673de6",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "la-maga-de-los-envios"
+      },
+      "trackingUrlTemplate": "https://lamagadelosenvios.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://lamagadelosenvios.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "latino-pack": {
+      "displayName": "Latino Pack",
+      "aliases": [
+        "Latinoamerica Pack"
+      ],
+      "countries": [
+        "US"
+      ],
+      "color": "#00ae41",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "latino-pack"
+      },
+      "trackingUrlTemplate": "https://latinoamericapack.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://latinoamericapack.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "los-dorados-cargo": {
+      "displayName": "Los Dorados Cargo",
+      "aliases": [
+        "Los Dorados"
+      ],
+      "countries": [
+        "US",
+        "CO"
+      ],
+      "color": "#3d8a42",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "los-dorados-cargo"
+      },
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://losdorados.controlbox.net/app/rastreo/"
+    },
+    "mascargo": {
+      "displayName": "MasCargo",
+      "countries": [
+        "US"
+      ],
+      "color": "#fed300",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mascargo"
+      },
+      "trackingUrlTemplate": "https://mascargo.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mascargo.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "master-delivery": {
+      "displayName": "Master Delivery",
+      "countries": [
+        "US",
+        "VE",
+        "CO"
+      ],
+      "color": "#a00e1e",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "master-delivery"
+      },
+      "trackingUrlTemplate": "https://masterdelivery.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Master Delivery TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://masterdelivery.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "mia-tuya": {
+      "displayName": "Mia Tuya",
+      "aliases": [
+        "MiaTuya Sales"
+      ],
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#603090",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mia-tuya"
+      },
+      "trackingUrlTemplate": "https://miatuyasales.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Mia Tuya TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://miatuyasales.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "mondo-logistics": {
+      "displayName": "Mondo Logistics",
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#fbb042",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "mondo-logistics"
+      },
+      "trackingUrlTemplate": "https://mondologistics.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Mondo Logistics TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://mondologistics.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "multi-compras-usa": {
+      "displayName": "Multi Compras USA",
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#0a1e40",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "multi-compras-usa"
+      },
+      "trackingUrlTemplate": "https://multicomprasusa.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Multi Compras USA TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://multicomprasusa.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "ops-cargo": {
+      "displayName": "OPS Cargo",
+      "countries": [
+        "DO",
+        "US",
+        "CN",
+        "HT"
+      ],
+      "color": "#4b0082",
+      "selectable": true,
+      "timezone": "America/Santo_Domingo",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "ops-cargo"
+      },
+      "trackingUrlTemplate": "https://opscargo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "OPS Cargo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://opscargo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "pidobox": {
+      "displayName": "PidoBox",
+      "countries": [
+        "GT",
+        "US"
+      ],
+      "color": "#256aaf",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "pidobox"
+      },
+      "trackingUrlTemplate": "https://pidobox.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://pidobox.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "quizhpi-express": {
+      "displayName": "Quizhpi Express",
+      "aliases": [
+        "JoquiExpress"
+      ],
+      "countries": [
+        "EC",
+        "US"
+      ],
+      "color": "#222454",
+      "selectable": true,
+      "timezone": "America/Guayaquil",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "quizhpi-express"
+      },
+      "trackingUrlTemplate": "https://quizhpiexpress.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Quizhpi Express TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://quizhpiexpress.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "rapimex": {
+      "displayName": "Rapimex",
+      "countries": [
+        "US",
+        "MX"
+      ],
+      "color": "#3fcc46",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "rapimex"
+      },
+      "trackingUrlTemplate": "https://rapimex.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://rapimex.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "serven-logistica": {
+      "displayName": "Serven Logística",
+      "aliases": [
+        "Servenlogistica"
+      ],
+      "countries": [
+        "VE",
+        "CN",
+        "US"
+      ],
+      "color": "#0493de",
+      "selectable": true,
+      "timezone": "America/Caracas",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "serven-logistica"
+      },
+      "trackingUrlTemplate": "https://servenlogistica.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Serven Logística TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://servenlogistica.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "servicargo-express": {
+      "displayName": "ServiCargo Express",
+      "aliases": [
+        "Servicargo"
+      ],
+      "countries": [
+        "US",
+        "HN"
+      ],
+      "color": "#26368c",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "servicargo-express"
+      },
+      "trackingUrlTemplate": "https://servicargoexpress.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://servicargoexpress.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "smart-cargo-express": {
+      "displayName": "Smart Cargo Express",
+      "aliases": [
+        "ProCarga Colombia"
+      ],
+      "countries": [
+        "CO",
+        "US"
+      ],
+      "color": "#ff9239",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "smart-cargo-express"
+      },
+      "trackingUrlTemplate": "https://smartcargo.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://smartcargo.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "sumicolcarga": {
+      "displayName": "Sumicolcarga",
+      "aliases": [
+        "Suministros Colcarga",
+        "Empresa de Transporte Suministros Colcarga S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#0f2b5b",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "sumicolcarga"
+      },
+      "trackingUrlTemplate": "https://sumicarga.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://sumicarga.gelotra.com/rastrearguia"
+    },
+    "susencargos": {
+      "displayName": "Susencargos",
+      "aliases": [
+        "Susencargos Logística S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#ff7000",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "susencargos"
+      },
+      "trackingUrlTemplate": "https://susencargos.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://susencargos.gelotra.com/rastrearguia"
+    },
+    "tax-belalcazar": {
+      "displayName": "Tax Belalcázar",
+      "aliases": [
+        "Tax Belalcazar",
+        "Cooperativa Integral de Taxis Belalcázar"
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#870f0f",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tax-belalcazar"
+      },
+      "trackingUrlTemplate": "https://belalcazar.fivesoft.com.co/tag_detail_v1.html?d={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://taxbelalcazar.com.co/envios/",
+      "helpUrl": "https://taxbelalcazar.com.co/contacto/"
+    },
+    "the-courier-expert": {
+      "displayName": "The Courier Expert",
+      "countries": [
+        "US"
+      ],
+      "color": "#f79468",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "the-courier-expert"
+      },
+      "trackingUrlTemplate": "https://thecourierexpert.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://thecourierexpert.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "traigotodo": {
+      "displayName": "Traigotodo",
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#ffd200",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "traigotodo"
+      },
+      "trackingUrlTemplate": "https://traigotodo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Traigotodo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://traigotodo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "transcarga-berlinas": {
+      "displayName": "Transcarga Berlinas",
+      "aliases": [
+        "Transcarga Berlinas S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#60a080",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "transcarga-berlinas"
+      },
+      "trackingUrlTemplate": "https://transcargaberlinas.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://transcargaberlinas.gelotra.com/rastrearguia"
+    },
+    "trasladarc": {
+      "displayName": "Trasladarc",
+      "aliases": [
+        "Trasladarc S.A.S."
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#363436",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "trasladarc"
+      },
+      "trackingUrlTemplate": "https://trasladarc.gelotra.com/rastrearguia?guia={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://trasladarc.gelotra.com/rastrearguia"
+    },
+    "tsb-cargo": {
+      "displayName": "TSB Cargo",
+      "countries": [
+        "PA",
+        "US",
+        "VE"
+      ],
+      "color": "#0033a0",
+      "selectable": true,
+      "timezone": "America/Panama",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "tsb-cargo"
+      },
+      "trackingUrlTemplate": "https://tsbcargo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "TSB Cargo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://tsbcargo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "unitedbox": {
+      "displayName": "UnitedBox",
+      "countries": [
+        "US",
+        "CO"
+      ],
+      "color": "#2ea3f2",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "unitedbox"
+      },
+      "trackingUrlTemplate": "https://unitedbox.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "UnitedBox TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://unitedbox.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "veneson-express": {
+      "displayName": "Veneson Express",
+      "aliases": [
+        "Envios Veneson Express"
+      ],
+      "countries": [
+        "US",
+        "VE",
+        "CO",
+        "MX",
+        "EC",
+        "CL",
+        "DO",
+        "HN",
+        "GT",
+        "NI",
+        "SV",
+        "PA",
+        "CR"
+      ],
+      "color": "#009090",
+      "selectable": true,
+      "timezone": "America/Chicago",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "veneson-express"
+      },
+      "trackingUrlTemplate": "https://venesonexpress.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Veneson Express TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://venesonexpress.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "vikargo": {
+      "displayName": "Vikargo",
+      "aliases": [
+        "Vikargo Sales and Logistics"
+      ],
+      "countries": [
+        "US",
+        "VE",
+        "CO"
+      ],
+      "color": "#ff304d",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "vikargo"
+      },
+      "trackingUrlTemplate": "https://vikargo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Vikargo TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://vikargo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "wayne-cargo-spain": {
+      "displayName": "Wayne Cargo España",
+      "aliases": [
+        "Wayne Cargo Spain",
+        "Wayne Cargo Group"
+      ],
+      "countries": [
+        "ES",
+        "VE"
+      ],
+      "color": "#1277be",
+      "selectable": true,
+      "timezone": "Europe/Madrid",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wayne-cargo-spain"
+      },
+      "trackingUrlTemplate": "https://waynecargo.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Wayne Cargo España TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://waynecargo.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "wayne-cargo-usa": {
+      "displayName": "Wayne Cargo USA",
+      "aliases": [
+        "Wayne Cargo LLC"
+      ],
+      "countries": [
+        "US",
+        "VE"
+      ],
+      "color": "#1277be",
+      "selectable": true,
+      "timezone": "America/New_York",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "wayne-cargo-usa"
+      },
+      "trackingUrlTemplate": "https://waynecargollc.multitrack.trackingpremium.us/tracking/tracking",
+      "trackingSiteName": "Wayne Cargo USA TrackingPremium",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://waynecargollc.multitrack.trackingpremium.us/tracking/tracking"
+    },
+    "xoom-cargo": {
+      "displayName": "Xoom Cargo",
+      "aliases": [
+        "Envios Xoom Cargo"
+      ],
+      "countries": [
+        "US",
+        "CO",
+        "VE",
+        "PA"
+      ],
+      "color": "#8b0000",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "xoom-cargo"
+      },
+      "trackingUrlTemplate": "https://enviosxoomcargo.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://enviosxoomcargo.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "yegati": {
+      "displayName": "Yegati",
+      "countries": [
+        "EC",
+        "US"
+      ],
+      "color": "#e82430",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "yegati"
+      },
+      "trackingUrlTemplate": "https://yegati.helgasys.com/consulta-estado/consulta-estado?tracking_number={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://yegati.helgasys.com/consulta-estado/consulta-estado"
+    },
+    "zexpress": {
+      "displayName": "ZExpress",
+      "aliases": [
+        "ZExpress S.A.S.",
+        "Zexpress SAS",
+        "Envientrega"
+      ],
+      "countries": [
+        "CO"
+      ],
+      "color": "#fc5009",
+      "selectable": true,
+      "timezone": "America/Bogota",
+      "tracking": {
+        "mode": "automatic",
+        "adapter": "zexpress"
+      },
+      "trackingUrlTemplate": "https://zexpress.fivesoft.com.co/tag_detail_v1.html?d={trackingNumber}",
+      "linkRules": [],
+      "detectionRules": [],
+      "trackingSearchUrl": "https://zexpress.com.co/track.html"
     }
   },
   "servers": [
@@ -129314,7 +130576,67 @@
           "yifeng-jiyun",
           "yunwujie",
           "zengyuan-logistics",
-          "zhengbao-international"
+          "zhengbao-international",
+          "abecargo-express",
+          "aero-puerta",
+          "cam-logistics",
+          "cargo-king",
+          "cargo-lake-logistic",
+          "cargo2lagos",
+          "colbag-express",
+          "costa-courier",
+          "drago-expreso",
+          "encar-trading",
+          "encargo-360",
+          "encoenvios",
+          "encolombia",
+          "envios-gg",
+          "envios-hacia-guatemala",
+          "envios-hacia-panama",
+          "envios-para-nicaragua",
+          "envios-sin-fronteras",
+          "estelar-express",
+          "extraequipaje",
+          "globalexs",
+          "go-up-express",
+          "halcon-global-cargo",
+          "hg-global-cargo",
+          "inbox-logistic",
+          "janak-logistics",
+          "jdg-cargo",
+          "jireh-ze-al",
+          "la-fuente-cargo",
+          "la-maga-de-los-envios",
+          "latino-pack",
+          "los-dorados-cargo",
+          "mascargo",
+          "master-delivery",
+          "mia-tuya",
+          "mondo-logistics",
+          "multi-compras-usa",
+          "ops-cargo",
+          "pidobox",
+          "quizhpi-express",
+          "rapimex",
+          "serven-logistica",
+          "servicargo-express",
+          "smart-cargo-express",
+          "sumicolcarga",
+          "susencargos",
+          "tax-belalcazar",
+          "the-courier-expert",
+          "traigotodo",
+          "transcarga-berlinas",
+          "trasladarc",
+          "tsb-cargo",
+          "unitedbox",
+          "veneson-express",
+          "vikargo",
+          "wayne-cargo-spain",
+          "wayne-cargo-usa",
+          "xoom-cargo",
+          "yegati",
+          "zexpress"
         ]
       },
       "Stage": {

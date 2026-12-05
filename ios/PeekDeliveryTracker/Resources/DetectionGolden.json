@@ -88705,6 +88705,12 @@
     "candidates": []
   },
   {
+    "input": "ARM0493138536",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
+  },
+  {
     "input": "AS0000437666",
     "carrier": "unknown",
     "confidence": "low",
@@ -97571,6 +97577,28 @@
     ],
     "asked": [
       "chronopost"
+    ]
+  },
+  {
+    "input": "EE2469625",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "rl-carriers"
+    ],
+    "asked": [
+      "rl-carriers"
+    ]
+  },
+  {
+    "input": "EE2486734",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "rl-carriers"
+    ],
+    "asked": [
+      "rl-carriers"
     ]
   },
   {
@@ -116751,6 +116779,12 @@
     "candidates": [
       "relaytech"
     ]
+  },
+  {
+    "input": "REM709375",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "RETS000000498421UES",

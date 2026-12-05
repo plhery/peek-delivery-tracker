@@ -661,7 +661,8 @@ class CarrierCatalog private constructor(
      * them to choose from, as the front door does (`numbersInText` in src/peek/lookup/reading.ts). Links count
      * through their own number; each line is read on its own, so numbers on neighbouring lines never run
      * together. A percent escape is no part of a number, in a link read as text or in the rest of one wrapped onto
-     * the next line.
+     * the next line. A number after a tax or company-number label ("VAT: BE0123456789") or inside a bank account's
+     * IBAN is a business's, which Amazon's shape also fits, and one after an order's label is the shop's order number.
      */
     fun numbers(raw: String): List<NumberInText> = memos.numbersRead.getOrPut(raw) {
         val found = mutableListOf<NumberInText>()
@@ -676,13 +677,13 @@ class CarrierCatalog private constructor(
                 val stands = match.source == TrackingInputMatch.Source.Link || standsInLink(link, match.trackingNumber)
                 if (match.trackingNumber.isNotEmpty() && stands) keep(match)
             }
-            val prose = blanking(percentEscape, blanking(linkPattern, line, caseInsensitive = true), caseInsensitive = true)
+            val prose = blanking(percentEscape, blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true), caseInsensitive = true)
             val candidates = mutableListOf<Candidate>()
             for (shape in candidatePatterns) {
                 for (hit in hits(prose, shape.pattern, shape.caseInsensitive)) {
                     val number = hit.text.trimmingWhitespacesAndNewlines()
                     // A candidate holds a digit: some shapes also fit a word, and a word in a message is not a number.
-                    if (!matches(number, "[0-9]")) continue
+                    if (!matches(number, "[0-9]") || followsOtherLabel(prose, hit.start)) continue
                     if (detect(number).confidence != CarrierMatch.Confidence.High) continue
                     // A shape inside another certain one is the same number read twice.
                     val overlaps = candidates.any { hit.start < it.end && hit.end > it.start }
@@ -816,17 +817,19 @@ class CarrierCatalog private constructor(
      * A number in prose whose shape fits a carrier without proving one: "Track it with DHL: 1234567899". The
      * parser leaves these alone, since a phone number can look the same; Add takes one when the text holds no
      * other candidate, or when only one stands on a line that speaks of tracking, and the carriers are then
-     * asked. A candidate holds a digit: some shapes also fit a word, and a word in a message is not a number.
+     * asked. A candidate holds a digit: some shapes also fit a word, and a word in a message is not a number. Nor is
+     * one after a tax or an order's label, or inside a bank account's IBAN, as [numbers] reads them.
      */
     private fun uncertainNumber(text: String): TrackingInputMatch? {
         val candidates = LinkedHashMap<String, Pair<String, Boolean>>()
         for (line in text.split("\n")) {
-            val prose = withoutOrders(blanking(linkPattern, line, caseInsensitive = true))
+            val prose = withoutOrders(blanking(linkPattern, withoutBankAccounts(line), caseInsensitive = true))
             val introduced = numberWords?.let { matches(prose, it, caseInsensitive = true) } ?: false
             for (shape in candidatePatterns) {
-                for (hit in matchesIn(prose, shape.pattern, shape.caseInsensitive)) {
-                    val number = hit.trimmingWhitespacesAndNewlines()
-                    if (!matches(number, "[0-9]") || detect(number, inText = true).confidence != CarrierMatch.Confidence.Low) continue
+                for (hit in hits(prose, shape.pattern, shape.caseInsensitive)) {
+                    val number = hit.text.trimmingWhitespacesAndNewlines()
+                    if (!matches(number, "[0-9]") || followsOtherLabel(prose, hit.start)) continue
+                    if (detect(number, inText = true).confidence != CarrierMatch.Confidence.Low) continue
                     val normalized = normalize(number)
                     candidates[normalized] = number to (introduced || candidates[normalized]?.second == true)
                 }
@@ -971,13 +974,17 @@ class CarrierCatalog private constructor(
 
     /**
      * The first candidate in the text that one carrier claims with certainty. A candidate holds a digit: some
-     * shapes also fit a word, and a word of a message or a link is no number.
+     * shapes also fit a word, and a word of a message or a link is no number. A tax number is skipped where its
+     * label stands, as the scraper's parser skips it (`followsTaxLabel`).
      */
     private fun recognizedNumber(text: String): String? {
         for (shape in candidatePatterns) {
-            for (candidate in matchesIn(text, shape.pattern, shape.caseInsensitive)) {
+            for (hit in hits(text, shape.pattern, shape.caseInsensitive)) {
+                val candidate = hit.text
                 if (!matches(candidate, "[0-9]")) continue
-                if (detect(candidate).confidence == CarrierMatch.Confidence.High) return candidate.trimmingWhitespaces()
+                val number = candidate.trimmingWhitespaces()
+                if (followsTaxLabel(text, hit.start + candidate.indexOf(number))) continue
+                if (detect(candidate).confidence == CarrierMatch.Confidence.High) return number
             }
         }
         return null
@@ -1475,9 +1482,122 @@ class CarrierCatalog private constructor(
          */
         private const val percentEscape = "%[0-9A-F]{2}"
 
-        /** Whether a number read out of a link's own text stands in it once its percent escapes are set apart. */
-        private fun standsInLink(link: String, number: String): Boolean =
-            blanking(percentEscape, link, caseInsensitive = true).uppercase().contains(number.uppercase())
+        /**
+         * Whether a number read out of a link's own text stands in it once its percent escapes are set apart: whole,
+         * with no letter or digit either side, and written in one case (`standsInLink` in src/peek/lookup/reading.ts).
+         * A run cut out of a mailing tool's encoded value, after a tracking word the encoding happened to spell, mixes
+         * cases and runs on from its letters.
+         */
+        private fun standsInLink(link: String, number: String): Boolean {
+            if (number.isEmpty()) return false
+            val plain = blanking(percentEscape, link, caseInsensitive = true)
+            var at = plain.indexOf(number, ignoreCase = true)
+            while (at >= 0) {
+                val end = at + number.length
+                val written = plain.substring(at, end)
+                val whole = plain.getOrNull(at - 1)?.isLetterOrNumber() != true && plain.getOrNull(end)?.isLetterOrNumber() != true
+                val mixed = written.any { Character.getType(it) == Character.LOWERCASE_LETTER.toInt() } &&
+                    written.any { Character.getType(it) == Character.UPPERCASE_LETTER.toInt() }
+                if (whole && !mixed) return true
+                at = plain.indexOf(number, at + 1, ignoreCase = true)
+            }
+            return false
+        }
+
+        /** A letter or a number of any script, as `[\p{L}\p{N}]` reads it. */
+        private fun Char.isLetterOrNumber(): Boolean = isLetter() || Character.getType(this).let {
+            it == Character.DECIMAL_DIGIT_NUMBER.toInt() || it == Character.LETTER_NUMBER.toInt() || it == Character.OTHER_NUMBER.toInt()
+        }
+
+        /**
+         * A tax or company number's label: "BTW: BE0123456789", "VAT No.", "USt-IdNr.:", "NIP", "DIČ", "IČ DPH", "CUI".
+         * Belgium's, Poland's and Slovakia's VAT numbers and some of Czechia's and Romania's are a country's code and
+         * ten digits, the shape of Amazon's tracking numbers, and a business prints its own in the signature of every
+         * email it sends (the scraper's `TAX_LABEL`).
+         */
+        private val taxLabelPattern: String = run {
+            val words = "vat|btw|tva|ust|mwst|uid|nip|di[cč]|i[cč]\\s*dph|cui|cif|nif|iva|moms|mva|alv|[aá]fa|pvm|pvn|ddv|oib|kmkr|tax|tin"
+            val qualifiers = "id|idnr|nr|no|n[°º]|number|nummer|num[eé]ro|n[uú]mero|reg|registration|intracom(?:munautaire)?|code"
+            "(?<![\\p{L}0-9])(?:$words)(?:[\\s.\\-/]*(?:$qualifiers)(?!\\p{L}))*[\\s.]*[:#]?\\s*$"
+        }
+
+        /**
+         * A shop's order label, in the door's languages and a few more: "Order #", "Bestelling", "Bestellnummer:", "N° de
+         * commande :", "número de pedido", "nr zamówienia". A number right after one is the order's, whatever carrier its
+         * shape fits, as DTDC's "N" and eight digits. "Encomenda" is left out: it names a parcel in Brazil
+         * (`ORDER_LABEL` in src/peek/lookup/reading.ts).
+         */
+        private val orderLabelPattern: String = run {
+            val words = "orders?|ordre|bestellung|bestelling|bestell|bestel|best[äa]llning|bestilling|auftrag|commande|ordine|pedido|orden|" +
+                "zam[óo]wieni[ae]|objedn[áa]vk[ay]|tilaus|rendel[ée]s|comand[aă]|заказа?"
+            val numberWords = "numbers?|no|nr|nummer|numero|num[ée]ro|n[úu]mero|numer|n[°º]|n\\.?º|id|ref|reference|č|номер|szám"
+            "(?<![\\p{L}0-9])(?:(?:$numberWords)[\\s.]*(?:(?:de|du|del|do|da|di|of)\\s+|d['’]\\s*)?)?(?:$words)" +
+                "(?:s?(?:nummer|nr|numero|szám))?(?:[\\s.\\-/]*(?:$numberWords)(?![\\p{L}]))*[\\s.]*[:#]?\\s*$"
+        }
+
+        /** Whether the number starting at `index` of a text follows a tax or company number's label on its line. */
+        private fun followsTaxLabel(text: String, index: Int): Boolean {
+            val lineStart = text.lastIndexOf('\n', index - 1) + 1
+            return matches(text.substring(maxOf(lineStart, index - 48), index), taxLabelPattern, caseInsensitive = true)
+        }
+
+        /** Whether the number starting at `index` of a line is another number's, by the label before it: a tax number's or an order's. */
+        private fun followsOtherLabel(line: String, index: Int): Boolean =
+            followsTaxLabel(line, index) || matches(line.substring(maxOf(0, index - 48), index), orderLabelPattern, caseInsensitive = true)
+
+        /** Each country's IBAN length (ISO 13616), for the countries whose shops and carriers print one. */
+        private val ibanLengths = mapOf(
+            "AD" to 24, "AT" to 20, "BE" to 16, "BG" to 22, "CH" to 21, "CY" to 28, "CZ" to 24, "DE" to 22, "DK" to 18, "EE" to 20,
+            "ES" to 24, "FI" to 18, "FO" to 18, "FR" to 27, "GB" to 22, "GI" to 23, "GL" to 18, "GR" to 27, "HR" to 21, "HU" to 28,
+            "IE" to 22, "IS" to 26, "IT" to 27, "LI" to 21, "LT" to 20, "LU" to 20, "LV" to 21, "MC" to 27, "MT" to 31, "NL" to 18,
+            "NO" to 15, "PL" to 28, "PT" to 25, "RO" to 24, "SE" to 24, "SI" to 19, "SK" to 24, "SM" to 27,
+        )
+
+        /** Where an IBAN may start: a country's two letters and two digits, after no letter, digit or underscore. */
+        private val ibanStart = Regex("(?<![A-Za-z0-9_])[A-Z]{2}[0-9]{2}")
+
+        /** An IBAN's check digits hold when, its first four characters moved to its end and its letters read as 10 to 35, 97 leaves 1. */
+        private fun ibanChecks(iban: String): Boolean {
+            var rest = 0
+            for (character in iban.substring(4) + iban.substring(0, 4)) {
+                val value = Character.digit(character, 36)
+                rest = (if (value > 9) rest * 100 + value else rest * 10 + value) % 97
+            }
+            return rest == 1
+        }
+
+        /**
+         * A line without its bank account numbers, each set apart by as many spaces (`withoutBankAccounts` in
+         * src/peek/lookup/reading.ts). An IBAN printed in groups of four ("BE68 5390 0754 7034") starts with a country,
+         * two digits and ten more, which is the shape of Amazon's numbers, and a shop's footer prints one after its
+         * bank's name, which is no label the readers know. Only an IBAN as long as its country's, whose check digits
+         * hold, is set apart.
+         */
+        private fun withoutBankAccounts(line: String): String {
+            fun Char.ibanCharacter() = this in 'A'..'Z' || this in '0'..'9'
+            var out = line
+            for (start in ibanStart.findAll(line)) {
+                val length = ibanLengths[start.value.take(2)] ?: continue
+                var index = start.range.first
+                val taken = StringBuilder()
+                while (index < line.length && taken.length < length) {
+                    val character = line[index]
+                    if (character.ibanCharacter()) {
+                        taken.append(character)
+                    } else if (character != ' ' || taken.length % 4 != 0 || line.getOrNull(index + 1)?.ibanCharacter() != true) {
+                        // Only one space between groups of four.
+                        break
+                    }
+                    index += 1
+                }
+                val after = line.getOrNull(index)
+                val ends = after == null || !(after in 'A'..'Z' || after in 'a'..'z' || after in '0'..'9')
+                if (taken.length == length && ends && ibanChecks(taken.toString())) {
+                    out = out.substring(0, start.range.first) + " ".repeat(index - start.range.first) + out.substring(index)
+                }
+            }
+            return out
+        }
 
         /** Letters a scanner or a tired eye reads where a label prints a digit, and the other way around. */
         private val digitForLetter: Map<String, String> by lazy { characters(readingRules?.lookalikes?.digitForLetter) }

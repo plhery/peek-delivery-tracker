@@ -2687,6 +2687,71 @@ class CarrierCatalogTests {
         assertEquals("1ZDEMO202600000001", catalog.parse("Your parcel 1ZDEMO202600000001, 100% on time").trackingNumber)
     }
 
+    private val listedTwo = listOf("1ZDEMO202600000001" to CarrierId.Ups, "RR123456785CH" to CarrierId.SwissPost)
+
+    private fun listed(text: String) = catalog.numbers(text).map { it.normalized to it.match.carrier }
+
+    /**
+     * A number read out of a link stands whole in it and in one case, as the front door reads it (`standsInLink`): a
+     * mailing tool's encoded value that happens to spell a tracking word gives no number in the mixed-case run after it.
+     */
+    @Test
+    fun aNumberReadOutOfALinkStandsWholeInItInOneCase() {
+        val value = { tail: String -> "https://shop.example/_t/c/A1234567-1234567B12345678-C12DE345?l=QWxsb3c9dHJ1ZSZhPWIrc0Ruaw+bG9yZW0y+$tail&c=AB12CD34" }
+        assertEquals(listedTwo, listed("1ZDEMO202600000001 RR123456785CH\nView your order\n${value("xyTrack12ab34cDe56FgHiJkLmNo")}"))
+        assertEquals(listedTwo, listed("1ZDEMO202600000001 RR123456785CH\nView your order\n${value("qwColis12ab34cDe56FgHiJkLmNo")}"))
+        // A number a link names whole, in either case, is still read.
+        for (link in listOf("https://track.example/status?tracking=1ZDEMO202600000001", "https://track.example/status?tracking=1zdemo202600000001")) {
+            assertEquals(listOf("RR123456785CH" to CarrierId.SwissPost, "1ZDEMO202600000001" to CarrierId.Ups), listed("RR123456785CH\nTrack it\n$link"))
+        }
+    }
+
+    /** No number is read after a tax or company number's label: made-up VAT numbers in Amazon's country-and-ten-digits shape. */
+    @Test
+    fun noNumberIsReadAfterATaxLabel() {
+        assertEquals(listedTwo, listed("Example Wholesale BV\nBTW: BE0123456789\nTVA intracommunautaire : BE0123456789\n1ZDEMO202600000001 RR123456785CH"))
+        assertEquals(listedTwo, listed("VAT No. PL1234567890 | Order 12345\n1ZDEMO202600000001 RR123456785CH"))
+        assertEquals("", catalog.read("BTW: BE0123456789").trackingNumber)
+        assertEquals("", catalog.read("USt-IdNr.: DE0123456789").trackingNumber)
+        // The same shape with no such label is still read.
+        assertEquals(
+            listOf("BE0123456789" to CarrierId.AmazonLogistics, "RR123456785CH" to CarrierId.SwissPost),
+            listed("Your parcels BE0123456789 and RR123456785CH"),
+        )
+        assertEquals("BE0123456789", catalog.read("Your parcel BE0123456789 is on its way").trackingNumber)
+        assertEquals("BE0123456789", catalog.read("Total BE0123456789").trackingNumber)
+    }
+
+    /** No number is read right after a shop's order label: made-up order numbers in DTDC's "N" and eight digits, which it claims. */
+    @Test
+    fun noNumberIsReadAfterAnOrderLabel() {
+        assertEquals(listedTwo, listed("Your order is on its way\nBestelling N12345678\n1ZDEMO202600000001 RR123456785CH"))
+        for (line in listOf("Order #N12345678 has shipped", "Bestellnummer: N12345678", "N° de commande : N12345678", "Numero d’ordine N12345678", "Nr zamówienia: N12345678")) {
+            assertEquals(line, listedTwo, listed("$line\n1ZDEMO202600000001 RR123456785CH"))
+        }
+        // A number after the order's own number, or with no order label, is still read.
+        for (line in listOf("Order 12345, tracking N12345678", "Your parcel N12345678 is on its way", "In order to follow it: N12345678")) {
+            assertEquals(line, listOf("N12345678" to CarrierId.Dtdc, "RR123456785CH" to CarrierId.SwissPost), listed("$line\nRR123456785CH"))
+        }
+    }
+
+    /** No number is read out of a bank account: the registry's example IBANs, whose first twelve characters fit Amazon's shape. */
+    @Test
+    fun noNumberIsReadOutOfABankAccount() {
+        for (line in listOf("Example Bank: BE68 5390 0754 7034 - BIC EXAMBEBB", "IBAN DE89 3704 0044 0532 0130 00", "Pay to DE89370400440532013000.")) {
+            assertEquals(line, listedTwo, listed("$line\n1ZDEMO202600000001 RR123456785CH"))
+        }
+        // Check digits that fail, or a run too long for its country, are no IBAN.
+        assertEquals(
+            listOf("BE0123456789" to CarrierId.AmazonLogistics, "RR123456785CH" to CarrierId.SwissPost),
+            listed("Your parcel BE0123456789 0123\nRR123456785CH"),
+        )
+        assertEquals(
+            listOf("BE6853900754" to CarrierId.AmazonLogistics, "RR123456785CH" to CarrierId.SwissPost),
+            listed("Example Bank: BE68 5390 0754 70341\nRR123456785CH"),
+        )
+    }
+
     /** The shared engine's patterns and separators are JavaScript's. */
     @Test
     fun patternsAndSeparatorsReadAsInTheSharedEngine() {

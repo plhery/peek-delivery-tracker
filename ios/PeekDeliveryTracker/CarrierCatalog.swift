@@ -172,6 +172,8 @@ struct CarrierDefinition: Codable, Sendable {
         /// Recognition asks the carrier about a bare run of digits only for a country hint among its countries.
         var recognitionServedCountriesOnly: Bool? = nil
         var browserRecognitionRank: Int? = nil
+        /// The numbers browser recognition asks about; the carrier's rules only suggest it for others.
+        var browserRecognitionPattern: String? = nil
     }
 
     struct LinkRule: Codable, Sendable {
@@ -768,9 +770,22 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         }
         // A preferred carrier that cannot be asked about the number keeps its brand's
         // other networks out when they share one lookup: DPD's guest API also answers
-        // for DPD France's own parcels, which only DPD France's trace page reads.
+        // for DPD France's own parcels, which only DPD France's trace page reads. So
+        // does one asked about a layout it issues itself (the numbers its browser lookup
+        // is worth), which reads that lookup for its brand: DPD France reads which unit
+        // sent the parcel.
+        func groupLookup(_ carrier: CarrierID) -> Bool {
+            Self.networkBrand(carrier).map(Self.groupLookupBrands.contains) == true
+        }
+        let leading = Set(preferred.filter { carrier in
+            let tracking = definitions[carrier]?.tracking
+            let phasePattern = browser ? tracking?.browserRecognitionPattern : tracking?.recognitionPattern
+            return groupLookup(carrier) && rank(carrier) != nil
+                && phasePattern.map { Self.matches(number, pattern: $0) } != false
+                && tracking?.browserRecognitionPattern.map { Self.matches(number, pattern: $0) } == true
+        })
         let shadowed = Set(preferred.filter { carrier in
-            rank(carrier) == nil || (Self.networkBrand(carrier).map(Self.groupLookupBrands.contains) == true && !browser
+            rank(carrier) == nil || leading.contains(carrier) || (groupLookup(carrier) && !browser
                 && definitions[carrier]?.tracking.recognitionPattern.map { !Self.matches(number, pattern: $0) } == true)
         }.compactMap(Self.networkBrand))
         // Coordinadora's eleven digits are GLS's abroad; Paquetexpress's guías, letters and digits, are its own.
@@ -791,7 +806,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             if !browser, bareRun, definition.tracking.recognitionServedCountriesOnly == true { return false }
             if lastResort(definition) { return false }
             if browser && requirements(for: carrier, trackingNumber: raw).contains(where: { $0.optional != true }) { return false }
-            return Self.networkBrand(carrier).map { !shadowed.contains($0) } ?? true
+            return leading.contains(carrier) || (Self.networkBrand(carrier).map { !shadowed.contains($0) } ?? true)
         }
         let checked = Set(eligible.filter { passesCheckDigit($0, number: number, printed: printed) })
         // Ranks are unique, so the order does not depend on the catalog's key order.

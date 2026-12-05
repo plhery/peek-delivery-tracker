@@ -228,9 +228,18 @@ class CarrierCatalog private constructor(
             if (browser) definitions[carrier]?.tracking?.browserRecognitionRank else definitions[carrier]?.tracking?.recognitionRank
         // A preferred carrier that cannot be asked about the number keeps its brand's other networks out when they
         // share one lookup: DPD's guest API also answers for DPD France's own parcels, which only DPD France's trace
-        // page reads.
+        // page reads. So does one asked about a layout it issues itself (the numbers its browser lookup is worth),
+        // which reads that lookup for its brand: DPD France reads which unit sent the parcel.
+        fun groupLookup(carrier: CarrierId) = networkBrand(carrier) in groupLookupBrands
+        val leading = preferred.filter { carrier ->
+            val tracking = definitions[carrier]?.tracking
+            groupLookup(carrier) && rank(carrier) != null &&
+                (if (browser) tracking?.browserRecognitionPattern else tracking?.recognitionPattern)
+                    ?.let { matches(number, it) } != false &&
+                tracking?.browserRecognitionPattern?.let { matches(number, it) } == true
+        }.toSet()
         val shadowed = preferred.filter { carrier ->
-            rank(carrier) == null || (networkBrand(carrier) in groupLookupBrands && !browser &&
+            rank(carrier) == null || carrier in leading || (groupLookup(carrier) && !browser &&
                 definitions[carrier]?.tracking?.recognitionPattern?.let { !matches(number, it) } == true)
         }.mapNotNull { networkBrand(it) }.toSet()
         // Coordinadora's eleven digits are GLS's abroad; Paquetexpress's guías, letters and digits, are its own.
@@ -253,7 +262,7 @@ class CarrierCatalog private constructor(
             if (!browser && bareRun && definition.tracking.recognitionServedCountriesOnly == true) return@filter false
             if (lastResort(definition)) return@filter false
             if (browser && requirements(carrier, raw).any { it.optional != true }) return@filter false
-            networkBrand(carrier)?.let { it !in shadowed } ?: true
+            carrier in leading || networkBrand(carrier)?.let { it !in shadowed } ?: true
         }
         val checked = eligible.filter { passesCheckDigit(it, number, printed) }.toSet()
         // Ranks are unique, so the order does not depend on the catalog's key order.

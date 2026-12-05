@@ -177,6 +177,8 @@ data class CarrierDefinition(
         /** Recognition asks the carrier about a bare run of digits only for a country hint among its countries. */
         val recognitionServedCountriesOnly: Boolean? = null,
         val browserRecognitionRank: Int? = null,
+        /** The numbers browser recognition asks about; the carrier's rules only suggest it for others. */
+        val browserRecognitionPattern: String? = null,
     )
 
     @Serializable
